@@ -634,13 +634,17 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
     }
 
     private func drawFileCard(url: URL?, name: String, range: NSRange, in rect: NSRect) {
+        let rightToLeft = NotebookLocalization.isRightToLeft
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .natural
+        paragraph.baseWritingDirection = .natural
         let card = NSBezierPath(roundedRect: rect.insetBy(dx: 0.5, dy: 0.5), xRadius: 10, yRadius: 10)
         Theme.card.setFill()
         card.fill()
         Theme.cardBorder.setStroke()
         card.lineWidth = 1
         card.stroke()
-        let thumbRect = NSRect(x: rect.minX + 10, y: rect.minY + 8, width: 40, height: rect.height - 16)
+        let thumbRect = NSRect(x: rightToLeft ? rect.maxX - 50 : rect.minX + 10, y: rect.minY + 8, width: 40, height: rect.height - 16)
         if let url, !filesOutOfReach, let thumb = ThumbnailStore.shared.thumbnail(for: url, size: CGSize(width: 80, height: 104), ready: { [weak self] in self?.source?.objectNeedsDisplay(range) }) {
             var size = thumb.size
             let scale = min(thumbRect.width / size.width, thumbRect.height / size.height)
@@ -651,31 +655,45 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
             let kind = url.map { FileKind(url: $0, isDirectory: false) }
             drawSymbol(kind?.symbol ?? "doc", size: 22, color: kind?.tint ?? Theme.textTertiary, center: CGPoint(x: thumbRect.midX, y: thumbRect.midY))
         }
+        // Mirror the card's chrome with the app; the file name keeps its own writing direction.
+        let words = NSRect(x: rightToLeft ? rect.minX + 14 : rect.minX + 62, y: rect.minY + 13, width: max(0, rect.width - 76), height: 20)
         let title = NSAttributedString(string: url.map { $0.deletingPathExtension().lastPathComponent } ?? name,
-                                       attributes: [.font: NSFont.systemFont(ofSize: 14, weight: .semibold), .foregroundColor: url == nil ? Theme.textTertiary : Theme.text])
-        title.draw(with: NSRect(x: rect.minX + 62, y: rect.minY + 13, width: rect.width - 76, height: 20), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+                                       attributes: [.font: NSFont.systemFont(ofSize: 14, weight: .semibold), .foregroundColor: url == nil ? Theme.textTertiary : Theme.text,
+                                                    .paragraphStyle: paragraph])
+        title.draw(with: words, options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+        let detailsParagraph = NSMutableParagraphStyle()
+        detailsParagraph.alignment = rightToLeft ? .right : .left
+        detailsParagraph.baseWritingDirection = .natural
         guard let url else {
-            NSAttributedString(string: String(localized: "Not found", bundle: .module), attributes: [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: Theme.textTertiary])
-                .draw(at: CGPoint(x: rect.minX + 62, y: rect.minY + 37))
+            NSAttributedString(string: String(localized: "Not found", bundle: .module), attributes: [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: Theme.textTertiary,
+                                                                                                   .paragraphStyle: detailsParagraph])
+                .draw(with: NSRect(x: words.minX, y: rect.minY + 37, width: words.width, height: 18), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
             return
         }
         // The kind as a small badge, then size and date, as Lettera shows a file.
         let kind = url.pathExtension.isEmpty ? String(localized: "FILE", bundle: .module) : url.pathExtension.uppercased()
         let badgeText = NSAttributedString(string: kind, attributes: [.font: NSFont.systemFont(ofSize: 10.5, weight: .bold), .foregroundColor: Theme.textSecondary])
         let badgeSize = badgeText.size()
-        let badge = NSRect(x: rect.minX + 62, y: rect.minY + 37, width: ceil(badgeSize.width) + 12, height: 18)
+        let badgeWidth = ceil(badgeSize.width) + 12
+        let badge = NSRect(x: rightToLeft ? words.maxX - badgeWidth : words.minX, y: rect.minY + 37, width: badgeWidth, height: 18)
         Theme.control.setFill()
         NSBezierPath(roundedRect: badge, xRadius: 5, yRadius: 5).fill()
         badgeText.draw(at: CGPoint(x: badge.minX + 6, y: badge.midY - badgeSize.height / 2))
         let values = filesOutOfReach ? nil : try? url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
         var details: [String] = []
-        if let size = values?.fileSize { details.append(ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file)) }
-        if let date = values?.contentModificationDate { details.append(date.formatted(date: .abbreviated, time: .omitted)) }
-        NSAttributedString(string: details.joined(separator: " · "), attributes: [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: Theme.textTertiary])
-            .draw(with: NSRect(x: badge.maxX + 8, y: rect.minY + 37, width: rect.maxX - badge.maxX - 20, height: 18), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+        if let size = values?.fileSize { details.append(Int64(size).formatted(ByteCountFormatStyle(style: .file, locale: NotebookLocalization.locale))) }
+        if let date = values?.contentModificationDate { details.append(date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: NotebookLocalization.locale))) }
+        let detailsRect = NSRect(x: rightToLeft ? words.minX : badge.maxX + 8, y: rect.minY + 37, width: max(0, words.width - badgeWidth - 8), height: 18)
+        NSAttributedString(string: details.joined(separator: " · "), attributes: [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: Theme.textTertiary,
+                                                                                 .paragraphStyle: detailsParagraph])
+            .draw(with: detailsRect, options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
     }
 
     private func drawNoteEmbed(target: String, url: URL?, in rect: NSRect) {
+        let rightToLeft = NotebookLocalization.isRightToLeft
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .natural
+        paragraph.baseWritingDirection = .natural
         let card = NSBezierPath(roundedRect: rect.insetBy(dx: 0.5, dy: 0.5), xRadius: 10, yRadius: 10)
         Theme.card.setFill()
         card.fill()
@@ -684,9 +702,10 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         card.stroke()
         // Out of reach, what it embeds may well be there, as its link would show: by its name.
         let missing = url == nil && !filesOutOfReach
-        drawSymbol(missing ? "doc.badge.plus" : "doc.text", size: 13, color: missing ? Theme.textTertiary : Theme.accent, center: CGPoint(x: rect.minX + 22, y: rect.minY + 22))
-        NSAttributedString(string: url?.deletingPathExtension().lastPathComponent ?? target, attributes: [.font: NSFont.systemFont(ofSize: 14, weight: .semibold), .foregroundColor: missing ? Theme.textTertiary : Theme.text])
-            .draw(with: NSRect(x: rect.minX + 36, y: rect.minY + 13, width: rect.width - 52, height: 20), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+        drawSymbol(missing ? "doc.badge.plus" : "doc.text", size: 13, color: missing ? Theme.textTertiary : Theme.accent, center: CGPoint(x: rightToLeft ? rect.maxX - 22 : rect.minX + 22, y: rect.minY + 22))
+        NSAttributedString(string: url?.deletingPathExtension().lastPathComponent ?? target, attributes: [.font: NSFont.systemFont(ofSize: 14, weight: .semibold), .foregroundColor: missing ? Theme.textTertiary : Theme.text,
+                                                                                                       .paragraphStyle: paragraph])
+            .draw(with: NSRect(x: rightToLeft ? rect.minX + 16 : rect.minX + 36, y: rect.minY + 13, width: max(0, rect.width - 52), height: 20), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
         var excerpt = missing ? String(localized: "This note doesn't exist yet. Click to create it.", bundle: .module) : ""
         if let url, !filesOutOfReach, let text = source?.noteText(for: url), NoteSyntax(url: url) == .asciidoc {
             // AsciiDoc's markup would read badly, as the Markdown left in below doesn't: its first lines as plain text.
@@ -700,7 +719,8 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
             }
             excerpt = lines.joined(separator: "  ")
         }
-        let body = InlineRenderer.render(excerpt, font: NSFont.systemFont(ofSize: 13), color: Theme.textSecondary)
+        let body = NSMutableAttributedString(attributedString: InlineRenderer.render(excerpt, font: NSFont.systemFont(ofSize: 13), color: Theme.textSecondary))
+        body.addAttribute(.paragraphStyle, value: paragraph, range: NSRange(location: 0, length: body.length))
         body.draw(with: NSRect(x: rect.minX + 16, y: rect.minY + 42, width: rect.width - 32, height: rect.height - 52), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
     }
 
@@ -730,11 +750,15 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
     }
 
     private func drawPlaceholder(_ text: String, symbol: String, in rect: NSRect) {
+        let rightToLeft = NotebookLocalization.isRightToLeft
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .natural
+        paragraph.baseWritingDirection = .natural
         Theme.code.setFill()
         NSBezierPath(roundedRect: rect, xRadius: 8, yRadius: 8).fill()
-        drawSymbol(symbol, size: 15, color: Theme.textTertiary, center: CGPoint(x: rect.minX + 22, y: rect.midY))
-        NSAttributedString(string: text, attributes: [.font: NSFont.systemFont(ofSize: 13), .foregroundColor: Theme.textTertiary])
-            .draw(with: NSRect(x: rect.minX + 40, y: rect.midY - 9, width: rect.width - 52, height: 18), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
+        drawSymbol(symbol, size: 15, color: Theme.textTertiary, center: CGPoint(x: rightToLeft ? rect.maxX - 22 : rect.minX + 22, y: rect.midY))
+        NSAttributedString(string: text, attributes: [.font: NSFont.systemFont(ofSize: 13), .foregroundColor: Theme.textTertiary, .paragraphStyle: paragraph])
+            .draw(with: NSRect(x: rightToLeft ? rect.minX + 12 : rect.minX + 40, y: rect.midY - 9, width: max(0, rect.width - 52), height: 18), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
     }
 
     /// A to-do's circle: a ring to do; filled with the accent colour and a tick cut out of it when done; grey with a
