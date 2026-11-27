@@ -41,11 +41,11 @@ struct TodosEntry: TimelineEntry {
     var waitsForApp: Bool { (rows ?? []).contains { ticked.contains($0.id) } }
 
     static let sample = TodosEntry(date: .now, rows: [
-        WidgetData.TodoRow(kind: .todo, text: "Pick up the dry cleaning", path: "/Errands.md", note: "Errands", line: 1, source: "",
+        WidgetData.TodoRow(kind: .todo, text: String(localized: "Pick up the dry cleaning"), path: "/Errands.md", note: String(localized: "Errands"), line: 1, source: "",
                            due: Calendar.current.startOfDay(for: .now).addingTimeInterval(-86400), hasTime: false),
-        WidgetData.TodoRow(kind: .todo, text: "Call the ryokan", path: "/Kyoto trip.md", note: "Kyoto trip", line: 2, source: "",
+        WidgetData.TodoRow(kind: .todo, text: String(localized: "Call the ryokan"), path: "/Kyoto trip.md", note: String(localized: "Kyoto trip"), line: 2, source: "",
                            due: .now.addingTimeInterval(3600), hasTime: true),
-        WidgetData.TodoRow(kind: .todo, text: "Buy a power adapter", path: "/Kyoto trip.md", note: "Kyoto trip", line: 3, source: "",
+        WidgetData.TodoRow(kind: .todo, text: String(localized: "Buy a power adapter"), path: "/Kyoto trip.md", note: String(localized: "Kyoto trip"), line: 3, source: "",
                            due: Calendar.current.startOfDay(for: .now), hasTime: false),
     ], ticked: [])
 }
@@ -253,7 +253,7 @@ struct TodoRowView: View {
                         .widgetAccentable(isTicked)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(isTicked ? "Untick" : "Tick")
+                .accessibilityLabel(isTicked ? String(localized: "Untick") : String(localized: "Tick"))
             } else {
                 Image(systemName: "bell")
                     .font(compact ? .caption : .body)

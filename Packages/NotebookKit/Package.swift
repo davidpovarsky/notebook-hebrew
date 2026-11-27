@@ -24,6 +24,7 @@ let package = Package(
     targets: [
         .target(
             name: "NotebookCapture",
+            resources: [.process("Resources/Localization")],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         .target(
@@ -34,7 +35,7 @@ let package = Package(
                 .product(name: "SwiftMath", package: "SwiftMath"),
             ],
             // Passes of the app icon's notebook, made by Tools/AppIcon/make.sh.
-            resources: [.copy("Resources/NotebookIcon")],
+            resources: [.copy("Resources/NotebookIcon"), .process("Resources/Localization")],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         // Settings and a folder of each test run's own, as the tests are loaded: every `swift test` on a Mac runs as

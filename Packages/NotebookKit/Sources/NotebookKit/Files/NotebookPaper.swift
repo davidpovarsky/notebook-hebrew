@@ -16,11 +16,11 @@ public enum PaperStyle: String, CaseIterable, Identifiable, Sendable {
 
     public var name: String {
         switch self {
-        case .blank: "Blank"
-        case .lined: "Lined"
-        case .squared: "Squared"
-        case .dotted: "Dotted"
-        case .cornell: "Cornell"
+        case .blank: String(localized: "Blank", bundle: .module)
+        case .lined: String(localized: "Lined", bundle: .module)
+        case .squared: String(localized: "Squared", bundle: .module)
+        case .dotted: String(localized: "Dotted", bundle: .module)
+        case .cornell: String(localized: "Cornell", bundle: .module)
         }
     }
 
@@ -40,7 +40,7 @@ public enum NoteKind: String, CaseIterable, Identifiable, Sendable {
     case typed, handwritten
 
     public var id: String { rawValue }
-    public var name: String { self == .typed ? "Typed" : "Handwritten" }
+    public var name: String { self == .typed ? String(localized: "Typed", bundle: .module) : String(localized: "Handwritten", bundle: .module) }
     public var symbol: String { self == .typed ? "text.alignleft" : "pencil.and.scribble" }
 }
 
@@ -51,9 +51,9 @@ public enum NewNoteKind: String, CaseIterable, Identifiable, Sendable {
     public var id: String { rawValue }
     public var name: String {
         switch self {
-        case .ask: "Ask Each Time"
-        case .typed: "Typed Note"
-        case .handwritten: "Handwritten Note"
+        case .ask: String(localized: "Ask Each Time", bundle: .module)
+        case .typed: String(localized: "Typed Note", bundle: .module)
+        case .handwritten: String(localized: "Handwritten Note", bundle: .module)
         }
     }
 
@@ -76,7 +76,7 @@ public enum PaperSize: String, CaseIterable, Identifiable, Sendable {
     public var name: String {
         switch self {
         case .a4: "A4"
-        case .letter: "US Letter"
+        case .letter: String(localized: "US Letter", bundle: .module)
         }
     }
 
@@ -187,8 +187,9 @@ enum NotebookPaper {
             context.strokePath()
             context.setStrokeColor(margin)
             context.setLineWidth(0.8)
-            context.move(to: CGPoint(x: 25 * millimetre, y: 0))
-            context.addLine(to: CGPoint(x: 25 * millimetre, y: size.height))
+            let marginX = NotebookLocalization.isRightToLeft ? size.width - 25 * millimetre : 25 * millimetre
+            context.move(to: CGPoint(x: marginX, y: 0))
+            context.addLine(to: CGPoint(x: marginX, y: size.height))
             context.strokePath()
         case .squared, .dotted:
             // Whole squares, in the middle of the page with at least 8 mm around them.
@@ -228,7 +229,7 @@ enum NotebookPaper {
             // A heading at the top, cues on the left, notes on the right, and a summary at the bottom.
             let heading = 25 * millimetre
             let summary = size.height - max(45 * millimetre, size.height * 0.2)
-            let cues = (size.width * 0.3).rounded()
+            let cues = (size.width * (NotebookLocalization.isRightToLeft ? 0.7 : 0.3)).rounded()
             context.setStrokeColor(line)
             context.setLineWidth(0.6)
             var y = heading + lineSpacing

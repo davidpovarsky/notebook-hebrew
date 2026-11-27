@@ -55,11 +55,11 @@ enum PDFWriteError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .pagesMissing(let kept, let count): "Pages \(kept.map { String($0 + 1) }.joined(separator: ", ")) of \(count) aren’t there."
-        case .pageCount(let made, let planned): "It came out with \(made) pages instead of \(planned)."
-        case .noPaper: "A new page couldn’t be made."
-        case .noPictures: "The pictures couldn’t be put on the page."
-        case .notWritten: "PDFKit couldn’t write it."
+        case .pagesMissing(let kept, let count): String(localized: "Pages \(kept.map { String($0 + 1) }.joined(separator: ", ")) of \(count) aren’t there.", bundle: .module)
+        case .pageCount(let made, let planned): String(localized: "It came out with \(made) pages instead of \(planned).", bundle: .module)
+        case .noPaper: String(localized: "A new page couldn’t be made.", bundle: .module)
+        case .noPictures: String(localized: "The pictures couldn’t be put on the page.", bundle: .module)
+        case .notWritten: String(localized: "PDFKit couldn’t write it.", bundle: .module)
         }
     }
 }

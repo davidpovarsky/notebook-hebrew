@@ -10,9 +10,9 @@ public enum FileOrder: String, CaseIterable, Identifiable, Sendable {
 
     public var title: String {
         switch self {
-        case .name: "Name"
-        case .dateEdited: "Date Edited"
-        case .dateCreated: "Date Created"
+        case .name: String(localized: "Name", bundle: .module)
+        case .dateEdited: String(localized: "Date Edited", bundle: .module)
+        case .dateCreated: String(localized: "Date Created", bundle: .module)
         }
     }
 

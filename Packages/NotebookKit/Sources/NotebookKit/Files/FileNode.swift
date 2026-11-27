@@ -58,13 +58,13 @@ public enum FileKind: String, Sendable {
     /// What Settings calls files of this kind.
     var pluralName: String {
         switch self {
-        case .folder: "Folders"
-        case .note: "Notes"
-        case .pdf: "PDFs"
-        case .image: "Pictures"
-        case .video: "Videos"
-        case .audio: "Audio"
-        case .other: "Other files"
+        case .folder: String(localized: "Folders", bundle: .module)
+        case .note: String(localized: "Notes", bundle: .module)
+        case .pdf: String(localized: "PDFs", bundle: .module)
+        case .image: String(localized: "Pictures", bundle: .module)
+        case .video: String(localized: "Videos", bundle: .module)
+        case .audio: String(localized: "Audio", bundle: .module)
+        case .other: String(localized: "Other files", bundle: .module)
         }
     }
 

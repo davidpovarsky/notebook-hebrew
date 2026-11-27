@@ -263,6 +263,17 @@ final class TextRecognizer {
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = true
         request.automaticallyDetectsLanguage = true
+        // Prefer the app's language without requesting a language unavailable on this OS/runtime.
+        // English remains available for mixed Hebrew/English notes, URLs and scanned documents.
+        if let supported = try? request.supportedRecognitionLanguages() {
+            let preferred = [NotebookLocalization.language, "he", "en"]
+            let languages = preferred.compactMap { language in
+                supported.first { $0 == language || $0.hasPrefix(language + "-") }
+            }
+            var seen = Set<String>()
+            let unique = languages.filter { seen.insert($0).inserted }
+            if !unique.isEmpty { request.recognitionLanguages = unique }
+        }
         let handler = VNImageRequestHandler(cgImage: image)
         guard (try? handler.perform([request])) != nil else { return "" }
         return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")

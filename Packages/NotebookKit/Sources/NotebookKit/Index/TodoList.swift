@@ -356,12 +356,12 @@ struct TodoSection: Identifiable, Hashable {
 
     var title: String {
         switch kind {
-        case .overdue: "Overdue"
-        case .today: "Today"
-        case .tomorrow: "Tomorrow"
-        case .week: "Next 7 Days"
-        case .later: "Later"
-        case .someday: "No Date"
+        case .overdue: String(localized: "Overdue", bundle: .module)
+        case .today: String(localized: "Today", bundle: .module)
+        case .tomorrow: String(localized: "Tomorrow", bundle: .module)
+        case .week: String(localized: "Next 7 Days", bundle: .module)
+        case .later: String(localized: "Later", bundle: .module)
+        case .someday: String(localized: "No Date", bundle: .module)
         }
     }
 

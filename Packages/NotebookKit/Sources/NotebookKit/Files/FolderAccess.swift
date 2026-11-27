@@ -31,8 +31,8 @@ enum FolderAccess {
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
         panel.directoryURL = folder
-        panel.prompt = "Allow"
-        panel.message = "Notebook needs the folder “\(folder.lastPathComponent)” to \(why). Click Allow to let it."
+        panel.prompt = String(localized: "Allow", bundle: .module)
+        panel.message = String(localized: "Notebook needs the folder “\(folder.lastPathComponent)” to \(why). Click Allow to let it.", bundle: .module)
         guard panel.runModal() == .OK, let chosen = panel.url, FileNode.samePath(chosen, folder) else { return false }
         if chosen.startAccessingSecurityScopedResource() { accessing.insert(id(folder)) }
         if let bookmark = try? chosen.bookmarkData(options: .withSecurityScope, includingResourceValuesForKeys: nil, relativeTo: nil) {
@@ -84,20 +84,20 @@ enum FolderAccess {
         isAsking = true
         defer { isAsking = false }
         let name = folder.lastPathComponent
-        let allow = UIAlertController(title: "Allow Access to “\(name)”?",
-                                      message: "Notebook needs the folder “\(name)” to \(why). Tap Open on the next screen to let it.",
+        let allow = UIAlertController(title: String(localized: "Allow Access to “\(name)”?", bundle: .module),
+                                      message: String(localized: "Notebook needs the folder “\(name)” to \(why). Tap Open on the next screen to let it.", bundle: .module),
                                       preferredStyle: .alert)
-        guard await answer(allow, cancel: "Not Now", go: "Continue") else { return false }
+        guard await answer(allow, cancel: String(localized: "Not Now", bundle: .module), go: String(localized: "Continue", bundle: .module)) else { return false }
         while let chosen = await pickFolder(at: folder) {
             // The folder itself, or one it is in.
             if FileNode.isSameOrInside(folder, chosen) {
                 keep(chosen)
                 return true
             }
-            let other = UIAlertController(title: "Choose “\(name)”",
-                                          message: "Notebook needs the folder “\(name)”, or a folder it is in, to \(why). “\(chosen.lastPathComponent)” is somewhere else.",
+            let other = UIAlertController(title: String(localized: "Choose “\(name)”", bundle: .module),
+                                          message: String(localized: "Notebook needs the folder “\(name)”, or a folder it is in, to \(why). “\(chosen.lastPathComponent)” is somewhere else.", bundle: .module),
                                           preferredStyle: .alert)
-            guard await answer(other, cancel: "Cancel", go: "Choose Again") else { return false }
+            guard await answer(other, cancel: String(localized: "Cancel", bundle: .module), go: String(localized: "Choose Again", bundle: .module)) else { return false }
         }
         return false
     }

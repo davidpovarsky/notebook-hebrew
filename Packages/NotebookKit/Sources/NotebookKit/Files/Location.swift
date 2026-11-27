@@ -64,7 +64,7 @@ public struct Location: Identifiable, Codable, Equatable, Sendable {
     /// On My iPhone or On My iPad, as the Files app calls the device.
     @MainActor
     static var onDeviceName: String {
-        UIDevice.current.userInterfaceIdiom == .pad ? "On My iPad" : "On My iPhone"
+        UIDevice.current.userInterfaceIdiom == .pad ? String(localized: "On My iPad", bundle: .module) : String(localized: "On My iPhone", bundle: .module)
     }
     #endif
 
@@ -278,14 +278,14 @@ enum LocationStore {
 
     #if os(macOS)
     /// Asks for a folder, starting in iCloud Drive or wherever `directory` says.
-    static func choose(startingIn directory: URL? = nil, message: String? = nil, prompt: String = "Open") -> URL? {
+    static func choose(startingIn directory: URL? = nil, message: String? = nil, prompt: String = String(localized: "Open", bundle: .module)) -> URL? {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
         panel.canCreateDirectories = true
         panel.prompt = prompt
-        panel.message = message ?? "Choose a folder with your notes. Notebook shows everything in it."
+        panel.message = message ?? String(localized: "Choose a folder with your notes. Notebook shows everything in it.", bundle: .module)
         panel.directoryURL = directory ?? URL(fileURLWithPath: Location.iCloudDrivePath, isDirectory: true)
         return panel.runModal() == .OK ? panel.url : nil
     }

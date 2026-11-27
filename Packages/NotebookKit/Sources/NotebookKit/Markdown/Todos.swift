@@ -104,7 +104,10 @@ public struct TodoPlace: Hashable, Sendable, Codable {
     public var hasCoordinates: Bool { latitude != nil && longitude != nil }
 
     /// "Arriving at Pharmacy", "Leaving Home".
-    public var phrase: String { (leaving ? "Leaving " : "Arriving at ") + name }
+    public var phrase: String {
+        leaving ? String(localized: "Leaving \(name)", bundle: .module)
+            : String(localized: "Arriving at \(name)", bundle: .module)
+    }
 
     /// The place in Apple Maps.
     public var mapsURL: String {
@@ -215,14 +218,23 @@ public struct TodoField: Hashable, Sendable {
             return prefix + " " + ReminderText.day(due.date(), now: now)
         }
         switch kind {
-        case .scheduled: return day("Scheduled")
-        case .start: return day("Starts")
-        case .created: return day("Created")
-        case .done: return day("Done")
-        case .cancelled: return day("Cancelled")
-        case .priority: return value.capitalized
-        case .repeats, .id, .onCompletion: return value
-        case .dependsOn: return "After " + value.replacingOccurrences(of: ",", with: ", ")
+        case .scheduled: return day(String(localized: "Scheduled", bundle: .module))
+        case .start: return day(String(localized: "Starts", bundle: .module))
+        case .created: return day(String(localized: "Created", bundle: .module))
+        case .done: return day(String(localized: "Done", bundle: .module))
+        case .cancelled: return day(String(localized: "Cancelled", bundle: .module))
+        case .priority:
+            switch value.lowercased() {
+            case "highest": return String(localized: "Highest", bundle: .module)
+            case "high": return String(localized: "High", bundle: .module)
+            case "normal": return String(localized: "Normal", bundle: .module)
+            case "low": return String(localized: "Low", bundle: .module)
+            case "lowest": return String(localized: "Lowest", bundle: .module)
+            default: return value.capitalized
+            }
+        case .repeats: return TodoRepeat.localizedText(value)
+        case .id, .onCompletion: return value
+        case .dependsOn: return String(localized: "After \(value.replacingOccurrences(of: ",", with: ", "))", bundle: .module)
         }
     }
 }
@@ -1000,7 +1012,7 @@ public enum Todos {
 public enum ReminderText {
     public static func text(_ date: Date, time: Bool, now: Date = .now, calendar: Calendar = .current) -> String {
         let day = day(date, now: now, calendar: calendar)
-        return time ? day + " " + date.formatted(date: .omitted, time: .shortened) : day
+        return time ? day + " " + date.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(NotebookLocalization.locale)) : day
     }
 
     /// "Today", "Tomorrow", "Yesterday", a weekday in the coming week, "24 Oct", or "24 Oct 2027" in another year.
@@ -1008,13 +1020,13 @@ public enum ReminderText {
         let today = calendar.startOfDay(for: now)
         let days = calendar.dateComponents([.day], from: today, to: calendar.startOfDay(for: date)).day ?? 0
         switch days {
-        case 0: return "Today"
-        case 1: return "Tomorrow"
-        case -1: return "Yesterday"
-        case 2..<7: return date.formatted(.dateTime.weekday(.wide))
+        case 0: return String(localized: "Today", bundle: .module)
+        case 1: return String(localized: "Tomorrow", bundle: .module)
+        case -1: return String(localized: "Yesterday", bundle: .module)
+        case 2..<7: return date.formatted(.dateTime.weekday(.wide).locale(NotebookLocalization.locale))
         default:
-            if calendar.isDate(date, equalTo: now, toGranularity: .year) { return date.formatted(.dateTime.day().month(.abbreviated)) }
-            return date.formatted(date: .abbreviated, time: .omitted)
+            if calendar.isDate(date, equalTo: now, toGranularity: .year) { return date.formatted(.dateTime.day().month(.abbreviated).locale(NotebookLocalization.locale)) }
+            return date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(NotebookLocalization.locale))
         }
     }
 }

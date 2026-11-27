@@ -72,6 +72,49 @@ public struct TodoDay: Hashable, Comparable, Sendable, CustomStringConvertible {
 /// `🔁 every weekday when done`. Read the way Tasks reads it, with the English of the rrule library Tasks uses, word for
 /// word, and the next day worked out as Tasks works it out, so that a note goes on the same in Obsidian and in Notebook.
 public struct TodoRepeat: Hashable, Sendable {
+    /// A display label only. The interoperable English recurrence in the Markdown file is never changed.
+    public static func localizedText(_ source: String, language: String = NotebookLocalization.language) -> String {
+        guard language.hasPrefix("he"), let rule = TodoRepeat(source),
+              let path = Bundle.module.path(forResource: "he", ofType: "lproj"),
+              let bundle = Bundle(path: path) else { return source }
+        func text(_ key: String) -> String { bundle.localizedString(forKey: key, value: key, table: nil) }
+        func number(_ key: String, _ value: Int) -> String {
+            String(format: text(key), locale: Locale(identifier: "he_IL"), value)
+        }
+        let units: (String, String, String)
+        switch rule.frequency {
+        case .daily: units = ("Every day", "Every two days", "Every %lld days")
+        case .weekly: units = ("Every week", "Every two weeks", "Every %lld weeks")
+        case .monthly: units = ("Every month", "Every two months", "Every %lld months")
+        case .yearly: units = ("Every year", "Every two years", "Every %lld years")
+        }
+        var parts = [rule.interval == 1 ? text(units.0) : rule.interval == 2 ? text(units.1) : number(units.2, rule.interval)]
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "he_IL")
+        formatter.calendar = Calendar(identifier: .gregorian)
+        if !rule.weekdays.isEmpty {
+            let names = rule.weekdays.map { weekday -> String in
+                let name = formatter.weekdaySymbols[(weekday.day + 1) % 7]
+                guard let nth = weekday.nth else { return name }
+                let ordinal = nth > 0 ? number("occurrence %lld", nth) : number("occurrence %lld from the end", -nth)
+                return name + " " + ordinal
+            }
+            parts.append(text("On weekdays:") + " " + names.joined(separator: ", "))
+        }
+        if !rule.monthDays.isEmpty {
+            let names = rule.monthDays.map { day in
+                day > 0 ? String(day) : number("%lld from the end", -day)
+            }
+            parts.append(text("On days of the month:") + " " + names.joined(separator: ", "))
+        }
+        if !rule.months.isEmpty {
+            let names = rule.months.filter { (1...12).contains($0) }.map { formatter.monthSymbols[$0 - 1] }
+            parts.append(text("In months:") + " " + names.joined(separator: ", "))
+        }
+        if rule.whenDone { parts.append(text("after completion")) }
+        return parts.joined(separator: ", ")
+    }
+
     /// In rrule's order: the longer periods first.
     enum Frequency: Int, Comparable, Sendable {
         case yearly, monthly, weekly, daily

@@ -74,9 +74,9 @@ enum UnsavedNotes {
     @MainActor
     static var placeName: String {
         #if os(iOS)
-        if FileNode.samePath(folder, defaultFolder) { return "\(Location.onDeviceName) › Notebook › Unsaved Notes" }
+        if FileNode.samePath(folder, defaultFolder) { return String(localized: "\(Location.onDeviceName) › Notebook › Unsaved Notes", bundle: .module) }
         #endif
-        return "Notebook’s folder “Unsaved Notes”"
+        return String(localized: "Notebook’s folder “Unsaved Notes”", bundle: .module)
     }
 }
 

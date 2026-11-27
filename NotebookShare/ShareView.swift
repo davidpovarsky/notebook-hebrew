@@ -72,7 +72,7 @@ struct ShareView: View {
                     Label {
                         VStack(alignment: .leading) {
                             if let page = content.linkTitle { Text(page).lineLimit(1) }
-                            Text(link.absoluteString).foregroundStyle(.secondary).lineLimit(1)
+                            Text(link.absoluteString).environment(\.layoutDirection, .leftToRight).foregroundStyle(.secondary).lineLimit(1)
                         }
                     } icon: {
                         Image(systemName: "link")
@@ -85,13 +85,13 @@ struct ShareView: View {
             }
             Section {
                 Picker("Add to", selection: $appendsToLastNote) {
-                    Text("New Note in \(places?.defaultFolder ?? "Inbox")").tag(false)
+                    Text("New Note in \(places?.defaultFolder ?? String(localized: "Inbox"))").tag(false)
                     if let last = places?.lastNoteTitle {
                         Text("End of “\(last)”").tag(true)
                     }
                 }
             } footer: {
-                Text(problem ?? "Notebook adds it to your notes as soon as it’s open.")
+                Text(problem ?? String(localized: "Notebook adds it to your notes as soon as it’s open."))
                     .foregroundStyle(problem == nil ? Color.secondary : Color.red)
             }
         }
@@ -109,9 +109,9 @@ struct ShareView: View {
             } catch {
                 isSaving = false
                 canSave = content.filesAreThere
-                problem = SharedNotes.folder == nil ? "This build of Notebook has no App Group to keep it in."
-                    : canSave ? "Notebook couldn’t keep it: \(error.localizedDescription)"
-                    : "Notebook couldn’t keep it: \(error.localizedDescription) Cancel and share it again."
+                problem = SharedNotes.folder == nil ? String(localized: "This build of Notebook has no App Group to keep it in.")
+                    : canSave ? String(localized: "Notebook couldn’t keep it: \(error.localizedDescription)")
+                    : String(localized: "Notebook couldn’t keep it: \(error.localizedDescription) Cancel and share it again.")
             }
         }
     }

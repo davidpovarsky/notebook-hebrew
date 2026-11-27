@@ -96,7 +96,7 @@ public struct NoteQuery: EntityStringQuery {
                 switch note.missing {
                 case nil: return NoteEntity(id: id, title: note.title, place: note.place)
                 // Not even its name, in a folder you hid.
-                case .hidden: return NoteEntity(id: id, title: "Hidden Note", place: "")
+                case .hidden: return NoteEntity(id: id, title: String(localized: "Hidden Note", bundle: .module), place: "")
                 case .gone: break
                 }
             }

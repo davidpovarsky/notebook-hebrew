@@ -387,7 +387,7 @@ enum AppleNotesImport {
                 return copy(url, into: folder)
             case .folder(let url, let items, let attachments):
                 let name = FileOperations.fileName(from: url.lastPathComponent)
-                guard let made = FileOperations.createFolder(in: folder, name: name.isEmpty ? "Folder" : name) else {
+                guard let made = FileOperations.createFolder(in: folder, name: name.isEmpty ? String(localized: "Folder", bundle: .module) : name) else {
                     problem(url, "couldn’t be made in “\(folder.lastPathComponent)”, with what is in it")
                     return nil
                 }
@@ -415,7 +415,7 @@ enum AppleNotesImport {
 
         private func freeAddress(for note: URL, in folder: URL) -> URL {
             let clean = FileOperations.fileName(from: note.deletingPathExtension().lastPathComponent)
-            let name = clean.isEmpty ? "Untitled" : clean
+            let name = clean.isEmpty ? String(localized: "Untitled", bundle: .module) : clean
             func address(_ number: Int) -> URL {
                 folder.appendingPathComponent(number < 2 ? name : "\(name) \(number)").appendingPathExtension("md")
             }
@@ -429,7 +429,7 @@ enum AppleNotesImport {
         private func copy(_ file: URL, into folder: URL) -> URL? {
             let clean = FileOperations.fileName(from: file.deletingPathExtension().lastPathComponent)
             let ext = file.pathExtension.isEmpty ? (isFolder(file) ? nil : AppleNotesImport.sniffedExtension(of: file)) : file.pathExtension
-            let destination = FileOperations.uniqueURL(in: folder, name: clean.isEmpty ? "File" : clean, extension: ext)
+            let destination = FileOperations.uniqueURL(in: folder, name: clean.isEmpty ? String(localized: "File", bundle: .module) : clean, extension: ext)
             var done = false
             NSFileCoordinator().coordinate(readingItemAt: file, options: [], writingItemAt: destination, options: [], error: nil) { from, to in
                 done = (try? FileManager.default.copyItem(at: from, to: to)) != nil

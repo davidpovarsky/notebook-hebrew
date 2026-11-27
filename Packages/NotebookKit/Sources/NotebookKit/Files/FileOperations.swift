@@ -129,11 +129,11 @@ enum FileOperations {
 
     /// A new note, and whether its folder had to be made for it (the Inbox, the first time). Markdown unless `syntax`
     /// says AsciiDoc.
-    static func createNote(in folder: URL, title: String = "Untitled", text: String = "", syntax: NoteSyntax = .markdown) -> (url: URL, madeFolder: Bool)? {
+    static func createNote(in folder: URL, title: String = String(localized: "Untitled", bundle: .module), text: String = "", syntax: NoteSyntax = .markdown) -> (url: URL, madeFolder: Bool)? {
         debugWait("made a note in", folder)
         let madeFolder = !FileManager.default.fileExists(atPath: folder.path)
         if madeFolder { try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
-        let url = uniqueURL(in: folder, name: fileName(from: title).isEmpty ? "Untitled" : fileName(from: title), extension: syntax.pathExtension)
+        let url = uniqueURL(in: folder, name: fileName(from: title).isEmpty ? String(localized: "Untitled", bundle: .module) : fileName(from: title), extension: syntax.pathExtension)
         var written = false
         NSFileCoordinator().coordinate(writingItemAt: url, options: .forReplacing, error: nil) { url in
             written = (try? Data(text.utf8).write(to: url, options: .atomic)) != nil
@@ -160,12 +160,12 @@ enum FileOperations {
     }
 
     /// A new handwritten note: a PDF of one page of paper, and whether its folder had to be made for it.
-    static func createHandwrittenNote(in folder: URL, title: String = "Untitled", paper: PaperStyle, size: CGSize) -> (url: URL, madeFolder: Bool)? {
+    static func createHandwrittenNote(in folder: URL, title: String = String(localized: "Untitled", bundle: .module), paper: PaperStyle, size: CGSize) -> (url: URL, madeFolder: Bool)? {
         debugWait("made a handwritten note in", folder)
         guard let data = NotebookPaper.document(paper, size: size) else { return nil }
         let madeFolder = !FileManager.default.fileExists(atPath: folder.path)
         if madeFolder { try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
-        let url = uniqueURL(in: folder, name: fileName(from: title).isEmpty ? "Untitled" : fileName(from: title), extension: "pdf")
+        let url = uniqueURL(in: folder, name: fileName(from: title).isEmpty ? String(localized: "Untitled", bundle: .module) : fileName(from: title), extension: "pdf")
         var written = false
         NSFileCoordinator().coordinate(writingItemAt: url, options: [], error: nil) { url in
             written = (try? data.write(to: url, options: .withoutOverwriting)) != nil
@@ -178,7 +178,7 @@ enum FileOperations {
     /// couldn't be written, as when the folder is gone.
     static func createNoteWithoutOverwriting(in folder: URL, title: String, text: String, syntax: NoteSyntax = .markdown) -> URL? {
         debugWait("made a note in", folder)
-        let name = fileName(from: title).isEmpty ? "Untitled" : fileName(from: title)
+        let name = fileName(from: title).isEmpty ? String(localized: "Untitled", bundle: .module) : fileName(from: title)
         for _ in 0..<1000 {
             let url = uniqueURL(in: folder, name: name, extension: syntax.pathExtension)
             var taken = false
@@ -201,7 +201,7 @@ enum FileOperations {
     }
 
     @discardableResult
-    static func createFolder(in parent: URL, name: String = "New Folder") -> URL? {
+    static func createFolder(in parent: URL, name: String = String(localized: "New Folder", bundle: .module)) -> URL? {
         debugWait("made a folder in", parent)
         let url = uniqueURL(in: parent, name: name, extension: nil)
         var created = false

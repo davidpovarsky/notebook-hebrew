@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleLocalizations</key>
+	<array><string>en</string><string>he</string></array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -13,7 +15,7 @@
 	</array>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.lukaskbl.Notebook.reminders</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).reminders</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Notebook uses the camera to take photos and scan documents into your notes.</string>

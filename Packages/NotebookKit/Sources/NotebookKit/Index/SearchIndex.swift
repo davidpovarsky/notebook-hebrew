@@ -1199,7 +1199,7 @@ public final class SearchIndex {
         let trimmed = query.trimmingCharacters(in: .whitespaces)
         if !trimmed.isEmpty, !items.contains(where: { Self.fold($0.title) == Self.fold(trimmed) }) {
             let folder = note.map { $0.deletingLastPathComponent().lastPathComponent } ?? ""
-            items.append(LinkSuggestion(kind: .create, title: "New note “\(trimmed)”", detail: folder.isEmpty ? "" : "in \(folder)", insert: trimmed))
+            items.append(LinkSuggestion(kind: .create, title: String(localized: "New note “\(trimmed)”", bundle: .module), detail: folder.isEmpty ? "" : String(localized: "in \(folder)", bundle: .module), insert: trimmed))
         }
         return items
     }

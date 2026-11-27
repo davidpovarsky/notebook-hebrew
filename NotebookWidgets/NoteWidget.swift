@@ -29,12 +29,12 @@ struct NoteEntry: TimelineEntry {
     /// What the app last wrote of it.
     let note: WidgetData.Note?
 
-    static let sample = NoteEntry(date: .now, id: "sample", note: WidgetData.Note(path: "", title: "Kyoto trip", place: "Travel", blocks: [
-        WidgetData.Block(kind: .text, runs: [WidgetData.Run("Five days in October. Flights and the ryokan are booked, everything else stays loose.")]),
-        WidgetData.Block(kind: .heading(2), runs: [WidgetData.Run("Packing")]),
-        WidgetData.Block(kind: .todo(done: true), runs: [WidgetData.Run("Passport")]),
-        WidgetData.Block(kind: .todo(done: false), runs: [WidgetData.Run("Power adapter, type A")]),
-        WidgetData.Block(kind: .todo(done: false), runs: [WidgetData.Run("Rain jacket")]),
+    static let sample = NoteEntry(date: .now, id: "sample", note: WidgetData.Note(path: "", title: String(localized: "Kyoto trip"), place: String(localized: "Travel"), blocks: [
+        WidgetData.Block(kind: .text, runs: [WidgetData.Run(String(localized: "Five days in October. Flights and the ryokan are booked, everything else stays loose."))]),
+        WidgetData.Block(kind: .heading(2), runs: [WidgetData.Run(String(localized: "Packing"))]),
+        WidgetData.Block(kind: .todo(done: true), runs: [WidgetData.Run(String(localized: "Passport"))]),
+        WidgetData.Block(kind: .todo(done: false), runs: [WidgetData.Run(String(localized: "Power adapter, type A"))]),
+        WidgetData.Block(kind: .todo(done: false), runs: [WidgetData.Run(String(localized: "Rain jacket"))]),
     ], isCut: false))
 }
 
@@ -75,8 +75,8 @@ struct NoteWidgetView: View {
     @ViewBuilder private var content: some View {
         if let note = entry.note, let missing = note.missing {
             switch missing {
-            case .gone: message("This note was moved to the Trash or is no longer in your notes. Edit the widget to pick another.")
-            case .hidden: message("This note is in a folder you hid.")
+            case .gone: message(String(localized: "This note was moved to the Trash or is no longer in your notes. Edit the widget to pick another."))
+            case .hidden: message(String(localized: "This note is in a folder you hid."))
             }
         } else if let note = entry.note {
             #if os(iOS)
@@ -94,9 +94,9 @@ struct NoteWidgetView: View {
             page(note)
             #endif
         } else if entry.id != nil {
-            message("Open Notebook to show this note here.")
+            message(String(localized: "Open Notebook to show this note here."))
         } else {
-            message("Touch and hold the widget, then choose Edit Widget to pick a note.")
+            message(String(localized: "Touch and hold the widget, then choose Edit Widget to pick a note."))
         }
     }
 

@@ -244,18 +244,18 @@ public enum TaskMark: Hashable, Sendable {
     /// What it means, in words, for VoiceOver and menus.
     public var name: String {
         switch self {
-        case .open: "To Do"
-        case .done: "Done"
-        case .inProgress: "In Progress"
-        case .cancelled: "Cancelled"
+        case .open: String(localized: "To Do", bundle: .module)
+        case .done: String(localized: "Done", bundle: .module)
+        case .inProgress: String(localized: "In Progress", bundle: .module)
+        case .cancelled: String(localized: "Cancelled", bundle: .module)
         case .other(let character):
             switch character {
-            case ">": "Moved On"
-            case "<": "Scheduled"
-            case "!": "Important"
-            case "?": "Question"
-            case "*": "Starred"
-            default: "To Do"
+            case ">": String(localized: "Moved On", bundle: .module)
+            case "<": String(localized: "Scheduled", bundle: .module)
+            case "!": String(localized: "Important", bundle: .module)
+            case "?": String(localized: "Question", bundle: .module)
+            case "*": String(localized: "Starred", bundle: .module)
+            default: String(localized: "To Do", bundle: .module)
             }
         }
     }

@@ -15,14 +15,14 @@ import UniformTypeIdentifiers
 /// builds `-NotebookLibrary <folder> -NotebookDemo YES`, which also hides a folder and sets a reminder to show them.
 enum DemoLibrary {
     /// Hidden from the sidebar at first, to show hiding with: the header's eye button brings them back.
-    static let hiddenFolders = ["Archive"]
+    static var hiddenFolders: [String] { HebrewDemoLibrary.isSelected ? ["ארכיון"] : ["Archive"] }
 
     /// Reminders of sample notes, to show reminders with: tomorrow morning, before the appointment.
     static func reminders(now: Date = .now) -> [(path: String, date: Date)] {
         let calendar = Calendar.current
         guard let tomorrow = calendar.date(byAdding: .day, value: 1, to: now),
               let morning = calendar.date(bySettingHour: 8, minute: 30, second: 0, of: tomorrow) else { return [] }
-        return [("Personal/Questions for Dr. Weber.md", morning)]
+        return [(HebrewDemoLibrary.isSelected ? HebrewDemoLibrary.reminder : "Personal/Questions for Dr. Weber.md", morning)]
     }
 
     /// To-dos' dates and times, written as they would be on the day the samples are made: something overdue, things for
@@ -53,6 +53,10 @@ enum DemoLibrary {
     /// Earlier versions of the Kyoto trip, written on a Mac and an iPhone over the last two weeks, to show version
     /// history with, oldest first: the note as it began and the plan filling up. The newest is the note as it is.
     static func versions(now: Date = .now) -> [(path: String, text: String, date: Date, device: String)] {
+        if HebrewDemoLibrary.isSelected {
+            return [(HebrewDemoLibrary.trip, "# טיול לירושלים\n\nמתחילים לתכנן את הטיול.\n", now.addingTimeInterval(-86_400), "iPhone"),
+                    (HebrewDemoLibrary.trip, HebrewDemoLibrary.tripText, now.addingTimeInterval(-3600), "Mac")]
+        }
         let calendar = Calendar.current
         func at(_ days: Int, _ hour: Int, _ minute: Int) -> Date {
             let day = calendar.date(byAdding: .day, value: -days, to: calendar.startOfDay(for: now)) ?? now
@@ -138,19 +142,22 @@ enum DemoLibrary {
         for version in versions(now: now) {
             history.keep(version.text, of: root.appendingPathComponent(version.path), at: version.date, device: version.device)
         }
-        history.keepFile(root.appendingPathComponent("Travel/Kyoto trip.md"), at: now.addingTimeInterval(-35 * 60), device: "Mac")
+        history.keepFile(root.appendingPathComponent(HebrewDemoLibrary.isSelected ? HebrewDemoLibrary.trip : "Travel/Kyoto trip.md"), at: now.addingTimeInterval(-35 * 60), device: "Mac")
     }
 
     /// The sample to-dos in no note, as added in To-dos, in `folder` (`LooseTodos`), in place of any there.
     static func createLooseTodos(in folder: URL) {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let text = "- [ ] Book a table for Saturday \(due(1))\n- [ ] Ask Mia about the bike\n"
+        let text = HebrewDemoLibrary.isSelected
+            ? "- [ ] להכין תוכנית לשבוע \(due(1))\n- [ ] להחזיר ספרים לספרייה\n"
+            : "- [ ] Book a table for Saturday \(due(1))\n- [ ] Ask Mia about the bike\n"
         try? Data(text.utf8).write(to: folder.appendingPathComponent(LooseTodos.fileName))
     }
 
     /// Makes the sample notes in `root`, unless they are there already. Says whether it made them.
     @discardableResult
     static func create(at root: URL) -> Bool {
+        if HebrewDemoLibrary.isSelected { return HebrewDemoLibrary.create(at: root) }
         let fm = FileManager.default
         if fm.fileExists(atPath: root.appendingPathComponent("Travel/Kyoto trip.md").path) { return false }
         func folder(_ path: String) -> URL {

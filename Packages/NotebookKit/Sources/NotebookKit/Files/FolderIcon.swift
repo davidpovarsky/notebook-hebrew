@@ -27,13 +27,13 @@ public enum FolderColor: Int, CaseIterable, Sendable {
     /// The name of the Finder's tag of this colour.
     public var name: String {
         switch self {
-        case .red: "Red"
-        case .orange: "Orange"
-        case .yellow: "Yellow"
-        case .green: "Green"
-        case .blue: "Blue"
-        case .purple: "Purple"
-        case .gray: "Gray"
+        case .red: String(localized: "Red", bundle: .module)
+        case .orange: String(localized: "Orange", bundle: .module)
+        case .yellow: String(localized: "Yellow", bundle: .module)
+        case .green: String(localized: "Green", bundle: .module)
+        case .blue: String(localized: "Blue", bundle: .module)
+        case .purple: String(localized: "Purple", bundle: .module)
+        case .gray: String(localized: "Gray", bundle: .module)
         }
     }
 
