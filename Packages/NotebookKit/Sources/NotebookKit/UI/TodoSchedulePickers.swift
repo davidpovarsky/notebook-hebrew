@@ -885,8 +885,11 @@ struct MonthGrid: View {
     #endif
 
     var body: some View {
-        var calendar = Calendar.current
-        calendar.locale = NotebookLocalization.locale
+        let calendar: Calendar = {
+            var value = Calendar.current
+            value.locale = NotebookLocalization.locale
+            return value
+        }()
         let today = calendar.startOfDay(for: .now)
         let offset = (calendar.component(.weekday, from: month) - calendar.firstWeekday + 7) % 7
         let length = calendar.range(of: .day, in: .month, for: month)?.count ?? 30
