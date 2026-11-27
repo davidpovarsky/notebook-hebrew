@@ -30,7 +30,7 @@ extension EditorController {
     func deleteObject(_ range: NSRange) {
         guard range.upperBound <= storage.length else { return }
         let removal = blockRange(of: range)
-        replace(removal, with: "", select: NSRange(location: removal.location, length: 0), actionName: "Delete")
+        replace(removal, with: "", select: NSRange(location: removal.location, length: 0), actionName: String(localized: "Delete", bundle: .module))
     }
 
     /// A picture dropped elsewhere in its note goes before the line it was dropped on, or after it when dropped at its
@@ -71,7 +71,7 @@ extension EditorController {
         // Dropped next to where it is, such as at the end of the line before: nothing to change.
         guard stretch as String != text.substring(with: span) else { return }
         replace(span, with: stretch as String,
-                select: NSRange(location: start, length: (markdown as NSString).length), actionName: "Move")
+                select: NSRange(location: start, length: (markdown as NSString).length), actionName: String(localized: "Move", bundle: .module))
         selectionChanged()
     }
 
@@ -81,7 +81,7 @@ extension EditorController {
         let markdown = nsText.substring(with: range)
         let (target, inserted, lead) = paragraph(of: markdown, droppedAt: location)
         replace(NSRange(location: target, length: 0), with: inserted,
-                select: NSRange(location: target + lead, length: (markdown as NSString).length), actionName: "Copy")
+                select: NSRange(location: target + lead, length: (markdown as NSString).length), actionName: String(localized: "Copy", bundle: .module))
         selectionChanged()
     }
 
@@ -168,11 +168,11 @@ extension EditorController {
         if location < range.location {
             let between = text.substring(with: NSRange(location: location, length: range.location - location))
             replace(NSRange(location: location, length: range.upperBound - location), with: markdown + between,
-                    select: NSRange(location: location, length: range.length), actionName: "Move")
+                    select: NSRange(location: location, length: range.length), actionName: String(localized: "Move", bundle: .module))
         } else {
             let between = text.substring(with: NSRange(location: range.upperBound, length: location - range.upperBound))
             replace(NSRange(location: range.location, length: location - range.location), with: between + markdown,
-                    select: NSRange(location: range.location + (between as NSString).length, length: range.length), actionName: "Move")
+                    select: NSRange(location: range.location + (between as NSString).length, length: range.length), actionName: String(localized: "Move", bundle: .module))
         }
     }
 }

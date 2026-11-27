@@ -100,7 +100,7 @@ final class NoteReader {
         if let next = element.replacement, isCurrent(next) {
             UIAccessibility.post(notification: .layoutChanged, argument: next)
         } else {
-            UIAccessibility.post(notification: .announcement, argument: "No longer in the note")
+            UIAccessibility.post(notification: .announcement, argument: String(localized: "No longer in the note", bundle: .module))
         }
     }
 
@@ -216,13 +216,13 @@ final class ReadingElement: UIAccessibilityElement {
         switch item.kind {
         case .text:
             accessibilityTraits = .staticText
-            accessibilityHint = editable ? "Edits the text here." : nil
+            accessibilityHint = editable ? String(localized: "Edits the text here.", bundle: .module) : nil
         case .heading:
             accessibilityTraits = [.staticText, .header]
-            accessibilityHint = editable ? "Edits the heading." : nil
+            accessibilityHint = editable ? String(localized: "Edits the heading.", bundle: .module) : nil
         case .todo(let mark):
             accessibilityTraits = editable ? .button : .staticText
-            accessibilityHint = editable ? (mark.isClosed ? "Marks it as not done." : "Marks it as done.") : nil
+            accessibilityHint = editable ? (mark.isClosed ? String(localized: "Marks it as not done.", bundle: .module) : String(localized: "Marks it as done.", bundle: .module)) : nil
         case .link:
             accessibilityTraits = .link
             accessibilityHint = nil
@@ -231,16 +231,16 @@ final class ReadingElement: UIAccessibilityElement {
             accessibilityHint = nil
         case .drawing:
             accessibilityTraits = .image
-            accessibilityHint = editable ? "Draws in it." : nil
+            accessibilityHint = editable ? String(localized: "Draws in it.", bundle: .module) : nil
         case .file:
             accessibilityTraits = .button
             accessibilityHint = nil
         case .pill:
             accessibilityTraits = editable ? .button : .staticText
-            accessibilityHint = editable ? "Changes the reminder." : nil
+            accessibilityHint = editable ? String(localized: "Changes the reminder.", bundle: .module) : nil
         case .block:
             accessibilityTraits = .staticText
-            accessibilityHint = editable ? "Edits it." : nil
+            accessibilityHint = editable ? String(localized: "Edits it.", bundle: .module) : nil
         case .end:
             accessibilityTraits = .button
             accessibilityHint = nil
@@ -249,7 +249,7 @@ final class ReadingElement: UIAccessibilityElement {
         guard editable else { return accessibilityCustomActions = actions }
         // A double-tap ticks a to-do: its words are written in from its actions.
         if item.kind.isTodo {
-            actions.append(UIAccessibilityCustomAction(name: "Edit") { [weak self] _ in
+            actions.append(UIAccessibilityCustomAction(name: String(localized: "Edit", bundle: .module)) { [weak self] _ in
                 guard let self, let editor = self.editor else { return false }
                 guard editor.textView.reader.isCurrent(self) else { return self.wasChanged(in: editor) }
                 return editor.write(at: self.item.caret)
@@ -353,7 +353,7 @@ extension EditorController {
     var writingAccessibilityActions: [UIAccessibilityCustomAction]? {
         guard textView.isFirstResponder, let line = document.lines[safe: document.lineIndex(containing: selection.location)],
               case .listItem(let item) = line.kind, item.isTask else { return nil }
-        return [UIAccessibilityCustomAction(name: item.checked ? "Mark as Not Done" : "Mark as Done") { [weak self] _ in
+        return [UIAccessibilityCustomAction(name: item.checked ? String(localized: "Mark as Not Done", bundle: .module) : String(localized: "Mark as Done", bundle: .module)) { [weak self] _ in
             guard let self else { return false }
             self.toggleChecked()
             UIAccessibility.post(notification: .announcement, argument: Self.todoState(item.checked ? .open : .done))

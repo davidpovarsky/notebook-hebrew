@@ -105,15 +105,15 @@ extension EditorController {
         case .save(let address):
             let trimmed = address.trimmingCharacters(in: .whitespacesAndNewlines)
             if trimmed.isEmpty, isNew {
-                replace(link.range, with: text, select: NSRange(location: link.range.location + (text as NSString).length, length: 0), actionName: "Add Link")
+                replace(link.range, with: text, select: NSRange(location: link.range.location + (text as NSString).length, length: 0), actionName: String(localized: "Add Link", bundle: .module))
             } else if trimmed != nsText.substring(with: destinationRange(of: link)) {
                 let encoded = trimmed.replacingOccurrences(of: " ", with: "%20")
-                replace(destinationRange(of: link), with: encoded, select: NSRange(location: link.content.upperBound, length: 0), actionName: "Edit Link")
+                replace(destinationRange(of: link), with: encoded, select: NSRange(location: link.content.upperBound, length: 0), actionName: String(localized: "Edit Link", bundle: .module))
             }
         case .open(let address):
             if let url = URL(string: address.trimmingCharacters(in: .whitespaces)), url.scheme != nil { openExternally(url) }
         case .remove:
-            replace(link.range, with: text, select: NSRange(location: link.range.location + (text as NSString).length, length: 0), actionName: "Remove Link")
+            replace(link.range, with: text, select: NSRange(location: link.range.location + (text as NSString).length, length: 0), actionName: String(localized: "Remove Link", bundle: .module))
         }
         makeTextFirstResponder()
     }
@@ -186,17 +186,18 @@ private struct LinkEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            TextField("Link", text: $model.address, prompt: Text("https://"))
+            TextField(String(localized: "Link", bundle: .module), text: $model.address, prompt: Text("https://"))
+                .environment(\.layoutDirection, .leftToRight)
                 .textFieldStyle(.roundedBorder)
                 .focused($focused)
                 .onSubmit { model.finish(.save(model.address)) }
                 .frame(width: 300)
             HStack {
-                Button("Remove Link", role: .destructive) { model.finish(.remove) }
+                Button(String(localized: "Remove Link", bundle: .module), role: .destructive) { model.finish(.remove) }
                 Spacer()
-                Button("Open") { model.finish(.open(model.address)) }
+                Button(String(localized: "Open", bundle: .module)) { model.finish(.open(model.address)) }
                     .disabled(URL(string: model.address)?.scheme == nil)
-                Button("Done") { model.finish(.save(model.address)) }
+                Button(String(localized: "Done", bundle: .module)) { model.finish(.save(model.address)) }
                     .keyboardShortcut(.defaultAction)
             }
             .controlSize(.small)

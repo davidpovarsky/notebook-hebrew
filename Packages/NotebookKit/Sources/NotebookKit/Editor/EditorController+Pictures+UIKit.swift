@@ -64,31 +64,31 @@ final class PictureInteractions: NSObject, UIDragInteractionDelegate, @preconcur
         guard let editor else { return UIMenu() }
         var open: [UIMenuElement] = []
         if let drawing = editor.drawing(at: picture.range) {
-            open.append(UIAction(title: "Edit Drawing", image: UIImage(systemName: "pencil.tip.crop.circle")) { [weak editor] _ in
+            open.append(UIAction(title: String(localized: "Edit Drawing", bundle: .module), image: UIImage(systemName: "pencil.tip.crop.circle")) { [weak editor] _ in
                 editor?.beginDrawing(in: drawing)
             })
         }
         if let url = picture.url {
-            open.append(UIAction(title: "Quick Look", image: UIImage(systemName: "eye")) { [weak editor] _ in
+            open.append(UIAction(title: String(localized: "Quick Look", bundle: .module), image: UIImage(systemName: "eye")) { [weak editor] _ in
                 guard let editor else { return }
                 editor.delegate?.editor(editor, quickLook: url)
             })
         }
-        let copy = UIAction(title: "Copy", image: UIImage(systemName: "doc.on.doc")) { [weak editor] _ in
+        let copy = UIAction(title: String(localized: "Copy", bundle: .module), image: UIImage(systemName: "doc.on.doc")) { [weak editor] _ in
             editor?.setSelection(picture.range)
             _ = editor?.copySelection(cut: false)
         }
-        let cut = UIAction(title: "Cut", image: UIImage(systemName: "scissors")) { [weak editor] _ in
+        let cut = UIAction(title: String(localized: "Cut", bundle: .module), image: UIImage(systemName: "scissors")) { [weak editor] _ in
             editor?.setSelection(picture.range)
             _ = editor?.copySelection(cut: true)
         }
         var edit: [UIMenuElement] = [copy, cut]
         if let url = picture.url {
-            edit.append(UIAction(title: "Share…", image: UIImage(systemName: "square.and.arrow.up")) { [weak self] _ in
+            edit.append(UIAction(title: String(localized: "Share…", bundle: .module), image: UIImage(systemName: "square.and.arrow.up")) { [weak self] _ in
                 self?.share(url, from: picture.rect)
             })
         }
-        let delete = UIAction(title: "Delete", image: UIImage(systemName: "trash"), attributes: .destructive) { [weak editor] _ in
+        let delete = UIAction(title: String(localized: "Delete", bundle: .module), image: UIImage(systemName: "trash"), attributes: .destructive) { [weak editor] _ in
             editor?.deleteObject(picture.range)
         }
         _ = editor

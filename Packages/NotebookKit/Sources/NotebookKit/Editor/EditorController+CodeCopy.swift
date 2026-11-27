@@ -54,7 +54,7 @@ extension EditorController {
     /// Copy Code first in the context menu of a code block.
     func addCopyCode(to menu: NSMenu, at point: NSPoint) {
         guard let (block, _) = codeBlock(at: point) else { return }
-        let item = NSMenuItem(title: "Copy Code", action: #selector(MarkdownTextView.copyCodeBlock(_:)), keyEquivalent: "")
+        let item = NSMenuItem(title: String(localized: "Copy Code", bundle: .module), action: #selector(MarkdownTextView.copyCodeBlock(_:)), keyEquivalent: "")
         item.image = NSImage(systemSymbolName: "doc.on.doc", accessibilityDescription: nil)
         item.representedObject = block.range.location
         menu.insertItem(item, at: 0)
@@ -70,7 +70,7 @@ extension MarkdownTextView {
               controller?.copyCode(at: start) == true else { return }
         if sender is CodeCopyButton {
             copyButton.showCopied(true)
-            NSAccessibility.post(element: copyButton, notification: .announcementRequested, userInfo: [.announcement: "Copied", .priority: NSAccessibilityPriorityLevel.high.rawValue])
+            NSAccessibility.post(element: copyButton, notification: .announcementRequested, userInfo: [.announcement: String(localized: "Copied", bundle: .module), .priority: NSAccessibilityPriorityLevel.high.rawValue])
         }
     }
 }
@@ -91,8 +91,8 @@ final class CodeCopyButton: NSButton {
         imagePosition = .imageOnly
         refusesFirstResponder = true
         isHidden = true
-        toolTip = "Copy Code"
-        setAccessibilityLabel("Copy Code")
+        toolTip = String(localized: "Copy Code", bundle: .module)
+        setAccessibilityLabel(String(localized: "Copy Code", bundle: .module))
         showCopied(false)
     }
 

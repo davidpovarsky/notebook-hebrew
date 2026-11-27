@@ -23,7 +23,8 @@ final class LinkSuggestionPanel {
         let host = self.host ?? make()
         let width = min(380, view.bounds.width - 24)
         let height = CGFloat(min(items.count, Self.visibleRows)) * Self.rowHeight + 12
-        var frame = CGRect(x: caret.minX - 18, y: caret.maxY + 6, width: width, height: height)
+        let rtl = view.effectiveUserInterfaceLayoutDirection == .rightToLeft
+        var frame = CGRect(x: rtl ? caret.maxX + 18 - width : caret.minX - 18, y: caret.maxY + 6, width: width, height: height)
         if frame.maxY > visible.maxY, caret.minY - height - 6 >= visible.minY { frame.origin.y = caret.minY - height - 6 }
         frame.origin.x = min(max(frame.minX, 12), view.bounds.width - width - 12)
         if host.view.superview !== view { view.addSubview(host.view) }

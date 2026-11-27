@@ -177,6 +177,8 @@ enum EditorStyle {
     ) -> NSMutableParagraphStyle {
         let lineHeight = lineHeight ?? Self.lineHeight
         let style = NSMutableParagraphStyle()
+        style.alignment = .natural
+        style.baseWritingDirection = .natural
         style.minimumLineHeight = lineHeight
         style.maximumLineHeight = lineHeight
         style.paragraphSpacingBefore = before
@@ -191,6 +193,9 @@ enum EditorStyle {
     /// For a line that only holds a picture or a rendered block: as tall as the thing in it.
     static func objectParagraph(before: CGFloat = 6, after: CGFloat = 8, indent: CGFloat = 0) -> NSMutableParagraphStyle {
         let style = NSMutableParagraphStyle()
+        // Drawings, diagrams and tables have their own coordinates; do not mirror their canvas with the UI.
+        style.alignment = .left
+        style.baseWritingDirection = .leftToRight
         style.paragraphSpacingBefore = before
         style.paragraphSpacing = after
         style.firstLineHeadIndent = indent

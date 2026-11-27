@@ -41,11 +41,14 @@ final class MarkdownTextView: NSTextView {
         titleField.drawsBackground = false
         titleField.focusRingType = .none
         titleField.lineBreakMode = .byTruncatingTail
+        titleField.alignment = .natural
+        titleField.baseWritingDirection = .natural
         titleField.cell?.isScrollable = true
-        titleField.setAccessibilityLabel("Title")
+        titleField.setAccessibilityLabel(String(localized: "Title", bundle: .module))
         addSubview(titleField)
         metaLabel.font = .systemFont(ofSize: 12.5)
         metaLabel.textColor = Theme.textTertiary
+        metaLabel.alignment = .natural
         addSubview(metaLabel)
         reminderButton.isBordered = false
         reminderButton.image = NSImage(systemSymbolName: "bell.fill", accessibilityDescription: nil)
@@ -55,7 +58,7 @@ final class MarkdownTextView: NSTextView {
         reminderButton.isHidden = true
         reminderButton.target = self
         reminderButton.action = #selector(showReminder(_:))
-        reminderButton.toolTip = "Change or remove the reminder"
+        reminderButton.toolTip = String(localized: "Change or remove the reminder", bundle: .module)
         addSubview(reminderButton)
         copyButton.target = self
         copyButton.action = #selector(copyCodeBlock(_:))
@@ -70,7 +73,7 @@ final class MarkdownTextView: NSTextView {
     func applyTypography() {
         let font = EditorStyle.face(30, weight: .bold)
         titleField.font = font
-        titleField.placeholderAttributedString = NSAttributedString(string: "Untitled", attributes: [.font: font, .foregroundColor: Theme.faint])
+        titleField.placeholderAttributedString = NSAttributedString(string: String(localized: "Untitled", bundle: .module), attributes: [.font: font, .foregroundColor: Theme.faint])
         updateInsets()
     }
 
@@ -104,13 +107,15 @@ final class MarkdownTextView: NSTextView {
         if textContainerInset != inset { textContainerInset = inset }
         let width = bounds.width - side * 2
         titleField.frame = NSRect(x: side - 2, y: titleTop, width: width + 4, height: Self.titleHeight)
+        let rtl = userInterfaceLayoutDirection == .rightToLeft
         var metaStart = side
+        var metaEnd = side + width
         if !reminderButton.isHidden {
             let size = reminderButton.intrinsicContentSize
-            reminderButton.frame = NSRect(x: side, y: titleTop + Self.titleHeight + 2 + floor((18 - size.height) / 2), width: size.width, height: size.height)
-            metaStart = reminderButton.frame.maxX + 10
+            reminderButton.frame = NSRect(x: rtl ? side + width - size.width : side, y: titleTop + Self.titleHeight + 2 + floor((18 - size.height) / 2), width: size.width, height: size.height)
+            if rtl { metaEnd = reminderButton.frame.minX - 10 } else { metaStart = reminderButton.frame.maxX + 10 }
         }
-        metaLabel.frame = NSRect(x: metaStart, y: titleTop + Self.titleHeight + 2, width: max(0, side + width - metaStart), height: 18)
+        metaLabel.frame = NSRect(x: metaStart, y: titleTop + Self.titleHeight + 2, width: max(0, metaEnd - metaStart), height: 18)
     }
 
     /// The bell and time of the note's reminder, red once the time has passed; nil for none.
@@ -119,7 +124,7 @@ final class MarkdownTextView: NSTextView {
         let color: NSColor = isOverdue ? .systemRed : Theme.accent
         reminderButton.contentTintColor = color
         reminderButton.attributedTitle = NSAttributedString(string: text ?? "", attributes: [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: color])
-        reminderButton.setAccessibilityLabel(text.map { "Reminder, \($0)" })
+        reminderButton.setAccessibilityLabel(text.map { String(localized: "Reminder, \($0)", bundle: .module) })
         updateInsets()
     }
 

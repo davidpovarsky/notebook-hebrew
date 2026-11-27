@@ -13,23 +13,23 @@ enum FormatCommand: CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .title: "Title"
-        case .heading: "Heading"
-        case .subheading: "Subheading"
-        case .body: "Body"
-        case .bold: "Bold"
-        case .italic: "Italic"
-        case .strikethrough: "Strikethrough"
-        case .highlight: "Highlight"
-        case .code: "Code"
-        case .link: "Link"
-        case .checklist: "Checklist"
-        case .bulletedList: "Bulleted List"
-        case .numberedList: "Numbered List"
-        case .quote: "Block Quote"
-        case .indent: "Indent"
-        case .outdent: "Outdent"
-        case .table: "Table"
+        case .title: String(localized: "Title", bundle: .module)
+        case .heading: String(localized: "Heading", bundle: .module)
+        case .subheading: String(localized: "Subheading", bundle: .module)
+        case .body: String(localized: "Body", bundle: .module)
+        case .bold: String(localized: "Bold", bundle: .module)
+        case .italic: String(localized: "Italic", bundle: .module)
+        case .strikethrough: String(localized: "Strikethrough", bundle: .module)
+        case .highlight: String(localized: "Highlight", bundle: .module)
+        case .code: String(localized: "Code", bundle: .module)
+        case .link: String(localized: "Link", bundle: .module)
+        case .checklist: String(localized: "Checklist", bundle: .module)
+        case .bulletedList: String(localized: "Bulleted List", bundle: .module)
+        case .numberedList: String(localized: "Numbered List", bundle: .module)
+        case .quote: String(localized: "Block Quote", bundle: .module)
+        case .indent: String(localized: "Indent", bundle: .module)
+        case .outdent: String(localized: "Outdent", bundle: .module)
+        case .table: String(localized: "Table", bundle: .module)
         }
     }
 
@@ -131,7 +131,7 @@ struct FormatShortcut {
         self.modifiers = modifiers
     }
 
-    var name: String { command?.name ?? "Mark as Checked" }
+    var name: String { command?.name ?? String(localized: "Mark as Checked", bundle: .module) }
     var symbol: String { command?.symbol ?? "checkmark.circle" }
 
     /// As the menu shows them, between dividers.

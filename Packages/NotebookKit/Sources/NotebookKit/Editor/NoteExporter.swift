@@ -16,7 +16,7 @@ public enum NoteExporter {
     public static func export(_ editor: EditorController, title: String, as format: Format, from window: NSWindow?) {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [format.type]
-        panel.nameFieldStringValue = title.isEmpty ? "Untitled" : title
+        panel.nameFieldStringValue = title.isEmpty ? String(localized: "Untitled", bundle: .module) : title
         panel.canCreateDirectories = true
         let save: (NSApplication.ModalResponse) -> Void = { response in
             guard response == .OK, let url = panel.url else { return }

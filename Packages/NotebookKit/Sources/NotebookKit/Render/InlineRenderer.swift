@@ -31,9 +31,11 @@ enum InlineRenderer {
             case .highlight:
                 result.addAttribute(.backgroundColor, value: Theme.highlight, range: span.content)
             case .code:
-                result.addAttributes([.font: NSFont.monospacedSystemFont(ofSize: font.pointSize * 0.9, weight: .regular), .backgroundColor: Theme.inlineCode], range: span.content)
+                result.addAttributes([.font: NSFont.monospacedSystemFont(ofSize: font.pointSize * 0.9, weight: .regular), .backgroundColor: Theme.inlineCode,
+                                      .writingDirection: NoteTextDirection.leftToRightEmbedding], range: span.content)
             case .link, .autolink, .wikiLink, .embed:
                 result.addAttribute(.foregroundColor, value: Theme.accent, range: span.content)
+                if case .autolink = span.kind { result.addAttribute(.writingDirection, value: NoteTextDirection.leftToRightEmbedding, range: span.content) }
             case .image:
                 result.addAttributes([.foregroundColor: Theme.accent], range: span.content)
             case .math(let tex):
@@ -92,9 +94,11 @@ enum InlineRenderer {
             case .highlight:
                 result.addAttribute(.backgroundColor, value: Theme.highlight, range: span.content)
             case .code:
-                result.addAttributes([.font: NSFont.monospacedSystemFont(ofSize: font.pointSize * 0.9, weight: .regular), .backgroundColor: Theme.inlineCode], range: span.content)
+                result.addAttributes([.font: NSFont.monospacedSystemFont(ofSize: font.pointSize * 0.9, weight: .regular), .backgroundColor: Theme.inlineCode,
+                                      .writingDirection: NoteTextDirection.leftToRightEmbedding], range: span.content)
             case .link, .autolink, .wikiLink, .embed, .image:
                 result.addAttribute(.foregroundColor, value: Theme.accent, range: span.content)
+                if case .autolink = span.kind { result.addAttribute(.writingDirection, value: NoteTextDirection.leftToRightEmbedding, range: span.content) }
             case .footnoteReference:
                 result.addAttributes([.foregroundColor: Theme.accent, .baselineOffset: 4, .font: NSFont.systemFont(ofSize: font.pointSize * 0.75)], range: span.content)
             case .superscript, .subscript:

@@ -15,10 +15,10 @@ final class DrawingTools {
 
         var name: String {
             switch self {
-            case .pen: "Pen"
-            case .pencil: "Pencil"
-            case .marker: "Marker"
-            case .eraser: "Eraser"
+            case .pen: String(localized: "Pen", bundle: .module)
+            case .pencil: String(localized: "Pencil", bundle: .module)
+            case .marker: String(localized: "Marker", bundle: .module)
+            case .eraser: String(localized: "Eraser", bundle: .module)
             }
         }
 
@@ -57,7 +57,7 @@ final class DrawingTools {
         /// Takes away whole strokes.
         case object
         var id: Self { self }
-        var name: String { self == .pixel ? "Pixel Eraser" : "Object Eraser" }
+        var name: String { self == .pixel ? String(localized: "Pixel Eraser", bundle: .module) : String(localized: "Object Eraser", bundle: .module) }
     }
 
     /// The colours to pick from at once, as in Notes; any other comes from the colour panel.
@@ -206,7 +206,7 @@ class StrokeCanvas: NSView, NSMenuItemValidation {
         live = nil
         var drawing = strokes
         drawing.strokes.append(stroke)
-        commit(drawing, actionName: "Draw")
+        commit(drawing, actionName: String(localized: "Draw", bundle: .module))
     }
 
     /// A straight line from the first point to the last, level or upright when it nearly is.
@@ -256,7 +256,7 @@ class StrokeCanvas: NSView, NSMenuItemValidation {
         guard strokes != before else { return }
         let after = strokes
         strokes = before
-        commit(after, actionName: "Erase")
+        commit(after, actionName: String(localized: "Erase", bundle: .module))
     }
 
     /// Whether any part of a stroke comes within `reach` of a line segment.
@@ -301,7 +301,7 @@ class StrokeCanvas: NSView, NSMenuItemValidation {
         }
         var drawing = strokes
         drawing.strokes.append(PKStroke(ink: ink, path: PKStrokePath(controlPoints: strokePoints, creationDate: Date())))
-        commit(drawing, actionName: "Draw")
+        commit(drawing, actionName: String(localized: "Draw", bundle: .module))
     }
 
     @objc func undo(_ sender: Any?) { undoManager?.undo() }
@@ -351,7 +351,7 @@ final class DrawingCanvas: StrokeCanvas {
         super.init(frame: .zero)
         clipsToBounds = true
         setAccessibilityRole(.image)
-        setAccessibilityLabel("Drawing")
+        setAccessibilityLabel(String(localized: "Drawing", bundle: .module))
     }
 
     required init?(coder: NSCoder) { fatalError() }

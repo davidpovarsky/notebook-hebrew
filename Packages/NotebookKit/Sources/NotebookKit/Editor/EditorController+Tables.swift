@@ -227,6 +227,39 @@ extension EditorController {
         let content = grid.contents[row][column]
         let place = grid.clamp(moving, row: row, column: column, in: text)
 
+        if (move == .left || move == .right), let drawn = gridDrawing(grid),
+           let map = drawn.model.maps[safe: row]?[safe: column] {
+            if !extending, selection.length > 0,
+               let start = tableCaretRect(at: selection.location), let end = tableCaretRect(at: selection.upperBound),
+               abs(start.midY - end.midY) < 1 {
+                let startIsLeft = start.minX < end.minX
+                let target = (move == .left) == startIsLeft ? selection.location : selection.upperBound
+                setGridSelection(target, anchor: nil, keepsColumn: false)
+                return true
+            }
+            let shown = map[min(max(0, place - content.location), map.count - 1)]
+            if let next = drawn.model.horizontalOffset(row: row, column: column, from: shown, right: move == .right, in: drawn.rect),
+               let sourceOffset = map.firstIndex(where: { $0 >= next }) {
+                setGridSelection(content.location + sourceOffset, anchor: anchor, keepsColumn: false)
+                return true
+            }
+            // At a visual edge, continue into the adjacent column on that side. Enter its nearest text edge,
+            // which may be the logical end of a Hebrew cell.
+            if !extending {
+                let right = move == .right
+                let target: Int?
+                if let cell = neighbour(of: (row, column), by: right ? 1 : -1, in: grid) {
+                    let range = grid.contents[cell.row][cell.column]
+                    let rtl = NoteTextDirection.firstStrong(in: text.substring(with: range)) == .rightToLeft
+                    target = right == rtl ? range.upperBound : range.location
+                } else {
+                    target = leaveTable(grid, down: right)
+                }
+                if let target { setGridSelection(target, anchor: nil, keepsColumn: false) }
+            }
+            return true
+        }
+
         // A selection collapses to its end that way, as in text.
         if !extending, selection.length > 0, move == .left || move == .right {
             setSelection(NSRange(location: move == .left ? selection.location : selection.upperBound, length: 0))
@@ -387,7 +420,7 @@ extension EditorController {
         guard let grid = activeGrid, target.location >= grid.range.location, target.upperBound <= grid.range.upperBound else { return false }
         guard let string = string?.trimmingCharacters(in: .newlines), !string.isEmpty else { return true }
         if insertInGrid(string, in: target) == nil {
-            replace(target, with: string, select: NSRange(location: target.location + (string as NSString).length, length: 0), actionName: "Paste")
+            replace(target, with: string, select: NSRange(location: target.location + (string as NSString).length, length: 0), actionName: String(localized: "Paste", bundle: .module))
         }
         return true
     }
@@ -408,7 +441,7 @@ extension EditorController {
             setSelection(NSRange(location: start, length: 0))
             return
         }
-        replace(changes, actionName: text.isEmpty ? "Delete" : "Typing")
+        replace(changes, actionName: text.isEmpty ? String(localized: "Delete", bundle: .module) : String(localized: "Typing", bundle: .module))
         setSelection(NSRange(location: start + (text as NSString).length, length: 0))
     }
 
@@ -432,19 +465,19 @@ extension EditorController {
         if forward {
             guard place < content.upperBound else { return content.length == 0 ? deleteEmptyPart(of: grid, row: row, column: column, forward: true) : true }
             if text.character(at: place) == 92, place + 1 < content.upperBound, text.character(at: place + 1) == 124 {
-                replace(NSRange(location: place, length: 2), with: "", select: NSRange(location: place, length: 0), actionName: "Delete")
+                replace(NSRange(location: place, length: 2), with: "", select: NSRange(location: place, length: 0), actionName: String(localized: "Delete", bundle: .module))
                 return true
             }
             return nil
         }
         // Spaces typed after a cell's text go one by one.
         if place > content.upperBound {
-            replace(NSRange(location: place - 1, length: 1), with: "", select: NSRange(location: place - 1, length: 0), actionName: "Delete")
+            replace(NSRange(location: place - 1, length: 1), with: "", select: NSRange(location: place - 1, length: 0), actionName: String(localized: "Delete", bundle: .module))
             return true
         }
         guard place > content.location else { return content.length == 0 ? deleteEmptyPart(of: grid, row: row, column: column, forward: false) : true }
         if text.character(at: place - 1) == 124, place - 2 >= content.location, text.character(at: place - 2) == 92 {
-            replace(NSRange(location: place - 2, length: 2), with: "", select: NSRange(location: place - 2, length: 0), actionName: "Delete")
+            replace(NSRange(location: place - 2, length: 2), with: "", select: NSRange(location: place - 2, length: 0), actionName: String(localized: "Delete", bundle: .module))
             return true
         }
         return nil
@@ -484,7 +517,7 @@ extension EditorController {
         linesNeedDisplay([NSRange(location: grid.range.location, length: 1)])
         marginNeedsDisplay()
         let title = deletionTitle(part, in: grid)
-        let announcement = "\(title)? Press Delete again to delete it."
+        let announcement = String(localized: "\(title)? Press Delete again to delete it.", bundle: .module)
         #if os(macOS)
         NSAccessibility.post(element: textView, notification: .announcementRequested,
                              userInfo: [.announcement: announcement, .priority: NSAccessibilityPriorityLevel.high.rawValue])
@@ -497,9 +530,9 @@ extension EditorController {
     /// What the button over a marked row or column says: deleting the last row or column deletes the table.
     func deletionTitle(_ part: TableDeletion, in grid: GridTable) -> String {
         switch part {
-        case .row: grid.rows.count > 1 ? "Delete Row" : "Delete Table"
-        case .column: grid.columns > 1 ? "Delete Column" : "Delete Table"
-        case .table: "Delete Table"
+        case .row: grid.rows.count > 1 ? String(localized: "Delete Row", bundle: .module) : String(localized: "Delete Table", bundle: .module)
+        case .column: grid.columns > 1 ? String(localized: "Delete Column", bundle: .module) : String(localized: "Delete Table", bundle: .module)
+        case .table: String(localized: "Delete Table", bundle: .module)
         }
     }
 
@@ -627,7 +660,7 @@ extension EditorController {
             // With the line break after it, or before it at the end of the note.
             var range = grid.range
             if range.upperBound < storage.length { range.length += 1 } else if range.location > 0 { range = NSRange(location: range.location - 1, length: range.length + 1) }
-            return replace(range, with: "", select: NSRange(location: range.location, length: 0), actionName: "Delete Table")
+            return replace(range, with: "", select: NSRange(location: range.location, length: 0), actionName: String(localized: "Delete Table", bundle: .module))
         }
         // The note stays where it is: the table's top, which no change moves, keeps its place on the screen. The
         // caret's place would do for typing, but a row or column deleted under it takes it elsewhere, often below the
@@ -666,45 +699,45 @@ extension EditorController {
     func tableColumnEntries(column: Int? = nil, compact: Bool = false) -> [MenuEntry] {
         let start = tableBand?.location ?? activeGrid?.range.location
         let alignment = start.flatMap { gridTable(at: $0) }.flatMap { grid in grid.alignments[safe: column ?? gridCaretCell?.column ?? 0] } ?? .leading
-        let names: [TableAlignment: String] = [.leading: "Left", .center: "Center", .trailing: "Right"]
-        let align = MenuEntry.submenu("Align", "text.aligncenter") { [weak self] in
+        let names: [TableAlignment: String] = [.leading: String(localized: "Left", bundle: .module), .center: String(localized: "Center", bundle: .module), .trailing: String(localized: "Right", bundle: .module)]
+        let align = MenuEntry.submenu(String(localized: "Align", bundle: .module), "text.aligncenter") { [weak self] in
             for (choice, symbol) in [(TableAlignment.leading, "text.alignleft"), (.center, "text.aligncenter"), (.trailing, "text.alignright")] {
                 MenuEntry(names[choice] ?? "", symbol, checked: alignment == choice) { self?.editTable(.align(choice), column: column) }
             }
         }.with { $0.value = names[alignment] }
         return [
-            MenuEntry(compact ? "Add Left" : "Add Column Left", "arrow.left", keys: "⌥⌘←") { [weak self] in self?.editTable(.addColumn(left: true), column: column) },
-            MenuEntry(compact ? "Add Right" : "Add Column Right", "arrow.right", keys: "⌥⌘→") { [weak self] in self?.editTable(.addColumn(left: false), column: column) },
+            MenuEntry(compact ? String(localized: "Add Left", bundle: .module) : String(localized: "Add Column Left", bundle: .module), "arrow.left", keys: "⌥⌘←") { [weak self] in self?.editTable(.addColumn(left: true), column: column) },
+            MenuEntry(compact ? String(localized: "Add Right", bundle: .module) : String(localized: "Add Column Right", bundle: .module), "arrow.right", keys: "⌥⌘→") { [weak self] in self?.editTable(.addColumn(left: false), column: column) },
             .divider,
             align,
             .divider,
-            MenuEntry(compact ? "Clear" : "Clear Column", "eraser") { [weak self] in self?.editTable(.clearColumn, column: column) },
-            MenuEntry(compact ? "Delete" : "Delete Column", "trash", keys: "⌃⌘⌫", destructive: true) { [weak self] in self?.editTable(.deleteColumn, column: column) },
+            MenuEntry(compact ? String(localized: "Clear", bundle: .module) : String(localized: "Clear Column", bundle: .module), "eraser") { [weak self] in self?.editTable(.clearColumn, column: column) },
+            MenuEntry(compact ? String(localized: "Delete", bundle: .module) : String(localized: "Delete Column", bundle: .module), "trash", keys: "⌃⌘⌫", destructive: true) { [weak self] in self?.editTable(.deleteColumn, column: column) },
         ]
     }
 
     /// A row's menu, from its handle: add one above or below it, delete it.
     func tableRowEntries(row: Int? = nil, compact: Bool = false) -> [MenuEntry] {
         [
-            MenuEntry(compact ? "Add Above" : "Add Row Above", "arrow.up", keys: "⌥⌘↑") { [weak self] in self?.editTable(.addRow(above: true), row: row) },
-            MenuEntry(compact ? "Add Below" : "Add Row Below", "arrow.down", keys: "⌥⌘↓") { [weak self] in self?.editTable(.addRow(above: false), row: row) },
+            MenuEntry(compact ? String(localized: "Add Above", bundle: .module) : String(localized: "Add Row Above", bundle: .module), "arrow.up", keys: "⌥⌘↑") { [weak self] in self?.editTable(.addRow(above: true), row: row) },
+            MenuEntry(compact ? String(localized: "Add Below", bundle: .module) : String(localized: "Add Row Below", bundle: .module), "arrow.down", keys: "⌥⌘↓") { [weak self] in self?.editTable(.addRow(above: false), row: row) },
             .divider,
-            MenuEntry(compact ? "Clear" : "Clear Row", "eraser") { [weak self] in self?.editTable(.clearRow, row: row) },
-            MenuEntry(compact ? "Delete" : "Delete Row", "trash", keys: "⌥⌘⌫", destructive: true) { [weak self] in self?.editTable(.deleteRow, row: row) },
+            MenuEntry(compact ? String(localized: "Clear", bundle: .module) : String(localized: "Clear Row", bundle: .module), "eraser") { [weak self] in self?.editTable(.clearRow, row: row) },
+            MenuEntry(compact ? String(localized: "Delete", bundle: .module) : String(localized: "Delete Row", bundle: .module), "trash", keys: "⌥⌘⌫", destructive: true) { [weak self] in self?.editTable(.deleteRow, row: row) },
         ]
     }
 
     /// The table's menu where the caret is in one: Table in the toolbar and the writing bar, the right-click menu.
     func tableEntries() -> [MenuEntry] {
         [
-            MenuEntry("Add Row Above", "arrow.up", keys: "⌥⌘↑") { [weak self] in self?.editTable(.addRow(above: true)) },
-            MenuEntry("Add Row Below", "arrow.down", keys: "⌥⌘↓") { [weak self] in self?.editTable(.addRow(above: false)) },
-            MenuEntry("Add Column Left", "arrow.left", keys: "⌥⌘←") { [weak self] in self?.editTable(.addColumn(left: true)) },
-            MenuEntry("Add Column Right", "arrow.right", keys: "⌥⌘→") { [weak self] in self?.editTable(.addColumn(left: false)) },
+            MenuEntry(String(localized: "Add Row Above", bundle: .module), "arrow.up", keys: "⌥⌘↑") { [weak self] in self?.editTable(.addRow(above: true)) },
+            MenuEntry(String(localized: "Add Row Below", bundle: .module), "arrow.down", keys: "⌥⌘↓") { [weak self] in self?.editTable(.addRow(above: false)) },
+            MenuEntry(String(localized: "Add Column Left", bundle: .module), "arrow.left", keys: "⌥⌘←") { [weak self] in self?.editTable(.addColumn(left: true)) },
+            MenuEntry(String(localized: "Add Column Right", bundle: .module), "arrow.right", keys: "⌥⌘→") { [weak self] in self?.editTable(.addColumn(left: false)) },
             .divider,
-            MenuEntry("Delete Row", "minus.rectangle", keys: "⌥⌘⌫") { [weak self] in self?.editTable(.deleteRow) },
-            MenuEntry("Delete Column", "minus.rectangle.portrait", keys: "⌃⌘⌫") { [weak self] in self?.editTable(.deleteColumn) },
-            MenuEntry("Delete Table", "trash", destructive: true) { [weak self] in self?.editTable(.deleteTable) },
+            MenuEntry(String(localized: "Delete Row", bundle: .module), "minus.rectangle", keys: "⌥⌘⌫") { [weak self] in self?.editTable(.deleteRow) },
+            MenuEntry(String(localized: "Delete Column", bundle: .module), "minus.rectangle.portrait", keys: "⌃⌘⌫") { [weak self] in self?.editTable(.deleteColumn) },
+            MenuEntry(String(localized: "Delete Table", bundle: .module), "trash", destructive: true) { [weak self] in self?.editTable(.deleteTable) },
         ]
     }
 
@@ -832,14 +865,14 @@ extension EditorController {
 extension TableEdit {
     var actionName: String {
         switch self {
-        case .addRow: "Add Row"
-        case .addColumn: "Add Column"
-        case .deleteRow: "Delete Row"
-        case .deleteColumn: "Delete Column"
-        case .clearRow: "Clear Row"
-        case .clearColumn: "Clear Column"
-        case .align: "Align Column"
-        case .deleteTable: "Delete Table"
+        case .addRow: String(localized: "Add Row", bundle: .module)
+        case .addColumn: String(localized: "Add Column", bundle: .module)
+        case .deleteRow: String(localized: "Delete Row", bundle: .module)
+        case .deleteColumn: String(localized: "Delete Column", bundle: .module)
+        case .clearRow: String(localized: "Clear Row", bundle: .module)
+        case .clearColumn: String(localized: "Clear Column", bundle: .module)
+        case .align: String(localized: "Align Column", bundle: .module)
+        case .deleteTable: String(localized: "Delete Table", bundle: .module)
         }
     }
 }

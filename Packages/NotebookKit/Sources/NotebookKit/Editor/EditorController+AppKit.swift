@@ -32,7 +32,7 @@ extension EditorController: NSTextViewDelegate, NSTextFieldDelegate {
         view.typingAttributes = MarkdownStyler.baseAttributes
         view.defaultParagraphStyle = EditorStyle.paragraph()
         view.textContainerInset = NSSize(width: 60, height: MarkdownTextView.headerHeight)
-        view.setAccessibilityLabel("Note")
+        view.setAccessibilityLabel(String(localized: "Note", bundle: .module))
         view.delegate = self
         view.titleField.delegate = self
 

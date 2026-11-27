@@ -188,7 +188,7 @@ extension EditorController {
             let content = text.substring(with: NSRange(location: marker.upperBound, length: line.range.upperBound - marker.upperBound))
             if content.trimmingCharacters(in: .whitespaces).isEmpty {
                 // Return on a heading without text takes the heading off, as on an empty list item.
-                replace(line.range, with: "", select: NSRange(location: line.range.location, length: 0), actionName: "Format")
+                replace(line.range, with: "", select: NSRange(location: line.range.location, length: 0), actionName: String(localized: "Format", bundle: .module))
                 return true
             }
             if selection.location <= marker.upperBound {
@@ -428,7 +428,7 @@ extension EditorController {
         let table = "|     |     |\n| --- | --- |\n|     |     |"
         let firstCell = 2
         guard !document.lines.isEmpty else {
-            return replace(NSRange(location: 0, length: storage.length), with: table, select: NSRange(location: firstCell, length: 0), actionName: "Table")
+            return replace(NSRange(location: 0, length: storage.length), with: table, select: NSRange(location: firstCell, length: 0), actionName: String(localized: "Table", bundle: .module))
         }
         var index = document.lineIndex(containing: selection.location)
         if let block = document.lines[index].block { index = document.blocks[block].lines.upperBound }
@@ -439,11 +439,11 @@ extension EditorController {
             let above = index > 0 && !isBlank(index - 1) ? "\n" : ""
             let text = above + table + (hasTextBelow ? "\n" : "")
             let start = line.range.location + (above as NSString).length
-            return replace(line.range, with: text, select: NSRange(location: start + firstCell, length: 0), actionName: "Table")
+            return replace(line.range, with: text, select: NSRange(location: start + firstCell, length: 0), actionName: String(localized: "Table", bundle: .module))
         }
         let end = line.range.upperBound
         let text = "\n\n" + table + (hasTextBelow ? "\n" : "")
-        return replace(NSRange(location: end, length: 0), with: text, select: NSRange(location: end + 2 + firstCell, length: 0), actionName: "Table")
+        return replace(NSRange(location: end, length: 0), with: text, select: NSRange(location: end + 2 + firstCell, length: 0), actionName: String(localized: "Table", bundle: .module))
     }
 
     /// Puts the caret back where it was and does something there, from a button of a toolbar: on the iPhone and iPad
@@ -480,7 +480,7 @@ extension EditorController {
         let endsOnEmptyLine = end == 0 || (text as NSString).substring(from: end - 1) == "\n"
         let added = (endsOnEmptyLine ? "" : "\n") + "- [ ] "
         replace(NSRange(location: end, length: 0), with: added, select: NSRange(location: end + (added as NSString).length, length: 0),
-                actionName: "Checklist")
+                actionName: String(localized: "Checklist", bundle: .module))
     }
 
     /// Tab and ⇧Tab in a table go to the next or the previous cell, its text selected, as in Numbers and Notes; from a
@@ -679,11 +679,11 @@ extension EditorController {
 
         // A picture or a link to a note goes as a whole.
         if let span = line.spans.first(where: { isAtomic($0) && $0.range.upperBound == location }) {
-            replace(span.range, with: "", select: NSRange(location: span.range.location, length: 0), actionName: "Delete")
+            replace(span.range, with: "", select: NSRange(location: span.range.location, length: 0), actionName: String(localized: "Delete", bundle: .module))
             return true
         }
         if let object = blockObjectSpan(in: line), object.upperBound == location {
-            replace(object, with: "", select: NSRange(location: object.location, length: 0), actionName: "Delete")
+            replace(object, with: "", select: NSRange(location: object.location, length: 0), actionName: String(localized: "Delete", bundle: .module))
             return true
         }
 
@@ -704,7 +704,7 @@ extension EditorController {
                 return true
             case .heading(_, let marker):
                 // At the start of a heading's text: it becomes body text, as in Notes.
-                replace(marker, with: "", select: NSRange(location: marker.location, length: 0), actionName: "Format")
+                replace(marker, with: "", select: NSRange(location: marker.location, length: 0), actionName: String(localized: "Format", bundle: .module))
                 return true
             default:
                 break
@@ -715,15 +715,15 @@ extension EditorController {
         if let link = line.spans.first(where: { if case .link = $0.kind { return true } else { return false } }) {
             if location == link.range.upperBound || (location > link.content.upperBound && location < link.range.upperBound) {
                 if link.content.length > 0 {
-                    replace(NSRange(location: link.content.upperBound - 1, length: 1), with: "", select: NSRange(location: link.content.upperBound - 1, length: 0), actionName: "Delete")
+                    replace(NSRange(location: link.content.upperBound - 1, length: 1), with: "", select: NSRange(location: link.content.upperBound - 1, length: 0), actionName: String(localized: "Delete", bundle: .module))
                 } else {
-                    replace(link.range, with: "", select: NSRange(location: link.range.location, length: 0), actionName: "Delete")
+                    replace(link.range, with: "", select: NSRange(location: link.range.location, length: 0), actionName: String(localized: "Delete", bundle: .module))
                 }
                 return true
             }
             if location == link.content.location {
                 guard link.range.location > line.range.location else { return true }
-                replace(NSRange(location: link.range.location - 1, length: 1), with: "", select: NSRange(location: link.range.location - 1, length: 0), actionName: "Delete")
+                replace(NSRange(location: link.range.location - 1, length: 1), with: "", select: NSRange(location: link.range.location - 1, length: 0), actionName: String(localized: "Delete", bundle: .module))
                 return true
             }
         }
@@ -760,7 +760,7 @@ extension EditorController {
         for span in styles where span.content == removed || (span.content.location >= removed.location && span.content.upperBound <= removed.upperBound) {
             removed = NSUnionRange(removed, span.range)
         }
-        replace(removed, with: "", select: NSRange(location: removed.location, length: 0), actionName: "Delete")
+        replace(removed, with: "", select: NSRange(location: removed.location, length: 0), actionName: String(localized: "Delete", bundle: .module))
         return true
     }
 
@@ -773,17 +773,17 @@ extension EditorController {
         let line = document.lines[document.lineIndex(containing: selection.location)]
         if deleteBehindHiddenMarks(at: selection.location, in: line, forward: true) { return true }
         if let span = line.spans.first(where: { isAtomic($0) && $0.range.location == selection.location }) {
-            replace(span.range, with: "", select: NSRange(location: span.range.location, length: 0), actionName: "Delete")
+            replace(span.range, with: "", select: NSRange(location: span.range.location, length: 0), actionName: String(localized: "Delete", bundle: .module))
             return true
         }
         if let object = blockObjectSpan(in: line), object.location == selection.location {
-            replace(object, with: "", select: NSRange(location: object.location, length: 0), actionName: "Delete")
+            replace(object, with: "", select: NSRange(location: object.location, length: 0), actionName: String(localized: "Delete", bundle: .module))
             return true
         }
         // At the end of a link's text, forward delete takes what comes after the link.
         if let link = line.spans.first(where: { if case .link = $0.kind { return $0.content.upperBound == selection.location } else { return false } }) {
             guard link.range.upperBound < line.range.upperBound else { return true }
-            replace(NSRange(location: link.range.upperBound, length: 1), with: "", select: NSRange(location: link.content.upperBound, length: 0), actionName: "Delete")
+            replace(NSRange(location: link.range.upperBound, length: 1), with: "", select: NSRange(location: link.content.upperBound, length: 0), actionName: String(localized: "Delete", bundle: .module))
             return true
         }
         return deleteByRules(forward: true)
@@ -804,7 +804,7 @@ extension EditorController {
         let listLines = lines.filter { document.lines[$0].kind.isListItem }
         if syntax == .asciidoc, !listLines.isEmpty {
             // AsciiDoc nests an item by its marker: `*` in is `**`.
-            _ = perform(direction > 0 ? MarkdownEditing.indent : MarkdownEditing.outdent, actionName: direction > 0 ? "Indent" : "Outdent")
+            _ = perform(direction > 0 ? MarkdownEditing.indent : MarkdownEditing.outdent, actionName: direction > 0 ? String(localized: "Indent", bundle: .module) : String(localized: "Outdent", bundle: .module))
             return true
         }
         if listLines.isEmpty {
@@ -846,7 +846,7 @@ extension EditorController {
         }
         guard result != text.substring(with: range) else { return true }
         let newSelection = NSRange(location: max(range.location, selection.location + shiftAtStart), length: max(0, selection.length + totalShift - shiftAtStart))
-        replace(range, with: result, select: newSelection, actionName: direction > 0 ? "Indent" : "Outdent")
+        replace(range, with: result, select: newSelection, actionName: direction > 0 ? String(localized: "Indent", bundle: .module) : String(localized: "Outdent", bundle: .module))
         return true
     }
 
@@ -965,7 +965,7 @@ extension EditorController {
         let source = nsText.substring(with: line.range)
         guard let marked = Todos.markingChanges(in: nsText, document: document, line: index, as: item.checked ? .open : .done, today: .today) else { return }
         // The line clicked stays under the pointer, ticked, as the next one goes in above it.
-        guard replace(marked.changes, actionName: item.checked ? "Uncheck" : "Check", anchor: line.range.location, movedTo: line.range.location + marked.above) else { return }
+        guard replace(marked.changes, actionName: item.checked ? String(localized: "Uncheck", bundle: .module) : String(localized: "Check", bundle: .module), anchor: line.range.location, movedTo: line.range.location + marked.above) else { return }
         if !item.checked, let next = marked.next { delegate?.editor(self, tickedRepeatingTodo: source, line: index, next: next) }
     }
 
@@ -994,7 +994,7 @@ extension EditorController {
                     result += nsText.substring(with: NSRange(location: location, length: span.range.location - location)) + nsText.substring(with: span.content)
                     location = span.range.upperBound
                 }
-                replace(NSRange(location: start, length: end - start), with: result, select: NSRange(location: start, length: (result as NSString).length), actionName: "Format")
+                replace(NSRange(location: start, length: end - start), with: result, select: NSRange(location: start, length: (result as NSString).length), actionName: String(localized: "Format", bundle: .module))
                 return
             }
         }
@@ -1002,13 +1002,13 @@ extension EditorController {
         if let span = line.spans.first(where: { format.matches($0.kind) && $0.range.location <= selection.location && $0.range.upperBound >= selection.upperBound }) {
             let content = nsText.substring(with: span.content)
             let caret = selection.location - (span.content.location - span.range.location)
-            replace(span.range, with: content, select: NSRange(location: max(span.range.location, caret), length: selection.length > 0 ? (content as NSString).length : 0), actionName: "Format")
+            replace(span.range, with: content, select: NSRange(location: max(span.range.location, caret), length: selection.length > 0 ? (content as NSString).length : 0), actionName: String(localized: "Format", bundle: .module))
             return
         }
         let marker = format.marker
         let markerLength = (marker as NSString).length
         if selection.length == 0 {
-            replace(selection, with: marker + marker, select: NSRange(location: selection.location + markerLength, length: 0), actionName: "Format")
+            replace(selection, with: marker + marker, select: NSRange(location: selection.location + markerLength, length: 0), actionName: String(localized: "Format", bundle: .module))
             return
         }
         wrap(selection, in: marker)
@@ -1030,7 +1030,7 @@ extension EditorController {
             result += text.substring(with: NSRange(location: location, length: piece.location - location)) + marker + text.substring(with: piece) + marker
             location = piece.upperBound
         }
-        return replace(NSRange(location: start, length: end - start), with: result, select: NSRange(location: start + markerLength, length: end - start + 2 * markerLength * (pieces.count - 1)), actionName: "Format")
+        return replace(NSRange(location: start, length: end - start), with: result, select: NSRange(location: start + markerLength, length: end - start + 2 * markerLength * (pieces.count - 1)), actionName: String(localized: "Format", bundle: .module))
     }
 
     /// The selected words of each line, without the line's own punctuation and the spaces around them; in a table
@@ -1111,7 +1111,7 @@ extension EditorController {
         let caretOffset = selection.location - document.lines[first].content.location
         let newPrefix = (lines.first.map { ($0 as NSString).length } ?? 0) - (text.substring(with: NSRange(location: document.lines[first].content.location, length: document.lines[first].range.upperBound - document.lines[first].content.location)) as NSString).length
         let caret = range.location + max(0, newPrefix) + max(0, caretOffset)
-        replace(range, with: result, select: selection.length > 0 ? NSRange(location: range.location, length: (result as NSString).length) : NSRange(location: min(caret, range.location + (result as NSString).length), length: 0), actionName: "Format")
+        replace(range, with: result, select: selection.length > 0 ? NSRange(location: range.location, length: (result as NSString).length) : NSRange(location: min(caret, range.location + (result as NSString).length), length: 0), actionName: String(localized: "Format", bundle: .module))
     }
 
     /// ⌘⇧U as in Notes: ticks or unticks the tasks the selection touches.
@@ -1127,15 +1127,15 @@ extension EditorController {
         if selection.length > 0, syntax == .asciidoc {
             // `link:#[words]` until the address is typed in the link editor.
             let selected = nsText.substring(with: selection)
-            replace(selection, with: "link:#[" + selected + "]", select: NSRange(location: selection.upperBound + 7, length: 0), actionName: "Add Link")
+            replace(selection, with: "link:#[" + selected + "]", select: NSRange(location: selection.upperBound + 7, length: 0), actionName: String(localized: "Add Link", bundle: .module))
             editLink(at: NSRange(location: selection.location, length: selection.length + 8), isNew: true)
         } else if selection.length > 0 {
             let selected = nsText.substring(with: selection)
-            replace(selection, with: "[" + selected + "]()", select: NSRange(location: selection.upperBound + 1, length: 0), actionName: "Add Link")
+            replace(selection, with: "[" + selected + "]()", select: NSRange(location: selection.upperBound + 1, length: 0), actionName: String(localized: "Add Link", bundle: .module))
             // The address goes in with the link editor, as the address itself is never shown in the text.
             editLink(at: NSRange(location: selection.location, length: selection.length + 4), isNew: true)
         } else {
-            replace(selection, with: "[[]]", select: NSRange(location: selection.location + 2, length: 0), actionName: "Add Link")
+            replace(selection, with: "[[]]", select: NSRange(location: selection.location + 2, length: 0), actionName: String(localized: "Add Link", bundle: .module))
             suggestionAnchor = selection.location + 2
             updateSuggestions()
         }

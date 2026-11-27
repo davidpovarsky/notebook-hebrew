@@ -76,7 +76,7 @@ extension EditorController {
         var items = document.lines.indices.flatMap { readingItems(onLine: $0, in: text) }
         if textView.isEditable {
             // Its caret is where `makeRoomAtEnd` makes room.
-            items.append(ReadingItem(kind: .end, label: items.isEmpty ? "Write in the note" : "Write at the end", line: document.lines.count,
+            items.append(ReadingItem(kind: .end, label: items.isEmpty ? String(localized: "Write in the note", bundle: .module) : String(localized: "Write at the end", bundle: .module), line: document.lines.count,
                                      range: NSRange(location: storage.length, length: 0)))
         }
         return items
@@ -85,10 +85,10 @@ extension EditorController {
     /// The words of a to-do's state, as Reminders says them.
     static func todoState(_ mark: TaskMark) -> String {
         switch mark {
-        case .open: "Not completed"
-        case .done: "Completed"
-        case .cancelled: "Cancelled"
-        default: mark.name == TaskMark.open.name ? "Not completed" : mark.name
+        case .open: String(localized: "Not completed", bundle: .module)
+        case .done: String(localized: "Completed", bundle: .module)
+        case .cancelled: String(localized: "Cancelled", bundle: .module)
+        default: mark.name == TaskMark.open.name ? String(localized: "Not completed", bundle: .module) : mark.name
         }
     }
 
@@ -131,7 +131,7 @@ extension EditorController {
                     var item = ReadingItem(kind: .link, label: "", line: index, range: run, hit: .link(target.kind))
                     // A link written as [words](address) changes where it goes with the pencil after it.
                     if let span = line.spans.first(where: { NSLocationInRange(run.location, $0.content) }), case .link = span.kind {
-                        item.actions = [.init(name: "Edit Link", hit: .editLink(range: span.range))]
+                        item.actions = [.init(name: String(localized: "Edit Link", bundle: .module), hit: .editLink(range: span.range))]
                     }
                     link = (target, item)
                 }
@@ -151,10 +151,10 @@ extension EditorController {
         case .listItem(let item) where item.isTask:
             let start = item.checkbox?.location ?? line.range.location
             let end = max(start + 1, shown?.upperBound ?? 0)
-            var todo = ReadingItem(kind: .todo(item.mark), label: label.isEmpty ? "To-do" : label, value: Self.todoState(item.mark), line: index,
+            var todo = ReadingItem(kind: .todo(item.mark), label: label.isEmpty ? String(localized: "To-do", bundle: .module) : label, value: Self.todoState(item.mark), line: index,
                                    range: NSRange(location: start, length: end - start), hit: .checkbox(line: index), caret: todoWordsEnd(line, in: text))
             todo.name = Self.tidy(name)
-            if NotebookSettings.shared.showsTodos { todo.actions = [.init(name: "Remind Me", hit: .todo(line: index, part: .reminder))] }
+            if NotebookSettings.shared.showsTodos { todo.actions = [.init(name: String(localized: "Remind Me", bundle: .module), hit: .todo(line: index, part: .reminder))] }
             main = todo
         default:
             guard !label.isEmpty else { break }
@@ -198,9 +198,9 @@ extension EditorController {
             var label = pill.label
             if let span = document.lines[safe: line]?.spans.first(where: { $0.range == source }), case .todoMark(let mark) = span.kind {
                 switch mark {
-                case .due: label = pill.tone == .overdue ? "Overdue, \(pill.label)" : pill.label
-                case .place(let place): label = place.leaving ? "Leaving " + place.name : "Arriving at " + place.name
-                case .field(let field): label = field.kind == .repeats ? "Repeats " + pill.label : pill.label
+                case .due: label = pill.tone == .overdue ? String(localized: "Overdue, \(pill.label)", bundle: .module) : pill.label
+                case .place(let place): label = place.leaving ? String(localized: "Leaving \(place.name)", bundle: .module) : String(localized: "Arriving at \(place.name)", bundle: .module)
+                case .field(let field): label = field.kind == .repeats ? String(localized: "Repeats \(pill.label)", bundle: .module) : pill.label
                 }
             }
             guard NotebookSettings.shared.showsTodos, !pill.isField else {
@@ -212,7 +212,7 @@ extension EditorController {
             return [ReadingItem(kind: .picture, label: pictureName(at: source, line: line, url: url, path: path), line: line, range: range, hit: .picture(range: source, url: url))]
         case .drawing(let url):
             let alt = altText(at: source, line: line)
-            return [ReadingItem(kind: .drawing, label: alt.isEmpty ? "Drawing" : alt, line: line, range: range, hit: .picture(range: source, url: url))]
+            return [ReadingItem(kind: .drawing, label: alt.isEmpty ? String(localized: "Drawing", bundle: .module) : alt, line: line, range: range, hit: .picture(range: source, url: url))]
         case .fileCard(let url, let name):
             return [ReadingItem(kind: .file, label: name, line: line, range: range, hit: .picture(range: source, url: url))]
         case .noteEmbed(let target, _):
@@ -227,15 +227,15 @@ extension EditorController {
                     : zip(header + Array(repeating: "", count: max(0, words.count - header.count)), words)
                         .map { $0.isEmpty ? $1 : "\($0): \($1)" }.joined(separator: ", ")
                 let caret = model.cellRanges[safe: row]?.first?.upperBound ?? document.blocks[block].range.location
-                return ReadingItem(kind: .block, label: label, value: row == 0 ? "Table, \(model.rows.count) rows" : nil, line: line, range: range, row: row,
+                return ReadingItem(kind: .block, label: label, value: row == 0 ? String(localized: "Table, \(model.rows.count) rows", bundle: .module) : nil, line: line, range: range, row: row,
                                    hit: .block(index: block, caret: caret))
             }
         case .mermaid:
-            return blockItem("Diagram", value: nil, at: range, line: line)
+            return blockItem(String(localized: "Diagram", bundle: .module), value: nil, at: range, line: line)
         case .mathBlock(let tex):
-            return blockItem("Formula", value: tex, at: range, line: line)
+            return blockItem(String(localized: "Formula", bundle: .module), value: tex, at: range, line: line)
         case .frontmatter(let count, let attributes):
-            return blockItem(attributes ? "Attributes" : "Properties", value: layoutManager.frontmatterLabel(count, attributes: attributes), at: range, line: line)
+            return blockItem(attributes ? String(localized: "Attributes", bundle: .module) : String(localized: "Properties", bundle: .module), value: layoutManager.frontmatterLabel(count, attributes: attributes), at: range, line: line)
         }
     }
 
@@ -261,7 +261,7 @@ extension EditorController {
         if !alt.isEmpty { return alt }
         let file = url?.lastPathComponent ?? (path.removingPercentEncoding ?? path)
         let name = ((file as NSString).lastPathComponent as NSString).deletingPathExtension
-        return name.isEmpty ? "Picture" : name
+        return name.isEmpty ? String(localized: "Picture", bundle: .module) : name
     }
 
     private func altText(at source: NSRange, line: Int) -> String {
@@ -287,7 +287,7 @@ extension EditorController {
            document.lines.count - 1 - row + addition.count < 2 {
             addition += "\n"
         }
-        if !addition.isEmpty { replace(NSRange(location: storage.length, length: 0), with: addition, actionName: "Typing") }
+        if !addition.isEmpty { replace(NSRange(location: storage.length, length: 0), with: addition, actionName: String(localized: "Typing", bundle: .module)) }
         return storage.length
     }
 

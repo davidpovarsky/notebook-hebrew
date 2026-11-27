@@ -23,7 +23,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
         view.tintColor = Theme.accent
         view.typingAttributes = MarkdownStyler.baseAttributes
         view.linkTextAttributes = [:]
-        view.accessibilityLabel = "Note"
+        view.accessibilityLabel = String(localized: "Note", bundle: .module)
         view.delegate = self
         view.titleField.delegate = self
         view.titleField.addTarget(self, action: #selector(titleReturn), for: .editingDidEndOnExit)
@@ -358,7 +358,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
         guard range.location < storage.length, let block = document.line(containing: range.location)?.block,
               case .code = document.blocks[block].kind else { return nil }
         let start = document.blocks[block].range.location
-        let copyCode = UIAction(title: "Copy Code", image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in self?.copyCode(at: start) }
+        let copyCode = UIAction(title: String(localized: "Copy Code", bundle: .module), image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in self?.copyCode(at: start) }
         return UIMenu(children: [copyCode] + suggestedActions)
     }
 
@@ -548,11 +548,13 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     func editLink(at range: NSRange, isNew: Bool = false) {
         guard let link = linkSpan(at: range.location), let presenter = textView.window?.rootViewController?.topmostPresented else { return }
         let address = nsText.substring(with: destinationRange(of: link))
-        let alert = UIAlertController(title: isNew ? "Add Link" : "Edit Link", message: nil, preferredStyle: .alert)
+        let alert = UIAlertController(title: isNew ? String(localized: "Add Link", bundle: .module) : String(localized: "Edit Link", bundle: .module), message: nil, preferredStyle: .alert)
         alert.addTextField { field in
             field.text = address.removingPercentEncoding ?? address
             field.placeholder = "https://"
             field.keyboardType = .URL
+            field.textAlignment = .left
+            field.semanticContentAttribute = .forceLeftToRight
             field.autocapitalizationType = .none
             field.autocorrectionType = .no
             field.clearButtonMode = .whileEditing
@@ -560,17 +562,17 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
         let location = range.location
         let entered = { [weak alert] in alert?.textFields?.first?.text ?? "" }
         if !isNew {
-            alert.addAction(UIAlertAction(title: "Open", style: .default) { [weak self] _ in
+            alert.addAction(UIAlertAction(title: String(localized: "Open", bundle: .module), style: .default) { [weak self] _ in
                 self?.finishEditingLink(at: location, outcome: .open(entered()), isNew: isNew)
             })
-            alert.addAction(UIAlertAction(title: "Remove Link", style: .destructive) { [weak self] _ in
+            alert.addAction(UIAlertAction(title: String(localized: "Remove Link", bundle: .module), style: .destructive) { [weak self] _ in
                 self?.finishEditingLink(at: location, outcome: .remove, isNew: isNew)
             })
         }
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: String(localized: "Cancel", bundle: .module), style: .cancel) { [weak self] _ in
             self?.finishEditingLink(at: location, outcome: .save(isNew ? "" : address), isNew: isNew)
         })
-        let done = UIAlertAction(title: "Done", style: .default) { [weak self] _ in
+        let done = UIAlertAction(title: String(localized: "Done", bundle: .module), style: .default) { [weak self] _ in
             self?.finishEditingLink(at: location, outcome: .save(entered()), isNew: isNew)
         }
         alert.addAction(done)
@@ -602,7 +604,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
             if MarkdownStyler.isImageFile(url), let image = UIImage(contentsOfFile: url.path) { item[UTType.image.identifier] = image }
         }
         UIPasteboard.general.setItems([item])
-        if cut { replace(clipping.range, with: "", select: NSRange(location: clipping.range.location, length: 0), actionName: "Cut") }
+        if cut { replace(clipping.range, with: "", select: NSRange(location: clipping.range.location, length: 0), actionName: String(localized: "Cut", bundle: .module)) }
         return true
     }
 

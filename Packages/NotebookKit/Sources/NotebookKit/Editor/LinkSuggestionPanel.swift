@@ -44,7 +44,8 @@ final class LinkSuggestionPanel {
         model.update(items, query: query)
         let panel = self.panel ?? makePanel()
         let height = CGFloat(items.count) * Self.rowHeight + 10
-        var frame = NSRect(x: caret.minX - 18, y: caret.minY - height - 6, width: Self.width, height: height)
+        let rtl = window.contentView?.userInterfaceLayoutDirection == .rightToLeft
+        var frame = NSRect(x: rtl ? caret.maxX + 18 - Self.width : caret.minX - 18, y: caret.minY - height - 6, width: Self.width, height: height)
         if let screen = window.screen?.visibleFrame {
             if frame.minY < screen.minY { frame.origin.y = caret.maxY + 6 }
             frame.origin.x = min(max(frame.minX, screen.minX + 8), screen.maxX - frame.width - 8)
@@ -221,9 +222,9 @@ extension EditorController {
                 ?? suggestion.insert + "." + NoteSyntax.asciidoc.pathExtension
             let link = suggestion.kind == .file ? NoteMarkup.link(path, text: suggestion.title, syntax: .asciidoc)
                 : NoteMarkup.noteLink(name: suggestion.title, path: path, syntax: .asciidoc)
-            replace(whole, with: link, select: NSRange(location: whole.location + (link as NSString).length, length: 0), actionName: "Add Link")
+            replace(whole, with: link, select: NSRange(location: whole.location + (link as NSString).length, length: 0), actionName: String(localized: "Add Link", bundle: .module))
             return
         }
-        replace(range, with: suggestion.insert, select: NSRange(location: anchor + (suggestion.insert as NSString).length + 2, length: 0), actionName: "Add Link")
+        replace(range, with: suggestion.insert, select: NSRange(location: anchor + (suggestion.insert as NSString).length + 2, length: 0), actionName: String(localized: "Add Link", bundle: .module))
     }
 }

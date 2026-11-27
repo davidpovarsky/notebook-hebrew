@@ -131,12 +131,12 @@ extension EditorController {
         let line = nsText.lineRange(for: NSRange(location: index, length: 0))
         let endsWithBreak = line.upperBound > line.location && nsText.character(at: line.upperBound - 1) == 10
         if !endsWithBreak {
-            replace(NSRange(location: line.upperBound, length: 0), with: "\n", select: NSRange(location: line.upperBound + 1, length: 0), actionName: "Typing")
+            replace(NSRange(location: line.upperBound, length: 0), with: "\n", select: NSRange(location: line.upperBound + 1, length: 0), actionName: String(localized: "Typing", bundle: .module))
             return
         }
         let next = nsText.lineRange(for: NSRange(location: line.upperBound, length: 0))
         if line.upperBound < storage.length, nsText.substring(with: next).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false {
-            replace(NSRange(location: line.upperBound, length: 0), with: "\n", select: NSRange(location: line.upperBound, length: 0), actionName: "Typing")
+            replace(NSRange(location: line.upperBound, length: 0), with: "\n", select: NSRange(location: line.upperBound, length: 0), actionName: String(localized: "Typing", bundle: .module))
         } else {
             setSelection(NSRange(location: line.upperBound, length: 0))
         }
@@ -266,7 +266,7 @@ extension EditorController {
         let file = DrawingFile(size: CGSize(width: width, height: height))
         guard file.writeStrokes(picture: picture) else { return nil }
         DrawingStore.shared.setLive(file, for: picture)
-        let markdown = NoteMarkup.picture(Self.markdownPath(picture.lastPathComponent), alt: "Drawing", syntax: syntax)
+        let markdown = NoteMarkup.picture(Self.markdownPath(picture.lastPathComponent), alt: String(localized: "Drawing", bundle: .module), syntax: syntax)
         let caret = min(caret, storage.length)
         let line = nsText.lineRange(for: NSRange(location: caret, length: 0))
         var lineEnd = line.upperBound
@@ -286,7 +286,7 @@ extension EditorController {
             text = "\n" + markdown + (atEnd ? "\n" : "")
         }
         let replaced = nsText.substring(with: range)
-        replace(range, with: text, select: NSRange(location: range.location + (text as NSString).length, length: 0), actionName: "Insert Drawing")
+        replace(range, with: text, select: NSRange(location: range.location + (text as NSString).length, length: 0), actionName: String(localized: "Insert Drawing", bundle: .module))
         return (picture, (range.location, text, replaced))
     }
 
@@ -295,8 +295,10 @@ extension EditorController {
         guard let folder, let assets = assetsFolder, delegate?.editor(self, mayWriteIn: folder) ?? true else { return nil }
         try? FileManager.default.createDirectory(at: assets, withIntermediateDirectories: true)
         let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
-        let base = "\(delegate?.editorNoteName(self) ?? "Note") drawing \(formatter.string(from: Date()))"
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd HH.mm.ss"
+        let note = delegate?.editorNoteName(self) ?? String(localized: "Note", bundle: .module)
+        let base = String(localized: "\(note) drawing \(formatter.string(from: Date()))", bundle: .module)
         for counter in 1... {
             let picture = assets.appendingPathComponent((counter == 1 ? base : "\(base) \(counter)") + ".png")
             if !FileManager.default.fileExists(atPath: picture.path), !FileManager.default.fileExists(atPath: DrawingFile.strokesURL(for: picture).path) {
@@ -316,11 +318,11 @@ extension EditorController {
         }
         let inserted = NSRange(location: insertion.location, length: (insertion.inserted as NSString).length)
         if inserted.upperBound <= storage.length, nsText.substring(with: inserted) == insertion.inserted {
-            replace(inserted, with: insertion.replaced, select: NSRange(location: insertion.location + (insertion.replaced as NSString).length, length: 0), actionName: "Delete Drawing")
+            replace(inserted, with: insertion.replaced, select: NSRange(location: insertion.location + (insertion.replaced as NSString).length, length: 0), actionName: String(localized: "Delete Drawing", bundle: .module))
             return NSRange(location: inserted.location, length: inserted.length - (insertion.replaced as NSString).length)
         } else if let index = drawingIndex(picture), let object = layoutManager.object(at: index) {
             let line = nsText.lineRange(for: object.range(at: index))
-            replace(line, with: "", select: NSRange(location: line.location, length: 0), actionName: "Delete Drawing")
+            replace(line, with: "", select: NSRange(location: line.location, length: 0), actionName: String(localized: "Delete Drawing", bundle: .module))
             return line
         }
         return nil

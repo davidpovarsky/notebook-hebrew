@@ -78,9 +78,32 @@ enum MarkdownStyler {
         styleLineContents(s, text: text, doc: doc, index: index, env: env)
         // AsciiDoc's paragraphs read as one, whatever their lines: the breaks inside them are laid out as spaces.
         let line = doc.lines[index]
+        applyWritingDirection(s, text: text, doc: doc, line: line)
         if doc.isSoftBreak(after: index, in: text), line.fullRange.upperBound <= s.length {
             s.addAttribute(.notebookSoftBreak, value: true, range: NSRange(location: line.range.upperBound, length: line.breakLength))
         }
+    }
+
+    private static func applyWritingDirection(_ storage: NSTextStorage, text: NSString, doc: MarkdownDocument, line: MarkdownLine) {
+        guard line.fullRange.length > 0, line.fullRange.upperBound <= storage.length,
+              let existing = storage.attribute(.paragraphStyle, at: line.fullRange.location, effectiveRange: nil) as? NSParagraphStyle
+        else { return }
+        // Collapsed markup and complete rendered objects keep their established geometry.
+        if existing.maximumLineHeight == EditorStyle.collapsedParagraph.maximumLineHeight { return }
+        if let object = storage.attribute(.notebookObject, at: line.range.location, effectiveRange: nil) as? EditorObject, object.isBlock { return }
+        let literal: Bool
+        if let block = line.block.map({ doc.blocks[$0] }) {
+            switch block.kind {
+            case .code, .mermaid, .math, .frontmatter, .table: literal = true
+            default: literal = false
+            }
+        } else {
+            literal = line.kind == .markup
+        }
+        let style = existing.mutableCopy() as! NSMutableParagraphStyle
+        style.baseWritingDirection = literal ? .leftToRight : NoteTextDirection.paragraph(line, in: text)
+        style.alignment = literal ? .left : .natural
+        storage.addAttribute(.paragraphStyle, value: style, range: line.fullRange)
     }
 
     private static func styleLineContents(_ s: NSTextStorage, text: NSString, doc: MarkdownDocument, index: Int, env: StyleEnvironment) {
@@ -667,6 +690,7 @@ enum MarkdownStyler {
                 markers(s, span)
             case .code:
                 restyleFont(s, span.range) { NSFont.monospacedSystemFont(ofSize: $0.pointSize * 0.88, weight: EditorStyle.weight(of: $0) > 0.2 ? .semibold : .regular) }
+                s.addAttribute(.writingDirection, value: NoteTextDirection.leftToRightEmbedding, range: span.range)
                 s.addAttribute(.notebookDecoration, value: Decoration(.inlineCode), range: span.content)
                 markers(s, span)
             case .link(let destination):
@@ -683,6 +707,7 @@ enum MarkdownStyler {
                 }
             case .autolink(let url):
                 s.addAttributes([
+                    .writingDirection: NoteTextDirection.leftToRightEmbedding,
                     .foregroundColor: Theme.accent,
                     .underlineStyle: NSUnderlineStyle.single.rawValue,
                     .underlineColor: Theme.accent.withAlphaComponent(0.35),

@@ -42,10 +42,12 @@ final class MarkdownTextView: UITextView {
         titleField.autocapitalizationType = .sentences
         titleField.clearButtonMode = .never
         titleField.adjustsFontSizeToFitWidth = false
-        titleField.accessibilityLabel = "Title"
+        titleField.textAlignment = .natural
+        titleField.accessibilityLabel = String(localized: "Title", bundle: .module)
         addSubview(titleField)
         metaLabel.font = Self.metaFont()
         metaLabel.textColor = Theme.textTertiary
+        metaLabel.textAlignment = .natural
         metaLabel.adjustsFontForContentSizeCategory = true
         addSubview(metaLabel)
         var reminder = UIButton.Configuration.plain()
@@ -67,7 +69,7 @@ final class MarkdownTextView: UITextView {
         headingButton.configuration = configuration
         headingButton.addAction(UIAction { [weak self] _ in self?.controller?.showTextStyles() }, for: .primaryActionTriggered)
         headingButton.isHidden = true
-        headingButton.accessibilityLabel = "Text Style"
+        headingButton.accessibilityLabel = String(localized: "Text Style", bundle: .module)
         addSubview(headingButton)
         tableRowHandle.isHidden = true
         addSubview(tableRowHandle)
@@ -92,7 +94,7 @@ final class MarkdownTextView: UITextView {
     func applyTypography() {
         let font = EditorStyle.face((EditorStyle.bodySize * 2).rounded(), weight: .bold)
         titleField.font = font
-        titleField.attributedPlaceholder = NSAttributedString(string: "Untitled", attributes: [.font: font, .foregroundColor: Theme.faint])
+        titleField.attributedPlaceholder = NSAttributedString(string: String(localized: "Untitled", bundle: .module), attributes: [.font: font, .foregroundColor: Theme.faint])
         setNeedsLayout()
     }
 
@@ -131,15 +133,17 @@ final class MarkdownTextView: UITextView {
         if textContainerInset != inset { textContainerInset = inset }
         let width = bounds.width - side * 2
         titleField.frame = CGRect(x: side, y: titleTop, width: width, height: titleHeight)
+        let rtl = effectiveUserInterfaceLayoutDirection == .rightToLeft
         var metaStart = side
+        var metaEnd = side + width
         if !reminderButton.isHidden {
             // Taller than the line, for a fingertip.
             let size = reminderButton.intrinsicContentSize
             let height = max(30, metaHeight + 12)
-            reminderButton.frame = CGRect(x: side, y: titleTop + titleHeight + 2 + (metaHeight - height) / 2, width: size.width, height: height)
-            metaStart = reminderButton.frame.maxX + 10
+            reminderButton.frame = CGRect(x: rtl ? side + width - size.width : side, y: titleTop + titleHeight + 2 + (metaHeight - height) / 2, width: size.width, height: height)
+            if rtl { metaEnd = reminderButton.frame.minX - 10 } else { metaStart = reminderButton.frame.maxX + 10 }
         }
-        metaLabel.frame = CGRect(x: metaStart, y: titleTop + titleHeight + 2, width: max(0, side + width - metaStart), height: metaHeight)
+        metaLabel.frame = CGRect(x: metaStart, y: titleTop + titleHeight + 2, width: max(0, metaEnd - metaStart), height: metaHeight)
         if laidOutWidth != bounds.width {
             laidOutWidth = bounds.width
             applyTypography()
@@ -167,7 +171,7 @@ final class MarkdownTextView: UITextView {
         configuration.attributedTitle = title
         configuration.baseForegroundColor = isOverdue ? .systemRed : Theme.accent
         reminderButton.configuration = configuration
-        reminderButton.accessibilityLabel = text.map { "Reminder, \($0)" }
+        reminderButton.accessibilityLabel = text.map { String(localized: "Reminder, \($0)", bundle: .module) }
         setNeedsLayout()
     }
 
@@ -410,12 +414,12 @@ final class MarkdownTextView: UITextView {
     ]
 
     private static let tableEditKeys: [(title: String, input: String, modifiers: UIKeyModifierFlags, edit: TableEdit)] = [
-        ("Add Row Above", UIKeyCommand.inputUpArrow, [.alternate, .command], .addRow(above: true)),
-        ("Add Row Below", UIKeyCommand.inputDownArrow, [.alternate, .command], .addRow(above: false)),
-        ("Add Column Left", UIKeyCommand.inputLeftArrow, [.alternate, .command], .addColumn(left: true)),
-        ("Add Column Right", UIKeyCommand.inputRightArrow, [.alternate, .command], .addColumn(left: false)),
-        ("Delete Row", "\u{8}", [.alternate, .command], .deleteRow),
-        ("Delete Column", "\u{8}", [.control, .command], .deleteColumn),
+        (String(localized: "Add Row Above", bundle: .module), UIKeyCommand.inputUpArrow, [.alternate, .command], .addRow(above: true)),
+        (String(localized: "Add Row Below", bundle: .module), UIKeyCommand.inputDownArrow, [.alternate, .command], .addRow(above: false)),
+        (String(localized: "Add Column Left", bundle: .module), UIKeyCommand.inputLeftArrow, [.alternate, .command], .addColumn(left: true)),
+        (String(localized: "Add Column Right", bundle: .module), UIKeyCommand.inputRightArrow, [.alternate, .command], .addColumn(left: false)),
+        (String(localized: "Delete Row", bundle: .module), "\u{8}", [.alternate, .command], .deleteRow),
+        (String(localized: "Delete Column", bundle: .module), "\u{8}", [.control, .command], .deleteColumn),
     ]
 
     @objc private func moveInGrid(_ sender: UIKeyCommand) {

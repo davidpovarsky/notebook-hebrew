@@ -32,7 +32,7 @@ extension EditorController {
     /// Gives the to-do on a line this date and place, or takes them away. The caret stays where it was in the words.
     @discardableResult
     func setTodoSchedule(line index: Int, due: TodoDue?, place: TodoPlace?) -> Bool {
-        editTodo(line: index, actionName: due == nil && place == nil ? "Remove Reminder" : "Set Reminder") { text, line in
+        editTodo(line: index, actionName: due == nil && place == nil ? String(localized: "Remove Reminder", bundle: .module) : String(localized: "Set Reminder", bundle: .module)) { text, line in
             TodoMarks.change(in: text, content: line.content, due: due, place: place)
         }
     }
@@ -92,7 +92,7 @@ extension EditorController {
             case (.reminder, _), (.date, .due), (.place, .place): break
             default: continue
             }
-            return NSRect(x: rect.minX + TodoPill.gap, y: rect.minY, width: rect.width - TodoPill.gap, height: rect.height)
+            return NSRect(x: rect.minX + (layoutManager.isRightToLeft(at: span.range.location) ? 0 : TodoPill.gap), y: rect.minY, width: rect.width - TodoPill.gap, height: rect.height)
         }
         return todoEnd(line: index).map { NSRect(x: $0.x, y: $0.y - 9, width: 1, height: 18) }
     }
@@ -107,7 +107,8 @@ extension EditorController {
         let used = layoutManager.lineFragmentUsedRect(forGlyphAt: last, effectiveRange: nil)
         let font = (storage.attribute(.font, at: line.content.location < storage.length ? line.content.location : line.range.location, effectiveRange: nil) as? NSFont) ?? EditorStyle.body
         let origin = textOrigin
-        return CGPoint(x: origin.x + used.maxX, y: layoutManager.baseline(forGlyphAt: last, origin: origin) - font.capHeight / 2)
+        let end = layoutManager.isRightToLeft(at: line.content.location) ? used.minX : used.maxX
+        return CGPoint(x: origin.x + end, y: layoutManager.baseline(forGlyphAt: last, origin: origin) - font.capHeight / 2)
     }
 
     /// The to-do whose line a point is on, if it has neither a date nor a place yet and isn't done: the bell shows
@@ -161,7 +162,7 @@ extension EditorController {
         guard glyph < layoutManager.numberOfGlyphs else { return }
         let line = document.lineIndex(containing: layoutManager.characterIndexForGlyph(at: glyph))
         guard let todo = todo(onLine: line) else { return }
-        let item = NSMenuItem(title: todo.due == nil && todo.place == nil ? "Remind Me…" : "Change Reminder…", action: #selector(MarkdownTextView.remindOfTodo(_:)), keyEquivalent: "")
+        let item = NSMenuItem(title: todo.due == nil && todo.place == nil ? String(localized: "Remind Me…", bundle: .module) : String(localized: "Change Reminder…", bundle: .module), action: #selector(MarkdownTextView.remindOfTodo(_:)), keyEquivalent: "")
         item.image = NSImage(systemSymbolName: "bell", accessibilityDescription: nil)
         item.representedObject = line
         menu.insertItem(item, at: 0)
@@ -199,8 +200,8 @@ final class TodoBellButton: NSButton {
         isHidden = true
         image = NSImage(systemSymbolName: "bell", accessibilityDescription: nil)?.withSymbolConfiguration(.init(pointSize: 11, weight: .medium))
         contentTintColor = .tertiaryLabelColor
-        toolTip = "Remind Me"
-        setAccessibilityLabel("Remind Me")
+        toolTip = String(localized: "Remind Me", bundle: .module)
+        setAccessibilityLabel(String(localized: "Remind Me", bundle: .module))
     }
 
     required init?(coder: NSCoder) { fatalError() }

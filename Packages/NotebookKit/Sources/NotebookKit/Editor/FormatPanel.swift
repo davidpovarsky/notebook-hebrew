@@ -33,7 +33,7 @@ struct FormatPanelView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text("Format")
+                Text(String(localized: "Format", bundle: .module))
                     .font(.title2.weight(.bold))
                 Spacer()
                 Button(action: close) {
@@ -43,7 +43,7 @@ struct FormatPanelView: View {
                 }
                 .buttonStyle(.glass)
                 .buttonBorderShape(.circle)
-                .accessibilityLabel("Close")
+                .accessibilityLabel(String(localized: "Close", bundle: .module))
             }
             styles
             ForEach(Self.rows.indices, id: \.self) { index in
@@ -184,7 +184,7 @@ extension EditorController {
         if let popover = host.popoverPresentationController {
             popover.sourceView = textView.headingButton
             popover.sourceRect = textView.headingButton.bounds
-            popover.permittedArrowDirections = [.left, .up, .down]
+            popover.permittedArrowDirections = [.left, .right, .up, .down]
             popover.delegate = PopoverOnPhone.shared
         }
         presenter.present(host, animated: true)

@@ -269,16 +269,16 @@ extension EditorController {
                 menu.addItem(item)
             }
             if let drawing = drawing(at: range) {
-                add("Edit Drawing", #selector(MarkdownTextView.editDrawing(_:)), "pencil.tip.crop.circle", drawing)
+                add(String(localized: "Edit Drawing", bundle: .module), #selector(MarkdownTextView.editDrawing(_:)), "pencil.tip.crop.circle", drawing)
             }
             if let url {
-                add("Quick Look", #selector(MarkdownTextView.quickLookSelection(_:)), "eye", url)
-                add("Show in Finder", #selector(MarkdownTextView.revealSelection(_:)), "folder", url)
+                add(String(localized: "Quick Look", bundle: .module), #selector(MarkdownTextView.quickLookSelection(_:)), "eye", url)
+                add(String(localized: "Show in Finder", bundle: .module), #selector(MarkdownTextView.revealSelection(_:)), "folder", url)
                 menu.addItem(.separator())
             }
-            add("Cut", #selector(NSText.cut(_:)), "scissors")
-            add("Copy", #selector(NSText.copy(_:)), "doc.on.doc")
-            add("Delete", #selector(NSText.delete(_:)), "trash")
+            add(String(localized: "Cut", bundle: .module), #selector(NSText.cut(_:)), "scissors")
+            add(String(localized: "Copy", bundle: .module), #selector(NSText.copy(_:)), "doc.on.doc")
+            add(String(localized: "Delete", bundle: .module), #selector(NSText.delete(_:)), "trash")
             if let delete = menu.items.last {
                 delete.attributedTitle = NSAttributedString(string: delete.title, attributes: [.foregroundColor: NSColor.systemRed, .font: NSFont.menuFont(ofSize: 0)])
             }
@@ -297,7 +297,7 @@ extension EditorController {
     private func addTableItems(to menu: NSMenu, at point: NSPoint) {
         guard case .block(_, let caret) = hitTest(point), gridTable(at: caret) != nil else { return }
         if !NSLocationInRange(caret, NSRange(location: selection.location, length: selection.length + 1)) { setSelection(NSRange(location: caret, length: 0)) }
-        let table = NSMenu(title: "Table")
+        let table = NSMenu(title: String(localized: "Table", bundle: .module))
         for entry in tableEntries() {
             switch entry.kind {
             case .divider:
@@ -311,7 +311,7 @@ extension EditorController {
                 break
             }
         }
-        let item = NSMenuItem(title: "Table", action: nil, keyEquivalent: "")
+        let item = NSMenuItem(title: String(localized: "Table", bundle: .module), action: nil, keyEquivalent: "")
         item.image = NSImage(systemSymbolName: "tablecells", accessibilityDescription: nil)
         item.submenu = table
         menu.addItem(.separator())
@@ -339,7 +339,7 @@ extension EditorController {
                 formatGoesNext = false
                 if item === menu.items.last, let entry = GlassMenu.entry(item) { entries.append(entry) }
                 entries.append(.divider)
-                entries.append(.submenu("Format", "textformat") { [weak self] in
+                entries.append(.submenu(String(localized: "Format", bundle: .module), "textformat") { [weak self] in
                     guard let self else { return [] }
                     return SharedMenus.format(self, styleSize: MenuMetrics.mac.fontSize)
                 })

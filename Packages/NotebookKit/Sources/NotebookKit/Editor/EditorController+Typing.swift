@@ -64,7 +64,7 @@ extension EditorController {
     /// whose last marks went is remembered, so typing a mark next to it brings them back.
     func deleteByRules(forward: Bool) -> Bool {
         guard !isWaitingForText, isInProse, let deletion = MarkdownEditing.deleting(markdownState, forward: forward) else { return false }
-        apply(deletion.state, actionName: "Delete")
+        apply(deletion.state, actionName: String(localized: "Delete", bundle: .module))
         unmarked = deletion.unmarked.map { MarkdownUnmarked(range: $0, text: text) }
         return true
     }
@@ -83,7 +83,7 @@ extension EditorController {
         let state = markdownState
         let restoring = unwrapped.flatMap { $0.style == style && $0.text == state.text ? $0.range : nil }
         let result = MarkdownEditing.toggle(style, in: state, restoring: restoring)
-        apply(result.state, actionName: "Format")
+        apply(result.state, actionName: String(localized: "Format", bundle: .module))
         unwrapped = result.unwrapped.map { MarkdownUnwrapped(style: style, range: $0, text: result.state.text) }
     }
 

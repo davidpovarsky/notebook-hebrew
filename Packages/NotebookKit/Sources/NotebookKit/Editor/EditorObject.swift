@@ -161,7 +161,7 @@ struct TodoPill: Equatable {
             isPlace = true
             // A long name would take a line of its own.
             let name = place.name.count > 26 ? place.name.prefix(24).trimmingCharacters(in: .whitespaces) + "…" : place.name
-            label = place.leaving ? "Leaving " + name : name
+            label = place.leaving ? String(localized: "Leaving \(name)", bundle: .module) : name
             tone = done ? .done : .normal
         }
     }
@@ -270,6 +270,30 @@ enum CalloutStyle {
     }
 
     static func title(_ type: String) -> String {
-        type.prefix(1).uppercased() + type.dropFirst()
+        switch type {
+        case "note": String(localized: "Note", bundle: .module)
+        case "tip": String(localized: "Tip", bundle: .module)
+        case "hint": String(localized: "Hint", bundle: .module)
+        case "success": String(localized: "Success", bundle: .module)
+        case "check", "done": String(localized: "Completed", bundle: .module)
+        case "important": String(localized: "Important", bundle: .module)
+        case "abstract": String(localized: "Abstract", bundle: .module)
+        case "summary", "tldr": String(localized: "Summary", bundle: .module)
+        case "example": String(localized: "Example", bundle: .module)
+        case "warning": String(localized: "Warning", bundle: .module)
+        case "attention": String(localized: "Attention", bundle: .module)
+        case "caution": String(localized: "Caution", bundle: .module)
+        case "danger": String(localized: "Danger", bundle: .module)
+        case "error": String(localized: "Error", bundle: .module)
+        case "failure", "fail": String(localized: "Failure", bundle: .module)
+        case "missing": String(localized: "Missing", bundle: .module)
+        case "bug": String(localized: "Bug", bundle: .module)
+        case "question": String(localized: "Question", bundle: .module)
+        case "help": String(localized: "Help", bundle: .module)
+        case "faq": String(localized: "Frequently Asked Questions", bundle: .module)
+        case "quote", "cite": String(localized: "Quote", bundle: .module)
+        case "sidebar": String(localized: "Sidebar", bundle: .module)
+        default: type.prefix(1).uppercased() + type.dropFirst()
+        }
     }
 }

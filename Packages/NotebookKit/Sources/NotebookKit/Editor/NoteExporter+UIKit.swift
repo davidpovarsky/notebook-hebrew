@@ -17,7 +17,7 @@ public enum NoteExporter {
         guard let data = await pdfData(for: editor, title: title) else { return nil }
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let file = folder.appendingPathComponent((title.isEmpty ? "Untitled" : FileOperations.fileName(from: title)) + ".pdf")
+        let file = folder.appendingPathComponent((title.isEmpty ? String(localized: "Untitled", bundle: .module) : FileOperations.fileName(from: title)) + ".pdf")
         do {
             try data.write(to: file, options: .atomic)
             return file
@@ -117,7 +117,11 @@ public enum NoteExporter {
         copy.editor.layoutManager.invalidateLayout(forCharacterRange: NSRange(location: 0, length: copy.editor.storage.length), actualCharacterRange: nil)
         copy.editor.layoutManager.ensureLayout(for: copy.editor.container)
         let titleFont = EditorStyle.face(26, weight: .bold)
-        let text = NSAttributedString(string: title.isEmpty ? "Untitled" : title, attributes: [.font: titleFont, .foregroundColor: Theme.text])
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .natural
+        paragraph.baseWritingDirection = .natural
+        let text = NSAttributedString(string: title.isEmpty ? String(localized: "Untitled", bundle: .module) : title,
+                                      attributes: [.font: titleFont, .foregroundColor: Theme.text, .paragraphStyle: paragraph])
         return (text, ceil(text.boundingRect(with: CGSize(width: width, height: 400), options: [.usesLineFragmentOrigin], context: nil).height) + 18)
     }
 

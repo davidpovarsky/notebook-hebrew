@@ -103,12 +103,12 @@ enum WritingTool: String, CaseIterable, Identifiable {
         if let command { return command.name }
         if let source { return source.name }
         switch self {
-        case .format: return "Format"
-        case .attach: return "Attach"
-        case .drawing: return "Drawing"
-        case .undo: return "Undo"
-        case .redo: return "Redo"
-        default: return "Remind Me"
+        case .format: return String(localized: "Format", bundle: .module)
+        case .attach: return String(localized: "Attach", bundle: .module)
+        case .drawing: return String(localized: "Drawing", bundle: .module)
+        case .undo: return String(localized: "Undo", bundle: .module)
+        case .redo: return String(localized: "Redo", bundle: .module)
+        default: return String(localized: "Remind Me", bundle: .module)
         }
     }
 
@@ -150,16 +150,16 @@ enum CaretTool: CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .bold: "Bold"
-        case .italic: "Italic"
-        case .strikethrough: "Strikethrough"
-        case .highlight: "Highlight"
-        case .code: "Code"
-        case .remind: "Remind Me"
-        case .outdent: "Outdent"
-        case .indent: "Indent"
-        case .openLink: "Open Link"
-        case .nextCell: "Next Cell"
+        case .bold: String(localized: "Bold", bundle: .module)
+        case .italic: String(localized: "Italic", bundle: .module)
+        case .strikethrough: String(localized: "Strikethrough", bundle: .module)
+        case .highlight: String(localized: "Highlight", bundle: .module)
+        case .code: String(localized: "Code", bundle: .module)
+        case .remind: String(localized: "Remind Me", bundle: .module)
+        case .outdent: String(localized: "Outdent", bundle: .module)
+        case .indent: String(localized: "Indent", bundle: .module)
+        case .openLink: String(localized: "Open Link", bundle: .module)
+        case .nextCell: String(localized: "Next Cell", bundle: .module)
         }
     }
 
@@ -301,7 +301,7 @@ extension WritingBar: UIContextMenuInteractionDelegate {
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
         UIContextMenuConfiguration(actionProvider: { [weak self] _ in
             UIMenu(children: [
-                UIAction(title: "Edit Writing Bar…", image: UIImage(systemName: "slider.horizontal.3")) { _ in self?.editor?.editWritingBar() },
+                UIAction(title: String(localized: "Edit Writing Bar…", bundle: .module), image: UIImage(systemName: "slider.horizontal.3")) { _ in self?.editor?.editWritingBar() },
             ])
         })
     }
@@ -341,8 +341,9 @@ final class WritingBarPresence {
 struct WritingBarView: View {
     let editor: EditorController
     let presence: WritingBarPresence
+    @Environment(\.layoutDirection) private var layoutDirection
     @State private var page = 0
-    @State private var position = ScrollPosition(x: 0)
+    @State private var position = ScrollPosition(edge: .leading)
 
     var body: some View {
         GeometryReader { proxy in
@@ -374,7 +375,8 @@ struct WritingBarView: View {
             // you were on.
             .onChange(of: layout) { _, layout in
                 page = layout.page(page)
-                position.scrollTo(x: CGFloat(page) * layout.toolsWidth)
+                let physicalPage = layoutDirection == .rightToLeft ? layout.pageCount - 1 - page : page
+                position.scrollTo(x: CGFloat(physicalPage) * layout.toolsWidth)
             }
         }
     }
@@ -398,7 +400,8 @@ struct WritingBarView: View {
         .scrollIndicators(.hidden)
         .scrollPosition($position)
         .onScrollGeometryChange(for: Int.self) { geometry in
-            Int((geometry.contentOffset.x / max(1, geometry.containerSize.width)).rounded())
+            let physicalPage = Int((geometry.contentOffset.x / max(1, geometry.containerSize.width)).rounded())
+            return layout.page(layoutDirection == .rightToLeft ? layout.pageCount - 1 - physicalPage : physicalPage)
         } action: { _, shown in
             page = shown
         }
@@ -485,7 +488,7 @@ struct WritingBarView: View {
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(.rect)
-                .accessibilityLabel("Edit Writing Bar")
+                .accessibilityLabel(String(localized: "Edit Writing Bar", bundle: .module))
         }
         .buttonStyle(.plain)
     }
@@ -528,7 +531,7 @@ struct HideKeyboardButton: View {
         }
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .circle)
-        .accessibilityLabel("Hide Keyboard")
+        .accessibilityLabel(String(localized: "Hide Keyboard", bundle: .module))
     }
 }
 

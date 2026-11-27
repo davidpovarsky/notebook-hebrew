@@ -44,7 +44,7 @@ final class DrawingCanvas: PKCanvasView {
         showsHorizontalScrollIndicator = false
         contentInsetAdjustmentBehavior = .never
         // No edge around it, as in Notes: the text around shows where you can draw.
-        accessibilityLabel = "Drawing"
+        accessibilityLabel = String(localized: "Drawing", bundle: .module)
         delegate = events
     }
 

@@ -60,9 +60,9 @@ extension EditorController {
 }
 
 extension MarkdownTextView {
-    override func uppercaseWord(_ sender: Any?) { controller?.transformShownText("Make Upper Case") { $0.uppercased() } }
-    override func lowercaseWord(_ sender: Any?) { controller?.transformShownText("Make Lower Case") { $0.lowercased() } }
-    override func capitalizeWord(_ sender: Any?) { controller?.transformShownText("Capitalize") { $0.capitalized } }
+    override func uppercaseWord(_ sender: Any?) { controller?.transformShownText(String(localized: "Make Upper Case", bundle: .module)) { $0.uppercased() } }
+    override func lowercaseWord(_ sender: Any?) { controller?.transformShownText(String(localized: "Make Lower Case", bundle: .module)) { $0.lowercased() } }
+    override func capitalizeWord(_ sender: Any?) { controller?.transformShownText(String(localized: "Capitalize", bundle: .module)) { $0.capitalized } }
 
     /// Replace and Replace All in the find bar leave alone a match that isn't all shown: in a picture's path or a link's
     /// address, replacing would lose the picture or break the link. `NSTextFinder` asks this before it replaces; with
@@ -82,7 +82,7 @@ extension MarkdownTextView {
             return unsafeBitCast(method, to: Original.self)(self, selector, ranges as NSArray, strings as NSArray)
         }
         if !shown.isEmpty {
-            _ = controller.replace(shown.map { (range: $0.0, replacement: $0.1) }, actionName: ranges.count > 1 ? "Replace All" : "Replace")
+            _ = controller.replace(shown.map { (range: $0.0, replacement: $0.1) }, actionName: ranges.count > 1 ? String(localized: "Replace All", bundle: .module) : String(localized: "Replace", bundle: .module))
         }
         return false
     }

@@ -367,7 +367,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     public func reload(text: String) {
         guard let change = change(to: text) else { return }
         preservingScroll {
-            replace(change.range, with: change.replacement, select: change.caret, actionName: "Change from Another Device")
+            replace(change.range, with: change.replacement, select: change.caret, actionName: String(localized: "Change from Another Device", bundle: .module))
         }
     }
 

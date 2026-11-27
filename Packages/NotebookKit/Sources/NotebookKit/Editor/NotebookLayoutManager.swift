@@ -294,11 +294,16 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
     }
 
     func frontmatterLabel(_ count: Int, attributes: Bool) -> String {
-        if attributes { return count == 1 ? "1 attribute" : "\(count) attributes" }
-        return count == 1 ? "1 property" : "\(count) properties"
+        if attributes { return count == 1 ? String(localized: "1 attribute", bundle: .module) : String(localized: "\(count) attributes", bundle: .module) }
+        return count == 1 ? String(localized: "1 property", bundle: .module) : String(localized: "\(count) properties", bundle: .module)
     }
 
     // MARK: - Geometry
+
+    func isRightToLeft(at index: Int) -> Bool {
+        guard let storage = textStorage, index >= 0, index < storage.length else { return false }
+        return (storage.attribute(.paragraphStyle, at: index, effectiveRange: nil) as? NSParagraphStyle)?.baseWritingDirection == .rightToLeft
+    }
 
     /// Where an object's box is, in the text view's coordinates.
     func rect(forObjectAt index: Int, origin: NSPoint) -> NSRect? {
@@ -386,7 +391,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         }
     }
 
-    /// Where a heading's level shows while the caret is on it: in the margin, left of the text.
+    /// Where a heading's level shows while the caret is on it: in its paragraph's leading margin.
     func headingMarkRect(at index: Int, origin: NSPoint) -> NSRect? {
         guard let storage = textStorage, index < storage.length else { return nil }
         let glyph = glyphIndexForCharacter(at: index)
@@ -394,7 +399,8 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         let line = lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
         let font = (storage.attribute(.font, at: index, effectiveRange: nil) as? NSFont) ?? EditorStyle.body
         let center = baseline(forGlyphAt: glyph, origin: origin) - font.capHeight / 2
-        return NSRect(x: origin.x + line.minX - 34, y: center - 9, width: 24, height: 18)
+        let x = isRightToLeft(at: index) ? line.maxX + 10 : line.minX - 34
+        return NSRect(x: origin.x + x, y: center - 9, width: 24, height: 18)
     }
 
     func drawHeadingMark(_ level: Int, in rect: NSRect) {
@@ -463,10 +469,14 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
     }
 
     private func draw(_ object: EditorObject, range objectRange: NSRange, in rect: NSRect, line: NSRect, baseline: CGFloat, font: NSFont) {
+        let rtl = isRightToLeft(at: objectRange.location)
+        func leading(_ inset: CGFloat, width: CGFloat = 0) -> CGFloat {
+            rtl ? rect.maxX - inset - width : rect.minX + inset
+        }
         switch object.kind {
         case .bullet(let level):
             let size: CGFloat = 5.5
-            let center = CGPoint(x: rect.minX + 9, y: baseline - font.xHeight / 2 - 0.5)
+            let center = CGPoint(x: leading(9), y: baseline - font.xHeight / 2 - 0.5)
             let dot = NSRect(x: center.x - size / 2, y: center.y - size / 2, width: size, height: size)
             Theme.textTertiary.set()
             switch level % 3 {
@@ -481,12 +491,12 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         case .checkbox(let mark):
             // A circle, as in Notes and Reminders.
             let side = EditorStyle.checkboxSide
-            let box = NSRect(x: rect.minX + 1, y: baseline - font.capHeight / 2 - side / 2, width: side, height: side)
+            let box = NSRect(x: leading(1, width: side), y: baseline - font.capHeight / 2 - side / 2, width: side, height: side)
             drawCheckbox(mark, in: box)
 
         case .quoteBar:
             Theme.cardBorder.blended(withFraction: 0.35, of: Theme.textTertiary)?.setFill()
-            NSBezierPath(roundedRect: NSRect(x: rect.minX + 2, y: line.minY, width: 3, height: line.height), xRadius: 1.5, yRadius: 1.5).fill()
+            NSBezierPath(roundedRect: NSRect(x: leading(2, width: 3), y: line.minY, width: 3, height: line.height), xRadius: 1.5, yRadius: 1.5).fill()
 
         case .chipLead(let icon):
             let symbol: String = switch icon {
@@ -496,7 +506,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
             case .embed: "rectangle.on.rectangle"
             }
             drawSymbol(symbol, size: font.pointSize * 0.82, color: icon == .missing ? Theme.textTertiary : Theme.accent,
-                       center: CGPoint(x: rect.minX + 4 + font.pointSize * 0.45, y: baseline - font.capHeight / 2))
+                       center: CGPoint(x: leading(4 + font.pointSize * 0.45), y: baseline - font.capHeight / 2))
 
         case .chipTrail:
             break
@@ -537,9 +547,9 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
                 if size.width > rect.width { size = CGSize(width: rect.width, height: size.height * rect.width / size.width) }
                 image.drawUpright(in: NSRect(x: rect.minX, y: rect.minY + 8, width: size.width, height: size.height))
             case .some(.none):
-                drawPlaceholder("Mermaid diagram couldn't be drawn. Click to edit it.", symbol: "exclamationmark.triangle", in: rect)
+                drawPlaceholder(String(localized: "Mermaid diagram couldn't be drawn. Click to edit it.", bundle: .module), symbol: "exclamationmark.triangle", in: rect)
             case .none:
-                drawPlaceholder("Drawing diagram…", symbol: "point.3.connected.trianglepath.dotted", in: rect)
+                drawPlaceholder(String(localized: "Drawing diagram…", bundle: .module), symbol: "point.3.connected.trianglepath.dotted", in: rect)
             }
 
         case .mathBlock(let tex):
@@ -548,7 +558,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
                 let x = rect.minX + max(0, (rect.width - size.width) / 2)
                 math.image.drawUpright(in: NSRect(x: x, y: rect.minY + 10, width: size.width, height: size.height))
             } else {
-                drawPlaceholder("This formula couldn't be read. Click to edit it.", symbol: "function", in: rect)
+                drawPlaceholder(String(localized: "This formula couldn't be read. Click to edit it.", bundle: .module), symbol: "function", in: rect)
             }
 
         case .mathInline(let tex):
@@ -559,14 +569,14 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
 
         case .callout(let type, let label):
             let color = CalloutStyle.color(type)
-            drawSymbol(CalloutStyle.symbol(type), size: 14, color: color, center: CGPoint(x: rect.minX + 9, y: baseline - font.capHeight / 2), weight: .semibold)
+            drawSymbol(CalloutStyle.symbol(type), size: 14, color: color, center: CGPoint(x: leading(9), y: baseline - font.capHeight / 2), weight: .semibold)
             if let label {
                 let text = NSAttributedString(string: label, attributes: [.font: NSFont.systemFont(ofSize: EditorStyle.bodySize, weight: .semibold), .foregroundColor: color])
-                text.draw(at: CGPoint(x: rect.minX + 24, y: baseline - NSFont.systemFont(ofSize: EditorStyle.bodySize).ascender))
+                text.draw(at: CGPoint(x: leading(24, width: text.size().width), y: baseline - NSFont.systemFont(ofSize: EditorStyle.bodySize).ascender))
             }
 
         case .todoPill(let pill):
-            drawTodoPill(pill, in: rect, baseline: baseline, body: bodyFont(at: objectRange.location))
+            drawTodoPill(pill, in: rect, baseline: baseline, body: bodyFont(at: objectRange.location), rightToLeft: rtl)
 
         case .linkEdit:
             guard !hidesEditingControls else { break }
@@ -584,7 +594,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
 
         case .listNumber(let label):
             let text = NSAttributedString(string: label, attributes: [.font: MarkdownStyler.numberFont, .foregroundColor: Theme.textTertiary])
-            text.draw(at: CGPoint(x: rect.minX, y: baseline - MarkdownStyler.numberFont.ascender))
+            text.draw(at: CGPoint(x: leading(0, width: text.size().width), y: baseline - MarkdownStyler.numberFont.ascender))
 
         case .frontmatter(let count, let attributes):
             let pill = NSRect(x: rect.minX, y: rect.minY, width: rect.width, height: 26)
@@ -608,7 +618,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
     private func drawImage(url: URL?, source: String, range: NSRange, in rect: NSRect, radius: CGFloat) {
         guard let url, !filesOutOfReach, ImageStore.shared.size(of: url) != nil else {
             let name = ((source.removingPercentEncoding ?? source) as NSString).lastPathComponent
-            drawPlaceholder(url == nil && source.hasPrefix("http") ? source : picturesOutOfReach ? name : "Picture not found: \(name)", symbol: "photo", in: rect)
+            drawPlaceholder(url == nil && source.hasPrefix("http") ? source : picturesOutOfReach ? name : String(localized: "Picture not found: \(name)", bundle: .module), symbol: "photo", in: rect)
             return
         }
         let image = ImageStore.shared.image(for: url, width: rect.width) { [weak self] in self?.source?.objectNeedsDisplay(range) }
@@ -645,12 +655,12 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
                                        attributes: [.font: NSFont.systemFont(ofSize: 14, weight: .semibold), .foregroundColor: url == nil ? Theme.textTertiary : Theme.text])
         title.draw(with: NSRect(x: rect.minX + 62, y: rect.minY + 13, width: rect.width - 76, height: 20), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
         guard let url else {
-            NSAttributedString(string: "Not found", attributes: [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: Theme.textTertiary])
+            NSAttributedString(string: String(localized: "Not found", bundle: .module), attributes: [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: Theme.textTertiary])
                 .draw(at: CGPoint(x: rect.minX + 62, y: rect.minY + 37))
             return
         }
         // The kind as a small badge, then size and date, as Lettera shows a file.
-        let kind = url.pathExtension.isEmpty ? "FILE" : url.pathExtension.uppercased()
+        let kind = url.pathExtension.isEmpty ? String(localized: "FILE", bundle: .module) : url.pathExtension.uppercased()
         let badgeText = NSAttributedString(string: kind, attributes: [.font: NSFont.systemFont(ofSize: 10.5, weight: .bold), .foregroundColor: Theme.textSecondary])
         let badgeSize = badgeText.size()
         let badge = NSRect(x: rect.minX + 62, y: rect.minY + 37, width: ceil(badgeSize.width) + 12, height: 18)
@@ -677,7 +687,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         drawSymbol(missing ? "doc.badge.plus" : "doc.text", size: 13, color: missing ? Theme.textTertiary : Theme.accent, center: CGPoint(x: rect.minX + 22, y: rect.minY + 22))
         NSAttributedString(string: url?.deletingPathExtension().lastPathComponent ?? target, attributes: [.font: NSFont.systemFont(ofSize: 14, weight: .semibold), .foregroundColor: missing ? Theme.textTertiary : Theme.text])
             .draw(with: NSRect(x: rect.minX + 36, y: rect.minY + 13, width: rect.width - 52, height: 20), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
-        var excerpt = missing ? "This note doesn't exist yet. Click to create it." : ""
+        var excerpt = missing ? String(localized: "This note doesn't exist yet. Click to create it.", bundle: .module) : ""
         if let url, !filesOutOfReach, let text = source?.noteText(for: url), NoteSyntax(url: url) == .asciidoc {
             // AsciiDoc's markup would read badly, as the Markdown left in below doesn't: its first lines as plain text.
             excerpt = NotePoints.beginning(of: text, title: url.deletingPathExtension().lastPathComponent, maximumLength: 240, syntax: .asciidoc)
@@ -696,7 +706,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
 
     /// The capsule after a to-do's words: its symbol and words in the accent colour on a tint of it, as a link to a
     /// note is, centred on the line's letters.
-    private func drawTodoPill(_ pill: TodoPill, in rect: NSRect, baseline: CGFloat, body: NSFont) {
+    private func drawTodoPill(_ pill: TodoPill, in rect: NSRect, baseline: CGFloat, body: NSFont, rightToLeft: Bool) {
         let font = TodoPill.font(for: body)
         let color: NSColor = switch pill.tone {
         case .normal: Theme.accent
@@ -706,14 +716,17 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         }
         let height = ceil(font.ascender - font.descender) + 5
         let middle = baseline - body.capHeight / 2
-        let capsule = NSRect(x: rect.minX + TodoPill.gap, y: (middle - height / 2).rounded(), width: rect.width - TodoPill.gap - 1, height: height)
+        let capsule = NSRect(x: rect.minX + (rightToLeft ? 1 : TodoPill.gap), y: (middle - height / 2).rounded(), width: rect.width - TodoPill.gap - 1, height: height)
         let isDark = source?.isDarkAppearance == true
         (pill.tone == .done || pill.tone == .quiet ? Theme.control : color.withAlphaComponent(isDark ? 0.18 : 0.12)).setFill()
         NSBezierPath(roundedRect: capsule, xRadius: height / 2, yRadius: height / 2).fill()
         let symbolSize = pill.symbolSize(font)
-        drawSymbol(pill.symbol, size: symbolSize * 0.82, color: color, center: CGPoint(x: capsule.minX + TodoPill.padding + symbolSize / 2 + 1, y: middle), weight: .semibold)
+        let labelIsRTL = NoteTextDirection.firstStrong(in: pill.label) == .rightToLeft
+        let symbolX = labelIsRTL ? capsule.maxX - TodoPill.padding - symbolSize / 2 - 1 : capsule.minX + TodoPill.padding + symbolSize / 2 + 1
+        drawSymbol(pill.symbol, size: symbolSize * 0.82, color: color, center: CGPoint(x: symbolX, y: middle), weight: .semibold)
         let words = NSAttributedString(string: pill.label, attributes: [.font: font, .foregroundColor: color])
-        words.draw(at: CGPoint(x: capsule.minX + TodoPill.padding + symbolSize + 2 + TodoPill.spacing, y: middle - font.capHeight / 2 - font.ascender + font.capHeight))
+        let wordsX = labelIsRTL ? capsule.minX + TodoPill.padding : capsule.minX + TodoPill.padding + symbolSize + 2 + TodoPill.spacing
+        words.draw(at: CGPoint(x: wordsX, y: middle - font.capHeight / 2 - font.ascender + font.capHeight))
     }
 
     private func drawPlaceholder(_ text: String, symbol: String, in rect: NSRect) {

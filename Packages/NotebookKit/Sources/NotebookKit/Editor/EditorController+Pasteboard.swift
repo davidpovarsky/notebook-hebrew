@@ -62,7 +62,7 @@ extension EditorController {
         let pasteboard = appPasteboard
         pasteboard.clearContents()
         pasteboard.writeObjects([pasteboardItem(for: clipping)])
-        if cut { replace(clipping.range, with: "", select: NSRange(location: clipping.range.location, length: 0), actionName: "Cut") }
+        if cut { replace(clipping.range, with: "", select: NSRange(location: clipping.range.location, length: 0), actionName: String(localized: "Cut", bundle: .module)) }
         return true
     }
 
@@ -172,7 +172,7 @@ extension EditorController {
             return true
         }
         if pasteDocument(adjusted, at: target) { return true }
-        replace(target, with: adjusted, select: NSRange(location: target.location + (adjusted as NSString).length, length: 0), actionName: "Paste")
+        replace(target, with: adjusted, select: NSRange(location: target.location + (adjusted as NSString).length, length: 0), actionName: String(localized: "Paste", bundle: .module))
         return true
     }
 
@@ -220,7 +220,7 @@ extension EditorController {
             if isOnObjectLine(target) {
                 insertOnOwnLines(text, at: target)
             } else {
-                replace(target, with: text, select: NSRange(location: target.location + (text as NSString).length, length: 0), actionName: "Paste")
+                replace(target, with: text, select: NSRange(location: target.location + (text as NSString).length, length: 0), actionName: String(localized: "Paste", bundle: .module))
             }
         }
         if !blocks.isEmpty { insertOnOwnLines(blocks.joined(separator: "\n"), at: inline.isEmpty ? target : selection) }
@@ -263,10 +263,10 @@ extension EditorController {
            !nsText.substring(with: target).contains("\n") {
             let label = nsText.substring(with: target)
             let link = NoteMarkup.link(trimmed, text: label, syntax: syntax)
-            replace(target, with: link, select: NSRange(location: target.location + (link as NSString).length, length: 0), actionName: "Add Link")
+            replace(target, with: link, select: NSRange(location: target.location + (link as NSString).length, length: 0), actionName: String(localized: "Add Link", bundle: .module))
             return
         }
-        replace(target, with: normalized, select: NSRange(location: target.location + (normalized as NSString).length, length: 0), actionName: "Paste")
+        replace(target, with: normalized, select: NSRange(location: target.location + (normalized as NSString).length, length: 0), actionName: String(localized: "Paste", bundle: .module))
     }
 
     /// Puts Markdown for a picture or file on lines of its own.
@@ -286,7 +286,7 @@ extension EditorController {
         }
         if range.location > line.location { text = "\n" + text }
         if range.upperBound < lineEnd { text += "\n" }
-        replace(range, with: text, select: NSRange(location: range.location + (text as NSString).length, length: 0), actionName: "Insert")
+        replace(range, with: text, select: NSRange(location: range.location + (text as NSString).length, length: 0), actionName: String(localized: "Insert", bundle: .module))
     }
 
     /// Whether a place is on the line of a picture, a file's card or another block drawn in place of its Markdown.
@@ -319,14 +319,14 @@ extension EditorController {
         let text = copyAssets(in: pasted.text, from: source)
         leaveTitle()
         if isBlank(outside: NSRange(location: 0, length: 0)) {
-            replace(NSRange(location: 0, length: storage.length), with: text, select: NSRange(location: (text as NSString).length, length: 0), actionName: "Paste")
+            replace(NSRange(location: 0, length: storage.length), with: text, select: NSRange(location: (text as NSString).length, length: 0), actionName: String(localized: "Paste", bundle: .module))
             return true
         }
         // Before what the note had, on lines of its own, after its front matter, which has to stay at the top.
         let frontMatter = document.lines.last { $0.kind == .frontmatterDelimiter }
         let start = frontMatter?.fullRange.upperBound ?? 0
         let lines = (frontMatter?.breakLength == 0 ? "\n" : "") + (text.hasSuffix("\n") ? String(text.dropLast()) : text)
-        replace(NSRange(location: start, length: 0), with: lines + "\n", select: NSRange(location: start + (lines as NSString).length, length: 0), actionName: "Paste")
+        replace(NSRange(location: start, length: 0), with: lines + "\n", select: NSRange(location: start + (lines as NSString).length, length: 0), actionName: String(localized: "Paste", bundle: .module))
         return true
     }
 
@@ -339,7 +339,7 @@ extension EditorController {
             commitTitle()
         }
         replace(NSRange(location: 0, length: storage.length), with: pasted.text, select: NSRange(location: (pasted.text as NSString).length, length: 0),
-                actionName: "Paste")
+                actionName: String(localized: "Paste", bundle: .module))
         return true
     }
 
@@ -347,7 +347,10 @@ extension EditorController {
     /// as its placeholder.
     private var hasTitle: Bool {
         let title = titleText.trimmingCharacters(in: .whitespacesAndNewlines)
-        return !title.isEmpty && title.range(of: "^Untitled( [0-9]+)?$", options: .regularExpression) == nil
+        let placeholders = ["Untitled", String(localized: "Untitled", bundle: .module)]
+        return !title.isEmpty && !placeholders.contains { base in
+            title.range(of: "^" + NSRegularExpression.escapedPattern(for: base) + "( [0-9]+)?$", options: .regularExpression) != nil
+        }
     }
 
     /// Whether the text has nothing but spaces and empty lines around `range`.
@@ -414,8 +417,9 @@ extension EditorController {
         let encoded = isPhoto ? image.jpegData(compressionQuality: 0.85) : image.pngData()
         #endif
         let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
-        let note = delegate?.editorNoteName(self) ?? "Picture"
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd HH.mm.ss"
+        let note = delegate?.editorNoteName(self) ?? String(localized: "Picture", bundle: .module)
         let name = "\(note) \(formatter.string(from: Date())).\(isPhoto ? "jpg" : "png")"
         guard let destination = uniqueAssetURL(named: name), let data = encoded else { return nil }
         var written = false
