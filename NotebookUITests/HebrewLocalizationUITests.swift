@@ -1,0 +1,112 @@
+import XCTest
+
+/// Exercises the actual localized app on both device families, including a mixed-language file save/reopen.
+final class HebrewLocalizationUITests: XCTestCase {
+    private var app: XCUIApplication!
+    private var commands = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("hebrew-commands-\(UUID().uuidString).txt")
+
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = UIDevice.current.userInterfaceIdiom == .pad ? .landscapeLeft : .portrait
+    }
+
+    override func tearDown() {
+        app?.terminate()
+        try? FileManager.default.removeItem(at: commands)
+        try? FileManager.default.removeItem(at: commands.appendingPathExtension("log"))
+        super.tearDown()
+    }
+
+    func testHebrewHomeAndLeadingLayout() {
+        launch(language: "he", locale: "he_IL")
+        let todos = element(beginning: "משימות")
+        let favorites = element(beginning: "מועדפים")
+        XCTAssertTrue(todos.waitForExistence(timeout: 45), app.debugDescription)
+        XCTAssertTrue(favorites.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertFalse(app.buttons["Settings"].exists)
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            XCTAssertGreaterThan(todos.frame.midX, favorites.frame.midX, "The first home tile belongs on the leading (right) side in Hebrew.")
+        } else {
+            let personal = element(beginning: "אישי")
+            XCTAssertTrue(personal.waitForExistence(timeout: 15), app.debugDescription)
+            XCTAssertGreaterThan(personal.frame.midX, app.windows.firstMatch.frame.midX, "The sidebar belongs on the right in Hebrew.")
+        }
+        screenshot("hebrew-home")
+    }
+
+    func testMixedHebrewEnglishNoteSurvivesEditingAndReopening() {
+        launch(language: "he", locale: "he_IL")
+        XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45), app.debugDescription)
+        remote("open טיולים/טיול לירושלים.md")
+        remote("wait 1")
+        let before = remote("text")
+        XCTAssertTrue(before.contains("# טיול לירושלים"), before)
+        XCTAssertTrue(before.contains("A short English paragraph stays left to right."), before)
+        remote("select \((before as NSString).length) 0")
+        remote("focus end")
+        remote("type \\nשורת בדיקה Hebrew 123")
+        remote("blurall")
+        XCTAssertTrue(remote("text").contains("שורת בדיקה Hebrew 123"))
+        screenshot("hebrew-mixed-editor")
+        remote("close")
+        remote("wait 1")
+        remote("open טיולים/טיול לירושלים.md")
+        remote("wait 1")
+        XCTAssertTrue(remote("text").contains("שורת בדיקה Hebrew 123"), "The mixed-language edit must be saved to the file.")
+    }
+
+    func testEnglishRemainsAvailable() {
+        launch(language: "en", locale: "en_US")
+        XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45), app.debugDescription)
+        XCTAssertTrue(element(beginning: "Favorites").waitForExistence(timeout: 15), app.debugDescription)
+        remote("open Travel/Kyoto trip.md")
+        remote("wait 1")
+        XCTAssertTrue(remote("text").contains("Five days in October."))
+        screenshot("english-editor-regression")
+    }
+
+    private func launch(language: String, locale: String) {
+        FileManager.default.createFile(atPath: commands.path, contents: nil)
+        app = XCUIApplication()
+        app.launchArguments = ["-NotebookLibrary", "~/Documents/HebrewAcceptance-\(UUID().uuidString)",
+                               "-NotebookLibraryName", language == "he" ? "הספרייה שלי" : "Library",
+                               "-NotebookDemo", "YES", "-NotebookTips", "hide",
+                               "-AppleLanguages", "(\(language))", "-AppleLocale", locale,
+                               "-debugCommandFile", commands.path]
+        app.launch()
+    }
+
+    private func element(beginning label: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
+    }
+
+    private func screenshot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    @discardableResult
+    private func remote(_ command: String, file: StaticString = #filePath, line: UInt = #line) -> String {
+        let log = commands.appendingPathExtension("log")
+        let before = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+        let handle = try? FileHandle(forWritingTo: commands)
+        handle?.seekToEndOfFile()
+        handle?.write(Data((command + "\nwait 0.3\n").utf8))
+        try? handle?.close()
+        let deadline = Date().addingTimeInterval(20)
+        while Date() < deadline {
+            let now = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+            let added = String(now.dropFirst(before.count))
+            if let start = added.range(of: "> \(command)\n"),
+               let end = added.range(of: "> wait 0.3", range: start.upperBound..<added.endIndex) {
+                return String(added[start.upperBound..<end.lowerBound]).trimmingCharacters(in: .newlines)
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        XCTFail("No debug response to \(command)", file: file, line: line)
+        return ""
+    }
+}
