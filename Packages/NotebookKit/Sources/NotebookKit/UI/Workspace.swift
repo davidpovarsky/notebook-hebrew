@@ -1990,7 +1990,8 @@ public final class Workspace: NSObject {
     /// another folder (`source`), the pictures it shows are copied along. The task gives where it was made.
     @discardableResult
     public func newNote(in folder: URL? = nil, title: String? = nil, text: String = "", assetsFrom source: URL? = nil,
-                        actionName: String = String(localized: "New Note", bundle: .module)) -> Task<URL?, Never> {
+                        actionName: String? = nil) -> Task<URL?, Never> {
+        let actionName = actionName ?? String(localized: "New Note", bundle: .module)
         let folder = folder ?? folderForNewNote
         // The default folder gone from the disk, thrown away in the Finder, say: the note goes to the Inbox instead.
         let inbox = folder.flatMap { folder in chosenDefaultFolder.map { FileNode.samePath(URL(fileURLWithPath: $0), folder) } == true ? inboxFolder : nil }
