@@ -49,10 +49,10 @@ extension Workspace {
     private func askBeforeTrashing(_ url: URL, next: URL?) {
         #if os(macOS)
         let alert = NSAlert()
-        alert.messageText = "Move “\(Self.shownName(url))” to the Trash?"
-        alert.informativeText = "You can put it back with Undo, or from the Trash in the Finder."
-        alert.addButton(withTitle: "Move to Trash").hasDestructiveAction = true
-        alert.addButton(withTitle: "Cancel")
+        alert.messageText = String(localized: "Move “\(Self.shownName(url))” to the Trash?", bundle: .module)
+        alert.informativeText = String(localized: "You can put it back with Undo, or from the Trash in the Finder.", bundle: .module)
+        alert.addButton(withTitle: String(localized: "Move to Trash", bundle: .module)).hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Cancel", bundle: .module))
         present(alert) { [weak self] response in
             guard let self else { return }
             askingBeforeTrashing.remove(url.standardizedFileURL.path)

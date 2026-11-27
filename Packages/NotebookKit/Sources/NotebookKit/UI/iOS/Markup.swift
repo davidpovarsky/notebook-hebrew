@@ -65,7 +65,7 @@ enum Markup {
             do {
                 try FileManager.default.copyItem(at: modifiedContentsURL, to: copy)
             } catch {
-                workspace?.report("Your markup couldn’t be saved in “\(url.lastPathComponent)”.", error.localizedDescription)
+                workspace?.report(String(localized: "Your markup couldn’t be saved in “\(url.lastPathComponent)”.", bundle: .module), error.localizedDescription)
                 return
             }
             Task.detached(priority: .userInitiated) { [weak workspace] in
@@ -81,7 +81,7 @@ enum Markup {
                 }
                 if let error = failure ?? coordination {
                     await MainActor.run {
-                        workspace?.report("Your markup couldn’t be saved in “\(url.lastPathComponent)”.", error.localizedDescription)
+                        workspace?.report(String(localized: "Your markup couldn’t be saved in “\(url.lastPathComponent)”.", bundle: .module), error.localizedDescription)
                     }
                 }
             }

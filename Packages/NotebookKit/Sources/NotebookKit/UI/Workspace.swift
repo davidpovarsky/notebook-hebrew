@@ -641,27 +641,27 @@ public final class Workspace: NSObject {
     /// Says why a folder from another app can't be shown: that app gave Notebook no folder for it.
     private func reportNoFolder(_ name: String) {
         #if os(macOS)
-        let device = "on this Mac"
+        let device = String(localized: "on this Mac", bundle: .module)
         #else
         let device = Location.onDeviceName
         #endif
-        reportInFront("Notebook can’t open “\(name)”.", Self.noFolderReason + " Choose a folder in iCloud Drive or \(device) instead."
+        reportInFront(String(localized: "Notebook can’t open “\(name)”.", bundle: .module), Self.noFolderReason + String(localized: " Choose a folder in iCloud Drive or \(device) instead.", bundle: .module)
                       + Self.singleFilesHint)
     }
 
     /// The same for a location in the sidebar from before Notebook looked, with a button that takes it out of the
     /// sidebar there and then, rather than sending you to its menu.
     func unreadable(_ location: Location) -> Problem {
-        Problem(title: "Notebook can’t read “\(location.name)”.", message: Self.noFolderReason + " Removing it from the sidebar deletes nothing."
+        Problem(title: String(localized: "Notebook can’t read “\(location.name)”.", bundle: .module), message: Self.noFolderReason + String(localized: " Removing it from the sidebar deletes nothing.", bundle: .module)
                 + Self.singleFilesHint, removableLocation: location.id)
     }
 
-    private static let noFolderReason = "The app it comes from gives other apps only single files, not folders, so Notebook can’t "
-        + "see what’s in it. Nextcloud is one of these apps."
+    private static let noFolderReason = String(localized: "The app it comes from gives other apps only single files, not folders, so Notebook can’t ", bundle: .module)
+        + String(localized: "see what’s in it. Nextcloud is one of these apps.", bundle: .module)
 
     /// What such an app does give: its files, which Open File keeps on their own (`Workspace+KeptFiles`).
     #if os(iOS)
-    private static let singleFilesHint = " To keep its notes in Notebook one by one, use Open File."
+    private static let singleFilesHint = String(localized: " To keep its notes in Notebook one by one, use Open File.", bundle: .module)
     #else
     private static let singleFilesHint = ""
     #endif
@@ -723,15 +723,15 @@ public final class Workspace: NSObject {
     /// Asks for iCloud Drive (or another folder) and adds it.
     public func chooseLocation(iCloud: Bool) {
         let start = iCloud ? URL(fileURLWithPath: Location.iCloudDrivePath, isDirectory: true) : FileManager.default.homeDirectoryForCurrentUser
-        guard let url = LocationStore.choose(startingIn: start, message: iCloud ? "Click Open to show iCloud Drive in Notebook." : nil) else { return }
+        guard let url = LocationStore.choose(startingIn: start, message: iCloud ? String(localized: "Click Open to show iCloud Drive in Notebook.", bundle: .module) : nil) else { return }
         addLocation(url)
     }
 
     /// Asks where to put the sample notes, since the sandbox writes only where you chose, and makes them there.
     func chooseSampleNotesFolder() {
         guard let url = LocationStore.choose(startingIn: FileManager.default.homeDirectoryForCurrentUser,
-                                             message: "Choose where to put the sample notes. Notebook makes a folder Sample Notes there.",
-                                             prompt: "Make Sample Notes") else { return }
+                                             message: String(localized: "Choose where to put the sample notes. Notebook makes a folder Sample Notes there.", bundle: .module),
+                                             prompt: String(localized: "Make Sample Notes", bundle: .module)) else { return }
         addSampleNotes(in: url)
     }
     #endif
@@ -1395,7 +1395,7 @@ public final class Workspace: NSObject {
             dropFromUndo(made)
             change = nil
         } else {
-            change = keepForUndo(FileChange(.trash, "Delete Empty Note", from: url))
+            change = keepForUndo(FileChange(.trash, String(localized: "Delete Empty Note", bundle: .module), from: url))
         }
         // Out of Recent, the folder's count and search; on iPhone and iPad out of the lists too. At once, or back on the
         // iPhone once the screen under the note is in view: what changes while it is out of sight just is so when it
@@ -1518,18 +1518,18 @@ public final class Workspace: NSObject {
     /// The line under a note's title, here and in Quick Look (NotePreview).
     static func meta(modified: Date?) -> String {
         guard let modified else { return "" }
-        return "Edited " + relative(modified)
+        return String(localized: "Edited ", bundle: .module) + relative(modified)
     }
 
     static func relative(_ date: Date) -> String {
         let calendar = Calendar.current
-        let time = date.formatted(date: .omitted, time: .shortened)
-        if calendar.isDateInToday(date) { return "today at \(time)" }
-        if calendar.isDateInYesterday(date) { return "yesterday at \(time)" }
+        let time = date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale))
+        if calendar.isDateInToday(date) { return String(localized: "today at \(time)", bundle: .module) }
+        if calendar.isDateInYesterday(date) { return String(localized: "yesterday at \(time)", bundle: .module) }
         if let days = calendar.dateComponents([.day], from: date, to: Date()).day, days < 7 {
-            return date.formatted(.dateTime.weekday(.wide)) + " at \(time)"
+            return date.formatted(.dateTime.locale(NotebookLocalization.locale).weekday(.wide)) + String(localized: " at \(time)", bundle: .module)
         }
-        return date.formatted(date: .abbreviated, time: .shortened)
+        return date.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: NotebookLocalization.locale))
     }
 
     var canGoBack: Bool { historyIndex > 0 }
@@ -1990,7 +1990,7 @@ public final class Workspace: NSObject {
     /// another folder (`source`), the pictures it shows are copied along. The task gives where it was made.
     @discardableResult
     public func newNote(in folder: URL? = nil, title: String? = nil, text: String = "", assetsFrom source: URL? = nil,
-                        actionName: String = "New Note") -> Task<URL?, Never> {
+                        actionName: String = String(localized: "New Note", bundle: .module)) -> Task<URL?, Never> {
         let folder = folder ?? folderForNewNote
         // The default folder gone from the disk, thrown away in the Finder, say: the note goes to the Inbox instead.
         let inbox = folder.flatMap { folder in chosenDefaultFolder.map { FileNode.samePath(URL(fileURLWithPath: $0), folder) } == true ? inboxFolder : nil }
@@ -2011,14 +2011,14 @@ public final class Workspace: NSObject {
                 }
                 // An empty note is written in what the folder's notes are; text from elsewhere is Markdown.
                 let syntax = text.isEmpty ? FileOperations.syntaxForNewNote(in: folder) : .markdown
-                guard let made = FileOperations.createNote(in: folder, title: title ?? "Untitled", text: text, syntax: syntax) else { return nil }
+                guard let made = FileOperations.createNote(in: folder, title: title ?? String(localized: "Untitled", bundle: .module), text: text, syntax: syntax) else { return nil }
                 return (made.url, folder, FileNode.listing(of: made.url), made.madeFolder ? FileNode.listing(of: folder) ?? FileNode.Listing(url: folder, kind: .folder) : nil,
                         FileSnapshot(of: made.url))
             }.value
             change.made = made?.snapshot
             changeDone(change, to: made?.url)
             guard let made else {
-                report("The note couldn’t be made.", "Notebook can’t write in “\(folderName(chosen))”.")
+                report(String(localized: "The note couldn’t be made.", bundle: .module), String(localized: "Notebook can’t write in “\(folderName(chosen))”.", bundle: .module))
                 return nil
             }
             // The Inbox, made for the first note in it, shows too.
@@ -2043,7 +2043,7 @@ public final class Workspace: NSObject {
         let inbox = folder.flatMap { folder in chosenDefaultFolder.map { FileNode.samePath(URL(fileURLWithPath: $0), folder) } == true ? inboxFolder : nil }
         let paper = paper ?? NotebookSettings.shared.paper
         let size = NotebookSettings.shared.paperSize.size
-        let change = keepForUndo(FileChange(.make, "New Handwritten Note"))
+        let change = keepForUndo(FileChange(.make, String(localized: "New Handwritten Note", bundle: .module)))
         return changeFiles { [self] follow in
             guard let chosen = folder.map(follow) else {
                 dropFromUndo(change)
@@ -2059,7 +2059,7 @@ public final class Workspace: NSObject {
             change.made = made?.snapshot
             changeDone(change, to: made?.url)
             guard let made else {
-                report("The handwritten note couldn’t be made.", "Notebook can’t write in “\(folderName(chosen))”.")
+                report(String(localized: "The handwritten note couldn’t be made.", bundle: .module), String(localized: "Notebook can’t write in “\(folderName(chosen))”.", bundle: .module))
                 return nil
             }
             let folder = made.folder
@@ -2103,8 +2103,8 @@ public final class Workspace: NSObject {
         #endif
         guard let parent = (parent ?? selectedFolder ?? currentURL?.deletingLastPathComponent() ?? locations.first?.url)?.standardizedFileURL else { return }
         let chosen = name.map(FileOperations.fileName(from:)) ?? ""
-        let name = chosen.isEmpty ? "New Folder" : chosen
-        let change = keepForUndo(FileChange(.make, "New Folder"))
+        let name = chosen.isEmpty ? String(localized: "New Folder", bundle: .module) : chosen
+        let change = keepForUndo(FileChange(.make, String(localized: "New Folder", bundle: .module)))
         changeFiles { [self] follow in
             let parent = follow(parent)
             let made = await Task.detached(priority: .userInitiated) { () -> (url: URL, listing: FileNode.Listing?, snapshot: FileSnapshot?)? in
@@ -2113,7 +2113,7 @@ public final class Workspace: NSObject {
             change.made = made?.snapshot
             changeDone(change, to: made?.url)
             guard let made else {
-                return report("The folder couldn’t be made.", "Notebook can’t write in “\(folderName(parent))”.")
+                return report(String(localized: "The folder couldn’t be made.", bundle: .module), String(localized: "Notebook can’t write in “\(folderName(parent))”.", bundle: .module))
             }
             let url = made.url
             // In the sidebar at once, however long reading its folder takes in iCloud, with its dates: where the newest
@@ -2151,7 +2151,7 @@ public final class Workspace: NSObject {
             newNames[key] = shown
             sidebarShowName(of: url)
         }
-        let change = keepForUndo(FileChange(.move, "Rename", from: url))
+        let change = keepForUndo(FileChange(.move, String(localized: "Rename", bundle: .module), from: url))
         change.updatesLinks = updatingLinks
         return changeFiles { [self] follow in
             let url = follow(url)
@@ -2189,7 +2189,7 @@ public final class Workspace: NSObject {
             NoteDocument.endMoving(documents, from: url, to: nil)
             PDFDrawingSession.endMoving(drawings, from: url, to: nil)
             let shown = fileName && isNote ? (name as NSString).deletingPathExtension : name
-            report("The name “\(shown)” is already taken.", "Please choose a different name.")
+            report(String(localized: "The name “\(shown)” is already taken.", bundle: .module), String(localized: "Please choose a different name.", bundle: .module))
             return nil
         }
         moved(url, to: renamed, listing: result?.listing, document: document, documents: documents, drawings: drawings)
@@ -2209,7 +2209,7 @@ public final class Workspace: NSObject {
     @discardableResult
     func move(_ url: URL, into folder: URL) -> Task<URL?, Never> {
         guard !isLinkedFolder(url) else { beep(); return Task { nil } }
-        let change = keepForUndo(FileChange(.move, "Move", from: url))
+        let change = keepForUndo(FileChange(.move, String(localized: "Move", bundle: .module), from: url))
         return changeFiles { [self] follow in
             let url = follow(url)
             let moved = await moveNow(url, into: follow(folder), change: change)
@@ -2341,7 +2341,7 @@ public final class Workspace: NSObject {
 
     /// Files from outside the locations, copied into a folder.
     private func copy(_ copies: [URL], into folder: URL) {
-        let changes = copies.map { _ in keepForUndo(FileChange(.make, "Copy")) }
+        let changes = copies.map { _ in keepForUndo(FileChange(.make, String(localized: "Copy", bundle: .module))) }
         changeFiles { [self] follow in
             let folder = follow(folder)
             let sources = copies.map(follow)
@@ -2382,7 +2382,7 @@ public final class Workspace: NSObject {
             var folders = target.folders.map { (url: $0.url, name: $0.name, depth: $0.depth) }
             if number == 0, let inbox, !folders.contains(where: { FileNode.samePath($0.url, inbox) }) {
                 let place = folders.firstIndex { $0.depth == 0 && $0.name.localizedStandardCompare("Inbox") == .orderedDescending } ?? folders.endIndex
-                folders.insert((inbox, "Inbox", 0), at: place)
+                folders.insert((inbox, String(localized: "Inbox", bundle: .module), 0), at: place)
             }
             return (target.location, folders)
         }
@@ -2439,9 +2439,9 @@ public final class Workspace: NSObject {
         #if os(macOS)
         // Trashed from its own window, which closes: Undo is the main window's, and opens the window again.
         let closing = keyFileWindow.map { FileNode.isSameOrInside($0.url, url) } == true
-        let change = keepForUndo(FileChange(.trash, "Move to Trash", from: url), in: closing ? mainUndoManager : nil)
+        let change = keepForUndo(FileChange(.trash, String(localized: "Move to Trash", bundle: .module), from: url), in: closing ? mainUndoManager : nil)
         #else
-        let change = keepForUndo(FileChange(.trash, "Move to Trash", from: url))
+        let change = keepForUndo(FileChange(.trash, String(localized: "Move to Trash", bundle: .module), from: url))
         let open = currentURL.flatMap { FileNode.isSameOrInside($0, url) ? $0 : nil }
         if open != nil { closeThrownAway() }
         beginLeaving(url)
@@ -2517,7 +2517,7 @@ public final class Workspace: NSObject {
     /// Deletes for good, after you agreed to it: only where there is no Recently Deleted. Undo still brings it back
     /// while Notebook is open. It is out of the lists until it is done.
     func deleteImmediately(_ url: URL) {
-        let change = keepForUndo(FileChange(.trash, "Delete", from: url))
+        let change = keepForUndo(FileChange(.trash, String(localized: "Delete", bundle: .module), from: url))
         change.forGood = true
         beginLeaving(url)
         changeFiles { [self] follow in
@@ -2614,7 +2614,7 @@ public final class Workspace: NSObject {
     @discardableResult
     func duplicate(_ url: URL) -> Task<URL?, Never> {
         guard !isLinkedFolder(url) else { beep(); return Task { nil } }
-        let change = keepForUndo(FileChange(.make, "Duplicate"))
+        let change = keepForUndo(FileChange(.make, String(localized: "Duplicate", bundle: .module)))
         return changeFiles { [self] follow in
             let url = follow(url)
             let result = await Task.detached(priority: .userInitiated) { () -> (url: URL, listing: FileNode.Listing?, snapshot: FileSnapshot?)? in
@@ -2731,8 +2731,8 @@ public final class Workspace: NSObject {
     /// The open file's name as you read it: notes without their extension.
     var currentTitle: String {
         if showsTodos { return todosTitle }
-        if showsFavorites { return "Favorites" }
-        guard let currentURL else { return "Notebook" }
+        if showsFavorites { return String(localized: "Favorites", bundle: .module) }
+        guard let currentURL else { return String(localized: "Notebook", bundle: .module) }
         if let name = newName(for: currentURL) { return name }
         return FileKind(url: currentURL, isDirectory: false) == .note ? currentURL.deletingPathExtension().lastPathComponent : currentURL.lastPathComponent
     }
@@ -2803,8 +2803,8 @@ public final class Workspace: NSObject {
         alert.messageText = problem.title
         alert.informativeText = problem.message
         if problem.removableLocation != nil {
-            alert.addButton(withTitle: "Remove from Sidebar").hasDestructiveAction = true
-            alert.addButton(withTitle: "Keep")
+            alert.addButton(withTitle: String(localized: "Remove from Sidebar", bundle: .module)).hasDestructiveAction = true
+            alert.addButton(withTitle: String(localized: "Keep", bundle: .module))
         }
         present(alert) { [weak self] in self?.answer(problem, removing: problem.removableLocation != nil && $0 == .alertFirstButtonReturn) }
         #else
@@ -3007,7 +3007,7 @@ extension Workspace: EditorControllerDelegate {
     }
 
     public func editor(_ editor: EditorController, askToWriteIn folder: URL) async -> Bool {
-        await FolderAccess.ask(for: folder, to: "keep this note's pictures and drawings next to it")
+        await FolderAccess.ask(for: folder, to: String(localized: "keep this note's pictures and drawings next to it", bundle: .module))
     }
     #endif
 
@@ -3028,7 +3028,7 @@ extension Workspace: EditorControllerDelegate {
         if !FolderAccess.mayWrite(in: folder) {
             let url = note.url
             Task {
-                let given = await FolderAccess.ask(for: folder, to: "rename this note")
+                let given = await FolderAccess.ask(for: folder, to: String(localized: "rename this note", bundle: .module))
                 if self.note === note {
                     if given { self.editor(editor, commitTitle: title) } else { editor.setTitle(current) }
                 } else if given {
@@ -3060,7 +3060,7 @@ extension Workspace: EditorControllerDelegate {
     }
 
     public func editorNoteName(_ editor: EditorController) -> String {
-        currentURL?.deletingPathExtension().lastPathComponent ?? "Note"
+        currentURL?.deletingPathExtension().lastPathComponent ?? String(localized: "Note", bundle: .module)
     }
 
     public func editorShowReminder(_ editor: EditorController) {

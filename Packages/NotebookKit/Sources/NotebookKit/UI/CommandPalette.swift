@@ -62,9 +62,9 @@ struct CommandPalette: View {
         let rows = makeRows()
         VStack(spacing: 0) {
             if case .move(let url) = mode {
-                ContextChip(title: "Move “\(SearchSection.displayName(url))” to…")
+                ContextChip(title: String(localized: "Move “\(SearchSection.displayName(url))” to…", bundle: .module))
             } else if case .moveTodo(let todo) = mode {
-                ContextChip(title: "Move “\(Todos.line(todo.source).map { $0.text.isEmpty ? "To-do" : $0.text } ?? "To-do")” to…")
+                ContextChip(title: String(localized: "Move “\(Todos.line(todo.source).map { $0.text.isEmpty ? String(localized: "To-do", bundle: .module) : $0.text } ?? String(localized: "To-do", bundle: .module))” to…", bundle: .module))
             }
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass")
@@ -77,7 +77,7 @@ struct CommandPalette: View {
                     #if os(macOS)
                     .focusOnAppear()
                     #endif
-                    .accessibilityLabel("Search or run a command")
+                    .accessibilityLabel(String(localized: "Search or run a command", bundle: .module))
                     #if os(iOS)
                     // The on-screen keyboard's Return; a keyboard's goes to the key handler below.
                     .onSubmit { run(rows.first { $0.id == currentID(rows) }) }
@@ -135,9 +135,9 @@ struct CommandPalette: View {
     }
 
     private var placeholder: String {
-        if case .move = mode { return "Find a folder" }
-        if case .moveTodo = mode { return "Find a note" }
-        return "Search notes and files, or type a command"
+        if case .move = mode { return String(localized: "Find a folder", bundle: .module) }
+        if case .moveTodo = mode { return String(localized: "Find a note", bundle: .module) }
+        return String(localized: "Search notes and files, or type a command", bundle: .module)
     }
 
     private func configure() {
@@ -208,9 +208,9 @@ struct CommandPalette: View {
     }
 
     private var emptyText: String {
-        if workspace.index.isBuilding, workspace.index.corpus.items.isEmpty { return "Reading your files…" }
-        if search.isSearching { return "Searching…" }
-        return "Nothing matches “\(query.trimmingCharacters(in: .whitespaces))”"
+        if workspace.index.isBuilding, workspace.index.corpus.items.isEmpty { return String(localized: "Reading your files…", bundle: .module) }
+        if search.isSearching { return String(localized: "Searching…", bundle: .module) }
+        return String(localized: "Nothing matches “\(query.trimmingCharacters(in: .whitespaces))”", bundle: .module)
     }
 
     private func rowView(_ row: PaletteRow, isSelected: Bool) -> some View {
@@ -285,7 +285,7 @@ struct CommandPalette: View {
         let commands = workspace.paletteCommands(actions)
         if trimmed.hasPrefix(">") {
             let filter = trimmed.dropFirst().trimmingCharacters(in: .whitespaces)
-            return Self.matching(commands, filter).map { Self.commandRow($0, section: filter.isEmpty ? $0.section : "Commands") }
+            return Self.matching(commands, filter).map { Self.commandRow($0, section: filter.isEmpty ? $0.section : String(localized: "Commands", bundle: .module)) }
         }
         guard !trimmed.isEmpty else {
             // What you opened last, then every command, by what it is for.
@@ -311,15 +311,15 @@ struct CommandPalette: View {
         // Commands only a bit like what was typed go last, as names do: "del" has its letters in Show Hidden Folders.
         // Two letters are in order in most of them.
         let scored = scoredMatching(commands, trimmed)
-        let found = scored.filter { $0.score >= FuzzyMatch.goodScore }.prefix(8).map { commandRow($0.command, section: "Commands") }
+        let found = scored.filter { $0.score >= FuzzyMatch.goodScore }.prefix(8).map { commandRow($0.command, section: String(localized: "Commands", bundle: .module)) }
         let similar = SearchCorpus.Query.letters(in: folded) < SearchCorpus.Query.lettersForSimilar ? []
             : scored.filter { $0.score < FuzzyMatch.goodScore }.prefix(3).map { commandRow($0.command, section: SearchSection.similarCommands) }
         // A command named like what was typed comes first; otherwise after the files and folders.
         let commandFirst = found.first.map { row in
             SearchIndex.fold(row.title).split(separator: " ").contains { $0.hasPrefix(folded) }
         } ?? false
-        let names = results.filter { $0.title == "Files" || $0.title == "Folders" }
-        let rest = results.filter { $0.title != "Files" && $0.title != "Folders" && $0.title != nil }
+        let names = results.filter { $0.title == String(localized: "Files", bundle: .module) || $0.title == String(localized: "Folders", bundle: .module) }
+        let rest = results.filter { $0.title != String(localized: "Files", bundle: .module) && $0.title != String(localized: "Folders", bundle: .module) && $0.title != nil }
         // New Note, at the very end.
         let new = results.filter { $0.title == nil }
         let first = commandFirst ? found + resultRows(names) : resultRows(names) + found
@@ -378,7 +378,7 @@ struct CommandPalette: View {
             return !FileNode.samePath(folder, from) && !FileNode.samePath(folder, url) && !folder.path.hasPrefix(url.standardizedFileURL.path + "/")
         }
         // Folders as the sidebar shows them, with the symbol or emoji and colour you chose.
-        func row(_ folder: URL, name: String, place: String?, symbol: String = "folder", icon: FolderIcon? = nil, section: String = "Folders") -> PaletteRow {
+        func row(_ folder: URL, name: String, place: String?, symbol: String = "folder", icon: FolderIcon? = nil, section: String = String(localized: "Folders", bundle: .module)) -> PaletteRow {
             PaletteRow(id: "folder:" + folder.path, section: section, title: name, detail: place,
                        symbol: icon.flatMap { $0.symbol == nil ? nil : $0.shownSymbol } ?? symbol, emoji: icon?.emoji,
                        tint: icon?.color?.color ?? Color.theme(Theme.accent), action: .moveInto(folder))
@@ -390,14 +390,14 @@ struct CommandPalette: View {
             }
         }
         var rows = workspace.locations.filter { allowed($0.url) }.map {
-            row($0.url, name: $0.name, place: "Top level", symbol: $0.isICloudDrive ? "icloud" : "externaldrive")
+            row($0.url, name: $0.name, place: String(localized: "Top level", bundle: .module), symbol: $0.isICloudDrive ? "icloud" : "externaldrive")
         }
         var seen = Set<String>()
         for recent in workspace.recentURLs {
             let folder = recent.deletingLastPathComponent().standardizedFileURL
             guard allowed(folder), seen.insert(folder.path).inserted, !workspace.locations.contains(where: { FileNode.samePath($0.url, folder) }) else { continue }
             rows.append(row(folder, name: workspace.folderName(folder), place: workspace.index.entry(for: folder)?.place,
-                            icon: workspace.folderIcon(for: folder), section: "Recent Folders"))
+                            icon: workspace.folderIcon(for: folder), section: String(localized: "Recent Folders", bundle: .module)))
             if seen.count == 6 { break }
         }
         return rows
@@ -417,17 +417,17 @@ struct CommandPalette: View {
         guard query.trimmingCharacters(in: .whitespaces).isEmpty else {
             return search.sections.flatMap(\.items).compactMap { item in
                 guard case .file(let note) = item.result, isNote(note) else { return nil }
-                return row(note, section: "Notes")
+                return row(note, section: String(localized: "Notes", bundle: .module))
             }
         }
         var seen = Set<String>()
         var rows: [PaletteRow] = []
         for item in workspace.todos.items where !item.isLoose && isNote(item.url) && seen.insert(item.url.path).inserted {
-            rows.append(row(item.url, section: "Checklists"))
+            rows.append(row(item.url, section: String(localized: "Checklists", bundle: .module)))
             if rows.count == 6 { break }
         }
         for recent in workspace.recentURLs where isNote(recent) && seen.insert(recent.path).inserted {
-            rows.append(row(recent, section: "Recent Notes"))
+            rows.append(row(recent, section: String(localized: "Recent Notes", bundle: .module)))
             if rows.count == 12 { break }
         }
         return rows

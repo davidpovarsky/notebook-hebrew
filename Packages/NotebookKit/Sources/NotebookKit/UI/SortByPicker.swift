@@ -11,7 +11,7 @@ struct SortByPicker: View {
         Menu {
             picker.pickerStyle(.inline)
         } label: {
-            Text("Sort By")
+            Text(String(localized: "Sort By", bundle: .module))
             Text(NotebookSettings.shared.fileOrders.order(of: folder).title)
             Image(systemName: "arrow.up.arrow.down")
         }
@@ -27,7 +27,7 @@ struct SortByPicker: View {
                 Text(order.title).tag(order)
             }
         } label: {
-            Label("Sort By", systemImage: "arrow.up.arrow.down")
+            Label(String(localized: "Sort By", bundle: .module), systemImage: "arrow.up.arrow.down")
         }
     }
 }
@@ -38,7 +38,7 @@ extension SortByPicker {
     static func entry(folder: URL?) -> MenuEntry {
         let orders = NotebookSettings.shared.fileOrders
         let current = orders.order(of: folder)
-        return .submenu("Sort By", "arrow.up.arrow.down") {
+        return .submenu(String(localized: "Sort By", bundle: .module), "arrow.up.arrow.down") {
             for order in FileOrder.allCases {
                 MenuEntry(order.title, checked: order == current) { withAnimation { orders.set(order, for: folder) } }
             }

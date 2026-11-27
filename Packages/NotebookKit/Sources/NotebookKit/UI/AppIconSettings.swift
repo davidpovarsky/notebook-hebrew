@@ -11,28 +11,28 @@ struct AppIconSettings: View {
         Form {
             Section {
                 HStack(spacing: 36) {
-                    preview(store.lightIcon, "Light")
-                    preview(store.darkIcon, "Dark")
+                    preview(store.lightIcon, String(localized: "Light", bundle: .module))
+                    preview(store.darkIcon, String(localized: "Dark", bundle: .module))
                 }
                 .frame(maxWidth: .infinity)
             }
             Section {
-                LabeledContent("Leather") {
+                LabeledContent(String(localized: "Leather", bundle: .module)) {
                     SwatchRow(swatches: NotebookLook.leathers, color: $store.look.leather)
                 }
-                Picker("Elastic band", selection: $store.look.band) {
+                Picker(String(localized: "Elastic band", bundle: .module), selection: $store.look.band) {
                     ForEach(NotebookLook.Band.allCases) { Text($0.name).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                LabeledContent("Ribbon") {
+                LabeledContent(String(localized: "Ribbon", bundle: .module)) {
                     SwatchRow(swatches: NotebookLook.ribbons, color: $store.look.ribbon)
                 }
             } footer: {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Your notebook shows in the Dock while the app is open, in light or dark with your Mac.")
+                    Text(String(localized: "Your notebook shows in the Dock while the app is open, in light or dark with your Mac.", bundle: .module))
                         .foregroundStyle(.secondary)
                     Spacer()
-                    Button("Use Standard") { store.reset() }
+                    Button(String(localized: "Use Standard", bundle: .module)) { store.reset() }
                         .disabled(store.look == .standard)
                 }
             }
@@ -59,7 +59,7 @@ struct AppIconSettings: View {
                 .foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("App icon, \(caption.lowercased())")
+        .accessibilityLabel(String(localized: "App icon, \(caption.lowercased())", bundle: .module))
     }
 }
 
@@ -88,12 +88,12 @@ private struct SwatchRow: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
             Divider().frame(height: 18).padding(.horizontal, 4)
-            ColorPicker("Other colour", selection: Binding(
+            ColorPicker(String(localized: "Other colour", bundle: .module), selection: Binding(
                 get: { Color(nsColor: color.nsColor) },
                 set: { color = NotebookColor(NSColor($0)) }
             ), supportsOpacity: false)
             .labelsHidden()
-            .help("Other colour")
+            .help(String(localized: "Other colour", bundle: .module))
         }
         // The row's label lines up with the middle of the colours, not their top.
         .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 4 }
@@ -103,10 +103,10 @@ private struct SwatchRow: View {
 /// The tip at the bottom of the sidebar that the app's icon can be made your own. It goes once you close it or open
 /// Settings › App Icon.
 struct AppIconTip: Tip {
-    var title: Text { Text("Make the icon yours") }
-    var message: Text? { Text("Pick the notebook’s leather, band and ribbon.") }
+    var title: Text { Text(String(localized: "Make the icon yours", bundle: .module)) }
+    var message: Text? { Text(String(localized: "Pick the notebook’s leather, band and ribbon.", bundle: .module)) }
     var image: Image? { Image(systemName: "book.closed") }
-    var actions: [Action] { [Action(id: "open", title: "Open Settings")] }
+    var actions: [Action] { [Action(id: "open", title: String(localized: "Open Settings", bundle: .module))] }
 
     @MainActor private static var configured = false
 

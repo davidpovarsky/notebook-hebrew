@@ -16,9 +16,9 @@ struct TodoDatePicker: View {
     @Environment(\.pickerBar) private var bar
 
     var body: some View {
-        TypedPicker(placeholder: "Type a date, like next Thursday", symbol: "calendar", query: $query, rows: isChoosingDay ? [] : rows,
-                    hint: "Try “Friday”, “in 3 weeks”, “12.11.” or “tomorrow at 9”.",
-                    page: isChoosingDay ? PickPage(title: "Choose a Day") { withAnimation(Theme.spring) { isChoosingDay = false } } : nil,
+        TypedPicker(placeholder: String(localized: "Type a date, like next Thursday", bundle: .module), symbol: "calendar", query: $query, rows: isChoosingDay ? [] : rows,
+                    hint: String(localized: "Try “Friday”, “in 3 weeks”, “12.11.” or “tomorrow at 9”.", bundle: .module),
+                    page: isChoosingDay ? PickPage(title: String(localized: "Choose a Day", bundle: .module)) { withAnimation(Theme.spring) { isChoosingDay = false } } : nil,
                     close: close) {
             if query.isEmpty, bar == nil || isChoosingDay {
                 MonthGrid(selected: due?.date(), showsDivider: bar == nil) { day in
@@ -44,24 +44,25 @@ struct TodoDatePicker: View {
                                symbol: found.symbol, isChecked: new == due) { choose(new) }
             }
         }
-        let calendar = Calendar.current
+        var calendar = Calendar.current
+        calendar.locale = NotebookLocalization.locale
         let today = calendar.startOfDay(for: now)
-        var days: [(String, String, Date?)] = [("Today", "star", today), ("Tomorrow", "sunrise", calendar.date(byAdding: .day, value: 1, to: today))]
-        if let weekend = calendar.nextWeekend(startingAfter: today)?.start { days.append(("This Weekend", "sofa", weekend)) }
-        days.append(("Next Week", "calendar", calendar.nextDate(after: today, matching: DateComponents(weekday: 2), matchingPolicy: .nextTime)))
+        var days: [(String, String, Date?)] = [(String(localized: "Today", bundle: .module), "star", today), (String(localized: "Tomorrow", bundle: .module), "sunrise", calendar.date(byAdding: .day, value: 1, to: today))]
+        if let weekend = calendar.nextWeekend(startingAfter: today)?.start { days.append((String(localized: "This Weekend", bundle: .module), "sofa", weekend)) }
+        days.append((String(localized: "Next Week", bundle: .module), "calendar", calendar.nextDate(after: today, matching: DateComponents(weekday: 2), matchingPolicy: .nextTime)))
         var rows = days.compactMap { title, symbol, day -> PickRow? in
             guard let day else { return nil }
             let new = TodoDue(day, time: false).at(hour: due?.hour, minute: due?.minute)
-            return PickRow(id: title, title: title, detail: day.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated)),
+            return PickRow(id: title, title: title, detail: day.formatted(.dateTime.locale(NotebookLocalization.locale).weekday(.abbreviated).day().month(.abbreviated)),
                            symbol: symbol, isChecked: due.map { calendar.isDate($0.date(), inSameDayAs: day) } ?? false) { choose(new) }
         }
         if bar != nil {
-            rows.append(PickRow(id: "day", title: "Choose a Day…", symbol: "ellipsis.circle", opensPage: true) {
+            rows.append(PickRow(id: "day", title: String(localized: "Choose a Day…", bundle: .module), symbol: "ellipsis.circle", opensPage: true) {
                 withAnimation(Theme.spring) { isChoosingDay = true }
             })
         }
         if due != nil {
-            rows.append(PickRow(id: "remove", title: "Remove Date", symbol: "calendar.badge.minus", isDestructive: true) { choose(nil) })
+            rows.append(PickRow(id: "remove", title: String(localized: "Remove Date", bundle: .module), symbol: "calendar.badge.minus", isDestructive: true) { choose(nil) })
         }
         return rows
     }
@@ -80,11 +81,11 @@ struct TodoTimePicker: View {
     @State private var query = ""
 
     /// The times of day, the words Remind Me reads too.
-    static let times: [(name: String, hour: Int)] = [("Morning", 9), ("Noon", 12), ("Afternoon", 15), ("Evening", 18), ("Night", 21)]
+    static let times: [(name: String, hour: Int)] = [(String(localized: "Morning", bundle: .module), 9), (String(localized: "Noon", bundle: .module), 12), (String(localized: "Afternoon", bundle: .module), 15), (String(localized: "Evening", bundle: .module), 18), (String(localized: "Night", bundle: .module), 21)]
 
     var body: some View {
-        TypedPicker(placeholder: "Type a time, like 9:30 or evening", symbol: "clock", query: $query, rows: rows,
-                    hint: "Try “9”, “14:30”, “3pm” or “evening”.", close: close) { EmptyView() }
+        TypedPicker(placeholder: String(localized: "Type a time, like 9:30 or evening", bundle: .module), symbol: "clock", query: $query, rows: rows,
+                    hint: String(localized: "Try “9”, “14:30”, “3pm” or “evening”.", bundle: .module), close: close) { EmptyView() }
         #if DEBUG
         .onReceive(NotificationCenter.default.publisher(for: DebugTodos.pickerType)) { query = $0.object as? String ?? "" }
         #endif
@@ -93,7 +94,8 @@ struct TodoTimePicker: View {
     /// Its day, or without one, today while the time is still to come and else tomorrow.
     private func day(for hour: Int, minute: Int) -> TodoDue {
         if let due { return due }
-        let calendar = Calendar.current
+        var calendar = Calendar.current
+        calendar.locale = NotebookLocalization.locale
         let passed = (calendar.date(bySettingHour: hour, minute: minute, second: 0, of: .now) ?? .now) <= .now
         return TodoDue(passed ? calendar.date(byAdding: .day, value: 1, to: .now) ?? .now : .now, time: false)
     }
@@ -112,13 +114,13 @@ struct TodoTimePicker: View {
                            isChecked: new == due) { choose(new) }
         }
         if query.isEmpty, due?.hasTime == true {
-            rows.append(PickRow(id: "remove", title: "Remove Time", symbol: "clock.badge.xmark", isDestructive: true) { choose(due?.at(hour: nil, minute: nil)) })
+            rows.append(PickRow(id: "remove", title: String(localized: "Remove Time", bundle: .module), symbol: "clock.badge.xmark", isDestructive: true) { choose(due?.at(hour: nil, minute: nil)) })
         }
         return rows
     }
 
     private func clock(_ hour: Int, _ minute: Int) -> String {
-        (Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: .now) ?? .now).formatted(date: .omitted, time: .shortened)
+        (Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: .now) ?? .now).formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale))
     }
 
     private func choose(_ new: TodoDue?) {
@@ -153,29 +155,29 @@ struct TodoPlaceDropdown: View {
     }
 
     var body: some View {
-        TypedPicker(placeholder: choosing.map { "Search for your \($0.name.lowercased()) address" } ?? "Search for a place", query: $query,
-                    rows: rows, hint: "No places found.",
-                    page: choosing.map { kind in PickPage(title: kind.name + " Address") { choose(address: nil) } }, close: close) {
+        TypedPicker(placeholder: choosing.map { String(localized: "Search for your \($0.name.lowercased()) address", bundle: .module) } ?? String(localized: "Search for a place", bundle: .module), query: $query,
+                    rows: rows, hint: String(localized: "No places found.", bundle: .module),
+                    page: choosing.map { kind in PickPage(title: kind.name + String(localized: " Address", bundle: .module)) { choose(address: nil) } }, close: close) {
             VStack(alignment: .leading, spacing: 8) {
                 if choosing == nil, query.isEmpty, let place, place.hasCoordinates {
                     // Arriving or leaving the place it has, at a click.
-                    Picker("When", selection: Binding(get: { leaving }, set: { new in
+                    Picker(String(localized: "When", bundle: .module), selection: Binding(get: { leaving }, set: { new in
                         leaving = new
                         var changed = place
                         changed.leaving = new
                         pick(changed)
                     })) {
-                        Text("Arriving").tag(false)
-                        Text("Leaving").tag(true)
+                        Text(String(localized: "Arriving", bundle: .module)).tag(false)
+                        Text(String(localized: "Leaving", bundle: .module)).tag(true)
                     }
                     .pickerStyle(.segmented)
                     .labelsHidden()
                 }
                 if let choosing {
-                    note("Notebook keeps \(choosing.name) for your reminders, on your other devices too.")
+                    note(String(localized: "Notebook keeps \(choosing.name) for your reminders, on your other devices too.", bundle: .module))
                 }
                 #if os(macOS)
-                note("Your iPhone or iPad reminds you there.")
+                note(String(localized: "Your iPhone or iPad reminds you there.", bundle: .module))
                 #endif
             }
             .padding(.horizontal, TypedPicker<EmptyView>.textInset)
@@ -244,7 +246,7 @@ struct TodoPlaceDropdown: View {
             })
         }
         if place != nil {
-            rows.append(PickRow(id: "remove", title: "Remove Location", symbol: "location.slash", isDestructive: true) { choose(nil) })
+            rows.append(PickRow(id: "remove", title: String(localized: "Remove Location", bundle: .module), symbol: "location.slash", isDestructive: true) { choose(nil) })
         }
         return rows
     }
@@ -252,7 +254,7 @@ struct TodoPlaceDropdown: View {
     /// Home or Work: its place at a tap once it is known, and until then a tap to choose its address.
     private func savedRow(_ kind: SavedPlaces.Kind) -> PickRow {
         guard let known = saved.saved[kind] else {
-            return PickRow(id: kind.rawValue, title: kind.name, detail: "Choose Address…", symbol: kind.symbol, detailBelow: true, opensPage: true) {
+            return PickRow(id: kind.rawValue, title: kind.name, detail: String(localized: "Choose Address…", bundle: .module), symbol: kind.symbol, detailBelow: true, opensPage: true) {
                 choose(address: kind)
             }
         }
@@ -262,8 +264,8 @@ struct TodoPlaceDropdown: View {
             if let chosen = saved.place(kind, leaving: leaving) { choose(chosen) }
         }
         row.menu = [
-            PickRow.Item(title: "Change Address…", symbol: "pencil") { choose(address: kind) },
-            PickRow.Item(title: "Forget " + kind.name, symbol: "trash", isDestructive: true) { saved.set(kind, to: nil) },
+            PickRow.Item(title: String(localized: "Change Address…", bundle: .module), symbol: "pencil") { choose(address: kind) },
+            PickRow.Item(title: String(localized: "Forget ", bundle: .module) + kind.name, symbol: "trash", isDestructive: true) { saved.set(kind, to: nil) },
         ]
         return row
     }
@@ -275,7 +277,7 @@ struct TodoPlaceDropdown: View {
         }
         var rows = [hereRow { found, address in keep(found, address: address, as: kind) }]
         #if os(iOS)
-        rows.append(PickRow(id: "card", title: "Choose from Contacts…", detail: problem?.row == "card" ? problem?.text ?? "" : "Your own card has the \(kind.name.lowercased()) address Maps knows",
+        rows.append(PickRow(id: "card", title: String(localized: "Choose from Contacts…", bundle: .module), detail: problem?.row == "card" ? problem?.text ?? "" : String(localized: "Your own card has the \(kind.name.lowercased()) address Maps knows", bundle: .module),
                             symbol: "person.crop.circle", isBusy: busy == "card", detailBelow: true) { fromContacts(as: kind) })
         #endif
         return rows
@@ -304,7 +306,7 @@ struct TodoPlaceDropdown: View {
 
     /// Current Location: where you are, named by its address.
     private func hereRow(_ found: @escaping (TodoPlace, String) -> Void) -> PickRow {
-        PickRow(id: "here", title: "Current Location", detail: problem?.row == "here" ? problem?.text ?? "" : "", symbol: "location.fill",
+        PickRow(id: "here", title: String(localized: "Current Location", bundle: .module), detail: problem?.row == "here" ? problem?.text ?? "" : "", symbol: "location.fill",
                 isBusy: busy == "here", detailBelow: true) {
             guard busy == nil else { return }
             busy = "here"
@@ -312,10 +314,10 @@ struct TodoPlaceDropdown: View {
             Task {
                 defer { busy = nil }
                 guard let location = await PlaceAccess.shared.currentLocation() else {
-                    problem = ("here", PlaceAccess.shared.isDenied ? "Location access is turned off for Notebook." : "Your location couldn’t be found.")
+                    problem = ("here", PlaceAccess.shared.isDenied ? String(localized: "Location access is turned off for Notebook.", bundle: .module) : String(localized: "Your location couldn’t be found.", bundle: .module))
                     return
                 }
-                let name = await PlaceSearch.name(of: location) ?? "Current Location"
+                let name = await PlaceSearch.name(of: location) ?? String(localized: "Current Location", bundle: .module)
                 found(TodoPlace(name: name, latitude: location.coordinate.latitude, longitude: location.coordinate.longitude), name)
             }
         }
@@ -331,7 +333,7 @@ struct TodoPlaceDropdown: View {
             busy = "card"
             defer { busy = nil }
             guard let found = await SavedPlaces.locate(address) else {
-                problem = ("card", "That address couldn’t be found in Maps.")
+                problem = ("card", String(localized: "That address couldn’t be found in Maps.", bundle: .module))
                 return
             }
             keep(found.place, address: found.address, as: kind)
@@ -506,7 +508,7 @@ struct TypedPicker<Below: View>: View {
     private func header(_ page: PickPage) -> some View {
         Button(action: page.back) {
             HStack(spacing: 6) {
-                Image(systemName: "chevron.left")
+                Image(systemName: "chevron.backward")
                     .font(.system(size: 11, weight: .semibold))
                 Text(page.title)
                     .font(.system(size: 12, weight: .semibold))
@@ -519,7 +521,7 @@ struct TypedPicker<Below: View>: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Back")
+        .accessibilityLabel(String(localized: "Back", bundle: .module))
     }
 
     private func rowButton(_ row: PickRow, isLit: Bool) -> some View {
@@ -555,7 +557,7 @@ struct TypedPicker<Below: View>: View {
                         .font(.system(size: 11, weight: .bold))
                         .foregroundStyle(Color.accentColor)
                 } else if row.opensPage {
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(Color.theme(Theme.menuTextTertiary))
                 }
@@ -612,7 +614,7 @@ struct TypedPicker<Below: View>: View {
                             .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Clear")
+                    .accessibilityLabel(String(localized: "Clear", bundle: .module))
                     .transition(.opacity)
                 }
             }
@@ -632,7 +634,7 @@ struct TypedPicker<Below: View>: View {
             .buttonStyle(.plain)
             .glassEffect(.regular.interactive(), in: .circle)
             .glassEffectID("circle", in: bar.glass)
-            .accessibilityLabel("Close")
+            .accessibilityLabel(String(localized: "Close", bundle: .module))
         }
         .animation(Theme.quick, value: query.isEmpty)
         .overlay(alignment: .top) {
@@ -696,7 +698,7 @@ struct TypedPicker<Below: View>: View {
     private func header(_ page: PickPage) -> some View {
         Button(action: page.back) {
             HStack(spacing: 8) {
-                Image(systemName: "chevron.left")
+                Image(systemName: "chevron.backward")
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Color.accentColor)
                 Text(page.title)
@@ -710,7 +712,7 @@ struct TypedPicker<Below: View>: View {
         }
         .buttonStyle(.plain)
         .padding(.horizontal, Self.inset)
-        .accessibilityLabel("Back")
+        .accessibilityLabel(String(localized: "Back", bundle: .module))
         .accessibilityHint(page.title)
     }
 
@@ -746,7 +748,7 @@ struct TypedPicker<Below: View>: View {
                         .font(.body.weight(.semibold))
                         .foregroundStyle(Color.accentColor)
                 } else if row.opensPage {
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.tertiary)
                 }
@@ -866,7 +868,8 @@ struct MonthGrid: View {
         self.selected = selected
         self.showsDivider = showsDivider
         self.pick = pick
-        let calendar = Calendar.current
+        var calendar = Calendar.current
+        calendar.locale = NotebookLocalization.locale
         _month = State(initialValue: calendar.dateInterval(of: .month, for: selected ?? .now)?.start ?? .now)
     }
 
@@ -882,7 +885,8 @@ struct MonthGrid: View {
     #endif
 
     var body: some View {
-        let calendar = Calendar.current
+        var calendar = Calendar.current
+        calendar.locale = NotebookLocalization.locale
         let today = calendar.startOfDay(for: .now)
         let offset = (calendar.component(.weekday, from: month) - calendar.firstWeekday + 7) % 7
         let length = calendar.range(of: .day, in: .month, for: month)?.count ?? 30
@@ -892,12 +896,12 @@ struct MonthGrid: View {
         VStack(spacing: 4) {
             if showsDivider { Divider().padding(.top, 6).padding(.bottom, 4) }
             HStack {
-                Text(month.formatted(.dateTime.month(.wide).year()))
+                Text(month.formatted(.dateTime.locale(NotebookLocalization.locale).month(.wide).year()))
                     .font(.system(size: size + 0.5, weight: .semibold))
                     .foregroundStyle(Color.theme(Theme.menuText))
                 Spacer()
-                step("chevron.left", "Previous Month", by: -1)
-                step("chevron.right", "Next Month", by: 1)
+                step("chevron.backward", String(localized: "Previous Month", bundle: .module), by: -1)
+                step("chevron.forward", String(localized: "Next Month", bundle: .module), by: 1)
             }
             .padding(.leading, 6)
             Grid(horizontalSpacing: 2, verticalSpacing: 2) {
@@ -940,7 +944,7 @@ struct MonthGrid: View {
         }
         .buttonStyle(DayButtonStyle())
         .disabled(day < today)
-        .accessibilityLabel(day.formatted(date: .complete, time: .omitted))
+        .accessibilityLabel(day.formatted(Date.FormatStyle(date: .complete, time: .omitted, locale: NotebookLocalization.locale)))
     }
 
     private func step(_ symbol: String, _ label: String, by months: Int) -> some View {

@@ -110,7 +110,7 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
         outline.registerForDraggedTypes([.fileURL])
         outline.setDraggingSourceOperationMask([.move, .copy], forLocal: true)
         outline.setDraggingSourceOperationMask([.copy], forLocal: false)
-        outline.setAccessibilityLabel("Files")
+        outline.setAccessibilityLabel(String(localized: "Files", bundle: .module))
         let menu = NSMenu()
         menu.delegate = self
         outline.menu = menu
@@ -214,7 +214,7 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
         var items: [AnyObject] = [searchEntry]
         items.append(tilesEntry)
         hasRecents = !workspace.recentCardURLs.isEmpty
-        if hasRecents { items.append(SidebarEntry(.header("Recent", location: nil), children: [recentEntry])) }
+        if hasRecents { items.append(SidebarEntry(.header(String(localized: "Recent", bundle: .module), location: nil), children: [recentEntry])) }
         for location in workspace.locations {
             let files = workspace.root(for: location).map { visibleChildren(of: $0) } ?? []
             items.append(SidebarEntry(.header(location.name, location: location.id), children: files))
@@ -869,76 +869,76 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
         if let entry = item as? SidebarEntry, entry.isHosted || entry.isSearch || entry.isOpenFolder { return }
         if let entry = item as? SidebarEntry, case .header(_, let locationID) = entry.kind, let locationID,
            let location = workspace.locations.first(where: { $0.id == locationID }) {
-            add(menu, "New Note", "square.and.pencil") { [weak self] in self?.workspace.newNote(in: location.url) }
-            add(menu, "New Folder", "folder.badge.plus") { [weak self] in self?.workspace.newFolder(in: location.url) }
+            add(menu, String(localized: "New Note", bundle: .module), "square.and.pencil") { [weak self] in self?.workspace.newNote(in: location.url) }
+            add(menu, String(localized: "New Folder", bundle: .module), "folder.badge.plus") { [weak self] in self?.workspace.newFolder(in: location.url) }
             menu.addItem(.separator())
             if NotebookSettings.shared.showsTodos {
-                add(menu, "Show To-dos", "checklist") { [weak self] in self?.workspace.showTodos(in: location.url) }
+                add(menu, String(localized: "Show To-dos", bundle: .module), "checklist") { [weak self] in self?.workspace.showTodos(in: location.url) }
             }
-            add(menu, "Show in Finder", "folder") { [weak self] in self?.workspace.revealInFinder(location.url) }
+            add(menu, String(localized: "Show in Finder", bundle: .module), "folder") { [weak self] in self?.workspace.revealInFinder(location.url) }
             if workspace.hasHiddenFolders(in: location) {
                 let shows = workspace.showsHiddenFolders(in: location)
-                add(menu, shows ? "Hide Hidden Folders" : "Show Hidden Folders", shows ? "eye.slash" : "eye") { [weak self] in
+                add(menu, shows ? String(localized: "Hide Hidden Folders", bundle: .module) : String(localized: "Show Hidden Folders", bundle: .module), shows ? "eye.slash" : "eye") { [weak self] in
                     self?.workspace.showHiddenFolders(!shows, in: location)
                 }
             }
             menu.addItem(.separator())
-            add(menu, "Open Folder…", "plus.rectangle.on.folder") { [weak self] in self?.workspace.chooseLocation(iCloud: false) }
-            add(menu, "Remove from Sidebar", "minus.circle") { [weak self] in self?.workspace.removeLocation(locationID) }
+            add(menu, String(localized: "Open Folder…", bundle: .module), "plus.rectangle.on.folder") { [weak self] in self?.workspace.chooseLocation(iCloud: false) }
+            add(menu, String(localized: "Remove from Sidebar", bundle: .module), "minus.circle") { [weak self] in self?.workspace.removeLocation(locationID) }
             return
         }
         guard let url = url(at: row) else {
             // The empty part of the sidebar.
-            add(menu, "New Note", "square.and.pencil") { [weak self] in self?.workspace.newNote() }
-            add(menu, "Open Folder…", "plus.rectangle.on.folder") { [weak self] in self?.workspace.chooseLocation(iCloud: false) }
+            add(menu, String(localized: "New Note", bundle: .module), "square.and.pencil") { [weak self] in self?.workspace.newNote() }
+            add(menu, String(localized: "Open Folder…", bundle: .module), "plus.rectangle.on.folder") { [weak self] in self?.workspace.chooseLocation(iCloud: false) }
             return
         }
         let isFolder = (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) ?? false
         let folder = isFolder ? url : url.deletingLastPathComponent()
         // A linked folder (iCloud Drive's Desktop) stays where it is, under its own name.
         let isLinked = workspace.isLinkedFolder(url)
-        add(menu, "New Note in “\(workspace.folderName(folder))”", "square.and.pencil") { [weak self] in self?.workspace.newNote(in: folder) }
-        add(menu, "New Folder", "folder.badge.plus") { [weak self] in self?.workspace.newFolder(in: folder) }
+        add(menu, String(localized: "New Note in “\(workspace.folderName(folder))”", bundle: .module), "square.and.pencil") { [weak self] in self?.workspace.newNote(in: folder) }
+        add(menu, String(localized: "New Folder", bundle: .module), "folder.badge.plus") { [weak self] in self?.workspace.newFolder(in: folder) }
         menu.addItem(.separator())
         if isFolder, NotebookSettings.shared.showsTodos {
-            add(menu, "Show To-dos", "checklist") { [weak self] in self?.workspace.showTodos(in: url) }
+            add(menu, String(localized: "Show To-dos", bundle: .module), "checklist") { [weak self] in self?.workspace.showTodos(in: url) }
         }
         if !isFolder, FileKind(url: url, isDirectory: false) == .note {
-            add(menu, "Open in New Window", "macwindow.badge.plus") { [weak self] in self?.workspace.openOnItsOwn(url) }
+            add(menu, String(localized: "Open in New Window", bundle: .module), "macwindow.badge.plus") { [weak self] in self?.workspace.openOnItsOwn(url) }
         } else if !isFolder {
             if let app = workspace.appName(opening: url) {
-                add(menu, "Open in \(app)", "arrow.up.forward.app") { [weak self] in self?.workspace.openOnItsOwn(url) }
+                add(menu, String(localized: "Open in \(app)", bundle: .module), "arrow.up.forward.app") { [weak self] in self?.workspace.openOnItsOwn(url) }
             }
-            add(menu, "Quick Look", "eye") { [weak self] in self?.workspace.quickLook(url) }
+            add(menu, String(localized: "Quick Look", bundle: .module), "eye") { [weak self] in self?.workspace.quickLook(url) }
         }
         let anchor = outline.view(atColumn: 0, row: row, makeIfNecessary: false)
         if FileKind(url: url, isDirectory: isFolder) == .note {
-            add(menu, "Remind Me…", "bell") { [weak self] in self?.workspace.askForReminder(url, from: anchor) }
+            add(menu, String(localized: "Remind Me…", bundle: .module), "bell") { [weak self] in self?.workspace.askForReminder(url, from: anchor) }
         }
         if !isLinked {
-            add(menu, "Rename", "pencil") { [weak self] in self?.beginRenaming(url) }
+            add(menu, String(localized: "Rename", bundle: .module), "pencil") { [weak self] in self?.beginRenaming(url) }
             menu.addItem(moveToItem(for: url))
-            add(menu, "Duplicate", "plus.square.on.square") { [weak self] in self?.workspace.duplicate(url) }
+            add(menu, String(localized: "Duplicate", bundle: .module), "plus.square.on.square") { [weak self] in self?.workspace.duplicate(url) }
         }
         let favorite = workspace.isFavorite(url)
-        add(menu, favorite ? "Remove from Favorites" : "Add to Favorites", favorite ? "star.slash" : "star") { [weak self] in self?.workspace.toggleFavorite(url) }
+        add(menu, favorite ? String(localized: "Remove from Favorites", bundle: .module) : String(localized: "Add to Favorites", bundle: .module), favorite ? "star.slash" : "star") { [weak self] in self?.workspace.toggleFavorite(url) }
         if isFolder, workspace.canCustomize(url) {
-            add(menu, "Customize Folder…", "paintpalette") { [weak self] in self?.workspace.customizeFolder(url, from: anchor) }
+            add(menu, String(localized: "Customize Folder…", bundle: .module), "paintpalette") { [weak self] in self?.workspace.customizeFolder(url, from: anchor) }
         }
         if isFolder, workspace.canHide(url) {
             let isHidden = workspace.isHidden(url)
-            add(menu, isHidden ? "Unhide Folder" : "Hide Folder", isHidden ? "eye" : "eye.slash") { [weak self] in self?.workspace.setHidden(url, !isHidden) }
+            add(menu, isHidden ? String(localized: "Unhide Folder", bundle: .module) : String(localized: "Hide Folder", bundle: .module), isHidden ? "eye" : "eye.slash") { [weak self] in self?.workspace.setHidden(url, !isHidden) }
         }
         menu.addItem(.separator())
         // As the Finder's, with the key Copy File has in the Edit menu.
-        let copy = add(menu, "Copy “\(Workspace.shownName(url))”", "doc.on.doc") { [weak self] in self?.workspace.copyFile(url) }
+        let copy = add(menu, String(localized: "Copy “\(Workspace.shownName(url))”", bundle: .module), "doc.on.doc") { [weak self] in self?.workspace.copyFile(url) }
         copy.keyEquivalent = "c"
         copy.keyEquivalentModifierMask = [.command, .shift]
-        if !isFolder { add(menu, "Copy Link", "link") { [weak self] in self?.workspace.copyLink(url) } }
-        add(menu, "Show in Finder", "folder") { [weak self] in self?.workspace.revealInFinder(url) }
+        if !isFolder { add(menu, String(localized: "Copy Link", bundle: .module), "link") { [weak self] in self?.workspace.copyLink(url) } }
+        add(menu, String(localized: "Show in Finder", bundle: .module), "folder") { [weak self] in self?.workspace.revealInFinder(url) }
         if !isLinked {
             menu.addItem(.separator())
-            let trash = add(menu, "Move to Trash", "trash") { [weak self] in self?.workspace.trashAfterAsking(url, next: self?.nextFile(after: row)) }
+            let trash = add(menu, String(localized: "Move to Trash", bundle: .module), "trash") { [weak self] in self?.workspace.trashAfterAsking(url, next: self?.nextFile(after: row)) }
             trash.isDestructive = true
             trash.keyEquivalent = "\u{8}"
             trash.keyEquivalentModifierMask = .command
@@ -947,7 +947,7 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
 
     /// Move To, with every folder indented under its location, as in Notes.
     private func moveToItem(for url: URL) -> NSMenuItem {
-        let item = NSMenuItem(title: "Move To", action: nil, keyEquivalent: "")
+        let item = NSMenuItem(title: String(localized: "Move To", bundle: .module), action: nil, keyEquivalent: "")
         item.image = NSImage(systemSymbolName: "folder", accessibilityDescription: nil)
         item.submenu = MoveToSubmenu(workspace: workspace) { url }
         return item
@@ -1417,8 +1417,8 @@ final class SidebarHeaderCell: NSTableCellView {
         hiddenButton.image = NSImage(systemSymbolName: "eye", accessibilityDescription: nil)
         hiddenButton.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 12, weight: .medium)
         hiddenButton.contentTintColor = .controlAccentColor
-        hiddenButton.toolTip = "Hide Hidden Folders"
-        hiddenButton.setAccessibilityLabel("Hide Hidden Folders")
+        hiddenButton.toolTip = String(localized: "Hide Hidden Folders", bundle: .module)
+        hiddenButton.setAccessibilityLabel(String(localized: "Hide Hidden Folders", bundle: .module))
         hiddenButton.target = self
         hiddenButton.action = #selector(hiddenClicked)
         hiddenButton.translatesAutoresizingMaskIntoConstraints = false
@@ -1452,10 +1452,10 @@ final class SidebarHeaderCell: NSTableCellView {
     func setButtons(for title: String, more: ((NSView) -> Void)?, add: (() -> Void)?) {
         self.more = more
         self.add = add
-        moreButton.toolTip = "More"
-        moreButton.setAccessibilityLabel("More for \(title)")
-        addButton.toolTip = "New Note"
-        addButton.setAccessibilityLabel("New Note in \(title)")
+        moreButton.toolTip = String(localized: "More", bundle: .module)
+        moreButton.setAccessibilityLabel(String(localized: "More for \(title)", bundle: .module))
+        addButton.toolTip = String(localized: "New Note", bundle: .module)
+        addButton.setAccessibilityLabel(String(localized: "New Note in \(title)", bundle: .module))
         updateButtons()
     }
 
@@ -1472,8 +1472,8 @@ final class SidebarHeaderCell: NSTableCellView {
     }
 
     private func updateFolding() {
-        foldArrow.image = NSImage(systemSymbolName: isExpanded ? "chevron.down" : "chevron.right", accessibilityDescription: nil)
-        setAccessibilityCustomActions([NSAccessibilityCustomAction(name: isExpanded ? "Collapse" : "Expand") { [weak self] in
+        foldArrow.image = NSImage(systemSymbolName: isExpanded ? "chevron.down" : "chevron.forward", accessibilityDescription: nil)
+        setAccessibilityCustomActions([NSAccessibilityCustomAction(name: isExpanded ? String(localized: "Collapse", bundle: .module) : String(localized: "Expand", bundle: .module)) { [weak self] in
             self?.fold?()
             return self?.fold != nil
         }])
@@ -1580,7 +1580,7 @@ final class SidebarFileCell: NSTableCellView {
         count.translatesAutoresizingMaskIntoConstraints = false
         count.font = .monospacedDigitSystemFont(ofSize: 12, weight: .regular)
         count.textColor = .secondaryLabelColor
-        count.alignment = .right
+        count.alignment = NotebookLocalization.isRightToLeft ? .left : .right
         count.isHidden = true
         addSubview(icon)
         addSubview(label)
@@ -1590,8 +1590,8 @@ final class SidebarFileCell: NSTableCellView {
             button.target = self
             addSubview(button)
         }
-        moreButton.toolTip = "More"
-        addButton.toolTip = "New Note"
+        moreButton.toolTip = String(localized: "More", bundle: .module)
+        addButton.toolTip = String(localized: "New Note", bundle: .module)
         countEnd = count.trailingAnchor.constraint(equalTo: trailingAnchor, constant: Self.countInset)
         labelBeforeButtons = label.trailingAnchor.constraint(lessThanOrEqualTo: moreButton.leadingAnchor, constant: -4)
         addEnd = addButton.trailingAnchor.constraint(equalTo: trailingAnchor)
@@ -1644,8 +1644,8 @@ final class SidebarFileCell: NSTableCellView {
         // The bell, cloud or count give way to the buttons.
         accessory.isHidden = shows
         count.isHidden = shows || !shownCount
-        moreButton.setAccessibilityLabel("More for \(label.stringValue)")
-        addButton.setAccessibilityLabel("New Note in \(label.stringValue)")
+        moreButton.setAccessibilityLabel(String(localized: "More for \(label.stringValue)", bundle: .module))
+        addButton.setAccessibilityLabel(String(localized: "New Note in \(label.stringValue)", bundle: .module))
     }
 
     @objc private func moreClicked(_ sender: NSButton) {
@@ -1685,7 +1685,7 @@ final class SidebarFileCell: NSTableCellView {
 
     /// Search: the magnifying glass, and ⌘K where a folder has its count. `press` opens it.
     func configureSearch(press: @escaping () -> Void) {
-        label.stringValue = "Search"
+        label.stringValue = String(localized: "Search", bundle: .module)
         label.textColor = .labelColor
         icon.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 13, weight: .regular, scale: .large)
         icon.alphaValue = 1
@@ -1701,8 +1701,8 @@ final class SidebarFileCell: NSTableCellView {
         shownCount = true
         count.isHidden = false
         updateTint()
-        toolTip = "Search notes, files and pictures (⌘K)"
-        setAccessibilityLabel("Search")
+        toolTip = String(localized: "Search notes, files and pictures (⌘K)", bundle: .module)
+        setAccessibilityLabel(String(localized: "Search", bundle: .module))
         updateButtons()
     }
 
@@ -1710,7 +1710,7 @@ final class SidebarFileCell: NSTableCellView {
     /// (In the sidebar's vibrancy the secondary colour comes out much lighter on a name than on a count or a symbol,
     /// near the sections' titles.) `press` asks for a folder.
     func configureOpenFolder(press: @escaping () -> Void) {
-        label.stringValue = "Open Folder"
+        label.stringValue = String(localized: "Open Folder", bundle: .module)
         label.textColor = .labelColor
         icon.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 13, weight: .regular, scale: .large)
         icon.alphaValue = 1
@@ -1723,8 +1723,8 @@ final class SidebarFileCell: NSTableCellView {
         shownCount = false
         count.isHidden = true
         updateTint()
-        toolTip = "Show another folder in the sidebar. You can also drop a folder here."
-        setAccessibilityLabel("Open Folder")
+        toolTip = String(localized: "Show another folder in the sidebar. You can also drop a folder here.", bundle: .module)
+        setAccessibilityLabel(String(localized: "Open Folder", bundle: .module))
         updateButtons()
     }
 
@@ -1753,14 +1753,14 @@ final class SidebarFileCell: NSTableCellView {
         updateTint()
         // A reminder's bell, red once its time has passed, goes before the cloud of a note still in iCloud.
         if let reminder {
-            accessory.image = NSImage(systemSymbolName: reminder.date == nil ? "location.fill" : "bell.fill", accessibilityDescription: "Reminder")
+            accessory.image = NSImage(systemSymbolName: reminder.date == nil ? "location.fill" : "bell.fill", accessibilityDescription: String(localized: "Reminder", bundle: .module))
             isOverdue = reminder.isOverdue
         } else {
-            accessory.image = inCloud ? NSImage(systemSymbolName: "icloud.and.arrow.down", accessibilityDescription: "In iCloud, not downloaded") : nil
+            accessory.image = inCloud ? NSImage(systemSymbolName: "icloud.and.arrow.down", accessibilityDescription: String(localized: "In iCloud, not downloaded", bundle: .module)) : nil
             isOverdue = false
         }
-        toolTip = reminder.map { url.path + "\nReminder: " + $0.text } ?? url.path
-        setAccessibilityLabel(reminder.map { "\(name), reminder \($0.text)" } ?? name)
+        toolTip = reminder.map { url.path + String(localized: "\nReminder: ", bundle: .module) + $0.text } ?? url.path
+        setAccessibilityLabel(reminder.map { String(localized: "\(name), reminder \($0.text)", bundle: .module) } ?? name)
         updateButtons()
     }
 
@@ -1771,7 +1771,7 @@ final class SidebarFileCell: NSTableCellView {
     /// An emoji as a picture about as large as the symbols on the other rows: just its square, so it sits in their
     /// middle rather than on the line's baseline.
     static func picture(of emoji: String, nested: Bool) -> NSImage {
-        let key = emoji + (nested ? " nested" : "")
+        let key = emoji + (nested ? String(localized: " nested", bundle: .module) : "")
         if let picture = emojiPictures[key] { return picture }
         let line = CTLineCreateWithAttributedString(NSAttributedString(string: emoji, attributes: [.font: NSFont.systemFont(ofSize: nested ? 12 : 13.5)]))
         let square = CTLineGetBoundsWithOptions(line, .useGlyphPathBounds)

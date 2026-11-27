@@ -57,7 +57,7 @@ final class ReminderNotifications: NSObject, UNUserNotificationCenterDelegate {
 
         /// "14:00 · Kyoto trip", "Arriving at Pharmacy · Kyoto trip".
         func subtitle(forPlace: Bool) -> String {
-            let when = forPlace ? place?.phrase : date.map { $0.formatted(date: .omitted, time: .shortened) }
+            let when = forPlace ? place?.phrase : date.map { $0.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)) }
             // A to-do in no note has no note to name.
             return [when, noteName].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
         }
@@ -69,8 +69,8 @@ final class ReminderNotifications: NSObject, UNUserNotificationCenterDelegate {
         shared.isActive = true
         let center = UNUserNotificationCenter.current()
         center.delegate = shared
-        let later = UNNotificationAction(identifier: laterAction, title: "Remind Me in 1 Hour", options: [], icon: UNNotificationActionIcon(systemImageName: "clock"))
-        let done = UNNotificationAction(identifier: doneAction, title: "Done", options: [], icon: UNNotificationActionIcon(systemImageName: "checkmark"))
+        let later = UNNotificationAction(identifier: laterAction, title: String(localized: "Remind Me in 1 Hour", bundle: .module), options: [], icon: UNNotificationActionIcon(systemImageName: "clock"))
+        let done = UNNotificationAction(identifier: doneAction, title: String(localized: "Done", bundle: .module), options: [], icon: UNNotificationActionIcon(systemImageName: "checkmark"))
         center.setNotificationCategories([UNNotificationCategory(identifier: category, actions: [later, done], intentIdentifiers: [], options: [])])
     }
 
@@ -228,7 +228,7 @@ final class ReminderNotifications: NSObject, UNUserNotificationCenterDelegate {
         let content = UNMutableNotificationContent()
         content.title = shown.title
         let note = shown.subtitle.components(separatedBy: " · ").dropFirst().joined(separator: " · ")
-        content.subtitle = [date.formatted(date: .omitted, time: .shortened), note].filter { !$0.isEmpty }.joined(separator: " · ")
+        content.subtitle = [date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)), note].filter { !$0.isEmpty }.joined(separator: " · ")
         content.body = shown.body
         content.sound = .default
         content.categoryIdentifier = Self.category
@@ -330,7 +330,7 @@ final class ReminderNotifications: NSObject, UNUserNotificationCenterDelegate {
     nonisolated static func content(for job: Job, text: String?, place: Bool) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = job.title
-        content.subtitle = (place ? job.place?.phrase : job.date?.formatted(date: .omitted, time: .shortened)) ?? ""
+        content.subtitle = (place ? job.place?.phrase : job.date?.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale))) ?? ""
         content.body = text.map { NotePoints.text(of: $0, syntax: NoteSyntax(url: job.url)) } ?? ""
         content.sound = .default
         content.categoryIdentifier = category

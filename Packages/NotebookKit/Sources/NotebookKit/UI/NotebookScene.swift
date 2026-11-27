@@ -13,7 +13,7 @@ public struct NotebookScene: Scene {
     }
 
     public var body: some Scene {
-        Window("Notebook", id: "main") {
+        Window(String(localized: "Notebook", bundle: .module), id: "main") {
             RootView()
                 .onAppear {
                     workspace.start()
@@ -29,18 +29,18 @@ public struct NotebookScene: Scene {
         .defaultLaunchBehavior(.presented)
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("About Notebook") { Acknowledgements.showAbout() }
-                Button("Rate Notebook on the App Store…") { AppReview.openAppStore() }
+                Button(String(localized: "About Notebook", bundle: .module)) { Acknowledgements.showAbout() }
+                Button(String(localized: "Rate Notebook on the App Store…", bundle: .module)) { AppReview.openAppStore() }
             }
             CommandGroup(replacing: .importExport) {
-                Button { workspace.chooseAppleNotesExport() } label: { Label("Import from Apple Notes…", systemImage: "square.and.arrow.down.on.square") }
+                Button { workspace.chooseAppleNotesExport() } label: { Label(String(localized: "Import from Apple Notes…", bundle: .module), systemImage: "square.and.arrow.down.on.square") }
                     .disabled(workspace.locations.isEmpty)
                 Menu {
-                    Button { workspace.export(as: .pdf) } label: { Label("PDF…", systemImage: "doc.richtext") }
+                    Button { workspace.export(as: .pdf) } label: { Label(String(localized: "PDF…", bundle: .module), systemImage: "doc.richtext") }
                         .keyboardShortcut("e", modifiers: [.command, .option])
-                    Button { workspace.export(as: .png) } label: { Label("PNG Image…", systemImage: "photo") }
+                    Button { workspace.export(as: .png) } label: { Label(String(localized: "PNG Image…", bundle: .module), systemImage: "photo") }
                 } label: {
-                    Label("Export As", systemImage: "square.and.arrow.up.on.square")
+                    Label(String(localized: "Export As", bundle: .module), systemImage: "square.and.arrow.up.on.square")
                 }
                 .disabled(!workspace.hasVisibleNote)
             }
@@ -49,11 +49,11 @@ public struct NotebookScene: Scene {
                 // The file itself, as ⌘C in the Finder: the one selected in the sidebar while it has the keyboard, else
                 // the file open in the window in front, whatever it is.
                 Button { if let file = workspace.fileToCopy { workspace.copyFile(file) } else { beep() } } label: {
-                    Label("Copy File", systemImage: "doc.on.doc")
+                    Label(String(localized: "Copy File", bundle: .module), systemImage: "doc.on.doc")
                 }
                 .keyboardShortcut("c", modifiers: [.command, .shift])
                 .disabled(workspace.fileInFront == nil && !workspace.isMainWindowInFront)
-                Button { workspace.attachFiles() } label: { Label("Attach File…", systemImage: "paperclip") }
+                Button { workspace.attachFiles() } label: { Label(String(localized: "Attach File…", bundle: .module), systemImage: "paperclip") }
                     .keyboardShortcut("a", modifiers: [.command, .shift])
                     .disabled(!workspace.hasNoteInFront)
             }
@@ -61,21 +61,21 @@ public struct NotebookScene: Scene {
                 TextCommands(workspace: workspace, settings: settings)
             }
             CommandGroup(replacing: .printItem) {
-                Button { workspace.printNote() } label: { Label("Print…", systemImage: "printer") }
+                Button { workspace.printNote() } label: { Label(String(localized: "Print…", bundle: .module), systemImage: "printer") }
                     .keyboardShortcut("p", modifiers: .command)
                     .disabled(!workspace.hasVisibleNote)
             }
             CommandGroup(replacing: .newItem) {
-                Button { workspace.inMainWindow { workspace.newNote() } } label: { Label("New Note", systemImage: "square.and.pencil") }
+                Button { workspace.inMainWindow { workspace.newNote() } } label: { Label(String(localized: "New Note", bundle: .module), systemImage: "square.and.pencil") }
                     .keyboardShortcut("n", modifiers: .command)
                     .disabled(workspace.locations.isEmpty)
-                Button { workspace.inMainWindow { workspace.newFolder() } } label: { Label("New Folder", systemImage: "folder.badge.plus") }
+                Button { workspace.inMainWindow { workspace.newFolder() } } label: { Label(String(localized: "New Folder", bundle: .module), systemImage: "folder.badge.plus") }
                     .keyboardShortcut("n", modifiers: [.command, .shift])
                     .disabled(workspace.locations.isEmpty)
-                Button { FileWindows.shared.choose() } label: { Label("Open…", systemImage: "arrow.up.forward.square") }
+                Button { FileWindows.shared.choose() } label: { Label(String(localized: "Open…", bundle: .module), systemImage: "arrow.up.forward.square") }
                     .keyboardShortcut("o", modifiers: .command)
                 // Shows another folder in the sidebar, next to Open… as in other apps that open folders.
-                Button { workspace.chooseLocation(iCloud: false) } label: { Label("Open Folder…", systemImage: "plus.rectangle.on.folder") }
+                Button { workspace.chooseLocation(iCloud: false) } label: { Label(String(localized: "Open Folder…", bundle: .module), systemImage: "plus.rectangle.on.folder") }
                 Menu {
                     ForEach(workspace.recentURLs.prefix(10), id: \.self) { url in
                         let kind = FileKind(url: url, isDirectory: false)
@@ -84,10 +84,10 @@ public struct NotebookScene: Scene {
                         }
                     }
                     Divider()
-                    Button("Clear Menu") { workspace.clearRecents() }
+                    Button(String(localized: "Clear Menu", bundle: .module)) { workspace.clearRecents() }
                         .disabled(workspace.recentURLs.isEmpty)
                 } label: {
-                    Label("Open Recent", systemImage: "clock")
+                    Label(String(localized: "Open Recent", bundle: .module), systemImage: "clock")
                 }
                 Divider()
                 // The file of the window you are working in, a note's own window or this one, as in Notes.
@@ -95,22 +95,22 @@ public struct NotebookScene: Scene {
                 let file = workspace.fileInFront
                 MoveToMenu(workspace: workspace, url: file)
                     .disabled(file == nil)
-                Button { if let file { workspace.duplicate(file) } } label: { Label("Duplicate", systemImage: "plus.square.on.square") }
+                Button { if let file { workspace.duplicate(file) } } label: { Label(String(localized: "Duplicate", bundle: .module), systemImage: "plus.square.on.square") }
                     .keyboardShortcut("d", modifiers: .command)
                     .disabled(file == nil)
-                Button { workspace.renameInFront() } label: { Label("Rename", systemImage: "pencil") }
+                Button { workspace.renameInFront() } label: { Label(String(localized: "Rename", bundle: .module), systemImage: "pencil") }
                     .disabled(!workspace.hasNoteInFront)
                 // Without ⌘⌫, which deletes to the start of the line as you type; the sidebar takes it.
-                Button { if let file { workspace.trashAfterAsking(file) } } label: { Label("Move to Trash", systemImage: "trash") }
+                Button { if let file { workspace.trashAfterAsking(file) } } label: { Label(String(localized: "Move to Trash", bundle: .module), systemImage: "trash") }
                     .disabled(file == nil)
                 if workspace.revertNote != nil {
                     Menu {
-                        Button("Last Opened") { workspace.revertToLastOpened() }
+                        Button(String(localized: "Last Opened", bundle: .module)) { workspace.revertToLastOpened() }
                             .disabled(!workspace.canRevertToLastOpened)
                         Divider()
-                        Button("Browse All Versions…") { workspace.browseVersions() }
+                        Button(String(localized: "Browse All Versions…", bundle: .module)) { workspace.browseVersions() }
                     } label: {
-                        Label("Revert To", systemImage: "clock.arrow.circlepath")
+                        Label(String(localized: "Revert To", bundle: .module), systemImage: "clock.arrow.circlepath")
                     }
                 }
             }
@@ -119,59 +119,59 @@ public struct NotebookScene: Scene {
                 Button {
                     workspace.inMainWindow { withAnimation(Theme.spring) { workspace.isSidebarVisible.toggle() } }
                 } label: {
-                    Label(workspace.isSidebarVisible ? "Hide Sidebar" : "Show Sidebar", systemImage: "sidebar.left")
+                    Label(workspace.isSidebarVisible ? String(localized: "Hide Sidebar", bundle: .module) : String(localized: "Show Sidebar", bundle: .module), systemImage: NotebookLocalization.isRightToLeft ? "sidebar.right" : "sidebar.left")
                 }
                 .keyboardShortcut("s", modifiers: [.command, .control])
                 .disabled(workspace.locations.isEmpty)
                 Button {
                     workspace.inMainWindow { withAnimation(Theme.spring) { workspace.isOutlineVisible.toggle() } }
                 } label: {
-                    Label(workspace.isOutlineVisible ? "Hide Outline" : "Show Outline", systemImage: "sidebar.right")
+                    Label(workspace.isOutlineVisible ? String(localized: "Hide Outline", bundle: .module) : String(localized: "Show Outline", bundle: .module), systemImage: "sidebar.right")
                 }
                 .keyboardShortcut("i", modifiers: [.command, .control])
                 .disabled(workspace.locations.isEmpty || workspace.showsTodos || workspace.showsFavorites)
                 Divider()
                 SortByPicker(folder: workspace.folderInView)
-                Toggle(isOn: $settings.foldersFirst) { Label("Keep Folders on Top", systemImage: "folder") }
-                Toggle(isOn: $settings.showsOnlyNotes) { Label("Show Only Notes", systemImage: "doc.text") }
-                Toggle(isOn: $settings.dimsOtherFiles) { Label("Dim Files That Aren’t Notes", systemImage: "sun.min") }
+                Toggle(isOn: $settings.foldersFirst) { Label(String(localized: "Keep Folders on Top", bundle: .module), systemImage: "folder") }
+                Toggle(isOn: $settings.showsOnlyNotes) { Label(String(localized: "Show Only Notes", bundle: .module), systemImage: "doc.text") }
+                Toggle(isOn: $settings.dimsOtherFiles) { Label(String(localized: "Dim Files That Aren’t Notes", bundle: .module), systemImage: "sun.min") }
                 // The Finder's shortcut for its hidden files.
                 Button { workspace.toggleAllHiddenFolders() } label: {
-                    Label(workspace.showsAllHiddenFolders ? "Hide Hidden Folders" : "Show Hidden Folders",
+                    Label(workspace.showsAllHiddenFolders ? String(localized: "Hide Hidden Folders", bundle: .module) : String(localized: "Show Hidden Folders", bundle: .module),
                           systemImage: workspace.showsAllHiddenFolders ? "eye.slash" : "eye")
                 }
                 .keyboardShortcut(".", modifiers: [.command, .shift])
                 .disabled(!workspace.hasHiddenFolders)
                 Divider()
-                Button { settings.changeTextSize(by: 1) } label: { Label("Bigger", systemImage: "textformat.size.larger") }
+                Button { settings.changeTextSize(by: 1) } label: { Label(String(localized: "Bigger", bundle: .module), systemImage: "textformat.size.larger") }
                     .keyboardShortcut("+", modifiers: .command)
-                Button { settings.changeTextSize(by: -1) } label: { Label("Smaller", systemImage: "textformat.size.smaller") }
+                Button { settings.changeTextSize(by: -1) } label: { Label(String(localized: "Smaller", bundle: .module), systemImage: "textformat.size.smaller") }
                     .keyboardShortcut("-", modifiers: .command)
-                Button { settings.typography.size = 15 } label: { Label("Actual Size", systemImage: "textformat.size") }
+                Button { settings.typography.size = 15 } label: { Label(String(localized: "Actual Size", bundle: .module), systemImage: "textformat.size") }
                     .keyboardShortcut("0", modifiers: .command)
             }
-            CommandMenu("Go") {
+            CommandMenu(String(localized: "Go", bundle: .module)) {
                 // ⌘F finds in the note, as in Notes, whose search of its list is ⌥⌘F too. Search is ⌘K's, as Search at
                 // the top of the sidebar is.
-                Button { workspace.inMainWindow { workspace.openSearch() } } label: { Label("Search…", systemImage: "magnifyingglass") }
+                Button { workspace.inMainWindow { workspace.openSearch() } } label: { Label(String(localized: "Search…", bundle: .module), systemImage: "magnifyingglass") }
                     .keyboardShortcut("f", modifiers: [.command, .option])
-                Button { workspace.inMainWindow { workspace.togglePalette() } } label: { Label("Command Palette…", systemImage: "command") }
+                Button { workspace.inMainWindow { workspace.togglePalette() } } label: { Label(String(localized: "Command Palette…", bundle: .module), systemImage: "command") }
                     .keyboardShortcut("k", modifiers: .command)
                     .disabled(workspace.locations.isEmpty)
                 if settings.showsTodos {
-                    Button { workspace.inMainWindow { workspace.showTodos() } } label: { Label("To-dos", systemImage: "checklist") }
+                    Button { workspace.inMainWindow { workspace.showTodos() } } label: { Label(String(localized: "To-dos", bundle: .module), systemImage: "checklist") }
                         .keyboardShortcut("r", modifiers: [.command, .shift])
                         .disabled(workspace.locations.isEmpty)
                 }
                 Divider()
-                Button { workspace.inMainWindow { workspace.goBack() } } label: { Label("Back", systemImage: "chevron.backward") }
+                Button { workspace.inMainWindow { workspace.goBack() } } label: { Label(String(localized: "Back", bundle: .module), systemImage: "chevron.backward") }
                     .keyboardShortcut("[", modifiers: .command)
                     .disabled(!workspace.canGoBack)
-                Button { workspace.inMainWindow { workspace.goForward() } } label: { Label("Forward", systemImage: "chevron.forward") }
+                Button { workspace.inMainWindow { workspace.goForward() } } label: { Label(String(localized: "Forward", bundle: .module), systemImage: "chevron.forward") }
                     .keyboardShortcut("]", modifiers: .command)
                     .disabled(!workspace.canGoForward)
             }
-            CommandMenu("Format") {
+            CommandMenu(String(localized: "Format", bundle: .module)) {
                 formatButton(.bold, #selector(MarkdownTextView.toggleBoldface(_:)), "b", .command)
                 formatButton(.italic, #selector(MarkdownTextView.toggleItalics(_:)), "i", .command)
                 formatButton(.strikethrough, #selector(MarkdownTextView.toggleStrikethrough(_:)), "x", [.command, .shift])
@@ -189,7 +189,7 @@ public struct NotebookScene: Scene {
                 Divider()
                 formatButton(.checklist, #selector(MarkdownTextView.makeChecklist(_:)), "l", [.command, .shift])
                 Button { NSApp.sendAction(#selector(MarkdownTextView.markChecked(_:)), to: nil, from: nil) } label: {
-                    Label("Mark as Checked", systemImage: "checkmark.circle")
+                    Label(String(localized: "Mark as Checked", bundle: .module), systemImage: "checkmark.circle")
                 }
                 .keyboardShortcut("u", modifiers: [.command, .shift])
                 .disabled(!workspace.hasNoteInFront)
@@ -198,29 +198,29 @@ public struct NotebookScene: Scene {
                 formatButton(.quote, #selector(MarkdownTextView.makeQuote(_:)), "'", .command)
                 // As in Notes: a table, and with the caret in one, its rows and columns.
                 Menu {
-                    formatButton(.table, #selector(MarkdownTextView.insertTable(_:)), "t", [.command, .option], name: "Insert Table")
+                    formatButton(.table, #selector(MarkdownTextView.insertTable(_:)), "t", [.command, .option], name: String(localized: "Insert Table", bundle: .module))
                     Divider()
-                    tableButton("Add Row Above", "arrow.up", #selector(MarkdownTextView.addTableRowAbove(_:)), .upArrow)
-                    tableButton("Add Row Below", "arrow.down", #selector(MarkdownTextView.addTableRowBelow(_:)), .downArrow)
-                    tableButton("Add Column Left", "arrow.left", #selector(MarkdownTextView.addTableColumnLeft(_:)), .leftArrow)
-                    tableButton("Add Column Right", "arrow.right", #selector(MarkdownTextView.addTableColumnRight(_:)), .rightArrow)
+                    tableButton(String(localized: "Add Row Above", bundle: .module), "arrow.up", #selector(MarkdownTextView.addTableRowAbove(_:)), .upArrow)
+                    tableButton(String(localized: "Add Row Below", bundle: .module), "arrow.down", #selector(MarkdownTextView.addTableRowBelow(_:)), .downArrow)
+                    tableButton(String(localized: "Add Column Left", bundle: .module), "arrow.left", #selector(MarkdownTextView.addTableColumnLeft(_:)), .leftArrow)
+                    tableButton(String(localized: "Add Column Right", bundle: .module), "arrow.right", #selector(MarkdownTextView.addTableColumnRight(_:)), .rightArrow)
                     Divider()
                     // Numbers' keys.
-                    tableButton("Delete Row", "minus.rectangle", #selector(MarkdownTextView.deleteTableRow(_:)), .delete, [.command, .option])
-                    tableButton("Delete Column", "minus.rectangle.portrait", #selector(MarkdownTextView.deleteTableColumn(_:)), .delete, [.command, .control])
-                    tableButton("Delete Table", "trash", #selector(MarkdownTextView.deleteTable(_:)))
+                    tableButton(String(localized: "Delete Row", bundle: .module), "minus.rectangle", #selector(MarkdownTextView.deleteTableRow(_:)), .delete, [.command, .option])
+                    tableButton(String(localized: "Delete Column", bundle: .module), "minus.rectangle.portrait", #selector(MarkdownTextView.deleteTableColumn(_:)), .delete, [.command, .control])
+                    tableButton(String(localized: "Delete Table", bundle: .module), "trash", #selector(MarkdownTextView.deleteTable(_:)))
                 } label: {
-                    Label("Table", systemImage: "tablecells")
+                    Label(String(localized: "Table", bundle: .module), systemImage: "tablecells")
                 }
                 Divider()
                 Button { workspace.toggleDrawing() } label: {
-                    Label(workspace.isDrawingInFront ? "Stop Drawing" : "Drawing", systemImage: "pencil.tip.crop.circle")
+                    Label(workspace.isDrawingInFront ? String(localized: "Stop Drawing", bundle: .module) : String(localized: "Drawing", bundle: .module), systemImage: "pencil.tip.crop.circle")
                 }
                 // The main window's: a note's own window has no pens to draw with. A PDF is drawn on too.
                 .disabled(!workspace.isMainWindowInFront || (workspace.note == nil && workspace.currentPDF == nil))
                 Divider()
-                formatButton(.indent, #selector(MarkdownTextView.indentLines(_:)), "]", [.command, .option], name: "Increase Indent")
-                formatButton(.outdent, #selector(MarkdownTextView.outdentLines(_:)), "[", [.command, .option], name: "Decrease Indent")
+                formatButton(.indent, #selector(MarkdownTextView.indentLines(_:)), "]", [.command, .option], name: String(localized: "Increase Indent", bundle: .module))
+                formatButton(.outdent, #selector(MarkdownTextView.outdentLines(_:)), "[", [.command, .option], name: String(localized: "Decrease Indent", bundle: .module))
             }
             // The main window, also once it was closed, as Window › Notes in Notes.
             CommandGroup(before: .windowList) {
@@ -261,47 +261,47 @@ private struct TextCommands: View {
     var body: some View {
         let hasNote = workspace.hasNoteInFront
         Menu {
-            Button("Find…") { workspace.find(.showFindInterface) }
+            Button(String(localized: "Find…", bundle: .module)) { workspace.find(.showFindInterface) }
                 .keyboardShortcut("f", modifiers: .command)
-            Button("Find and Replace…") { workspace.find(.showReplaceInterface) }
+            Button(String(localized: "Find and Replace…", bundle: .module)) { workspace.find(.showReplaceInterface) }
                 .keyboardShortcut("f", modifiers: [.command, .shift])
-            Button("Find Next") { workspace.find(.nextMatch) }
+            Button(String(localized: "Find Next", bundle: .module)) { workspace.find(.nextMatch) }
                 .keyboardShortcut("g", modifiers: .command)
-            Button("Find Previous") { workspace.find(.previousMatch) }
+            Button(String(localized: "Find Previous", bundle: .module)) { workspace.find(.previousMatch) }
                 .keyboardShortcut("g", modifiers: [.command, .shift])
             // Without ⌘E, which is Code.
-            Button("Use Selection for Find") { workspace.find(.setSearchString) }
-            Button("Jump to Selection") { workspace.jumpToSelection() }
+            Button(String(localized: "Use Selection for Find", bundle: .module)) { workspace.find(.setSearchString) }
+            Button(String(localized: "Jump to Selection", bundle: .module)) { workspace.jumpToSelection() }
                 .keyboardShortcut("j", modifiers: .command)
         } label: {
-            Label("Find", systemImage: "magnifyingglass")
+            Label(String(localized: "Find", bundle: .module), systemImage: "magnifyingglass")
         }
         .disabled(!hasNote)
         Menu {
-            Button("Show Spelling and Grammar") { workspace.sendToNote(#selector(NSText.showGuessPanel(_:))) }
+            Button(String(localized: "Show Spelling and Grammar", bundle: .module)) { workspace.sendToNote(#selector(NSText.showGuessPanel(_:))) }
                 .keyboardShortcut(":", modifiers: .command)
-            Button("Check Document Now") { workspace.sendToNote(#selector(NSText.checkSpelling(_:))) }
+            Button(String(localized: "Check Document Now", bundle: .module)) { workspace.sendToNote(#selector(NSText.checkSpelling(_:))) }
                 .keyboardShortcut(";", modifiers: .command)
             Divider()
-            Toggle("Check Spelling While Typing", isOn: $settings.checksSpelling)
-            Toggle("Check Grammar With Spelling", isOn: $settings.checksGrammar)
-            Toggle("Correct Spelling Automatically", isOn: $settings.correctsSpelling)
+            Toggle(String(localized: "Check Spelling While Typing", bundle: .module), isOn: $settings.checksSpelling)
+            Toggle(String(localized: "Check Grammar With Spelling", bundle: .module), isOn: $settings.checksGrammar)
+            Toggle(String(localized: "Correct Spelling Automatically", bundle: .module), isOn: $settings.correctsSpelling)
         } label: {
-            Label("Spelling and Grammar", systemImage: "textformat.abc.dottedunderline")
+            Label(String(localized: "Spelling and Grammar", bundle: .module), systemImage: "textformat.abc.dottedunderline")
         }
         Menu {
-            Button("Make Upper Case") { NSApp.sendAction(#selector(NSResponder.uppercaseWord(_:)), to: nil, from: nil) }
-            Button("Make Lower Case") { NSApp.sendAction(#selector(NSResponder.lowercaseWord(_:)), to: nil, from: nil) }
-            Button("Capitalize") { NSApp.sendAction(#selector(NSResponder.capitalizeWord(_:)), to: nil, from: nil) }
+            Button(String(localized: "Make Upper Case", bundle: .module)) { NSApp.sendAction(#selector(NSResponder.uppercaseWord(_:)), to: nil, from: nil) }
+            Button(String(localized: "Make Lower Case", bundle: .module)) { NSApp.sendAction(#selector(NSResponder.lowercaseWord(_:)), to: nil, from: nil) }
+            Button(String(localized: "Capitalize", bundle: .module)) { NSApp.sendAction(#selector(NSResponder.capitalizeWord(_:)), to: nil, from: nil) }
         } label: {
-            Label("Transformations", systemImage: "textformat")
+            Label(String(localized: "Transformations", bundle: .module), systemImage: "textformat")
         }
         .disabled(!hasNote)
         Menu {
-            Button("Start Speaking") { workspace.sendToNote(#selector(NSTextView.startSpeaking(_:))) }
-            Button("Stop Speaking") { workspace.sendToNote(#selector(NSTextView.stopSpeaking(_:))) }
+            Button(String(localized: "Start Speaking", bundle: .module)) { workspace.sendToNote(#selector(NSTextView.startSpeaking(_:))) }
+            Button(String(localized: "Stop Speaking", bundle: .module)) { workspace.sendToNote(#selector(NSTextView.stopSpeaking(_:))) }
         } label: {
-            Label("Speech", systemImage: "waveform")
+            Label(String(localized: "Speech", bundle: .module), systemImage: "waveform")
         }
         .disabled(!hasNote)
     }
@@ -312,7 +312,7 @@ private struct MainWindowItem: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button("Notebook") { openWindow(id: "main") }
+        Button(String(localized: "Notebook", bundle: .module)) { openWindow(id: "main") }
     }
 }
 
@@ -323,10 +323,10 @@ struct SettingsView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            Tab("General", systemImage: "gearshape", value: "general") { GeneralSettings(workspace: workspace) }
-            Tab("Text", systemImage: "textformat", value: "text") { TextSettings() }
-            Tab("Sidebar", systemImage: "sidebar.left", value: "sidebar") { SidebarSettings() }
-            Tab("App Icon", systemImage: "book.closed", value: "icon") { AppIconSettings() }
+            Tab(String(localized: "General", bundle: .module), systemImage: "gearshape", value: "general") { GeneralSettings(workspace: workspace) }
+            Tab(String(localized: "Text", bundle: .module), systemImage: "textformat", value: "text") { TextSettings() }
+            Tab(String(localized: "Sidebar", bundle: .module), systemImage: NotebookLocalization.isRightToLeft ? "sidebar.right" : "sidebar.left", value: "sidebar") { SidebarSettings() }
+            Tab(String(localized: "App Icon", bundle: .module), systemImage: "book.closed", value: "icon") { AppIconSettings() }
         }
         .frame(width: 540, height: 460)
     }
@@ -337,7 +337,7 @@ struct GeneralSettings: View {
 
     var body: some View {
         Form {
-            Section("Folders") {
+            Section(String(localized: "Folders", bundle: .module)) {
                 ForEach(workspace.locations) { location in
                     HStack {
                         Image(systemName: location.isICloudDrive ? "icloud" : "folder")
@@ -347,40 +347,40 @@ struct GeneralSettings: View {
                             Text(location.path).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                         }
                         Spacer()
-                        Button("Remove") { workspace.removeLocation(location.id) }
+                        Button(String(localized: "Remove", bundle: .module)) { workspace.removeLocation(location.id) }
                     }
                 }
-                Button("Open Folder…") { workspace.chooseLocation(iCloud: false) }
+                Button(String(localized: "Open Folder…", bundle: .module)) { workspace.chooseLocation(iCloud: false) }
             }
-            Section("Notes") {
+            Section(String(localized: "Notes", bundle: .module)) {
                 let folder = workspace.defaultFolder
-                LabeledContent("Default folder") {
+                LabeledContent(String(localized: "Default folder", bundle: .module)) {
                     if folder != nil {
                         DefaultFolderPopUp(workspace: workspace, folder: folder)
                             .fixedSize()
                     } else {
-                        Text("Open a folder first").foregroundStyle(.secondary)
+                        Text(String(localized: "Open a folder first", bundle: .module)).foregroundStyle(.secondary)
                     }
                 }
-                Text("Notes made with ⌘N go next to the note you have open, or into the folder you selected in the sidebar. Without either, they go to \(folder.map(workspace.place(of:)) ?? "the default folder").")
+                Text(String(localized: "Notes made with ⌘N go next to the note you have open, or into the folder you selected in the sidebar. Without either, they go to \(folder.map(workspace.place(of:)) ?? String(localized: "the default folder", bundle: .module)).", bundle: .module))
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
-                Toggle("Delete notes left empty", isOn: Bindable(NotebookSettings.shared).deletesEmptyNotes)
-                Text("A note you leave or quit with no text in it, or only spaces, goes to the Trash, unless it has a reminder or is a favourite.")
+                Toggle(String(localized: "Delete notes left empty", bundle: .module), isOn: Bindable(NotebookSettings.shared).deletesEmptyNotes)
+                Text(String(localized: "A note you leave or quit with no text in it, or only spaces, goes to the Trash, unless it has a reminder or is a favourite.", bundle: .module))
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
-                Toggle("Ask before deleting notes", isOn: Bindable(NotebookSettings.shared).asksBeforeDeletingNotes)
-                Text("Notebook asks before a note with something in it goes to the Trash. Empty notes go right away.")
+                Toggle(String(localized: "Ask before deleting notes", bundle: .module), isOn: Bindable(NotebookSettings.shared).asksBeforeDeletingNotes)
+                Text(String(localized: "Notebook asks before a note with something in it goes to the Trash. Empty notes go right away.", bundle: .module))
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }
-            Section("Search") {
-                LabeledContent("Indexed") {
-                    Text(workspace.index.isBuilding ? "Reading your files…" : "\(workspace.index.count) files")
+            Section(String(localized: "Search", bundle: .module)) {
+                LabeledContent(String(localized: "Indexed", bundle: .module)) {
+                    Text(workspace.index.isBuilding ? String(localized: "Reading your files…", bundle: .module) : String(localized: "\(workspace.index.count) files", bundle: .module))
                         .foregroundStyle(.secondary)
                 }
-                Toggle("Find text in pictures and handwriting", isOn: Bindable(NotebookSettings.shared).readsTextInPictures)
-                Text("Notebook reads the words in pictures, scanned PDFs and drawings on this Mac, in the background, so search finds them.")
+                Toggle(String(localized: "Find text in pictures and handwriting", bundle: .module), isOn: Bindable(NotebookSettings.shared).readsTextInPictures)
+                Text(String(localized: "Notebook reads the words in pictures, scanned PDFs and drawings on this Mac, in the background, so search finds them.", bundle: .module))
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }

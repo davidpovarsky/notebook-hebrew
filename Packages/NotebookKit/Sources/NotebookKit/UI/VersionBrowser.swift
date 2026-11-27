@@ -126,19 +126,19 @@ final class VersionBrowser: Identifiable {
     }
 
     static func dayTitle(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> String {
-        if calendar.isDate(date, inSameDayAs: now) { return "Today" }
-        if let yesterday = calendar.date(byAdding: .day, value: -1, to: now), calendar.isDate(date, inSameDayAs: yesterday) { return "Yesterday" }
+        if calendar.isDate(date, inSameDayAs: now) { return String(localized: "Today", bundle: .module) }
+        if let yesterday = calendar.date(byAdding: .day, value: -1, to: now), calendar.isDate(date, inSameDayAs: yesterday) { return String(localized: "Yesterday", bundle: .module) }
         let sameYear = calendar.component(.year, from: date) == calendar.component(.year, from: now)
-        return date.formatted(sameYear ? .dateTime.weekday(.wide).day().month(.wide) : .dateTime.day().month(.wide).year())
+        return date.formatted(sameYear ? .dateTime.locale(NotebookLocalization.locale).weekday(.wide).day().month(.wide) : .dateTime.locale(NotebookLocalization.locale).day().month(.wide).year())
     }
 
     /// "15:32 · iPhone"
     static func rowTitle(_ version: NoteHistory.Version) -> String {
-        version.date.formatted(date: .omitted, time: .shortened) + " · " + version.device
+        version.date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)) + " · " + version.device
     }
 
     /// "Saturday, 24 October 2026 at 15:32 · iPhone", under the version's title.
     static func longTitle(_ version: NoteHistory.Version) -> String {
-        version.date.formatted(date: .complete, time: .shortened) + " · " + version.device
+        version.date.formatted(Date.FormatStyle(date: .complete, time: .shortened, locale: NotebookLocalization.locale)) + " · " + version.device
     }
 }

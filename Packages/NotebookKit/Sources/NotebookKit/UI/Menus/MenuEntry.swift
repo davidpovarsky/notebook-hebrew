@@ -151,7 +151,7 @@ final class MenuLevel {
 
     init(_ entries: [MenuEntry], placeholder: String? = nil) {
         self.entries = MenuEntry.tidy(entries)
-        self.placeholder = placeholder ?? "Type to find…"
+        self.placeholder = placeholder ?? String(localized: "Type to find…", bundle: .module)
     }
 
     convenience init(@MenuContent _ content: () -> [MenuEntry]) {
@@ -289,7 +289,7 @@ struct MenuRowLabel: View {
             HStack(spacing: 5) {
                 ForEach(Array(row.path.enumerated()), id: \.offset) { _, step in
                     Text(step).foregroundStyle(Color.theme(Theme.menuTextTertiary))
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(.system(size: metrics.fontSize * 0.6, weight: .bold))
                         .foregroundStyle(Color.theme(Theme.menuTextTertiary))
                 }
@@ -318,7 +318,7 @@ struct MenuRowLabel: View {
                     .foregroundStyle(Color.theme(Theme.menuTextTertiary))
             }
             if entry.hasSubmenu {
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.system(size: metrics.fontSize * 0.7, weight: .bold))
                     .foregroundStyle(Color.theme(Theme.menuTextTertiary))
             }
@@ -410,7 +410,7 @@ enum MenuKeys {
         if mask.contains(.shift) { text += "⇧" }
         if mask.contains(.command) { text += "⌘" }
         switch key {
-        case " ": text += "Space"
+        case " ": text += String(localized: "Space", bundle: .module)
         case "\u{8}", "\u{7F}": text += "⌫"
         case "\r": text += "↩"
         default: text += key.uppercased()

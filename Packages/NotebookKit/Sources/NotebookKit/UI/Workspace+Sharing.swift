@@ -20,9 +20,9 @@ extension Workspace {
             if await write(shared.note, files: shared.files) {
                 await Task.detached(priority: .utility) { SharedNotes.remove(shared.note) }.value
             } else if await Task.detached(priority: .utility, operation: { SharedNotes.failedFirstTime(shared.note) }).value {
-                let name = shared.note.title.map { "“\($0)”, shared to Notebook," } ?? "What was shared to Notebook"
-                reportInFront("Couldn’t Add What Was Shared",
-                              "\(name) couldn’t be added to your notes. Notebook keeps it and tries again each time it opens.")
+                let name = shared.note.title.map { String(localized: "“\($0)”, shared to Notebook,", bundle: .module) } ?? String(localized: "What was shared to Notebook", bundle: .module)
+                reportInFront(String(localized: "Couldn’t Add What Was Shared", bundle: .module),
+                              String(localized: "\(name) couldn’t be added to your notes. Notebook keeps it and tries again each time it opens.", bundle: .module))
             }
         }
     }
@@ -74,7 +74,7 @@ extension Workspace {
                 }
                 guard let stored = Self.storeShared(note.files, from: files, in: folder) else { return undo([]) }
                 // Under a name no note has, here or arriving from iCloud meanwhile: nothing is written over.
-                guard let made = FileOperations.createNoteWithoutOverwriting(in: folder, title: note.title ?? "Untitled",
+                guard let made = FileOperations.createNoteWithoutOverwriting(in: folder, title: note.title ?? String(localized: "Untitled", bundle: .module),
                                                                              text: Self.sharedMarkdown(note.text, stored.markdown) + "\n") else { return undo(stored.urls) }
                 return (made, folder, FileNode.listing(of: made), madeFolder)
             }.value
@@ -100,7 +100,7 @@ extension Workspace {
             }
             let addition = Self.sharedMarkdown(Self.sharedText(note.text, syntax: syntax), stored.markdown)
             if let editor = editorShowing(url) {
-                if editor.appendAtEnd(addition, actionName: "Add Shared") {
+                if editor.appendAtEnd(addition, actionName: String(localized: "Add Shared", bundle: .module)) {
                     saveNote(showing: url)
                     return true
                 }

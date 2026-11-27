@@ -15,7 +15,7 @@ final class MoveToSubmenu: NSMenu, NSMenuDelegate {
     init(workspace: Workspace, file: @escaping () -> URL?) {
         self.workspace = workspace
         self.file = file
-        super.init(title: "Move To")
+        super.init(title: String(localized: "Move To", bundle: .module))
         autoenablesItems = false
         delegate = self
     }
@@ -38,7 +38,7 @@ final class MoveToSubmenu: NSMenu, NSMenuDelegate {
         for target in targets {
             items.append(.sectionHeader(title: target.location.name))
             for folder in target.folders {
-                let item = NSMenuItem(title: folder.depth < 0 ? "Top Level" : folder.name, action: #selector(move(_:)), keyEquivalent: "")
+                let item = NSMenuItem(title: folder.depth < 0 ? String(localized: "Top Level", bundle: .module) : folder.name, action: #selector(move(_:)), keyEquivalent: "")
                 item.target = self
                 item.representedObject = folder.url
                 item.image = symbol
@@ -68,8 +68,8 @@ final class MoveToSubmenu: NSMenu, NSMenuDelegate {
             MainActor.assumeIsolated {
                 guard let workspace, let menu = notification.object as? NSMenu else { return }
                 // In the menu bar SwiftUI brings the File menu up to date only as it opens, after this.
-                let menus = menu === NSApp.mainMenu ? [menu.item(withTitle: "File")?.submenu].compactMap { $0 } : [menu]
-                for menu in menus where menu === NSApp.mainMenu?.item(withTitle: "File")?.submenu || hasSwiftUIMoveTo(menu) {
+                let menus = menu === NSApp.mainMenu ? [menu.item(withTitle: String(localized: "File", bundle: .module))?.submenu].compactMap { $0 } : [menu]
+                for menu in menus where menu === NSApp.mainMenu?.item(withTitle: String(localized: "File", bundle: .module))?.submenu || hasSwiftUIMoveTo(menu) {
                     Relay.install(on: menu) { attach(in: $0, workspace: workspace) }
                 }
             }
@@ -77,11 +77,11 @@ final class MoveToSubmenu: NSMenu, NSMenuDelegate {
     }
 
     private static func hasSwiftUIMoveTo(_ menu: NSMenu) -> Bool {
-        menu.items.contains { $0.title == "Move To" && $0.submenu != nil && !($0.submenu is MoveToSubmenu) }
+        menu.items.contains { $0.title == String(localized: "Move To", bundle: .module) && $0.submenu != nil && !($0.submenu is MoveToSubmenu) }
     }
 
     private static func attach(in menu: NSMenu, workspace: Workspace) {
-        for item in menu.items where item.title == "Move To" && item.submenu != nil && !(item.submenu is MoveToSubmenu) {
+        for item in menu.items where item.title == String(localized: "Move To", bundle: .module) && item.submenu != nil && !(item.submenu is MoveToSubmenu) {
             item.submenu = MoveToSubmenu(workspace: workspace) { [weak workspace] in workspace?.fileInFront }
         }
     }

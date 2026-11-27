@@ -39,12 +39,12 @@ struct PlacePicker: View {
                 Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
-            .help("Choose Another Place")
-            .accessibilityLabel("Choose Another Place")
+            .help(String(localized: "Choose Another Place", bundle: .module))
+            .accessibilityLabel(String(localized: "Choose Another Place", bundle: .module))
         }
-        Picker("When", selection: Binding(get: { current.leaving }, set: { place?.leaving = $0 })) {
-            Text("Arriving").tag(false)
-            Text("Leaving").tag(true)
+        Picker(String(localized: "When", bundle: .module), selection: Binding(get: { current.leaving }, set: { place?.leaving = $0 })) {
+            Text(String(localized: "Arriving", bundle: .module)).tag(false)
+            Text(String(localized: "Leaving", bundle: .module)).tag(true)
         }
         .pickerStyle(.segmented)
         .labelsHidden()
@@ -60,7 +60,7 @@ struct PlacePicker: View {
 
     @ViewBuilder
     private var searching: some View {
-        TextField(choosing.map { "Search for Your \($0.name) Address" } ?? "Search for a Place", text: $search.query)
+        TextField(choosing.map { String(localized: "Search for Your \($0.name) Address", bundle: .module) } ?? String(localized: "Search for a Place", bundle: .module), text: $search.query)
             .textFieldStyle(.plain)
             #if os(iOS)
             .textInputAutocapitalization(.words)
@@ -76,24 +76,24 @@ struct PlacePicker: View {
                 }
             }
         } else if let choosing {
-            row("Current Location", detail: problem, symbol: "location.fill", busy: isLocating) { locate() }
+            row(String(localized: "Current Location", bundle: .module), detail: problem, symbol: "location.fill", busy: isLocating) { locate() }
             #if os(iOS)
-            row("Choose from Contacts…", detail: "Your own card has the \(choosing.name.lowercased()) address Maps knows", symbol: "person.crop.circle") {
+            row(String(localized: "Choose from Contacts…", bundle: .module), detail: String(localized: "Your own card has the \(choosing.name.lowercased()) address Maps knows", bundle: .module), symbol: "person.crop.circle") {
                 fromContacts()
             }
             #endif
-            row("Cancel", symbol: "xmark") { self.choosing = nil }
+            row(String(localized: "Cancel", bundle: .module), symbol: "xmark") { self.choosing = nil }
         } else {
-            row("Current Location", detail: problem, symbol: "location.fill", busy: isLocating) { locate() }
+            row(String(localized: "Current Location", bundle: .module), detail: problem, symbol: "location.fill", busy: isLocating) { locate() }
             ForEach(SavedPlaces.Kind.allCases) { kind in
                 if let known = saved.saved[kind] {
                     row(kind.name, detail: known.address, symbol: kind.symbol) { place = saved.place(kind) }
                         .appContextMenu {
-                            MenuEntry("Change Address…", "pencil") { choose(kind) }
-                            MenuEntry("Forget " + kind.name, "trash", destructive: true) { saved.set(kind, to: nil) }
+                            MenuEntry(String(localized: "Change Address…", bundle: .module), "pencil") { choose(kind) }
+                            MenuEntry(String(localized: "Forget ", bundle: .module) + kind.name, "trash", destructive: true) { saved.set(kind, to: nil) }
                         }
                 } else {
-                    row(kind.name, detail: "Choose Address…", symbol: kind.symbol) { choose(kind) }
+                    row(kind.name, detail: String(localized: "Choose Address…", bundle: .module), symbol: kind.symbol) { choose(kind) }
                 }
             }
             ForEach(PlaceHistory.recent.filter { !saved.isSaved($0) }, id: \.self) { recent in
@@ -144,10 +144,10 @@ struct PlacePicker: View {
         Task {
             defer { isLocating = false }
             guard let location = await PlaceAccess.shared.currentLocation() else {
-                problem = PlaceAccess.shared.isDenied ? "Location access is turned off for Notebook." : "Your location couldn’t be found."
+                problem = PlaceAccess.shared.isDenied ? String(localized: "Location access is turned off for Notebook.", bundle: .module) : String(localized: "Your location couldn’t be found.", bundle: .module)
                 return
             }
-            let name = await PlaceSearch.name(of: location) ?? "Current Location"
+            let name = await PlaceSearch.name(of: location) ?? String(localized: "Current Location", bundle: .module)
             found(TodoPlace(name: name, latitude: location.coordinate.latitude, longitude: location.coordinate.longitude), address: name)
         }
     }
@@ -159,7 +159,7 @@ struct PlacePicker: View {
         Task {
             guard let address = await ContactAddressPicker.shared.chooseAddress() else { return }
             guard let located = await SavedPlaces.locate(address) else {
-                problem = "That address couldn’t be found in Maps."
+                problem = String(localized: "That address couldn’t be found in Maps.", bundle: .module)
                 return
             }
             found(located.place, address: located.address)

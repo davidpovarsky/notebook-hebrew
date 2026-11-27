@@ -30,10 +30,10 @@ struct DocumentScreen: View {
             .sheet(isPresented: $showsOutline) {
                 NavigationStack {
                     OutlinePanel(workspace: workspace, showsHeader: false)
-                        .navigationTitle(isNote ? "Outline" : "Info")
+                        .navigationTitle(isNote ? String(localized: "Outline", bundle: .module) : String(localized: "Info", bundle: .module))
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
-                            ToolbarItem(placement: .confirmationAction) { Button("Done") { showsOutline = false } }
+                            ToolbarItem(placement: .confirmationAction) { Button(String(localized: "Done", bundle: .module)) { showsOutline = false } }
                         }
                 }
                 .presentationDetents([.medium, .large])
@@ -121,9 +121,9 @@ struct DocumentScreen: View {
         if isInSplitView {
             ToolbarItemGroup(placement: .topBarLeading) {
                 // ⌘[ and ⌘] are the Go menu's.
-                Button { workspace.goBack() } label: { Label("Back", systemImage: "chevron.backward") }
+                Button { workspace.goBack() } label: { Label(String(localized: "Back", bundle: .module), systemImage: "chevron.backward") }
                     .disabled(!workspace.canGoBack)
-                Button { workspace.goForward() } label: { Label("Forward", systemImage: "chevron.forward") }
+                Button { workspace.goForward() } label: { Label(String(localized: "Forward", bundle: .module), systemImage: "chevron.forward") }
                     .disabled(!workspace.canGoForward)
             }
             // As on the Mac, in a circle of its own; while the sidebar shows, New Note is at its top.
@@ -140,7 +140,7 @@ struct DocumentScreen: View {
             ToolbarItemGroup(placement: .secondaryAction) {
                 FormatMenu(editor: workspace.editor)
                     .disabled(!isLoaded)
-                Button { workspace.editor.beginEditing(then: .checklist) } label: { Label("Checklist", systemImage: "checklist") }
+                Button { workspace.editor.beginEditing(then: .checklist) } label: { Label(String(localized: "Checklist", bundle: .module), systemImage: "checklist") }
                     .disabled(!isLoaded)
                 TableButton(editor: workspace.editor)
                     .disabled(!isLoaded)
@@ -172,19 +172,19 @@ struct DocumentScreen: View {
                 if drawing, workspace.pdfEditing.pageCount > 0 {
                     // Where it is narrow, one menu, which leaves room for Done Drawing.
                     if sizeClass != .compact {
-                        Button { workspace.pdfEditing.showOverview() } label: { Label("All Pages", systemImage: "square.grid.2x2") }
+                        Button { workspace.pdfEditing.showOverview() } label: { Label(String(localized: "All Pages", bundle: .module), systemImage: "square.grid.2x2") }
                     }
                     PDFAddMenu(editing: workspace.pdfEditing, hasPage: sizeClass == .compact)
                     if sizeClass != .compact { PDFPageMenu(editing: workspace.pdfEditing) }
                 }
                 Button { workspace.drawsOnPDF = drawing ? nil : url } label: {
-                    Label(drawing ? "Done Drawing" : "Draw", systemImage: drawing ? "pencil.tip.crop.circle.fill" : "pencil.tip.crop.circle")
+                    Label(drawing ? String(localized: "Done Drawing", bundle: .module) : String(localized: "Draw", bundle: .module), systemImage: drawing ? "pencil.tip.crop.circle.fill" : "pencil.tip.crop.circle")
                 }
             } else if Markup.canMarkUp(kind) {
-                Button { Markup.open(url, workspace: workspace) } label: { Label("Markup", systemImage: "pencil.tip.crop.circle") }
+                Button { Markup.open(url, workspace: workspace) } label: { Label(String(localized: "Markup", bundle: .module), systemImage: "pencil.tip.crop.circle") }
             }
             if !(kind == .pdf && workspace.drawsOnPDF == url && sizeClass == .compact) {
-                ShareLink(item: url) { Label("Share", systemImage: "square.and.arrow.up") }
+                ShareLink(item: url) { Label(String(localized: "Share", bundle: .module), systemImage: "square.and.arrow.up") }
             }
             moreMenu
         }
@@ -194,7 +194,7 @@ struct DocumentScreen: View {
                 Button {
                     if workspace.isDrawing { workspace.editor.endDrawing() } else { workspace.editor.endEditing() }
                 } label: {
-                    Label("Done", systemImage: "checkmark")
+                    Label(String(localized: "Done", bundle: .module), systemImage: "checkmark")
                 }
                 .buttonStyle(.glassProminent)
             }
@@ -205,14 +205,14 @@ struct DocumentScreen: View {
                 Button {
                     withAnimation(Theme.spring) { workspace.isOutlineVisible.toggle() }
                 } label: {
-                    Label(workspace.isOutlineVisible ? "Hide Outline" : "Show Outline", systemImage: "sidebar.right")
+                    Label(workspace.isOutlineVisible ? String(localized: "Hide Outline", bundle: .module) : String(localized: "Show Outline", bundle: .module), systemImage: NotebookLocalization.isRightToLeft ? "sidebar.left" : "sidebar.right")
                 }
             }
         }
         // While drawing, the tool picker takes the bottom of the screen.
         if isNote, !isInSplitView, sizeClass == .compact, !workspace.isEditing, !workspace.isDrawing {
             ToolbarItem(placement: .bottomBar) {
-                Button { workspace.editor.beginEditing(then: .checklist) } label: { Label("Checklist", systemImage: "checklist") }
+                Button { workspace.editor.beginEditing(then: .checklist) } label: { Label(String(localized: "Checklist", bundle: .module), systemImage: "checklist") }
                     .disabled(!isLoaded)
             }
             ToolbarItem(placement: .bottomBar) {
@@ -234,41 +234,41 @@ struct DocumentScreen: View {
     private var moreMenu: some View {
         AppMenuButton {
             if isNote {
-                MenuEntry("Find in Note", "magnifyingglass", keys: "⌘F", enabled: isLoaded) { workspace.editor.findInNote() }
+                MenuEntry(String(localized: "Find in Note", bundle: .module), "magnifyingglass", keys: "⌘F", enabled: isLoaded) { workspace.editor.findInNote() }
                 if !isInSplitView {
-                    MenuEntry("Outline", "list.bullet.indent") { showsOutline = true }
+                    MenuEntry(String(localized: "Outline", bundle: .module), "list.bullet.indent") { showsOutline = true }
                 }
-                MenuEntry("Version History", "clock.arrow.circlepath", enabled: isLoaded) { workspace.browseVersions() }
+                MenuEntry(String(localized: "Version History", bundle: .module), "clock.arrow.circlepath", enabled: isLoaded) { workspace.browseVersions() }
                 MenuEntry.divider
                 let favorite = workspace.isFavorite(url)
-                MenuEntry(favorite ? "Remove from Favorites" : "Add to Favorites", favorite ? "star.slash" : "star") { workspace.toggleFavorite(url) }
+                MenuEntry(favorite ? String(localized: "Remove from Favorites", bundle: .module) : String(localized: "Add to Favorites", bundle: .module), favorite ? "star.slash" : "star") { workspace.toggleFavorite(url) }
                 // Kept on its own, without its folder: as in its row's menu (`FileActions`).
                 let isKept = workspace.isKept(url)
                 if !isKept {
-                    MenuEntry("Remind Me…", "bell") { workspace.askForReminder(url) }
-                    MenuEntry("Rename", "pencil", enabled: isLoaded) { workspace.editor.focusTitle() }
+                    MenuEntry(String(localized: "Remind Me…", bundle: .module), "bell") { workspace.askForReminder(url) }
+                    MenuEntry(String(localized: "Rename", bundle: .module), "pencil", enabled: isLoaded) { workspace.editor.focusTitle() }
                     SharedMenus.moveTo(url, workspace: workspace)
-                    MenuEntry("Duplicate", "plus.square.on.square") { workspace.duplicate(url) }
+                    MenuEntry(String(localized: "Duplicate", bundle: .module), "plus.square.on.square") { workspace.duplicate(url) }
                 }
                 MenuEntry.divider
-                MenuEntry("Copy", "doc.on.doc", keys: "⇧⌘C") { workspace.copyFile(url) }
-                MenuEntry("Copy Link", "link") { workspace.copyLink(url) }
-                MenuEntry("Export as PDF", "doc.richtext", enabled: isLoaded) { export() }
-                MenuEntry("Print", "printer", keys: "⌘P", enabled: isLoaded) { NoteExporter.print(workspace.editor, title: name) }
+                MenuEntry(String(localized: "Copy", bundle: .module), "doc.on.doc", keys: "⇧⌘C") { workspace.copyFile(url) }
+                MenuEntry(String(localized: "Copy Link", bundle: .module), "link") { workspace.copyLink(url) }
+                MenuEntry(String(localized: "Export as PDF", bundle: .module), "doc.richtext", enabled: isLoaded) { export() }
+                MenuEntry(String(localized: "Print", bundle: .module), "printer", keys: "⌘P", enabled: isLoaded) { NoteExporter.print(workspace.editor, title: name) }
                 MenuEntry.divider
                 if isKept {
-                    MenuEntry("Remove from Notebook", "minus.circle", destructive: true) { workspace.removeKeptFile(url) }
+                    MenuEntry(String(localized: "Remove from Notebook", bundle: .module), "minus.circle", destructive: true) { workspace.removeKeptFile(url) }
                 } else {
-                    MenuEntry("Delete", "trash", destructive: true) { workspace.trashAfterAsking(url) }
+                    MenuEntry(String(localized: "Delete", bundle: .module), "trash", destructive: true) { workspace.trashAfterAsking(url) }
                 }
             } else {
                 if !isInSplitView {
-                    MenuEntry("Info", "info.circle") { showsOutline = true }
+                    MenuEntry(String(localized: "Info", bundle: .module), "info.circle") { showsOutline = true }
                 }
                 FileActions.entries(workspace, url)
             }
         } label: {
-            Label("More", systemImage: "ellipsis")
+            Label(String(localized: "More", bundle: .module), systemImage: "ellipsis")
         }
     }
 
@@ -330,7 +330,7 @@ struct FormatMenu: View {
             editor.beginEditing()
             isShown = true
         } label: {
-            Label("Format", systemImage: "textformat")
+            Label(String(localized: "Format", bundle: .module), systemImage: "textformat")
         }
         .popover(isPresented: $isShown) {
             FormatPanelView(editor: editor) { isShown = false }
@@ -350,17 +350,17 @@ struct PDFAddMenu: View {
     var body: some View {
         AppMenuButton {
             for source in AttachmentSource.available {
-                MenuEntry(source == .files ? "Choose File" : source.name, source == .files ? "folder" : source.symbol) { editing.addPictures(from: source) }
+                MenuEntry(source == .files ? String(localized: "Choose File", bundle: .module) : source.name, source == .files ? "folder" : source.symbol) { editing.addPictures(from: source) }
             }
             MenuEntry.divider
             if hasPage {
-                MenuEntry("All Pages", "square.grid.2x2") { editing.showOverview() }
+                MenuEntry(String(localized: "All Pages", bundle: .module), "square.grid.2x2") { editing.showOverview() }
                 PDFPageMenu.entries(editing)
             } else {
-                PDFPageMenu.papers("Add Page", "doc.badge.plus") { editing.addPage($0) }
+                PDFPageMenu.papers(String(localized: "Add Page", bundle: .module), "doc.badge.plus") { editing.addPage($0) }
             }
         } label: {
-            Label("Add", systemImage: "plus")
+            Label(String(localized: "Add", bundle: .module), systemImage: "plus")
         }
     }
 }
@@ -373,20 +373,20 @@ struct PDFPageMenu: View {
         AppMenuButton {
             Self.entries(editing)
         } label: {
-            Label("Page", systemImage: "doc.on.doc")
+            Label(String(localized: "Page", bundle: .module), systemImage: "doc.on.doc")
         }
     }
 
     @MenuContent
     static func entries(_ editing: PDFEditing) -> [MenuEntry] {
-        MenuEntry.section("Page \(editing.pageIndex + 1) of \(editing.pageCount)")
-        papers("Add Page After", "doc.badge.plus") { editing.addPage($0) }
+        MenuEntry.section(String(localized: "Page \(editing.pageIndex + 1) of \(editing.pageCount)", bundle: .module))
+        papers(String(localized: "Add Page After", bundle: .module), "doc.badge.plus") { editing.addPage($0) }
         // Only paper Notebook made: under a page of another PDF is what it shows.
         if let paper = editing.paper {
-            papers("Paper", "doc.richtext", checked: paper) { editing.changePaper(to: $0) }
+            papers(String(localized: "Paper", bundle: .module), "doc.richtext", checked: paper) { editing.changePaper(to: $0) }
         }
         MenuEntry.divider
-        MenuEntry("Delete Page", "trash", enabled: editing.pageCount >= 2, destructive: true) { editing.deletePage() }
+        MenuEntry(String(localized: "Delete Page", bundle: .module), "trash", enabled: editing.pageCount >= 2, destructive: true) { editing.deletePage() }
     }
 
     /// A submenu of the papers, for a new page or a handwritten note; the one a page has ticked.
@@ -406,10 +406,10 @@ struct DrawingUndoButton: View {
 
     var body: some View {
         Menu {
-            Button { workspace.editor.redoDrawing() } label: { Label("Redo", systemImage: "arrow.uturn.forward") }
+            Button { workspace.editor.redoDrawing() } label: { Label(String(localized: "Redo", bundle: .module), systemImage: "arrow.uturn.forward") }
                 .disabled(!workspace.canRedoDrawing)
         } label: {
-            Label("Undo", systemImage: "arrow.uturn.backward")
+            Label(String(localized: "Undo", bundle: .module), systemImage: "arrow.uturn.backward")
         } primaryAction: {
             workspace.editor.undoDrawing()
         }
@@ -422,7 +422,7 @@ struct DrawingButton: View {
 
     var body: some View {
         Button { workspace.editor.toggleDrawing() } label: {
-            Label(workspace.isDrawing ? "Stop Drawing" : "Drawing", systemImage: workspace.isDrawing ? "pencil.tip.crop.circle.fill" : "pencil.tip.crop.circle")
+            Label(workspace.isDrawing ? String(localized: "Stop Drawing", bundle: .module) : String(localized: "Drawing", bundle: .module), systemImage: workspace.isDrawing ? "pencil.tip.crop.circle.fill" : "pencil.tip.crop.circle")
         }
     }
 }

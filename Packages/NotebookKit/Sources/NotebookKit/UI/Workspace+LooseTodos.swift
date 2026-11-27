@@ -37,7 +37,7 @@ extension Workspace {
 
     /// A to-do just added was given words: Undo takes it away as it is now, with what was typed in it.
     func keepNewTodo(_ todo: TodoReference) {
-        keepTodoChangeForUndo("New To-do") { [weak self] in self?.deleteTodo(todo) }
+        keepTodoChangeForUndo(String(localized: "New To-do", bundle: .module)) { [weak self] in self?.deleteTodo(todo) }
     }
 
     /// A to-do just added that was left without words goes again, as if it had never been added, and so does the note
@@ -76,7 +76,7 @@ extension Workspace {
         todos.add(moved)
 
         let move = TodoMove(from: todo)
-        let undo = keepTodoChangeForUndo("Move to Note") { [weak self] in self?.moveBack(move, from: note) }
+        let undo = keepTodoChangeForUndo(String(localized: "Move to Note", bundle: .module)) { [weak self] in self?.moveBack(move, from: note) }
         func failed() {
             undo.forget()
             todos.unpatch(todo)
@@ -159,7 +159,7 @@ extension Workspace {
     private func moveBack(_ move: TodoMove, from note: URL) {
         let loose = move.todo.url
         // Registered now, as Undo runs: what it moves is known by the time Redo can be chosen.
-        let redo = keepTodoChangeForUndo("Move to Note") { [weak self] in
+        let redo = keepTodoChangeForUndo(String(localized: "Move to Note", bundle: .module)) { [weak self] in
             let back = move.removal.map { TodoReference(url: loose, line: $0.line, source: Self.lines(of: $0).first ?? "") } ?? move.todo
             self?.moveTodo(back, toNote: note)
         }

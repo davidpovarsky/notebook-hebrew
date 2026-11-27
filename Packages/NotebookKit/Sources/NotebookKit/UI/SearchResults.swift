@@ -65,8 +65,8 @@ struct SearchSection: Identifiable {
     var id: String { title ?? "new" }
 
     /// The titles of the sections of what is only a bit like what was typed, last.
-    static let similarNames = "Similar Names"
-    static let similarCommands = "Similar Commands"
+    static let similarNames = String(localized: "Similar Names", bundle: .module)
+    static let similarCommands = String(localized: "Similar Commands", bundle: .module)
     static func isSimilar(_ title: String?) -> Bool { title == similarNames || title == similarCommands }
     var isSimilar: Bool { Self.isSimilar(title) }
 
@@ -89,39 +89,39 @@ struct SearchSection: Identifiable {
         let recent = workspace.recentURLs.prefix(limit).map { url in
             SearchItem(result: .file(url), title: displayName(url), place: workspace.index.entry(for: url)?.place, kind: FileKind(url: url, isDirectory: false))
         }
-        return recent.isEmpty ? [] : [SearchSection(title: "Recent", items: Array(recent))]
+        return recent.isEmpty ? [] : [SearchSection(title: String(localized: "Recent", bundle: .module), items: Array(recent))]
     }
 
     static func sections(for results: SearchCorpus.Results, query: SearchCorpus.Query, newNote: Bool = true) -> [SearchSection] {
         var sections: [SearchSection] = []
         if !results.files.isEmpty {
-            sections.append(SearchSection(title: "Files", items: results.files.map { item in
+            sections.append(SearchSection(title: String(localized: "Files", bundle: .module), items: results.files.map { item in
                 SearchItem(result: .file(item.url), title: item.name, place: item.place, kind: item.kind, isInCloud: item.isInCloud)
             }))
         }
         if !results.folders.isEmpty {
-            sections.append(SearchSection(title: "Folders", items: results.folders.map { item in
+            sections.append(SearchSection(title: String(localized: "Folders", bundle: .module), items: results.folders.map { item in
                 SearchItem(result: .file(item.url), title: item.name, place: item.place, kind: .folder, folderIcon: FolderIcons.read(item.url))
             }))
         }
         if !results.headings.isEmpty {
-            sections.append(SearchSection(title: "Headings", items: results.headings.map { hit in
+            sections.append(SearchSection(title: String(localized: "Headings", bundle: .module), items: results.headings.map { hit in
                 SearchItem(result: .heading(hit.item.url, title: hit.heading.title), title: hit.heading.title,
                            place: hit.item.name, kind: .note, symbol: "number")
             }))
         }
         if !results.texts.isEmpty {
-            sections.append(SearchSection(title: "In Notes and PDFs", items: results.texts.map { hit in
+            sections.append(SearchSection(title: String(localized: "In Notes and PDFs", bundle: .module), items: results.texts.map { hit in
                 var title = hit.item.kind == .note ? hit.item.name : hit.item.url.lastPathComponent
-                if let page = hit.page { title += " – page \(page)" }
+                if let page = hit.page { title += String(localized: " – page \(page)", bundle: .module) }
                 return SearchItem(result: .text(hit.item.url, words: query.text, page: hit.page), title: title, place: hit.item.place,
                                   kind: hit.item.kind, snippet: hit.snippet, matches: hit.matches)
             }))
         }
         if !results.pictures.isEmpty {
-            sections.append(SearchSection(title: "In Pictures and Drawings", items: results.pictures.map { hit in
+            sections.append(SearchSection(title: String(localized: "In Pictures and Drawings", bundle: .module), items: results.pictures.map { hit in
                 var title = hit.item.kind == .note ? hit.item.name : hit.item.url.lastPathComponent
-                if let page = hit.page { title += " – page \(page)" }
+                if let page = hit.page { title += String(localized: " – page \(page)", bundle: .module) }
                 let result: SearchResult
                 let symbol: String
                 switch hit.source {
@@ -147,7 +147,7 @@ struct SearchSection: Identifiable {
             }))
         }
         if newNote {
-            sections.append(SearchSection(title: nil, items: [SearchItem(result: .newNote(query.text), title: "New Note “\(query.text)”")]))
+            sections.append(SearchSection(title: nil, items: [SearchItem(result: .newNote(query.text), title: String(localized: "New Note “\(query.text)”", bundle: .module))]))
         }
         return sections
     }

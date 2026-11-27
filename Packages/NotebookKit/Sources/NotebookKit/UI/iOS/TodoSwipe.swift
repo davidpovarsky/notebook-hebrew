@@ -91,7 +91,7 @@ struct TodoSwipe: ViewModifier {
                             .opacity(shown)
                     }
                     .frame(width: width, height: Self.pill.height * max(0.5, shown))
-                Text("Delete")
+                Text(String(localized: "Delete", bundle: .module))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize()
@@ -104,7 +104,7 @@ struct TodoSwipe: ViewModifier {
         .buttonStyle(.plain)
         .opacity(revealed > 0 ? 1 : 0)
         .allowsHitTesting(revealed > 0 && !isDeleting)
-        .accessibilityLabel("Delete")
+        .accessibilityLabel(String(localized: "Delete", bundle: .module))
         .accessibilityHidden(revealed == 0)
     }
 

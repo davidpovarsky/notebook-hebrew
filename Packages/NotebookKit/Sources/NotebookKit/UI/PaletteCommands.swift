@@ -50,76 +50,76 @@ extension Workspace {
             let isNote = note != nil
             let isLoaded = note?.isLoaded == true
             if isLoaded {
-                list.append(PaletteCommand(id: "rename", title: "Rename", symbol: "pencil", section: section, keywords: ["title"]) { [self] in
+                list.append(PaletteCommand(id: "rename", title: String(localized: "Rename", bundle: .module), symbol: "pencil", section: section, keywords: ["title"]) { [self] in
                     editor.focusTitle()
                 })
             }
-            list.append(PaletteCommand(id: "move", title: "Move To…", symbol: "folder", section: section, keywords: ["folder"]) { [self] in
+            list.append(PaletteCommand(id: "move", title: String(localized: "Move To…", bundle: .module), symbol: "folder", section: section, keywords: ["folder"]) { [self] in
                 palette = .move(url)
             })
-            list.append(PaletteCommand(id: "duplicate", title: "Duplicate", symbol: "plus.square.on.square", section: section, keywords: ["copy"]) { [self] in
+            list.append(PaletteCommand(id: "duplicate", title: String(localized: "Duplicate", bundle: .module), symbol: "plus.square.on.square", section: section, keywords: ["copy"]) { [self] in
                 duplicate(url)
             })
             let favorite = isFavorite(url)
-            list.append(PaletteCommand(id: "favorite", title: favorite ? "Remove from Favorites" : "Add to Favorites",
+            list.append(PaletteCommand(id: "favorite", title: favorite ? String(localized: "Remove from Favorites", bundle: .module) : String(localized: "Add to Favorites", bundle: .module),
                                        symbol: favorite ? "star.slash" : "star", section: section, keywords: ["star", "pin"]) { [self] in
                 toggleFavorite(url)
             })
             if isNote {
-                list.append(PaletteCommand(id: "remind", title: "Remind Me…", symbol: "bell", section: section, keywords: ["reminder", "notification"]) { [self] in
+                list.append(PaletteCommand(id: "remind", title: String(localized: "Remind Me…", bundle: .module), symbol: "bell", section: section, keywords: ["reminder", "notification"]) { [self] in
                     askForReminder(url)
                 })
             }
             if isLoaded || currentPDF != nil {
-                list.append(PaletteCommand(id: "draw", title: isDrawingInFront ? "Stop Drawing" : "Drawing", symbol: "pencil.tip.crop.circle", section: section,
+                list.append(PaletteCommand(id: "draw", title: isDrawingInFront ? String(localized: "Stop Drawing", bundle: .module) : String(localized: "Drawing", bundle: .module), symbol: "pencil.tip.crop.circle", section: section,
                                            keywords: ["sketch", "pencil", "handwriting", "markup", "annotate"]) { [self] in
                     toggleDrawing()
                 })
             }
-            list.append(PaletteCommand(id: "copy-file", title: "Copy File", symbol: "doc.on.doc", section: section, keys: ["⇧", "⌘", "C"],
+            list.append(PaletteCommand(id: "copy-file", title: String(localized: "Copy File", bundle: .module), symbol: "doc.on.doc", section: section, keys: ["⇧", "⌘", "C"],
                                        keywords: ["clipboard", "pasteboard"]) { [self] in
                 copyFile(url)
             })
-            list.append(PaletteCommand(id: "link", title: "Copy Link", symbol: "link", section: section) { [self] in copyLink(url) })
+            list.append(PaletteCommand(id: "link", title: String(localized: "Copy Link", bundle: .module), symbol: "link", section: section) { [self] in copyLink(url) })
             #if os(macOS)
-            list.append(PaletteCommand(id: "finder", title: "Show in Finder", symbol: "finder", section: section, keywords: ["reveal"]) { [self] in
+            list.append(PaletteCommand(id: "finder", title: String(localized: "Show in Finder", bundle: .module), symbol: "finder", section: section, keywords: ["reveal"]) { [self] in
                 revealInFinder(url)
             })
             if isLoaded {
-                list.append(PaletteCommand(id: "export-pdf", title: "Export as PDF…", symbol: "doc.richtext", section: section, keys: ["⌥", "⌘", "E"]) { [self] in
+                list.append(PaletteCommand(id: "export-pdf", title: String(localized: "Export as PDF…", bundle: .module), symbol: "doc.richtext", section: section, keys: ["⌥", "⌘", "E"]) { [self] in
                     export(as: .pdf)
                 })
-                list.append(PaletteCommand(id: "export-png", title: "Export as PNG Image…", symbol: "photo", section: section, keywords: ["picture"]) { [self] in
+                list.append(PaletteCommand(id: "export-png", title: String(localized: "Export as PNG Image…", bundle: .module), symbol: "photo", section: section, keywords: ["picture"]) { [self] in
                     export(as: .png)
                 })
-                list.append(PaletteCommand(id: "print", title: "Print…", symbol: "printer", section: section, keys: ["⌘", "P"]) { [self] in
+                list.append(PaletteCommand(id: "print", title: String(localized: "Print…", bundle: .module), symbol: "printer", section: section, keys: ["⌘", "P"]) { [self] in
                     printNote()
                 })
             } else {
-                list.append(PaletteCommand(id: "open-in", title: "Open in Its App", symbol: "arrow.up.forward.app", section: section) { [self] in
+                list.append(PaletteCommand(id: "open-in", title: String(localized: "Open in Its App", bundle: .module), symbol: "arrow.up.forward.app", section: section) { [self] in
                     openOnItsOwn(url)
                 })
             }
             #endif
             #if os(macOS)
-            list.append(PaletteCommand(id: "trash", title: "Move to Trash", symbol: "trash", section: section, keys: ["⌘", "⌫"], keywords: ["delete", "remove"]) { [self] in
+            list.append(PaletteCommand(id: "trash", title: String(localized: "Move to Trash", bundle: .module), symbol: "trash", section: section, keys: ["⌘", "⌫"], keywords: ["delete", "remove"]) { [self] in
                 trashAfterAsking(url)
             })
             #else
             // As the ⋯ menu says it: there is no Trash here, and no ⌘⌫, which deletes text in a note.
             if isLoaded {
-                list.append(PaletteCommand(id: "print", title: "Print…", symbol: "printer", section: section, keys: ["⌘", "P"]) { [self] in
+                list.append(PaletteCommand(id: "print", title: String(localized: "Print…", bundle: .module), symbol: "printer", section: section, keys: ["⌘", "P"]) { [self] in
                     NoteExporter.print(editor, title: currentTitle)
                 })
             }
-            list.append(PaletteCommand(id: "trash", title: "Delete", symbol: "trash", section: section, keywords: ["trash", "remove"]) { [self] in
+            list.append(PaletteCommand(id: "trash", title: String(localized: "Delete", bundle: .module), symbol: "trash", section: section, keywords: ["trash", "remove"]) { [self] in
                 trashAfterAsking(url)
             })
             #endif
         }
 
         if note?.isLoaded == true {
-            let format = "Format"
+            let format = String(localized: "Format", bundle: .module)
             let styles: [(FormatCommand, [String])] = [
                 (.title, ["⇧", "⌘", "T"]), (.heading, ["⇧", "⌘", "H"]), (.subheading, ["⇧", "⌘", "J"]), (.body, ["⇧", "⌘", "B"]),
                 (.checklist, ["⇧", "⌘", "L"]), (.bulletedList, ["⇧", "⌘", "7"]), (.numberedList, ["⇧", "⌘", "9"]), (.quote, ["⌘", "'"]),
@@ -134,9 +134,9 @@ extension Workspace {
             }
         }
 
-        let new = "New"
+        let new = String(localized: "New", bundle: .module)
         if !locations.isEmpty {
-            list.append(PaletteCommand(id: "new-note", title: "New Note", symbol: "square.and.pencil", section: new, keys: ["⌘", "N"]) { [self] in
+            list.append(PaletteCommand(id: "new-note", title: String(localized: "New Note", bundle: .module), symbol: "square.and.pencil", section: new, keys: ["⌘", "N"]) { [self] in
                 #if os(iOS)
                 newNoteOfSetKind()
                 #else
@@ -144,15 +144,15 @@ extension Workspace {
                 #endif
             })
             #if os(iOS)
-            list.append(PaletteCommand(id: "new-handwritten-note", title: "New Handwritten Note", symbol: "pencil.and.scribble", section: new, keys: ["⌥", "⌘", "N"],
+            list.append(PaletteCommand(id: "new-handwritten-note", title: String(localized: "New Handwritten Note", bundle: .module), symbol: "pencil.and.scribble", section: new, keys: ["⌥", "⌘", "N"],
                                        keywords: ["pdf", "paper", "draw", "pencil", "notebook", "goodnotes"]) { [self] in
                 newHandwrittenNote()
             })
             #endif
-            list.append(PaletteCommand(id: "new-folder", title: "New Folder", symbol: "folder.badge.plus", section: new, keys: ["⇧", "⌘", "N"]) {
+            list.append(PaletteCommand(id: "new-folder", title: String(localized: "New Folder", bundle: .module), symbol: "folder.badge.plus", section: new, keys: ["⇧", "⌘", "N"]) {
                 actions.newFolder()
             })
-            list.append(PaletteCommand(id: "import-apple-notes", title: "Import from Apple Notes…", symbol: "square.and.arrow.down.on.square", section: new,
+            list.append(PaletteCommand(id: "import-apple-notes", title: String(localized: "Import from Apple Notes…", bundle: .module), symbol: "square.and.arrow.down.on.square", section: new,
                                        keywords: ["markdown", "export", "move", "notes"]) { [self] in
                 #if os(macOS)
                 chooseAppleNotesExport()
@@ -161,103 +161,103 @@ extension Workspace {
                 #endif
             })
         }
-        list.append(PaletteCommand(id: "add-location", title: "Open Folder…", symbol: "plus.rectangle.on.folder", section: new,
+        list.append(PaletteCommand(id: "add-location", title: String(localized: "Open Folder…", bundle: .module), symbol: "plus.rectangle.on.folder", section: new,
                                    keywords: ["icloud", "add", "location"]) {
             actions.addLocation()
         })
         #if os(macOS)
-        list.append(PaletteCommand(id: "open", title: "Open…", symbol: "arrow.up.forward.square", section: new, keys: ["⌘", "O"], keywords: ["file"]) {
+        list.append(PaletteCommand(id: "open", title: String(localized: "Open…", bundle: .module), symbol: "arrow.up.forward.square", section: new, keys: ["⌘", "O"], keywords: ["file"]) {
             FileWindows.shared.choose()
         })
         #endif
 
-        let go = "Go"
+        let go = String(localized: "Go", bundle: .module)
         if !showsTodos || todosFolder != nil, NotebookSettings.shared.showsTodos {
-            list.append(PaletteCommand(id: "todos", title: "To-dos", symbol: "checklist", section: go, keys: ["⇧", "⌘", "R"],
+            list.append(PaletteCommand(id: "todos", title: String(localized: "To-dos", bundle: .module), symbol: "checklist", section: go, keys: ["⇧", "⌘", "R"],
                                        keywords: ["reminders", "tasks", "checklist", "today", "due"]) { [self] in showTodos() })
         }
         if canGoBack {
-            list.append(PaletteCommand(id: "back", title: "Back", symbol: "chevron.backward", section: go, keys: ["⌘", "["]) { [self] in goBack() })
+            list.append(PaletteCommand(id: "back", title: String(localized: "Back", bundle: .module), symbol: "chevron.backward", section: go, keys: ["⌘", "["]) { [self] in goBack() })
         }
         if canGoForward {
-            list.append(PaletteCommand(id: "forward", title: "Forward", symbol: "chevron.forward", section: go, keys: ["⌘", "]"]) { [self] in goForward() })
+            list.append(PaletteCommand(id: "forward", title: String(localized: "Forward", bundle: .module), symbol: "chevron.forward", section: go, keys: ["⌘", "]"]) { [self] in goForward() })
         }
 
-        let view = "View"
+        let view = String(localized: "View", bundle: .module)
         #if os(iOS)
         let hasColumns = !showsPhoneScreens
         #else
         let hasColumns = true
         #endif
         if hasColumns {
-            list.append(PaletteCommand(id: "sidebar", title: isSidebarVisible ? "Hide Sidebar" : "Show Sidebar", symbol: "sidebar.left", section: view,
+            list.append(PaletteCommand(id: "sidebar", title: isSidebarVisible ? String(localized: "Hide Sidebar", bundle: .module) : String(localized: "Show Sidebar", bundle: .module), symbol: NotebookLocalization.isRightToLeft ? "sidebar.right" : "sidebar.left", section: view,
                                        keys: ["⌃", "⌘", "S"]) { [self] in
                 withAnimation(Theme.spring) { isSidebarVisible.toggle() }
             })
-            list.append(PaletteCommand(id: "outline", title: isOutlineVisible ? "Hide Outline" : "Show Outline", symbol: "sidebar.right", section: view,
+            list.append(PaletteCommand(id: "outline", title: isOutlineVisible ? String(localized: "Hide Outline", bundle: .module) : String(localized: "Show Outline", bundle: .module), symbol: NotebookLocalization.isRightToLeft ? "sidebar.left" : "sidebar.right", section: view,
                                        keys: ["⌃", "⌘", "I"], keywords: ["inspector", "headings"]) { [self] in
                 withAnimation(Theme.spring) { isOutlineVisible.toggle() }
             })
         }
         if hasHiddenFolders {
-            list.append(PaletteCommand(id: "hidden", title: showsAllHiddenFolders ? "Hide Hidden Folders" : "Show Hidden Folders",
+            list.append(PaletteCommand(id: "hidden", title: showsAllHiddenFolders ? String(localized: "Hide Hidden Folders", bundle: .module) : String(localized: "Show Hidden Folders", bundle: .module),
                                        symbol: showsAllHiddenFolders ? "eye.slash" : "eye", section: view, keys: ["⇧", "⌘", "."]) { [self] in
                 withAnimation { toggleAllHiddenFolders() }
             })
         }
-        list.append(PaletteCommand(id: "only-notes", title: settings.showsOnlyNotes ? "Show All Files" : "Show Only Notes", symbol: "doc.text",
+        list.append(PaletteCommand(id: "only-notes", title: settings.showsOnlyNotes ? String(localized: "Show All Files", bundle: .module) : String(localized: "Show Only Notes", bundle: .module), symbol: "doc.text",
                                    section: view, keywords: ["sidebar", "filter"]) {
             settings.showsOnlyNotes.toggle()
         })
         let folder = folderInView
         for order in FileOrder.allCases where order != settings.fileOrders.order(of: folder) {
-            list.append(PaletteCommand(id: "sort-\(order.rawValue)", title: "Sort by \(order.title)", symbol: "arrow.up.arrow.down", section: view,
+            list.append(PaletteCommand(id: "sort-\(order.rawValue)", title: String(localized: "Sort by \(order.title)", bundle: .module), symbol: "arrow.up.arrow.down", section: view,
                                        keywords: ["order", "sidebar", "newest", "recent"]) {
                 settings.fileOrders.set(order, for: folder)
             })
         }
-        list.append(PaletteCommand(id: "bigger", title: "Bigger Text", symbol: "textformat.size.larger", section: view, keys: ["⌘", "+"],
+        list.append(PaletteCommand(id: "bigger", title: String(localized: "Bigger Text", bundle: .module), symbol: "textformat.size.larger", section: view, keys: ["⌘", "+"],
                                    keywords: ["zoom", "font", "size"]) {
             settings.changeTextSize(by: 1)
         })
-        list.append(PaletteCommand(id: "smaller", title: "Smaller Text", symbol: "textformat.size.smaller", section: view, keys: ["⌘", "−"],
+        list.append(PaletteCommand(id: "smaller", title: String(localized: "Smaller Text", bundle: .module), symbol: "textformat.size.smaller", section: view, keys: ["⌘", "−"],
                                    keywords: ["zoom", "font", "size"]) {
             settings.changeTextSize(by: -1)
         })
 
-        let settingsSection = "Settings"
+        let settingsSection = String(localized: "Settings", bundle: .module)
         for face in Typography.Face.allCases where face != settings.typography.face {
-            list.append(PaletteCommand(id: "face-\(face.rawValue)", title: "Typeface: \(face.name)", symbol: "textformat", section: settingsSection,
+            list.append(PaletteCommand(id: "face-\(face.rawValue)", title: String(localized: "Typeface: \(face.name)", bundle: .module), symbol: "textformat", section: settingsSection,
                                        keywords: ["font"]) {
                 settings.typography.face = face
             })
         }
         for spacing in Typography.Spacing.allCases where spacing != settings.typography.spacing {
-            list.append(PaletteCommand(id: "spacing-\(spacing.rawValue)", title: "Line Spacing: \(spacing.name)", symbol: "text.line.spacing",
+            list.append(PaletteCommand(id: "spacing-\(spacing.rawValue)", title: String(localized: "Line Spacing: \(spacing.name)", bundle: .module), symbol: "text.line.spacing",
                                        section: settingsSection) {
                 settings.typography.spacing = spacing
             })
         }
         for width in Typography.Width.allCases where width != settings.typography.width {
-            list.append(PaletteCommand(id: "width-\(width.rawValue)", title: "Line Width: \(width.name)", symbol: "arrow.left.and.right.text.vertical",
+            list.append(PaletteCommand(id: "width-\(width.rawValue)", title: String(localized: "Line Width: \(width.name)", bundle: .module), symbol: "arrow.left.and.right.text.vertical",
                                        section: settingsSection) {
                 settings.typography.width = width
             })
         }
-        list.append(PaletteCommand(id: "pictures", title: settings.readsTextInPictures ? "Stop Finding Text in Pictures" : "Find Text in Pictures",
-                                   symbol: "text.viewfinder", section: settingsSection, keywords: ["ocr", "handwriting", "scan", "live text"]) {
+        list.append(PaletteCommand(id: "pictures", title: settings.readsTextInPictures ? String(localized: "Stop Finding Text in Pictures", bundle: .module) : String(localized: "Find Text in Pictures", bundle: .module),
+                                   symbol: "text.viewfinder", section: settingsSection, keywords: ["ocr", "handwriting", "scan", String(localized: "live text", bundle: .module)]) {
             settings.readsTextInPictures.toggle()
         })
         #if os(macOS)
-        list.append(PaletteCommand(id: "app-icon", title: "App Icon…", symbol: "book.closed", section: settingsSection, keywords: ["leather", "dock"]) {
+        list.append(PaletteCommand(id: "app-icon", title: String(localized: "App Icon…", bundle: .module), symbol: "book.closed", section: settingsSection, keywords: ["leather", "dock"]) {
             actions.openSettings("icon")
         })
-        list.append(PaletteCommand(id: "settings", title: "Settings…", symbol: "gearshape", section: settingsSection, keys: ["⌘", ","],
+        list.append(PaletteCommand(id: "settings", title: String(localized: "Settings…", bundle: .module), symbol: "gearshape", section: settingsSection, keys: ["⌘", ","],
                                    keywords: ["preferences"]) {
             actions.openSettings(nil)
         })
         #else
-        list.append(PaletteCommand(id: "settings", title: "Settings", symbol: "gearshape", section: settingsSection, keywords: ["preferences"]) {
+        list.append(PaletteCommand(id: "settings", title: String(localized: "Settings", bundle: .module), symbol: "gearshape", section: settingsSection, keywords: ["preferences"]) {
             actions.openSettings(nil)
         })
         #endif

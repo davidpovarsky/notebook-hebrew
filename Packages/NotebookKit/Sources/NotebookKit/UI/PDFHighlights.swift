@@ -155,7 +155,7 @@ enum PDFHighlights {
         for view in NotebookPDFView.shown where view.url == url {
             if let document = view.document { PDFHighlight.apply(removing: removing, adding: adding, to: document) }
         }
-        PDFInk.save(url, failure: "The highlight couldn’t be saved in “\(url.lastPathComponent)”.", report: report) { document in
+        PDFInk.save(url, failure: String(localized: "The highlight couldn’t be saved in “\(url.lastPathComponent)”.", bundle: .module), report: report) { document in
             PDFHighlight.apply(removing: removing, adding: adding, to: document)
         }
         undo?.registerUndo(withTarget: undoTarget) { _ in
@@ -235,17 +235,17 @@ final class NotebookPDFView: PDFView {
         guard !highlights.isEmpty else { return }
         // The colour shows, not the selection over it.
         clearSelection()
-        PDFHighlights.change(url, removing: [], adding: highlights, actionName: "Highlight", undo: undoManager, report: report)
+        PDFHighlights.change(url, removing: [], adding: highlights, actionName: String(localized: "Highlight", bundle: .module), undo: undoManager, report: report)
     }
 
     func remove(_ highlight: PDFHighlight) {
-        PDFHighlights.change(url, removing: [highlight], adding: [], actionName: "Remove Highlight", undo: undoManager, report: report)
+        PDFHighlights.change(url, removing: [highlight], adding: [], actionName: String(localized: "Remove Highlight", bundle: .module), undo: undoManager, report: report)
     }
 
     func recolor(_ highlight: PDFHighlight, _ color: HighlightColor) {
         HighlightColor.current = color
         guard highlight.color != color.hex else { return }
-        PDFHighlights.change(url, removing: [highlight], adding: [highlight.recolored(color)], actionName: "Change Highlight Colour",
+        PDFHighlights.change(url, removing: [highlight], adding: [highlight.recolored(color)], actionName: String(localized: "Change Highlight Colour", bundle: .module),
                              undo: undoManager, report: report)
     }
 
@@ -278,10 +278,10 @@ final class NotebookPDFView: PDFView {
         if GlassMenu.isContextClick(event) {
             var entries: [MenuEntry] = []
             if let highlight = highlight(at: convert(event.locationInWindow, from: nil)) {
-                entries.append(MenuEntry("Remove Highlight", "eraser") { [weak self] in self?.remove(highlight) })
+                entries.append(MenuEntry(String(localized: "Remove Highlight", bundle: .module), "eraser") { [weak self] in self?.remove(highlight) })
                 entries.append(colors(selected: HighlightColor(nearest: NSColor(hex: highlight.color))) { [weak self] color in self?.recolor(highlight, color) })
             } else if canHighlight {
-                entries.append(MenuEntry("Highlight", "highlighter", keys: "⌃⌘H") { [weak self] in self?.highlightSelection(nil) })
+                entries.append(MenuEntry(String(localized: "Highlight", bundle: .module), "highlighter", keys: "⌃⌘H") { [weak self] in self?.highlightSelection(nil) })
                 entries.append(colors(selected: nil) { [weak self] color in self?.highlight(in: color) })
             }
             GlassMenu.show(entries + [.divider] + GlassMenu.entries(from: menu), at: event, in: self)
@@ -289,13 +289,13 @@ final class NotebookPDFView: PDFView {
         }
         var items: [NSMenuItem] = []
         if let highlight = highlight(at: convert(event.locationInWindow, from: nil)) {
-            let remove = MenuAction(title: "Remove Highlight") { [weak self] in self?.remove(highlight) }
+            let remove = MenuAction(title: String(localized: "Remove Highlight", bundle: .module)) { [weak self] in self?.remove(highlight) }
             items.append(remove.item)
             items.append(colors(selected: HighlightColor(nearest: NSColor(hex: highlight.color))) { [weak self] color in
                 self?.recolor(highlight, color)
             })
         } else if canHighlight {
-            let highlight = MenuAction(title: "Highlight") { [weak self] in self?.highlightSelection(nil) }
+            let highlight = MenuAction(title: String(localized: "Highlight", bundle: .module)) { [weak self] in self?.highlightSelection(nil) }
             highlight.item.keyEquivalent = "h"
             highlight.item.keyEquivalentModifierMask = [.command, .control]
             items.append(highlight.item)
@@ -318,7 +318,7 @@ final class NotebookPDFView: PDFView {
 
     /// The colours, for a glass menu: each a dot in its colour, the highlight's own ticked.
     private func colors(selected: HighlightColor?, pick: @escaping (HighlightColor) -> Void) -> MenuEntry {
-        .submenu("Colour", "paintpalette") {
+        .submenu(String(localized: "Colour", bundle: .module), "paintpalette") {
             HighlightColor.allCases.map { color in
                 MenuEntry(color.name, checked: color == selected) { pick(color) }
                     .with { $0.icon = .tinted("circle.fill", Color(nsColor: color.color)) }
@@ -341,7 +341,7 @@ final class NotebookPDFView: PDFView {
             ticked = palette.items[index]
             ticked?.state = .on
         }
-        let item = NSMenuItem(title: "Colour", action: nil, keyEquivalent: "")
+        let item = NSMenuItem(title: String(localized: "Colour", bundle: .module), action: nil, keyEquivalent: "")
         item.submenu = palette
         return item
     }

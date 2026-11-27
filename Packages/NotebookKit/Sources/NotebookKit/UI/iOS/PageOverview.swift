@@ -13,19 +13,19 @@ struct PageOverview: View {
         NavigationStack {
             PageGrid(editing: editing)
                 .ignoresSafeArea(.container, edges: .bottom)
-                .navigationTitle(editing.pages.count == 1 ? "1 Page" : "\(editing.pages.count) Pages")
+                .navigationTitle(editing.pages.count == 1 ? String(localized: "1 Page", bundle: .module) : String(localized: "\(editing.pages.count) Pages", bundle: .module))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItemGroup(placement: .topBarLeading) {
-                        Button { editing.undo() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
+                        Button { editing.undo() } label: { Label(String(localized: "Undo", bundle: .module), systemImage: "arrow.uturn.backward") }
                             .keyboardShortcut("z", modifiers: .command)
                             .disabled(!editing.canUndo)
-                        Button { editing.redo() } label: { Label("Redo", systemImage: "arrow.uturn.forward") }
+                        Button { editing.redo() } label: { Label(String(localized: "Redo", bundle: .module), systemImage: "arrow.uturn.forward") }
                             .keyboardShortcut("z", modifiers: [.command, .shift])
                             .disabled(!editing.canRedo)
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Done", role: .confirm) { editing.showsOverview = false }
+                        Button(String(localized: "Done", bundle: .module), role: .confirm) { editing.showsOverview = false }
                     }
                 }
         }
@@ -74,7 +74,7 @@ private final class PageGridController: UIViewController, UICollectionViewDelega
         collectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         collectionView.backgroundColor = .systemGroupedBackground
         collectionView.alwaysBounceVertical = true
-        collectionView.accessibilityIdentifier = "All Pages"
+        collectionView.accessibilityIdentifier = String(localized: "All Pages", bundle: .module)
         collectionView.delegate = self
         collectionView.dragDelegate = self
         collectionView.dropDelegate = self
@@ -169,13 +169,13 @@ private final class PageGridController: UIViewController, UICollectionViewDelega
             draw(id)
         }
         cell.accessibilityCustomActions = [
-            UIAccessibilityCustomAction(name: "Move Earlier") { [weak self] _ in self?.move(id, by: -1) ?? false },
-            UIAccessibilityCustomAction(name: "Move Later") { [weak self] _ in self?.move(id, by: 1) ?? false },
-            UIAccessibilityCustomAction(name: "Duplicate") { [weak self] _ in
+            UIAccessibilityCustomAction(name: String(localized: "Move Earlier", bundle: .module)) { [weak self] _ in self?.move(id, by: -1) ?? false },
+            UIAccessibilityCustomAction(name: String(localized: "Move Later", bundle: .module)) { [weak self] _ in self?.move(id, by: 1) ?? false },
+            UIAccessibilityCustomAction(name: String(localized: "Duplicate", bundle: .module)) { [weak self] _ in
                 self?.duplicate(id)
                 return true
             },
-            UIAccessibilityCustomAction(name: "Delete") { [weak self] _ in
+            UIAccessibilityCustomAction(name: String(localized: "Delete", bundle: .module)) { [weak self] _ in
                 self?.delete(id)
                 return true
             },
@@ -231,10 +231,10 @@ private final class PageGridController: UIViewController, UICollectionViewDelega
     func collectionView(_ collectionView: UICollectionView, contextMenuConfigurationForItemsAt indexPaths: [IndexPath], point: CGPoint) -> UIContextMenuConfiguration? {
         guard indexPaths.count == 1, let id = dataSource.itemIdentifier(for: indexPaths[0]) else { return nil }
         return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak self] _ in
-            let duplicate = UIAction(title: "Duplicate", image: UIImage(systemName: "plus.square.on.square")) { _ in self?.duplicate(id) }
+            let duplicate = UIAction(title: String(localized: "Duplicate", bundle: .module), image: UIImage(systemName: "plus.square.on.square")) { _ in self?.duplicate(id) }
             var deleting: UIMenuElement.Attributes = .destructive
             if (self?.order.count ?? 0) < 2 { deleting.insert(.disabled) }
-            let delete = UIAction(title: "Delete", image: UIImage(systemName: "trash"), attributes: deleting) { _ in self?.delete(id) }
+            let delete = UIAction(title: String(localized: "Delete", bundle: .module), image: UIImage(systemName: "trash"), attributes: deleting) { _ in self?.delete(id) }
             return UIMenu(children: [UIMenu(options: .displayInline, children: [duplicate]), delete])
         }
     }
@@ -332,8 +332,8 @@ private final class PageCell: UICollectionViewCell {
         ring.isHidden = !isCurrent
         self.number.font = UIFontMetrics(forTextStyle: .footnote).scaledFont(for: .monospacedDigitSystemFont(ofSize: 13, weight: isCurrent ? .semibold : .regular))
         self.number.textColor = isCurrent ? tintColor : .secondaryLabel
-        accessibilityLabel = "Page \(number) of \(count)"
-        accessibilityValue = isCurrent ? "In view" : nil
+        accessibilityLabel = String(localized: "Page \(number) of \(count)", bundle: .module)
+        accessibilityValue = isCurrent ? String(localized: "In view", bundle: .module) : nil
         setNeedsLayout()
     }
 

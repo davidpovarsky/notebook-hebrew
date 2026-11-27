@@ -17,7 +17,7 @@ final class SavedPlaces {
         case home, work
 
         var id: Self { self }
-        var name: String { self == .home ? "Home" : "Work" }
+        var name: String { self == .home ? String(localized: "Home", bundle: .module) : String(localized: "Work", bundle: .module) }
         var symbol: String { self == .home ? "house.fill" : "briefcase.fill" }
     }
 
@@ -77,7 +77,7 @@ final class SavedPlaces {
 
     /// Whether a place is Home or Work as kept now. A note has its coordinates to six places.
     func isPlace(_ place: TodoPlace?, _ kind: Kind) -> Bool {
-        guard let place, let saved = saved[kind], place.name == kind.name, let latitude = place.latitude, let longitude = place.longitude else {
+        guard let place, let saved = saved[kind], let latitude = place.latitude, let longitude = place.longitude else {
             return false
         }
         return abs(latitude - saved.latitude) < 0.00001 && abs(longitude - saved.longitude) < 0.00001
@@ -85,7 +85,7 @@ final class SavedPlaces {
 
     /// Whether a place is Home or Work, so it isn't offered a second time among the places chosen last.
     func isSaved(_ place: TodoPlace) -> Bool {
-        Kind.allCases.contains { $0.name == place.name && saved[$0] != nil }
+        Kind.allCases.contains { isPlace(place, $0) }
     }
 
     private func read(_ cloud: NSUbiquitousKeyValueStore) {

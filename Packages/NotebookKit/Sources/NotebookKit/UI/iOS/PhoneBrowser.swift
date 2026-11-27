@@ -193,7 +193,7 @@ struct HomeScreen: View {
                         let children = workspace.visibleChildren(of: location.url)
                         HomeFileRows(workspace: workspace, nodes: children, newFolderIn: $newFolderIn)
                         if children.isEmpty, workspace.isRead(location.url) {
-                            Text("Empty").foregroundStyle(.secondary)
+                            Text(String(localized: "Empty", bundle: .module)).foregroundStyle(.secondary)
                         }
                     } header: {
                         LocationHeader(workspace: workspace, location: location) { newFolderIn = $0 }
@@ -202,37 +202,37 @@ struct HomeScreen: View {
                 KeptFileRows(workspace: workspace, newFolderIn: $newFolderIn)
                 Section {
                     Button { addsLocation = true } label: {
-                        Label("Open Folder", systemImage: "plus")
+                        Label(String(localized: "Open Folder", bundle: .module), systemImage: "plus")
                     }
                     Button { FileOpener.choose(for: workspace) } label: {
-                        Label("Open File", systemImage: "doc.badge.plus")
+                        Label(String(localized: "Open File", bundle: .module), systemImage: "doc.badge.plus")
                     }
                 }
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { listWidth = $0 }
-        .navigationTitle("Notebook")
-        .searchable(text: $query, isPresented: $isSearching, prompt: "Search")
+        .navigationTitle(String(localized: "Notebook", bundle: .module))
+        .searchable(text: $query, isPresented: $isSearching, prompt: String(localized: "Search", bundle: .module))
         .onChange(of: query, initial: true) { _, query in workspace.searchSession.update(query) }
         .onSubmit(of: .search) { submitSearch() }
         .refreshable { workspace.refresh(thoroughly: true) }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 AppMenuButton {
-                    MenuEntry("Open Folder", "plus.rectangle.on.folder") { addsLocation = true }
-                    MenuEntry("Open File", "doc.badge.plus", keys: "⌘O") { FileOpener.choose(for: workspace) }
+                    MenuEntry(String(localized: "Open Folder", bundle: .module), "plus.rectangle.on.folder") { addsLocation = true }
+                    MenuEntry(String(localized: "Open File", bundle: .module), "doc.badge.plus", keys: "⌘O") { FileOpener.choose(for: workspace) }
                     if let folder = workspace.defaultFolder {
-                        MenuEntry("Import from Apple Notes", "square.and.arrow.down.on.square") { workspace.appleNotesImportFolder = folder }
+                        MenuEntry(String(localized: "Import from Apple Notes", bundle: .module), "square.and.arrow.down.on.square") { workspace.appleNotesImportFolder = folder }
                     }
                     // The files at the top of each location below are sorted too.
                     MenuEntry.divider
                     SortByPicker.entry(folder: nil)
-                    MenuEntry("Keep Folders on Top", "folder", checked: settings.foldersFirst) { settings.foldersFirst.toggle() }
+                    MenuEntry(String(localized: "Keep Folders on Top", bundle: .module), "folder", checked: settings.foldersFirst) { settings.foldersFirst.toggle() }
                     ShowHiddenFolders.entries(workspace)
                     MenuEntry.divider
-                    MenuEntry("Settings", "gearshape") { showsSettings = true }
+                    MenuEntry(String(localized: "Settings", bundle: .module), "gearshape") { showsSettings = true }
                 } label: {
-                    Label("More", systemImage: "ellipsis")
+                    Label(String(localized: "More", bundle: .module), systemImage: "ellipsis")
                 }
             }
             // As in Notes: New Folder on the left, asking which location when there are several, New Note on the right.
@@ -277,12 +277,12 @@ struct HomeScreen: View {
     }
 
     @ViewBuilder private var newFolderButton: some View {
-        let label = Label("New Folder", systemImage: "folder.badge.plus")
+        let label = Label(String(localized: "New Folder", bundle: .module), systemImage: "folder.badge.plus")
         if workspace.locations.count == 1, let location = workspace.locations.first {
             Button { newFolderIn = location.url } label: { label }
         } else {
             AppMenuButton {
-                MenuEntry.section("New Folder In")
+                MenuEntry.section(String(localized: "New Folder In", bundle: .module))
                 for location in workspace.locations {
                     MenuEntry(location.name, location.isICloudDrive ? "icloud" : "folder") { newFolderIn = location.url }
                 }
@@ -328,16 +328,16 @@ struct FolderScreen: View {
                             // also take the row away at once, which stays for a question about it.
                             Button(role: workspace.mayAskBeforeTrashing(node.url, isFolder: node.isFolder) ? nil : .destructive) {
                                 workspace.trashAfterAsking(node.url)
-                            } label: { Label("Delete", systemImage: "trash") }
+                            } label: { Label(String(localized: "Delete", bundle: .module), systemImage: "trash") }
                                 .tint(.red)
-                            Button { workspace.moving = MovingFile(url: node.url) } label: { Label("Move", systemImage: "folder") }
+                            Button { workspace.moving = MovingFile(url: node.url) } label: { Label(String(localized: "Move", bundle: .module), systemImage: "folder") }
                                 .tint(.indigo)
                         }
                     }
                     .swipeActions(edge: .leading) {
                         let favorite = workspace.isFavorite(node.url)
                         Button { workspace.toggleFavorite(node.url) } label: {
-                            Label(favorite ? "Unfavorite" : "Favorite", systemImage: favorite ? "star.slash" : "star")
+                            Label(favorite ? String(localized: "Unfavorite", bundle: .module) : String(localized: "Favorite", bundle: .module), systemImage: favorite ? "star.slash" : "star")
                         }
                         .tint(.orange)
                         if node.isFolder, workspace.canHide(node.url) {
@@ -355,11 +355,11 @@ struct FolderScreen: View {
             if children.isEmpty, !isSearching {
                 if workspace.isRead(page.url) {
                     ContentUnavailableView {
-                        Label("No Notes", systemImage: "doc.text")
+                        Label(String(localized: "No Notes", bundle: .module), systemImage: "doc.text")
                     } description: {
-                        Text("Notes and files you put in this folder show here.")
+                        Text(String(localized: "Notes and files you put in this folder show here.", bundle: .module))
                     } actions: {
-                        Button("New Note") { workspace.newNote(in: page.url) }
+                        Button(String(localized: "New Note", bundle: .module)) { workspace.newNote(in: page.url) }
                     }
                 } else {
                     FolderLoadingIndicator()
@@ -368,7 +368,7 @@ struct FolderScreen: View {
         }
         .animation(.default, value: children.map(\.url))
         .navigationTitle(workspace.folderName(page.url))
-        .searchable(text: $query, isPresented: $isSearching, prompt: "Search")
+        .searchable(text: $query, isPresented: $isSearching, prompt: String(localized: "Search", bundle: .module))
         .onChange(of: query, initial: true) { _, query in workspace.searchSession.update(query) }
         .onSubmit(of: .search) {
             if let first = SearchSection.firstToOpen(in: workspace.searchSession.sections) { open(first.result) }
@@ -386,28 +386,28 @@ struct FolderScreen: View {
             ToolbarItem(placement: .topBarTrailing) {
                 AppMenuButton {
                     if settings.showsTodos {
-                        MenuEntry("Show To-dos", "checklist") { workspace.showTodos(in: page.url) }
+                        MenuEntry(String(localized: "Show To-dos", bundle: .module), "checklist") { workspace.showTodos(in: page.url) }
                         MenuEntry.divider
                     }
-                    MenuEntry.submenu("New Handwritten Note", "pencil.and.scribble") {
+                    MenuEntry.submenu(String(localized: "New Handwritten Note", bundle: .module), "pencil.and.scribble") {
                         for paper in PaperStyle.allCases {
                             MenuEntry(paper.name, paper.symbol) { workspace.newHandwrittenNote(in: page.url, paper: paper) }
                         }
                     }
-                    MenuEntry("New Folder", "folder.badge.plus") { newFolderIn = page.url }
-                    MenuEntry("Import from Apple Notes", "square.and.arrow.down.on.square") { workspace.appleNotesImportFolder = page.url }
+                    MenuEntry(String(localized: "New Folder", bundle: .module), "folder.badge.plus") { newFolderIn = page.url }
+                    MenuEntry(String(localized: "Import from Apple Notes", bundle: .module), "square.and.arrow.down.on.square") { workspace.appleNotesImportFolder = page.url }
                     MenuEntry.divider
                     SortByPicker.entry(folder: page.url)
-                    MenuEntry("Keep Folders on Top", "folder", checked: settings.foldersFirst) { settings.foldersFirst.toggle() }
-                    MenuEntry("Show Only Notes", "doc.text", checked: settings.showsOnlyNotes) { settings.showsOnlyNotes.toggle() }
+                    MenuEntry(String(localized: "Keep Folders on Top", bundle: .module), "folder", checked: settings.foldersFirst) { settings.foldersFirst.toggle() }
+                    MenuEntry(String(localized: "Show Only Notes", bundle: .module), "doc.text", checked: settings.showsOnlyNotes) { settings.showsOnlyNotes.toggle() }
                     if let location = workspace.location(containing: page.url), workspace.hasHiddenFolders(in: location) {
                         ShowHiddenFolders.entry(workspace, location)
                     }
                     MenuEntry.divider
                     let favorite = workspace.isFavorite(page.url)
-                    MenuEntry(favorite ? "Remove from Favorites" : "Add to Favorites", favorite ? "star.slash" : "star") { workspace.toggleFavorite(page.url) }
+                    MenuEntry(favorite ? String(localized: "Remove from Favorites", bundle: .module) : String(localized: "Add to Favorites", bundle: .module), favorite ? "star.slash" : "star") { workspace.toggleFavorite(page.url) }
                 } label: {
-                    Label("More", systemImage: "ellipsis")
+                    Label(String(localized: "More", bundle: .module), systemImage: "ellipsis")
                 }
             }
             DefaultToolbarItem(kind: .search, placement: .bottomBar)

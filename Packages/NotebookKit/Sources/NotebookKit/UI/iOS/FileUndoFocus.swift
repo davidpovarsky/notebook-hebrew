@@ -53,14 +53,14 @@ final class FileUndoView: UIView {
         let undoes = manager.canUndo
         let alert = UIAlertController(title: undoes ? manager.undoMenuItemTitle : manager.redoMenuItemTitle, message: nil, preferredStyle: .alert)
         // The focus comes back here once the alert has gone, for the next shake.
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { [weak self] _ in self?.takeFocusSoon() })
+        alert.addAction(UIAlertAction(title: String(localized: "Cancel", bundle: .module), style: .cancel) { [weak self] _ in self?.takeFocusSoon() })
         if undoes, manager.canRedo {
-            alert.addAction(UIAlertAction(title: "Redo", style: .default) { [weak self] _ in
+            alert.addAction(UIAlertAction(title: String(localized: "Redo", bundle: .module), style: .default) { [weak self] _ in
                 manager.redo()
                 self?.takeFocusSoon()
             })
         }
-        alert.addAction(UIAlertAction(title: undoes ? "Undo" : "Redo", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: undoes ? String(localized: "Undo", bundle: .module) : String(localized: "Redo", bundle: .module), style: .default) { [weak self] _ in
             if undoes { manager.undo() } else { manager.redo() }
             self?.takeFocusSoon()
         })

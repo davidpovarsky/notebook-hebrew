@@ -135,7 +135,7 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
         }
         isSaved = true
         let changes = edited.reduce(into: [Int: PKDrawing]()) { $0[$1] = drawings[$1] ?? PKDrawing() }
-        PDFInk.save(url, failure: "Your drawing couldn’t be saved in “\(url.lastPathComponent)”.", report: report) { PDFInk.put(changes, in: $0) }
+        PDFInk.save(url, failure: String(localized: "Your drawing couldn’t be saved in “\(url.lastPathComponent)”.", bundle: .module), report: report) { PDFInk.put(changes, in: $0) }
     }
 
     /// The pages stop drawing their own strokes, which the canvases show, and are drawn anew.
@@ -215,7 +215,7 @@ final class PageCanvas: StrokeCanvas {
         self.pageSize = pageSize
         super.init(frame: .zero)
         setAccessibilityRole(.image)
-        setAccessibilityLabel("Drawing on page \(pageIndex + 1)")
+        setAccessibilityLabel(String(localized: "Drawing on page \(pageIndex + 1)", bundle: .module))
     }
 
     required init?(coder: NSCoder) { fatalError() }

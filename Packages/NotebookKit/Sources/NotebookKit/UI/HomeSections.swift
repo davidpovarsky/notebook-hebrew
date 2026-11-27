@@ -121,7 +121,7 @@ struct HomeTileLabel: View {
         .contentShape(shape)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
-        .accessibilityValue(title == "To-dos" ? "\(count) due" : "\(count)")
+        .accessibilityValue(title == String(localized: "To-dos", bundle: .module) ? String(localized: "\(count) due", bundle: .module) : "\(count)")
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
     }
 }
@@ -137,13 +137,13 @@ struct HomeTileGrid: View {
             GridRow {
                 if showsTodos {
                     Button { workspace.showTodos() } label: {
-                        HomeTileLabel(title: "To-dos", symbol: "checklist", color: .accentColor, count: workspace.dueTodoCount,
+                        HomeTileLabel(title: String(localized: "To-dos", bundle: .module), symbol: "checklist", color: .accentColor, count: workspace.dueTodoCount,
                                       isSelected: workspace.showsTodos)
                     }
                     .buttonStyle(.plain)
                 }
                 Button { workspace.showFavorites() } label: {
-                    HomeTileLabel(title: "Favorites", symbol: "star.fill", color: HomeStyle.favoritesColor, count: workspace.favoriteURLs.count,
+                    HomeTileLabel(title: String(localized: "Favorites", bundle: .module), symbol: "star.fill", color: HomeStyle.favoritesColor, count: workspace.favoriteURLs.count,
                                   isSelected: workspace.showsFavorites)
                 }
                 .buttonStyle(.plain)
@@ -193,7 +193,7 @@ struct RecentCardLabel: View {
         .contentShape(shape)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(name)
-        .accessibilityHint("In \(folder)")
+        .accessibilityHint(String(localized: "In \(folder)", bundle: .module))
         .accessibilityAddTraits(.isButton)
     }
 }
@@ -341,8 +341,8 @@ private enum RecentCardMenu {
         FileActions.entries(workspace, url, newFolder: newFolder)
         #else
         [
-            MenuEntry("Open", "arrow.up.forward.app") { workspace.open(url) },
-            MenuEntry("Show in Finder", "folder") { NSWorkspace.shared.activateFileViewerSelecting([url]) },
+            MenuEntry(String(localized: "Open", bundle: .module), "arrow.up.forward.app") { workspace.open(url) },
+            MenuEntry(String(localized: "Show in Finder", bundle: .module), "folder") { NSWorkspace.shared.activateFileViewerSelecting([url]) },
         ]
         #endif
     }

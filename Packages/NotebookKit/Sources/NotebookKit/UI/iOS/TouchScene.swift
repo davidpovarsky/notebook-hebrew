@@ -58,11 +58,11 @@ struct TouchRootView: View {
         .onChange(of: sizeClass, initial: true) { _, size in workspace.showsPhoneScreens = size == .compact }
         .quickLookPreview($workspace.quickLookURL)
         .alert(conflictTitle, isPresented: Binding(get: { workspace.note?.conflict != nil }, set: { _ in }), presenting: workspace.note?.conflict) { _ in
-            Button("Keep Both") { workspace.resolveConflict(.keepBoth) }
-            Button("Keep This Version") { workspace.resolveConflict(.keepThis) }
-            Button("Use the Other Version") { workspace.resolveConflict(.takeOther) }
+            Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth) }
+            Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis) }
+            Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther) }
         } message: { conflict in
-            Text("It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.")
+            Text(String(localized: "It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
         }
         .onChange(of: scenePhase) { _, phase in
             // Out of sight, iOS may end Notebook once it is suspended, or you may swipe it away: a note that can't be
@@ -84,7 +84,7 @@ struct TouchRootView: View {
     }
 
     private var conflictTitle: String {
-        "“\(workspace.currentTitle)” was changed somewhere else."
+        String(localized: "“\(workspace.currentTitle)” was changed somewhere else.", bundle: .module)
     }
 }
 
@@ -95,29 +95,29 @@ struct TouchCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
-            Button { workspace.newNoteOfSetKind() } label: { Label("New Note", systemImage: "square.and.pencil") }
+            Button { workspace.newNoteOfSetKind() } label: { Label(String(localized: "New Note", bundle: .module), systemImage: "square.and.pencil") }
                 .keyboardShortcut("n", modifiers: .command)
                 .disabled(workspace.locations.isEmpty)
-            Button { workspace.newHandwrittenNote() } label: { Label("New Handwritten Note", systemImage: "pencil.and.scribble") }
+            Button { workspace.newHandwrittenNote() } label: { Label(String(localized: "New Handwritten Note", bundle: .module), systemImage: "pencil.and.scribble") }
                 .keyboardShortcut("n", modifiers: [.command, .option])
                 .disabled(workspace.locations.isEmpty)
-            Button { workspace.newFolderRequest += 1 } label: { Label("New Folder", systemImage: "folder.badge.plus") }
+            Button { workspace.newFolderRequest += 1 } label: { Label(String(localized: "New Folder", bundle: .module), systemImage: "folder.badge.plus") }
                 .keyboardShortcut("n", modifiers: [.command, .shift])
                 .disabled(workspace.locations.isEmpty)
             Divider()
-            Button { FileOpener.choose(for: workspace) } label: { Label("Open File…", systemImage: "doc.badge.plus") }
+            Button { FileOpener.choose(for: workspace) } label: { Label(String(localized: "Open File…", bundle: .module), systemImage: "doc.badge.plus") }
                 .keyboardShortcut("o", modifiers: .command)
         }
         CommandGroup(replacing: .printItem) {
-            Button { NoteExporter.print(workspace.editor, title: workspace.currentTitle) } label: { Label("Print…", systemImage: "printer") }
+            Button { NoteExporter.print(workspace.editor, title: workspace.currentTitle) } label: { Label(String(localized: "Print…", bundle: .module), systemImage: "printer") }
                 .keyboardShortcut("p", modifiers: .command)
                 .disabled(workspace.note?.isLoaded != true)
         }
         // The system's own reach only what has the focus; these reach the changes to files too (`Workspace+Undo`).
         CommandGroup(replacing: .undoRedo) {
-            Button { workspace.undo() } label: { Label("Undo", systemImage: "arrow.uturn.backward") }
+            Button { workspace.undo() } label: { Label(String(localized: "Undo", bundle: .module), systemImage: "arrow.uturn.backward") }
                 .keyboardShortcut("z", modifiers: .command)
-            Button { workspace.redo() } label: { Label("Redo", systemImage: "arrow.uturn.forward") }
+            Button { workspace.redo() } label: { Label(String(localized: "Redo", bundle: .module), systemImage: "arrow.uturn.forward") }
                 .keyboardShortcut("z", modifiers: [.command, .shift])
         }
         // After the system's Show Sidebar (⌃⌘S), as on the Mac.
@@ -125,24 +125,24 @@ struct TouchCommands: Commands {
             Button {
                 withAnimation(Theme.spring) { workspace.isOutlineVisible.toggle() }
             } label: {
-                Label(workspace.isOutlineVisible ? "Hide Outline" : "Show Outline", systemImage: "sidebar.right")
+                Label(workspace.isOutlineVisible ? String(localized: "Hide Outline", bundle: .module) : String(localized: "Show Outline", bundle: .module), systemImage: NotebookLocalization.isRightToLeft ? "sidebar.left" : "sidebar.right")
             }
             .keyboardShortcut("i", modifiers: [.command, .control])
             // The iPhone's screens, in a window as narrow as a phone, have it in the note's ⋯ menu instead.
             .disabled(workspace.currentURL == nil || workspace.showsTodos || workspace.showsPhoneScreens)
             // The Finder's shortcut for its hidden files.
             Button { withAnimation { workspace.toggleAllHiddenFolders() } } label: {
-                Label(workspace.showsAllHiddenFolders ? "Hide Hidden Folders" : "Show Hidden Folders",
+                Label(workspace.showsAllHiddenFolders ? String(localized: "Hide Hidden Folders", bundle: .module) : String(localized: "Show Hidden Folders", bundle: .module),
                       systemImage: workspace.showsAllHiddenFolders ? "eye.slash" : "eye")
             }
             .keyboardShortcut(".", modifiers: [.command, .shift])
             .disabled(!workspace.hasHiddenFolders)
             Divider()
-            Button { NotebookSettings.shared.changeTextSize(by: 1) } label: { Label("Bigger", systemImage: "textformat.size.larger") }
+            Button { NotebookSettings.shared.changeTextSize(by: 1) } label: { Label(String(localized: "Bigger", bundle: .module), systemImage: "textformat.size.larger") }
                 .keyboardShortcut("+", modifiers: .command)
-            Button { NotebookSettings.shared.changeTextSize(by: -1) } label: { Label("Smaller", systemImage: "textformat.size.smaller") }
+            Button { NotebookSettings.shared.changeTextSize(by: -1) } label: { Label(String(localized: "Smaller", bundle: .module), systemImage: "textformat.size.smaller") }
                 .keyboardShortcut("-", modifiers: .command)
-            Button { NotebookSettings.shared.typography.size = Typography().size } label: { Label("Actual Size", systemImage: "textformat.size") }
+            Button { NotebookSettings.shared.typography.size = Typography().size } label: { Label(String(localized: "Actual Size", bundle: .module), systemImage: "textformat.size") }
                 .keyboardShortcut("0", modifiers: .command)
         }
         // ⌘F finds in the note, as on the Mac and in Notes, and Search is ⌥⌘F. UIKit's own Find menu still reaches only
@@ -150,29 +150,29 @@ struct TouchCommands: Commands {
         // doesn't hear of a note loading.
         CommandGroup(after: .pasteboard) {
             // The file that is open, whatever it is, as ⌘C copies a file in Files.
-            Button { if let url = workspace.currentURL { workspace.copyFile(url) } } label: { Label("Copy File", systemImage: "doc.on.doc") }
+            Button { if let url = workspace.currentURL { workspace.copyFile(url) } } label: { Label(String(localized: "Copy File", bundle: .module), systemImage: "doc.on.doc") }
                 .keyboardShortcut("c", modifiers: [.command, .shift])
                 .disabled(workspace.currentURL == nil || workspace.showsTodos)
-            Button { workspace.editor.findInNote() } label: { Label("Find…", systemImage: "magnifyingglass") }
+            Button { workspace.editor.findInNote() } label: { Label(String(localized: "Find…", bundle: .module), systemImage: "magnifyingglass") }
                 .keyboardShortcut("f", modifiers: .command)
-            Button { workspace.editor.findInNote(replacing: true) } label: { Label("Find and Replace…", systemImage: "arrow.left.arrow.right") }
+            Button { workspace.editor.findInNote(replacing: true) } label: { Label(String(localized: "Find and Replace…", bundle: .module), systemImage: "arrow.left.arrow.right") }
                 .keyboardShortcut("f", modifiers: [.command, .shift])
         }
-        CommandMenu("Go") {
-            Button { workspace.searchRequest += 1 } label: { Label("Search", systemImage: "magnifyingglass") }
+        CommandMenu(String(localized: "Go", bundle: .module)) {
+            Button { workspace.searchRequest += 1 } label: { Label(String(localized: "Search", bundle: .module), systemImage: "magnifyingglass") }
                 .keyboardShortcut("f", modifiers: [.command, .option])
-            Button { workspace.togglePalette() } label: { Label("Command Palette", systemImage: "command") }
+            Button { workspace.togglePalette() } label: { Label(String(localized: "Command Palette", bundle: .module), systemImage: "command") }
                 .keyboardShortcut("k", modifiers: .command)
                 .disabled(workspace.locations.isEmpty && workspace.keptFiles.isEmpty)
             if NotebookSettings.shared.showsTodos {
-                Button { workspace.showTodos() } label: { Label("To-dos", systemImage: "checklist") }
+                Button { workspace.showTodos() } label: { Label(String(localized: "To-dos", bundle: .module), systemImage: "checklist") }
                     .keyboardShortcut("r", modifiers: [.command, .shift])
                     .disabled(workspace.locations.isEmpty)
             }
-            Button { workspace.goBack() } label: { Label("Back", systemImage: "chevron.backward") }
+            Button { workspace.goBack() } label: { Label(String(localized: "Back", bundle: .module), systemImage: "chevron.backward") }
                 .keyboardShortcut("[", modifiers: .command)
                 .disabled(!workspace.canGoBack)
-            Button { workspace.goForward() } label: { Label("Forward", systemImage: "chevron.forward") }
+            Button { workspace.goForward() } label: { Label(String(localized: "Forward", bundle: .module), systemImage: "chevron.forward") }
                 .keyboardShortcut("]", modifiers: .command)
                 .disabled(!workspace.canGoForward)
         }
@@ -208,19 +208,19 @@ struct TouchWelcomeView: View {
                     .padding(.top, 36)
                     .padding(.bottom, 20)
                     .accessibilityHidden(true)
-                Text("Your notes live in your folders")
+                Text(String(localized: "Your notes live in your folders", bundle: .module))
                     .font(.largeTitle.bold())
                     .multilineTextAlignment(.center)
                     .padding(.bottom, 12)
-                Text("Notebook opens the folders you already use. Notes are Markdown files next to your PDFs and photos.")
+                Text(String(localized: "Notebook opens the folders you already use. Notes are Markdown files next to your PDFs and photos.", bundle: .module))
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.bottom, 36)
                 VStack(alignment: .leading, spacing: 22) {
-                    point("folder", "Plain files", "Every note is a .md file. Move it in Files, open it anywhere.")
-                    point("magnifyingglass", "Find anything", "Search finds names, notes, PDFs and text in pictures.")
-                    point("icloud", "On every device", "iCloud Drive keeps your iPhone, iPad and Mac in step.")
+                    point("folder", String(localized: "Plain files", bundle: .module), String(localized: "Every note is a .md file. Move it in Files, open it anywhere.", bundle: .module))
+                    point("magnifyingglass", String(localized: "Find anything", bundle: .module), String(localized: "Search finds names, notes, PDFs and text in pictures.", bundle: .module))
+                    point("icloud", String(localized: "On every device", bundle: .module), String(localized: "iCloud Drive keeps your iPhone, iPad and Mac in step.", bundle: .module))
                 }
                 .padding(.bottom, 24)
             }
@@ -233,23 +233,23 @@ struct TouchWelcomeView: View {
         .safeAreaBar(edge: .bottom) {
             VStack(spacing: 12) {
                 Button { picksFolder = true } label: {
-                    Label("Choose a Folder", systemImage: "folder")
+                    Label(String(localized: "Choose a Folder", bundle: .module), systemImage: "folder")
                         .font(.headline)
                         .frame(maxWidth: 360)
                         .padding(.vertical, 6)
                 }
                 .buttonStyle(.glassProminent)
                 .controlSize(.large)
-                Button("Keep Notes on This \(UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone")") {
+                Button(String(localized: "Keep Notes on This \(UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone")", bundle: .module)) {
                     workspace.addLocation(Workspace.onDeviceFolder)
                 }
                 .font(.subheadline)
-                Button("Try Sample Notes") { workspace.addSampleNotes(in: Workspace.onDeviceFolder) }
+                Button(String(localized: "Try Sample Notes", bundle: .module)) { workspace.addSampleNotes(in: Workspace.onDeviceFolder) }
                     .font(.subheadline)
                 // For an app that gives single files but no folders, such as Nextcloud.
-                Button("Open a File") { FileOpener.choose(for: workspace) }
+                Button(String(localized: "Open a File", bundle: .module)) { FileOpener.choose(for: workspace) }
                     .font(.subheadline)
-                Text("Pick iCloud Drive to have the notes you write on your Mac here too.")
+                Text(String(localized: "Pick iCloud Drive to have the notes you write on your Mac here too.", bundle: .module))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -303,33 +303,33 @@ struct TouchSettings: View {
                             Image(systemName: location.isICloudDrive ? "icloud" : "folder")
                         }
                         .swipeActions {
-                            Button("Remove", role: .destructive) { workspace.removeLocation(location.id) }
+                            Button(String(localized: "Remove", bundle: .module), role: .destructive) { workspace.removeLocation(location.id) }
                                 .tint(.red)
                         }
                     }
-                    Button { addsLocation = true } label: { Label("Open Folder", systemImage: "plus") }
+                    Button { addsLocation = true } label: { Label(String(localized: "Open Folder", bundle: .module), systemImage: "plus") }
                 } header: {
-                    Text("Folders")
+                    Text(String(localized: "Folders", bundle: .module))
                 } footer: {
-                    Text("Notebook shows the folders you open here and works on their files in place. Removing one leaves its files where they are.")
+                    Text(String(localized: "Notebook shows the folders you open here and works on their files in place. Removing one leaves its files where they are.", bundle: .module))
                 }
                 Section {
-                    NavigationLink { TextSettings().navigationTitle("Text") } label: { Label("Text", systemImage: "textformat") }
-                    NavigationLink { SidebarSettings().navigationTitle("Files") } label: { Label("Files", systemImage: "folder") }
-                    NavigationLink { WritingBarSettings() } label: { Label("Writing Bar", systemImage: "keyboard") }
+                    NavigationLink { TextSettings().navigationTitle(String(localized: "Text", bundle: .module)) } label: { Label(String(localized: "Text", bundle: .module), systemImage: "textformat") }
+                    NavigationLink { SidebarSettings().navigationTitle(String(localized: "Files", bundle: .module)) } label: { Label(String(localized: "Files", bundle: .module), systemImage: "folder") }
+                    NavigationLink { WritingBarSettings() } label: { Label(String(localized: "Writing Bar", bundle: .module), systemImage: "keyboard") }
                     if let folder = workspace.defaultFolder {
                         NavigationLink { DefaultFolderList(workspace: workspace) } label: {
-                            LabeledContent("Default Folder", value: workspace.folderName(folder))
+                            LabeledContent(String(localized: "Default Folder", bundle: .module), value: workspace.folderName(folder))
                         }
                     } else {
-                        LabeledContent("Default Folder", value: "–")
+                        LabeledContent(String(localized: "Default Folder", bundle: .module), value: "–")
                     }
-                    Toggle("Delete Notes Left Empty", isOn: Bindable(NotebookSettings.shared).deletesEmptyNotes)
-                    Toggle("Ask Before Deleting Notes", isOn: Bindable(NotebookSettings.shared).asksBeforeDeletingNotes)
+                    Toggle(String(localized: "Delete Notes Left Empty", bundle: .module), isOn: Bindable(NotebookSettings.shared).deletesEmptyNotes)
+                    Toggle(String(localized: "Ask Before Deleting Notes", bundle: .module), isOn: Bindable(NotebookSettings.shared).asksBeforeDeletingNotes)
                 } header: {
-                    Text("Notes")
+                    Text(String(localized: "Notes", bundle: .module))
                 } footer: {
-                    Text("New notes go into the folder you’re in; made anywhere else, they go to the default folder. A note you leave with no text in it, or only spaces, is deleted, unless it has a reminder or is a favourite, and so is a new handwritten note you leave without writing in it. Notebook asks before deleting a note with something in it; empty notes go right away.")
+                    Text(String(localized: "New notes go into the folder you’re in; made anywhere else, they go to the default folder. A note you leave with no text in it, or only spaces, is deleted, unless it has a reminder or is a favourite, and so is a new handwritten note you leave without writing in it. Notebook asks before deleting a note with something in it; empty notes go right away.", bundle: .module))
                 }
                 TodosSetting()
                 Section {
@@ -338,54 +338,54 @@ struct TouchSettings: View {
                             Text(kind.name).tag(kind)
                         }
                     } label: {
-                        Label("New Note", systemImage: "square.and.pencil")
+                        Label(String(localized: "New Note", bundle: .module), systemImage: "square.and.pencil")
                     }
                     Picker(selection: Bindable(NotebookSettings.shared).paper) {
                         ForEach(PaperStyle.allCases) { paper in
                             Label(paper.name, systemImage: paper.symbol).tag(paper)
                         }
                     } label: {
-                        Label("Paper", systemImage: "doc.richtext")
+                        Label(String(localized: "Paper", bundle: .module), systemImage: "doc.richtext")
                     }
                     Picker(selection: Bindable(NotebookSettings.shared).paperSize) {
                         ForEach(PaperSize.allCases) { size in
                             Text(size.name).tag(size)
                         }
                     } label: {
-                        Label("Page Size", systemImage: "ruler")
+                        Label(String(localized: "Page Size", bundle: .module), systemImage: "ruler")
                     }
                 } header: {
-                    Text("New Notes")
+                    Text(String(localized: "New Notes", bundle: .module))
                 } footer: {
-                    Text("New Note makes a typed note, a handwritten one, or asks which. Until you write in a new note, Typed and Handwritten at the top turn it into the other kind. A handwritten note is a PDF you write in with Apple Pencil or your finger, on blank, lined, squared, dotted or Cornell paper; pages you add take the paper of the page before them.")
+                    Text(String(localized: "New Note makes a typed note, a handwritten one, or asks which. Until you write in a new note, Typed and Handwritten at the top turn it into the other kind. A handwritten note is a PDF you write in with Apple Pencil or your finger, on blank, lined, squared, dotted or Cornell paper; pages you add take the paper of the page before them.", bundle: .module))
                 }
                 Section {
-                    LabeledContent("Indexed") {
-                        Text(workspace.index.isBuilding ? "Reading your files…" : "\(workspace.index.count) files")
+                    LabeledContent(String(localized: "Indexed", bundle: .module)) {
+                        Text(workspace.index.isBuilding ? String(localized: "Reading your files…", bundle: .module) : String(localized: "\(workspace.index.count) files", bundle: .module))
                     }
-                    Toggle("Find Text in Pictures", isOn: Bindable(NotebookSettings.shared).readsTextInPictures)
+                    Toggle(String(localized: "Find Text in Pictures", bundle: .module), isOn: Bindable(NotebookSettings.shared).readsTextInPictures)
                 } header: {
-                    Text("Search")
+                    Text(String(localized: "Search", bundle: .module))
                 } footer: {
-                    Text("Notebook reads the words in pictures, scanned PDFs and handwriting on this device, in the background, so search finds them.")
+                    Text(String(localized: "Notebook reads the words in pictures, scanned PDFs and handwriting on this device, in the background, so search finds them.", bundle: .module))
                 }
                 Section {
                     Link(destination: AppReview.writeReviewURL) {
-                        Label("Rate Notebook on the App Store", systemImage: "star")
+                        Label(String(localized: "Rate Notebook on the App Store", bundle: .module), systemImage: "star")
                     }
                 } footer: {
-                    Text("A rating or a few words in the App Store help others find Notebook.")
+                    Text(String(localized: "A rating or a few words in the App Store help others find Notebook.", bundle: .module))
                 }
                 Section {
-                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
-                    NavigationLink("Acknowledgements") { AcknowledgementsView() }
+                    LabeledContent(String(localized: "Version", bundle: .module), value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+                    NavigationLink(String(localized: "Acknowledgements", bundle: .module)) { AcknowledgementsView() }
                 }
             }
-            .navigationTitle("Settings")
+            .navigationTitle(String(localized: "Settings", bundle: .module))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(String(localized: "Done", bundle: .module)) { dismiss() }
                 }
             }
             .folderImporter(isPresented: $addsLocation, workspace: workspace)
@@ -411,12 +411,12 @@ struct WritingBarSettings: View {
                 .onMove { settings.writingBarTools.move(fromOffsets: $0, toOffset: $1) }
                 .onDelete { settings.writingBarTools.remove(atOffsets: $0) }
             } header: {
-                Text("In the Bar")
+                Text(String(localized: "In the Bar", bundle: .module))
             } footer: {
-                Text("The bar shows as many as fit; swipe it for the next page.")
+                Text(String(localized: "The bar shows as many as fit; swipe it for the next page.", bundle: .module))
             }
             if !others.isEmpty {
-                Section("More Tools") {
+                Section(String(localized: "More Tools", bundle: .module)) {
                     ForEach(others) { tool in
                         Button {
                             withAnimation { settings.writingBarTools.append(tool) }
@@ -430,24 +430,24 @@ struct WritingBarSettings: View {
                                     .foregroundStyle(.primary)
                             }
                         }
-                        .accessibilityLabel("Add \(tool.name)")
+                        .accessibilityLabel(String(localized: "Add \(tool.name)", bundle: .module))
                     }
                 }
             }
             Section {
-                Button("Reset to Default") {
+                Button(String(localized: "Reset to Default", bundle: .module)) {
                     withAnimation { settings.writingBarTools = WritingTool.standard }
                 }
                 .disabled(settings.writingBarTools == WritingTool.standard)
             }
         }
         .environment(\.editMode, .constant(.active))
-        .navigationTitle("Writing Bar")
+        .navigationTitle(String(localized: "Writing Bar", bundle: .module))
         .navigationBarTitleDisplayMode(done == nil ? .automatic : .inline)
         .toolbar {
             if let done {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done", action: done)
+                    Button(String(localized: "Done", bundle: .module), action: done)
                 }
             }
         }

@@ -40,7 +40,7 @@ struct DefaultFolderList: View {
                 }
             }
         }
-        .navigationTitle("Default Folder")
+        .navigationTitle(String(localized: "Default Folder", bundle: .module))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

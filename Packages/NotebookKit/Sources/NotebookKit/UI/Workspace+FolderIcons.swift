@@ -50,7 +50,7 @@ extension Workspace {
             workspace.setFolderIcon(old, for: url)
             workspace.keepFolderIconForUndo(from: new, to: old, for: url)
         }
-        manager.setActionName("Customize Folder")
+        manager.setActionName(String(localized: "Customize Folder", bundle: .module))
         if opens { manager.endUndoGrouping() }
     }
 

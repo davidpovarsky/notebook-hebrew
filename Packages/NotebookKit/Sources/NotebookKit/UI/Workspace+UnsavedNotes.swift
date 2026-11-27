@@ -17,15 +17,15 @@ struct UnsavedReport: Identifiable {
     /// The note waiting for an answer, when there is no copy.
     var unsaved: UnsavedNote?
 
-    var title: String { "Couldn’t Save “\(name)”" }
+    var title: String { String(localized: "Couldn’t Save “\(name)”", bundle: .module) }
 
     @MainActor
     var message: String {
         let why = reason.map { $0 + " " } ?? ""
         if let copy {
-            return why + "What you typed is kept as “\(copy.lastPathComponent)” in \(UnsavedNotes.placeName). The note itself is as it was last saved."
+            return why + String(localized: "What you typed is kept as “\(copy.lastPathComponent)” in \(UnsavedNotes.placeName). The note itself is as it was last saved.", bundle: .module)
         }
-        return why + "No copy could be kept in Notebook’s folder either. Copy what you typed to paste it somewhere else, or try again."
+        return why + String(localized: "No copy could be kept in Notebook’s folder either. Copy what you typed to paste it somewhere else, or try again.", bundle: .module)
     }
 
     /// A copy kept that wasn't told about yet, as it is remembered between launches.
@@ -86,8 +86,8 @@ extension Workspace {
             let alert = NSAlert()
             alert.messageText = report.title
             alert.informativeText = report.message
-            alert.addButton(withTitle: "OK")
-            alert.addButton(withTitle: "Show in Finder")
+            alert.addButton(withTitle: String(localized: "OK", bundle: .module))
+            alert.addButton(withTitle: String(localized: "Show in Finder", bundle: .module))
             present(alert) { [weak self] response in
                 self?.answer(report, response == .alertSecondButtonReturn ? .show : .ok)
             }
@@ -104,8 +104,8 @@ extension Workspace {
         let alert = NSAlert()
         alert.messageText = report.title
         alert.informativeText = report.message
-        alert.addButton(withTitle: "Copy Text")
-        alert.addButton(withTitle: "Try Again")
+        alert.addButton(withTitle: String(localized: "Copy Text", bundle: .module))
+        alert.addButton(withTitle: String(localized: "Try Again", bundle: .module))
         if !NSApp.isActive { NSApp.requestUserAttention(.criticalRequest) }
         present(alert) { [weak self] response in
             self?.answer(report, response == .alertSecondButtonReturn ? .tryAgain : .copyText)

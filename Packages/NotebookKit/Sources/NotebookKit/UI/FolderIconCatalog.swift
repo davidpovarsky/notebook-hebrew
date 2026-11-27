@@ -12,7 +12,7 @@ enum FolderIconCatalog {
     // MARK: - Symbols
 
     static let symbolGroups: [Group] = [
-        Group(title: "Objects", items: [
+        Group(title: String(localized: "Objects", bundle: .module), items: [
             "folder", "tray", "tray.full", "tray.2", "archivebox", "doc.text", "doc.richtext", "note.text", "list.bullet.clipboard",
             "checklist", "book", "book.closed", "books.vertical", "text.book.closed", "character.book.closed", "bookmark", "newspaper",
             "magazine", "paperclip", "pencil", "square.and.pencil", "pencil.and.ruler", "pencil.and.scribble", "highlighter", "scissors",
@@ -25,53 +25,53 @@ enum FolderIconCatalog {
             "eyeglasses", "sunglasses", "crown", "graduationcap", "studentdesk", "backpack", "puzzlepiece", "dice", "theatermasks",
             "ticket", "trophy", "medal", "balloon", "party.popper",
         ]),
-        Group(title: "Music", items: [
+        Group(title: String(localized: "Music", bundle: .module), items: [
             "music.note", "music.note.list", "music.mic", "mic", "guitars", "pianokeys", "metronome", "tuningfork", "speaker.wave.2",
             "hifispeaker", "radio", "waveform",
         ]),
-        Group(title: "People", items: [
+        Group(title: String(localized: "People", bundle: .module), items: [
             "person", "person.2", "person.3", "person.crop.circle", "figure.walk", "figure.run", "figure.stand",
             "figure.and.child.holdinghands", "figure.2.and.child.holdinghands", "figure.2", "brain.head.profile", "brain",
             "hand.raised", "hand.thumbsup", "hand.wave", "hands.clap", "heart", "face.smiling", "eye", "ear", "mouth", "nose",
         ]),
-        Group(title: "Health", items: [
+        Group(title: String(localized: "Health", bundle: .module), items: [
             "heart.text.square", "waveform.path.ecg", "cross.case", "stethoscope", "pills", "syringe", "bandage", "lungs", "allergens",
             "staroflife", "bed.double",
         ]),
-        Group(title: "Home", items: [
+        Group(title: String(localized: "Home", bundle: .module), items: [
             "house", "building.2", "building", "building.columns", "storefront", "sofa", "chair.lounge", "chair", "washer", "dishwasher",
             "refrigerator", "oven", "stove", "microwave", "cooktop", "fan", "sink", "shower", "bathtub", "toilet", "door.left.hand.open",
             "spigot", "lightbulb.2", "key.horizontal",
         ]),
-        Group(title: "Food", items: [
+        Group(title: String(localized: "Food", bundle: .module), items: [
             "fork.knife", "cup.and.saucer", "mug", "wineglass", "waterbottle", "birthday.cake", "carrot", "fish",
             "takeoutbag.and.cup.and.straw", "frying.pan", "popcorn",
         ]),
-        Group(title: "Nature", items: [
+        Group(title: String(localized: "Nature", bundle: .module), items: [
             "leaf", "tree", "camera.macro", "laurel.leading", "sun.max", "sun.horizon", "moon", "moon.stars", "cloud", "cloud.sun",
             "cloud.rain", "snowflake", "flame", "drop", "bolt", "wind", "tornado", "mountain.2", "globe.europe.africa",
             "globe.americas", "globe.asia.australia", "pawprint", "dog", "cat", "bird", "tortoise", "hare", "ant", "ladybug", "lizard",
             "teddybear",
         ]),
-        Group(title: "Travel", items: [
+        Group(title: String(localized: "Travel", bundle: .module), items: [
             "airplane", "car", "car.side", "bus", "tram", "train.side.front.car", "bicycle", "scooter", "motorcycle", "sailboat",
             "ferry", "fuelpump", "ev.charger", "parkingsign", "map", "globe", "suitcase", "suitcase.rolling", "beach.umbrella", "tent",
             "signpost.right", "signpost.right.and.left", "binoculars", "location", "mappin.and.ellipse",
         ]),
-        Group(title: "Sport", items: [
+        Group(title: String(localized: "Sport", bundle: .module), items: [
             "dumbbell", "figure.strengthtraining.traditional", "figure.yoga", "figure.hiking", "figure.outdoor.cycle",
             "figure.pool.swim", "figure.skiing.downhill", "figure.soccer", "figure.tennis", "figure.climbing", "sportscourt",
             "soccerball", "basketball", "tennisball", "tennis.racket", "football", "baseball", "volleyball", "skateboard",
             "flag.checkered",
         ]),
-        Group(title: "Work and Study", items: [
+        Group(title: String(localized: "Work and Study", bundle: .module), items: [
             "calendar", "clock", "alarm", "timer", "hourglass", "stopwatch", "chart.bar", "chart.pie", "chart.line.uptrend.xyaxis",
             "dollarsign.circle", "eurosign.circle", "sterlingsign.circle", "yensign.circle", "bitcoinsign.circle", "banknote",
             "signature", "doc.text.magnifyingglass", "function", "sum", "percent", "atom", "flask", "testtube.2", "terminal",
             "chevron.left.forwardslash.chevron.right", "curlybraces", "apple.terminal", "network", "icloud", "magnifyingglass",
             "scope", "target", "globe.desk",
         ]),
-        Group(title: "Shapes", items: [
+        Group(title: String(localized: "Shapes", bundle: .module), items: [
             "star", "sparkles", "sparkle", "circle", "square", "triangle", "diamond", "hexagon", "seal", "shield", "checkmark.seal",
             "checkmark.circle", "exclamationmark.triangle", "questionmark.circle", "info.circle", "plus.circle", "number", "at",
             "link", "infinity", "asterisk", "lasso", "scribble", "peacesign", "command", "option", "recordingtape",
@@ -81,37 +81,37 @@ enum FolderIconCatalog {
     // MARK: - Emoji
 
     static let emojiGroups: [Group] = [
-        Group(title: "Smileys and People", items: emoji("""
+        Group(title: String(localized: "Smileys and People", bundle: .module), items: emoji("""
             😀 😃 😄 😁 😆 😅 😂 🙂 😉 😊 😇 🥰 😍 🤩 😘 😋 😎 🤓 🧐 🤔 🤗 🤭 😴 🥳 😌 😬 🙃 😜 🤪 😷 🤯 🥶 🥵 😱 😭 😤 😡 🤠 🥸 👻
             💀 👽 🤖 💩 🎃 😺 👋 ✋ 👌 ✌️ 🤞 👍 👎 👏 🙌 🤝 🙏 💪 🧠 👀 👶 🧒 👧 👦 🧑 👩 👨 🧓 👵 👴 👩‍💻 🧑‍💻 🧑‍🎓 🧑‍🍳 🧑‍🔬 🧑‍🎨
             🧑‍⚕️ 🧑‍🚀 🧑‍🌾 🧑‍🏫 🧙 🧚 🦸 👪 💑 👫
             """)),
-        Group(title: "Animals and Nature", items: emoji("""
+        Group(title: String(localized: "Animals and Nature", bundle: .module), items: emoji("""
             🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦆 🦉 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🐙 🐬 🐳 🐟 🦀 🐘 🦒 🐎 🐑 🐾 🌵 🌲
             🌳 🌴 🌱 🌿 🍀 🍁 🍂 🌷 🌹 🌻 🌼 🌸 💐 🍄 🌍 🌙 ⭐️ ☀️ 🌈 ☁️ ⛈️ ❄️ 🔥 💧 🌊
             """)),
-        Group(title: "Food and Drink", items: emoji("""
+        Group(title: String(localized: "Food and Drink", bundle: .module), items: emoji("""
             🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🥦 🥕 🌽 🌶️ 🥔 🥐 🥖 🥨 🧀 🥚 🍳 🥞 🥓 🍔 🍟 🍕 🌮 🌯 🥗 🍝 🍜
             🍣 🍱 🍛 🍤 🍙 🍦 🍩 🍪 🎂 🍰 🧁 🍫 🍿 ☕️ 🍵 🧃 🥤 🍺 🍷 🍸 🍹 🍾
             """)),
-        Group(title: "Activity", items: emoji("""
+        Group(title: String(localized: "Activity", bundle: .module), items: emoji("""
             ⚽️ 🏀 🏈 ⚾️ 🎾 🏐 🏉 🎱 🏓 🏸 🥊 ⛳️ ⛸️ 🎿 🏂 🏋️ 🧘 🏄 🏊 🚴 🧗 🏆 🥇 🏅 🎖️ 🎟️ 🎭 🎨 🎬 🎤 🎧 🎼 🎹 🥁 🎷 🎺 🎸 🎻 🎲
             ♟️ 🎯 🎳 🎮 🧩 🪁 🎣
             """)),
-        Group(title: "Travel and Places", items: emoji("""
+        Group(title: String(localized: "Travel and Places", bundle: .module), items: emoji("""
             🚗 🚕 🚙 🚌 🏎️ 🚓 🚑 🚒 🚚 🚜 🛵 🏍️ 🚲 🛴 🚂 🚆 🚇 🚊 ✈️ 🛫 🚀 🛸 🚁 ⛵️ 🚤 🛳️ ⚓️ 🗺️ 🧭 🏔️ ⛰️ 🌋 🏕️ 🏖️ 🏝️ 🏜️ 🏠
             🏡 🏢 🏥 🏦 🏨 🏫 🏛️ ⛪️ 🕌 🗼 🗽 🏰 🎡 🎢 🌆 🌃 🌉 🗻
             """)),
-        Group(title: "Objects", items: emoji("""
+        Group(title: String(localized: "Objects", bundle: .module), items: emoji("""
             ⌚️ 📱 💻 ⌨️ 🖥️ 🖨️ 🖱️ 💾 💿 📷 🎥 📺 📻 🎙️ ⏰ ⌛️ 💡 🔦 🕯️ 💸 💵 💶 💳 💎 ⚖️ 🔧 🔨 🛠️ ⚙️ 🧲 🔬 🔭 🧪 💊 🩺 🩹 🧹 🧺
             🧼 🛒 🎁 🎈 🎉 🎊 ✉️ 📦 📫 📝 📄 📑 📊 📈 📅 🗂️ 📁 📂 🗃️ 🗄️ 📋 📌 📍 📎 📏 📐 ✂️ 🖊️ ✏️ 🖌️ 🖍️ 🔍 🔒 🔑 🗝️ 📚 📖
             📓 📔 📒 📕 📗 📘 📙 🔖 🏷️
             """)),
-        Group(title: "Symbols", items: emoji("""
+        Group(title: String(localized: "Symbols", bundle: .module), items: emoji("""
             ❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 💕 💯 ✅ ☑️ ✔️ ❌ ➕ ❓ ❗️ ⚠️ 🚫 ⛔️ ♻️ ⚜️ ✳️ ✴️ 💠 🔆 ⚡️ 💤 💬 💭 🔔 🎵 🎶 🔁 ▶️
             🔴 🟠 🟡 🟢 🔵 🟣 ⚫️ ⚪️ 🟤 🟥 🟧 🟨 🟩 🟦 🟪 ⬛️ ⬜️ 🔶 🔷 ♠️ ♣️ ♥️ ♦️ ☮️ ☯️ ♾️ ⚛️ 🆕 🆒 🆗 🆘
             """)),
-        Group(title: "Flags", items: emoji("""
+        Group(title: String(localized: "Flags", bundle: .module), items: emoji("""
             🏁 🚩 🏳️ 🏴 🏳️‍🌈 🇪🇺 🇩🇪 🇦🇹 🇨🇭 🇬🇧 🇺🇸 🇫🇷 🇮🇹 🇪🇸 🇵🇹 🇳🇱 🇧🇪 🇩🇰 🇸🇪 🇳🇴 🇫🇮 🇵🇱 🇨🇿 🇬🇷 🇮🇪 🇨🇦 🇲🇽 🇧🇷 🇦🇷 🇯🇵
             🇰🇷 🇨🇳 🇮🇳 🇹🇭 🇻🇳 🇦🇺 🇳🇿 🇿🇦 🇪🇬 🇹🇷 🇺🇦
             """)),
@@ -300,7 +300,7 @@ enum FolderIconCatalog {
         if indicators.count == 2, scalars.count == 2 {
             let code = String(indicators)
             return [Locale.current.localizedString(forRegionCode: code), Locale(identifier: "en").localizedString(forRegionCode: code), code]
-                .compactMap { $0 }.joined(separator: " ") + " flag"
+                .compactMap { $0 }.joined(separator: " ") + String(localized: " flag", bundle: .module)
         }
         return scalars.compactMap { scalar -> String? in
             guard scalar.value != 0xFE0F, scalar.value != 0x200D, !(0x1F3FB...0x1F3FF).contains(scalar.value) else { return nil }

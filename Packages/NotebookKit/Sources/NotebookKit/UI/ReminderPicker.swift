@@ -89,7 +89,7 @@ struct ReminderForm: View {
         #if os(macOS)
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Remind Me").font(.headline)
+                Text(String(localized: "Remind Me", bundle: .module)).font(.headline)
                 Text(name).foregroundStyle(.secondary).lineLimit(1)
             }
             .padding(.horizontal, 20)
@@ -105,13 +105,13 @@ struct ReminderForm: View {
             .fixedSize(horizontal: false, vertical: true)
             HStack {
                 if isSet {
-                    Button("Remove Reminder", role: .destructive) { removeAndClose() }
+                    Button(String(localized: "Remove Reminder", bundle: .module), role: .destructive) { removeAndClose() }
                 }
                 Spacer()
-                Button("Cancel", role: .cancel) { close() }
+                Button(String(localized: "Cancel", bundle: .module), role: .cancel) { close() }
                     .keyboardShortcut(.cancelAction)
                 // Also Return in the field, which takes the suggestion the date and time show.
-                Button(isSet ? "Change" : "Remind Me") { commit() }
+                Button(isSet ? String(localized: "Change", bundle: .module) : String(localized: "Remind Me", bundle: .module)) { commit() }
                     .keyboardShortcut(.defaultAction)
                     .disabled(!canSet)
             }
@@ -128,19 +128,19 @@ struct ReminderForm: View {
                 whereSection
                 if isSet {
                     Section {
-                        Button("Remove Reminder", role: .destructive) { removeAndClose() }
+                        Button(String(localized: "Remove Reminder", bundle: .module), role: .destructive) { removeAndClose() }
                     }
                 }
             }
-            .navigationTitle("Remind Me")
+            .navigationTitle(String(localized: "Remind Me", bundle: .module))
             .navigationSubtitle(name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel", role: .cancel) { close() }
+                    Button(String(localized: "Cancel", bundle: .module), role: .cancel) { close() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isSet ? "Change" : "Remind Me", role: .confirm) { commit() }
+                    Button(isSet ? String(localized: "Change", bundle: .module) : String(localized: "Remind Me", bundle: .module), role: .confirm) { commit() }
                         .disabled(!canSet)
                 }
             }
@@ -151,7 +151,7 @@ struct ReminderForm: View {
     /// Where a time is typed, focused as Remind Me opens on the Mac, and on iPhone and iPad with a keyboard attached.
     private var field: some View {
         Section {
-            TextField("Type a time", text: $query, prompt: Text("Type a time, such as Friday evening"))
+            TextField(String(localized: "Type a time", bundle: .module), text: $query, prompt: Text(String(localized: "Type a time, such as Friday evening", bundle: .module)))
                 .labelsHidden()
                 .autocorrectionDisabled()
                 .focused($isTyping)
@@ -205,7 +205,7 @@ struct ReminderForm: View {
                 row(suggestion.title, symbol: suggestion.symbol, detail: suggestion.detail, isLit: index == lit) { setNow(suggestion.date) }
             }
             if suggestions.isEmpty {
-                Text("Try “tomorrow at 9”, “Friday evening” or “in 3 weeks”.")
+                Text(String(localized: "Try “tomorrow at 9”, “Friday evening” or “in 3 weeks”.", bundle: .module))
                     .foregroundStyle(.secondary)
             }
         } footer: {
@@ -216,7 +216,7 @@ struct ReminderForm: View {
     @ViewBuilder
     private var footer: some View {
         #if os(iOS)
-        Text(subject == .note ? "A notification with the note’s first points comes at that time." : "A notification with the to-do and its notes comes at that time.")
+        Text(subject == .note ? String(localized: "A notification with the note’s first points comes at that time.", bundle: .module) : String(localized: "A notification with the to-do and its notes comes at that time.", bundle: .module))
         #endif
     }
 
@@ -287,10 +287,10 @@ struct ReminderForm: View {
                     if subject == .note { hasTime = on } else if !on { hasTime = false }
                 }
             })) {
-                Label("Date", systemImage: "calendar")
+                Label(String(localized: "Date", bundle: .module), systemImage: "calendar")
             }
             if hasDate {
-                DatePicker("Day", selection: $date, displayedComponents: .date)
+                DatePicker(String(localized: "Day", bundle: .module), selection: $date, displayedComponents: .date)
             }
             if subject == .todo {
                 Toggle(isOn: Binding(get: { hasTime }, set: { on in
@@ -299,11 +299,11 @@ struct ReminderForm: View {
                         if on { hasDate = true }
                     }
                 })) {
-                    Label("Time", systemImage: "clock")
+                    Label(String(localized: "Time", bundle: .module), systemImage: "clock")
                 }
             }
             if hasTime {
-                DatePicker("Time", selection: $date, displayedComponents: .hourAndMinute)
+                DatePicker(String(localized: "Time", bundle: .module), selection: $date, displayedComponents: .hourAndMinute)
             }
         }
     }
@@ -312,7 +312,7 @@ struct ReminderForm: View {
     private var whereSection: some View {
         Section {
             Toggle(isOn: Binding(get: { hasPlace }, set: { on in withAnimation(Theme.quick) { hasPlace = on } })) {
-                Label("Location", systemImage: "location")
+                Label(String(localized: "Location", bundle: .module), systemImage: "location")
             }
             if hasPlace {
                 PlacePicker(place: $place)
@@ -320,7 +320,7 @@ struct ReminderForm: View {
         } footer: {
             #if os(macOS)
             if hasPlace {
-                Text("A Mac can’t tell where you are going: your iPhone or iPad reminds you there.")
+                Text(String(localized: "A Mac can’t tell where you are going: your iPhone or iPad reminds you there.", bundle: .module))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -365,17 +365,17 @@ struct ReminderForm: View {
     /// tomorrow at nine.
     static func choices(after now: Date, calendar: Calendar = .current) -> [Choice] {
         var choices: [Choice] = []
-        let time = { (date: Date) in date.formatted(date: .omitted, time: .shortened) }
+        let time = { (date: Date) in date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)) }
         let evening = calendar.date(bySettingHour: 18, minute: 0, second: 0, of: now)
         let later = nextHour(after: now.addingTimeInterval(2 * 60 * 60), calendar: calendar)
         if calendar.isDate(later, inSameDayAs: now), calendar.component(.hour, from: later) <= 21, later != evening {
-            choices.append(Choice(title: "Later Today", symbol: "clock", date: later, detail: time(later)))
+            choices.append(Choice(title: String(localized: "Later Today", bundle: .module), symbol: "clock", date: later, detail: time(later)))
         }
         if let evening, evening.timeIntervalSince(now) >= 60 * 60 {
-            choices.append(Choice(title: "This Evening", symbol: "moon", date: evening, detail: time(evening)))
+            choices.append(Choice(title: String(localized: "This Evening", bundle: .module), symbol: "moon", date: evening, detail: time(evening)))
         }
         if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now), let morning = calendar.date(bySettingHour: 9, minute: 0, second: 0, of: tomorrow) {
-            choices.append(Choice(title: "Tomorrow", symbol: "sunrise", date: morning, detail: morning.formatted(.dateTime.weekday(.abbreviated)) + " " + time(morning)))
+            choices.append(Choice(title: String(localized: "Tomorrow", bundle: .module), symbol: "sunrise", date: morning, detail: morning.formatted(.dateTime.locale(NotebookLocalization.locale).weekday(.abbreviated)) + " " + time(morning)))
         }
         return choices
     }

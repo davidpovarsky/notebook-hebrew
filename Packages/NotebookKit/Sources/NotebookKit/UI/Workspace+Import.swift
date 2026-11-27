@@ -13,7 +13,7 @@ extension Workspace {
         guard !sources.isEmpty else { return }
         // Kept for Undo as it is asked for, in its place among the changes asked for around it; what it adds is known
         // once it is done.
-        let change = keepForUndo(FileChange(.make, "Import"))
+        let change = keepForUndo(FileChange(.make, String(localized: "Import", bundle: .module)))
         changeFiles { [self] follow in
             let folder = follow(folder)
             let imported = await Task.detached(priority: .userInitiated) { () -> (result: AppleNotesImport.Result, listings: [FileNode.Listing], madeFolder: Bool, snapshots: [FileSnapshot?]) in
@@ -29,7 +29,7 @@ extension Workspace {
             }.value
             let added = imported.result.added
             change.parts = zip(added, imported.snapshots).dropFirst().map { url, snapshot in
-                let part = FileChange(.make, "Import")
+                let part = FileChange(.make, String(localized: "Import", bundle: .module))
                 part.after = url
                 part.made = snapshot
                 return part
@@ -42,8 +42,8 @@ extension Workspace {
             if let first = imported.result.made.compactMap({ $0 }).first { reveal(first, select: true) }
             let problems = imported.result.problems
             if !problems.isEmpty {
-                let more = problems.count > 6 ? "\n… and \(problems.count - 6) more." : ""
-                report(problems.count == 1 ? "Something couldn’t be imported." : "\(problems.count) things couldn’t be imported.",
+                let more = problems.count > 6 ? String(localized: "\n… and \(problems.count - 6) more.", bundle: .module) : ""
+                report(problems.count == 1 ? String(localized: "Something couldn’t be imported.", bundle: .module) : String(localized: "\(problems.count) things couldn’t be imported.", bundle: .module),
                        problems.prefix(6).joined(separator: "\n") + more)
             }
         }
@@ -59,8 +59,8 @@ extension Workspace {
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = true
-        panel.prompt = "Import"
-        panel.message = "Choose the folder Notes made with File › Export as › Markdown. Its notes go into “\(place(of: folder))”, with their pictures and files."
+        panel.prompt = String(localized: "Import", bundle: .module)
+        panel.message = String(localized: "Choose the folder Notes made with File › Export as › Markdown. Its notes go into “\(place(of: folder))”, with their pictures and files.", bundle: .module)
         let done = { [self] (response: NSApplication.ModalResponse) in
             if response == .OK { importFromAppleNotes(panel.urls, into: folder) }
         }

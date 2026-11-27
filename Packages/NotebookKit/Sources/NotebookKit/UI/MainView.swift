@@ -53,11 +53,11 @@ struct MainView: View {
         .navigationTitle(workspace.currentTitle)
         .overlay { PaletteHost(workspace: workspace, actions: paletteActions) }
         .alert(conflictTitle, isPresented: Binding(get: { workspace.note?.conflict != nil }, set: { _ in }), presenting: workspace.note?.conflict) { _ in
-            Button("Keep Both") { workspace.resolveConflict(.keepBoth) }
-            Button("Keep This Version") { workspace.resolveConflict(.keepThis) }
-            Button("Use the Other Version") { workspace.resolveConflict(.takeOther) }
+            Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth) }
+            Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis) }
+            Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther) }
         } message: { conflict in
-            Text("It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.")
+            Text(String(localized: "It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
         }
     }
 
@@ -73,7 +73,7 @@ struct MainView: View {
     }
 
     private var conflictTitle: String {
-        "“\(workspace.currentTitle)” was changed somewhere else."
+        String(localized: "“\(workspace.currentTitle)” was changed somewhere else.", bundle: .module)
     }
 }
 
@@ -86,12 +86,12 @@ struct DocumentToolbar: ToolbarContent {
 
     var body: some ToolbarContent {
         ToolbarItemGroup(placement: .navigation) {
-            Button { workspace.goBack() } label: { Label("Back", systemImage: "chevron.left") }
+            Button { workspace.goBack() } label: { Label(String(localized: "Back", bundle: .module), systemImage: "chevron.backward") }
                 .disabled(!workspace.canGoBack)
-                .help("Back")
-            Button { workspace.goForward() } label: { Label("Forward", systemImage: "chevron.right") }
+                .help(String(localized: "Back", bundle: .module))
+            Button { workspace.goForward() } label: { Label(String(localized: "Forward", bundle: .module), systemImage: "chevron.forward") }
                 .disabled(!workspace.canGoForward)
-                .help("Forward")
+                .help(String(localized: "Forward", bundle: .module))
         }
         // Plain, like the buttons around it, and there with the sidebar hidden too. In a circle of its own: the toolbar
         // draws neighbouring buttons in one capsule, and on this side a ToolbarSpacer doesn't part them, so the button
@@ -100,14 +100,14 @@ struct DocumentToolbar: ToolbarContent {
             Button { workspace.newNote() } label: {
                 // The symbol as large and as high as the toolbar draws its own, in its 36 pt circle: the glass adds
                 // 10 pt around the label.
-                Label("New Note", systemImage: "square.and.pencil")
+                Label(String(localized: "New Note", bundle: .module), systemImage: "square.and.pencil")
                     .imageScale(.large)
                     .offset(y: -1.5)
                     .frame(width: 16, height: 16)
             }
             .buttonStyle(.glass)
             .buttonBorderShape(.circle)
-            .help("New note (⌘N)")
+            .help(String(localized: "New note (⌘N)", bundle: .module))
         }
         .sharedBackgroundVisibility(.hidden)
         // The note's name, once its title has scrolled up under the toolbar. At most so wide that a long name never
@@ -131,8 +131,8 @@ struct DocumentToolbar: ToolbarContent {
             ToolbarItemGroup(placement: .principal) {
                 FormatMenu(workspace: workspace)
                     .disabled(!note.isLoaded)
-                Button { workspace.editor.beginEditing(then: .checklist) } label: { Label("Checklist", systemImage: "checklist") }
-                    .help("Checklist (⇧⌘L)")
+                Button { workspace.editor.beginEditing(then: .checklist) } label: { Label(String(localized: "Checklist", bundle: .module), systemImage: "checklist") }
+                    .help(String(localized: "Checklist (⇧⌘L)", bundle: .module))
                     .disabled(!note.isLoaded)
                 TableButton(editor: workspace.editor)
                     .disabled(!note.isLoaded)
@@ -141,9 +141,9 @@ struct DocumentToolbar: ToolbarContent {
                     workspace.editor.placeCaretForToolbar()
                     workspace.attachFiles()
                 } label: {
-                    Label("Attach", systemImage: "paperclip")
+                    Label(String(localized: "Attach", bundle: .module), systemImage: "paperclip")
                 }
-                .help("Attach file (⇧⌘A)")
+                .help(String(localized: "Attach file (⇧⌘A)", bundle: .module))
                 .disabled(!note.isLoaded)
                 DrawingToggle(workspace: workspace)
                     .disabled(!note.isLoaded)
@@ -159,20 +159,20 @@ struct DocumentToolbar: ToolbarContent {
         if let url = workspace.currentURL {
             if workspace.note == nil {
                 ToolbarItem {
-                    Button("Open in \(workspace.appName(opening: url) ?? "App")") { workspace.openOnItsOwn(url) }
+                    Button(String(localized: "Open in \(workspace.appName(opening: url) ?? String(localized: "App", bundle: .module))", bundle: .module)) { workspace.openOnItsOwn(url) }
                 }
                 ToolbarSpacer(.fixed)
             }
             ToolbarItemGroup {
-                ShareLink(item: url) { Label("Share", systemImage: "square.and.arrow.up") }
-                    .help("Share")
+                ShareLink(item: url) { Label(String(localized: "Share", bundle: .module), systemImage: "square.and.arrow.up") }
+                    .help(String(localized: "Share", bundle: .module))
                 MoreMenu(workspace: workspace, url: url)
             }
         }
         if workspace.showsTodos {
             ToolbarItem {
-                Button { workspace.newTodoRequest += 1 } label: { Label("New To-do", systemImage: "plus") }
-                    .help("New to-do for today")
+                Button { workspace.newTodoRequest += 1 } label: { Label(String(localized: "New To-do", bundle: .module), systemImage: "plus") }
+                    .help(String(localized: "New to-do for today", bundle: .module))
             }
         } else if !workspace.showsFavorites {
             ToolbarSpacer(.fixed)
@@ -180,9 +180,9 @@ struct DocumentToolbar: ToolbarContent {
                 Button {
                     withAnimation(Theme.spring) { workspace.isOutlineVisible.toggle() }
                 } label: {
-                    Label(workspace.isOutlineVisible ? "Hide Outline" : "Show Outline", systemImage: "sidebar.right")
+                    Label(workspace.isOutlineVisible ? String(localized: "Hide Outline", bundle: .module) : String(localized: "Show Outline", bundle: .module), systemImage: NotebookLocalization.isRightToLeft ? "sidebar.left" : "sidebar.right")
                 }
-                .help(workspace.isOutlineVisible ? "Hide outline (⌃⌘I)" : "Show outline (⌃⌘I)")
+                .help(workspace.isOutlineVisible ? String(localized: "Hide outline (⌃⌘I)", bundle: .module) : String(localized: "Show outline (⌃⌘I)", bundle: .module))
             }
         }
     }
@@ -197,10 +197,10 @@ struct FormatMenu: View {
         AppMenuButton {
             SharedMenus.format(workspace.editor, styleSize: MenuMetrics.mac.fontSize)
         } label: {
-            Label("Format", systemImage: "textformat")
+            Label(String(localized: "Format", bundle: .module), systemImage: "textformat")
         }
         // A button, not a menu, so it has no arrow and shares one capsule with the tools after it, as Notes' Aa does.
-        .help("Format")
+        .help(String(localized: "Format", bundle: .module))
     }
 }
 
@@ -211,32 +211,32 @@ struct MoreMenu: View {
     var body: some View {
         AppMenuButton {
             let favorite = workspace.isFavorite(url)
-            MenuEntry(favorite ? "Remove from Favorites" : "Add to Favorites", favorite ? "star.slash" : "star") { workspace.toggleFavorite(url) }
+            MenuEntry(favorite ? String(localized: "Remove from Favorites", bundle: .module) : String(localized: "Add to Favorites", bundle: .module), favorite ? "star.slash" : "star") { workspace.toggleFavorite(url) }
             if workspace.note != nil {
-                MenuEntry("Remind Me…", "bell") { workspace.askForReminder(url) }
+                MenuEntry(String(localized: "Remind Me…", bundle: .module), "bell") { workspace.askForReminder(url) }
             }
             MenuEntry.divider
-            MenuEntry("Rename", "pencil", enabled: workspace.note?.isLoaded == true) { workspace.editor.focusTitle() }
+            MenuEntry(String(localized: "Rename", bundle: .module), "pencil", enabled: workspace.note?.isLoaded == true) { workspace.editor.focusTitle() }
             SharedMenus.moveTo(url, workspace: workspace)
-            MenuEntry("Duplicate", "plus.square.on.square", keys: "⌘D") { workspace.duplicate(url) }
+            MenuEntry(String(localized: "Duplicate", bundle: .module), "plus.square.on.square", keys: "⌘D") { workspace.duplicate(url) }
             MenuEntry.divider
-            MenuEntry("Copy File", "doc.on.doc", keys: "⇧⌘C") { workspace.copyFile(url) }
-            MenuEntry("Copy Link", "link") { workspace.copyLink(url) }
-            MenuEntry("Show in Finder", "finder") { workspace.revealInFinder(url) }
+            MenuEntry(String(localized: "Copy File", bundle: .module), "doc.on.doc", keys: "⇧⌘C") { workspace.copyFile(url) }
+            MenuEntry(String(localized: "Copy Link", bundle: .module), "link") { workspace.copyLink(url) }
+            MenuEntry(String(localized: "Show in Finder", bundle: .module), "finder") { workspace.revealInFinder(url) }
             if let note = workspace.note {
                 MenuEntry.divider
-                MenuEntry.submenu("Export As", "square.and.arrow.up.on.square", enabled: note.isLoaded) {
-                    MenuEntry("PDF…", "doc.richtext", keys: "⌥⌘E") { workspace.export(as: .pdf) }
-                    MenuEntry("PNG Image…", "photo") { workspace.export(as: .png) }
+                MenuEntry.submenu(String(localized: "Export As", bundle: .module), "square.and.arrow.up.on.square", enabled: note.isLoaded) {
+                    MenuEntry(String(localized: "PDF…", bundle: .module), "doc.richtext", keys: "⌥⌘E") { workspace.export(as: .pdf) }
+                    MenuEntry(String(localized: "PNG Image…", bundle: .module), "photo") { workspace.export(as: .png) }
                 }
-                MenuEntry("Print…", "printer", keys: "⌘P", enabled: note.isLoaded) { workspace.printNote() }
+                MenuEntry(String(localized: "Print…", bundle: .module), "printer", keys: "⌘P", enabled: note.isLoaded) { workspace.printNote() }
             }
             MenuEntry.divider
-            MenuEntry("Move to Trash", "trash", destructive: true) { workspace.trashAfterAsking(url) }
+            MenuEntry(String(localized: "Move to Trash", bundle: .module), "trash", destructive: true) { workspace.trashAfterAsking(url) }
         } label: {
-            Label("More", systemImage: "ellipsis")
+            Label(String(localized: "More", bundle: .module), systemImage: "ellipsis")
         }
-        .help("More")
+        .help(String(localized: "More", bundle: .module))
     }
 }
 
@@ -315,44 +315,44 @@ struct WelcomeView: View {
                 .resizable()
                 .frame(width: 112, height: 112)
                 .padding(.bottom, 18)
-            Text("Your notes live in your folders")
+            Text(String(localized: "Your notes live in your folders", bundle: .module))
                 .font(.system(size: 32, weight: .bold))
                 .padding(.bottom, 10)
-            Text("Notebook opens the folders you already use. Notes are Markdown files next to your PDFs and photos, and everything else opens in Quick Look.")
+            Text(String(localized: "Notebook opens the folders you already use. Notes are Markdown files next to your PDFs and photos, and everything else opens in Quick Look.", bundle: .module))
                 .font(.system(size: 15))
                 .foregroundStyle(Color.theme(Theme.textSecondary))
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 520)
                 .padding(.bottom, 40)
             HStack(alignment: .top, spacing: 28) {
-                point("folder", "Plain files", "Every note is a .md file. Move it in Finder, open it anywhere.")
-                point("magnifyingglass", "Find anything", "⌥⌘F finds names, words in notes and PDFs, and text in pictures.")
-                point("icloud", "On every device", "iCloud Drive keeps your Mac, iPhone and iPad in step.")
+                point("folder", String(localized: "Plain files", bundle: .module), String(localized: "Every note is a .md file. Move it in Finder, open it anywhere.", bundle: .module))
+                point("magnifyingglass", String(localized: "Find anything", bundle: .module), String(localized: "⌥⌘F finds names, words in notes and PDFs, and text in pictures.", bundle: .module))
+                point("icloud", String(localized: "On every device", bundle: .module), String(localized: "iCloud Drive keeps your Mac, iPhone and iPad in step.", bundle: .module))
             }
             .frame(maxWidth: 820)
             .padding(.bottom, 48)
             Button {
                 workspace.chooseLocation(iCloud: true)
             } label: {
-                Label("Open iCloud Drive", systemImage: "icloud")
+                Label(String(localized: "Open iCloud Drive", bundle: .module), systemImage: "icloud")
                     .font(.system(size: 14, weight: .semibold))
                     .padding(.horizontal, 10)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.extraLarge)
             .keyboardShortcut(.defaultAction)
-            Button("Choose another folder…") { workspace.chooseLocation(iCloud: false) }
+            Button(String(localized: "Choose another folder…", bundle: .module)) { workspace.chooseLocation(iCloud: false) }
                 .buttonStyle(.plain)
                 .font(.system(size: 13))
                 .foregroundStyle(Color.theme(Theme.textSecondary))
                 .padding(.top, 14)
-            Button("Try Sample Notes…") { workspace.chooseSampleNotesFolder() }
+            Button(String(localized: "Try Sample Notes…", bundle: .module)) { workspace.chooseSampleNotesFolder() }
                 .buttonStyle(.plain)
                 .font(.system(size: 13))
                 .foregroundStyle(Color.theme(Theme.textSecondary))
                 .padding(.top, 8)
             Spacer()
-            Text("You can open more folders later with Open Folder at the end of the sidebar. Notebook only sees the folders you choose.")
+            Text(String(localized: "You can open more folders later with Open Folder at the end of the sidebar. Notebook only sees the folders you choose.", bundle: .module))
                 .font(.system(size: 12))
                 .foregroundStyle(Color.theme(Theme.textTertiary))
                 .padding(.bottom, 22)

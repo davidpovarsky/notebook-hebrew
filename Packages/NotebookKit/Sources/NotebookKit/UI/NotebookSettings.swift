@@ -14,10 +14,10 @@ public struct Typography: Hashable, Codable {
 
         public var name: String {
             switch self {
-            case .system: "San Francisco"
-            case .serif: "New York"
-            case .rounded: "Rounded"
-            case .mono: "Monospaced"
+            case .system: String(localized: "San Francisco", bundle: .module)
+            case .serif: String(localized: "New York", bundle: .module)
+            case .rounded: String(localized: "Rounded", bundle: .module)
+            case .mono: String(localized: "Monospaced", bundle: .module)
             }
         }
 

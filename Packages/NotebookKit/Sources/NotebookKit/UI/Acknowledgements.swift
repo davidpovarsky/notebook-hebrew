@@ -24,6 +24,11 @@ enum Acknowledgements {
 
     static let notebookSource = URL(string: "https://github.com/lukaskaibel/notebook")!
 
+    static let forkSource = URL(string: "https://github.com/davidpovarsky/notebook-hebrew")!
+    static var forkCredit: String {
+        String(localized: "Notebook Hebrew adds Hebrew localization and right-to-left support. Original Notebook copyright © 2026 Lukas Kaibel. This fork retains the original license and credits; its corresponding source is available below.", bundle: .module)
+    }
+
     static let entries = [
         Entry(name: "BeautifulMermaid", source: URL(string: "https://github.com/lukilabs/beautiful-mermaid-swift")!,
               licence: "MIT License", text: mit("Copyright (c) 2026 Craft Docs")),
@@ -69,8 +74,12 @@ enum Acknowledgements {
                                                    .paragraphStyle: paragraph]
         let heading: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11, weight: .semibold),
                                                       .foregroundColor: NSColor.labelColor, .paragraphStyle: paragraph]
-        let credits = NSMutableAttributedString(string: notebook + "\n\n", attributes: body)
-        credits.append(NSAttributedString(string: "Built with\n\n", attributes: heading))
+        let credits = NSMutableAttributedString(string: forkCredit + "\n\n", attributes: body)
+        var sourceLink = body
+        sourceLink[.link] = forkSource
+        credits.append(NSAttributedString(string: forkSource.absoluteString + "\n\n", attributes: sourceLink))
+        credits.append(NSAttributedString(string: notebook + "\n\n", attributes: body))
+        credits.append(NSAttributedString(string: String(localized: "Built with\n\n", bundle: .module), attributes: heading))
         for entry in entries {
             credits.append(NSAttributedString(string: entry.name + "\n", attributes: heading))
             var link = body
@@ -93,15 +102,18 @@ struct AcknowledgementsView: View {
     var body: some View {
         List {
             Section {
+                Text(Acknowledgements.forkCredit).font(.footnote)
+                Link(String(localized: "Hebrew Version Source Code", bundle: .module), destination: Acknowledgements.forkSource)
                 Text(Acknowledgements.notebook).font(.footnote)
-                Link("Source Code", destination: Acknowledgements.notebookSource)
+                    .environment(\.layoutDirection, .leftToRight)
+                Link(String(localized: "Source Code", bundle: .module), destination: Acknowledgements.notebookSource)
             } header: {
-                Text("Notebook")
+                Text(String(localized: "Notebook", bundle: .module))
             }
             ForEach(Acknowledgements.entries) { entry in
                 Section {
-                    Text(entry.text).font(.footnote)
-                    Link("Source Code", destination: entry.source)
+                    Text(entry.text).font(.footnote).environment(\.layoutDirection, .leftToRight)
+                    Link(String(localized: "Source Code", bundle: .module), destination: entry.source)
                 } header: {
                     Text(entry.name)
                 } footer: {
@@ -109,7 +121,7 @@ struct AcknowledgementsView: View {
                 }
             }
         }
-        .navigationTitle("Acknowledgements")
+        .navigationTitle(String(localized: "Acknowledgements", bundle: .module))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

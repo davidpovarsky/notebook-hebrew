@@ -16,7 +16,7 @@ struct TodoEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            TextField("To-do", text: $editing.title, selection: selection(.title), axis: .vertical)
+            TextField(String(localized: "To-do", bundle: .module), text: $editing.title, selection: selection(.title), axis: .vertical)
                 .textFieldStyle(.plain)
                 .font(.system(size: TodosView.titleSize))
                 .foregroundStyle(Color.theme(Theme.text))
@@ -44,7 +44,7 @@ struct TodoEditor: View {
                 // In a to-do just added, Return adds the next, as in Reminders.
                 .submitLabel(editing.added == nil ? .done : .next)
                 #endif
-                .accessibilityLabel("To-do")
+                .accessibilityLabel(String(localized: "To-do", bundle: .module))
             ForEach(editing.lines) { line in
                 // The line for notes comes with the buttons, and goes with them.
                 if line.kind != .blank, editing.isExpanded || !line.isNewAndEmpty {
@@ -110,8 +110,8 @@ struct TodoEditor: View {
 
     private func placeholder(_ kind: TodoLine.Kind) -> String {
         switch kind {
-        case .todo: "Sub-to-do"
-        case .text: "Notes"
+        case .todo: String(localized: "Sub-to-do", bundle: .module)
+        case .text: String(localized: "Notes", bundle: .module)
         default: ""
         }
     }
@@ -248,24 +248,24 @@ struct TodoEditBar: View {
     var body: some View {
         let schedule = editing.schedule
         HStack(spacing: 6) {
-            chip(.day, "Date", value: schedule.due.map { ReminderText.day($0.date()) }, symbol: "calendar",
+            chip(.day, String(localized: "Date", bundle: .module), value: schedule.due.map { ReminderText.day($0.date()) }, symbol: "calendar",
                  tint: schedule.due?.isOverdue() == true ? .red : .accentColor) {
                 editing.setDue(nil)
             } content: {
                 TodoDatePicker(due: schedule.due, pick: editing.setDue) { picking = nil }
             }
-            chip(.time, "Time", value: schedule.due.flatMap { $0.hasTime ? $0.date().formatted(date: .omitted, time: .shortened) : nil },
+            chip(.time, String(localized: "Time", bundle: .module), value: schedule.due.flatMap { $0.hasTime ? $0.date().formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)) : nil },
                  symbol: "clock.fill", tint: schedule.due?.isOverdue() == true ? .red : .accentColor) {
                 editing.setDue(schedule.due?.at(hour: nil, minute: nil))
             } content: {
                 TodoTimePicker(due: schedule.due, pick: editing.setDue) { picking = nil }
             }
-            chip(.place, "Location", value: schedule.place.map { $0.leaving ? "Leaving " + $0.name : $0.name }, symbol: "location.fill") {
+            chip(.place, String(localized: "Location", bundle: .module), value: schedule.place.map { $0.leaving ? String(localized: "Leaving ", bundle: .module) + $0.name : $0.name }, symbol: "location.fill") {
                 editing.setPlace(nil)
             } content: {
                 TodoPlaceDropdown(place: schedule.place, pick: editing.setPlace) { picking = nil }
             }
-            TodoChip(symbol: "checklist", title: "Add Sub-to-do") { withAnimation(Theme.spring) { editing.addTodo() } }
+            TodoChip(symbol: "checklist", title: String(localized: "Add Sub-to-do", bundle: .module)) { withAnimation(Theme.spring) { editing.addTodo() } }
             Spacer(minLength: 8)
             Group {
                 if let noteName {
@@ -299,8 +299,8 @@ struct TodoEditBar: View {
 
     private func chip<Content: View>(_ kind: Picking, _ name: String, value: String?, symbol: String, tint: Color = .accentColor,
                                      clear: @escaping () -> Void, @ViewBuilder content: @escaping () -> Content) -> some View {
-        TodoChip(symbol: symbol, title: (value == nil ? "Add " : "Change ") + name, value: value, tint: tint, isOpen: picking == kind,
-                 clearTitle: "Remove " + name, clear: clear) {
+        TodoChip(symbol: symbol, title: (value == nil ? String(localized: "Add ", bundle: .module) : String(localized: "Change ", bundle: .module)) + name, value: value, tint: tint, isOpen: picking == kind,
+                 clearTitle: String(localized: "Remove ", bundle: .module) + name, clear: clear) {
             // Before the dropdown takes the keyboard.
             if picking == nil { editing.isChoosing = true }
             picking = picking == kind ? nil : kind
@@ -452,22 +452,22 @@ struct TodoKeyboardBar: View {
     private func buttons(due: TodoDue?, place: TodoPlace?, words: Set<Part>) -> some View {
         let tint = due?.isOverdue() == true ? Color.red : Color.theme(Theme.accent)
         return HStack(spacing: 4) {
-            button("Date", symbol: "calendar", value: due.map { ReminderText.day($0.date()) }, inWords: words.contains(.day), tint: tint) {
+            button(String(localized: "Date", bundle: .module), symbol: "calendar", value: due.map { ReminderText.day($0.date()) }, inWords: words.contains(.day), tint: tint) {
                 editing.pick(.day)
             }
-            button("Time", symbol: due?.hasTime == true ? "clock.fill" : "clock",
-                   value: due.flatMap { $0.hasTime ? $0.date().formatted(date: .omitted, time: .shortened) : nil }, inWords: words.contains(.time), tint: tint) {
+            button(String(localized: "Time", bundle: .module), symbol: due?.hasTime == true ? "clock.fill" : "clock",
+                   value: due.flatMap { $0.hasTime ? $0.date().formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)) : nil }, inWords: words.contains(.time), tint: tint) {
                 editing.pick(.time)
             }
-            button("Location", symbol: place == nil ? "location" : "location.fill",
-                   value: place.map { $0.leaving ? "Leaving " + $0.name : $0.name }, inWords: words.contains(.place)) {
+            button(String(localized: "Location", bundle: .module), symbol: place == nil ? "location" : "location.fill",
+                   value: place.map { $0.leaving ? String(localized: "Leaving ", bundle: .module) + $0.name : $0.name }, inWords: words.contains(.place)) {
                 editing.pick(.place)
             }
             // The new line opens under the others, which make room for it, rather than all at once.
-            button("Add Sub-to-do", symbol: "checklist") { withAnimation(Theme.spring) { editing.addTodo() } }
+            button(String(localized: "Add Sub-to-do", bundle: .module), symbol: "checklist") { withAnimation(Theme.spring) { editing.addTodo() } }
             if case .line(let id) = focus {
-                button("Move Out", symbol: "decrease.indent") { withAnimation(Theme.spring) { editing.outdent(id) } }
-                button("Move In", symbol: "increase.indent") { withAnimation(Theme.spring) { editing.indent(id) } }
+                button(String(localized: "Move Out", bundle: .module), symbol: "decrease.indent") { withAnimation(Theme.spring) { editing.outdent(id) } }
+                button(String(localized: "Move In", bundle: .module), symbol: "increase.indent") { withAnimation(Theme.spring) { editing.indent(id) } }
             }
         }
     }

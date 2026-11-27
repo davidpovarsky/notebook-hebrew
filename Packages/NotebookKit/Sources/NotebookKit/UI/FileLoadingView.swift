@@ -132,7 +132,7 @@ struct WaitingIndicator: View {
             if isShown {
                 Group {
                     if inCloud {
-                        ProgressView("Downloading from iCloud…")
+                        ProgressView(String(localized: "Downloading from iCloud…", bundle: .module))
                     } else {
                         ProgressView()
                     }
@@ -163,7 +163,7 @@ struct NoteWaitingView: View {
             case .downloading?:
                 WaitingIndicator(inCloud: true).transition(.opacity)
             case .unreadable?:
-                Text("This note can’t be opened right now.")
+                Text(String(localized: "This note can’t be opened right now.", bundle: .module))
                     .foregroundStyle(.secondary)
                     .transition(.opacity)
             case nil:

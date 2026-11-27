@@ -20,7 +20,7 @@ struct NewNoteButton: View {
             case .handwritten: workspace.newHandwrittenNote(in: folder)
             }
         } label: {
-            Label("New Note", systemImage: "square.and.pencil")
+            Label(String(localized: "New Note", bundle: .module), systemImage: "square.and.pencil")
         }
         .modifier(Prominent(isOn: isProminent))
         // Nowhere to put it: no folder is open in Notebook, only files kept on their own.
@@ -92,7 +92,7 @@ struct NewNoteChooser: View {
 
     private var typed: some View {
         Section(NoteKind.typed.name) {
-            ChoiceTile(caption: "Note", accessibility: "Typed Note", width: tileWidth) { TypedPagePreview() } action: { choose(.typed, nil) }
+            ChoiceTile(caption: String(localized: "Note", bundle: .module), accessibility: String(localized: "Typed Note", bundle: .module), width: tileWidth) { TypedPagePreview() } action: { choose(.typed, nil) }
         }
     }
 
@@ -114,7 +114,7 @@ struct NewNoteChooser: View {
     private var papers: some View {
         HStack(alignment: .top, spacing: isCompact ? 10 : 12) {
             ForEach(PaperStyle.allCases) { paper in
-                ChoiceTile(caption: paper.name, accessibility: "Handwritten Note, \(paper.name)", width: tileWidth) {
+                ChoiceTile(caption: paper.name, accessibility: String(localized: "Handwritten Note, \(paper.name)", bundle: .module), width: tileWidth) {
                     PaperPreview(paper: paper)
                 } action: {
                     choose(.handwritten, paper)
@@ -280,7 +280,7 @@ struct NoteKindSwitch: View {
     let isCompact: Bool
 
     var body: some View {
-        Picker("Kind of Note", selection: Binding(get: { kind }, set: { workspace.switchNewNote(to: $0) })) {
+        Picker(String(localized: "Kind of Note", bundle: .module), selection: Binding(get: { kind }, set: { workspace.switchNewNote(to: $0) })) {
             ForEach(NoteKind.allCases) { kind in
                 if isCompact {
                     Image(systemName: kind.symbol)

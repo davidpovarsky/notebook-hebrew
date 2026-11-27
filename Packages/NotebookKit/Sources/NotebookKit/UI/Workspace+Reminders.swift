@@ -109,7 +109,7 @@ extension Workspace {
         if place, ReminderNotifications.shared.isActive {
             let wasAllowed = PlaceAccess.shared.isAllowed
             if !(await PlaceAccess.shared.requestAccess()) {
-                report("Notebook can’t use your location.", "The place is kept, but your iPhone can’t remind you there. Allow Notebook to use your location in Settings › Apps › Notebook › Location.")
+                report(String(localized: "Notebook can’t use your location.", bundle: .module), String(localized: "The place is kept, but your iPhone can’t remind you there. Allow Notebook to use your location in Settings › Apps › Notebook › Location.", bundle: .module))
             } else if !wasAllowed {
                 // Places weren't watched until now.
                 scheduleReminders()
@@ -122,9 +122,9 @@ extension Workspace {
 
     func reportNotificationsOff() {
         #if os(macOS)
-        report("Notifications for Notebook are turned off.", "The reminder is kept, but Notebook can’t tell you when it’s time. Turn on notifications for Notebook in System Settings › Notifications.")
+        report(String(localized: "Notifications for Notebook are turned off.", bundle: .module), String(localized: "The reminder is kept, but Notebook can’t tell you when it’s time. Turn on notifications for Notebook in System Settings › Notifications.", bundle: .module))
         #else
-        report("Notifications for Notebook are turned off.", "The reminder is kept, but Notebook can’t tell you when it’s time. Turn on notifications for Notebook in Settings › Apps › Notebook.")
+        report(String(localized: "Notifications for Notebook are turned off.", bundle: .module), String(localized: "The reminder is kept, but Notebook can’t tell you when it’s time. Turn on notifications for Notebook in Settings › Apps › Notebook.", bundle: .module))
         #endif
     }
 

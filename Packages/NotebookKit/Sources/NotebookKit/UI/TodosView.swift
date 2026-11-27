@@ -210,9 +210,9 @@ struct TodosView: View {
         .toolbar {
             if isInSplitView {
                 ToolbarItemGroup(placement: .topBarLeading) {
-                    Button { workspace.goBack() } label: { Label("Back", systemImage: "chevron.backward") }
+                    Button { workspace.goBack() } label: { Label(String(localized: "Back", bundle: .module), systemImage: "chevron.backward") }
                         .disabled(!workspace.canGoBack)
-                    Button { workspace.goForward() } label: { Label("Forward", systemImage: "chevron.forward") }
+                    Button { workspace.goForward() } label: { Label(String(localized: "Forward", bundle: .module), systemImage: "chevron.forward") }
                         .disabled(!workspace.canGoForward)
                 }
             }
@@ -222,12 +222,12 @@ struct TodosView: View {
                 Button { newTodo(in: .today, proxy: proxy) } label: {
                     HStack(spacing: 6) {
                         Image(systemName: "plus.circle.fill")
-                        Text("New To-do")
+                        Text(String(localized: "New To-do", bundle: .module))
                     }
                     .font(.body.weight(.semibold))
                 }
                 .tint(Color.theme(Theme.accent))
-                .accessibilityLabel("New To-do")
+                .accessibilityLabel(String(localized: "New To-do", bundle: .module))
             }
             ToolbarSpacer(.flexible, placement: .bottomBar)
         }
@@ -320,10 +320,10 @@ struct TodosView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("To-dos")
+                Text(String(localized: "To-dos", bundle: .module))
                     .font(.system(size: Self.headerSize, weight: .bold))
                     .foregroundStyle(Color.theme(Theme.text))
-                Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
+                Text(Date.now.formatted(.dateTime.locale(NotebookLocalization.locale).weekday(.wide).day().month(.wide)))
                     .font(.system(size: Self.dateSize))
                     .foregroundStyle(Color.theme(Theme.textTertiary))
             }
@@ -343,17 +343,17 @@ struct TodosView: View {
 
     private func emptyState(_ proxy: ScrollViewProxy) -> some View {
         ContentUnavailableView {
-            Label(workspace.todosFolder.map { "No To-dos in \(workspace.folderName($0))" } ?? "No To-dos", systemImage: "checklist")
+            Label(workspace.todosFolder.map { String(localized: "No To-dos in \(workspace.folderName($0))", bundle: .module) } ?? String(localized: "No To-dos", bundle: .module), systemImage: "checklist")
         } description: {
             if workspace.todosFolder == nil {
-                Text("Checkboxes in your notes show here, and to-dos you add here. Give one a date, a time or a place, and Notebook reminds you of it.")
+                Text(String(localized: "Checkboxes in your notes show here, and to-dos you add here. Give one a date, a time or a place, and Notebook reminds you of it.", bundle: .module))
             } else {
-                Text("Checkboxes in the notes of this folder and the folders in it show here. To-dos you add here go into a note called To-dos in this folder.")
+                Text(String(localized: "Checkboxes in the notes of this folder and the folders in it show here. To-dos you add here go into a note called To-dos in this folder.", bundle: .module))
             }
         } actions: {
-            Button("New To-do") { newTodo(in: .today, proxy: proxy) }
+            Button(String(localized: "New To-do", bundle: .module)) { newTodo(in: .today, proxy: proxy) }
             if workspace.todosFolder != nil {
-                Button("Show All To-dos") { workspace.stopLimitingTodos() }
+                Button(String(localized: "Show All To-dos", bundle: .module)) { workspace.stopLimitingTodos() }
             }
         }
         .padding(.top, 80)
@@ -649,16 +649,16 @@ struct TodosView: View {
 
     private func dropHint(_ kind: TodoSection.Kind) -> String {
         switch kind {
-        case .someday: "Drop here to take the date away"
-        case .week: "Drop here for the day after tomorrow"
-        case .later: "Drop here for a week from tomorrow"
-        default: "Drop here"
+        case .someday: String(localized: "Drop here to take the date away", bundle: .module)
+        case .week: String(localized: "Drop here for the day after tomorrow", bundle: .module)
+        case .later: String(localized: "Drop here for a week from tomorrow", bundle: .module)
+        default: String(localized: "Drop here", bundle: .module)
         }
     }
 
     private func title(of row: TodoRow) -> String {
         switch row {
-        case .todo(let item): item.todo.text.isEmpty ? (item.isLoose ? "To-do" : item.note) : item.todo.text
+        case .todo(let item): item.todo.text.isEmpty ? (item.isLoose ? String(localized: "To-do", bundle: .module) : item.note) : item.todo.text
         case .note(let note): note.name
         }
     }
@@ -825,7 +825,7 @@ private struct NewTodoButton: View {
                 Image(systemName: "plus")
                     .font(.system(size: TodosView.titleSize * 0.85, weight: .medium))
                     .frame(width: TodoCircle.side)
-                Text("New To-do")
+                Text(String(localized: "New To-do", bundle: .module))
                     .font(.system(size: TodosView.titleSize))
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -835,7 +835,7 @@ private struct NewTodoButton: View {
         }
         .buttonStyle(.plain)
         .onHover { hovering in withAnimation(Theme.quick) { isHovered = hovering } }
-        .accessibilityLabel("New To-do in \(section.title)")
+        .accessibilityLabel(String(localized: "New To-do in \(section.title)", bundle: .module))
     }
 }
 
@@ -883,7 +883,7 @@ extension Workspace {
         guard let marked = Todos.marking(before[line + 1], as: mark.isClosed ? .open : .done, today: .today) else { return }
         after[line + 1] = marked.line
         if let next = marked.next, before[line] != next, before[safe: line + 2] != next { after.insert(next, at: line + 1) }
-        changeTodoLines(item.reference, from: before, to: after, actionName: mark.isClosed ? "Uncheck" : "Check")
+        changeTodoLines(item.reference, from: before, to: after, actionName: mark.isClosed ? String(localized: "Uncheck", bundle: .module) : String(localized: "Check", bundle: .module))
     }
 }
 
@@ -928,7 +928,7 @@ struct TodoRowView: View {
                 TodoCircle(mark: isTicked ? .done : mark)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(isTicked ? "Done" : "Mark as Done")
+            .accessibilityLabel(isTicked ? String(localized: "Done", bundle: .module) : String(localized: "Mark as Done", bundle: .module))
             VStack(alignment: .leading, spacing: 3) {
                 // The fields take the place of the words and lines where they are, without a fade: they look the same.
                 if let editing, case .todo = row {
@@ -965,8 +965,8 @@ struct TodoRowView: View {
             }
             .buttonStyle(.plain)
             .opacity(isHovered || isPicking ? 1 : 0)
-            .help("Remind Me")
-            .accessibilityLabel("Remind Me")
+            .help(String(localized: "Remind Me", bundle: .module))
+            .accessibilityLabel(String(localized: "Remind Me", bundle: .module))
             .popover(isPresented: $isPicking, arrowEdge: .trailing) { picker }
             .onChange(of: isPicking) { _, picking in
                 // What was typed is written first; afterwards the keyboard goes back.
@@ -1012,7 +1012,7 @@ struct TodoRowView: View {
 
     private var title: String {
         switch row {
-        case .todo(let item): item.todo.text.isEmpty ? "Untitled To-do" : item.todo.text
+        case .todo(let item): item.todo.text.isEmpty ? String(localized: "Untitled To-do", bundle: .module) : item.todo.text
         case .note(let note): note.name
         }
     }
@@ -1038,10 +1038,10 @@ struct TodoRowView: View {
                 }
             }
             .accessibilityAddTraits(.isButton)
-            .accessibilityHint(row.isNote ? "Opens the note" : "Edits the to-do")
+            .accessibilityHint(row.isNote ? String(localized: "Opens the note", bundle: .module) : String(localized: "Edits the to-do", bundle: .module))
             // Swiping, for VoiceOver.
             .accessibilityActions {
-                if row.isTodo { Button("Delete", role: .destructive, action: delete) }
+                if row.isTodo { Button(String(localized: "Delete", bundle: .module), role: .destructive, action: delete) }
             }
     }
 
@@ -1058,7 +1058,7 @@ struct TodoRowView: View {
                 .onTapGesture { edit(item, nil) }
             }
             if shown.count > Self.shownLines {
-                Text("\(shown.count - Self.shownLines) more")
+                Text(String(localized: "\(shown.count - Self.shownLines) more", bundle: .module))
                     .font(.system(size: TodosView.notesSize))
                     .foregroundStyle(Color.theme(Theme.textTertiary))
                     .onTapGesture { edit(item, nil) }
@@ -1073,18 +1073,18 @@ struct TodoRowView: View {
                 Label(when, systemImage: row.hasTime ? "bell.fill" : "calendar")
                     .foregroundStyle(row.isOverdue && !isTicked ? Color.red : Color.theme(Theme.textSecondary))
                     .onTapGesture { ask() }
-                    .todoMetaLabel(row.isOverdue && !isTicked ? "Overdue, " + when : when, opensPicker: true)
+                    .todoMetaLabel(row.isOverdue && !isTicked ? String(localized: "Overdue, ", bundle: .module) + when : when, opensPicker: true)
             }
             if let place = row.place {
-                Label(place.leaving ? "Leaving " + place.name : place.name, systemImage: "location.fill")
+                Label(place.leaving ? String(localized: "Leaving ", bundle: .module) + place.name : place.name, systemImage: "location.fill")
                     .onTapGesture { ask(.place) }
-                    .todoMetaLabel(place.leaving ? "Leaving " + place.name : "Arriving at " + place.name, opensPicker: true)
+                    .todoMetaLabel(place.leaving ? String(localized: "Leaving ", bundle: .module) + place.name : String(localized: "Arriving at ", bundle: .module) + place.name, opensPicker: true)
             }
             if case .todo(let item) = row {
                 ForEach(item.todo.fields.filter { [.priority, .repeats, .scheduled, .start].contains($0.kind) }, id: \.self) { field in
                     Label(field.label(), systemImage: field.symbol)
                         .lineLimit(1)
-                        .todoMetaLabel(field.kind == .repeats ? "Repeats " + field.label() : field.label())
+                        .todoMetaLabel(field.kind == .repeats ? String(localized: "Repeats ", bundle: .module) + field.label() : field.label())
                 }
             }
             switch row {
@@ -1095,7 +1095,7 @@ struct TodoRowView: View {
                     TodoNoteLink(name: workspace.todosFolder.map(item.place(under:)) ?? item.note, truncation: workspace.todosFolder == nil ? .tail : .middle) { open() }
                 }
             case .note:
-                TodoNoteLink(name: "Note") { open() }
+                TodoNoteLink(name: String(localized: "Note", bundle: .module)) { open() }
             }
         }
         .labelStyle(TodoMetaLabelStyle())
@@ -1108,7 +1108,7 @@ struct TodoRowView: View {
         guard let date = row.date else { return nil }
         switch section {
         case .today, .tomorrow:
-            return row.hasTime ? date.formatted(date: .omitted, time: .shortened) : nil
+            return row.hasTime ? date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)) : nil
         default:
             return ReminderText.text(date, time: row.hasTime)
         }
@@ -1156,39 +1156,39 @@ struct TodoRowView: View {
     @MenuContent
     private var menuEntries: [MenuEntry] {
         if case .todo(let item) = row, item.isLoose {
-            MenuEntry("Move to Note…", Self.moveSymbol) { moveToNote() }
+            MenuEntry(String(localized: "Move to Note…", bundle: .module), Self.moveSymbol) { moveToNote() }
         } else {
-            MenuEntry("Open Note", "doc.text") { open() }
+            MenuEntry(String(localized: "Open Note", bundle: .module), "doc.text") { open() }
         }
         MenuEntry.divider
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
-        MenuEntry("Today", "star") { workspace.move(row, to: today) }
-        MenuEntry("Tomorrow", "sunrise") { workspace.move(row, to: calendar.date(byAdding: .day, value: 1, to: today)) }
+        MenuEntry(String(localized: "Today", bundle: .module), "star") { workspace.move(row, to: today) }
+        MenuEntry(String(localized: "Tomorrow", bundle: .module), "sunrise") { workspace.move(row, to: calendar.date(byAdding: .day, value: 1, to: today)) }
         if let weekend = calendar.nextWeekend(startingAfter: today)?.start {
-            MenuEntry("This Weekend", "sofa") { workspace.move(row, to: weekend) }
+            MenuEntry(String(localized: "This Weekend", bundle: .module), "sofa") { workspace.move(row, to: weekend) }
         }
         if let monday = calendar.nextDate(after: today, matching: DateComponents(weekday: 2), matchingPolicy: .nextTime) {
-            MenuEntry("Next Week", "calendar") { workspace.move(row, to: monday) }
+            MenuEntry(String(localized: "Next Week", bundle: .module), "calendar") { workspace.move(row, to: monday) }
         }
-        MenuEntry("Remind Me…", "bell") { ask() }
+        MenuEntry(String(localized: "Remind Me…", bundle: .module), "bell") { ask() }
         if row.date != nil, case .todo = row {
-            MenuEntry("Remove Date", "calendar.badge.minus") { workspace.move(row, to: nil) }
+            MenuEntry(String(localized: "Remove Date", bundle: .module), "calendar.badge.minus") { workspace.move(row, to: nil) }
         }
         MenuEntry.divider
-        MenuEntry(isTicked ? "Not Done" : "Mark as Done", "checkmark.circle") { tick() }
+        MenuEntry(isTicked ? String(localized: "Not Done", bundle: .module) : String(localized: "Mark as Done", bundle: .module), "checkmark.circle") { tick() }
         if case .todo(let item) = row, !isTicked {
             // Obsidian's `[/]` and `[-]`.
             if item.todo.mark == .inProgress {
-                MenuEntry("Not Started", "circle") { workspace.setTodoMark(item.reference, .open) }
+                MenuEntry(String(localized: "Not Started", bundle: .module), "circle") { workspace.setTodoMark(item.reference, .open) }
             } else {
-                MenuEntry("Mark as In Progress", "circle.righthalf.filled") { workspace.setTodoMark(item.reference, .inProgress) }
+                MenuEntry(String(localized: "Mark as In Progress", bundle: .module), "circle.righthalf.filled") { workspace.setTodoMark(item.reference, .inProgress) }
             }
-            MenuEntry("Mark as Cancelled", "xmark.circle") { workspace.setTodoMark(item.reference, .cancelled) }
+            MenuEntry(String(localized: "Mark as Cancelled", bundle: .module), "xmark.circle") { workspace.setTodoMark(item.reference, .cancelled) }
         }
         if row.isTodo {
             MenuEntry.divider
-            MenuEntry("Delete", "trash", destructive: true) { delete() }
+            MenuEntry(String(localized: "Delete", bundle: .module), "trash", destructive: true) { delete() }
         }
     }
 }
@@ -1234,7 +1234,7 @@ struct TodoLineMarker: View {
         case .todo(let mark):
             Button(action: toggle) { TodoCircle(mark: mark, side: TodoCircle.side * 0.78) }
                 .buttonStyle(.plain)
-                .accessibilityLabel(mark.isClosed ? "Done" : "Mark as Done")
+                .accessibilityLabel(mark.isClosed ? String(localized: "Done", bundle: .module) : String(localized: "Mark as Done", bundle: .module))
         case .bullet:
             Text("•")
                 .font(.system(size: TodosView.notesSize, weight: .bold))
@@ -1267,7 +1267,7 @@ struct TodoNoteLink: View {
     }
 
     init(moving action: @escaping () -> Void) {
-        name = "Move to Note…"
+        name = String(localized: "Move to Note…", bundle: .module)
         self.action = action
         isMove = true
     }
@@ -1289,11 +1289,11 @@ struct TodoNoteLink: View {
         .onHover { hovering in withAnimation(Theme.quick) { isHovered = hovering } }
         #if os(macOS)
         .pointerStyle(.link)
-        .help(isMove ? "Move it into a note" : "Open “\(name)”")
+        .help(isMove ? String(localized: "Move it into a note", bundle: .module) : String(localized: "Open “\(name)”", bundle: .module))
         #else
         .hoverEffect(.highlight)
         #endif
-        .accessibilityLabel(isMove ? name : "Open \(name)")
+        .accessibilityLabel(isMove ? name : String(localized: "Open \(name)", bundle: .module))
     }
 }
 
@@ -1392,7 +1392,7 @@ struct TodosFolderChip: View {
             Text(name)
                 .lineLimit(1)
                 .foregroundStyle(Color.theme(Theme.text))
-                .accessibilityLabel("Only in \(name)")
+                .accessibilityLabel(String(localized: "Only in \(name)", bundle: .module))
             Button(action: clear) {
                 Image(systemName: "xmark.circle.fill")
                     .symbolRenderingMode(.hierarchical)
@@ -1403,9 +1403,9 @@ struct TodosFolderChip: View {
                     .padding(-8)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Show All To-dos")
+            .accessibilityLabel(String(localized: "Show All To-dos", bundle: .module))
             #if os(macOS)
-            .help("Show all to-dos")
+            .help(String(localized: "Show all to-dos", bundle: .module))
             #endif
         }
         .font(.system(size: TodosView.metaSize + 1, weight: .medium))
@@ -1456,12 +1456,12 @@ struct TodosRowLabel: View {
 
     var body: some View {
         Label {
-            Text("To-dos")
+            Text(String(localized: "To-dos", bundle: .module))
         } icon: {
             Image(systemName: "checklist").foregroundStyle(.tint)
         }
         .badge(count)
-        .accessibilityLabel(count > 0 ? "To-dos, \(count) due" : "To-dos")
+        .accessibilityLabel(count > 0 ? String(localized: "To-dos, \(count) due", bundle: .module) : String(localized: "To-dos", bundle: .module))
     }
 }
 #endif

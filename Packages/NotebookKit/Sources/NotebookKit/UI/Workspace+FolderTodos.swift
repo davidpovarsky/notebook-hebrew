@@ -7,7 +7,7 @@ import Foundation
 extension Workspace {
     /// What To-dos is called where the title of its page doesn't show: the toolbar once that has scrolled away, the window.
     var todosTitle: String {
-        todosFolder.map { "To-dos in \(folderName($0))" } ?? "To-dos"
+        todosFolder.map { String(localized: "To-dos in \(folderName($0))", bundle: .module) } ?? String(localized: "To-dos", bundle: .module)
     }
 
     /// The folder To-dos is limited to was deleted, moved somewhere else or hidden: it lists every to-do again. Search
@@ -43,7 +43,7 @@ extension Workspace {
         guard let todo = TodoList.todo([place.source], line: max(place.line, after)) else { return nil }
         let item = TodoList.Item(url: note, note: SearchSection.displayName(note), modified: entry?.modified, todo: todo)
         if let editor {
-            guard editor.editTodoLines(line: 0, actionName: "New To-do", edit: { text, document, _ in
+            guard editor.editTodoLines(line: 0, actionName: String(localized: "New To-do", bundle: .module), edit: { text, document, _ in
                 let inserting = Todos.inserting([source], in: text, document: document)
                 return (inserting.range, inserting.replacement)
             }) else {

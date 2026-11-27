@@ -8,9 +8,9 @@ struct DrawingToggle: View {
 
     var body: some View {
         Toggle(isOn: Binding(get: { workspace.isDrawingInFront }, set: { _ in workspace.toggleDrawing() })) {
-            Label("Drawing", systemImage: "pencil.tip.crop.circle")
+            Label(String(localized: "Drawing", bundle: .module), systemImage: "pencil.tip.crop.circle")
         }
-        .help(workspace.isDrawingInFront ? "Stop drawing (Esc)" : workspace.note == nil ? "Draw on the PDF" : "Draw in the note")
+        .help(workspace.isDrawingInFront ? String(localized: "Stop drawing (Esc)", bundle: .module) : workspace.note == nil ? String(localized: "Draw on the PDF", bundle: .module) : String(localized: "Draw in the note", bundle: .module))
     }
 }
 
@@ -23,7 +23,7 @@ struct DrawingPalette: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Picker("Tool", selection: $tools.tool) {
+            Picker(String(localized: "Tool", bundle: .module), selection: $tools.tool) {
                 ForEach(DrawingTools.Tool.allCases) { tool in
                     Label(tool.name, systemImage: tool.symbol).tag(tool)
                 }
@@ -38,7 +38,7 @@ struct DrawingPalette: View {
 
             widthMenu
             if tools.tool == .eraser {
-                Picker("Eraser", selection: $tools.eraser) {
+                Picker(String(localized: "Eraser", bundle: .module), selection: $tools.eraser) {
                     ForEach(DrawingTools.Eraser.allCases) { eraser in Text(eraser.name).tag(eraser) }
                 }
                 .labelsHidden()
@@ -46,16 +46,16 @@ struct DrawingPalette: View {
             } else {
                 HStack(spacing: 6) {
                     ForEach(Array(DrawingTools.palette.enumerated()), id: \.offset) { _, color in swatch(color) }
-                    ColorPicker("Colour", selection: Binding(get: { Color(nsColor: tools.color) }, set: { tools.color = NSColor($0) }), supportsOpacity: false)
+                    ColorPicker(String(localized: "Colour", bundle: .module), selection: Binding(get: { Color(nsColor: tools.color) }, set: { tools.color = NSColor($0) }), supportsOpacity: false)
                         .labelsHidden()
                         .controlSize(.small)
-                        .help("Other colour")
+                        .help(String(localized: "Other colour", bundle: .module))
                 }
             }
 
             Divider().frame(height: 20)
 
-            Button("Done") {
+            Button(String(localized: "Done", bundle: .module)) {
                 if workspace.isDrawing { workspace.editor.endDrawing() } else { workspace.drawsOnPDF = nil }
             }
             .buttonStyle(.borderedProminent)
@@ -68,7 +68,7 @@ struct DrawingPalette: View {
 
     private var widthMenu: some View {
         AppMenuButton {
-            for (level, name) in ["Fine", "Medium", "Bold"].enumerated() {
+            for (level, name) in [String(localized: "Fine", bundle: .module), String(localized: "Medium", bundle: .module), String(localized: "Bold", bundle: .module)].enumerated() {
                 MenuEntry(name, checked: tools.widthLevel == level) { tools.widthLevel = level }
             }
         } label: {
@@ -76,8 +76,8 @@ struct DrawingPalette: View {
         }
         .buttonStyle(.borderless)
         .fixedSize()
-        .help("Width")
-        .accessibilityLabel("Width")
+        .help(String(localized: "Width", bundle: .module))
+        .accessibilityLabel(String(localized: "Width", bundle: .module))
     }
 
     private func swatch(_ color: NSColor) -> some View {

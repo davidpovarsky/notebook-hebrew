@@ -213,7 +213,7 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
         let size = before.bounds(for: .cropBox).size
         guard let page = NotebookPaper.page(style, size: size) else { return }
         origins.add(HeldPage(page), paper: style, size: size)
-        insert(page, at: after + 1, named: "Add Page")
+        insert(page, at: after + 1, named: String(localized: "Add Page", bundle: .module))
         view.go(to: page)
         changed?()
     }
@@ -221,7 +221,7 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
     /// Takes the page out; Undo puts it back.
     func removePage(at index: Int) {
         guard let view, let document = view.document, document.pageCount > 1, let page = document.page(at: index) else { return }
-        remove(page, named: "Delete Page")
+        remove(page, named: String(localized: "Delete Page", bundle: .module))
     }
 
     /// Other paper for a page, with what is on it.
@@ -231,7 +231,7 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
         // In the file, the page with what it has, on other paper.
         origins.add(HeldPage(page), from: HeldPage(old), paper: paper)
         swap(old, for: page)
-        undo.setActionName("Change Paper")
+        undo.setActionName(String(localized: "Change Paper", bundle: .module))
     }
 
     /// One page in the place of another, the canvas going along with what is on it.
@@ -318,7 +318,7 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
             undo.registerUndo(withTarget: self) { session in
                 MainActor.assumeIsolated { session.move(page, to: index) }
             }
-            undo.setActionName("Move Page")
+            undo.setActionName(String(localized: "Move Page", bundle: .module))
             reload(view)
         }
         madeChange()
@@ -339,7 +339,7 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
         editors[ObjectIdentifier(copy)]?.isEdited = true
         // From where its page is, also in a save into the file changed elsewhere meanwhile.
         origins.add(HeldPage(copy), from: HeldPage(page))
-        insert(copy, at: index + 1, named: "Duplicate Page")
+        insert(copy, at: index + 1, named: String(localized: "Duplicate Page", bundle: .module))
     }
 
     /// Something is in front of the pages, such as the page overview: the tool picker goes until it is gone, as it
@@ -448,9 +448,9 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
         editor.controller.markup = markup
         editor.controller.selection = Set(placed)
         undo.registerUndo(withTarget: self) { session in
-            MainActor.assumeIsolated { session.replace(editor, with: before, named: "Add Picture") }
+            MainActor.assumeIsolated { session.replace(editor, with: before, named: String(localized: "Add Picture", bundle: .module)) }
         }
-        undo.setActionName(pictures.count == 1 ? "Add Picture" : "Add Pictures")
+        undo.setActionName(pictures.count == 1 ? String(localized: "Add Picture", bundle: .module) : String(localized: "Add Pictures", bundle: .module))
         session(edited: editor)
     }
 
@@ -533,7 +533,7 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
                 scheduleSave(after: 0.3)
             } else if !toldUnreadable {
                 toldUnreadable = true
-                report("Your drawing couldn’t be saved in “\(url.lastPathComponent)”.", "The PDF couldn’t be read.")
+                report(String(localized: "Your drawing couldn’t be saved in “\(url.lastPathComponent)”.", bundle: .module), String(localized: "The PDF couldn’t be read.", bundle: .module))
             }
             return
         }
@@ -605,7 +605,7 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
             waiting.forEach { $0() }
         }
         if let failure {
-            report("Your drawing couldn’t be saved in “\(url.lastPathComponent)”.", failure.localizedDescription)
+            report(String(localized: "Your drawing couldn’t be saved in “\(url.lastPathComponent)”.", bundle: .module), failure.localizedDescription)
             return
         }
         written = date
@@ -818,16 +818,16 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
         let pictures = AttachmentSource.available.filter { $0 != .files }.map { source in
             UIAction(title: source.name, image: UIImage(systemName: source.symbol)) { [weak self] _ in self?.addPictures?(source) }
         }
-        let file = UIAction(title: "Choose File", image: UIImage(systemName: "folder")) { [weak self] _ in self?.addPictures?(.files) }
-        let pages = UIMenu(title: "Add Page", image: UIImage(systemName: "doc.badge.plus"), children: PaperStyle.allCases.map { paper in
+        let file = UIAction(title: String(localized: "Choose File", bundle: .module), image: UIImage(systemName: "folder")) { [weak self] _ in self?.addPictures?(.files) }
+        let pages = UIMenu(title: String(localized: "Add Page", bundle: .module), image: UIImage(systemName: "doc.badge.plus"), children: PaperStyle.allCases.map { paper in
             UIAction(title: paper.name, image: UIImage(systemName: paper.symbol)) { [weak self] _ in
                 guard let self else { return }
                 self.addPage(paper, after: self.currentIndex)
             }
         })
         let menu = UIMenu(children: [UIMenu(options: .displayInline, children: pictures + [file]), pages])
-        let item = UIBarButtonItem(title: "Add", image: UIImage(systemName: "plus"), menu: menu)
-        item.accessibilityLabel = "Add"
+        let item = UIBarButtonItem(title: String(localized: "Add", bundle: .module), image: UIImage(systemName: "plus"), menu: menu)
+        item.accessibilityLabel = String(localized: "Add", bundle: .module)
         return item
     }
 
@@ -854,9 +854,9 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
         editor.controller.selection = []
         editor.controller.markup = markup
         undo.registerUndo(withTarget: self) { session in
-            MainActor.assumeIsolated { session.replace(editor, with: before, named: "Delete") }
+            MainActor.assumeIsolated { session.replace(editor, with: before, named: String(localized: "Delete", bundle: .module)) }
         }
-        undo.setActionName("Delete")
+        undo.setActionName(String(localized: "Delete", bundle: .module))
         session(edited: editor)
     }
 
@@ -1063,7 +1063,7 @@ private final class PageEditor: NSObject, PaperMarkupViewController.Delegate {
         controller.view.frame = host.bounds
         controller.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         host.addSubview(controller.view)
-        host.accessibilityLabel = "Drawing"
+        host.accessibilityLabel = String(localized: "Drawing", bundle: .module)
         session.attach(controller)
     }
 
@@ -1214,7 +1214,7 @@ private final class PageAdder {
     }
 
     private func show(_ armed: Bool) {
-        label.text = armed ? "Release to Add a Page" : "Pull to Add a Page"
+        label.text = armed ? String(localized: "Release to Add a Page", bundle: .module) : String(localized: "Pull to Add a Page", bundle: .module)
         symbol.image = UIImage(systemName: armed ? "doc.badge.plus" : "arrow.up")
     }
 }

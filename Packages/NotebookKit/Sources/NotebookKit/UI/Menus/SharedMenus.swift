@@ -62,7 +62,7 @@ enum SharedMenus {
     /// Move To, as a folder picker: every folder of every location, indented under its location, the one the file is
     /// in ticked; typing a folder's name finds it, with the folders it is in beside it.
     static func moveTo(_ url: URL, workspace: Workspace) -> MenuEntry {
-        var entry = MenuEntry.submenu("Move To", "folder", placeholder: "Move to…") { [weak workspace] in
+        var entry = MenuEntry.submenu(String(localized: "Move To", bundle: .module), "folder", placeholder: String(localized: "Move to…", bundle: .module)) { [weak workspace] in
             guard let workspace else { return [] }
             return folders(for: url, workspace: workspace)
         }

@@ -149,8 +149,8 @@ struct PadBrowser: View {
     private var splitView: some View {
         NavigationSplitView(columnVisibility: columnVisibility) {
             PadSidebar(workspace: workspace, query: query, newFolderIn: $newFolderIn)
-                .navigationTitle("Notebook")
-                .searchable(text: $query, placement: .sidebar, prompt: "Search")
+                .navigationTitle(String(localized: "Notebook", bundle: .module))
+                .searchable(text: $query, placement: .sidebar, prompt: String(localized: "Search", bundle: .module))
                 .onChange(of: query, initial: true) { _, query in workspace.searchSession.update(query) }
                 .searchFocused($isSearchFocused)
                 .onSubmit(of: .search) {
@@ -160,22 +160,22 @@ struct PadBrowser: View {
                     ToolbarItem(placement: .topBarTrailing) {
                         AppMenuButton {
                             if !workspace.locations.isEmpty {
-                                MenuEntry("New Folder", "folder.badge.plus", keys: "⇧⌘N") { newFolderIn = newFolderParent }
+                                MenuEntry(String(localized: "New Folder", bundle: .module), "folder.badge.plus", keys: "⇧⌘N") { newFolderIn = newFolderParent }
                             }
-                            MenuEntry("Open Folder", "plus.rectangle.on.folder") { addsLocation = true }
-                            MenuEntry("Open File", "doc.badge.plus", keys: "⌘O") { FileOpener.choose(for: workspace) }
+                            MenuEntry(String(localized: "Open Folder", bundle: .module), "plus.rectangle.on.folder") { addsLocation = true }
+                            MenuEntry(String(localized: "Open File", bundle: .module), "doc.badge.plus", keys: "⌘O") { FileOpener.choose(for: workspace) }
                             if let folder = workspace.selectedFolder ?? workspace.folderForNewNote {
-                                MenuEntry("Import from Apple Notes", "square.and.arrow.down.on.square") { workspace.appleNotesImportFolder = folder }
+                                MenuEntry(String(localized: "Import from Apple Notes", bundle: .module), "square.and.arrow.down.on.square") { workspace.appleNotesImportFolder = folder }
                             }
                             MenuEntry.divider
                             SortByPicker.entry(folder: workspace.folderInView)
-                            MenuEntry("Keep Folders on Top", "folder", checked: settings.foldersFirst) { settings.foldersFirst.toggle() }
+                            MenuEntry(String(localized: "Keep Folders on Top", bundle: .module), "folder", checked: settings.foldersFirst) { settings.foldersFirst.toggle() }
                             ShowHiddenFolders.entries(workspace)
                             MenuEntry.divider
-                            MenuEntry("Settings", "gearshape", keys: "⌘,") { showsSettings = true }
+                            MenuEntry(String(localized: "Settings", bundle: .module), "gearshape", keys: "⌘,") { showsSettings = true }
                         } label: {
                             // Not More, which the note's ⋯ next to it is.
-                            Label("More for Notebook", systemImage: "ellipsis")
+                            Label(String(localized: "More for Notebook", bundle: .module), systemImage: "ellipsis")
                         }
                     }
                     ToolbarSpacer(.fixed, placement: .topBarTrailing)
@@ -238,7 +238,7 @@ struct PadSidebar: View {
                         .listRowBackground(Color.clear)
                         .selectionDisabled()
                     if !workspace.recentCardURLs.isEmpty {
-                        Section("Recent", isExpanded: sectionBinding("Recent")) {
+                        Section(String(localized: "Recent", bundle: .module), isExpanded: sectionBinding(String(localized: "Recent", bundle: .module))) {
                             RecentCardRow(workspace: workspace, newFolder: { newFolderIn = $0 })
                                 .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
                                 .listRowBackground(Color.clear)
@@ -255,7 +255,7 @@ struct PadSidebar: View {
                     }
                     let kept = workspace.keptFileURLs
                     if !kept.isEmpty {
-                        Section("Files", isExpanded: sectionBinding("Files")) {
+                        Section(String(localized: "Files", bundle: .module), isExpanded: sectionBinding(String(localized: "Files", bundle: .module))) {
                             ForEach(kept, id: \.self) { url in
                                 workspace.row(for: url)
                                     .tag(url)

@@ -14,6 +14,8 @@ struct FolderIconEditor: View {
 
     enum Tab: String, CaseIterable {
         case symbols = "Symbols", emoji = "Emoji"
+
+        var title: String { self == .symbols ? String(localized: "Symbols", bundle: .module) : String(localized: "Emoji", bundle: .module) }
     }
 
     /// The look when Customize Folder opened, for Undo.
@@ -53,13 +55,13 @@ struct FolderIconEditor: View {
             HStack(spacing: 12) {
                 preview(size: 44)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Customize Folder").font(.headline)
+                    Text(String(localized: "Customize Folder", bundle: .module)).font(.headline)
                     Text(name).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                 }
             }
             colors
             tabs
-            PopoverSearchField(text: $query, prompt: tab == .symbols ? "Search Symbols" : "Search Emoji")
+            PopoverSearchField(text: $query, prompt: tab == .symbols ? String(localized: "Search Symbols", bundle: .module) : String(localized: "Search Emoji", bundle: .module))
             ScrollView {
                 grid
                     .padding(.vertical, 2)
@@ -67,7 +69,7 @@ struct FolderIconEditor: View {
             .frame(height: 252)
             HStack {
                 Spacer()
-                Button("Done") { close() }
+                Button(String(localized: "Done", bundle: .module)) { close() }
                     .keyboardShortcut(.defaultAction)
             }
         }
@@ -86,13 +88,13 @@ struct FolderIconEditor: View {
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
             }
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: tab == .symbols ? "Search Symbols" : "Search Emoji")
-            .navigationTitle("Customize Folder")
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: tab == .symbols ? String(localized: "Search Symbols", bundle: .module) : String(localized: "Search Emoji", bundle: .module))
+            .navigationTitle(String(localized: "Customize Folder", bundle: .module))
             .navigationSubtitle(name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done", role: .confirm) { close() }
+                    Button(String(localized: "Done", bundle: .module), role: .confirm) { close() }
                 }
             }
         }
@@ -140,14 +142,14 @@ struct FolderIconEditor: View {
         #else
         let size: CGFloat = 30
         #endif
-        return ColorSwatch(color: color?.color, name: color?.name ?? "No Colour", isChosen: icon.color == color, size: size) { icon.color = color }
+        return ColorSwatch(color: color?.color, name: color?.name ?? String(localized: "No Colour", bundle: .module), isChosen: icon.color == color, size: size) { icon.color = color }
     }
 
     // MARK: - Symbols and emoji
 
     private var tabs: some View {
-        Picker("Show", selection: $tab) {
-            ForEach(Tab.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+        Picker(String(localized: "Show", bundle: .module), selection: $tab) {
+            ForEach(Tab.allCases, id: \.self) { Text($0.title).tag($0) }
         }
         .pickerStyle(.segmented)
         .labelsHidden()
@@ -160,7 +162,7 @@ struct FolderIconEditor: View {
         if !query.trimmingCharacters(in: .whitespaces).isEmpty {
             let found = tab == .symbols ? FolderIconCatalog.symbols(matching: query) : FolderIconCatalog.emoji(matching: query)
             if found.isEmpty {
-                Text("No \(tab == .symbols ? "Symbols" : "Emoji") for “\(query)”")
+                Text(String(localized: "No \(tab.title) for “\(query)”", bundle: .module))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, minHeight: 120)
             } else {
@@ -170,7 +172,7 @@ struct FolderIconEditor: View {
             let groups = tab == .symbols ? FolderIconCatalog.symbolGroups : FolderIconCatalog.emojiGroups
             let suggested = tab == .symbols ? FolderIconCatalog.suggestedSymbols(for: name) : FolderIconCatalog.suggestedEmoji(for: name)
             LazyVStack(alignment: .leading, spacing: 14) {
-                if !suggested.isEmpty { section("Suggested", suggested) }
+                if !suggested.isEmpty { section(String(localized: "Suggested", bundle: .module), suggested) }
                 ForEach(groups) { group in section(group.title, group.items) }
             }
         }

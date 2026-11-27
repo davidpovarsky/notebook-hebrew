@@ -16,7 +16,7 @@ struct DefaultFolderPopUp: NSViewRepresentable {
     func makeNSView(context: Context) -> NSPopUpButton {
         let button = NSPopUpButton(frame: .zero, pullsDown: false)
         button.menu = context.coordinator.menu
-        button.setAccessibilityLabel("Default folder")
+        button.setAccessibilityLabel(String(localized: "Default folder", bundle: .module))
         context.coordinator.button = button
         context.coordinator.showChosen()
         return button

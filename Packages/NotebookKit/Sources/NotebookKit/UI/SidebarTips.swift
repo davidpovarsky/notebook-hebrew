@@ -41,10 +41,10 @@ struct SidebarTips: View {
 /// app that previews Markdown can be turned off: the Mac uses one app's preview for Markdown files and doesn't say
 /// which. It goes once you close it or open the settings, and once Quick Look has shown a note with Notebook's.
 struct QuickLookTip: Tip {
-    var title: Text { Text("See notes in Quick Look") }
-    var message: Text? { Text("Press Space on a note in the Finder to see it as here. If another app’s preview comes up, turn it off in Quick Look Settings.") }
+    var title: Text { Text(String(localized: "See notes in Quick Look", bundle: .module)) }
+    var message: Text? { Text(String(localized: "Press Space on a note in the Finder to see it as here. If another app’s preview comes up, turn it off in Quick Look Settings.", bundle: .module)) }
     var image: Image? { Image(systemName: "eye") }
-    var actions: [Action] { [Action(id: "settings", title: "Quick Look Settings")] }
+    var actions: [Action] { [Action(id: "settings", title: String(localized: "Quick Look Settings", bundle: .module))] }
 
     /// Quick Look has shown a note with Notebook's preview (NotePreview), as far as the App Group tells.
     @Parameter static var hasShownNote: Bool = false

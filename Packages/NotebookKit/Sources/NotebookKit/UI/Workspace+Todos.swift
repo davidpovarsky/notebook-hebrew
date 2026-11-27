@@ -159,7 +159,7 @@ extension Workspace {
                 if !(await askForReminderPermissions(place: place != nil)) { reportNotificationsOff() }
             }
         }
-        let name = due == nil && place == nil ? "Remove Reminder" : "Set Reminder"
+        let name = due == nil && place == nil ? String(localized: "Remove Reminder", bundle: .module) : String(localized: "Set Reminder", bundle: .module)
         return changeTodo(todo, actionName: name, edit: { text, line in
             TodoMarks.change(in: text, content: line.content, due: due, place: place)
         }, undo: { [weak self] changed in
@@ -196,10 +196,10 @@ extension Workspace {
         let todo = current(todo)
         let before = Todos.mark(of: todo.source) ?? .open
         let name = switch mark {
-        case .done: "Check"
-        case .open: "Uncheck"
-        case .cancelled: "Cancel To-do"
-        default: "Mark To-do"
+        case .done: String(localized: "Check", bundle: .module)
+        case .open: String(localized: "Uncheck", bundle: .module)
+        case .cancelled: String(localized: "Cancel To-do", bundle: .module)
+        default: String(localized: "Mark To-do", bundle: .module)
         }
         let today = TodoDay.today
         guard let after = Todos.marking(todo.source, as: mark, today: today) else {
@@ -278,7 +278,7 @@ extension Workspace {
               let parsed = Todos.line(todo.source), !parsed.done, parsed.due != nil || parsed.place != nil else { return nil }
         let note = isLoose ? "" : todo.url.deletingPathExtension().lastPathComponent
         return ReminderNotifications.TodoJob(identifier: Self.todoIdentifier(path: todo.url.path, source: todo.source, notes: ""), date: parsed.due?.alertDate(),
-                                             place: parsed.place, title: parsed.text.isEmpty ? (isLoose ? "To-do" : note) : parsed.text, noteName: note, body: "",
+                                             place: parsed.place, title: parsed.text.isEmpty ? (isLoose ? String(localized: "To-do", bundle: .module) : note) : parsed.text, noteName: note, body: "",
                                              path: todo.url.path, line: todo.line, source: todo.source)
     }
 
@@ -312,7 +312,7 @@ extension Workspace {
         let written = tick.written, next = tick.next, original = tick.original
         let above = TodoReference(url: done.url, line: max(0, done.line - 1), source: next)
         return changeTodo(done, to: original, line: tick.showsNext ? above.line : done.line, shows: tick.showsNext ? (above, original, nil) : nil,
-                          rewrites: next != original, actionName: "Uncheck", edit: { text, document, index in
+                          rewrites: next != original, actionName: String(localized: "Uncheck", bundle: .module), edit: { text, document, index in
             // Known by now: the change it takes back was made first.
             Todos.takingBack(in: text, document: document, line: index, to: original, next: written.value == true ? next : nil)
         }, under: nil, undo: { [weak self] changed in
@@ -542,7 +542,7 @@ extension Workspace {
         let previous = lastTodoWrite
         todoWritesPending += 1
         #if os(iOS)
-        let background = BackgroundTask(named: "Writing to-dos")
+        let background = BackgroundTask(named: String(localized: "Writing to-dos", bundle: .module))
         #endif
         let task = Task { [weak self] in
             await previous?.value
@@ -573,7 +573,7 @@ extension Workspace {
     func deleteTodo(_ todo: TodoReference, undoable: Bool = true) -> Task<Void, Never>? {
         let todo = current(todo)
         let removed = TodoRemoval.Kept()
-        return changeTodo(todo, to: todo.source, shows: (todo, nil, nil), rewrites: false, actionName: "Delete To-do", edit: { text, document, index in
+        return changeTodo(todo, to: todo.source, shows: (todo, nil, nil), rewrites: false, actionName: String(localized: "Delete To-do", bundle: .module), edit: { text, document, index in
             guard let deleting = Todos.deleting(in: text, document: document, line: index) else { return nil }
             removed.set(deleting.removal)
             return (deleting.range, "")
@@ -592,7 +592,7 @@ extension Workspace {
         todos.unpatch(todo)
         if let editor = editorShowing(todo.url) {
             // Any line will do: what goes back finds its own place.
-            guard editor.editTodoLines(line: 0, actionName: "Delete To-do", edit: { text, document, _ in edit(text, document) }) else {
+            guard editor.editTodoLines(line: 0, actionName: String(localized: "Delete To-do", bundle: .module), edit: { text, document, _ in edit(text, document) }) else {
                 beep()
                 return nil
             }
@@ -600,11 +600,11 @@ extension Workspace {
             // Redo deletes it again. The editor keeps its edit with its own Undo (on iPhone and iPad, or a note in a
             // window of its own), not the one this Undo came from, unless they are one (the main window's note).
             if editor.textView.undoManager !== fileUndoManager {
-                keepTodoChangeForUndo("Delete To-do") { [weak self] in self?.deleteTodo(todo) }
+                keepTodoChangeForUndo(String(localized: "Delete To-do", bundle: .module)) { [weak self] in self?.deleteTodo(todo) }
             }
             return nil
         }
-        let kept = keepTodoChangeForUndo("Delete To-do") { [weak self] in self?.deleteTodo(todo) }
+        let kept = keepTodoChangeForUndo(String(localized: "Delete To-do", bundle: .module)) { [weak self] in self?.deleteTodo(todo) }
         let url = todo.url
         return writeTodoChange(in: url, { Self.write(url, edit: edit) }, failed: { kept.forget() }, whenWritten: nil)
     }
@@ -727,7 +727,7 @@ extension Workspace {
             let occurrence = seen[key, default: 0]
             seen[key] = occurrence + 1
             return ReminderNotifications.TodoJob(identifier: Self.todoIdentifier(path: item.url.path, source: todo.source, notes: notes, occurrence: occurrence),
-                                                 date: todo.due?.alertDate(), place: todo.place, title: todo.text.isEmpty ? (item.isLoose ? "To-do" : item.note) : todo.text,
+                                                 date: todo.due?.alertDate(), place: todo.place, title: todo.text.isEmpty ? (item.isLoose ? String(localized: "To-do", bundle: .module) : item.note) : todo.text,
                                                  noteName: item.note, body: todo.notes.joined(separator: "\n"), path: item.url.path, line: todo.line, source: todo.source)
         }
     }

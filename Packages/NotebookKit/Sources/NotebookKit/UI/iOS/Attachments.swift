@@ -13,10 +13,10 @@ enum AttachmentSource: CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .photos: "Photo Library"
-        case .camera: "Take Photo"
-        case .scanner: "Scan Documents"
-        case .files: "Attach File"
+        case .photos: String(localized: "Photo Library", bundle: .module)
+        case .camera: String(localized: "Take Photo", bundle: .module)
+        case .scanner: String(localized: "Scan Documents", bundle: .module)
+        case .files: String(localized: "Attach File", bundle: .module)
         }
     }
 
@@ -175,7 +175,7 @@ struct AttachmentMenu: View {
         AppMenuButton {
             Self.entries(editor)
         } label: {
-            Label("Attach", systemImage: "paperclip")
+            Label(String(localized: "Attach", bundle: .module), systemImage: "paperclip")
         }
     }
 

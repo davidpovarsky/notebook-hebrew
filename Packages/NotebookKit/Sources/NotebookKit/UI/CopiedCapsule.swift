@@ -11,7 +11,7 @@ struct CopiedCapsuleView: View {
     let name: String
 
     var body: some View {
-        Label("Copied “\(name)”", systemImage: "doc.on.doc")
+        Label(String(localized: "Copied “\(name)”", bundle: .module), systemImage: "doc.on.doc")
             .font(.callout.weight(.medium))
             .lineLimit(1)
             .truncationMode(.middle)
@@ -26,7 +26,7 @@ struct CopiedCapsuleView: View {
     static let shownFor = Duration.seconds(1.6)
 
     static func announce(_ name: String) {
-        let text = "Copied “\(name)”"
+        let text = String(localized: "Copied “\(name)”", bundle: .module)
         #if os(macOS)
         NSAccessibility.post(element: NSApp as Any, notification: .announcementRequested,
                              userInfo: [.announcement: text, .priority: NSAccessibilityPriorityLevel.high.rawValue])

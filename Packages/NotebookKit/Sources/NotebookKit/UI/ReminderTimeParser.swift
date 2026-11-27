@@ -4,8 +4,8 @@ import Foundation
 /// "fri 3pm", "in 3 weeks", "in 2 hours", "next monday", "the 12th", "12.11. 14:30" or "nov 12". The last word may be
 /// cut short as you type ("thu eve", "next mo"), and a weekday in a week to come ("thursday in 3 weeks"). A day without a
 /// time is at nine in the morning, as Tomorrow is, and today in about three hours, as Later Today is, or for a to-do's
-/// date just that day; a time without a day is the next time it comes round. The words are English, as the app is;
-/// months are also read in the language of the calendar.
+/// date just that day; a time without a day is the next time it comes round. English and Hebrew words are
+/// understood, independently of the interface language; months are also read in the language of the calendar.
 enum ReminderTimeParser {
     struct Suggestion: Hashable {
         /// "Thursday Evening", "In 3 Weeks", "Thursday, 12 November".
@@ -23,8 +23,8 @@ enum ReminderTimeParser {
 
     /// What the text could mean, best first, and only times still to come. Empty when it reads as no time at all.
     /// With `days`, as for a to-do's date, a day without a time stays a day, today included.
-    static func suggestions(for query: String, now: Date, calendar: Calendar = .current, limit: Int = 6, days: Bool = false) -> [Suggestion] {
-        var words = fold(query)
+    static func suggestions(for query: String, now: Date, calendar: Calendar = localizedCalendar, limit: Int = 6, days: Bool = false) -> [Suggestion] {
+        var words = normalizedQuery(query)
             .replacingOccurrences(of: ",", with: " ")
             .split(whereSeparator: \.isWhitespace)
             .map(String.init)
@@ -62,14 +62,100 @@ enum ReminderTimeParser {
 
     /// The times of day the text could name, without a day: "9" is both 9:00 and 21:00, "evening" 18:00.
     static func times(for query: String) -> [Time] {
-        let words = fold(query).split(whereSeparator: \.isWhitespace).map(String.init)
+        let words = normalizedQuery(query).split(whereSeparator: \.isWhitespace).map(String.init)
         guard !words.isEmpty else { return [] }
-        return Reader(now: .now, calendar: .current).times(words, isLast: true)
+        return Reader(now: .now, calendar: localizedCalendar).times(words, isLast: true)
     }
 
     /// Lower case and without accents.
     static func fold(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+    }
+
+    static var localizedCalendar: Calendar {
+        var calendar = Calendar.current
+        calendar.locale = NotebookLocalization.locale
+        return calendar
+    }
+
+    /// Translate recognized Hebrew date words into the parser's stable grammar. This only touches the
+    /// reminder query: note text, saved dates and the user's locale/calendar settings are left intact.
+    static func normalizedQuery(_ query: String) -> String {
+        var text = fold(query)
+        let phrases: [(String, String)] = [
+            ("בעוד חצי שעה", "in half an hour"), ("חצי שעה", "half an hour"),
+            ("בשבוע הבא", "next week"), ("שבוע הבא", "next week"),
+            ("בחודש הבא", "next month"), ("חודש הבא", "next month"),
+            ("בסוף השבוע", "end of week"), ("סוף השבוע", "end of week"),
+            ("בסוף החודש", "end of month"), ("סוף החודש", "end of month"),
+            ("אחר הצהריים", "afternoon"), ("אחרי הצהריים", "afternoon"),
+            ("היום בבוקר", "this morning"), ("היום בערב", "this evening"),
+            ("מחרתיים", "day after tomorrow"), ("מחר", "tomorrow"), ("היום", "today"),
+            ("הבוקר", "this morning"), ("הערב", "this evening"), ("הלילה", "tonight"),
+            ("בבוקר", "morning"), ("בוקר", "morning"), ("בצהריים", "noon"), ("צהריים", "noon"),
+            ("בערב", "evening"), ("ערב", "evening"), ("בלילה", "night"), ("לילה", "night"),
+            ("יומיים", "2 days"), ("שבועיים", "2 weeks"), ("חודשיים", "2 months"),
+            ("שנתיים", "2 years"), ("שעתיים", "2 hours"),
+            ("ימים", "days"), ("שבועות", "weeks"), ("חודשים", "months"), ("שנים", "years"),
+            ("דקות", "minutes"), ("שעות", "hours"), ("דקה", "minute"), ("שעה", "hour"),
+            ("יום", "day"), ("שבוע", "week"), ("חודש", "month"), ("שנה", "year"),
+            ("אחת", "1"), ("אחד", "1"), ("שתי", "2"), ("שני ימים", "2 days"), ("שני שבועות", "2 weeks"), ("שלוש", "3"), ("שלושה", "3"),
+            ("ארבע", "4"), ("ארבעה", "4"), ("חמש", "5"), ("חמישה", "5"),
+            ("בעוד", "in"), ("עוד", "in"), ("בשעה", "at"),
+        ]
+        let weekdays = [("ראשון", "sunday"), ("שני", "monday"), ("שלישי", "tuesday"),
+                        ("רביעי", "wednesday"), ("חמישי", "thursday"), ("שישי", "friday"), ("שבת", "saturday")]
+        var replacements = phrases
+        for (hebrew, english) in weekdays {
+            for prefix in ["ביום ", "יום ", "ב", ""] {
+                replacements.append((prefix + hebrew + " הבא", "next " + english))
+                replacements.append((prefix + hebrew, english))
+            }
+        }
+        let months = [("ינואר", "january"), ("פברואר", "february"), ("מרץ", "march"), ("אפריל", "april"),
+                      ("מאי", "may"), ("יוני", "june"), ("יולי", "july"), ("אוגוסט", "august"),
+                      ("ספטמבר", "september"), ("אוקטובר", "october"), ("נובמבר", "november"), ("דצמבר", "december")]
+        for (hebrew, english) in months {
+            replacements.append(("ב" + hebrew, english))
+            replacements.append((hebrew, english))
+        }
+        for (hebrew, english) in replacements.sorted(by: { $0.0.count > $1.0.count }) {
+            let pattern = #"(?<![\p{L}\p{N}])"# + NSRegularExpression.escapedPattern(for: hebrew) + #"(?![\p{L}\p{N}])"#
+            text = text.replacingOccurrences(of: pattern, with: english, options: .regularExpression)
+        }
+        text = text.replacingOccurrences(of: #"(?<![\p{L}\p{N}])ב[־-]?(?=\d)"#, with: "at ", options: .regularExpression)
+        // A bare Hebrew singular count is natural ("בעוד שעה"). English's parser expects an article/number.
+        text = text.replacingOccurrences(of: #"\bin (day|week|month|year|hour|minute)\b"#, with: "in 1 $1", options: .regularExpression)
+        return text
+    }
+
+    /// Full sentences, rather than English suffixes appended to a translated unit.
+    private static func intervalTitle(_ count: Int, component: Calendar.Component) -> String {
+        switch component {
+        case .day:
+            if count == 1 { return String(localized: "In 1 Day", bundle: .module) }
+            if count == 2 { return String(localized: "In 2 Days", bundle: .module) }
+            return String(localized: "In \(count) Days", bundle: .module)
+        case .weekOfYear:
+            if count == 1 { return String(localized: "In 1 Week", bundle: .module) }
+            if count == 2 { return String(localized: "In 2 Weeks", bundle: .module) }
+            return String(localized: "In \(count) Weeks", bundle: .module)
+        case .month:
+            if count == 1 { return String(localized: "In 1 Month", bundle: .module) }
+            if count == 2 { return String(localized: "In 2 Months", bundle: .module) }
+            return String(localized: "In \(count) Months", bundle: .module)
+        case .year:
+            if count == 1 { return String(localized: "In 1 Year", bundle: .module) }
+            if count == 2 { return String(localized: "In 2 Years", bundle: .module) }
+            return String(localized: "In \(count) Years", bundle: .module)
+        case .hour:
+            if count == 1 { return String(localized: "In 1 Hour", bundle: .module) }
+            if count == 2 { return String(localized: "In 2 Hours", bundle: .module) }
+            return String(localized: "In \(count) Hours", bundle: .module)
+        default:
+            if count == 1 { return String(localized: "In 1 Minute", bundle: .module) }
+            return String(localized: "In \(count) Minutes", bundle: .module)
+        }
     }
 
     // MARK: - Reading
@@ -97,11 +183,11 @@ enum ReminderTimeParser {
         /// A day without a time stays a day, as a to-do's date can be.
         var keepsDays = false
 
-        static let morning = Time(hour: ReminderTimeParser.morning, words: "Morning")
-        static let noon = Time(hour: ReminderTimeParser.noon, words: "at Noon")
-        static let afternoon = Time(hour: ReminderTimeParser.afternoon, words: "Afternoon")
-        static let evening = Time(hour: ReminderTimeParser.evening, words: "Evening")
-        static let night = Time(hour: ReminderTimeParser.night, words: "Night")
+        static let morning = Time(hour: ReminderTimeParser.morning, words: String(localized: "Morning", bundle: .module))
+        static let noon = Time(hour: ReminderTimeParser.noon, words: String(localized: "at Noon", bundle: .module))
+        static let afternoon = Time(hour: ReminderTimeParser.afternoon, words: String(localized: "Afternoon", bundle: .module))
+        static let evening = Time(hour: ReminderTimeParser.evening, words: String(localized: "Evening", bundle: .module))
+        static let night = Time(hour: ReminderTimeParser.night, words: String(localized: "Night", bundle: .module))
 
         private var today: Date { calendar.startOfDay(for: now) }
 
@@ -141,7 +227,7 @@ enum ReminderTimeParser {
                 }
                 if Self.matches(["next week"], countWords.joined(separator: " "), isLast: isLast && weekdayFirst),
                    let day = (0..<7).map({ self.day($0, from: nextWeek) }).first(where: { calendar.component(.weekday, from: $0) == weekday + 1 }) {
-                    found.append(Day(title: "Next " + weekdayName(day), start: day, isNamed: true))
+                    found.append(Day(title: String(localized: "Next ", bundle: .module) + weekdayName(day), start: day, isNamed: true))
                 }
             }
             return found
@@ -153,8 +239,8 @@ enum ReminderTimeParser {
                 phrases.append((names, Day(title: title, start: day(offset), isNamed: isNamed)))
             }
             // "tonight 9" is today; alone, tonight is a time.
-            add(isLast ? ["today"] : ["today", "tonight"], "Today", 0)
-            add(["tomorrow", "tmrw", "tmr", "tom"], "Tomorrow", 1)
+            add(isLast ? ["today"] : ["today", "tonight"], String(localized: "Today", bundle: .module), 0)
+            add(["tomorrow", "tmrw", "tmr", "tom"], String(localized: "Tomorrow", bundle: .module), 1)
             add(["day after tomorrow"], weekday(day(2)), 2)
             // The coming weekdays in order, starting tomorrow.
             let weekdays = Self.weekdayNames
@@ -162,21 +248,21 @@ enum ReminderTimeParser {
                 add(weekdays[calendar.component(.weekday, from: day(offset)) - 1], weekday(day(offset)), offset)
             }
             let monday = nextWeek
-            phrases.append((["next week"], Day(title: "Next Week", start: monday)))
+            phrases.append((["next week"], Day(title: String(localized: "Next Week", bundle: .module), start: monday)))
             if let month = calendar.date(byAdding: .month, value: 1, to: today) {
-                phrases.append((["next month"], Day(title: "Next Month", start: month)))
+                phrases.append((["next month"], Day(title: String(localized: "Next Month", bundle: .module), start: month)))
             }
             for offset in 0..<7 {
                 let start = day(offset, from: monday)
                 let names = weekdays[calendar.component(.weekday, from: start) - 1].map { "next " + $0 }
-                phrases.append((names, Day(title: "Next " + weekday(start), start: start, isNamed: true)))
+                phrases.append((names, Day(title: String(localized: "Next ", bundle: .module) + weekday(start), start: start, isNamed: true)))
             }
             let saturday = (1...7).first { calendar.component(.weekday, from: day($0)) == 7 } ?? 1
-            add(["weekend", "this weekend"], "This Weekend", saturday, isNamed: false)
+            add(["weekend", "this weekend"], String(localized: "This Weekend", bundle: .module), saturday, isNamed: false)
             let friday = (0...6).first { calendar.component(.weekday, from: day($0)) == 6 } ?? 0
-            add(["end of week", "end of the week"], "End of Week", friday, isNamed: false)
+            add(["end of week", "end of the week"], String(localized: "End of Week", bundle: .module), friday, isNamed: false)
             if let month = calendar.dateInterval(of: .month, for: now), let last = calendar.date(byAdding: .day, value: -1, to: month.end) {
-                phrases.append((["end of month", "end of the month"], Day(title: "End of Month", start: calendar.startOfDay(for: last))))
+                phrases.append((["end of month", "end of the month"], Day(title: String(localized: "End of Month", bundle: .module), start: calendar.startOfDay(for: last))))
             }
             return phrases
                 .filter { Self.matches($0.names, text, isLast: isLast) }
@@ -197,7 +283,7 @@ enum ReminderTimeParser {
                 .filter { option in unit.isEmpty ? isLast : option.names.contains { $0 == unit || isLast && $0.hasPrefix(unit) } }
                 .compactMap { option in
                     calendar.date(byAdding: option.component, value: count, to: today).map {
-                        Day(title: "In \(count) \(option.title)\(count == 1 ? "" : "s")", start: $0)
+                        Day(title: ReminderTimeParser.intervalTitle(count, component: option.component), start: $0)
                     }
                 }
         }
@@ -272,7 +358,7 @@ enum ReminderTimeParser {
                 .filter { option in unit.isEmpty || option.names.contains { $0.hasPrefix(unit) } }
                 .map { option in
                     let date = start.addingTimeInterval(TimeInterval(count * option.minutes * 60))
-                    return Suggestion(title: "In \(count) \(option.title)\(count == 1 ? "" : "s")", detail: detail(date), symbol: "clock", date: date)
+                    return Suggestion(title: ReminderTimeParser.intervalTitle(count, component: option.minutes == 1 ? .minute : .hour), detail: detail(date), symbol: "clock", date: date)
                 }
         }
 
@@ -322,7 +408,7 @@ enum ReminderTimeParser {
                 return dated(day: parts[0], month: parts[1], year: parts.count == 3 ? parts[2] : nil)
             }
             if text.contains("/"), let parts = numbers(text, separator: "/"), (2...3).contains(parts.count) {
-                let monthFirst = Self.monthComesFirst(calendar.locale ?? .current)
+                let monthFirst = Self.monthComesFirst(calendar.locale ?? NotebookLocalization.locale)
                 return dated(day: monthFirst ? parts[1] : parts[0], month: monthFirst ? parts[0] : parts[1], year: parts.count == 3 ? parts[2] : nil)
             }
             // 12, 12th, and 12t as you type it: the next 12th.
@@ -417,7 +503,7 @@ enum ReminderTimeParser {
                 let start = isToday ? today : self.day(1)
                 guard let found = at(time, on: start) else { return nil }
                 date = found
-                day = Day(title: isToday ? "Today" : "Tomorrow", start: start, isNamed: true)
+                day = Day(title: isToday ? String(localized: "Today", bundle: .module) : String(localized: "Tomorrow", bundle: .module), start: start, isNamed: true)
             } else if let day, keepsDays {
                 guard day.start >= today else { return nil }
                 // A date typed out already says its weekday: how far off it is.
@@ -449,13 +535,13 @@ enum ReminderTimeParser {
             let sameYear = calendar.isDate(date, equalTo: now, toGranularity: .year)
             let name = day.title ?? date.formatted(sameYear ? style.weekday(.wide).day().month(.wide) : style.weekday(.wide).day().month(.wide).year())
             guard let time else { return name }
-            guard let words = time.words, day.isNamed else { return "\(name) at \(clock(date))" }
+            guard let words = time.words, day.isNamed else { return String(localized: "\(name) at \(clock(date))", bundle: .module) }
             if day.start == today {
                 switch time.hour {
-                case Self.morning.hour: return "This Morning"
-                case Self.afternoon.hour: return "This Afternoon"
-                case Self.evening.hour: return "This Evening"
-                case Self.night.hour: return "Tonight"
+                case Self.morning.hour: return String(localized: "This Morning", bundle: .module)
+                case Self.afternoon.hour: return String(localized: "This Afternoon", bundle: .module)
+                case Self.evening.hour: return String(localized: "This Evening", bundle: .module)
+                case Self.night.hour: return String(localized: "Tonight", bundle: .module)
                 default: break
                 }
             }
@@ -487,7 +573,7 @@ enum ReminderTimeParser {
         /// "In 19 Days".
         private func distance(to day: Date) -> String {
             let days = calendar.dateComponents([.day], from: today, to: day).day ?? 0
-            return days == 0 ? "Today" : days == 1 ? "Tomorrow" : "In \(days) Days"
+            return days == 0 ? String(localized: "Today", bundle: .module) : days == 1 ? String(localized: "Tomorrow", bundle: .module) : String(localized: "In \(days) Days", bundle: .module)
         }
 
         /// A star for today, the sunrise for tomorrow, a calendar for the days after, as To-dos shows them.
@@ -516,11 +602,11 @@ enum ReminderTimeParser {
         }
 
         private var style: Date.FormatStyle {
-            Date.FormatStyle(locale: calendar.locale ?? .current, calendar: calendar, timeZone: calendar.timeZone)
+            Date.FormatStyle(locale: calendar.locale ?? NotebookLocalization.locale, calendar: calendar, timeZone: calendar.timeZone)
         }
 
         private func clock(_ date: Date) -> String {
-            date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: calendar.locale ?? .current, calendar: calendar, timeZone: calendar.timeZone))
+            date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: calendar.locale ?? NotebookLocalization.locale, calendar: calendar, timeZone: calendar.timeZone))
         }
 
         /// "Thursday", as the start of a name.
@@ -537,11 +623,13 @@ enum ReminderTimeParser {
             calendar.date(byAdding: .day, value: offset, to: start ?? today) ?? today
         }
 
-        /// The Monday after this week.
+        /// The first day of the next week, respecting the selected calendar/region.
         private var nextWeek: Date {
             let weekday = calendar.component(.weekday, from: today)
-            let toMonday = (9 - weekday) % 7
-            return day(toMonday == 0 ? 7 : toMonday)
+            let hebrew = (calendar.locale ?? NotebookLocalization.locale).language.languageCode?.identifier == "he"
+            let firstWeekday = hebrew ? calendar.firstWeekday : 2
+            let distance = (firstWeekday - weekday + 7) % 7
+            return day(distance == 0 ? 7 : distance)
         }
 
         /// By weekday, Sunday first: the full and short English names, and other ways of cutting them short.

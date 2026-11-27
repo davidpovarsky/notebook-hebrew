@@ -89,7 +89,7 @@ enum SystemMenuElements {
 extension MenuEntry {
     /// Share, which the system's menus hand to the share sheet themselves, coming from where the menu was.
     static func share(_ urls: [URL]) -> MenuEntry {
-        MenuEntry("Share", "square.and.arrow.up") {}.with { $0.shares = urls }
+        MenuEntry(String(localized: "Share", bundle: .module), "square.and.arrow.up") {}.with { $0.shares = urls }
     }
 }
 

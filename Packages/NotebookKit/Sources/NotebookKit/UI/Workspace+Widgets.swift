@@ -96,9 +96,9 @@ extension Workspace {
         widgets.ticks = await Task.detached(priority: .userInitiated) { WidgetData.ticks.map(\.row) }.value
         if !notTicked.isEmpty {
             let names = ListFormatter.localizedString(byJoining: notTicked)
-            reportInFront("Not Ticked", notTicked.count == 1
-                          ? "\(names) changed, or its note moved, after you ticked it in the widget, so Notebook left it as it is."
-                          : "\(names) changed, or their notes moved, after you ticked them in the widget, so Notebook left them as they are.")
+            reportInFront(String(localized: "Not Ticked", bundle: .module), notTicked.count == 1
+                          ? String(localized: "\(names) changed, or its note moved, after you ticked it in the widget, so Notebook left it as it is.", bundle: .module)
+                          : String(localized: "\(names) changed, or their notes moved, after you ticked them in the widget, so Notebook left them as they are.", bundle: .module))
         }
         publishWidgetTodos()
         WidgetCenter.shared.reloadTimelines(ofKind: WidgetData.todosKind)

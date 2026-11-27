@@ -82,15 +82,15 @@ struct VersionPreview: View {
                 .opacity(browser.text == nil ? 0 : 1)
             if let version = browser.selected {
                 if browser.isUnreadable {
-                    ContentUnavailableView("This Version Can’t Be Read", systemImage: "exclamationmark.triangle",
-                                           description: Text("It may not have come from iCloud yet. Try again later."))
+                    ContentUnavailableView(String(localized: "This Version Can’t Be Read", bundle: .module), systemImage: "exclamationmark.triangle",
+                                           description: Text(String(localized: "It may not have come from iCloud yet. Try again later.", bundle: .module)))
                 } else if browser.text == nil {
                     WaitingIndicator(inCloud: !version.isDownloaded)
                         .id(version.url)
                 }
             } else if browser.versions != nil {
-                ContentUnavailableView("No Earlier Versions", systemImage: "clock.arrow.circlepath",
-                                       description: Text("Notebook keeps a version when you start changing a note, every ten minutes while you write, and when you stop."))
+                ContentUnavailableView(String(localized: "No Earlier Versions", bundle: .module), systemImage: "clock.arrow.circlepath",
+                                       description: Text(String(localized: "Notebook keeps a version when you start changing a note, every ten minutes while you write, and when you stop.", bundle: .module)))
             }
         }
         .background(Color.theme(Theme.panel))
@@ -127,11 +127,11 @@ struct VersionChangeSummary: View {
     }
 
     private func summary(_ changes: VersionChanges) -> String {
-        if changes.isEmpty { return "The same as now" }
+        if changes.isEmpty { return String(localized: "The same as now", bundle: .module) }
         var parts: [String] = []
-        if changes.addedLines > 0 { parts.append(changes.addedLines == 1 ? "1 line added" : "\(changes.addedLines) lines added") }
-        if changes.removedLines > 0 { parts.append("\(changes.removedLines) taken out") }
-        return parts.joined(separator: ", ") + " since"
+        if changes.addedLines > 0 { parts.append(changes.addedLines == 1 ? String(localized: "1 line added", bundle: .module) : String(localized: "\(changes.addedLines) lines added", bundle: .module)) }
+        if changes.removedLines > 0 { parts.append(String(localized: "\(changes.removedLines) taken out", bundle: .module)) }
+        return parts.joined(separator: ", ") + String(localized: " since", bundle: .module)
     }
 }
 
@@ -141,7 +141,7 @@ struct VersionRow: View {
 
     var body: some View {
         Label {
-            Text(version.date.formatted(date: .omitted, time: .shortened))
+            Text(version.date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)))
                 .monospacedDigit()
             + Text(" · " + version.device).foregroundStyle(.secondary)
         } icon: {
@@ -187,16 +187,16 @@ struct VersionsSheet: View {
             }
             Divider()
             HStack(spacing: 12) {
-                Toggle("Show Changes", isOn: $browser.showsChanges)
+                Toggle(String(localized: "Show Changes", bundle: .module), isOn: $browser.showsChanges)
                     .toggleStyle(.checkbox)
                     .disabled(browser.text == nil)
                 VersionChangeSummary(changes: browser.changes)
                 Spacer()
-                Button("Copy Text") { browser.copyText() }
+                Button(String(localized: "Copy Text", bundle: .module)) { browser.copyText() }
                     .disabled(browser.text == nil)
-                Button("Done", action: dismiss)
+                Button(String(localized: "Done", bundle: .module), action: dismiss)
                     .keyboardShortcut(.cancelAction)
-                Button("Restore") {
+                Button(String(localized: "Restore", bundle: .module)) {
                     browser.restore()
                     dismiss()
                 }
@@ -306,29 +306,29 @@ struct VersionHistorySheet: View {
         }
         .overlay {
             if browser.versions?.isEmpty == true {
-                ContentUnavailableView("No Earlier Versions", systemImage: "clock.arrow.circlepath",
-                                       description: Text("Notebook keeps a version when you start changing a note, every ten minutes while you write, and when you stop."))
+                ContentUnavailableView(String(localized: "No Earlier Versions", bundle: .module), systemImage: "clock.arrow.circlepath",
+                                       description: Text(String(localized: "Notebook keeps a version when you start changing a note, every ten minutes while you write, and when you stop.", bundle: .module)))
             }
         }
-        .navigationTitle("Version History")
+        .navigationTitle(String(localized: "Version History", bundle: .module))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            ToolbarItem(placement: .confirmationAction) { Button(String(localized: "Done", bundle: .module)) { dismiss() } }
         }
     }
 
     private var detail: some View {
         VersionPreview(browser: browser, reader: reader)
             .ignoresSafeArea(edges: .bottom)
-            .navigationTitle(browser.selected.map { VersionBrowser.dayTitle($0.date) + ", " + $0.date.formatted(date: .omitted, time: .shortened) } ?? "")
+            .navigationTitle(browser.selected.map { VersionBrowser.dayTitle($0.date) + ", " + $0.date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)) } ?? "")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
-                    Toggle(isOn: $browser.showsChanges) { Label("Show Changes", systemImage: "plusminus") }
+                    Toggle(isOn: $browser.showsChanges) { Label(String(localized: "Show Changes", bundle: .module), systemImage: "plusminus") }
                         .disabled(browser.text == nil)
                 }
                 ToolbarItem(placement: .bottomBar) {
-                    Button { browser.copyText() } label: { Label("Copy", systemImage: "doc.on.doc") }
+                    Button { browser.copyText() } label: { Label(String(localized: "Copy", bundle: .module), systemImage: "doc.on.doc") }
                         .disabled(browser.text == nil)
                 }
                 ToolbarSpacer(.flexible, placement: .bottomBar)
@@ -338,7 +338,7 @@ struct VersionHistorySheet: View {
                 .sharedBackgroundVisibility(.hidden)
                 ToolbarSpacer(.flexible, placement: .bottomBar)
                 ToolbarItem(placement: .bottomBar) {
-                    Button("Restore") {
+                    Button(String(localized: "Restore", bundle: .module)) {
                         browser.restore()
                         dismiss()
                     }

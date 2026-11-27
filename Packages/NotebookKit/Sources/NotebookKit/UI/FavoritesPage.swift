@@ -12,7 +12,7 @@ struct FavoritesPage: View {
         let favorites = workspace.favoriteURLs
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Favorites")
+                Text(String(localized: "Favorites", bundle: .module))
                     .font(.system(size: 26, weight: .bold))
                     .accessibilityAddTraits(.isHeader)
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: HomeStyle.picture.width + 2 * HomeStyle.cardPadding), spacing: 14)],
@@ -24,10 +24,10 @@ struct FavoritesPage: View {
                         }
                         .buttonStyle(.plain)
                         .appContextMenu {
-                            MenuEntry("Open", "arrow.up.forward.app") { workspace.open(url) }
-                            MenuEntry("Show in Finder", "folder") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+                            MenuEntry(String(localized: "Open", bundle: .module), "arrow.up.forward.app") { workspace.open(url) }
+                            MenuEntry(String(localized: "Show in Finder", bundle: .module), "folder") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
                             MenuEntry.divider
-                            MenuEntry("Remove from Favorites", "star.slash") { withAnimation { workspace.toggleFavorite(url) } }
+                            MenuEntry(String(localized: "Remove from Favorites", bundle: .module), "star.slash") { withAnimation { workspace.toggleFavorite(url) } }
                         }
                     }
                 }
@@ -39,9 +39,9 @@ struct FavoritesPage: View {
         .overlay {
             if favorites.isEmpty {
                 ContentUnavailableView {
-                    Label("No Favorites", systemImage: "star")
+                    Label(String(localized: "No Favorites", bundle: .module), systemImage: "star")
                 } description: {
-                    Text("Right-click a note or folder in the sidebar and choose Add to Favorites.")
+                    Text(String(localized: "Right-click a note or folder in the sidebar and choose Add to Favorites.", bundle: .module))
                 }
             }
         }

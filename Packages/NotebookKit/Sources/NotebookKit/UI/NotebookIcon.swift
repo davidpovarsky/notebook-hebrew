@@ -102,12 +102,12 @@ public struct NotebookLook: Codable, Hashable, Sendable {
     }
 
     public static let leathers = [
-        Swatch("Oxblood", 0xA8403F), Swatch("Cognac", 0xC98B4E), Swatch("Tan", 0xD7A56B), Swatch("Red", 0xE04A41),
-        Swatch("Plum", 0x7E4A7A), Swatch("Navy", 0x405E9E), Swatch("Forest", 0x3F7D5D), Swatch("Black", 0x4A4C52),
+        Swatch(String(localized: "Oxblood", bundle: .module), 0xA8403F), Swatch(String(localized: "Cognac", bundle: .module), 0xC98B4E), Swatch(String(localized: "Tan", bundle: .module), 0xD7A56B), Swatch(String(localized: "Red", bundle: .module), 0xE04A41),
+        Swatch(String(localized: "Plum", bundle: .module), 0x7E4A7A), Swatch(String(localized: "Navy", bundle: .module), 0x405E9E), Swatch(String(localized: "Forest", bundle: .module), 0x3F7D5D), Swatch(String(localized: "Black", bundle: .module), 0x4A4C52),
     ]
     public static let ribbons = [
-        Swatch("Gold", 0xE9B04A), Swatch("Wine", 0x7E1D22), Swatch("Red", 0xD9443C), Swatch("Cream", 0xF3E3C8),
-        Swatch("Navy", 0x2B3E73), Swatch("Green", 0x2E6B4A),
+        Swatch(String(localized: "Gold", bundle: .module), 0xE9B04A), Swatch(String(localized: "Wine", bundle: .module), 0x7E1D22), Swatch(String(localized: "Red", bundle: .module), 0xD9443C), Swatch(String(localized: "Cream", bundle: .module), 0xF3E3C8),
+        Swatch(String(localized: "Navy", bundle: .module), 0x2B3E73), Swatch(String(localized: "Green", bundle: .module), 0x2E6B4A),
     ]
 
     /// The cover's gradient from top to bottom: in dark mode a little deeper, to sit with the other dark icons.

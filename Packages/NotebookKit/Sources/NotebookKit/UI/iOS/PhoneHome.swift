@@ -17,10 +17,10 @@ struct HomeTiles: View {
         Section {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                 if showsTodos {
-                    tile(.todos()) { HomeTileLabel(title: "To-dos", symbol: "checklist", color: .accentColor, count: workspace.dueTodoCount) }
+                    tile(.todos()) { HomeTileLabel(title: String(localized: "To-dos", bundle: .module), symbol: "checklist", color: .accentColor, count: workspace.dueTodoCount) }
                 }
                 tile(.favorites()) {
-                    HomeTileLabel(title: "Favorites", symbol: "star.fill", color: HomeStyle.favoritesColor, count: workspace.favoriteURLs.count)
+                    HomeTileLabel(title: String(localized: "Favorites", bundle: .module), symbol: "star.fill", color: HomeStyle.favoritesColor, count: workspace.favoriteURLs.count)
                 }
             }
             // Their width, not where they are: going back to this screen by a swipe, the screen slides in from the side, and
@@ -64,7 +64,7 @@ struct RecentCards: View {
                     .listRowBackground(Color.clear)
             } header: {
                 // Where the other sections' titles are, which the list sets in by the margins this one goes without.
-                Text("Recent").padding(.leading, inset)
+                Text(String(localized: "Recent", bundle: .module)).padding(.leading, inset)
             }
             .listSectionMargins(.horizontal, 0)
             // Going edge to edge, the section would get the hairlines a list draws above and below such a section.
@@ -122,7 +122,7 @@ struct HomeFileRows: View {
                 }
                 if canFold {
                     Button { fold(url, unfolded: unfolded) } label: {
-                        Image(systemName: "chevron.right")
+                        Image(systemName: "chevron.forward")
                             .font(.footnote.weight(.semibold))
                             .rotationEffect(.degrees(isUnfolded ? 90 : 0))
                             .frame(width: 24, height: 30)
@@ -138,10 +138,10 @@ struct HomeFileRows: View {
         .navigationLinkIndicatorVisibility(canFold ? .hidden : .automatic)
         .fileDragAndDrop(url, isFolder: true, workspace: workspace)
         .appContextMenu { FileActions.entries(workspace, url) { newFolderIn = $0 } }
-        .accessibilityValue(count.map { "\($0) items" } ?? "")
+        .accessibilityValue(count.map { String(localized: "\($0) items", bundle: .module) } ?? "")
         .accessibilityActions {
             if canFold {
-                Button(isUnfolded ? "Hide Folders Inside" : "Show Folders Inside") { fold(url, unfolded: unfolded) }
+                Button(isUnfolded ? String(localized: "Hide Folders Inside", bundle: .module) : String(localized: "Show Folders Inside", bundle: .module)) { fold(url, unfolded: unfolded) }
             }
         }
     }
@@ -177,14 +177,14 @@ struct KeptFileRows: View {
     var body: some View {
         let kept = workspace.keptFileURLs
         if !kept.isEmpty {
-            Section("Files") {
+            Section(String(localized: "Files", bundle: .module)) {
                 ForEach(kept, id: \.self) { url in
                     NavigationLink(value: Page(url: url, isFolder: false)) { workspace.row(for: url) }
                         .fileDragAndDrop(url, isFolder: false, workspace: workspace)
                         .appContextMenu { FileActions.entries(workspace, url) { newFolderIn = $0 } }
                         .swipeActions(edge: .trailing) {
                             Button { withAnimation { workspace.removeKeptFile(url) } } label: {
-                                Label("Remove", systemImage: "minus.circle")
+                                Label(String(localized: "Remove", bundle: .module), systemImage: "minus.circle")
                             }
                             .tint(.red)
                         }
@@ -218,7 +218,7 @@ struct FavoritesScreen: View {
                 .appContextMenu { FileActions.entries(workspace, url) { newFolderIn = $0 } }
                 .swipeActions(edge: .trailing) {
                     Button { withAnimation { workspace.toggleFavorite(url) } } label: {
-                        Label("Unfavorite", systemImage: "star.slash")
+                        Label(String(localized: "Unfavorite", bundle: .module), systemImage: "star.slash")
                     }
                     .tint(.orange)
                 }
@@ -227,14 +227,14 @@ struct FavoritesScreen: View {
         .overlay {
             if favorites.isEmpty {
                 ContentUnavailableView {
-                    Label("No Favorites", systemImage: "star")
+                    Label(String(localized: "No Favorites", bundle: .module), systemImage: "star")
                 } description: {
-                    Text("Touch and hold a note or folder and choose Add to Favorites.")
+                    Text(String(localized: "Touch and hold a note or folder and choose Add to Favorites.", bundle: .module))
                 }
             }
         }
         .animation(.default, value: favorites)
-        .navigationTitle("Favorites")
+        .navigationTitle(String(localized: "Favorites", bundle: .module))
         .toolbar {
             if isInSplitView {
                 ToolbarItem(placement: .primaryAction) { NewNoteButton(workspace: workspace) }

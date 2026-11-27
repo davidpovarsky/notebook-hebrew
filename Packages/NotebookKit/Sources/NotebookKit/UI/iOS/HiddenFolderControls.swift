@@ -9,9 +9,9 @@ struct HideFolderButton: View {
 
     var body: some View {
         let isHidden = workspace.isHidden(url)
-        let title = isHidden ? "Unhide" : "Hide"
+        let title = isHidden ? String(localized: "Unhide", bundle: .module) : String(localized: "Hide", bundle: .module)
         Button { withAnimation { workspace.setHidden(url, !isHidden) } } label: {
-            Label(isShort ? title : title + " Folder", systemImage: isHidden ? "eye" : "eye.slash")
+            Label(isShort ? title : title + String(localized: " Folder", bundle: .module), systemImage: isHidden ? "eye" : "eye.slash")
         }
     }
 }
@@ -20,7 +20,7 @@ struct HideFolderButton: View {
 @MainActor
 enum ShowHiddenFolders {
     /// Ticked while they show; in a menu of locations, the location's name and symbol instead.
-    static func entry(_ workspace: Workspace, _ location: Location, title: String = "Show Hidden Folders", symbol: String = "eye") -> MenuEntry {
+    static func entry(_ workspace: Workspace, _ location: Location, title: String = String(localized: "Show Hidden Folders", bundle: .module), symbol: String = "eye") -> MenuEntry {
         let shows = workspace.showsHiddenFolders(in: location)
         return MenuEntry(title, symbol, checked: shows) { withAnimation { workspace.showHiddenFolders(!shows, in: location) } }
     }
@@ -33,7 +33,7 @@ enum ShowHiddenFolders {
         if locations.count == 1, let location = locations.first {
             entry(workspace, location)
         } else if !locations.isEmpty {
-            MenuEntry.submenu("Show Hidden Folders", "eye") {
+            MenuEntry.submenu(String(localized: "Show Hidden Folders", bundle: .module), "eye") {
                 for location in locations {
                     entry(workspace, location, title: location.name, symbol: location.isICloudDrive ? "icloud" : "externaldrive")
                 }
@@ -66,7 +66,7 @@ struct LocationHeader: View {
                     }
                 }
             if shows || isHovered, workspace.hasHiddenFolders(in: location) {
-                let title = shows ? "Hide Hidden Folders" : "Show Hidden Folders"
+                let title = shows ? String(localized: "Hide Hidden Folders", bundle: .module) : String(localized: "Show Hidden Folders", bundle: .module)
                 Button { withAnimation { workspace.showHiddenFolders(!shows, in: location) } } label: {
                     Label(title, systemImage: "eye")
                         .labelStyle(.iconOnly)
@@ -77,12 +77,12 @@ struct LocationHeader: View {
             }
             if isHovered, let newFolder {
                 Button { newFolder(location.url) } label: {
-                    Label("New Folder", systemImage: "folder.badge.plus")
+                    Label(String(localized: "New Folder", bundle: .module), systemImage: "folder.badge.plus")
                         .labelStyle(.iconOnly)
                 }
                 .buttonStyle(.borderless)
                 .foregroundStyle(.secondary)
-                .help("New Folder")
+                .help(String(localized: "New Folder", bundle: .module))
             }
         }
         .contentShape(Rectangle())

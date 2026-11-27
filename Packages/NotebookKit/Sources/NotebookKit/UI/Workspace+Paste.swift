@@ -13,7 +13,7 @@ extension Workspace {
     func pasteNote(_ markdown: String, assetsFrom source: URL? = nil, into folder: URL) -> Task<URL?, Never> {
         let text = markdown.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
         let pasted = PastedNote(document: text)
-        return newNote(in: folder, title: pasted?.title, text: pasted?.text ?? text, assetsFrom: source, actionName: "Paste")
+        return newNote(in: folder, title: pasted?.title, text: pasted?.text ?? text, assetsFrom: source, actionName: String(localized: "Paste", bundle: .module))
     }
 
     #if os(macOS)

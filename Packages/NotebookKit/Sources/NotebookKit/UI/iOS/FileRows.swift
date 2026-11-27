@@ -74,8 +74,8 @@ struct FileRow: View {
     }
 
     private var accessibilityName: String {
-        if let reminder { return "\(name), reminder \(reminder.text)" }
-        return isHidden ? "\(name), hidden" : isInCloud ? "\(name), in iCloud" : name
+        if let reminder { return String(localized: "\(name), reminder \(reminder.text)", bundle: .module) }
+        return isHidden ? String(localized: "\(name), hidden", bundle: .module) : isInCloud ? String(localized: "\(name), in iCloud", bundle: .module) : name
     }
 
     private var tint: Color {
@@ -95,7 +95,7 @@ struct FileRow: View {
                 ? NotePoints.beginning(of: text, title: url.deletingPathExtension().lastPathComponent, maximumLength: 120, syntax: .asciidoc)
                     .split(separator: "\n").first.map(String.init) ?? ""
                 : Self.firstLine(text)
-            return [date, start.isEmpty ? "No additional text" : start].compactMap { $0 }.joined(separator: "  ")
+            return [date, start.isEmpty ? String(localized: "No additional text", bundle: .module) : start].compactMap { $0 }.joined(separator: "  ")
         }
         let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize).map { ByteCountFormatter.string(fromByteCount: Int64($0), countStyle: .file) }
         return [date, size].compactMap { $0 }.joined(separator: " · ")
@@ -104,10 +104,10 @@ struct FileRow: View {
     /// As Notes dates a note: the time today, "Yesterday", the weekday this week, the date before that.
     static func shortDate(_ date: Date) -> String {
         let calendar = Calendar.current
-        if calendar.isDateInToday(date) { return date.formatted(date: .omitted, time: .shortened) }
-        if calendar.isDateInYesterday(date) { return "Yesterday" }
-        if let days = calendar.dateComponents([.day], from: date, to: Date()).day, days < 7 { return date.formatted(.dateTime.weekday(.wide)) }
-        return date.formatted(date: .numeric, time: .omitted)
+        if calendar.isDateInToday(date) { return date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)) }
+        if calendar.isDateInYesterday(date) { return String(localized: "Yesterday", bundle: .module) }
+        if let days = calendar.dateComponents([.day], from: date, to: Date()).day, days < 7 { return date.formatted(.dateTime.locale(NotebookLocalization.locale).weekday(.wide)) }
+        return date.formatted(Date.FormatStyle(date: .numeric, time: .omitted, locale: NotebookLocalization.locale))
     }
 
     /// The first line of a note with words in it, as you read it: without its Markdown.
@@ -239,51 +239,51 @@ enum FileActions {
         // need. A reminder of a note is kept by its place in a location.
         let isKept = workspace.isKept(url)
         if isFolder {
-            MenuEntry("New Note", "square.and.pencil") { workspace.newNote(in: url) }
-            MenuEntry.submenu("New Handwritten Note", "pencil.and.scribble") {
+            MenuEntry(String(localized: "New Note", bundle: .module), "square.and.pencil") { workspace.newNote(in: url) }
+            MenuEntry.submenu(String(localized: "New Handwritten Note", bundle: .module), "pencil.and.scribble") {
                 for paper in PaperStyle.allCases {
                     MenuEntry(paper.name, paper.symbol) { workspace.newHandwrittenNote(in: url, paper: paper) }
                 }
             }
             if let newFolder {
-                MenuEntry("New Folder", "folder.badge.plus") { newFolder(url) }
+                MenuEntry(String(localized: "New Folder", bundle: .module), "folder.badge.plus") { newFolder(url) }
             }
             MenuEntry.divider
         } else if kind != .note {
-            MenuEntry("Quick Look", "eye") { workspace.quickLook(url) }
+            MenuEntry(String(localized: "Quick Look", bundle: .module), "eye") { workspace.quickLook(url) }
             MenuEntry.divider
         }
         if isFolder, NotebookSettings.shared.showsTodos {
-            MenuEntry("Show To-dos", "checklist") { workspace.showTodos(in: url) }
+            MenuEntry(String(localized: "Show To-dos", bundle: .module), "checklist") { workspace.showTodos(in: url) }
         }
         if kind == .note, !isKept {
-            MenuEntry("Remind Me…", "bell") { workspace.askForReminder(url) }
+            MenuEntry(String(localized: "Remind Me…", bundle: .module), "bell") { workspace.askForReminder(url) }
         }
         if !isLinked, !isLocation, !isKept {
-            MenuEntry("Rename", "pencil") { workspace.renaming = url }
+            MenuEntry(String(localized: "Rename", bundle: .module), "pencil") { workspace.renaming = url }
             SharedMenus.moveTo(url, workspace: workspace)
-            MenuEntry("Duplicate", "plus.square.on.square") { workspace.duplicate(url) }
+            MenuEntry(String(localized: "Duplicate", bundle: .module), "plus.square.on.square") { workspace.duplicate(url) }
         }
         let favorite = workspace.isFavorite(url)
-        MenuEntry(favorite ? "Remove from Favorites" : "Add to Favorites", favorite ? "star.slash" : "star") {
+        MenuEntry(favorite ? String(localized: "Remove from Favorites", bundle: .module) : String(localized: "Add to Favorites", bundle: .module), favorite ? "star.slash" : "star") {
             withAnimation { workspace.toggleFavorite(url) }
         }
         if isFolder, workspace.canCustomize(url) {
-            MenuEntry("Customize Folder…", "paintpalette") { workspace.customizeFolder(url) }
+            MenuEntry(String(localized: "Customize Folder…", bundle: .module), "paintpalette") { workspace.customizeFolder(url) }
         }
         if isFolder, workspace.canHide(url) {
             let isHidden = workspace.isHidden(url)
-            MenuEntry(isHidden ? "Unhide Folder" : "Hide Folder", isHidden ? "eye" : "eye.slash") {
+            MenuEntry(isHidden ? String(localized: "Unhide Folder", bundle: .module) : String(localized: "Hide Folder", bundle: .module), isHidden ? "eye" : "eye.slash") {
                 withAnimation { workspace.setHidden(url, !isHidden) }
             }
         }
         MenuEntry.divider
         // The file itself, as Copy in Files: pasted in a note it is a link to it.
         if !isLocation {
-            MenuEntry("Copy", "doc.on.doc", keys: "⇧⌘C") { workspace.copyFile(url) }
+            MenuEntry(String(localized: "Copy", bundle: .module), "doc.on.doc", keys: "⇧⌘C") { workspace.copyFile(url) }
         }
         if !isFolder {
-            MenuEntry("Copy Link", "link") { workspace.copyLink(url) }
+            MenuEntry(String(localized: "Copy Link", bundle: .module), "link") { workspace.copyLink(url) }
         }
         MenuEntry.share([url])
         if isLocation, let location = workspace.locations.first(where: { $0.url == url.standardizedFileURL }) {
@@ -292,13 +292,13 @@ enum FileActions {
                 ShowHiddenFolders.entry(workspace, location)
             }
             MenuEntry.divider
-            MenuEntry("Remove from Notebook", "minus.circle", destructive: true) { workspace.removeLocation(location.id) }
+            MenuEntry(String(localized: "Remove from Notebook", bundle: .module), "minus.circle", destructive: true) { workspace.removeLocation(location.id) }
         } else if isKept {
             MenuEntry.divider
-            MenuEntry("Remove from Notebook", "minus.circle", destructive: true) { withAnimation { workspace.removeKeptFile(url) } }
+            MenuEntry(String(localized: "Remove from Notebook", bundle: .module), "minus.circle", destructive: true) { withAnimation { workspace.removeKeptFile(url) } }
         } else if !isLinked {
             MenuEntry.divider
-            MenuEntry("Delete", "trash", destructive: true) { workspace.trashAfterAsking(url) }
+            MenuEntry(String(localized: "Delete", bundle: .module), "trash", destructive: true) { workspace.trashAfterAsking(url) }
         }
     }
 }
@@ -342,10 +342,10 @@ struct MoveSheet: View {
                     }
                 }
             }
-            .navigationTitle("Move “\(SearchSection.displayName(url))”")
+            .navigationTitle(String(localized: "Move “\(SearchSection.displayName(url))”", bundle: .module))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Cancel", bundle: .module)) { dismiss() } }
             }
         }
     }
@@ -432,11 +432,11 @@ struct FileAlerts: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .alert("Rename", isPresented: Binding(get: { workspace.renaming != nil }, set: { if !$0 { workspace.renaming = nil } })) {
-                TextField("Name", text: $name)
+            .alert(String(localized: "Rename", bundle: .module), isPresented: Binding(get: { workspace.renaming != nil }, set: { if !$0 { workspace.renaming = nil } })) {
+                TextField(String(localized: "Name", bundle: .module), text: $name)
                     .textInputAutocapitalization(.sentences)
-                Button("Cancel", role: .cancel) { workspace.renaming = nil }
-                Button("Rename") {
+                Button(String(localized: "Cancel", bundle: .module), role: .cancel) { workspace.renaming = nil }
+                Button(String(localized: "Rename", bundle: .module)) {
                     if let url = workspace.renaming { rename(url) }
                     workspace.renaming = nil
                 }
@@ -445,18 +445,18 @@ struct FileAlerts: ViewModifier {
             .onChange(of: workspace.renaming) { _, url in
                 if let url { name = FileKind(url: url, isDirectory: false) == .note ? url.deletingPathExtension().lastPathComponent : url.lastPathComponent }
             }
-            .alert("New Folder", isPresented: Binding(get: { newFolderIn != nil }, set: { if !$0 { newFolderIn = nil } })) {
-                TextField("Name", text: $name)
+            .alert(String(localized: "New Folder", bundle: .module), isPresented: Binding(get: { newFolderIn != nil }, set: { if !$0 { newFolderIn = nil } })) {
+                TextField(String(localized: "Name", bundle: .module), text: $name)
                     .textInputAutocapitalization(.sentences)
-                Button("Cancel", role: .cancel) { newFolderIn = nil }
-                Button("Create") {
+                Button(String(localized: "Cancel", bundle: .module), role: .cancel) { newFolderIn = nil }
+                Button(String(localized: "Create", bundle: .module)) {
                     let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-                    if let parent = newFolderIn { workspace.newFolder(in: parent, named: trimmed.isEmpty ? "New Folder" : trimmed) }
+                    if let parent = newFolderIn { workspace.newFolder(in: parent, named: trimmed.isEmpty ? String(localized: "New Folder", bundle: .module) : trimmed) }
                     newFolderIn = nil
                 }
                 .keyboardShortcut(.defaultAction)
             } message: {
-                Text("Enter a name for this folder.")
+                Text(String(localized: "Enter a name for this folder.", bundle: .module))
             }
             .onChange(of: newFolderIn) { _, folder in if folder != nil { name = "" } }
             .sheet(item: $workspace.reminderRequest) { request in
@@ -485,19 +485,19 @@ struct FileAlerts: ViewModifier {
             // Its buttons answer it, which lets it go (`answerDeleting`).
             .alert(deleteTitle, isPresented: Binding(get: { workspace.deleting != nil }, set: { _ in }),
                    presenting: workspace.deleting) { url in
-                Button("Cancel", role: .cancel) { workspace.answerDeleting(url, delete: false) }
-                Button("Delete", role: .destructive) { workspace.answerDeleting(url, delete: true) }
+                Button(String(localized: "Cancel", bundle: .module), role: .cancel) { workspace.answerDeleting(url, delete: false) }
+                Button(String(localized: "Delete", bundle: .module), role: .destructive) { workspace.answerDeleting(url, delete: true) }
             } message: { _ in
                 Text(workspace.deleteQuestions.isConfirming
-                     ? "You can get it back from Recently Deleted in the Files app."
-                     : "This place has no Recently Deleted folder, so it is deleted right away.")
+                     ? String(localized: "You can get it back from Recently Deleted in the Files app.", bundle: .module)
+                     : String(localized: "This place has no Recently Deleted folder, so it is deleted right away.", bundle: .module))
             }
             .alert(workspace.problem?.title ?? "", isPresented: Binding(get: { workspace.problem != nil }, set: { if !$0 { workspace.problem = nil } }), presenting: workspace.problem) { problem in
                 if problem.removableLocation != nil {
-                    Button("Keep", role: .cancel) { workspace.answer(problem, removing: false) }
-                    Button("Remove from Notebook", role: .destructive) { workspace.answer(problem, removing: true) }
+                    Button(String(localized: "Keep", bundle: .module), role: .cancel) { workspace.answer(problem, removing: false) }
+                    Button(String(localized: "Remove from Notebook", bundle: .module), role: .destructive) { workspace.answer(problem, removing: true) }
                 } else {
-                    Button("OK") { workspace.problem = nil }
+                    Button(String(localized: "OK", bundle: .module)) { workspace.problem = nil }
                 }
             } message: { problem in
                 Text(problem.message)
@@ -506,11 +506,11 @@ struct FileAlerts: ViewModifier {
             .alert(workspace.unsavedReports.first?.title ?? "", isPresented: Binding(get: { !workspace.unsavedReports.isEmpty }, set: { _ in }),
                    presenting: workspace.unsavedReports.first) { report in
                 if report.copy != nil {
-                    Button("OK", role: .cancel) { workspace.answer(report, .ok) }
-                    Button("Open") { workspace.answer(report, .show) }
+                    Button(String(localized: "OK", bundle: .module), role: .cancel) { workspace.answer(report, .ok) }
+                    Button(String(localized: "Open", bundle: .module)) { workspace.answer(report, .show) }
                 } else {
-                    Button("Copy Text") { workspace.answer(report, .copyText) }
-                    Button("Try Again") { workspace.answer(report, .tryAgain) }
+                    Button(String(localized: "Copy Text", bundle: .module)) { workspace.answer(report, .copyText) }
+                    Button(String(localized: "Try Again", bundle: .module)) { workspace.answer(report, .tryAgain) }
                 }
             } message: { report in
                 Text(report.message)
@@ -525,7 +525,7 @@ struct FileAlerts: ViewModifier {
     private var deleteTitle: String {
         guard let url = workspace.deleting else { return "" }
         let name = SearchSection.displayName(url)
-        return workspace.deleteQuestions.isConfirming ? "Delete “\(name)”?" : "Delete “\(name)” immediately?"
+        return workspace.deleteQuestions.isConfirming ? String(localized: "Delete “\(name)”?", bundle: .module) : String(localized: "Delete “\(name)” immediately?", bundle: .module)
     }
 
     private func rename(_ url: URL) {

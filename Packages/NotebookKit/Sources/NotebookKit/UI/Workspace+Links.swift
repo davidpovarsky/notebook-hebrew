@@ -190,7 +190,7 @@ extension Workspace {
     private func changeLinksInEditor(showing url: URL, _ edits: [LinkEdit], undoing: Bool) -> [LinkEdit]? {
         guard let editor = editorShowing(url) else { return nil }
         let changes = LinkUpdate.replayChanges(edits, in: editor.nsText, undoing: undoing, syntax: editor.syntax)
-        guard !changes.isEmpty, editor.changeLinks(changes.map { ($0.range, $0.edit.new) }, actionName: "Update Links") else { return nil }
+        guard !changes.isEmpty, editor.changeLinks(changes.map { ($0.range, $0.edit.new) }, actionName: String(localized: "Update Links", bundle: .module)) else { return nil }
         saveNote(showing: url)
         recentLinkTexts[HiddenFolders.withoutPrivate(url.standardizedFileURL.path)] = (editor.text, Date())
         return changes.map { undoing ? LinkEdit(kind: $0.edit.kind, old: $0.edit.new, new: $0.edit.old) : $0.edit }

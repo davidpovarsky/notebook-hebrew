@@ -67,7 +67,7 @@ extension Workspace {
     /// The note as it was when it was opened, as one change Undo takes back.
     func revertToLastOpened() {
         guard let target = versionTarget(), let opened = target.note.openedText, opened != target.editor.text else { return beep() }
-        restore(opened, in: target, actionName: "Revert to Last Opened")
+        restore(opened, in: target, actionName: String(localized: "Revert to Last Opened", bundle: .module))
     }
 
     /// Browse All Versions… on the Mac, in a sheet over the note's window; Version History on iPhone and iPad.
@@ -75,7 +75,7 @@ extension Workspace {
         guard let target = versionTarget() else { return beep() }
         let editor = target.editor
         let browser = VersionBrowser(note: target.note.url, current: { [weak editor] in editor?.text ?? "" }) { [weak self] text in
-            self?.restore(text, in: target, actionName: "Restore Version")
+            self?.restore(text, in: target, actionName: String(localized: "Restore Version", bundle: .module))
         }
         #if os(macOS)
         guard let window = target.window else { return beep() }

@@ -67,7 +67,7 @@ extension Workspace {
                     keep(item.url)
                     if first == nil { first = item.url }
                 case .nothing:
-                    report("Notebook can’t open “\(item.url.lastPathComponent)”.", "The file isn’t there any more, or the app it comes from doesn’t give it now.")
+                    report(String(localized: "Notebook can’t open “\(item.url.lastPathComponent)”.", bundle: .module), String(localized: "The file isn’t there any more, or the app it comes from doesn’t give it now.", bundle: .module))
                 }
             }
             if let first { open(first) }

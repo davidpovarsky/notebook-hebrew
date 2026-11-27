@@ -112,7 +112,7 @@ struct GlassMenuView: View {
                 Color.clear.frame(height: metrics.outer)
             }
             if rows.isEmpty {
-                Text("No Matches")
+                Text(String(localized: "No Matches", bundle: .module))
                     .foregroundStyle(Color.theme(Theme.menuTextSecondary))
                     .padding(.horizontal, metrics.outer + metrics.padding)
                     .frame(height: metrics.row)
@@ -162,11 +162,11 @@ struct GlassMenuView: View {
         }
         .onDisappear { aim.cancel() }
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Menu")
+        .accessibilityLabel(String(localized: "Menu", bundle: .module))
     }
 
     /// A field to type in, for a menu long enough to need one, and for a picker such as Move To's.
-    private var showsField: Bool { level.isLonger(than: 7) || level.placeholder != "Type to find…" }
+    private var showsField: Bool { level.isLonger(than: 7) || level.placeholder != String(localized: "Type to find…", bundle: .module) }
 
     private func field(_ rows: [MenuLevel.Row]) -> some View {
         HStack(spacing: 7) {
@@ -184,12 +184,12 @@ struct GlassMenuView: View {
                     move(-1, in: rows)
                     return .handled
                 }
-                .onKeyPress(.rightArrow) {
+                .onKeyPress(NotebookLocalization.isRightToLeft ? .leftArrow : .rightArrow) {
                     guard query.isEmpty, let lit = cursor.key, let row = rows.first(where: { $0.id == lit }), row.entry.hasSubmenu else { return .ignored }
                     openSubmenu(row, withKeys: true)
                     return .handled
                 }
-                .onKeyPress(.leftArrow) {
+                .onKeyPress(NotebookLocalization.isRightToLeft ? .rightArrow : .leftArrow) {
                     guard query.isEmpty, isSubmenu else { return .ignored }
                     close()
                     return .handled
@@ -511,7 +511,7 @@ private struct GlassMenuRow: View {
             .onHover(perform: onHover)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(row.path.isEmpty ? row.entry.title : (row.path + [row.entry.title]).joined(separator: ", "))
-            .accessibilityValue(row.entry.isChecked ? "Checked" : "")
+            .accessibilityValue(row.entry.isChecked ? String(localized: "Checked", bundle: .module) : "")
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { action() }
         if row.entry.hasSubmenu {

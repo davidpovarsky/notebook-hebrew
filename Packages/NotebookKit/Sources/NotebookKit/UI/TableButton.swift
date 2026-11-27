@@ -10,12 +10,12 @@ struct TableButton: View {
             AppMenuButton {
                 editor.tableEntries()
             } label: {
-                Label("Table", systemImage: "tablecells")
+                Label(String(localized: "Table", bundle: .module), systemImage: "tablecells")
             }
-            .help("Table")
+            .help(String(localized: "Table", bundle: .module))
         } else {
-            Button { editor.beginEditing(then: .table) } label: { Label("Table", systemImage: "tablecells") }
-                .help(editor.syntax == .markdown ? "Table (⌥⌘T)" : "Tables in AsciiDoc notes are typed")
+            Button { editor.beginEditing(then: .table) } label: { Label(String(localized: "Table", bundle: .module), systemImage: "tablecells") }
+                .help(editor.syntax == .markdown ? String(localized: "Table (⌥⌘T)", bundle: .module) : String(localized: "Tables in AsciiDoc notes are typed", bundle: .module))
                 .disabled(editor.syntax != .markdown)
         }
     }

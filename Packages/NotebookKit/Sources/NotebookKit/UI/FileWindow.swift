@@ -220,11 +220,11 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
     private func showConflict() {
         guard let conflict = note.conflict, let window else { return }
         let alert = NSAlert()
-        alert.messageText = "“\(window.title)” was changed somewhere else."
-        alert.informativeText = "It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it."
-        alert.addButton(withTitle: "Keep Both")
-        alert.addButton(withTitle: "Keep This Version")
-        alert.addButton(withTitle: "Use the Other Version")
+        alert.messageText = String(localized: "“\(window.title)” was changed somewhere else.", bundle: .module)
+        alert.informativeText = String(localized: "It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module)
+        alert.addButton(withTitle: String(localized: "Keep Both", bundle: .module))
+        alert.addButton(withTitle: String(localized: "Keep This Version", bundle: .module))
+        alert.addButton(withTitle: String(localized: "Use the Other Version", bundle: .module))
         alert.beginSheetModal(for: window) { [weak self] response in
             guard let self else { return }
             let resolution: NoteDocument.Resolution = switch response {
@@ -268,7 +268,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
     func editor(_ editor: EditorController, commitTitle title: String) {
         let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty, name != url.deletingPathExtension().lastPathComponent else { return }
-        guard library != nil || FolderAccess.ensure(url.deletingLastPathComponent(), to: "rename this note") else {
+        guard library != nil || FolderAccess.ensure(url.deletingLastPathComponent(), to: String(localized: "rename this note", bundle: .module)) else {
             editor.setTitle(url.deletingPathExtension().lastPathComponent)
             return
         }
@@ -307,7 +307,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
     }
 
     func editor(_ editor: EditorController, mayWriteIn folder: URL) -> Bool {
-        library != nil || FolderAccess.ensure(folder, to: "keep this note's pictures and drawings next to it")
+        library != nil || FolderAccess.ensure(folder, to: String(localized: "keep this note's pictures and drawings next to it", bundle: .module))
     }
 
     /// Notes next to this one, for `[[`, or every note of its location.

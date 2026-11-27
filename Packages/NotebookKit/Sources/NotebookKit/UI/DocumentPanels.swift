@@ -17,12 +17,12 @@ struct MoveToMenu: View {
     var body: some View {
         #if os(macOS)
         Menu {
-            Text("Folders")
+            Text(String(localized: "Folders", bundle: .module))
         } label: {
-            Label("Move To", systemImage: "folder")
+            Label(String(localized: "Move To", bundle: .module), systemImage: "folder")
         }
         #else
-        Button { if let url { workspace.moving = MovingFile(url: url) } } label: { Label("Move", systemImage: "folder") }
+        Button { if let url { workspace.moving = MovingFile(url: url) } } label: { Label(String(localized: "Move", bundle: .module), systemImage: "folder") }
         #endif
     }
 }
@@ -31,12 +31,12 @@ struct MoveToMenu: View {
 struct EmptyState: View {
     var body: some View {
         ContentUnavailableView {
-            Label("No Note Open", systemImage: "doc.text")
+            Label(String(localized: "No Note Open", bundle: .module), systemImage: "doc.text")
         } description: {
             #if os(macOS)
-            Text("Pick a note in the sidebar, press ⌘N for a new one, ⌥⌘F to search or ⌘K to run a command.")
+            Text(String(localized: "Pick a note in the sidebar, press ⌘N for a new one, ⌥⌘F to search or ⌘K to run a command.", bundle: .module))
             #else
-            Text("Pick a note in the sidebar, or start a new one.")
+            Text(String(localized: "Pick a note in the sidebar, or start a new one.", bundle: .module))
             #endif
         }
     }
@@ -48,6 +48,16 @@ struct OutlinePanel: View {
     /// In a sheet titled "Outline", the list doesn't say it again.
     var showsHeader = true
 
+    private var readingSummary: String {
+        let words = workspace.stats.words == 1
+            ? String(localized: "1 word", bundle: .module)
+            : String(localized: "\(workspace.stats.words) words", bundle: .module)
+        let time = workspace.stats.readingMinutes == 1
+            ? String(localized: "1 minute read", bundle: .module)
+            : String(localized: "\(workspace.stats.readingMinutes) minutes read", bundle: .module)
+        return String(localized: "\(words) · \(time)", bundle: .module)
+    }
+
     var body: some View {
         if workspace.note == nil {
             if let url = workspace.currentURL {
@@ -55,9 +65,9 @@ struct OutlinePanel: View {
                     .id(url)
             } else {
                 ContentUnavailableView {
-                    Label("No Outline", systemImage: "list.bullet.indent")
+                    Label(String(localized: "No Outline", bundle: .module), systemImage: "list.bullet.indent")
                 } description: {
-                    Text("Notes show their headings here.")
+                    Text(String(localized: "Notes show their headings here.", bundle: .module))
                 }
             }
         } else {
@@ -65,7 +75,7 @@ struct OutlinePanel: View {
             ScrollViewReader { proxy in
                 List(selection: selection) {
                     if let url = workspace.currentURL {
-                        Section("Reminder") {
+                        Section(String(localized: "Reminder", bundle: .module)) {
                             ReminderRow(workspace: workspace, url: url)
                         }
                     }
@@ -82,18 +92,18 @@ struct OutlinePanel: View {
                                 .id(heading.id)
                         }
                     } header: {
-                        if showsHeader { Text("Outline") }
+                        if showsHeader { Text(String(localized: "Outline", bundle: .module)) }
                     }
                 }
                 .listStyle(.sidebar)
                 // VoiceOver calls a sidebar-style list "Sidebar", which is the files on the left.
-                .accessibilityLabel("Outline")
+                .accessibilityLabel(String(localized: "Outline", bundle: .module))
                 .onChange(of: workspace.currentHeading) { _, current in
                     withAnimation(Theme.quick) { proxy.scrollTo(current ?? -1) }
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                Text("\(workspace.stats.words.formatted()) \(workspace.stats.words == 1 ? "word" : "words") · \(workspace.stats.readingMinutes) min read")
+                Text(readingSummary)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
@@ -123,7 +133,7 @@ struct ReminderRow: View {
         let reminder = workspace.reminder(for: url)
         Button { isPicking = true } label: {
             Label {
-                Text(reminder?.text ?? "Remind Me…")
+                Text(reminder?.text ?? String(localized: "Remind Me…", bundle: .module))
                     .foregroundStyle(reminder == nil ? Color.secondary : Color.primary)
             } icon: {
                 Image(systemName: reminder == nil ? "bell" : "bell.fill")
@@ -168,7 +178,7 @@ struct FileInfoPanel: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
             }
-            Section("Info") {
+            Section(String(localized: "Info", bundle: .module)) {
                 ForEach(facts, id: \.0) { fact in
                     LabeledContent(fact.0, value: fact.1)
                 }
@@ -181,25 +191,25 @@ struct FileInfoPanel: View {
     private static func facts(for url: URL, place: String) async -> [(String, String)] {
         let values = try? url.resourceValues(forKeys: [.localizedTypeDescriptionKey, .fileSizeKey, .creationDateKey, .contentModificationDateKey])
         var facts: [(String, String)] = []
-        if let kind = values?.localizedTypeDescription { facts.append(("Kind", kind)) }
-        if let size = values?.fileSize { facts.append(("Size", ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file))) }
+        if let kind = values?.localizedTypeDescription { facts.append((String(localized: "Kind", bundle: .module), kind)) }
+        if let size = values?.fileSize { facts.append((String(localized: "Size", bundle: .module), ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file))) }
         let detail = await Task.detached(priority: .utility) { () -> (String, String)? in
             if url.pathExtension.lowercased() == "pdf", let pages = PDFDocument(url: url)?.pageCount {
-                return ("Pages", "\(pages)")
+                return (String(localized: "Pages", bundle: .module), "\(pages)")
             }
             if let source = CGImageSourceCreateWithURL(url as CFURL, nil),
                let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
                let width = properties[kCGImagePropertyPixelWidth] as? Int, let height = properties[kCGImagePropertyPixelHeight] as? Int {
                 // As the picture shows: orientations 5 to 8 turn it a quarter.
                 let turned = (properties[kCGImagePropertyOrientation] as? UInt32 ?? 1) >= 5
-                return ("Dimensions", turned ? "\(height) × \(width)" : "\(width) × \(height)")
+                return (String(localized: "Dimensions", bundle: .module), turned ? "\(height) × \(width)" : "\(width) × \(height)")
             }
             return nil
         }.value
         if let detail { facts.append(detail) }
-        if let created = values?.creationDate { facts.append(("Created", created.formatted(date: .abbreviated, time: .shortened))) }
-        if let modified = values?.contentModificationDate { facts.append(("Modified", modified.formatted(date: .abbreviated, time: .shortened))) }
-        if !place.isEmpty { facts.append(("Where", place)) }
+        if let created = values?.creationDate { facts.append((String(localized: "Created", bundle: .module), created.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: NotebookLocalization.locale)))) }
+        if let modified = values?.contentModificationDate { facts.append((String(localized: "Modified", bundle: .module), modified.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: NotebookLocalization.locale)))) }
+        if !place.isEmpty { facts.append((String(localized: "Where", bundle: .module), place)) }
         return facts
     }
 }

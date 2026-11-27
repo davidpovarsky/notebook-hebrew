@@ -48,8 +48,8 @@ extension Workspace {
         let panel = NSOpenPanel()
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
-        panel.prompt = "Attach"
-        panel.message = "Pictures, PDFs and other files go in the note; notes and files from your folders go in as links."
+        panel.prompt = String(localized: "Attach", bundle: .module)
+        panel.message = String(localized: "Pictures, PDFs and other files go in the note; notes and files from your folders go in as links.", bundle: .module)
         panel.beginSheetModal(for: window) { [weak editor] response in
             MainActor.assumeIsolated {
                 guard response == .OK, let editor, !panel.urls.isEmpty else { return }
