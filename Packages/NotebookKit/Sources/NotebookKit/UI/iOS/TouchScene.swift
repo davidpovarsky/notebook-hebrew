@@ -369,12 +369,14 @@ struct TouchSettings: View {
                 } footer: {
                     Text(String(localized: "Notebook reads the words in pictures, scanned PDFs and handwriting on this device, in the background, so search finds them.", bundle: .module))
                 }
-                Section {
-                    Link(destination: AppReview.writeReviewURL) {
-                        Label(String(localized: "Rate Notebook on the App Store", bundle: .module), systemImage: "star")
+                if let reviewURL = AppReview.writeReviewURL {
+                    Section {
+                        Link(destination: reviewURL) {
+                            Label(String(localized: "Rate Notebook on the App Store", bundle: .module), systemImage: "star")
+                        }
+                    } footer: {
+                        Text(String(localized: "A rating or a few words in the App Store help others find Notebook.", bundle: .module))
                     }
-                } footer: {
-                    Text(String(localized: "A rating or a few words in the App Store help others find Notebook.", bundle: .module))
                 }
                 Section {
                     LabeledContent(String(localized: "Version", bundle: .module), value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")

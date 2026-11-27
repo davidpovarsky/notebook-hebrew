@@ -30,7 +30,9 @@ public struct NotebookScene: Scene {
         .commands {
             CommandGroup(replacing: .appInfo) {
                 Button(String(localized: "About Notebook", bundle: .module)) { Acknowledgements.showAbout() }
-                Button(String(localized: "Rate Notebook on the App Store…", bundle: .module)) { AppReview.openAppStore() }
+                if AppReview.writeReviewURL != nil {
+                    Button(String(localized: "Rate Notebook on the App Store…", bundle: .module)) { AppReview.openAppStore() }
+                }
             }
             CommandGroup(replacing: .importExport) {
                 Button { workspace.chooseAppleNotesExport() } label: { Label(String(localized: "Import from Apple Notes…", bundle: .module), systemImage: "square.and.arrow.down.on.square") }

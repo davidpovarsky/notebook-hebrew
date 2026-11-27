@@ -10,7 +10,7 @@ import UIKit
 /// days, and only as you finish something: as you leave a note you wrote in, or once a to-do you ticked in To-dos has
 /// gone. Never as Notebook opens, never as you start a new note, and at most once a version and two months apart. The
 /// system shows its prompt at most three times a year, never in TestFlight, and not at all once it is turned off in
-/// the App Store's settings. Rate Notebook in the app menu on the Mac and in Settings on iPhone and iPad is always there.
+/// the App Store's settings. The menu and Settings offer a rating only when this app has its own App Store ID.
 ///
 /// Not in tests or with a library given on the command line (`start` isn't called), and not in Debug builds, where the
 /// system shows its prompt every time: `-NotebookAsksForReview YES` asks at every such moment, in any build.
@@ -18,14 +18,24 @@ import UIKit
 final class AppReview {
     static let shared = AppReview()
 
-    /// Notebook's page in the App Store, open to write a review: in the App Store app on the Mac, iPhone and iPad.
-    static let writeReviewURL: URL = {
+    /// A fork must configure its own listing. TestFlight/Ad Hoc builds with no listing offer no rating action.
+    static var appStoreID: String? {
+        guard let configured = Bundle.main.object(forInfoDictionaryKey: "NotebookAppStoreID") as? String else { return nil }
+        let identifier = configured.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !identifier.isEmpty, identifier.allSatisfy({ $0.isASCII && $0.isNumber }),
+              identifier.contains(where: { $0 != "0" }) else { return nil }
+        return identifier
+    }
+
+    /// The configured app's own page, open to write a review; never the upstream application's listing.
+    static var writeReviewURL: URL? {
+        guard let appStoreID else { return nil }
         #if os(macOS)
-        URL(string: "macappstore://apps.apple.com/app/id6823609514?action=write-review")!
+        return URL(string: "macappstore://apps.apple.com/app/id\(appStoreID)?action=write-review")
         #else
-        URL(string: "https://apps.apple.com/app/id6823609514?action=write-review")!
+        return URL(string: "https://apps.apple.com/app/id\(appStoreID)?action=write-review")
         #endif
-    }()
+    }
 
     private let defaults: UserDefaults
     private let version: String
@@ -44,7 +54,7 @@ final class AppReview {
         #if DEBUG
         self.mayAsk = mayAsk ?? false
         #else
-        self.mayAsk = mayAsk ?? true
+        self.mayAsk = mayAsk ?? (Self.appStoreID != nil)
         #endif
         record = ReviewRecord(daysUsed: defaults.stringArray(forKey: Key.daysUsed) ?? [],
                               askedVersion: defaults.string(forKey: Key.askedVersion),
@@ -96,6 +106,7 @@ final class AppReview {
 
     /// Opens Notebook's page in the App Store to write a review: Rate Notebook in the menu or in Settings.
     static func openAppStore() {
+        guard let writeReviewURL else { return }
         #if os(macOS)
         NSWorkspace.shared.open(writeReviewURL)
         #else
@@ -104,6 +115,8 @@ final class AppReview {
     }
 
     private static func showPrompt() -> Bool {
+        // Keep injected test prompts usable, but never call StoreKit for an unconfigured fork.
+        guard appStoreID != nil else { return false }
         #if os(macOS)
         // Not while another app is in front: a notification's Done, say.
         guard NSApp.isActive, let controller = (NSApp.keyWindow ?? NSApp.mainWindow)?.contentViewController else { return false }
