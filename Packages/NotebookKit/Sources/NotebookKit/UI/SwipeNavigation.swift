@@ -175,7 +175,7 @@ final class PageSwiper {
             return false
         }
         self.pending = nil
-        let direction: Direction = pending.delta.width > 0 ? .back : .forward
+        let direction: Direction = (pending.delta.width > 0) != NotebookLocalization.isRightToLeft ? .back : .forward
         guard let target = target(direction), !scrollsSideways(direction, at: event), begin(direction, to: target, scroll: pending.scroll) else { return false }
         track(event, direction)
         return true
@@ -192,7 +192,7 @@ final class PageSwiper {
             if let scrollView = current as? NSScrollView, let document = scrollView.documentView {
                 let visible = scrollView.contentView.bounds
                 let width = document.frame.width
-                if width > visible.width + 1, direction == .back ? visible.minX > 0.5 : visible.maxX < width - 0.5 { return true }
+                if width > visible.width + 1, (direction == .back) != NotebookLocalization.isRightToLeft ? visible.minX > 0.5 : visible.maxX < width - 0.5 { return true }
             }
             view = current.superview
         }
@@ -201,12 +201,13 @@ final class PageSwiper {
 
     private func track(_ event: NSEvent, _ direction: Direction) {
         var cancelled = false
+        let positive = (direction == .back) != NotebookLocalization.isRightToLeft
         event.trackSwipeEvent(options: [.lockDirection, .clampGestureAmount],
-                              dampenAmountThresholdMin: direction == .forward ? -1 : 0, max: direction == .back ? 1 : 0) { [weak self] amount, phase, isComplete, _ in
+                              dampenAmountThresholdMin: positive ? 0 : -1, max: positive ? 1 : 0) { [weak self] amount, phase, isComplete, _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
                 if phase == .cancelled { cancelled = true }
-                let progress = min(1, max(0, direction == .back ? amount : -amount))
+                let progress = min(1, max(0, positive ? amount : -amount))
                 self.stage.show(progress)
                 if isComplete { self.end(commit: !cancelled && progress > 0.5) }
             }
@@ -217,7 +218,7 @@ final class PageSwiper {
     private func takesSwipe(_ event: NSEvent) -> Bool {
         guard event.deltaX != 0, isOverPage(event) else { return false }
         // -1 is a swipe to the right, which goes back.
-        let direction: Direction = event.deltaX < 0 ? .back : .forward
+        let direction: Direction = (event.deltaX < 0) != NotebookLocalization.isRightToLeft ? .back : .forward
         guard let target = target(direction) else { return false }
         if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
             go(direction)
@@ -390,7 +391,9 @@ final class SwipeStageView: NSView {
             content.frame = snapshot?.frame(in: bounds) ?? .zero
         }
         dimming.frame = bounds
-        edgeShadow.frame = NSRect(x: -Self.shadowWidth, y: 0, width: Self.shadowWidth, height: bounds.height)
+        edgeShadow.frame = NSRect(x: NotebookLocalization.isRightToLeft ? bounds.width : -Self.shadowWidth, y: 0, width: Self.shadowWidth, height: bounds.height)
+        edgeShadow.startPoint = CGPoint(x: NotebookLocalization.isRightToLeft ? 1 : 0, y: 0.5)
+        edgeShadow.endPoint = CGPoint(x: NotebookLocalization.isRightToLeft ? 0 : 1, y: 0.5)
         place(0)
         CATransaction.commit()
     }
@@ -417,7 +420,7 @@ final class SwipeStageView: NSView {
     }
 
     private func place(_ progress: CGFloat) {
-        let width = bounds.width
+        let width = bounds.width * (NotebookLocalization.isRightToLeft ? -1 : 1)
         switch direction {
         case .back:
             upper.frame.origin.x = (width * progress).rounded()

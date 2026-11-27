@@ -238,11 +238,11 @@ struct FolderIconEditor: View {
     }
 
     private func label(of item: String) -> String {
-        tab == .symbols ? item.replacingOccurrences(of: ".", with: " ") : FolderIconCatalog.name(of: item).capitalized
+        tab == .symbols ? FolderIconCatalog.name(ofSymbol: item) : FolderIconCatalog.name(of: item).capitalized
     }
 
     private func description(of icon: FolderIcon) -> String {
-        let shape = icon.emoji.map { FolderIconCatalog.name(of: $0).capitalized } ?? icon.symbol.map { $0.replacingOccurrences(of: ".", with: " ") } ?? "folder"
+        let shape = icon.emoji.map { FolderIconCatalog.name(of: $0).capitalized } ?? icon.symbol.map { FolderIconCatalog.name(ofSymbol: $0) } ?? FolderIconCatalog.name(ofSymbol: "folder")
         return icon.color.map { "\($0.name) \(shape)" } ?? shape
     }
 

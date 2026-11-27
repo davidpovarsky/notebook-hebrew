@@ -566,8 +566,10 @@ private struct MenuKeyCatcher: NSViewRepresentable {
             case 125: onMove(1)
             case 126: onMove(-1)
             case 36, 76, 49: onActivate()
-            case 124: onOpen()
-            case 123: onBack?()
+            case 124:
+                if NotebookLocalization.isRightToLeft { onBack?() } else { onOpen() }
+            case 123:
+                if NotebookLocalization.isRightToLeft { onOpen() } else { onBack?() }
             case 53: window?.cancelOperation(nil)
             default: super.keyDown(with: event)
             }

@@ -126,70 +126,70 @@ enum FolderIconCatalog {
     /// Words a folder's name or a search can have, with the symbols and emoji that go with them. Some in German too,
     /// where folder names often are.
     private static let topics: [(words: [String], symbols: [String], emoji: [String])] = [
-        (["recipe", "cooking", "cook", "food", "kitchen", "meal", "baking", "rezept", "kochen", "essen", "küche", "backen"],
+        (["מתכון", "מתכונים", "בישול", "אוכל", "מטבח", "אפייה", "recipe", "cooking", "cook", "food", "kitchen", "meal", "baking", "rezept", "kochen", "essen", "küche", "backen"],
          ["fork.knife", "frying.pan", "birthday.cake", "carrot", "cup.and.saucer", "cooktop"], ["🍳", "🍝", "🥗", "🎂", "🍕"]),
-        (["travel", "trip", "vacation", "holiday", "journey", "reise", "urlaub", "ferien"],
+        (["נסיעה", "נסיעות", "טיול", "טיולים", "חופשה", "travel", "trip", "vacation", "holiday", "journey", "reise", "urlaub", "ferien"],
          ["airplane", "suitcase.rolling", "map", "beach.umbrella", "globe.europe.africa", "tent"], ["✈️", "🧳", "🗺️", "🏖️", "🌍"]),
-        (["photo", "picture", "image", "photography", "foto", "bild", "bilder"], ["photo", "camera", "camera.macro"], ["📷", "🖼️"]),
-        (["work", "job", "office", "business", "client", "customer", "career", "arbeit", "büro", "beruf", "kunde"],
+        (["תמונה", "תמונות", "צילום", "צילומים", "photo", "picture", "image", "photography", "foto", "bild", "bilder"], ["photo", "camera", "camera.macro"], ["📷", "🖼️"]),
+        (["עבודה", "עסק", "משרד", "לקוח", "לקוחות", "work", "job", "office", "business", "client", "customer", "career", "arbeit", "büro", "beruf", "kunde"],
          ["briefcase", "building.2", "calendar", "chart.bar", "person.2"], ["💼", "🏢", "📊"]),
-        (["project", "projekt"], ["hammer", "wrench.and.screwdriver", "puzzlepiece", "lightbulb", "target"], ["🛠️", "🧩", "🎯"]),
-        (["school", "university", "uni", "study", "studies", "class", "lecture", "course", "homework", "exam", "schule", "studium",
+        (["פרויקט", "מיזם", "project", "projekt"], ["hammer", "wrench.and.screwdriver", "puzzlepiece", "lightbulb", "target"], ["🛠️", "🧩", "🎯"]),
+        (["לימודים", "לימוד", "שיעור", "שיעורים", "בית ספר", "קורס", "מבחן", "אוניברסיטה", "school", "university", "uni", "study", "studies", "class", "lecture", "course", "homework", "exam", "schule", "studium",
           "vorlesung", "kurs", "prüfung", "hausaufgaben"],
          ["graduationcap", "book", "studentdesk", "pencil.and.ruler", "backpack"], ["🎓", "📚", "✏️", "🏫"]),
-        (["math", "maths", "mathematics", "algebra", "calculus", "statistics", "mathe", "mathematik", "analysis"],
+        (["מתמטיקה", "חשבון", "אלגברה", "סטטיסטיקה", "math", "maths", "mathematics", "algebra", "calculus", "statistics", "mathe", "mathematik", "analysis"],
          ["function", "sum", "percent", "chart.line.uptrend.xyaxis"], ["📐", "➗", "📈"]),
-        (["science", "physics", "chemistry", "biology", "research", "lab", "physik", "chemie", "biologie", "forschung"],
+        (["מדע", "מחקר", "פיזיקה", "כימיה", "ביולוגיה", "מעבדה", "science", "physics", "chemistry", "biology", "research", "lab", "physik", "chemie", "biologie", "forschung"],
          ["atom", "flask", "testtube.2", "doc.text.magnifyingglass"], ["🔬", "🧪", "⚛️"]),
-        (["home", "house", "apartment", "flat", "household", "zuhause", "haus", "wohnung", "haushalt"],
+        (["בית", "דירה", "רהיטים", "home", "house", "apartment", "flat", "household", "zuhause", "haus", "wohnung", "haushalt"],
          ["house", "sofa", "key", "lightbulb.2", "washer"], ["🏠", "🛋️", "🔑"]),
-        (["money", "finance", "budget", "tax", "bank", "bill", "invoice", "expense", "insurance", "geld", "finanzen", "steuer",
+        (["כסף", "תקציב", "מס", "חשבונית", "חשבון", "בנק", "הוצאות", "ביטוח", "money", "finance", "budget", "tax", "bank", "bill", "invoice", "expense", "insurance", "geld", "finanzen", "steuer",
           "rechnung", "versicherung"],
          ["dollarsign.circle", "eurosign.circle", "banknote", "creditcard", "chart.pie"], ["💶", "💳", "🏦"]),
-        (["health", "medical", "doctor", "therapy", "gesundheit", "arzt", "medizin"],
+        (["בריאות", "רפואה", "רופא", "טיפול", "health", "medical", "doctor", "therapy", "gesundheit", "arzt", "medizin"],
          ["heart.text.square", "cross.case", "stethoscope", "pills"], ["🩺", "💊", "❤️"]),
-        (["fitness", "gym", "sport", "workout", "training", "running", "run", "yoga", "laufen"],
+        (["כושר", "ספורט", "אימון", "ריצה", "יוגה", "fitness", "gym", "sport", "workout", "training", "running", "run", "yoga", "laufen"],
          ["dumbbell", "figure.run", "figure.yoga", "sportscourt", "soccerball"], ["🏋️", "🏃", "⚽️", "🧘"]),
-        (["music", "song", "band", "guitar", "piano", "lyrics", "musik", "lied", "lieder"],
+        (["מוזיקה", "מוסיקה", "שיר", "שירים", "נגינה", "פסנתר", "גיטרה", "music", "song", "band", "guitar", "piano", "lyrics", "musik", "lied", "lieder"],
          ["music.note", "guitars", "pianokeys", "headphones", "music.mic"], ["🎵", "🎸", "🎹", "🎧"]),
-        (["movie", "film", "video", "series", "cinema", "kino", "serie"], ["film", "tv", "popcorn", "video"], ["🎬", "🍿", "📺"]),
-        (["book", "reading", "library", "literature", "buch", "bücher", "lesen"], ["book", "books.vertical", "book.closed", "bookmark"],
+        (["סרט", "סרטים", "וידאו", "קולנוע", "סדרה", "movie", "film", "video", "series", "cinema", "kino", "serie"], ["film", "tv", "popcorn", "video"], ["🎬", "🍿", "📺"]),
+        (["ספר", "ספרים", "ספרייה", "קריאה", "ספרות", "תורה", "book", "reading", "library", "literature", "buch", "bücher", "lesen"], ["book", "books.vertical", "book.closed", "bookmark"],
          ["📚", "📖", "🔖"]),
-        (["journal", "diary", "tagebuch", "log"], ["book.closed", "pencil", "calendar"], ["📔", "✍️"]),
-        (["idea", "brainstorm", "inspiration", "idee"], ["lightbulb", "sparkles", "brain.head.profile"], ["💡", "✨", "🧠"]),
-        (["archive", "old", "archiv"], ["archivebox", "tray.full", "clock"], ["🗄️", "📦"]),
-        (["inbox", "eingang"], ["tray", "tray.and.arrow.down"], ["📥"]),
-        (["personal", "private", "me", "persönlich", "privat"], ["person", "person.crop.circle", "heart"], ["🙂", "❤️"]),
-        (["family", "kids", "children", "familie", "kinder"], ["figure.2.and.child.holdinghands", "house", "heart"], ["👪", "🏡"]),
-        (["friend", "people", "contact", "freunde", "leute"], ["person.2", "person.3", "hands.clap"], ["👫", "🤝"]),
-        (["meeting", "call", "besprechung", "termin"], ["person.3", "bubble.left.and.bubble.right", "calendar", "phone"], ["🗓️", "💬"]),
-        (["code", "coding", "programming", "dev", "development", "software", "app", "programmieren", "entwicklung"],
+        (["יומן", "זיכרונות", "journal", "diary", "tagebuch", "log"], ["book.closed", "pencil", "calendar"], ["📔", "✍️"]),
+        (["רעיון", "רעיונות", "השראה", "מחשבה", "idea", "brainstorm", "inspiration", "idee"], ["lightbulb", "sparkles", "brain.head.profile"], ["💡", "✨", "🧠"]),
+        (["ארכיון", "ישן", "ישנים", "archive", "old", "archiv"], ["archivebox", "tray.full", "clock"], ["🗄️", "📦"]),
+        (["נכנס", "דואר נכנס", "inbox", "eingang"], ["tray", "tray.and.arrow.down"], ["📥"]),
+        (["אישי", "פרטי", "personal", "private", "me", "persönlich", "privat"], ["person", "person.crop.circle", "heart"], ["🙂", "❤️"]),
+        (["משפחה", "ילדים", "ילד", "ילדה", "family", "kids", "children", "familie", "kinder"], ["figure.2.and.child.holdinghands", "house", "heart"], ["👪", "🏡"]),
+        (["חבר", "חברים", "אנשים", "קשר", "friend", "people", "contact", "freunde", "leute"], ["person.2", "person.3", "hands.clap"], ["👫", "🤝"]),
+        (["פגישה", "פגישות", "שיחה", "שיחות", "meeting", "call", "besprechung", "termin"], ["person.3", "bubble.left.and.bubble.right", "calendar", "phone"], ["🗓️", "💬"]),
+        (["קוד", "תכנות", "פיתוח", "תוכנה", "אפליקציה", "code", "coding", "programming", "dev", "development", "software", "app", "programmieren", "entwicklung"],
          ["chevron.left.forwardslash.chevron.right", "terminal", "curlybraces", "hammer", "cpu"], ["💻", "⌨️", "🤖"]),
-        (["design", "art", "drawing", "sketch", "illustration", "kunst", "zeichnung", "skizze"],
+        (["עיצוב", "אמנות", "איור", "ציור", "סקיצה", "design", "art", "drawing", "sketch", "illustration", "kunst", "zeichnung", "skizze"],
          ["paintbrush", "paintpalette", "pencil.and.scribble", "eyedropper"], ["🎨", "🖌️", "✏️"]),
-        (["writing", "draft", "blog", "essay", "story", "text", "schreiben", "entwurf"], ["pencil", "square.and.pencil", "doc.text", "note.text"],
+        (["כתיבה", "טיוטה", "סיפור", "מאמר", "טקסט", "writing", "draft", "blog", "essay", "story", "text", "schreiben", "entwurf"], ["pencil", "square.and.pencil", "doc.text", "note.text"],
          ["✍️", "📝"]),
-        (["garden", "plant", "nature", "garten", "pflanze", "natur"], ["leaf", "tree", "camera.macro", "sun.max"], ["🌱", "🌻", "🌳"]),
-        (["pet", "dog", "cat", "animal", "haustier", "hund", "katze", "tier"], ["pawprint", "dog", "cat", "bird"], ["🐶", "🐱", "🐾"]),
-        (["car", "vehicle", "auto"], ["car", "car.side", "fuelpump", "ev.charger"], ["🚗"]),
-        (["game", "gaming", "play", "spiel", "spiele"], ["gamecontroller", "puzzlepiece", "dice"], ["🎮", "🎲", "🧩"]),
-        (["shopping", "grocery", "groceries", "einkaufen", "einkauf"], ["cart", "bag", "basket"], ["🛒", "🛍️"]),
-        (["gift", "present", "birthday", "geschenk", "geburtstag"], ["gift", "birthday.cake", "party.popper"], ["🎁", "🎂", "🎉"]),
-        (["event", "party", "wedding", "fest", "feier", "hochzeit"], ["party.popper", "balloon", "calendar"], ["🎉", "🥂", "💍"]),
-        (["calendar", "plan", "planning", "schedule", "kalender", "planung"], ["calendar", "clock", "checklist"], ["📅", "🗓️"]),
-        (["todo", "task", "aufgabe"], ["checklist", "checkmark.circle", "list.bullet.clipboard"], ["✅", "📋"]),
-        (["language", "vocabulary", "german", "english", "french", "spanish", "sprache", "vokabeln", "deutsch", "englisch",
+        (["גינה", "צמח", "צמחים", "טבע", "garden", "plant", "nature", "garten", "pflanze", "natur"], ["leaf", "tree", "camera.macro", "sun.max"], ["🌱", "🌻", "🌳"]),
+        (["חיה", "חיות", "כלב", "חתול", "pet", "dog", "cat", "animal", "haustier", "hund", "katze", "tier"], ["pawprint", "dog", "cat", "bird"], ["🐶", "🐱", "🐾"]),
+        (["מכונית", "רכב", "car", "vehicle", "auto"], ["car", "car.side", "fuelpump", "ev.charger"], ["🚗"]),
+        (["משחק", "משחקים", "game", "gaming", "play", "spiel", "spiele"], ["gamecontroller", "puzzlepiece", "dice"], ["🎮", "🎲", "🧩"]),
+        (["קניות", "מצרכים", "shopping", "grocery", "groceries", "einkaufen", "einkauf"], ["cart", "bag", "basket"], ["🛒", "🛍️"]),
+        (["מתנה", "מתנות", "יום הולדת", "gift", "present", "birthday", "geschenk", "geburtstag"], ["gift", "birthday.cake", "party.popper"], ["🎁", "🎂", "🎉"]),
+        (["אירוע", "מסיבה", "חתונה", "event", "party", "wedding", "fest", "feier", "hochzeit"], ["party.popper", "balloon", "calendar"], ["🎉", "🥂", "💍"]),
+        (["לוח שנה", "תכנון", "תוכנית", "יומן", "calendar", "plan", "planning", "schedule", "kalender", "planung"], ["calendar", "clock", "checklist"], ["📅", "🗓️"]),
+        (["משימה", "משימות", "לביצוע", "todo", "task", "aufgabe"], ["checklist", "checkmark.circle", "list.bullet.clipboard"], ["✅", "📋"]),
+        (["שפה", "שפות", "מילים", "עברית", "אנגלית", "גרמנית", "language", "vocabulary", "german", "english", "french", "spanish", "sprache", "vokabeln", "deutsch", "englisch",
           "französisch", "spanisch"],
          ["character.book.closed", "globe", "bubble.left.and.bubble.right"], ["🗣️", "🌐"]),
-        (["weather", "wetter"], ["cloud.sun", "sun.max", "cloud.rain", "snowflake"], ["☀️", "🌦️"]),
-        (["document", "paper", "form", "contract", "dokument", "unterlagen", "vertrag", "formular"],
+        (["מזג אוויר", "שמש", "גשם", "weather", "wetter"], ["cloud.sun", "sun.max", "cloud.rain", "snowflake"], ["☀️", "🌦️"]),
+        (["מסמך", "מסמכים", "נייר", "טופס", "חוזה", "document", "paper", "form", "contract", "dokument", "unterlagen", "vertrag", "formular"],
          ["doc.text", "doc.richtext", "signature", "paperclip"], ["📄", "📎", "🗂️"]),
-        (["settings", "config", "admin", "einstellungen"], ["gearshape", "gearshape.2", "wrench.and.screwdriver"], ["⚙️"]),
-        (["security", "password", "secret", "sicherheit", "passwort", "geheim"], ["lock", "key", "shield"], ["🔒", "🔑"]),
-        (["mail", "letter", "post", "brief"], ["envelope", "paperplane"], ["✉️", "📫"]),
-        (["news", "nachrichten", "zeitung"], ["newspaper", "megaphone"], ["📰"]),
-        (["podcast", "radio", "audio"], ["mic", "waveform", "radio", "headphones"], ["🎙️", "🎧"]),
-        (["star", "favorite", "favourite", "important", "wichtig", "favorit"], ["star", "sparkles", "flag", "exclamationmark.triangle"],
+        (["הגדרות", "ניהול", "settings", "config", "admin", "einstellungen"], ["gearshape", "gearshape.2", "wrench.and.screwdriver"], ["⚙️"]),
+        (["אבטחה", "סיסמה", "סוד", "security", "password", "secret", "sicherheit", "passwort", "geheim"], ["lock", "key", "shield"], ["🔒", "🔑"]),
+        (["דואר", "מכתב", "mail", "letter", "post", "brief"], ["envelope", "paperplane"], ["✉️", "📫"]),
+        (["חדשות", "עיתון", "news", "nachrichten", "zeitung"], ["newspaper", "megaphone"], ["📰"]),
+        (["פודקאסט", "רדיו", "שמע", "podcast", "radio", "audio"], ["mic", "waveform", "radio", "headphones"], ["🎙️", "🎧"]),
+        (["כוכב", "מועדף", "מועדפים", "חשוב", "star", "favorite", "favourite", "important", "wichtig", "favorit"], ["star", "sparkles", "flag", "exclamationmark.triangle"],
          ["⭐️", "❗️"]),
     ]
 
@@ -254,7 +254,7 @@ enum FolderIconCatalog {
     private static let searchableSymbols: [(item: String, about: [String])] = {
         var about: [String: [String]] = [:]
         for group in symbolGroups {
-            for symbol in group.items { about[symbol, default: symbol.split(separator: ".").map(String.init)] += words(in: group.title) }
+            for symbol in group.items { about[symbol, default: symbol.split(separator: ".").map(String.init)] += words(in: group.title) + words(in: name(ofSymbol: symbol)) }
         }
         for topic in topics {
             for symbol in topic.symbols where about[symbol] != nil { about[symbol]? += topic.words }
@@ -272,7 +272,7 @@ enum FolderIconCatalog {
                 return
             }
             index[emoji] = list.count
-            list.append((emoji, words(in: name(of: emoji)) + (group.map(words) ?? [])))
+            list.append((emoji, words(in: name(of: emoji)) + words(in: unicodeName(of: emoji)) + (group.map(words) ?? [])))
         }
         for group in emojiGroups {
             for emoji in group.items { add(emoji, group: group.title) }
@@ -295,11 +295,25 @@ enum FolderIconCatalog {
 
     /// An emoji's name: Unicode's ("SLICE OF PIZZA"), or a flag's country.
     static func name(of emoji: String) -> String {
+        let fallback = unicodeName(of: emoji)
+        guard NotebookLocalization.locale.language.languageCode?.identifier == "he" else { return fallback }
+        // Hebrew names from Unicode CLDR release 48; the data's Unicode-3.0 notice is in Acknowledgements.
+        let key = "Emoji: " + emoji.replacingOccurrences(of: "\u{FE0F}", with: "")
+        return Bundle.module.localizedString(forKey: key, value: fallback, table: nil)
+    }
+
+    static func name(ofSymbol symbol: String) -> String {
+        let fallback = symbol.replacingOccurrences(of: ".", with: " ")
+        guard NotebookLocalization.locale.language.languageCode?.identifier == "he" else { return fallback }
+        return Bundle.module.localizedString(forKey: "Symbol: " + symbol, value: fallback, table: nil)
+    }
+
+    private static func unicodeName(of emoji: String) -> String {
         let scalars = emoji.unicodeScalars
         let indicators = scalars.compactMap { (0x1F1E6...0x1F1FF).contains($0.value) ? Character(Unicode.Scalar($0.value - 0x1F1E6 + 65)!) : nil }
         if indicators.count == 2, scalars.count == 2 {
             let code = String(indicators)
-            return [Locale.current.localizedString(forRegionCode: code), Locale(identifier: "en").localizedString(forRegionCode: code), code]
+            return [NotebookLocalization.locale.localizedString(forRegionCode: code), Locale(identifier: "en").localizedString(forRegionCode: code), code]
                 .compactMap { $0 }.joined(separator: " ") + String(localized: " flag", bundle: .module)
         }
         return scalars.compactMap { scalar -> String? in

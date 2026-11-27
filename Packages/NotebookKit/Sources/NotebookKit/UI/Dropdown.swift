@@ -59,6 +59,8 @@ enum Dropdown {
         let close: () -> Void = { if let panel = handle.panel { Dropdown.close(panel) } }
         let radius = cornerRadius
         let root = content(close)
+            .environment(\.locale, NotebookLocalization.locale)
+            .environment(\.layoutDirection, NotebookLocalization.isRightToLeft ? .rightToLeft : .leftToRight)
             // What fields and lit rows inside round their corners along: `ConcentricRectangle`.
             .containerShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(Color.theme(Theme.popoverBorder).opacity(0.35), lineWidth: 0.5))
@@ -78,7 +80,7 @@ enum Dropdown {
         case .below, .above:
             // Under the anchor, left edges in line, or right edges for a button at the right of its window, as the
             // toolbar's ••• is; above it when asked or when there's no room below.
-            origin = NSPoint(x: anchor.minX - 4, y: anchor.minY - 4 - size.height)
+            origin = NSPoint(x: NotebookLocalization.isRightToLeft ? anchor.maxX + 4 - size.width : anchor.minX - 4, y: anchor.minY - 4 - size.height)
             if !(window is DropdownPanel), anchor.midX > window.frame.minX + window.frame.width * 0.6 { origin.x = anchor.maxX + 4 - size.width }
             if placement == .above || origin.y < screen.minY + 4 { origin.y = anchor.maxY + 4 }
             // Neither: as high as there is room for.
@@ -86,12 +88,17 @@ enum Dropdown {
         case .trailing:
             // Right of the row, its first row level with it (the panel has 6 pt above its rows); left of it when
             // there's no room on the right.
-            origin = NSPoint(x: anchor.maxX + 6, y: anchor.maxY + 6 - size.height)
-            if origin.x + size.width > screen.maxX - 4 { origin.x = anchor.minX - 6 - size.width }
+            if NotebookLocalization.isRightToLeft {
+                origin = NSPoint(x: anchor.minX - 6 - size.width, y: anchor.maxY + 6 - size.height)
+                if origin.x < screen.minX + 4 { origin.x = anchor.maxX + 6 }
+            } else {
+                origin = NSPoint(x: anchor.maxX + 6, y: anchor.maxY + 6 - size.height)
+                if origin.x + size.width > screen.maxX - 4 { origin.x = anchor.minX - 6 - size.width }
+            }
             origin.y = min(max(origin.y, screen.minY + 8), screen.maxY - 8 - size.height)
         case .pointer:
             // A right-click menu: its top left corner at the pointer, or its bottom left where there's no room below.
-            origin = NSPoint(x: anchor.minX, y: anchor.minY - size.height)
+            origin = NSPoint(x: NotebookLocalization.isRightToLeft ? anchor.maxX - size.width : anchor.minX, y: anchor.minY - size.height)
             if origin.y < screen.minY + 4 { origin.y = min(anchor.minY, screen.maxY - 4 - size.height) }
             if origin.y < screen.minY + 4 { origin.y = screen.minY + 4 }
         }
@@ -110,7 +117,8 @@ enum Dropdown {
         let edge = opensUpward ? origin.y : origin.y + size.height
         hosting.onFittingSizeChange = { [weak panel] fitting in
             guard let panel, fitting.height > 0 else { return }
-            let frame = NSRect(x: panel.frame.minX, y: opensUpward ? edge : edge - fitting.height, width: fitting.width, height: fitting.height)
+            let x = NotebookLocalization.isRightToLeft ? panel.frame.maxX - fitting.width : panel.frame.minX
+            let frame = NSRect(x: x, y: opensUpward ? edge : edge - fitting.height, width: fitting.width, height: fitting.height)
             panel.setFrame(frame, display: true, animate: false)
         }
         // The window's look, and with it the app's when the window has none of its own: it changes with the app's.

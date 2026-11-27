@@ -126,7 +126,7 @@ public struct NotebookScene: Scene {
                 Button {
                     workspace.inMainWindow { withAnimation(Theme.spring) { workspace.isOutlineVisible.toggle() } }
                 } label: {
-                    Label(workspace.isOutlineVisible ? String(localized: "Hide Outline", bundle: .module) : String(localized: "Show Outline", bundle: .module), systemImage: "sidebar.right")
+                    Label(workspace.isOutlineVisible ? String(localized: "Hide Outline", bundle: .module) : String(localized: "Show Outline", bundle: .module), systemImage: NotebookLocalization.isRightToLeft ? "sidebar.left" : "sidebar.right")
                 }
                 .keyboardShortcut("i", modifiers: [.command, .control])
                 .disabled(workspace.locations.isEmpty || workspace.showsTodos || workspace.showsFavorites)
