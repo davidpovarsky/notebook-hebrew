@@ -8,6 +8,8 @@ The fork uses its own bundle IDs, shared group, iCloud container and widget URL 
 
 Localization source lives in `Tools/Localization/*-he.json`; run `python3 Tools/Localization/generate.py` after changing it and `--check` to verify tables and format arguments. The same tables are packaged in the app, all four extensions, NotebookKit and NotebookCapture. `HebrewEditorTests`, `HebrewReminderTimeParserTests`, `HebrewCoreLocalizationTests` and `HebrewLocalizationUITests` cover the new behavior; existing table and editor-smoothness checks cover regressions. Native build/test and delivery evidence is recorded separately in the release receipts; adding tests does not mean they passed.
 
+**Validation and delivery:** see the [Hebrew localization report](Documentation/Hebrew-Localization.md) for the exact tested source, native test results, screenshots and current Apple signing requirements. The localized build is not yet available through TestFlight or as a verified signed IPA.
+
 ---
 
 <p align="center">
@@ -793,11 +795,11 @@ that takes a moment. Until then nothing can be typed into it, so nothing is save
 ### Build and run
 
 ```bash
-git clone https://github.com/lukaskaibel/notebook.git
+git clone https://github.com/davidpovarsky/notebook-hebrew.git
 ```
 
 ```bash
-open notebook/Notebook.xcodeproj
+open notebook-hebrew/Notebook.xcodeproj
 ```
 
 Choose the **Notebook** scheme, then **My Mac** or an iPhone or iPad simulator as the destination, and press ⌘R. A local
@@ -1149,36 +1151,18 @@ long search takes, and `index` when after launch the kept index was read, search
 checked, and how many notes that read. macOS shows notifications only from an app in a lasting place, not from one in
 `/tmp`.
 
-Builds for TestFlight are made and uploaded with [fastlane](https://fastlane.tools), signed in with an App Store
-Connect API key, so Xcode needs no account. Copy `fastlane/.env.secret.example` to `fastlane/.env.secret` (it stays out
-of git) and fill in the key and your team, run `bundle install` once, and then upload the iPhone and iPad app, the Mac
-app or both:
+### Distribution of the Hebrew fork
 
-```bash
-bundle exec fastlane ios beta
-```
+The current Hebrew candidate is built with the `Notebook` scheme and the `AppStore` configuration, using the fork's
+bundle IDs, shared App Group and iCloud container. The [Hebrew localization report](Documentation/Hebrew-Localization.md)
+records the exact tested source, successful unsigned device archive, and remaining signing and App Store Connect setup.
+It is not yet available as a signed IPA or through TestFlight. A valid distribution certificate, profiles containing
+all required entitlements, and the fork's own App Store Connect app record are needed before upload.
 
-The App Store listing is kept here too: its texts in `fastlane/metadata`, the age rating in `fastlane/rating.json` and
-the screenshots in `Design/screenshots/app-store`, taken on the sample notes by `bundle exec fastlane screenshots`.
-`bundle exec fastlane metadata` uploads them, `submit` sends the newest builds TestFlight has for review (or the one
-`build:2026.1029.1432` names, when newer ones already hold work for the next version), and `release` builds, uploads
-and submits in one go. The header and search-result videos of iOS 27 and the app previews are made by
-`Tools/app-store-media.sh`, `Tools/app-store-previews.sh` and `Tools/mac-app-store-preview.sh`, and
-`bundle exec fastlane store_media` checks them against App Store Connect's specs and uploads them.
-[Design/app-store.md](Design/app-store.md) lists what is set once in App Store Connect, and why the answers are what
-they are.
-
-Every change to the app on `main` also goes to TestFlight by itself, for the iPhone and iPad and for the Mac:
-[`.github/workflows/testflight.yml`](.github/workflows/testflight.yml) runs `ios beta` and `mac beta` on GitHub side by
-side, signed with certificates made for it (the workflow lists the secrets it needs). There the Mac app is signed for
-the App Store from the start, so the Macs GitHub runs it on don't have to be registered with the team. A TestFlight
-build carries the version it's on its way to and the date and time in Germany: `1.0.0 (2026.1017.1047)` is the build of
-17 October 2026 at 10:47, and once `v1.0.0` is tagged, the builds after it are `1.1.0`. Its "What to Test" names the
-commit.
-
-The team's own testers get every build straight away; the external testers in the TestFlight group "Family and
-friends" get it once Apple's Beta App Review has passed it. That group, its test information and the reviewer's contact
-are set up on App Store Connect.
+The inherited `fastlane` files, store metadata and `Design/app-store.md` still describe the upstream app and its
+identifiers. They are retained as upstream reference and are not the configured release pipeline for this fork.
+GitHub Actions is disabled in this fork while its release pipeline is configured separately. The inherited workflow
+files remain unchanged; they must be adapted to the fork's identifiers, team and release process before Actions is enabled.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes.
 
