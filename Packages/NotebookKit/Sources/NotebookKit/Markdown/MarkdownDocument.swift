@@ -245,7 +245,7 @@ public enum TaskMark: Hashable, Sendable {
     public var name: String {
         switch self {
         case .open: String(localized: "To Do", bundle: .module)
-        case .done: String(localized: "Done", bundle: .module)
+        case .done: String(localized: "Completed", bundle: .module)
         case .inProgress: String(localized: "In Progress", bundle: .module)
         case .cancelled: String(localized: "Cancelled", bundle: .module)
         case .other(let character):

@@ -70,7 +70,7 @@ final class ReminderNotifications: NSObject, UNUserNotificationCenterDelegate {
         let center = UNUserNotificationCenter.current()
         center.delegate = shared
         let later = UNNotificationAction(identifier: laterAction, title: String(localized: "Remind Me in 1 Hour", bundle: .module), options: [], icon: UNNotificationActionIcon(systemImageName: "clock"))
-        let done = UNNotificationAction(identifier: doneAction, title: String(localized: "Done", bundle: .module), options: [], icon: UNNotificationActionIcon(systemImageName: "checkmark"))
+        let done = UNNotificationAction(identifier: doneAction, title: String(localized: "Mark as Done", bundle: .module), options: [], icon: UNNotificationActionIcon(systemImageName: "checkmark"))
         center.setNotificationCategories([UNNotificationCategory(identifier: category, actions: [later, done], intentIdentifiers: [], options: [])])
     }
 

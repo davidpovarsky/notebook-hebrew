@@ -739,7 +739,7 @@ public final class Workspace: NSObject {
     /// Try Sample Notes: made-up notes, pictures, a drawing and PDFs in a new folder Sample Notes in `folder`, which
     /// becomes a location of its own. They are written off the main thread and show once they are there.
     func addSampleNotes(in folder: URL) {
-        let url = folder.appendingPathComponent("Sample Notes", isDirectory: true)
+        let url = folder.appendingPathComponent(String(localized: "Sample Notes", bundle: .module), isDirectory: true)
         Task {
             let made = await Task.detached(priority: .userInitiated) { DemoLibrary.create(at: url) }.value
             if made { DemoLibrary.keepVersions(at: url) }

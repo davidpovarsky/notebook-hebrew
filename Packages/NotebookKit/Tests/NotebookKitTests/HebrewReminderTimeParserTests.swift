@@ -41,6 +41,8 @@ final class HebrewReminderTimeParserTests: XCTestCase {
         XCTAssertEqual(read("בעוד חצי שעה").first?.date, date(26, 11, 14, 40))
         XCTAssertEqual(read("בעוד יומיים").first?.date, date(28))
         XCTAssertEqual(read("בעוד שני ימים").first?.date, date(28))
+        XCTAssertEqual(read("בעוד שני חודשים").first?.date,
+                       calendar.date(from: DateComponents(year: 2027, month: 1, day: 26, hour: 9)))
     }
 
     func testHebrewMonthsAndNumericDates() {

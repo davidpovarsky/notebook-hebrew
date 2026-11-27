@@ -49,7 +49,8 @@ struct TodoDatePicker: View {
         let today = calendar.startOfDay(for: now)
         var days: [(String, String, Date?)] = [(String(localized: "Today", bundle: .module), "star", today), (String(localized: "Tomorrow", bundle: .module), "sunrise", calendar.date(byAdding: .day, value: 1, to: today))]
         if let weekend = calendar.nextWeekend(startingAfter: today)?.start { days.append((String(localized: "This Weekend", bundle: .module), "sofa", weekend)) }
-        days.append((String(localized: "Next Week", bundle: .module), "calendar", calendar.nextDate(after: today, matching: DateComponents(weekday: 2), matchingPolicy: .nextTime)))
+        let firstWeekday = NotebookLocalization.language == "he" ? calendar.firstWeekday : 2
+        days.append((String(localized: "Next Week", bundle: .module), "calendar", calendar.nextDate(after: today, matching: DateComponents(weekday: firstWeekday), matchingPolicy: .nextTime)))
         var rows = days.compactMap { title, symbol, day -> PickRow? in
             guard let day else { return nil }
             let new = TodoDue(day, time: false).at(hour: due?.hour, minute: due?.minute)

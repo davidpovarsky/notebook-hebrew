@@ -221,7 +221,7 @@ public struct TodoField: Hashable, Sendable {
         case .scheduled: return day(String(localized: "Scheduled", bundle: .module))
         case .start: return day(String(localized: "Starts", bundle: .module))
         case .created: return day(String(localized: "Created", bundle: .module))
-        case .done: return day(String(localized: "Done", bundle: .module))
+        case .done: return day(String(localized: "Completed", bundle: .module))
         case .cancelled: return day(String(localized: "Cancelled", bundle: .module))
         case .priority:
             switch value.lowercased() {
