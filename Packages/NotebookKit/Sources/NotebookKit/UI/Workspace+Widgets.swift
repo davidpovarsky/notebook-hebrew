@@ -413,8 +413,8 @@ extension Workspace {
 
     /// Opens what a tap in a widget asks for: To-dos, a to-do in its note, or a note chosen in a widget.
     func openFromWidget(_ url: URL) -> Bool {
-        // By its components: `URL.path` of "notebook-widget:todos" is empty on iOS.
-        guard url.scheme == "notebook-widget", let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return false }
+        // By its components: `URL.path` of "notebook-hebrew-widget:todos" is empty on iOS.
+        guard url.scheme == "notebook-hebrew-widget", let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return false }
         let query = Dictionary(components.queryItems?.map { ($0.name, $0.value ?? "") } ?? []) { a, _ in a }
         switch components.path {
         case "todos":
@@ -459,7 +459,7 @@ final class WidgetKeeping {
     /// The notes shown read again a moment after files changed.
     var refresh: DispatchWorkItem?
 
-    nonisolated private let queue = DispatchQueue(label: "com.lukaskbl.Notebook.widgets", qos: .utility)
+    nonisolated private let queue = DispatchQueue(label: "com.davidpovarsky.NotebookHebrew.widgets", qos: .utility)
 
     /// Asks the Note widgets which notes they show, by their IDs: nil when they can't say, and then none of the notes
     /// goes. Tests answer for them.

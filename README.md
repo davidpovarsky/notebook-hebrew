@@ -1,3 +1,15 @@
+# Notebook Hebrew — מחברת בעברית
+
+This fork of [Lukas Kaibel’s Notebook](https://github.com/lukaskaibel/notebook) adds Hebrew throughout the app, widgets, sharing, Shortcuts, accessibility and system permission prompts, with content-aware right-to-left editing. It keeps the original GPL-3.0 license and notices. The corresponding source for this build is maintained at [davidpovarsky/notebook-hebrew](https://github.com/davidpovarsky/notebook-hebrew).
+
+**עברית:** בחרו עברית בשפת האפליקציה בהגדרות המכשיר. הממשק מסתדר מימין לשמאל; כיוון כל פסקה נקבע לפי התוכן שלה. קוד, כתובות ונוסחאות נשארים בכיוון המתאים. האפשרות ״התנסות בפתקים לדוגמה״ יוצרת ספריית דוגמה בעברית. אפשר להמשיך להשתמש באפליקציה באנגלית.
+
+The fork uses its own bundle IDs, shared group, iCloud container and widget URL scheme so it can coexist with the original. The app is called **מחברת** in Hebrew and **Notebook Hebrew** in English. Original upstream screenshots and App Store links below describe the upstream release, not this fork’s distribution.
+
+Localization source lives in `Tools/Localization/*-he.json`; run `python3 Tools/Localization/generate.py` after changing it and `--check` to verify tables and format arguments. The same tables are packaged in the app, all four extensions, NotebookKit and NotebookCapture. `HebrewEditorTests`, `HebrewReminderTimeParserTests`, `HebrewCoreLocalizationTests` and `HebrewLocalizationUITests` cover the new behavior; existing table and editor-smoothness checks cover regressions. Native build/test and delivery evidence is recorded separately in the release receipts; adding tests does not mean they passed.
+
+---
+
 <p align="center">
   <img src="Design/icon.png" width="128" height="128" alt="Notebook app icon">
 </p>

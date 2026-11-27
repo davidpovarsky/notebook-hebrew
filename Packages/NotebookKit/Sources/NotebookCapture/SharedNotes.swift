@@ -119,7 +119,7 @@ public enum SharedNotes {
     }
 
     /// Posted to every process when a note is left, for the app to write it at once if it runs.
-    public static let notification = "com.lukaskbl.Notebook.sharedNote" as CFString
+    public static let notification = "com.davidpovarsky.NotebookHebrew.sharedNote" as CFString
 
     // MARK: - Where a note can go
 

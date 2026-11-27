@@ -7,6 +7,11 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Added
 
+- Hebrew localization throughout Notebook and its extensions, including menus, settings, errors, accessibility, Shortcuts, permission prompts, emoji labels and sample notes. English remains available.
+- Content-aware bidirectional editing for Hebrew and mixed-language notes, including RTL lists, checkboxes, heading margins and table carets, while preserving code, URLs and the exact saved Markdown.
+- Hebrew natural-language reminder dates, localized recurring-task labels and right-aligned notebook-paper margins for new Hebrew handwritten notes.
+
+
 - Deleting a note with something in it now asks first, on the Mac, iPhone and iPad, from a menu, a swipe, ⌘⌫ or ⌘K, and
   the note stays where it is until you answer. An empty note, or one with only spaces, goes right away as before, and
   so does a handwritten note with nothing on its page. Turn off Ask before deleting notes in Settings to delete every

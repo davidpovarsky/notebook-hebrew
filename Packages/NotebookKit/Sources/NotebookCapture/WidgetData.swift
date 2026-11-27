@@ -160,7 +160,7 @@ public enum WidgetData {
     }
 
     /// Posted when a to-do was ticked in a widget.
-    public static let notification = "com.lukaskbl.Notebook.widgetTick" as CFString
+    public static let notification = "com.davidpovarsky.NotebookHebrew.widgetTick" as CFString
 
     // MARK: - Notes
 
@@ -289,7 +289,7 @@ public enum WidgetData {
     // MARK: - Opening the app
 
     /// What a tap in a widget opens: To-dos, a to-do in its note, or a note chosen in a widget.
-    public static let todosURL = URL(string: "notebook-widget:todos")!
+    public static let todosURL = URL(string: "notebook-hebrew-widget:todos")!
 
     public static func url(todo row: TodoRow) -> URL {
         url("todo", ["path": row.path, "line": String(row.line), "source": row.source])
@@ -299,7 +299,7 @@ public enum WidgetData {
 
     private static func url(_ path: String, _ query: [String: String]) -> URL {
         var components = URLComponents()
-        components.scheme = "notebook-widget"
+        components.scheme = "notebook-hebrew-widget"
         components.path = path
         components.queryItems = query.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }
         return components.url!

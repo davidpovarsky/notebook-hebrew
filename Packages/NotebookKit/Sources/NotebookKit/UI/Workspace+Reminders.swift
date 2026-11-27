@@ -286,7 +286,7 @@ extension Workspace {
     #if os(iOS)
     /// What the iPhone and iPad do when the system gives them time in the background: take in the reminders set on
     /// another device, which iOS doesn't wake an app for, and schedule them.
-    static let reminderRefreshTask = "com.lukaskbl.Notebook.reminders"
+    static let reminderRefreshTask = "com.davidpovarsky.NotebookHebrew.reminders"
 
     func refreshRemindersInBackground() async {
         start()

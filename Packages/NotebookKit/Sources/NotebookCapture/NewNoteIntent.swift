@@ -24,7 +24,7 @@ public struct NewNoteIntent: AppIntent {
 
     /// What a tap on a New Note widget opens Notebook with where the system doesn't run the intent: on the Lock Screen
     /// of a locked iPhone it only opens the app. The app makes the note for it all the same (`QuickCapture`).
-    public static let widgetURL = URL(string: "notebook-widget:new-note")!
+    public static let widgetURL = URL(string: "notebook-hebrew-widget:new-note")!
 
     public init() {}
 
