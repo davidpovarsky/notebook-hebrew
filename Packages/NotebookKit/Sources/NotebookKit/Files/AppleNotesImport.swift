@@ -339,7 +339,7 @@ enum AppleNotesImport {
             let inside = AppleNotesImport.key(target)
             let picked = AppleNotesImport.key(source)
             if isFolder(source), inside == picked || inside.hasPrefix(picked + "/") {
-                problem(source, "the folder the notes go into is in it")
+                problem(source, String(localized: "the folder the notes go into is in it", bundle: .module))
                 return nil
             }
             guard let item = read(source) else { return nil }
@@ -388,7 +388,7 @@ enum AppleNotesImport {
             case .folder(let url, let items, let attachments):
                 let name = FileOperations.fileName(from: url.lastPathComponent)
                 guard let made = FileOperations.createFolder(in: folder, name: name.isEmpty ? String(localized: "Folder", bundle: .module) : name) else {
-                    problem(url, "couldn’t be made in “\(folder.lastPathComponent)”, with what is in it")
+                    problem(url, String(localized: "couldn’t be made in “\(folder.lastPathComponent)”, with what is in it", bundle: .module))
                     return nil
                 }
                 if FileNode.samePath(folder, target) { added.append(made) }
@@ -435,7 +435,7 @@ enum AppleNotesImport {
                 done = (try? FileManager.default.copyItem(at: from, to: to)) != nil
             }
             guard done else {
-                problem(file, "couldn’t be copied")
+                problem(file, String(localized: "couldn’t be copied", bundle: .module))
                 return nil
             }
             if FileNode.samePath(folder, target) { added.append(destination) }
@@ -447,7 +447,7 @@ enum AppleNotesImport {
                 let plannedKey = planned.path
                 guard let text = FileOperations.read(source, coordinator: NSFileCoordinator()) else {
                     failed.insert(plannedKey)
-                    problem(source, "couldn’t be read")
+                    problem(source, String(localized: "couldn’t be read", bundle: .module))
                     continue
                 }
                 let title = source.deletingPathExtension().lastPathComponent
@@ -466,7 +466,7 @@ enum AppleNotesImport {
                 }
                 guard outcome == .written else {
                     failed.insert(plannedKey)
-                    problem(source, "couldn’t be written")
+                    problem(source, String(localized: "couldn’t be written", bundle: .module))
                     continue
                 }
                 written[plannedKey] = destination
@@ -531,7 +531,7 @@ enum AppleNotesImport {
             // Taken care of here, copied or not: it isn't copied again, loose, with the files nothing links to.
             linked.insert(key)
             guard let name = asset(file, in: destination.deletingLastPathComponent()) else {
-                problem(file, "couldn’t be copied for “\(destination.deletingPathExtension().lastPathComponent)”")
+                problem(file, String(localized: "couldn’t be copied for “\(destination.deletingPathExtension().lastPathComponent)”", bundle: .module))
                 return nil
             }
             return .asset(LinkUpdate.encoded(".assets/" + name), isPicture: AppleNotesImport.isPicture(name))

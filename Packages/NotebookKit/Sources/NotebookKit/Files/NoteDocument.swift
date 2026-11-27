@@ -797,7 +797,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         } else if isClosed {
             keepBoth()
         } else {
-            conflict = Conflict(otherText: disk, source: "another device", date: self.modified)
+            conflict = Conflict(otherText: disk, source: String(localized: "another device", bundle: .module), date: self.modified)
         }
     }
 
@@ -855,7 +855,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// This Mac's or device's name, as the Finder and the Files app say it.
     private static var deviceName: String {
         #if os(macOS)
-        (SCDynamicStoreCopyComputerName(nil, nil) as String?) ?? "this Mac"
+        (SCDynamicStoreCopyComputerName(nil, nil) as String?) ?? String(localized: "this Mac", bundle: .module)
         #else
         UIDevice.current.name
         #endif
@@ -870,7 +870,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         Self.fileQueue.addOperation {
             guard let versions = NSFileVersion.unresolvedConflictVersionsOfItem(at: url), let other = versions.first,
                   let otherText = Self.read(other.url) else { return }
-            let found = Conflict(otherText: otherText, source: other.localizedNameOfSavingComputer ?? "another device", date: other.modificationDate)
+            let found = Conflict(otherText: otherText, source: other.localizedNameOfSavingComputer ?? String(localized: "another device", bundle: .module), date: other.modificationDate)
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     guard !self.isClosed, self.url == url, self.conflict == nil, found.otherText != self.text else { return }

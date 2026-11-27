@@ -114,7 +114,7 @@ struct TodosWidgetView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         case .accessoryInline:
-            Label(entry.count == 1 ? "1 to-do today" : "\(entry.count) to-dos today", systemImage: "checklist")
+            Label(entry.count == 1 ? String(localized: "1 to-do today") : String(localized: "\(entry.count) to-dos today"), systemImage: "checklist")
         #endif
         case .systemSmall:
             VStack(alignment: .leading, spacing: 6) {
@@ -279,13 +279,15 @@ struct TodoRowView: View {
 
     /// When it is due, unless that is simply today, and the note it is in.
     private var detail: String {
+        let language = Bundle.main.preferredLocalizations.first(where: { $0 != "Base" }) ?? "en"
+        let locale = Locale(identifier: language + "_" + (Locale.current.region?.identifier ?? "US"))
         var parts: [String] = []
         if row.hasTime {
-            parts.append(Calendar.current.isDate(row.due, inSameDayAs: date) ? row.due.formatted(date: .omitted, time: .shortened)
-                         : row.due.formatted(.dateTime.weekday(.abbreviated).hour().minute()))
+            parts.append(Calendar.current.isDate(row.due, inSameDayAs: date) ? row.due.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: locale))
+                         : row.due.formatted(.dateTime.locale(locale).weekday(.abbreviated).hour().minute()))
         } else if row.isOverdue(at: date) {
             let days = Calendar.current.dateComponents([.day], from: row.due, to: date).day ?? 0
-            parts.append(days < 7 ? row.due.formatted(.dateTime.weekday(.wide)) : row.due.formatted(.dateTime.day().month()))
+            parts.append(days < 7 ? row.due.formatted(.dateTime.locale(locale).weekday(.wide)) : row.due.formatted(.dateTime.locale(locale).day().month()))
         }
         // A to-do in no note has no note to name.
         if row.kind == .todo, !row.note.isEmpty { parts.append(row.note) }
