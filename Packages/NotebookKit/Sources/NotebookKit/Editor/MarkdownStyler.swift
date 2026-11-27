@@ -78,9 +78,26 @@ enum MarkdownStyler {
         styleLineContents(s, text: text, doc: doc, index: index, env: env)
         // AsciiDoc's paragraphs read as one, whatever their lines: the breaks inside them are laid out as spaces.
         let line = doc.lines[index]
+        protectMarkupGlyphs(s, in: line.range)
         applyWritingDirection(s, text: text, doc: doc, line: line)
         if doc.isSoftBreak(after: index, in: text), line.fullRange.upperBound <= s.length {
             s.addAttribute(.notebookSoftBreak, value: true, range: NSRange(location: line.range.upperBound, length: line.breakLength))
+        }
+    }
+
+    /// TextKit mirrors brackets in RTL runs after generating glyphs, replacing a custom control glyph with the
+    /// visible bracket. Keep only Markdown's hidden/object runs in an LTR embedding so the checkbox, quote bar or
+    /// link accessory survives that pass. The paragraph and its visible Hebrew words retain their own direction.
+    private static func protectMarkupGlyphs(_ storage: NSTextStorage, in range: NSRange) {
+        guard range.length > 0, range.upperBound <= storage.length else { return }
+        for key in [NSAttributedString.Key.notebookHidden, .notebookObject] {
+            var runs: [NSRange] = []
+            storage.enumerateAttribute(key, in: range) { value, run, _ in
+                if value != nil { runs.append(run) }
+            }
+            for run in runs {
+                storage.addAttribute(.writingDirection, value: NoteTextDirection.leftToRightEmbedding, range: run)
+            }
         }
     }
 

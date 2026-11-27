@@ -173,11 +173,13 @@ final class TableGridTests: XCTestCase {
         let h = EditorHarness(Self.table)
         h.caret(h.range(of: "Done").upperBound)
         let pasteboard = NSPasteboard(name: NSPasteboard.Name("table-test-\(UUID().uuidString)"))
+        defer { pasteboard.releaseGlobally() }
         pasteboard.clearContents()
-        pasteboard.setString("a | b\nc\n", forType: .string)
+        let pasted = "a | b\nc\n"
+        XCTAssertTrue(pasteboard.setString(pasted, forType: .string), "the test pasteboard accepts the source text")
+        XCTAssertEqual(pasteboard.string(forType: .string), pasted, "the test process can read back its own pasteboard")
         XCTAssertTrue(h.editor.paste(from: pasteboard, at: nil))
         XCTAssertTrue(h.text.contains("| Donea \\| b c |"), h.text)
         XCTAssertEqual(h.editor.activeGrid?.rows.count, 3)
-        pasteboard.releaseGlobally()
     }
 }

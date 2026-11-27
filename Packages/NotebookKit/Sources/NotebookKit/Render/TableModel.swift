@@ -423,9 +423,9 @@ final class TableModel {
             let glyph = layout.glyphIndex(for: local, in: container, fractionOfDistanceThroughGlyph: &fraction)
             let characters = layout.characterRange(forGlyphRange: NSRange(location: glyph, length: 1), actualGlyphRange: nil)
             let composed = (text.string as NSString).rangeOfComposedCharacterSequences(for: characters)
-            // Fractions through a glyph are physical left-to-right; an RTL glyph's logical start is its right.
-            let after = layout.isRightToLeftGlyph(glyph) ? fraction < 0.5 : fraction > 0.5
-            return min(text.length, after ? composed.upperBound : composed.location)
+            // TextKit measures toward the next logical glyph, including in an RTL run. Reversing its fraction
+            // again would put clicks beyond a Hebrew word's ends one character inside the word.
+            return min(text.length, fraction > 0.5 ? composed.upperBound : composed.location)
         }
     }
 

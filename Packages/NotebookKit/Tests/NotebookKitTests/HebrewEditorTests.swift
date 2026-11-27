@@ -19,7 +19,7 @@ final class HebrewEditorTests: XCTestCase {
     }
 
     func testParagraphsFollowVisibleProseAndLeaveMarkdownUnchanged() throws {
-        let source = "# שלום עולם\n\n- [x] משימה שהושלמה\n  - [ ] משימה מקוננת\n1. רשימה ממוספרת\n\n> ציטוט בעברית\n\nEnglish text with עברית.\n\n[קישור בעברית](https://example.com/path) ועוד טקסט\n\n> [!note] הערה בעברית\n> תוכן ההערה\n"
+        let source = "# שלום עולם\n\n- [x] משימה שהושלמה\n  - [ ] משימה מקוננת\n1. רשימה ממוספרת\n\n> ציטוט בעברית\n\nEnglish text with עברית and [קישור](https://example.com/inline).\n\n[קישור בעברית](https://example.com/path) ועוד טקסט\n\n> [!note] הערה בעברית\n> תוכן ההערה\n"
         let h = EditorHarness(source)
         for text in ["שלום", "משימה שהושלמה", "משימה מקוננת", "רשימה ממוספרת", "ציטוט בעברית", "קישור בעברית", "הערה בעברית"] {
             XCTAssertEqual(try paragraph(h, containing: text).baseWritingDirection, .rightToLeft, text)
@@ -28,6 +28,12 @@ final class HebrewEditorTests: XCTestCase {
         XCTAssertEqual(try paragraph(h, containing: "English").baseWritingDirection, .leftToRight)
         let nested = try paragraph(h, containing: "משימה מקוננת")
         XCTAssertGreaterThan(nested.headIndent, nested.firstLineHeadIndent, "wrapped Hebrew lines retain the list's hanging indent")
+        for marker in ["[x]", "[ ]", "> ציטוט", "](https://example.com/inline", "](https://example.com/path"] {
+            let index = h.range(of: marker).location
+            let glyph = h.editor.layoutManager.glyphIndexForCharacter(at: index)
+            XCTAssertNotNil(h.editor.layoutManager.rect(forObjectAt: index, origin: h.editor.textOrigin),
+                            "\(marker) retains its custom object after bidi mirroring; glyph properties \(h.editor.layoutManager.propertyForGlyph(at: glyph).rawValue)")
+        }
         XCTAssertEqual(h.text, source, "styling adds no direction marks and never reverses stored text")
         h.snapshot("hebrew-editor-prose")
     }
@@ -48,13 +54,20 @@ final class HebrewEditorTests: XCTestCase {
     }
 
     func testHebrewHeadingMarginAndCheckboxAreOnTheRight() throws {
+        let previous = NotebookSettings.shared.headingMarks
+        NotebookSettings.shared.headingMarks = .margin
+        defer { NotebookSettings.shared.headingMarks = previous }
         let h = EditorHarness("# כותרת בעברית\n\n- [ ] משימה בעברית\n\nEnglish\n")
         let heading = h.range(of: "# כותרת").location
         h.caret(heading + 2)
         let mark = try XCTUnwrap(h.editor.layoutManager.headingMarkRect(at: heading, origin: h.editor.textOrigin))
         XCTAssertGreaterThan(mark.minX, h.point(of: heading + 2).x)
+        XCTAssertEqual(h.editor.hitTest(CGPoint(x: mark.midX, y: mark.midY)), .headingLevel(line: 0), "the right-margin heading control remains clickable")
         let checkbox = h.range(of: "[ ]").location
-        let box = try XCTUnwrap(h.editor.layoutManager.rect(forObjectAt: checkbox, origin: h.editor.textOrigin))
+        XCTAssertNotNil(h.editor.layoutManager.object(at: checkbox))
+        let glyph = h.editor.layoutManager.glyphIndexForCharacter(at: checkbox)
+        let properties = h.editor.layoutManager.propertyForGlyph(at: glyph)
+        let box = try XCTUnwrap(h.editor.layoutManager.rect(forObjectAt: checkbox, origin: h.editor.textOrigin), "checkbox glyph \(glyph), properties \(properties.rawValue)")
         XCTAssertGreaterThan(box.midX, h.point(of: h.range(of: "משימה").location).x)
     }
 
@@ -100,5 +113,16 @@ final class HebrewEditorTests: XCTestCase {
         XCTAssertLessThan(a.minX, b.minX)
         let content = try XCTUnwrap(drawn.model.contents[safe: 1]?[safe: 0])
         XCTAssertEqual((h.text as NSString).substring(with: content), "שלום abc עולם")
+    }
+
+    func testPastedMixedTextStaysInItsHebrewCell() throws {
+        let source = "| שם | English |\n| --- | --- |\n| שלום | world |"
+        let h = EditorHarness(source)
+        h.caret(h.range(of: "שלום").upperBound)
+        XCTAssertTrue(h.editor.pasteIntoGrid(" עולם | abc\nעוד\n", at: h.selection))
+        XCTAssertEqual(h.text, "| שם | English |\n| --- | --- |\n| שלום עולם \\| abc עוד | world |")
+        XCTAssertEqual(try XCTUnwrap(h.editor.activeGrid).columns, 2)
+        h.textView.undoManager?.undo()
+        XCTAssertEqual(h.text, source)
     }
 }
