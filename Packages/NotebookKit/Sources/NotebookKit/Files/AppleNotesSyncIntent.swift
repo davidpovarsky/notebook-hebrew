@@ -53,7 +53,7 @@ public struct AppleNotesSyncIntent: AppIntent {
             }
             value = try await service.synchronize(JSONDecoder().decode(AppleNotesSyncEngine.Snapshot.self, from: data))
         case .pendingChanges:
-            let changes = try await service.pending()
+            let changes = try await service.claimPending()
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
             // Explicit marker field, for retries after Notes saved a change but the shortcut did not acknowledge it.
             let envelope = changes.map { change in

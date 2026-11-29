@@ -169,6 +169,23 @@ final class AppleNotesSyncTests: XCTestCase {
         XCTAssertTrue(try names(outside).isEmpty)
     }
 
+    func testCreationIdentityIgnoresTimeZoneAndConcurrentOutboxClaimsWait() async throws {
+        XCTAssertEqual(AppleNotesSyncEngine.canonicalCreationDate("2026-11-29T12:00:00+02:00"), "2026-11-29T10:00:00Z")
+        let (_, _, engine) = try fixture()
+        let id = UUID().uuidString
+        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Note", markdown: "body", requestID: id)
+        let now = Date()
+        let claimed = try await engine.claimPendingChanges(now: now)
+        let overlapping = try await engine.claimPendingChanges(now: now.addingTimeInterval(1))
+        let recovered = try await engine.claimPendingChanges(now: now.addingTimeInterval(601))
+        XCTAssertEqual(claimed.count, 1)
+        XCTAssertTrue(overlapping.isEmpty)
+        XCTAssertEqual(recovered.map(\.id), [id])
+        try await engine.acknowledge([id])
+        let complete = try await engine.claimPendingChanges(now: now.addingTimeInterval(602))
+        XCTAssertTrue(complete.isEmpty)
+    }
+
     func testOutboxRequestsAndAcknowledgementsAreIdempotent() async throws {
         let (_, _, engine) = try fixture()
         let id = UUID().uuidString

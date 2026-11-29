@@ -130,6 +130,7 @@ public final class AppleNotesSyncService {
         defer { isRunning = false }
         do {
             let access = try resolveDestination(); defer { access.stop() }
+            await NoteDocument.save(atOrInside: access.url)
             let receipt = try await engine(for: access.url).apply(snapshot)
             configuration.lastSync = Date(); save()
             status = summary(receipt)
@@ -169,6 +170,11 @@ public final class AppleNotesSyncService {
     func pending() async throws -> [AppleNotesSyncEngine.Outbound] {
         let access = try resolveDestination(); defer { access.stop() }
         return try await engine(for: access.url).pendingChanges()
+    }
+
+    func claimPending() async throws -> [AppleNotesSyncEngine.Outbound] {
+        let access = try resolveDestination(); defer { access.stop() }
+        return try await engine(for: access.url).claimPendingChanges()
     }
 
     func acknowledge(_ ids: [String]) async throws {

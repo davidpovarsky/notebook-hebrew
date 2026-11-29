@@ -144,6 +144,7 @@ public struct AppleNotesSyncSettings: View {
         }
         workspace.saveAll()
         perform {
+            await NoteDocument.save(atOrInside: url)
             let text = try await Task.detached(priority: .userInitiated) { try String(contentsOf: url, encoding: .utf8) }.value
             try await service.enqueue(kind: .create, id: nil, title: workspace.currentTitle,
                                       markdown: text, requestID: UUID().uuidString)

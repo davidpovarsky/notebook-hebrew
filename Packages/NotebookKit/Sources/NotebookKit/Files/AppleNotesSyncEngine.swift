@@ -77,6 +77,8 @@ actor AppleNotesSyncEngine {
         var completedRuns: [String: String] = [:]
         var outbox: [Outbound] = []
         var acknowledged: [String] = []
+        var outboxLeaseUntil: Date?
+        var outboxLeaseIDs: [String]?
     }
 
     private struct Journal: Codable {
@@ -188,7 +190,7 @@ actor AppleNotesSyncEngine {
         _ = try url(relative)
         var coordination: NSError?
         var outcome: Result<Void, Error>?
-        NSFileCoordinator().coordinate(writingItemAt: file, options: .forReplacing, error: &coordination) { coordinated in
+        NSFileCoordinator().coordinate(writingItemAt: file, options: [], error: &coordination) { coordinated in
             outcome = Result {
                 guard try fileHash(coordinated) == expected else { throw Failure.changed }
                 if let previous = try? Data(contentsOf: coordinated), !previous.isEmpty {
@@ -406,6 +408,17 @@ actor AppleNotesSyncEngine {
         }
     }
 
+    static func canonicalCreationDate(_ text: String) -> String? {
+        let parser = ISO8601DateFormatter()
+        parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        var date = parser.date(from: text)
+        if date == nil { parser.formatOptions = [.withInternetDateTime]; date = parser.date(from: text) }
+        guard let date else { return nil }
+        parser.timeZone = TimeZone(secondsFromGMT: 0)
+        parser.formatOptions = [.withInternetDateTime]
+        return parser.string(from: date)
+    }
+
     /// Plain exports have no reliable Apple database identifier. The supplied shortcut's creation timestamp is used
     /// only when unique within this completed batch; otherwise the complete file name remains the conservative key.
     static func snapshot(files: [ExportFile]) throws -> Snapshot {
@@ -425,7 +438,7 @@ actor AppleNotesSyncEngine {
         var dates: [String: Int] = [:]
         for file in markdown {
             let parts = (file.name as NSString).lastPathComponent.components(separatedBy: "^")
-            if parts.count >= 3 { dates[parts[0], default: 0] += 1 }
+            if parts.count >= 3, let date = canonicalCreationDate(parts[0]) { dates[date, default: 0] += 1 }
         }
         var usedInExport = Set<String>()
         var notes = try markdown.map { file -> Note in
@@ -437,7 +450,8 @@ actor AppleNotesSyncEngine {
             let parts = basename.components(separatedBy: "^")
             let title = parts.count >= 3 ? parts.dropFirst(2).joined(separator: "^") : basename
             let folder = parts.count >= 3 ? parts[1] : (path as NSString).deletingLastPathComponent
-            let id = parts.count >= 3 && dates[parts[0]] == 1 ? "created:" + parts[0] : "file:" + file.name
+            let created = parts.count >= 3 ? canonicalCreationDate(parts[0]) : nil
+            let id = created.map { dates[$0] == 1 ? "created:" + $0 : "file:" + file.name } ?? "file:" + file.name
             let prefix = parts.count >= 3 ? parts.joined(separator: "^") + "^" : nil
             var attached: [Asset] = []
             var used = Set<String>()
@@ -517,6 +531,21 @@ actor AppleNotesSyncEngine {
 
     func pendingChanges() throws -> [Outbound] { try locked { try load().outbox } }
 
+    /// A shortcut claims the batch before touching Notes. Two overlapping personal automations cannot
+    /// both create the same note. After interruption the lease expires; the marker then detects a saved write.
+    func claimPendingChanges(now: Date = Date()) throws -> [Outbound] {
+        try locked {
+            var state = try load()
+            if let until = state.outboxLeaseUntil, until > now,
+               !(state.outboxLeaseIDs ?? []).isEmpty { return [] }
+            guard !state.outbox.isEmpty else { return [] }
+            state.outboxLeaseUntil = now.addingTimeInterval(10 * 60)
+            state.outboxLeaseIDs = state.outbox.map(\.id)
+            try store(state)
+            return state.outbox
+        }
+    }
+
     func acknowledge(_ ids: [String]) throws {
         try locked {
             var state = try load()
@@ -524,6 +553,8 @@ actor AppleNotesSyncEngine {
             guard Set(ids).isSubset(of: known) else { throw Failure.invalid(ANSyncText.text("The acknowledgement names an unknown change.")) }
             state.outbox.removeAll { ids.contains($0.id) }
             state.acknowledged = Array(Set(state.acknowledged).union(ids))
+            state.outboxLeaseIDs = state.outboxLeaseIDs?.filter { !ids.contains($0) }
+            if state.outboxLeaseIDs?.isEmpty != false { state.outboxLeaseUntil = nil }
             try store(state)
         }
     }
