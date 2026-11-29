@@ -13,6 +13,7 @@ public struct AppleNotesSyncSettings: View {
     @State private var appendText = ""
     @State private var message: String?
     @State private var queues = false
+    @State private var confirmingRecovery = false
 
     public init(workspace: Workspace) { self.workspace = workspace }
 
@@ -23,10 +24,12 @@ public struct AppleNotesSyncSettings: View {
                     LabeledContent(String(localized: "Import destination", bundle: .module),
                                    value: service.destinationName.isEmpty ? String(localized: "Choose a folder", bundle: .module) : service.destinationName)
                 }
+                .disabled(service.isRunning)
                 Button { choosingDestination = false; showingFolderPicker = true } label: {
                     LabeledContent(String(localized: "Export folder", bundle: .module),
                                    value: service.sourceName.isEmpty ? String(localized: "Optional", bundle: .module) : service.sourceName)
                 }
+                .disabled(service.isRunning)
                 Toggle(String(localized: "Import when Notebook opens", bundle: .module), isOn: $service.automatically)
                     .disabled(!service.hasDestination || !service.hasSource)
                 if service.hasSource {
@@ -98,13 +101,18 @@ public struct AppleNotesSyncSettings: View {
                                    value: operation.kind == .create ? String(localized: "Create", bundle: .module) : String(localized: "Append", bundle: .module))
                 }
                 if !pending.isEmpty {
+                    Button(String(localized: "Resume interrupted send", bundle: .module)) { confirmingRecovery = true }
+                        .disabled(queues || service.isRunning)
                     Text(String(localized: "Run the Notes shortcut to send pending changes. It confirms a change only after Notes saves it.", bundle: .module))
                         .font(.footnote)
                 }
             } header: {
                 Text(String(localized: "Send supported changes", bundle: .module))
             } footer: {
-                Text(String(localized: "Creation and explicit append are supported. Replacing an existing Notes body, moving shared notes and automatic deletion are not enabled.", bundle: .module))
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(String(localized: "Creation and explicit append are supported. Replacing an existing Notes body, moving shared notes and automatic deletion are not enabled.", bundle: .module))
+                    Text(String(localized: "Outgoing changes transfer Markdown text. Files linked from the notebook are not uploaded to Notes.", bundle: .module))
+                }
             }
         }
         .navigationTitle(String(localized: "Apple Notes Sync", bundle: .module))
@@ -118,6 +126,14 @@ public struct AppleNotesSyncSettings: View {
                     try service.chooseSource(url)
                 }
             } catch { message = error.localizedDescription }
+        }
+        .confirmationDialog(String(localized: "Resume interrupted send", bundle: .module), isPresented: $confirmingRecovery) {
+            Button(String(localized: "The previous shortcut has ended — resume", bundle: .module)) {
+                perform { try await service.resumeInterruptedSend(); try await refreshPending() }
+            }
+            Button(String(localized: "Cancel", bundle: .module), role: .cancel) {}
+        } message: {
+            Text(String(localized: "End the previous Notes shortcut first, including any permission dialog. Resuming while it is still running can send a change twice. Pending changes and their retry markers are retained.", bundle: .module))
         }
         .alert(String(localized: "Apple Notes Sync", bundle: .module), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button(String(localized: "OK", bundle: .module)) { message = nil }

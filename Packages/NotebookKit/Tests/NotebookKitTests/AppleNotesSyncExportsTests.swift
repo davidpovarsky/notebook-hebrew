@@ -3,7 +3,7 @@ import Foundation
 @testable import NotebookKit
 
 final class AppleNotesSyncExportsTests: XCTestCase {
-    func testConfiguredFolderExportKeepsStableRelativeIdentitiesAcrossStagingRuns() throws {
+    func testConfiguredFolderExportKeepsStableRelativeIdentitiesAcrossStagingRuns() async throws {
         let fm = FileManager.default
         let root = fm.temporaryDirectory.appendingPathComponent("notes-export-test-" + UUID().uuidString)
         let source = root.appendingPathComponent("Source")
@@ -22,6 +22,13 @@ final class AppleNotesSyncExportsTests: XCTestCase {
         XCTAssertEqual(first.notes.count, 2)
         XCTAssertEqual(first.notes.reduce(0) { $0 + $1.assets.count }, 1)
         XCTAssertFalse(first.completeInventory)
+        let destination = root.appendingPathComponent("Destination")
+        let engine = AppleNotesSyncEngine(destination: destination, stateFolder: root.appendingPathComponent("State"))
+        _ = try await engine.apply(first)
+        let before = try fm.contentsOfDirectory(atPath: destination.appendingPathComponent("Source").path).sorted()
+        let repeatReceipt = try await engine.apply(second)
+        XCTAssertEqual(repeatReceipt.created, 0)
+        XCTAssertEqual(try fm.contentsOfDirectory(atPath: destination.appendingPathComponent("Source").path).sorted(), before)
         for note in first.notes + second.notes {
             XCTAssertFalse(note.id.contains("notebook-notes-sync-"))
             XCTAssertFalse(note.markdown.contains(root.path))

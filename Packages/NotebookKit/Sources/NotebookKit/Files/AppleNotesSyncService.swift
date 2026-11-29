@@ -9,8 +9,8 @@ enum ANSyncText {
     }
 }
 
-/// Configuration belongs to the app, not the user's Markdown library. Each selected destination has its own
-/// checkpoint and journal in Application Support; external folders are reopened only through saved bookmarks.
+/// Bookmarks and checkpoints belong to the app. An operation captures its connection before any await,
+/// so changing settings can never bind one destination's files to another destination's checkpoint.
 @MainActor
 @Observable
 public final class AppleNotesSyncService {
@@ -25,16 +25,41 @@ public final class AppleNotesSyncService {
         var sourceName = ""
         var automatically = false
         var lastSync: Date?
+        var destinationIdentifiers: [String: String]?
+    }
+
+    private struct Access {
+        var url: URL
+        var started: Bool
+        func stop() { if started { url.stopAccessingSecurityScopedResource() } }
+    }
+
+    private struct Connection {
+        var access: Access
+        var engine: AppleNotesSyncEngine
+        var identifier: String
     }
 
     private var configuration: Configuration
+    @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private let stateRoot: URL?
+    @ObservationIgnored private let creationOptions: URL.BookmarkCreationOptions
+    @ObservationIgnored private let resolutionOptions: URL.BookmarkResolutionOptions
+    @ObservationIgnored private let readExport: @Sendable (URL) throws -> AppleNotesSyncEngine.Snapshot
     public private(set) var isRunning = false
     public private(set) var status = ""
     public private(set) var lastError: String?
     private var lastAttempt = Date.distantPast
 
-    private init() {
-        configuration = UserDefaults.standard.data(forKey: Self.key)
+    init(defaults: UserDefaults = .standard, stateRoot: URL? = nil,
+         bookmarkCreationOptions: URL.BookmarkCreationOptions? = nil, bookmarkResolutionOptions: URL.BookmarkResolutionOptions? = nil,
+         readExport: @escaping @Sendable (URL) throws -> AppleNotesSyncEngine.Snapshot = { try AppleNotesSyncExports.read($0) }) {
+        self.defaults = defaults
+        self.stateRoot = stateRoot
+        self.creationOptions = bookmarkCreationOptions ?? Self.createOptions
+        self.resolutionOptions = bookmarkResolutionOptions ?? Self.resolveOptions
+        self.readExport = readExport
+        configuration = defaults.data(forKey: Self.key)
             .flatMap { try? JSONDecoder().decode(Configuration.self, from: $0) } ?? Configuration()
     }
 
@@ -49,7 +74,7 @@ public final class AppleNotesSyncService {
     }
 
     private func save() {
-        if let data = try? JSONEncoder().encode(configuration) { UserDefaults.standard.set(data, forKey: Self.key) }
+        if let data = try? JSONEncoder().encode(configuration) { defaults.set(data, forKey: Self.key) }
     }
 
     private static var createOptions: URL.BookmarkCreationOptions {
@@ -68,96 +93,143 @@ public final class AppleNotesSyncService {
         #endif
     }
 
+    private static func destinationKey(_ url: URL) -> String {
+        let canonical = url.resolvingSymlinksInPath().standardizedFileURL
+        let caseSensitive = (try? canonical.resourceValues(forKeys: [.volumeSupportsCaseSensitiveNamesKey]))?.volumeSupportsCaseSensitiveNames ?? true
+        return caseSensitive ? canonical.path : canonical.path.folding(options: .caseInsensitive, locale: nil)
+    }
+
+    private static func separate(_ source: URL, _ destination: URL) throws {
+        let a = (destinationKey(source) as NSString).pathComponents
+        let b = (destinationKey(destination) as NSString).pathComponents
+        guard !a.starts(with: b), !b.starts(with: a) else {
+            throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Choose separate export and destination folders."))
+        }
+    }
+
     public func chooseDestination(_ url: URL) throws {
+        guard !isRunning else { throw AppleNotesSyncEngine.Failure.busy }
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         guard (try url.resourceValues(forKeys: [.isDirectoryKey])).isDirectory == true else {
             throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Choose a folder for imported notes."))
         }
-        let bookmark = try url.bookmarkData(options: Self.createOptions, includingResourceValuesForKeys: nil, relativeTo: nil)
-        // Re-selecting the same folder to renew access must not throw away its existing mappings.
-        let old = try? resolveDestination()
-        if old?.url.standardizedFileURL != url.standardizedFileURL { configuration.identifier = UUID().uuidString }
-        old?.stop()
+        if let source = configuration.sourceBookmark, let resolved = try? resolve(source) {
+            defer { resolved.0.stop() }
+            try Self.separate(resolved.0.url, url)
+        }
+        let bookmark = try url.bookmarkData(options: creationOptions, includingResourceValuesForKeys: nil, relativeTo: nil)
+        var known = configuration.destinationIdentifiers ?? [:]
+        if let old = try? destinationAccess(configuration) {
+            known[Self.destinationKey(old.url)] = configuration.identifier
+            old.stop()
+        }
+        let key = Self.destinationKey(url)
+        let identifier = known[key] ?? UUID().uuidString
+        known[key] = identifier
+        configuration.identifier = identifier
+        configuration.destinationIdentifiers = known
         configuration.destinationBookmark = bookmark
         configuration.destinationName = url.lastPathComponent
         save()
     }
 
     public func chooseSource(_ url: URL) throws {
+        guard !isRunning else { throw AppleNotesSyncEngine.Failure.busy }
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
         guard (try url.resourceValues(forKeys: [.isDirectoryKey])).isDirectory == true else {
             throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Choose the folder containing the Notes export."))
         }
-        configuration.sourceBookmark = try url.bookmarkData(options: Self.createOptions, includingResourceValuesForKeys: nil, relativeTo: nil)
+        if let destination = try? destinationAccess(configuration) {
+            defer { destination.stop() }
+            try Self.separate(url, destination.url)
+        }
+        configuration.sourceBookmark = try url.bookmarkData(options: creationOptions, includingResourceValuesForKeys: nil, relativeTo: nil)
         configuration.sourceName = url.lastPathComponent
         save()
     }
 
-    private struct Access {
-        var url: URL
-        var started: Bool
-        func stop() { if started { url.stopAccessingSecurityScopedResource() } }
-    }
-
     private func resolve(_ bookmark: Data) throws -> (Access, Data?) {
         var stale = false
-        let url = try URL(resolvingBookmarkData: bookmark, options: Self.resolveOptions, bookmarkDataIsStale: &stale)
+        let url = try URL(resolvingBookmarkData: bookmark, options: resolutionOptions, bookmarkDataIsStale: &stale)
         let access = Access(url: url, started: url.startAccessingSecurityScopedResource())
         do {
-            let renewed = stale ? try url.bookmarkData(options: Self.createOptions, includingResourceValuesForKeys: nil, relativeTo: nil) : nil
+            let renewed = stale ? try url.bookmarkData(options: creationOptions, includingResourceValuesForKeys: nil, relativeTo: nil) : nil
             return (access, renewed)
         } catch { access.stop(); throw error }
     }
 
-    private func resolveDestination() throws -> Access {
-        guard let bookmark = configuration.destinationBookmark else { throw AppleNotesSyncEngine.Failure.missingSetup }
+    private func destinationAccess(_ captured: Configuration) throws -> Access {
+        guard let bookmark = captured.destinationBookmark else { throw AppleNotesSyncEngine.Failure.missingSetup }
         let (access, fresh) = try resolve(bookmark)
-        if let fresh { configuration.destinationBookmark = fresh; save() }
+        if let fresh, configuration.identifier == captured.identifier,
+           configuration.destinationBookmark == captured.destinationBookmark {
+            configuration.destinationBookmark = fresh; save()
+        }
         return access
     }
 
-    private func engine(for url: URL) throws -> AppleNotesSyncEngine {
-        let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-        return AppleNotesSyncEngine(destination: url, stateFolder: support
-            .appendingPathComponent("AppleNotesSync", isDirectory: true).appendingPathComponent(configuration.identifier, isDirectory: true))
+    private func connection(_ captured: Configuration) throws -> Connection {
+        let access = try destinationAccess(captured)
+        do {
+            let root: URL
+            if let stateRoot { root = stateRoot }
+            else {
+                root = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
+                    .appendingPathComponent("AppleNotesSync", isDirectory: true)
+            }
+            return Connection(access: access, engine: AppleNotesSyncEngine(destination: access.url,
+                stateFolder: root.appendingPathComponent(captured.identifier, isDirectory: true)), identifier: captured.identifier)
+        } catch { access.stop(); throw error }
+    }
+
+    private func beginSync() throws {
+        guard !isRunning else { throw AppleNotesSyncEngine.Failure.busy }
+        isRunning = true
+        lastError = nil
+    }
+
+    private func apply(_ snapshot: AppleNotesSyncEngine.Snapshot, to captured: Connection) async throws -> String {
+        await NoteDocument.save(atOrInside: captured.access.url)
+        let receipt = try await captured.engine.apply(snapshot)
+        if configuration.identifier == captured.identifier {
+            configuration.lastSync = Date(); save()
+            status = summary(receipt)
+        }
+        NotificationCenter.default.post(name: .appleNotesSyncDidChange, object: nil)
+        let encoder = JSONEncoder(); encoder.dateEncodingStrategy = .iso8601
+        return String(decoding: try encoder.encode(receipt), as: UTF8.self)
     }
 
     func synchronize(_ snapshot: AppleNotesSyncEngine.Snapshot) async throws -> String {
-        guard !isRunning else { throw AppleNotesSyncEngine.Failure.busy }
-        isRunning = true; lastError = nil
+        try beginSync()
         defer { isRunning = false }
+        let captured = configuration
         do {
-            let access = try resolveDestination(); defer { access.stop() }
-            await NoteDocument.save(atOrInside: access.url)
-            let receipt = try await engine(for: access.url).apply(snapshot)
-            configuration.lastSync = Date(); save()
-            status = summary(receipt)
-            NotificationCenter.default.post(name: .appleNotesSyncDidChange, object: nil)
-            let encoder = JSONEncoder(); encoder.dateEncodingStrategy = .iso8601
-            return String(decoding: try encoder.encode(receipt), as: UTF8.self)
+            let destination = try connection(captured); defer { destination.access.stop() }
+            return try await apply(snapshot, to: destination)
         } catch { lastError = error.localizedDescription; throw error }
     }
 
     public func synchronizeExports() async throws {
-        guard let bookmark = configuration.sourceBookmark else {
-            throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Choose an export folder, or run the Notes shortcut."))
-        }
-        let (source, fresh) = try resolve(bookmark); defer { source.stop() }
-        if let fresh { configuration.sourceBookmark = fresh; save() }
-        let destination = try resolveDestination(); defer { destination.stop() }
-        let sourcePath = source.url.resolvingSymlinksInPath().path
-        let destinationPath = destination.url.resolvingSymlinksInPath().path
-        guard sourcePath != destinationPath, !destinationPath.hasPrefix(sourcePath + "/"),
-              !sourcePath.hasPrefix(destinationPath + "/") else {
-            throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Choose separate export and destination folders."))
-        }
-        let sourceURL = source.url
-        let snapshot = try await Task.detached(priority: .utility) {
-            try AppleNotesSyncExports.read(sourceURL)
-        }.value
-        _ = try await synchronize(snapshot)
+        try beginSync() // Includes staging, not just the final file writes.
+        defer { isRunning = false }
+        let captured = configuration
+        do {
+            guard let bookmark = captured.sourceBookmark else {
+                throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Choose an export folder, or run the Notes shortcut."))
+            }
+            let (source, fresh) = try resolve(bookmark); defer { source.stop() }
+            if let fresh, configuration.sourceBookmark == captured.sourceBookmark {
+                configuration.sourceBookmark = fresh; save()
+            }
+            let destination = try connection(captured); defer { destination.access.stop() }
+            try Self.separate(source.url, destination.access.url)
+            let sourceURL = source.url, reader = readExport
+            let snapshot = try await Task.detached(priority: .utility) { try reader(sourceURL) }.value
+            _ = try await apply(snapshot, to: destination)
+        } catch { lastError = error.localizedDescription; throw error }
     }
 
     public func synchronizeOnActivation() async {
@@ -168,38 +240,40 @@ public final class AppleNotesSyncService {
     }
 
     func pending() async throws -> [AppleNotesSyncEngine.Outbound] {
-        let access = try resolveDestination(); defer { access.stop() }
-        return try await engine(for: access.url).pendingChanges()
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        return try await captured.engine.pendingChanges()
     }
 
     func claimPending() async throws -> [AppleNotesSyncEngine.Outbound] {
-        let access = try resolveDestination(); defer { access.stop() }
-        return try await engine(for: access.url).claimPendingChanges()
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        return try await captured.engine.claimPendingChanges()
+    }
+
+    func resumeInterruptedSend() async throws {
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        try await captured.engine.resumeInterruptedSend()
     }
 
     func acknowledge(_ ids: [String]) async throws {
-        let access = try resolveDestination(); defer { access.stop() }
-        try await engine(for: access.url).acknowledge(ids)
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        try await captured.engine.acknowledge(ids)
     }
 
     func enqueue(kind: AppleNotesSyncEngine.Outbound.Kind, id: String?, title: String, markdown: String, requestID: String) async throws {
-        let access = try resolveDestination(); defer { access.stop() }
-        _ = try await engine(for: access.url).enqueue(kind: kind, sourceNoteID: id, title: title, markdown: markdown, requestID: requestID)
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        _ = try await captured.engine.enqueue(kind: kind, sourceNoteID: id, title: title, markdown: markdown, requestID: requestID)
     }
 
     func sourceID(for localURL: URL) async throws -> String? {
-        let access = try resolveDestination(); defer { access.stop() }
-        return try await engine(for: access.url).sourceID(for: localURL)
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        return try await captured.engine.sourceID(for: localURL)
     }
 
     private func summary(_ receipt: AppleNotesSyncEngine.Receipt) -> String {
         let counts = [
-            (ANSyncText.text("New"), receipt.created),
-            (ANSyncText.text("Updated"), receipt.updated),
-            (ANSyncText.text("Renamed"), receipt.renamed),
-            (ANSyncText.text("Unchanged"), receipt.unchanged),
-            (ANSyncText.text("Conflicts kept"), receipt.conflicts),
-            (ANSyncText.text("Missing locally"), receipt.missingLocally),
+            (ANSyncText.text("New"), receipt.created), (ANSyncText.text("Updated"), receipt.updated),
+            (ANSyncText.text("Renamed"), receipt.renamed), (ANSyncText.text("Unchanged"), receipt.unchanged),
+            (ANSyncText.text("Conflicts kept"), receipt.conflicts), (ANSyncText.text("Missing locally"), receipt.missingLocally),
             (ANSyncText.text("Missing from export"), receipt.missingFromSource)
         ]
         return counts.filter { $0.1 > 0 }.map { "\($0.0): \($0.1)" }.joined(separator: " · ")

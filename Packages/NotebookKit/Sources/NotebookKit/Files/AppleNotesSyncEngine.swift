@@ -16,8 +16,10 @@ actor AppleNotesSyncEngine {
         var folder: String
         var markdown: String
         var assets: [Asset]
-        init(id: String, title: String, folder: String = "", markdown: String, assets: [Asset] = []) {
+        var legacyCreatedAt: String?
+        init(id: String, title: String, folder: String = "", markdown: String, assets: [Asset] = [], legacyCreatedAt: String? = nil) {
             self.id = id; self.title = title; self.folder = folder; self.markdown = markdown; self.assets = assets
+            self.legacyCreatedAt = legacyCreatedAt
         }
     }
 
@@ -68,6 +70,7 @@ actor AppleNotesSyncEngine {
         var sourceTitle: String
         var sourceFolder: String
         var conflicts: [String] = []
+        var legacyCreatedAt: String?
     }
 
     struct State: Codable {
@@ -77,8 +80,8 @@ actor AppleNotesSyncEngine {
         var completedRuns: [String: String] = [:]
         var outbox: [Outbound] = []
         var acknowledged: [String] = []
-        var outboxLeaseUntil: Date?
         var outboxLeaseIDs: [String]?
+        var ambiguousCreationDates: [String]?
     }
 
     private struct Journal: Codable {
@@ -109,7 +112,7 @@ actor AppleNotesSyncEngine {
     private let fm = FileManager.default
 
     init(destination: URL, stateFolder: URL) {
-        self.destination = destination.standardizedFileURL
+        self.destination = destination.resolvingSymlinksInPath().standardizedFileURL
         self.stateFolder = stateFolder.standardizedFileURL
     }
 
@@ -178,9 +181,39 @@ actor AppleNotesSyncEngine {
         return result
     }
 
-    private func fileHash(_ url: URL) throws -> String? {
-        guard fm.fileExists(atPath: url.path) else { return nil }
-        return Self.hash(try Data(contentsOf: url))
+    private func confined(_ file: URL) throws {
+        if let type = (try? fm.attributesOfItem(atPath: destination.path)[.type]) as? FileAttributeType,
+           type == .typeSymbolicLink {
+            throw Failure.invalid(ANSyncText.text("The export contains an unsafe file path."))
+        }
+        let canonical = file.deletingLastPathComponent().resolvingSymlinksInPath().standardizedFileURL
+            .appendingPathComponent(file.lastPathComponent)
+        let root = destination.pathComponents
+        let parts = canonical.pathComponents
+        guard parts.count > root.count, Array(parts.prefix(root.count)) == root else {
+            throw Failure.invalid(ANSyncText.text("The export contains an unsafe file path."))
+        }
+        _ = try url(parts.dropFirst(root.count).joined(separator: "/"))
+    }
+
+    private func uncoordinatedHash(_ file: URL) throws -> String? {
+        guard fm.fileExists(atPath: file.path) else { return nil }
+        return Self.hash(try Data(contentsOf: file))
+    }
+
+    private func fileHash(_ file: URL) throws -> String? {
+        guard fm.fileExists(atPath: file.path) else { return nil }
+        var error: NSError?
+        var result: Result<String?, Error>?
+        NSFileCoordinator().coordinate(readingItemAt: file, options: .withoutChanges, error: &error) { coordinated in
+            result = Result {
+                try confined(coordinated)
+                return try uncoordinatedHash(coordinated)
+            }
+        }
+        if let error { throw error }
+        guard let result else { throw Failure.changed }
+        return try result.get()
     }
 
     private func keepHistory(_ data: Data) throws {
@@ -192,6 +225,7 @@ actor AppleNotesSyncEngine {
     }
 
     private func write(_ data: Data, to file: URL, expected: String?) throws {
+        try confined(file)
         try fm.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         // Check again after directory creation: an existing child must not be a symbolic link out of the library.
         let relative = String(file.path.dropFirst(destination.path.count + 1))
@@ -200,7 +234,9 @@ actor AppleNotesSyncEngine {
         var outcome: Result<Void, Error>?
         NSFileCoordinator().coordinate(writingItemAt: file, options: [], error: &coordination) { coordinated in
             outcome = Result {
-                guard try fileHash(coordinated) == expected else { throw Failure.changed }
+                _ = try url(relative)
+                try confined(coordinated)
+                guard try uncoordinatedHash(coordinated) == expected else { throw Failure.changed }
                 if let previous = try? Data(contentsOf: coordinated), !previous.isEmpty {
                     try keepHistory(previous)
                 }
@@ -245,7 +281,9 @@ actor AppleNotesSyncEngine {
             var failure: Error?
             NSFileCoordinator().coordinate(writingItemAt: old, options: .forDeleting, error: &error) { coordinated in
                 do {
-                    if let current = try fileHash(coordinated), current == journal.previousHash {
+                    _ = try url(previous)
+                    try confined(coordinated)
+                    if let current = try uncoordinatedHash(coordinated), current == journal.previousHash {
                         try keepHistory(Data(contentsOf: coordinated))
                         try fm.removeItem(at: coordinated)
                     }
@@ -352,6 +390,21 @@ actor AppleNotesSyncEngine {
                 return receipt
             }
             state.sourceID = snapshot.sourceID
+            // Creation dates are not database IDs. Remember ambiguity across *all* batches, even when
+            // a later export contains only one of the colliding notes. Never re-enable append implicitly.
+            var identitiesByDate: [String: Set<String>] = [:]
+            for (id, entry) in state.entries {
+                if let created = entry.legacyCreatedAt ?? (id.hasPrefix("created:") ? Self.canonicalCreationDate(String(id.dropFirst("created:".count))) : nil) {
+                    identitiesByDate[created, default: []].insert(id)
+                }
+            }
+            for note in snapshot.notes {
+                if let created = note.legacyCreatedAt {
+                    identitiesByDate[created, default: []].insert(note.id)
+                }
+            }
+            state.ambiguousCreationDates = Array(Set(state.ambiguousCreationDates ?? [])
+                .union(identitiesByDate.filter { $0.value.count > 1 }.keys))
             try store(state) // Bind the source before any journal can survive an interrupted first run.
             for note in snapshot.notes {
                 try Task.checkCancellation()
@@ -374,7 +427,7 @@ actor AppleNotesSyncEngine {
                             kept.conflicts.append(remoteHash)
                             kept.remoteHash = remoteHash
                             let incoming = Entry(path: conflict, importedHash: incomingHash, remoteHash: remoteHash,
-                                                 sourceTitle: note.title, sourceFolder: note.folder)
+                                                 sourceTitle: note.title, sourceFolder: note.folder, legacyCreatedAt: note.legacyCreatedAt)
                             try commit(id: note.id, entry: incoming, data: data, expected: nil,
                                        stateEntry: kept, state: &state)
                             receipt.conflicts += 1
@@ -389,7 +442,7 @@ actor AppleNotesSyncEngine {
                     let moved = old.sourceTitle != note.title || old.sourceFolder != note.folder
                     let target = moved ? try available(desired, id: note.id, excluding: old.path) : old.path
                     let entry = Entry(path: target, importedHash: incomingHash, remoteHash: remoteHash,
-                                      sourceTitle: note.title, sourceFolder: note.folder)
+                                      sourceTitle: note.title, sourceFolder: note.folder, legacyCreatedAt: note.legacyCreatedAt)
                     try commit(id: note.id, entry: entry, data: data, expected: target == old.path ? existing : nil,
                                previousPath: target != old.path ? old.path : nil, previousHash: old.importedHash, state: &state)
                     if target != old.path { receipt.renamed += 1 }
@@ -398,7 +451,7 @@ actor AppleNotesSyncEngine {
                 } else {
                     let target = try available(path(for: note), id: note.id)
                     let entry = Entry(path: target, importedHash: incomingHash, remoteHash: remoteHash,
-                                      sourceTitle: note.title, sourceFolder: note.folder)
+                                      sourceTitle: note.title, sourceFolder: note.folder, legacyCreatedAt: note.legacyCreatedAt)
                     try commit(id: note.id, entry: entry, data: data, expected: nil, state: &state)
                     receipt.created += 1
                 }
@@ -416,18 +469,24 @@ actor AppleNotesSyncEngine {
     }
 
     static func canonicalCreationDate(_ text: String) -> String? {
+        // Preserve every fractional digit; ISO8601DateFormatter otherwise rounds some inputs to milliseconds.
+        let pattern = #"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d+))?(Z|[+-]\d{2}:\d{2})$"#
+        guard let regex = try? NSRegularExpression(pattern: pattern),
+              let match = regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) else { return nil }
+        let value = text as NSString
         let parser = ISO8601DateFormatter()
-        parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        var date = parser.date(from: text)
-        if date == nil { parser.formatOptions = [.withInternetDateTime]; date = parser.date(from: text) }
-        guard let date else { return nil }
-        parser.timeZone = TimeZone(secondsFromGMT: 0)
         parser.formatOptions = [.withInternetDateTime]
-        return parser.string(from: date)
+        guard let date = parser.date(from: value.substring(with: match.range(at: 1)) + value.substring(with: match.range(at: 3))) else { return nil }
+        parser.timeZone = TimeZone(secondsFromGMT: 0)
+        let seconds = parser.string(from: date)
+        var fraction = match.range(at: 2).location == NSNotFound ? "" : value.substring(with: match.range(at: 2))
+        while fraction.hasSuffix("0") { fraction.removeLast() }
+        return fraction.isEmpty ? seconds : String(seconds.dropLast()) + "." + fraction + "Z"
     }
 
-    /// Plain exports have no reliable Apple database identifier. The supplied shortcut's creation timestamp is used
-    /// only when unique within this completed batch; otherwise the complete file name remains the conservative key.
+    /// Legacy exports have no immutable Apple database ID. Their identity includes the full creation timestamp
+    /// AND the original folder/title. A legacy source rename creates a new retained copy; it never retires another
+    /// note on the strength of a timestamp. Explicit stable-ID manifests can still use the rename path.
     static func snapshot(files: [ExportFile]) throws -> Snapshot {
         guard files.reduce(0, { $0 + $1.data.count }) <= 128 * 1024 * 1024,
               Set(files.map(\.name)).count == files.count else {
@@ -442,11 +501,6 @@ actor AppleNotesSyncEngine {
         let markdown = files.filter { ["md", "markdown"].contains(URL(fileURLWithPath: $0.name).pathExtension.lowercased()) }
         let assets = files.filter { !["md", "markdown", "html", "htm"].contains(URL(fileURLWithPath: $0.name).pathExtension.lowercased()) }
         let assetMap = Dictionary(uniqueKeysWithValues: assets.map { ($0.name, $0) })
-        var dates: [String: Int] = [:]
-        for file in markdown {
-            let parts = (file.name as NSString).lastPathComponent.components(separatedBy: "^")
-            if parts.count >= 3, let date = canonicalCreationDate(parts[0]) { dates[date, default: 0] += 1 }
-        }
         var usedInExport = Set<String>()
         var notes = try markdown.map { file -> Note in
             guard let text = String(data: file.data, encoding: .utf8) else {
@@ -458,7 +512,7 @@ actor AppleNotesSyncEngine {
             let title = parts.count >= 3 ? parts.dropFirst(2).joined(separator: "^") : basename
             let folder = parts.count >= 3 ? parts[1] : (path as NSString).deletingLastPathComponent
             let created = parts.count >= 3 ? canonicalCreationDate(parts[0]) : nil
-            let id = created.map { dates[$0] == 1 ? "created:" + $0 : "file:" + file.name } ?? "file:" + file.name
+            let id = created.map { "legacy:" + Self.hash(Data(($0 + "\u{0}" + folder + "\u{0}" + title).utf8)) } ?? "file:" + file.name
             let prefix = parts.count >= 3 ? parts.joined(separator: "^") + "^" : nil
             var attached: [Asset] = []
             var used = Set<String>()
@@ -494,7 +548,7 @@ actor AppleNotesSyncEngine {
                     body += "\n\n![](" + alias + ")"
                 }
             }
-            return Note(id: id, title: title, folder: folder == "." ? "" : folder, markdown: body, assets: attached)
+            return Note(id: id, title: title, folder: folder == "." ? "" : folder, markdown: body, assets: attached, legacyCreatedAt: created)
         }
         let unlinked = assets.filter { !usedInExport.contains($0.name) }
         if !unlinked.isEmpty {
@@ -513,6 +567,13 @@ actor AppleNotesSyncEngine {
         }
         return try locked {
             var state = try load(); try recover(&state)
+            if kind == .append {
+                let created = String((sourceNoteID ?? "").dropFirst("created:".count))
+                guard !(state.ambiguousCreationDates ?? []).contains(created),
+                      state.entries.values.filter({ $0.legacyCreatedAt == created }).count == 1 else {
+                    throw Failure.invalid(ANSyncText.text("This source identity is ambiguous. Create a copy instead."))
+                }
+            }
             if let existing = state.outbox.first(where: { $0.id == requestID }) {
                 guard existing.kind == kind, existing.sourceNoteID == sourceNoteID,
                       existing.title == title, existing.markdown == markdown else {
@@ -532,24 +593,43 @@ actor AppleNotesSyncEngine {
     func sourceID(for localURL: URL) throws -> String? {
         try locked {
             let state = try load()
-            return try state.entries.first { try url($0.value.path).standardizedFileURL == localURL.standardizedFileURL }?.key
+            guard let match = try state.entries.first(where: { try url($0.value.path).resolvingSymlinksInPath().standardizedFileURL == localURL.resolvingSymlinksInPath().standardizedFileURL }) else { return nil }
+            if let created = match.value.legacyCreatedAt,
+               !(state.ambiguousCreationDates ?? []).contains(created),
+               state.entries.values.filter({ $0.legacyCreatedAt == created }).count == 1 {
+                return "created:" + created
+            }
+            // "created:" was used by a prerelease timestamp-only mapping. Never expose it as appendable.
+            return match.key.hasPrefix("created:") ? "legacy:" + match.key : match.key
         }
     }
 
     func pendingChanges() throws -> [Outbound] { try locked { try load().outbox } }
 
-    /// A shortcut claims the batch before touching Notes. Two overlapping personal automations cannot
-    /// both create the same note. After interruption the lease expires; the marker then detects a saved write.
-    func claimPendingChanges(now: Date = Date()) throws -> [Outbound] {
+    /// A claimed batch has no timeout: a paused Shortcuts permission dialog can outlive any lease.
+    /// The owner can explicitly recover an interrupted run only after confirming that it has ended.
+    func claimPendingChanges(now _: Date = Date()) throws -> [Outbound] {
         try locked {
             var state = try load()
-            if let until = state.outboxLeaseUntil, until > now,
-               !(state.outboxLeaseIDs ?? []).isEmpty { return [] }
-            guard !state.outbox.isEmpty else { return [] }
-            state.outboxLeaseUntil = now.addingTimeInterval(10 * 60)
-            state.outboxLeaseIDs = state.outbox.map(\.id)
+            guard (state.outboxLeaseIDs ?? []).isEmpty else { return [] }
+            let pending = state.outbox.filter { operation in
+                guard operation.kind == .append else { return true }
+                let created = String((operation.sourceNoteID ?? "").dropFirst("created:".count))
+                return !(state.ambiguousCreationDates ?? []).contains(created)
+                    && state.entries.values.filter({ $0.legacyCreatedAt == created }).count == 1
+            }
+            guard !pending.isEmpty else { return [] }
+            state.outboxLeaseIDs = pending.map(\.id)
             try store(state)
-            return state.outbox
+            return pending
+        }
+    }
+
+    func resumeInterruptedSend() throws {
+        try locked {
+            var state = try load()
+            state.outboxLeaseIDs = nil
+            try store(state)
         }
     }
 
@@ -561,7 +641,6 @@ actor AppleNotesSyncEngine {
             state.outbox.removeAll { ids.contains($0.id) }
             state.acknowledged = Array(Set(state.acknowledged).union(ids))
             state.outboxLeaseIDs = state.outboxLeaseIDs?.filter { !ids.contains($0) }
-            if state.outboxLeaseIDs?.isEmpty != false { state.outboxLeaseUntil = nil }
             try store(state)
         }
     }

@@ -114,14 +114,15 @@ final class AppleNotesSyncTests: XCTestCase {
             .init(name: date + "^Folder^Title.md", data: Data("# Title\nbody".utf8)),
             .init(name: date + "^Folder^Title^image.png", data: Data("image".utf8))
         ])
-        XCTAssertEqual(batch.notes[0].id, "created:" + date)
+        XCTAssertTrue(batch.notes[0].id.hasPrefix("legacy:"))
+        XCTAssertEqual(batch.notes[0].legacyCreatedAt, date)
         XCTAssertEqual(batch.notes[0].assets.count, 1)
         XCTAssertFalse(batch.notes[0].markdown.hasPrefix("# Title"))
         let duplicate = try AppleNotesSyncEngine.snapshot(files: [
             .init(name: date + "^Folder^A.md", data: Data("a".utf8)),
             .init(name: date + "^Folder^B.md", data: Data("b".utf8))
         ])
-        XCTAssertTrue(duplicate.notes.allSatisfy { $0.id.hasPrefix("file:") })
+        XCTAssertEqual(Set(duplicate.notes.map(\.id)).count, 2)
         XCTAssertThrowsError(try AppleNotesSyncEngine.snapshot(files: [.init(name: "../escape.md", data: Data())]))
     }
 
@@ -171,20 +172,71 @@ final class AppleNotesSyncTests: XCTestCase {
         XCTAssertTrue(try names(outside).isEmpty)
     }
 
-    func testCreationIdentityIgnoresTimeZoneAndConcurrentOutboxClaimsWait() async throws {
-        XCTAssertEqual(AppleNotesSyncEngine.canonicalCreationDate("2026-11-29T12:00:00+02:00"), "2026-11-29T10:00:00Z")
+    func testLegacyTimestampCollisionAcrossBatchesNeverReplacesAnotherNote() async throws {
+        let (notes, _, engine) = try fixture()
+        let date = "2026-11-29T10:00:00Z"
+        func file(_ title: String, _ text: String) -> AppleNotesSyncEngine.ExportFile {
+            .init(name: date + "^Folder^" + title + ".md", data: Data(text.utf8))
+        }
+        let a = try AppleNotesSyncEngine.snapshot(files: [file("A", "first")])
+        _ = try await engine.apply(a)
+        let firstIdentity = try await engine.sourceID(for: notes.appendingPathComponent("Folder/A.md"))
+        XCTAssertEqual(firstIdentity, "created:" + date)
+        _ = try await engine.apply(AppleNotesSyncEngine.snapshot(files: [file("B", "second")]))
+        XCTAssertEqual(try text(notes, "Folder/A.md"), "first")
+        XCTAssertEqual(try text(notes, "Folder/B.md"), "second")
+        _ = try await engine.apply(AppleNotesSyncEngine.snapshot(files: [file("A", "first"), file("B", "second")]))
+        _ = try await engine.apply(AppleNotesSyncEngine.snapshot(files: [file("A", "first revised")]))
+        XCTAssertEqual(try text(notes, "Folder/A.md"), "first revised")
+        XCTAssertEqual(try text(notes, "Folder/B.md"), "second")
+        XCTAssertEqual(try names(notes.appendingPathComponent("Folder")).filter { $0.hasSuffix(".md") }.count, 2)
+        let ambiguous = try await engine.sourceID(for: notes.appendingPathComponent("Folder/A.md"))
+        XCTAssertFalse(ambiguous?.hasPrefix("created:") == true)
+        do {
+            _ = try await engine.enqueue(kind: .append, sourceNoteID: firstIdentity, title: "A", markdown: "append", requestID: UUID().uuidString)
+            XCTFail("Historically ambiguous source accepted an append")
+        } catch {}
+    }
+
+    func testLegacyFractionalPrecisionAndRenameAreConservative() async throws {
+        XCTAssertEqual(AppleNotesSyncEngine.canonicalCreationDate("2026-11-29T12:00:00.1234+02:00"), "2026-11-29T10:00:00.1234Z")
+        XCTAssertEqual(AppleNotesSyncEngine.canonicalCreationDate("2026-11-29T10:00:00.1235Z"), "2026-11-29T10:00:00.1235Z")
+        let (notes, _, engine) = try fixture()
+        func batch(_ date: String, _ title: String, _ body: String) throws -> AppleNotesSyncEngine.Snapshot {
+            try AppleNotesSyncEngine.snapshot(files: [.init(name: date + "^Folder^" + title + ".md", data: Data(body.utf8))])
+        }
+        let a = try batch("2026-11-29T10:00:00.1234Z", "Original", "A")
+        let b = try batch("2026-11-29T10:00:00.1235Z", "Original", "B")
+        XCTAssertNotEqual(a.notes[0].id, b.notes[0].id)
+        _ = try await engine.apply(a)
+        _ = try await engine.apply(b)
+        _ = try await engine.apply(batch("2026-11-29T10:00:00.1234Z", "Renamed", "A"))
+        XCTAssertEqual(try text(notes, "Folder/Original.md"), "A")
+        XCTAssertEqual(try text(notes, "Folder/Renamed.md"), "A")
+        XCTAssertEqual(try names(notes.appendingPathComponent("Folder")).filter { $0.hasSuffix(".md") }.count, 3)
+    }
+
+    func testOutboxClaimsNeverExpireAndRecoveryPreservesRequests() async throws {
         let (_, _, engine) = try fixture()
-        let id = UUID().uuidString
-        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Note", markdown: "body", requestID: id)
+        let firstID = UUID().uuidString, secondID = UUID().uuidString, laterID = UUID().uuidString
+        for id in [firstID, secondID] {
+            _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Note", markdown: "body", requestID: id)
+        }
         let now = Date()
         let claimed = try await engine.claimPendingChanges(now: now)
-        let overlapping = try await engine.claimPendingChanges(now: now.addingTimeInterval(1))
-        let recovered = try await engine.claimPendingChanges(now: now.addingTimeInterval(601))
-        XCTAssertEqual(claimed.count, 1)
+        let overlapping = try await engine.claimPendingChanges(now: now.addingTimeInterval(601))
+        XCTAssertEqual(claimed.count, 2)
         XCTAssertTrue(overlapping.isEmpty)
-        XCTAssertEqual(recovered.map(\.id), [id])
-        try await engine.acknowledge([id])
-        let complete = try await engine.claimPendingChanges(now: now.addingTimeInterval(602))
+        try await engine.acknowledge([firstID])
+        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Later", markdown: "later", requestID: laterID)
+        let hoursLater = try await engine.claimPendingChanges(now: now.addingTimeInterval(3600))
+        XCTAssertTrue(hoursLater.isEmpty)
+        try await engine.resumeInterruptedSend()
+        let recovered = try await engine.claimPendingChanges()
+        XCTAssertEqual(Set(recovered.map(\.id)), Set([secondID, laterID]))
+        XCTAssertEqual(recovered.first { $0.id == secondID }?.marker, claimed.first { $0.id == secondID }?.marker)
+        try await engine.acknowledge([secondID, laterID])
+        let complete = try await engine.claimPendingChanges()
         XCTAssertTrue(complete.isEmpty)
     }
 
