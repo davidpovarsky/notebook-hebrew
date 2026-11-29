@@ -27,6 +27,23 @@ if [ "$PRODUCT_TYPE" = "com.apple.product-type.application" ]; then
     # A Mac framework keeps its resources in Versions/A, one for iPhone and iPad at its top.
     resources=$framework
     [ -d "$framework/Versions/A/Resources" ] && resources=$framework/Versions/A/Resources
+
+    # Xcode emits a Swift package's App Intents metadata in a separate
+    # .appintents product. The dynamic framework is embedded manually below.
+    # Without this resource linkd rejects the framework while indexing the app.
+    # Preserve Xcode's generated metadata verbatim, before Embed Frameworks
+    # signs the copy. Never fabricate or patch extracted metadata.
+    case "$PLATFORM_NAME" in
+    iphoneos|iphonesimulator)
+        metadata="$BUILT_PRODUCTS_DIR/NotebookKit.appintents/Metadata.appintents"
+        if [ ! -f "$metadata/extract.actionsdata" ] || [ ! -f "$metadata/extract.packagedata" ]; then
+            echo "error: Missing generated NotebookKit App Intents metadata at $metadata."
+            exit 1
+        fi
+        mkdir -p "$resources/Metadata.appintents"
+        cp -R "$metadata/." "$resources/Metadata.appintents/"
+        ;;
+    esac
 fi
 
 i=0

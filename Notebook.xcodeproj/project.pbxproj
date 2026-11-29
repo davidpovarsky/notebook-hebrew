@@ -509,6 +509,7 @@
 			inputFileListPaths = (
 			);
 			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/NotebookKit.appintents/Metadata.appintents/extract.actionsdata",
 				"$(SRCROOT)/Config/notebookkit-resources.sh",
 				"$(SRCROOT)/Packages/NotebookKit/PrivacyInfo.xcprivacy",
 				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/NotebookKit_NotebookKit.bundle",
@@ -720,6 +721,7 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
+				"ENABLE_DEBUG_DYLIB[sdk=iphonesimulator*]" = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Notebook Hebrew";
