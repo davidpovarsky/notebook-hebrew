@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T19:54:41.526087+00:00",
+  "app": {
+    "sourceSHA": "a3d5219a9d4a8abae0a9b34376b3913a07dbe886",
+    "version": "1.5.0",
+    "build": "2026112904",
+    "installedCodeMatchesBuiltProduct": true,
+    "executableSHA256": "ecd1e16c2d6ad106debe17021a7ce2991ce0a6ebccbc1716cd1cbfac40f1217a"
+  },
+  "simulator": {
+    "id": "CB658514-C3F0-46F4-8B01-F9815A496CBB",
+    "runtime": "iOS 27.2",
+    "appleAccount": "signed out, verified in Settings",
+    "appleNotesInstalled": false
+  },
+  "delivery": {
+    "schemaVersion": 1,
+    "appVersion": "1.5.0",
+    "appBuild": "2026112904",
+    "archive": "Notebook-Notes-Shortcuts-1.5.0.zip",
+    "archiveSha256": "6201b1aa0861f1146ac8b4b6a05b1bb919ecc62631342fd0d1acd43005a070c1",
+    "exactFilenameRequired": true,
+    "signedBytesUnchanged": true,
+    "files": [
+      {
+        "shortcutName": "Notebook Notes Sync",
+        "installFilename": "Notebook Notes Sync.shortcut",
+        "signedOrigin": "Notebook-Notes-Sync.shortcut",
+        "signingReceipt": "Notebook-Notes-Sync.signing.json",
+        "sha256": "c7e6c74d0b6493ebc5f12267aa392e2f858c6d07cf8de0aba318ddd67ecf2d75",
+        "byteSize": 32304
+      },
+      {
+        "shortcutName": "Notebook Notes Import",
+        "installFilename": "Notebook Notes Import.shortcut",
+        "signedOrigin": "Notebook-Notes-Import.shortcut",
+        "signingReceipt": "Notebook-Notes-Import.signing.json",
+        "sha256": "e9e675ba4e7cb6215850cb191da4b1d8bc535f0d8f5532144bfa0840a04b004a",
+        "byteSize": 27319
+      },
+      {
+        "shortcutName": "Notebook Notes Resume",
+        "installFilename": "Notebook Notes Resume.shortcut",
+        "signedOrigin": "Notebook-Notes-Resume.shortcut",
+        "signingReceipt": "Notebook-Notes-Resume.signing.json",
+        "sha256": "098b230cedaea915b05b7cf3e4066c098830aa1089fc9e8c085ab0f186bde01d",
+        "byteSize": 22709
+      }
+    ]
+  },
+  "nativeImport": [
+    {
+      "name": "Notebook Notes Sync",
+      "signedSHA256": "c7e6c74d0b6493ebc5f12267aa392e2f858c6d07cf8de0aba318ddd67ecf2d75",
+      "addedThroughSystemImportUI": true,
+      "exactInstalledNameVerified": true,
+      "manualEditorVerified": true
+    },
+    {
+      "name": "Notebook Notes Import",
+      "signedSHA256": "e9e675ba4e7cb6215850cb191da4b1d8bc535f0d8f5532144bfa0840a04b004a",
+      "addedThroughSystemImportUI": true,
+      "exactInstalledNameVerified": true,
+      "manualEditorVerified": true
+    },
+    {
+      "name": "Notebook Notes Resume",
+      "signedSHA256": "098b230cedaea915b05b7cf3e4066c098830aa1089fc9e8c085ab0f186bde01d",
+      "addedThroughSystemImportUI": true,
+      "exactInstalledNameVerified": true,
+      "manualEditorVerified": true
+    }
+  ],
+  "dispatcherEditor": {
+    "operations": [
+      "Receive request",
+      "Run Notebook Notes Sync",
+      "Return result"
+    ],
+    "unknownHostActionsObserved": false,
+    "actualNotificationExecutionVerified": false
+  },
+  "nativeAppIntentExecution": {
+    "fixture": "Notebook QA Sync Status",
+    "signedSHA256": "8c72407420dffe8819533d95cb8f24c241d64c1ac843d8aa09ebea5151fd2698",
+    "operation": "syncStatus",
+    "expectedOutput": "null",
+    "observedOutput": "null",
+    "passed": true,
+    "scope": "No destination configured; no Notes data accessed.",
+    "installedName": "Notebook-QA-Sync-Status"
+  },
+  "systemCatalog": {
+    "test": "ShortcutsDiscoveryUITests/testSyncActionIsDiscoverableInSystemEditor",
+    "exitCode": 0,
+    "tests": 1,
+    "failures": 0,
+    "resultBundle": "CatalogDiscovery-a3d5219.xcresult"
+  },
+  "executionGates": {
+    "fullAppleNotesSyncVerified": false,
+    "nativeCheckpointPersistenceVerified": false,
+    "notificationDispatchRuntimeVerified": false,
+    "reason": "Apple Notes is not included in this simulator. Imported Notes actions explicitly report that Notes must be installed. Physical/device Notes execution is separate from status-only proof."
+  },
+  "screenshots": [
+    {
+      "file": "qa-status-two-native-actions.png",
+      "sha256": "a9e5e51058c1d1b477fe1444a2ea016a0f0b5faadc25c8f24890bd64b4691a0a"
+    },
+    {
+      "file": "qa-status-native-result.png",
+      "sha256": "69874b851bac9b64b9b9db9e7e321c1d0659f172de0b6061b18d9365b723a41a"
+    },
+    {
+      "file": "main-space-name-add-sheet.png",
+      "sha256": "2669e73b82872d83b9ed36c131144ca88c07cf771d653c1e926fc416f1d2ca7c"
+    },
+    {
+      "file": "main-native-editor.png",
+      "sha256": "118a36b0797c59a2cbac3380e5aca3daef9bb75d27e36bd08031bd69beb565bd"
+    },
+    {
+      "file": "resume-native-editor.png",
+      "sha256": "81f70bcf41b20cc8279d13ac784b28a16883f384a8999d4664c34795776167bb"
+    },
+    {
+      "file": "import-native-editor.png",
+      "sha256": "c5112e70d9fb64e59cdd353e5ad965227900f56d47571ffd71c6b82d877ef3a9"
+    }
+  ],
+  "runnerEvidence": {
+    "r4": "clean exit 0",
+    "r3": "bounded interactive evidence collection reached 850-second deadline; not represented as a passing test"
+  },
+  "note": "iOS 27 Library initially reports No actions for imported files; their manual editors render the payload and the status fixture executes successfully. No signing payload loss was found.",
+  "evidenceDirectory": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/wave3-shortcut-system-qa",
+  "deliveryPaths": {
+    "oracle": "/mnt/development/projects/notebook-wave3-shortcuts-20261129/Tools/Shortcuts/batched-1.5.0/Notebook-Notes-Shortcuts-1.5.0.zip",
+    "mac": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/wave3-shortcut-system-qa/Notebook-Notes-Shortcuts-1.5.0.zip"
+  }
+}
