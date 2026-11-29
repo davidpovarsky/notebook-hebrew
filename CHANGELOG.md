@@ -5,7 +5,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ## [Unreleased]
 
-### Notes sync 1.5.0 candidate
+### Notes sync 1.5.0 — TestFlight candidate 2026112904
 
 - Import at most 100 notes in each round, save the acknowledged checkpoint, and safely resume an interrupted import without duplicating a completed batch.
 - See real saved counts and the last update in a Live Activity, with safe resume controls and the same progress in the original settings screen.
