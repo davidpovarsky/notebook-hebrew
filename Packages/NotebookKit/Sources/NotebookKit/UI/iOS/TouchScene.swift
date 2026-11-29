@@ -54,6 +54,8 @@ struct TouchRootView: View {
             }
         }
         .tint(Color.theme(Theme.accent))
+        .modifier(AppleNotesSyncLifecycle(workspace: workspace))
+        .modifier(NextcloudForegroundSync(workspace: workspace))
         .copiedCapsule(workspace)
         .onChange(of: sizeClass, initial: true) { _, size in workspace.showsPhoneScreens = size == .compact }
         .quickLookPreview($workspace.quickLookURL)
@@ -330,6 +332,16 @@ struct TouchSettings: View {
                     Text(String(localized: "Notes", bundle: .module))
                 } footer: {
                     Text(String(localized: "New notes go into the folder you’re in; made anywhere else, they go to the default folder. A note you leave with no text in it, or only spaces, is deleted, unless it has a reminder or is a favourite, and so is a new handwritten note you leave without writing in it. Notebook asks before deleting a note with something in it; empty notes go right away.", bundle: .module))
+                }
+                Section {
+                    NavigationLink { AppleNotesSyncSettings(workspace: workspace) } label: {
+                        Label(String(localized: "Apple Notes Sync", bundle: .module), systemImage: "note.text")
+                    }
+                    NavigationLink { NextcloudSettingsView(workspace: workspace) } label: {
+                        Label("Nextcloud", systemImage: "cloud")
+                    }
+                } header: {
+                    Text(String(localized: "Sync", bundle: .module))
                 }
                 TodosSetting()
                 Section {
