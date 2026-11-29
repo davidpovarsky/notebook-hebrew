@@ -5,11 +5,11 @@
 ## התקנה חד־פעמית
 
 1. התקינו את **מחברת 1.5.0, בנייה 2026112904** מ־TestFlight ופתחו אותה. בהגדרות הסנכרון בחרו את תיקיית היעד.
-2. כבו אוטומציות ישנות שמפעילות את סנכרון הפתקים. החליפו את הקיצור הישן בקובץ החתום **Notebook Notes Sync** ושמרו על השם הזה בדיוק. הקיצור הישן **Notebook Notes Sync Two-Way** אינו נדרש במקביל.
+2. פתחו בקבצים את **Notebook-Notes-Shortcuts-1.5.0.zip** וחלצו אותו. כבו אוטומציות ישנות שמפעילות את סנכרון הפתקים. פתחו את **Notebook Notes Sync.shortcut** מתוך התיקייה שחולצה והוסיפו אותו. השם מותקן בצורה הנכונה; אין צורך לשנות אותו. החליפו את הקיצור הישן; **Notebook Notes Sync Two-Way** אינו נדרש במקביל.
 3. הפעילו פעם אחת ידנית ואשרו גישה לפתקים, למחברת ולקבצים כאשר המערכת מבקשת. התחילו בפתק ניסיון ותמונה שאפשר לזהות. כשהם מופיעים במחברת, הפעילו שוב ובדקו שלא נוצר עותק נוסף ללא שינוי במקור.
 4. בקיצורים אפשר להוסיף אוטומציה אישית: **יישום → פתקים → נסגר → הפעלה מיידית → Notebook Notes Sync**. אפשר לבחור גם פתיחת מחברת, אך אין להפעיל עותקים שונים של הקיצור באותו טריגר.
 
-ההרשאות והאפשרות להפעלה מיידית נשלטות בידי iOS/iPadOS. הפעילו את הקיצור ידנית תחילה; האפליקציה אינה מתקינה אוטומציות אישיות בעצמה.
+שמרו על השמות המקוריים של הקבצים שבתוך החבילה. מערכת הקיצורים משתמשת בשם הקובץ במהלך ההתקנה; השם הראשי חייב להישאר **Notebook Notes Sync**, עם רווחים. ההרשאות והאפשרות להפעלה מיידית נשלטות בידי iOS/iPadOS. הפעילו את הקיצור ידנית תחילה; האפליקציה אינה מתקינה אוטומציות אישיות בעצמה.
 
 ## המשך בסבבים באמצעות התראה
 
@@ -38,7 +38,7 @@
 
 ## חלופה לייבוא בלבד
 
-**Notebook Notes Import** משתמש באותו מנגנון המנות ונקודת ההמשך, ומדלג על תור השליחה. זהו מסלול חלופי. הפעילו רק אחד משני קיצורי הסנכרון באוטומציה. קיצור ההמשך הקטן מכוון לשם הראשי **Notebook Notes Sync**; אם בחרתם בייבוא בלבד כקיצור הראשי, החליפו את הקיצור הקודם ושנו את שם קיצור הייבוא ל־**Notebook Notes Sync**.
+לייבוא בלבד עם המשך אוטומטי, בחרו **ייבוא בלבד** בהגדרות המחברת והמשיכו להשתמש בקיצור הראשי **Notebook Notes Sync**. אין צורך לשנות שם או לערוך פעולות. **Notebook Notes Import** הוא חלופה להרצה ידנית: הוא משתמש באותו מנגנון המנות ונקודת ההמשך ומדלג על תור השליחה. הפעילו רק אחד משני קיצורי הסנכרון באוטומציה; קיצור ההמשך הקטן מכוון לשם הראשי **Notebook Notes Sync**.
 
 אפשר להמשיך להשתמש בייבוא תיקיית ייצוא שמוגדרת במחברת עבור תוכן שהקיצור אינו יכול להוציא. פתקים נעולים, סריקות, ציורים, טבלאות או סוגי מצורפים שאינם חשופים לקיצורים דורשים בדיקה נפרדת.
 
@@ -46,7 +46,7 @@
 
 # English setup and developer evidence
 
-Install Notebook **1.5.0 / 2026112904**, select the destination, replace the older sync shortcut and run **Notebook Notes Sync** manually once. Grant Notes, Notebook and Files access. Test a synthetic note and image, then repeat without changing the source to confirm no duplicate import. Only then enable your personal App → Notes → Is Closed automation. Do not run both the import-only and two-way workflows in parallel.
+Install Notebook **1.5.0 / 2026112904** and extract **Notebook-Notes-Shortcuts-1.5.0.zip** in Files. Open **Notebook Notes Sync.shortcut** from the extracted folder. The space-separated filename installs the exact name required by the dispatcher; no rename is needed. Select the destination, replace the older sync shortcut and run **Notebook Notes Sync** manually once. Grant Notes, Notebook and Files access. Test a synthetic note and image, then repeat without changing the source to confirm no duplicate import. Only then enable your personal App → Notes → Is Closed automation. For import only, choose that direction in Notebook while retaining the main shortcut. Do not run both workflows in parallel.
 
 For notification continuation, install **Notebook Notes Resume** and configure a personal notification automation for Notebook. Pass **Notification → Associated Content**, as the original native request entity, into the dispatcher. The dispatcher invokes the original `iTorahBridgeIntent` in Receive mode, reads its explicit JSON property, runs the fixed **Notebook Notes Sync** destination, then returns the round result to that same request. Dynamic shortcut selection and native union conversion are not prerequisites for this fixed route. Apple controls actual background/locked execution and first-run permissions.
 
@@ -75,6 +75,11 @@ python3 build_batched_notes_sync.py --mode full --output 'batched-1.5.0/Notebook
 python3 build_batched_notes_sync.py --mode import --output 'batched-1.5.0/Notebook Notes Import.unsigned.shortcut'
 python3 build_batched_notes_sync.py --mode dispatcher --output 'batched-1.5.0/Notebook Notes Resume.unsigned.shortcut'
 python3 -m unittest -v test_batched_notes_sync.py
+python3 package_signed_shortcuts.py
 ```
 
 Add `--check` to verify deterministic byte reproduction. `sign_batched_shortcut.py` uses the established Cherri HubSign service protocol and records input/output SHA-256, remote hash validation, action count and AEA1 header. It does not label these artifact checks as native import or execution acceptance. Native discovery, actual Shortcuts import/run and physical iPad lock/background acceptance remain separate release evidence, recorded against the exact app build and shortcut hashes.
+
+`package_signed_shortcuts.py` checks each signed origin against its signing receipt and packages unchanged bytes under the exact space-separated install filenames. Its deterministic ZIP has a portable filename, and its delivery manifest records both the original and installed filenames with their SHA-256 values. Keep the hyphenated origins for audit; distribute the ZIP to users.
+
+Native simulator inspection on 2026-11-29 confirmed that the main filename installs **Notebook Notes Sync** and that the dispatcher renders the original **Receive request → Run Notebook Notes Sync → Return result** actions. A separate signed `syncStatus` fixture invoked the actual app action and displayed the expected JSON `null` with no destination configured. The iOS 27.2 simulator has no Apple Notes application: its Notes actions explicitly report that Notes must be installed. Full Notes export/import, checkpoint persistence and notification execution therefore require a device with Notes; the successful status fixture does not establish those results.
