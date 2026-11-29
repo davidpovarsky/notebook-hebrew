@@ -30,7 +30,7 @@ Notebook יכול לייבא שוב ושוב פתקים שיוצאו מ־Apple N
 
 ## מצב הקיצור המלא
 
-קיים מחולל של קיצור מלא בן 91 פעולות, יחד עם הקובץ [Notebook-Notes-Sync.unsigned.shortcut](../Tools/Shortcuts/Notebook-Notes-Sync.unsigned.shortcut). **הקובץ אינו חתום ואינו מוצג כקיצור מוכן להתקנה ב־iPhone או ב־iPad.**
+קיים מחולל של קיצור מלא בן 93 פעולות, יחד עם הקובץ [Notebook-Notes-Sync.unsigned.shortcut](../Tools/Shortcuts/Notebook-Notes-Sync.unsigned.shortcut). **הקובץ אינו חתום ואינו מוצג כקיצור מוכן להתקנה ב־iPhone או ב־iPad.**
 
 ניסיון חתימה בכלי הרשמי של Apple נעצר בהודעה:
 

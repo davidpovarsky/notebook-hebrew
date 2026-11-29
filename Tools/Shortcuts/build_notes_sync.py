@@ -123,6 +123,7 @@ def build(bundle, team, notes_bundle):
 
     # A nonexpiring claim is atomic in Notebook; overlapping runs receive an empty list until ACK or explicit recovery.
     pending = bridge('pendingChanges', 'Claim outgoing changes')
+    condition('Has outgoing operations', pending, 5, '[]')
     operations = builtin('detect.dictionary', 'Outgoing dictionaries', WFInput=attachment(pending))
     repeat('Outgoing operations', operations)
     for key, name in [('id', 'Operation ID'), ('kind', 'Operation kind'), ('sourceNoteID', 'Source identity'),
@@ -181,6 +182,7 @@ def build(bundle, team, notes_bundle):
     end_if('Create a new note')
     end_if('Already applied')
     end_repeat('Outgoing operations')
+    end_if('Has outgoing operations')
 
     builtin('comment', 'Completed export boundary', WFCommentActionText=(
         'Export every accessible note, collecting Markdown and images in memory. Notebook receives the files '
