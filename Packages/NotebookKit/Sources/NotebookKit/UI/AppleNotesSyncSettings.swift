@@ -45,6 +45,9 @@ public struct AppleNotesSyncSettings: View {
             }
 
             Section {
+                Link(destination: URL(string: "https://github.com/davidpovarsky/notebook-hebrew/raw/refs/heads/feat/hebrew-localization/Tools/Shortcuts/Notebook-Notes-Sync.shortcut")!) {
+                    Label(String(localized: "Install Notes shortcut", bundle: .module), systemImage: "square.and.arrow.down")
+                }
                 Link(destination: URL(string: "shortcuts://run-shortcut?name=Notebook%20Notes%20Sync")!) {
                     Label(String(localized: "Run Notes shortcut", bundle: .module), systemImage: "play")
                 }

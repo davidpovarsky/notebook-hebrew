@@ -7,6 +7,8 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Added
 
+- Incremental Apple Notes import through a completed Shortcuts export or a selected export folder, with persistent identity, conflict copies and recovery after interruptions. A supported outbox sends new notes and explicit appends back through Shortcuts.
+- Optional HTTPS Nextcloud/WebDAV synchronization with Keychain credentials, conditional ETag writes, a managed local folder and explicit conflict resolution. Both sides preserve deletions for review instead of propagating them automatically.
 - Hebrew localization throughout Notebook and its extensions, including menus, settings, errors, accessibility, Shortcuts, permission prompts, emoji labels and sample notes. English remains available.
 - Content-aware bidirectional editing for Hebrew and mixed-language notes, including RTL lists, checkboxes, heading margins and table carets, while preserving code, URLs and the exact saved Markdown.
 - Hebrew natural-language reminder dates, localized recurring-task labels and right-aligned notebook-paper margins for new Hebrew handwritten notes.
