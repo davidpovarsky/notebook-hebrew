@@ -24,8 +24,21 @@ final class ShortcutsDiscoveryUITests: XCTestCase {
         if add.waitForExistence(timeout: 15) && add.isHittable { add.tap() }
         let newShortcut = shortcuts.buttons["New Shortcut"]
         if newShortcut.exists && newShortcut.isHittable { newShortcut.tap() }
-        let edit = shortcuts.buttons["Edit"]
-        if edit.waitForExistence(timeout: 10) && edit.isHittable { edit.tap() }
+        let edit = shortcuts.buttons["Edit"].firstMatch
+        let preparing = shortcuts.staticTexts["Preparing support for Describe a Shortcut"].firstMatch
+        if edit.waitForExistence(timeout: 10) && edit.isHittable {
+            edit.tap()
+        } else if preparing.exists || shortcuts.navigationBars["New Shortcut"].exists {
+            // The iOS 27 Describe screen can report its visible Edit control as
+            // non-hittable in AX. The observed iPhone toolbar is at top right.
+            shortcuts.coordinate(withNormalizedOffset: CGVector(dx: 0.885, dy: 0.097)).tap()
+        }
+        Thread.sleep(forTimeInterval: 2)
+        if preparing.exists {
+            capture("describe-screen-blocked")
+            XCTFail("Could not reach manual action editor; system Describe screen still visible.")
+            return
+        }
         capture("shortcuts-discovery-editor-entry")
         let searchField = shortcuts.searchFields.firstMatch
         let textField = shortcuts.textFields.matching(NSPredicate(format: "label CONTAINS[c] 'Search' OR placeholderValue CONTAINS[c] 'Search'")).firstMatch
@@ -33,6 +46,11 @@ final class ShortcutsDiscoveryUITests: XCTestCase {
         guard search.waitForExistence(timeout: 20) else {
             capture("shortcuts-discovery-no-search")
             XCTFail("Shortcuts editor search unavailable: " + shortcuts.debugDescription)
+            return
+        }
+        guard search.isHittable else {
+            capture("shortcuts-search-not-visible")
+            XCTFail("Editor search is not hittable: " + shortcuts.debugDescription)
             return
         }
         search.tap()
