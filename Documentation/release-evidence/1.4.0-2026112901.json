@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "release": {
+    "version": "1.4.0",
+    "build": "2026112901",
+    "sourceSHA": "d008dd85a58df14b9517fb124760a6408a6be2e4",
+    "productTestSHA": "f1e20685caff9c4880f9b9852316e86bb81dc1b2",
+    "productSourceIdenticalBetweenTheseCommits": true
+  },
+  "artifact": {
+    "filename": "Notebook-Hebrew-1.4.0-2026112901.ipa",
+    "bytes": 32811606,
+    "sha256": "5fa16bd01664e5563cf4be2a5cb1433ae8ea0ad4b9098d0d372b068146301e61",
+    "privateDraftURL": "https://github.com/davidpovarsky/notebook-hebrew/releases/tag/untagged-3429082437dc9a6105da",
+    "githubAssetID": 808239356,
+    "githubDigest": "sha256:5fa16bd01664e5563cf4be2a5cb1433ae8ea0ad4b9098d0d372b068146301e61"
+  },
+  "apple": {
+    "appID": "6840483652",
+    "buildID": "11f296a1-fcd1-4177-8bdf-42cfba5baca2",
+    "checkedAt": "2026-11-29T12:06:56.958309+00:00",
+    "processingState": "VALID",
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "READY_FOR_BETA_SUBMISSION",
+    "existingInternalGroupVerified": true
+  },
+  "tests": {
+    "package": {
+      "passed": 97,
+      "failed": 1,
+      "skipped": 0,
+      "sourceSHA": "f1e20685caff9c4880f9b9852316e86bb81dc1b2",
+      "failure": "HandwrittenNoteTests.testSearchReadsTheHandwriting; unchanged Vision failure independently reproduced outside NotebookKit"
+    },
+    "ipad": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "iphone": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "uiSDK": "iOS Simulator 27.2",
+    "xcode": "27.0",
+    "translationKeys": 5663,
+    "translationTargets": 7
+  },
+  "signing": {
+    "deepStrictArchiveAndIPAVerified": true,
+    "bundleIDs": [
+      "com.davidpovarsky.NotebookHebrew",
+      "com.davidpovarsky.NotebookHebrew.Widgets",
+      "com.davidpovarsky.NotebookHebrew.Share",
+      "com.davidpovarsky.NotebookHebrew.QuickLook",
+      "com.davidpovarsky.NotebookHebrew.Thumbnail"
+    ],
+    "allBundlesHaveEnglishAndHebrew": true
+  },
+  "upstream": {
+    "pr": "https://github.com/lukaskaibel/notebook/pull/399",
+    "state": "OPEN",
+    "mergeable": "MERGEABLE",
+    "baseSHA": "312eec5643d2b32db494343dac6f37c0919158c2",
+    "headSHA": "3196fa8f954d63761436d5233af3726ef6123e29",
+    "changedFiles": 8
+  },
+  "receipts": [
+    {
+      "receipt": "f1e20685caff/integrated-regressions-r3.json",
+      "sha256": "2e238cb5d5ca94d1b2b6ced99e76a6952ab72535a9b40992ca6e6b4577a0d003",
+      "state": "FAILED",
+      "sourceSHA": "f1e20685caff9c4880f9b9852316e86bb81dc1b2"
+    },
+    {
+      "receipt": "d008dd85a58d/simulator-build-wave2-r5.json",
+      "sha256": "fed03b28515079ea778e4a1062ee757ef7b1c0f3f6e6674534fd8865c50292af",
+      "state": "PASSED",
+      "sourceSHA": "d008dd85a58df14b9517fb124760a6408a6be2e4"
+    },
+    {
+      "receipt": "d008dd85a58d/reminder-ipad-r3.json",
+      "sha256": "bdea36b9be7da3db14632ac5c4e5442c1bf9b3c9afd33493f47d5763c30c3445",
+      "state": "PASSED",
+      "sourceSHA": "d008dd85a58df14b9517fb124760a6408a6be2e4"
+    },
+    {
+      "receipt": "d008dd85a58d/reminder-iphone-r3.json",
+      "sha256": "c26b86a272aee4d85eec9f4eb0353efa3adb2e1866dd2d67f22152b5bcaeff79",
+      "state": "PASSED",
+      "sourceSHA": "d008dd85a58df14b9517fb124760a6408a6be2e4"
+    },
+    {
+      "receipt": "d008dd85a58d/unsigned-archive-r1.json",
+      "sha256": "ec0b6f8bc5a4024a15125dfeb5de9f1f653589bb4d0975d2d654cca711607503",
+      "state": "PASSED",
+      "sourceSHA": "d008dd85a58df14b9517fb124760a6408a6be2e4"
+    },
+    {
+      "receipt": "d008dd85a58d/ipa-verification.json",
+      "sha256": "3e0109b895578606c3eb84553f66020097af3d46bc40e958cf3c040b994d8ceb",
+      "state": null,
+      "sourceSHA": "d008dd85a58df14b9517fb124760a6408a6be2e4"
+    },
+    {
+      "receipt": "d008dd85a58d/validate-upload-r1.json",
+      "sha256": "fe570c5f2dcc52e65d1ace702b2e06579125a8321397433312335ce072536c37",
+      "state": "PASSED",
+      "sourceSHA": "d008dd85a58df14b9517fb124760a6408a6be2e4"
+    },
+    {
+      "receipt": "d008dd85a58d/export-ipa-r2-bundle-localization.json",
+      "sha256": "92777c6c3f12fcb51150f0b4a11523eaac964bbc6cd800bae8d149f52ce46898",
+      "state": null,
+      "sourceSHA": "d008dd85a58df14b9517fb124760a6408a6be2e4"
+    },
+    {
+      "receipt": "d008dd85a58d/visual-review.json",
+      "sha256": "eee800f1c60508d8b1b00943636623d8e5afc04422a95e02f9a2e8c5af43cd5a",
+      "state": null,
+      "sourceSHA": "d008dd85a58df14b9517fb124760a6408a6be2e4"
+    }
+  ],
+  "limitations": [
+    "New Shortcut template is unsigned; the existing Export Notes shortcut can be adapted manually.",
+    "Personal Apple Notes/iCloud/Nextcloud accounts and physical devices were not tested.",
+    "Narrow iPad multitasking window, dark appearance and the note-list reminder entry route need separate acceptance.",
+    "Provider multi-selection, bookmarks after relaunch and unavailable-folder behavior need device/provider acceptance.",
+    "Notebook is not registered in the permitted Development Heartbeat project mapping.",
+    "97/98 is a targeted suite result, not a full upstream suite pass.",
+    "A legacy Apple Notes rename may become a retained new imported copy; outgoing bridge supports text create/append, not whole-body replacement or attachment upload."
+  ],
+  "retention": {
+    "allReleaseArchivesIPAsShippingDSYMsAndTestReceiptsPreserved": true,
+    "finalFreeBytesObserved": 4321673216
+  }
+}

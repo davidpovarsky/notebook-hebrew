@@ -8,13 +8,13 @@ The fork uses its own bundle IDs, shared group, iCloud container and widget URL 
 
 Localization source lives in `Tools/Localization/*-he.json`; run `python3 Tools/Localization/generate.py` after changing it and `--check` to verify tables and format arguments. The same tables are packaged in the app, all four extensions, NotebookKit and NotebookCapture. `HebrewEditorTests`, `HebrewReminderTimeParserTests`, `HebrewCoreLocalizationTests` and `HebrewLocalizationUITests` cover the new behavior; existing table and editor-smoothness checks cover regressions. Native build/test and delivery evidence is recorded separately in the release receipts; adding tests does not mean they passed.
 
-**Validation and delivery:** see the [Hebrew localization report](Documentation/Hebrew-Localization.md) for the exact tested source, native test results, screenshots and current Apple signing requirements. Build `1.3.0 (2026112701)` has a verified signed IPA and App Store Connect processing state `VALID` (checked 29 November 2026). The new storage and sync candidate is `1.4.0 (2026112901)`; its independent validation is recorded in the next release report.
+**Validation and delivery:** build **1.4.0 (2026112901)** has a verified signed IPA, App Store Connect state **VALID**, and internal TestFlight state **IN_BETA_TESTING** (29 November 2026). See the [storage/sync delivery report](Documentation/Storage-Sync-1.4.0.md) for exact source, results and remaining device acceptance. The [1.3.0 localization report](Documentation/Hebrew-Localization.md) preserves the previous release evidence.
 
 ## Sync and storage improvements
 
 On iPhone and iPad, Settings → Sync provides [Apple Notes import and supported outbound changes](Documentation/Apple-Notes-Sync.md) and [optional direct Nextcloud/WebDAV sync](Documentation/Nextcloud-Sync.md). Notes remain ordinary files. Apple Notes extraction runs through a shortcut installed once on the device; a personal automation can run it when Notes closes or Notebook opens. Whole-body replacement of an existing Apple note is not exposed by the supported bridge. Conflicts preserve both versions, and deletion is never propagated automatically.
 
-General note-creation and reminder-presentation fixes are maintained as separate commits for submission to the original repository. `upstream-mirror` preserves the original upstream commit; Hebrew resources, sync integrations, bundle identity and distribution changes remain in the fork.
+General note-creation and reminder-presentation fixes were submitted as [upstream PR #399](https://github.com/lukaskaibel/notebook/pull/399). The [fork maintenance guide](Documentation/Fork-Maintenance.md) explains the branch and update workflow. `upstream-mirror` preserves the original upstream commit; Hebrew resources, sync integrations, bundle identity and distribution changes remain in the fork.
 
 ---
 
