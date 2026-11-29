@@ -45,9 +45,8 @@ final class NotesSyncWave3UITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["Sync status"].exists, "The new status interface must use Hebrew.")
         capture("notes-sync-he-paused")
         let advanced = app.descendants(matching: .any).matching(identifier: "notesSync.advanced").firstMatch
-        for _ in 0..<6 where !advanced.isHittable { app.swipeUp() }
-        XCTAssertTrue(advanced.exists, app.debugDescription)
-        if advanced.isHittable { advanced.tap() }
+        XCTAssertTrue(reveal(advanced), app.debugDescription)
+        advanced.tap()
         capture("notes-sync-he-advanced")
     }
 
@@ -71,17 +70,43 @@ final class NotesSyncWave3UITests: XCTestCase {
 
     private func openSyncSettings(label: String) throws {
         try append("settings")
+        let settingsBar = app.navigationBars.matching(NSPredicate(
+            format: "identifier == %@ OR identifier == %@", "Settings", "הגדרות"
+        )).firstMatch
+        XCTAssertTrue(settingsBar.waitForExistence(timeout: 15), app.debugDescription)
         let link = app.descendants(matching: .any).matching(NSPredicate(
             format: "label == %@ OR label == %@ OR label == %@", label, "Apple Notes Sync", "סנכרון עם Apple Notes"
         )).firstMatch
-        for _ in 0..<8 {
-            if link.exists && link.isHittable { break }
-            app.swipeUp()
-        }
-        XCTAssertTrue(link.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertTrue(reveal(link), app.debugDescription)
         link.tap()
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "notesSync.settings")
             .firstMatch.waitForExistence(timeout: 15), app.debugDescription)
+    }
+
+    /// SwiftUI can report a row as hittable when its center is behind a sheet's navigation bar.
+    /// Use short drags inside the visible form, and require an unobscured row before tapping it.
+    private func reveal(_ element: XCUIElement) -> Bool {
+        for _ in 0..<12 {
+            let appFrame = app.frame
+            let center = CGPoint(x: appFrame.midX, y: appFrame.midY)
+            let form = app.collectionViews.allElementsBoundByIndex.last { $0.frame.contains(center) }
+            let bounds = form?.frame ?? appFrame
+            let navigationBottom = app.navigationBars.allElementsBoundByIndex
+                .map(\.frame).filter { $0.intersects(bounds) }.map(\.maxY).max() ?? bounds.minY
+            let top = max(bounds.minY, navigationBottom) + 24
+            let bottom = bounds.maxY - 24
+            let exists = element.exists
+            let frame = exists ? element.frame : .zero
+            if exists, frame.minY >= top, frame.maxY <= bottom, element.isHittable { return true }
+
+            let direction: CGFloat = exists && frame.midY < top ? 1 : -1
+            let distance = min(bounds.height * 0.22, 160) * direction
+            let origin = app.coordinate(withNormalizedOffset: .zero)
+            let start = origin.withOffset(CGVector(dx: bounds.midX, dy: bounds.midY - distance / 2))
+            let end = origin.withOffset(CGVector(dx: bounds.midX, dy: bounds.midY + distance / 2))
+            start.press(forDuration: 0.05, thenDragTo: end)
+        }
+        return false
     }
 
     private func append(_ command: String) throws {
