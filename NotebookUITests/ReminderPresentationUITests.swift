@@ -23,6 +23,11 @@ final class ReminderPresentationUITests: XCTestCase {
         try inspector(language: "en", locale: "en_US")
     }
 
+    func testHebrewInspectorReminderFitsLandscapeAndPortrait() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad)
+        try inspector(language: "he", locale: "he_IL")
+    }
+
     func testReminderCanOpenFromAnOutlineSheet() {
         launch(language: "en", locale: "en_US")
         remote("showoutline")
@@ -40,6 +45,7 @@ final class ReminderPresentationUITests: XCTestCase {
         remote("outline")
         let reminder = app.buttons["outline-reminder"]
         XCTAssertTrue(reminder.waitForExistence(timeout: 10), app.debugDescription)
+        capture("\(language)-outline")
         reminder.tap()
         verifyForm(language: language)
         capture("\(language)-landscape-reminder")
