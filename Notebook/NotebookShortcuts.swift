@@ -19,8 +19,8 @@ struct NotebookShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: AppleNotesSyncIntent(action: .importFolder),
             phrases: [
-                "Synchronize Apple Notes in \(.applicationName)",
-                "Import Apple Notes into \(.applicationName)",
+                "Synchronize notes in \(.applicationName)",
+                "Import notes into \(.applicationName)",
             ],
             shortTitle: "Synchronize Apple Notes",
             systemImageName: "arrow.triangle.2.circlepath"
