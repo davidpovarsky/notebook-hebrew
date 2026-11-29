@@ -1,3 +1,4 @@
+import AppIntents
 import NotebookKit
 import SwiftUI
 
@@ -10,6 +11,9 @@ struct NotebookApp: App {
     init() {
         NotebookSettings.importFolioSettings()
         QuickCapture.start()
+        #if os(iOS)
+        NotebookShortcuts.updateAppShortcutParameters()
+        #endif
     }
 
     var body: some Scene {

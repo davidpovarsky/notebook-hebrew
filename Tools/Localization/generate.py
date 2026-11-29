@@ -86,6 +86,8 @@ def main() -> None:
         "New note in ${applicationName}": "פתק חדש ב־${applicationName}",
         "Make a note in ${applicationName}": "יצירת פתק ב־${applicationName}",
         "Start a note in ${applicationName}": "התחלת פתק ב־${applicationName}",
+        "Synchronize Apple Notes in ${applicationName}": "סנכרון פתקים ב־${applicationName}",
+        "Import Apple Notes into ${applicationName}": "ייבוא פתקים אל ${applicationName}",
     }
     for lang in ("en", "he"):
         write(ROOT / "Notebook" / f"{lang}.lproj/AppShortcuts.strings",

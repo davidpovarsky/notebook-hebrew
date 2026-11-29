@@ -13,30 +13,10 @@ public enum AppleNotesSyncAction: String, AppEnum {
     ]
 }
 
-/// One discoverable bridge action with explicit operations. A Notes automation runs Apple's own actions first;
-/// this action receives their completed export. It never requests access to Apple's private Notes database.
-public struct AppleNotesSyncIntent: AppIntent {
-    public static let title: LocalizedStringResource = "Synchronize Apple Notes"
-    public static let description = IntentDescription("Imports exported notes, or exchanges supported changes with a Notes shortcut. Configure the destination in Notebook first.")
-    public static let supportedModes: IntentModes = .background
-
-    @Parameter(title: "Action", default: .importFiles)
-    public var action: AppleNotesSyncAction
-
-    @Parameter(title: "Exported Files")
-    public var files: [IntentFile]?
-
-    @Parameter(title: "Manifest or Acknowledgements", inputOptions: String.IntentInputOptions(multiline: true))
-    public var payload: String?
-
-    public static var parameterSummary: some ParameterSummary {
-        Summary("\(\.$action)") { \.$files; \.$payload }
-    }
-
-    public init() {}
-
+/// The sync service bridge stays in NotebookKit; the discoverable intent lives in the application target.
+public enum AppleNotesSyncBridge {
     @MainActor
-    public func perform() async throws -> some IntentResult & ReturnsValue<String> {
+    public static func perform(action: AppleNotesSyncAction, files: [IntentFile]?, payload: String?) async throws -> String {
         let service = AppleNotesSyncService.shared
         let value: String
         switch action {
@@ -69,6 +49,6 @@ public struct AppleNotesSyncIntent: AppIntent {
             try await service.acknowledge(ids)
             value = "{\"acknowledged\":\(ids.count)}"
         }
-        return .result(value: value)
+        return value
     }
 }

@@ -1,0 +1,54 @@
+import XCTest
+
+/// Verifies discovery in Apple's actual Shortcuts editor, not just compiled metadata.
+final class ShortcutsDiscoveryUITests: XCTestCase {
+    func testSyncActionIsDiscoverableInSystemEditor() {
+        continueAfterFailure = false
+        let notebook = XCUIApplication()
+        notebook.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        notebook.launch()
+        let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        shortcuts.activate()
+        // A consent sheet from an earlier synthetic import may still be open.
+        if shortcuts.buttons["Add Shortcut"].exists && shortcuts.buttons["Cancel"].exists {
+            shortcuts.buttons["Cancel"].tap()
+        }
+        if shortcuts.navigationBars["All Shortcuts"].exists == false {
+            let all = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "All Shortcuts")).firstMatch
+            if all.exists && all.isHittable { all.tap() }
+        }
+        let add = shortcuts.buttons.matching(NSPredicate(format: "label == 'Create Shortcut' OR label == 'New Shortcut' OR label == 'Add Shortcut' OR label == 'Add' OR identifier == 'add'")).firstMatch
+        if add.waitForExistence(timeout: 20) && add.isHittable { add.tap() }
+        let fields = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "elementType == %d OR elementType == %d", XCUIElement.ElementType.searchField.rawValue, XCUIElement.ElementType.textField.rawValue))
+        let search = fields.matching(NSPredicate(format: "label CONTAINS[c] 'Search' OR placeholderValue CONTAINS[c] 'Search'")).firstMatch
+        guard search.waitForExistence(timeout: 20) else {
+            capture("shortcuts-discovery-no-search")
+            XCTFail("Shortcuts editor search unavailable: " + shortcuts.debugDescription)
+            return
+        }
+        search.tap()
+        search.typeText("Synchronize Apple Notes")
+        let matches = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label == 'Synchronize Apple Notes' OR label == 'Import Apple Notes' OR label == 'סנכרון פתקים מ־Apple Notes'"))
+        let action = matches.allElementsBoundByIndex.first(where: { $0.elementType != .searchField && $0.elementType != .textField && $0.isHittable })
+        if action == nil {
+            // Allow the system catalog a bounded indexing interval.
+            Thread.sleep(forTimeInterval: 5)
+        }
+        capture("shortcuts-discovery-search")
+        let result = matches.allElementsBoundByIndex.first(where: { $0.elementType != .searchField && $0.elementType != .textField && $0.isHittable })
+        XCTAssertNotNil(result, "Action absent from the real system catalog: " + shortcuts.debugDescription)
+        guard let result else { return }
+        result.tap()
+        capture("shortcuts-discovery-inserted")
+        XCTAssertFalse(shortcuts.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'Unknown Action' OR label CONTAINS[c] 'Missing Action'")).firstMatch.exists)
+        let configured = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Import exported notes' OR label CONTAINS[c] 'Import configured folder' OR label CONTAINS[c] 'Synchronize Apple Notes'")).firstMatch
+        XCTAssertTrue(configured.waitForExistence(timeout: 10), shortcuts.debugDescription)
+    }
+
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}
