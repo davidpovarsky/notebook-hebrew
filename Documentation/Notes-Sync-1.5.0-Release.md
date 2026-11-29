@@ -17,7 +17,7 @@
 | גודל IPA | 33,874,020 bytes |
 | SHA256 של IPA | dd76cf484b5e15f044607364602ef5c2508d2a8ec8c9c6a62cf64d4a9f14424f |
 
-[App Store Connect](https://appstoreconnect.apple.com/apps/6840483652/testflight/ios) · [קבלת ASC המלאה](QA/Notes-Sync-1.5.0-ASC.json) · [קובצי המסירה](https://github.com/davidpovarsky/notebook-hebrew/releases/tag/untagged-176e8ae32e8341e6c4be)
+[App Store Connect](https://appstoreconnect.apple.com/apps/6840483652/testflight/ios) · [קבלת ASC המלאה](QA/Notes-Sync-1.5.0-ASC.json) · [קובצי המסירה](https://github.com/davidpovarsky/notebook-hebrew/releases)
 
 חמשת רכיבי האפליקציה, פרופילי ההפצה, שיוך הצוות, הרשאות App Group, החתימות ומספרי הגרסה אומתו. ארכיון Xcode הסתיים ב-succeeded עם 0 errors. נבדקו גם App Intents metadata בתוך NotebookKit.framework, פעולות iTorah/Resume, דגל Live Activities ומשפטי Siri נגד הישנות 90626. נעשה שימוש בזהות Apple Developer הקיימת.
 
@@ -120,4 +120,4 @@
 
 ## מקור ומעקב
 
-כל השינויים מתועדים בענף feat/notebook-sync-wave3-20261129. קומיטים מאוחרים למקור ה-IPA מוסיפים תיעוד, רישיון, אריזה וראיות, ללא שינוי בקוד הייצור שנחתם. היסטוריית upstream והרישיון נשמרו. Development Heartbeat חובר במהלך שלב המסירה באמצעות יכולת הרישום החדשה לפרויקט Notebook; דיווחים קודמים לא שוחזרו לאחור. Asana מתעד את סטטוסי הקבלה בנפרד מההפצה.
+כל השינויים מתועדים בענף feat/notebook-sync-wave3-20261129 ושולבו גם בענף הקבוע feat/hebrew-localization. קובצי ההפצה נמצאים ברשימת Releases, בטיוטה Notebook Hebrew 1.5.0 (2026112904), לאחר התחברות לחשבון המורשה. קומיטים מאוחרים למקור ה-IPA מוסיפים תיעוד, רישיון, אריזה וראיות, ללא שינוי בקוד הייצור שנחתם. היסטוריית upstream והרישיון נשמרו. Development Heartbeat חובר במהלך שלב המסירה באמצעות יכולת הרישום החדשה לפרויקט Notebook; דיווחים קודמים לא שוחזרו לאחור. Asana מתעד את סטטוסי הקבלה בנפרד מההפצה.
