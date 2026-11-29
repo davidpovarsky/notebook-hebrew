@@ -1,0 +1,26 @@
+{
+  "watcherExitCode": 124,
+  "watcherTimeoutSeconds": 900,
+  "firstPostTimeoutObservation": {
+    "durableCommitted": 9800,
+    "batchNumber": 99,
+    "phase": "committing"
+  },
+  "subsequentObservation": {
+    "exitCode": 124,
+    "reason": "900 second timeout",
+    "fixture": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/notes-sdk-large-3648A365-3384-4A76-A3D7-5605AF3BE2D3",
+    "durableCommitted": 10000,
+    "batchNumber": 100,
+    "phase": "completed",
+    "physicalFiles": 10000,
+    "sessionLedgerBytes": 4105144,
+    "stateBytes": 3755073,
+    "activeTestProcesses": [],
+    "stateFileHashes": {
+      "state.json": "14e64f8364d949ce62852c668f8e7bba1ea8596dc832765edc894df1bafce443",
+      "session-v2.json": "13a51952d4633b9d7306d3f4e3f88dd1869f37103b71995a8105f78f15786a32"
+    }
+  },
+  "limitation": "The XCTest child outlived the terminated SwiftPM watcher briefly. Do not label the original invocation as a passing XCTest run. Independent verification follows; no forced recovery of the completed ledger."
+}

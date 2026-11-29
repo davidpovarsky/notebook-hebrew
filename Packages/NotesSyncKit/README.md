@@ -72,3 +72,22 @@ pause/resume, continuation authorization and outbound claims. The 10,000 case is
 10,000 file writes. Receipt and source hashes are retained in Evidence.
 
 Notebook's native package, UI, system Shortcuts, signing and physical-device gates are separate.
+
+## Additional 10,000-file acceptance
+
+The focused large-inventory invocation reached its 900-second watcher bound (exit 124), with 9,800
+notes durably acknowledged at the first post-timeout observation. Its XCTest descendant briefly outlived
+the terminated SwiftPM watcher and finished 10,000 notes / 100 batches. This invocation remains recorded
+as TIMEOUT, not as a passing XCTest run.
+
+A separate verification-only XCTest passed 1/1 in 4.265 seconds on that retained fixture: all 10,000 file
+contents and imported hashes, exact names/count, 100 durable receipts, completed state and last-batch
+replay were verified. The state and ledger bytes remained identical after replay. It did not reimport notes
+or call recovery on an already completed ledger. Session ledger: 4,105,144 bytes; import state: 3,755,073
+bytes; Shortcut checkpoint: 239 bytes. Source hashes match the accepted runtime revision. The write phase
+has no reliable terminal peak-RSS receipt because the watcher ended; the verification process metrics
+are reported separately. See Evidence/sdk-stress-10000-* for the original timeout and distinct verification.
+
+The verification test requires NOTES_SYNC_EXISTING_STRESS_FIXTURE to identify this synthetic fixture;
+without that fixture it reports a skip, never an inferred pass. The dedicated recorded invocation had
+zero skips. The fixture is retained for review and recovery evidence.
