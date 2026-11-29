@@ -54,7 +54,15 @@ final class ShortcutsDiscoveryUITests: XCTestCase {
             return
         }
         search.tap()
-        search.typeText("Synchronize Apple Notes")
+        let clear = shortcuts.buttons["Clear text"].firstMatch
+        if clear.exists && clear.isHittable { clear.tap() }
+        else if let text = search.value as? String, !text.isEmpty && text != "Search" {
+            search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: text.count + 10))
+        }
+        // The system editor can persist a query across tests. Require an exact
+        // fresh prefix instead of accepting an accidentally concatenated query.
+        search.typeText("Synchronize")
+        XCTAssertEqual(search.value as? String, "Synchronize", "Unexpected search query")
         let matches = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label == 'Synchronize Apple Notes' OR label == 'Import Apple Notes' OR label == 'סנכרון פתקים מ־Apple Notes'"))
         let action = matches.allElementsBoundByIndex.first(where: { $0.elementType != .searchField && $0.elementType != .textField && $0.isHittable })
         if action == nil {
