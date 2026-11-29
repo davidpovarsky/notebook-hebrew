@@ -1,0 +1,28 @@
+{
+  "gate": "NotesSyncKit Mac swift test r3",
+  "sourceBase": "47be4accba672c89eaf4dee1d8ba291bada6c6c3",
+  "tests": 18,
+  "failures": 0,
+  "testSeconds": 24.117,
+  "tenThousandMetadataSeconds": 3.543,
+  "oneThousandWritesSeconds": 13.153,
+  "maxRSSBytes": 285310976,
+  "peakFootprintBytes": 165364792,
+  "host": "scaleway-mac",
+  "xcode": "27.0 27A266a",
+  "command": "/usr/bin/time -lp swift test",
+  "macEvidence": "/Users/m1/builds/notebook-wave3-sdk-tests-20261129/sdk-tests-r3.log",
+  "verifiedSourceSHA256": {
+    "Package.swift": "5bb951b35d3b593e788591bdd22ed22014368a83c77cda14fc155a92a3fd9a66",
+    "Sources/NotesSyncKit/NotesSyncBatches.swift": "cb2c3f6374d6b3a9056667cc33dd6660526fef27bdede4d3b2caa86793c93608",
+    "Sources/NotesSyncKit/NotesSyncEngine.swift": "26d2749f55e2cfafaf755f07fb09f937ced19d06fa1d9165f0005eeaabd9a036",
+    "Sources/NotesSyncKit/NotesSyncModels.swift": "4fb55089940838cfbdc4366d07f852764b57d49e4fb6bc0b95758695d253e0bb",
+    "Sources/NotesSyncKit/NotesSyncStorage.swift": "ad2d741ba9e7e3bd0d70f18071f85e4292cfbc322479c85d1c2c35c0ff05c6fa",
+    "Sources/NotesSyncKit/NotesSyncTimestamp.swift": "120b0e7ba232bf29deaac45745fbcaaefb10d4271afefb6ab8f03625bc7369d2",
+    "Tests/NotesSyncKitTests/NotesSyncBatchTests.swift": "f0ec84eb4d3ce9e16190934ce3ecd4370a5125c1d67fcc6ead43d51454147699"
+  },
+  "limitations": [
+    "10,000 test covers metadata planning, not 10,000 file writes",
+    "Native Notebook integration and physical device gates are owned separately"
+  ]
+}

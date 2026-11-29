@@ -1,0 +1,279 @@
+import XCTest
+import Foundation
+@testable import NotesSyncKit
+
+final class NotesSyncBatchTests: XCTestCase {
+    private func fixture(normalizer: @escaping NotesSyncContentNormalizer = { text, _, _ in text }) throws -> (URL, URL, NotesSyncEngine) {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("notes-sdk-" + UUID().uuidString)
+        let destination = root.appendingPathComponent("Notes"), state = root.appendingPathComponent("State")
+        try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: root) }
+        return (destination, state, NotesSyncEngine(destination: destination, stateFolder: state, normalizer: normalizer))
+    }
+
+    private func manifest(_ count: Int) -> [NotesSyncManifestItem] {
+        (0..<count).map { NotesSyncManifestItem(title: "Note \($0)", folder: "QA", createdAt: "2026-11-29T12:00:00.\(String(format: "%06d", $0))Z", modifiedAt: "2026-11-29T13:00:00Z") }
+    }
+
+    private func notes(_ engine: NotesSyncEngine, _ prepared: NotesSyncBatchEnvelope) async throws -> [NotesSyncEngine.Note] {
+        try await engine.claimedItems(for: prepared).map {
+            NotesSyncEngine.Note(id: $0.identity, title: $0.title, folder: $0.folder, markdown: "QA: " + $0.title, legacyCreatedAt: $0.createdAt)
+        }
+    }
+
+    func testAllBatchBoundariesAndReorderedInventory() async throws {
+        for count in [0, 1, 99, 100, 101, 200, 201] {
+            let (_, _, engine) = try fixture()
+            let items = manifest(count)
+            var checkpoint: NotesSyncCheckpoint?
+            var committed = 0
+            var rounds = 0
+            while true {
+                let order = rounds % 2 == 0 ? items : Array(items.reversed())
+                let batch = try await engine.prepareBatch(.init(manifest: order, checkpoint: checkpoint))
+                XCTAssertLessThanOrEqual(batch.selectedEntries.count, 100)
+                if batch.nextAction == "finish" { XCTAssertEqual(committed, count); break }
+                XCTAssertEqual(batch.nextAction, "export")
+                for selected in batch.selectedEntries {
+                    XCTAssertEqual(selected.exportBasename, "nsync-" + NotesSyncEngine.hash(Data(order[selected.index - 1].identity.utf8)))
+                }
+                let content = try await notes(engine, batch)
+                let acknowledged = try await engine.commitBatch(batch, notes: content)
+                committed += content.count; rounds += 1
+                XCTAssertEqual(acknowledged.checkpoint.cursor, committed)
+                checkpoint = acknowledged.checkpoint
+            }
+            XCTAssertEqual(rounds, (count + 99) / 100)
+        }
+    }
+
+    func testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent() async throws {
+        let (_, _, engine) = try fixture()
+        let prepared = try await engine.prepareBatch(.init(manifest: manifest(2)))
+        let content = try await notes(engine, prepared)
+        let original = try await engine.commitBatch(prepared, notes: content)
+        let replay = try await engine.commitBatch(prepared, notes: content)
+        XCTAssertEqual(original.checkpoint, replay.checkpoint)
+        XCTAssertEqual(original.receipt?.completedAt, replay.receipt?.completedAt)
+        XCTAssertEqual(original.receipt?.created, replay.receipt?.created)
+        var changed = content; changed[0].markdown += "changed"
+        do { _ = try await engine.commitBatch(prepared, notes: changed); XCTFail("Changed replay accepted") }
+        catch NotesSyncBatchError.changedReplay {}
+    }
+
+    func testFilesCommittedBeforeSessionAckRecoverExactly() async throws {
+        let (destination, _, engine) = try fixture()
+        let prepared = try await engine.prepareBatch(.init(manifest: manifest(2)))
+        let content = try await notes(engine, prepared)
+        _ = try await engine.apply(.init(runID: prepared.batchID!, completeInventory: false, notes: content))
+        let result = try await engine.commitBatch(prepared, notes: content)
+        XCTAssertEqual(result.checkpoint.cursor, 2)
+        XCTAssertTrue(result.receipt?.replayed == true)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: destination.appendingPathComponent("QA").path).count, 2)
+    }
+
+    func testInterruptedPartialBatchKeepsFilesAndResumesSameClaim() async throws {
+        final class Switch: @unchecked Sendable {
+            let lock = NSLock(); var fail = true
+            func shouldFail() -> Bool { lock.lock(); defer { lock.unlock() }; return fail }
+            func reset() { lock.lock(); fail = false; lock.unlock() }
+        }
+        let flag = Switch()
+        let (destination, _, engine) = try fixture { text, title, _ in
+            if flag.shouldFail() && title == "Note 1" { throw CocoaError(.fileWriteUnknown) }
+            return text
+        }
+        let prepared = try await engine.prepareBatch(.init(manifest: manifest(3)))
+        let content = try await notes(engine, prepared)
+        do { _ = try await engine.commitBatch(prepared, notes: content); XCTFail("Expected interruption") } catch {}
+        let failed = try await engine.batchProgress()
+        XCTAssertEqual(failed?.committedCount, 0)
+        XCTAssertEqual(failed?.status, .retryableFailure)
+        flag.reset()
+        let result = try await engine.commitBatch(prepared, notes: content)
+        XCTAssertEqual(result.checkpoint.cursor, 3)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: destination.appendingPathComponent("QA").path).count, 3)
+    }
+
+    func testConcurrentPrepareCannotIssueSecondWriteLease() async throws {
+        let (_, state, first) = try fixture()
+        let second = NotesSyncEngine(destination: await first.destination, stateFolder: state, normalizer: { text, _, _ in text })
+        let initial = try await first.prepareBatch(.init(manifest: manifest(101)))
+        let overlapping = try await second.prepareBatch(.init(manifest: manifest(101)))
+        XCTAssertEqual(initial.selectedEntries.count, 100)
+        XCTAssertTrue(overlapping.selectedEntries.isEmpty)
+        XCTAssertEqual(overlapping.nextAction, "wait")
+    }
+
+    func testStaleDoesNotReleaseClaimAndConfirmedRecoveryFencesOldWriter() async throws {
+        let (_, _, engine) = try fixture()
+        let prepared = try await engine.prepareBatch(.init(manifest: manifest(1)), now: Date(timeIntervalSince1970: 1000))
+        let content = try await notes(engine, prepared)
+        let stale = try await engine.batchProgress(now: Date(timeIntervalSince1970: 2000))
+        XCTAssertEqual(stale?.status, .stale); XCTAssertFalse(stale?.canResume ?? true)
+        do { _ = try await engine.resumeBatch(sessionID: prepared.sessionID, leaseEpoch: prepared.leaseEpoch); XCTFail("Cleared active claim") }
+        catch NotesSyncEngine.Failure.busy {}
+        do { _ = try await engine.recoverInterruptedBatch(sessionID: prepared.sessionID, leaseEpoch: prepared.leaseEpoch, confirmedPreviousRunEnded: false); XCTFail("No confirmation") }
+        catch NotesSyncBatchError.confirmationRequired {}
+        let recovered = try await engine.recoverInterruptedBatch(sessionID: prepared.sessionID, leaseEpoch: prepared.leaseEpoch, confirmedPreviousRunEnded: true)
+        XCTAssertGreaterThan(recovered.leaseEpoch, prepared.leaseEpoch)
+        do { _ = try await engine.commitBatch(prepared, notes: content); XCTFail("Late writer accepted") }
+        catch NotesSyncBatchError.staleLease {}
+    }
+
+    func testPauseFinishesReservedBatchThenResumeFencesDuplicateTap() async throws {
+        let (_, _, engine) = try fixture()
+        let prepared = try await engine.prepareBatch(.init(manifest: manifest(101)))
+        _ = try await engine.pauseBatch()
+        let content = try await notes(engine, prepared)
+        let result = try await engine.commitBatch(prepared, notes: content)
+        XCTAssertEqual(result.status, .paused)
+        let resumed = try await engine.resumeBatch(sessionID: prepared.sessionID, leaseEpoch: prepared.leaseEpoch)
+        XCTAssertEqual(resumed.status, .waitingNext)
+        do { _ = try await engine.resumeBatch(sessionID: prepared.sessionID, leaseEpoch: prepared.leaseEpoch); XCTFail("Repeated tap accepted") }
+        catch NotesSyncBatchError.staleLease {}
+    }
+
+    func testMissingAndCorruptCheckpointNeverResetLedger() async throws {
+        let (_, state, engine) = try fixture()
+        let prepared = try await engine.prepareBatch(.init(manifest: manifest(1)))
+        let content = try await notes(engine, prepared)
+        let committed = try await engine.commitBatch(prepared, notes: content)
+        let recovered = try await engine.prepareBatch(.init(manifest: manifest(1)))
+        XCTAssertEqual(recovered.checkpoint, committed.checkpoint)
+        var invalid = committed.checkpoint; invalid.cursor = 500
+        do { _ = try await engine.prepareBatch(.init(manifest: manifest(1), checkpoint: invalid)); XCTFail("Future checkpoint accepted") }
+        catch NotesSyncBatchError.invalidCheckpoint {}
+        try Data("corrupt".utf8).write(to: state.appendingPathComponent("session-v2.json"))
+        do { _ = try await engine.prepareBatch(.init(manifest: manifest(1))); XCTFail("Corrupt ledger reset") }
+        catch NotesSyncBatchError.invalidCheckpoint {}
+    }
+
+    func testDuplicateMetadataRejectedAndSameTimestampDifferentTitleSafe() async throws {
+        let (_, _, engine) = try fixture()
+        let item = manifest(1)[0]
+        do { _ = try await engine.prepareBatch(.init(manifest: [item, item])); XCTFail("Ambiguous metadata accepted") }
+        catch NotesSyncBatchError.ambiguousIdentity {}
+        var different = item; different.title = "Other"
+        let prepared = try await engine.prepareBatch(.init(manifest: [item, different]))
+        XCTAssertEqual(prepared.selectedEntries.count, 2)
+        XCTAssertNotEqual(prepared.selectedEntries[0].exportBasename, prepared.selectedEntries[1].exportBasename)
+    }
+
+    func testSourceChangeDefersWithoutCountingAsCommitted() async throws {
+        let (_, _, engine) = try fixture()
+        let original = manifest(101)
+        let prepared = try await engine.prepareBatch(.init(manifest: original))
+        let selected = try await engine.claimedItems(for: prepared)
+        let content = try await notes(engine, prepared)
+        let committed = try await engine.commitBatch(prepared, notes: content)
+        let remainingID = original.first { candidate in !selected.contains(where: { $0.identity == candidate.identity }) }!.identity
+        var changed = original
+        changed[changed.firstIndex { $0.identity == remainingID }!].modifiedAt = "2026-11-29T15:00:00Z"
+        let next = try await engine.prepareBatch(.init(manifest: changed, checkpoint: committed.checkpoint))
+        XCTAssertEqual(next.status, .blocked)
+        XCTAssertEqual(next.progress.committedCount, 100)
+        XCTAssertEqual(next.progress.deferredCount, 1)
+        XCTAssertTrue(next.selectedEntries.isEmpty)
+        let delta = try await engine.prepareBatch(.init(manifest: changed, checkpoint: next.checkpoint))
+        XCTAssertNotEqual(delta.sessionID, next.sessionID)
+        XCTAssertEqual(delta.nextAction, "export")
+    }
+
+    func testTenThousandMetadataInventorySelectionRemainsBounded() async throws {
+        let (_, _, engine) = try fixture()
+        let inventory = manifest(10_000)
+        let prepared = try await engine.prepareBatch(.init(manifest: inventory))
+        XCTAssertEqual(prepared.progress.totalCount, 10_000)
+        XCTAssertEqual(prepared.selectedEntries.count, 100)
+        XCTAssertEqual(prepared.progress.committedCount, 0)
+    }
+
+    func testEstimatedAttachmentBudgetReducesBatchBeforeConversion() async throws {
+        let (_, _, engine) = try fixture()
+        let inventory = manifest(100).map { original in var item = original; item.estimatedBytes = 10 * 1024 * 1024; return item }
+        let prepared = try await engine.prepareBatch(.init(manifest: inventory))
+        XCTAssertEqual(prepared.selectedEntries.count, 3)
+    }
+
+    func testTriggerValidationAndContinuationOnlyAfterCurrentReceipt() async throws {
+        let (_, _, engine) = try fixture()
+        let prepared = try await engine.prepareBatch(.init(manifest: manifest(101)))
+        do { _ = try await engine.authorizeContinuation(prepared); XCTFail("Uncommitted continuation") } catch {}
+        let content = try await notes(engine, prepared)
+        let committed = try await engine.commitBatch(prepared, notes: content)
+        let progress = try await engine.authorizeContinuation(committed)
+        XCTAssertEqual(progress.status, .waitingNext)
+        let trigger = NotesSyncTrigger(purpose: "nextBatch", sessionID: prepared.sessionID, leaseEpoch: prepared.leaseEpoch, requestID: UUID().uuidString)
+        let next = try await engine.prepareBatch(.init(manifest: manifest(101), checkpoint: committed.checkpoint, trigger: trigger))
+        XCTAssertEqual(next.selectedEntries.count, 1)
+        do { _ = try await engine.prepareBatch(.init(manifest: manifest(101), trigger: trigger)); XCTFail("Old trigger accepted") }
+        catch NotesSyncBatchError.staleLease {}
+        do { _ = try await engine.authorizeContinuation(committed); XCTFail("Late continuation accepted") }
+        catch NotesSyncBatchError.staleLease {}
+    }
+
+    func testCheckpointInputAcceptsObjectAndStringRejectsGarbage() throws {
+        let checkpoint = NotesSyncCheckpoint(sessionID: UUID().uuidString, manifestRevision: "abc", cursor: 0, leaseEpoch: 0)
+        let canonical = try checkpoint.canonicalJSON()
+        let object = "{\"schemaVersion\":2,\"manifest\":[],\"checkpoint\":" + canonical + ",\"trigger\":{}}"
+        let string = String(decoding: try JSONSerialization.data(withJSONObject: ["schemaVersion": 2, "manifest": [], "checkpoint": canonical]), as: UTF8.self)
+        XCTAssertEqual(try JSONDecoder().decode(NotesSyncPrepareRequest.self, from: Data(object.utf8)).checkpoint, checkpoint)
+        XCTAssertEqual(try JSONDecoder().decode(NotesSyncPrepareRequest.self, from: Data(string.utf8)).checkpoint, checkpoint)
+        XCTAssertThrowsError(try JSONDecoder().decode(NotesSyncPrepareRequest.self, from: Data("{\"schemaVersion\":2,\"manifest\":[],\"checkpoint\":\"bad\"}".utf8)))
+    }
+
+    func testOutboxIsCappedAndClaimDoesNotExpireWithPartialAck() async throws {
+        let (_, _, engine) = try fixture()
+        for index in 0..<101 {
+            _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Note \(index)", markdown: "Body", requestID: UUID().uuidString)
+        }
+        let first = try await engine.claimPendingChanges()
+        XCTAssertEqual(first.count, 100)
+        try await engine.acknowledge([first[0].id])
+        let overlap = try await engine.claimPendingChanges(now: Date().addingTimeInterval(86_400))
+        XCTAssertTrue(overlap.isEmpty)
+        try await engine.acknowledge(Array(first.dropFirst()).map(\.id))
+        let second = try await engine.claimPendingChanges()
+        XCTAssertEqual(second.count, 1)
+        try await engine.acknowledge([second[0].id])
+        try await engine.acknowledge([second[0].id])
+        let final = try await engine.pendingChanges()
+        XCTAssertTrue(final.isEmpty)
+    }
+
+    func testThousandNotesAreCommittedAcrossTenDurableBatches() async throws {
+        let (destination, _, engine) = try fixture()
+        let inventory = manifest(1_000)
+        var checkpoint: NotesSyncCheckpoint?
+        var rounds = 0
+        while true {
+            let prepared = try await engine.prepareBatch(.init(manifest: inventory, checkpoint: checkpoint))
+            if prepared.nextAction == "finish" { break }
+            let content = try await notes(engine, prepared)
+            let result = try await engine.commitBatch(prepared, notes: content)
+            checkpoint = result.checkpoint
+            rounds += 1
+        }
+        XCTAssertEqual(checkpoint?.cursor, 1_000)
+        XCTAssertEqual(rounds, 10)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: destination.appendingPathComponent("QA").path).count, 1_000)
+    }
+
+    func testJSONStringTransportKeepsEscapingInSwiftAndRejectsMalformedCheckpoint() throws {
+        let manifestData = try JSONEncoder().encode(manifest(1))
+        let body: [String: Any] = ["schemaVersion": 2, "manifestJSON": String(decoding: manifestData, as: UTF8.self), "checkpointJSON": "", "triggerJSON": ""]
+        let request = try JSONDecoder().decode(NotesSyncPrepareRequest.self, from: JSONSerialization.data(withJSONObject: body))
+        XCTAssertEqual(request.manifest.count, 1); XCTAssertNil(request.checkpoint); XCTAssertNil(request.trigger)
+        var invalid = body; invalid["checkpointJSON"] = "{bad"
+        XCTAssertThrowsError(try JSONDecoder().decode(NotesSyncPrepareRequest.self, from: JSONSerialization.data(withJSONObject: invalid)))
+    }
+
+    func testTimestampAndHashCompatibilityPreservesAllFractionalDigits() {
+        XCTAssertEqual(NotesSyncEngine.hash(Data("abc".utf8)), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+        XCTAssertEqual(NotesSyncEngine.canonicalCreationDate("2026-11-29T12:00:00.123456789000+02:00"), "2026-11-29T10:00:00.123456789Z")
+        XCTAssertEqual(NotesSyncEngine.canonicalCreationDate("2026-11-29T12:00:00.000Z"), "2026-11-29T12:00:00Z")
+        XCTAssertNil(NotesSyncEngine.canonicalCreationDate("bad"))
+        XCTAssertNil(NotesSyncEngine.canonicalCreationDate(String(repeating: "9", count: 100_000)))
+    }
+}

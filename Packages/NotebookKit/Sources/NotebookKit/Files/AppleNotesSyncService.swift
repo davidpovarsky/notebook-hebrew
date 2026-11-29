@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import SwiftUI
 import UniformTypeIdentifiers
+import NotesSyncKit
 
 enum ANSyncText {
     static func text(_ key: String) -> String {
@@ -50,6 +51,21 @@ public final class AppleNotesSyncService {
     public private(set) var status = ""
     public private(set) var lastError: String?
     private var lastAttempt = Date.distantPast
+    public private(set) var batchProgress: NotesSyncProgress?
+    @ObservationIgnored public var progressHandler: (@MainActor @Sendable (NotesSyncProgress) async -> Void)?
+    @ObservationIgnored public var continuationHandler: (@MainActor @Sendable (NotesSyncProgress) async throws -> Void)?
+    public var batchSize = 100 {
+        didSet {
+            batchSize = min(100, max(1, batchSize))
+            defaults.set(batchSize, forKey: "AppleNotesSync.batchSize.v2")
+        }
+    }
+    public var syncDirection = "both" {
+        didSet {
+            if !["both", "importOnly"].contains(syncDirection) { syncDirection = "both" }
+            defaults.set(syncDirection, forKey: "AppleNotesSync.direction.v2")
+        }
+    }
 
     init(defaults: UserDefaults = .standard, stateRoot: URL? = nil,
          bookmarkCreationOptions: URL.BookmarkCreationOptions? = nil, bookmarkResolutionOptions: URL.BookmarkResolutionOptions? = nil,
@@ -59,6 +75,8 @@ public final class AppleNotesSyncService {
         self.creationOptions = bookmarkCreationOptions ?? Self.createOptions
         self.resolutionOptions = bookmarkResolutionOptions ?? Self.resolveOptions
         self.readExport = readExport
+        batchSize = min(100, max(1, defaults.object(forKey: "AppleNotesSync.batchSize.v2") as? Int ?? 100))
+        syncDirection = defaults.string(forKey: "AppleNotesSync.direction.v2") == "importOnly" ? "importOnly" : "both"
         configuration = defaults.data(forKey: Self.key)
             .flatMap { try? JSONDecoder().decode(Configuration.self, from: $0) } ?? Configuration()
     }
@@ -267,6 +285,122 @@ public final class AppleNotesSyncService {
     func sourceID(for localURL: URL) async throws -> String? {
         let captured = try connection(configuration); defer { captured.access.stop() }
         return try await captured.engine.sourceID(for: localURL)
+    }
+
+
+    private static func decodeBridge<T: Decodable>(_ type: T.Type, payload: String, limit: Int) throws -> T {
+        guard payload.utf8.count <= limit else { throw NotesSyncBatchError.invalidManifest }
+        let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .iso8601
+        return try decoder.decode(type, from: Data(payload.utf8))
+    }
+
+    private static func encodeBridge<T: Encodable>(_ value: T) throws -> String {
+        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]; encoder.dateEncodingStrategy = .iso8601
+        return String(decoding: try encoder.encode(value), as: UTF8.self)
+    }
+
+    private func publish(_ progress: NotesSyncProgress?, connection: Connection) async {
+        guard configuration.identifier == connection.identifier else { return }
+        batchProgress = progress
+        if let progress { await progressHandler?(progress) }
+    }
+
+    public func refreshBatchProgress() async throws -> NotesSyncProgress? {
+        guard hasDestination else { batchProgress = nil; return nil }
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let progress = try await captured.engine.batchProgress()
+        await publish(progress, connection: captured)
+        return progress
+    }
+
+    public func pauseBatchSync() async throws {
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let progress = try await captured.engine.pauseBatch()
+        await publish(progress, connection: captured)
+    }
+
+    public func resumeBatchSync(sessionID: String, leaseEpoch: Int) async throws -> NotesSyncProgress {
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let progress = try await captured.engine.resumeBatch(sessionID: sessionID, leaseEpoch: leaseEpoch)
+        await publish(progress, connection: captured)
+        return progress
+    }
+
+    public func recoverInterruptedBatch(sessionID: String, leaseEpoch: Int, confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let progress = try await captured.engine.recoverInterruptedBatch(sessionID: sessionID, leaseEpoch: leaseEpoch,
+                                                                        confirmedPreviousRunEnded: confirmedPreviousRunEnded)
+        await publish(progress, connection: captured)
+        return progress
+    }
+
+    func prepareBatchSync(payload: String) async throws -> String {
+        try beginSync(); defer { isRunning = false }
+        let request = try Self.decodeBridge(NotesSyncPrepareRequest.self, payload: payload, limit: 12 * 1024 * 1024)
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        do {
+            let result = try await captured.engine.prepareBatch(request, batchSize: batchSize)
+            await publish(result.progress, connection: captured)
+            return try Self.encodeBridge(result)
+        } catch { lastError = ANSyncText.text(error.localizedDescription); throw error }
+    }
+
+    func commitBatchSync(payload: String, files: [AppleNotesSyncEngine.ExportFile]) async throws -> String {
+        try beginSync(); defer { isRunning = false }
+        let prepared = try Self.decodeBridge(NotesSyncBatchEnvelope.self, payload: payload, limit: 512 * 1024)
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        do {
+            await NoteDocument.save(atOrInside: captured.access.url)
+            var saving = prepared.progress
+            saving.status = .committing; saving.canResume = false; saving.updatedAt = Date()
+            await publish(saving, connection: captured)
+            let result = try await captured.engine.commitBatch(prepared, files: files)
+            if configuration.identifier == captured.identifier {
+                configuration.lastSync = Date(); save()
+                if let receipt = result.receipt { status = summary(receipt) }
+            }
+            NotificationCenter.default.post(name: .appleNotesSyncDidChange, object: nil)
+            await publish(result.progress, connection: captured)
+            return try Self.encodeBridge(result)
+        } catch {
+            lastError = ANSyncText.text(error.localizedDescription)
+            await publish(try? await captured.engine.batchProgress(), connection: captured)
+            throw error
+        }
+    }
+
+    func continueBatchSync(payload: String) async throws -> String {
+        let acknowledged = try Self.decodeBridge(NotesSyncBatchEnvelope.self, payload: payload, limit: 512 * 1024)
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let progress = try await captured.engine.authorizeContinuation(acknowledged)
+        await publish(progress, connection: captured)
+        // Shortcuts calls this only after saving the exact checkpoint. No implicit trigger in commit/refresh.
+        if progress.status == .waitingNext { try await continuationHandler?(progress) }
+        return try Self.encodeBridge(progress)
+    }
+
+    func heartbeatBatchSync(payload: String) async throws -> String {
+        let prepared = try Self.decodeBridge(NotesSyncBatchEnvelope.self, payload: payload, limit: 512 * 1024)
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let progress = try await captured.engine.heartbeatBatch(prepared)
+        await publish(progress, connection: captured)
+        return try Self.encodeBridge(progress)
+    }
+
+    func batchStatusJSON() async throws -> String {
+        let progress = try await refreshBatchProgress()
+        return try Self.encodeBridge(progress)
+    }
+
+    func resumeBatchSyncJSON(payload: String) async throws -> String {
+        struct Control: Decodable { var sessionID: String; var leaseEpoch: Int; var confirmedPreviousRunEnded: Bool? }
+        let control = try Self.decodeBridge(Control.self, payload: payload, limit: 64 * 1024)
+        let progress: NotesSyncProgress
+        if control.confirmedPreviousRunEnded == true {
+            progress = try await recoverInterruptedBatch(sessionID: control.sessionID, leaseEpoch: control.leaseEpoch,
+                                                        confirmedPreviousRunEnded: true)
+        } else { progress = try await resumeBatchSync(sessionID: control.sessionID, leaseEpoch: control.leaseEpoch) }
+        return try Self.encodeBridge(progress)
     }
 
     private func summary(_ receipt: AppleNotesSyncEngine.Receipt) -> String {

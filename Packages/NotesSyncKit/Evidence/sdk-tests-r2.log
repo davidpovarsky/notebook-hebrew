@@ -1,0 +1,76 @@
+Building for debugging...
+[1 / 5]
+[2 / 6] NotesSyncKit
+[3 / 7] NotesSyncKit
+[9 / 13] NotesSyncKit
+[12 / 16] NotesSyncKitTests-product
+[14 / 18] NotesSyncKitTests-product
+[20 / 22] NotesSyncKitTests-product
+Build complete! (2,31 secs)
+Test Suite 'All tests' started at 2026-11-29 19:49:19.913.
+Test Suite 'NotesSyncKitTests.xctest' started at 2026-11-29 19:49:19.914.
+Test Suite 'NotesSyncBatchTests' started at 2026-11-29 19:49:19.914.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testAllBatchBoundariesAndReorderedInventory]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testAllBatchBoundariesAndReorderedInventory]' passed (6.569 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testCheckpointInputAcceptsObjectAndStringRejectsGarbage]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testCheckpointInputAcceptsObjectAndStringRejectsGarbage]' passed (0.001 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testConcurrentPrepareCannotIssueSecondWriteLease]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testConcurrentPrepareCannotIssueSecondWriteLease]' passed (0.422 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testDuplicateMetadataRejectedAndSameTimestampDifferentTitleSafe]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testDuplicateMetadataRejectedAndSameTimestampDifferentTitleSafe]' passed (0.005 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testEstimatedAttachmentBudgetReducesBatchBeforeConversion]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testEstimatedAttachmentBudgetReducesBatchBeforeConversion]' passed (0.203 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testFilesCommittedBeforeSessionAckRecoverExactly]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testFilesCommittedBeforeSessionAckRecoverExactly]' passed (0.013 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testInterruptedPartialBatchKeepsFilesAndResumesSameClaim]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testInterruptedPartialBatchKeepsFilesAndResumesSameClaim]' passed (0.020 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testJSONStringTransportKeepsEscapingInSwiftAndRejectsMalformedCheckpoint]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testJSONStringTransportKeepsEscapingInSwiftAndRejectsMalformedCheckpoint]' passed (0.001 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent]' passed (0.012 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testMissingAndCorruptCheckpointNeverResetLedger]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testMissingAndCorruptCheckpointNeverResetLedger]' passed (0.010 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testOutboxIsCappedAndClaimDoesNotExpireWithPartialAck]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testOutboxIsCappedAndClaimDoesNotExpireWithPartialAck]' passed (0.058 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testPauseFinishesReservedBatchThenResumeFencesDuplicateTap]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testPauseFinishesReservedBatchThenResumeFencesDuplicateTap]' passed (0.554 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testSourceChangeDefersWithoutCountingAsCommitted]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testSourceChangeDefersWithoutCountingAsCommitted]' passed (0.967 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testStaleDoesNotReleaseClaimAndConfirmedRecoveryFencesOldWriter]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testStaleDoesNotReleaseClaimAndConfirmedRecoveryFencesOldWriter]' passed (0.004 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTenThousandMetadataInventorySelectionRemainsBounded]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTenThousandMetadataInventorySelectionRemainsBounded]' passed (21.774 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testThousandNotesAreCommittedAcrossTenDurableBatches]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testThousandNotesAreCommittedAcrossTenDurableBatches]' passed (31.120 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTriggerValidationAndContinuationOnlyAfterCurrentReceipt]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTriggerValidationAndContinuationOnlyAfterCurrentReceipt]' passed (0.980 seconds).
+Test Suite 'NotesSyncBatchTests' passed at 2026-11-29 19:50:22.630.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 62.715 (62.716) seconds
+Test Suite 'NotesSyncKitTests.xctest' passed at 2026-11-29 19:50:22.630.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 62.715 (62.716) seconds
+Test Suite 'All tests' passed at 2026-11-29 19:50:22.630.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 62.715 (62.717) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+real 66.31
+user 61.73
+sys 4.09
+           488112128  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              206760  page reclaims
+                7437  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                7821  voluntary context switches
+               35473  involuntary context switches
+         13896719219  instructions retired
+          5326907815  cycles elapsed
+           136938600  peak memory footprint

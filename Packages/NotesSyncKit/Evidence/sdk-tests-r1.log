@@ -1,0 +1,71 @@
+Building for debugging...
+[Planning deferred tasks]
+[28 / 52]
+[29 / 53] NotesSyncKit
+[38 / 95]
+[41 / 95]
+[47 / 95]
+[49 / 95]
+[53 / 95]
+[55 / 95]
+[58 / 95]
+[62 / 95]
+[64 / 95]
+[65 / 95]
+[71 / 95] NotesSyncKit
+[79 / 95] NotesSyncKit
+[85 / 96] NotesSyncKitTests-product
+[101 / 130]
+[104 / 130]
+[107 / 130]
+[110 / 130]
+[112 / 130]
+[115 / 130]
+[116 / 130]
+[119 / 130] NotesSyncKitTests-product
+[124 / 130] NotesSyncKitTests-product
+[126 / 130] NotesSyncKitTests-product
+Build complete! (10,14 secs)
+Test Suite 'All tests' started at 2026-11-29 19:45:07.579.
+Test Suite 'NotesSyncKitTests.xctest' started at 2026-11-29 19:45:07.580.
+Test Suite 'NotesSyncBatchTests' started at 2026-11-29 19:45:07.580.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testAllBatchBoundariesAndReorderedInventory]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testAllBatchBoundariesAndReorderedInventory]' passed (24.548 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testCheckpointInputAcceptsObjectAndStringRejectsGarbage]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testCheckpointInputAcceptsObjectAndStringRejectsGarbage]' passed (0.001 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testConcurrentPrepareCannotIssueSecondWriteLease]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testConcurrentPrepareCannotIssueSecondWriteLease]' passed (1.963 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testDuplicateMetadataRejectedAndSameTimestampDifferentTitleSafe]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testDuplicateMetadataRejectedAndSameTimestampDifferentTitleSafe]' passed (0.009 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testEstimatedAttachmentBudgetReducesBatchBeforeConversion]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testEstimatedAttachmentBudgetReducesBatchBeforeConversion]' passed (0.871 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testFilesCommittedBeforeSessionAckRecoverExactly]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testFilesCommittedBeforeSessionAckRecoverExactly]' passed (0.020 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testInterruptedPartialBatchKeepsFilesAndResumesSameClaim]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testInterruptedPartialBatchKeepsFilesAndResumesSameClaim]' passed (0.036 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent]' passed (0.020 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testMissingAndCorruptCheckpointNeverResetLedger]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testMissingAndCorruptCheckpointNeverResetLedger]' passed (0.015 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testOutboxIsCappedAndClaimDoesNotExpireWithPartialAck]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testOutboxIsCappedAndClaimDoesNotExpireWithPartialAck]' passed (0.059 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testPauseFinishesReservedBatchThenResumeFencesDuplicateTap]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testPauseFinishesReservedBatchThenResumeFencesDuplicateTap]' passed (1.689 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testSourceChangeDefersWithoutCountingAsCommitted]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testSourceChangeDefersWithoutCountingAsCommitted]' passed (3.975 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testStaleDoesNotReleaseClaimAndConfirmedRecoveryFencesOldWriter]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testStaleDoesNotReleaseClaimAndConfirmedRecoveryFencesOldWriter]' passed (0.009 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTenThousandMetadataInventorySelectionRemainsBounded]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTenThousandMetadataInventorySelectionRemainsBounded]' passed (104.288 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTriggerValidationAndContinuationOnlyAfterCurrentReceipt]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTriggerValidationAndContinuationOnlyAfterCurrentReceipt]' passed (3.586 seconds).
+Test Suite 'NotesSyncBatchTests' passed at 2026-11-29 19:47:28.668.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 141.086 (141.088) seconds
+Test Suite 'NotesSyncKitTests.xctest' passed at 2026-11-29 19:47:28.668.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 141.086 (141.088) seconds
+Test Suite 'All tests' passed at 2026-11-29 19:47:28.668.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 141.086 (141.089) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

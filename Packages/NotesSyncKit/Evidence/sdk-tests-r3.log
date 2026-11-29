@@ -1,0 +1,83 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 95]
+[Planning deferred tasks]
+[3 / 7]
+[4 / 8] NotesSyncKit
+[5 / 9] NotesSyncKit
+[13 / 18] NotesSyncKit
+[15 / 18] NotesSyncKit
+[17 / 21] NotesSyncKitTests-product
+[19 / 23] NotesSyncKitTests-product
+[25 / 27] NotesSyncKitTests-product
+[28 / 28] NotesSyncKit-product
+Build complete! (13,51 secs)
+Test Suite 'All tests' started at 2026-11-29 19:52:27.309.
+Test Suite 'NotesSyncKitTests.xctest' started at 2026-11-29 19:52:27.310.
+Test Suite 'NotesSyncBatchTests' started at 2026-11-29 19:52:27.310.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testAllBatchBoundariesAndReorderedInventory]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testAllBatchBoundariesAndReorderedInventory]' passed (5.138 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testCheckpointInputAcceptsObjectAndStringRejectsGarbage]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testCheckpointInputAcceptsObjectAndStringRejectsGarbage]' passed (0.001 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testConcurrentPrepareCannotIssueSecondWriteLease]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testConcurrentPrepareCannotIssueSecondWriteLease]' passed (0.050 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testDuplicateMetadataRejectedAndSameTimestampDifferentTitleSafe]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testDuplicateMetadataRejectedAndSameTimestampDifferentTitleSafe]' passed (0.005 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testEstimatedAttachmentBudgetReducesBatchBeforeConversion]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testEstimatedAttachmentBudgetReducesBatchBeforeConversion]' passed (0.031 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testFilesCommittedBeforeSessionAckRecoverExactly]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testFilesCommittedBeforeSessionAckRecoverExactly]' passed (0.016 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testInterruptedPartialBatchKeepsFilesAndResumesSameClaim]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testInterruptedPartialBatchKeepsFilesAndResumesSameClaim]' passed (0.031 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testJSONStringTransportKeepsEscapingInSwiftAndRejectsMalformedCheckpoint]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testJSONStringTransportKeepsEscapingInSwiftAndRejectsMalformedCheckpoint]' passed (0.000 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent]' passed (0.017 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testMissingAndCorruptCheckpointNeverResetLedger]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testMissingAndCorruptCheckpointNeverResetLedger]' passed (0.013 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testOutboxIsCappedAndClaimDoesNotExpireWithPartialAck]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testOutboxIsCappedAndClaimDoesNotExpireWithPartialAck]' passed (0.106 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testPauseFinishesReservedBatchThenResumeFencesDuplicateTap]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testPauseFinishesReservedBatchThenResumeFencesDuplicateTap]' passed (0.619 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testSourceChangeDefersWithoutCountingAsCommitted]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testSourceChangeDefersWithoutCountingAsCommitted]' passed (0.649 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testStaleDoesNotReleaseClaimAndConfirmedRecoveryFencesOldWriter]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testStaleDoesNotReleaseClaimAndConfirmedRecoveryFencesOldWriter]' passed (0.007 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTenThousandMetadataInventorySelectionRemainsBounded]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTenThousandMetadataInventorySelectionRemainsBounded]' passed (3.543 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testThousandNotesAreCommittedAcrossTenDurableBatches]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testThousandNotesAreCommittedAcrossTenDurableBatches]' passed (13.153 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTimestampAndHashCompatibilityPreservesAllFractionalDigits]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTimestampAndHashCompatibilityPreservesAllFractionalDigits]' passed (0.002 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTriggerValidationAndContinuationOnlyAfterCurrentReceipt]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testTriggerValidationAndContinuationOnlyAfterCurrentReceipt]' passed (0.738 seconds).
+Test Suite 'NotesSyncBatchTests' passed at 2026-11-29 19:52:51.430.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 24.117 (24.120) seconds
+Test Suite 'NotesSyncKitTests.xctest' passed at 2026-11-29 19:52:51.430.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 24.117 (24.120) seconds
+Test Suite 'All tests' passed at 2026-11-29 19:52:51.430.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 24.117 (24.121) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+real 41.33
+user 19.59
+sys 7.09
+           285310976  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              193514  page reclaims
+               16163  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               11633  voluntary context switches
+              132944  involuntary context switches
+         15621831847  instructions retired
+          7662920509  cycles elapsed
+           165364792  peak memory footprint
