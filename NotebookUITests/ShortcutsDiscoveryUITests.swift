@@ -9,6 +9,9 @@ final class ShortcutsDiscoveryUITests: XCTestCase {
         notebook.launch()
         let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
         shortcuts.activate()
+        let welcome = shortcuts.buttons["Continue"]
+        if welcome.waitForExistence(timeout: 5) && welcome.isHittable { welcome.tap() }
+        capture("shortcuts-discovery-library")
         // A consent sheet from an earlier synthetic import may still be open.
         if shortcuts.buttons["Add Shortcut"].exists && shortcuts.buttons["Cancel"].exists {
             shortcuts.buttons["Cancel"].tap()
@@ -18,9 +21,13 @@ final class ShortcutsDiscoveryUITests: XCTestCase {
             if all.exists && all.isHittable { all.tap() }
         }
         let add = shortcuts.buttons.matching(NSPredicate(format: "label == 'Create Shortcut' OR label == 'New Shortcut' OR label == 'Add Shortcut' OR label == 'Add' OR identifier == 'add'")).firstMatch
-        if add.waitForExistence(timeout: 20) && add.isHittable { add.tap() }
-        let fields = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "elementType == %d OR elementType == %d", XCUIElement.ElementType.searchField.rawValue, XCUIElement.ElementType.textField.rawValue))
-        let search = fields.matching(NSPredicate(format: "label CONTAINS[c] 'Search' OR placeholderValue CONTAINS[c] 'Search'")).firstMatch
+        if add.waitForExistence(timeout: 15) && add.isHittable { add.tap() }
+        let newShortcut = shortcuts.buttons["New Shortcut"]
+        if newShortcut.exists && newShortcut.isHittable { newShortcut.tap() }
+        capture("shortcuts-discovery-editor-entry")
+        let searchField = shortcuts.searchFields.firstMatch
+        let textField = shortcuts.textFields.matching(NSPredicate(format: "label CONTAINS[c] 'Search' OR placeholderValue CONTAINS[c] 'Search'")).firstMatch
+        let search = searchField.exists ? searchField : textField
         guard search.waitForExistence(timeout: 20) else {
             capture("shortcuts-discovery-no-search")
             XCTFail("Shortcuts editor search unavailable: " + shortcuts.debugDescription)
