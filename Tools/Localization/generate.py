@@ -89,6 +89,12 @@ def main() -> None:
         "Synchronize notes in ${applicationName}": "סנכרון פתקים ב־${applicationName}",
         "Import notes into ${applicationName}": "ייבוא פתקים אל ${applicationName}",
     }
+    # App Store Connect rejected build 2026112902 with ITMS-90626
+    # for the reserved word Apple inside Siri invocation phrases.
+    # Check the phrase table, not the user-visible action's name.
+    for key, value in shortcuts.items():
+        if "apple" in key.casefold() or "apple" in value.casefold():
+            raise SystemExit(f"Reserved Apple branding in Siri phrase: {key!r}")
     for lang in ("en", "he"):
         write(ROOT / "Notebook" / f"{lang}.lproj/AppShortcuts.strings",
               "\n".join(f"{quoted(k)} = {quoted(v if lang == 'he' else k)};"

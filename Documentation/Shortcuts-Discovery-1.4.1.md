@@ -14,3 +14,9 @@
 ![Search finds Notebook's Synchronize Apple Notes](shortcuts-discovery-evidence/shortcuts-discovery-search.png)
 
 ![Action inserted into Shortcuts editor](shortcuts-discovery-evidence/shortcuts-discovery-inserted.png)
+
+## TestFlight processing rejection and replacement
+
+Build 2026112902 (delivery ee8563e4-49ce-47cb-bfe8-bc602cdfa5c2) uploaded successfully but the buildUploads record later reported FAILED with two 90626 Invalid Siri Support errors. Siri phrase keys containing Apple are prohibited by the server; the action's name and identifier did not cause the reported rejection. The replacement build 2026112903 removes Apple from both invocation phrases and their localization keys while retaining the action title, ID, parameters, and framework packaging fix. Source: `2964570f0d29d0cfd75580cc708cc73be7cb727f`.
+
+The final-device delivery gate must check the actual buildUploads state and errors, not only successful altool transfer or the builds collection. Build 2026112903 availability is not established until App Store Connect returns a VALID build and confirms internal testing access. Existing signed shortcut artifacts keep the same intent contract.
