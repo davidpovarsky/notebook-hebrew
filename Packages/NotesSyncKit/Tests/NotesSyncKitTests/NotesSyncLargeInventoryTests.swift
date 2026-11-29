@@ -6,6 +6,9 @@ import Darwin
 /// Large iteration-state growth gate. Runs independently from the already accepted focused suite.
 final class NotesSyncLargeInventoryTests: XCTestCase {
     func testTenThousandActualNotesCommitAndReplayAcrossOneHundredBatches() async throws {
+        guard ProcessInfo.processInfo.environment["NOTES_SYNC_RUN_LARGE_STRESS"] == "1" else {
+            throw XCTSkip("Opt in with NOTES_SYNC_RUN_LARGE_STRESS=1 for the bounded 10,000-write stress gate.")
+        }
         let started = Date()
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("notes-sdk-large-" + UUID().uuidString)
         let destination = root.appendingPathComponent("Notes"), state = root.appendingPathComponent("State")

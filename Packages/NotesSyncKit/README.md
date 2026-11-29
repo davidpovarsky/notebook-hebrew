@@ -91,3 +91,18 @@ are reported separately. See Evidence/sdk-stress-10000-* for the original timeou
 The verification test requires NOTES_SYNC_EXISTING_STRESS_FIXTURE to identify this synthetic fixture;
 without that fixture it reports a skip, never an inferred pass. The dedicated recorded invocation had
 zero skips. The fixture is retained for review and recovery evidence.
+
+### Explicit stress command
+
+Normal swift test keeps the 18 focused tests; the long 10,000-write case is an explicit opt-in gate:
+
+    NOTES_SYNC_RUN_LARGE_STRESS=1 swift test --filter NotesSyncLargeInventoryTests
+
+Use a process watcher with a 900-second bound and ensure the actual XCTest descendant is included in
+the termination scope. The existing-fixture verifier is separate:
+
+    NOTES_SYNC_EXISTING_STRESS_FIXTURE=/absolute/path/to/synthetic-fixture swift test --filter NotesSyncStressVerificationTests
+
+Without their explicit environment inputs these two acceptance-only cases report skips, not passes.
+The environment guard was added after the recorded stress evidence; it changes test dispatch only.
+Runtime sources and their accepted SHA256 values are unchanged.
