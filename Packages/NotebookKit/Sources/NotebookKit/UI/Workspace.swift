@@ -1171,6 +1171,8 @@ public final class Workspace: NSObject {
         open(url)
     }
 
+    #endif
+
     /// Reads the folders on screen again: when Notebook comes back to the front and when you pull a list down. Pulling
     /// down (`thoroughly`) reads every folder for search again too. The to-dos in no note are read again too.
     public func refresh(thoroughly: Bool = false) {
@@ -1200,6 +1202,7 @@ public final class Workspace: NSObject {
         editor.refreshLinks()
     }
 
+    #if os(iOS)
     /// Keeps a picture of the note on screen, for its screen to show once the editor has moved on.
     private func keepSnapshot() {
         guard note != nil, let current = currentURL, editor.isInWindow,
