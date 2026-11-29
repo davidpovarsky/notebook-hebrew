@@ -35,11 +35,22 @@ if [ "$PRODUCT_TYPE" = "com.apple.product-type.application" ]; then
     # signs the copy. Never fabricate or patch extracted metadata.
     case "$PLATFORM_NAME" in
     iphoneos|iphonesimulator)
-        metadata="$BUILT_PRODUCTS_DIR/NotebookKit.appintents/Metadata.appintents"
-        if [ ! -f "$metadata/extract.actionsdata" ] || [ ! -f "$metadata/extract.packagedata" ]; then
-            echo "error: Missing generated NotebookKit App Intents metadata at $metadata."
+        metadata=
+        # During Archive, Swift package metadata is an uninstalled product
+        # under OBJROOT rather than under BUILT_PRODUCTS_DIR.
+        for candidate in \
+            "$BUILT_PRODUCTS_DIR/NotebookKit.appintents/Metadata.appintents" \
+            "$OBJROOT/UninstalledProducts/$PLATFORM_NAME/NotebookKit.appintents/Metadata.appintents"; do
+            if [ -f "$candidate/extract.actionsdata" ] && [ -f "$candidate/extract.packagedata" ]; then
+                metadata=$candidate
+                break
+            fi
+        done
+        if [ -z "$metadata" ]; then
+            echo "error: Missing generated NotebookKit App Intents metadata in build or uninstalled products."
             exit 1
         fi
+        echo "Embedding generated App Intents metadata from $metadata"
         mkdir -p "$resources/Metadata.appintents"
         cp -R "$metadata/." "$resources/Metadata.appintents/"
         ;;
