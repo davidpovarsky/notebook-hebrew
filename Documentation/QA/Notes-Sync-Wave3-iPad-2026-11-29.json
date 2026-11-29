@@ -1,0 +1,191 @@
+{
+  "generatedAt": "2026-11-29T20:11:32.626531+00:00",
+  "outcome": "Qualified simulator evidence; final formal Hebrew method did not pass",
+  "version": "1.5.0",
+  "build": "2026112904",
+  "binarySourceSHA": "a3d5219a9d4a8abae0a9b34376b3913a07dbe886",
+  "testSourceSHA": "824e9776ee550885a25da9d5523c25e226d16565",
+  "deviceUDID": "51231720-0D9C-4B0A-9B0B-26D842FB3E3F",
+  "platform": "iOS Simulator 27.2 arm64 iPad Pro 11-inch M5",
+  "englishAutomated": {
+    "passed": 1,
+    "failed": 0,
+    "result": "Passed"
+  },
+  "hebrewAutomated": {
+    "result": "Failed debug readiness/fixture wait before navigation; finalization interrupted",
+    "exitCode": -15,
+    "rerunsAfterFinalAttempt": 0
+  },
+  "manualObservations": [
+    "Hebrew dark RTL settings and deep-link routing",
+    "100/201 committed paused progress",
+    "Expanded Advanced controls",
+    "Native batch-size100-to99-to100",
+    "Advanced interface at accessibility-large"
+  ],
+  "activityInitial": {
+    "activities": [
+      {
+        "activityState": "active",
+        "batchNumber": 1,
+        "canResume": false,
+        "committedCount": 100,
+        "id": "47FCAEAA-1AEC-4ECC-B602-66C8C1159FC8",
+        "leaseEpoch": 1,
+        "phase": "paused",
+        "sessionID": "8B768CFB-FDB9-4FA4-9A07-E8110BA68E17",
+        "staleDate": "2026-11-29T19:39:30Z",
+        "totalCount": 201,
+        "updatedAt": "2026-11-29T19:38:00Z"
+      }
+    ],
+    "activitiesEnabledBySystem": true,
+    "activitiesEnabledInApp": true,
+    "activityCount": 1,
+    "infoPlistSupport": true,
+    "observedAt": "2026-11-29T19:38:06Z",
+    "publisherErrorCode": null,
+    "publisherMessage": null
+  },
+  "activityAfterStaleDate": {
+    "activities": [
+      {
+        "activityState": "stale",
+        "batchNumber": 1,
+        "canResume": false,
+        "committedCount": 100,
+        "id": "47FCAEAA-1AEC-4ECC-B602-66C8C1159FC8",
+        "leaseEpoch": 1,
+        "phase": "paused",
+        "sessionID": "8B768CFB-FDB9-4FA4-9A07-E8110BA68E17",
+        "staleDate": "2026-11-29T19:39:30Z",
+        "totalCount": 201,
+        "updatedAt": "2026-11-29T19:38:00Z"
+      }
+    ],
+    "activitiesEnabledBySystem": true,
+    "activitiesEnabledInApp": true,
+    "activityCount": 1,
+    "infoPlistSupport": true,
+    "observedAt": "2026-11-29T19:40:48Z",
+    "publisherErrorCode": null,
+    "publisherMessage": null
+  },
+  "resumeSurfaceTested": false,
+  "physicalDeviceTested": false,
+  "restoredUI": {
+    "appearance": {
+      "value": "light",
+      "exitCode": 0,
+      "error": ""
+    },
+    "content_size": {
+      "value": "large",
+      "exitCode": 0,
+      "error": ""
+    }
+  },
+  "binaryHashes": {
+    "Notebook": "ecd1e16c2d6ad106debe17021a7ce2991ce0a6ebccbc1716cd1cbfac40f1217a",
+    "Frameworks/NotebookKit.framework/NotebookKit": "3114027924138be451207c3694e2f11996267bd2d1e260d3e4541f89bd78eb27"
+  },
+  "evidenceRoot": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/wave3-ipad-uiqa",
+  "artifacts": [
+    {
+      "path": "english-light-r2.summary.json",
+      "bytes": 763,
+      "sha256": "1ef7d43cc75badc51e44f7c21d711b89714e02d1a9688abfd7361f2901570037"
+    },
+    {
+      "path": "english-light-r2.receipt.json",
+      "bytes": 365,
+      "sha256": "bdb9cb43ab06fc3697d91016eaa19b14c543ff95aa65a350ad283784dac8bc61"
+    },
+    {
+      "path": "hebrew-dark-r2.receipt.json",
+      "bytes": 363,
+      "sha256": "4f187770e269b94136ad2a567c6ffac7fe4f4502a527bb66436478e455fd9c8b"
+    },
+    {
+      "path": "hebrew-dark-r3.receipt.json",
+      "bytes": 916,
+      "sha256": "dddfd52cb4c7a1717b11a087a3104546932bae110c8b9b772ae55a4397997de5"
+    },
+    {
+      "path": "hebrew-dark-r3-interruption.json",
+      "bytes": 871,
+      "sha256": "4785fd646eda1ee85fe21f4396fe532e6d4d5b9cc6c750bcf501619c7843f552"
+    },
+    {
+      "path": "hebrew-dark-r3-app-system.log",
+      "bytes": 112677,
+      "sha256": "673da217ba4479593f717272fc868dd0d585fee3acb6a62399660a67a370e17b"
+    },
+    {
+      "path": "hebrew-dark-r3-launch-argument-search.log",
+      "bytes": 1418,
+      "sha256": "518f8911bbc3ce2e3008cb832f2bf4077e3341e7e7afad466950efe63bfe9e43"
+    },
+    {
+      "path": "hebrew-dark-r3-owned-fixture-inventory.json",
+      "bytes": 1861,
+      "sha256": "3056b8eb14ea3bb7f521867239827bb91e442d8a9b2c02d05cb306910ccfefba"
+    },
+    {
+      "path": "activity-paused-initial.json",
+      "bytes": 638,
+      "sha256": "509afc62f31f8b88fd09abad73732a8adefc3a5966cdb8d5714f614d1501b1f1"
+    },
+    {
+      "path": "activity-paused-after-stale-date.json",
+      "bytes": 637,
+      "sha256": "f395a51b43f2bda22fec675c830d0185f4c11d2cad196392c1054c363c06280c"
+    },
+    {
+      "path": "native-stepper-evidence.json",
+      "bytes": 681,
+      "sha256": "c895541da7a789423c344377600d4332be5a810c341b97f98784c8fbe5d62c52"
+    },
+    {
+      "path": "restored-ui-state.json",
+      "bytes": 165,
+      "sha256": "be2a7968c8a9baa49c0e6310d88cebfed8a1297d70c21a3ba4bd493086274ba4"
+    },
+    {
+      "path": "batch-size-crash-summary.json",
+      "bytes": 2193,
+      "sha256": "a02657b707ed34e3b16ed87e25698732204ea5b31239661acc8a4029b3a13ba9"
+    },
+    {
+      "path": "hebrew-dark-paused-native.png",
+      "bytes": 277402,
+      "sha256": "b3fe88237e26c1f1887bc4a2964d2c92a87c9e9c66e5c090ef5776c6033353eb"
+    },
+    {
+      "path": "hebrew-dark-advanced-native.png",
+      "bytes": 379628,
+      "sha256": "79a6899ebca8e78bd0a652e8e611d310f8c89b3893110fd59442be9edef1eb51"
+    },
+    {
+      "path": "hebrew-dark-large-text.png",
+      "bytes": 461846,
+      "sha256": "d238aa472839c004a96fbe99fa3d42d8b06c921cda93740080bf26d732433c72"
+    },
+    {
+      "path": "english-light-r2-attachments/18E094E5-E360-430F-835D-9336EDE860EC.png",
+      "bytes": 378657,
+      "sha256": "f5a9a844c055a27bcacc3928fe0d565b020a956d094558629b303c9c9201c787"
+    },
+    {
+      "path": "english-light-r2-attachments/DACCE833-0453-402A-889C-E486DFEDFD51.png",
+      "bytes": 371733,
+      "sha256": "37769267ea9c5dce472ebade0d0a4476f3802ea8367e458dc692dee63b30ec45"
+    },
+    {
+      "path": "english-light-r2-attachments/DC40D6D0-D914-465C-9D20-90A9931692A0.png",
+      "bytes": 374336,
+      "sha256": "35bf134963347ac093de5566954dc4d49295682ec887e2ab183a77228a8a8345"
+    }
+  ]
+}
