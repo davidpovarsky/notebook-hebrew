@@ -56,13 +56,21 @@ public final class AppleNotesSyncService {
     @ObservationIgnored public var continuationHandler: (@MainActor @Sendable (NotesSyncProgress) async throws -> Void)?
     public var batchSize = 100 {
         didSet {
-            batchSize = min(100, max(1, batchSize))
+            // @Observable turns this into an accessor: assigning even the same value reenters didSet.
+            let normalized = min(100, max(1, batchSize))
+            if batchSize != normalized {
+                batchSize = normalized
+                return
+            }
             defaults.set(batchSize, forKey: "AppleNotesSync.batchSize.v2")
         }
     }
     public var syncDirection = "both" {
         didSet {
-            if !["both", "importOnly"].contains(syncDirection) { syncDirection = "both" }
+            if !["both", "importOnly"].contains(syncDirection) {
+                syncDirection = "both"
+                return
+            }
             defaults.set(syncDirection, forKey: "AppleNotesSync.direction.v2")
         }
     }
