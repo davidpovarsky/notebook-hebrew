@@ -23,9 +23,9 @@ public struct NotesSyncViewState: Codable, Hashable, Sendable {
         self.canResume = canResume; self.errorCode = errorCode
     }
 
-    public var isWriting: Bool { ["discovering", "exporting", "committing"].contains(phase) }
+    public var isWriting: Bool { ["discovering", "exporting", "committing", "stale"].contains(phase) }
     public var isTerminal: Bool { ["completed", "cancelled"].contains(phase) }
-    public var isStale: Bool { isWriting && Date().timeIntervalSince(updatedAt) >= 90 }
+    public var isStale: Bool { phase == "stale" || (isWriting && Date().timeIntervalSince(updatedAt) >= 90) }
     public var fraction: Double? {
         guard let totalCount, totalCount > 0 else { return nil }
         return min(1, max(0, Double(committedCount) / Double(totalCount)))
