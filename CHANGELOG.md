@@ -63,6 +63,9 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- New typed and handwritten notes coordinate destination creation with the file provider, preserve the provider’s error, and never overwrite a file that takes the same name concurrently. On iOS, only the app’s reserved Documents/Inbox redirects new notes to its writable Notes folder.
+- Choosing a supported document in the folder picker opens the document; unavailable items have a separate message, without attributing every failure to Nextcloud.
+- The inspector’s reminder picker uses the system sheet on iPhone and iPad, including when the outline is already a sheet, so controls fit either edge and orientation. Outline headings follow the direction of their text.
 - In Dark Mode, the notes in Recent's cards are dark too, as the notes themselves are, instead of bright white pages.
   On iPhone and iPad the cards also follow a switch between light and dark at once, where they kept the look they had.
 - On iPhone, a tap on the To-dos tile opened Favorites; it opens To-dos now.
