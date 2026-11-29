@@ -12,6 +12,8 @@ Localization source lives in `Tools/Localization/*-he.json`; run `python3 Tools/
 
 ## Sync and storage improvements
 
+The 1.5.0 candidate adds resumable batches of at most 100 notes, a saved checkpoint, real Live Activity progress and safe continuation through the shared iTorahShortcutsKit. The reusable NotesSyncKit package keeps engine logic out of the Shortcut. See the [wave-3 architecture and release record](Documentation/Notes-Sync-Wave3.md) and [updated Shortcut installation](Documentation/Notebook-Sync-Shortcuts-v2.md). New release and physical-device evidence are recorded separately from the baseline.
+
 On iPhone and iPad, Settings → Sync provides [Apple Notes import and supported outbound changes](Documentation/Apple-Notes-Sync.md) and [optional direct Nextcloud/WebDAV sync](Documentation/Nextcloud-Sync.md). Notes remain ordinary files. Apple Notes extraction runs through a shortcut installed once on the device; a personal automation can run it when Notes closes or Notebook opens. Whole-body replacement of an existing Apple note is not exposed by the supported bridge. Conflicts preserve both versions, and deletion is never propagated automatically.
 
 General note-creation and reminder-presentation fixes were submitted as [upstream PR #399](https://github.com/lukaskaibel/notebook/pull/399). The [fork maintenance guide](Documentation/Fork-Maintenance.md) explains the branch and update workflow. `upstream-mirror` preserves the original upstream commit; Hebrew resources, sync integrations, bundle identity and distribution changes remain in the fork.
@@ -45,7 +47,7 @@ General note-creation and reminder-presentation fixes were submitted as [upstrea
   <img alt="Apple silicon" src="https://img.shields.io/badge/Apple%20silicon-native-34508F">
   <img alt="Built with Swift, SwiftUI, AppKit and UIKit" src="https://img.shields.io/badge/Swift-SwiftUI%20%2B%20AppKit%20%2B%20UIKit-F05138">
   <a href="#license"><img alt="License: GPLv3" src="https://img.shields.io/badge/license-GPLv3-34508F"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.3.0" src="https://img.shields.io/badge/version-1.3.0-34508F"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.5.0 candidate" src="https://img.shields.io/badge/version-1.5.0_candidate-34508F"></a>
 </p>
 
 <p align="center">

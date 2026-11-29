@@ -1,0 +1,111 @@
+import XCTest
+
+/// Native settings coverage on isolated synthetic folders. Core durability tests own the engine matrix.
+final class NotesSyncWave3UITests: XCTestCase {
+    private var app: XCUIApplication!
+    private let commands = URL(fileURLWithPath: NSTemporaryDirectory())
+        .appendingPathComponent("notes-sync-ui-" + UUID().uuidString + ".txt")
+
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = UIDevice.current.userInterfaceIdiom == .pad ? .landscapeLeft : .portrait
+    }
+
+    override func tearDown() {
+        app?.terminate()
+        try? FileManager.default.removeItem(at: commands)
+        try? FileManager.default.removeItem(at: commands.appendingPathExtension("log"))
+        super.tearDown()
+    }
+
+    func testEnglishSettingsAndCommittedProgress() throws {
+        try launch(language: "en", locale: "en_US")
+        try fixture("paused")
+        try openSyncSettings(label: "Apple Notes Sync")
+        XCTAssertTrue(app.buttons["notesSync.resume"].waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(app.buttons["notesSync.start"].exists)
+        let progress = app.descendants(matching: .any).matching(identifier: "notesSync.progress").firstMatch
+        XCTAssertTrue(progress.exists, app.debugDescription)
+        capture("notes-sync-en-paused")
+        try fixture("running")
+        XCTAssertTrue(app.buttons["notesSync.pause"].waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(app.buttons["notesSync.resume"].exists, "An uncertain active export cannot offer direct replay.")
+        capture("notes-sync-en-running")
+        try fixture("completed")
+        XCTAssertTrue(app.buttons["notesSync.start"].waitForExistence(timeout: 10), app.debugDescription)
+        capture("notes-sync-en-completed")
+    }
+
+    func testHebrewSettingsAndRecoveryControls() throws {
+        try launch(language: "he", locale: "he_IL")
+        try fixture("paused")
+        try openSyncSettings(label: "סנכרון עם Apple Notes")
+        XCTAssertTrue(app.buttons["notesSync.resume"].waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(app.staticTexts["Sync status"].exists, "The new status interface must use Hebrew.")
+        capture("notes-sync-he-paused")
+        let advanced = app.descendants(matching: .any).matching(identifier: "notesSync.advanced").firstMatch
+        for _ in 0..<6 where !advanced.isHittable { app.swipeUp() }
+        XCTAssertTrue(advanced.exists, app.debugDescription)
+        if advanced.isHittable { advanced.tap() }
+        capture("notes-sync-he-advanced")
+    }
+
+    private func launch(language: String, locale: String) throws {
+        try Data().write(to: commands)
+        app = XCUIApplication()
+        app.launchArguments = ["-NotebookLibrary", "~/Documents/SyncWave3QA-" + UUID().uuidString,
+                               "-NotebookLibraryName", "Sync QA", "-NotebookDemo", "YES", "-NotebookTips", "hide",
+                               "-NotebookSyncQAFixture", "YES", "-AppleLanguages", "(\(language))",
+                               "-AppleLocale", locale, "-debugCommandFile", commands.path]
+        app.launch()
+        try waitForLog("ready ", timeout: 45)
+    }
+
+    private func fixture(_ phase: String) throws {
+        try append("notessyncfixture " + phase)
+        try waitForLog("notessyncfixture {", timeout: 45)
+        let log = (try? String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8)) ?? ""
+        XCTAssertFalse(log.contains("notessyncfixture ERROR"), log)
+    }
+
+    private func openSyncSettings(label: String) throws {
+        try append("settings")
+        let link = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label == %@ OR label == %@ OR label == %@", label, "Apple Notes Sync", "סנכרון עם Apple Notes"
+        )).firstMatch
+        for _ in 0..<8 {
+            if link.exists && link.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(link.waitForExistence(timeout: 15), app.debugDescription)
+        link.tap()
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "notesSync.settings")
+            .firstMatch.waitForExistence(timeout: 15), app.debugDescription)
+    }
+
+    private func append(_ command: String) throws {
+        // Each command has its own response log, keeping asynchronous fixtures unambiguous.
+        try Data().write(to: commands.appendingPathExtension("log"))
+        let handle = try FileHandle(forWritingTo: commands)
+        try handle.seekToEnd()
+        try handle.write(contentsOf: Data((command + "\n").utf8))
+        try handle.close()
+    }
+
+    private func waitForLog(_ marker: String, timeout: TimeInterval) throws {
+        let predicate = NSPredicate { [commands] _, _ in
+            let text = (try? String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8)) ?? ""
+            return text.contains(marker) || text.contains("notessyncfixture ERROR")
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: nil)],
+                                      timeout: timeout), .completed)
+    }
+
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

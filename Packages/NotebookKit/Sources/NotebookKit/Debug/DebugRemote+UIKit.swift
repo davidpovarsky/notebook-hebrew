@@ -78,6 +78,11 @@ enum DebugRemote {
         let argument = parts.count > 1 ? parts[1] : ""
         let numbers = argument.split(separator: " ").compactMap { Double($0) }
         switch command {
+        case "notessyncfixture":
+            Task {
+                do { log("notessyncfixture " + (try await DebugNotesSyncFixture.make(argument))) }
+                catch { log("notessyncfixture ERROR " + error.localizedDescription) }
+            }
         case "wait":
             waitUntil = Date().addingTimeInterval(numbers.first ?? 0.5)
         case "open":

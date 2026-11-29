@@ -5,6 +5,13 @@ versions follow [semantic versioning](https://semver.org).
 
 ## [Unreleased]
 
+### Notes sync 1.5.0 candidate
+
+- Import at most 100 notes in each round, save the acknowledged checkpoint, and safely resume an interrupted import without duplicating a completed batch.
+- See real saved counts and the last update in a Live Activity, with safe resume controls and the same progress in the original settings screen.
+- Continue through the original shared notification/Shortcuts library after a checkpoint is saved; retain manual start and recovery when an automation cannot run.
+- Keep the synchronization engine in the reusable NotesSyncKit package for other host apps. Preserve existing notes, conflicts, destination settings and queued outgoing operations.
+
 ### Added
 
 - Incremental Apple Notes import through a completed Shortcuts export or a selected export folder, with persistent identity, conflict copies and recovery after interruptions. A supported outbox sends new notes and explicit appends back through Shortcuts.
