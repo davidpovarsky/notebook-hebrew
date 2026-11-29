@@ -12,7 +12,7 @@ Localization source lives in `Tools/Localization/*-he.json`; run `python3 Tools/
 
 ## Sync and storage improvements
 
-Settings → Sync provides [Apple Notes import and supported outbound changes](Documentation/Apple-Notes-Sync.md) and [optional direct Nextcloud/WebDAV sync](Documentation/Nextcloud-Sync.md). Notes remain ordinary files. Apple Notes extraction runs through a shortcut installed once on the device; a personal automation can run it when Notes closes or Notebook opens. Whole-body replacement of an existing Apple note is not exposed by the supported bridge. Conflicts preserve both versions, and deletion is never propagated automatically.
+On iPhone and iPad, Settings → Sync provides [Apple Notes import and supported outbound changes](Documentation/Apple-Notes-Sync.md) and [optional direct Nextcloud/WebDAV sync](Documentation/Nextcloud-Sync.md). Notes remain ordinary files. Apple Notes extraction runs through a shortcut installed once on the device; a personal automation can run it when Notes closes or Notebook opens. Whole-body replacement of an existing Apple note is not exposed by the supported bridge. Conflicts preserve both versions, and deletion is never propagated automatically.
 
 General note-creation and reminder-presentation fixes are maintained as separate commits for submission to the original repository. `upstream-mirror` preserves the original upstream commit; Hebrew resources, sync integrations, bundle identity and distribution changes remain in the fork.
 
