@@ -354,7 +354,15 @@ final class ReminderNotifications: NSObject, UNUserNotificationCenterDelegate {
     /// Shown while Notebook is in front too: a reminder is something you asked for.
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                             withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
-        completionHandler([.banner, .list, .sound])
+        guard notification.request.identifier.hasPrefix("com.itorah.shortcuts.trigger.") else {
+            completionHandler([.banner, .list, .sound])
+            return
+        }
+        // The host forwards only bridge-owned notifications. Keep reminder banners, sounds and actions unchanged.
+        Task { @MainActor in
+            let options = await NotesSyncPresentation.shared.notificationPresentation?(notification)
+            completionHandler(options ?? [.list])
+        }
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,

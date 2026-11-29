@@ -78,6 +78,13 @@ public enum QuickCapture {
     /// A URL the app is opened with from a widget: a New Note widget's where the intent didn't run, To-dos, a to-do or
     /// a note. False for any other.
     public static func open(_ url: URL) -> Bool {
+        #if os(iOS)
+        if url == NotesSyncViewState.settingsURL {
+            NotesSyncPresentation.shared.opensSettings = true
+            Workspace.shared.settingsRequest += 1
+            return true
+        }
+        #endif
         guard url == NewNoteIntent.widgetURL else { return Workspace.shared.openFromWidget(url) }
         Task { await Workspace.shared.newNoteFromOutside() }
         return true

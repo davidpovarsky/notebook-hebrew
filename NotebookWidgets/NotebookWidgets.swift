@@ -13,6 +13,9 @@ struct NotebookWidgets: WidgetBundle {
         TodosWidget()
         NoteWidget()
         NewNoteControl()
+        #if os(iOS)
+        NotesSyncLiveActivity()
+        #endif
     }
 }
 

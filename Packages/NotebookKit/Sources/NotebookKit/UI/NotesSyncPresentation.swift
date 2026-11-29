@@ -1,0 +1,132 @@
+import Foundation
+import NotebookCapture
+import NotesSyncKit
+import Observation
+import UserNotifications
+#if os(iOS)
+import ActivityKit
+#endif
+
+/// Host integrations are injected here; NotebookKit and the widget never copy or depend on the trigger SDK.
+@MainActor @Observable
+public final class NotesSyncPresentation {
+    public static let shared = NotesSyncPresentation()
+    public private(set) var progress: NotesSyncViewState?
+    public private(set) var activityMessage: String?
+    public private(set) var activityErrorCode: String?
+    public var triggerMessage: String?
+    public var opensSettings = false
+    public var automaticContinuation: Bool {
+        didSet { UserDefaults.standard.set(automaticContinuation, forKey: Self.automationKey) }
+    }
+    public var liveActivityEnabled: Bool {
+        didSet { UserDefaults.standard.set(liveActivityEnabled, forKey: Self.activityKey) }
+    }
+
+    @ObservationIgnored public var authorizeContinuation: (@MainActor @Sendable () async throws -> Bool)?
+    @ObservationIgnored public var requestContinuation: (@MainActor @Sendable (String, Int, String) async throws -> Void)?
+    @ObservationIgnored public var cancelContinuation: (@MainActor @Sendable () async -> Void)?
+    /// Set by the host. The reminder delegate consults it only for SDK-owned identifiers.
+    @ObservationIgnored public var notificationPresentation: (@MainActor @Sendable (UNNotification) async -> UNNotificationPresentationOptions?)?
+    @ObservationIgnored private var lastPublished: NotesSyncViewState?
+    @ObservationIgnored private var lastPublishAt = Date.distantPast
+    private static let automationKey = "NotesSync.notificationAutomation.enabled.v1"
+    private static let activityKey = "NotesSync.liveActivity.enabled.v1"
+
+    private init() {
+        automaticContinuation = UserDefaults.standard.bool(forKey: Self.automationKey)
+        liveActivityEnabled = UserDefaults.standard.object(forKey: Self.activityKey) as? Bool ?? true
+    }
+
+    public func update(_ value: NotesSyncProgress) async {
+        let snapshot = NotesSyncViewState(sessionID: value.sessionID, batchID: value.batchID,
+            leaseEpoch: value.leaseEpoch, phase: value.status.rawValue, committedCount: value.committedCount,
+            totalCount: value.totalCount, batchNumber: value.batchNumber, updatedAt: value.updatedAt,
+            // An engine error can contain a filename. The lock-screen transport only carries a fixed category.
+            canResume: value.canResume, errorCode: value.errorCode.map { _ in "sync_needs_attention" })
+        progress = snapshot
+        #if os(iOS)
+        await publish(snapshot)
+        #endif
+    }
+
+    public func setAutomaticContinuation(_ enabled: Bool) async throws {
+        if enabled {
+            guard let authorizeContinuation, try await authorizeContinuation() else { throw PresentationFailure.notifications }
+        }
+        automaticContinuation = enabled
+        if !enabled { await cancelContinuation?() }
+        #if os(iOS)
+        if let progress { await publish(progress, force: true) }
+        #endif
+    }
+
+    public func continueFrom(_ snapshot: NotesSyncViewState, purpose: String = "resume") async throws {
+        guard automaticContinuation, let requestContinuation else { throw PresentationFailure.automation }
+        try await requestContinuation(snapshot.sessionID, snapshot.leaseEpoch, purpose)
+    }
+
+    public func setLiveActivity(_ enabled: Bool) async {
+        liveActivityEnabled = enabled
+        if !enabled { activityMessage = nil; activityErrorCode = nil }
+        #if os(iOS)
+        if enabled, let progress { await publish(progress, force: true) }
+        else if !enabled {
+            for activity in Activity<NotesSyncActivityAttributes>.activities { await activity.end(nil, dismissalPolicy: .immediate) }
+        }
+        #endif
+    }
+
+    #if os(iOS)
+    private func publish(_ snapshot: NotesSyncViewState, force: Bool = false) async {
+        guard liveActivityEnabled else { return }
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else {
+            activityMessage = Self.text("Live Activities are off. Progress stays available here.")
+            return
+        }
+        var shown = snapshot
+        shown.canResume = snapshot.canResume && automaticContinuation
+        let changed = lastPublished.map {
+            $0.sessionID != shown.sessionID || $0.phase != shown.phase || $0.committedCount != shown.committedCount ||
+            $0.batchNumber != shown.batchNumber || $0.canResume != shown.canResume || $0.errorCode != shown.errorCode
+        } ?? true
+        // Heartbeats may be frequent; activity updates remain bounded. State changes and durable counts go through.
+        guard force || changed || Date().timeIntervalSince(lastPublishAt) >= 15 else { return }
+        let content = ActivityContent(state: shown,
+            staleDate: shown.isTerminal ? nil : shown.updatedAt.addingTimeInterval(90))
+        let existing = Activity<NotesSyncActivityAttributes>.activities
+        for old in existing where old.attributes.sessionID != shown.sessionID {
+            await old.end(nil, dismissalPolicy: .immediate)
+        }
+        let matches = existing.filter { $0.attributes.sessionID == shown.sessionID }
+        for duplicate in matches.dropFirst() { await duplicate.end(nil, dismissalPolicy: .immediate) }
+        do {
+            if let activity = matches.first {
+                if shown.isTerminal {
+                    await activity.end(content, dismissalPolicy: .after(Date().addingTimeInterval(90)))
+                } else { await activity.update(content) }
+            } else if !shown.isTerminal {
+                // ActivityKit can deny an ordinary background start; the app still has its durable status.
+                _ = try Activity.request(attributes: NotesSyncActivityAttributes(sessionID: shown.sessionID),
+                                         content: content, pushType: nil)
+            }
+            lastPublished = shown; lastPublishAt = Date(); activityMessage = nil; activityErrorCode = nil
+        } catch {
+            let failure = error as NSError
+            activityErrorCode = "\(failure.domain):\(failure.code)"
+            activityMessage = Self.text("Open Notebook to show live progress. Your saved progress is safe.")
+        }
+    }
+    #endif
+
+    nonisolated public static func text(_ key: String) -> String { String(localized: String.LocalizationValue(key), bundle: .module) }
+    public enum PresentationFailure: Error, LocalizedError {
+        case automation, notifications
+        public var errorDescription: String? {
+            switch self {
+            case .automation: NotesSyncPresentation.text("Set up the notification automation, or run the Notes shortcut directly.")
+            case .notifications: NotesSyncPresentation.text("Allow notifications for Notebook in Settings to use automatic continuation.")
+            }
+        }
+    }
+}

@@ -290,6 +290,7 @@ struct TouchSettings: View {
     @Bindable var workspace: Workspace
     @Environment(\.dismiss) private var dismiss
     @State private var addsLocation = false
+    @State private var notesSync = NotesSyncPresentation.shared
 
     var body: some View {
         NavigationStack {
@@ -395,6 +396,7 @@ struct TouchSettings: View {
                     NavigationLink(String(localized: "Acknowledgements", bundle: .module)) { AcknowledgementsView() }
                 }
             }
+            .navigationDestination(isPresented: $notesSync.opensSettings) { AppleNotesSyncSettings(workspace: workspace) }
             .navigationTitle(String(localized: "Settings", bundle: .module))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -404,6 +406,7 @@ struct TouchSettings: View {
             }
             .folderImporter(isPresented: $addsLocation, workspace: workspace)
         }
+        .onDisappear { notesSync.opensSettings = false }
     }
 }
 /// Which tools the bar above the keyboard has, and in what order.

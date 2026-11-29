@@ -83,6 +83,7 @@ struct PadBrowser: View {
         .modifier(AppleNotesImporter(workspace: workspace))
         .background(alignment: .topLeading) { FileUndoFocus(workspace: workspace).frame(width: 0, height: 0) }
         .sheet(isPresented: $showsSettings) { TouchSettings(workspace: workspace) }
+        .onChange(of: workspace.settingsRequest) { _, _ in showsSettings = true }
         .folderImporter(isPresented: $addsLocation, workspace: workspace)
         #if DEBUG
         .onReceive(NotificationCenter.default.publisher(for: .notebookDebug)) { notification in

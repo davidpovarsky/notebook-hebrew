@@ -1,11 +1,14 @@
+import NotebookCapture
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The app-facing connection. Automatic extraction is a personal automation the owner installs in Shortcuts;
-/// no toggle here pretends that Notebook can install an automation or read Notes without the bridge.
+/// The existing settings form stays the single place for connection, progress and recovery.
+/// Notes access and personal automations are configured by the owner in Shortcuts.
 public struct AppleNotesSyncSettings: View {
     let workspace: Workspace
+    @Environment(\.openURL) private var openURL
     @State private var service = AppleNotesSyncService.shared
+    @State private var presentation = NotesSyncPresentation.shared
     @State private var choosingDestination = false
     @State private var showingFolderPicker = false
     @State private var pending: [AppleNotesSyncEngine.Outbound] = []
@@ -14,159 +17,239 @@ public struct AppleNotesSyncSettings: View {
     @State private var message: String?
     @State private var queues = false
     @State private var confirmingRecovery = false
+    @State private var confirmingBatchRecovery = false
+    @State private var showingAdvanced = false
+    private let shortcutURL = URL(string: "shortcuts://run-shortcut?name=Notebook%20Notes%20Sync")!
 
     public init(workspace: Workspace) { self.workspace = workspace }
+    private func text(_ value: String) -> String { String(localized: String.LocalizationValue(value), bundle: .module) }
 
     public var body: some View {
         Form {
             Section {
                 Button { choosingDestination = true; showingFolderPicker = true } label: {
-                    LabeledContent(String(localized: "Import destination", bundle: .module),
-                                   value: service.destinationName.isEmpty ? String(localized: "Choose a folder", bundle: .module) : service.destinationName)
-                }
-                .disabled(service.isRunning)
-                Button { choosingDestination = false; showingFolderPicker = true } label: {
-                    LabeledContent(String(localized: "Export folder", bundle: .module),
-                                   value: service.sourceName.isEmpty ? String(localized: "Optional", bundle: .module) : service.sourceName)
-                }
-                .disabled(service.isRunning)
-                Toggle(String(localized: "Import when Notebook opens", bundle: .module), isOn: $service.automatically)
-                    .disabled(!service.hasDestination || !service.hasSource)
-                if service.hasSource {
-                    Button {
-                        workspace.saveAll()
-                        perform { try await service.synchronizeExports() }
-                    } label: {
-                        Label(String(localized: "Sync exported folder now", bundle: .module), systemImage: "arrow.triangle.2.circlepath")
+                    LabeledContent(text("Import destination"), value: service.destinationName.isEmpty ? text("Choose a folder") : service.destinationName)
+                }.disabled(service.isRunning || presentation.progress?.isWriting == true)
+                Picker(text("Sync direction"), selection: $service.syncDirection) {
+                    Text(text("Import and send queued changes")).tag("both")
+                    Text(text("Import only")).tag("importOnly")
+                }.disabled(service.isRunning || presentation.progress?.isWriting == true)
+            } header: { Text(text("Apple Notes connection")) }
+
+            Section {
+                TimelineView(.periodic(from: .now, by: 30)) { _ in statusView }
+                    .accessibilityIdentifier("notesSync.progress")
+                HStack {
+                    if let progress = presentation.progress, progress.canResume, !progress.isTerminal {
+                        Button { resume(progress) } label: { Label(text("Resume sync"), systemImage: "play.fill") }
+                            .disabled(queues || !service.hasDestination)
+                            .accessibilityIdentifier("notesSync.resume")
+                    } else if presentation.progress?.isWriting != true {
+                        Button { openURL(shortcutURL) } label: { Label(text("Start sync"), systemImage: "play.fill") }
+                            .disabled(!service.hasDestination || queues)
+                            .accessibilityIdentifier("notesSync.start")
                     }
-                    .disabled(!service.hasDestination || service.isRunning)
+                    if let progress = presentation.progress, !progress.isTerminal, progress.phase != "paused" {
+                        Button {
+                            perform { try await service.pauseBatchSync() }
+                        } label: { Label(text("Pause sync"), systemImage: "pause") }
+                            .disabled(queues)
+                            .accessibilityIdentifier("notesSync.pause")
+                    }
                 }
-            } header: {
-                Text(String(localized: "Apple Notes connection", bundle: .module))
-            } footer: {
-                Text(String(localized: "Choose a destination once. The Notes shortcut sends completed exports directly here. An export folder is needed only to import files already saved by another shortcut.", bundle: .module))
-            }
+                if let error = service.lastError { Text(error).foregroundStyle(.red) }
+            } header: { Text(text("Sync status")) }
+              footer: { Text(text("Progress counts only notes saved by Notebook. Each round handles at most 100 notes.")) }
 
             Section {
                 Link(destination: URL(string: "https://github.com/davidpovarsky/notebook-hebrew/blob/feat/hebrew-localization/Documentation/Apple-Notes-Sync.md")!) {
-                    Label(String(localized: "Set up Notes shortcut", bundle: .module), systemImage: "square.and.arrow.down")
+                    Label(text("Install or update the Notes shortcut"), systemImage: "square.and.arrow.down")
                 }
-                Link(destination: URL(string: "shortcuts://run-shortcut?name=Notebook%20Notes%20Sync")!) {
-                    Label(String(localized: "Run Notes shortcut", bundle: .module), systemImage: "play")
+                #if os(iOS)
+                Toggle(text("Continue automatically between batches"), isOn: Binding(
+                    get: { presentation.automaticContinuation },
+                    set: { value in perform { try await presentation.setAutomaticContinuation(value) } }
+                )).disabled(queues)
+                Toggle(text("Show live progress"), isOn: Binding(
+                    get: { presentation.liveActivityEnabled },
+                    set: { value in Task { await presentation.setLiveActivity(value) } }
+                ))
+                if let activityMessage = presentation.activityMessage { Text(activityMessage).font(.footnote).foregroundStyle(.secondary) }
+                #endif
+                DisclosureGroup(text("Set up automatic continuation")) {
+                    Text(text("1. Install Notebook Notes Sync and run it once. Allow Notes and Notebook access when asked."))
+                    Text(text("2. In Shortcuts, add a notification automation for Notebook. Pass Notification → Associated Content to Notebook Notes Resume."))
+                    Text(text("3. Choose Run Immediately when available, then enable automatic continuation here. Keep only one Notes sync automation enabled."))
+                    Text(text("You can also run Notebook Notes Sync when Notes closes. The system controls whether an automation can run while locked or in the background."))
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
-                Text(String(localized: "Install the Notebook Notes Sync shortcut. In Shortcuts → Automation, choose App → Notes → Is Closed → Run Immediately, then run that shortcut. You can add a second automation for Notebook → Is Opened.", bundle: .module))
-                    .font(.callout)
-                Text(String(localized: "Run the shortcut once to grant access. Locked notes and unsupported attachments may require opening or exporting them in Notes.", bundle: .module))
-                    .font(.footnote).foregroundStyle(.secondary)
-            } header: {
-                Text(String(localized: "Automatic import", bundle: .module))
-            }
+            } header: { Text(text("Shortcut setup")) }
+              footer: { Text(text("The Notes shortcut stays short: it selects a batch, passes the files to Notebook and saves the confirmed checkpoint.")) }
 
-            Section {
-                if service.isRunning { ProgressView(String(localized: "Synchronizing…", bundle: .module)) }
-                if let last = service.lastSync {
-                    LabeledContent(String(localized: "Last completed sync", bundle: .module)) { Text(last, format: .dateTime.day().month().hour().minute()) }
-                }
-                if !service.status.isEmpty { Text(service.status).font(.callout) }
-                if let error = service.lastError { Text(error).foregroundStyle(.red) }
-                Text(String(localized: "A local edit and a changed source are kept as two files. Missing notes are reported; they are never automatically deleted.", bundle: .module))
-                    .font(.footnote).foregroundStyle(.secondary)
-            } header: {
-                Text(String(localized: "Sync status", bundle: .module))
-            }
-
-            Section {
-                Button {
-                    queueCurrentCopy()
-                } label: {
-                    Label(String(localized: "Create a copy of the open note in Apple Notes", bundle: .module), systemImage: "square.and.arrow.up")
-                }
-                .disabled(!service.hasDestination || workspace.currentURL == nil || queues)
-                if currentSourceID?.hasPrefix("created:") == true {
-                    TextField(String(localized: "Text to append to the original note", bundle: .module), text: $appendText, axis: .vertical)
-                        .lineLimit(3...8)
-                    Button(String(localized: "Queue append to original note", bundle: .module)) {
-                        let text = appendText, source = currentSourceID
-                        perform {
-                            try await service.enqueue(kind: .append, id: source, title: workspace.currentTitle,
-                                                      markdown: text, requestID: UUID().uuidString)
-                            appendText = ""
-                            try await refreshPending()
+            if service.syncDirection == "both" {
+                Section {
+                    Button { queueCurrentCopy() } label: {
+                        Label(text("Create a copy of the open note in Apple Notes"), systemImage: "square.and.arrow.up")
+                    }.disabled(!service.hasDestination || workspace.currentURL == nil || queues)
+                    if currentSourceID?.hasPrefix("created:") == true {
+                        DisclosureGroup(text("Append to the original note")) {
+                            TextField(text("Text to append to the original note"), text: $appendText, axis: .vertical).lineLimit(3...8)
+                            Button(text("Queue append to original note")) {
+                                let value = appendText, source = currentSourceID
+                                perform {
+                                    try await service.enqueue(kind: .append, id: source, title: workspace.currentTitle,
+                                                              markdown: value, requestID: UUID().uuidString)
+                                    appendText = ""; try await refreshPending()
+                                }
+                            }.disabled(appendText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || queues)
                         }
                     }
-                    .disabled(appendText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || queues)
-                }
-                ForEach(pending) { operation in
-                    LabeledContent(operation.title,
-                                   value: operation.kind == .create ? String(localized: "Create", bundle: .module) : String(localized: "Append", bundle: .module))
-                }
-                if !pending.isEmpty {
-                    Button(String(localized: "Resume interrupted send", bundle: .module)) { confirmingRecovery = true }
-                        .disabled(queues || service.isRunning)
-                    Text(String(localized: "Run the Notes shortcut to send pending changes. It confirms a change only after Notes saves it.", bundle: .module))
-                        .font(.footnote)
-                }
-            } header: {
-                Text(String(localized: "Send supported changes", bundle: .module))
-            } footer: {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(String(localized: "Creation and explicit append are supported. Replacing an existing Notes body, moving shared notes and automatic deletion are not enabled.", bundle: .module))
-                    Text(String(localized: "Outgoing changes transfer Markdown text. Files linked from the notebook are not uploaded to Notes.", bundle: .module))
-                }
+                    if !pending.isEmpty {
+                        DisclosureGroup(text("Queued changes") + " (\(pending.count))") {
+                            ForEach(pending) { operation in
+                                LabeledContent(operation.title, value: operation.kind == .create ? text("Create") : text("Append"))
+                            }
+                        }
+                    }
+                } header: { Text(text("Send supported changes")) }
+                  footer: { Text(text("Outgoing changes transfer Markdown text. Files linked from the notebook are not uploaded to Notes.")) }
+            }
+
+            Section {
+                DisclosureGroup(text("Advanced"), isExpanded: $showingAdvanced) {
+                    Stepper(value: $service.batchSize, in: 1...100) {
+                        LabeledContent(text("Notes per batch"), value: service.batchSize.formatted())
+                    }.disabled(service.isRunning || presentation.progress?.isWriting == true)
+                    Button { choosingDestination = false; showingFolderPicker = true } label: {
+                        LabeledContent(text("Export folder"), value: service.sourceName.isEmpty ? text("Optional") : service.sourceName)
+                    }.disabled(service.isRunning)
+                    Toggle(text("Import when Notebook opens"), isOn: $service.automatically)
+                        .disabled(!service.hasDestination || !service.hasSource)
+                    if service.hasSource {
+                        Button {
+                            workspace.saveAll(); perform { try await service.synchronizeExports() }
+                        } label: { Label(text("Sync exported folder now"), systemImage: "arrow.triangle.2.circlepath") }
+                            .disabled(!service.hasDestination || service.isRunning)
+                    }
+                    Text(text("An export folder is only needed for files saved by another shortcut."))
+                        .font(.footnote).foregroundStyle(.secondary)
+                    if let progress = presentation.progress, progress.isWriting || progress.phase == "stale" || progress.phase == "blocked" {
+                        Button(text("Recover interrupted batch")) { confirmingBatchRecovery = true }.disabled(queues || service.isRunning)
+                    }
+                    if !pending.isEmpty {
+                        Button(text("Resume interrupted send")) { confirmingRecovery = true }.disabled(queues || service.isRunning)
+                    }
+                    if let last = service.lastSync {
+                        LabeledContent(text("Last completed sync")) { Text(last, format: .dateTime.day().month().hour().minute()) }
+                    }
+                    if !service.status.isEmpty { Text(service.status).font(.callout) }
+                    if let trigger = presentation.triggerMessage { Text(trigger).font(.footnote) }
+                    if let code = presentation.activityErrorCode { LabeledContent(text("Live progress diagnostic"), value: code).font(.caption) }
+                    Text(text("A local edit and a changed source are kept as two files. Missing notes are reported; they are never automatically deleted."))
+                        .font(.footnote).foregroundStyle(.secondary)
+                }.accessibilityIdentifier("notesSync.advanced")
             }
         }
-        .navigationTitle(String(localized: "Apple Notes Sync", bundle: .module))
+        .accessibilityIdentifier("notesSync.settings")
+        .navigationTitle(text("Apple Notes Sync"))
         .fileImporter(isPresented: $showingFolderPicker, allowedContentTypes: [.folder]) { result in
             do {
                 let url = try result.get()
-                if choosingDestination {
-                    try service.chooseDestination(url)
-                    workspace.addLocation(url)
-                } else {
-                    try service.chooseSource(url)
-                }
+                if choosingDestination { try service.chooseDestination(url); workspace.addLocation(url) }
+                else { try service.chooseSource(url) }
             } catch { message = error.localizedDescription }
         }
-        .confirmationDialog(String(localized: "Resume interrupted send", bundle: .module), isPresented: $confirmingRecovery) {
-            Button(String(localized: "The previous shortcut has ended — resume", bundle: .module)) {
+        .confirmationDialog(text("Resume interrupted send"), isPresented: $confirmingRecovery) {
+            Button(text("The previous shortcut has ended — resume")) {
                 perform { try await service.resumeInterruptedSend(); try await refreshPending() }
             }
-            Button(String(localized: "Cancel", bundle: .module), role: .cancel) {}
-        } message: {
-            Text(String(localized: "End the previous Notes shortcut first, including any permission dialog. Resuming while it is still running can send a change twice. Pending changes and their retry markers are retained.", bundle: .module))
-        }
-        .alert(String(localized: "Apple Notes Sync", bundle: .module), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
-            Button(String(localized: "OK", bundle: .module)) { message = nil }
+            Button(text("Cancel"), role: .cancel) {}
+        } message: { Text(text("End the previous Notes shortcut first, including any permission dialog. Resuming while it is still running can send a change twice. Pending changes and their retry markers are retained.")) }
+        .confirmationDialog(text("Recover interrupted batch"), isPresented: $confirmingBatchRecovery) {
+            Button(text("The previous shortcut has ended — resume")) { recoverBatch() }
+            Button(text("Cancel"), role: .cancel) {}
+        } message: { Text(text("End the previous Notes shortcut first, including any permission dialog. Notebook will retain saved notes and retry only the unfinished batch. Old callbacks will be rejected.")) }
+        .alert(text("Apple Notes Sync"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+            Button(text("OK")) { message = nil }
         } message: { Text(message ?? "") }
-        .task { try? await refreshPending() }
+        .task {
+            try? await refreshPending()
+            if let progress = try? await service.refreshBatchProgress() { await presentation.update(progress) }
+        }
+        .onChange(of: service.batchProgress?.updatedAt) { _, _ in
+            if let progress = service.batchProgress { Task { await presentation.update(progress) } }
+        }
     }
 
+    @ViewBuilder private var statusView: some View {
+        if let progress = presentation.progress {
+            HStack {
+                Image(systemName: progress.isStale ? "clock.badge.exclamationmark" : progress.symbol).foregroundStyle(.tint)
+                Text(progress.isStale ? text("No recent update") : progress.statusTitle).font(.headline)
+            }
+            if let fraction = progress.fraction { ProgressView(value: fraction).accessibilityLabel(Text(text("Saved progress"))) }
+            LabeledContent(text("Notes saved")) {
+                if let total = progress.totalCount { Text("\(progress.committedCount) / \(total)").monospacedDigit().contentTransition(.numericText()) }
+                else { Text(progress.committedCount, format: .number).monospacedDigit() }
+            }
+            if let deferred = service.batchProgress?.deferredCount, deferred > 0 {
+                LabeledContent(text("Notes needing attention"), value: deferred.formatted())
+                    .foregroundStyle(.secondary)
+            }
+            HStack {
+                if progress.batchNumber > 0 { Text(text("Batch") + " \(progress.batchNumber)") }
+                Spacer()
+                Text(progress.updatedAt, style: .relative)
+            }.font(.caption).foregroundStyle(.secondary)
+            if progress.isStale {
+                Text(text("No recent update does not mean the shortcut has stopped. Check it before recovering the batch."))
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+        } else {
+            Text(text("Ready to sync"))
+            Text(text("Choose a destination and run the Notes shortcut to begin."))
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    private func resume(_ progress: NotesSyncViewState) {
+        perform {
+            if presentation.automaticContinuation { try await presentation.continueFrom(progress) }
+            else {
+                _ = try await service.resumeBatchSync(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
+                openURL(shortcutURL)
+            }
+        }
+    }
+    private func recoverBatch() {
+        guard let progress = presentation.progress else { return }
+        perform {
+            _ = try await service.recoverInterruptedBatch(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch,
+                                                        confirmedPreviousRunEnded: true)
+            openURL(shortcutURL)
+        }
+    }
     private func refreshPending() async throws {
         guard service.hasDestination else { return }
         pending = try await service.pending()
         if let current = workspace.currentURL { currentSourceID = try await service.sourceID(for: current) }
     }
-
     private func perform(_ action: @escaping @MainActor () async throws -> Void) {
         queues = true
         Task {
             defer { queues = false }
-            do { try await action() }
-            catch { message = error.localizedDescription }
+            do { try await action() } catch { message = error.localizedDescription }
         }
     }
-
     private func queueCurrentCopy() {
         guard let url = workspace.currentURL, ["md", "markdown"].contains(url.pathExtension.lowercased()) else {
-            message = String(localized: "Open a Markdown note to send it to Apple Notes.", bundle: .module)
-            return
+            message = text("Open a Markdown note to send it to Apple Notes."); return
         }
         workspace.saveAll()
         perform {
             await NoteDocument.save(atOrInside: url)
-            let text = try await Task.detached(priority: .userInitiated) { try String(contentsOf: url, encoding: .utf8) }.value
-            try await service.enqueue(kind: .create, id: nil, title: workspace.currentTitle,
-                                      markdown: text, requestID: UUID().uuidString)
+            let value = try await Task.detached(priority: .userInitiated) { try String(contentsOf: url, encoding: .utf8) }.value
+            try await service.enqueue(kind: .create, id: nil, title: workspace.currentTitle, markdown: value, requestID: UUID().uuidString)
             try await refreshPending()
         }
     }
