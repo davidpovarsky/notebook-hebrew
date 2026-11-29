@@ -246,10 +246,19 @@ enum AppleNotesSyncExports {
         guard let enumerator = FileManager.default.enumerator(at: staging, includingPropertiesForKeys: [.isRegularFileKey], options: []) else {
             throw CocoaError(.fileReadUnknown)
         }
+        let root = staging.resolvingSymlinksInPath().standardizedFileURL
+        let rootComponents = root.pathComponents
         var files: [AppleNotesSyncEngine.ExportFile] = []
         for case let file as URL in enumerator {
             if (try file.resourceValues(forKeys: [.isRegularFileKey])).isRegularFile == true {
-                files.append(.init(name: String(file.path.dropFirst(staging.path.count + 1)), data: try Data(contentsOf: file)))
+                let canonical = file.resolvingSymlinksInPath().standardizedFileURL
+                let components = canonical.pathComponents
+                guard components.count > rootComponents.count,
+                      Array(components.prefix(rootComponents.count)) == rootComponents else {
+                    throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The export contains an unsafe file path."))
+                }
+                let relative = components.dropFirst(rootComponents.count).joined(separator: "/")
+                files.append(.init(name: relative, data: try Data(contentsOf: canonical)))
             }
         }
         var snapshot = try AppleNotesSyncEngine.snapshot(files: files)

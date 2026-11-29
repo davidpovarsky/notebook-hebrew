@@ -183,6 +183,14 @@ actor AppleNotesSyncEngine {
         return Self.hash(try Data(contentsOf: url))
     }
 
+    private func keepHistory(_ data: Data) throws {
+        guard !data.isEmpty else { return }
+        let history = stateFolder.appendingPathComponent("History", isDirectory: true)
+        try fm.createDirectory(at: history, withIntermediateDirectories: true)
+        let backup = history.appendingPathComponent(Self.hash(data) + ".md")
+        if !fm.fileExists(atPath: backup.path) { try data.write(to: backup, options: .atomic) }
+    }
+
     private func write(_ data: Data, to file: URL, expected: String?) throws {
         try fm.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         // Check again after directory creation: an existing child must not be a symbolic link out of the library.
@@ -194,10 +202,7 @@ actor AppleNotesSyncEngine {
             outcome = Result {
                 guard try fileHash(coordinated) == expected else { throw Failure.changed }
                 if let previous = try? Data(contentsOf: coordinated), !previous.isEmpty {
-                    let history = stateFolder.appendingPathComponent("History", isDirectory: true)
-                    try fm.createDirectory(at: history, withIntermediateDirectories: true)
-                    let backup = history.appendingPathComponent(Self.hash(previous) + ".md")
-                    if !fm.fileExists(atPath: backup.path) { try previous.write(to: backup, options: .atomic) }
+                    try keepHistory(previous)
                 }
                 try data.write(to: coordinated, options: .atomic)
             }
@@ -241,6 +246,7 @@ actor AppleNotesSyncEngine {
             NSFileCoordinator().coordinate(writingItemAt: old, options: .forDeleting, error: &error) { coordinated in
                 do {
                     if let current = try fileHash(coordinated), current == journal.previousHash {
+                        try keepHistory(Data(contentsOf: coordinated))
                         try fm.removeItem(at: coordinated)
                     }
                 } catch { failure = error }
@@ -346,6 +352,7 @@ actor AppleNotesSyncEngine {
                 return receipt
             }
             state.sourceID = snapshot.sourceID
+            try store(state) // Bind the source before any journal can survive an interrupted first run.
             for note in snapshot.notes {
                 try Task.checkCancellation()
                 let old = state.entries[note.id]

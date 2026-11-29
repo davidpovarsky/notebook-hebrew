@@ -45,6 +45,8 @@ final class AppleNotesSyncTests: XCTestCase {
         let identity = try await engine.sourceID(for: notes.appendingPathComponent("Renamed.md"))
         XCTAssertEqual(identity, "n")
         XCTAssertTrue(FileManager.default.fileExists(atPath: state.appendingPathComponent("state.json").path))
+        let history = state.appendingPathComponent("History/" + AppleNotesSyncEngine.hash(Data("one".utf8)) + ".md")
+        XCTAssertEqual(try String(contentsOf: history, encoding: .utf8), "one")
     }
 
     func testLocalEditAndRemoteChangeKeepOneConflictAcrossRetries() async throws {
