@@ -76,7 +76,7 @@ final class ReminderPresentationUITests: XCTestCase {
         FileManager.default.createFile(atPath: commands.path, contents: nil)
         app = XCUIApplication()
         app.launchArguments = ["-NotebookLibrary", "~/Documents/ReminderPresentation-\(UUID().uuidString)",
-                               "-NotebookLibraryName", "Library", "-NotebookDemo", "YES", "-NotebookTips", "hide",
+                               "-NotebookLibraryName", "Library", "-NotebookDemo", "YES", "-NotebookTips", "hide", "-showsOutline", "NO",
                                "-AppleLanguages", "(\(language))", "-AppleLocale", locale,
                                "-debugCommandFile", commands.path]
         app.launch()
