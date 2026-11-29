@@ -108,6 +108,17 @@ final class AppleNotesSyncTests: XCTestCase {
         XCTAssertEqual(Set(try saved.map { try Data(contentsOf: $0) }), Set([Data("first".utf8), Data("second".utf8)]))
     }
 
+    func testHTMLAttachmentsAreKeptWhileDuplicateHTMLNotesAreIgnored() throws {
+        let snapshot = try AppleNotesSyncEngine.snapshot(files: [
+            .init(name: "Note.md", data: Data("[Page](Attachments/page.html)".utf8)),
+            .init(name: "Note.html", data: Data("<p>Duplicate note representation</p>".utf8)),
+            .init(name: "Attachments/page.html", data: Data("<p>Real attachment</p>".utf8))
+        ])
+        XCTAssertEqual(snapshot.notes.count, 1)
+        XCTAssertEqual(snapshot.notes[0].assets.map(\.data), [Data("<p>Real attachment</p>".utf8)])
+        XCTAssertTrue(snapshot.notes[0].markdown.contains("sync-asset/"))
+    }
+
     func testShortcutIdentityCollisionsAndUnlinkedImages() throws {
         let date = "2026-11-29T10:00:00Z"
         let batch = try AppleNotesSyncEngine.snapshot(files: [

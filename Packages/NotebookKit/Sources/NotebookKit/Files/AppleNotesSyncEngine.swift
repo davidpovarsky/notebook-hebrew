@@ -499,7 +499,14 @@ actor AppleNotesSyncEngine {
             }
         }
         let markdown = files.filter { ["md", "markdown"].contains(URL(fileURLWithPath: $0.name).pathExtension.lowercased()) }
-        let assets = files.filter { !["md", "markdown", "html", "htm"].contains(URL(fileURLWithPath: $0.name).pathExtension.lowercased()) }
+        let markdownNames = Set(markdown.map { ($0.name as NSString).deletingPathExtension })
+        let assets = files.filter { file in
+            let ext = URL(fileURLWithPath: file.name).pathExtension.lowercased()
+            if ["md", "markdown"].contains(ext) { return false }
+            // The supplied shortcut emits a duplicate HTML representation of each note. A separate
+            // HTML attachment is still user content and must come along like any other attachment.
+            return !["html", "htm"].contains(ext) || !markdownNames.contains((file.name as NSString).deletingPathExtension)
+        }
         let assetMap = Dictionary(uniqueKeysWithValues: assets.map { ($0.name, $0) })
         var usedInExport = Set<String>()
         var notes = try markdown.map { file -> Note in
