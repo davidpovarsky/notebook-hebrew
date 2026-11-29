@@ -28,6 +28,14 @@ struct AppleNotesSyncIntent: AppIntent {
 
     @MainActor
     public func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        .result(value: try await AppleNotesSyncBridge.perform(action: action, files: files, payload: payload))
+        #if os(iOS)
+        NotesSyncHostIntegration.install()
+        #endif
+        return .result(value: try await AppleNotesSyncBridge.perform(action: action, files: files, payload: payload))
     }
 }
+
+#if os(iOS)
+// ActivityKit permits this intent to publish real sync progress while Shortcuts runs it.
+extension AppleNotesSyncIntent: LiveActivityIntent {}
+#endif

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F20000000000000000000001 /* iTorahShortcutsKit in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = F20000000000000000000002 /* iTorahShortcutsKit */; };
 		F10000000000000000000001 /* NotebookKit in Frameworks */ = {isa = PBXBuildFile; productRef = F10000000000000000000010 /* NotebookKit */; };
 		F10000000000000000000113 /* NotebookKit in Embed Frameworks */ = {isa = PBXBuildFile; productRef = F10000000000000000000010 /* NotebookKit */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		F1000000000000000000006B /* NotebookCapture in Frameworks */ = {isa = PBXBuildFile; productRef = F1000000000000000000006A /* NotebookCapture */; };
@@ -151,6 +152,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F10000000000000000000001 /* NotebookKit in Frameworks */,
+				F20000000000000000000001 /* iTorahShortcutsKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -274,6 +276,7 @@
 			name = Notebook;
 			packageProductDependencies = (
 				F10000000000000000000010 /* NotebookKit */,
+				F20000000000000000000002 /* iTorahShortcutsKit */,
 			);
 			productName = Notebook;
 			productReference = F10000000000000000000002 /* Notebook.app */;
@@ -437,6 +440,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				F1000000000000000000000F /* XCLocalSwiftPackageReference "Packages/NotebookKit" */,
+				F20000000000000000000003 /* XCRemoteSwiftPackageReference "iTorahShortcutsKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F10000000000000000000007 /* Products */;
@@ -1389,7 +1393,20 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+        F20000000000000000000003 /* XCRemoteSwiftPackageReference "iTorahShortcutsKit" */ = {
+            isa = XCRemoteSwiftPackageReference;
+            repositoryURL = "https://github.com/davidpovarsky/iTorahShortcutsKit";
+            requirement = { kind = revision; revision = 927141c25475f99a0f2a5e1b4e2318005bc99fa1; };
+        };
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
+        F20000000000000000000002 /* iTorahShortcutsKit */ = {
+            isa = XCSwiftPackageProductDependency;
+            package = F20000000000000000000003 /* XCRemoteSwiftPackageReference "iTorahShortcutsKit" */;
+            productName = iTorahShortcutsKit;
+        };
 		F10000000000000000000010 /* NotebookKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = NotebookKit;

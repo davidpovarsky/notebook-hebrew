@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "NotebookCapture", targets: ["NotebookCapture"]),
     ],
     dependencies: [
+        .package(path: "../NotesSyncKit"),
         // Exact, as in Issues: its Mac images come out upside down and MermaidImage turns them round,
         // which a fix upstream would undo.
         .package(url: "https://github.com/lukilabs/beautiful-mermaid-swift", exact: "1.0.4"),
@@ -31,6 +32,7 @@ let package = Package(
             name: "NotebookKit",
             dependencies: [
                 "NotebookCapture",
+                .product(name: "NotesSyncKit", package: "NotesSyncKit"),
                 .product(name: "BeautifulMermaid", package: "beautiful-mermaid-swift"),
                 .product(name: "SwiftMath", package: "SwiftMath"),
             ],

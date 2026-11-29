@@ -12,6 +12,7 @@ struct NotebookApp: App {
         NotebookSettings.importFolioSettings()
         QuickCapture.start()
         #if os(iOS)
+        NotesSyncHostIntegration.install()
         NotebookShortcuts.updateAppShortcutParameters()
         #endif
     }
