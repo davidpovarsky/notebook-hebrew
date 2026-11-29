@@ -1,0 +1,29 @@
+NotesSyncKit provenance
+=======================
+
+NotesSyncKit was extracted from the existing sync implementation in Notebook
+Hebrew, with the durable batch API added in this repository. The extraction
+retains the existing engine and file-format behavior; it is not a separately
+relicensed implementation.
+
+Source repository: https://github.com/davidpovarsky/notebook-hebrew
+Notebook upstream: https://github.com/lukaskaibel/notebook
+Pre-extraction baseline: 47be4accba672c89eaf4dee1d8ba291bada6c6c3
+Original engine path: Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncEngine.swift
+
+LICENSE in this directory is a verbatim copy of the repository root LICENSE.
+The copyright, license statement and additional permission below are reproduced
+verbatim from the root README.md License section at repository revision
+a3d5219a9d4a8abae0a9b34376b3913a07dbe886.
+
+Copyright © 2026 Lukas Kaibel
+
+Notebook is free software: you can redistribute it and modify it under the terms of the
+[GNU General Public License, version 3](LICENSE), as published by the Free Software Foundation. It comes with no
+warranty of any kind; the licence has the details.
+
+**Additional permission under GNU GPL version 3 section 7.** If you modify this program, or any covered work, by
+linking or combining it with [elk-swift](https://github.com/lukilabs/elk-swift) (or a modified version of that
+library), containing parts covered by the terms of the Eclipse Public License 2.0, the licensors of this program grant
+you additional permission to convey the resulting work. Corresponding Source for a non-source form of such a
+combination shall include the source code for the parts of elk-swift used as well as that of the covered work.

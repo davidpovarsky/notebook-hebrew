@@ -31,12 +31,17 @@ Original action/files/payload parameters and importFiles/importFolder/importMani
 | commitSync | Validate reservation/content, commit via durable journal, return receipt and canonical checkpoint |
 | syncStatus | Read authoritative state without claiming work |
 | pauseSync | Pause while preserving uncertain external work |
-| resumeSync | Resume a safe paused/acknowledged session; explicit confirmed recovery is separate |
+| resumeSync | Resume a safe paused/acknowledged session; `confirmedPreviousRunEnded: true` explicitly invokes interrupted-batch recovery |
 | continueSync | After Shortcut checkpoint save, validate ACK/fence and request the next round |
+| heartbeatSync | Update the existing reservation heartbeat; never infer that stale external work has ended |
 
-Schema 2 carries sessionID, batchID, leaseEpoch, manifestRevision, status, nextAction and checkpoint JSON. Selected entries contain an index into the current metadata list and opaque exportBasename. This index is transient lookup only; persistent identity/cursor never relies on list position.
+Schema 2 responses carry `sessionID`, optional `batchID`, `leaseEpoch`, `manifestRevision`, `status`, `nextAction` and a canonical `checkpoint` object. The checkpoint fields are `schemaVersion=2`, `sessionID`, `manifestRevision`, `cursor`, `leaseEpoch` and optional `receiptID`. The cursor is a diagnostic committed count, not a source-list offset. Selected entries contain a one-based `index` into that exact current metadata list and opaque `exportBasename`; the index is transient lookup only.
 
-Metadata contains title, folder, createdAt, modifiedAt and a genuine native ID only if available. No invented Apple Notes ID. Legacy compound identities preserve ambiguous rename/move as a copy rather than risking overwrite.
+Prepare requests accept a `manifest` array, optional `checkpoint` object or encoded JSON string, and optional `trigger` object. The equivalent `manifestJSON`, `checkpointJSON` and `triggerJSON` fields simplify Shortcut transport by carrying encoded JSON strings. Empty optional transport strings mean absent; an empty manifest is `[]`. Malformed nonempty values fail. Responses keep `checkpoint` as an object; serialize it when saving the checkpoint file. Pass the complete prepared envelope to `commitSync` and `heartbeatSync`; after checkpoint save, pass the complete acknowledged envelope to `continueSync`.
+
+Metadata contains `title`, `folder` and `createdAt`; `modifiedAt`, `estimatedBytes` and a genuine `sourceID` are optional. No invented Apple Notes ID. Legacy compound identities preserve ambiguous rename/move as a copy rather than risking overwrite.
+
+The SDK accepts at most 25,000 metadata records / 8 MiB canonical metadata and reserves at most 100 notes per schema 2 batch. Actual batch content is capped at 128 MiB, with 8 MiB Markdown and 64 MiB assets per note. The 32 MiB selection estimate is a target, not that hard content ceiling. Notebook additionally bounds file count and bridge JSON; the [SDK runtime limits](../Packages/NotesSyncKit/README.md#runtime-limits) distinguish these host limits from public SDK limits.
 
 ## Ordering and recovery
 
@@ -68,7 +73,8 @@ Disable conflicting old automations before enabling the new fixed-name Shortcut.
 
 | Gate | Owner and evidence |
 | --- | --- |
-| Core | Focused Mac SDK tests: boundaries 0,1,99,100,101,200,201,1000,10000; interruptions/replay/fences/identity/outbox |
+| Core | 18 focused Mac SDK tests passed: 0/1/99/100/101/200/201 boundaries, 1,000 actual writes, 10,000 metadata planning, interruptions/replay/fences/identity/outbox |
+| Large write evidence | Original 10,000-write invocation reached its 900-second watcher bound (TIMEOUT); its descendant completed the fixture. A separate verification-only XCTest passed 1/1, checking all 10,000 contents, 100 receipts, exact counts and unchanged replay state. These are distinct receipts in `Packages/NotesSyncKit/Evidence` |
 | Shortcut | Deterministic generation, structural contract validation, original signing receipt and SHA256 |
 | Integration | Exact-SHA Xcode build, focused native iPhone/iPad UI and actual Shortcuts catalog/import/action checks |
 | Release | Signed archive/IPA/hash, entitlements and metadata audit, upload COMPLETE, processing VALID, existing tester group |

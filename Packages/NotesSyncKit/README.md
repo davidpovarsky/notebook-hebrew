@@ -4,6 +4,10 @@ Reusable Swift package for local note import, identity, durable batches and supp
 It is the single implementation extracted from Notebook's existing sync engine. The package uses Foundation,
 CryptoKit and coordinated Apple file access; iOS 16+ and macOS 13+. It does not open Apple's private Notes database.
 
+The package retains the repository's GNU GPL version 3 license. [LICENSE](LICENSE) is a verbatim copy of
+the root license; [NOTICE](NOTICE) preserves source provenance, copyright and the existing additional
+permission text. Packaging the engine separately does not change those terms.
+
 ## Host adapter
 
 Create NotesSyncEngine(destination:stateFolder:normalizer:). The normalizer receives Markdown, the original
@@ -35,14 +39,36 @@ The persisted cursor is diagnostic only; selection uses identity sets. Legacy id
 creation timestamp, folder and title. Duplicate identities stop before writing. Changes during scanning
 are deferred and not counted as committed; a later current inventory starts a retained delta session.
 
-Canonical checkpoint fields: schemaVersion=2, sessionID, manifestRevision, cursor, leaseEpoch,
-and optional receiptID. The bridge accepts checkpoint objects or encoded JSON. For a small Shortcut
-graph, manifestJSON, checkpointJSON, and triggerJSON can be supplied as strings; empty optional
-transport strings mean absent. Malformed nonempty values fail explicitly.
+The canonical response contains a `checkpoint` object with `schemaVersion=2`, `sessionID`,
+`manifestRevision`, `cursor`, `leaseEpoch`, and optional `receiptID`. `cursor` is the committed identity
+count, not a source-list offset. `NotesSyncCheckpoint.canonicalJSON()` serializes the object for storage.
 
-Limits: 25,000 metadata records / 8 MiB encoded metadata, maximum 100 notes, 128 MiB content per batch,
-8 MiB Markdown per note and 64 MiB assets per note. Known estimates reduce batches at 32 MiB before export;
-observed heavy commits lower later batch sizes. These are validation ceilings, not device memory guarantees.
+The prepare request accepts a `manifest` array, optional `checkpoint` object or encoded JSON string, and
+optional `trigger` object. For a small Shortcut graph, `manifestJSON`, `checkpointJSON`, and `triggerJSON`
+can instead carry their encoded JSON as strings. Empty optional transport strings mean absent; an empty
+manifest is `[]`. Malformed nonempty values fail explicitly. Responses keep the checkpoint as an object.
+`NotesSyncPrepareRequest` is `Decodable`; Swift hosts can construct it with its public initializer.
+Pass the complete prepared envelope to Notebook's `commitSync` and `heartbeatSync` actions. After saving
+the checkpoint, pass the complete acknowledged envelope to `continueSync`.
+
+### Runtime limits
+
+| Boundary | Limit |
+| --- | --- |
+| SDK metadata inventory | 25,000 records and 8 MiB canonical encoded metadata |
+| SDK schema 2 batch | At most 100 notes and 128 MiB combined Markdown/assets |
+| SDK note | 8 MiB Markdown and 64 MiB assets |
+| Retained SDK legacy snapshot import | At most 25,000 notes and 128 MiB combined Markdown/assets |
+| Notebook file bridge | At most 10,000 files and 128 MiB total content |
+| Notebook prepare bridge | 12 MiB request JSON |
+| Notebook commit/continue/heartbeat bridge | 512 KiB envelope JSON |
+| Notebook resume control | 64 KiB request JSON |
+| Prepare string transport | 8 MiB `manifestJSON`; 64 KiB each for `checkpointJSON` and `triggerJSON` |
+
+Batch selection targets 32 MiB of estimated content before export, using 256 KiB for a missing estimate.
+A first selected note can exceed that estimate target; the actual content limits still apply. Observed
+heavy commits lower later batch sizes. These are validation ceilings, not device memory guarantees.
+The file-count and bridge-transport limits belong to Notebook's adapter, not every SDK consumer.
 
 ## Recovery and progress
 
