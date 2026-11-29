@@ -24,6 +24,8 @@ final class ShortcutsDiscoveryUITests: XCTestCase {
         if add.waitForExistence(timeout: 15) && add.isHittable { add.tap() }
         let newShortcut = shortcuts.buttons["New Shortcut"]
         if newShortcut.exists && newShortcut.isHittable { newShortcut.tap() }
+        let edit = shortcuts.buttons["Edit"]
+        if edit.waitForExistence(timeout: 10) && edit.isHittable { edit.tap() }
         capture("shortcuts-discovery-editor-entry")
         let searchField = shortcuts.searchFields.firstMatch
         let textField = shortcuts.textFields.matching(NSPredicate(format: "label CONTAINS[c] 'Search' OR placeholderValue CONTAINS[c] 'Search'")).firstMatch
