@@ -78,6 +78,9 @@ enum DebugRemote {
         let argument = parts.count > 1 ? parts[1] : ""
         let numbers = argument.split(separator: " ").compactMap { Double($0) }
         switch command {
+        case "notessyncactivity":
+            do { log("notessyncactivity " + (try DebugNotesSyncFixture.activityStatus())) }
+            catch { log("notessyncactivity ERROR " + error.localizedDescription) }
         case "notessyncfixture":
             Task {
                 do { log("notessyncfixture " + (try await DebugNotesSyncFixture.make(argument))) }

@@ -1,10 +1,40 @@
 #if DEBUG && os(iOS)
+import ActivityKit
 import Foundation
+import NotebookCapture
 
 /// Synthetic, explicitly opted-in UI fixtures exercise the real service and durable ledger.
 /// No personal Notes data or production-only state injection is used.
 @MainActor
 enum DebugNotesSyncFixture {
+    /// Reads the actual OS activity and content. No synthesized activity state or timestamp is introduced.
+    static func activityStatus() throws -> String {
+        guard UserDefaults.standard.bool(forKey: "NotebookSyncQAFixture") else {
+            throw CocoaError(.fileReadNoPermission)
+        }
+        let formatter = ISO8601DateFormatter()
+        let activities: [[String: Any]] = Activity<NotesSyncActivityAttributes>.activities.map { activity in
+            let content = activity.content
+            let state = content.state
+            return ["id": activity.id, "sessionID": activity.attributes.sessionID,
+                    "activityState": String(describing: activity.activityState),
+                    "phase": state.phase, "committedCount": state.committedCount,
+                    "totalCount": state.totalCount as Any? ?? NSNull(), "batchNumber": state.batchNumber,
+                    "leaseEpoch": state.leaseEpoch, "canResume": state.canResume,
+                    "updatedAt": formatter.string(from: state.updatedAt),
+                    "staleDate": content.staleDate.map { formatter.string(from: $0) } as Any? ?? NSNull()]
+        }
+        let presentation = NotesSyncPresentation.shared
+        let result: [String: Any] = ["observedAt": formatter.string(from: Date()),
+            "activitiesEnabledBySystem": ActivityAuthorizationInfo().areActivitiesEnabled,
+            "activitiesEnabledInApp": presentation.liveActivityEnabled,
+            "infoPlistSupport": Bundle.main.object(forInfoDictionaryKey: "NSSupportsLiveActivities") as? Bool ?? false,
+            "publisherErrorCode": presentation.activityErrorCode as Any? ?? NSNull(),
+            "publisherMessage": presentation.activityMessage as Any? ?? NSNull(),
+            "activityCount": activities.count, "activities": activities]
+        return String(decoding: try JSONSerialization.data(withJSONObject: result, options: [.sortedKeys]), as: UTF8.self)
+    }
+
     static func make(_ requestedPhase: String) async throws -> String {
         guard UserDefaults.standard.bool(forKey: "NotebookSyncQAFixture") else {
             throw CocoaError(.fileReadNoPermission)
