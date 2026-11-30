@@ -34,7 +34,7 @@ if [ "$PRODUCT_TYPE" = "com.apple.product-type.application" ]; then
     # Preserve Xcode's generated metadata verbatim, before Embed Frameworks
     # signs the copy. Never fabricate or patch extracted metadata.
     case "$PLATFORM_NAME" in
-    iphoneos|iphonesimulator)
+    iphoneos|iphonesimulator|macosx)
         metadata=
         # During Archive, Swift package metadata is an uninstalled product
         # under OBJROOT rather than under BUILT_PRODUCTS_DIR.
