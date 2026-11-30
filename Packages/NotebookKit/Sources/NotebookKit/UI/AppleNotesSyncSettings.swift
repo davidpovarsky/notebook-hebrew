@@ -78,10 +78,15 @@ public struct AppleNotesSyncSettings: View {
                 #endif
                 DisclosureGroup(text("Set up automatic continuation")) {
                     Text(text("1. Install Notebook Notes Sync and run it once. Allow Notes and Notebook access when asked."))
+                    #if os(iOS)
                     Text(text("2. In Shortcuts, add a notification automation for Notebook. Pass Notification → Associated Content to Notebook Notes Resume."))
                     Text(text("3. Choose Run Immediately when available, then enable automatic continuation here. Keep only one Notes sync automation enabled."))
                     Text(text("You can also run Notebook Notes Sync when Notes closes. The system controls whether an automation can run while locked or in the background."))
                         .font(.footnote).foregroundStyle(.secondary)
+                    #else
+                    Text(text("Progress counts only notes saved by Notebook. Each round handles at most 100 notes."))
+                        .font(.footnote).foregroundStyle(.secondary)
+                    #endif
                 }
             } header: { Text(text("Shortcut setup")) }
               footer: { Text(text("The Notes shortcut stays short: it selects a batch, passes the files to Notebook and saves the confirmed checkpoint.")) }
@@ -214,11 +219,14 @@ public struct AppleNotesSyncSettings: View {
 
     private func resume(_ progress: NotesSyncViewState) {
         perform {
-            if presentation.automaticContinuation { try await presentation.continueFrom(progress) }
-            else {
-                _ = try await service.resumeBatchSync(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
-                openURL(shortcutURL)
+            #if os(iOS)
+            if presentation.automaticContinuation {
+                try await presentation.continueFrom(progress)
+                return
             }
+            #endif
+            _ = try await service.resumeBatchSync(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
+            openURL(shortcutURL)
         }
     }
     private func recoverBatch() {

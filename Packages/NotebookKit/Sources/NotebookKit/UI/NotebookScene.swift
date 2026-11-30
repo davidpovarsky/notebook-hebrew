@@ -329,6 +329,9 @@ struct SettingsView: View {
             Tab(String(localized: "Text", bundle: .module), systemImage: "textformat", value: "text") { TextSettings() }
             Tab(String(localized: "Sidebar", bundle: .module), systemImage: NotebookLocalization.isRightToLeft ? "sidebar.right" : "sidebar.left", value: "sidebar") { SidebarSettings() }
             Tab(String(localized: "App Icon", bundle: .module), systemImage: "book.closed", value: "icon") { AppIconSettings() }
+            Tab(String(localized: "Apple Notes Sync", bundle: .module), systemImage: "arrow.triangle.2.circlepath", value: "appleNotesSync") {
+                AppleNotesSyncSettings(workspace: workspace).formStyle(.grouped)
+            }
         }
         .frame(width: 540, height: 460)
     }
