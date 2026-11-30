@@ -13,8 +13,8 @@ struct NotebookApp: App {
         QuickCapture.start()
         #if os(iOS)
         NotesSyncHostIntegration.install()
-        NotebookShortcuts.updateAppShortcutParameters()
         #endif
+        NotebookShortcuts.updateAppShortcutParameters()
     }
 
     var body: some Scene {
