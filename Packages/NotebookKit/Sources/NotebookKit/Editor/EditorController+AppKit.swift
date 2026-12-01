@@ -175,6 +175,7 @@ extension EditorController: NSTextViewDelegate, NSTextFieldDelegate {
 
     /// Changes the text the way typing does, so it can be undone.
     func performEdit(_ range: NSRange, with string: String) -> Bool {
+        guard resourcePolicy == .localFiles else { return false }
         guard textView.shouldChangeText(in: range, replacementString: string) else { return false }
         storage.replaceCharacters(in: range, with: string)
         textView.didChangeText()

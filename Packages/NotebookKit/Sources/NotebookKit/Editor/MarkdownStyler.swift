@@ -8,6 +8,7 @@ import UIKit
 struct StyleEnvironment {
     /// The folder of the note, which relative paths start from.
     var folder: URL?
+    var resourcePolicy: EditorController.ResourcePolicy = .localFiles
     /// The file a `[[link]]` goes to, if there is one.
     var resolve: (String) -> URL? = { _ in nil }
     /// For Quick Look while it can't read the note's folder, as on iPhone and iPad: a `[[link]]` it can't find there may
@@ -23,6 +24,11 @@ struct StyleEnvironment {
     var tablesAsMarkdown = false
     /// The table being typed in, by where it starts, and the cell the caret is in.
     var tableFocus: (location: Int, focus: TableModel.Focus)?
+
+    func resolveResource(_ target: String) -> URL? {
+        guard resourcePolicy == .localFiles else { return nil }
+        return resolve(target)
+    }
 }
 
 /// Turns a parsed note into attributes: fonts, colours, line heights, which punctuation hides and which objects are
@@ -621,7 +627,7 @@ enum MarkdownStyler {
             if let url, DrawingFile.isDrawing(url) { return .drawing(url: url) }
             return .image(url: url, source: source, inline: false)
         case .embed(let target):
-            let url = env.resolve(target)
+            let url = env.resolveResource(target)
             if let url, DrawingFile.isDrawing(url) { return .drawing(url: url) }
             if let url, isImageFile(url) { return .image(url: url, source: target, inline: false) }
             if let url, !NoteSyntax.isNote(pathExtension: url.pathExtension) { return .fileCard(url: url, name: url.lastPathComponent) }
@@ -657,7 +663,7 @@ enum MarkdownStyler {
                 if let url = shown.url, isAmong(url, changed) { return true }
             } else if let decoration = s.attribute(.notebookDecoration, at: span.range.location, effectiveRange: nil) as? Decoration,
                       case .chip(let resolved) = decoration.kind, !target.isEmpty {
-                if resolved != (env.linksOutOfReach || env.resolve(target) != nil) { return true }
+                if resolved != (env.linksOutOfReach || env.resolveResource(target) != nil) { return true }
             }
         }
         return false
@@ -679,7 +685,7 @@ enum MarkdownStyler {
         s.addAttribute(.notebookObject, value: EditorObject(kind, range: span.range), range: NSRange(location: span.range.location, length: 1))
         hide(s, NSRange(location: span.range.location + 1, length: line.range.upperBound - span.range.location - 1), .always)
         if case .fileCard(let url, _) = kind, let url { s.addAttribute(.notebookLink, value: LinkTarget(.file(url)), range: span.range) }
-        if case .noteEmbed(let target, _) = kind { s.addAttribute(.notebookLink, value: LinkTarget(.note(target)), range: span.range) }
+        if env.resourcePolicy == .localFiles, case .noteEmbed(let target, _) = kind { s.addAttribute(.notebookLink, value: LinkTarget(.note(target)), range: span.range) }
     }
 
     private static func styleInline(_ s: NSTextStorage, text: NSString, line: MarkdownLine, env: StyleEnvironment) {
@@ -716,11 +722,17 @@ enum MarkdownStyler {
                 #if os(macOS)
                 s.addAttribute(.toolTip, value: destination, range: span.content)
                 #endif
-                s.addAttribute(.notebookLink, value: LinkTarget(linkKind(destination, env: env)), range: span.content)
+                if env.resourcePolicy == .localFiles {
+                    s.addAttribute(.notebookLink, value: LinkTarget(linkKind(destination, env: env)), range: span.content)
+                }
                 if let open = span.markers.first { hide(s, open, .always) }
                 if span.markers.count > 1, let close = span.markers.last, close.length > 0 {
-                    s.addAttribute(.notebookObject, value: EditorObject(.linkEdit, range: span.range, at: close.location), range: NSRange(location: close.location, length: 1))
-                    hide(s, NSRange(location: close.location + 1, length: close.length - 1), .always)
+                    if env.resourcePolicy == .localFiles {
+                        s.addAttribute(.notebookObject, value: EditorObject(.linkEdit, range: span.range, at: close.location), range: NSRange(location: close.location, length: 1))
+                        hide(s, NSRange(location: close.location + 1, length: close.length - 1), .always)
+                    } else {
+                        hide(s, close, .always)
+                    }
                 }
             case .autolink(let url):
                 s.addAttributes([
@@ -729,8 +741,10 @@ enum MarkdownStyler {
                     .underlineStyle: NSUnderlineStyle.single.rawValue,
                     .underlineColor: Theme.accent.withAlphaComponent(0.35),
                 ], range: span.content)
-                s.addAttribute(.notebookLink, value: LinkTarget(.url(url)), range: span.range)
-                s.addAttribute(.notebookAddress, value: true, range: span.content)
+                if env.resourcePolicy == .localFiles {
+                    s.addAttribute(.notebookLink, value: LinkTarget(.url(url)), range: span.range)
+                    s.addAttribute(.notebookAddress, value: true, range: span.content)
+                }
                 markers(s, span)
             case .image(let source, _):
                 let url = fileURL(source, env: env)
@@ -742,13 +756,17 @@ enum MarkdownStyler {
                     markers(s, span)
                     continue
                 }
-                let resolved = env.linksOutOfReach || env.resolve(target) != nil
+                let resolved = env.linksOutOfReach || env.resolveResource(target) != nil
                 chip(s, span: span, icon: resolved ? .note : .missing, resolved: resolved)
-                s.addAttribute(.notebookLink, value: LinkTarget(.note(target)), range: span.range)
+                if env.resourcePolicy == .localFiles {
+                    s.addAttribute(.notebookLink, value: LinkTarget(.note(target)), range: span.range)
+                }
             case .embed(let target):
-                let resolved = env.linksOutOfReach || env.resolve(target) != nil
+                let resolved = env.linksOutOfReach || env.resolveResource(target) != nil
                 chip(s, span: span, icon: resolved ? .embed : .missing, resolved: resolved)
-                s.addAttribute(.notebookLink, value: LinkTarget(.note(target)), range: span.range)
+                if env.resourcePolicy == .localFiles {
+                    s.addAttribute(.notebookLink, value: LinkTarget(.note(target)), range: span.range)
+                }
             case .math(let tex):
                 s.addAttribute(.notebookObject, value: EditorObject(.mathInline(tex: tex), range: span.range, revealable: true), range: NSRange(location: span.range.location, length: 1))
                 hide(s, NSRange(location: span.range.location + 1, length: span.range.length - 1), .untilRevealed)
@@ -824,6 +842,7 @@ enum MarkdownStyler {
     }
 
     static func fileURL(_ source: String, env: StyleEnvironment) -> URL? {
+        guard env.resourcePolicy == .localFiles else { return nil }
         if let url = URL(string: source), let scheme = url.scheme, scheme.count > 1 {
             return scheme == "file" ? url : nil
         }

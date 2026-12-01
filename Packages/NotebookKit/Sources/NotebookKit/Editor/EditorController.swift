@@ -100,6 +100,13 @@ public struct FileLink: Sendable, Equatable {
 public final class EditorController: NSObject, @preconcurrency NSTextStorageDelegate, EditorLayoutSource {
     public weak var delegate: EditorControllerDelegate?
 
+    /// Existing file documents keep their normal resolution. An injected
+    /// managed preview has no authority over local files or network resources.
+    public enum ResourcePolicy: Equatable, Sendable { case localFiles, none }
+    /// Chosen before the first parse/load; a resource-enabled editor cannot
+    /// later be relabeled as a managed preview with pending asset work.
+    public let resourcePolicy: ResourcePolicy
+
     let storage: NSTextStorage
     let layoutManager: NotebookLayoutManager
     let container: NSTextContainer
@@ -262,7 +269,12 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// in. Read again once their file changed (`refreshLinks`).
     private var embeddedTexts: [String: String?] = [:]
 
-    public override init() {
+    public override convenience init() {
+        self.init(resourcePolicy: .localFiles)
+    }
+
+    public init(resourcePolicy: ResourcePolicy) {
+        self.resourcePolicy = resourcePolicy
         _ = NotebookSettings.shared
         let storage = NSTextStorage()
         let layoutManager = NotebookLayoutManager()
@@ -465,6 +477,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     var environment: StyleEnvironment {
         StyleEnvironment(
             folder: folder,
+            resourcePolicy: resourcePolicy,
             resolve: { [weak self] target in self.flatMap { $0.delegate?.editor($0, resolve: target) } },
             linksOutOfReach: isFolderOutOfReach,
             activeBlock: activeBlock,
@@ -1043,7 +1056,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// Quick Look without the note's folder (a thumbnail, or a preview that can't read the folder, as on iPhone and
     /// iPad): what is next to the note is out of reach. Links show as links, and pictures, files and notes by their
     /// names, without being read.
-    var isFolderOutOfReach: Bool { layoutManager.picturesOutOfReach && folder == nil }
+    var isFolderOutOfReach: Bool { resourcePolicy == .none || layoutManager.picturesOutOfReach && folder == nil }
 
     func tableOverlay(for location: Int) -> TableModel.Overlay { tableOverlay(at: location) }
 
@@ -1061,6 +1074,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     }
 
     func noteText(for url: URL) -> String? {
+        guard resourcePolicy == .localFiles else { return nil }
         if let known = embeddedTexts[url.path] { return known }
         let text = try? String(contentsOf: url, encoding: .utf8)
         embeddedTexts[url.path] = .some(text)

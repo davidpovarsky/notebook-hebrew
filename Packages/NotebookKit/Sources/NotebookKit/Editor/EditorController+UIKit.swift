@@ -248,6 +248,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
 
     /// Changes the text as one step to undo (see `EditorUndo+UIKit`).
     func performEdit(_ range: NSRange, with string: String) -> Bool {
+        guard resourcePolicy == .localFiles else { return false }
         guard range.upperBound <= storage.length, !isWaitingForText else { return false }
         storage.replaceCharacters(in: range, with: string)
         setSelection(NSRange(location: range.location + (string as NSString).length, length: 0))
@@ -596,6 +597,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     /// nothing selected.
     @discardableResult
     func copySelection(cut: Bool) -> Bool {
+        if cut && resourcePolicy == .none { return true }
         guard let clipping = clipping(cut: cut) else { return false }
         var item: [String: Any] = [UTType.utf8PlainText.identifier: clipping.markdown]
         if let data = clipping.fragment { item[Self.fragmentIdentifier] = data }
@@ -611,6 +613,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     /// Pastes over the selection. Returns false to leave it to UIKit.
     @discardableResult
     func paste(from pasteboard: UIPasteboard) -> Bool {
+        guard resourcePolicy == .localFiles else { return true }
         let target = selection
         // Into a cell of a table, its text only.
         if activeGrid != nil {
@@ -699,6 +702,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     /// Pictures and files dragged in from Photos or Files go next to the note, as pasted ones do; text dragged
     /// within the note is the text view's.
     public func textDroppableView(_ textDroppableView: UIView & UITextDroppable, proposalForDrop drop: UITextDropRequest) -> UITextDropProposal {
+        guard resourcePolicy == .localFiles else { return UITextDropProposal(operation: .cancel) }
         if noteDrag(in: drop) != nil {
             // Moved by the editor itself, in one change: see `willPerformDrop`.
             let proposal = UITextDropProposal(operation: .move)
@@ -723,6 +727,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     }
 
     public func textDroppableView(_ textDroppableView: UIView & UITextDroppable, willPerformDrop drop: UITextDropRequest) {
+        guard resourcePolicy == .localFiles else { return }
         if let drag = noteDrag(in: drop) {
             let location = textView.offset(from: textView.beginningOfDocument, to: drop.dropPosition)
             return drag.isObject ? moveObject(drag.range, to: location) : moveText(drag.range, to: location)

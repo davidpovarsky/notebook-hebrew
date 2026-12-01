@@ -48,7 +48,7 @@ extension EditorController {
                 break
             }
         }
-        return (range, markdown, fragment, file)
+        return (range, markdown, fragment, resourcePolicy == .localFiles ? file : nil)
     }
 
     #if os(macOS)
@@ -58,6 +58,7 @@ extension EditorController {
     /// nothing selected.
     @discardableResult
     func copySelection(cut: Bool) -> Bool {
+        if cut && resourcePolicy == .none { return true }
         guard let clipping = clipping(cut: cut) else { return false }
         let pasteboard = appPasteboard
         pasteboard.clearContents()
@@ -77,6 +78,7 @@ extension EditorController {
     /// Pastes or drops at `index` (or over the selection). Returns false to leave it to AppKit.
     @discardableResult
     func paste(from pasteboard: NSPasteboard, at index: Int?) -> Bool {
+        guard resourcePolicy == .localFiles else { return true }
         let target = index.map { NSRange(location: $0, length: 0) } ?? selection
         let fragment = pasteboard.data(forType: Self.fragmentType).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: String] }?["markdown"]
         if pasteIntoGrid(pasteboard.string(forType: .string) ?? fragment, at: target) { return true }
@@ -364,7 +366,7 @@ extension EditorController {
 
     // MARK: - Assets
 
-    var assetsFolder: URL? { folder?.appendingPathComponent(".assets", isDirectory: true) }
+    var assetsFolder: URL? { resourcePolicy == .localFiles ? folder?.appendingPathComponent(".assets", isDirectory: true) : nil }
 
     /// A path for Markdown: spaces and brackets encoded so the link holds together everywhere.
     static func markdownPath(_ name: String) -> String {

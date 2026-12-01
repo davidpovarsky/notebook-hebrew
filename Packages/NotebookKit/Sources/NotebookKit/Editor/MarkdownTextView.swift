@@ -369,6 +369,7 @@ final class MarkdownTextView: NSTextView {
     }
 
     override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        guard controller?.resourcePolicy != EditorController.ResourcePolicy.none else { return false }
         controller?.hideDropCaret()
         let index = dropIndex(for: sender)
         // A picture dragged within the note is moved by the editor; text dragged within it is AppKit's; files and

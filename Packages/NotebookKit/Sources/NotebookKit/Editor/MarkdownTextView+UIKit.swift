@@ -330,6 +330,10 @@ final class MarkdownTextView: UITextView {
     }
 
     override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {
+        if controller?.resourcePolicy == EditorController.ResourcePolicy.none,
+           [#selector(paste(_:)), #selector(cut(_:)), #selector(undo(_:)), #selector(redo(_:))].contains(action) {
+            return false
+        }
         // Pictures and files can be pasted too, which a plain text view doesn't take, and a file Copy File copied.
         if action == #selector(paste(_:)), UIPasteboard.general.hasImages || UIPasteboard.general.hasURLs
             || UIPasteboard.general.contains(pasteboardTypes: [EditorController.copiedFileType]) {

@@ -64,7 +64,7 @@ public final class ManagedNotebookDocumentController {
     public var hasUnsavedDraft: Bool { draft?.isModified == true }
 
     public var editableBlocks: [ManagedNotebookDocumentClient.Block] {
-        snapshot?.blocks.filter(Self.isEditable) ?? []
+        snapshot?.editableTextBlocks ?? []
     }
 
     public var draftExceedsLimit: Bool {
@@ -80,9 +80,9 @@ public final class ManagedNotebookDocumentController {
 
     public var latestParagraphText: String? {
         guard let draft else { return nil }
-        return snapshot?.blocks.first(where: {
+        return snapshot?.editableTextBlocks.first(where: {
             $0.id == draft.blockID && Self.isEditable($0)
-        })?.text ?? (snapshot?.blocks.contains(where: {
+        })?.text ?? (snapshot?.editableTextBlocks.contains(where: {
             $0.id == draft.blockID && Self.isEditable($0)
         }) == true ? "" : nil)
     }
@@ -114,7 +114,7 @@ public final class ManagedNotebookDocumentController {
         guard isSessionActive, phase == .ready || phase == .editing,
               !hasUnsavedDraft,
               let snapshot, snapshot.scope == scope,
-              let block = snapshot.blocks.first(where: {
+              let block = snapshot.editableTextBlocks.first(where: {
                   $0.id == blockID && Self.isEditable($0)
               }) else { return false }
         let text = block.text ?? ""
@@ -125,7 +125,7 @@ public final class ManagedNotebookDocumentController {
     }
 
     /// Keep even an oversized draft so input is never silently truncated.
-    /// Saving is disabled until the UTF-8 paragraph limit is satisfied.
+    /// Saving is disabled until the UTF-8 block text limit is satisfied.
     public func updateDraft(_ text: String) {
         guard isSessionActive, phase == .editing else { return }
         draft?.text = text
@@ -144,7 +144,7 @@ public final class ManagedNotebookDocumentController {
     }
 
     /// Reload does not retry a write. Keeping a changed draft enters a review
-    /// state: the user must separately accept the latest paragraph as its base.
+    /// state: the user must separately accept the latest block text as its base.
     public func reload(_ choice: ReloadChoice) async {
         guard canReload else { return }
         let retained: Draft?
@@ -161,7 +161,7 @@ public final class ManagedNotebookDocumentController {
     public func continueWithRetainedDraft() -> Bool {
         guard isSessionActive, phase == .conflict(.reviewLatest),
               let previous = draft, let snapshot,
-              let block = snapshot.blocks.first(where: {
+              let block = snapshot.editableTextBlocks.first(where: {
                   $0.id == previous.blockID && Self.isEditable($0)
               }) else { return false }
         draft = .init(blockID: previous.blockID, baseVersion: snapshot.nativeVersion,
@@ -181,8 +181,8 @@ public final class ManagedNotebookDocumentController {
         let target = objectID
         phase = .saving
         do {
-            let result = try await client.replaceParagraph(
-                in: base, blockID: submitted.blockID, inlineMarkdown: submitted.text)
+            let result = try await client.replaceText(
+                in: base, blockID: submitted.blockID, text: submitted.text)
             guard accepts(generation, objectID: target) else { return false }
             guard result.scope == scope, result.objectID == target else {
                 invalidateSession()
@@ -240,7 +240,7 @@ public final class ManagedNotebookDocumentController {
             snapshot = result
             if let retained {
                 draft = retained
-                if result.blocks.contains(where: {
+                if result.editableTextBlocks.contains(where: {
                     $0.id == retained.blockID && Self.isEditable($0)
                 }) {
                     phase = .conflict(.reviewLatest)
@@ -274,7 +274,6 @@ public final class ManagedNotebookDocumentController {
     }
 
     private nonisolated static func isEditable(_ block: ManagedNotebookDocumentClient.Block) -> Bool {
-        block.type == "paragraph" && block.nav.parentId.isEmpty
-            && (block.text?.utf8.count ?? 0) <= maximumParagraphBytes
+        block.textKind != nil && (block.text?.utf8.count ?? 0) <= maximumParagraphBytes
     }
 }
