@@ -1,0 +1,69 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 125]
+[Planning deferred tasks]
+[8 / 16] NotesSyncKit_NotesSyncKitTests
+[8 / 17]
+[9 / 18] NotesSyncKit
+[12 / 27] NotesSyncKit
+[13 / 27] NotesSyncKit
+[15 / 27] NotesSyncKit
+[16 / 29] NotesSyncKit
+[19 / 29] NotesSyncKit
+[22 / 29] NotesSyncKit
+[27 / 36] NotesSyncKitTests-product
+[30 / 46] NotesSyncKitTests-product
+[31 / 46] NotesSyncKitTests-product
+[33 / 45] NotesSyncKitTests-product
+[37 / 45] NotesSyncKitTests-product
+[38 / 45] NotesSyncKitTests-product
+[39 / 45] NotesSyncKitTests-product
+[40 / 45] NotesSyncKitTests-product
+[41 / 45] NotesSyncKitTests-product
+[43 / 45] NotesSyncKitTests-product
+Build complete! (11,24 secs)
+Test Suite 'Selected tests' started at 2026-12-01 15:59:11.018.
+Test Suite 'NotesSyncKitTests.xctest' started at 2026-12-01 15:59:11.019.
+Test Suite 'NotesSyncBatchTests' started at 2026-12-01 15:59:11.019.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent]' passed (0.032 seconds).
+Test Suite 'NotesSyncBatchTests' passed at 2026-12-01 15:59:11.051.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.032 (0.033) seconds
+Test Suite 'NotesSyncCancellationTests' started at 2026-12-01 15:59:11.051.
+Test Case '-[NotesSyncKitTests.NotesSyncCancellationTests testLegacySchemaTwoLedgerAndReceiptWithoutCancellationFieldStillDecodeAndReplay]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncCancellationTests testLegacySchemaTwoLedgerAndReceiptWithoutCancellationFieldStillDecodeAndReplay]' passed (0.009 seconds).
+Test Suite 'NotesSyncCancellationTests' passed at 2026-12-01 15:59:11.060.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'NotesSyncExternalDestinationTests' started at 2026-12-01 15:59:11.060.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testAbsentOperationRequiresConfirmationAndRetriesIdenticalIDHashAndCASBase]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testAbsentOperationRequiresConfirmationAndRetriesIdenticalIDHashAndCASBase]' passed (0.008 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testCapabilitiesAssetsAndAcknowledgementClaimsFailClosed]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testCapabilitiesAssetsAndAcknowledgementClaimsFailClosed]' passed (0.006 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testCorruptedPreparedHashRejectsRecoveryWithoutAnotherNativeCall]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testCorruptedPreparedHashRejectsRecoveryWithoutAnotherNativeCall]' passed (0.004 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testDurableCommittedReceiptSurvivesFailureBeforeLocalACK]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testDurableCommittedReceiptSurvivesFailureBeforeLocalACK]' passed (0.007 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testMissingAssetReceiptCannotAdvanceCursor]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testMissingAssetReceiptCannotAdvanceCursor]' passed (0.005 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testNativeCommitLostACKRecoversWithoutReexportOrAnotherWrite]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testNativeCommitLostACKRecoversWithoutReexportOrAnotherWrite]' passed (0.007 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testObservedTimestampCollisionBlocksAppendBeforeNextImportCommits]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testObservedTimestampCollisionBlocksAppendBeforeNextImportCommits]' passed (0.006 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testOversizedIntentMetadataNeverPublishesAnUnreadableCheckpointOrDispatches]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testOversizedIntentMetadataNeverPublishesAnUnreadableCheckpointOrDispatches]' passed (2.636 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testPersistentBindingRejectsLocalFallbackAndDifferentScope]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testPersistentBindingRejectsLocalFallbackAndDifferentScope]' passed (0.004 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testSessionRevocationAfterNativeCommitKeepsPreparedUntilAuthorizedRecovery]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testSessionRevocationAfterNativeCommitKeepsPreparedUntilAuthorizedRecovery]' passed (0.038 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testSuspendedNativeCommitDoesNotHoldFlockAndCannotRetireUncertainLease]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testSuspendedNativeCommitDoesNotHoldFlockAndCannotRetireUncertainLease]' passed (0.019 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testUpdateCarriesNativeCASAndRejectsReplacingLogicalIdentity]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testUpdateCarriesNativeCASAndRejectsReplacingLogicalIdentity]' passed (0.010 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testVerifiedNativeMappingAssetsColdReplayAndExistingOutbox]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testVerifiedNativeMappingAssetsColdReplayAndExistingOutbox]' passed (0.008 seconds).
+Test Suite 'NotesSyncExternalDestinationTests' passed at 2026-12-01 15:59:13.819.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 2.758 (2.758) seconds
+Test Suite 'NotesSyncKitTests.xctest' passed at 2026-12-01 15:59:13.819.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 2.799 (2.800) seconds
+Test Suite 'Selected tests' passed at 2026-12-01 15:59:13.819.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 2.799 (2.801) seconds
