@@ -33,6 +33,8 @@ final class EditorSDKDraftLifecycleTests: XCTestCase {
         var savedFurtherEdits: [Bool] = []
         editor.onEvent = { if case let .saved(_, _, dirty) = $0 { savedFurtherEdits.append(dirty) } }
         try editor.beginDraft(draft)
+        XCTAssertFalse(editor.controller.isEditingTitle,
+            "An unattached original editor has no active title field editor")
         let host = NSHostingView(rootView: NotebookEditorView(session: editor))
         host.frame = NSRect(x: 0, y: 0, width: 700, height: 500)
         host.layoutSubtreeIfNeeded()
@@ -58,6 +60,7 @@ final class EditorSDKDraftLifecycleTests: XCTestCase {
         XCTAssertEqual(captured.operationID, draft.operationID)
         XCTAssertEqual(captured.reservedDocumentID, draft.documentID)
         XCTAssertEqual(captured.source, "_שלום_")
+        XCTAssertEqual(captured.title, "כותרת")
         XCTAssertEqual(captured.opaqueContext, draft.opaqueContext)
         XCTAssertThrowsError(try editor.beginDraft(reserved("other"), discardingUnsavedChanges: true)) {
             XCTAssertEqual($0 as? NotebookEditorError, .busy)

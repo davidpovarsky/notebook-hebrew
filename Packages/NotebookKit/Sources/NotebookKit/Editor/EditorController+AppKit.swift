@@ -103,7 +103,12 @@ extension EditorController: NSTextViewDelegate, NSTextFieldDelegate {
         set { textView.titleField.stringValue = newValue }
     }
 
-    var isEditingTitle: Bool { textView.window?.firstResponder === textView.titleField.currentEditor() }
+    var isEditingTitle: Bool {
+        // A detached editor has neither responder. Two nil references are identical,
+        // but do not represent an active title edit or prevent a committed title update.
+        guard let fieldEditor = textView.titleField.currentEditor() else { return false }
+        return textView.window?.firstResponder === fieldEditor
+    }
     var titleFrame: NSRect { textView.titleField.frame }
 
     var metaText: String {
