@@ -22,13 +22,13 @@ public enum NotesSyncWebArchive {
 
         public var errorDescription: String? {
             switch self {
-            case .invalidArchive: return "The selected note's WebArchive is invalid. The batch was not acknowledged."
-            case .archiveTooLarge: return "The selected note's WebArchive exceeds 32 MiB. The batch was not acknowledged."
-            case .tooManyResources: return "The selected note's WebArchive contains too many resources. The batch was not acknowledged."
-            case .unsupportedSubframes: return "Nested WebArchive frames are not supported. The batch was not acknowledged."
-            case .invalidPDF: return "A PDF resource is invalid, has a different MIME type, or exceeds 16 MiB. The batch was not acknowledged."
-            case .unsafeResourceURL: return "A PDF resource has an unsupported source address. The batch was not acknowledged."
-            case .duplicateResource: return "The WebArchive contains ambiguous PDF resource addresses. The batch was not acknowledged."
+            case .invalidArchive: return "The note export could not be read. Try exporting the note again from Apple Notes."
+            case .archiveTooLarge: return "The note export is larger than 32 MiB. Try exporting a smaller copy or importing its attachments separately."
+            case .tooManyResources: return "The note export contains too many items. Try exporting smaller copies of the note."
+            case .unsupportedSubframes: return "Some embedded content in this note cannot be imported yet. Export that content separately from Apple Notes."
+            case .invalidPDF: return "An attached PDF could not be imported. Check that it opens as a PDF and is no larger than 16 MiB."
+            case .unsafeResourceURL: return "A PDF attachment link could not be used. Try exporting a fresh copy of the note from Apple Notes."
+            case .duplicateResource: return "The note export contains conflicting PDF attachment links. Try exporting a fresh copy from Apple Notes."
             }
         }
     }

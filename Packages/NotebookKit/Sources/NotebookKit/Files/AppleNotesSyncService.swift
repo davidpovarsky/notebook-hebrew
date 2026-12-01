@@ -403,8 +403,12 @@ public final class AppleNotesSyncService {
             await publish(result.progress, connection: captured)
             return try Self.encodeBridge(result)
         } catch {
-            lastError = ANSyncText.text(error.localizedDescription)
+            let message = ANSyncText.text(error.localizedDescription)
+            lastError = message
             await publish(try? await captured.engine.batchProgress(), connection: captured)
+            // The SDK keeps typed failures; both app status and Shortcuts show
+            // the existing Notebook catalog's translation at this boundary.
+            if error is NotesSyncWebArchive.Failure { throw AppleNotesSyncEngine.Failure.invalid(message) }
             throw error
         }
     }
