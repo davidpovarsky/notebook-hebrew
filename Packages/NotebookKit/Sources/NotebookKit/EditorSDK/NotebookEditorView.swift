@@ -13,6 +13,7 @@ public struct NotebookEditorView: View {
 
     public var body: some View {
         nativeEditor
+            .allowsHitTesting(!session.hasPendingRecovery && !session.isClosedForRecovery)
             .toolbar {
                 if showsToolbar {
                     ToolbarItemGroup(placement: .automatic) {
@@ -20,7 +21,7 @@ public struct NotebookEditorView: View {
                             Button { session.perform(command) } label: {
                                 Label(command.name, systemImage: command.symbol)
                             }
-                            .disabled(session.controller.isReadOnly || session.document == nil)
+                            .disabled(session.controller.isReadOnly || !session.hasEditingContext)
                             .accessibilityLabel(command.name)
                         }
                     }

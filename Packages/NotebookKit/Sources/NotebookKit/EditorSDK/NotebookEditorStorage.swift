@@ -64,13 +64,18 @@ public struct NotebookEditorCreateRequest: Sendable, Equatable {
     public let source: String
     public let syntax: NoteSyntax
     public let opaqueContext: Data
+    /// The host's stable reserved identity. Honor it or refuse definitively BEFORE dispatch.
+    /// Nil retains the legacy immediate-create contract.
+    public let reservedDocumentID: String?
     public init(operationID: UUID = UUID(), title: String, source: String = "",
-                syntax: NoteSyntax = .markdown, opaqueContext: Data = Data()) {
+                syntax: NoteSyntax = .markdown, opaqueContext: Data = Data(),
+                reservedDocumentID: String? = nil) {
         self.operationID = operationID
         self.title = title
         self.source = source
         self.syntax = syntax
         self.opaqueContext = opaqueContext
+        self.reservedDocumentID = reservedDocumentID
     }
 }
 
@@ -104,4 +109,11 @@ public enum NotebookEditorError: Error, Equatable {
     case invalidStorageResponse
     case unresolvedSave
     case invalidCommittedResolution
+    case invalidDraft
+    case unresolvedCreation
+    case invalidCreationRetry
+    case recoveryRequired
+    case invalidRecoveryHandoff
+    case recoveryDraftChanged
+    case closedForRecovery
 }
