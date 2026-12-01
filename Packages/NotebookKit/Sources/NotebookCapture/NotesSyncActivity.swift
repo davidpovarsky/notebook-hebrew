@@ -14,16 +14,29 @@ public struct NotesSyncViewState: Codable, Hashable, Sendable {
     public var updatedAt: Date
     public var canResume: Bool
     public var errorCode: String?
+    /// Optional so installed activities and cached progress from older builds still decode.
+    public var cancelRequested: Bool?
 
     public init(sessionID: String, batchID: String?, leaseEpoch: Int, phase: String, committedCount: Int,
-                totalCount: Int?, batchNumber: Int, updatedAt: Date, canResume: Bool, errorCode: String?) {
+                totalCount: Int?, batchNumber: Int, updatedAt: Date, canResume: Bool, errorCode: String?,
+                cancelRequested: Bool? = nil) {
         self.sessionID = sessionID; self.batchID = batchID; self.leaseEpoch = leaseEpoch; self.phase = phase
         self.committedCount = max(0, committedCount); self.totalCount = totalCount.map { max(0, $0) }
         self.batchNumber = max(0, batchNumber); self.updatedAt = updatedAt
-        self.canResume = canResume; self.errorCode = errorCode
+        self.canResume = canResume; self.errorCode = errorCode; self.cancelRequested = cancelRequested
     }
 
-    public var isWriting: Bool { ["discovering", "exporting", "committing", "stale"].contains(phase) }
+    /// Control identity and displayed values must bypass heartbeat throttling.
+    /// updatedAt alone is a heartbeat; every other stored field is semantic,
+    /// including the lease carried by the Live Activity's Resume intent.
+    public func shouldPublishActivity(comparedTo previous: Self?, lastPublishedAt: Date,
+                                      now: Date, force: Bool = false) -> Bool {
+        guard !force, var previous = previous else { return true }
+        previous.updatedAt = updatedAt
+        return self != previous || now.timeIntervalSince(lastPublishedAt) >= 15
+    }
+
+    public var isWriting: Bool { cancelRequested == true || ["discovering", "exporting", "committing", "stale"].contains(phase) }
     public var isTerminal: Bool { ["completed", "cancelled"].contains(phase) }
     public var isStale: Bool { phase == "stale" || (isWriting && Date().timeIntervalSince(updatedAt) >= 90) }
     public var fraction: Double? {
@@ -31,6 +44,7 @@ public struct NotesSyncViewState: Codable, Hashable, Sendable {
         return min(1, max(0, Double(committedCount) / Double(totalCount)))
     }
     public var statusTitle: String {
+        if cancelRequested == true { return Self.text("Cancellation requested") }
         switch phase {
         case "discovering": return Self.text("Finding notes…")
         case "exporting": return Self.text("Exporting this batch…")

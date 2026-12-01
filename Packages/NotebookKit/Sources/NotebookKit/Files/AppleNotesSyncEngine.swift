@@ -49,6 +49,17 @@ actor AppleNotesSyncEngine {
     func recoverInterruptedBatch(sessionID: String, leaseEpoch: Int, confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {
         try await core.recoverInterruptedBatch(sessionID: sessionID, leaseEpoch: leaseEpoch, confirmedPreviousRunEnded: confirmedPreviousRunEnded)
     }
+    func requestCancellation(sessionID: String, leaseEpoch: Int) async throws -> NotesSyncProgress {
+        try await core.requestCancellation(sessionID: sessionID, leaseEpoch: leaseEpoch)
+    }
+    func confirmCancellationAfterRunEnded(sessionID: String, leaseEpoch: Int,
+                                          confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {
+        try await core.confirmCancellationAfterRunEnded(sessionID: sessionID, leaseEpoch: leaseEpoch,
+                                                       confirmedPreviousRunEnded: confirmedPreviousRunEnded)
+    }
+    func restartCancelledBatch(sessionID: String, leaseEpoch: Int, confirmedRestart: Bool) async throws -> NotesSyncProgress {
+        try await core.restartCancelledBatch(sessionID: sessionID, leaseEpoch: leaseEpoch, confirmedRestart: confirmedRestart)
+    }
     func heartbeatBatch(_ prepared: NotesSyncBatchEnvelope) async throws -> NotesSyncProgress { try await core.heartbeatBatch(prepared) }
 
     func commitBatch(_ prepared: NotesSyncBatchEnvelope, files: [ExportFile]) async throws -> NotesSyncBatchEnvelope {

@@ -1,4 +1,5 @@
 import NotebookCapture
+import NotesSyncKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -18,8 +19,15 @@ public struct AppleNotesSyncSettings: View {
     @State private var queues = false
     @State private var confirmingRecovery = false
     @State private var confirmingBatchRecovery = false
+    @State private var cancellationControl: BatchControl?
+    @State private var cancellationRetirementControl: BatchControl?
+    @State private var cancelledRestartControl: BatchControl?
     @State private var showingAdvanced = false
     private let shortcutURL = URL(string: "shortcuts://run-shortcut?name=Notebook%20Notes%20Sync")!
+    private struct BatchControl {
+        let destination: String
+        let progress: NotesSyncViewState
+    }
     private struct Selection: Hashable {
         let destination: String
         let note: URL?
@@ -47,7 +55,13 @@ public struct AppleNotesSyncSettings: View {
                 TimelineView(.periodic(from: .now, by: 30)) { _ in statusView }
                     .accessibilityIdentifier("notesSync.progress")
                 HStack {
-                    if let progress = presentation.progress, progress.canResume, !progress.isTerminal {
+                    if let progress = presentation.progress, progress.phase == "cancelled" {
+                        Button {
+                            cancelledRestartControl = BatchControl(destination: service.destinationIdentifier, progress: progress)
+                        } label: { Label(text("Restart cancelled sync"), systemImage: "play.fill") }
+                            .disabled(queues || !service.hasDestination)
+                            .accessibilityIdentifier("notesSync.restartCancelled")
+                    } else if let progress = presentation.progress, progress.canResume, !progress.isTerminal {
                         Button { resume(progress) } label: { Label(text("Resume sync"), systemImage: "play.fill") }
                             .disabled(queues || !service.hasDestination)
                             .accessibilityIdentifier("notesSync.resume")
@@ -56,13 +70,21 @@ public struct AppleNotesSyncSettings: View {
                             .disabled(!service.hasDestination || queues)
                             .accessibilityIdentifier("notesSync.start")
                     }
-                    if let progress = presentation.progress, !progress.isTerminal, progress.phase != "paused" {
+                    if let progress = presentation.progress, !progress.isTerminal,
+                       progress.phase != "paused", progress.cancelRequested != true {
                         Button {
                             perform { try await service.pauseBatchSync() }
                         } label: { Label(text("Pause sync"), systemImage: "pause") }
                             .disabled(queues)
                             .accessibilityIdentifier("notesSync.pause")
                     }
+                }
+                if let progress = presentation.progress, !progress.isTerminal, progress.cancelRequested != true {
+                    Button(role: .destructive) {
+                        cancellationControl = BatchControl(destination: service.destinationIdentifier, progress: progress)
+                    } label: { Label(text("Cancel sync"), systemImage: "stop.circle") }
+                        .disabled(queues || !service.hasDestination)
+                        .accessibilityIdentifier("notesSync.cancel")
                 }
                 if let error = service.lastError { Text(error).foregroundStyle(.red) }
             } header: { Text(text("Sync status")) }
@@ -150,7 +172,13 @@ public struct AppleNotesSyncSettings: View {
                     }
                     Text(text("An export folder is only needed for files saved by another shortcut."))
                         .font(.footnote).foregroundStyle(.secondary)
-                    if let progress = presentation.progress, progress.isWriting || progress.phase == "stale" || progress.phase == "blocked" {
+                    if let progress = presentation.progress, progress.cancelRequested == true {
+                        Button(text("Finish cancelling an ended shortcut")) {
+                            cancellationRetirementControl = BatchControl(destination: service.destinationIdentifier, progress: progress)
+                        }.disabled(queues || service.isRunning)
+                            .accessibilityIdentifier("notesSync.finishCancellation")
+                    } else if let progress = presentation.progress,
+                              progress.isWriting || progress.phase == "stale" || progress.phase == "blocked" {
                         Button(text("Recover interrupted batch")) { confirmingBatchRecovery = true }.disabled(queues || service.isRunning)
                     }
                     if !pending.isEmpty {
@@ -186,6 +214,32 @@ public struct AppleNotesSyncSettings: View {
             Button(text("The previous shortcut has ended — resume")) { recoverBatch() }
             Button(text("Cancel"), role: .cancel) {}
         } message: { Text(text("End the previous Notes shortcut first, including any permission dialog. Notebook will retain saved notes and retry only the unfinished batch. Old callbacks will be rejected.")) }
+        .confirmationDialog(text("Cancel sync"), isPresented: Binding(
+            get: { cancellationControl != nil }, set: { if !$0 { cancellationControl = nil } }),
+            presenting: cancellationControl) { control in
+            Button(text("Cancel sync"), role: .destructive) { cancelBatch(control) }
+            Button(text("Keep syncing"), role: .cancel) {}
+        } message: { _ in
+            Text(text("Saved notes are kept. The current batch may finish, then no further batches will start. Queued outgoing changes and uncertain sends are retained."))
+        }
+        .confirmationDialog(text("Finish cancelling an ended shortcut"), isPresented: Binding(
+            get: { cancellationRetirementControl != nil }, set: { if !$0 { cancellationRetirementControl = nil } }),
+            presenting: cancellationRetirementControl) { control in
+            Button(text("The previous shortcut has ended — cancel remaining sync"), role: .destructive) {
+                cancelBatch(control, confirmedEnded: true)
+            }
+            Button(text("Keep waiting"), role: .cancel) {}
+        } message: { _ in
+            Text(text("End the previous Notes shortcut first, including any permission dialog. Saved notes and incomplete work are kept. Late callbacks will be rejected. This does not retry or acknowledge an uncertain outgoing send."))
+        }
+        .confirmationDialog(text("Restart cancelled sync"), isPresented: Binding(
+            get: { cancelledRestartControl != nil }, set: { if !$0 { cancelledRestartControl = nil } }),
+            presenting: cancelledRestartControl) { control in
+            Button(text("Restart remaining sync")) { restartCancelledBatch(control) }
+            Button(text("Keep cancelled"), role: .cancel) {}
+        } message: { _ in
+            Text(text("Continue the same inventory from its saved progress. Already saved notes are not imported again. Outgoing retry markers are kept."))
+        }
         .alert(text("Apple Notes Sync"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button(text("OK")) { message = nil }
         } message: { Text(message ?? "") }
@@ -219,6 +273,10 @@ public struct AppleNotesSyncSettings: View {
                 Spacer()
                 Text(progress.updatedAt, style: .relative)
             }.font(.caption).foregroundStyle(.secondary)
+            if progress.cancelRequested == true {
+                Text(text("Cancellation is waiting for the current batch. If the shortcut has ended, use Advanced to finish cancelling."))
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
             if progress.isStale {
                 Text(text("No recent update does not mean the shortcut has stopped. Check it before recovering the batch."))
                     .font(.footnote).foregroundStyle(.secondary)
@@ -250,6 +308,26 @@ public struct AppleNotesSyncSettings: View {
             openURL(shortcutURL)
         }
     }
+    private func cancelBatch(_ control: BatchControl, confirmedEnded: Bool = false) {
+        perform {
+            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }
+            if confirmedEnded {
+                _ = try await service.confirmBatchCancellation(sessionID: control.progress.sessionID,
+                    leaseEpoch: control.progress.leaseEpoch, confirmedPreviousRunEnded: true)
+            } else {
+                _ = try await service.requestBatchCancellation(sessionID: control.progress.sessionID,
+                    leaseEpoch: control.progress.leaseEpoch)
+            }
+        }
+    }
+    private func restartCancelledBatch(_ control: BatchControl) {
+        perform {
+            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }
+            let progress = try await service.restartCancelledBatch(sessionID: control.progress.sessionID,
+                leaseEpoch: control.progress.leaseEpoch, confirmedRestart: true)
+            if progress.canResume, control.destination == service.destinationIdentifier { openURL(shortcutURL) }
+        }
+    }
     private func refreshPending() async throws {
         let captured = selection
         pending = []; currentSourceID = nil
@@ -266,7 +344,7 @@ public struct AppleNotesSyncSettings: View {
         queues = true
         Task {
             defer { queues = false }
-            do { try await action() } catch { message = error.localizedDescription }
+            do { try await action() } catch { message = text(error.localizedDescription) }
         }
     }
     private func queueCurrentCopy() {

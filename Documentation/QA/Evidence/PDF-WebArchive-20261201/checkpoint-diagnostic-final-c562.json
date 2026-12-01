@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-01T04:46:46.092718+00:00",
+  "state": "EXTERNAL_CHECKPOINT_DURABILITY_UNRESOLVED_ACTOR_UNATTRIBUTED",
+  "noNotebookActionRequiredForObservedNativeSavedFileLoss": true,
+  "statusProbeDispatched": false,
+  "nativeSavedSeparateReadImmediateSHA256": "cb78a848a8a9158f88e4905abe1751c5bf6c110687fcac8355de02b13ff71600",
+  "nativeSavedFileLaterAbsent": true,
+  "freshPythonCreatedReaderFixture": {
+    "path": "/Users/m1/Downloads/Notebook-PDF-Checkpoint-QA-20261201/CheckpointReaderOnly-20261201T0424Z/checkpoint.json",
+    "lexists": true,
+    "exists": true,
+    "bytes": 114,
+    "inode": 94922452,
+    "mtimeNS": 1796099034472935767,
+    "mode": "0o100644",
+    "symlink": false,
+    "sha256": "5a645aeeda27d11ce400507a3f560c245b3b54586e4ff154abbdc2ef5674561a"
+  },
+  "lastObservationAt": "2026-12-01T04:39:53.533355+00:00",
+  "freshReaderCLICompletedAt": "2026-12-01T04:26:28.921689+00:00",
+  "nativeSaveEndControl": {
+    "state": "FAILED_OR_TIMED_OUT",
+    "sourceSHA": "c562bac5bfa2f68468a610430833eae3876faa7d",
+    "shortcutUUID": "3885CFB9-CBED-491C-BE33-FC73AB084F7C",
+    "startedAt": "2026-12-01T04:25:16.832167+00:00",
+    "context": "GUI501",
+    "scope": "SaveOnly file-only fresh-path lifecycle control; no Notes or AppIntent",
+    "pid": 82752,
+    "exitCode": 1,
+    "finishedAt": "2026-12-01T04:25:49.060045+00:00",
+    "freeBytes": 3530448896
+  },
+  "allActorTrace": {
+    "startedAt": "2026-12-01T04:30:26.635228+00:00",
+    "attempt": 2,
+    "reason": "Prior owned restricted trace exited; fresh ps shows no fs_usage process; one bounded retry after resource-busy handoff refusal",
+    "scope": "Exact four synthetic source/output paths only; unmatched raw lines discarded",
+    "paths": [
+      "/Users/m1/Downloads/Notebook-PDF-Checkpoint-QA-20261201/CheckpointSaveOnly-20261201T0424Z/checkpoint.json",
+      "/Users/m1/Downloads/Notebook-PDF-Checkpoint-QA-20261201/CheckpointReaderOnly-20261201T0424Z/checkpoint.json",
+      "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/PDFApp-c562bac/CheckpointDelayedControl-20261201T0424Z/SaveOnly/shortcut-output",
+      "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/PDFApp-c562bac/CheckpointDelayedControl-20261201T0424Z/ReaderOnly/shortcut-output"
+    ],
+    "command": [
+      "/usr/bin/fs_usage",
+      "-w",
+      "-f",
+      "filesys",
+      "-t",
+      "360"
+    ],
+    "finishedAt": "2026-12-01T04:37:06.859609+00:00",
+    "exitCode": 0,
+    "traceBytes": 757209,
+    "stderr": ""
+  },
+  "retainedMutationEvents": [],
+  "limitations": [
+    "All-actor trace began after the observed CLI-output removal; it cannot attribute that earlier event.",
+    "Read-only fresh source remained present throughout observation; native-saved source loss remains a separate observed condition.",
+    "No deletion/move action, Notes query, or Notebook AppIntent is present in file-only controls.",
+    "No external-checkpoint durability PASS is claimed."
+  ]
+}

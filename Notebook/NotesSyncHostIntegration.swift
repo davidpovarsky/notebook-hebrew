@@ -15,15 +15,23 @@ enum NotesSyncHostIntegration {
     private static let receiptKey = "NotesSync.triggerReceipts.v2"
     private static let shortcutName = "Notebook Notes Sync"
 
-    private struct TriggerReceipt: Codable {
-        var key: String
-        var requestID: String
-        var sessionID: String
-        var leaseEpoch: Int
-        var committedCount: Int
-        var sdkRequestID: String?
-        var attempts: Int
-        var updatedAt: Date
+    private typealias TriggerReceipt = NotesSyncTriggerBudget.Receipt
+
+    private struct TriggerRoute: Decodable {
+        let schemaVersion: Int
+        let purpose: String
+        let sessionID: String
+        let leaseEpoch: Int
+        let requestID: String
+        let syncRequestKey: String
+    }
+    private struct SDKTrigger {
+        let route: TriggerRoute
+        let committedCount: Int
+        let id: String
+        let status: String
+        let createdAt: Date
+        let expiresAt: Date
     }
 
     static func install() {
@@ -49,7 +57,7 @@ enum NotesSyncHostIntegration {
             await presentation.update(progress)
             await finishConsumedRequests(progress)
         }
-        // Only the explicit continueSync action reaches this hook, after Shortcuts saved the canonical ACK.
+        // Only explicit continueSync reaches this hook, after the SDK rereads its durable checkpoint and verifies the exact ACK.
         AppleNotesSyncService.shared.continuationHandler = { progress in
             guard presentation.automaticContinuation else { return }
             do { try await request(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch, purpose: "nextBatch") }
@@ -90,42 +98,78 @@ enum NotesSyncHostIntegration {
         let service = AppleNotesSyncService.shared
         guard var progress = try await service.refreshBatchProgress(), progress.sessionID == sessionID,
               progress.leaseEpoch == leaseEpoch, progress.canResume else { throw NotesSyncResumeError.openNotebook }
+        let originalProgress = progress
+        let retained = receipts()
+        let bridge = iTorahBridge.shared
+        let owned = try await bridge.requests()
+        // Recover only coherent app-owned routes for this exact progress step,
+        // including prior lease epochs. A lost local send receipt still counts.
+        let sdkTriggers = owned.compactMap { row -> SDKTrigger? in
+            guard let json = row.payload.json, json.utf8.count <= 64 * 1024,
+                  let data = json.data(using: .utf8),
+                  let route = try? JSONDecoder().decode(TriggerRoute.self, from: data),
+                  route.schemaVersion == 2, ["resume", "nextBatch"].contains(route.purpose),
+                  row.action == "notebook.notes-sync.\(route.purpose)",
+                  route.sessionID == progress.sessionID, UUID(uuidString: route.requestID) != nil,
+                  route.leaseEpoch >= 0 else { return nil }
+            let pieces = route.syncRequestKey.split(separator: "|", omittingEmptySubsequences: false)
+            guard pieces.count == 3, let count = Int(pieces[2]), count == progress.committedCount,
+                  route.syncRequestKey == "\(route.sessionID)|\(route.leaseEpoch)|\(count)" else { return nil }
+            return .init(route: route, committedCount: count, id: row.id, status: row.status,
+                         createdAt: row.createdAt, expiresAt: row.expiresAt)
+        }
+        let grouped = Dictionary(grouping: sdkTriggers, by: { $0.route.syncRequestKey })
+        var recovered = retained
+        for (key, rows) in grouped {
+            guard let newest = rows.max(by: { $0.createdAt < $1.createdAt }) else { continue }
+            var receipt = recovered[key] ?? TriggerReceipt(key: key, requestID: newest.route.requestID,
+                sessionID: newest.route.sessionID, leaseEpoch: newest.route.leaseEpoch,
+                committedCount: newest.committedCount, sdkRequestID: nil, attempts: 0, updatedAt: .distantPast)
+            receipt.recoverSDKRequest(id: newest.id, createdAt: newest.createdAt, matchingCount: rows.count)
+            recovered[key] = receipt
+            try save(receipt)
+        }
+
+        // Predict the same dispatch key the fenced native resume will return.
+        // Nothing advances the lease until a NEW send passes both budget views.
+        var dispatchEpoch = progress.leaseEpoch
+        if purpose == "resume" {
+            guard dispatchEpoch < Int.max else { throw NotesSyncResumeError.openNotebook }
+            dispatchEpoch += 1
+        }
+        let key = "\(progress.sessionID)|\(dispatchEpoch)|\(progress.committedCount)"
+        let matched = (grouped[key] ?? []).sorted { $0.createdAt > $1.createdAt }
+        let found = matched.first
+        let scheduled = found.map { $0.status == "scheduled" && $0.expiresAt > Date() } ?? false
+        let received = found.map { $0.status == "acknowledged" || $0.status == "completed" } ?? false
+        if !scheduled && !received {
+            // A failed existing notification needs an explicit manual action.
+            if found != nil && purpose != "resume" { throw TriggerFailure.retryManually }
+            let now = Date()
+            try requireBudget(retained, progress: originalProgress, now: now)
+            try requireBudget(recovered, progress: originalProgress, now: now)
+        }
         if purpose == "resume" {
             progress = try await service.resumeBatchSync(sessionID: sessionID, leaseEpoch: leaseEpoch)
         }
-        guard progress.canResume, !["exporting", "committing", "discovering"].contains(progress.status.rawValue) else {
+        guard progress.sessionID == originalProgress.sessionID,
+              progress.committedCount == originalProgress.committedCount,
+              progress.leaseEpoch == dispatchEpoch, progress.canResume,
+              !["exporting", "committing", "discovering"].contains(progress.status.rawValue) else {
             throw NotesSyncResumeError.openNotebook
         }
-        let key = "\(progress.sessionID)|\(progress.leaseEpoch)|\(progress.committedCount)"
-        let bridge = iTorahBridge.shared
-        let owned = try await bridge.requests()
-        // Recover a send whose process ended before it saved the SDK receipt. Never guess the latest request.
-        let matched = owned.filter { row in
-            guard let json = row.payload.json, let data = json.data(using: .utf8),
-                  let route = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
-            return route["syncRequestKey"] as? String == key
-        }.sorted { $0.createdAt > $1.createdAt }
-        var receipt = receipts()[key] ?? TriggerReceipt(key: key, requestID: UUID().uuidString,
+        if scheduled {
+            NotesSyncPresentation.shared.triggerMessage = text("Continuation requested. Waiting for the shortcut.")
+            return
+        }
+        if received {
+            NotesSyncPresentation.shared.triggerMessage = text("Request received. The next batch has not been confirmed yet.")
+            return
+        }
+        if let found, found.status == "scheduled" { _ = try await bridge.cancel(id: found.id) }
+        var receipt = recovered[key] ?? TriggerReceipt(key: key, requestID: UUID().uuidString,
             sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch, committedCount: progress.committedCount,
             sdkRequestID: nil, attempts: 0, updatedAt: .distantPast)
-        if let found = matched.first {
-            receipt.sdkRequestID = found.id; receipt.updatedAt = found.createdAt
-            receipt.attempts = max(receipt.attempts, matched.count); try save(receipt)
-            if found.status == "scheduled", found.expiresAt > Date() {
-                NotesSyncPresentation.shared.triggerMessage = text("Continuation requested. Waiting for the shortcut.")
-                return
-            }
-            if found.status == "acknowledged" || found.status == "completed" {
-                NotesSyncPresentation.shared.triggerMessage = text("Request received. The next batch has not been confirmed yet.")
-                return
-            }
-            // Automatic retries never generate a notification loop. A deliberate resume may retry a failed send.
-            guard purpose == "resume" else { throw TriggerFailure.retryManually }
-            if found.status == "scheduled" { _ = try await bridge.cancel(id: found.id) }
-        }
-        guard receipt.attempts < 3 else { throw TriggerFailure.retryLimit }
-        let delay = pow(2, Double(receipt.attempts)) * 5
-        guard Date().timeIntervalSince(receipt.updatedAt) >= delay else { throw TriggerFailure.retryManually }
         receipt.attempts += 1; receipt.updatedAt = Date(); try save(receipt)
         let route: [String: Any] = ["schemaVersion": 2, "purpose": purpose, "sessionID": progress.sessionID,
             "leaseEpoch": progress.leaseEpoch, "requestID": receipt.requestID, "syncRequestKey": key]
@@ -137,6 +181,16 @@ enum NotesSyncHostIntegration {
         let result = try await iTorahHostBridge.submit(draft)
         receipt.sdkRequestID = result.id; try save(receipt)
         NotesSyncPresentation.shared.triggerMessage = text("Continuation requested. Waiting for the shortcut.")
+    }
+
+    private static func requireBudget(_ receipts: [String: TriggerReceipt],
+                                      progress: NotesSyncProgress, now: Date) throws {
+        switch NotesSyncTriggerBudget.admission(receipts: Array(receipts.values),
+            sessionID: progress.sessionID, committedCount: progress.committedCount, now: now) {
+        case .allowed: return
+        case .waitUntil(_): throw TriggerFailure.retryManually
+        case .exhausted: throw TriggerFailure.retryLimit
+        }
     }
 
     private static func finishConsumedRequests(_ progress: NotesSyncProgress) async {

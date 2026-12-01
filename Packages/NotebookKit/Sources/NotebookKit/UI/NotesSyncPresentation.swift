@@ -43,7 +43,8 @@ public final class NotesSyncPresentation {
             leaseEpoch: value.leaseEpoch, phase: value.status.rawValue, committedCount: value.committedCount,
             totalCount: value.totalCount, batchNumber: value.batchNumber, updatedAt: value.updatedAt,
             // An engine error can contain a filename. The lock-screen transport only carries a fixed category.
-            canResume: value.canResume, errorCode: value.errorCode.map { _ in "sync_needs_attention" })
+            canResume: value.canResume, errorCode: value.errorCode.map { _ in "sync_needs_attention" },
+            cancelRequested: value.cancelRequested)
         progress = snapshot
         #if os(iOS)
         await publish(snapshot)
@@ -86,12 +87,9 @@ public final class NotesSyncPresentation {
         }
         var shown = snapshot
         shown.canResume = snapshot.canResume && automaticContinuation
-        let changed = lastPublished.map {
-            $0.sessionID != shown.sessionID || $0.phase != shown.phase || $0.committedCount != shown.committedCount ||
-            $0.batchNumber != shown.batchNumber || $0.canResume != shown.canResume || $0.errorCode != shown.errorCode
-        } ?? true
-        // Heartbeats may be frequent; activity updates remain bounded. State changes and durable counts go through.
-        guard force || changed || Date().timeIntervalSince(lastPublishAt) >= 15 else { return }
+        // Every control/display change bypasses the heartbeat-only throttle.
+        guard shown.shouldPublishActivity(comparedTo: lastPublished,
+            lastPublishedAt: lastPublishAt, now: Date(), force: force) else { return }
         let content = ActivityContent(state: shown,
             staleDate: shown.isTerminal ? nil : shown.updatedAt.addingTimeInterval(90))
         let existing = Activity<NotesSyncActivityAttributes>.activities

@@ -11,7 +11,8 @@ This ledger distinguishes verified work from remaining acceptance.
 - Tree: `510c58c72c3a01eb9deaf0f417869b23add25b72`
 - Delivered-source continuation branch: `codex/notebook-completion-20261201`
 - PDF 1.5.2 candidate: `c562bac5bfa2f68468a610430833eae3876faa7d`, tree `9e9edc60a432c16b3adcbf2fb936c67e2fc5fc0d`, on `codex/notebook-pdf-release-20261201`.
-- Google workspace: `/mnt/development/projects/notebook-completion-20261201`
+- Combined SDK checkpoint/S04/S05/S06 candidate branch: `codex/notebook-sync-controls-20261201`; [reviewed source and native plan](Notes-Sync-Controls-Integration-20261201.md).
+- Current combined Google workspace: `/mnt/development/projects/notebook-sync-controls-20261201`
 - The ongoing migration's historical checkouts were left untouched; a separate
   clone was used for source changes.
 - Shared-storage changes stay on the experimental branches and are excluded
@@ -34,9 +35,9 @@ remaining gates**.
 | [Notes bridge](https://app.asana.com/0/0/1220973251738915) | Native Mac V7 evidence retained; newly signed, source-bound V7 imported and signed-pair ZIP published. | Physical permission/automation/interruption cases. |
 | [Wave 2 parent](https://app.asana.com/0/0/1220973323922384) | Child infrastructure blocker closed. | Remaining child acceptance above. |
 | [S03 checkpoint/ACK](https://app.asana.com/0/0/1220975988549833) | Native completed replay preserves state/session byte for byte. Delayed external-file loss is reproduced separately; a 127-action SDK checkpoint replacement has 12 source checks PASS. | Matching replacement native acceptance, delayed durable readback, permission loss, force quit/reboot. |
-| [S04 orchestration](https://app.asana.com/0/0/1220992686258883) | Existing locking/fencing controls retained. | Real simultaneous/manual automations, delayed notification/late ACK and restart. |
-| [S05 notification continuation](https://app.asana.com/0/0/1220994928125428) | Original pinned iTorahShortcutsKit remains integrated. | Actual notification→automation→Shortcut chain and locked/background multi-run cases. |
-| [S06 Live Activity](https://app.asana.com/0/0/1220994928146852) | Previous actual OS active/stale observation retained. | Activity-surface Resume and complete visual/accessibility/locked acceptance. |
+| [S04 orchestration](https://app.asana.com/0/0/1220992686258883) | Exact-fence cancellation, claim retention, confirmed retirement and explicit restart implemented and independently reviewed; old ACK/current-presentation separation retained. | Combined native cases plus real simultaneous/manual automations, delayed notification/late ACK and restart. |
+| [S05 notification continuation](https://app.asana.com/0/0/1220994928125428) | Original pinned iTorahShortcutsKit retained; reviewed budget now spans lease epochs within the same session/saved count, with three attempts and 10/20-second backoff. | Focused budget execution, actual notification→automation→Shortcut and locked/background cases. |
+| [S06 Live Activity](https://app.asana.com/0/0/1220994928146852) | Previous OS active/stale observation retained; reviewed semantic-state publication immediately updates lease/control changes while throttling heartbeat-only changes. | Focused policy execution, Activity-surface Resume and complete visual/accessibility/locked acceptance. |
 | [S07 outgoing changes](https://app.asana.com/0/0/1220975988539945) | **5/5 service tests pass**; actual UI enqueue → Notes append → durable ACK now PASS, independently read marker once, PNG retained, queue/leases empty. | Interrupted write/ACK retry and physical-device cases. |
 | [S09 system acceptance](https://app.asana.com/0/0/1220994928146599) | **1.5.1 / 2026120101 delivered**: ASC VALID and IN_BETA_TESTING; encrypted IPA and full archive readback verified; 5 automated UI cases and additional manual notes-list/narrow-window gates PASS. PDF follow-up has 15 unique native tests, signed Mac build, actual PDF open/PNG update/UI append and completed replay PASS. | SDK-checkpoint successor app/Shortcut acceptance, 1.5.2 delivery and physical receipts. |
 | [S11 physical iPad](https://app.asana.com/0/0/1220975988582793) | Exact TestFlight build is available to the existing internal group; no physical device was registered in live preflight. | Install exact TestFlight candidate and run the required >100-note, interruption, notification, lock and Activity cases. |
@@ -114,8 +115,13 @@ that cannot reserve an absent creation. Actual HTTP/native tests cover lost ACK,
 reopen, concurrent same-ID requests, changed input, later edits, deletion, stale
 binding/heads and durability failures. Its guarantee is scoped to the same
 account/Space within a retained native DB, not global cross-device uniqueness.
-The final Swift adapter, complete unified profile and Apple app/runtime acceptance
-remain pending.
+The additive Swift adapter and exact unified profile are published on isolated
+Pinkha commit `a1076ca71809806d6f7982ae4ac8cc35ca221416`, tree
+`d4288da201daa71da1c7952c734b7a8b3940ba63`. All 17 changed Git blobs and the
+remote tree were verified. The native overlay and scoped controller delta reached
+the Mac with exact hashes. Swift execution, the complete unified Apple artifact
+and actual app/runtime acceptance remain pending; the scoped host packet is not
+represented as a full repository checkout.
 
 The opt-in Notebook product route is published at
 `9ee9e3274ca9785a65a4ad5bea52889a9a69a58d` on the isolated durable-draft branch,

@@ -374,6 +374,31 @@ public final class AppleNotesSyncService {
         return progress
     }
 
+    public func requestBatchCancellation(sessionID: String, leaseEpoch: Int) async throws -> NotesSyncProgress {
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let progress = try await captured.engine.requestCancellation(sessionID: sessionID, leaseEpoch: leaseEpoch)
+        await publish(progress, connection: captured)
+        return progress
+    }
+
+    public func confirmBatchCancellation(sessionID: String, leaseEpoch: Int,
+                                          confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let progress = try await captured.engine.confirmCancellationAfterRunEnded(sessionID: sessionID, leaseEpoch: leaseEpoch,
+                                                                                 confirmedPreviousRunEnded: confirmedPreviousRunEnded)
+        await publish(progress, connection: captured)
+        return progress
+    }
+
+    // App UI only: ordinary Shortcut resume/recovery payloads do not select this operation.
+    public func restartCancelledBatch(sessionID: String, leaseEpoch: Int, confirmedRestart: Bool) async throws -> NotesSyncProgress {
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let progress = try await captured.engine.restartCancelledBatch(sessionID: sessionID, leaseEpoch: leaseEpoch,
+                                                                       confirmedRestart: confirmedRestart)
+        await publish(progress, connection: captured)
+        return progress
+    }
+
     func prepareBatchSync(payload: String) async throws -> String {
         try beginSync(); defer { isRunning = false }
         let request = try Self.decodeBridge(NotesSyncPrepareRequest.self, payload: payload, limit: 12 * 1024 * 1024)
@@ -391,16 +416,23 @@ public final class AppleNotesSyncService {
         let captured = try connection(configuration); defer { captured.access.stop() }
         do {
             await NoteDocument.save(atOrInside: captured.access.url)
-            var saving = prepared.progress
-            saving.status = .committing; saving.canResume = false; saving.updatedAt = Date()
-            await publish(saving, connection: captured)
+            // A replay may carry an old waitingNext ACK after cancellation or an explicit restart.
+            // Publish a saving stage only for the still-current claim, never from that historical ACK.
+            if var current = try await captured.engine.batchProgress() {
+                if current.batchID != nil, current.batchID == prepared.batchID,
+                   current.sessionID == prepared.sessionID, current.leaseEpoch == prepared.leaseEpoch {
+                    current.status = .committing; current.canResume = false; current.updatedAt = Date()
+                }
+                await publish(current, connection: captured)
+            }
             let result = try await captured.engine.commitBatch(prepared, files: files)
             if configuration.identifier == captured.identifier {
                 configuration.lastSync = Date(); save()
                 if let receipt = result.receipt { status = summary(receipt) }
             }
             NotificationCenter.default.post(name: .appleNotesSyncDidChange, object: nil)
-            await publish(result.progress, connection: captured)
+            // The return value remains the exact immutable ACK; presentation follows today's ledger.
+            await publish(try await captured.engine.batchProgress(), connection: captured)
             return try Self.encodeBridge(result)
         } catch {
             let message = ANSyncText.text(error.localizedDescription)

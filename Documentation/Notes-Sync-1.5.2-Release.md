@@ -12,14 +12,14 @@ The delivered build remains [1.5.1 / 2026120101](Notes-Sync-1.5.1-Release.md).
 
 | Field | Exact value |
 | --- | --- |
-| Candidate app source | `c562bac5bfa2f68468a610430833eae3876faa7d` |
-| Candidate root tree | `9e9edc60a432c16b3adcbf2fb936c67e2fc5fc0d` |
-| Branch | `codex/notebook-pdf-release-20261201` |
+| Accepted native PDF app source | `c562bac5bfa2f68468a610430833eae3876faa7d` |
+| Accepted native PDF app tree | `9e9edc60a432c16b3adcbf2fb936c67e2fc5fc0d` |
+| Current candidate branch | `codex/notebook-sync-controls-20261201` |
 | Version / build | **1.5.2 / 2026120102** |
 | Authoritative source host | Google Cloud development-server |
 | Apple validation host | Existing Scaleway Mac |
-| Source Shortcut actions | **134**, preserving the original 131-action flow apart from its descriptive comment |
-| Source Shortcut SHA-256 | `c9b50b84645b5c499a230c5f44a97210c054beba651853e6ca3381678f244a4c` |
+| Accepted PDF Shortcut core actions | **134**, preserving the original 131-action flow apart from its descriptive comment |
+| Accepted PDF core SHA-256 | `c9b50b84645b5c499a230c5f44a97210c054beba651853e6ca3381678f244a4c` |
 
 ## User-facing change
 
@@ -35,6 +35,25 @@ available when that route cannot be used.
 
 This candidate uses the normal Notebook persistence path. The separate
 Notebook × Pinkha storage experiment is excluded.
+
+## Combined continuation and cancellation controls
+
+The current normal-app candidate also includes three reviewed control fixes.
+Retry attempts are counted across lease changes for the same session and saved
+progress, with a three-attempt limit and 10/20-second backoff. A new lease or
+cancellation flag is published to Live Activity immediately; heartbeat-only
+updates retain the existing throttle. Cancellation preserves an active claim
+until completion or explicit confirmation that the previous Shortcut ended.
+Restart is a separate confirmed action that retains the original saved progress.
+Historical ACK bytes remain unchanged while presentation follows the current
+ledger.
+
+The [combined source record](QA/Notes-Sync-Controls-Integration-20261201.md) binds
+the independently reviewed increments, 5,907 regenerated translation entries,
+12 new focused cases and the targeted existing batch regression class. Native
+execution of the combined changes is pending. The successor Shortcut has
+**127 actions**, SHA-256
+`56d6aefa56b5c53b9065024defc171a875009ced0dd2149b0037de4b6a0cb145`.
 
 ## Accepted focused evidence
 

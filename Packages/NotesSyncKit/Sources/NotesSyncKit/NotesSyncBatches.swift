@@ -34,6 +34,8 @@ extension NotesSyncEngine {
         var lastReceiptID: String?
         var consumedTriggers: [String: Int] = [:]
         var pauseRequested = false
+        // Missing in older schema-2 ledgers; nil means no cancellation request.
+        var cancelRequested: Bool?
         var suggestedBatchSize = 100
     }
 
@@ -72,8 +74,8 @@ extension NotesSyncEngine {
         return NotesSyncProgress(sessionID: ledger.sessionID, batchID: ledger.claim?.batchID,
             leaseEpoch: ledger.leaseEpoch, status: phase, committedCount: ledger.committed.count,
             totalCount: ledger.manifest.count, batchNumber: ledger.batchNumber, updatedAt: ledger.updatedAt,
-            canResume: ledger.claim == nil && [.paused, .waitingNext, .retryableFailure].contains(ledger.status),
-            errorCode: ledger.errorCode, deferredCount: ledger.deferred.count)
+            canResume: ledger.claim == nil && ledger.cancelRequested != true && [.paused, .waitingNext, .retryableFailure].contains(ledger.status),
+            errorCode: ledger.errorCode, deferredCount: ledger.deferred.count, cancelRequested: ledger.cancelRequested)
     }
 
     private func envelope(_ ledger: SessionLedger, nextAction: String, selection: [NotesSyncSelectedEntry] = [],
@@ -123,7 +125,7 @@ extension NotesSyncEngine {
             if let saved = existing, saved.claim != nil {
                 return envelope(saved, nextAction: "wait", now: now)
             }
-            if let saved = existing, saved.status == .paused || saved.status == .cancelled {
+            if let saved = existing, saved.status == .paused || saved.status == .cancelled || saved.cancelRequested == true {
                 return envelope(saved, nextAction: "wait", now: now)
             }
             if let saved = existing, saved.status == .completed, saved.manifestRevision == revision {
@@ -247,7 +249,10 @@ extension NotesSyncEngine {
                 if byteCount > 32 * 1024 * 1024 {
                     ledger.suggestedBatchSize = max(1, min(ledger.suggestedBatchSize, notes.count * 32 * 1024 * 1024 / byteCount))
                 }
-                if ledger.pauseRequested { ledger.status = .paused; ledger.pauseRequested = false }
+                if ledger.cancelRequested == true {
+                    ledger.status = .cancelled; ledger.cancelRequested = nil; ledger.pauseRequested = false
+                    // Preserve this claim's epoch in its immutable ACK. A later explicit restart fences it.
+                } else if ledger.pauseRequested { ledger.status = .paused; ledger.pauseRequested = false }
                 else if ledger.committed.count == ledger.manifest.count { ledger.status = .completed }
                 else if ledger.committed.count + ledger.deferred.count == ledger.manifest.count {
                     ledger.status = .blocked; ledger.errorCode = "sourceChanged"
@@ -279,6 +284,8 @@ extension NotesSyncEngine {
     public func pauseBatch(now: Date = Date()) throws -> NotesSyncProgress? {
         try locked {
             guard var ledger = try loadSession() else { return nil }
+            // Legacy pause actions must not turn a cancelled session back into a resumable one.
+            if ledger.status == .cancelled || ledger.cancelRequested == true { return progress(ledger, now: now) }
             if ledger.claim != nil { ledger.pauseRequested = true }
             else if ledger.status != .completed { ledger.status = .paused }
             ledger.updatedAt = now
@@ -292,7 +299,8 @@ extension NotesSyncEngine {
             guard var ledger = try loadSession(), ledger.sessionID == sessionID else { throw NotesSyncBatchError.unknownSession }
             guard ledger.leaseEpoch == leaseEpoch else { throw NotesSyncBatchError.staleLease }
             guard ledger.claim == nil else { throw Failure.busy }
-            guard ledger.status != .blocked && ledger.status != .completed else { throw NotesSyncBatchError.blocked }
+            guard ledger.status != .blocked && ledger.status != .completed && ledger.status != .cancelled,
+                  ledger.cancelRequested != true else { throw NotesSyncBatchError.blocked }
             ledger.status = .waitingNext; ledger.pauseRequested = false; ledger.errorCode = nil; ledger.updatedAt = now
             // Fence duplicate taps/previous queued requests even before the next batch is prepared.
             ledger.leaseEpoch += 1
@@ -309,9 +317,69 @@ extension NotesSyncEngine {
         return try locked {
             guard var ledger = try loadSession(), ledger.sessionID == sessionID else { throw NotesSyncBatchError.unknownSession }
             guard ledger.leaseEpoch == leaseEpoch else { throw NotesSyncBatchError.staleLease }
-            guard ledger.status != .completed else { throw NotesSyncBatchError.blocked }
+            guard ledger.status != .completed && ledger.status != .cancelled,
+                  ledger.cancelRequested != true else { throw NotesSyncBatchError.blocked }
             ledger.claim = nil; ledger.leaseEpoch += 1; ledger.status = .waitingNext
             ledger.pauseRequested = false; ledger.errorCode = nil; ledger.updatedAt = now
+            try storeSession(ledger)
+            return progress(ledger, now: now)
+        }
+    }
+
+    /// Cancels only this exact inbound session. An active claim remains valid until it finishes;
+    /// neither a stale heartbeat nor cancellation implies that the external writer has ended.
+    public func requestCancellation(sessionID: String, leaseEpoch: Int,
+                                    now: Date = Date()) throws -> NotesSyncProgress {
+        try locked {
+            guard var ledger = try loadSession(), ledger.sessionID == sessionID else { throw NotesSyncBatchError.unknownSession }
+            guard ledger.leaseEpoch == leaseEpoch else { throw NotesSyncBatchError.staleLease }
+            if ledger.status == .completed || ledger.status == .cancelled || ledger.cancelRequested == true {
+                return progress(ledger, now: now)
+            }
+            ledger.pauseRequested = false
+            if ledger.claim != nil { ledger.cancelRequested = true }
+            else {
+                guard ledger.leaseEpoch < Int.max else { throw NotesSyncBatchError.invalidCheckpoint }
+                ledger.status = .cancelled; ledger.cancelRequested = nil; ledger.leaseEpoch += 1
+            }
+            ledger.updatedAt = now
+            try storeSession(ledger)
+            return progress(ledger, now: now)
+        }
+    }
+
+    /// Separate, explicit confirmation is required to retire an uncertain claim after cancellation.
+    /// Imported files, partial journals, immutable receipts and the independent outbox are retained.
+    public func confirmCancellationAfterRunEnded(sessionID: String, leaseEpoch: Int,
+                                                 confirmedPreviousRunEnded: Bool,
+                                                 now: Date = Date()) throws -> NotesSyncProgress {
+        guard confirmedPreviousRunEnded else { throw NotesSyncBatchError.confirmationRequired }
+        return try locked {
+            guard var ledger = try loadSession(), ledger.sessionID == sessionID else { throw NotesSyncBatchError.unknownSession }
+            guard ledger.leaseEpoch == leaseEpoch else { throw NotesSyncBatchError.staleLease }
+            if ledger.status == .cancelled { return progress(ledger, now: now) }
+            guard ledger.cancelRequested == true, ledger.claim != nil else { throw NotesSyncBatchError.blocked }
+            guard ledger.leaseEpoch < Int.max else { throw NotesSyncBatchError.invalidCheckpoint }
+            ledger.claim = nil; ledger.leaseEpoch += 1; ledger.status = .cancelled
+            ledger.cancelRequested = nil; ledger.pauseRequested = false; ledger.errorCode = nil; ledger.updatedAt = now
+            try storeSession(ledger)
+            return progress(ledger, now: now)
+        }
+    }
+
+    /// Only an explicit user restart can leave cancelled. It keeps the same manifest, session and
+    /// committed identities; queued/late triggers and the ordinary resume/recovery APIs cannot restart it.
+    public func restartCancelledBatch(sessionID: String, leaseEpoch: Int, confirmedRestart: Bool,
+                                      now: Date = Date()) throws -> NotesSyncProgress {
+        guard confirmedRestart else { throw NotesSyncBatchError.restartConfirmationRequired }
+        return try locked {
+            guard var ledger = try loadSession(), ledger.sessionID == sessionID else { throw NotesSyncBatchError.unknownSession }
+            guard ledger.leaseEpoch == leaseEpoch else { throw NotesSyncBatchError.staleLease }
+            guard ledger.status == .cancelled, ledger.claim == nil else { throw NotesSyncBatchError.blocked }
+            guard ledger.leaseEpoch < Int.max else { throw NotesSyncBatchError.invalidCheckpoint }
+            ledger.leaseEpoch += 1
+            ledger.status = ledger.committed.count == ledger.manifest.count ? .completed : .waitingNext
+            ledger.cancelRequested = nil; ledger.pauseRequested = false; ledger.errorCode = nil; ledger.updatedAt = now
             try storeSession(ledger)
             return progress(ledger, now: now)
         }
@@ -328,7 +396,7 @@ extension NotesSyncEngine {
         }
     }
 
-    /// Called by the bridge only after Shortcuts has durably saved the returned checkpoint.
+    /// Reads the authoritative SDK checkpoint and verifies the exact returned ACK before continuation.
     /// Authorizes the next-round notification; it does not mark that notification delivered or executed.
     public func authorizeContinuation(_ acknowledged: NotesSyncBatchEnvelope, now: Date = Date()) throws -> NotesSyncProgress {
         try locked {

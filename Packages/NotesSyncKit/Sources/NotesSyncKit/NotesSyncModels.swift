@@ -17,6 +17,8 @@ public struct NotesSyncProgress: Codable, Sendable {
     public var canResume: Bool
     public var errorCode: String?
     public var deferredCount: Int
+    /// Optional for schema-2 receipts written before cancellation was supported.
+    public var cancelRequested: Bool?
 }
 
 /// Metadata only. Native IDs may be supplied only if the source actually exposes one.
@@ -165,7 +167,7 @@ public struct NotesSyncBatchEnvelope: Codable, Sendable {
 
 public enum NotesSyncBatchError: Error, LocalizedError {
     case invalidManifest, ambiguousIdentity, invalidCheckpoint, unknownSession, staleLease
-    case invalidBatch, changedReplay, missingExport, sourceChanged, confirmationRequired, blocked
+    case invalidBatch, changedReplay, missingExport, sourceChanged, confirmationRequired, restartConfirmationRequired, blocked
     public var errorDescription: String? {
         switch self {
         case .invalidManifest: return "The Notes inventory is invalid or too large."
@@ -178,6 +180,7 @@ public enum NotesSyncBatchError: Error, LocalizedError {
         case .missingExport: return "A selected note was not exported. The batch was not acknowledged."
         case .sourceChanged: return "Some notes changed during export. Run sync again to import their latest versions."
         case .confirmationRequired: return "Confirm that the previous shortcut has ended before recovering this batch."
+        case .restartConfirmationRequired: return "Confirm that you want to restart this cancelled sync."
         case .blocked: return "Sync needs attention before it can continue."
         }
     }
