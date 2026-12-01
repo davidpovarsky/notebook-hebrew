@@ -252,6 +252,23 @@ final class EditorSDKTests: XCTestCase {
         XCTAssertEqual(store.requests[0].operationID, store.requests[1].operationID)
     }
 
+    func testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits() async throws {
+        let base = fixture(source: "A")
+        let store = EditorSDKStore(NotebookEditorDocument(documentID: base.documentID,
+            projectionID: base.projectionID, revision: base.revision, title: base.title,
+            source: base.source, assetBaseURL: URL(fileURLWithPath: "/tmp/provider-assets"),
+            opaqueState: base.opaqueState))
+        let editor = try await session(store)
+        XCTAssertNotNil(editor.controller.folder)
+        store.revokesAssetBase = true
+        try append("B", to: editor)
+        _ = try await editor.save()
+        XCTAssertNil(editor.document?.assetBaseURL)
+        XCTAssertNil(editor.controller.folder)
+        XCTAssertEqual(editor.source, "AB")
+        XCTAssertFalse(editor.hasUnsavedChanges)
+    }
+
     private func waitForSave(_ store: EditorSDKStore) async {
         for _ in 0..<1000 {
             if store.saveGate != nil { return }
@@ -274,6 +291,7 @@ private final class EditorSDKStore: NotebookEditorStorage {
     var suspendsLoads = false
     var losesNextAcknowledgement = false
     var corruptsNextReply = false
+    var revokesAssetBase = false
     var saveGate: CheckedContinuation<Void, Never>?
     var loadGate: CheckedContinuation<NotebookEditorDocument, Error>?
     private var receipts: [UUID: NotebookEditorDocument] = [:]
@@ -303,7 +321,7 @@ private final class EditorSDKStore: NotebookEditorStorage {
         writeCount += 1
         current = NotebookEditorDocument(documentID: basedOn.documentID, projectionID: basedOn.projectionID,
             revision: "v\(writeCount + 1)", title: changes.title ?? basedOn.title, source: changes.source ?? basedOn.source,
-            syntax: basedOn.syntax, assetBaseURL: basedOn.assetBaseURL, opaqueState: basedOn.opaqueState,
+            syntax: basedOn.syntax, assetBaseURL: revokesAssetBase ? nil : basedOn.assetBaseURL, opaqueState: basedOn.opaqueState,
             capabilities: basedOn.capabilities)
         receipts[changes.operationID] = current
         if corruptsNextReply {

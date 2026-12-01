@@ -157,7 +157,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
             hasUnacknowledgedSave = false
             // Do not reload: that would erase an edit/selection made while save was awaiting storage.
             draftTitle = latestTitle
-            if let folder = saved.assetBaseURL { controller.folderMoved(to: folder) }
+            controller.updateAssetBaseURL(saved.assetBaseURL)
             editGeneration += 1
             onEvent?(.saved(documentID: saved.documentID, revision: saved.revision, hasFurtherEdits: hasUnsavedChanges))
             return saved

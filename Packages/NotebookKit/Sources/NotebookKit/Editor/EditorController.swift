@@ -442,7 +442,12 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// The note's folder was renamed or moved, or the note into another: pictures and relative links start from where
     /// it is now. The text stays as it is, with the caret and where it is scrolled to.
     public func folderMoved(to folder: URL) {
-        guard folder.standardizedFileURL != self.folder?.standardizedFileURL else { return }
+        updateAssetBaseURL(folder)
+    }
+
+    /// Rebinds or revokes a provider's asset base without reloading text, undo or selection.
+    public func updateAssetBaseURL(_ folder: URL?) {
+        guard folder?.standardizedFileURL != self.folder?.standardizedFileURL else { return }
         self.folder = folder
         // Pictures by relative path are other files now, which tells their lines apart.
         refreshLinks(changed: [])
