@@ -1,0 +1,78 @@
+{
+  "checkedAt": "2026-12-01T01:04:33.352810+00:00",
+  "shippingSourceSHA": "1f796bd52ef0009b290f84b51b926ca783e4ea79",
+  "shippingVersion": "1.5.1",
+  "shippingBuild": "2026120101",
+  "simulator": {
+    "udid": "51231720-0D9C-4B0A-9B0B-26D842FB3E3F",
+    "device": "iPad Pro11M5",
+    "OS": "iPadOS27.2",
+    "physical": false
+  },
+  "uniqueFinalPassedTests": 5,
+  "finalFailuresInTheseFiveCases": 0,
+  "finalSkippedTests": 0,
+  "initialRunFailuresPreserved": {
+    "count": 2,
+    "English": "Launch/debugready45s timeout; XCTestvideo shows welcome instead of isolatedDemo library",
+    "Hebrew": "Visible Advanced row bottom727 was rejected by test inset bottom723; geometry test corrected to8ptbottom"
+  },
+  "harnessFixOnly": {
+    "SHA": "c2049234ddde452dd863f31405e38c1a915c559f",
+    "changedFiles": [
+      "NotebookUITests/NotesSyncWave3UITests.swift"
+    ],
+    "shippingProductSourcesIdentical": true,
+    "releaseCheckoutRestored": true
+  },
+  "appearance": {
+    "actualSimctlDarkEnabledForBothRuns": true,
+    "nativeDarkScreenshotsExported": true,
+    "originalLightRestoredAfterEachRun": true
+  },
+  "tests": [
+    {
+      "name": "PadSidebarAccessibilityTests/testFoldersSayWhetherTheyAreOpen",
+      "sourceSHA": "1f796bd52ef0009b290f84b51b926ca783e4ea79",
+      "result": "PASS",
+      "appearance": "dark",
+      "evidence": "UI-iPad-1f796-r1.xcresult"
+    },
+    {
+      "name": "ReminderPresentationUITests/testEnglishInspectorReminderFitsLandscapeAndPortrait",
+      "sourceSHA": "1f796bd52ef0009b290f84b51b926ca783e4ea79",
+      "result": "PASS",
+      "appearance": "dark",
+      "evidence": "UI-iPad-1f796-r1.xcresult"
+    },
+    {
+      "name": "ReminderPresentationUITests/testHebrewInspectorReminderFitsLandscapeAndPortrait",
+      "sourceSHA": "1f796bd52ef0009b290f84b51b926ca783e4ea79",
+      "result": "PASS",
+      "appearance": "dark",
+      "evidence": "UI-iPad-1f796-r1.xcresult"
+    },
+    {
+      "name": "NotesSyncWave3UITests/testEnglishSettingsAndCommittedProgress",
+      "sourceSHA": "c2049234ddde452dd863f31405e38c1a915c559f",
+      "result": "PASS",
+      "appearance": "dark",
+      "evidence": "UI-iPad-c204-focused.xcresult"
+    },
+    {
+      "name": "NotesSyncWave3UITests/testHebrewSettingsAndRecoveryControls",
+      "sourceSHA": "c2049234ddde452dd863f31405e38c1a915c559f",
+      "result": "PASS",
+      "appearance": "dark",
+      "evidence": "UI-iPad-c204-focused.xcresult"
+    }
+  ],
+  "remainingGates": {
+    "narrowIPadMultitaskingWindow": "NOT_RUN",
+    "notesListReminderEntry": "NOT_RUN",
+    "actualSwiftUIAppendQueueV7Readback": "NOT_RUN_ON_CURRENT_PRODUCT",
+    "physicalIPad": "NO_CONNECTED_DEVICE",
+    "actualNextcloudFileProviderAccount": "UNAVAILABLE",
+    "automaticBackgroundLockedContinuation": "NOT_ACCEPTED"
+  }
+}

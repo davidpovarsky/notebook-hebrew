@@ -1,0 +1,85 @@
+# Notebook completion ledger — 1 December 2026
+
+Scope: Asana Notebook project `1220940805360104`, including the separate
+Notebook × Pinkha managed-document experiment. Development takes place on
+Google Cloud. Apple-native validation/signing takes place on the existing Mac.
+This ledger distinguishes verified work from remaining acceptance.
+
+## Source ownership
+
+- Normal app candidate: `1f796bd52ef0009b290f84b51b926ca783e4ea79`
+- Tree: `510c58c72c3a01eb9deaf0f417869b23add25b72`
+- Branch: `codex/notebook-completion-20261201`
+- Google workspace: `/mnt/development/projects/notebook-completion-20261201`
+- The ongoing migration's historical checkouts were left untouched; a separate
+  clone was used for source changes.
+- Shared-storage changes stay on the experimental branches and are excluded
+  from the normal 1.5.1 candidate.
+- Conversation: `conv-32f6953d532d4ffd89202afb7ed87542`
+
+## Remaining-task matrix
+
+The starting project audit found 33 tasks: 17 complete and 16 open. All open task
+descriptions/comments/subtasks and relevant accepted evidence were read. Infrastructure
+and both research deliverables have since met their acceptance: **3 newly complete,
+13 of the original open tasks still awaiting remaining gates**.
+
+| Asana task | Current result | Remaining acceptance |
+| --- | --- | --- |
+| [Infrastructure/Heartbeat](https://app.asana.com/0/0/1220973251738856) | **Completed**. Fresh Google report acknowledged; stale registration blocker removed. | None for this infrastructure task. |
+| [Reminder/outline UI](https://app.asana.com/0/0/1220973364503539) | Prior light iPad/iPhone passes retained; new English/Hebrew portrait/landscape checks **PASS in dark appearance**. | Notes-list entry and narrow multitasking iPad window. |
+| [File Provider/Nextcloud](https://app.asana.com/0/0/1220973374452024) | Existing picker/error and WebDAV results remain separate. | Real multiple picker selections, bookmark relaunch and unavailable parent folder. |
+| [Notes bridge](https://app.asana.com/0/0/1220973251738915) | Native Mac V7 evidence retained; newly signed, source-bound V7 imported and signed-pair ZIP published. | Physical permission/automation/interruption cases. |
+| [Wave 2 parent](https://app.asana.com/0/0/1220973323922384) | Child infrastructure blocker closed. | Remaining child acceptance above. |
+| [S03 checkpoint/ACK](https://app.asana.com/0/0/1220975988549833) | Engine controls and native mixed 3+1 checkpoint/replay receipts retained. | Full Files-chain interruption after ACK/before save, permission loss, force quit/reboot. |
+| [S04 orchestration](https://app.asana.com/0/0/1220992686258883) | Existing locking/fencing controls retained. | Real simultaneous/manual automations, delayed notification/late ACK and restart. |
+| [S05 notification continuation](https://app.asana.com/0/0/1220994928125428) | Original pinned iTorahShortcutsKit remains integrated. | Actual notification→automation→Shortcut chain and locked/background multi-run cases. |
+| [S06 Live Activity](https://app.asana.com/0/0/1220994928146852) | Previous actual OS active/stale observation retained. | Activity-surface Resume and complete visual/accessibility/locked acceptance. |
+| [S07 outgoing changes](https://app.asana.com/0/0/1220975988539945) | Selected-note/destination fix committed; **5/5 service tests pass**; native V7 create/append evidence retained. | UI chain and interrupted write/ACK retry cases, physical-device cases. |
+| [S09 system acceptance](https://app.asana.com/0/0/1220994928146599) | Final candidate build and **5 unique UI cases PASS**, with preserved initial failures and test-only correction. | Actual append UI, non-image attachment checks, new archive/TestFlight and physical receipts. |
+| [S11 physical iPad](https://app.asana.com/0/0/1220975988582793) | No physical device was registered in live preflight. | Install exact TestFlight candidate and run the required >100-note, interruption, notification, lock and Activity cases. |
+| [Wave 3 parent](https://app.asana.com/0/0/1220997607355509) | Accepted SDK/transport/design/delivery evidence preserved. | S03–S07, S09 and S11 remaining gates. |
+| [Pinto research](https://app.asana.com/0/0/1220996333108422) | **Completed**. Published source comparison, 52-file manifest and 22 actual-source checks, all PASS. | Research accepted; proposed implementation is explicitly separate. |
+| [MiniApps research](https://app.asana.com/0/0/1220996333778069) | **Completed**. Published Hanlin ownership/API/portability design and 14 synthetic checks, all PASS. | Research accepted; no production MiniApps or native-acceptance claim. |
+| [Notebook × Pinkha](https://app.asana.com/0/0/1221023840458267) | Native compile defect fixed; signed-tree/ACL/encryption-regression controls and product server compilation passed on isolated candidate. | Exact current1742 source has now been recovered and all hashes verified; current-overlay HTTP creation, authenticated app/editor integration and cross-app acceptance remain. |
+
+## New normal-app correction
+
+The settings view previously cached a source identity without a selection-keyed
+refresh, and the copy action fetched its title after asynchronous document staging.
+The new path captures the selected document/title, holds the destination during
+copy staging, resolves the source identity again for append and rejects unmanaged
+notes. Context changes clear the draft. Accessible identifiers support direct UI
+checks without substituting SDK calls for user interaction.
+
+The service suite passed five tests on `088000386345e6b97bea43a6951957dc39be0b7e`.
+Service/test bytes are unchanged in the final candidate. The later UI draft-clear
+line and version/release changes are validated separately.
+
+## Research delivery
+
+Both accepted reports and reproducible proofs are published at
+[`38c750a438dc184ca08c709feb5c78ec9dedbc4d`](https://github.com/davidpovarsky/notebook-hebrew/tree/38c750a438dc184ca08c709feb5c78ec9dedbc4d/Documentation/Research).
+The research lane inspected pinned Pinto, Notebook and Hanlin source, preserved
+license distinctions, and tested actual pure source helpers separately from a
+synthetic single-process artifact contract. The existing 22 + 14 successful checks
+were reused without duplicate retesting during integration. These results do not
+assert that MiniApps have been embedded or accepted on Apple devices.
+
+## Environment facts
+
+The live Google development host and the canonical Notebook Heartbeat project were
+verified. The root report was acknowledged as run
+`chat-9707c5fb6eea4428b99f3bdb07024ddc`. Each real worker has its own report identity.
+
+Initial free-space observations were approximately 118 GiB on Google and 26 GiB
+on the Mac. They are observations, not fixed reserves or claims of space recovered
+by this run. The old Shortcuts large-data sharing setting was restored through its
+actual settings UI from 1 to its original 0 and verified.
+
+## Evidence rules
+
+A compilation is not app interaction; an adapter test is not cross-app acceptance;
+an uploaded build is not a physical-iPad pass. The historical 10,000-note writer
+watchdog timeout and Hebrew readiness timeout retain their original classifications.
+No task is completed solely because it has been assigned to a worker.

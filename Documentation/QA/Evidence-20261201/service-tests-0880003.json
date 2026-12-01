@@ -1,0 +1,26 @@
+{
+  "state": "PASSED",
+  "exitCode": 0,
+  "sourceSHA": "088000386345e6b97bea43a6951957dc39be0b7e",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/notebook-native-088000386345-20261201/Packages/NotebookKit",
+    "--scratch-path",
+    "/Users/m1/caches/NotebookHebrewPackageBuild",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--jobs",
+    "4",
+    "--filter",
+    "AppleNotesSyncServiceTests"
+  ],
+  "startedAt": "2026-12-01T00:33:16.900157+00:00",
+  "finishedAt": "2026-12-01T00:34:42.757715+00:00",
+  "freeBefore": 23163289600,
+  "freeAfter": 23122010112,
+  "log": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/service-tests-0880003.log",
+  "logSHA256": "68f18fb25d35f5d130d079b4d1dc9c9d89e07d7200613071e8857bfb86bb5454",
+  "summary": "Test Suite 'Selected tests' started at 2026-12-01 01:34:42.116.\nTest Suite 'NotebookKitTests.xctest' started at 2026-12-01 01:34:42.117.\nTest Suite 'AppleNotesSyncServiceTests' started at 2026-12-01 01:34:42.117.\nTest Case '-[NotebookKitTests.AppleNotesSyncServiceTests testAppendRejectsUnmanagedSelectionAndReleasesBusyState]' passed (0.022 seconds).\nTest Case '-[NotebookKitTests.AppleNotesSyncServiceTests testAppendResolvesSelectedDocumentInCurrentDestination]' passed (0.050 seconds).\nTest Case '-[NotebookKitTests.AppleNotesSyncServiceTests testCopyStagingKeepsDestinationAndSelectedContents]' passed (0.012 seconds).\nTest Case '-[NotebookKitTests.AppleNotesSyncServiceTests testReturningToDestinationAndCanonicalAliasesReuseItsCheckpoint]' passed (0.027 seconds).\nTest Case '-[NotebookKitTests.AppleNotesSyncServiceTests testStagingHoldsConnectionAndPreventsConfigurationSwitch]' passed (0.013 seconds).\nTest Suite 'AppleNotesSyncServiceTests' passed at 2026-12-01 01:34:42.241.\n\t Executed 5 tests, with 0 failures (0 unexpected) in 0.123 (0.124) seconds\nTest Suite 'NotebookKitTests.xctest' passed at 2026-12-01 01:34:42.241.\n\t Executed 5 tests, with 0 failures (0 unexpected) in 0.123 (0.124) seconds\nTest Suite 'Selected tests' passed at 2026-12-01 01:34:42.241.\n\t Executed 5 tests, with 0 failures (0 unexpected) in 0.123 (0.125) seconds"
+}
