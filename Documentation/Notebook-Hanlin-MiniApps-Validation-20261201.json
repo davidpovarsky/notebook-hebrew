@@ -50,5 +50,45 @@
     "Host entitlement and original runtime integration",
     "Inline persistent placement and instance restoration",
     "Physical device and three-app acceptance owned by PRO-03"
-  ]
+  ],
+  "followUpRuns": [
+    {
+      "sourceSHA": "641446d1e467936617c8de9c4a4b80ab648caa0f",
+      "changedCommit": "05f5d94",
+      "hanlinSourceSHA": "2d1a67aa3f79d92c9ae7db2380827f8b01adff60",
+      "scope": "Exact original consumer source and actual bridge, one Unicode boundary control. No UI or app gate. Prior9 native controls retained.",
+      "sourceFiles": [
+        {
+          "path": "Sources/NotebookHanlinMiniApps/NotebookMiniAppConsumer.swift",
+          "sha256": "a11b2c1864167ade6d5d10138727e2b7330f14bb837a7fb104c8c015fa6bd4a7"
+        },
+        {
+          "path": "Tests/NotebookHanlinMiniAppsTests/NotebookMiniAppTests.swift",
+          "sha256": "9533acfa0308338426130577c9a0b31ffffc74aa2a181af9892d6e9d3225ea6d"
+        }
+      ],
+      "command": [
+        "swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-hanlin-unicode-641446d-20261201/harness",
+        "--scratch-path",
+        "/Users/m1/caches/DerivedData/notebook-pro01-miniapps-unicode",
+        "--filter",
+        "NotebookMiniAppTests.testCanonicallyEquivalentIdentitiesCannotCrossResultFence"
+      ],
+      "startedAt": "2026-12-01T15:19:26.625520+00:00",
+      "state": "passed",
+      "exitCode": 0,
+      "elapsedSeconds": 16.397430583000002,
+      "endedAt": "2026-12-01T15:19:43.023190+00:00",
+      "logSHA256": "51b4ca8f3256da1e52d7ff62028113c021dad14d46e56e3310443041b37f6374",
+      "sourceInputsVerifiedAgainstGit": true,
+      "tests": 1,
+      "failures": 0
+    }
+  ],
+  "distinctAcceptedControls": 10
 }
