@@ -49,7 +49,7 @@ private final class NotebookManagedWorkspaceCoordinator {
     /// A present nil is an explicit discard/verified-success tombstone. It must
     /// override older disk data if that tombstone's local flush was interrupted.
     private struct CachedRecovery { let value: ManagedNotebookRecovery? }
-    private enum CompositionFailure: Error { case staleOwner, unresolvedOwnerChange, recoveryUnavailable }
+    private enum CompositionFailure: Error { case staleOwner, unresolvedOwnerChange, recoveryUnavailable, incompatibleRecovery }
 
     private(set) var presentation: PinkhaEmbeddedAnyPresentation?
     private(set) var activeMount: NotebookManagedWorkspaceMount?
@@ -171,7 +171,11 @@ private final class NotebookManagedWorkspaceCoordinator {
                     nextCursor: page.nextCursor)
             },
             pendingCreations: {
-                try await owner.pendingCreations().map { .init(id: $0.creationID, objectID: $0.objectID) }
+                try await owner.pendingCreations().map { item in
+                    guard ["pinkha-managed-document-workflow/v1", "pinkha-managed-document-creation-v2"]
+                        .contains(item.contract) else { throw CompositionFailure.incompatibleRecovery }
+                    return .init(id: item.creationID, objectID: item.objectID, contract: item.contract)
+                }
             },
             prepareCreation: { intent in try await persistence.prepareCreation(intent) },
             abortPreparedCreation: { intent in await persistence.abortPreparedCreation(intent) },
@@ -180,7 +184,8 @@ private final class NotebookManagedWorkspaceCoordinator {
                                                      initialParagraph: intent.initialParagraph)
                 return .init(scope: scope, creationID: receipt.creationID,
                     document: .init(objectID: receipt.objectID, title: intent.title),
-                    firstParagraphID: receipt.firstParagraphID)
+                    firstParagraphID: receipt.firstParagraphID,
+                    state: try Self.recoveryState(receipt.state.rawValue))
             },
             reconcile: { intent in
                 guard let receipt = try await owner.reconcile(
@@ -189,7 +194,24 @@ private final class NotebookManagedWorkspaceCoordinator {
                 }
                 return .verified(.init(scope: scope, creationID: receipt.creationID,
                     document: .init(objectID: receipt.objectID, title: intent.title),
-                    firstParagraphID: receipt.firstParagraphID))
+                    firstParagraphID: receipt.firstParagraphID,
+                    state: try Self.recoveryState(receipt.state.rawValue)))
+            },
+            creationRecovery: { id in
+                let result = try await owner.creationRecovery(creationID: id)
+                return .init(scope: scope, creationID: result.creationID,
+                    state: try Self.recoveryState(result.state.rawValue),
+                    objectID: result.objectID, firstParagraphID: result.firstParagraphID)
+            },
+            resumeOriginalCreation: { intent in
+                // The real facade rechecks its protected input fingerprint and
+                // current native partial state. This never calls fresh create.
+                let receipt = try await owner.resumeOriginalCreation(creationID: intent.id,
+                    title: intent.title, initialParagraph: intent.initialParagraph)
+                return .init(scope: scope, creationID: receipt.creationID,
+                    document: .init(objectID: receipt.objectID, title: intent.title),
+                    firstParagraphID: receipt.firstParagraphID,
+                    state: try Self.recoveryState(receipt.state.rawValue))
             })
         let controller = ManagedNotebookWorkspaceController(operations: operations)
         let mount = NotebookManagedWorkspaceMount(owner: owner, controller: controller, persistence: persistence)
@@ -221,6 +243,13 @@ private final class NotebookManagedWorkspaceCoordinator {
             self.recoveries.removeValue(forKey: key)
         }
         return try await finishAttachment(mount)
+    }
+
+    private nonisolated static func recoveryState(_ raw: String) throws -> ManagedNotebookWorkspaceOperations.CreationRecoveryState {
+        guard let state = ManagedNotebookWorkspaceOperations.CreationRecoveryState(rawValue: raw) else {
+            throw CompositionFailure.incompatibleRecovery
+        }
+        return state
     }
 
     private func finishAttachment(_ mount: NotebookManagedWorkspaceMount) async throws -> NotebookManagedWorkspaceMount {

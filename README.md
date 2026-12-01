@@ -10,6 +10,10 @@ Localization source lives in `Tools/Localization/*-he.json`; run `python3 Tools/
 
 **Validation and delivery:** build **1.5.0 (2026112904)** has a verified signed IPA, upload state **COMPLETE**, App Store Connect state **VALID**, and internal TestFlight state **IN_BETA_TESTING** in the existing test group (29 November 2026). See the [1.5.0 delivery and acceptance report](Documentation/Notes-Sync-1.5.0-Release.md) for exact source, evidence and open device gates. Earlier [storage/sync](Documentation/Storage-Sync-1.4.0.md) and [localization](Documentation/Hebrew-Localization.md) reports remain available.
 
+## Managed workspace experiment
+
+The isolated shared-document experiment adds a read-only check for interrupted creation and a separate, explicit continuation of the original request. It preserves saved input, refuses automatic duplicate creation, and reads current content when the document has changed. The workflow uses the existing authenticated Pinkha owner and an explicitly qualified one-runtime profile; server-readable storage requires acknowledgement and synthetic content. See the [v2 creation-recovery contract and pending acceptance](Experiments/ManagedWorkspace/CREATION-RECOVERY-V2.md). This opt-in branch is not the shipped TestFlight build; Apple and two-app acceptance remain separately recorded.
+
 ## Sync and storage improvements
 
 The 1.5.0 candidate adds resumable batches of at most 100 notes, a saved checkpoint, real Live Activity progress and safe continuation through the shared iTorahShortcutsKit. The reusable NotesSyncKit package keeps engine logic out of the Shortcut. See the [wave-3 architecture and release record](Documentation/Notes-Sync-Wave3.md) and [updated Shortcut installation](Documentation/Notebook-Sync-Shortcuts-v2.md). The signed TestFlight candidate is available; physical-device acceptance remains separate and open.

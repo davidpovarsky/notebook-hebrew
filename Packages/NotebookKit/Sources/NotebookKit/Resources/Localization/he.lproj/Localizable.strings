@@ -121,6 +121,7 @@
 "Allow notifications for Notebook in Settings to use automatic continuation." = "כדי להשתמש בהמשך אוטומטי, אפשרו התראות למחברת בהגדרות המכשיר.";
 "Allow notifications in Settings first." = "יש לאפשר התראות בהגדרות.";
 "An attachment is too large or has an unsafe path." = "קובץ מצורף גדול מדי או שהנתיב שלו אינו בטוח.";
+"An earlier creation is still recorded in this Space. Check its saved status without sending another creation." = "יצירה קודמת עדיין רשומה במרחב הזה. אפשר לבדוק את מצבה השמור בלי לשלוח בקשת יצירה נוספת.";
 "An earlier creation is still recorded in this Space. Refresh to check its status. A replacement request will not be sent." = "קיימת במרחב הזה יצירה קודמת שטרם אושרה. אפשר לרענן כדי לבדוק את מצבה. לא תישלח בקשה חלופית.";
 "An earlier save may have completed. Compare the current paragraph with your retained text before saving again." = "ייתכן ששמירה קודמת הושלמה. השוו את הפסקה העדכנית לטקסט שנשמר אצלכם לפני שמירה נוספת.";
 "An export folder is only needed for files saved by another shortcut." = "תיקיית ייצוא נחוצה רק לקבצים שנשמרו באמצעות קיצור אחר.";
@@ -262,6 +263,7 @@
 "Continue" = "המשך";
 "Continue after saved checkpoint" = "המשך לאחר שמירת נקודת ההמשך";
 "Continue automatically between batches" = "המשך אוטומטי בין סבבים";
+"Continue only the remaining steps of the saved request, using its exact original input." = "יש להמשיך רק את השלבים שנותרו בבקשה השמורה, תוך שימוש בטקסט המקורי המדויק.";
 "Copied" = "הועתק";
 "Copied “%@”" = "״%@״ הועתק";
 "Copy" = "העתקה";
@@ -283,6 +285,7 @@
 "Created at" = "נוצר ב־";
 "Creation and explicit append are supported. Replacing an existing Notes body, moving shared notes and automatic deletion are not enabled." = "אפשר ליצור פתקים ולהוסיף טקסט לסופם. החלפת תוכן של פתק קיים, העברת פתקים משותפים ומחיקה אוטומטית אינן מופעלות.";
 "Creation could not be confirmed. Check whether the earlier request completed." = "לא ניתן לאשר שהמסמך נוצר. יש לבדוק אם הבקשה הקודמת הושלמה.";
+"Creation status could not be read. The saved request has not been replaced." = "לא ניתן לקרוא את מצב היצירה. הבקשה השמורה לא הוחלפה.";
 "Current Location" = "המיקום הנוכחי";
 "Current paragraph" = "הפסקה הנוכחית";
 "Custom Shortcuts actions" = "פעולות קיצורים מותאמות";
@@ -5038,6 +5041,7 @@
 "No places found." = "לא נמצאו מקומות.";
 "No recent update" = "לא התקבל עדכון לאחרונה";
 "No recent update does not mean the shortcut has stopped. Check it before recovering the batch." = "היעדר עדכון אינו אומר שהקיצור נעצר. בדקו אותו לפני חידוש הסבב.";
+"No saved record was found on this device. The earlier result is still unknown; a new request will not be sent." = "לא נמצא רישום שמור במכשיר הזה. תוצאת הבקשה הקודמת עדיין אינה ידועה; לא תישלח בקשה חדשה.";
 "Noon" = "צהריים";
 "Normal" = "רגילה";
 "Not Done" = "לא בוצע";
@@ -5273,6 +5277,7 @@
 "Resume Sync" = "המשך סנכרון";
 "Resume interrupted send" = "המשך שליחה שנקטעה";
 "Resume note sync" = "המשך סנכרון הפתקים";
+"Resume original creation" = "המשך היצירה המקורית";
 "Resume sync" = "המשך סנכרון";
 "Retained text" = "הטקסט שנשמר כאן";
 "Retry local draft recovery" = "ניסיון חוזר לשחזור הטיוטה המקומית";
@@ -5746,6 +5751,7 @@
 "The bridge returns routing data; the Apple Run Shortcut action performs the execution." = "הגשר מחזיר את נתוני הניתוב; הפעולה המובנית של אפל מפעילה את הקיצור.";
 "The configured file or byte limit was exceeded." = "חריגה ממגבלת הקבצים או הנפח.";
 "The continuation request needs attention. Run the Notes shortcut directly or try Resume again." = "בקשת ההמשך דורשת בדיקה. הפעילו את קיצור הפתקים ישירות או נסו שוב להמשיך.";
+"The current document could not be shown yet. Your retained input is still available." = "עדיין לא ניתן להציג את המסמך העדכני. הטקסט המקורי ששמרתם עדיין זמין.";
 "The document identity could not be confirmed." = "לא ניתן לאמת את זהות המסמך.";
 "The document list could not be refreshed. Previously shown items may be out of date." = "לא ניתן לרענן את רשימת המסמכים. ייתכן שהפריטים שהוצגו קודם אינם עדכניים.";
 "The export contains an unsafe file path." = "הייצוא מכיל נתיב קובץ שאינו בטוח.";
@@ -5755,6 +5761,7 @@
 "The export manifest is invalid or contains duplicate identities." = "רשימת הייצוא אינה תקינה או מכילה מזהים כפולים.";
 "The file changed during synchronization. Both versions have been kept; try again." = "הקובץ השתנה במהלך הסנכרון. הגרסאות הקיימות נשמרו; נסו שוב.";
 "The file isn’t there any more, or the app it comes from doesn’t give it now." = "הקובץ כבר לא קיים, או שהאפליקציה שממנה הגיע אינה מספקת גישה אליו כרגע.";
+"The first paragraph from this creation was deleted. The original creation cannot be resumed or recreated." = "הפסקה הראשונה שנוצרה בבקשה זו נמחקה. לא ניתן להמשיך את היצירה המקורית או ליצור אותה מחדש.";
 "The folder couldn’t be made." = "לא ניתן היה ליצור את התיקייה.";
 "The handwritten note couldn’t be made." = "לא ניתן היה ליצור את הפתק בכתב יד.";
 "The highlight couldn’t be saved in “%@”." = "לא ניתן היה לשמור את ההדגשה ב־״%@״.";
@@ -5762,7 +5769,12 @@
 "The name “%@” is already taken." = "השם ״%@״ כבר נמצא בשימוש.";
 "The note batch does not match its reserved identities." = "מנת הפתקים אינה תואמת לפריטים שהוקצו לה.";
 "The note couldn’t be made." = "לא ניתן היה ליצור את הפתק.";
+"The original creation completed. Read the current document to inspect its content." = "היצירה המקורית הושלמה. קראו את המסמך העדכני כדי לבדוק את תוכנו.";
+"The original creation is only partly stored. You can explicitly continue it with the exact retained title and paragraph." = "רק חלק משלבי היצירה המקורית נשמרו. אפשר לבחור במפורש להמשיך בעזרת הכותרת והפסקה המקוריות שנשמרו.";
+"The original creation no longer matches this document's history. Keep or copy your retained text; this request cannot resume." = "היצירה המקורית אינה תואמת עוד להיסטוריית המסמך. שמרו או העתיקו את הטקסט שלכם; לא ניתן להמשיך בקשה זו.";
+"The original document was deleted. It will not be restored by checking or resuming this creation." = "המסמך המקורי נמחק. בדיקת היצירה או ניסיון להמשיך אותה לא ישחזרו אותו.";
 "The original paragraph is no longer available for editing. Keep or copy the retained text before discarding it." = "הפסקה המקורית אינה זמינה עוד לעריכה. יש לשמור או להעתיק את הטקסט שנשאר כאן לפני מחיקתו.";
+"The original title and paragraph are not available locally. Status can be checked, but missing input is never reconstructed or sent." = "הכותרת והפסקה המקוריות אינן זמינות במכשיר. אפשר לבדוק את המצב, אך טקסט חסר אינו נבנה מחדש ואינו נשלח.";
 "The pictures couldn’t be put on the page." = "לא ניתן להוסיף את התמונות לעמוד.";
 "The place is kept, but your iPhone can’t remind you there. Allow Notebook to use your location in Settings › Apps › Notebook › Location." = "המקום נשמר, אבל ה־iPhone לא יכול להזכיר לך שם. יש לאפשר למחברת גישה למיקום בהגדרות › אפליקציות › מחברת › מיקום.";
 "The previous shortcut has ended — resume" = "הקיצור הקודם הסתיים — להמשיך";
@@ -5790,6 +5802,8 @@
 "This build of Notebook has no App Group to keep it in." = "השמירה המשותפת אינה זמינה בגרסה זו של מחברת.";
 "This change has already been acknowledged." = "כבר התקבל אישור לביצוע השינוי הזה.";
 "This destination is linked to a different Notes source." = "תיקיית היעד הזו מקושרת למקור פתקים אחר.";
+"This document was created and later changed. Current content is read afresh; the original text will not be applied again." = "המסמך נוצר ולאחר מכן השתנה. תוכנו העדכני נקרא מחדש; הטקסט המקורי לא יוחל עליו שוב.";
+"This earlier request uses the previous creation format. It can be checked with its retained input, but cannot be resumed as a new request." = "בקשה קודמת זו משתמשת בתבנית היצירה הקודמת. אפשר לבדוק אותה בעזרת הטקסט השמור, אך לא להמשיך אותה כבקשה חדשה.";
 "This folder exceeds the synchronization limit. Choose a smaller folder; individual files must be under 64 MB." = "התיקייה חורגת ממגבלת הסנכרון. בחרו תיקייה קטנה יותר; גודל כל קובץ חייב להיות קטן מ־64 מגה־בייט.";
 "This formula couldn't be read. Click to edit it." = "לא ניתן לפענח את הנוסחה. לחיצה תאפשר לערוך אותה.";
 "This is retained local text. Read the current document, then choose whether to restore it as a draft. Nothing is sent automatically." = "זהו טקסט שנשמר לשחזור מקומי. קראו את המסמך העדכני, ואז בחרו אם לשחזר אותו כטיוטה. דבר לא נשלח אוטומטית.";

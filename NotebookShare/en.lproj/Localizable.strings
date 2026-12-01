@@ -121,6 +121,7 @@
 "Allow notifications for Notebook in Settings to use automatic continuation." = "Allow notifications for Notebook in Settings to use automatic continuation.";
 "Allow notifications in Settings first." = "Allow notifications in Settings first.";
 "An attachment is too large or has an unsafe path." = "An attachment is too large or has an unsafe path.";
+"An earlier creation is still recorded in this Space. Check its saved status without sending another creation." = "An earlier creation is still recorded in this Space. Check its saved status without sending another creation.";
 "An earlier creation is still recorded in this Space. Refresh to check its status. A replacement request will not be sent." = "An earlier creation is still recorded in this Space. Refresh to check its status. A replacement request will not be sent.";
 "An earlier save may have completed. Compare the current paragraph with your retained text before saving again." = "An earlier save may have completed. Compare the current paragraph with your retained text before saving again.";
 "An export folder is only needed for files saved by another shortcut." = "An export folder is only needed for files saved by another shortcut.";
@@ -262,6 +263,7 @@
 "Continue" = "Continue";
 "Continue after saved checkpoint" = "Continue after saved checkpoint";
 "Continue automatically between batches" = "Continue automatically between batches";
+"Continue only the remaining steps of the saved request, using its exact original input." = "Continue only the remaining steps of the saved request, using its exact original input.";
 "Copied" = "Copied";
 "Copied “%@”" = "Copied “%@”";
 "Copy" = "Copy";
@@ -283,6 +285,7 @@
 "Created at" = "Created at";
 "Creation and explicit append are supported. Replacing an existing Notes body, moving shared notes and automatic deletion are not enabled." = "Creation and explicit append are supported. Replacing an existing Notes body, moving shared notes and automatic deletion are not enabled.";
 "Creation could not be confirmed. Check whether the earlier request completed." = "Creation could not be confirmed. Check whether the earlier request completed.";
+"Creation status could not be read. The saved request has not been replaced." = "Creation status could not be read. The saved request has not been replaced.";
 "Current Location" = "Current Location";
 "Current paragraph" = "Current paragraph";
 "Custom Shortcuts actions" = "Custom Shortcuts actions";
@@ -5038,6 +5041,7 @@
 "No places found." = "No places found.";
 "No recent update" = "No recent update";
 "No recent update does not mean the shortcut has stopped. Check it before recovering the batch." = "No recent update does not mean the shortcut has stopped. Check it before recovering the batch.";
+"No saved record was found on this device. The earlier result is still unknown; a new request will not be sent." = "No saved record was found on this device. The earlier result is still unknown; a new request will not be sent.";
 "Noon" = "Noon";
 "Normal" = "Normal";
 "Not Done" = "Not Done";
@@ -5273,6 +5277,7 @@
 "Resume Sync" = "Resume Sync";
 "Resume interrupted send" = "Resume interrupted send";
 "Resume note sync" = "Resume note sync";
+"Resume original creation" = "Resume original creation";
 "Resume sync" = "Resume sync";
 "Retained text" = "Retained text";
 "Retry local draft recovery" = "Retry local draft recovery";
@@ -5746,6 +5751,7 @@
 "The bridge returns routing data; the Apple Run Shortcut action performs the execution." = "The bridge returns routing data; the Apple Run Shortcut action performs the execution.";
 "The configured file or byte limit was exceeded." = "The configured file or byte limit was exceeded.";
 "The continuation request needs attention. Run the Notes shortcut directly or try Resume again." = "The continuation request needs attention. Run the Notes shortcut directly or try Resume again.";
+"The current document could not be shown yet. Your retained input is still available." = "The current document could not be shown yet. Your retained input is still available.";
 "The document identity could not be confirmed." = "The document identity could not be confirmed.";
 "The document list could not be refreshed. Previously shown items may be out of date." = "The document list could not be refreshed. Previously shown items may be out of date.";
 "The export contains an unsafe file path." = "The export contains an unsafe file path.";
@@ -5755,6 +5761,7 @@
 "The export manifest is invalid or contains duplicate identities." = "The export manifest is invalid or contains duplicate identities.";
 "The file changed during synchronization. Both versions have been kept; try again." = "The file changed during synchronization. Both versions have been kept; try again.";
 "The file isn’t there any more, or the app it comes from doesn’t give it now." = "The file isn’t there any more, or the app it comes from doesn’t give it now.";
+"The first paragraph from this creation was deleted. The original creation cannot be resumed or recreated." = "The first paragraph from this creation was deleted. The original creation cannot be resumed or recreated.";
 "The folder couldn’t be made." = "The folder couldn’t be made.";
 "The handwritten note couldn’t be made." = "The handwritten note couldn’t be made.";
 "The highlight couldn’t be saved in “%@”." = "The highlight couldn’t be saved in “%@”.";
@@ -5762,7 +5769,12 @@
 "The name “%@” is already taken." = "The name “%@” is already taken.";
 "The note batch does not match its reserved identities." = "The note batch does not match its reserved identities.";
 "The note couldn’t be made." = "The note couldn’t be made.";
+"The original creation completed. Read the current document to inspect its content." = "The original creation completed. Read the current document to inspect its content.";
+"The original creation is only partly stored. You can explicitly continue it with the exact retained title and paragraph." = "The original creation is only partly stored. You can explicitly continue it with the exact retained title and paragraph.";
+"The original creation no longer matches this document's history. Keep or copy your retained text; this request cannot resume." = "The original creation no longer matches this document's history. Keep or copy your retained text; this request cannot resume.";
+"The original document was deleted. It will not be restored by checking or resuming this creation." = "The original document was deleted. It will not be restored by checking or resuming this creation.";
 "The original paragraph is no longer available for editing. Keep or copy the retained text before discarding it." = "The original paragraph is no longer available for editing. Keep or copy the retained text before discarding it.";
+"The original title and paragraph are not available locally. Status can be checked, but missing input is never reconstructed or sent." = "The original title and paragraph are not available locally. Status can be checked, but missing input is never reconstructed or sent.";
 "The pictures couldn’t be put on the page." = "The pictures couldn’t be put on the page.";
 "The place is kept, but your iPhone can’t remind you there. Allow Notebook to use your location in Settings › Apps › Notebook › Location." = "The place is kept, but your iPhone can’t remind you there. Allow Notebook to use your location in Settings › Apps › Notebook › Location.";
 "The previous shortcut has ended — resume" = "The previous shortcut has ended — resume";
@@ -5790,6 +5802,8 @@
 "This build of Notebook has no App Group to keep it in." = "This build of Notebook has no App Group to keep it in.";
 "This change has already been acknowledged." = "This change has already been acknowledged.";
 "This destination is linked to a different Notes source." = "This destination is linked to a different Notes source.";
+"This document was created and later changed. Current content is read afresh; the original text will not be applied again." = "This document was created and later changed. Current content is read afresh; the original text will not be applied again.";
+"This earlier request uses the previous creation format. It can be checked with its retained input, but cannot be resumed as a new request." = "This earlier request uses the previous creation format. It can be checked with its retained input, but cannot be resumed as a new request.";
 "This folder exceeds the synchronization limit. Choose a smaller folder; individual files must be under 64 MB." = "This folder exceeds the synchronization limit. Choose a smaller folder; individual files must be under 64 MB.";
 "This formula couldn't be read. Click to edit it." = "This formula couldn't be read. Click to edit it.";
 "This is retained local text. Read the current document, then choose whether to restore it as a draft. Nothing is sent automatically." = "This is retained local text. Read the current document, then choose whether to restore it as a draft. Nothing is sent automatically.";

@@ -24,8 +24,16 @@ public struct ManagedNotebookWorkspaceView: View {
                     if let draft = controller.recoveredDraft {
                         ManagedNotebookDraftRecoveryView(controller: controller, draft: draft)
                     } else if let editor = controller.selectedEditor {
-                        ManagedNotebookDocumentEditor(controller: editor)
-                            .id(editor.objectID)
+                        VStack(spacing: 0) {
+                            if let recovered = controller.lastRecoveredCreation,
+                               recovered.objectID == editor.objectID, recovered.state == .completeModified {
+                                ManagedNotebookCreationRecoveryStatus(state: recovered.state,
+                                                                      originalInputAvailable: true)
+                                    .padding()
+                            }
+                            ManagedNotebookDocumentEditor(controller: editor)
+                                .id(editor.objectID)
+                        }
                     } else {
                         ContentUnavailableView(
                             String(localized: "Choose a managed document", bundle: .module),
@@ -117,23 +125,53 @@ public struct ManagedNotebookWorkspaceView: View {
 
             if !controller.priorCreations.isEmpty {
                 Section(String(localized: "Unconfirmed creations", bundle: .module)) {
-                    Text(String(localized: "An earlier creation is still recorded in this Space. Refresh to check its status. A replacement request will not be sent.", bundle: .module))
+                    Text(String(localized: "An earlier creation is still recorded in this Space. Check its saved status without sending another creation.", bundle: .module))
                         .font(.footnote)
                     ForEach(controller.priorCreations) { pending in
-                        if let objectID = pending.objectID {
-                            Button(String(localized: "Read known document", bundle: .module)) {
-                                Task {
-                                    await controller.open(.init(
-                                        objectID: objectID,
-                                        title: String(localized: "Unconfirmed creation", bundle: .module)))
+                        VStack(alignment: .leading, spacing: 12) {
+                            if controller.checkingPriorCreationID == pending.id {
+                                ProgressView(String(localized: "Verifying document creation…", bundle: .module))
+                            } else {
+                                Button(String(localized: "Check earlier creation", bundle: .module)) {
+                                    Task { await controller.checkPriorCreation(pending.id) }
                                 }
+                                .disabled(!controller.canCheckPriorCreation(pending.id))
+                                .accessibilityIdentifier("managed.creation.check-prior")
                             }
-                            .disabled(controller.isCreating || controller.selectedEditor?.phase == .saving
-                                      || controller.recoveredDraft != nil)
-                        } else {
-                            Label(String(localized: "The document identity could not be confirmed.", bundle: .module),
-                                  systemImage: "questionmark.folder")
+                            if controller.priorCreationChecksFailed.contains(pending.id) {
+                                Text(String(localized: "Creation status could not be read. The saved request has not been replaced.", bundle: .module))
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                            if let result = controller.priorCreationRecoveries[pending.id] {
+                                ManagedNotebookCreationRecoveryStatus(
+                                    state: result.state,
+                                    originalInputAvailable: controller.creation?.id == pending.id)
+                            }
+                            if let objectID = controller.priorCreationRecoveries[pending.id]?.objectID ?? pending.objectID,
+                               controller.priorCreationRecoveries[pending.id]?.state != .deleted {
+                                Button(String(localized: "Read current document", bundle: .module)) {
+                                    Task {
+                                        await controller.open(.init(
+                                            objectID: objectID,
+                                            title: String(localized: "Unconfirmed creation", bundle: .module)))
+                                    }
+                                }
+                                .disabled(controller.isCreating || controller.selectedEditor?.phase == .saving
+                                          || controller.recoveredDraft != nil)
+                                .accessibilityIdentifier("managed.creation.read-prior")
+                            } else if controller.priorCreationRecoveries[pending.id] == nil {
+                                Label(String(localized: "The document identity could not be confirmed.", bundle: .module),
+                                      systemImage: "questionmark.folder")
+                            }
+                            if controller.creation?.id == pending.id {
+                                Button(String(localized: "Review document creation", bundle: .module)) {
+                                    creationSheet = .init(id: pending.id)
+                                }
+                                .accessibilityIdentifier("managed.creation.review-prior")
+                            }
                         }
+                        .accessibilityElement(children: .contain)
                     }
                     Text(String(localized: "Earlier creation status comes from the native journal. Only a matching local draft can restore its title and paragraph; missing text is never reconstructed or resent.", bundle: .module))
                         .font(.footnote)
@@ -224,7 +262,9 @@ private struct ManagedNotebookCreationView: View {
                                            systemImage: "person.crop.circle.badge.xmark")
                 }
             }
-            .navigationTitle(String(localized: "New managed document", bundle: .module))
+            .navigationTitle(controller.creationPhase == .editing
+                ? String(localized: "New managed document", bundle: .module)
+                : String(localized: "Review document creation", bundle: .module))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Close", bundle: .module)) { dismiss() }
@@ -255,22 +295,33 @@ private struct ManagedNotebookCreationView: View {
     private var creationForm: some View {
         Form {
             Section {
-                TextField(String(localized: "Title", bundle: .module), text: Binding(
-                    get: { controller.creation?.title ?? "" },
-                    set: { controller.updateCreation(title: $0, initialParagraph: controller.creation?.initialParagraph ?? "") }))
-                    .accessibilityIdentifier("managed.creation.title")
-                TextEditor(text: Binding(
-                    get: { controller.creation?.initialParagraph ?? "" },
-                    set: { controller.updateCreation(title: controller.creation?.title ?? "", initialParagraph: $0) }))
-                    .frame(minHeight: 160)
-                    .accessibilityLabel(String(localized: "First paragraph", bundle: .module))
-                    .accessibilityIdentifier("managed.creation.paragraph")
+                if controller.creationPhase == .editing {
+                    TextField(String(localized: "Title", bundle: .module), text: Binding(
+                        get: { controller.creation?.title ?? "" },
+                        set: { controller.updateCreation(title: $0, initialParagraph: controller.creation?.initialParagraph ?? "") }))
+                        .accessibilityIdentifier("managed.creation.title")
+                    TextEditor(text: Binding(
+                        get: { controller.creation?.initialParagraph ?? "" },
+                        set: { controller.updateCreation(title: controller.creation?.title ?? "", initialParagraph: $0) }))
+                        .frame(minHeight: 160)
+                        .accessibilityLabel(String(localized: "First paragraph", bundle: .module))
+                        .accessibilityIdentifier("managed.creation.paragraph")
+                } else {
+                    LabeledContent(String(localized: "Title", bundle: .module)) {
+                        Text(verbatim: controller.creation?.title ?? "")
+                            .textSelection(.enabled)
+                            .accessibilityIdentifier("managed.creation.retained-title")
+                    }
+                    Text(verbatim: controller.creation?.initialParagraph ?? "")
+                        .textSelection(.enabled)
+                        .accessibilityLabel(String(localized: "First paragraph", bundle: .module))
+                        .accessibilityIdentifier("managed.creation.retained-paragraph")
+                }
             } header: {
                 Text(String(localized: "First paragraph", bundle: .module))
             } footer: {
                 Text(String(localized: "Use a title up to 512 bytes and a first paragraph up to 64 KiB. Existing rich blocks remain read-only in this experiment.", bundle: .module))
             }
-            .disabled(controller.creationPhase != .editing)
 
             switch controller.creationPhase {
             case .editing:
@@ -288,16 +339,37 @@ private struct ManagedNotebookCreationView: View {
                         confirmsDiscard = true
                     }
                 }
-            case .creating, .checking:
+            case .creating, .checking, .resuming:
                 ProgressView(String(localized: "Verifying document creation…", bundle: .module))
                     .accessibilityIdentifier("managed.creation.pending")
             case .uncertain:
                 Section {
-                    Text(String(localized: "Creation could not be confirmed. Check whether the earlier request completed.", bundle: .module))
+                    if let result = controller.creationRecoveryResult {
+                        ManagedNotebookCreationRecoveryStatus(state: result.state, originalInputAvailable: true)
+                        if result.state.isComplete {
+                            Text(String(localized: "The current document could not be shown yet. Your retained input is still available.", bundle: .module))
+                                .font(.footnote)
+                        }
+                    } else {
+                        Text(String(localized: "Creation could not be confirmed. Check whether the earlier request completed.", bundle: .module))
+                    }
                     Button(String(localized: "Check earlier creation", bundle: .module)) {
                         Task { await controller.checkCreation() }
                     }
                     .accessibilityIdentifier("managed.creation.reconcile")
+                    if controller.creationRecoveryResult?.canResumeOriginal == true {
+                        Text(String(localized: "Continue only the remaining steps of the saved request, using its exact original input.", bundle: .module))
+                            .font(.footnote)
+                        Toggle(String(localized: "I understand that the server can read this document.", bundle: .module),
+                               isOn: Binding(get: { controller.creationResumeAcknowledged },
+                                             set: { controller.acknowledgeOriginalResumeStorage($0) }))
+                            .accessibilityIdentifier("managed.creation.resume-consent")
+                        Button(String(localized: "Resume original creation", bundle: .module)) {
+                            Task { await controller.resumeOriginalCreation() }
+                        }
+                        .disabled(!controller.canResumeOriginalCreation || persistence?.canDispatch == false)
+                        .accessibilityIdentifier("managed.creation.resume-original")
+                    }
                 }
             case .idle:
                 EmptyView()
@@ -306,6 +378,50 @@ private struct ManagedNotebookCreationView: View {
     }
 }
 
+
+@MainActor
+private struct ManagedNotebookCreationRecoveryStatus: View {
+    let state: ManagedNotebookWorkspaceOperations.CreationRecoveryState
+    let originalInputAvailable: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label {
+                Text(message)
+            } icon: {
+                Image(systemName: state.isComplete ? "checkmark.circle" : "info.circle")
+            }
+            if state.canResumeOriginal && !originalInputAvailable {
+                Text(String(localized: "The original title and paragraph are not available locally. Status can be checked, but missing input is never reconstructed or sent.", bundle: .module))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("managed.creation.recovery-status")
+    }
+
+    private var message: String {
+        switch state {
+        case .legacyUnresolved:
+            String(localized: "This earlier request uses the previous creation format. It can be checked with its retained input, but cannot be resumed as a new request.", bundle: .module)
+        case .absent:
+            String(localized: "No saved record was found on this device. The earlier result is still unknown; a new request will not be sent.", bundle: .module)
+        case .rootPrepared, .rootStored, .bootstrapPrepared, .bootstrapStored, .paragraphPrepared:
+            String(localized: "The original creation is only partly stored. You can explicitly continue it with the exact retained title and paragraph.", bundle: .module)
+        case .complete:
+            String(localized: "The original creation completed. Read the current document to inspect its content.", bundle: .module)
+        case .completeModified:
+            String(localized: "This document was created and later changed. Current content is read afresh; the original text will not be applied again.", bundle: .module)
+        case .completeDeleted:
+            String(localized: "The first paragraph from this creation was deleted. The original creation cannot be resumed or recreated.", bundle: .module)
+        case .deleted:
+            String(localized: "The original document was deleted. It will not be restored by checking or resuming this creation.", bundle: .module)
+        case .obsolete:
+            String(localized: "The original creation no longer matches this document's history. Keep or copy your retained text; this request cannot resume.", bundle: .module)
+        }
+    }
+}
 
 @MainActor
 private struct ManagedNotebookDraftRecoveryView: View {

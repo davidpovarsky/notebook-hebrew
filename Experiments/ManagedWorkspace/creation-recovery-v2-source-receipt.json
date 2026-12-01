@@ -1,0 +1,111 @@
+{
+  "contract": "notebook-managed-creation-recovery-v2-source",
+  "publishedBase": "9ee9e3274ca9785a65a4ad5bea52889a9a69a58d",
+  "localBase": "5d8c650060247be7e49f0828235a29d64664b155",
+  "baseTree": "19e20ed099c9f831b5c1edae0256ef6652217bda",
+  "requiredPinkhaSource": "a1076ca71809806d6f7982ae4ac8cc35ca221416",
+  "requiredPinkhaTree": "d4288da201daa71da1c7952c734b7a8b3940ba63",
+  "requiredNativeSource": "8c5a92182101e265f0eac37c8737a4f0d92d3538",
+  "requiredNativeManifestSHA256": "d17898cb6e5c5e88b82d96982a806c9958f643898221d34f5bb13204e25bb852",
+  "newScenarioCount": 7,
+  "appleCompilation": "NOT_RUN",
+  "actualAppRuntime": "NOT_RUN",
+  "unchangedHistorical19": "Accepted at9ee; source bytes checked, no new execution claimed",
+  "unchangedFiles": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDocumentClient.swift",
+      "bytes": 9799,
+      "sha256": "a9550de37427b374e90159af8224ff593a946445cc624dda7fee444a51afba94"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDocumentController.swift",
+      "bytes": 11232,
+      "sha256": "212401094eeb59655ff4dd2f97bf89fe74c57ddcdc1ac7f0ae6eeb46214a6223"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDocumentEditor.swift",
+      "bytes": 14030,
+      "sha256": "bd92acdf54c4b7b02647b3d1534defc71f801b10a0ed262a917c6468bf0a86d5"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDraftPersistence.swift",
+      "bytes": 10570,
+      "sha256": "37e69492f627399cb3ab0151152808cb176c45748dc3f8ddd549ec522c192034"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDraftStore.swift",
+      "bytes": 22587,
+      "sha256": "b0ebac53d3fdb6adefa1aa7d21502ddee75e4b39dd8833f841c7340b30a93a13"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDraftRecovery.swift",
+      "bytes": 2709,
+      "sha256": "50cc0a5fdc4c5e00607b425e857f0117f4ce41e5e887ba5bf98f032bc11d3032"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/ManagedNotebookWorkspaceRoute.swift",
+      "bytes": 4030,
+      "sha256": "8adc8757b841c3f15843c2242cb2235f8b4788d33507f3434da6e02f8d703db3"
+    },
+    {
+      "path": "Experiments/ManagedWorkspace/ManagedNotebookWorkspaceProbe.swift",
+      "bytes": 28507,
+      "sha256": "a51fd175c75a7697fa2758d932a19200eb1b5f4031bd89a1f517459a8162b77c"
+    },
+    {
+      "path": "Experiments/ManagedWorkspace/ManagedNotebookDraftDurabilityProbe.swift",
+      "bytes": 29921,
+      "sha256": "c0857f624f952bb17dfe6f1918dd77f8d1cd915b22032767a2dcead92906c26d"
+    },
+    {
+      "path": "Experiments/ManagedWorkspace/validate-draft-recovery.sh",
+      "bytes": 3982,
+      "sha256": "fa87b20d8dc159bb0974e282422e4fed0320c907f469c796c053f3e26f3aa409"
+    }
+  ],
+  "newAndModifiedSource": [
+    {
+      "path": "Experiments/ManagedWorkspace/ManagedNotebookCreationRecoveryProbe.swift",
+      "bytes": 25821,
+      "sha256": "31eb73e543840457f225ddef6a278c5cd1771c6102f146d29c6544e0050f201a"
+    },
+    {
+      "path": "Experiments/ManagedWorkspace/validate-creation-recovery-v2.sh",
+      "bytes": 3519,
+      "sha256": "17667701ec9190c4e90ce3b6d8d168949b99bab2e5f200152c6ad9b7be0e6fc8"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookWorkspaceController.swift",
+      "bytes": 31597,
+      "sha256": "d5da218cf3046c35a61a4135b598ec7b7a5196c46e2d3bda8646962252883a14"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookWorkspaceOperations.swift",
+      "bytes": 7439,
+      "sha256": "2b8390f8cab43f618cb617f94c4fa005f0e27dcaa2da76ecf512b30600c00dfd"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/ManagedNotebookWorkspaceView.swift",
+      "bytes": 29205,
+      "sha256": "7381291cd9a4a3ebdc25689af7af2c461e310baedcef63d543efd9043e99257a"
+    },
+    {
+      "path": "Packages/NotebookManagedWorkspace/Sources/NotebookManagedWorkspace/NotebookManagedWorkspaceIntegration.swift",
+      "bytes": 21455,
+      "sha256": "03d27a59467d1d4bee91a4d5eee1e5ba162e892782169985557a98a25fa47205"
+    },
+    {
+      "path": "Tools/Localization/managed-creation-recovery-v2-he.json",
+      "bytes": 3531,
+      "sha256": "6dc7fadcd26adb47e4be791e3f4ccbe6063339aacf0c8447c62856133f0e5a85"
+    }
+  ],
+  "localization": {
+    "newKeys": 14,
+    "catalogs": 14,
+    "totalKeys": 5967,
+    "oldLinesPreserved": true,
+    "otherGeneratedOutputsUnchanged": 12,
+    "check": "PASS"
+  }
+}

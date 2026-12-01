@@ -27,8 +27,8 @@ public struct ManagedNotebookWorkspaceOperations: Sendable {
         }
     }
 
-    /// A user intent, not a document UUID. The native creator owns the durable
-    /// reservation, object identity and first-paragraph journal operation.
+    /// A user intent. Native v2 binds this UUID to signed logical identity in one
+    /// retained account/Space store; it is not a global cross-device identity.
     public struct Creation: Codable, Equatable, Sendable {
         public let id: UUID
         public let title: String
@@ -40,16 +40,59 @@ public struct ManagedNotebookWorkspaceOperations: Sendable {
         }
     }
 
+    public enum CreationRecoveryState: String, Sendable, Equatable {
+        case legacyUnresolved = "legacy-unresolved"
+        case absent
+        case rootPrepared = "root-prepared"
+        case rootStored = "root-stored"
+        case bootstrapPrepared = "bootstrap-prepared"
+        case bootstrapStored = "bootstrap-stored"
+        case paragraphPrepared = "paragraph-prepared"
+        case complete
+        case completeModified = "complete-modified"
+        case completeDeleted = "complete-deleted"
+        case deleted
+        case obsolete
+
+        public var canResumeOriginal: Bool {
+            switch self {
+            case .rootPrepared, .rootStored, .bootstrapPrepared, .bootstrapStored, .paragraphPrepared: true
+            default: false
+            }
+        }
+        public var isComplete: Bool { self == .complete || self == .completeModified }
+    }
+
+    /// Already checked by the bound native/protected metadata owner. Display
+    /// state does not authorize a write; explicit resume revalidates it natively.
+    public struct CreationRecovery: Sendable, Equatable {
+        public let scope: Scope
+        public let creationID: UUID
+        public let state: CreationRecoveryState
+        public let objectID: String?
+        public let firstParagraphID: String?
+        public var canResumeOriginal: Bool { state.canResumeOriginal }
+
+        public init(scope: Scope, creationID: UUID, state: CreationRecoveryState,
+                    objectID: String?, firstParagraphID: String?) {
+            self.scope = scope; self.creationID = creationID; self.state = state
+            self.objectID = objectID; self.firstParagraphID = firstParagraphID
+        }
+    }
+
     public struct Receipt: Sendable {
         public let scope: Scope
         public let creationID: UUID
         public let document: Document
         public let firstParagraphID: String
-        public init(scope: Scope, creationID: UUID, document: Document, firstParagraphID: String) {
+        public let state: CreationRecoveryState
+        public init(scope: Scope, creationID: UUID, document: Document, firstParagraphID: String,
+                    state: CreationRecoveryState = .complete) {
             self.scope = scope
             self.creationID = creationID
             self.document = document
             self.firstParagraphID = firstParagraphID
+            self.state = state
         }
     }
 
@@ -58,9 +101,13 @@ public struct ManagedNotebookWorkspaceOperations: Sendable {
     public struct PendingCreation: Identifiable, Sendable {
         public let id: UUID
         public let objectID: String?
-        public init(id: UUID, objectID: String?) {
+        public let contract: String
+        public var supportsMetadataRecovery: Bool { contract == "pinkha-managed-document-creation-v2" }
+        public init(id: UUID, objectID: String?,
+                    contract: String = "pinkha-managed-document-workflow/v1") {
             self.id = id
             self.objectID = objectID
+            self.contract = contract
         }
     }
 
@@ -82,6 +129,11 @@ public struct ManagedNotebookWorkspaceOperations: Sendable {
     /// Read/reconcile the SAME journal intent. This closure must not allocate a
     /// replacement intent or silently issue a new mutation.
     public let reconcile: @Sendable (Creation) async throws -> Reconciliation
+    /// Metadata-only read. No body reconstruction, fresh reservation or POST.
+    public let creationRecovery: (@Sendable (UUID) async throws -> CreationRecovery)?
+    /// Separate explicit existing-intent operation. The owner checks the saved
+    /// contract/fingerprint and native partial state before any append.
+    public let resumeOriginalCreation: (@Sendable (Creation) async throws -> Receipt)?
 
     public init(documentClient: ManagedNotebookDocumentClient, displayName: String,
                 validateLease: @escaping @Sendable () async throws -> Void,
@@ -91,7 +143,9 @@ public struct ManagedNotebookWorkspaceOperations: Sendable {
                 prepareCreation: @escaping @Sendable (Creation) async throws -> Void = { _ in },
                 abortPreparedCreation: @escaping @Sendable (Creation) async -> Void = { _ in },
                 create: @escaping @Sendable (Creation) async throws -> Receipt,
-                reconcile: @escaping @Sendable (Creation) async throws -> Reconciliation) {
+                reconcile: @escaping @Sendable (Creation) async throws -> Reconciliation,
+                creationRecovery: (@Sendable (UUID) async throws -> CreationRecovery)? = nil,
+                resumeOriginalCreation: (@Sendable (Creation) async throws -> Receipt)? = nil) {
         self.documentClient = documentClient
         self.displayName = displayName
         self.validateLease = validateLease
@@ -102,6 +156,8 @@ public struct ManagedNotebookWorkspaceOperations: Sendable {
         self.abortPreparedCreation = abortPreparedCreation
         self.create = create
         self.reconcile = reconcile
+        self.creationRecovery = creationRecovery
+        self.resumeOriginalCreation = resumeOriginalCreation
     }
 
     public var scope: Scope { documentClient.scope }

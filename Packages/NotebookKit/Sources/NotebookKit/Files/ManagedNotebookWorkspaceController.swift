@@ -8,6 +8,7 @@ import Observation
 public final class ManagedNotebookWorkspaceController {
     public typealias Document = ManagedNotebookWorkspaceOperations.Document
     public typealias Creation = ManagedNotebookWorkspaceOperations.Creation
+    public typealias CreationRecovery = ManagedNotebookWorkspaceOperations.CreationRecovery
 
     public typealias RecoveredDraft = ManagedNotebookRecoveredDraft
     public typealias Recovery = ManagedNotebookRecovery
@@ -16,7 +17,7 @@ public final class ManagedNotebookWorkspaceController {
         case notLoaded, loading, ready, failed, sessionEnded
     }
     public enum CreationPhase: Equatable {
-        case idle, editing, creating, checking, uncertain
+        case idle, editing, creating, checking, resuming, uncertain
     }
 
     public private(set) var listingPhase: ListingPhase = .notLoaded
@@ -29,6 +30,12 @@ public final class ManagedNotebookWorkspaceController {
     public private(set) var creation: Creation?
     public private(set) var creationPhase: CreationPhase = .idle
     public private(set) var creationStorageAcknowledged = false
+    public private(set) var creationResumeAcknowledged = false
+    public private(set) var creationRecoveryResult: CreationRecovery?
+    public private(set) var priorCreationRecoveries: [UUID: CreationRecovery] = [:]
+    public private(set) var checkingPriorCreationID: UUID?
+    public private(set) var priorCreationChecksFailed: Set<UUID> = []
+    public private(set) var lastRecoveredCreation: CreationRecovery?
     public private(set) var awaitsLeaveDecision = false
     public private(set) var isSessionActive = true
     public private(set) var navigationIsBusy = false
@@ -36,6 +43,7 @@ public final class ManagedNotebookWorkspaceController {
     @ObservationIgnored private let operations: ManagedNotebookWorkspaceOperations
     @ObservationIgnored private var listGeneration = UUID()
     @ObservationIgnored private var creationGeneration = UUID()
+    @ObservationIgnored private var recoveryGeneration = UUID()
     @ObservationIgnored private var creationWasSubmitted = false
     @ObservationIgnored private var consumedCursors = Set<String>()
     @ObservationIgnored private var leaveContinuation: CheckedContinuation<Bool, Never>?
@@ -46,7 +54,7 @@ public final class ManagedNotebookWorkspaceController {
 
     public var scope: ManagedNotebookDocumentClient.Scope { operations.scope }
     public var displayName: String { operations.displayName }
-    public var isCreating: Bool { creationPhase == .creating || creationPhase == .checking }
+    public var isCreating: Bool { creationPhase == .creating || creationPhase == .checking || creationPhase == .resuming }
     public var hasUnsavedDraft: Bool { selectedEditor?.hasUnsavedDraft == true }
     public var hasPendingCreation: Bool { creation != nil }
     public var canCreate: Bool {
@@ -61,12 +69,35 @@ public final class ManagedNotebookWorkspaceController {
         return !creation.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             && creation.title.utf8.count <= 512
             && !creation.title.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
+            && !creation.initialParagraph.utf8.contains(0)
             && creation.initialParagraph.utf8.count <= ManagedNotebookDocumentController.maximumParagraphBytes
     }
     public var canSubmitCreation: Bool {
         isSessionActive && operations.isCurrent() && listingPhase == .ready && priorCreations.isEmpty
             && recoveredDraft == nil && !hasUnsavedDraft && selectedEditor?.phase != .saving
             && creationPhase == .editing && creationInputIsValid && creationStorageAcknowledged
+    }
+
+    public var canResumeOriginalCreation: Bool {
+        guard let intent = creation, let result = creationRecoveryResult else { return false }
+        return isSessionActive && operations.isCurrent() && creationWasSubmitted
+            && creationPhase == .uncertain && result.scope == scope && result.creationID == intent.id
+            && result.canResumeOriginal && operations.resumeOriginalCreation != nil
+            && creationInputIsValid && creationResumeAcknowledged && !awaitsLeaveDecision
+            && !hasUnsavedDraft && recoveredDraft == nil && selectedEditor?.phase != .saving
+    }
+
+    public func acknowledgeOriginalResumeStorage(_ acknowledged: Bool) {
+        guard requireCurrent(), creationPhase == .uncertain,
+              creationRecoveryResult?.creationID == creation?.id,
+              creationRecoveryResult?.canResumeOriginal == true else { return }
+        creationResumeAcknowledged = acknowledged
+    }
+
+    public func canCheckPriorCreation(_ id: UUID) -> Bool {
+        isSessionActive && operations.isCurrent() && operations.creationRecovery != nil
+            && checkingPriorCreationID == nil && !isCreating
+            && priorCreations.contains { $0.id == id }
     }
 
     public func loadInitial() async {
@@ -125,6 +156,9 @@ public final class ManagedNotebookWorkspaceController {
             guard combined.count <= 10_000 else { listingPhase = .failed; return }
             documents = combined
             priorCreations = pending
+            let pendingIDs = Set(pending.map(\.id))
+            priorCreationRecoveries = priorCreationRecoveries.filter { pendingIDs.contains($0.key) }
+            priorCreationChecksFailed.formIntersection(pendingIDs)
             nextCursor = page.nextCursor
             consumedCursors = seen
             listingPhase = .ready
@@ -175,6 +209,9 @@ public final class ManagedNotebookWorkspaceController {
     public func beginCreation() -> Bool {
         guard canCreate else { return false }
         creation = .init(id: UUID(), title: "", initialParagraph: "")
+        creationRecoveryResult = nil
+        creationResumeAcknowledged = false
+        lastRecoveredCreation = nil
         creationWasSubmitted = false
         creationStorageAcknowledged = false
         creationPhase = .editing
@@ -198,6 +235,8 @@ public final class ManagedNotebookWorkspaceController {
         creation = nil
         creationWasSubmitted = false
         creationStorageAcknowledged = false
+        creationResumeAcknowledged = false
+        creationRecoveryResult = nil
         creationPhase = .idle
     }
 
@@ -241,6 +280,10 @@ public final class ManagedNotebookWorkspaceController {
 
     public func checkCreation() async {
         guard creationPhase == .uncertain, let intent = creation, requireCurrent() else { return }
+        if operations.creationRecovery != nil {
+            await checkNativeCreation(intent)
+            return
+        }
         let generation = UUID()
         creationGeneration = generation
         creationPhase = .checking
@@ -261,6 +304,16 @@ public final class ManagedNotebookWorkspaceController {
     }
 
     private func accept(_ receipt: ManagedNotebookWorkspaceOperations.Receipt, for intent: Creation) async {
+        guard receipt.state.isComplete else { creationPhase = .uncertain; return }
+        if receipt.state == .completeModified {
+            let result = CreationRecovery(scope: receipt.scope, creationID: receipt.creationID,
+                state: .completeModified, objectID: receipt.document.objectID,
+                firstParagraphID: receipt.firstParagraphID)
+            guard validateRecovery(result, expectedID: intent.id) else { return }
+            creationRecoveryResult = result
+            await acceptCurrentRecoveredDocument(result, for: intent, generation: creationGeneration)
+            return
+        }
         guard receipt.scope == scope else { invalidateSession(); return }
         guard receipt.creationID == intent.id,
               Self.validID(receipt.document.objectID), Self.validID(receipt.firstParagraphID),
@@ -278,10 +331,203 @@ public final class ManagedNotebookWorkspaceController {
         creationStorageAcknowledged = false
         creationPhase = .idle
         priorCreations.removeAll { $0.id == receipt.creationID }
+        priorCreationRecoveries.removeValue(forKey: receipt.creationID)
+        creationRecoveryResult = nil
+        creationResumeAcknowledged = false
+        lastRecoveredCreation = nil
         await openAfterDecision(receipt.document)
         if let editor = selectedEditor, editor.objectID == receipt.document.objectID {
             _ = editor.beginEditing(blockID: receipt.firstParagraphID)
         }
+    }
+
+    /// Status reads use only protected metadata. Original input is never
+    /// reconstructed, rewritten or submitted by Check.
+    private func checkNativeCreation(_ intent: Creation) async {
+        guard let recover = operations.creationRecovery else { return }
+        let generation = UUID()
+        creationGeneration = generation
+        creationPhase = .checking
+        creationRecoveryResult = nil
+        creationResumeAcknowledged = false
+        do {
+            try await operations.validateLease()
+            try Task.checkCancellation()
+            guard acceptsCreation(generation, intent: intent) else { return }
+            let result = try await recover(intent.id)
+            try await operations.validateLease()
+            try Task.checkCancellation()
+            guard acceptsCreation(generation, intent: intent) else { return }
+            guard validateRecovery(result, expectedID: intent.id) else {
+                if isSessionActive { creationPhase = .uncertain }
+                return
+            }
+            creationRecoveryResult = result
+            if result.state == .legacyUnresolved {
+                // Preserved v1 reconciliation reads its known child receipts;
+                // it cannot adopt the UUID into a new v2 native reservation.
+                let legacy = try await operations.reconcile(intent)
+                try await operations.validateLease()
+                try Task.checkCancellation()
+                guard acceptsCreation(generation, intent: intent) else { return }
+                switch legacy {
+                case .verified(let receipt): await accept(receipt, for: intent)
+                case .unresolved: creationPhase = .uncertain
+                }
+            } else if result.state.isComplete {
+                await acceptCurrentRecoveredDocument(result, for: intent, generation: generation)
+            } else {
+                creationPhase = .uncertain
+            }
+        } catch {
+            guard acceptsCreation(generation, intent: intent) else { return }
+            creationPhase = .uncertain
+        }
+    }
+
+    /// A prior journal row can be inspected without a local title or paragraph.
+    /// This never manufactures a Creation value or enables a resume by itself.
+    public func checkPriorCreation(_ id: UUID) async {
+        guard canCheckPriorCreation(id), let recover = operations.creationRecovery else { return }
+        let generation = UUID()
+        recoveryGeneration = generation
+        checkingPriorCreationID = id
+        priorCreationChecksFailed.remove(id)
+        priorCreationRecoveries.removeValue(forKey: id)
+        defer {
+            if recoveryGeneration == generation { checkingPriorCreationID = nil }
+        }
+        do {
+            try await operations.validateLease()
+            try Task.checkCancellation()
+            guard requireCurrent(), recoveryGeneration == generation,
+                  priorCreations.contains(where: { $0.id == id }) else { return }
+            let result = try await recover(id)
+            try await operations.validateLease()
+            try Task.checkCancellation()
+            guard requireCurrent(), recoveryGeneration == generation,
+                  let pending = priorCreations.first(where: { $0.id == id }) else { return }
+            guard validateRecovery(result, expectedID: id) else {
+                if isSessionActive { priorCreationChecksFailed.insert(id) }
+                return
+            }
+            if let known = pending.objectID, let found = result.objectID,
+               !known.utf8.elementsEqual(found.utf8) {
+                priorCreationChecksFailed.insert(id)
+                return
+            }
+            priorCreationRecoveries[id] = result
+        } catch {
+            // Keep the original journal row and its missing input unresolved.
+            if requireCurrent(), recoveryGeneration == generation,
+               priorCreations.contains(where: { $0.id == id }) {
+                priorCreationChecksFailed.insert(id)
+            }
+        }
+    }
+
+    /// Explicit original-input continuation. The native owner performs another
+    /// protected fingerprint and partial-history check before its resume route.
+    public func resumeOriginalCreation() async {
+        guard canResumeOriginalCreation, let intent = creation,
+              let resume = operations.resumeOriginalCreation else { return }
+        let generation = UUID()
+        creationGeneration = generation
+        creationPhase = .resuming
+        creationRecoveryResult = nil
+        creationResumeAcknowledged = false
+        var prepared = false
+        var dispatched = false
+        do {
+            try await operations.validateLease()
+            try Task.checkCancellation()
+            guard acceptsCreation(generation, intent: intent) else { return }
+            prepared = true
+            try await operations.prepareCreation(intent)
+            try await operations.validateLease()
+            guard acceptsCreation(generation, intent: intent) else {
+                await operations.abortPreparedCreation(intent)
+                return
+            }
+            try Task.checkCancellation()
+            // The original create was already submitted. A cancelled resume
+            // must never reclassify this retained intent as an unsent draft.
+            creationWasSubmitted = true
+            dispatched = true
+            let receipt = try await resume(intent)
+            try await operations.validateLease()
+            try Task.checkCancellation()
+            guard acceptsCreation(generation, intent: intent) else { return }
+            await accept(receipt, for: intent)
+        } catch {
+            if prepared && !dispatched { await operations.abortPreparedCreation(intent) }
+            guard acceptsCreation(generation, intent: intent) else { return }
+            creationPhase = .uncertain
+        }
+    }
+
+    private func validateRecovery(_ result: CreationRecovery, expectedID: UUID) -> Bool {
+        guard result.scope == scope else { invalidateSession(); return false }
+        guard result.creationID == expectedID,
+              result.objectID.map(Self.validID) ?? true,
+              result.firstParagraphID.map(Self.validID) ?? true else { return false }
+        switch result.state {
+        case .absent:
+            return result.objectID == nil && result.firstParagraphID == nil
+        case .legacyUnresolved:
+            return result.firstParagraphID == nil
+        case .complete, .completeModified, .completeDeleted:
+            return result.objectID != nil && result.firstParagraphID != nil
+        default:
+            return result.objectID != nil && result.firstParagraphID == nil
+        }
+    }
+
+    /// A historical receipt is not a current body. Read into a separate
+    /// controller, then adopt only under the same UI generation and after
+    /// checking that no other local draft became dirty while the read awaited.
+    private func acceptCurrentRecoveredDocument(_ result: CreationRecovery, for intent: Creation,
+                                                 generation: UUID) async {
+        guard result.state.isComplete, let objectID = result.objectID,
+              let paragraphID = result.firstParagraphID,
+              acceptsCreation(generation, intent: intent), !hasUnsavedDraft,
+              recoveredDraft == nil, selectedEditor?.phase != .saving else {
+            if isSessionActive { creationPhase = .uncertain }
+            return
+        }
+        let candidate = ManagedNotebookDocumentController(client: operations.documentClient, objectID: objectID)
+        var adopted = false
+        defer { if !adopted { candidate.invalidateSession() } }
+        await candidate.loadInitial()
+        guard acceptsCreation(generation, intent: intent) else { return }
+        guard !Task.isCancelled, !hasUnsavedDraft, recoveredDraft == nil,
+              selectedEditor?.phase != .saving, candidate.phase == .ready,
+              let snapshot = candidate.snapshot, snapshot.scope == scope,
+              snapshot.objectID == objectID else {
+            creationPhase = .uncertain
+            return
+        }
+        let document = Document(objectID: objectID, title: snapshot.title)
+        if let index = documents.firstIndex(where: { $0.objectID == objectID }) {
+            documents[index] = document
+        } else { documents.append(document) }
+        selectedEditor?.invalidateSession()
+        selectedEditor = candidate
+        adopted = true
+        creation = nil
+        creationWasSubmitted = false
+        creationStorageAcknowledged = false
+        creationResumeAcknowledged = false
+        creationRecoveryResult = nil
+        creationPhase = .idle
+        priorCreations.removeAll { $0.id == intent.id }
+        priorCreationRecoveries.removeValue(forKey: intent.id)
+        lastRecoveredCreation = result
+        if result.state == .complete {
+            _ = candidate.beginEditing(blockID: paragraphID)
+        }
+        // completeModified deliberately stays on the freshly read native body.
+        // No original creation title/paragraph is copied into its editor.
     }
 
     /// The parent presentation calls this for normal user close/account/Space
@@ -329,6 +575,13 @@ public final class ManagedNotebookWorkspaceController {
         isSessionActive = false
         listGeneration = UUID()
         creationGeneration = UUID()
+        recoveryGeneration = UUID()
+        checkingPriorCreationID = nil
+        priorCreationRecoveries = [:]
+        priorCreationChecksFailed = []
+        creationRecoveryResult = nil
+        creationResumeAcknowledged = false
+        lastRecoveredCreation = nil
         if isCreating { creationPhase = creationWasSubmitted ? .uncertain : .editing }
         selectedEditor?.invalidateSession()
         documents = []
