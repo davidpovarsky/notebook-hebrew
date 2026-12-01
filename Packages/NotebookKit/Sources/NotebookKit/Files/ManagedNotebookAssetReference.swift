@@ -69,7 +69,7 @@ public struct ManagedNotebookAssetPage: Sendable {
 }
 
 public struct ManagedNotebookAssetUpload: Sendable {
-    public static let maximumBytes: Int64 = 64 * 1024
+    public static let maximumBytes: Int64 = 4 * 1024 * 1024
     public let objectID: String
     public let ifVersion: String
     public let mutationID: UUID

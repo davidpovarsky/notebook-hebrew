@@ -123,7 +123,7 @@ public struct ManagedNotebookAssetPicker: View {
             }
             Button(localized("Cancel", "ביטול"), role: .cancel) { pending = nil }
         } message: {
-            Text(localized("The storage server can read this attachment. Files up to 64 KiB are supported.", "שרת האחסון יכול לקרוא את הקובץ המצורף. ניתן לצרף קבצים בגודל של עד 64 קיביבייט."))
+            Text(localized("The storage server can read this attachment. Files up to 4 MiB are supported.", "שרת האחסון יכול לקרוא את הקובץ המצורף. ניתן לצרף קבצים בגודל של עד 4 מביבייט."))
         }
     }
 
@@ -176,6 +176,12 @@ public struct ManagedNotebookAssetPicker: View {
         begin { token in
             let scoped = selected.url.startAccessingSecurityScopedResource()
             defer { if scoped { selected.url.stopAccessingSecurityScopedResource() } }
+            if let size = try? selected.url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+               Int64(size) > ManagedNotebookAssetUpload.maximumBytes {
+                pending = nil
+                status = localized("The selected file exceeds 4 MiB.", "גודל הקובץ שנבחר עולה על 4 מביבייט.")
+                return
+            }
             do {
                 let request = ManagedNotebookAssetUpload(objectID: objectID, ifVersion: selected.version,
                     mutationID: selected.mutationID, fileURL: selected.url, name: selected.name,
