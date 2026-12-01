@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "scope": "PRO-01 original Notebook editor SDK",
+  "conversation_id": "conv-3b3f1c5888e048daa80dd707b6a202fc",
+  "source": "e7ac497c3a89d38ea57347814bca2dc7a781ba20",
+  "base": "2cc1fa7e459f098607f65d425fec6a39a44b27d6",
+  "toolchain": {
+    "host": "scaleway-mac",
+    "macOS": "27.0",
+    "xcode": "27.0 (27A266a)",
+    "swift": "6.4 arm64"
+  },
+  "source_readback": {
+    "files": 373,
+    "mismatches": 0,
+    "scope": "Packages/NotebookKit and Packages/NotesSyncKit"
+  },
+  "checks": [
+    {
+      "sha": "a5b072272802066fc8a9fcfc15928a27d7abfaca",
+      "scope": "EditorSDKTests",
+      "count": 13,
+      "exit": 0,
+      "logSHA256": "6a8ce5cc913e100e57b6cfc5a152552c4abf4878e2826b6b907b48897449fd47",
+      "elapsedSeconds": 59.892768144607544,
+      "status": "PASS_REUSED",
+      "reuseReason": "Final e7 change adds nil asset-base revocation; all prior fixtures have nil asset base, the unchanged nil/nil path is a no-op, and original nonnil folderMoved behavior is preserved."
+    },
+    {
+      "sha": "e7ac497c3a89d38ea57347814bca2dc7a781ba20",
+      "scope": "EditorSDKTests/testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits",
+      "count": 1,
+      "exit": 0,
+      "logSHA256": "ddcab663d5b4e1e8300dbe0ddc0c6caaa2275da9250ac06e52dcd356461f0915",
+      "elapsedSeconds": 129.02167296409607,
+      "status": "PASS"
+    }
+  ],
+  "historical_failure": {
+    "sha": "4a037d8b5f0e74cf223e109a480a432fdbc4c299",
+    "count": 11,
+    "failures": 1,
+    "reason": "Test expected asterisk italic but original native editor intentionally emits underscore italic. Assertion fixed; original behavior preserved.",
+    "logSHA256": "532deab05f77591338958ce1046ec98b7aec262d52411eb1cfbeb3f4aa15f60d"
+  },
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/notebook-editor-sdk-4a037d8-20261201/Packages/NotebookKit",
+    "--scratch-path",
+    "/Users/m1/caches/DerivedData/notebook-pro01-editor-sdk",
+    "--filter",
+    "NotebookKitTests.EditorSDKTests"
+  ],
+  "archive": {
+    "status": "VERIFIED_OFFLOAD_OK",
+    "remote": "dev_archive_crypt:evidence/notebook/pro01-editor-sdk-20261201-e7ac497/notebook-editor-sdk-e7ac497-evidence.tar.gz",
+    "sha256": "aab15297d40d07d6596a75366580de2ca6ccd0cb6682023e5bf749cc5315d00e",
+    "bytes": 11016,
+    "local_deleted": false,
+    "google_copy_sha256_verified": true
+  },
+  "open_gates": [
+    "Integrated iOS app/UIKit build owned by native_acceptance",
+    "Physical iPad acceptance unavailable",
+    "Unified storage adapter and cross-app acceptance owned by coordinated PRO lanes",
+    "Original Hanlin runtime/inline placement acceptance; generic host hook alone is not complete runtime integration"
+  ],
+  "release": "No main merge or TestFlight upload from this SDK lane"
+}
