@@ -2,7 +2,7 @@
 
 ## Candidate scope and provenance
 
-This is a follow-up source candidate based on shipping app commit 1f796bd52ef0009b290f84b51b926ca783e4ea79. It does not change the released **1.5.1 / 2026120101** version or its signed Shortcuts delivery. Source edits are isolated on codex/notebook-pdf-import-20261201.
+The original source work is based on shipping app commit 1f796bd52ef0009b290f84b51b926ca783e4ea79. It is now integrated as **1.5.2 / 2026120102** candidate c562bac5bfa2f68468a610430833eae3876faa7d on codex/notebook-pdf-release-20261201. The delivered 1.5.1 app and signed pair retain their own release record. See [the 1.5.2 acceptance record](../Notes-Sync-1.5.2-Release.md) for current delivery gates.
 
 The sole native owner captured a synthetic Notes WebArchive. The archive contains a top-level WebSubresources entry declared application/pdf, beginning with %PDF-, while its main HTML refers to the PDF through an image element. The current V7 bridge converts Notes to WebArchive, then forwards only the Detect Images result. The PDF resource is therefore available in the source representation but absent from the files handed to the app.
 
@@ -42,13 +42,15 @@ Resource ordering and archived response metadata do not alter the PDF attachment
 
 ## Focused verification
 
-| Verification | Status in this source commit |
+| Verification | Current recorded status |
 |---|---|
 | Static source delta and exact fixture provenance | **PASS 9/9** on Google; receipt at Documentation/QA/Evidence/PDF-WebArchive-20261201/source-contract.json. |
-| SDK parser XCTest suite | NOT_RUN here; sole Mac owner required. |
-| Notebook adapter/durable receipt XCTest suite | NOT_RUN here; sole Mac owner required. |
+| SDK parser XCTest suite | **9/9 PASS** on the Mac; exact tested product bytes reused. |
+| Notebook adapter/durable receipt XCTest suite | **6 unique cases accepted**: five initial passes plus the corrected identity-expectation case; original failure retained. |
 | Regenerated native Shortcut and actual Notes PDF import | NOT_RUN; no regeneration/signing performed in this lane. |
 | Real physical iPad import/background behavior | NOT_RUN; separate device gate. |
+
+The native receipts are retained in [the original run](Evidence/PDF-WebArchive-20261201/native-focused-tests-2b3082d.json) and [single corrected-case rerun](Evidence/PDF-WebArchive-20261201/host-corrected-single-3d8226.json). The original host receipt remains FAILED because one test expectation was wrong. The test-only fix also verifies persisted native identity directly; product bytes are unchanged. The [reuse proof](Evidence/PDF-WebArchive-20261201/native-test-reuse.json) binds the accepted 15 unique tests to the integrated candidate.
 
 The SDK suite contains **9 tests** and covers the exact captured PDF hash, binary/XML forms, unchanged image routing, MIME/signature mismatch, hostile/malformed URL identifiers, duplicate addresses, stable ordering, malformed property lists, nested frames and size/count bounds.
 

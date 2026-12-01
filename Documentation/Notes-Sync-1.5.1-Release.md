@@ -120,8 +120,11 @@ A separate new notes-list reminder case has not yet been accepted. Its second
 attempt executed one case and failed during debug-fixture startup before reaching
 any reminder assertion. The failure and result bundle are preserved. The test-only
 follow-up `584514491c6fc830663485e6ff46052f2bfdd1a2` adds an explicit startup-ready
-handshake and screenshot/launch-arguments/response-log/accessibility diagnostics;
-its single-case rerun is pending.
+handshake and screenshot/launch-arguments/response-log/accessibility diagnostics.
+It still did not produce an accepted case. A subsequent monitored diagnostic
+reached the real reminder context menu and then stalled on XCTest animation
+idleness; its bounded termination and incomplete result bundle are retained as
+diagnostics. Actual notes-list and narrow-window UI acceptance remains open.
 
 ## Acceptance still requiring its own environment
 

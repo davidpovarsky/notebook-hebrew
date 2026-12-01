@@ -7,9 +7,10 @@ This ledger distinguishes verified work from remaining acceptance.
 
 ## Source ownership
 
-- Normal app candidate: `1f796bd52ef0009b290f84b51b926ca783e4ea79`
+- Delivered 1.5.1 app source: `1f796bd52ef0009b290f84b51b926ca783e4ea79`
 - Tree: `510c58c72c3a01eb9deaf0f417869b23add25b72`
-- Branch: `codex/notebook-completion-20261201`
+- Delivered-source continuation branch: `codex/notebook-completion-20261201`
+- PDF 1.5.2 candidate: `c562bac5bfa2f68468a610430833eae3876faa7d`, tree `9e9edc60a432c16b3adcbf2fb936c67e2fc5fc0d`, on `codex/notebook-pdf-release-20261201`.
 - Google workspace: `/mnt/development/projects/notebook-completion-20261201`
 - The ongoing migration's historical checkouts were left untouched; a separate
   clone was used for source changes.
@@ -36,12 +37,12 @@ and both research deliverables have since met their acceptance: **3 newly comple
 | [S05 notification continuation](https://app.asana.com/0/0/1220994928125428) | Original pinned iTorahShortcutsKit remains integrated. | Actual notification→automation→Shortcut chain and locked/background multi-run cases. |
 | [S06 Live Activity](https://app.asana.com/0/0/1220994928146852) | Previous actual OS active/stale observation retained. | Activity-surface Resume and complete visual/accessibility/locked acceptance. |
 | [S07 outgoing changes](https://app.asana.com/0/0/1220975988539945) | Selected-note/destination fix committed; **5/5 service tests pass**; native V7 create/append evidence retained. | UI chain and interrupted write/ACK retry cases, physical-device cases. |
-| [S09 system acceptance](https://app.asana.com/0/0/1220994928146599) | **1.5.1 / 2026120101 delivered**: ASC VALID and IN_BETA_TESTING; encrypted IPA and full archive readback verified; 5 accepted UI cases PASS. | Actual append UI, new notes-list/narrow-window cases, PDF follow-up and physical receipts. |
+| [S09 system acceptance](https://app.asana.com/0/0/1220994928146599) | **1.5.1 / 2026120101 delivered**: ASC VALID and IN_BETA_TESTING; encrypted IPA and full archive readback verified; 5 accepted UI cases PASS. PDF follow-up has 15 unique native tests accepted. | Actual append UI, new notes-list/narrow-window cases, complete 1.5.2 app/Shortcut path and physical receipts. |
 | [S11 physical iPad](https://app.asana.com/0/0/1220975988582793) | Exact TestFlight build is available to the existing internal group; no physical device was registered in live preflight. | Install exact TestFlight candidate and run the required >100-note, interruption, notification, lock and Activity cases. |
 | [Wave 3 parent](https://app.asana.com/0/0/1220997607355509) | Accepted SDK/transport/design/delivery evidence preserved. | S03–S07, S09 and S11 remaining gates. |
 | [Pinto research](https://app.asana.com/0/0/1220996333108422) | **Completed**. Published source comparison, 52-file manifest and 22 actual-source checks, all PASS. | Research accepted; proposed implementation is explicitly separate. |
 | [MiniApps research](https://app.asana.com/0/0/1220996333778069) | **Completed**. Published Hanlin ownership/API/portability design and 14 synthetic checks, all PASS. | Research accepted; no production MiniApps or native-acceptance claim. |
-| [Notebook × Pinkha](https://app.asana.com/0/0/1221023840458267) | Exact current1742 restored; final native `3a4260d` and host `4a81a45` independently reviewed; 37 top-level native tests / 109 events PASS, including missing-CAS and alternate-route guards. Exact source transferred to Mac. | Apple-native runtime/host/controller acceptance and full cross-app product acceptance; experiment remains isolated. |
+| [Notebook × Pinkha](https://app.asana.com/0/0/1221023840458267) | Final native `3a4260d` has 37 top-level tests / 109 events PASS and Apple device/simulator framework builds PASS. The Notebook controller has 13 accepted native fixture scenarios and SwiftUI typecheck. All 5,133 exact combined-source files restored on Google; actual product routes and unified integration are in progress. | Apple-native runtime, complete unified profile, managed identity/recovery and full cross-app product acceptance; experiment remains isolated. |
 
 ## New normal-app correction
 
@@ -68,14 +69,27 @@ The [physical-iPad execution checklist](Physical-iPad-Acceptance-1.5.1.md) conta
 22 explicit scenarios and now includes the real ASC build ID and delivery time.
 Preparing this checklist does not execute those scenarios.
 
-A separate notes-list reminder test failed during fixture startup, before reminder
-assertions. Its exact failure is retained; a bounded startup-ready handshake and
-failure diagnostics were added without changing shipping app bytes.
+The separate notes-list reminder case remains unaccepted. A bounded startup-ready
+handshake and diagnostics were added in test-only source `5845144`. A monitored
+diagnostic then reached the real context menu and visible reminder entry but
+stalled on XCTest animation idleness; it was stopped without an acceptance result.
+A scoped headless simulator HID route is being evaluated for actual UI checks.
 
 The synthetic PDF investigation demonstrated an actual PDF resource in Notes
-WebArchive. The current Shortcut only forwards detected images; a bounded
-PDF-preserving import is being developed on a separate follow-up branch. It is not
-part of the delivered 1.5.1 build.
+WebArchive. The [1.5.2 candidate](../Notes-Sync-1.5.2-Release.md) now preserves that
+resource through the existing asset and commit path. Its 9 SDK and 6 host cases
+are accepted, with the original incorrect test-expectation failure retained and
+only that corrected case rerun. Complete matching app/134-action Shortcut
+execution, PDF rendering and release delivery remain separate gates.
+
+The combined managed-runtime source reconstruction is complete: all 5,133 files,
+92,867,688 bytes and exact modes match manifest
+`49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35`.
+Baseline commit `75d80ae8e6246b8313dbf5f10270a7a621618efe` has tree
+`060aa5e3f2138c8bafa349799d165ee8b929e137`. Missing bodies were recovered from
+retained, authorized Mac source copies by exact hash and transferred privately
+to Google; none were guessed or regenerated. The managed Any overlay is being
+composed on this source while Heart and Sync remain at their verified inputs.
 
 ## Research delivery
 

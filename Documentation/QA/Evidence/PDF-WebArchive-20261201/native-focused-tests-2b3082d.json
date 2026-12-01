@@ -1,0 +1,67 @@
+{
+  "state": "FAILED",
+  "sourceSHA": "2b3082d51b230ac5b5dbb9ccd4106b214e806abb",
+  "tree": "5c250ff872dc8fedd953c12d59498ef48a519bbf",
+  "startedAt": "2026-12-01T02:25:13.400638+00:00",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "freeBefore": 6048800768,
+  "capacityEstimate": "Sequential focused SDK/host tests; 1 GiB incremental allowance plus 1.5 GiB OS/concurrent-growth margin; reused host package scratch and dependencies; no simulator build.",
+  "steps": [
+    {
+      "scope": "NotesSyncWebArchiveTests",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/notebook-pdf-2b3082d51b23-20261201/Packages/NotesSyncKit",
+        "--scratch-path",
+        "/Users/m1/caches/NotebookNotesSyncKit-PDF-20261201",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--jobs",
+        "4",
+        "--filter",
+        "NotesSyncWebArchiveTests"
+      ],
+      "startedAt": "2026-12-01T02:25:13.904767+00:00",
+      "freeBefore": 6048796672,
+      "log": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/PDFCompanion-2b3082d/sdk-tests.log",
+      "pid": 18442,
+      "exitCode": 0,
+      "finishedAt": "2026-12-01T02:25:27.884011+00:00",
+      "freeAfter": 5915308032,
+      "logSHA256": "dee8aeb143a403a2e36a878f4568bf371dbb74c03faa0a1b4ef3c714364cb465",
+      "summary": "Test Suite 'Selected tests' started at 2026-12-01 03:25:27.782.\nTest Suite 'NotesSyncKitTests.xctest' started at 2026-12-01 03:25:27.782.\nTest Suite 'NotesSyncWebArchiveTests' started at 2026-12-01 03:25:27.782.\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testArchivePDFAndResourceCountBoundsAreEnforced]' started.\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testArchivePDFAndResourceCountBoundsAreEnforced]' passed (0.014 seconds).\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testBinaryAndXMLPreservePDFAndDecodeOnlyItsResourceName]' started.\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testBinaryAndXMLPreservePDFAndDecodeOnlyItsResourceName]' passed (0.001 seconds).\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testDuplicateDecodedResourceIdentityIsRejected]' started.\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testDuplicateDecodedResourceIdentityIsRejected]' passed (0.000 seconds).\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testExactCapturedAppleNotesPDFResourceIsByteIdentical]' started.\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testExactCapturedAppleNotesPDFResourceIsByteIdentical]' passed (0.001 seconds).\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testMalformedArchivesAndNestedFramesFailExplicitly]' started.\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testMalformedArchivesAndNestedFramesFailExplicitly]' passed (0.000 seconds).\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testMIMEAndPDFSignatureMustAgree]' started.\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testMIMEAndPDFSignatureMustAgree]' passed (0.000 seconds).\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testNonPDFImagesRemainWithTheExistingShortcutImageBridge]' started.\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testNonPDFImagesRemainWithTheExistingShortcutImageBridge]' passed (0.000 seconds).\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testResourceOrderingIsStableAndSameFilenameInDifferentPathsIsRetained]' started.\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testResourceOrderingIsStableAndSameFilenameInDifferentPathsIsRetained]' passed (0.000 seconds).\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testResourceURLsCannotSelectNetworkOrTraversalTargets]' started.\nTest Case '-[NotesSyncKitTests.NotesSyncWebArchiveTests testResourceURLsCannotSelectNetworkOrTraversalTargets]' passed (0.001 seconds).\nTest Suite 'NotesSyncWebArchiveTests' passed at 2026-12-01 03:25:27.800.\n\t Executed 9 tests, with 0 failures (0 unexpected) in 0.017 (0.018) seconds\nTest Suite 'NotesSyncKitTests.xctest' passed at 2026-12-01 03:25:27.800.\n\t Executed 9 tests, with 0 failures (0 unexpected) in 0.017 (0.018) seconds\nTest Suite 'Selected tests' passed at 2026-12-01 03:25:27.800.\n\t Executed 9 tests, with 0 failures (0 unexpected) in 0.017 (0.019) seconds"
+    },
+    {
+      "scope": "AppleNotesSyncWebArchiveTests",
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/notebook-pdf-2b3082d51b23-20261201/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/NotebookHebrewPackageBuild",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--jobs",
+        "4",
+        "--filter",
+        "AppleNotesSyncWebArchiveTests"
+      ],
+      "startedAt": "2026-12-01T02:25:27.884477+00:00",
+      "freeBefore": 5915303936,
+      "log": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/PDFCompanion-2b3082d/host-tests.log",
+      "pid": 18698,
+      "exitCode": 1,
+      "finishedAt": "2026-12-01T02:26:24.338757+00:00",
+      "freeAfter": 5887553536,
+      "logSHA256": "c90e4273bd0fe58114ac2748797fbeaf51e4d86fce1be9469ad1801bbb0f3660",
+      "summary": "Test Suite 'Selected tests' started at 2026-12-01 03:26:22.760.\nTest Suite 'NotebookKitTests.xctest' started at 2026-12-01 03:26:22.761.\nTest Suite 'AppleNotesSyncWebArchiveTests' started at 2026-12-01 03:26:22.761.\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testCapturedPDFCommitsByteIdenticallyAndReplaysWithoutDuplication]' started.\n/Users/m1/builds/notebook-pdf-2b3082d51b23-20261201/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncWebArchiveTests.swift:63: error: -[NotebookKitTests.AppleNotesSyncWebArchiveTests testCapturedPDFCommitsByteIdenticallyAndReplaysWithoutDuplication] : XCTAssertEqual failed: (\"Optional(\"created:2026-12-01T01:00:00Z\")\") is not equal to (\"Optional(\"native:37cc9ce4db31da574ad9ddef2e610ae67aec0e04cb778b229fbf11286ba97de4\")\")\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testCapturedPDFCommitsByteIdenticallyAndReplaysWithoutDuplication]' failed (1.153 seconds).\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testCompanionResourceOrderingDoesNotChangeBatchContent]' started.\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testCompanionResourceOrderingDoesNotChangeBatchContent]' passed (0.002 seconds).\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testMalformedCompanionDoesNotWriteNotesOrAdvanceACK]' started.\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testMalformedCompanionDoesNotWriteNotesOrAdvanceACK]' passed (0.003 seconds).\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testPDFAndLegacyImageStayWithTheirReservedSourceIdentities]' started.\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testPDFAndLegacyImageStayWithTheirReservedSourceIdentities]' passed (0.003 seconds).\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testUnlinkedPDFHasSafeLocalPathAndDuplicateNamesAreNotGuessed]' started.\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testUnlinkedPDFHasSafeLocalPathAndDuplicateNamesAreNotGuessed]' passed (0.002 seconds).\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testUnsafePDFAddressAndForeignCompanionFailBeforeCommit]' started.\nTest Case '-[NotebookKitTests.AppleNotesSyncWebArchiveTests testUnsafePDFAddressAndForeignCompanionFailBeforeCommit]' passed (0.002 seconds).\nTest Suite 'AppleNotesSyncWebArchiveTests' failed at 2026-12-01 03:26:23.926.\n\t Executed 6 tests, with 1 failure (0 unexpected) in 1.164 (1.165) seconds\nTest Suite 'NotebookKitTests.xctest' failed at 2026-12-01 03:26:23.926.\n\t Executed 6 tests, with 1 failure (0 unexpected) in 1.164 (1.165) seconds\nTest Suite 'Selected tests' failed at 2026-12-01 03:26:23.926.\n\t Executed 6 tests, with 1 failure (0 unexpected) in 1.164 (1.166) seconds"
+    }
+  ],
+  "finishedAt": "2026-12-01T02:26:24.342664+00:00",
+  "freeAfter": 5887549440
+}
