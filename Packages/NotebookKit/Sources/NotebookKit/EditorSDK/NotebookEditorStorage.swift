@@ -79,8 +79,10 @@ public struct NotebookEditorCreateRequest: Sendable, Equatable {
     }
 }
 
-/// These errors are definitive refusals: no write was committed. An unknown/transport error may
-/// have lost an acknowledgement; the session retains the identical operation for idempotent retry.
+/// Definitive pre-dispatch/no-write refusals. Never use these for a mutation that may have
+/// committed, a post-write readback/registration failure or retired-owner content delivery.
+/// A later retry refusal cannot settle an earlier unknown attempt. The session keeps its exact
+/// operation until authoritative resolution; providers must distinguish post-write outcomes.
 public enum NotebookEditorStorageError: Error, Equatable {
     case conflict(currentRevision: String?)
     case notFound

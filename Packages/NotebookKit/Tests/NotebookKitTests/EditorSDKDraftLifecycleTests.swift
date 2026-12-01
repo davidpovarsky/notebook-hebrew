@@ -102,6 +102,11 @@ final class EditorSDKDraftLifecycleTests: XCTestCase {
         try append(" + later", to: editor)
         editor.editor(editor.controller, commitTitle: "Later title")
         try editor.select(NSRange(location: 2, length: 3))
+        store.createErrorBeforeDispatch = NotebookEditorStorageError.unsupportedProjection
+        do { _ = try await editor.save(); XCTFail("Retry refused before dispatch") }
+        catch { XCTAssertEqual(error as? NotebookEditorStorageError, .unsupportedProjection) }
+        XCTAssertTrue(editor.hasUnacknowledgedCreation, "Retry refusal cannot erase an earlier possible commit")
+        store.createErrorBeforeDispatch = nil
         let recovery = try editor.capturePendingCreationRecovery()
         XCTAssertEqual(recovery.request.source, "Original")
         XCTAssertEqual(recovery.latestDraft.source, "Original + later")
@@ -115,7 +120,8 @@ final class EditorSDKDraftLifecycleTests: XCTestCase {
             source: recovery.latestDraft.source, opaqueContext: draft.opaqueContext, reservedDocumentID: draft.documentID)
         do { try await editor.create(changedRetry); XCTFail("Changed retry must be refused") }
         catch { XCTAssertEqual(error as? NotebookEditorError, .invalidCreationRetry) }
-        XCTAssertEqual(store.creates.count, 1)
+        XCTAssertEqual(store.creates.count, 2)
+        let attemptsBeforeRestore = store.creates.count
 
         let reopened = makeSession(store)
         try reopened.beginDraft(reserved("other-visible", source: "Keep before validation"))
@@ -131,17 +137,23 @@ final class EditorSDKDraftLifecycleTests: XCTestCase {
         XCTAssertEqual(reopened.source, "Keep before validation")
 
         try reopened.restorePendingCreation(recovery, discardingUnsavedChanges: true)
-        XCTAssertEqual(store.creates.count, 1, "Restore does no storage I/O")
+        XCTAssertEqual(store.creates.count, attemptsBeforeRestore, "Restore does no storage I/O")
         XCTAssertEqual(reopened.selectedRange, recovery.selection)
         XCTAssertNil(reopened.document)
         XCTAssertTrue(reopened.hasUnacknowledgedCreation)
+        store.createErrorBeforeDispatch = NotebookEditorStorageError.permissionDenied
+        do { _ = try await reopened.save(); XCTFail("Restored retry refused") } catch {}
+        XCTAssertTrue(reopened.hasUnacknowledgedCreation, "Restoration is conservatively unknown")
+        XCTAssertThrowsError(try reopened.cancelEditing())
+        XCTAssertThrowsError(try reopened.beginDraft(reserved("another"), discardingUnsavedChanges: true))
+        store.createErrorBeforeDispatch = nil
         _ = try await reopened.save()
-        XCTAssertEqual(store.creates.count, 2)
+        XCTAssertEqual(store.creates.count, attemptsBeforeRestore + 2)
         XCTAssertEqual(store.nativeCreates, 1)
-        XCTAssertEqual(Array(store.creates[0].source.utf8), Array(store.creates[1].source.utf8))
-        XCTAssertEqual(store.creates[0].opaqueContext, store.creates[1].opaqueContext)
-        XCTAssertEqual(store.creates[0].reservedDocumentID, store.creates[1].reservedDocumentID)
-        XCTAssertEqual(store.creates[0].operationID, store.creates[1].operationID)
+        XCTAssertTrue(store.creates.allSatisfy { Array($0.source.utf8) == Array(recovery.request.source.utf8)
+            && $0.opaqueContext == recovery.request.opaqueContext
+            && $0.reservedDocumentID == recovery.request.reservedDocumentID
+            && $0.operationID == recovery.request.operationID })
         XCTAssertEqual(reopened.source, recovery.latestDraft.source)
         XCTAssertEqual(reopened.draftTitle, recovery.latestDraft.title)
         XCTAssertEqual(reopened.selectedRange, recovery.selection)
@@ -169,6 +181,20 @@ final class EditorSDKDraftLifecycleTests: XCTestCase {
         store.createErrorBeforeDispatch = nil
         _ = try await editor.save()
         XCTAssertEqual(store.current.documentID, next.documentID)
+
+        let legacyStore = DraftLifecycleStore()
+        let legacy = makeSession(legacyStore)
+        let legacyRequest = NotebookEditorCreateRequest(title: "Legacy", source: "Original legacy request")
+        legacyStore.loseNextCreate = true
+        do { try await legacy.create(legacyRequest); XCTFail("Legacy lost ACK") } catch {}
+        legacyStore.createErrorBeforeDispatch = NotebookEditorStorageError.permissionDenied
+        do { try await legacy.create(legacyRequest); XCTFail("Legacy retry refused") } catch {}
+        XCTAssertTrue(legacy.hasUnacknowledgedCreation)
+        XCTAssertThrowsError(try legacy.cancelEditing())
+        XCTAssertEqual(legacy.pendingCreateRequest?.source, legacyRequest.source)
+        legacyStore.createErrorBeforeDispatch = nil
+        try await legacy.create(legacyRequest)
+        XCTAssertEqual(legacyStore.nativeCreates, 1)
 
         for variant in 0..<3 {
             let badStore = DraftLifecycleStore()
@@ -246,6 +272,13 @@ final class EditorSDKDraftLifecycleTests: XCTestCase {
         store.retireAfterSaveCommit = true
         do { _ = try await editor.save(); XCTFail("Committed without current ownership") }
         catch { XCTAssertTrue(error is RetiredDraftOwner) }
+        // A refusal of a later attempt cannot retract the earlier possible/known commit.
+        let originalOperation = editor.pendingSaveOperationID
+        store.saveErrorBeforeDispatch = NotebookEditorStorageError.permissionDenied
+        do { _ = try await editor.save(); XCTFail("Retry refused before dispatch") } catch {}
+        XCTAssertTrue(editor.hasUnacknowledgedSave)
+        XCTAssertEqual(editor.pendingSaveOperationID, originalOperation)
+        store.saveErrorBeforeDispatch = nil
         try append("C", to: editor)
         editor.editor(editor.controller, commitTitle: "Latest local title")
         let operation = try XCTUnwrap(editor.pendingSaveOperationID)
@@ -409,6 +442,7 @@ private final class DraftLifecycleStore: NotebookEditorStorage {
     var createErrorBeforeDispatch: Error?
     var overrideCreateReply: ((NotebookEditorDocument) -> NotebookEditorDocument)?
     var retireAfterSaveCommit = false
+    var saveErrorBeforeDispatch: Error?
     private var creationReceipts: [UUID: NotebookEditorDocument] = [:]
 
     func load(documentID: String) async throws -> NotebookEditorDocument {
@@ -435,6 +469,7 @@ private final class DraftLifecycleStore: NotebookEditorStorage {
     func save(changes: NotebookEditorChanges, basedOn: NotebookEditorDocument) async throws -> NotebookEditorDocument {
         saves.append(changes)
         baselines.append(basedOn)
+        if let saveErrorBeforeDispatch { throw saveErrorBeforeDispatch }
         guard current.revision.utf8.elementsEqual(basedOn.revision.utf8) else {
             throw NotebookEditorStorageError.conflict(currentRevision: current.revision)
         }

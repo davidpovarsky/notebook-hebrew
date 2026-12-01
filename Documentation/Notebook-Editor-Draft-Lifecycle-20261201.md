@@ -61,11 +61,12 @@ erase an actual successful durable creation.
 Definitive no-write creation refusals retain the exact captured request for retry, but allow
 explicit cancelEditing or replacement with a fresh host reservation. The SDK never changes
 the original captured body under its operation UUID. Unknown outcomes cannot use that discard
-escape. The provider's NotebookEditorStorageError values mean NO mutation committed;
+escape. A later preflight refusal cannot erase an earlier possible commit, including after
+reopening a retained creation. The same rule protects a retained ordinary save. The provider's NotebookEditorStorageError values mean NO mutation committed;
 a commit followed by loss of read authority must use a distinct committed/unknown outcome.
 
 Immediate create(request:) is still available. Supplying reservedDocumentID first installs the
-true local draft and captures the request before emitting a callback or dispatching. Synchronous
+true local draft and captures the request before emitting draftStarted or dispatching storage. Synchronous
 host callbacks cannot replace it with another draft. Legacy immediate creation without a
 reservation retains unknown requests but has no safe reserved editor identity for retired-owner
 handoff; use the new reservation path for that flow.

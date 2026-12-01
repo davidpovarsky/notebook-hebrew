@@ -232,6 +232,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         try requireActiveAuthority()
         guard !isBusy else { throw NotebookEditorError.busy }
         guard !configuration.isReadOnly else { throw NotebookEditorError.readOnly }
+        let preservingUnknownOutcome = pendingCreation?.uncertain == true
         if let pendingCreation {
             guard Self.sameCreation(request, pendingCreation.request) else {
                 throw NotebookEditorError.invalidCreationRetry
@@ -267,7 +268,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
             }
             install(created)
         } catch {
-            if error is NotebookEditorStorageError {
+            if error is NotebookEditorStorageError && !preservingUnknownOutcome {
                 pendingCreation?.uncertain = false
                 hasUnacknowledgedCreation = false
             }
@@ -287,6 +288,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         }
         guard pendingCreation == nil else { throw NotebookEditorError.unresolvedCreation }
         guard let baseline = document else { throw NotebookEditorError.noDocument }
+        let preservingUnknownOutcome = pendingSave != nil
         if pendingSave == nil {
             let sourceChange = Self.exactText(controller.text, baseline.source) ? nil : controller.text
             let title = currentTitle
@@ -322,9 +324,9 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
             onEvent?(.saved(documentID: saved.documentID, revision: saved.revision, hasFurtherEdits: hasUnsavedChanges))
             return saved
         } catch {
-            // Only the provider's explicit no-write errors release this operation. A timeout or
-            // cancellation may follow a committed write and must keep its operation ID and baseline.
-            if error is NotebookEditorStorageError {
+            // A first-attempt pre-dispatch refusal may release the operation. A retry refusal
+            // cannot retract an earlier possible commit; keep its original UUID and baseline.
+            if error is NotebookEditorStorageError && !preservingUnknownOutcome {
                 pendingSave = nil
                 hasUnacknowledgedSave = false
             }
@@ -337,6 +339,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         guard !isBusy else { throw NotebookEditorError.busy }
         guard !configuration.isReadOnly else { throw NotebookEditorError.readOnly }
         guard let draft else { throw NotebookEditorError.noDocument }
+        let preservingUnknownOutcome = pendingCreation?.uncertain == true
         if pendingCreation == nil {
             let request = NotebookEditorCreateRequest(operationID: draft.operationID,
                 title: currentTitle, source: controller.text, syntax: draft.syntax,
@@ -374,7 +377,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         } catch {
             // Keep the immutable request even on a definitive refusal. Correction requires an
             // explicit safe discard/new host reservation, never changed bytes under the same UUID.
-            if error is NotebookEditorStorageError {
+            if error is NotebookEditorStorageError && !preservingUnknownOutcome {
                 pendingCreation?.uncertain = false
                 hasUnacknowledgedCreation = false
             }
