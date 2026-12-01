@@ -1,0 +1,224 @@
+#if canImport(SwiftUI)
+import SwiftUI
+
+/// Disabled-by-composition experimental editor: only a legitimate runtime owner
+/// can supply its bound controller. No URL/token/login or transport is created
+/// here, and no application menu or storage preference enables this view.
+@MainActor
+public struct ManagedNotebookDocumentEditor: View {
+    @Bindable private var controller: ManagedNotebookDocumentController
+    @Environment(\.locale) private var locale
+    @State private var showingReloadChoice = false
+    @State private var showingDiscardChoice = false
+
+    public init(controller: ManagedNotebookDocumentController) {
+        self.controller = controller
+    }
+
+    private var words: ManagedNotebookEditorWords {
+        .init(hebrew: ["he", "iw"].contains(locale.language.languageCode?.identifier ?? ""))
+    }
+
+    public var body: some View {
+        Form {
+            Section {
+                HStack(alignment: .top) {
+                    if controller.isBusy { ProgressView() }
+                    Text(verbatim: statusText)
+                        .accessibilityIdentifier("managed.document.status")
+                }
+                if let snapshot = controller.snapshot {
+                    Text(verbatim: snapshot.title.isEmpty ? words.untitled : snapshot.title)
+                        .font(.headline)
+                    DisclosureGroup(words.readDocument) {
+                        Text(verbatim: snapshot.markdown)
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+            }
+
+            if let draft = controller.draft {
+                Section(words.localDraft) {
+                    if controller.phase == .editing {
+                        TextEditor(text: Binding(
+                            get: { controller.draft?.text ?? "" },
+                            set: { controller.updateDraft($0) }))
+                            .font(.body)
+                            .frame(minHeight: 160)
+                            .accessibilityLabel(words.paragraphText)
+                            .accessibilityIdentifier("managed.paragraph.editor")
+                    } else {
+                        Text(verbatim: draft.text)
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+
+                    if controller.draftExceedsLimit {
+                        Text(words.limitExceeded)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    if controller.phase == .conflict(.reviewLatest) {
+                        Text(words.latestParagraph).font(.headline)
+                        Text(verbatim: controller.latestParagraphText ?? "")
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Button(words.useDraft) {
+                            controller.continueWithRetainedDraft()
+                        }
+                        .accessibilityIdentifier("managed.draft.review")
+                    }
+
+                    if controller.isSessionActive {
+                        HStack {
+                            Button(words.save) {
+                                Task { await controller.save() }
+                            }
+                            .disabled(!controller.canSave)
+                            .accessibilityIdentifier("managed.paragraph.save")
+                            Button(words.discard, role: .destructive) {
+                                if controller.hasUnsavedDraft {
+                                    showingDiscardChoice = true
+                                } else {
+                                    controller.discardDraft()
+                                }
+                            }
+                            .disabled(controller.isBusy)
+                        }
+                    }
+                }
+            } else if let snapshot = controller.snapshot, controller.isSessionActive {
+                Section(words.chooseParagraph) {
+                    if controller.editableBlocks.isEmpty {
+                        Text(words.noEditableParagraph)
+                    }
+                    ForEach(controller.editableBlocks, id: \.id) { block in
+                        Button {
+                            controller.beginEditing(blockID: block.id)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                let position = snapshot.blocks.firstIndex(where: { $0.id == block.id }).map { $0 + 1 } ?? 1
+                                Text(words.paragraph(position)).font(.headline)
+                                Text(verbatim: (block.text?.isEmpty == false ? block.text : nil) ?? words.emptyParagraph)
+                                    .lineLimit(2)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .disabled(controller.phase != .ready)
+                    }
+                }
+            }
+
+            Section {
+                Button(words.reload) {
+                    if controller.draft != nil {
+                        showingReloadChoice = true
+                    } else {
+                        Task { await controller.reload(.discardDraft) }
+                    }
+                }
+                .disabled(!controller.canReload)
+                .accessibilityIdentifier("managed.document.reload")
+                Text(words.paragraphOnly)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle(words.title)
+        .task { await controller.loadInitial() }
+        .confirmationDialog(words.reloadQuestion,
+                            isPresented: $showingReloadChoice,
+                            titleVisibility: .visible) {
+            Button(words.reloadKeepingDraft) {
+                Task { await controller.reload(.keepDraft) }
+            }
+            Button(words.reloadDiscardingDraft, role: .destructive) {
+                Task { await controller.reload(.discardDraft) }
+            }
+            Button(words.cancel, role: .cancel) {}
+        } message: {
+            Text(words.reloadExplanation)
+        }
+        .confirmationDialog(words.discardQuestion,
+                            isPresented: $showingDiscardChoice,
+                            titleVisibility: .visible) {
+            Button(words.discard, role: .destructive) { controller.discardDraft() }
+            Button(words.cancel, role: .cancel) {}
+        } message: {
+            Text(words.discardExplanation)
+        }
+    }
+
+    private var statusText: String {
+        switch controller.phase {
+        case .loading: words.loading
+        case .ready: words.ready
+        case .editing: words.editing
+        case .saving: words.saving
+        case .conflict(let reason):
+            switch reason {
+            case .changedDocument: words.changedDocument
+            case .unverifiedWrite: words.unverifiedWrite
+            case .reviewLatest: words.reviewLatest
+            case .paragraphUnavailable: words.paragraphUnavailable
+            }
+        case .unavailable(let reason):
+            switch reason {
+            case .notLoaded: words.notLoaded
+            case .sessionInvalidated: words.sessionInvalidated
+            case .unsupportedDocument: words.unsupportedDocument
+            case .incompleteDocument: words.incompleteDocument
+            case .invalidIdentity: words.invalidIdentity
+            case .temporarilyUnavailable: words.temporarilyUnavailable
+            }
+        }
+    }
+}
+
+/// Locale follows the host's system-language choice. Layout uses semantic
+/// leading alignment; mixed Hebrew/English paragraph text is never reordered.
+private struct ManagedNotebookEditorWords {
+    let hebrew: Bool
+    private func text(_ english: String, _ hebrewText: String) -> String {
+        hebrew ? hebrewText : english
+    }
+    var title: String { text("Managed document", "מסמך מנוהל") }
+    var untitled: String { text("Untitled document", "מסמך ללא כותרת") }
+    var readDocument: String { text("Read the document", "קריאת המסמך") }
+    var localDraft: String { text("Local draft", "טיוטה מקומית") }
+    var paragraphText: String { text("Paragraph text", "טקסט הפסקה") }
+    var latestParagraph: String { text("Latest paragraph", "הפסקה העדכנית") }
+    var useDraft: String { text("Use my draft after reviewing", "המשך עם הטיוטה שלי לאחר בדיקה") }
+    var save: String { text("Save paragraph", "שמירת הפסקה") }
+    var discard: String { text("Discard draft", "מחיקת הטיוטה") }
+    var chooseParagraph: String { text("Choose a paragraph to edit", "בחירת פסקה לעריכה") }
+    var noEditableParagraph: String { text("This document has no supported paragraphs to edit.", "אין במסמך פסקאות שניתן לערוך כאן.") }
+    var emptyParagraph: String { text("Empty paragraph", "פסקה ריקה") }
+    func paragraph(_ number: Int) -> String { text("Paragraph \(number)", "פסקה \(number)") }
+    var reload: String { text("Read latest content", "טעינת התוכן העדכני") }
+    var cancel: String { text("Cancel", "ביטול") }
+    var paragraphOnly: String { text("Only existing top-level paragraphs can be edited. Other blocks and attachments remain read-only.", "אפשר לערוך רק פסקאות קיימות ברמה הראשית. יתר הבלוקים והקבצים המצורפים זמינים לקריאה בלבד.") }
+    var limitExceeded: String { text("This paragraph exceeds the 64 KiB text limit. Your draft is kept; shorten it before saving.", "הפסקה חורגת ממגבלת הטקסט של 64 KiB. הטיוטה נשמרת כאן; יש לקצר אותה לפני שמירה.") }
+    var reloadQuestion: String { text("What should happen to your draft?", "מה לעשות בטיוטה שלך?") }
+    var reloadKeepingDraft: String { text("Read latest and keep my draft", "טעינת התוכן העדכני ושמירת הטיוטה") }
+    var reloadDiscardingDraft: String { text("Discard draft and read latest", "מחיקת הטיוטה וטעינת התוכן העדכני") }
+    var reloadExplanation: String { text("Reading does not retry a write. A retained draft must be reviewed against the latest content before you can save again.", "טעינה אינה מנסה לבצע כתיבה מחדש. לפני שמירה נוספת יש להשוות את הטיוטה לתוכן העדכני.") }
+    var discardQuestion: String { text("Discard this local draft?", "למחוק את הטיוטה המקומית?") }
+    var discardExplanation: String { text("This removes only the local draft. It does not undo a write that may already have reached the document.", "פעולה זו מוחקת רק את הטיוטה המקומית. היא אינה מבטלת כתיבה שאולי כבר הגיעה למסמך.") }
+    var loading: String { text("Reading the document…", "טוען את המסמך…") }
+    var ready: String { text("Document loaded.", "המסמך נטען.") }
+    var editing: String { text("Your changes are a local draft until saved.", "השינויים שלך הם טיוטה מקומית עד לשמירה.") }
+    var saving: String { text("Saving and verifying the paragraph…", "שומר ומאמת את הפסקה…") }
+    var changedDocument: String { text("The document changed. Your draft is kept. Read the latest content before choosing what to save.", "המסמך השתנה. הטיוטה שלך נשמרת כאן. יש לטעון את התוכן העדכני לפני בחירה מה לשמור.") }
+    var unverifiedWrite: String { text("The write could not be verified and may already have succeeded. Your draft is kept. Read the latest content; the write will not be retried automatically.", "לא ניתן לאמת את הכתיבה, וייתכן שהיא כבר הצליחה. הטיוטה נשמרת כאן. יש לטעון את התוכן העדכני; לא יבוצע ניסיון כתיבה חוזר אוטומטי.") }
+    var reviewLatest: String { text("Latest content loaded. Compare it with your retained draft before continuing.", "התוכן העדכני נטען. יש להשוות אותו לטיוטה שנשמרה לפני שממשיכים.") }
+    var paragraphUnavailable: String { text("The selected paragraph is no longer available for editing. Your draft is kept for review.", "הפסקה שנבחרה אינה זמינה עוד לעריכה. הטיוטה נשמרת כאן לבדיקה.") }
+    var notLoaded: String { text("The document has not been loaded.", "המסמך עדיין לא נטען.") }
+    var sessionInvalidated: String { text("This document session has ended. Editing is disabled; your local draft has been retained.", "החיבור למסמך הסתיים. העריכה מושבתת; הטיוטה המקומית נשמרה כאן.") }
+    var unsupportedDocument: String { text("This document is not available for managed editing.", "המסמך אינו זמין לעריכה מנוהלת.") }
+    var incompleteDocument: String { text("The complete document could not be verified. Editing is disabled.", "לא ניתן לאמת את המסמך המלא. העריכה מושבתת.") }
+    var invalidIdentity: String { text("The document could not be matched to this session.", "לא ניתן לשייך את המסמך לחיבור הנוכחי.") }
+    var temporarilyUnavailable: String { text("The document could not be read. Your draft is kept; you can choose to read it again.", "לא ניתן לקרוא את המסמך. הטיוטה נשמרת כאן; אפשר לבחור לטעון שוב.") }
+}
+#endif

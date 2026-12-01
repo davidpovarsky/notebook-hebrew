@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-01T01:11:46.916290+00:00",
+  "branch": "experiment/managed-documents-ui-20261201",
+  "base": "20c827b4d25b7b0013394123b52cd708dc47c8f5",
+  "host": "Google development-server",
+  "unchangedClient": {
+    "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDocumentClient.swift",
+    "sha256": "a9550de37427b374e90159af8224ff593a946445cc624dda7fee444a51afba94"
+  },
+  "files": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDocumentController.swift",
+      "sha256": "212401094eeb59655ff4dd2f97bf89fe74c57ddcdc1ac7f0ae6eeb46214a6223",
+      "bytes": 11232
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDocumentEditor.swift",
+      "sha256": "bd92acdf54c4b7b02647b3d1534defc71f801b10a0ed262a917c6468bf0a86d5",
+      "bytes": 14030
+    },
+    {
+      "path": "Experiments/ManagedDocuments/ManagedNotebookEditorProbe.swift",
+      "sha256": "395dcc9c0e2a7e6999222a5648a3964286c89d681f4d0f2a3c854675268690a6",
+      "bytes": 18301
+    },
+    {
+      "path": "Experiments/ManagedDocuments/MANAGED-EDITOR.md",
+      "sha256": "cd8cbe2dc27969f1dfeaba729910aa6a95547a2e71f8445e308f4f4b9923ad61",
+      "bytes": 7397
+    }
+  ],
+  "nativeValidation": {
+    "status": "PENDING",
+    "owner": "native_preflight",
+    "probeScenarios": 13,
+    "noLocalSwiftCompiler": true,
+    "duplicateNativeRun": false
+  },
+  "limits": [
+    "No application/runtime/session composition",
+    "No real Notebook/Pinkha E2E",
+    "No normal-release changes",
+    "In-memory draft only",
+    "Existing top-level paragraph <=65536 UTF8 bytes only"
+  ],
+  "stagedDiffCheck": "PASS before commit",
+  "sourceCodeCommit": "dcf66bbcce853199ad8eb38d3953f1e2dfc1cafb",
+  "coordinatorSourceReview": "PASS; host external-navigation/draft-lifetime responsibility documented; no source fix requested"
+}
