@@ -243,11 +243,11 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         } else {
             try prepareToOpen(discardingUnsavedChanges: discardingUnsavedChanges)
             if let reservedID = request.reservedDocumentID {
-                try beginDraft(NotebookEditorDraft(documentID: reservedID, operationID: request.operationID,
+                guard !reservedID.isEmpty else { throw NotebookEditorError.invalidDraft }
+                installDraft(NotebookEditorDraft(documentID: reservedID, operationID: request.operationID,
                     title: request.title, source: request.source, syntax: request.syntax,
-                    opaqueContext: request.opaqueContext),
-                    discardingUnsavedChanges: discardingUnsavedChanges)
-                _ = try await saveDraft()
+                    opaqueContext: request.opaqueContext))
+                _ = try await saveDraft(announceDraft: true)
                 return
             }
             pendingCreation = PendingCreation(request: request, draft: nil, uncertain: true)
@@ -332,7 +332,10 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         }
     }
 
-    private func saveDraft() async throws -> NotebookEditorDocument {
+    private func saveDraft(announceDraft: Bool = false) async throws -> NotebookEditorDocument {
+        try requireActiveAuthority()
+        guard !isBusy else { throw NotebookEditorError.busy }
+        guard !configuration.isReadOnly else { throw NotebookEditorError.readOnly }
         guard let draft else { throw NotebookEditorError.noDocument }
         if pendingCreation == nil {
             let request = NotebookEditorCreateRequest(operationID: draft.operationID,
@@ -348,6 +351,11 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         hasUnacknowledgedCreation = true
         applyConfiguration()
         defer { isBusy = false; applyConfiguration() }
+        if announceDraft {
+            // A synchronous host callback cannot replace the admitted creation before dispatch.
+            onEvent?(.draftStarted(documentID: draft.documentID, projectionID: draft.projectionID,
+                                  operationID: draft.operationID))
+        }
         do {
             let created = try await storage.create(request: pending.request)
             guard Self.exactText(created.documentID, draft.documentID),
@@ -596,7 +604,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     }
 
     public func perform(_ command: FormatCommand) {
-        guard hasEditingContext, editingCapabilities.contains(.editSource),
+        guard !applyingDocument, hasEditingContext, editingCapabilities.contains(.editSource),
               !controller.isReadOnly, !configuration.isReadOnly, !isLoadingDocument,
               !hasPendingRecovery, !isClosedForRecovery,
               configuration.supportedCommands.contains(command) else { return }
@@ -638,6 +646,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     }
 
     private func requireActiveAuthority() throws {
+        guard !applyingDocument else { throw NotebookEditorError.busy }
         guard !isClosedForRecovery else { throw NotebookEditorError.closedForRecovery }
         guard !hasPendingRecovery else { throw NotebookEditorError.recoveryRequired }
     }
@@ -729,7 +738,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         if permitsHostCallbacks { onEvent?(.selectionChanged(range)) }
     }
     public func editor(_ editor: EditorController, commitTitle title: String) {
-        guard let identity = editingIdentity, controller.allowsTitleEditing,
+        guard !applyingDocument, let identity = editingIdentity, controller.allowsTitleEditing,
               !configuration.isReadOnly else { return }
         guard !Self.exactText(draftTitle, title) else { return }
         draftTitle = title
@@ -754,7 +763,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     }
     public func editorNoteName(_ editor: EditorController) -> String { draftTitle }
     public func editorEditingDidChange(_ editor: EditorController) {
-        if permitsHostCallbacks { onEvent?(.editingChanged(editor.isFocused || editor.isEditingTitle)) }
+        if !applyingDocument && permitsHostCallbacks { onEvent?(.editingChanged(editor.isFocused || editor.isEditingTitle)) }
     }
     public func editorShowReminder(_ editor: EditorController) {
         if permitsHostCallbacks { onEvent?(.showReminder) }

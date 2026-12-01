@@ -165,3 +165,13 @@ no new encrypted upload was attempted while that shared quota was failing.
 This SDK work does not repeat the accepted 10,000-note NotesSyncKit writer/readback and does not
 upload TestFlight builds. Physical iPad/background/locked and complete three-app acceptance remain
 owned by the integration/release lane.
+
+
+## Unsaved selected-text entry and retired-owner recovery
+
+The original SDK now supports beginDraft with host-reserved identity, a first explicit Save,
+immutable unknown-creation capture/restore, and separate current-owned creation resolution.
+A proven commit without current ownership has an explicit durable host recovery handoff;
+it never fabricates a saved revision or permits redispatch. See
+[the lifecycle guide](Notebook-Editor-Draft-Lifecycle-20261201.md) for exact public types,
+provider obligations, refusal/cancellation behavior and the bounded follow-up qualification.
