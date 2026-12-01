@@ -1,4 +1,6 @@
-# סנכרון פתקים בסבבים — Notebook 1.5
+# סנכרון פתקים בסבבים — תיעוד Notebook 1.5.0
+
+מקטעי המדריך המקוריים בעברית, חוזה התעבורה ופקודות השחזור להלן נשמרים כתיעוד גרסה 1.5.0. להתקנת הגרסה שנמסרה כעת, **1.5.2 / 2026120102**, השתמשו ב[מדריך Apple Notes העדכני](Apple-Notes-Sync.md). הנחיות ההתקנה באנגלית להלן עודכנו לגרסה זו; הראיות ההיסטוריות נשארות משויכות לגרסאות שבהן בוצעו.
 
 הקיצור **Notebook Notes Sync** מעביר בכל הרצה עד 100 פתקים. המחברת שומרת את ההתקדמות, והקיצור שומר עותק של נקודת ההמשך לאחר שמתקבל אישור השמירה. הרצה חוזרת ממשיכה לפי המצב ששמור במחברת. תצוגת ההתקדמות מציגה מספר פתקים שנשמרו בפועל.
 
@@ -44,13 +46,15 @@
 
 ---
 
-# English setup and developer evidence
+# Current English setup and historical developer evidence
 
-Install Notebook **1.5.0 / 2026112904** and extract **Notebook-Notes-Shortcuts-1.5.0.zip** in Files. Open **Notebook Notes Sync.shortcut** from the extracted folder. The space-separated filename installs the exact name required by the dispatcher; no rename is needed. Select the destination, replace the older sync shortcut and run **Notebook Notes Sync** manually once. Grant Notes, Notebook and Files access. Test a synthetic note and image, then repeat without changing the source to confirm no duplicate import. Only then enable your personal App → Notes → Is Closed automation. For import only, choose that direction in Notebook while retaining the main shortcut. Do not run both workflows in parallel.
+Install the distributed Notebook **1.5.2 / 2026120102** and extract [Notebook-Notes-Shortcuts-1.5.2.zip](../Tools/Shortcuts/Releases/1.5.2/Notebook-Notes-Shortcuts-1.5.2.zip) in Files. Open **Notebook Notes Sync.shortcut** from the extracted folder. The space-separated filename installs the exact name required by the dispatcher; no rename is needed. Select the destination, replace the older sync shortcut and run **Notebook Notes Sync** manually once. Grant Notes, Notebook and Files access. Test a synthetic note and image, then repeat without changing the source to confirm no duplicate import. Only then enable your personal App → Notes → Is Closed automation. For import only, choose that direction in Notebook while retaining the main shortcut. Do not run both workflows in parallel.
 
-For notification continuation, install **Notebook Notes Resume** and configure a personal notification automation for Notebook. Pass **Notification → Associated Content**, as the original native request entity, into the dispatcher. The dispatcher invokes the original `iTorahBridgeIntent` in Receive mode, reads its explicit JSON property, runs the fixed **Notebook Notes Sync** destination, then returns the round result to that same request. Dynamic shortcut selection and native union conversion are not prerequisites for this fixed route. Apple controls actual background/locked execution and first-run permissions.
+For notification continuation, install **Notebook Notes Resume** and use only an automation route that the device offers and that has been verified there. Where that route is supported, pass **Notification → Associated Content**, as the original native request entity, into the dispatcher. If no supported route is available, use Resume in Notebook. The dispatcher invokes the original `iTorahBridgeIntent` in Receive mode, reads its explicit JSON property, runs the fixed **Notebook Notes Sync** destination, then returns the round result to that same request. Dynamic shortcut selection and native union conversion are not prerequisites for this fixed route. Apple controls actual background/locked execution and first-run permissions.
 
-## Version 2 transport
+The distributed app source is `1e6abbfbd22de34eef7d9ee634ec7a50000662ba`; see the [1.5.2 release receipt](Notes-Sync-1.5.2-Release.md). The newer editor/shared-library integration candidate is not another distributed release. In the 1.5.2 shortcut, `checkpointSync` reads the acknowledged checkpoint from Notebook; exported files are staging. Use the [current shortcut source and checkpoint contract](../Tools/Shortcuts/cherri-sdk-checkpoint-20261201/README.md) for that version. The file-checkpoint transport and generator commands below describe the original 1.5.0 implementation.
+
+## Historical version 2 transport — 1.5.0
 
 The generator emits one bounded round. `prepareSync` receives schema version 2 and three native Dictionary string fields:
 
@@ -66,7 +70,7 @@ The Shortcut converts only selected Notes to Markdown and images. It sends files
 
 Incoming trigger JSON contains only `schemaVersion`, `purpose`, `sessionID`, `leaseEpoch` and `requestID`. It is validated by `prepareSync` before outgoing Note mutations. A busy or paused lease returns `wait`, with no Notes writes. Inbound and outbound acknowledgments remain separate. Outbound claims retain the existing non-expiring uncertainty guard and now refuse ambiguous duplicate markers.
 
-## Reproduction
+## Historical reproduction — 1.5.0
 
 From `Tools/Shortcuts`:
 
