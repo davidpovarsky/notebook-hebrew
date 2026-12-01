@@ -112,5 +112,36 @@
     "date": "2026-12-01",
     "topLevelOnlyRequirementOverriddenForThisRequest": true,
     "otherSecurityAndReleasePoliciesPreserved": true
-  }
+  },
+  "delivery": {
+    "version": "1.5.2",
+    "build": "2026120102",
+    "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+    "ascBuildId": "f214c95f-b344-4bb9-9b1d-703903d35902",
+    "verifiedAtUTC": "2026-12-01T12:38:35Z",
+    "upload": "COMPLETE",
+    "processing": "VALID",
+    "internalTestFlight": "IN_BETA_TESTING",
+    "ipaSHA256": "82ca9ad219c5f1f3ed6636b43fa86385cbcff86bed0b4b912261cbf57f5aa3d6"
+  },
+  "activeWorkers": [
+    {
+      "task": "notebook_release",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "scope": "normal release and feasible native acceptance"
+    },
+    {
+      "task": "notebook_shared_storage",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "scope": "P1 integration/runtime/mounted apps/network/migration"
+    },
+    {
+      "task": "p1_managed_assets",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "scope": "P1 authenticated assets and focused tests"
+    }
+  ]
 }

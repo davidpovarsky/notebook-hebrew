@@ -110,3 +110,43 @@ Do not close an open task until all its own acceptance requirements are met.
 The last delivery verified at dispatch remains 1.5.1 / 2026120101.
 The 1.5.2 / 2026120102 delivery is still pending until the release worker provides
 actual upload COMPLETE, build VALID and existing tester group IN_BETA_TESTING.
+
+
+## Delivery and expanded execution milestone
+
+Notebook **1.5.2 / 2026120102** was verified in App Store Connect at
+2026-12-01 12:38:35 UTC: upload COMPLETE without errors/warnings, processing VALID,
+and existing internal tester group **בדיקה** IN_BETA_TESTING. The build/upload
+UUID is `f214c95f-b344-4bb9-9b1d-703903d35902`, from exact source
+`1e6abbfbd22de34eef7d9ee634ec7a50000662ba`. The signed IPA is 34,015,379 bytes,
+SHA-256 `82ca9ad219c5f1f3ed6636b43fa86385cbcff86bed0b4b912261cbf57f5aa3d6`.
+The signed Shortcut ZIP has SHA-256
+`e3eebbdb42e97438c02c47c832a96b13680094aed958f0c4ef5ff16ee34b290b`.
+
+The first native checkpoint action failed due to an older same-version QA app's
+LaunchServices registration. After exact-app registration, the native workflow
+returned the existing completed 2/2 session/receipt. Replay after app relaunch
+and 307.75 seconds preserved all ledger/session/Markdown/PDF/PNG bytes. The initial
+failed run remains FAILED; the resolution did not change product source.
+Normal-app control, ActivityKit and interruption acceptance is still in progress.
+
+P1 now has two independent source lanes under the later explicit user permission:
+
+| Agent | Actual model | Current responsibility |
+| --- | --- | --- |
+| notebook_release | GPT-6.2 Sol High | Normal 1.5.2 delivery and remaining feasible native control/interruption acceptance |
+| notebook_shared_storage | GPT-6.2 Astra High | Cross-app P1 integration, original runtime, mounted application and network/migration gates |
+| p1_managed_assets | GPT-6.2 Sol High | Additive authenticated managed assets, bounded streaming/hash/ACL/CAS/ACK and focused Go/Swift tests |
+
+The third lane acknowledged exclusive ownership after an independent API and file
+contract was frozen. Live Google observations were about 11 GB free disk and
+13.7 GB available RAM. Its targeted x86_64 Go work uses Google. Astra owns the one
+integrated Apple runtime build; the new lane must not duplicate it. Host cleanup
+continues to belong to another Desktop chat.
+
+Astra reports the baseline 8c5a921 original unified simulator runtime compiled and
+passed ABI/member/export/single-Go-runtime audit, and 16 host workflows plus four
+transport checks passed on their separately recorded sources. These do not prove
+new asset source or full mounted two-app acceptance, which remain in progress.
+The owner still has no physical device available. No original open task has been
+closed merely from TestFlight availability or partial P1 acceptance.
