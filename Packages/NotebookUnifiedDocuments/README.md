@@ -77,7 +77,10 @@ this adapter advertises source editing only.
 ## Creation and queue ownership
 
 Retain one `NotebookEditorCreateRequest` across all retries. Its `operationID` becomes the
-native creation's logical UUID. The native managed creation journal owns idempotency.
+native creation's logical UUID. The native managed creation journal owns idempotency. For an
+unsaved original editor draft, reserve `documentID(for: request.operationID)`. A nonnil
+`reservedDocumentID` must match that exact lowercase UUID; different independent IDs are
+refused before dispatch. This is an explicit limit of the original native creation contract.
 After creation, `registerReference` records the actual reference in the host's existing
 registry. A registration failure retains the same pending creation; do not generate a
 new UUID or seed later content again.

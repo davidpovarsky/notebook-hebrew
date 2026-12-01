@@ -139,6 +139,12 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
         if let previous = pendingCreation, !Self.sameCreation(previous, request) {
             throw NotebookUnifiedEditorError.unresolvedCreation(previous.operationID)
         }
+        // Original managed creation binds logicalID to the operation UUID. Refuse a host
+        // reservation this contract cannot honor before capability checks or native dispatch.
+        if let reserved = request.reservedDocumentID,
+           !Self.exact(reserved, Self.documentID(for: request.operationID)) {
+            throw NotebookEditorStorageError.unsupportedProjection
+        }
         guard request.syntax == syntax, request.opaqueContext.isEmpty else {
             throw NotebookEditorStorageError.unsupportedProjection
         }
@@ -450,6 +456,12 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
             && exact(lhs.title ?? "", rhs.title ?? "")
     }
     private static func sameCreation(_ lhs: NotebookEditorCreateRequest, _ rhs: NotebookEditorCreateRequest) -> Bool {
-        lhs == rhs && exact(lhs.title, rhs.title) && exact(lhs.source, rhs.source)
+        let reservationMatches: Bool
+        switch (lhs.reservedDocumentID, rhs.reservedDocumentID) {
+        case (nil, nil): reservationMatches = true
+        case let (a?, b?): reservationMatches = exact(a, b)
+        default: reservationMatches = false
+        }
+        return reservationMatches && lhs == rhs && exact(lhs.title, rhs.title) && exact(lhs.source, rhs.source)
     }
 }

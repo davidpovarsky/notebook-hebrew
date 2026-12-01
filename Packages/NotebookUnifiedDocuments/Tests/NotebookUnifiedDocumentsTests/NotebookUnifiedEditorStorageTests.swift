@@ -144,6 +144,39 @@ final class NotebookUnifiedEditorStorageTests: XCTestCase {
         }
     }
 
+    func testReservedCreationIdentityIsRefusedBeforeDispatchAndRetainedOnRetry() async throws {
+        let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
+        let operation = try XCTUnwrap(UUID(uuidString: "12345678-abcd-4def-8abc-1234567890ab"))
+        let canonical = NotebookUnifiedEditorStorage.documentID(for: operation)
+        for identity in ["independent-host-reservation", operation.uuidString] {
+            let unsupported = NotebookEditorCreateRequest(operationID: operation, title: "Draft",
+                source: "body", reservedDocumentID: identity)
+            do { _ = try await storage.create(request: unsupported); XCTFail("Unsupported reservation dispatched") }
+            catch { XCTAssertEqual(error as? NotebookEditorStorageError, .unsupportedProjection) }
+        }
+        XCTAssertTrue(fixture.creationCalls.isEmpty)
+        XCTAssertTrue(fixture.registrationCalls.isEmpty)
+        XCTAssertFalse(storage.hasUnresolvedCreation)
+
+        let request = NotebookEditorCreateRequest(operationID: operation, title: "Draft", source: "body",
+            reservedDocumentID: canonical)
+        let reference = try UnifiedDocumentReference(scope: fixture.scope, logicalID: operation, nativeObjectID: "created-reservation")
+        fixture.createResult = fixture.creation(try fixture.snapshot(version: "created-version", text: request.source,
+            title: request.title, reference: reference, blockID: "created-paragraph"), operationID: operation)
+        fixture.registryFailures = 1
+        do { _ = try await storage.create(request: request); XCTFail("Registration failure") } catch {}
+        XCTAssertTrue(storage.hasUnresolvedCreation)
+        let strippedReservation = NotebookEditorCreateRequest(operationID: operation, title: request.title, source: request.source)
+        do { _ = try await storage.create(request: strippedReservation); XCTFail("Changed pending reservation") }
+        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .unresolvedCreation(operation)) }
+        XCTAssertEqual(fixture.creationCalls.count, 1, "Changed retry must not call native create")
+        let created = try await storage.create(request: request)
+        XCTAssertEqual(created.documentID, canonical)
+        XCTAssertEqual(fixture.creationCalls.count, 2)
+        XCTAssertTrue(fixture.creationCalls.allSatisfy { $0.logicalID == operation })
+        XCTAssertFalse(storage.hasUnresolvedCreation)
+    }
+
     func testCreationKeepsRequestLogicalIDAndRegistersActualCreatedBlock() async throws {
         let fixture = try OriginalSDKFixtures(), storage = fixture.storage(selection: .block("paragraph"))
         _ = try await load(storage, fixture)

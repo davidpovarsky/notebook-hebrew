@@ -160,6 +160,13 @@ try await session.create(request)
 ```
 
 The native `UnifiedDocumentCreationIntent.logicalID` is exactly `request.operationID`.
+For an unsaved original editor draft, set its reserved document ID to
+`NotebookUnifiedEditorStorage.documentID(for: operationID)`. The additive
+`NotebookEditorCreateRequest.reservedDocumentID` must be nil for legacy callers or exactly
+that canonical lowercase UUID. A different reservation is refused before native dispatch;
+this adapter never creates another logical identity and waits for the editor to reject it.
+The immutable retry check includes the reservation. Hosts with independent reserved-ID and
+operation-ID semantics need their original provider to support that distinction.
 The original native managed creation v2 journal owns duplicate prevention and recovery.
 
 After the original provider returns a `.historicalCreation` receipt bound to that UUID,
