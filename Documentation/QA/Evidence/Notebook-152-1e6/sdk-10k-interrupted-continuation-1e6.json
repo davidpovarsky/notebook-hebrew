@@ -1,0 +1,62 @@
+{
+  "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+  "status": "PASSED_INTERRUPTED_CONTINUATION",
+  "finishedAt": "2026-12-01T13:20:15Z",
+  "originalFreshRun": {
+    "status": "TIMEOUT",
+    "ended": true,
+    "durableNotes": 8100,
+    "durableReceipts": 81,
+    "terminalLogSHA256": "50594ada80815dd7cb499c9afd9978f1551c1071f51149a43823c55b627173de",
+    "freshPeakRSSVerified": false,
+    "retainedUnchanged": true
+  },
+  "throughputScope": "Continuation of a verified copy of the interrupted fixture",
+  "copy": {
+    "allClonedFileCount": 8162,
+    "baselineSessionSHA256": "c87de9f599e2c0412b79c746bac6bc9e7ddda13b1b0a7567249f5b526f2fa4fd",
+    "baselineStateSHA256": "e12d0cb1c7b9226c070f1e1f95c0638133392ebde8fff09e78ecc38f86ee222c"
+  },
+  "metrics": {
+    "wallSeconds": 243.43,
+    "maximumResidentSetSizeBytes": 135086080,
+    "peakMemoryFootprintBytes": 153567976
+  },
+  "verifier": {
+    "allPhysicalFilesAndImportedHashesVerified": 10000,
+    "byteStableLastReceiptReplay": true,
+    "claimBatchNumber": 101,
+    "confirmedRecovery": true,
+    "continuationSeconds": 243.22676193714142,
+    "continuedCommitted": 1900,
+    "finalCommitted": 10000,
+    "frozenManifestUsed": true,
+    "manifestRevision": "a5e3c7ec8ecd9c7dbdc7d755b04383b1e6cbc19f2ab8ae0dacd41d9c6d43ea62",
+    "newDurableReceipts": 19,
+    "noReimportOfPreviouslyCommittedIdentities": true,
+    "preservedOriginalReceipts": 81,
+    "retiredInterruptedClaimAccounted": true,
+    "sessionID": "9039AB8E-BD13-4C82-B2AC-23574BC7908E",
+    "sessionLedgerSHA256": "986d9c4f86ed93f0156a3f4586fd7a3e58bf1ba2a8e5f01d981deef7c5417038",
+    "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+    "startCommitted": 8100,
+    "stateSHA256": "5300cba9d4f8e2d36e41480556c2983f4e512abd6289c8d33ee3d658c08a3d35",
+    "totalDurableReceipts": 100
+  },
+  "sample": {
+    "pid": 49656,
+    "seconds": 4,
+    "intervalMilliseconds": 5,
+    "samplesInCommit": 503,
+    "samplesInApplyUnlocked": 501,
+    "samplesEncodingStateJSON": 451,
+    "observedStack": "NotesSyncEngine.store \u2192 JSONEncoder.encode while recovering an individual note during commit/applyUnlocked",
+    "sha256": "8800b16da935ffe86a836bc3aa9f91aa0871853fabdebc2ed9d66ccfe2d57006"
+  },
+  "receipts": {
+    "continuation.log": "082f5f481e0db11648333f6450953a862c6aae32a7f5e4c4d77f8e2836a3a8d6",
+    "continuation-verifier.json": "e08d2b328e423e76b52dc4fda9cc5cc740bf72ba35ed0269fbcded76406b32ad",
+    "recovery-copy-verification.json": "addbbed12cc018aa98a7f0449e1371d266f327bfbcc345bf1281920c6ca4916d",
+    "continue_verified_fixture.swift": "2112452072a65e6e74369293e0c0c3d96a6cf36035e8b957d01da06e27cad6ea"
+  }
+}
