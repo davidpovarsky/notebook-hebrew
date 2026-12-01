@@ -1,0 +1,61 @@
+Building for debugging...
+[Pre-planning 1 / 125]
+[Planning deferred tasks]
+[4 / 16] NotesSyncKit
+[8 / 16] NotesSyncKit_NotesSyncKitTests
+[8 / 17]
+[9 / 18] NotesSyncKit
+[12 / 27] NotesSyncKit
+[14 / 27] NotesSyncKit
+[16 / 27] NotesSyncKit
+[18 / 29] NotesSyncKit
+[20 / 29] NotesSyncKit
+[22 / 29] NotesSyncKit
+[24 / 30] NotesSyncKit
+[27 / 36] NotesSyncKitTests-product
+[30 / 46] NotesSyncKitTests-product
+[33 / 45] NotesSyncKitTests-product
+[37 / 45] NotesSyncKitTests-product
+[39 / 45] NotesSyncKitTests-product
+[40 / 45] NotesSyncKitTests-product
+[41 / 45] NotesSyncKitTests-product
+[43 / 45] NotesSyncKitTests-product
+[46 / 46] NotesSyncKit-product
+Build complete! (8,24 secs)
+Test Suite 'Selected tests' started at 2026-12-01 16:19:49.013.
+Test Suite 'NotesSyncKitTests.xctest' started at 2026-12-01 16:19:49.014.
+Test Suite 'NotesSyncExternalDestinationTests' started at 2026-12-01 16:19:49.014.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testAbsentOperationRequiresConfirmationAndRetriesIdenticalIDHashAndCASBase]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testAbsentOperationRequiresConfirmationAndRetriesIdenticalIDHashAndCASBase]' passed (0.016 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testCapabilitiesAssetsAndAcknowledgementClaimsFailClosed]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testCapabilitiesAssetsAndAcknowledgementClaimsFailClosed]' passed (0.008 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testCorruptedPreparedHashRejectsRecoveryWithoutAnotherNativeCall]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testCorruptedPreparedHashRejectsRecoveryWithoutAnotherNativeCall]' passed (0.005 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testDurableCommittedReceiptSurvivesFailureBeforeLocalACK]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testDurableCommittedReceiptSurvivesFailureBeforeLocalACK]' passed (0.009 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testMissingAssetReceiptCannotAdvanceCursor]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testMissingAssetReceiptCannotAdvanceCursor]' passed (0.007 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testNativeCommitLostACKRecoversWithoutReexportOrAnotherWrite]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testNativeCommitLostACKRecoversWithoutReexportOrAnotherWrite]' passed (0.006 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testObservedTimestampCollisionBlocksAppendBeforeNextImportCommits]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testObservedTimestampCollisionBlocksAppendBeforeNextImportCommits]' passed (0.009 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testOversizedIntentMetadataNeverPublishesAnUnreadableCheckpointOrDispatches]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testOversizedIntentMetadataNeverPublishesAnUnreadableCheckpointOrDispatches]' passed (3.188 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testPersistentBindingRejectsLocalFallbackAndDifferentScope]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testPersistentBindingRejectsLocalFallbackAndDifferentScope]' passed (0.004 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testSessionRevocationAfterNativeCommitKeepsPreparedUntilAuthorizedRecovery]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testSessionRevocationAfterNativeCommitKeepsPreparedUntilAuthorizedRecovery]' passed (0.006 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testSuspendedNativeCommitDoesNotHoldFlockAndCannotRetireUncertainLease]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testSuspendedNativeCommitDoesNotHoldFlockAndCannotRetireUncertainLease]' passed (0.007 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testUnicodeBindingsReferencesAndAssetAliasesRemainByteExact]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testUnicodeBindingsReferencesAndAssetAliasesRemainByteExact]' passed (0.011 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testUpdateCarriesNativeCASAndRejectsReplacingLogicalIdentity]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testUpdateCarriesNativeCASAndRejectsReplacingLogicalIdentity]' passed (0.011 seconds).
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testVerifiedNativeMappingAssetsColdReplayAndExistingOutbox]' started.
+Test Case '-[NotesSyncKitTests.NotesSyncExternalDestinationTests testVerifiedNativeMappingAssetsColdReplayAndExistingOutbox]' passed (0.011 seconds).
+Test Suite 'NotesSyncExternalDestinationTests' passed at 2026-12-01 16:19:52.313.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 3.298 (3.299) seconds
+Test Suite 'NotesSyncKitTests.xctest' passed at 2026-12-01 16:19:52.313.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 3.298 (3.299) seconds
+Test Suite 'Selected tests' passed at 2026-12-01 16:19:52.313.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 3.298 (3.300) seconds
