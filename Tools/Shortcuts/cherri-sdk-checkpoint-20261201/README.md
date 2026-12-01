@@ -46,7 +46,10 @@ control. A stale heartbeat alone never releases an uncertain writer.
 descriptor, retained output dependencies and removal of the external checkpoint
 dependency. It does not compile, sign, import or execute a Shortcut.
 
-Two focused Apple service tests cover durable read/reopen/next selection without
-an external file, separate outgoing state, destination binding and corrupt-state
-refusal. They are authored and await the sole native owner. Actual signed
-127-action import, matching-app execution and delayed replay are separate gates.
+Two focused Apple service tests passed on exact app source
+`1e6abbfbd22de34eef7d9ee634ec7a50000662ba`: durable read/reopen/next selection
+without an external file, separate outgoing state, destination binding and
+corrupt-state refusal. They belong to the single seven-case host run in the
+[combined 30-case acceptance](../../../Documentation/QA/Notes-Sync-Controls-Integration-20261201.md).
+Actual signed 127-action import, matching-app execution and delayed replay remain
+separate gates.

@@ -3,7 +3,10 @@
 This source increment implements S04's explicit cancellation and restart controls.
 Its parent is the reviewed S05/S06 stack
 `856e7a4e8f7da53a0f56080c898a078965cf2af8`.
-It is separate from the SDK-checkpoint bridge and remains pending Apple validation.
+That isolated source was subsequently integrated with the SDK-checkpoint bridge
+at `1e6abbfbd22de34eef7d9ee634ec7a50000662ba`. Its five SDK and one host
+cancellation cases passed on Apple, within the [combined 30-case run](Notes-Sync-Controls-Integration-20261201.md).
+App UI, real Shortcut interruption and device acceptance remain separate.
 
 ## Durable contract
 
@@ -37,7 +40,7 @@ lease plus the destination identity; changed or stale controls are rejected.
 Normal restart opens the existing fixed main Shortcut only if unfinished work
 remains. Forced cancellation never runs it.
 
-## Focused acceptance handoff
+## Focused acceptance
 
 Six new deterministic cases use synthetic temporary directories only:
 
@@ -50,21 +53,19 @@ Six new deterministic cases use synthetic temporary directories only:
 | SDK: legacy schema | Session and embedded receipt without the optional flag reopen and replay unchanged. |
 | Host: replay presentation | Old ACK bytes remain identical after cancel and restart; emitted progress uses the current ledger; uncertain outgoing lease and older activity payloads survive. |
 
-The sole Apple owner should run these once against the final integrated pin:
+The sole Apple owner executed the final integrated pin once. The [SDK receipt](Evidence/Notes-Sync-Controls-20261201/sdk-tests-1e6.json)
+contains all five cancellation cases and the 18 affected batch regressions; the
+[host receipt](Evidence/Notes-Sync-Controls-20261201/host-tests-1e6.json) contains
+the cancellation presentation case, two checkpoint cases, one activity policy
+case and three trigger-budget cases. All 30 passed with zero failures/skips.
 
-```sh
-swift test --package-path Packages/NotesSyncKit --filter NotesSyncCancellationTests
-swift test --package-path Packages/NotebookKit --filter 'AppleNotesSyncCancellationTests|NotesSync(ActivityPublication|TriggerBudget)Tests'
-```
+Actual Shortcut interruption, locked/background execution, notification routing,
+Live Activity rendering and physical iPad controls remain distinct system/device
+gates. The [1.5.2 physical checklist](Physical-iPad-Acceptance-1.5.2.md) records the
+explicit cancel/confirmed-retirement/restart and retry-budget observations.
 
-The second command also contains the previously handed-off one S06 and three S05
-cases, for **ten focused cases total across the stack**. The settings and host
-adapter still need the final app's Apple compilation. Actual Shortcut interruption,
-locked/background execution, notification routing, Live Activity rendering and
-physical iPad controls remain separate native/device acceptance gates.
-
-Only the canonical `Tools/Localization/notes-sync-cancellation-he.json` is
-added here. The integration owner must run the existing localization generator
-and its `--check` after combining this branch with the checkpoint change.
-Generated catalogs are deliberately not rewritten in this isolated increment.
-No native test, signing, version bump or release is claimed by this document.
+The original increment added the canonical
+`Tools/Localization/notes-sync-cancellation-he.json`. The integration owner then
+regenerated and checked 5,907 entries across seven targets. The source record and
+native receipts describe those separate stages. Signing and TestFlight delivery
+are not established by the focused test results.

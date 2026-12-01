@@ -11,8 +11,12 @@ The independently reviewed Google product checkpoint is
 `50e4faa8e9aae7b45ff984f65a6ad3bec0ba693d`, based on published
 `af4c492682e087b69b5b7a9abed8e29a5c11d0b7`.
 The publication receipt binds the eventual remote commit to the complete tree.
-Native acceptance of these combined changes is **NOT_RUN** at this source record.
-Version/build remains **1.5.2 / 2026120102**, not yet delivered.
+The exact published product is `1e6abbfbd22de34eef7d9ee634ec7a50000662ba`,
+tree `da163c2eadbe88a65b4bc818fe5586db9beb344e`. Focused native acceptance now
+passed **30/30**, with no failures or skips, on Apple Swift 6.4 / arm64 macOS 27.
+The source stayed clean and unchanged. The matching app build, real Shortcut/UI
+path and delivery remain separate gates. Version/build is **1.5.2 / 2026120102**;
+TestFlight delivery of this candidate is pending.
 
 | Reviewed increment | Original Google commit | Result |
 | --- | --- | --- |
@@ -48,9 +52,9 @@ receive current ledger progress, so an old successful ACK cannot restore a stale
 Resume control after cancellation or restart. New lease/flag changes bypass the
 heartbeat throttle.
 
-## Native acceptance plan
+## Native acceptance and remaining system gates
 
-The sole Apple owner must execute the final published source:
+The sole Apple owner executed the following once at the exact published source:
 
 | Cases | Gate |
 | --- | --- |
@@ -59,9 +63,18 @@ The sole Apple owner must execute the final published source:
 | 1 host cancellation case | Immutable ACK with current presentation, uncertain outgoing claim retention and old ActivityKit content |
 | 3 trigger-budget cases | Cross-epoch limits/backoff, progress/session scope, installed receipt compatibility |
 | 1 Activity publication case | New lease publishes immediately while heartbeat-only updates remain throttled |
-| Existing `NotesSyncBatchTests` | Targeted regression because prepare, commit, pause, resume and continuation code changed |
+| Existing `NotesSyncBatchTests` — 18 cases | Targeted regression because prepare, commit, pause, resume and continuation code changed |
 
-These are **12 new focused cases**, plus the existing batch class. Existing PDF
+These are **12 new focused cases plus 18 existing batch regressions**. The SDK
+run passed 23/23 at 05:33:31 UTC and the host run passed 7/7 at 05:36:35 UTC on
+1 December 2026. Minimum observed free space was 3,232,235,520 bytes and
+3,034,959,872 bytes respectively; the 2 GiB live floor was maintained. Exact
+commands, names, logs and counts are preserved in the [SDK receipt](Evidence/Notes-Sync-Controls-20261201/sdk-tests-1e6.json)
+and [host receipt](Evidence/Notes-Sync-Controls-20261201/host-tests-1e6.json).
+Their SHA-256 values are `f9f6dfa78a96fa3d6d9ed66ca2cd239969f789ded06729f675ed1fb5d61c8cd9`
+and `23962bd6ee1754d5655f22f6982c28100164866417bb7875c7ffd6024ad4733c`.
+
+Existing PDF
 parser/fixture evidence is reused only at its unchanged boundary; it is not a pass
 for the new app, controls or signed Shortcut.
 

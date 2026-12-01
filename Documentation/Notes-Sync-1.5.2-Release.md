@@ -1,4 +1,4 @@
-# Notebook 1.5.2 — PDF candidate and acceptance record
+# Notebook 1.5.2 — Notes sync candidate and acceptance record
 
 ## Current status
 
@@ -15,6 +15,7 @@ The delivered build remains [1.5.1 / 2026120101](Notes-Sync-1.5.1-Release.md).
 | Accepted native PDF app source | `c562bac5bfa2f68468a610430833eae3876faa7d` |
 | Accepted native PDF app tree | `9e9edc60a432c16b3adcbf2fb936c67e2fc5fc0d` |
 | Current candidate branch | `codex/notebook-sync-controls-20261201` |
+| Current integrated product source / tree | `1e6abbfbd22de34eef7d9ee634ec7a50000662ba` / `da163c2eadbe88a65b4bc818fe5586db9beb344e` |
 | Version / build | **1.5.2 / 2026120102** |
 | Authoritative source host | Google Cloud development-server |
 | Apple validation host | Existing Scaleway Mac |
@@ -50,8 +51,10 @@ ledger.
 
 The [combined source record](QA/Notes-Sync-Controls-Integration-20261201.md) binds
 the independently reviewed increments, 5,907 regenerated translation entries,
-12 new focused cases and the targeted existing batch regression class. Native
-execution of the combined changes is pending. The successor Shortcut has
+12 new focused cases and 18 targeted existing batch regressions. **All 30 passed**
+once on Apple Swift 6.4 at exact source `1e6abbfbd22de34eef7d9ee634ec7a50000662ba`,
+with no failures or skips. The matching app and actual system workflow remain
+pending. The successor Shortcut has
 **127 actions**, SHA-256
 `56d6aefa56b5c53b9065024defc171a875009ced0dd2149b0037de4b6a0cb145`.
 
@@ -68,11 +71,13 @@ execution of the combined changes is pending. The successor Shortcut has
 | Matching c562 app/scoped Shortcut, PDF open and PNG replay | **PASS** on the native Mac, synthetic fixtures only | [Run 3](QA/Evidence/PDF-WebArchive-20261201/native-pdf-png-replay-c562-run3.json), [Quick Look](QA/Evidence/PDF-WebArchive-20261201/native-pdf-quicklook-selected-ax.json), [Run 4](QA/Evidence/PDF-WebArchive-20261201/native-completed-replay-c562-run4.json) |
 | UI-enqueued append and independent Notes readback | **PASS**, marker once, queue and leases empty | [Run 2 durable readback](QA/Evidence/PDF-WebArchive-20261201/native-import-and-ui-append-c562-run2.json), Run 3 |
 | External checkpoint-file retention | **FAILED / follow-up**; immediate read succeeded but later file was absent | Run 3/4; SDK replacement below |
-| SDK checkpoint transport source | **12/12 structure checks PASS**, 127 actions; native acceptance **PENDING** | [Source receipt](QA/Evidence/PDF-WebArchive-20261201/sdk-checkpoint-source-contract.json) |
+| SDK checkpoint transport source | **12/12 structure checks PASS**, 127 actions; two service cases PASS within the host run | [Source receipt](QA/Evidence/PDF-WebArchive-20261201/sdk-checkpoint-source-contract.json), [host receipt](QA/Evidence/Notes-Sync-Controls-20261201/host-tests-1e6.json) |
+| Combined controls and affected batch regression | **30/30 PASS**, no failures/skips; SDK 23 and host 7 | [SDK receipt](QA/Evidence/Notes-Sync-Controls-20261201/sdk-tests-1e6.json), [host receipt](QA/Evidence/Notes-Sync-Controls-20261201/host-tests-1e6.json) |
 | Signed 1.5.2 Shortcut delivery, archive and TestFlight | **PENDING** | Requires the complete native path above |
 | Physical iPad interruptions, notification and lock behavior | **PENDING** | Separate physical-device acceptance |
 
-There are **15 unique accepted focused tests**, not 16 distinct scenarios. The
+The earlier PDF parser/adapter gate contains **15 unique accepted focused tests**,
+not 16 distinct scenarios. It is separate from the newer 30-case control run. The
 first host run failed one assertion because the test expected a native reservation
 identifier from an API whose append lookup returns its creation-date token. The
 test-only correction `3d822635c49f0c456d0e579bee7be4648dde8ddc` checks that token
@@ -140,8 +145,8 @@ already writes that session before returning its ACK, and continuation verifies
 the exact ACK against the current session. Seven external-checkpoint plumbing
 actions are removed; the Notes selection, outbound markers, PDF/PNG staging,
 commit and continuation actions are preserved. Two service tests cover reopening,
-destination isolation, corruption refusal and no outbox consumption; their native
-execution is still pending. The matching 127-action signed Shortcut must also be
+destination isolation, corruption refusal and no outbox consumption; both passed
+in the exact integrated host run. The matching 127-action signed Shortcut must also be
 accepted through actual native execution and delayed readback.
 
 The companion bridge requires the matching 1.5.2 app; the 1.5.1 app does not consume
@@ -155,3 +160,12 @@ The [completion ledger](QA/Notebook-Completion-2026-12-01.md) tracks each Asana
 task separately. Existing 1.5.1 TestFlight and encrypted archive evidence remains
 in its release record. Simulator and Mac evidence cannot close physical iPad or
 actual Nextcloud File Provider acceptance.
+
+
+## Physical iPad candidate checklist
+
+The [1.5.2 device checklist](QA/Physical-iPad-Acceptance-1.5.2.md) follows the
+127-action SDK-checkpoint candidate and adds explicit cancellation, restart and
+continuation-budget checks. Its 26 rows are instructions, not execution results.
+The candidate delivery fields must be filled from fresh signed-artifact and ASC
+evidence before device acceptance. The 1.5.1 checklist remains historical.

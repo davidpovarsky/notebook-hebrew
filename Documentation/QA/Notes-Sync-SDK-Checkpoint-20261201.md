@@ -70,3 +70,14 @@ must use the final integrated 1.5.2 app plus the signed 127-action workflow and
 verify the saved app checkpoint again after the observed cleanup interval.
 The previous native failures and the external-file disappearance remain part
 of the evidence; this document does not relabel them as passes.
+
+## Native service acceptance — 1 December 2026
+
+Both `AppleNotesSyncCheckpointBridgeTests` passed in the exact integrated source
+`1e6abbfbd22de34eef7d9ee634ec7a50000662ba`, tree
+`da163c2eadbe88a65b4bc818fe5586db9beb344e`. The [host receipt](Evidence/Notes-Sync-Controls-20261201/host-tests-1e6.json)
+records Apple Swift 6.4, the full command, test names and zero failures/skips.
+These two cases are part of the seven-case host run and the combined 30-case
+acceptance; they are not an additional duplicated run. Matching signed-Shortcut
+execution, delayed system readback and physical-device interruptions remain
+separate gates.
