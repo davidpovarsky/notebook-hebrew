@@ -412,7 +412,9 @@ private struct NotebookManagedOwnerSlot: View {
     var body: some View {
         Group {
             if let mount {
-                ManagedNotebookWorkspaceView(controller: mount.controller, persistence: mount.persistence)
+                ManagedNotebookWorkspaceView(controller: mount.controller, persistence: mount.persistence) { snapshot in
+                    AnyView(NotebookManagedAssetSurface(owner: mount.owner, snapshot: snapshot))
+                }
             } else if failed {
                 VStack {
                     ContentUnavailableView(

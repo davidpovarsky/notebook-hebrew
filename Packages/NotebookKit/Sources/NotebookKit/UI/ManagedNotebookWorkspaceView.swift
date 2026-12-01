@@ -7,10 +7,14 @@ import SwiftUI
 public struct ManagedNotebookWorkspaceView: View {
     @Bindable private var controller: ManagedNotebookWorkspaceController
     private let persistence: ManagedNotebookDraftPersistence?
+    private let attachments: (@MainActor (ManagedNotebookDocumentClient.Snapshot) -> AnyView)?
+    @State private var opensAttachments = false
     @State private var creationSheet: CreationSheetID?
     @State private var preferredCompactColumn: NavigationSplitViewColumn = .sidebar
 
-    public init(controller: ManagedNotebookWorkspaceController, persistence: ManagedNotebookDraftPersistence? = nil) {
+    public init(controller: ManagedNotebookWorkspaceController, persistence: ManagedNotebookDraftPersistence? = nil,
+                attachments: (@MainActor (ManagedNotebookDocumentClient.Snapshot) -> AnyView)? = nil) {
+        self.attachments = attachments
         self.controller = controller
         self.persistence = persistence
     }
@@ -34,6 +38,13 @@ public struct ManagedNotebookWorkspaceView: View {
                             ManagedNotebookDocumentEditor(controller: editor)
                                 .id(editor.objectID)
                                 .toolbar {
+                                    if attachments != nil, editor.phase == .ready, editor.snapshot != nil {
+                                        ToolbarItem(placement: .primaryAction) {
+                                            Button(String(localized: "Attachments", bundle: .module), systemImage: "paperclip") {
+                                                opensAttachments = true
+                                            }.accessibilityIdentifier("managed.editor.attachments")
+                                        }
+                                    }
                                     if editor.phase == .ready, let snapshot = editor.snapshot,
                                        let transfer = try? ManagedNotebookTextTransfer(snapshot: snapshot) {
                                         ToolbarItem(placement: .secondaryAction) { ManagedNotebookTextExport(transfer: transfer) }
@@ -69,6 +80,16 @@ public struct ManagedNotebookWorkspaceView: View {
         }
         .onChange(of: controller.recoveredDraft?.objectID, initial: true) { _, objectID in
             if objectID != nil { preferredCompactColumn = .detail }
+        }
+        .sheet(isPresented: $opensAttachments) {
+            if controller.isSessionActive, let editor = controller.selectedEditor,
+               editor.phase == .ready, let snapshot = editor.snapshot, let attachments {
+                NavigationStack {
+                    ScrollView { attachments(snapshot).padding() }
+                        .toolbar { Button(String(localized: "Close", bundle: .module)) { opensAttachments = false } }
+                }
+                .id(snapshot.objectID)
+            }
         }
         .sheet(item: $creationSheet) { item in
             ManagedNotebookCreationView(controller: controller, creationID: item.id, persistence: persistence)
