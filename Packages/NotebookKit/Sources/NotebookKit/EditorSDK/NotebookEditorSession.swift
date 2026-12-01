@@ -81,7 +81,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     public var hasUnsavedChanges: Bool {
         _ = editGeneration
         guard let document else { return false }
-        return hasUnacknowledgedSave || controller.text != document.source || currentTitle != document.title
+        return hasUnacknowledgedSave || !Self.exactText(controller.text, document.source) || !Self.exactText(currentTitle, document.title)
     }
     private var currentTitle: String {
         document?.capabilities.contains(.editTitle) == true ? controller.titleText : draftTitle
@@ -128,9 +128,9 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         guard let baseline = document else { throw NotebookEditorError.noDocument }
         guard !configuration.isReadOnly else { throw NotebookEditorError.readOnly }
         if pendingSave == nil {
-            let sourceChange = controller.text == baseline.source ? nil : controller.text
+            let sourceChange = Self.exactText(controller.text, baseline.source) ? nil : controller.text
             let title = currentTitle
-            let titleChange = title == baseline.title ? nil : title
+            let titleChange = Self.exactText(title, baseline.title) ? nil : title
             if sourceChange == nil && titleChange == nil { return baseline }
             if sourceChange != nil && !baseline.capabilities.contains(.editSource) { throw NotebookEditorError.readOnly }
             if titleChange != nil && !baseline.capabilities.contains(.editTitle) { throw NotebookEditorError.readOnly }
@@ -147,8 +147,8 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
                   saved.projectionID == request.baseline.projectionID,
                   saved.syntax == request.baseline.syntax,
                   !saved.revision.isEmpty, saved.revision != request.baseline.revision,
-                  saved.source == (request.changes.source ?? request.baseline.source),
-                  saved.title == (request.changes.title ?? request.baseline.title) else {
+                  Self.exactText(saved.source, request.changes.source ?? request.baseline.source),
+                  Self.exactText(saved.title, request.changes.title ?? request.baseline.title) else {
                 throw NotebookEditorError.invalidStorageResponse
             }
             let latestTitle = currentTitle
@@ -211,6 +211,13 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         return true
     }
 
+    /// Source and title are provider-owned exact text. Swift String equality folds
+    /// canonically equivalent Unicode, which must not hide an edit or accept a
+    /// normalized acknowledgement for different bytes.
+    private static func exactText(_ lhs: String, _ rhs: String) -> Bool {
+        lhs.utf8.elementsEqual(rhs.utf8)
+    }
+
     private func prepareToOpen(discardingUnsavedChanges: Bool) throws {
         guard !isBusy else { throw NotebookEditorError.busy }
         guard pendingSave == nil else { throw NotebookEditorError.unresolvedSave }
@@ -265,7 +272,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     }
     public func editor(_ editor: EditorController, commitTitle title: String) {
         guard let document, document.capabilities.contains(.editTitle), !configuration.isReadOnly else { return }
-        guard draftTitle != title else { return }
+        guard !Self.exactText(draftTitle, title) else { return }
         draftTitle = title
         editor.setTitle(title)
         editGeneration += 1

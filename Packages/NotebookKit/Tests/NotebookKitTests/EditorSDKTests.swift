@@ -6,9 +6,10 @@ import XCTest
 @MainActor
 final class EditorSDKTests: XCTestCase {
     private func fixture(source: String = "שלום\nHello", syntax: NoteSyntax = .markdown,
+                         title: String = "מסמך",
                          capabilities: NotebookEditorCapabilities = .textEditing) -> NotebookEditorDocument {
         NotebookEditorDocument(documentID: "logical-document-7", projectionID: "block-42", revision: "v1",
-            title: "מסמך", source: source, syntax: syntax,
+            title: title, source: source, syntax: syntax,
             opaqueState: Data([0, 1, 255, 123, 9]), capabilities: capabilities)
     }
     private func session(_ store: EditorSDKStore) async throws -> NotebookEditorSession {
@@ -269,6 +270,55 @@ final class EditorSDKTests: XCTestCase {
         XCTAssertFalse(editor.hasUnsavedChanges)
     }
 
+    func testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact() async throws {
+        let composed = "\u{00e9}", decomposed = "e\u{0301}"
+        XCTAssertEqual(composed, decomposed, "This regression requires canonically equal Swift Strings")
+        XCTAssertNotEqual(Array(composed.utf8), Array(decomposed.utf8))
+        let store = EditorSDKStore(fixture(source: composed, title: composed))
+        let editor = try await session(store)
+        try editor.select(NSRange(location: 0, length: (editor.source as NSString).length))
+        try editor.replaceSelection(with: decomposed)
+        // Match the native title control's state when its commit callback is delivered.
+        editor.controller.textView.titleField.stringValue = decomposed
+        editor.editor(editor.controller, commitTitle: decomposed)
+        XCTAssertEqual(Array(editor.source.utf8), Array(decomposed.utf8))
+        XCTAssertEqual(Array(editor.draftTitle.utf8), Array(decomposed.utf8))
+        XCTAssertTrue(editor.hasUnsavedChanges, "Equivalent Unicode is still a byte-changing source/title edit")
+
+        store.suspendsSaves = true
+        store.normalizesNextReply = true
+        let saving = Task { try await editor.save() }
+        await waitForSave(store)
+        // A newer canonically equal draft must survive an older in-flight save.
+        try editor.select(NSRange(location: 0, length: (editor.source as NSString).length))
+        try editor.replaceSelection(with: composed)
+        editor.controller.textView.titleField.stringValue = composed
+        editor.editor(editor.controller, commitTitle: composed)
+        store.saveGate?.resume()
+        store.saveGate = nil
+        do { _ = try await saving.value; XCTFail("Normalized ACK confirmed different source/title bytes") }
+        catch { XCTAssertEqual(error as? NotebookEditorError, .invalidStorageResponse) }
+        XCTAssertTrue(editor.hasUnacknowledgedSave)
+        XCTAssertEqual(editor.document?.revision, "v1")
+        XCTAssertEqual(Array(try XCTUnwrap(store.requests.first?.source).utf8), Array(decomposed.utf8))
+        XCTAssertEqual(Array(try XCTUnwrap(store.requests.first?.title).utf8), Array(decomposed.utf8))
+
+        store.suspendsSaves = false
+        let saved = try await editor.save() // Same operation recovers the original exact receipt.
+        XCTAssertEqual(Array(saved.source.utf8), Array(decomposed.utf8))
+        XCTAssertEqual(Array(saved.title.utf8), Array(decomposed.utf8))
+        XCTAssertEqual(Array(editor.source.utf8), Array(composed.utf8))
+        XCTAssertEqual(Array(editor.draftTitle.utf8), Array(composed.utf8))
+        XCTAssertTrue(editor.hasUnsavedChanges, "The newer equivalent draft must still be saved")
+        XCTAssertEqual(store.requests[0].operationID, store.requests[1].operationID)
+        XCTAssertEqual(store.writeCount, 1)
+        _ = try await editor.save()
+        XCTAssertEqual(Array(store.current.source.utf8), Array(composed.utf8))
+        XCTAssertEqual(Array(store.current.title.utf8), Array(composed.utf8))
+        XCTAssertEqual(store.writeCount, 2)
+        XCTAssertFalse(editor.hasUnsavedChanges)
+    }
+
     private func waitForSave(_ store: EditorSDKStore) async {
         for _ in 0..<1000 {
             if store.saveGate != nil { return }
@@ -291,6 +341,7 @@ private final class EditorSDKStore: NotebookEditorStorage {
     var suspendsLoads = false
     var losesNextAcknowledgement = false
     var corruptsNextReply = false
+    var normalizesNextReply = false
     var revokesAssetBase = false
     var saveGate: CheckedContinuation<Void, Never>?
     var loadGate: CheckedContinuation<NotebookEditorDocument, Error>?
@@ -327,6 +378,14 @@ private final class EditorSDKStore: NotebookEditorStorage {
         if corruptsNextReply {
             corruptsNextReply = false
             return NotebookEditorDocument(documentID: current.documentID, projectionID: "wrong-block", revision: current.revision, title: current.title, source: current.source)
+        }
+        if normalizesNextReply {
+            normalizesNextReply = false
+            return NotebookEditorDocument(documentID: current.documentID, projectionID: current.projectionID,
+                revision: current.revision, title: current.title.precomposedStringWithCanonicalMapping,
+                source: current.source.precomposedStringWithCanonicalMapping, syntax: current.syntax,
+                assetBaseURL: current.assetBaseURL, opaqueState: current.opaqueState,
+                capabilities: current.capabilities)
         }
         if losesNextAcknowledgement {
             losesNextAcknowledgement = false
