@@ -1,0 +1,54 @@
+{
+  "sourceSHA": "e853541792ec7a9bc6baf787bc1d5bc4802a5640",
+  "sourceCommit": "b1957a5ad886df1c4e02fbc1c3a1323af4c71b99",
+  "hanlinSHA": "2d1a67aa3f79d92c9ae7db2380827f8b01adff60",
+  "hanlinPackageTree": "0c403db39666eb3b669d5d17e7afd901835f22e6",
+  "owner": "PRO-01",
+  "conversationID": "conv-3b3f1c5888e048daa80dd707b6a202fc",
+  "scope": "Native original HanlinMiniAppsBridge consumer tests and original MiniAppPicker SwiftUI compilation. Host commit authority is a fixture. This is not three-app, physical-device, or full inline-runtime acceptance.",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/notebook-hanlin-miniapps-e853541-20261201/source/Packages/NotebookHanlinMiniApps",
+    "--scratch-path",
+    "/Users/m1/caches/DerivedData/notebook-pro01-hanlin-miniapps",
+    "--filter",
+    "NotebookMiniAppTests"
+  ],
+  "environment": {
+    "NOTEBOOK_HANLIN_BRIDGE_PACKAGE": "/Users/m1/builds/notebook-hanlin-miniapps-e853541-20261201/hanlin-source/Packages/HanlinMiniAppsBridge",
+    "toolchain": "Xcode 27.0 27A266a; Swift 6.4; arm64 macOS27"
+  },
+  "startedAt": "2026-12-01T14:44:42.620799+00:00",
+  "endedAt": "2026-12-01T14:46:11.753244+00:00",
+  "elapsedSeconds": 89.132345834,
+  "exitCode": 0,
+  "tests": 9,
+  "failures": 0,
+  "logSHA256": "bcb33eb2274a11a0aec90cf8fa930a69a5df6f16be6f1d4cc1eb29552884ebc7",
+  "archive": {
+    "state": "VERIFIED_OFFLOAD_OK",
+    "remote": "dev_archive_crypt:evidence/notebook/pro01-hanlin-miniapps-20261201-e853541/notebook-hanlin-miniapps-e853541-evidence.tar.gz",
+    "bytes": 2647601,
+    "sha256": "dd4b9d21574ed8fa7fe8142a98c4e2fbdf49247aa536afb0a0639f800ed308cc",
+    "localSourceRetained": true
+  },
+  "testNames": [
+    "testAccountRevisionAndUnsavedDraftChangesRefuseBeforeCommit",
+    "testCommitPreservesOriginalRichResultsAndAcknowledgesOnlyDurability",
+    "testDisplayFailureRetainsThenDisplaysOriginalResult",
+    "testDisplayResultCannotEscalateToDocumentReplacement",
+    "testLostHostAcknowledgementReusesOriginalRequestAndRetainsResult",
+    "testOriginalTransportKeepsInstancesSeparateAndSelectionPrivate",
+    "testUnknownRecoveryCannotAcknowledgeOrRetryAWrite",
+    "testUTF16SurrogateSplitIsRejected",
+    "testWrongReceiptDoesNotAcknowledge"
+  ],
+  "remaining": [
+    "Concrete host atomic commit/read-only receipt adapter with shared native authority",
+    "Host entitlement and original runtime integration",
+    "Inline persistent placement and instance restoration",
+    "Physical device and three-app acceptance owned by PRO-03"
+  ]
+}
