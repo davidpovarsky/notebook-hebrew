@@ -42,7 +42,7 @@ The cancellation failure at `NotesSyncWave3UITests.swift:61` expected the Hebrew
 
 Only the affected cancellation case was invoked after that correction. It ended at 16:31:45.098163, exit 65, zero passed/one failed/zero skipped, 94.982863250 seconds wall time. The debug channel did not produce `ready`. The diagnostic attachment records requested Hebrew/library/fixture/debug arguments, an English welcome screen, and no response log. It records requested launch arguments, not independently observed process arguments or the app's runtime UserDefaults domain. The corrected popover path was not reached and is not marked passed.
 
-At 16:36:54.492140 the bounded host snapshot recorded load averages 351.8618/293.0532/312.2153; a `simctl get_app_container` query timed out. Direct metadata inspection of the owned simulator found the three earlier successful synthetic libraries and no directory for the failed launch. Read-only review of the canonical launch/bootstrap code found no causal reset or argument-parsing defect. The startup gate is therefore **environment/bootstrap blocked with no proven specific platform root cause**, rather than a product fix claimed without evidence. No further unchanged UI test was dispatched under that pressure.
+At 16:36:54.492140 the bounded host snapshot recorded load averages 351.8618/293.0532/312.2153; a `simctl get_app_container` query timed out. Direct metadata inspection of the owned simulator found the three earlier successful synthetic libraries and no directory for the failed launch. Read-only review of the canonical launch/bootstrap code at c2189b975e27d403fab13215070a31a96658a8eb found no causal reset or argument-parsing defect. The reviewed production files are byte-unchanged from e137; see Final-App/startup-code-audit.json. The startup gate is therefore **environment/bootstrap blocked with no proven specific platform root cause**, rather than a product fix claimed without evidence. No further unchanged UI test was dispatched under that pressure.
 
 ### Exact build provenance
 
@@ -180,3 +180,20 @@ The completed writer fixture, readback, supplemental S07 receipts, restoration a
 ## Final simulator disposition
 
 The final owned simulator `ACBF9137-D9FD-4037-99AE-7ECAA474C4DE` was safely shut down at 16:43:25.497704 UTC, exit 0, with device state 3 → 1. Its completed test process PID was absent before shutdown. Other simulators were not touched. See `Final-App/9c7df14/park-simulator.json`. No further test run or product workaround was performed after the host-pressure/bootstrap failure.
+
+## Closed e137/9c7 archive: locally verified, remote offload pending
+
+The distinct source-scoped iOS evidence object was packaged with macOS bsdtar `--acls --xattrs --fflags` and restored into a new local directory. Every one of its **833 entries / 649 regular files** matched the recorded regular-file SHA-256, symlink target, permission bits, file flags, all extended-attribute hashes and ACL entries. The original source artifacts remained unchanged. Extended attributes were observed through the Darwin SDK's `listxattr/getxattr` APIs with no-follow/compression visibility; ACLs were read through the native CLI. An earlier preparation failure caused by Python's unavailable `os.listxattr` is retained. The global archive helper/verifier was not changed.
+
+- Payload: **268,458,777 logical bytes**; artifact: **103,756,552 bytes**.
+- Artifact SHA-256: `0b69f3120c59f85d5fe31a3fe9ad90ea0e78d64e70f27f242a463d744806ef16`.
+- Mac artifact: `/Users/m1/builds/notebook-pro01-ios-e137-9c7-20261201/pro-01-ios-e137-9c7-20261201.tar.gz`.
+- Independently verified Google copy: `/mnt/development/projects/evidence/pro-01-native-acceptance-20261201/ios-e137-9c7-archive/pro-01-ios-e137-9c7-20261201.tar.gz`; exact size/hash verified at 17:03:13.240622 UTC.
+- Intended encrypted destination: `dev_archive_crypt:evidence/Notebook/pro-01-ios-e137-9c7-20261201/pro-01-ios-e137-9c7-20261201.tar.gz`.
+- **Remote status: not verified.** The single `archive-object.py put` ended at 16:57:59.666890 UTC, exit 2, because Google Drive returned HTTP 403 `RATE_LIMIT_EXCEEDED` for the shared client's query quota. This was not an observed exhaustion of the user's storage capacity.
+- The source-scoped archive contains native build/UI receipts, XCResults and closed ad-hoc simulator Products. It does not reupload the separately verified 10,000-note/S07 object, include credentials, or claim a new distribution build.
+- Local originals, the portable object, local restore proof and verified Google copy were retained. No space reclamation is claimed.
+
+The adjacent `Final-Archive` directory preserves the exact failure, copy receipt, manifest reference, restore recipe and scoped archive driver. When the archive owner resolves the query quota, reuse this immutable object and verify the helper's readback result; there is no reason to rerun a native test or rebuild this closed source scope for that transfer. No new OAuth configuration or quota-changing action was performed.
+
+The lightweight host observation at 16:59:54.012126 UTC recorded load 446.7764/360.0952/331.1582 and 178,038,280,192 free bytes, with this worker's simulator already shut down. Later SDK source changes require their own source-bound compile receipt; the e137/9c7 results remain attributed to their original sources.

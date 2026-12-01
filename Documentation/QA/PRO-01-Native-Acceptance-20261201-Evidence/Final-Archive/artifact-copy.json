@@ -1,0 +1,31 @@
+{
+  "state": "VERIFIED_GOOGLE_COPY",
+  "startedAt": "2026-12-01T17:00:55.314390+00:00",
+  "sourceHost": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "source": "/Users/m1/builds/notebook-pro01-ios-e137-9c7-20261201/pro-01-ios-e137-9c7-20261201.tar.gz",
+  "destination": "/mnt/development/projects/evidence/pro-01-native-acceptance-20261201/ios-e137-9c7-archive/pro-01-ios-e137-9c7-20261201.tar.gz",
+  "expectedBytes": 103756552,
+  "expectedSHA256": "0b69f3120c59f85d5fe31a3fe9ad90ea0e78d64e70f27f242a463d744806ef16",
+  "encryptedRemoteVerified": false,
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "scp",
+    "-p",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=8",
+    "scaleway-mac:/Users/m1/builds/notebook-pro01-ios-e137-9c7-20261201/pro-01-ios-e137-9c7-20261201.tar.gz",
+    "/mnt/development/projects/evidence/pro-01-native-acceptance-20261201/ios-e137-9c7-archive/pro-01-ios-e137-9c7-20261201.tar.gz.part"
+  ],
+  "scpExitCode": 0,
+  "actualBytes": 103756552,
+  "actualSHA256": "0b69f3120c59f85d5fe31a3fe9ad90ea0e78d64e70f27f242a463d744806ef16",
+  "finishedAt": "2026-12-01T17:03:13.240622+00:00"
+}

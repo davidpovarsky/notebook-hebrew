@@ -1,0 +1,12 @@
+{
+  "owner": "PRO-01-native-acceptance",
+  "conversationID": "conv-3b3f1c5888e048daa80dd707b6a202fc",
+  "state": "ARCHIVE_FAILED",
+  "startedAt": "2026-12-01T16:48:32.248157+00:00",
+  "productSourceSHA": "e1377cc254eec70c45231b28285c4273b6268164",
+  "testSourceSHA": "9c7df14b4281919d281388bf7cb0e12509e96161",
+  "closedPriorObjectReuploaded": false,
+  "error": "module 'os' has no attribute 'listxattr'",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_8a061af637b74f2ba700119315faee20/script.py\", line 37, in <module>\n    for p,n in sources:manifest+=collect(p,n)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_8a061af637b74f2ba700119315faee20/script.py\", line 23, in collect\n    values=[entry(p,name)]\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_8a061af637b74f2ba700119315faee20/script.py\", line 20, in entry\n    v['xattrSHA256']={k:hashlib.sha256(os.getxattr(str(p),k,follow_symlinks=False)).hexdigest() for k in sorted(os.listxattr(str(p),follow_symlinks=False))}\nAttributeError: module 'os' has no attribute 'listxattr'\n",
+  "finishedAt": "2026-12-01T16:48:32.269106+00:00"
+}

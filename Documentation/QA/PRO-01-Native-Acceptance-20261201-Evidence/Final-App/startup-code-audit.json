@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "reviewer": "PRO-01/asana_audit",
+  "auditedSourceSHA": "c2189b975e27d403fab13215070a31a96658a8eb",
+  "scope": "Read-only source audit; no native execution or source edits",
+  "outcome": "NO_CAUSAL_PRODUCT_DEFECT_DEMONSTRATED",
+  "paths": [
+    {
+      "path": "NotebookUITests/NotesSyncWave3UITests.swift",
+      "lines": "123\u2013134",
+      "finding": "Terminates app, supplies fresh arguments, launches, then waits for ready; cancellation helper executes only afterward."
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/TouchScene.swift",
+      "lines": "10\u201324",
+      "finding": "Starts Workspace before first frame and calls DebugRemote onAppear, including Welcome."
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+      "lines": "363\u2013383",
+      "finding": "Reads NotebookWelcome/NotebookLibrary once from UserDefaults.standard."
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote+UIKit.swift",
+      "lines": "20\u201332,49\u201358",
+      "finding": "Reads debugCommandFile from UserDefaults.standard and emits ready synchronously before polling; file-write errors are suppressed."
+    },
+    {
+      "path": "Notebook/NotebookApp.swift",
+      "lines": "11\u201317",
+      "finding": "Invokes Folio preference migration."
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookSettings.swift",
+      "lines": "346\u2013355",
+      "finding": "Migration imports only missing persistent values; does not replace or reset NSArgumentDomain."
+    }
+  ],
+  "searchResult": "Bounded production-source search found no NSArgumentDomain/setVolatileDomain/resetStandardUserDefaults/removePersistentDomain reset.",
+  "limits": [
+    "The XCTest attachment records requested app.launchArguments, not actual target process arguments or runtime UserDefaults.",
+    "Missing debug log alone cannot distinguish missing arguments from file I/O failure.",
+    "Loss of language, isolated library and command channel is broader than a demonstrated command-file-path defect.",
+    "Concurrent host pressure is recorded; a specific platform root cause is not proven."
+  ],
+  "reviewedProductionFilesUnchangedFromAcceptedE137": true
+}
