@@ -149,6 +149,13 @@ a new CAS/UUID only on a later explicit save, and explicit adopt-current. The sa
 the original Apple Notes import facade. The exact commands, source pins, toolchain and results
 are recorded in the companion validation receipt.
 
+The integration owner's generic iOS Simulator arm64 build-for-testing also passed on
+718d21f2127c0b2e561f807f2ffed81f202e3ca8 and its e1377cc254eec70c45231b28285c4273b6268164
+incremental follow-up. The latter compiles the public Apple Notes import facade and explicit
+committed-resolution API through the actual UIKit app. The receipt records both original
+commands, raw result/log paths and SHA-256. These are compile results, not UI test execution;
+the separate Simulator UI cancellation case is still under the native owner's diagnosis.
+
 The first 14 checks have a verified encrypted archive. The Unicode2 container is retained with identical
 SHA-256 on Mac and Google; its single encrypted upload attempt failed with the shared Drive client
 Queries/minute quota (403). No encrypted verification is claimed for that follow-up and no local copy
