@@ -1,0 +1,29 @@
+{
+  "owner": "PRO-01-native-acceptance",
+  "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+  "classification": "Instrumented diagnosis of already-observed startup timeout. Not acceptance. No build.",
+  "state": "DIAGNOSTIC_ENDED",
+  "command": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "/Users/m1/caches/managed/derived/3c4da078a7e4213c66c436d7/Build/Products/NotebookUITests_iphonesimulator27.0-arm64.xctestrun",
+    "-destination",
+    "id=51231720-0D9C-4B0A-9B0B-26D842FB3E3F",
+    "-parallel-testing-enabled",
+    "NO",
+    "-only-testing:NotebookUITests/NotesSyncWave3UITests/testEnglishSettingsAndCommittedProgress",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/NormalControls-1e6abbf/PRO-01-UI-LateStartup/LateStartup.xcresult",
+    "-collect-test-diagnostics",
+    "never"
+  ],
+  "startedAt": "2026-12-01T14:43:14.898179+00:00",
+  "testPID": 6797,
+  "appPID": 7639,
+  "argv": " 7639 /Users/m1/Library/Developer/CoreSimulator/Devices/51231720-0D9C-4B0A-9B0B-26D842FB3E3F/data/Containers/Bundle/Application/417D29D1-6078-4B7D-8624-4D1E8BC9875B/Notebook.app/Notebook -NotebookLibrary ~/Documents/SyncWave3QA-0AFFA98E-461A-4362-B9DC-BD3F8138B6D2 -NotebookLibraryName Sync QA -NotebookDemo YES -NotebookTips hide -NotebookSyncQAFixture YES -AppleLanguages (en) -AppleLocale en_US -debugCommandFile /Users/m1/Library/Developer/CoreSimulator/Devices/51231720-0D9C-4B0A-9B0B-26D842FB3E3F/data/Containers/Data/Application/7F49CF14-EF3C-4506-83B5-50ECBFF8EB2F/tmp/notes-sync-ui-65C3AE48-036F-4283-BDDD-ECF33F57F29C.txt",
+  "appSeenAt": "2026-12-01T14:44:32.710730+00:00",
+  "lldbTimedOut": true,
+  "testExitCode": 65,
+  "finishedAt": "2026-12-01T14:45:58.632791+00:00"
+}

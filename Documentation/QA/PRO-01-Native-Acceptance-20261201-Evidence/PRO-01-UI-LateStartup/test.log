@@ -1,0 +1,54 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/caches/managed/derived/3c4da078a7e4213c66c436d7/Build/Products/NotebookUITests_iphonesimulator27.0-arm64.xctestrun -destination id=51231720-0D9C-4B0A-9B0B-26D842FB3E3F -parallel-testing-enabled NO "-only-testing:NotebookUITests/NotesSyncWave3UITests/testEnglishSettingsAndCommittedProgress" -resultBundlePath /Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/NormalControls-1e6abbf/PRO-01-UI-LateStartup/LateStartup.xcresult -collect-test-diagnostics never
+
+Writing result bundle at path:
+	/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/NormalControls-1e6abbf/PRO-01-UI-LateStartup/LateStartup.xcresult
+
+2026-12-01 15:43:58.323155+0100 NotebookUITests-Runner[7171:40944928] [Default] Running tests...
+2026-12-01 15:43:58.585198+0100 NotebookUITests-Runner[7171:40944928] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+objc[7171]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109878310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1098cc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Suite 'Selected tests' started at 2026-12-01 15:44:09.658.
+Test Suite 'NotebookUITests.xctest' started at 2026-12-01 15:44:09.664.
+Test Suite 'NotesSyncWave3UITests' started at 2026-12-01 15:44:09.664.
+Test Case '-[NotebookUITests.NotesSyncWave3UITests testEnglishSettingsAndCommittedProgress]' started.
+    t =     0.02s Start Test at 2026-12-01 15:44:09.680
+    t =     0.97s Set Up
+    t =     0.97s     Setting device orientation to Landscape Left
+    t =     0.99s         Device orientation changed to Landscape Left
+    t =     1.87s         Interface orientation changed to Landscape Right
+    t =     2.58s         Wait for com.apple.springboard to idle
+    t =     2.85s Terminate com.davidpovarsky.NotebookHebrew:2231
+    t =     3.87s Open com.davidpovarsky.NotebookHebrew
+    t =     3.87s     Launch com.davidpovarsky.NotebookHebrew
+2026-12-01 15:44:19.890 xcodebuild[6797:40941845] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-01 15:44:19.891 xcodebuild[6797:40941845] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    21.37s         Setting up automation session
+    t =    26.89s         Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    74.62s Added attachment named 'notes-sync-command-timeout'
+    t =    74.67s Requesting snapshot of accessibility hierarchy for app with pid 7639
+    t =    75.44s Requesting snapshot of accessibility hierarchy for app with pid 7639
+    t =    75.66s Added attachment named 'notes-sync-command-diagnostics'
+/Users/m1/builds/notebook-hebrew-release-20261127/source-1e6abbfbd22de34eef7d9ee634ec7a50000662ba/NotebookUITests/NotesSyncWave3UITests.swift:187: error: -[NotebookUITests.NotesSyncWave3UITests testEnglishSettingsAndCommittedProgress] : XCTAssertEqual failed: ("XCTWaiterResult(rawValue: 2)") is not equal to ("XCTWaiterResult(rawValue: 1)") - The debug command channel did not produce: ready 
+    t =    77.46s Tear Down
+    t =    77.46s     Terminate com.davidpovarsky.NotebookHebrew:7639
+Test Case '-[NotebookUITests.NotesSyncWave3UITests testEnglishSettingsAndCommittedProgress]' failed (92.283 seconds).
+Test Suite 'NotesSyncWave3UITests' failed at 2026-12-01 15:45:41.978.
+	 Executed 1 test, with 1 failure (0 unexpected) in 92.283 (92.314) seconds
+Test Suite 'NotebookUITests.xctest' failed at 2026-12-01 15:45:41.984.
+	 Executed 1 test, with 1 failure (0 unexpected) in 92.283 (92.320) seconds
+Test Suite 'Selected tests' failed at 2026-12-01 15:45:41.989.
+	 Executed 1 test, with 1 failure (0 unexpected) in 92.283 (92.330) seconds
+2026-12-01 15:45:52.345 xcodebuild[6797:40941845] [MT] IDETestOperationsObserverDebug: 133.141 elapsed -- Testing started completed.
+2026-12-01 15:45:52.347 xcodebuild[6797:40941845] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-01 15:45:52.347 xcodebuild[6797:40941845] [MT] IDETestOperationsObserverDebug: 133.141 sec, +133.141 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/NormalControls-1e6abbf/PRO-01-UI-LateStartup/LateStartup.xcresult
+
+Failing tests:
+	NotesSyncWave3UITests.testEnglishSettingsAndCommittedProgress()
+
+** TEST EXECUTE FAILED **
+
+Testing started
