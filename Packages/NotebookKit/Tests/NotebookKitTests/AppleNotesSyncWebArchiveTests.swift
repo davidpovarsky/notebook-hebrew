@@ -59,8 +59,14 @@ final class AppleNotesSyncWebArchiveTests: XCTestCase {
         XCTAssertTrue(text.contains(".assets/apple-notes/"))
         XCTAssertTrue(text.contains(".pdf)"))
         XCTAssertFalse(text.contains("file:///"))
-        let sourceID = try await engine.sourceID(for: saved)
-        XCTAssertEqual(sourceID, manifest[0].identity)
+        // sourceID(for:) returns the unique creation-date token used by the
+        // outgoing Notes bridge; the durable ledger retains the native identity.
+        let appendToken = try await engine.sourceID(for: saved)
+        XCTAssertEqual(appendToken, "created:2026-12-01T01:00:00Z")
+        let stateURL = notes.deletingLastPathComponent().appendingPathComponent("State/state.json")
+        let state = try JSONDecoder().decode(AppleNotesSyncEngine.State.self, from: Data(contentsOf: stateURL))
+        XCTAssertEqual(Set(state.entries.keys), Set([manifest[0].identity]))
+        XCTAssertEqual(state.entries[manifest[0].identity]?.path, "PDF QA.md")
         let assetFolder = notes.appendingPathComponent(".assets/apple-notes")
         let assets = try FileManager.default.contentsOfDirectory(at: assetFolder, includingPropertiesForKeys: nil)
         XCTAssertEqual(assets.count, 1)
