@@ -22,12 +22,22 @@ public struct NotebookEditorConfiguration: Sendable, Equatable {
     }
 }
 
+/// An explicit host choice after the original provider proves a pending operation
+/// committed and supplies an authoritative current snapshot that may have advanced.
+public enum NotebookEditorCommittedDraftPolicy: Sendable, Equatable {
+    case keepLocalDraft
+    case adoptCurrent
+}
+
 /// Events contain presentation identity only, never opaqueState or private document contents.
 /// Read session.source explicitly when the host needs a draft for its own recovery mechanism.
 public enum NotebookEditorEvent {
     case documentChanged(documentID: String, projectionID: String, revision: String)
     case edited(documentID: String, projectionID: String)
     case saved(documentID: String, revision: String, hasFurtherEdits: Bool)
+    case committedSaveResolved(documentID: String, projectionID: String, operationID: UUID,
+                               revision: String, draftPolicy: NotebookEditorCommittedDraftPolicy,
+                               hasFurtherEdits: Bool)
     case cancelled(documentID: String)
     case selectionChanged(NSRange)
     case editingChanged(Bool)
@@ -87,6 +97,11 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         document?.capabilities.contains(.editTitle) == true ? controller.titleText : draftTitle
     }
     public var canSave: Bool { document != nil && !isBusy && !configuration.isReadOnly && hasUnsavedChanges }
+    /// Presentation identity for the exact unresolved save, without its private contents.
+    public var pendingSaveOperationID: UUID? {
+        _ = hasUnacknowledgedSave
+        return pendingSave?.changes.operationID
+    }
 
     /// Keeps the current document and its draft if loading fails or is cancelled.
     public func open(documentID: String, discardingUnsavedChanges: Bool = false) async throws {
@@ -170,6 +185,45 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
             }
             throw error
         }
+    }
+
+    /// Resolves a known committed operation using the provider's authoritative CURRENT
+    /// snapshot, after the host has verified the original authored receipt and presented
+    /// its reconciliation choice. This method does not itself prove a native commit.
+    ///
+    /// Keeping the local draft is the default: source/title/selection remain in the native
+    /// editor, become dirty against the supplied baseline when different, and are never
+    /// automatically rebased or resubmitted. adoptCurrent explicitly discards that draft.
+    /// The provider must also resolve this same operation in its own adapter before a
+    /// later explicit save; never translate a committed action into a no-write conflict.
+    public func resolveCommittedSave(operationID: UUID, currentDocument: NotebookEditorDocument,
+                                     draftPolicy: NotebookEditorCommittedDraftPolicy = .keepLocalDraft) throws {
+        guard !isBusy else { throw NotebookEditorError.busy }
+        guard let pendingSave, hasUnacknowledgedSave,
+              pendingSave.changes.operationID == operationID,
+              Self.exactText(currentDocument.documentID, pendingSave.baseline.documentID),
+              Self.exactText(currentDocument.projectionID, pendingSave.baseline.projectionID),
+              currentDocument.syntax == pendingSave.baseline.syntax,
+              !currentDocument.revision.isEmpty else {
+            throw NotebookEditorError.invalidCommittedResolution
+        }
+        let latestTitle = currentTitle
+        self.pendingSave = nil
+        hasUnacknowledgedSave = false
+        switch draftPolicy {
+        case .keepLocalDraft:
+            document = currentDocument
+            draftTitle = latestTitle
+            controller.updateAssetBaseURL(currentDocument.assetBaseURL)
+            editGeneration += 1
+            applyConfiguration()
+        case .adoptCurrent:
+            install(currentDocument, notify: false)
+        }
+        onEvent?(.committedSaveResolved(documentID: currentDocument.documentID,
+            projectionID: currentDocument.projectionID, operationID: operationID,
+            revision: currentDocument.revision, draftPolicy: draftPolicy,
+            hasFurtherEdits: hasUnsavedChanges))
     }
 
     /// Discards only uncommitted local edits. It never claims to cancel a remote write.

@@ -103,4 +103,5 @@ public enum NotebookEditorError: Error, Equatable {
     case invalidSelection
     case invalidStorageResponse
     case unresolvedSave
+    case invalidCommittedResolution
 }

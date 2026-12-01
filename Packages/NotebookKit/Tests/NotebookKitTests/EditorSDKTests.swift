@@ -362,6 +362,81 @@ final class EditorSDKTests: XCTestCase {
         XCTAssertFalse(revisionEditor.hasUnsavedChanges, "An opaque changed revision is compared by bytes")
     }
 
+    func testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice() async throws {
+        let store = EditorSDKStore(fixture(source: "A"))
+        let editor = try await session(store)
+        try append("B", to: editor)
+        store.suspendsSaves = true
+        store.losesNextAcknowledgement = true
+        let saving = Task { try await editor.save() }
+        await waitForSave(store)
+        let operation = try XCTUnwrap(editor.pendingSaveOperationID)
+        let baseline = try XCTUnwrap(editor.document)
+        let current = NotebookEditorDocument(documentID: baseline.documentID, projectionID: baseline.projectionID,
+            revision: "native-current-9", title: "Current native title", source: "Other writer",
+            opaqueState: Data([9, 8, 7]), capabilities: baseline.capabilities)
+        XCTAssertThrowsError(try editor.resolveCommittedSave(operationID: operation, currentDocument: current)) {
+            XCTAssertEqual($0 as? NotebookEditorError, .busy)
+        }
+        store.saveGate?.resume()
+        store.saveGate = nil
+        do { _ = try await saving.value; XCTFail("Expected original lost ACK") } catch {}
+        store.suspendsSaves = false
+        try append("C", to: editor)
+        let selection = editor.selectedRange
+        XCTAssertThrowsError(try editor.resolveCommittedSave(operationID: UUID(), currentDocument: current)) {
+            XCTAssertEqual($0 as? NotebookEditorError, .invalidCommittedResolution)
+        }
+        let foreign = NotebookEditorDocument(documentID: baseline.documentID, projectionID: "another-block",
+            revision: current.revision, title: current.title, source: current.source)
+        XCTAssertThrowsError(try editor.resolveCommittedSave(operationID: operation, currentDocument: foreign)) {
+            XCTAssertEqual($0 as? NotebookEditorError, .invalidCommittedResolution)
+        }
+        XCTAssertEqual(editor.pendingSaveOperationID, operation)
+        var resolutions: [(UUID, NotebookEditorCommittedDraftPolicy, Bool)] = []
+        editor.onEvent = {
+            if case let .committedSaveResolved(_, _, id, _, policy, dirty) = $0 {
+                resolutions.append((id, policy, dirty))
+            }
+        }
+        // Host proof: original authored receipt plus a separately read current snapshot.
+        try editor.resolveCommittedSave(operationID: operation, currentDocument: current)
+        XCTAssertNil(editor.pendingSaveOperationID)
+        XCTAssertFalse(editor.hasUnacknowledgedSave)
+        XCTAssertEqual(editor.document?.revision, current.revision)
+        XCTAssertEqual(editor.document?.opaqueState, current.opaqueState)
+        XCTAssertEqual(editor.source, "ABC")
+        XCTAssertEqual(editor.selectedRange, selection)
+        XCTAssertTrue(editor.hasUnsavedChanges)
+        XCTAssertEqual(store.writeCount, 1, "Resolution must never write or auto-rebase")
+        XCTAssertEqual(resolutions.first?.0, operation)
+        XCTAssertEqual(resolutions.first?.1, .keepLocalDraft)
+        XCTAssertEqual(resolutions.first?.2, true)
+        store.current = current
+        _ = try await editor.save() // Only this later action starts a new CAS/operation.
+        XCTAssertEqual(store.baselines.last?.revision, current.revision)
+        XCTAssertNotEqual(store.requests.last?.operationID, operation)
+        XCTAssertEqual(store.writeCount, 2)
+        XCTAssertFalse(editor.hasUnsavedChanges)
+
+        try append("D", to: editor)
+        store.losesNextAcknowledgement = true
+        do { _ = try await editor.save(); XCTFail("Expected another lost ACK") } catch {}
+        let secondOperation = try XCTUnwrap(editor.pendingSaveOperationID)
+        try append("E", to: editor)
+        let later = NotebookEditorDocument(documentID: baseline.documentID, projectionID: baseline.projectionID,
+            revision: "native-current-20", title: "Adopted native title", source: "Adopted native body",
+            opaqueState: Data([20]))
+        try editor.resolveCommittedSave(operationID: secondOperation, currentDocument: later, draftPolicy: .adoptCurrent)
+        XCTAssertEqual(editor.source, later.source)
+        XCTAssertEqual(editor.draftTitle, later.title)
+        XCTAssertFalse(editor.hasUnsavedChanges)
+        XCTAssertNil(editor.pendingSaveOperationID)
+        XCTAssertEqual(store.writeCount, 3)
+        XCTAssertEqual(resolutions.last?.1, .adoptCurrent)
+        XCTAssertEqual(resolutions.last?.2, false)
+    }
+
     private func waitForSave(_ store: EditorSDKStore) async {
         for _ in 0..<1000 {
             if store.saveGate != nil { return }
