@@ -363,4 +363,18 @@ final class NotesSyncExternalDestinationTests: XCTestCase {
             XCTFail()
         } catch NotesSyncEngine.Failure.invalid { }
     }
+
+    func testOversizedIntentMetadataNeverPublishesAnUnreadableCheckpointOrDispatches() async throws {
+        let (root, engine, authority, destination) = try fixture()
+        let prepared = try await engine.prepareBatch(.init(manifest: inventory()))
+        var notes = try await content(engine, prepared)
+        let prefix = String(repeating: "a", count: 7_200)
+        // Metadata is independently bounded even when the attachment bodies occupy zero bytes.
+        notes[0].assets = (0..<5_000).map { .init(path: prefix + String($0), data: Data()) }
+        let before = try Data(contentsOf: root.appendingPathComponent("session-v2.json"))
+        try await expect(.checkpointCapacity) { _ = try await engine.commitExternalBatch(prepared, notes: notes, using: destination) }
+        XCTAssertEqual(try Data(contentsOf: root.appendingPathComponent("session-v2.json")), before)
+        XCTAssertNil(try ledger(root).externalCommit)
+        let counts = await authority.counts(); XCTAssertEqual(counts.0, 0)
+    }
 }

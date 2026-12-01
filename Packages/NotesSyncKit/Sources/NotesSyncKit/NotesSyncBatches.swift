@@ -62,7 +62,13 @@ extension NotesSyncEngine {
 
     func storeSession(_ ledger: SessionLedger) throws {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        try NotesSyncDurableFile.write(encoder.encode(ledger), to: sessionURL)
+        let data = try encoder.encode(ledger)
+        // Never publish an external checkpoint that loadSession cannot read on the next launch.
+        // Local encoding and its established write path are unchanged.
+        guard externalBinding == nil || data.count <= 32 * 1024 * 1024 else {
+            throw NotesSyncExternalError.checkpointCapacity
+        }
+        try NotesSyncDurableFile.write(data, to: sessionURL)
     }
 
     private func archiveSession(_ ledger: SessionLedger) throws {

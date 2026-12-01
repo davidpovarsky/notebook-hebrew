@@ -205,3 +205,9 @@ supported outbound create/append contract. Timestamp collisions are remembered
 as soon as inventory is observed. Outbox claim/ACK/replay still use the same
 persistent state and never expire uncertain writes. No whole-body replacement,
 source deletion or outbound attachment capability is added or claimed.
+
+External checkpoint metadata is also bounded by the ledger's existing 32 MiB
+read limit, independently of note/attachment body sizes. An oversized prepared
+record is rejected before native dispatch and leaves the previous checkpoint
+readable; an oversized native receipt cannot produce an ACK. A host must expose
+this capacity failure and retain the source/pending operation.

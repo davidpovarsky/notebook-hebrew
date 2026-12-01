@@ -187,5 +187,5 @@ public protocol NotesSyncExternalDestination: Sendable {
 
 public enum NotesSyncExternalError: Error, Equatable {
     case invalidBinding, wrongDestination, unsupportedCapabilities, invalidReceipt
-    case unresolvedOperation, confirmationRequired, localOperationUnavailable
+    case unresolvedOperation, confirmationRequired, localOperationUnavailable, checkpointCapacity
 }
