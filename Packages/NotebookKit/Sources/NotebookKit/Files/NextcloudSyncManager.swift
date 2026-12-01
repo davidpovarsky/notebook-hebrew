@@ -40,6 +40,9 @@ final class NextcloudSyncManager {
     static let shared = NextcloudSyncManager()
     private(set) var connection: NextcloudConnection?
     private(set) var isRunning = false
+    private(set) var isPausing = false
+    private(set) var isPaused = false
+    var canPause: Bool { synchronizationTask != nil && !isPausing }
     private(set) var lastSync: Date?
     private(set) var summary = ""
     private(set) var error: String?
@@ -47,10 +50,13 @@ final class NextcloudSyncManager {
     @ObservationIgnored private let engine = NextcloudSyncEngine()
     @ObservationIgnored private var lastAttempt: Date?
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private var synchronizationTask: Task<Void, Never>?
     private static let settingsKey = "nextcloudConnection.v1"
+    private static let pausedKey = "nextcloudSyncPaused.v1"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        isPaused = defaults.bool(forKey: Self.pausedKey)
         if let data = defaults.data(forKey: Self.settingsKey) { connection = try? JSONDecoder().decode(NextcloudConnection.self, from: data) }
         if let connection { conflicts = ((try? NextcloudSyncEngine.load(Self.stateURL(connection)))?.files.values.compactMap(\.conflict) ?? []).sorted { $0.path < $1.path } }
     }
@@ -93,7 +99,7 @@ final class NextcloudSyncManager {
         connection = next
         if let old, old.id != next.id { NextcloudPasswordStore.remove(old.id) }
         conflicts = ((try? NextcloudSyncEngine.load(Self.stateURL(next)))?.files.values.compactMap(\.conflict) ?? []).sorted { $0.path < $1.path }
-        if old?.id != next.id { lastSync = nil; lastAttempt = nil }
+        if old?.id != next.id { lastSync = nil; lastAttempt = nil; setPaused(false) }
         error = nil
         summary = String(localized: "Connected. Synchronize to bring this folder into Notebook.", bundle: .module)
         if workspace.location(containing: local) == nil { workspace.addLocation(local) }
@@ -111,41 +117,87 @@ final class NextcloudSyncManager {
         NextcloudPasswordStore.remove(connection.id)
         defaults.removeObject(forKey: Self.settingsKey)
         self.connection = nil
+        setPaused(false)
         conflicts = []
         error = nil
         lastAttempt = nil
         summary = String(localized: "Disconnected. Downloaded files remain on this device.", bundle: .module)
     }
 
-    func synchronize(workspace: Workspace, automatic: Bool = false) async {
-        guard let connection, !isRunning else { return }
-        if automatic {
-            guard connection.syncOnOpen, lastAttempt.map({ Date().timeIntervalSince($0) >= 60 }) ?? true else { return }
-        }
+    /// Request cooperative cancellation without releasing ownership of a network operation.
+    /// A new sync cannot start until the cancelled task has actually returned.
+    func pauseSynchronization() {
+        guard let task = synchronizationTask else { return }
+        isPausing = true
+        setPaused(true)
+        task.cancel()
+    }
+
+    private func setPaused(_ paused: Bool) {
+        isPaused = paused
+        defaults.set(paused, forKey: Self.pausedKey)
+    }
+
+    /// Shared by the real synchronization path and focused lifecycle tests.
+    /// Parent cancellation is forwarded to the owned task; it does not detach a writer.
+    func runSynchronization(_ operation: @escaping @MainActor () async -> Void) async {
+        guard !isRunning, !Task.isCancelled else { return }
         isRunning = true
-        lastAttempt = .now
-        error = nil
-        defer {
-            isRunning = false
-            if let saved = try? NextcloudSyncEngine.load(Self.stateURL(connection)) {
-                conflicts = saved.files.values.compactMap(\.conflict).sorted { $0.path < $1.path }
-            }
-            // Interrupted runs may already have imported files and checkpointed conflicts.
-            workspace.refresh(thoroughly: true)
+        isPausing = false
+        setPaused(false)
+        let task = Task { @MainActor in
+            guard !Task.isCancelled else { return }
+            await operation()
         }
-        do {
-            let client = try WebDAVClient(connection: connection, password: NextcloudPasswordStore.password(for: connection.id))
-            let folder = Self.localFolder(connection)
-            await NoteDocument.save(atOrInside: folder)
-            if workspace.location(containing: folder) == nil { workspace.addLocation(folder) }
-            let result = try await engine.synchronize(remote: client, localRoot: folder, stateURL: Self.stateURL(connection))
-            conflicts = result.conflicts
-            lastSync = .now
-            summary = String(localized: "Downloaded: \(result.downloaded). Uploaded: \(result.uploaded). Unchanged: \(result.unchanged).", bundle: .module)
-            if result.missing > 0 { summary += " " + String(localized: "\(result.missing) items are missing on one side. No files were deleted or recreated.", bundle: .module) }
-        } catch is CancellationError {
-            summary = String(localized: "Synchronization paused. Completed files are saved; try again to continue.", bundle: .module)
-        } catch { self.error = error.localizedDescription }
+        synchronizationTask = task
+        await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            task.cancel()
+        }
+        if task.isCancelled { setPaused(true) }
+        synchronizationTask = nil
+        isPausing = false
+        isRunning = false
+    }
+
+    func synchronize(workspace: Workspace, automatic: Bool = false) async {
+        guard let connection, !isRunning, !Task.isCancelled else { return }
+        if automatic {
+            guard !isPaused, connection.syncOnOpen,
+                  lastAttempt.map({ Date().timeIntervalSince($0) >= 60 }) ?? true else { return }
+        }
+        await runSynchronization {
+            self.lastAttempt = .now
+            self.error = nil
+            defer {
+                if let saved = try? NextcloudSyncEngine.load(Self.stateURL(connection)) {
+                    self.conflicts = saved.files.values.compactMap(\.conflict).sorted { $0.path < $1.path }
+                }
+                // Completed files/checkpoints survive a pause, including an interrupted network response.
+                workspace.refresh(thoroughly: true)
+            }
+            do {
+                let client = try WebDAVClient(connection: connection, password: NextcloudPasswordStore.password(for: connection.id))
+                let folder = Self.localFolder(connection)
+                await NoteDocument.save(atOrInside: folder)
+                try Task.checkCancellation()
+                if workspace.location(containing: folder) == nil { workspace.addLocation(folder) }
+                let result = try await self.engine.synchronize(remote: client, localRoot: folder, stateURL: Self.stateURL(connection))
+                self.conflicts = result.conflicts
+                self.lastSync = .now
+                self.summary = String(localized: "Downloaded: \(result.downloaded). Uploaded: \(result.uploaded). Unchanged: \(result.unchanged).", bundle: .module)
+                if result.missing > 0 { self.summary += " " + String(localized: "\(result.missing) items are missing on one side. No files were deleted or recreated.", bundle: .module) }
+            } catch is CancellationError {
+                self.summary = String(localized: "Synchronization paused. Completed files are saved; try again to continue.", bundle: .module)
+            } catch {
+                if Task.isCancelled {
+                    self.summary = String(localized: "Synchronization paused. Completed files are saved; try again to continue.", bundle: .module)
+                } else {
+                    self.error = error.localizedDescription
+                }
+            }
+        }
     }
 
     func resolve(_ conflict: NextcloudConflict, keeping resolution: NextcloudSyncEngine.Resolution, workspace: Workspace) async {
