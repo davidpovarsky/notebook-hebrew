@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "state": "PASSED_MANUAL_NATIVE_UI",
+  "at": "2026-12-01T03:23:15.878943+00:00",
+  "shippingAppSource": "1f796bd52ef0009b290f84b51b926ca783e4ea79",
+  "installedAUTSHA256": "978470772712651822b568f9506485feac8f688ad7d29e6d6e9b99c3dc252657",
+  "testHarnessSource": "584514491c6fc830663485e6ff46052f2bfdd1a2",
+  "simulatorUDID": "51231720-0D9C-4B0A-9B0B-26D842FB3E3F",
+  "method": "serve-sim 0.1.49 native simulator HID, fresh simctl screenshots; reminder readback uses existing read-only debug command; public UIWindow geometry read through LLDB",
+  "fixture": "Existing isolated ReminderPresentation Demo library only; demo reminders reset on language relaunch, so Cancel equality is checked within each launch",
+  "notesList": {
+    "cancelNoWrite": true,
+    "countBeforeAndAfterCancel": 1,
+    "saveTomorrow0900": true,
+    "countAfterSave": 2,
+    "createdReminderUUID": "F924DAA6-20D4-4E8A-9478-5D7AAD04AD37",
+    "reopenedChangeFormFromList": true
+  },
+  "narrowWindow": {
+    "actualOSWindowResize": true,
+    "widthPoints": 375,
+    "heightPoints": 801,
+    "englishDarkFormControlsInsideWindow": true,
+    "englishCancelPreservesTwoReminders": true,
+    "hebrewRTLFormControlsInsideWindow": true,
+    "hebrewCancelNoWrite": true,
+    "hebrewCountBeforeAndAfterCancel": 1
+  },
+  "restored": {
+    "originalLaunchArguments": true,
+    "language": "en",
+    "locale": "en_US",
+    "appearance": "light",
+    "windowPoints": [
+      1210,
+      834
+    ]
+  },
+  "previousAutomatedAttempt": "Retained diagnostic XCTest timeout during animation quiescence; this receipt is manual native acceptance, not an XCTest PASS",
+  "physicalDevice": false,
+  "artifacts": [
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/07-notes-list-menu.png",
+      "bytes": 668733,
+      "sha256": "d597d91369ed650bd083bd33bda9ed24bd78df2aa768603f4f49e089b72bad95"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/08-notes-list-reminder-form.png",
+      "bytes": 574802,
+      "sha256": "8b5c2046efcf406adeb3df9d04a9e470993711f7996b3c9444c38ba88c747bb8"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/09-after-cancel.png",
+      "bytes": 491808,
+      "sha256": "1f277e63ff703bbd0c130e63a2d5a88b240cfce1224a5cdd936d4e8fd01020a8"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/13-selected-tomorrow.png",
+      "bytes": 497392,
+      "sha256": "ab790e0befe9778d6d7bb0d64e451f8bb60e0f2834c92078eff9e526df74317e"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/14-saved-reminder-menu.png",
+      "bytes": 674589,
+      "sha256": "8e5eecf8e2e6b522e01889656a64d73acd3eac7ec284e91502497066e038aab5"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/15-existing-reminder-form.png",
+      "bytes": 581752,
+      "sha256": "7f441f6e01d67d1451350a4c49ee29a1ccc86beabe7c1952fd563f44e9f9b3a0"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/17-resized-ipad-window.png",
+      "bytes": 3829752,
+      "sha256": "b6980c6da52e10ff32ac495da88dee1a3e17fe82246f6131d6df69cd70abf806"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/19-narrow-dark-reminder.png",
+      "bytes": 3354656,
+      "sha256": "b9dd057aa8f1a6581704e2d2df3a4b2219b15b43b9409e7bbd233ebf8ff1cec8"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/21-narrow-dark-cancelled.png",
+      "bytes": 3280310,
+      "sha256": "f62aed92c2321e1e50284ecc2cd365bcfc7e046e4ef1b0dc723833321244e4fd"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/25-he-narrow-reminder-form.png",
+      "bytes": 3253234,
+      "sha256": "02c9cdc80fb86da341f144910bfeed7fa1cb4a1895e461515f82899f38ded735"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/26-he-narrow-cancelled.png",
+      "bytes": 3149723,
+      "sha256": "746c8fc426b17dcae550cb508de653b2f18ef37b35485b776db1c4ab5240cf02"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/30-full-window-restored.png",
+      "bytes": 499013,
+      "sha256": "393d007b3d33f08d91c3db6cfecbdeef471c8a468657d36aed3e0b5d52006e1f"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/before-cancel-reminder-store.log",
+      "bytes": 2147,
+      "sha256": "991a7d4d615006f92621da13eb3f473a3caacb402a84cef99a6278a24068395f"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/after-cancel-reminder-store.log",
+      "bytes": 3060,
+      "sha256": "49ceef126c9af070b34103972f9ac0697a11a6d851432e6a89db49c78ad546ea"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/after-save-reminder-store.log",
+      "bytes": 1982,
+      "sha256": "a86919245bca0ccfa0a85834a833f0df5e6ebb8057194f7da6182dbef00ec01a"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/after-narrow-cancel-reminder-store.log",
+      "bytes": 7046,
+      "sha256": "fab068d5668d84996d011d05366b60fab6687ffc32147bef90e2aceffed5d988"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/he-before-cancel-reminder-store.log",
+      "bytes": 966,
+      "sha256": "f7d79a96d9918eb9d5409982f4ab4b9160cdb748af00b15066a7ed4fcd28e35a"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/he-after-cancel-reminder-store.log",
+      "bytes": 1735,
+      "sha256": "dcb3ae1d3bf6346c3deb2fe41b56212961078d27bc82598fe95da773e1a4a4ef"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/narrow-native-geometry-r2.log",
+      "bytes": 1410,
+      "sha256": "6fe72b29ce9b3bd8934b118706cf07fe90d4babd73fbaa0fa032dccd8a7cf263"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/he-narrow-native-geometry.log",
+      "bytes": 1410,
+      "sha256": "7e3f40d0b27c875f2ea85a47f265f140f731b5ab5b8d2a759b5b108b3e79a9eb"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/restored-full-native-geometry.log",
+      "bytes": 1414,
+      "sha256": "64279e8e06df9a8c24df7e4ea00e8952706f7f9e1a60217c321bb21afc729509"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/original-aut-argv.json",
+      "bytes": 720,
+      "sha256": "bded6185b3d2675fe9f2fb20d071fb8dd239b5e27e2b27132984d4398c12880a"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/ManualReminder-1f796/restored-aut-launch.json",
+      "bytes": 721,
+      "sha256": "555e26eaf537c88471eaa7856c4d00705a5e01c110b4825917b92f1124f1a547"
+    }
+  ]
+}

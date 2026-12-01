@@ -1,0 +1,57 @@
+{
+  "state": "OFFLOADED_AFTER_VERIFIED_READBACK",
+  "at": "2026-12-01T03:09:09.840319+00:00",
+  "sourceAcceptance": [
+    "2b3082d51b230ac5b5dbb9ccd4106b214e806abb",
+    "3d822635c49f0c456d0e579bee7be4648dde8ddc"
+  ],
+  "scope": "Only completed compiled package output directories and their debug symlinks. Dependency source/checkouts/repositories, working source, logs/receipts, failed xcresults and active Xcode inputs retained.",
+  "paths": [
+    "/Users/m1/caches/NotebookHebrewPackageBuild/out",
+    "/Users/m1/caches/NotebookHebrewPackageBuild/debug",
+    "/Users/m1/caches/NotebookNotesSyncKit-PDF-20261201/out",
+    "/Users/m1/caches/NotebookNotesSyncKit-PDF-20261201/debug"
+  ],
+  "beforeFree": 3124047872,
+  "steps": [
+    {
+      "kind": "put",
+      "receipt": {
+        "schema": 1,
+        "at": "2026-12-01T03:10:45.762192+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/archive-staging/compiled-package-outputs-2b-3d-20261201.tar.gz",
+        "remote": "dev_archive_crypt:builds/Notebook/accepted-package-tests-2b3082d-3d8226-20261201/compiled-package-outputs-2b-3d-20261201.tar.gz",
+        "bytes": 289512183,
+        "sha256": "b001818def1409552c9dfa13f8bd32607ff8f07516010886b26d53d8fbf830d0",
+        "local_deleted": false
+      }
+    },
+    {
+      "kind": "get",
+      "receipt": {
+        "schema": 1,
+        "at": "2026-12-01T03:10:51.639383+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:builds/Notebook/accepted-package-tests-2b3082d-3d8226-20261201/compiled-package-outputs-2b-3d-20261201.tar.gz",
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/archive-staging/restored-compiled-package-outputs-2b-3d-20261201.tar.gz",
+        "bytes": 289512183,
+        "sha256": "b001818def1409552c9dfa13f8bd32607ff8f07516010886b26d53d8fbf830d0"
+      }
+    }
+  ],
+  "entryCount": 16009,
+  "logicalBytes": 879772604,
+  "manifest": "/Users/m1/builds/notebook-hebrew-release-20261127/archive-staging/compiled-package-output-manifest-20261201.json",
+  "containerSHA256": "b001818def1409552c9dfa13f8bd32607ff8f07516010886b26d53d8fbf830d0",
+  "containerBytes": 289512183,
+  "encryptedRemote": "dev_archive_crypt:builds/Notebook/accepted-package-tests-2b3082d-3d8226-20261201/compiled-package-outputs-2b-3d-20261201.tar.gz",
+  "verifiedRestoredEntries": 16009,
+  "beforeDeletionFree": 2542661632,
+  "finishedAt": "2026-12-01T03:11:03.287970+00:00",
+  "afterFree": 4270268416,
+  "freeDeltaAfterDeletion": 1727606784,
+  "netFreeDelta": 1146220544
+}

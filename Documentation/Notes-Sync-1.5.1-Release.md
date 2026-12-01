@@ -31,7 +31,7 @@ a mismatched SHA. The historical 1.5.0 tooling remains preserved.
 | Existing distribution identity and five profiles | Live Mac preflight 2026-12-01 | Valid and compatible |
 | Original Shortcuts large-data setting restoration | Native settings UI 2026-12-01 | Observed 1 → 0; verified |
 | Simulator app build-for-testing | `1f796bd52ef0009b290f84b51b926ca783e4ea79` | **PASS** |
-| Reminder/sidebar UI | Final candidate | **3 PASS in dark appearance**; narrow-window and notes-list cases tracked separately |
+| Reminder/sidebar UI | Final candidate | **3 automated PASS in dark appearance**; additional real notes-list and narrow-window English/Hebrew manual acceptance PASS |
 | Notes Sync English/Hebrew UI | Same app, harness `c2049234ddde452dd863f31405e38c1a915c559f` | **2/2 PASS**, 0 failures/skips, dark appearance |
 | Signed archive/IPA and ASC processing | Exact shipping source | **PASS**; export exit 0, upload COMPLETE, build VALID, internal IN_BETA_TESTING |
 | Encrypted IPA and full release archive | Exact artifact hashes below | **PASS**; download/readback and restored application signature verified |
@@ -52,7 +52,10 @@ Service log SHA-256:
 [restored Shortcuts preference](QA/Evidence-20261201/shortcuts-sharing-restored-final.json)
 are retained with their exact bytes. Full XCTest result bundles, source and signed
 archive are preserved in the verified encrypted release container described below.
-The original local artifacts were retained.
+Completed local archive copies and source/container duplicates were later offloaded
+after full verified restore. The IPA, working source, active build inputs, receipts
+and failed attempts remain retained. The [scoped offload receipt](QA/Evidence-20261201/completed-artifact-offload-20261201.json)
+records the exact four paths and 550,252,544 bytes of observed free-space recovery.
 
 ## TestFlight delivery and artifact preservation
 
@@ -116,15 +119,26 @@ attempts remain evidence; only their two cases were rerun, both passing. The fiv
 unique final UI cases have no failures or skips. The simulator's original light
 appearance was restored after both dark-mode runs.
 
-A separate new notes-list reminder case has not yet been accepted. Its second
-attempt executed one case and failed during debug-fixture startup before reaching
-any reminder assertion. The failure and result bundle are preserved. The test-only
-follow-up `584514491c6fc830663485e6ff46052f2bfdd1a2` adds an explicit startup-ready
-handshake and screenshot/launch-arguments/response-log/accessibility diagnostics.
-It still did not produce an accepted case. A subsequent monitored diagnostic
-reached the real reminder context menu and then stalled on XCTest animation
-idleness; its bounded termination and incomplete result bundle are retained as
-diagnostics. Actual notes-list and narrow-window UI acceptance remains open.
+The new notes-list XCTest retained its original startup failure and a later
+animation-idleness timeout. The test-only source `5845144` improved startup and
+diagnostics; these attempts are not reported as automated passes.
+
+Actual native simulator interaction subsequently completed the missing gates on
+the unchanged shipping app. Long-pressing the Kyoto note in the notes list opened
+the reminder form; Cancel kept the reminder count at 1, selecting Tomorrow 09:00
+saved a second reminder, and reopening from the list showed Change. The actual
+iPad OS window was resized to **375 × 801 points**, where the full form remained
+inside the window in dark English and Hebrew RTL. Cancel preserved reminder state
+within each launch. The demo fixture resets on a language relaunch, so this is not
+a claim of cross-launch reminder persistence.
+
+[Manual acceptance and 23 artifact hashes](QA/Evidence-20261201/manual-reminder-acceptance-1f796.json),
+[English narrow window](QA/Evidence-20261201/reminder-narrow-english-dark.png), and
+[Hebrew narrow window](QA/Evidence-20261201/reminder-narrow-hebrew-dark.png)
+record the real UI. The original English launch arguments, light appearance and
+**1,210 × 834-point** window were restored. Together with the earlier Inspector
+and content-direction evidence, these complete the reminder/outline UI task.
+Physical-device acceptance remains tracked separately.
 
 ## Acceptance still requiring its own environment
 

@@ -42,6 +42,7 @@ Notebook × Pinkha storage experiment is excluded.
 | Product/fixture byte reuse | Exact Git blobs match the tested product source | [Source reuse proof](QA/Evidence/PDF-WebArchive-20261201/native-test-reuse.json) |
 | Matching Shortcut source and fixture contract | **9/9 PASS**, 134 actions | [Release source receipt](QA/Evidence/PDF-WebArchive-20261201/release-source-contract-1.5.2.json) |
 | Localization source regeneration | Canonical source and generated catalogs reconciled; native presentation still checked in app | [Original PDF localization receipt](QA/Evidence/PDF-WebArchive-20261201/localization-source-contract.json) |
+| Matching Mac application build and signature | **PASS**, exact 1.5.2 / 2026120102 | [Native build receipt](QA/Evidence/PDF-WebArchive-20261201/build-mac-c562bac-r2.json) |
 | Matching app/Shortcut, PDF open and PNG replay | **PENDING** | Sole native owner |
 | Signed 1.5.2 Shortcut delivery, archive and TestFlight | **PENDING** | Requires the complete native path above |
 | Physical iPad interruptions, notification and lock behavior | **PENDING** | Separate physical-device acceptance |
@@ -58,6 +59,23 @@ The tests establish byte-preserving extraction, bounded and malformed-input
 rejection before commit, source association, safe linking, durable replay and
 legacy image-only compatibility. They do not demonstrate Shortcuts execution or
 PDF rendering.
+
+## Build admission and preservation
+
+The initial Mac build was refused before Xcode by the existing disk-admission
+guard; its [original failed receipt](QA/Evidence/PDF-WebArchive-20261201/build-mac-c562bac-r1.json)
+is retained. Completed Notebook-owned archive copies and package-test outputs
+were archived, read back and verified before scoped local offload. Active source,
+dependency checkouts, failed attempts and native evidence were preserved.
+The [package-output offload receipt](QA/Evidence-20261201/compiled-package-output-offload-20261201.json)
+records all 16,009 restored entries and 1,146,220,544 bytes of net observed recovery.
+
+The next build used the measured existing cache footprint and a bounded
+replacement estimate under the unchanged 2 GiB free-space margin. It finished
+with exit 0 at 2026-12-01 03:15:08 UTC. The built app reports version 1.5.2,
+build 2026120102 and passes deep/strict signature verification. This establishes
+the Mac build only; import execution, signing the delivery pair and TestFlight
+remain separate gates.
 
 ## Supported boundary and required native check
 
