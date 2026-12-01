@@ -19,14 +19,15 @@ Build with an explicit verified checkout of the original shared repository:
 export NOTEBOOK_UNIFIED_DOCUMENTS_ROOT=/absolute/path/to/verified/anytype-swift
 swift test --package-path Packages/NotebookUnifiedDocuments \
   --scratch-path /absolute/path/to/owned/scratch \
-  --filter NotebookUnifiedEditorStorageTests
+  --jobs 2 --force-resolved-versions --filter NotebookUnifiedEditorStorageTests
 ```
 
 The manifest requires `Modules/UnifiedDocumentsSDK/Package.swift` at that path. Its
 original sibling dependencies remain in the same checkout. There is no downloaded
 substitute module, copied SDK implementation or engine build in this package.
 
-Pinned original provider implementation: `7a678a10ca6afa3b384d804ad9ab2c9a5cff7c7d`.
+Original provider compiled in the consumer run: `7a678a10ca6afa3b384d804ad9ab2c9a5cff7c7d` (0.1.1).
+Recommended integration provider: `c526fd1154cda126d0022ce0da8706716d43b16e` (0.1.2).
 Its native queue already retains the exact original request before dispatch and exposes
 public reconciliation. The consumer uses that existing path; no new native API, body
 journal or request serializer is required. Production uses public original APIs only.
@@ -37,8 +38,10 @@ fixture initializer is still internal. No mirror SDK values are defined.
 
 Owner source and verification receipts on Mac:
 `/Users/m1/builds/pro02-unified-documents-sdk-20261201/source-public-api-receipt.json`
-and `sdk-public-api-011-tests-result.json`. The consumer verified all482 pinned
+and `sdk-public-api-011-tests-result.json`. The consumer verified all 482 pinned
 provider files before compiling; it does not mutate the provider source or cache.
+For future builds, stage the original pinned commit in a build-owned immutable directory.
+Do not consume a source directory while its owner is updating it.
 
 ## Mounting the existing editor
 
@@ -279,10 +282,39 @@ unknown-only/read-only views, lost-ACK recovery without redispatch, definitive c
 bad receipt rejection, creation identity/registration recovery, scope mismatch, exact
 AsciiDoc source, atomic committed/current resolution with a subsequent new CAS/operation,
 and cold-start recovery of the exact original queue identity. Thirteen focused consumer
-cases are defined; the final validation receipt records actual execution separately.
+cases passed on the Scaleway Mac against original provider 0.1.1, exit 0. The source-bound
+validation receipt records the full commands, toolchain, source manifests and raw evidence.
 
 Native SDK tests, signed native receipt tests, the accepted 10,000-note writer/readback,
 and original editor tests belong to their existing owners and are reused where unchanged.
 This package does not rerun those tests or build a second native engine.
 A final validation record must separate package compilation/consumer fixtures from the
 mounted original host and physical iPad/background acceptance.
+
+
+## Exact qualification and provider follow-up
+
+Consumer source `2e0fb24a9487139c5832a2b2d9a920d0bfdb2067`, combined Notebook source
+`e1377cc254eec70c45231b28285c4273b6268164`, and original provider
+`7a678a10ca6afa3b384d804ad9ab2c9a5cff7c7d` passed all 13 consumer cases on 2026-12-01.
+The full resolve/build/test run took 183.7339 seconds; the selected test execution took
+1.839 seconds. The original resolved dependency revisions were verified unchanged before
+testing and are retained in this package's `Package.resolved`.
+
+The provider owner staged `c526fd1154cda126d0022ce0da8706716d43b16e` (0.1.2) at
+16:15:27 UTC, after the consumer completed at 16:13:45.812985 UTC. Post-run verification
+caught the changed provider files; the receipt preserves this chronology, the original
+pre-build manifest and the new 483-file provider manifest. Adapter and Notebook source
+files remained exact. The consumer's 13-test result is not relabelled as a 0.1.2 run.
+
+The consumed production delta adds exact bound native mutation/history routes and changes
+the contract version constant. No consumer public API shape, manifest or dependency graph
+changed. The provider's own incremental compile and two route-admission tests plus one
+external-public-API test passed at 16:16:50 UTC. Reuse that targeted qualification alongside
+the consumer's 13 checks; no duplicate engine build or consumer rerun was performed.
+
+Raw evidence and a closed archive are retained with matching SHA-256 on Mac and Google.
+The encrypted remote copy was not attempted while the shared Drive client's quota was
+failing. No local source or evidence was deleted. See the companion validation JSON for
+exact paths and hashes. The native app's UIKit build is qualified separately; this optional
+shared-provider package still requires mounting with the original host/runtime under PRO-03.

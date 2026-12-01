@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "scope": "PRO-01 NotebookUnifiedDocuments consumer adapter",
+  "conversation_id": "conv-3b3f1c5888e048daa80dd707b6a202fc",
+  "adapter_source": "2e0fb24a9487139c5832a2b2d9a920d0bfdb2067",
+  "notebook_source": "e1377cc254eec70c45231b28285c4273b6268164",
+  "tested_provider_source": "7a678a10ca6afa3b384d804ad9ab2c9a5cff7c7d",
+  "tested_provider_contract": "0.1.1",
+  "recommended_provider_source": "c526fd1154cda126d0022ce0da8706716d43b16e",
+  "recommended_provider_contract": "0.1.2",
+  "platform_floor": {
+    "macOS": "27.0",
+    "iOS": "27.0"
+  },
+  "toolchain": {
+    "host": "scaleway-mac",
+    "Xcode": "27.0 (27A266a)",
+    "Swift": "6.4 arm64"
+  },
+  "consumer_check": {
+    "status": "PASS",
+    "count": 13,
+    "exit": 0,
+    "elapsedSeconds": 183.7339038848877,
+    "testSeconds": 1.839,
+    "completedAtUTC": "2026-12-01T16:13:45.812985+00:00",
+    "command": [
+      "xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/notebook-editor-sdk-e1377cc-20261201/Packages/NotebookUnifiedDocuments",
+      "--scratch-path",
+      "/Users/m1/caches/DerivedData/notebook-pro01-editor-sdk",
+      "--jobs",
+      "2",
+      "--force-resolved-versions",
+      "--filter",
+      "NotebookUnifiedEditorStorageTests"
+    ],
+    "resolveCommand": [
+      "xcrun",
+      "swift",
+      "package",
+      "--package-path",
+      "/Users/m1/builds/notebook-editor-sdk-e1377cc-20261201/Packages/NotebookUnifiedDocuments",
+      "--scratch-path",
+      "/Users/m1/caches/DerivedData/notebook-pro01-editor-sdk",
+      "--skip-update",
+      "resolve"
+    ],
+    "resolveExitCode": 0,
+    "runReceiptPath": "/Users/m1/builds/notebook-editor-sdk-e1377cc-20261201/unified-run.json",
+    "runReceiptSHA256": "2df09681078ea2fb99cc04e827436c12e78f362e4e14fa8a3fa5c2a607d6c773",
+    "logPath": "/Users/m1/builds/notebook-editor-sdk-e1377cc-20261201/unified-native.log",
+    "logSHA256": "e5d2a5ccdf06a89cc3a295b02dc98152ee2a31d57853f894eb7ed1ff05ed3f28",
+    "scope": "Original native editor and original public provider values; injected transport/receipt seam. No claim of live native persistence, ACL or cross-app convergence."
+  },
+  "dependencies": {
+    "beautiful-mermaid-swift": [
+      "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "https://github.com/lukilabs/beautiful-mermaid-swift"
+    ],
+    "elk-swift": [
+      "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "https://github.com/lukilabs/elk-swift"
+    ],
+    "swift-asn1": [
+      "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+      "https://github.com/apple/swift-asn1.git"
+    ],
+    "swift-crypto": [
+      "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+      "https://github.com/apple/swift-crypto.git"
+    ],
+    "swiftmath": [
+      "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "https://github.com/mgriebling/SwiftMath"
+    ],
+    "torahinspectorkit": [
+      "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de",
+      "https://github.com/davidpovarsky/TorahInspectorKit.git"
+    ]
+  },
+  "packageResolvedSHA256": "4fa4d353ab6cd204ffbf6f8034936eb6a6a2db20a7c9797662fa22bf55c1c53f",
+  "prebuild_source_receipts": [
+    "source-readback.json",
+    "source-readback-public-api.json"
+  ],
+  "postrun_source_receipt": {
+    "adapter": {
+      "source": "2e0fb24a9487139c5832a2b2d9a920d0bfdb2067",
+      "files": 7,
+      "mismatches": []
+    },
+    "notebook": {
+      "source": "e1377cc254eec70c45231b28285c4273b6268164",
+      "files": 402,
+      "mismatches": []
+    },
+    "provider": {
+      "source": "7a678a10ca6afa3b384d804ad9ab2c9a5cff7c7d",
+      "files": 482,
+      "mismatches": [
+        "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeAccountRunBinding.swift",
+        "Modules/UnifiedDocumentsSDK/CONTRACT.md",
+        "Modules/UnifiedDocumentsSDK/EVIDENCE.md",
+        "Modules/UnifiedDocumentsSDK/INTEGRATION.md",
+        "Modules/UnifiedDocumentsSDK/README.md",
+        "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/ContractVersion.swift",
+        "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/ExternalConsumerAPITests.swift"
+      ],
+      "changedAfterConsumerCompleted": {
+        "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeAccountRunBinding.swift": 1796141727.0,
+        "Modules/UnifiedDocumentsSDK/CONTRACT.md": 1796141727.0,
+        "Modules/UnifiedDocumentsSDK/EVIDENCE.md": 1796141727.0,
+        "Modules/UnifiedDocumentsSDK/INTEGRATION.md": 1796141727.0,
+        "Modules/UnifiedDocumentsSDK/README.md": 1796141727.0,
+        "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/ContractVersion.swift": 1796141727.0,
+        "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/ExternalConsumerAPITests.swift": 1796141727.0
+      }
+    },
+    "provider_current": {
+      "source": "c526fd1154cda126d0022ce0da8706716d43b16e",
+      "files": 483,
+      "mismatches": []
+    },
+    "verified_at": 1796142365.993824
+  },
+  "provider_followup": {
+    "source": "c526fd1154cda126d0022ce0da8706716d43b16e",
+    "contract": "0.1.2",
+    "status": "PASS_OWNER_EVIDENCE_REUSED",
+    "count": 3,
+    "scope": "2 exact native route-admission checks + 1 external public API check; original provider incremental compile",
+    "exit": 0,
+    "sourceStagedAtUTC": "2026-12-01T16:15:27+00:00",
+    "completedAtUTC": "2026-12-01T16:16:50.064789+00:00",
+    "runReceiptPath": "/Users/m1/builds/pro02-unified-documents-sdk-20261201/sdk-native-routes-012-tests-result.json",
+    "runReceiptSHA256": "a82c8bb7ae5fc54869c7241570dbb30c7a0b090eef69822aab952acd3e40af9a",
+    "logPath": "/Users/m1/builds/pro02-unified-documents-sdk-20261201/sdk-native-routes-012-tests.log",
+    "logSHA256": "229cb233cdf555e2c55292314aea7034a27b2627895d7a446d801b3ab731baf1",
+    "reuseReason": "Changed consumed production files only internal exact-route admission and contract version constant; no public API shape or consumer dependency graph change. New route checks/public fixture owned and passed by original provider; consumer13 remains attributed to7a."
+  },
+  "archive": {
+    "archive": "/Users/m1/builds/notebook-editor-sdk-e1377cc-20261201/notebook-unified-editor-2e0fb24-evidence.tar.gz",
+    "bytes": 76820,
+    "sha256": "e025830999e017b1f3e15d94fcc27cd18402cc57d7efd1109254deb3519669d9",
+    "postrun_checks": {
+      "adapter": {
+        "source": "2e0fb24a9487139c5832a2b2d9a920d0bfdb2067",
+        "files": 7,
+        "mismatches": []
+      },
+      "notebook": {
+        "source": "e1377cc254eec70c45231b28285c4273b6268164",
+        "files": 402,
+        "mismatches": []
+      },
+      "provider": {
+        "source": "7a678a10ca6afa3b384d804ad9ab2c9a5cff7c7d",
+        "files": 482,
+        "mismatches": [
+          "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeAccountRunBinding.swift",
+          "Modules/UnifiedDocumentsSDK/CONTRACT.md",
+          "Modules/UnifiedDocumentsSDK/EVIDENCE.md",
+          "Modules/UnifiedDocumentsSDK/INTEGRATION.md",
+          "Modules/UnifiedDocumentsSDK/README.md",
+          "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/ContractVersion.swift",
+          "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/ExternalConsumerAPITests.swift"
+        ],
+        "changedAfterConsumerCompleted": {
+          "Modules/PinkhaAnyEngine/Sources/PinkhaAnyEngine/AnyNativeAccountRunBinding.swift": 1796141727.0,
+          "Modules/UnifiedDocumentsSDK/CONTRACT.md": 1796141727.0,
+          "Modules/UnifiedDocumentsSDK/EVIDENCE.md": 1796141727.0,
+          "Modules/UnifiedDocumentsSDK/INTEGRATION.md": 1796141727.0,
+          "Modules/UnifiedDocumentsSDK/README.md": 1796141727.0,
+          "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/ContractVersion.swift": 1796141727.0,
+          "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/ExternalConsumerAPITests.swift": 1796141727.0
+        }
+      },
+      "provider_current": {
+        "source": "c526fd1154cda126d0022ce0da8706716d43b16e",
+        "files": 483,
+        "mismatches": []
+      },
+      "verified_at": 1796142365.993824
+    },
+    "encrypted_archive": "NOT_ATTEMPTED_SHARED_QUOTA_ACTIVE",
+    "local_deleted": false,
+    "run_sha256": "2df09681078ea2fb99cc04e827436c12e78f362e4e14fa8a3fa5c2a607d6c773",
+    "resolved_sha256": "4fa4d353ab6cd204ffbf6f8034936eb6a6a2db20a7c9797662fa22bf55c1c53f",
+    "google_directory": "/mnt/development/projects/evidence/notebook-pro01-unified-adapter-20261201",
+    "google_copy_sha256_verified": true
+  },
+  "open_gates": [
+    "Mount optional adapter in each original host with its existing runtime and logical-ID registry; PRO-03 owns three-app same-ID/current-version acceptance.",
+    "Live native queue restart/receipt/ACL acceptance remains original provider and host evidence; consumer failure fixtures alone do not prove backend durability.",
+    "Physical iPad, background/locked app and full rich-asset/Hanlin host interactions require available host/device acceptance.",
+    "Encrypted remote evidence upload pending shared Drive quota; exact Mac/Google copies retained."
+  ],
+  "release": "No main merge, runtime duplication, whole-document serializer, 10k rerun or TestFlight upload by this consumer lane."
+}
