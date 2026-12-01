@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "runId": "NOTEBOOK-TWO-WAVES-20261201",
+  "date": "2026-12-01",
+  "coordinatorThreadId": "01a2317f-de4c-76c2-b164-fcbb44113b7f",
+  "initialCounts": {
+    "total": 33,
+    "complete": 21,
+    "open": 12
+  },
+  "physicalDeviceAvailable": false,
+  "tasks": [
+    {
+      "gid": "1221023840458267",
+      "name": "P1 — Notebook × Pinkha: אחסון מסמכים משותף ללא E2EE (ענפי ניסוי נפרדים)",
+      "wave": 1,
+      "owner": "notebook_shared_storage — GPT-6.2 Astra High",
+      "kind": "IMPLEMENT_GAP",
+      "scope": "שימור ושילוב rich/recovery בצד Notebook בענף ניסוי, בדיקות native ממוקדות. שינויי Pinkha/Anytype וקבלת שני מוצרים דורשים בעלי שיחות Desktop עצמאיות לפי מדיניות HQ; אינם מסורים לתת-סוכן."
+    },
+    {
+      "gid": "1220975988582793",
+      "name": "S11 — קבלת גרסת TestFlight באייפד פיזי וסגירת שערי המשימה",
+      "wave": 2,
+      "owner": "השיחה הראשית — תיאום קבלה; משתמש — התקנה והרשאות במכשיר",
+      "kind": "BLOCKED_EXTERNAL",
+      "scope": "המשתמש אישר בשיחה ב-01.12.2026 שאין מכשיר זמין כרגע. יש להשאיר פתוח את 26 תרחישי TestFlight/iPad/רקע/נעילה; מסירת IPA או סימולטור אינה ביצוע קבלה."
+    },
+    {
+      "gid": "1220975988549833",
+      "name": "S03 — אחסון checkpoint עמיד, ACK ו-replay בטוח",
+      "wave": 1,
+      "owner": "notebook_release — GPT-6.2 Sol High",
+      "kind": "VERIFY_REGRESSION",
+      "scope": "שימוש חוזר בשתי בדיקות checkpoint שעברו על 1e6; השלמת קיצור 127 פעולות, הרצה תואמת וקריאה מאוחרת. force quit/reboot/הרשאות פיזיים יישארו פתוחים עד מכשיר."
+    },
+    {
+      "gid": "1220975988539945",
+      "name": "S07 — דו-כיווניות בטוחה במנות ושימור outbox",
+      "wave": 1,
+      "owner": "notebook_release — GPT-6.2 Sol High",
+      "kind": "VERIFY_REGRESSION",
+      "scope": "שימוש חוזר בראיות Append ו-marker יחיד; השלמת בדיקות הפרעת כתיבה/ACK אפשריות ב-Mac, תוך שימור תורים ומצבי כתיבה לא ודאיים."
+    },
+    {
+      "gid": "1220994928125428",
+      "name": "S05 — שילוב iTorahShortcutsKit וטריגר התראה להמשך",
+      "wave": 1,
+      "owner": "notebook_release — GPT-6.2 Sol High",
+      "kind": "VERIFY_REGRESSION",
+      "scope": "שמירת iTorahShortcutsKit המקורי ושימוש חוזר בבדיקות budget; אימות מסלול Receive/Run/ACK ככל שנתמך ב-Mac. אין להחשיב queued כהצלחה; תלות SDK פיזית פתוחה."
+    },
+    {
+      "gid": "1220994928146852",
+      "name": "S06 — Live Activity אינטראקטיבי ואנימציות התקדמות",
+      "wave": 1,
+      "owner": "notebook_release — GPT-6.2 Sol High",
+      "kind": "VERIFY_REGRESSION",
+      "scope": "שימור בדיקת semantic publication על 1e6; מטריצת ActivityKit/Resume בסימולטור ככל שניתן. נעילה/רקע ומשטחים פיזיים פתוחים ללא מכשיר."
+    },
+    {
+      "gid": "1220992686258883",
+      "name": "S04 — תזמור סבבים, pause/resume, heartbeat ונעילת ריצה",
+      "wave": 1,
+      "owner": "notebook_release — GPT-6.2 Sol High",
+      "kind": "VERIFY_REGRESSION",
+      "scope": "שימוש חוזר בבדיקות cancellation/fencing על 1e6; קבלת פקדים והרצות Shortcuts/תחרות אפשריות ב-Mac. אוטומציות iPad/מערכת יישארו שער נפרד."
+    },
+    {
+      "gid": "1220994928146599",
+      "name": "S09 — מטריצת בדיקות עומסים, הפרעות וקבלת מכשיר",
+      "wave": 2,
+      "owner": "notebook_release — GPT-6.2 Sol High; תיאום ראיות בשיחה הראשית",
+      "kind": "VERIFY_REGRESSION",
+      "scope": "קבלת המועמד המשולב, חתימה/ייבוא/הרצת הקיצור, iOS archive ו-TestFlight. 30/30 בדיקות native קודמות ניתנות לשימוש חוזר בלבד לפי התאמת מקור. TIMEOUT היסטורי נשמר. S11 אינו חוסם מסירת מועמד לפי הבהרת המשימה."
+    },
+    {
+      "gid": "1220973251738915",
+      "name": "Apple Notes — קיצור, אוטומציות ופעולות דו־כיווניות נתמכות",
+      "wave": 2,
+      "owner": "notebook_release — GPT-6.2 Sol High; שערי מכשיר בשיחה הראשית",
+      "kind": "VERIFY_REGRESSION",
+      "scope": "קבלת הזוג app/Shortcut החדש ומסלול Notes אמיתי במק. אישורי ואוטומציות iPad וכתיבה עם הפרעות במכשיר נשארים פתוחים ללא מכשיר."
+    },
+    {
+      "gid": "1220973374452024",
+      "name": "Nextcloud — קבצים בודדים, פתיחה מרובה ושגיאות ספק",
+      "wave": 2,
+      "owner": "השיחה הראשית — ספק קבצים וקבלת משתמש",
+      "kind": "BLOCKED_EXTERNAL",
+      "scope": "קבלת Nextcloud File Provider אמיתי, בחירה מרובה, bookmarks לאחר relaunch ותיקייה לא זמינה. אין חשבון/ספק בדיקה מוגדר; המשתמש אישר שאין מכשיר זמין. ראיות WebDAV אינן תחליף."
+    },
+    {
+      "gid": "1220973323922384",
+      "name": "גל 2 — תיקוני אחסון וחלוניות, סנכרון פתקים ו־Nextcloud, תרומה למקור והפצה",
+      "wave": 2,
+      "owner": "השיחה הראשית — שילוב ועדכון Asana",
+      "kind": "VERIFY_REGRESSION",
+      "scope": "סגירת אב רק לאחר יתר שערי Notes/Nextcloud. התרומה upstream #399 נשארת תלויה במתחזק; אין לטעון למיזוג שלא בוצע. שימור ראיות 1.5.1 והפצת המועמד החדש בנפרד."
+    },
+    {
+      "gid": "1220997607355509",
+      "name": "גל 3 — דוח ותוכנית: סנכרון פתקים במנות, Live Activity והתאוששות באמצעות iTorahShortcutsKit",
+      "wave": 2,
+      "owner": "השיחה הראשית — שילוב וקבלה",
+      "kind": "VERIFY_REGRESSION",
+      "scope": "סגירת האב רק אחרי שערי S03–S07/S09/S11. ההוראה הנוכחית מאשרת את המשך הביצוע; האישור ההיסטורי לתכנון בלבד אינו חסם. בדיקות פיזיות לא זמינות נשארות פתוחות."
+    }
+  ]
+}
