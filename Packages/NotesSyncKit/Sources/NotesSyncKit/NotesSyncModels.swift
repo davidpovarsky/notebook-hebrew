@@ -163,6 +163,8 @@ public struct NotesSyncBatchEnvelope: Codable, Sendable {
     public var checkpoint: NotesSyncCheckpoint
     public var receipt: NotesSyncEngine.Receipt?
     public var progress: NotesSyncProgress
+    /// Present only for an external native destination; carries the actual acknowledgement level.
+    public var externalReceipt: NotesSyncExternalReceipt? = nil
 }
 
 public enum NotesSyncBatchError: Error, LocalizedError {

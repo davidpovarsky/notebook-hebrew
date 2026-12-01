@@ -132,3 +132,76 @@ the termination scope. The existing-fixture verifier is separate:
 Without their explicit environment inputs these two acceptance-only cases report skips, not passes.
 The environment guard was added after the recorded stress evidence; it changes test dispatch only.
 Runtime sources and their accepted SHA256 values are unchanged.
+
+## External native destinations (contract 1, opt-in)
+
+`NotesSyncEngine(externalDestination:stateFolder:)` reuses the existing batch
+scheduler, claims, checkpoints, controls and outbox. A host supplies a
+`NotesSyncExternalDestination` adapter to its **existing** document SDK. This
+package does not implement a second native document engine or source-ID registry.
+Use a separate state folder for each immutable provider/account/workspace/space
+and Apple source namespace. Existing local destinations are never migrated or
+adopted implicitly.
+
+```swift
+let engine = try NotesSyncEngine(externalDestination: adapter.binding,
+                                stateFolder: dedicatedSyncState)
+let batch = try await engine.prepareBatch(request) // same <= 100-note contract
+let ack = try await engine.commitExternalBatch(batch, notes: convertedNotes,
+                                              using: adapter)
+// After a lost response/process interruption, lookup only; no new write:
+let recovered = try await engine.recoverExternalBatch(batch, using: adapter)
+```
+
+`convertedNotes` comes from the existing host export converter. The adapter
+consumes the original Markdown and attachment bytes, remaps attachment aliases
+through native assets, and preserves unsupported rich blocks/metadata. It must
+atomically bind `(scope, sourceNamespace, sourceID)` inside the native authority.
+A true Apple ID uses the existing `native:` identity; the legacy fallback still
+contains creation time, folder and title and cannot promise stable identity after
+a rename. The adapter must not invent another logical document ID when an
+existing source binding is found.
+
+The capability gate requires native atomic source binding, durable idempotent
+recovery, CAS and opaque-content preservation. Size limits and the requested ACK
+strength are enforced before dispatch. `localDurable`, `verifiedReadback` and
+`remoteReplicated` remain distinct. The default is `verifiedReadback`; a local
+write never implies replication. A receipt must cover every source identity and
+asset hash/size, preserve existing logical/native/projection IDs, and match the
+original operation ID and payload hash. Unsupported assets or conflicts retain
+the pending claim; they are not dropped or acknowledged. The current Unified
+Documents adapter must advertise these guarantees before this route is enabled;
+protocol availability alone is not evidence of integrated shared sync.
+
+Before network dispatch the existing session ledger fsyncs a prepared operation
+with its immutable ID, input hash, native CAS references and asset digests. It
+stores no duplicate document bodies. No `await` holds the process `flock`.
+After a native commit and authenticated-session validation, a committed receipt
+is fsynced before the verified-reference cache and final ACK. Restart can finish
+from that receipt without another mutation, or recover the same native operation
+without re-exporting. `unknown` retains the lease. An authoritatively absent
+operation can be retried only with explicit `confirmedPreviousRunEnded`, using
+identical bytes/ID/hash/CAS bases. Cancel/recover controls cannot retire an
+unresolved external operation solely because Shortcuts stopped. An interrupted
+operation with no native commit may still require an identical re-export; this
+seam does not add a second offline document queue.
+
+External state/session schemas are version 3 (the Shortcuts transport remains
+schema 2). Older local clients reject those schemas; current local clients also
+reject the external-mode marker. Default local state-v1, transient performance
+journal-v2 and their on-disk receipts remain unchanged. Returning to the original
+local destination and its original state folder is reversible; do not remove the
+external marker or reinterpret external references as file paths.
+
+The local initializer remains `init(destination: URL, stateFolder:normalizer:)`.
+The public `destination` property is now `URL?`, and is `nil` for an external
+engine; `localDestinationURL` makes that distinction explicit. Existing callers
+that dereference this property must unwrap it. The sole in-repository test
+consumer was updated; the Notebook host initializer is unchanged. Local `apply`,
+local `commitBatch` and URL-based source lookup reject an external engine.
+
+`sourceID(forDocumentID:)` resolves a verified native reference into the existing
+supported outbound create/append contract. Timestamp collisions are remembered
+as soon as inventory is observed. Outbox claim/ACK/replay still use the same
+persistent state and never expire uncertain writes. No whole-body replacement,
+source deletion or outbound attachment capability is added or claimed.
