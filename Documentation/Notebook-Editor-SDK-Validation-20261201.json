@@ -2,7 +2,7 @@
   "schema": 1,
   "scope": "PRO-01 original Notebook editor SDK",
   "conversation_id": "conv-3b3f1c5888e048daa80dd707b6a202fc",
-  "source": "662e32f1558381c695cf993606681b2bc74f7c3b",
+  "source": "8de1b11cfa114212c14245819f0c1aa87917f978",
   "base": "2cc1fa7e459f098607f65d425fec6a39a44b27d6",
   "toolchain": {
     "host": "scaleway-mac",
@@ -11,10 +11,13 @@
     "swift": "6.4 arm64"
   },
   "source_readback": {
-    "source": "e1377cc254eec70c45231b28285c4273b6268164",
-    "files": 402,
+    "source": "6a900a5a18a868c7bcea7e81aef930c9bf0617b5",
+    "files": 413,
     "mismatches": 0,
-    "scope": "Exact combined root NotebookKit/NotesSyncKit including original import facade"
+    "providerSource": "c526fd1154cda126d0022ce0da8706716d43b16e",
+    "providerFiles": 483,
+    "providerMismatches": 0,
+    "scope": "Exact combined packages and owned immutable provider, before/after both bounded steps"
   },
   "checks": [
     {
@@ -114,17 +117,18 @@
     "sha256": "aab15297d40d07d6596a75366580de2ca6ccd0cb6682023e5bf749cc5315d00e",
     "bytes": 11016,
     "local_deleted": false,
-    "google_copy_sha256_verified": true
+    "google_copy_sha256_verified": true,
+    "scope": "Initial14 only; later containers have separate retention/upload status."
   },
   "open_gates": [
-    "iOS Simulator UI acceptance owned by native_acceptance: build PASS does not imply UI PASS; cancellation case still under diagnosis at this receipt update.",
+    "Final6a UIKit compile assigned to native_acceptance. Prior718/e137 builds are source-specific; cancellation UI remains unpassed. This SDK cohort is not UI execution.",
     "Physical iPad acceptance unavailable",
     "Shared adapter consumer13 qualified separately; mounted original hosts and three-app acceptance remain owned by coordinated PRO lanes",
     "Original Hanlin runtime/inline placement acceptance; generic host hook alone is not complete runtime integration",
     "Final Unicode2 evidence encrypted archive upload: shared Google Drive client403 rate limit; exact Mac and Google copies retained."
   ],
   "release": "No main merge or TestFlight upload from this SDK lane",
-  "distinct_checked_cases": 17,
+  "distinct_checked_cases": 23,
   "all_cases_rerun_at_latest_source": false,
   "followup_archive": {
     "source": "d940198bfd2af613180bf5e36bb7cdb8442706df",
@@ -138,7 +142,7 @@
     "attempts": 1,
     "failure": "Google Drive403 RATE_LIMIT_EXCEEDED shared client project Queries/minute; raw copyto exit1; no encrypted readback verified."
   },
-  "tested_combined_source": "e1377cc254eec70c45231b28285c4273b6268164",
+  "tested_combined_source": "6a900a5a18a868c7bcea7e81aef930c9bf0617b5",
   "resolution_archive": {
     "source": "e1377cc254eec70c45231b28285c4273b6268164",
     "archive": "notebook-editor-resolution-e1377cc-evidence.tar.gz",
@@ -250,5 +254,33 @@
       "logSHA256": "ceb21c2b78296a24d309c8e5f578e7d9b2d5a861896514d22c2efc1da65bd735",
       "scope": "Original NotebookKit/UIKit integration, original Apple Notes import facade and explicit committed-resolution API"
     }
-  ]
+  ],
+  "baseline_distinct_checked_cases": 17,
+  "draft_lifecycle_followup": {
+    "receipt": "Notebook-Editor-Draft-Validation-20261201.json",
+    "status": "PASS_WITH_SOURCE_BOUND_EVIDENCE_REUSE",
+    "sdkComponentSHA": "8de1b11cfa114212c14245819f0c1aa87917f978",
+    "combinedSource": "6a900a5a18a868c7bcea7e81aef930c9bf0617b5",
+    "newDistinctCases": 6,
+    "affectedBaselineCases": 3,
+    "initialSource": "396677da339c68f0f1009d5236681ff1ddb3711d",
+    "initialExit": 1,
+    "initialPassed": 6,
+    "initialFailed": 3,
+    "correctedCases": 3,
+    "correctedExit": 0,
+    "correctedLogSHA256": "5fcc09008539ff9ce045d6cb7a68a60f87c4334cb26c8b5f2a4b5a1ebb9081f3",
+    "runReceiptSHA256": "134385025db01e6bcc2d85601b47863618a97f22e84c0f71eee0d335f86f6086",
+    "allCasesRerun": false,
+    "archive": {
+      "mac_path": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/notebook-editor-draft-6a900a5-evidence.tar.gz",
+      "google_path": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/notebook-editor-draft-6a900a5-evidence.tar.gz",
+      "bytes": 115203,
+      "sha256": "28b3a5c58d448b38f7f389d7a9b8b6e8cd3e37c360daa1b1195dd2519510b20e",
+      "rawfiles_verified": 29,
+      "google_copy_sha256_verified": true,
+      "encrypted_archive": "NOT_ATTEMPTED_SHARED_QUOTA_ACTIVE",
+      "local_deleted": false
+    }
+  }
 }

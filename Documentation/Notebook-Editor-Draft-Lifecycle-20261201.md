@@ -26,8 +26,9 @@ let created = try await session.save()
 ~~~
 
 Before Save, session.document is nil and session.draft contains the reservation. The original
-editor is formatting-capable; no saved revision exists. Edited/selection events use the
-reserved presentation identity. draftStarted is a distinct event and carries no revision.
+editor is formatting-capable; no saved revision exists. draftStarted and edited carry the
+reserved presentation identity. selectionChanged carries a UTF-16 range for the active session.
+draftStarted is distinct from documentChanged and carries no revision.
 The host can configure the original toolbar and supported commands as for a saved document.
 
 Unsaved capabilities are text/title only. Relative asset materialization, saved native blocks
@@ -179,7 +180,26 @@ retired-owner durable handoff, synchronous callback admission and programmatic d
 The original create, read-only/formatting and selection/cancel cases are the three affected
 baseline checks. The optional Unified consumer adds one reserved-identity admission case.
 
-At source preparation these checks are not marked PASS. The next source-bound validation
-receipt records actual native execution. Existing 17 editor and 13 consumer baseline results
-remain attributed to their earlier exact sources; no full-suite rerun or duplicate native
-engine build is implied.
+The nine-case SDK cohort ran at combined source 396677d: six passed and three failed four
+title assertions. The failure exposed an original AppKit bug: two absent responders were
+treated as an active title editor, so a detached controller ignored a committed title update.
+Component 8de1b11 corrects that predicate and adds detached-state/captured-title assertions;
+no late-typing assertion was weakened.
+
+Only the three failed methods reran at combined source 6a900a5 and all passed. The other six
+passes remain attributed to 396677d. The single reserved-identity consumer case then passed
+sequentially against an owned immutable copy of original provider c526fd1, contract 0.1.2.
+All 413 Notebook files and 483 provider files matched their exact manifests before and after.
+The bounded SwiftPM commands used two jobs and accepted resolved versions.
+
+This adds six distinct SDK cases to the earlier 17, for 23 qualified cases across their stated
+sources; three affected old cases were also rechecked. The consumer now has 14 distinct cases:
+the prior 13 still belong to original provider 7a678a1/0.1.1 and the new case to c526fd1/0.1.2.
+There was no full-suite rerun, native engine rebuild or Simulator UI run. Exact commands,
+test names, raw result/log SHA-256, the preserved failed attempt and archive status are in
+[the draft validation receipt](Notebook-Editor-Draft-Validation-20261201.json).
+
+Production hosts must still provide their original durable recovery persistence and adopt
+the selected-text/first-save flow. These failure fixtures exercise the original editor and
+public provider contract; they do not prove an app's real ledger, physical device behavior or
+three-app convergence. The final UIKit compile remains with the dedicated native owner.

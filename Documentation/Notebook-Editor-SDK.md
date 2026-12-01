@@ -142,25 +142,35 @@ SwiftUI mounting; typing during asynchronous saves; lost-ACK idempotent retry; b
 guards; explicit conflict handling; selection coordinates; read-only/capability controls; and
 embedded instance ownership. Two follow-up cases prove NFC/NFD source/title edits and exact ACKs,
 newer equivalent typing during save, normalized load/save identity refusal, distinct opaque revision
-tokens and embedded instance identity. There are 17 distinct cases: the initial 13 plus asset-revocation1 and Unicode2 are reused;
-only the new committed-resolution1 ran at combined source e1377cc (SDK component662e32f).
-That case covers busy/wrong-operation/wrong-projection refusal, later draft/selection retention,
-a new CAS/UUID only on a later explicit save, and explicit adopt-current. The same compile includes
-the original Apple Notes import facade. The exact commands, source pins, toolchain and results
-are recorded in the companion validation receipt.
+tokens and embedded instance identity. The prior 17 distinct cases retain their original source pins: initial 13,
+asset-revocation 1, Unicode 2 and committed-resolution 1. Six additional unsaved-draft and
+retired-owner lifecycle cases bring the qualified total to 23. At combined 396677d,
+the new 6 plus affected baseline 3 produced 6 passes and 3 title failures. The minimal original
+AppKit detached-title correction 8de1b11 was integrated into 6a900a5; only those failed 3
+reran and all passed. The other 6 passing checks remain attributed to 396. No failure was
+hidden or assertion weakened, and the full 17-case baseline was not rerun.
 
-The integration owner's generic iOS Simulator arm64 build-for-testing also passed on
-718d21f2127c0b2e561f807f2ffed81f202e3ca8 and its e1377cc254eec70c45231b28285c4273b6268164
-incremental follow-up. The latter compiles the public Apple Notes import facade and explicit
-committed-resolution API through the actual UIKit app. The receipt records both original
-commands, raw result/log paths and SHA-256. These are compile results, not UI test execution;
-the separate Simulator UI cancellation case is still under the native owner's diagnosis.
+The new cases cover formatting before first Save, exact reserved creation, later text/title
+retention, captured-request recovery across sessions, prior-unknown refusal fences, historical
+creation with actual current content, and proven commit without current ownership followed by
+explicit durable host handoff. The original controller remains in use throughout.
+See the draft lifecycle guide and source-bound validation receipt for actual commands,
+test names, retained failed run, raw logs and SHA-256.
+
+Native-owner UIKit build-for-testing receipts remain pinned to 718d21f and e1377cc. They compile
+the original editor, import facade and prior committed-save resolution, not the later draft
+follow-up. The final 6a900a5 UIKit gate is assigned to the native owner. Earlier
+cancellation UI acceptance remains unpassed; these SDK checks make no Simulator UI claim.
 
 The first 14 checks have a verified encrypted archive. The Unicode2 container is retained with identical
 SHA-256 on Mac and Google; its single encrypted upload attempt failed with the shared Drive client
 Queries/minute quota (403). No encrypted verification is claimed for that follow-up and no local copy
 was deleted. The resolution1 evidence is also retained with identical SHA-256 on both hosts;
 no new encrypted upload was attempted while that shared quota was failing.
+
+The draft follow-up, including the failed 396 attempt and passed 6a retry/consumer, is retained
+with verified matching SHA-256 on Mac and Google. No new encrypted upload was attempted
+while the shared quota gate remained active.
 
 This SDK work does not repeat the accepted 10,000-note NotesSyncKit writer/readback and does not
 upload TestFlight builds. Physical iPad/background/locked and complete three-app acceptance remain
