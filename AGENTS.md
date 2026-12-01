@@ -29,3 +29,19 @@ Record exact source SHA, toolchain, command, tested behavior, exit status, logs 
 Keep physical iPad/background/locked acceptance separate from simulator and upload evidence. Never mark a missing device gate passed. Update the existing Asana wave-3 tasks with concrete receipts; all completion claims must match observed evidence.
 
 See agent.md for the entry point and Documentation/Notes-Sync-Wave3.md for the implementation contract and release record.
+
+
+## Unified documents and original modular editors — 2026-12-01
+
+Otzaria/Maktabah, Notebook and Pinkha/Anytype share one versioned document infrastructure. Editor selection and document storage are independent. Reuse the original Unified Documents SDK/store, NotesSyncKit, Hanlin MiniApps libraries and original editor implementations; do not create a parallel engine, imitation editor or copied host-specific SDK implementation.
+
+- The shared SDK has one contract owner (PRO-02 for the current operation). Pin the exact package/schema version and dependency SHA; cross-project changes require an explicit recorded contract handoff. Notebook owns its original editor package/NotesSyncKit; Pinkha owns its original native editor/store; Otzaria owns its annotation/source adapters. PRO-03 owns coordinated integration and release for this operation.
+- Preserve a stable logical document identity scoped to its authenticated account/workspace. Use original revision/CAS, durable acknowledgement, journal/outbox and consent rules. A preference change never migrates data, creates an independent unsynchronised copy, grants access or replaces a database.
+- Original editors are injected providers over the same document/session. Report actual capabilities. Unsupported rich/opaque blocks, attributes, attachments, source metadata and relationships must survive edits byte-exactly where the original contract requires it. Never substitute a text preview for canonical rich content.
+- Switching editors, windows or apps must retain the unsaved draft before retiring the previous owner; failure/cancellation must retain or restore it. Respect async drain/fencing and any uncertain original write. A fake UI or disabled dependency is not an implemented editor.
+- Torah source links retain original stable backend/work/semantic identifiers, locator and text-selection provenance (including UTF-16 ranges and source version where available). Titles and URLs are display/transport, not source authority. Reopening must validate the original source and must not jump to unrelated content.
+- Existing local/encrypted notes, IDs, history, CloudKit and Anytype links remain intact. Shared enrollment is explicit, gradual, idempotent and reversible. The managed storage experiment without E2EE stays on isolated experiment branches and data routes; production adoption and existing-data migration require the full acceptance and appropriate transition approval.
+- Use one writer per worktree and one execution owner per shared check. Reuse accepted evidence only for matching code/dependencies/configuration/toolchain and tested behavior. Full-product acceptance requires the actual original built apps and real UI evidence; component tests or a detached SDK cannot establish three-app success. Keep unavailable physical-device gates open.
+- Preserve each product's original design, Hebrew/RTL and LTR, accessibility, dark appearance, adaptive sizing and original supported platforms. SDK documentation must state installation/version, capabilities, lifecycle/storage contracts, migration and remaining platform gates.
+
+Coordination master: https://app.asana.com/0/0/1221057340293893 . Shared handoffs: /mnt/development/projects/evidence/unified-documents-pro-20261201/ . Development source is on Google Cloud; Apple builds/signing use the existing Scaleway Mac. Preserve Development Archive and all other active work.
