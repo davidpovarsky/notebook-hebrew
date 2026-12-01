@@ -342,6 +342,11 @@ struct GeneralSettings: View {
 
     var body: some View {
         Form {
+            if ManagedNotebookWorkspaceRoute.shared.isInstalled {
+                Section(String(localized: "Managed Workspace", bundle: .module)) {
+                    ManagedNotebookWorkspaceOpenButton()
+                }
+            }
             Section(String(localized: "Folders", bundle: .module)) {
                 ForEach(workspace.locations) { location in
                     HStack {

@@ -251,6 +251,8 @@ struct TouchWelcomeView: View {
                 // For an app that gives single files but no folders, such as Nextcloud.
                 Button(String(localized: "Open a File", bundle: .module)) { FileOpener.choose(for: workspace) }
                     .font(.subheadline)
+                ManagedNotebookWorkspaceOpenButton()
+                    .font(.subheadline)
                 Text(String(localized: "Pick iCloud Drive to have the notes you write on your Mac here too.", bundle: .module))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -341,6 +343,7 @@ struct TouchSettings: View {
                     NavigationLink { NextcloudSettingsView(workspace: workspace) } label: {
                         Label("Nextcloud", systemImage: "cloud")
                     }
+                    ManagedNotebookWorkspaceOpenButton()
                 } header: {
                     Text(String(localized: "Sync", bundle: .module))
                 }
