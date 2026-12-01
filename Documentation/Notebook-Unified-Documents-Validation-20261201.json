@@ -54,7 +54,9 @@
     "runReceiptSHA256": "2df09681078ea2fb99cc04e827436c12e78f362e4e14fa8a3fa5c2a607d6c773",
     "logPath": "/Users/m1/builds/notebook-editor-sdk-e1377cc-20261201/unified-native.log",
     "logSHA256": "e5d2a5ccdf06a89cc3a295b02dc98152ee2a31d57853f894eb7ed1ff05ed3f28",
-    "scope": "Original native editor and original public provider values; injected transport/receipt seam. No claim of live native persistence, ACL or cross-app convergence."
+    "scope": "Original native editor and original public provider values; injected transport/receipt seam. No claim of live native persistence, ACL or cross-app convergence.",
+    "adapterSource": "2e0fb24a9487139c5832a2b2d9a920d0bfdb2067",
+    "providerSource": "7a678a10ca6afa3b384d804ad9ab2c9a5cff7c7d"
   },
   "dependencies": {
     "beautiful-mermaid-swift": [
@@ -199,5 +201,102 @@
     "Physical iPad, background/locked app and full rich-asset/Hanlin host interactions require available host/device acceptance.",
     "Encrypted remote evidence upload pending shared Drive quota; exact Mac/Google copies retained."
   ],
-  "release": "No main merge, runtime duplication, whole-document serializer, 10k rerun or TestFlight upload by this consumer lane."
+  "release": "No main merge, runtime duplication, whole-document serializer, 10k rerun or TestFlight upload by this consumer lane.",
+  "baseline_adapter_source": "2e0fb24a9487139c5832a2b2d9a920d0bfdb2067",
+  "latest_consumer_component_source": "9ef8ecf55c7296f18d94526de4dc331cc6baa91f",
+  "latest_qualified_combined_source": "6a900a5a18a868c7bcea7e81aef930c9bf0617b5",
+  "distinct_checked_cases": 14,
+  "all_cases_rerun_at_latest_source": false,
+  "reserved_creation_followup": {
+    "status": "PASS",
+    "count": 1,
+    "consumer_component_source": "9ef8ecf55c7296f18d94526de4dc331cc6baa91f",
+    "combined_source": "6a900a5a18a868c7bcea7e81aef930c9bf0617b5",
+    "provider_source": "c526fd1154cda126d0022ce0da8706716d43b16e",
+    "provider_contract": "0.1.2",
+    "check": {
+      "name": "consumer",
+      "expected_cases": 1,
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/Packages/NotebookUnifiedDocuments",
+        "--scratch-path",
+        "/Users/m1/caches/DerivedData/notebook-pro01-editor-sdk",
+        "--jobs",
+        "2",
+        "--force-resolved-versions",
+        "--filter",
+        "NotebookUnifiedEditorStorageTests/testReservedCreationIdentityIsRefusedBeforeDispatchAndRetainedOnRetry"
+      ],
+      "started_at": 1796148528.885342,
+      "pid": 60875,
+      "exit_code": 0,
+      "completed_at": 1796148691.986985,
+      "elapsed_seconds": 163.10164308547974,
+      "log_path": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/consumer.log",
+      "log_sha256": "1851d80049d32e3396c50fee1fe6221801bc8f1b7985eba49c43e3627b2ed548",
+      "passed_test_names": [
+        [
+          "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests",
+          "testReservedCreationIdentityIsRefusedBeforeDispatchAndRetainedOnRetry"
+        ]
+      ],
+      "passed_cases": 1,
+      "source_readback": [
+        {
+          "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201",
+          "files": 413,
+          "mismatches": []
+        },
+        {
+          "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/original-provider-c526fd1",
+          "files": 483,
+          "mismatches": []
+        }
+      ]
+    },
+    "testSeconds": 1.276,
+    "runReceiptPath": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/draft-run.json",
+    "runReceiptSHA256": "134385025db01e6bcc2d85601b47863618a97f22e84c0f71eee0d335f86f6086",
+    "source_readback_before": [
+      {
+        "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201",
+        "files": 413,
+        "mismatches": []
+      },
+      {
+        "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/original-provider-c526fd1",
+        "files": 483,
+        "mismatches": []
+      }
+    ],
+    "source_readback_after": [
+      {
+        "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201",
+        "files": 413,
+        "mismatches": []
+      },
+      {
+        "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/original-provider-c526fd1",
+        "files": 483,
+        "mismatches": []
+      }
+    ],
+    "owned_immutable_provider": true,
+    "archive": {
+      "mac_path": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/notebook-editor-draft-6a900a5-evidence.tar.gz",
+      "google_path": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/notebook-editor-draft-6a900a5-evidence.tar.gz",
+      "bytes": 115203,
+      "sha256": "28b3a5c58d448b38f7f389d7a9b8b6e8cd3e37c360daa1b1195dd2519510b20e",
+      "rawfiles_verified": 29,
+      "google_copy_sha256_verified": true,
+      "encrypted_archive": "NOT_ATTEMPTED_SHARED_QUOTA_ACTIVE",
+      "local_deleted": false
+    },
+    "scope": "Actual original public provider module and original editor session with injected transport/registry failures. Reserved-ID refusal before dispatch, exact retained identity, capability revocation after an uncertain commit, and typed registration failure after native ACK.",
+    "chronology": "Prior13 remain attributed to7a/0.1.1. Only the new1 ran at6a/c526. No native engine rebuild or live durable storage claim."
+  }
 }

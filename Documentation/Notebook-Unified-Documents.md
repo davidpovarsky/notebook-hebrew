@@ -328,3 +328,30 @@ The encrypted remote copy was not attempted while the shared Drive client's quot
 failing. No local source or evidence was deleted. See the companion validation JSON for
 exact paths and hashes. The native app's UIKit build is qualified separately; this optional
 shared-provider package still requires mounting with the original host/runtime under PRO-03.
+
+## Reserved creation follow-up: exact source and result
+
+Consumer component `9ef8ecf55c7296f18d94526de4dc331cc6baa91f`, combined source
+`6a900a5a18a868c7bcea7e81aef930c9bf0617b5`, and an owned immutable snapshot of original
+provider `c526fd1154cda126d0022ce0da8706716d43b16e` passed the one additional reserved-ID
+case. SwiftPM used two jobs and the accepted lockfile; compile/test took 163.1016 seconds
+and test execution 1.276 seconds. Before and after, 413 combined Notebook files and 483
+original provider files matched their source manifests.
+
+The case drives the actual original editor session through unsaved first Save and tests
+the original public provider types with injected transport/registry failures. It proves
+predispatch refusal for unsupported reservations, immutable retry identity, and preservation
+of an uncertain native create after capability loss or a typed post-ACK registration error.
+It does not prove a production host's ledger, ACL or cross-app convergence.
+
+There are now 14 distinct consumer cases across their recorded sources. The prior 13 remain
+at provider 7a678a1/0.1.1; only the new case ran at c526fd1/0.1.2. The companion JSON records
+the exact command, raw hashes and source checks. Its evidence archive also preserves the
+separate original-editor title failure and targeted correction; no full baseline rerun or
+native engine rebuild occurred.
+
+For selected text before any persisted document, use the original
+[unsaved draft lifecycle](Notebook-Editor-Draft-Lifecycle-20261201.md). Hosts still provide
+their original journal, logical-ID registry and durable recovery persistence. The current
+Unified provider edits one supported selected text block and renders unsupported projections
+read-only; independent reserved IDs are explicitly refused before creation.
