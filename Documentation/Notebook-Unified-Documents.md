@@ -26,12 +26,19 @@ The manifest requires `Modules/UnifiedDocumentsSDK/Package.swift` at that path. 
 original sibling dependencies remain in the same checkout. There is no downloaded
 substitute module, copied SDK implementation or engine build in this package.
 
-Pinned original provider implementation: \`5f086ca2b389dacfb3ddafbe361c0c41b74e95ee\`.
+Pinned original provider implementation: `7a678a10ca6afa3b384d804ad9ab2c9a5cff7c7d`.
 Its native queue already retains the exact original request before dispatch and exposes
 public reconciliation. The consumer uses that existing path; no new native API, body
 journal or request serializer is required. Production uses public original APIs only.
-Consumer tests use \`@testable import UnifiedDocumentsSDK\` solely to construct the
-original SDK value fixtures; they do not define mirror SDK types.
+Contract0.1.1 exposes actual public snapshot/projection/capability/result constructors.
+The main external fixtures use normal `import UnifiedDocumentsSDK`. Only
+`QueuedSDKFixture.swift` uses `@testable` for the original queued-entry value, whose
+fixture initializer is still internal. No mirror SDK values are defined.
+
+Owner source and verification receipts on Mac:
+`/Users/m1/builds/pro02-unified-documents-sdk-20261201/source-public-api-receipt.json`
+and `sdk-public-api-011-tests-result.json`. The consumer verified all482 pinned
+provider files before compiling; it does not mutate the provider source or cache.
 
 ## Mounting the existing editor
 
@@ -88,13 +95,13 @@ replacement logical document identity.
 
 ## Original queue and scheduler ownership
 
-The adapter requires the already-open original \`ManagedDocumentsOfflineQueue\`, attached
-to the host's existing protected \`AnyStructuralIntentJournal\`. It creates no queue or
+The adapter requires the already-open original `ManagedDocumentsOfflineQueue`, attached
+to the host's existing protected `AnyStructuralIntentJournal`. It creates no queue or
 journal of its own. The shared queue also protects against a competing structural edit.
 
-\`queueDrainPolicy\` defaults to \`.hostManaged\`: the host's existing scheduler owns
+`queueDrainPolicy` defaults to `.hostManaged`: the host's existing scheduler owns
 draining; the editor enqueues one exact intention and observes its authoritative outcome
-on a later explicit save/retry. \`.drainOwnedQueue\` explicitly permits this consumer to
+on a later explicit save/retry. `.drainOwnedQueue` explicitly permits this consumer to
 call the original queue's whole-queue drain once on demand. That drain can process other
 captured documents in the same queue. Use this choice only when the host owns that queue
 and its drain policy. Neither mode starts a polling/synchronization loop.
@@ -186,7 +193,7 @@ The editor adopts a new baseline only when all of the following hold:
 promoted to remote-peer convergence. A `.nativeAccepted` result with unverified current
 state, absent snapshot, malformed receipt, changed identity, normalized readback or unsupported
 projection remains unresolved. A historical receipt followed by an actual newer source/title
-is reported separately as \`.committedButAdvanced(operationID:currentRevision:)\`; it is never
+is reported separately as `.committedButAdvanced(operationID:currentRevision:)`; it is never
 called a no-write conflict.
 
 A definitive native CAS refusal on the **first** dispatch maps to
@@ -196,27 +203,27 @@ of its remote effect, or minting another operation is not inferred from a timeou
 
 Recovery uses the original queue and its exact retained request. An attempted entry is
 reconciled without replay; a captured, never-attempted entry may resume its first dispatch
-under the original owner's rules. A terminal \`nativeAccepted\` entry is reconciled through
-the original \`reconcileNativeMutation(in:operationID:originalNativeRequest:)\`, using its
+under the original owner's rules. A terminal `nativeAccepted` entry is reconciled through
+the original `reconcileNativeMutation(in:operationID:originalNativeRequest:)`, using its
 stored request bytes unchanged. The original owner validates/encodes those bytes; this is
 not a claim that the transport preserves original JSON wire spelling.
 
 ### A committed save followed by another writer
 
-\`lastAcknowledgement\` retains the authored proof and \`latestObservedSnapshot\` retains the
+`lastAcknowledgement` retains the authored proof and `latestObservedSnapshot` retains the
 separately read current native state. The original operation stays pending while the host
 presents the difference and the user's reconciliation choice. The host then calls:
 
-\`\`\`swift
+```swift
 try storage.resolveCommittedSave(in: session, draftPolicy: .keepLocalDraft)
 // Or an explicit user decision to discard the local draft:
 // try storage.resolveCommittedSave(in: session, draftPolicy: .adoptCurrent)
-\`\`\`
+```
 
 The helper validates the original operation/reference and synchronously resolves both
 the adapter and the original editor on the main actor. It rolls the adapter back if the
 session rejects scope, operation or lifecycle. There is no await/write in this action,
-and the distinct \`committedSaveResolved\` event observes coherent resolved state.
+and the distinct `committedSaveResolved` event observes coherent resolved state.
 
 Keeping the draft is the default: source, title and selection stay local, and the real
 current projection becomes their baseline. A different draft remains dirty. Only a
@@ -229,14 +236,14 @@ refused; the host preserves the retained draft and lets the user choose a differ
 ### Reopening after app/session loss
 
 Before editable admission, load inspects the injected original queue. A document with a
-captured or attempted intention remains visible read-only, and \`retainedNativeEdits\`
+captured or attempted intention remains visible read-only, and `retainedNativeEdits`
 exposes the original journal's operation, source, block, captured version and raw responses.
 No new body journal is created.
 
-Use \`recoverQueuedEdit(operationID:)\` for that original identity. It calls the original
-queue/owner directly, never \`prepareTextEdit\` on a freshly loaded projection under an old
-UUID. \`lastRecoveredNativeEdit\` preserves the original retained draft, and
-\`latestObservedSnapshot\`/the returned native acknowledgement expose actual current proof.
+Use `recoverQueuedEdit(operationID:)` for that original identity. It calls the original
+queue/owner directly, never `prepareTextEdit` on a freshly loaded projection under an old
+UUID. `lastRecoveredNativeEdit` preserves the original retained draft, and
+`latestObservedSnapshot`/the returned native acknowledgement expose actual current proof.
 The host explicitly reloads the document after recovery and presents the retained draft
 when it differs from current content. It must not silently restore that draft into native
 storage. Terminal conflicts remain native journal evidence for an explicit host decision.

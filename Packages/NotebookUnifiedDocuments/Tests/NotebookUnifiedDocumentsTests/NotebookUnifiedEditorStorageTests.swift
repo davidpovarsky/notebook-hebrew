@@ -2,7 +2,7 @@ import Foundation
 import AppKit
 import XCTest
 import NotebookKit
-@testable import UnifiedDocumentsSDK
+import UnifiedDocumentsSDK
 @testable import NotebookUnifiedDocuments
 
 @MainActor

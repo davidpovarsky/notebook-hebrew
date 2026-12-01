@@ -2,7 +2,7 @@ import Foundation
 import NotebookKit
 import PinkhaAnyEngine
 import PinkhaAnyHost
-@testable import UnifiedDocumentsSDK
+import UnifiedDocumentsSDK
 @testable import NotebookUnifiedDocuments
 
 /// Deterministic value fixtures for the consumer boundary. They do not implement or
@@ -180,13 +180,6 @@ final class OriginalSDKFixtures {
                 if self.registryFailures > 0 { self.registryFailures -= 1; throw FixtureError.registryUnavailable }
                 self.registry[value.logicalID] = value
             }, selection: selection, syntax: syntax)
-    }
-
-    func queued(operationID: UUID, state: AnyManagedDocumentOutboxState, text: String) -> UnifiedQueuedTextEdit {
-        .init(operationID: operationID, document: reference, blockID: "paragraph", text: text,
-              originalNativeVersion: readable.nativeVersion, originalResponses: readable.responses,
-              state: state, attemptedNativeRequest: state == .captured ? nil : Data("original retained request".utf8),
-              nativeReceipt: state == .nativeAccepted ? Data("original retained receipt".utf8) : nil)
     }
 
     enum FixtureError: Error { case registryUnavailable, transportUnavailable }
