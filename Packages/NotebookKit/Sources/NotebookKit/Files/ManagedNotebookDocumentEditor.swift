@@ -8,6 +8,7 @@ import SwiftUI
 public struct ManagedNotebookDocumentEditor: View {
     @Bindable private var controller: ManagedNotebookDocumentController
     @Environment(\.locale) private var locale
+    @State private var previewSyntax: NoteSyntax = .markdown
     @State private var showingReloadChoice = false
     @State private var showingDiscardChoice = false
 
@@ -32,7 +33,14 @@ public struct ManagedNotebookDocumentEditor: View {
                         .font(.headline)
                     if controller.isSessionActive {
                         DisclosureGroup(words.readDocument) {
-                            ManagedNotebookRichPreview(snapshot: snapshot)
+                            if snapshot.singleParagraphSource != nil {
+                                Picker(words.previewFormat, selection: $previewSyntax) {
+                                    Text(verbatim: "Markdown").tag(NoteSyntax.markdown)
+                                    Text(verbatim: "AsciiDoc").tag(NoteSyntax.asciidoc)
+                                }
+                                .pickerStyle(.segmented)
+                            }
+                            ManagedNotebookRichPreview(snapshot: snapshot, syntax: previewSyntax)
                                 .id(snapshot.scope.generation)
                                 .frame(minHeight: 280, idealHeight: 360, maxHeight: 420)
                                 .accessibilityIdentifier("managed.document.preview")
@@ -101,13 +109,12 @@ public struct ManagedNotebookDocumentEditor: View {
                     if controller.editableBlocks.isEmpty {
                         Text(words.noEditableParagraph)
                     }
-                    ForEach(controller.editableBlocks, id: \.id) { block in
+                    ForEach(Array(controller.editableBlocks.enumerated()), id: \.element.id) { index, block in
                         Button {
                             controller.beginEditing(blockID: block.id)
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
-                                let position = controller.editableBlocks.firstIndex(where: { $0.id == block.id }).map { $0 + 1 } ?? 1
-                                Text(words.block(block.textKind, position: position)).font(.headline)
+                                Text(words.block(block.textKind, position: index + 1)).font(.headline)
                                 Text(verbatim: (block.text?.isEmpty == false ? block.text : nil) ?? words.emptyParagraph)
                                     .lineLimit(2)
                             }
@@ -194,6 +201,7 @@ private struct ManagedNotebookEditorWords {
     var title: String { text("Managed document", "מסמך מנוהל") }
     var untitled: String { text("Untitled document", "מסמך ללא כותרת") }
     var readDocument: String { text("Read the document", "קריאת המסמך") }
+    var previewFormat: String { text("Preview format", "פורמט התצוגה המקדימה") }
     var readSource: String { text("Read Markdown source", "קריאת מקור Markdown") }
     var localDraft: String { text("Local draft", "טיוטה מקומית") }
     var paragraphText: String { text("Block text", "טקסט הבלוק") }

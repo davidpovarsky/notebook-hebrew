@@ -157,6 +157,32 @@ final class ManagedNotebookRichPreviewTests: XCTestCase {
         assertNoResourceActions(owner.editor)
     }
 
+    func testSingleParagraphAsciiDocUsesOriginalTextAndRefusesIncludes() throws {
+        _ = NSApplication.shared
+        let source = "= מסמך\n\n|===\n|שם |Value\n|שלום |7\n|===\n\ninclude::/unowned/secret.adoc[]\n\nimage::file:///unowned/picture.png[]"
+        let block = try JSONSerialization.data(withJSONObject: ["id": "p", "type": "paragraph",
+            "text": source, "nav": ["parentId": "", "pos": "a"]])
+        let base = snapshot("a different native Markdown projection")
+        let single = ManagedNotebookDocumentClient.Snapshot(scope: base.scope, objectID: base.objectID,
+            title: base.title, markdown: base.markdown, nativeVersion: base.nativeVersion,
+            blocks: [try JSONDecoder().decode(ManagedNotebookDocumentClient.Block.self, from: block)])
+        let owner = ManagedNotebookRichPreviewOwner(), spy = ResolverSpy()
+        owner.editor.delegate = spy
+        owner.show(single, syntax: .asciidoc)
+        let window = self.window(for: owner)
+        defer { owner.clear(); window.orderOut(nil) }
+        XCTAssertEqual(owner.editor.text, source)
+        XCTAssertTrue(objects(in: owner.editor).contains { _, object in
+            if case .table = object.kind { return true }
+            return false
+        })
+        assertNoResourceActions(owner.editor)
+        try draw(owner, name: "managed-rich-hebrew-asciidoc")
+        XCTAssertEqual(spy.resolutions, 0)
+        owner.show(single)
+        XCTAssertEqual(owner.editor.text, base.markdown)
+    }
+
     func testActualHebrewTablePreviewAndOrdinaryDefaultContract() throws {
         _ = NSApplication.shared
         let source = """

@@ -11,6 +11,7 @@ import UIKit
 @MainActor
 struct ManagedNotebookRichPreview {
     let snapshot: ManagedNotebookDocumentClient.Snapshot
+    var syntax: NoteSyntax = .markdown
 
     func makeCoordinator() -> ManagedNotebookRichPreviewOwner {
         ManagedNotebookRichPreviewOwner()
@@ -20,12 +21,12 @@ struct ManagedNotebookRichPreview {
 #if os(macOS)
 extension ManagedNotebookRichPreview: NSViewRepresentable {
     func makeNSView(context: Context) -> NSView {
-        context.coordinator.show(snapshot)
+        context.coordinator.show(snapshot, syntax: syntax)
         return context.coordinator.editor.view
     }
 
     func updateNSView(_ view: NSView, context: Context) {
-        context.coordinator.show(snapshot)
+        context.coordinator.show(snapshot, syntax: syntax)
     }
 
     static func dismantleNSView(_ view: NSView, coordinator: ManagedNotebookRichPreviewOwner) {
@@ -35,12 +36,12 @@ extension ManagedNotebookRichPreview: NSViewRepresentable {
 #else
 extension ManagedNotebookRichPreview: UIViewRepresentable {
     func makeUIView(context: Context) -> UIView {
-        context.coordinator.show(snapshot)
+        context.coordinator.show(snapshot, syntax: syntax)
         return context.coordinator.editor.view
     }
 
     func updateUIView(_ view: UIView, context: Context) {
-        context.coordinator.show(snapshot)
+        context.coordinator.show(snapshot, syntax: syntax)
     }
 
     static func dismantleUIView(_ view: UIView, coordinator: ManagedNotebookRichPreviewOwner) {
@@ -58,6 +59,7 @@ final class ManagedNotebookRichPreviewOwner: EditorControllerDelegate {
     private var objectID: String?
     private var version: String?
     private var title: String?
+    private var syntax: NoteSyntax?
 
     init() {
         NotebookSettings.shared.followAppLook()
@@ -72,14 +74,17 @@ final class ManagedNotebookRichPreviewOwner: EditorControllerDelegate {
         #endif
     }
 
-    func show(_ snapshot: ManagedNotebookDocumentClient.Snapshot) {
+    func show(_ snapshot: ManagedNotebookDocumentClient.Snapshot, syntax requestedSyntax: NoteSyntax = .markdown) {
+        let asciiDoc = requestedSyntax == .asciidoc ? snapshot.singleParagraphSource : nil
+        let displaySyntax: NoteSyntax = asciiDoc == nil ? .markdown : .asciidoc
         guard scope != snapshot.scope || objectID != snapshot.objectID
-                || version != snapshot.nativeVersion
+                || version != snapshot.nativeVersion || syntax != displaySyntax
                 || title?.utf8.elementsEqual(snapshot.title.utf8) != true else { return }
         scope = snapshot.scope; objectID = snapshot.objectID
         version = snapshot.nativeVersion; title = snapshot.title
-        editor.load(text: snapshot.markdown, folder: nil, title: snapshot.title,
-                    meta: "", syntax: .markdown)
+        syntax = displaySyntax
+        editor.load(text: asciiDoc ?? snapshot.markdown, folder: nil, title: snapshot.title,
+                    meta: "", syntax: displaySyntax)
     }
 
     func clear() {

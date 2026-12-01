@@ -5,7 +5,7 @@ import XCTest
 private actor ManagedRichFixture {
     enum Malformation: CaseIterable, Equatable, Sendable {
         case duplicateID, invalidStyle, invalidText, emptyType, emptyPosition
-        case unsafeID, oversizedText, partial
+        case unsafeID, foreignOwner, oversizedText, partial
     }
     enum ExternalChange: CaseIterable, Sendable { case style, metadata }
     private var version = 1
@@ -16,7 +16,7 @@ private actor ManagedRichFixture {
     private var corruptAfterWrite = false
     private let partial: Bool
 
-    init(malformed: Malformation? = nil) {
+    init(malformed: Malformation? = nil, singleParagraph: Bool = false) {
         func block(_ id: String, _ type: String, _ text: String?, parent: String = "",
                    position: String, style: [String: Any] = [:]) -> [String: Any] {
             var value: [String: Any] = [
@@ -55,10 +55,11 @@ private actor ManagedRichFixture {
         case .emptyType: values[0]["type"] = ""
         case .emptyPosition: values[0]["nav"] = ["parentId": "", "pos": ""]
         case .unsafeID: values[0]["id"] = "../foreign"
+        case .foreignOwner: values[0]["_objectId"] = "different-doc"
         case .oversizedText: values[0]["text"] = String(repeating: "א", count: 32_769)
         case .partial, nil: break
         }
-        records = values
+        records = singleParagraph ? [values[1]] : values
         partial = malformed == .partial
     }
 
@@ -152,11 +153,25 @@ final class ManagedNotebookRichDocumentTests: XCTestCase {
                    validateLease: {}, transport: { try await fixture.request($0) })
     }
 
+    func testAsciiDocSourceRoundTripsThroughSingleParagraphCAS() async throws {
+        let fixture = ManagedRichFixture(singleParagraph: true)
+        let client = try makeClient(fixture)
+        let before = try await client.read(objectID: "rich-doc")
+        let source = "= מסמך משותף\n\n[cols=\"1,1\"]\n|===\n|שם |Value\n|שלום |7\n|===\n"
+        let after = try await client.replaceText(in: before, blockID: "paragraph", text: source)
+        XCTAssertEqual(after.singleParagraphSource, source)
+        let reopened = try await client.read(objectID: "rich-doc")
+        XCTAssertTrue(reopened.singleParagraphSource?.utf8.elementsEqual(source.utf8) == true)
+        let requests = await fixture.patchBodies()
+        XCTAssertEqual(requests.count, 1)
+    }
+
     func testMixedProjectionRetainsNativeFieldsAndOpaqueSubtrees() async throws {
         let fixture = ManagedRichFixture(), client = try makeClient(fixture)
         let snapshot = try await client.read(objectID: "rich-doc")
         XCTAssertEqual(snapshot.title, "מסמך עשיר")
         XCTAssertEqual(snapshot.blocks.count, 14)
+        XCTAssertNil(snapshot.singleParagraphSource)
         XCTAssertEqual(snapshot.editableTextBlocks.map(\.id),
                        ["heading", "paragraph", "list", "child", "check", "quote", "code", "table"])
         let table = try XCTUnwrap(snapshot.blocks.first { $0.id == "table" })

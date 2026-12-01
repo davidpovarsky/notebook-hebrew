@@ -143,6 +143,14 @@ public struct ManagedNotebookDocumentClient: Sendable {
             self.nativeRecord = nativeRecord; self.rawBlockQuery = rawBlockQuery
         }
 
+        /// A single native paragraph can carry a complete AsciiDoc source.
+        /// Rendering the original text avoids a lossy Markdown conversion.
+        public var singleParagraphSource: String? {
+            guard blocks.count == 1, let block = blocks.first,
+                  block.type == "paragraph", block.nav.parentId.isEmpty else { return nil }
+            return block.text ?? ""
+        }
+
         /// Unknown/opaque subtrees, orphans and cycles stay visible in the raw
         /// projection but are not editable. Traversal never repairs structure.
         public var editableTextBlocks: [Block] {
@@ -221,6 +229,10 @@ public struct ManagedNotebookDocumentClient: Sendable {
             guard first == second, object == after else { continue }
             guard blocks.total == blocks.records.count, !blocks.hasNext,
                   blocks.records.count <= 10_000,
+                  blocks.records.allSatisfy({ block in
+                      guard let owner = block.native["_objectId"] else { return true }
+                      return owner.string == objectID
+                  }),
                   Set(blocks.records.map(\.id)).count == blocks.records.count else {
                 throw Failure.incompleteDocument
             }
@@ -273,6 +285,7 @@ public struct ManagedNotebookDocumentClient: Sendable {
         do {
             let readback = try await read(objectID: snapshot.objectID)
             guard readback.nativeVersion == next,
+                  readback.nativeRecord["metadata"] == current.nativeRecord["metadata"],
                   readback.blocks.count == current.blocks.count else { throw Failure.unverifiedWrite }
             let actual = Dictionary(uniqueKeysWithValues: readback.blocks.map { ($0.id, $0) })
             for block in current.blocks {
