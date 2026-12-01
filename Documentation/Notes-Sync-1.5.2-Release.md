@@ -1,20 +1,21 @@
-# Notebook 1.5.2 — PDF candidate and acceptance record
+# Notebook 1.5.2 release and acceptance record
 
 ## Current status
 
-**1.5.2 / 2026120102 is a validation candidate.** The c562 app and the scoped
-134-action workflow have passed actual PDF import/open, PNG update, UI-enqueued
-append and a replay that preserved the complete durable session byte for byte.
-A delayed external-checkpoint-file loss remains a separate failure. A new
-127-action candidate reads the existing durable SDK checkpoint; its matching
-native app/Shortcut acceptance and TestFlight delivery are pending.
-The delivered build remains [1.5.1 / 2026120101](Notes-Sync-1.5.1-Release.md).
+**Notebook 1.5.2 / 2026120102 is available to the existing internal TestFlight group בדיקה.** App Store Connect reported the upload COMPLETE, the exact build VALID, and the group IN_BETA_TESTING at 12:38:35 UTC on 1 December 2026. [App Store Connect](https://appstoreconnect.apple.com/apps/6840483652/testflight/ios)
+
+The signed 127-action Shortcut reads its checkpoint from Notebook. Native macOS acceptance replayed the same completed two-note synthetic session after an app relaunch and a 307.75-second delay. The returned checkpoint, saved ledger and session, Markdown, PDF and PNG all matched their prior bytes. The original installed Shortcut was kept.
+
+[Download the signed sync and resume Shortcuts](../Tools/Shortcuts/Releases/1.5.2/Notebook-Notes-Shortcuts-1.5.2.zip). [Installation guidance and hashes](../Tools/Shortcuts/Releases/1.5.2/README.md).
 
 | Field | Exact value |
 | --- | --- |
 | Accepted native PDF app source | `c562bac5bfa2f68468a610430833eae3876faa7d` |
 | Accepted native PDF app tree | `9e9edc60a432c16b3adcbf2fb936c67e2fc5fc0d` |
-| Current candidate branch | `codex/notebook-sync-controls-20261201` |
+| Shipping app source | `1e6abbfbd22de34eef7d9ee634ec7a50000662ba` |
+| Shipping tree | `da163c2eadbe88a65b4bc818fe5586db9beb344e` |
+| Publication branch | `codex/notebook-sync-controls-20261201` |
+| App Store Connect build ID | `f214c95f-b344-4bb9-9b1d-703903d35902` |
 | Version / build | **1.5.2 / 2026120102** |
 | Authoritative source host | Google Cloud development-server |
 | Apple validation host | Existing Scaleway Mac |
@@ -50,8 +51,7 @@ ledger.
 
 The [combined source record](QA/Notes-Sync-Controls-Integration-20261201.md) binds
 the independently reviewed increments, 5,907 regenerated translation entries,
-12 new focused cases and the targeted existing batch regression class. Native
-execution of the combined changes is pending. The successor Shortcut has
+12 new focused cases and the targeted existing batch regression class. The exact combined source passed 23 SDK tests and 7 host tests in Apple Swift 6.4. The successor Shortcut has
 **127 actions**, SHA-256
 `56d6aefa56b5c53b9065024defc171a875009ced0dd2149b0037de4b6a0cb145`.
 
@@ -68,9 +68,10 @@ execution of the combined changes is pending. The successor Shortcut has
 | Matching c562 app/scoped Shortcut, PDF open and PNG replay | **PASS** on the native Mac, synthetic fixtures only | [Run 3](QA/Evidence/PDF-WebArchive-20261201/native-pdf-png-replay-c562-run3.json), [Quick Look](QA/Evidence/PDF-WebArchive-20261201/native-pdf-quicklook-selected-ax.json), [Run 4](QA/Evidence/PDF-WebArchive-20261201/native-completed-replay-c562-run4.json) |
 | UI-enqueued append and independent Notes readback | **PASS**, marker once, queue and leases empty | [Run 2 durable readback](QA/Evidence/PDF-WebArchive-20261201/native-import-and-ui-append-c562-run2.json), Run 3 |
 | External checkpoint-file retention | **FAILED / follow-up**; immediate read succeeded but later file was absent | Run 3/4; SDK replacement below |
-| SDK checkpoint transport source | **12/12 structure checks PASS**, 127 actions; native acceptance **PENDING** | [Source receipt](QA/Evidence/PDF-WebArchive-20261201/sdk-checkpoint-source-contract.json) |
-| Signed 1.5.2 Shortcut delivery, archive and TestFlight | **PENDING** | Requires the complete native path above |
-| Physical iPad interruptions, notification and lock behavior | **PENDING** | Separate physical-device acceptance |
+| SDK checkpoint transport | **12/12 structure checks PASS**, 127 actions; actual signed Mac import, checkpoint and delayed replay passed | [Source receipt](QA/Evidence/PDF-WebArchive-20261201/sdk-checkpoint-source-contract.json), [native receipt](QA/Evidence/Notebook-152-1e6/native-shortcut-acceptance.json) |
+| Exact integrated focused tests | **30/30 PASS**, Mac Debug build and app signature passed | [Apple Swift receipt](QA/Evidence/Notebook-152-1e6/focused-apple-tests.json) |
+| Signed 1.5.2 Shortcut delivery, archive and TestFlight | **PASS**, ASC COMPLETE / VALID / IN_BETA_TESTING | [Signed release receipt](QA/Evidence/Notebook-152-1e6/signed-testflight-release.json) |
+| Physical iPad interruptions, notification, lock behavior and Nextcloud File Provider | **Blocked by device availability** | [Device inventory receipt](QA/Evidence/Notebook-152-1e6/physical-device-availability.json) |
 
 There are **15 unique accepted focused tests**, not 16 distinct scenarios. The
 first host run failed one assertion because the test expected a native reservation
@@ -98,10 +99,7 @@ records all 16,009 restored entries and 1,146,220,544 bytes of net observed reco
 The next build used the measured existing cache footprint and a bounded
 replacement estimate under the unchanged 2 GiB free-space margin. It finished
 with exit 0 at 2026-12-01 03:15:08 UTC. The built app reports version 1.5.2,
-build 2026120102 and passes deep/strict signature verification. The subsequent scoped
-native execution is recorded below. The SDK-checkpoint successor requires its own
-matching build and execution; signing the final delivery pair and TestFlight
-remain separate gates.
+build 2026120102 and passes deep/strict signature verification. The subsequent scoped native execution is recorded below. The final integrated SDK-checkpoint app and Shortcut passed their separate native and TestFlight gates.
 
 ## Supported boundary and required native check
 
@@ -140,18 +138,23 @@ already writes that session before returning its ACK, and continuation verifies
 the exact ACK against the current session. Seven external-checkpoint plumbing
 actions are removed; the Notes selection, outbound markers, PDF/PNG staging,
 commit and continuation actions are preserved. Two service tests cover reopening,
-destination isolation, corruption refusal and no outbox consumption; their native
-execution is still pending. The matching 127-action signed Shortcut must also be
-accepted through actual native execution and delayed readback.
+destination isolation, corruption refusal and no outbox consumption. Both passed on Apple Swift 6.4. The matching 127-action signed Shortcut was imported as a distinct copy using Keep Both. The execution fixture constrained both Find Note queries to the two established synthetic titles and used a local export folder. All other actions matched the signed workflow. After a same-version QA registration caused the first native attempt to select the default import action, the existing older QA registration was removed temporarily, the exact candidate was registered again and the scoped Shortcut was re-imported. Both subsequent native executions passed and returned the same checkpoint. [Native acceptance evidence](QA/Evidence/Notebook-152-1e6/native-shortcut-acceptance.json).
 
 The companion bridge requires the matching 1.5.2 app; the 1.5.1 app does not consume
 it. Scans, audio and arbitrary attachment formats require their own evidence.
 The original native UI/PDF evidence was [encrypted, downloaded and verified](QA/Evidence/PDF-WebArchive-20261201/native-ui-pdf-encrypted-readback.json):
 213 entries, with all source bodies preserved.
 
+## Signed artifact and archive
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Signed Shortcut ZIP | 58,618 | `e3eebbdb42e97438c02c47c832a96b13680094aed958f0c4ef5ff16ee34b290b` |
+| Signed IPA | 34,015,379 | `82ca9ad219c5f1f3ed6636b43fa86385cbcff86bed0b4b912261cbf57f5aa3d6` |
+| Signed XCArchive container | 44,613,607 | `fdb4346ffa93d290b9336eb8ea3ad2bb566da796761900eab87e9d9008a6440b` |
+
+The signed archive and IPA use the existing distribution identity and five profiles. The archive and exported IPA passed App Intent embedding, Siri phrase and English/Hebrew resource audits. Apple validated the IPA and accepted the upload. The IPA and archive passed encrypted readback. The restored archive passed application signature verification, and the local restoration comparison matched all 249 entry modes, bytes and symlink targets. [Signed release evidence](QA/Evidence/Notebook-152-1e6/signed-testflight-release.json).
+
 ## Related delivery and remaining project gates
 
-The [completion ledger](QA/Notebook-Completion-2026-12-01.md) tracks each Asana
-task separately. Existing 1.5.1 TestFlight and encrypted archive evidence remains
-in its release record. Simulator and Mac evidence cannot close physical iPad or
-actual Nextcloud File Provider acceptance.
+The [completion ledger](QA/Notebook-Completion-2026-12-01.md) tracks each Asana task separately. Physical iPad notification and lock behavior, and actual Nextcloud File Provider acceptance, depend on a physical device. The [1.5.1 release record](Notes-Sync-1.5.1-Release.md) retains its earlier evidence.
