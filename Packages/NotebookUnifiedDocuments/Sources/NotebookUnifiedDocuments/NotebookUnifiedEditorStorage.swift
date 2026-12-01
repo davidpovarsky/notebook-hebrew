@@ -150,9 +150,17 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
         }
         isBusy = true
         defer { isBusy = false }
-        let capabilities = try await client.capabilities()
-        guard capabilities.supports(.create) else { throw NotebookEditorStorageError.permissionDenied }
         let alreadyAttempted = pendingCreation != nil
+        let capabilities: UnifiedDocumentCapabilities
+        do { capabilities = try await client.capabilities() }
+        catch {
+            if alreadyAttempted { throw NotebookUnifiedEditorError.unresolvedCreation(request.operationID) }
+            throw error
+        }
+        guard capabilities.supports(.create) else {
+            if alreadyAttempted { throw NotebookUnifiedEditorError.unresolvedCreation(request.operationID) }
+            throw NotebookEditorStorageError.permissionDenied
+        }
         pendingCreation = request
         let result: UnifiedCreationResult
         do {
@@ -166,6 +174,9 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
         } catch {
             // The native create may already exist. Preserve the request, including if
             // identity readback or host registration fails after its authored receipt.
+            if error is NotebookEditorStorageError {
+                throw NotebookUnifiedEditorError.unresolvedCreation(request.operationID)
+            }
             throw error
         }
         let acknowledgement = result.acknowledgement
@@ -181,12 +192,21 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
         lastAcknowledgement = acknowledgement
         // A replayed creation can have newer content from another editor. It still
         // opens the same authored identity; it never rewrites that content to the seed.
-        let next = try makeCapture(result.snapshot, capabilities: capabilities,
-                                   preferCreatedSingleBlock: true)
-        try await registerReference(result.snapshot.reference)
-        capture = next
-        pendingCreation = nil
-        return next.document
+        do {
+            let next = try makeCapture(result.snapshot, capabilities: capabilities,
+                                       preferCreatedSingleBlock: true)
+            try await registerReference(result.snapshot.reference)
+            capture = next
+            pendingCreation = nil
+            return next.document
+        } catch {
+            // A host registration/readback error follows a validated authored native ACK.
+            // Never reclassify that creation as a pre-dispatch refusal.
+            if error is NotebookEditorStorageError {
+                throw NotebookUnifiedEditorError.unresolvedCreation(request.operationID)
+            }
+            throw error
+        }
     }
 
     public func save(changes: NotebookEditorChanges,

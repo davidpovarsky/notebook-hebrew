@@ -145,6 +145,7 @@ final class NotebookUnifiedEditorStorageTests: XCTestCase {
     }
 
     func testReservedCreationIdentityIsRefusedBeforeDispatchAndRetainedOnRetry() async throws {
+        _ = NSApplication.shared
         let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
         let operation = try XCTUnwrap(UUID(uuidString: "12345678-abcd-4def-8abc-1234567890ab"))
         let canonical = NotebookUnifiedEditorStorage.documentID(for: operation)
@@ -164,17 +165,44 @@ final class NotebookUnifiedEditorStorageTests: XCTestCase {
         fixture.createResult = fixture.creation(try fixture.snapshot(version: "created-version", text: request.source,
             title: request.title, reference: reference, blockID: "created-paragraph"), operationID: operation)
         fixture.registryFailures = 1
-        do { _ = try await storage.create(request: request); XCTFail("Registration failure") } catch {}
+        fixture.registryError = NotebookEditorStorageError.permissionDenied
+        let editor = NotebookEditorSession(storage: storage)
+        try editor.beginDraft(.init(documentID: canonical, operationID: operation, title: request.title, source: request.source))
+        do { _ = try await editor.save(); XCTFail("Post-native registration failure") }
+        catch {
+            XCTAssertFalse(error is NotebookEditorStorageError, "An authored commit cannot become a no-write refusal")
+            XCTAssertEqual(error as? NotebookUnifiedEditorError, .unresolvedCreation(operation))
+        }
         XCTAssertTrue(storage.hasUnresolvedCreation)
+        XCTAssertEqual(storage.lastAcknowledgement?.operationID, operation)
+        XCTAssertTrue(editor.hasUnacknowledgedCreation)
+        XCTAssertThrowsError(try editor.cancelEditing())
+        XCTAssertEqual(editor.pendingCreateRequest?.reservedDocumentID, canonical)
+
+        let originalCapabilities = fixture.capabilities
+        fixture.capabilities = .init(contractVersion: UnifiedDocumentsContract.version, operations: [.read],
+            editableTextBlockKinds: [], maximumAssetBytes: 0, contentIsServerReadable: true,
+            preservedFormats: [], limitations: ["creation authority revoked"])
+        do { _ = try await editor.save(); XCTFail("Revoked capability retry") }
+        catch {
+            XCTAssertFalse(error is NotebookEditorStorageError)
+            XCTAssertEqual(error as? NotebookUnifiedEditorError, .unresolvedCreation(operation))
+        }
+        XCTAssertTrue(editor.hasUnacknowledgedCreation)
+        XCTAssertTrue(storage.hasUnresolvedCreation)
+        XCTAssertEqual(fixture.creationCalls.count, 1, "Revocation must not redispatch or retract an earlier commit")
+        fixture.capabilities = originalCapabilities
+
         let strippedReservation = NotebookEditorCreateRequest(operationID: operation, title: request.title, source: request.source)
         do { _ = try await storage.create(request: strippedReservation); XCTFail("Changed pending reservation") }
         catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .unresolvedCreation(operation)) }
-        XCTAssertEqual(fixture.creationCalls.count, 1, "Changed retry must not call native create")
-        let created = try await storage.create(request: request)
+        XCTAssertEqual(fixture.creationCalls.count, 1)
+        let created = try await editor.save()
         XCTAssertEqual(created.documentID, canonical)
         XCTAssertEqual(fixture.creationCalls.count, 2)
         XCTAssertTrue(fixture.creationCalls.allSatisfy { $0.logicalID == operation })
         XCTAssertFalse(storage.hasUnresolvedCreation)
+        XCTAssertFalse(editor.hasUnacknowledgedCreation)
     }
 
     func testCreationKeepsRequestLogicalIDAndRegistersActualCreatedBlock() async throws {

@@ -12,7 +12,7 @@ final class OriginalSDKFixtures {
     let scope: UnifiedDocumentScope
     let reference: UnifiedDocumentReference
     let generation = UUID(uuidString: "1fffeeee-2222-4444-8888-000000000001")!
-    let capabilities: UnifiedDocumentCapabilities
+    var capabilities: UnifiedDocumentCapabilities
     var snapshots: [String: UnifiedDocumentSnapshot] = [:]
     var readable: UnifiedDocumentSnapshot!
     var applyResult: UnifiedEditResult?
@@ -24,6 +24,7 @@ final class OriginalSDKFixtures {
     var applyFailure: (any Error)?
     var readFailure: (any Error)?
     var registryFailures = 0
+    var registryError: any Error = FixtureError.registryUnavailable
     var readCalls = 0
     var projectCalls = 0
     var applyCalls: [UnifiedTextEdit] = []
@@ -177,7 +178,7 @@ final class OriginalSDKFixtures {
             },
             registerReference: { value in
                 self.registrationCalls.append(value)
-                if self.registryFailures > 0 { self.registryFailures -= 1; throw FixtureError.registryUnavailable }
+                if self.registryFailures > 0 { self.registryFailures -= 1; throw self.registryError }
                 self.registry[value.logicalID] = value
             }, selection: selection, syntax: syntax)
     }

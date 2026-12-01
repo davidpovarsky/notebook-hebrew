@@ -173,7 +173,10 @@ After the original provider returns a `.historicalCreation` receipt bound to tha
 the adapter validates its actual native reference and current snapshot, then calls the
 host's `registerReference` function. That function updates the host's **existing**
 registry; this package creates no sidecar registry. If registration fails after native
-commit, the same request remains pending. A different creation or document replacement
+commit, the same request remains pending. A typed permission/unsupported error from that
+post-write callback is wrapped as unresolved creation, preserving the original native ACK.
+Revoked creation capability on a later retry likewise cannot retract an earlier possible
+commit or release its original operation. A different creation or document replacement
 is refused until that original request is recovered.
 
 Replaying a historical creation can return later content edited by another application.
