@@ -53,6 +53,8 @@ final class NotesSyncWave3UITests: XCTestCase {
     private func launch(language: String, locale: String) throws {
         try Data().write(to: commands)
         app = XCUIApplication()
+        // A fresh process must consume this test's isolated library and debug channel.
+        app.terminate()
         app.launchArguments = ["-NotebookLibrary", "~/Documents/SyncWave3QA-" + UUID().uuidString,
                                "-NotebookLibraryName", "Sync QA", "-NotebookDemo", "YES", "-NotebookTips", "hide",
                                "-NotebookSyncQAFixture", "YES", "-AppleLanguages", "(\(language))",
@@ -94,7 +96,9 @@ final class NotesSyncWave3UITests: XCTestCase {
             let navigationBottom = app.navigationBars.allElementsBoundByIndex
                 .map(\.frame).filter { $0.intersects(bounds) }.map(\.maxY).max() ?? bounds.minY
             let top = max(bounds.minY, navigationBottom) + 24
-            let bottom = bounds.maxY - 24
+            // The form's last row can stop within 24 points of its visible bottom.
+            // Keep an 8-point inset and the independent hittability check.
+            let bottom = bounds.maxY - 8
             let exists = element.exists
             let frame = exists ? element.frame : .zero
             if exists, frame.minY >= top, frame.maxY <= bottom, element.isHittable { return true }
@@ -123,8 +127,22 @@ final class NotesSyncWave3UITests: XCTestCase {
             let text = (try? String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8)) ?? ""
             return text.contains(marker) || text.contains("notessyncfixture ERROR")
         }
-        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: predicate, object: nil)],
-                                      timeout: timeout), .completed)
+        let result = XCTWaiter.wait(
+            for: [XCTNSPredicateExpectation(predicate: predicate, object: nil)], timeout: timeout
+        )
+        if result != .completed {
+            capture("notes-sync-command-timeout")
+            let log = (try? String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8))
+                ?? "(response log was not created)"
+            let diagnostics = XCTAttachment(string:
+                "Waiting for: " + marker + "\nLaunch arguments: " + app.launchArguments.joined(separator: " ")
+                    + "\nResponse log:\n" + log + "\nAccessibility tree:\n" + app.debugDescription
+            )
+            diagnostics.name = "notes-sync-command-diagnostics"
+            diagnostics.lifetime = .keepAlways
+            add(diagnostics)
+        }
+        XCTAssertEqual(result, .completed, "The debug command channel did not produce: " + marker)
     }
 
     private func capture(_ name: String) {
