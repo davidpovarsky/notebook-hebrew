@@ -50,6 +50,50 @@ final class NotesSyncWave3UITests: XCTestCase {
         capture("notes-sync-he-advanced")
     }
 
+    func testNativeCancellationConfirmationAndRestartSurface() throws {
+        try launch(language: "he", locale: "he_IL")
+        try fixture("running")
+        try openSyncSettings(label: "סנכרון עם Apple Notes")
+        let cancel = app.buttons["notesSync.cancel"]
+        XCTAssertTrue(reveal(cancel), app.debugDescription)
+        cancel.tap()
+        let keepSyncing = app.buttons["המשך הסנכרון"]
+        XCTAssertTrue(keepSyncing.waitForExistence(timeout: 12), app.debugDescription)
+        capture("notes-sync-he-cancel-confirmation")
+        keepSyncing.tap()
+        XCTAssertTrue(reveal(cancel), app.debugDescription)
+        cancel.tap()
+        let confirm = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier != %@", "ביטול הסנכרון", "notesSync.cancel")).firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10), app.debugDescription)
+        confirm.tap()
+        let waiting = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "הביטול ממתין למקבץ הנוכחי")).firstMatch
+        XCTAssertTrue(waiting.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertFalse(app.buttons["notesSync.resume"].exists)
+        capture("notes-sync-he-cancel-retains-active-claim")
+        let advanced = app.descendants(matching: .any).matching(identifier: "notesSync.advanced").firstMatch
+        XCTAssertTrue(reveal(advanced), app.debugDescription)
+        advanced.tap()
+        let finish = app.buttons["notesSync.finishCancellation"]
+        XCTAssertTrue(reveal(finish), app.debugDescription)
+        finish.tap()
+        let ended = app.buttons["הקיצור הקודם הסתיים — ביטול יתרת הסנכרון"]
+        XCTAssertTrue(ended.waitForExistence(timeout: 10), app.debugDescription)
+        capture("notes-sync-he-confirm-previous-run-ended")
+        ended.tap()
+        let restart = app.buttons["notesSync.restartCancelled"]
+        XCTAssertTrue(reveal(restart), app.debugDescription)
+        XCTAssertFalse(app.buttons["notesSync.resume"].exists)
+        restart.tap()
+        let keepCancelled = app.buttons["השארת הסנכרון מבוטל"]
+        XCTAssertTrue(keepCancelled.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.buttons["חידוש יתרת הסנכרון"].exists)
+        capture("notes-sync-he-restart-explicit-confirmation")
+        keepCancelled.tap()
+        XCTAssertTrue(restart.waitForExistence(timeout: 10), app.debugDescription)
+    }
+
+
+
     private func launch(language: String, locale: String) throws {
         try Data().write(to: commands)
         app = XCUIApplication()
