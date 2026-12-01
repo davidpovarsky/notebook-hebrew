@@ -33,6 +33,12 @@ public struct ManagedNotebookWorkspaceView: View {
                             }
                             ManagedNotebookDocumentEditor(controller: editor)
                                 .id(editor.objectID)
+                                .toolbar {
+                                    if editor.phase == .ready, let snapshot = editor.snapshot,
+                                       let transfer = try? ManagedNotebookTextTransfer(snapshot: snapshot) {
+                                        ToolbarItem(placement: .secondaryAction) { ManagedNotebookTextExport(transfer: transfer) }
+                                    }
+                                }
                         }
                     } else {
                         ContentUnavailableView(
@@ -296,6 +302,15 @@ private struct ManagedNotebookCreationView: View {
         Form {
             Section {
                 if controller.creationPhase == .editing {
+                    if controller.creation?.title.isEmpty == true && controller.creation?.initialParagraph.isEmpty == true {
+                        ManagedNotebookTextImport { copy in
+                            guard controller.isSessionActive, controller.creationPhase == .editing,
+                                  controller.creation?.id == creationID, controller.creation?.title.isEmpty == true,
+                                  controller.creation?.initialParagraph.isEmpty == true else { return }
+                            controller.acknowledgeCreationStorage(false)
+                            controller.updateCreation(title: copy.name, initialParagraph: copy.text)
+                        }
+                    }
                     TextField(String(localized: "Title", bundle: .module), text: Binding(
                         get: { controller.creation?.title ?? "" },
                         set: { controller.updateCreation(title: $0, initialParagraph: controller.creation?.initialParagraph ?? "") }))
