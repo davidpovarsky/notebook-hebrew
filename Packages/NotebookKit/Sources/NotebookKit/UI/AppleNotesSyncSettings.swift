@@ -86,7 +86,7 @@ public struct AppleNotesSyncSettings: View {
                 DisclosureGroup(text("Set up automatic continuation")) {
                     Text(text("1. Install Notebook Notes Sync and run it once. Allow Notes and Notebook access when asked."))
                     #if os(iOS)
-                    Text(text("2. In Shortcuts, add a notification automation for Notebook. Pass Notification → Associated Content to Notebook Notes Resume."))
+                    Text(text("2. Use a supported automation on your device to pass the original associated content to Notebook Notes Resume. If this route is unavailable, resume from Notebook."))
                     Text(text("3. Choose Run Immediately when available, then enable automatic continuation here. Keep only one Notes sync automation enabled."))
                     Text(text("You can also run Notebook Notes Sync when Notes closes. The system controls whether an automation can run while locked or in the background."))
                         .font(.footnote).foregroundStyle(.secondary)

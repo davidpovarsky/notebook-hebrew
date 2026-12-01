@@ -97,6 +97,29 @@ actor AppleNotesSyncEngine {
                 if aliases[unnumbered] == nil { aliases[unnumbered] = alias }
                 else { aliases[unnumbered] = "" }
             }
+            // The matching Shortcut supplies a raw companion per reserved source.
+            // PDFs stay as captured bytes; their URLs are opaque aliases, never paths
+            // to open. Existing image exports keep their established conversion route.
+            if let archive = exports[basename + ".webarchive"] {
+                used.insert(archive.name)
+                for pdf in try NotesSyncWebArchive.pdfs(in: archive.data) {
+                    let stem = Self.safeComponent((pdf.filename as NSString).deletingPathExtension)
+                        .components(separatedBy: CharacterSet(charactersIn: "[]()#?%<>\\\"'").union(.whitespacesAndNewlines))
+                        .joined(separator: "_")
+                    let key = Data((archive.name + "\u{0}" + pdf.resourcePath).utf8)
+                    let alias = "sync-asset/" + Self.hash(key).prefix(12) + "-" + String(stem.prefix(80)) + ".pdf"
+                    attached.append(Asset(path: alias, data: pdf.data))
+                    let references = Set([pdf.sourceURL, pdf.sourceURL.removingPercentEncoding ?? pdf.sourceURL,
+                                          pdf.resourcePath, pdf.filename])
+                    for reference in references {
+                        if let existing = aliases[reference], existing != alias { aliases[reference] = "" }
+                        else if aliases[reference] == nil { aliases[reference] = alias }
+                    }
+                }
+            }
+            guard attached.reduce(0, { $0 + $1.data.count }) <= 64 * 1024 * 1024 else {
+                throw NotesSyncBatchError.invalidBatch
+            }
             var referenced = Set<String>()
             var body = AppleNotesImport.convert(text, title: item.title) { address in
                 let decoded = address.removingPercentEncoding ?? address

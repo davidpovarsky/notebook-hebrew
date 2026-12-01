@@ -1,0 +1,85 @@
+{
+  "scope": "Canonical PDF error localization source consistency only; no Swift/native test execution",
+  "sourceParent": "11c346ac4690019dd6e0f7736e4329c5da226bcb",
+  "canonicalInput": "Tools/Localization/sync-he.json",
+  "addedKeys": 7,
+  "canonicalBeforeSHA256": "c9ee643fa20c923a5ebd247e0c69407e172f943647740922ff974fb92962ab11",
+  "canonicalAfterSHA256": "73315a4641e365f0427515eff555c81677f2df75d952bd44109409aca36e6eaf",
+  "generator": "Tools/Localization/generate.py",
+  "generatorSHA256": "82a3587931e323a09faac20ce6a74e4543a78e23a40e431dd376d8bf9b35c011",
+  "initialCheck": {
+    "exitCode": 1,
+    "mismatches": [
+      "Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/en.lproj/Localizable.strings",
+      "Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/he.lproj/Localizable.strings"
+    ]
+  },
+  "method": "Run the existing generator against temporary targets; require byte-identical pre-existing catalog lines before applying only seven-key additions to each target.",
+  "preExistingCatalogContentPreserved": true,
+  "unrelatedGeneratedOutputsUnchanged": 12,
+  "outputs": [
+    {
+      "path": "Notebook/en.lproj/Localizable.strings",
+      "sha256": "6036c3cb0e03d78d2350cc1f53c70801c11fb72d5d7fd8d3ec82df3719e94506"
+    },
+    {
+      "path": "Notebook/he.lproj/Localizable.strings",
+      "sha256": "cd6c28b10681681ef953db05cf4c21e472d280b63d299402c5b29775afd00f61"
+    },
+    {
+      "path": "NotebookQuickLook/en.lproj/Localizable.strings",
+      "sha256": "6036c3cb0e03d78d2350cc1f53c70801c11fb72d5d7fd8d3ec82df3719e94506"
+    },
+    {
+      "path": "NotebookQuickLook/he.lproj/Localizable.strings",
+      "sha256": "cd6c28b10681681ef953db05cf4c21e472d280b63d299402c5b29775afd00f61"
+    },
+    {
+      "path": "NotebookShare/en.lproj/Localizable.strings",
+      "sha256": "6036c3cb0e03d78d2350cc1f53c70801c11fb72d5d7fd8d3ec82df3719e94506"
+    },
+    {
+      "path": "NotebookShare/he.lproj/Localizable.strings",
+      "sha256": "cd6c28b10681681ef953db05cf4c21e472d280b63d299402c5b29775afd00f61"
+    },
+    {
+      "path": "NotebookThumbnail/en.lproj/Localizable.strings",
+      "sha256": "6036c3cb0e03d78d2350cc1f53c70801c11fb72d5d7fd8d3ec82df3719e94506"
+    },
+    {
+      "path": "NotebookThumbnail/he.lproj/Localizable.strings",
+      "sha256": "cd6c28b10681681ef953db05cf4c21e472d280b63d299402c5b29775afd00f61"
+    },
+    {
+      "path": "NotebookWidgets/en.lproj/Localizable.strings",
+      "sha256": "6036c3cb0e03d78d2350cc1f53c70801c11fb72d5d7fd8d3ec82df3719e94506"
+    },
+    {
+      "path": "NotebookWidgets/he.lproj/Localizable.strings",
+      "sha256": "cd6c28b10681681ef953db05cf4c21e472d280b63d299402c5b29775afd00f61"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookCapture/Resources/Localization/en.lproj/Localizable.strings",
+      "sha256": "6036c3cb0e03d78d2350cc1f53c70801c11fb72d5d7fd8d3ec82df3719e94506"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookCapture/Resources/Localization/he.lproj/Localizable.strings",
+      "sha256": "cd6c28b10681681ef953db05cf4c21e472d280b63d299402c5b29775afd00f61"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/en.lproj/Localizable.strings",
+      "sha256": "6036c3cb0e03d78d2350cc1f53c70801c11fb72d5d7fd8d3ec82df3719e94506"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/he.lproj/Localizable.strings",
+      "sha256": "cd6c28b10681681ef953db05cf4c21e472d280b63d299402c5b29775afd00f61"
+    }
+  ],
+  "check": {
+    "command": "python3 Tools/Localization/generate.py --check",
+    "exitCode": 0,
+    "stdout": "Verified 5890 translations in 7 targets; format arguments match.",
+    "stderr": ""
+  },
+  "nativeTests": "NOT_RUN; sole Mac owner remains responsible"
+}
