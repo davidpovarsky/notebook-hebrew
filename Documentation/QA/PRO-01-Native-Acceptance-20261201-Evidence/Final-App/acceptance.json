@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "owner": "PRO-01-native-acceptance",
+  "productSourceSHA": "e1377cc254eec70c45231b28285c4273b6268164",
+  "testOnlySourceSHA": "9c7df14b4281919d281388bf7cb0e12509e96161",
+  "acceptedUI": [
+    "testEnglishSettingsAndCommittedProgress",
+    "testHebrewSettingsAndRecoveryControls"
+  ],
+  "openUI": "testNativeCancellationConfirmationAndRestartSurface",
+  "reason": "9c7 targeted case failed during bootstrap before corrected control path; no proven causal app defect, concurrent host pressure observed",
+  "physicalAndProviderAcceptance": "EXTERNAL_UNPASSED",
+  "productBinaryUnchangedByTestFix": true,
+  "builds": {
+    "718d21f": {
+      "sourceSHA": "718d21f2127c0b2e561f807f2ffed81f202e3ca8",
+      "exitCode": 0,
+      "wallSeconds": 167.57087745799998,
+      "finishedAt": "2026-12-01T15:35:44.727038+00:00",
+      "logSHA256": "e383ef7a1f6f2e0204ca960658ffbe6fc4c638a559f779b96606ce09c7cd02ae",
+      "binaryHashes": {
+        "Notebook": "f4b534e788927c704d40fb4edefcaaeb63a72491c9a7a463740dcc8a6af52349",
+        "Frameworks/NotebookKit.framework/NotebookKit": "109f1485d39a738026dcfbf25c2a33882bc45400a802a5dcdf5e03aabbf22626"
+      }
+    },
+    "e1377cc": {
+      "sourceSHA": "e1377cc254eec70c45231b28285c4273b6268164",
+      "exitCode": 0,
+      "wallSeconds": 97.527291416,
+      "finishedAt": "2026-12-01T16:08:14.556906+00:00",
+      "logSHA256": "ceb21c2b78296a24d309c8e5f578e7d9b2d5a861896514d22c2efc1da65bd735",
+      "binaryHashes": {
+        "Notebook": "1f0b3540422d223c2aeeb556a75ec7082c63e0ced12e5e99ea9d61744b22241d",
+        "Frameworks/NotebookKit.framework/NotebookKit": "103f3617aa8a72e8a1d9b540279cf7b9578117dd0afe265331ec41bd6fce70e0"
+      }
+    },
+    "9c7df14": {
+      "sourceSHA": "9c7df14b4281919d281388bf7cb0e12509e96161",
+      "exitCode": 0,
+      "wallSeconds": 24.453730583000002,
+      "finishedAt": "2026-12-01T16:28:36.708973+00:00",
+      "logSHA256": "fc6d5ad8987d65a9b8d637f364790fe73f992ea56561fe258f1f4e5399f69ac1",
+      "binaryHashes": {
+        "Notebook": "1f0b3540422d223c2aeeb556a75ec7082c63e0ced12e5e99ea9d61744b22241d",
+        "Frameworks/NotebookKit.framework/NotebookKit": "103f3617aa8a72e8a1d9b540279cf7b9578117dd0afe265331ec41bd6fce70e0"
+      }
+    }
+  },
+  "uiRuns": {
+    "e1377cc": {
+      "sourceSHA": "e1377cc254eec70c45231b28285c4273b6268164",
+      "exitCode": 65,
+      "wallSeconds": 278.013399292,
+      "finishedAt": "2026-12-01T16:19:43.414845+00:00",
+      "logSHA256": "66cadf2fe402cf1fbb05c8c7372ce9b86a75d26cffca6d75e18e667003b911a0",
+      "counts": {
+        "result": "Failed",
+        "passedTests": 2,
+        "failedTests": 1,
+        "skippedTests": 0,
+        "expectedFailures": 0,
+        "totalTestCount": 3
+      }
+    },
+    "9c7df14": {
+      "sourceSHA": "9c7df14b4281919d281388bf7cb0e12509e96161",
+      "exitCode": 65,
+      "wallSeconds": 94.98286325000001,
+      "finishedAt": "2026-12-01T16:31:45.098163+00:00",
+      "logSHA256": "142a98c40608b05ce7b4b8859e7be987fd96770036e03b7181f6acfee4964fa8",
+      "counts": {
+        "result": "Failed",
+        "passedTests": 0,
+        "failedTests": 1,
+        "skippedTests": 0,
+        "expectedFailures": 0,
+        "totalTestCount": 1
+      }
+    }
+  },
+  "rawLogs": [
+    {
+      "scope": "718d21f",
+      "rawLog": "/mnt/development/projects/evidence/pro-01-native-acceptance-20261201/build-718d21f/build.log",
+      "bytes": 1306011,
+      "sha256": "e383ef7a1f6f2e0204ca960658ffbe6fc4c638a559f779b96606ce09c7cd02ae"
+    },
+    {
+      "scope": "e1377cc",
+      "rawLog": "/mnt/development/projects/evidence/pro-01-native-acceptance-20261201/build-e1377cc/build.log",
+      "bytes": 655491,
+      "sha256": "ceb21c2b78296a24d309c8e5f578e7d9b2d5a861896514d22c2efc1da65bd735"
+    },
+    {
+      "scope": "e1377cc",
+      "rawLog": "/mnt/development/projects/evidence/pro-01-native-acceptance-20261201/build-e1377cc/ui.log",
+      "bytes": 63091,
+      "sha256": "66cadf2fe402cf1fbb05c8c7372ce9b86a75d26cffca6d75e18e667003b911a0"
+    },
+    {
+      "scope": "9c7df14",
+      "rawLog": "/mnt/development/projects/evidence/pro-01-native-acceptance-20261201/build-9c7df14/build.log",
+      "bytes": 69278,
+      "sha256": "fc6d5ad8987d65a9b8d637f364790fe73f992ea56561fe258f1f4e5399f69ac1"
+    },
+    {
+      "scope": "9c7df14",
+      "rawLog": "/mnt/development/projects/evidence/pro-01-native-acceptance-20261201/build-9c7df14/ui.log",
+      "bytes": 4931,
+      "sha256": "142a98c40608b05ce7b4b8859e7be987fd96770036e03b7181f6acfee4964fa8"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "owner": "PRO-01-native-acceptance",
+  "sourceSHA": "9c7df14b4281919d281388bf7cb0e12509e96161",
+  "state": "UI_FAILED",
+  "startedAt": "2026-12-01T16:30:09.379068+00:00",
+  "simulatorUDID": "ACBF9137-D9FD-4037-99AE-7ECAA474C4DE",
+  "runtime": "iOS 27.0 (24A434)",
+  "device": "iPad Pro 11-inch M5 12GB",
+  "class": "NotesSyncWave3UITests",
+  "expectedTests": 1,
+  "reuseOfPreviousTestEvidence": false,
+  "acceptedUnaffectedTestsAt": "e1377cc254eec70c45231b28285c4273b6268164",
+  "reusedOwnedSimulator": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/ACBF9137-D9FD-4037-99AE-7ECAA474C4DE/data",
+    "dataPathSize": 2020360192,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/ACBF9137-D9FD-4037-99AE-7ECAA474C4DE",
+    "udid": "ACBF9137-D9FD-4037-99AE-7ECAA474C4DE",
+    "lastUsedAt": "2026-12-01T16:13:48Z",
+    "isAvailable": true,
+    "logPathSize": 249856,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-12GB",
+    "state": "Booted",
+    "name": "Notebook-PRO01-3b3f1c58-iPad-20261201"
+  },
+  "bootstatus": {
+    "command": [
+      "/usr/bin/xcrun",
+      "simctl",
+      "bootstatus",
+      "ACBF9137-D9FD-4037-99AE-7ECAA474C4DE",
+      "-b"
+    ],
+    "exitCode": 0,
+    "stdout": "Monitoring boot status for Notebook-PRO01-3b3f1c58-iPad-20261201 (ACBF9137-D9FD-4037-99AE-7ECAA474C4DE).\nDevice already booted, nothing to do.\n\n",
+    "stderr": ""
+  },
+  "bootReadyAt": "2026-12-01T16:30:10.035375+00:00",
+  "command": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "/Users/m1/caches/managed/derived/bb927e43bab4515a7281b904/Build/Products/NotebookUITests_iphonesimulator27.0-arm64.xctestrun",
+    "-destination",
+    "id=ACBF9137-D9FD-4037-99AE-7ECAA474C4DE",
+    "-parallel-testing-enabled",
+    "NO",
+    "-only-testing:NotebookUITests/NotesSyncWave3UITests/testNativeCancellationConfirmationAndRestartSurface",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-pro01-native-718d21f-20261201/revisions/9c7df14/NotesSync-Cancellation-9c7df14.xcresult",
+    "-collect-test-diagnostics",
+    "never"
+  ],
+  "resultBundle": "/Users/m1/builds/notebook-pro01-native-718d21f-20261201/revisions/9c7df14/NotesSync-Cancellation-9c7df14.xcresult",
+  "testsStartedAt": "2026-12-01T16:30:10.035469+00:00",
+  "testPID": 88554,
+  "exitCode": 65,
+  "wallSeconds": 94.98286325000001,
+  "logSHA256": "142a98c40608b05ce7b4b8859e7be987fd96770036e03b7181f6acfee4964fa8",
+  "summaryExitCode": 0,
+  "counts": {
+    "result": "Failed",
+    "passedTests": 0,
+    "failedTests": 1,
+    "skippedTests": 0,
+    "expectedFailures": 0,
+    "totalTestCount": 1
+  },
+  "finishedAt": "2026-12-01T16:31:45.098163+00:00"
+}
