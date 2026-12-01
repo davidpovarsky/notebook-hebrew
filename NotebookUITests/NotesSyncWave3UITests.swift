@@ -57,13 +57,13 @@ final class NotesSyncWave3UITests: XCTestCase {
         let cancel = app.buttons["notesSync.cancel"]
         XCTAssertTrue(reveal(cancel), app.debugDescription)
         cancel.tap()
-        let keepSyncing = app.buttons["המשך הסנכרון"]
-        XCTAssertTrue(keepSyncing.waitForExistence(timeout: 12), app.debugDescription)
+        let confirm = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier != %@", "ביטול הסנכרון", "notesSync.cancel")).firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10), app.debugDescription)
         capture("notes-sync-he-cancel-confirmation")
-        keepSyncing.tap()
+        try dismissConfirmation(cancelLabel: "המשך הסנכרון")
+        XCTAssertTrue(app.buttons["notesSync.pause"].exists, "Dismissing confirmation must keep the current sync running.")
         XCTAssertTrue(reveal(cancel), app.debugDescription)
         cancel.tap()
-        let confirm = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier != %@", "ביטול הסנכרון", "notesSync.cancel")).firstMatch
         XCTAssertTrue(confirm.waitForExistence(timeout: 10), app.debugDescription)
         confirm.tap()
         let waiting = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "הביטול ממתין למקבץ הנוכחי")).firstMatch
@@ -84,15 +84,41 @@ final class NotesSyncWave3UITests: XCTestCase {
         XCTAssertTrue(reveal(restart), app.debugDescription)
         XCTAssertFalse(app.buttons["notesSync.resume"].exists)
         restart.tap()
-        let keepCancelled = app.buttons["השארת הסנכרון מבוטל"]
-        XCTAssertTrue(keepCancelled.waitForExistence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(app.buttons["חידוש יתרת הסנכרון"].exists)
+        XCTAssertTrue(app.buttons["חידוש יתרת הסנכרון"].waitForExistence(timeout: 10), app.debugDescription)
         capture("notes-sync-he-restart-explicit-confirmation")
-        keepCancelled.tap()
+        try dismissConfirmation(cancelLabel: "השארת הסנכרון מבוטל")
         XCTAssertTrue(restart.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(app.buttons["notesSync.resume"].exists, "Dismissing restart confirmation must retain the cancelled state.")
     }
 
 
+
+    /// In regular size classes SwiftUI uses tap-outside dismissal instead of showing a cancel button.
+    /// Keep the compact presentation's explicit cancel action, and verify the native popover closes.
+    private func dismissConfirmation(cancelLabel: String) throws {
+        let cancel = app.buttons[cancelLabel]
+        if cancel.exists, cancel.isHittable {
+            cancel.tap()
+            return
+        }
+        let popover = app.popovers.firstMatch
+        XCTAssertTrue(popover.waitForExistence(timeout: 5), app.debugDescription)
+        let bounds = app.frame
+        let frame = popover.frame
+        let candidates = [
+            CGPoint(x: frame.minX - 24, y: frame.midY),
+            CGPoint(x: frame.maxX + 24, y: frame.midY),
+            CGPoint(x: frame.midX, y: frame.minY - 24),
+            CGPoint(x: frame.midX, y: frame.maxY + 24)
+        ]
+        let point = try XCTUnwrap(candidates.first { bounds.contains($0) && !frame.contains($0) },
+                                 "A regular-size confirmation must expose an outside dismissal region.")
+        app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: point.x - bounds.minX, dy: point.y - bounds.minY)).tap()
+        let dismissed = NSPredicate { _, _ in !popover.exists }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: dismissed, object: nil)],
+                                     timeout: 5), .completed, app.debugDescription)
+    }
 
     private func launch(language: String, locale: String) throws {
         try Data().write(to: commands)
