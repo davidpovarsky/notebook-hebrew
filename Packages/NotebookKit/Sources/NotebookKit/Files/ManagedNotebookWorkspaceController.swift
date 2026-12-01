@@ -2,30 +2,15 @@ import Foundation
 import Observation
 
 /// UI ownership for one immutable authenticated workspace generation. Lists
-/// are display projections, drafts are in memory, and all persistence remains
-/// in the native document/creation owners injected through operations.
+/// are display projections. A separate local-input store may retain recovery;
+/// native document authority and creation remain with the injected owners.
 @MainActor @Observable
 public final class ManagedNotebookWorkspaceController {
     public typealias Document = ManagedNotebookWorkspaceOperations.Document
     public typealias Creation = ManagedNotebookWorkspaceOperations.Creation
 
-    public struct RecoveredDraft: Sendable {
-        public let objectID: String
-        public let title: String
-        public let blockID: String
-        public let text: String
-        public let baseVersion: String
-    }
-
-    /// This value remains in the owning app coordinator's memory only. It is
-    /// never authority, an offline queue or a persisted document mirror.
-    public struct Recovery: Sendable {
-        public let accountID: String
-        public let spaceID: String
-        public let draft: RecoveredDraft?
-        public let creation: Creation?
-        public let creationWasSubmitted: Bool
-    }
+    public typealias RecoveredDraft = ManagedNotebookRecoveredDraft
+    public typealias Recovery = ManagedNotebookRecovery
 
     public enum ListingPhase: Equatable {
         case notLoaded, loading, ready, failed, sessionEnded
@@ -227,9 +212,18 @@ public final class ManagedNotebookWorkspaceController {
         creationGeneration = generation
         creationPhase = .creating
         var dispatched = false
+        var preparationStarted = false
         do {
             try await operations.validateLease()
             guard acceptsCreation(generation, intent: intent) else { return }
+            try Task.checkCancellation()
+            preparationStarted = true
+            try await operations.prepareCreation(intent)
+            try await operations.validateLease()
+            guard acceptsCreation(generation, intent: intent) else {
+                await operations.abortPreparedCreation(intent)
+                return
+            }
             try Task.checkCancellation()
             // No suspension between recording dispatch and invoking the owner.
             creationWasSubmitted = true
@@ -239,6 +233,7 @@ public final class ManagedNotebookWorkspaceController {
             guard acceptsCreation(generation, intent: intent) else { return }
             await accept(receipt, for: intent)
         } catch {
+            if preparationStarted && !dispatched { await operations.abortPreparedCreation(intent) }
             guard acceptsCreation(generation, intent: intent) else { return }
             creationPhase = dispatched ? .uncertain : .editing
         }
@@ -351,7 +346,8 @@ public final class ManagedNotebookWorkspaceController {
         let draft: RecoveredDraft?
         if let editor = selectedEditor, let local = editor.draft, local.isModified {
             draft = .init(objectID: editor.objectID, title: editor.snapshot?.title ?? "",
-                          blockID: local.blockID, text: local.text, baseVersion: local.baseVersion)
+                          blockID: local.blockID, text: local.text, baseVersion: local.baseVersion,
+                          mayHaveBeenSubmitted: editor.phase != .editing)
         } else {
             draft = recoveredDraft
         }

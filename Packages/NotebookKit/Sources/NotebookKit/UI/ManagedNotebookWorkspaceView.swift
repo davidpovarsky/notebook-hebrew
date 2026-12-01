@@ -6,11 +6,13 @@ import SwiftUI
 @MainActor
 public struct ManagedNotebookWorkspaceView: View {
     @Bindable private var controller: ManagedNotebookWorkspaceController
+    private let persistence: ManagedNotebookDraftPersistence?
     @State private var creationSheet: CreationSheetID?
     @State private var preferredCompactColumn: NavigationSplitViewColumn = .sidebar
 
-    public init(controller: ManagedNotebookWorkspaceController) {
+    public init(controller: ManagedNotebookWorkspaceController, persistence: ManagedNotebookDraftPersistence? = nil) {
         self.controller = controller
+        self.persistence = persistence
     }
 
     public var body: some View {
@@ -39,6 +41,14 @@ public struct ManagedNotebookWorkspaceView: View {
                     description: Text(String(localized: "Choose an account and Space again before opening documents.", bundle: .module)))
             }
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if controller.isSessionActive, let persistence {
+                ManagedNotebookLocalDraftStatus(persistence: persistence)
+            }
+        }
+        .onChange(of: controller.recoverySnapshot(), initial: true) { _, recovery in
+            persistence?.observe(recovery)
+        }
         .task { await controller.loadInitial() }
         .onChange(of: controller.selectedEditor?.objectID) { _, objectID in
             if objectID != nil { preferredCompactColumn = .detail }
@@ -47,7 +57,7 @@ public struct ManagedNotebookWorkspaceView: View {
             if objectID != nil { preferredCompactColumn = .detail }
         }
         .sheet(item: $creationSheet) { item in
-            ManagedNotebookCreationView(controller: controller, creationID: item.id)
+            ManagedNotebookCreationView(controller: controller, creationID: item.id, persistence: persistence)
         }
         .alert(String(localized: "Leave this draft?", bundle: .module),
                isPresented: Binding(get: { controller.pendingSelection != nil }, set: { _ in })) {
@@ -125,7 +135,7 @@ public struct ManagedNotebookWorkspaceView: View {
                                   systemImage: "questionmark.folder")
                         }
                     }
-                    Text(String(localized: "Earlier creation status is retained, but its title and paragraph are not. Local text is not yet recoverable after an app restart.", bundle: .module))
+                    Text(String(localized: "Earlier creation status comes from the native journal. Only a matching local draft can restore its title and paragraph; missing text is never reconstructed or resent.", bundle: .module))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -200,6 +210,7 @@ public struct ManagedNotebookWorkspaceView: View {
 private struct ManagedNotebookCreationView: View {
     @Bindable var controller: ManagedNotebookWorkspaceController
     let creationID: UUID
+    let persistence: ManagedNotebookDraftPersistence?
     @Environment(\.dismiss) private var dismiss
     @State private var confirmsDiscard = false
 
@@ -219,6 +230,11 @@ private struct ManagedNotebookCreationView: View {
                     Button(String(localized: "Close", bundle: .module)) { dismiss() }
                         .disabled(controller.isCreating)
                 }
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if controller.isSessionActive, let persistence {
+                ManagedNotebookLocalDraftStatus(persistence: persistence)
             }
         }
         .interactiveDismissDisabled(controller.isCreating)
@@ -266,7 +282,7 @@ private struct ManagedNotebookCreationView: View {
                     Button(String(localized: "Create document", bundle: .module)) {
                         Task { await controller.submitCreation() }
                     }
-                    .disabled(!controller.canSubmitCreation)
+                    .disabled(!controller.canSubmitCreation || persistence?.canDispatch == false)
                     .accessibilityIdentifier("managed.creation.submit")
                     Button(String(localized: "Discard unsent draft", bundle: .module), role: .destructive) {
                         confirmsDiscard = true
@@ -307,7 +323,11 @@ private struct ManagedNotebookDraftRecoveryView: View {
         Form {
             Section {
                 if !draft.title.isEmpty { Text(verbatim: draft.title).font(.headline) }
-                Text(String(localized: "This paragraph was retained in memory when the workspace closed. Read the current document, then choose whether to restore it as a local draft.", bundle: .module))
+                Text(String(localized: "This is retained local text. Read the current document, then choose whether to restore it as a draft. Nothing is sent automatically.", bundle: .module))
+            }
+            if draft.mayHaveBeenSubmitted {
+                Text(String(localized: "An earlier save may have completed. Compare the current paragraph with your retained text before saving again.", bundle: .module))
+                    .foregroundStyle(.secondary)
             }
             Section(String(localized: "Retained text", bundle: .module)) {
                 Text(verbatim: draft.text).textSelection(.enabled)
@@ -350,5 +370,36 @@ private struct ManagedNotebookDraftRecoveryView: View {
             }
             Button(String(localized: "Cancel", bundle: .module), role: .cancel) {}
         }
+    }
+}
+
+
+@MainActor
+private struct ManagedNotebookLocalDraftStatus: View {
+    let persistence: ManagedNotebookDraftPersistence
+
+    var body: some View {
+        HStack(spacing: 12) {
+            if persistence.hasStorageFailure {
+                Label(String(localized: "Local recovery could not be saved. Keep this text open until saving succeeds.", bundle: .module),
+                      systemImage: "exclamationmark.triangle")
+                    .accessibilityIdentifier("managed.draft.storage-failed")
+                Button(String(localized: "Retry local save", bundle: .module)) {
+                    Task { _ = await persistence.flushCurrent() }
+                }
+                .accessibilityIdentifier("managed.draft.retry")
+            } else if persistence.hasPendingChanges || persistence.status == .saving {
+                ProgressView()
+                Text(String(localized: "Saving local recovery…", bundle: .module))
+            } else {
+                Label(String(localized: "Local recovery saved on this device. Document changes still require Save.", bundle: .module),
+                      systemImage: "internaldrive")
+                    .accessibilityIdentifier("managed.draft.saved")
+            }
+        }
+        .font(.footnote)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(.bar)
     }
 }

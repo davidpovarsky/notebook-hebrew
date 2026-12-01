@@ -29,7 +29,7 @@ public struct ManagedNotebookWorkspaceOperations: Sendable {
 
     /// A user intent, not a document UUID. The native creator owns the durable
     /// reservation, object identity and first-paragraph journal operation.
-    public struct Creation: Equatable, Sendable {
+    public struct Creation: Codable, Equatable, Sendable {
         public let id: UUID
         public let title: String
         public let initialParagraph: String
@@ -75,6 +75,9 @@ public struct ManagedNotebookWorkspaceOperations: Sendable {
     public let isCurrent: @MainActor @Sendable () -> Bool
     public let list: @Sendable (_ cursor: String?) async throws -> Page
     public let pendingCreations: @Sendable () async throws -> [PendingCreation]
+    /// Local recovery barriers only; they grant no native authority.
+    public let prepareCreation: @Sendable (Creation) async throws -> Void
+    public let abortPreparedCreation: @Sendable (Creation) async -> Void
     public let create: @Sendable (Creation) async throws -> Receipt
     /// Read/reconcile the SAME journal intent. This closure must not allocate a
     /// replacement intent or silently issue a new mutation.
@@ -85,6 +88,8 @@ public struct ManagedNotebookWorkspaceOperations: Sendable {
                 isCurrent: @escaping @MainActor @Sendable () -> Bool,
                 list: @escaping @Sendable (String?) async throws -> Page,
                 pendingCreations: @escaping @Sendable () async throws -> [PendingCreation],
+                prepareCreation: @escaping @Sendable (Creation) async throws -> Void = { _ in },
+                abortPreparedCreation: @escaping @Sendable (Creation) async -> Void = { _ in },
                 create: @escaping @Sendable (Creation) async throws -> Receipt,
                 reconcile: @escaping @Sendable (Creation) async throws -> Reconciliation) {
         self.documentClient = documentClient
@@ -93,6 +98,8 @@ public struct ManagedNotebookWorkspaceOperations: Sendable {
         self.isCurrent = isCurrent
         self.list = list
         self.pendingCreations = pendingCreations
+        self.prepareCreation = prepareCreation
+        self.abortPreparedCreation = abortPreparedCreation
         self.create = create
         self.reconcile = reconcile
     }

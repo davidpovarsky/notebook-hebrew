@@ -29,11 +29,14 @@ import PinkhaEngineHost
 private final class NotebookManagedWorkspaceMount {
     let owner: PinkhaEmbeddedManagedWorkspace
     let controller: ManagedNotebookWorkspaceController
+    let persistence: ManagedNotebookDraftPersistence
     var registration: UUID?
+    var activation: Task<Void, Error>?
+    var isRetired = false
 
-    init(owner: PinkhaEmbeddedManagedWorkspace, controller: ManagedNotebookWorkspaceController) {
-        self.owner = owner
-        self.controller = controller
+    init(owner: PinkhaEmbeddedManagedWorkspace, controller: ManagedNotebookWorkspaceController,
+         persistence: ManagedNotebookDraftPersistence) {
+        self.owner = owner; self.controller = controller; self.persistence = persistence
     }
 }
 
@@ -43,16 +46,25 @@ private final class NotebookManagedWorkspaceCoordinator {
         let accountID: String
         let spaceID: String
     }
-    private enum CompositionFailure: Error { case staleOwner, unresolvedOwnerChange }
+    /// A present nil is an explicit discard/verified-success tombstone. It must
+    /// override older disk data if that tombstone's local flush was interrupted.
+    private struct CachedRecovery { let value: ManagedNotebookRecovery? }
+    private enum CompositionFailure: Error { case staleOwner, unresolvedOwnerChange, recoveryUnavailable }
 
     private(set) var presentation: PinkhaEmbeddedAnyPresentation?
     private(set) var activeMount: NotebookManagedWorkspaceMount?
     private(set) var setupFailed = false
     private(set) var isClosing = false
     private(set) var isResolvingNavigation = false
+    private(set) var isFlushingForClose = false
 
     @ObservationIgnored private var application: PinkhaEmbeddedAnyApplication?
-    @ObservationIgnored private var recoveries: [RecoveryKey: ManagedNotebookWorkspaceController.Recovery] = [:]
+    @ObservationIgnored private var runtimeDirectory: URL?
+    @ObservationIgnored private var runtimeNamespace: String?
+    @ObservationIgnored private var draftStore: ManagedNotebookDraftStore?
+    @ObservationIgnored private var openingStore: Task<ManagedNotebookDraftStore, Error>?
+    @ObservationIgnored private var recoveries: [RecoveryKey: CachedRecovery] = [:]
+    @ObservationIgnored private var localRetirements: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var drainTask: Task<Void, Never>?
     @ObservationIgnored private var needsDrain = false
 
@@ -71,6 +83,12 @@ private final class NotebookManagedWorkspaceCoordinator {
                     dataDirectory: configuration.dataDirectory,
                     credentialService: configuration.credentialService)
                 self.application = application
+                runtimeDirectory = configuration.dataDirectory
+                // The exact existing launch namespace, not an auth identifier
+                // invented by the draft store. No credential value is included.
+                let namespace = [configuration.dataDirectory.resolvingSymlinksInPath().standardizedFileURL.path,
+                                 configuration.credentialService]
+                runtimeNamespace = String(decoding: try JSONEncoder().encode(namespace), as: UTF8.self)
                 presentation = PinkhaEmbeddedAnyPresentation(application: application, managedWorkspace: true)
             }
             needsDrain = true
@@ -79,29 +97,68 @@ private final class NotebookManagedWorkspaceCoordinator {
         }
     }
 
-    func attach(_ owner: PinkhaEmbeddedManagedWorkspace) throws -> NotebookManagedWorkspaceMount {
+    private func localStore() async throws -> ManagedNotebookDraftStore {
+        if let draftStore { return draftStore }
+        if let openingStore { return try await openingStore.value }
+        guard let runtimeDirectory, let runtimeNamespace else { throw CompositionFailure.recoveryUnavailable }
+        let task = Task {
+            try await ManagedNotebookDraftStore.open(runtimeDirectory: runtimeDirectory, namespace: runtimeNamespace)
+        }
+        openingStore = task
+        do {
+            let store = try await task.value
+            draftStore = store
+            openingStore = nil
+            return store
+        } catch {
+            openingStore = nil
+            throw error
+        }
+    }
+
+    func attach(_ owner: PinkhaEmbeddedManagedWorkspace) async throws -> NotebookManagedWorkspaceMount {
         guard owner.isCurrent, !isClosing, presentation != nil else { throw CompositionFailure.staleOwner }
         let scope = ManagedNotebookDocumentClient.Scope(
             accountID: owner.scope.accountID, spaceID: owner.scope.spaceID,
             engineStartedAt: owner.scope.engineStartedAt, generation: owner.scope.generation)
 
         if let activeMount {
-            // Facade wrappers can be recreated by View evaluation. Authority
-            // still comes from the actual current native owner on every call.
             if activeMount.controller.scope == scope,
-               activeMount.controller.isSessionActive, activeMount.owner.isCurrent {
-                return activeMount
+               activeMount.controller.isSessionActive, activeMount.owner.isCurrent, !activeMount.isRetired {
+                return try await finishAttachment(activeMount)
             }
             guard !activeMount.controller.isSessionActive || !activeMount.owner.isCurrent else {
                 throw CompositionFailure.unresolvedOwnerChange
             }
             retire(activeMount)
         }
+        await drainLocalRetirements()
+        try await owner.validate()
+        let store = try await localStore()
+        try await owner.validate()
+        try Task.checkCancellation()
+        guard owner.isCurrent, !isClosing else { throw CompositionFailure.staleOwner }
+        // A second wrapper may have attached while local opening suspended.
+        if let activeMount {
+            guard activeMount.controller.scope == scope, !activeMount.isRetired else {
+                throw CompositionFailure.unresolvedOwnerChange
+            }
+            return try await finishAttachment(activeMount)
+        }
 
+        let persistence = ManagedNotebookDraftPersistence(operations: .init(
+            claim: { try await store.claim(accountID: scope.accountID, spaceID: scope.spaceID) },
+            save: { recovery, revision, claim in
+                _ = try await store.save(recovery, revision: revision, claim: claim)
+            },
+            release: { claim in await store.release(claim) }))
         let client = try ManagedNotebookDocumentClient(scope: scope,
             validateLease: { try await owner.validate() },
             transport: { request in
-                try await owner.request(method: request.method, path: request.path, body: request.body)
+                // No native mutation is forwarded before its exact user input
+                // has a local durability receipt. The client still owns CAS.
+                if request.method == "PATCH" { try await persistence.prepareParagraphDispatch() }
+                return try await owner.request(method: request.method, path: request.path, body: request.body)
             })
         let operations = ManagedNotebookWorkspaceOperations(
             documentClient: client, displayName: owner.displayName,
@@ -116,11 +173,11 @@ private final class NotebookManagedWorkspaceCoordinator {
             pendingCreations: {
                 try await owner.pendingCreations().map { .init(id: $0.creationID, objectID: $0.objectID) }
             },
+            prepareCreation: { intent in try await persistence.prepareCreation(intent) },
+            abortPreparedCreation: { intent in await persistence.abortPreparedCreation(intent) },
             create: { intent in
                 let receipt = try await owner.create(creationID: intent.id, title: intent.title,
                                                      initialParagraph: intent.initialParagraph)
-                // The original title is a display projection. Opening the
-                // actual object below re-reads its current native metadata.
                 return .init(scope: scope, creationID: receipt.creationID,
                     document: .init(objectID: receipt.objectID, title: intent.title),
                     firstParagraphID: receipt.firstParagraphID)
@@ -135,59 +192,102 @@ private final class NotebookManagedWorkspaceCoordinator {
                     firstParagraphID: receipt.firstParagraphID))
             })
         let controller = ManagedNotebookWorkspaceController(operations: operations)
-        let mount = NotebookManagedWorkspaceMount(owner: owner, controller: controller)
+        let mount = NotebookManagedWorkspaceMount(owner: owner, controller: controller, persistence: persistence)
         mount.registration = try owner.register(revoke: { [weak self, weak mount] in
             guard let mount else { return }
             self?.ownerRevoked(mount)
             mount.controller.invalidateSession()
         }, drain: {
-            // All calls above are tracked/drained by the facade under the
-            // parent session. Waiting on them here could form a drain cycle.
+            // Strongly retain only the local file worker. Waiting on a native
+            // call here would cycle through the parent's sequential drain.
+            await persistence.close()
         })
         activeMount = mount
-        let key = RecoveryKey(accountID: scope.accountID, spaceID: scope.spaceID)
-        if let recovery = recoveries[key], controller.offerRecovery(recovery) {
-            recoveries.removeValue(forKey: key)
+        mount.activation = Task { @MainActor [weak self, weak mount] in
+            guard let self, let mount else { throw CompositionFailure.staleOwner }
+            try await owner.validate()
+            let diskRecovery = try await persistence.load()
+            try await owner.validate()
+            guard self.activeMount === mount, owner.isCurrent, !mount.isRetired,
+                  !self.isClosing, controller.isSessionActive else { throw CompositionFailure.staleOwner }
+            let key = RecoveryKey(accountID: scope.accountID, spaceID: scope.spaceID)
+            let selected: ManagedNotebookRecovery?
+            if let cached = self.recoveries[key] { selected = cached.value }
+            else { selected = diskRecovery }
+            if let selected, !controller.offerRecovery(selected) { throw CompositionFailure.recoveryUnavailable }
+            // No suspension between the lifetime check, restoration and
+            // activation. A loading mount can never write an empty tombstone.
+            persistence.activate(provider: { [weak controller] in controller?.recoverySnapshot() })
+            self.recoveries.removeValue(forKey: key)
         }
-        return mount
+        return try await finishAttachment(mount)
     }
 
-    private func retainRecovery(from mount: NotebookManagedWorkspaceMount) {
-        let scope = mount.controller.scope
-        let key = RecoveryKey(accountID: scope.accountID, spaceID: scope.spaceID)
-        if let recovery = mount.controller.recoverySnapshot() {
-            recoveries[key] = recovery
-        } else {
-            recoveries.removeValue(forKey: key)
+    private func finishAttachment(_ mount: NotebookManagedWorkspaceMount) async throws -> NotebookManagedWorkspaceMount {
+        do {
+            if let activation = mount.activation { try await activation.value }
+            guard activeMount === mount, !mount.isRetired, mount.owner.isCurrent,
+                  mount.controller.isSessionActive, mount.persistence.isTrackingInput, !isClosing else {
+                throw CompositionFailure.staleOwner
+            }
+            return mount
+        } catch {
+            retire(mount)
+            await drainLocalRetirements()
+            throw error
         }
+    }
+
+    private func endMount(_ mount: NotebookManagedWorkspaceMount, unregister: Bool) {
+        guard !mount.isRetired else { return }
+        mount.isRetired = true
+        let snapshot = mount.controller.recoverySnapshot()
+        if mount.persistence.isTrackingInput {
+            let scope = mount.controller.scope
+            recoveries[RecoveryKey(accountID: scope.accountID, spaceID: scope.spaceID)] = .init(value: snapshot)
+        }
+        mount.persistence.beginClosing(with: snapshot)
+        mount.controller.invalidateSession()
+        if unregister, let registration = mount.registration { mount.owner.unregister(registration) }
+        mount.registration = nil
+        if activeMount === mount { activeMount = nil }
+        let id = UUID(), persistence = mount.persistence
+        localRetirements[id] = Task { @MainActor in await persistence.close() }
     }
 
     private func ownerRevoked(_ mount: NotebookManagedWorkspaceMount) {
-        guard activeMount === mount else { return }
-        retainRecovery(from: mount)
-        // Invalidate before removing the mount: a still-mounted SwiftUI view
-        // must synchronously stop exposing old-account content.
-        mount.controller.invalidateSession()
-        activeMount = nil
+        // Owner revocation hides the old account synchronously. Its registered
+        // drain and our local-retirement join share the same idempotent worker.
+        endMount(mount, unregister: false)
     }
 
-    private func retire(_ mount: NotebookManagedWorkspaceMount) {
-        retainRecovery(from: mount)
-        mount.controller.invalidateSession()
-        if let registration = mount.registration {
-            mount.owner.unregister(registration)
-            mount.registration = nil
+    private func retire(_ mount: NotebookManagedWorkspaceMount) { endMount(mount, unregister: true) }
+
+    private func drainLocalRetirements() async {
+        while !localRetirements.isEmpty {
+            let pending = localRetirements
+            for (id, task) in pending {
+                await task.value
+                localRetirements.removeValue(forKey: id)
+            }
         }
-        if activeMount === mount { activeMount = nil }
+    }
+
+    private func flushBeforeLeaving(_ mount: NotebookManagedWorkspaceMount) async -> Bool {
+        guard activeMount === mount, mount.owner.isCurrent, !mount.isRetired else { return false }
+        isFlushingForClose = true
+        defer { isFlushingForClose = false }
+        let saved = await mount.persistence.flushCurrent()
+        return saved && activeMount === mount && mount.owner.isCurrent && !mount.isRetired
     }
 
     func requestWorkspaceClose() async {
         guard !isClosing, !isResolvingNavigation, let mount = activeMount else { return }
         isResolvingNavigation = true
         defer { isResolvingNavigation = false }
-        guard await mount.controller.requestLeave(), activeMount === mount,
-              mount.owner.isCurrent else { return }
+        guard await mount.controller.requestLeave(), await flushBeforeLeaving(mount) else { return }
         retire(mount)
+        await drainLocalRetirements()
         await mount.owner.requestClose()
     }
 
@@ -196,28 +296,27 @@ private final class NotebookManagedWorkspaceCoordinator {
         isResolvingNavigation = true
         defer { isResolvingNavigation = false }
         if let mount = activeMount {
-            guard await mount.controller.requestLeave(), activeMount === mount else { return false }
+            guard await mount.controller.requestLeave(), await flushBeforeLeaving(mount) else { return false }
         }
         invalidatePresentation()
         await drainPresentation()
         return true
     }
 
-    /// The route calls this synchronously on unexpected presenter removal too.
-    /// Forced removal cannot wait for a local navigation prompt.
+    /// Unexpected removal cannot wait for a prompt or prevent owner revocation.
+    /// Capture first, synchronously stop old input, then drain only local I/O.
     func invalidatePresentation() {
         isClosing = true
         if let activeMount { retire(activeMount) }
     }
 
-    /// One joinable native shutdown. Normal close, disappearance and onDismiss
-    /// can converge here; the route stays unavailable until this has completed.
     func drainPresentation() async {
         if let drainTask { await drainTask.value; return }
-        guard needsDrain else { return }
+        guard needsDrain else { await drainLocalRetirements(); return }
         needsDrain = false
         let presentation = presentation
         let task = Task<Void, Never> { @MainActor in
+            await self.drainLocalRetirements()
             if let presentation { await presentation.suspendAndWait() }
         }
         drainTask = task
@@ -239,6 +338,7 @@ private struct NotebookManagedRootView: View {
                 PinkhaEmbeddedAnyRootView(session: presentation) { owner in
                     NotebookManagedOwnerSlot(coordinator: coordinator, owner: owner)
                         .id(owner.scope.generation)
+                        .disabled(coordinator.isFlushingForClose)
                 }
             } else if coordinator.setupFailed {
                 ContentUnavailableView(
@@ -259,9 +359,7 @@ private struct NotebookManagedRootView: View {
                 }
                 Spacer()
                 Button(String(localized: "Close", bundle: .main)) {
-                    Task {
-                        if await coordinator.requestDismissal() { dismiss() }
-                    }
+                    Task { if await coordinator.requestDismissal() { dismiss() } }
                 }
                 .accessibilityIdentifier("managed.workspace.close")
             }
@@ -279,27 +377,37 @@ private struct NotebookManagedOwnerSlot: View {
     let owner: PinkhaEmbeddedManagedWorkspace
     @State private var mount: NotebookManagedWorkspaceMount?
     @State private var failed = false
+    @State private var attempt = 0
 
     var body: some View {
         Group {
             if let mount {
-                ManagedNotebookWorkspaceView(controller: mount.controller)
+                ManagedNotebookWorkspaceView(controller: mount.controller, persistence: mount.persistence)
             } else if failed {
-                ContentUnavailableView(
-                    String(localized: "Managed workspace is unavailable", bundle: .main),
-                    systemImage: "person.crop.circle.badge.xmark",
-                    description: Text(String(localized: "Close this view before selecting the workspace again.", bundle: .main)))
+                VStack {
+                    ContentUnavailableView(
+                        String(localized: "Local draft recovery is unavailable", bundle: .main),
+                        systemImage: "exclamationmark.triangle",
+                        description: Text(String(localized: "Your stored drafts have not been removed. Try again after unlocking the device or making storage available.", bundle: .main)))
+                    Button(String(localized: "Retry local draft recovery", bundle: .main)) {
+                        failed = false
+                        attempt += 1
+                    }
+                }
             } else {
-                ProgressView(String(localized: "Reading managed documents…", bundle: .main))
+                ProgressView(String(localized: "Reading local drafts…", bundle: .main))
             }
         }
-        .task(id: owner.scope.generation) {
+        .task(id: "\(owner.scope.generation.uuidString)-\(attempt)") {
             guard !Task.isCancelled else { return }
             do {
-                mount = try coordinator.attach(owner)
+                let candidate = try await coordinator.attach(owner)
+                guard !Task.isCancelled, owner.isCurrent else { return }
+                mount = candidate
                 failed = false
             } catch {
                 // Do not present native payloads, private identities or tokens.
+                mount = nil
                 failed = true
             }
         }

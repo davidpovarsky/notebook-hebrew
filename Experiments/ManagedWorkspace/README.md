@@ -1,5 +1,9 @@
 # Notebook managed workspace experiment
 
+## Durable draft follow-on
+
+The follow-on branch adds bounded protected local recovery and a local-only lifetime drain. See [DURABLE-DRAFT-RECOVERY.md](DURABLE-DRAFT-RECOVERY.md) for its exact storage, authentication, uncertainty and validation contract. The original 13-case probe is unchanged and will be run once together with the new six durability scenarios against the same final source pin; the previous frozen source was not separately tested. The historical composition description below records the initial product boundary; its in-memory-only and empty-consumer-drain statements are superseded by that follow-on document. Native mounted-app acceptance remains separate.
+
 ## Source boundary
 
 This product lane starts at ordinary Notebook source `3bde4f34cddddad17a2214472e23ce026259c463`. The existing file-based Notebook scene, FileWorkspace and NoteDocument remain their existing owners. The app route installs only when its explicit experimental integration profile supplies the real parent runtime.
@@ -38,18 +42,7 @@ Restart-visible creation entries contain metadata only. The UI neither reconstru
 12. Revocation during delayed validation keeps an undispatched creation editable/discardable on recovery.
 13. Restart metadata does not invent content or dispatch a retry.
 
-The sole Apple owner should compile/run this once from the frozen source; it has not been executed on Google:
-
-```sh
-xcrun swiftc -swift-version 6 -parse-as-library \
-  Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDocumentClient.swift \
-  Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookDocumentController.swift \
-  Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookWorkspaceOperations.swift \
-  Packages/NotebookKit/Sources/NotebookKit/Files/ManagedNotebookWorkspaceController.swift \
-  Experiments/ManagedWorkspace/ManagedNotebookWorkspaceProbe.swift \
-  -o "$VALIDATION_DIR/managed-workspace-probe"
-"$VALIDATION_DIR/managed-workspace-probe"
-```
+The sole Apple owner now uses `validate-draft-recovery.sh` from the final follow-on source to compile/run these unchanged 13 cases and the six new durability cases once, with the required recovery value source included. See the follow-on document for the exact invocation. No native test was run on Google.
 
 The app/SwiftUI composition must additionally compile through the real experimental package/profile. A fixture probe is not product-runtime or two-app end-to-end acceptance.
 
