@@ -212,6 +212,27 @@ public struct ManagedNotebookDocumentClient: Sendable {
         self.scope = scope; self.validateLease = validateLease; self.transport = transport
     }
 
+    /// Reads the logical identity from the signed root through the current
+    /// authenticated owner. Older roots without a logical ID remain readable.
+    public func logicalID(for objectID: String) async throws -> UUID {
+        struct Identity: Decodable {
+            let contract: String
+            let objectId: String
+            let logicalId: String
+            let fingerprint: String
+        }
+        guard Self.validID(objectID) else { throw Failure.invalidIdentity }
+        let value: Identity = try await call("GET", spacePath + ["pinkha", "managed-documents", objectID, "identity"])
+        guard value.contract == "pinkha-managed-document-creation-v2", value.objectId == objectID,
+              let id = UUID(uuidString: value.logicalId), id.uuidString.lowercased() == value.logicalId,
+              value.logicalId != "00000000-0000-0000-0000-000000000000",
+              value.fingerprint.utf8.count == 64,
+              value.fingerprint.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {
+            throw Failure.invalidIdentity
+        }
+        return id
+    }
+
     public func read(objectID: String) async throws -> Snapshot {
         guard Self.validID(objectID) else { throw Failure.invalidIdentity }
         try await requireCapability()

@@ -45,6 +45,11 @@ public struct ManagedNotebookDocumentEditor: View {
                                 .frame(minHeight: 280, idealHeight: 360, maxHeight: 420)
                                 .accessibilityIdentifier("managed.document.preview")
                         }
+                        DisclosureGroup(words.documentID) {
+                            ManagedNotebookIdentityLabel(controller: controller, snapshot: snapshot,
+                                                         unavailable: words.identityUnavailable)
+                                .id(snapshot.objectID)
+                        }
                         DisclosureGroup(words.readSource) {
                             Text(verbatim: snapshot.markdown)
                                 .textSelection(.enabled)
@@ -191,6 +196,24 @@ public struct ManagedNotebookDocumentEditor: View {
     }
 }
 
+private struct ManagedNotebookIdentityLabel: View {
+    let controller: ManagedNotebookDocumentController
+    let snapshot: ManagedNotebookDocumentClient.Snapshot
+    let unavailable: String
+    @State private var value: String?
+
+    var body: some View {
+        Group {
+            if let value { Text(verbatim: value).textSelection(.enabled) }
+            else { ProgressView() }
+        }
+        .task(id: snapshot.scope.generation) {
+            do { value = try await controller.logicalID(for: snapshot).uuidString.lowercased() }
+            catch { if !Task.isCancelled { value = unavailable } }
+        }
+    }
+}
+
 /// Locale follows the host's system-language choice. Layout uses semantic
 /// leading alignment; mixed Hebrew/English paragraph text is never reordered.
 private struct ManagedNotebookEditorWords {
@@ -201,6 +224,8 @@ private struct ManagedNotebookEditorWords {
     var title: String { text("Managed document", "מסמך מנוהל") }
     var untitled: String { text("Untitled document", "מסמך ללא כותרת") }
     var readDocument: String { text("Read the document", "קריאת המסמך") }
+    var documentID: String { text("Shared document ID", "מזהה המסמך המשותף") }
+    var identityUnavailable: String { text("Document ID unavailable", "מזהה המסמך אינו זמין") }
     var previewFormat: String { text("Preview format", "פורמט התצוגה המקדימה") }
     var readSource: String { text("Read Markdown source", "קריאת מקור Markdown") }
     var localDraft: String { text("Local draft", "טיוטה מקומית") }

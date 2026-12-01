@@ -153,6 +153,35 @@ final class ManagedNotebookRichDocumentTests: XCTestCase {
                    validateLease: {}, transport: { try await fixture.request($0) })
     }
 
+    func testSignedLogicalIdentityRequiresCanonicalUUIDMatchingRootAndFingerprint() async throws {
+        let scope = Client.Scope(accountID: "account", spaceID: "space", engineStartedAt: "run", generation: UUID())
+        let id = "76b28af3-0b78-4bc8-94dc-b6dd30672346"
+        let value = ["contract": "pinkha-managed-document-creation-v2", "objectId": "rich-doc",
+                     "logicalId": id, "fingerprint": String(repeating: "a", count: 64)]
+        let examples = [value, value.merging(["objectId": "other"]) { _, new in new },
+                        value.merging(["logicalId": id.uppercased()]) { _, new in new },
+                        value.merging(["logicalId": "00000000-0000-0000-0000-000000000000"]) { _, new in new },
+                        value.merging(["fingerprint": "invalid"]) { _, new in new },
+                        value.merging(["contract": "unknown"]) { _, new in new }]
+        for (index, object) in examples.enumerated() {
+            let bytes = try JSONEncoder().encode(object)
+            let client = try Client(scope: scope, validateLease: {}, transport: { req in
+                XCTAssertEqual(req.method, "GET")
+                XCTAssertEqual(req.path, ["v1", "spaces", "space", "pinkha", "managed-documents", "rich-doc", "identity"])
+                XCTAssertNil(req.body)
+                return bytes
+            })
+            do {
+                let result = try await client.logicalID(for: "rich-doc")
+                XCTAssertEqual(index, 0)
+                XCTAssertEqual(result.uuidString.lowercased(), id)
+            } catch {
+                XCTAssertNotEqual(index, 0)
+                XCTAssertEqual(error as? Client.Failure, .invalidIdentity)
+            }
+        }
+    }
+
     func testAsciiDocSourceRoundTripsThroughSingleParagraphCAS() async throws {
         let fixture = ManagedRichFixture(singleParagraph: true)
         let client = try makeClient(fixture)

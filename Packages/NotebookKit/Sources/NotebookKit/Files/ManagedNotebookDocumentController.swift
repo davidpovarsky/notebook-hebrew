@@ -57,6 +57,18 @@ public final class ManagedNotebookDocumentController {
 
     public var scope: ManagedNotebookDocumentClient.Scope { client.scope }
 
+    public func logicalID(for snapshot: ManagedNotebookDocumentClient.Snapshot) async throws -> UUID {
+        guard isSessionActive, self.snapshot?.scope == snapshot.scope,
+              objectID == snapshot.objectID else { throw ManagedNotebookDocumentClient.Failure.wrongSession }
+        let generation = requestGeneration
+        let id = try await client.logicalID(for: snapshot.objectID)
+        try Task.checkCancellation()
+        guard generation == requestGeneration, isSessionActive, objectID == snapshot.objectID else {
+            throw ManagedNotebookDocumentClient.Failure.wrongSession
+        }
+        return id
+    }
+
     public var isBusy: Bool {
         phase == .loading || phase == .saving
     }
