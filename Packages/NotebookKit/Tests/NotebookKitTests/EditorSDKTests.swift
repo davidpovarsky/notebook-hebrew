@@ -319,6 +319,49 @@ final class EditorSDKTests: XCTestCase {
         XCTAssertFalse(editor.hasUnsavedChanges)
     }
 
+    func testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes() async throws {
+        let composed = "\u{00e9}", decomposed = "e\u{0301}"
+        let documentID = "doc-" + composed, projectionID = "block-" + composed
+        let original = NotebookEditorDocument(documentID: documentID, projectionID: projectionID,
+            revision: "revision-" + composed, title: "Title", source: "A")
+        let store = EditorSDKStore(original), editor = try await session(store)
+        do { try await editor.open(documentID: "doc-" + decomposed); XCTFail("Accepted normalized load identity") }
+        catch { XCTAssertEqual(error as? NotebookEditorError, .invalidStorageResponse) }
+        XCTAssertEqual(Array(try XCTUnwrap(editor.document?.documentID).utf8), Array(documentID.utf8))
+
+        let reference = NotebookEditorEmbeddedContentReference(documentID: documentID,
+            projectionID: projectionID, instanceID: "instance-" + composed, title: "Original")
+        XCTAssertTrue(editor.activateEmbeddedContent(reference))
+        XCTAssertFalse(editor.activateEmbeddedContent(.init(documentID: "doc-" + decomposed,
+            projectionID: projectionID, instanceID: reference.instanceID, title: "Other identity")))
+        XCTAssertFalse(editor.activateEmbeddedContent(.init(documentID: documentID,
+            projectionID: "block-" + decomposed, instanceID: reference.instanceID, title: "Other projection")))
+        let otherInstance = NotebookEditorEmbeddedContentReference(documentID: documentID,
+            projectionID: projectionID, instanceID: "instance-" + decomposed, title: "Original")
+        XCTAssertNotEqual(reference, otherInstance)
+        XCTAssertEqual(Set([reference, otherInstance]).count, 2, "A different instance needs its own explicit activation")
+
+        for normalizesDocument in [true, false] {
+            try append("B", to: editor)
+            store.nextReplyOverride = NotebookEditorDocument(
+                documentID: normalizesDocument ? "doc-" + decomposed : documentID,
+                projectionID: normalizesDocument ? projectionID : "block-" + decomposed,
+                revision: "next-revision", title: "Title", source: editor.source)
+            do { _ = try await editor.save(); XCTFail("Accepted a different byte identity") }
+            catch { XCTAssertEqual(error as? NotebookEditorError, .invalidStorageResponse) }
+            XCTAssertTrue(editor.hasUnacknowledgedSave)
+            _ = try await editor.save() // The original operation returns its proper authored identity.
+            XCTAssertFalse(editor.hasUnacknowledgedSave)
+        }
+
+        let revisionStore = EditorSDKStore(original), revisionEditor = try await session(revisionStore)
+        revisionStore.nextRevision = "revision-" + decomposed
+        try append("B", to: revisionEditor)
+        let saved = try await revisionEditor.save()
+        XCTAssertEqual(Array(saved.revision.utf8), Array(("revision-" + decomposed).utf8))
+        XCTAssertFalse(revisionEditor.hasUnsavedChanges, "An opaque changed revision is compared by bytes")
+    }
+
     private func waitForSave(_ store: EditorSDKStore) async {
         for _ in 0..<1000 {
             if store.saveGate != nil { return }
@@ -342,6 +385,8 @@ private final class EditorSDKStore: NotebookEditorStorage {
     var losesNextAcknowledgement = false
     var corruptsNextReply = false
     var normalizesNextReply = false
+    var nextReplyOverride: NotebookEditorDocument?
+    var nextRevision: String?
     var revokesAssetBase = false
     var saveGate: CheckedContinuation<Void, Never>?
     var loadGate: CheckedContinuation<NotebookEditorDocument, Error>?
@@ -371,10 +416,14 @@ private final class EditorSDKStore: NotebookEditorStorage {
         guard current.revision == basedOn.revision else { throw NotebookEditorStorageError.conflict(currentRevision: current.revision) }
         writeCount += 1
         current = NotebookEditorDocument(documentID: basedOn.documentID, projectionID: basedOn.projectionID,
-            revision: "v\(writeCount + 1)", title: changes.title ?? basedOn.title, source: changes.source ?? basedOn.source,
+            revision: nextRevision ?? "v\(writeCount + 1)", title: changes.title ?? basedOn.title, source: changes.source ?? basedOn.source,
             syntax: basedOn.syntax, assetBaseURL: revokesAssetBase ? nil : basedOn.assetBaseURL, opaqueState: basedOn.opaqueState,
             capabilities: basedOn.capabilities)
         receipts[changes.operationID] = current
+        if let override = nextReplyOverride {
+            nextReplyOverride = nil
+            return override
+        }
         if corruptsNextReply {
             corruptsNextReply = false
             return NotebookEditorDocument(documentID: current.documentID, projectionID: "wrong-block", revision: current.revision, title: current.title, source: current.source)

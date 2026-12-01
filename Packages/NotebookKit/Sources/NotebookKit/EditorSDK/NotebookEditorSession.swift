@@ -97,7 +97,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         defer { isBusy = false; isLoadingDocument = false; applyConfiguration() }
         let loaded = try await storage.load(documentID: documentID)
         try Task.checkCancellation()
-        guard loaded.documentID == documentID, !loaded.projectionID.isEmpty, !loaded.revision.isEmpty else {
+        guard Self.exactText(loaded.documentID, documentID), !loaded.projectionID.isEmpty, !loaded.revision.isEmpty else {
             throw NotebookEditorError.invalidStorageResponse
         }
         install(loaded)
@@ -143,10 +143,10 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         defer { isBusy = false; applyConfiguration() }
         do {
             let saved = try await storage.save(changes: request.changes, basedOn: request.baseline)
-            guard saved.documentID == request.baseline.documentID,
-                  saved.projectionID == request.baseline.projectionID,
+            guard Self.exactText(saved.documentID, request.baseline.documentID),
+                  Self.exactText(saved.projectionID, request.baseline.projectionID),
                   saved.syntax == request.baseline.syntax,
-                  !saved.revision.isEmpty, saved.revision != request.baseline.revision,
+                  !saved.revision.isEmpty, !Self.exactText(saved.revision, request.baseline.revision),
                   Self.exactText(saved.source, request.changes.source ?? request.baseline.source),
                   Self.exactText(saved.title, request.changes.title ?? request.baseline.title) else {
                 throw NotebookEditorError.invalidStorageResponse
@@ -205,8 +205,9 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     /// belonging to this exact document projection and keeps its original instance identity.
     @discardableResult
     public func activateEmbeddedContent(_ reference: NotebookEditorEmbeddedContentReference) -> Bool {
-        guard document?.documentID == reference.documentID,
-              document?.projectionID == reference.projectionID, !reference.instanceID.isEmpty else { return false }
+        guard let document, Self.exactText(document.documentID, reference.documentID),
+              Self.exactText(document.projectionID, reference.projectionID),
+              !reference.instanceID.isEmpty else { return false }
         onEvent?(.embeddedContentRequested(reference))
         return true
     }
@@ -214,7 +215,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     /// Source and title are provider-owned exact text. Swift String equality folds
     /// canonically equivalent Unicode, which must not hide an edit or accept a
     /// normalized acknowledgement for different bytes.
-    private static func exactText(_ lhs: String, _ rhs: String) -> Bool {
+    nonisolated static func exactText(_ lhs: String, _ rhs: String) -> Bool {
         lhs.utf8.elementsEqual(rhs.utf8)
     }
 

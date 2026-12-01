@@ -53,6 +53,23 @@ public struct NotebookEditorEmbeddedContentReference: Sendable, Equatable, Hasha
         self.title = title
         self.fallbackSummary = fallbackSummary
     }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        NotebookEditorSession.exactText(lhs.documentID, rhs.documentID)
+            && NotebookEditorSession.exactText(lhs.projectionID, rhs.projectionID)
+            && NotebookEditorSession.exactText(lhs.instanceID, rhs.instanceID)
+            && NotebookEditorSession.exactText(lhs.title, rhs.title)
+            && NotebookEditorSession.exactText(lhs.fallbackSummary, rhs.fallbackSummary)
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        // String hashing folds canonical Unicode just like String equality. Hash
+        // the same exact bytes as this reference's equality/activation boundary.
+        for value in [documentID, projectionID, instanceID, title, fallbackSummary] {
+            hasher.combine(value.utf8.count)
+            for byte in value.utf8 { hasher.combine(byte) }
+        }
+    }
 }
 
 /// A snapshot-first mount for a host's original Hanlin/MiniApps view. The host resolves and checks
@@ -91,7 +108,8 @@ public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
         }
     }
     private var matchesDocument: Bool {
-        session.document?.documentID == reference.documentID
-            && session.document?.projectionID == reference.projectionID
+        guard let document = session.document else { return false }
+        return NotebookEditorSession.exactText(document.documentID, reference.documentID)
+            && NotebookEditorSession.exactText(document.projectionID, reference.projectionID)
     }
 }
