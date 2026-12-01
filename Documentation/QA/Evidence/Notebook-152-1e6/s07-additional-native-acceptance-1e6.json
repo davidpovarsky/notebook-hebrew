@@ -1,0 +1,311 @@
+{
+  "capturedAt": "2026-12-01T13:30:38.498292+00:00",
+  "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+  "isolatedDestinationID": "F97C6F1C-1BC2-432F-9A7D-9E5FFFBEE7CE",
+  "preWrite": {
+    "nativeShortcutAttempt": {
+      "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+      "phase": "pre",
+      "state": "ENDED",
+      "startedAt": "2026-12-01T13:11:49.871168+00:00",
+      "shortcutName": "Notebook S07 Prewrite Stop QA 1e6",
+      "shortcutUUID": "DD318544-1727-44CB-AB9B-A19C697AB133",
+      "fixtureDestinationID": "F97C6F1C-1BC2-432F-9A7D-9E5FFFBEE7CE",
+      "pid": 44974,
+      "exitCode": -15,
+      "timedOut": true,
+      "finishedAt": "2026-12-01T13:16:10.036659+00:00",
+      "remainingOutbox": [
+        "608C108D-8BB7-4A58-9B1E-2BDA15A3064B",
+        "91851ECF-6B9A-4327-B0ED-4A66F49BBE2E"
+      ],
+      "leaseIDs": [],
+      "ACKsForThisCase": []
+    },
+    "exactSDKInterruption": {
+      "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+      "at": "2026-12-01T13:16:45.929820+00:00",
+      "status": "PASSED_AT_EXACT_SDK_CLAIM_BEFORE_ANY_NOTES_WRITER",
+      "nativeShortcutAttemptWithNoClaimPreserved": {
+        "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+        "phase": "pre",
+        "state": "ENDED",
+        "startedAt": "2026-12-01T13:11:49.871168+00:00",
+        "shortcutName": "Notebook S07 Prewrite Stop QA 1e6",
+        "shortcutUUID": "DD318544-1727-44CB-AB9B-A19C697AB133",
+        "fixtureDestinationID": "F97C6F1C-1BC2-432F-9A7D-9E5FFFBEE7CE",
+        "pid": 44974,
+        "exitCode": -15,
+        "timedOut": true,
+        "finishedAt": "2026-12-01T13:16:10.036659+00:00",
+        "remainingOutbox": [
+          "608C108D-8BB7-4A58-9B1E-2BDA15A3064B",
+          "91851ECF-6B9A-4327-B0ED-4A66F49BBE2E"
+        ],
+        "leaseIDs": [],
+        "ACKsForThisCase": []
+      },
+      "durableOutboxRetained": [
+        "608C108D-8BB7-4A58-9B1E-2BDA15A3064B",
+        "91851ECF-6B9A-4327-B0ED-4A66F49BBE2E"
+      ],
+      "durableLeasesRetained": [
+        "608C108D-8BB7-4A58-9B1E-2BDA15A3064B",
+        "91851ECF-6B9A-4327-B0ED-4A66F49BBE2E"
+      ],
+      "ackedForThisStage": [],
+      "fixtureBeforeOutwardWrite": true,
+      "mode": "Exact compiled production SDK; real claim and durable files, deliberate return before any Notes action"
+    }
+  },
+  "completedCreateBeforeACK": {
+    "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+    "phase": "cut",
+    "state": "PASSED_NATIVE_CREATE_BEFORE_ACK",
+    "startedAt": "2026-12-01T13:18:50.775540+00:00",
+    "shortcutName": "Notebook S07 Create ACK Interruption QA 1e6",
+    "shortcutUUID": "3A685253-6964-45FD-A790-E171AAEF6313",
+    "fixtureDestinationID": "F97C6F1C-1BC2-432F-9A7D-9E5FFFBEE7CE",
+    "pid": 52451,
+    "exitCode": 0,
+    "finishedAt": "2026-12-01T13:21:10.521879+00:00",
+    "remainingOutbox": [
+      "608C108D-8BB7-4A58-9B1E-2BDA15A3064B",
+      "91851ECF-6B9A-4327-B0ED-4A66F49BBE2E"
+    ],
+    "leaseIDs": [
+      "608C108D-8BB7-4A58-9B1E-2BDA15A3064B",
+      "91851ECF-6B9A-4327-B0ED-4A66F49BBE2E"
+    ],
+    "ACKsForThisCase": [],
+    "output": [
+      "608C108D-8BB7-4A58-9B1E-2BDA15A3064B"
+    ]
+  },
+  "nativeCreateRetry": {
+    "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+    "phase": "retry",
+    "state": "PASSED_NATIVE_CREATE_RETRY_ACK",
+    "startedAt": "2026-12-01T13:22:11.596616+00:00",
+    "shortcutName": "Notebook S07 Marker Replay Scope QA 1e6",
+    "shortcutUUID": "B50EB809-BC8E-4BE1-8D1D-751962C9DC96",
+    "fixtureDestinationID": "F97C6F1C-1BC2-432F-9A7D-9E5FFFBEE7CE",
+    "pid": 55763,
+    "exitCode": 0,
+    "finishedAt": "2026-12-01T13:22:48.659225+00:00",
+    "remainingOutbox": [],
+    "leaseIDs": [],
+    "ACKsForThisCase": [
+      "608C108D-8BB7-4A58-9B1E-2BDA15A3064B",
+      "91851ECF-6B9A-4327-B0ED-4A66F49BBE2E"
+    ],
+    "output": {
+      "batchID": "BC7FDEBF-B67E-420B-8480-0B85C279D908",
+      "checkpoint": {
+        "cursor": 3,
+        "leaseEpoch": 1,
+        "manifestRevision": "9cd7ba3f2cf6805e93f10a631d2d1af484b8de921c62ceb699ede03c9b912fd9",
+        "receiptID": "BC7FDEBF-B67E-420B-8480-0B85C279D908",
+        "schemaVersion": 2,
+        "sessionID": "9FD0A98A-8BC0-43C2-81E9-3FA6FDF277FA"
+      },
+      "leaseEpoch": 1,
+      "manifestRevision": "9cd7ba3f2cf6805e93f10a631d2d1af484b8de921c62ceb699ede03c9b912fd9",
+      "nextAction": "finish",
+      "progress": {
+        "batchNumber": 1,
+        "canResume": false,
+        "committedCount": 3,
+        "deferredCount": 0,
+        "leaseEpoch": 1,
+        "sessionID": "9FD0A98A-8BC0-43C2-81E9-3FA6FDF277FA",
+        "status": "completed",
+        "totalCount": 3,
+        "updatedAt": "2026-12-01T13:22:45Z"
+      },
+      "receipt": {
+        "completedAt": "2026-12-01T13:22:45Z",
+        "conflicts": 0,
+        "created": 1,
+        "missingFromSource": 0,
+        "missingLocally": 0,
+        "renamed": 0,
+        "replayed": false,
+        "runID": "BC7FDEBF-B67E-420B-8480-0B85C279D908",
+        "unchanged": 2,
+        "updated": 0
+      },
+      "schemaVersion": 2,
+      "selectedEntries": [],
+      "selectedIndices": [],
+      "sessionID": "9FD0A98A-8BC0-43C2-81E9-3FA6FDF277FA",
+      "status": "completed"
+    }
+  },
+  "ambiguitySeedFirstRun": {
+    "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+    "phase": "seed",
+    "state": "ENDED",
+    "startedAt": "2026-12-01T13:23:35.646460+00:00",
+    "shortcutName": "Notebook S07 Seed Duplicate Markers QA 1e6",
+    "shortcutUUID": "AC7A99AC-375F-4668-AD76-D3EFEA185C86",
+    "fixtureDestinationID": "F97C6F1C-1BC2-432F-9A7D-9E5FFFBEE7CE",
+    "pid": 57493,
+    "exitCode": -15,
+    "timedOut": true,
+    "finishedAt": "2026-12-01T13:27:56.201854+00:00",
+    "remainingOutbox": [],
+    "leaseIDs": [],
+    "ACKsForThisCase": []
+  },
+  "ambiguitySeedCorrectedRun": {
+    "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+    "phase": "seed",
+    "state": "ENDED",
+    "startedAt": "2026-12-01T13:28:09.222323+00:00",
+    "shortcutName": "Notebook S07 Seed Duplicate Markers Bound QA 1e6",
+    "shortcutUUID": "D97A5338-6498-465C-B12F-6F374038FACB",
+    "fixtureDestinationID": "F97C6F1C-1BC2-432F-9A7D-9E5FFFBEE7CE",
+    "pid": 62706,
+    "exitCode": 0,
+    "finishedAt": "2026-12-01T13:28:34.366033+00:00",
+    "remainingOutbox": [],
+    "leaseIDs": [],
+    "ACKsForThisCase": []
+  },
+  "nativeAmbiguousMarkerRefusal": {
+    "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+    "phase": "ambiguous",
+    "state": "PASSED_AMBIGUOUS_MARKER_REFUSED",
+    "startedAt": "2026-12-01T13:28:51.728618+00:00",
+    "shortcutName": "Notebook S07 Marker Replay Scope QA 1e6",
+    "shortcutUUID": "B50EB809-BC8E-4BE1-8D1D-751962C9DC96",
+    "fixtureDestinationID": "F97C6F1C-1BC2-432F-9A7D-9E5FFFBEE7CE",
+    "pid": 63758,
+    "exitCode": 0,
+    "finishedAt": "2026-12-01T13:29:07.156911+00:00",
+    "remainingOutbox": [
+      "17F90528-7D64-4CA2-B9A8-C0B7DCC85589"
+    ],
+    "leaseIDs": [
+      "17F90528-7D64-4CA2-B9A8-C0B7DCC85589"
+    ],
+    "ACKsForThisCase": [],
+    "output": {
+      "batchID": "C01DC93E-0466-4063-ABCA-040E4039FD6A",
+      "checkpoint": {
+        "cursor": 3,
+        "leaseEpoch": 1,
+        "manifestRevision": "8b20551206cb2c3e43f2f3c244b45ed9ed70616e6eb25e92c022b7aa9a7aa683",
+        "receiptID": "C01DC93E-0466-4063-ABCA-040E4039FD6A",
+        "schemaVersion": 2,
+        "sessionID": "96ABFE73-54BD-427B-BC32-FCC1F096C0AA"
+      },
+      "leaseEpoch": 1,
+      "manifestRevision": "8b20551206cb2c3e43f2f3c244b45ed9ed70616e6eb25e92c022b7aa9a7aa683",
+      "nextAction": "nextBatch",
+      "progress": {
+        "batchNumber": 1,
+        "canResume": true,
+        "committedCount": 3,
+        "deferredCount": 0,
+        "leaseEpoch": 1,
+        "sessionID": "96ABFE73-54BD-427B-BC32-FCC1F096C0AA",
+        "status": "waitingNext",
+        "totalCount": 5,
+        "updatedAt": "2026-12-01T13:29:04Z"
+      },
+      "receipt": {
+        "completedAt": "2026-12-01T13:29:04Z",
+        "conflicts": 0,
+        "created": 2,
+        "missingFromSource": 0,
+        "missingLocally": 0,
+        "renamed": 0,
+        "replayed": false,
+        "runID": "C01DC93E-0466-4063-ABCA-040E4039FD6A",
+        "unchanged": 1,
+        "updated": 0
+      },
+      "schemaVersion": 2,
+      "selectedEntries": [],
+      "selectedIndices": [],
+      "sessionID": "96ABFE73-54BD-427B-BC32-FCC1F096C0AA",
+      "status": "waitingNext"
+    }
+  },
+  "notesReadback": {
+    "counts": {
+      "createMarkdownCount": 1,
+      "appendMarkdownCount": 1,
+      "createMarkerCount": 1,
+      "appendMarkerCount": 0,
+      "createBodyCount": 1,
+      "createHebrewCount": 1,
+      "appendBodyCount": 0,
+      "priorAppendMarkerCount": 1,
+      "duplicateABMarkerCounts": [
+        1,
+        1
+      ],
+      "ambiguousOutputTitleCount": 0
+    },
+    "assets": {
+      "PNGAssetSHA256": "64a28ab0c1f7f5001d70c989307eecc0a452b33eb97d0a3d5d8dfb0e9c56e435",
+      "PDFAssetSHA256": "c539f27bf4dd70c7f8901c7a615df929ec403eb06f9e7743ed7fb023bcf0ef5f"
+    },
+    "createRetryWritePrompts": [
+      "Allow ”Notebook S07 Marker Replay Scope QA 1e6” to append 6 note and 3 text items to a note?",
+      "Allow ”Notebook S07 Marker Replay Scope QA 1e6” to append 6 note and 3 text items to a note?"
+    ],
+    "ambiguousRunWritePrompts": [],
+    "ambiguousReferences": [
+      {
+        "legacyCreatedAt": "2026-12-01T13:28:10Z",
+        "path": "Notes/Notebook S07 Marker 1e6 QA 20261201T1303Z A.md"
+      },
+      {
+        "legacyCreatedAt": "2026-12-01T13:28:11Z",
+        "path": "Notes/Notebook S07 Marker 1e6 QA 20261201T1303Z B.md"
+      }
+    ],
+    "markdownSHA256": {
+      "Notebook S07 Create 1e6 QA 20261201T1303Z.md": "e508ca355b48b2f7674844065ef57bd114c6da97a0aac6e1145a7afdb63a40d1",
+      "Notebook Local QA 08 — PNG image.md": "d5f603bf4c95ec5173849d8271b346412bef552c0963fa7b3360a28d5fefd456",
+      "Notebook S07 Marker 1e6 QA 20261201T1303Z A.md": "5d0d617b032a0cfdb1572ffb6a95355b78addc048bc1fd5042a670898f315532",
+      "Notebook S07 Marker 1e6 QA 20261201T1303Z B.md": "5d0d617b032a0cfdb1572ffb6a95355b78addc048bc1fd5042a670898f315532"
+    },
+    "remainingOutbox": [
+      "17F90528-7D64-4CA2-B9A8-C0B7DCC85589"
+    ],
+    "activeLeases": [
+      "17F90528-7D64-4CA2-B9A8-C0B7DCC85589"
+    ],
+    "ambiguousACKs": []
+  },
+  "separateAppendReadback": "The previously tested independent lost-ACK append marker appears once. The additional append behind the retried create returned a durable ACK, but the independent capture at cursor 3/5 had not refreshed its PNG Markdown, so its additional body and marker are unverified.",
+  "distinctAmbiguousLegacySourceStatus": "The marker fixtures have different legacy creation-date tokens. Ambiguous matching of two append targets with the same legacy creation token was not exercised.",
+  "restorationPending": true,
+  "sourceAppExecutableStillRunning": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/NormalControls-1e6abbf/Notebook Hebrew QA 1e6.app/Contents/MacOS/Notebook",
+  "ambiguityRunnerProcessEnded": true,
+  "signedArtifactSHA256": {
+    "Notebook S07 Prewrite Stop QA 1e6": "307651456d23fd6601ea54bd99616d9a6012e23728078f42bde16a73467d0d03",
+    "Notebook S07 Create ACK Interruption QA 1e6": "697f4b72e4cd10a31442889cd15c7643c6aac4c6f19d9618412f7bffe9fb956b",
+    "Notebook S07 Marker Replay Scope QA 1e6": "e1dc7ac0b79234d591148173b1c6e7d26a90e944363e4f229559485dfab456e0",
+    "Notebook S07 Seed Duplicate Markers QA 1e6": "cc1f2b5a66fdbd17ec249ca8a578f4e818d8aa1068b2218036ab6848a978971f",
+    "Notebook S07 Seed Duplicate Markers Bound QA 1e6": "9725d573d199b18994b9686db7f618b696bd5b052c885ff7826d09548a97d36b"
+  },
+  "auditSHA256": {
+    "pre/run.json": "823890689f31dff4712afc16ee5cc618c5a66c231275b76faaf882aaa0388226",
+    "prewrite-sdk-boundary.json": "12577dcfa8247e38c75854cecf704fa4887e89ac11ae27124440c1f9f2b76f7a",
+    "cut/run.json": "54c81d6468efa11ed40894c59d2e6cfef9eafc54537aa92f6882665748e66280",
+    "cut/lease-release.log": "123b619ae63846a9257b7c1e89e8d60dd992b6cd6e521d7817b9bac9bc5d95b2",
+    "retry/run.json": "9a8ede81d212db39745fce47a199c6dea118add0b77d0bc2c195c6c37c63d6ee",
+    "retry/native-permissions.json": "64e4bc9d37b91c10b69ef35cce0e89010f71d2cb0806c3356fe4fd7f11e7c5f7",
+    "seed/run.json": "308e00d0efc6bd7ac03438ee543f09fee38885edf5bf6e854ab8c896cf7aa352",
+    "seed-bound/run.json": "0250ceb89439355a93e1cb2b98ae5c59404b613dbe44d765670cb1648dc0fabd",
+    "ambiguous/run.json": "e2d86f03593b42f25a18f8b955f0ec7ccf953aac16c947daba18c10ea85c2775",
+    "ambiguous/native-permissions.json": "104f81ba1d5567b38825b6192c5bb63fb40b860d26d7fe4a74f3da80b024642b",
+    "create-and-ambiguity-readback.json": "599a37972fc919fd35fa40d579e9eb742b0d5cb5b0e9b1b1dc47702d1af9893e"
+  }
+}
