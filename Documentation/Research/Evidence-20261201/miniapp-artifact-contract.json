@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-01T00:37:38.007432+00:00",
+  "purpose": "Research-only contract risk experiment; not production integration acceptance",
+  "fixture": {
+    "format": "org.hanlin.miniapp.document/v0-research",
+    "instanceCount": 2,
+    "payloadBytes": 358,
+    "manifestSHA256": "a777b66bddb3634a860e55f29eda470d4affde456eb57b2e02b30fd8143f6667",
+    "data": "synthetic Hebrew/English counters"
+  },
+  "results": [
+    {
+      "name": "same app template has isolated instance state",
+      "status": "PASS"
+    },
+    {
+      "name": "changing one inline instance preserves the other",
+      "status": "PASS"
+    },
+    {
+      "name": "offline stale writer is rejected and both candidates survive",
+      "status": "PASS"
+    },
+    {
+      "name": "interruption before pointer publication keeps committed state",
+      "status": "PASS"
+    },
+    {
+      "name": "restore produces a new revision and retains former data",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown state extension survives restore",
+      "status": "PASS"
+    },
+    {
+      "name": "bundle round trip preserves manifest extension and note bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "fallback text retains two links between original paragraphs",
+      "status": "PASS"
+    },
+    {
+      "name": "bundle round trip preserves both instance snapshots",
+      "status": "PASS"
+    },
+    {
+      "name": "altered payload rejects before any note is written",
+      "status": "PASS"
+    },
+    {
+      "name": "manifest hash mismatch rejects",
+      "status": "PASS"
+    },
+    {
+      "name": "path traversal absolute paths and symlinks reject",
+      "status": "PASS"
+    },
+    {
+      "name": "state quota failure preserves previous revision",
+      "status": "PASS"
+    },
+    {
+      "name": "staged schema transformation retains rollback input and unknown fields",
+      "status": "PASS"
+    }
+  ],
+  "passed": 14,
+  "failed": 0,
+  "notRun": [
+    "Hanlin SDK execution",
+    "A2UI/OpenUI rendering",
+    "Notebook editor insertion",
+    "WKWebView containment",
+    "multi-process file locking",
+    "actual process kill/power loss",
+    "iCloud/WebDAV ordering",
+    "physical iPad acceptance",
+    "author authenticity/signatures"
+  ],
+  "limits": "Single-process model; hash integrity is not author authenticity; fault injected in-process before atomic pointer replacement."
+}

@@ -1,0 +1,61 @@
+{
+  "manifest": {
+    "format": "org.hanlin.miniapp.document/v0-research",
+    "documentID": "research-note-1",
+    "appID": "org.hanlin.research.counter",
+    "appVersion": "0.0.0-research",
+    "runtime": "contract-fixture-only",
+    "stateSchema": 1,
+    "instances": [
+      {
+        "instanceID": "00000000-0000-4000-8000-000000000001",
+        "statePath": ".miniapps/00000000-0000-4000-8000-000000000001/state.json"
+      },
+      {
+        "instanceID": "00000000-0000-4000-8000-000000000002",
+        "statePath": ".miniapps/00000000-0000-4000-8000-000000000002/state.json"
+      }
+    ],
+    "capabilities": [],
+    "extensions": {
+      "future.example": {
+        "unknown": "must survive"
+      }
+    },
+    "fallback": {
+      "mediaType": "text/markdown",
+      "path": "note.md"
+    },
+    "disclaimer": "Synthetic data-format example. Not a renderable app or a production format.",
+    "files": {
+      "note.md": {
+        "sha256": "00994825d02f70ace1603c2913ad39e37a1b06c1d2bb5bfd6e9544705ea9122a",
+        "bytes": 292
+      },
+      ".miniapps/00000000-0000-4000-8000-000000000001/state.json": {
+        "sha256": "6aea6dfe6561984cdc5c54ead84d47d2cf29e48253ae282aef237404adad4661",
+        "bytes": 11
+      },
+      ".miniapps/00000000-0000-4000-8000-000000000002/state.json": {
+        "sha256": "b0beaf5a3dbe82ae841ac88bdc3b1174d7e4dec57454b6539e556e58eaadc600",
+        "bytes": 11
+      },
+      ".miniapps/00000000-0000-4000-8000-000000000001/snapshot.md": {
+        "sha256": "1aa47aa4c5f59859b5addf0bd22a9c030a6779e0d347cbf412bf9d8c4fb672e7",
+        "bytes": 22
+      },
+      ".miniapps/00000000-0000-4000-8000-000000000002/snapshot.md": {
+        "sha256": "b9b760f323c50729ba65fa5cc1c081bdc61442326740e3758b0629112ffb6658",
+        "bytes": 22
+      }
+    }
+  },
+  "manifestSHA256": "a777b66bddb3634a860e55f29eda470d4affde456eb57b2e02b30fd8143f6667",
+  "payloads": {
+    "note.md": "IyDXnteX16fXqCBNaW5pQXBwcwoK16TXoden15Qg15zXpNeg15kg15TXnteV16DXlCDXlNeo15DXqdeV158uCgpbQ291bnRlciBBXSgubWluaWFwcHMvMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxL3NuYXBzaG90Lm1kKQoK15jXp9eh15gg16LXkdeo15kg15UtRW5nbGlzaCDXkdeZ158g16nXoNeZINee15XXpNei15nXnS4KCltDb3VudGVyIEJdKC5taW5pYXBwcy8wMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDIvc25hcHNob3QubWQpCgrXpNeh16fXlCDXkNeX16jXldeg15QuCg==",
+    ".miniapps/00000000-0000-4000-8000-000000000001/state.json": "eyJjb3VudCI6MX0=",
+    ".miniapps/00000000-0000-4000-8000-000000000002/state.json": "eyJjb3VudCI6N30=",
+    ".miniapps/00000000-0000-4000-8000-000000000001/snapshot.md": "IyBDb3VudGVyIEEKCkNvdW50OiAxCg==",
+    ".miniapps/00000000-0000-4000-8000-000000000002/snapshot.md": "IyBDb3VudGVyIEIKCkNvdW50OiA3Cg=="
+  }
+}

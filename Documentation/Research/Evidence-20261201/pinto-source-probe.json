@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Research evidence only; no native or server integration acceptance",
+  "at": "2026-12-01T00:37:37.815Z",
+  "runtime": "v24.22.0",
+  "platform": "linux",
+  "architecture": "x64",
+  "upstream": {
+    "repository": "https://github.com/pinto-notes/pinto-notes",
+    "commit": "46590fa571998a843f4f2f400fec06b9a29fe57b",
+    "path": "supabase/functions/mcp/app_project.ts",
+    "sha256": "396ce522954e111525ecb0ab99aef66613a84a5cf3dd77ea326d349d12366c16"
+  },
+  "execution": {
+    "networkCalls": 0,
+    "dependencyInstall": false,
+    "sourceModified": false
+  },
+  "results": [
+    {
+      "name": "path normalization keeps allowed project paths",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "traversal empty segments encoded separators and Unicode file paths reject",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy HTML round trips without a wrapper",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "project serialization is independent of dictionary insertion order",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "Hebrew note-facing text survives JSON round trip",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "unique exact-text edit preserves surrounding text",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "ambiguous edit is rejected unless explicitly replacing all",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "empty missing and no-op edit requests reject",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "replacement dollar tokens remain literal",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "line paging preserves total and selected line bounds",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "missing entrypoint rejects",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "per-file limit counts UTF-8 bytes",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "file-count limit rejects 201 source files",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "total limit includes compiled artifacts",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "author-controlled import map rejects",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "relative and alias imports resolve exact project files",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "missing URL and unlisted bare imports are diagnosed",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "bundled React and Preact import names are permitted",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "direct network and iframe use produce lint diagnostics",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-host typed fetch is recognized",
+      "category": "positive-control",
+      "status": "PASS"
+    },
+    {
+      "name": "computed network access is not detected by static lint",
+      "category": "limitation-demonstration",
+      "status": "PASS"
+    },
+    {
+      "name": "no network invocation occurred during pure source probes",
+      "category": "positive-control",
+      "status": "PASS"
+    }
+  ],
+  "passed": 22,
+  "failed": 0,
+  "notRun": [
+    "WKWebView sandbox enforcement",
+    "App Store approval",
+    "Supabase OAuth/RLS/integration",
+    "MCP transaction concurrency",
+    "React compilation/rendering",
+    "physical device tests"
+  ],
+  "interpretation": "One PASS records a known static-analysis limitation, not a sandbox escape. The actual runtime may independently block the operation."
+}

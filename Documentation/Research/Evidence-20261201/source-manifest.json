@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-01T00:59:15.496376+00:00",
+  "scope": "Pinned source inspection and research probes; no native/production acceptance",
+  "researchBase": "01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77",
+  "repositories": [
+    {
+      "key": "pinto",
+      "commit": "46590fa571998a843f4f2f400fec06b9a29fe57b",
+      "url": "https://github.com/pinto-notes/pinto-notes",
+      "license": "MIT; copyright 2026 Emil Wagman",
+      "files": [
+        {
+          "path": "LICENSE",
+          "focus": "license text",
+          "bytes": 1068,
+          "sha256": "55491db14a4bd412a59f1a9c061012ccd9ed4dea1b056691f415bfd60cee482e",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/LICENSE"
+        },
+        {
+          "path": "supabase/functions/mcp/files_tools.ts",
+          "focus": "FILE_TOOLS, full, markRead, mustHaveRead, edit, see_app",
+          "bytes": 112365,
+          "sha256": "07180df1ad66fee20846da37ad3df9b69f6425ca1f0f8aba81574dada0ef3f8c",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/supabase/functions/mcp/files_tools.ts"
+        },
+        {
+          "path": "supabase/functions/mcp/oauth.ts",
+          "focus": "authorize/token, S256, issue, refresh rotation",
+          "bytes": 95490,
+          "sha256": "5a69f01c39b248bafc9c708d927bc7c2361158d956b4dfab2136302f66f3a6bd",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/supabase/functions/mcp/oauth.ts"
+        },
+        {
+          "path": "supabase/functions/mcp/app_project.ts",
+          "focus": "pure exported functions; executed 22 probe cases",
+          "bytes": 18747,
+          "sha256": "396ce522954e111525ecb0ab99aef66613a84a5cf3dd77ea326d349d12366c16",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/supabase/functions/mcp/app_project.ts"
+        },
+        {
+          "path": "app-stack/package.json",
+          "focus": "dependency versions",
+          "bytes": 861,
+          "sha256": "a1da79bca74b5ede8142f34cbc0baf83767adb777316cbcca2d5ff4e6ecb4d35",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/app-stack/package.json"
+        },
+        {
+          "path": "app-stack/build.mjs",
+          "focus": "bundled stack and library metadata",
+          "bytes": 4458,
+          "sha256": "dca4c40b069a0ee35294b6df805de5243f93a4515b4726e41148eed3204be7a2",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/app-stack/build.mjs"
+        },
+        {
+          "path": "Pane/Views/NotePageView.swift",
+          "focus": "NotePageSandbox, NotePageActions.data, NoteAppWidget, FileScheme",
+          "bytes": 72879,
+          "sha256": "2c6335798fd7e9a6b9dad9898ff6db503030487786aa4632898c5caad3cebeda",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Views/NotePageView.swift"
+        },
+        {
+          "path": "Pane/Views/NotePageNetwork.swift",
+          "focus": "fetch, declared hosts/key needs, RedirectGuard",
+          "bytes": 26549,
+          "sha256": "f5433df9996799e2173ab3064fb064bd2d95634fc0a0ee81503bd3a658562e3f",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Views/NotePageNetwork.swift"
+        },
+        {
+          "path": "Pane/Views/NotePageDevice.swift",
+          "focus": "typed device bridge handlers",
+          "bytes": 10595,
+          "sha256": "91d59202564aa4c6785a9607a1403709a4205f792c3abee68e4a49a0366f7f2a",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Views/NotePageDevice.swift"
+        },
+        {
+          "path": "Pane/Model/NotePageData.swift",
+          "focus": "apply, mergePatch, merge, NotePageDataStore",
+          "bytes": 13339,
+          "sha256": "07eba003275015c7ff8789249fba2b01c2a36751d81e1a81981a797bab6cfca9",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Model/NotePageData.swift"
+        },
+        {
+          "path": "Pane/Model/NotePage.swift",
+          "focus": "typed note operations, NotePageStore",
+          "bytes": 27439,
+          "sha256": "4f5da9f97e10220375cb4a8547f644adb13fd7ee70f0836cf67b325e82fd94ae",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Model/NotePage.swift"
+        },
+        {
+          "path": "Pane/Model/AppleNotesImporter.swift",
+          "focus": "run, skipped locked/unreadable notes, attachments",
+          "bytes": 19349,
+          "sha256": "c91dc9d278c093faaf1b2b7976d4cdf8cb35ba56c40ceba6dceb67036b4e8356",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Model/AppleNotesImporter.swift"
+        },
+        {
+          "path": "Pane/Model/AppleNoteStore.swift",
+          "focus": "open, listItems, links; database metadata restrictions",
+          "bytes": 10979,
+          "sha256": "e6e4e065037f70313b9e7c4f3cc13179f21e54b9698aba0b73683160ee69a131",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Model/AppleNoteStore.swift"
+        },
+        {
+          "path": "Pane/Model/EvernoteImport.swift",
+          "focus": "inspect/run, ENEXFeed",
+          "bytes": 7378,
+          "sha256": "50706dcaefe560de93705d074685fe41d4d996f30a6869b92ad8bbba7a26a51a",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Model/EvernoteImport.swift"
+        },
+        {
+          "path": "Pane/Model/KeepImport.swift",
+          "focus": "KeepNote.read, run/body, import losses",
+          "bytes": 13622,
+          "sha256": "e1839d4f85548d5b757d1cbbaee0c539ee3600bdd79cb5f452eae76e4a681cd8",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Model/KeepImport.swift"
+        },
+        {
+          "path": "Pane/Model/MarkdownImport.swift",
+          "focus": "inspect, Tree, parse, frontMatter, rewriteLinks",
+          "bytes": 57934,
+          "sha256": "648f8bdc393f8ed9abbbba907847b73c576d68e76a44ecc2ac35ddb2eb747d72",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Model/MarkdownImport.swift"
+        },
+        {
+          "path": "Pane/Model/ImportPipeline.swift",
+          "focus": "ImportPreview, ImportSummary, ImportWriter",
+          "bytes": 12381,
+          "sha256": "33b2692502a54a46d980de85fc8f8f1fa373d51f4591837080b88156ff2104b9",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Model/ImportPipeline.swift"
+        },
+        {
+          "path": "Pane/Model/NoteHistory.swift",
+          "focus": "VersionAuthor, HistoryGrouping, HistoryDiff, stores",
+          "bytes": 19162,
+          "sha256": "d01528f2c63d5382c54061d77c76923490501826fd035564cb827ba245135a96",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Model/NoteHistory.swift"
+        },
+        {
+          "path": "Pane/Editor/EditorController.swift",
+          "focus": "formatting, slash, tables, links",
+          "bytes": 62587,
+          "sha256": "10d7590028b7cffa14a888f53f3c5c4d8714e4dcaf8fd0585609b72cb8526753",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Editor/EditorController.swift"
+        },
+        {
+          "path": "Pane/Editor/DecoratedLayoutFragment.swift",
+          "focus": "NSTextLayoutFragment, DecoratingLayoutDelegate",
+          "bytes": 36756,
+          "sha256": "aa11f1d723465c3460179acf342a1dd66ceacc3afdb327e33ce90065dbf58d04",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Editor/DecoratedLayoutFragment.swift"
+        },
+        {
+          "path": "Pane/Collab/CollabSession.swift",
+          "focus": "Automerge text, presence and session ownership",
+          "bytes": 61896,
+          "sha256": "a943ef4f0f6992b4eb30749546506dd138a139714a0a93f56b7495f17b2d1e65",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Collab/CollabSession.swift"
+        },
+        {
+          "path": "Pane/Collab/SharedDocument.swift",
+          "focus": "saved/tail/outbox/cursor",
+          "bytes": 10117,
+          "sha256": "8f405992a6e58c9970b3f2b7f2a0433ecd32ebbefb087afb5e008be66134cd01",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Collab/SharedDocument.swift"
+        },
+        {
+          "path": "Pane/Collab/ShareController.swift",
+          "focus": "roles, released feature flag",
+          "bytes": 15502,
+          "sha256": "8c0118c07dea0a835ed2c7545f5cdded2231ae54c16fcb07252bcc2a2df3ac50",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Collab/ShareController.swift"
+        },
+        {
+          "path": "Pane/Collab/ShareLinks.swift",
+          "focus": "SealedLink, SharedTemplate",
+          "bytes": 14459,
+          "sha256": "2077184b7971a767eeb9dff2b9494899b597b60065c094789efc30e84c245048",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/Pane/Collab/ShareLinks.swift"
+        },
+        {
+          "path": "supabase/functions/key/logic.ts",
+          "focus": "switchedOn, standard/strict create/store/fetch semantics",
+          "bytes": 27700,
+          "sha256": "f03064e79f524e366494c7f917ba76fe39c83583d7dc5df15d52f9786fc39f8d",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/supabase/functions/key/logic.ts"
+        },
+        {
+          "path": "docs/Technical/e2ee-design.md",
+          "focus": "older device-key design document",
+          "bytes": 23940,
+          "sha256": "0d97136c78fdc8319479d3d274e71f2f9714023bf04395106ae67385951c78f6",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/docs/Technical/e2ee-design.md"
+        },
+        {
+          "path": "docs/Technical/recoverable-key.md",
+          "focus": "gated recoverable mode; deployment disclaimer",
+          "bytes": 16932,
+          "sha256": "9d417e5849bbcb560272f120bde16195cd2663644fa5bd334107879ed22403ff",
+          "url": "https://github.com/pinto-notes/pinto-notes/blob/46590fa571998a843f4f2f400fec06b9a29fe57b/docs/Technical/recoverable-key.md"
+        }
+      ]
+    },
+    {
+      "key": "hanlin",
+      "commit": "a74db6bea4de55e8da9393acde86d8897df6a345",
+      "url": "https://github.com/davidpovarsky/hanlin-ai",
+      "license": "MIT; copyright 2026 Hylic.AI; third-party resources carry separate notices",
+      "files": [
+        {
+          "path": "LICENSE",
+          "focus": "license text",
+          "bytes": 1064,
+          "sha256": "2bdf2973d798073b983a9068a8e328400068c18d962e2059bfcde4042129f294",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/LICENSE"
+        },
+        {
+          "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+          "focus": "independent invocation/picker products",
+          "bytes": 711,
+          "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Packages/HanlinMiniAppsBridge/Package.swift"
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Package.swift",
+          "focus": "independent products, dependency pins and platform declarations",
+          "bytes": 4077,
+          "sha256": "951afd5b85422e7d6ed99cf497602e7122b988c1d956132bd9c00e04c695b4c3",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Packages/HanlinPresentationSDK/Package.swift"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppDataStore.swift",
+          "focus": "appID namespace, areas, optional quotas, path/symlink checks, atomic writes",
+          "bytes": 12150,
+          "sha256": "e5e9761a8cb3e21572a75e6ba76f11c397ea4b9fe1ef748b4a1a601c2b286c29",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppDataStore.swift"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift",
+          "focus": "canonical registration/discovery/environment contracts",
+          "bytes": 6472,
+          "sha256": "eb880c3c00a789bcd21d8e0cbc353018e32b4e7d7f781415809781751515ae63",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+          "focus": "authoring contracts",
+          "bytes": 5169,
+          "sha256": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift"
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift",
+          "focus": "inspect, frame/catalog/component bounds, upstream pin",
+          "bytes": 5469,
+          "sha256": "192d3a3a5e61332349027ea4446ea2876fd756dd8665564572cb821c529e181a",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift"
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+          "focus": "shared interpreter, native/react projections, WebKit lifecycle",
+          "bytes": 10457,
+          "sha256": "0bb37aeb1fce914a8e27511a3c56a46bbc14bdcc9c79867d0481de7e508b2858",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift"
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift",
+          "focus": "trusted renderer assets/native mappings",
+          "bytes": 1406,
+          "sha256": "be58ebe69a95c69bfde290b2e8079f93166f8bf9b637e74f932826673f4cd4a6",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift"
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/THIRD_PARTY_NOTICES.md",
+          "focus": "third-party notice presence; dependency inventory required for downstream redistribution",
+          "bytes": 5693,
+          "sha256": "84f847d0d98c2956481dafbfa2f42f47e3d2a3e15c1c376fd6a4ab802cca9b56",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/THIRD_PARTY_NOTICES.md"
+        },
+        {
+          "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+          "focus": "catalog, authorization, original engine routing",
+          "bytes": 21984,
+          "sha256": "0f19aee0d55b90cc3d38eecbb50b64357d3ec5968ca198ebec5825f85ef339ea",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift"
+        },
+        {
+          "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+          "focus": "canonical catalog/launch provider",
+          "bytes": 10013,
+          "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift"
+        },
+        {
+          "path": "AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift",
+          "focus": "hash/registry delivery verification",
+          "bytes": 7680,
+          "sha256": "8948874e093e2a966866506c53786c292b42160cb322042a733ebb5bf3acf942",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift"
+        },
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "focus": "SDK read, project/build/inspect/source retention",
+          "bytes": 66879,
+          "sha256": "06fbe72f889da3befe00c2dfe9b286f062decd59a50c1df9c961df3bcb46b745",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs"
+        },
+        {
+          "path": "Docs/SDK/HanlinMiniAppsSourceOwnership.md",
+          "focus": "source ownership and historical evidence boundaries",
+          "bytes": 11325,
+          "sha256": "04f2049ff674595bb9661c5cbc8305426c12461296485304f22a03ac7965e864",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Docs/SDK/HanlinMiniAppsSourceOwnership.md"
+        },
+        {
+          "path": "Docs/SDK/HanlinApplicationEmbedding.md",
+          "focus": "full application versus independent components",
+          "bytes": 22902,
+          "sha256": "dbf80e824d35d6def826e329ff98682d7380f4ee79b2f4202b85d7bb8106a280",
+          "url": "https://github.com/davidpovarsky/hanlin-ai/blob/a74db6bea4de55e8da9393acde86d8897df6a345/Docs/SDK/HanlinApplicationEmbedding.md"
+        }
+      ]
+    },
+    {
+      "key": "notebook",
+      "commit": "01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77",
+      "url": "https://github.com/davidpovarsky/notebook-hebrew",
+      "license": "GPLv3; specific elk-swift additional permission recorded in README/NotesSyncKit NOTICE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "focus": "GPLv3",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77/LICENSE"
+        },
+        {
+          "path": "Packages/NotesSyncKit/LICENSE",
+          "focus": "retained source license",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77/Packages/NotesSyncKit/LICENSE"
+        },
+        {
+          "path": "Packages/NotesSyncKit/NOTICE",
+          "focus": "no separate relicensing; upstream and exception",
+          "bytes": 1717,
+          "sha256": "09ef6347dff4fc657738e2ee08e24543a398ad64b06c1c9e8ef65db1c3bd1506",
+          "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77/Packages/NotesSyncKit/NOTICE"
+        },
+        {
+          "path": "Packages/NotebookKit/Package.swift",
+          "focus": "platform/products/dependencies",
+          "bytes": 2692,
+          "sha256": "1c1f1b1e64d8b44f13e4561750524b171a60e246743d295755b46094a2635135",
+          "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77/Packages/NotebookKit/Package.swift"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+          "focus": "saveNow, keepCopyBeforeRestoring, keepUnsaved, write, keepBoth",
+          "bytes": 51491,
+          "sha256": "e7dcedab39bf5861a6a6cf92b775832e05e4d12312f08750c791705efec8b20b",
+          "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77/Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteHistory.swift",
+          "focus": "file-backed history, retention, restore",
+          "bytes": 51381,
+          "sha256": "b630628370d3ff6b4085498f5d1b6823045fe0017efdee7783a62d11c9136247",
+          "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77/Packages/NotebookKit/Sources/NotebookKit/Files/NoteHistory.swift"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Files/VersionChanges.swift",
+          "focus": "line diff",
+          "bytes": 14027,
+          "sha256": "173ad31d8f80cc92f15a62b245c8e69ba22746deaaf51b7ed9ba9f90f32baebc",
+          "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77/Packages/NotebookKit/Sources/NotebookKit/Files/VersionChanges.swift"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+          "focus": "TextKit 1, layout/preview/selection",
+          "bytes": 69444,
+          "sha256": "19c0d6896739f0aa0461e50cff5f526e636bb85031bc1416c33ee91f0513e73c",
+          "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorObject.swift",
+          "focus": "source-preserving object kinds and block identity",
+          "bytes": 12711,
+          "sha256": "b692591f5a39a0b0d012922f6c33c5a62cb16c240aaebedc9175ddbd02c6321a",
+          "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorObject.swift"
+        }
+      ]
+    }
+  ],
+  "webSources": [
+    {
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "accessed": "2026-12-01",
+      "sections": [
+        "2.5.2",
+        "2.5.19",
+        "4.7-4.7.5"
+      ],
+      "kind": "Apple primary policy source; no approval claimed"
+    },
+    {
+      "url": "https://developer.apple.com/programs/mini-apps-partner/",
+      "accessed": "2026-12-01",
+      "kind": "optional program; distinct from general review rules"
+    }
+  ]
+}
