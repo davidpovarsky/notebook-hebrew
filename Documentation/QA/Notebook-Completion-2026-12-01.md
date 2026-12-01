@@ -36,12 +36,12 @@ and both research deliverables have since met their acceptance: **3 newly comple
 | [S05 notification continuation](https://app.asana.com/0/0/1220994928125428) | Original pinned iTorahShortcutsKit remains integrated. | Actual notification→automation→Shortcut chain and locked/background multi-run cases. |
 | [S06 Live Activity](https://app.asana.com/0/0/1220994928146852) | Previous actual OS active/stale observation retained. | Activity-surface Resume and complete visual/accessibility/locked acceptance. |
 | [S07 outgoing changes](https://app.asana.com/0/0/1220975988539945) | Selected-note/destination fix committed; **5/5 service tests pass**; native V7 create/append evidence retained. | UI chain and interrupted write/ACK retry cases, physical-device cases. |
-| [S09 system acceptance](https://app.asana.com/0/0/1220994928146599) | Final candidate build and **5 unique UI cases PASS**, with preserved initial failures and test-only correction. | Actual append UI, non-image attachment checks, new archive/TestFlight and physical receipts. |
-| [S11 physical iPad](https://app.asana.com/0/0/1220975988582793) | No physical device was registered in live preflight. | Install exact TestFlight candidate and run the required >100-note, interruption, notification, lock and Activity cases. |
+| [S09 system acceptance](https://app.asana.com/0/0/1220994928146599) | **1.5.1 / 2026120101 delivered**: ASC VALID and IN_BETA_TESTING; encrypted IPA and full archive readback verified; 5 accepted UI cases PASS. | Actual append UI, new notes-list/narrow-window cases, PDF follow-up and physical receipts. |
+| [S11 physical iPad](https://app.asana.com/0/0/1220975988582793) | Exact TestFlight build is available to the existing internal group; no physical device was registered in live preflight. | Install exact TestFlight candidate and run the required >100-note, interruption, notification, lock and Activity cases. |
 | [Wave 3 parent](https://app.asana.com/0/0/1220997607355509) | Accepted SDK/transport/design/delivery evidence preserved. | S03–S07, S09 and S11 remaining gates. |
 | [Pinto research](https://app.asana.com/0/0/1220996333108422) | **Completed**. Published source comparison, 52-file manifest and 22 actual-source checks, all PASS. | Research accepted; proposed implementation is explicitly separate. |
 | [MiniApps research](https://app.asana.com/0/0/1220996333778069) | **Completed**. Published Hanlin ownership/API/portability design and 14 synthetic checks, all PASS. | Research accepted; no production MiniApps or native-acceptance claim. |
-| [Notebook × Pinkha](https://app.asana.com/0/0/1221023840458267) | Native compile defect fixed; signed-tree/ACL/encryption-regression controls and product server compilation passed on isolated candidate. | Exact current1742 source has now been recovered and all hashes verified; current-overlay HTTP creation, authenticated app/editor integration and cross-app acceptance remain. |
+| [Notebook × Pinkha](https://app.asana.com/0/0/1221023840458267) | Exact current1742 restored; final native `3a4260d` and host `4a81a45` independently reviewed; 37 top-level native tests / 109 events PASS, including missing-CAS and alternate-route guards. Exact source transferred to Mac. | Apple-native runtime/host/controller acceptance and full cross-app product acceptance; experiment remains isolated. |
 
 ## New normal-app correction
 
@@ -55,6 +55,27 @@ checks without substituting SDK calls for user interaction.
 The service suite passed five tests on `088000386345e6b97bea43a6951957dc39be0b7e`.
 Service/test bytes are unchanged in the final candidate. The later UI draft-clear
 line and version/release changes are validated separately.
+
+## Delivered release and current follow-ups
+
+The [1.5.1 release record](../Notes-Sync-1.5.1-Release.md) binds the delivered IPA,
+App Store Connect build, signed Shortcuts and encrypted archive receipts to exact
+source `1f796bd52ef0009b290f84b51b926ca783e4ea79`. TestFlight group **בדיקה**
+reports IN_BETA_TESTING. Downloaded archive reconstruction matched all 4,189
+recorded entries and the restored app passed signature verification.
+
+The [physical-iPad execution checklist](Physical-iPad-Acceptance-1.5.1.md) contains
+22 explicit scenarios and now includes the real ASC build ID and delivery time.
+Preparing this checklist does not execute those scenarios.
+
+A separate notes-list reminder test failed during fixture startup, before reminder
+assertions. Its exact failure is retained; a bounded startup-ready handshake and
+failure diagnostics were added without changing shipping app bytes.
+
+The synthetic PDF investigation demonstrated an actual PDF resource in Notes
+WebArchive. The current Shortcut only forwards detected images; a bounded
+PDF-preserving import is being developed on a separate follow-up branch. It is not
+part of the delivered 1.5.1 build.
 
 ## Research delivery
 

@@ -8,8 +8,8 @@
 |---|---|
 | מקור האפליקציה | [1f796bd52ef0009b290f84b51b926ca783e4ea79](https://github.com/davidpovarsky/notebook-hebrew/tree/1f796bd52ef0009b290f84b51b926ca783e4ea79) |
 | גרסה ובנייה | **1.5.1 / 2026120101** |
-| App Store Connect build ID | **PENDING — המוביל ימלא רק לאחר זיהוי רשומה אמיתית** |
-| מסירה / עיבוד / גישת TestFlight | **PENDING**; לצרף COMPLETE / VALID / זמינות לקבוצה הקיימת ושעת האימות לפני התקנה |
+| App Store Connect build ID | **4e2d7f50-bdbf-4bf6-bd00-80a474b387cc** |
+| מסירה / עיבוד / גישת TestFlight | **COMPLETE / VALID / IN_BETA_TESTING**, קבוצה פנימית **בדיקה**; אומת ב־2026-12-01 01:30:43 UTC. [ראיית ASC](Evidence-20261201/asc-observation-20261201T013043Z.json) |
 | חבילת קיצורים | [Notebook-Notes-Shortcuts-1.5.1.zip](https://github.com/davidpovarsky/notebook-hebrew/blob/618c3eb8d8716b156da75cb4b4f0f0f02d8f7c6c/Tools/Shortcuts/Releases/1.5.1/Notebook-Notes-Shortcuts-1.5.1.zip) |
 | SHA-256 של ZIP | d79ca69d84b84fd21d755eb89a3a09426605c8573e420089126709ba119e6ea2 |
 | Notebook Notes Sync.shortcut | dbf7127e459171063d73ecb4448c7d52379204d0c1e0bfc241ef66a366136eb4 |
@@ -18,7 +18,7 @@
 | בידוד | מזהה ריצת QA; חשבון/ספריית Notes סינתטיים בלבד; יעד Notebook ותיקיית staging ייעודיים; תיקיית Nextcloud QA |
 | מצב התחלתי | לצלם/לרשום כיוון סנכרון, גודל מנה, יעד, אוטומציות, הרשאות התראות/Live Activity, שפה/תצוגה/גודל טקסט וכל הגדרה שבאמת תשונה |
 
-עד לרישום מסירה מאומתת והתקנת הבנייה המדויקת, אפשר להכין fixtures אך אין לסמן קבלת גרסה. אין להסיק מ־UPLOAD SUCCEEDED שהמועמד זמין במכשיר.
+מסירת הבנייה לקבוצה הפנימית אומתה. עדיין נדרשת התקנת **הבנייה המדויקת** במכשיר ורישום תוצאות הבדיקות; זמינות ב־TestFlight אינה קבלת iPad פיזי.
 
 ## הכנה חד־פעמית
 

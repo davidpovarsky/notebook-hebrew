@@ -1,6 +1,6 @@
 # Notebook 1.5.1 — release and acceptance record
 
-## Candidate
+## Delivered build
 
 - Version/build: **1.5.1 / 2026120101**
 - Source: `1f796bd52ef0009b290f84b51b926ca783e4ea79`
@@ -33,7 +33,8 @@ a mismatched SHA. The historical 1.5.0 tooling remains preserved.
 | Simulator app build-for-testing | `1f796bd52ef0009b290f84b51b926ca783e4ea79` | **PASS** |
 | Reminder/sidebar UI | Final candidate | **3 PASS in dark appearance**; narrow-window and notes-list cases tracked separately |
 | Notes Sync English/Hebrew UI | Same app, harness `c2049234ddde452dd863f31405e38c1a915c559f` | **2/2 PASS**, 0 failures/skips, dark appearance |
-| Signed archive/IPA and ASC processing | Final candidate | Not yet recorded |
+| Signed archive/IPA and ASC processing | Exact shipping source | **PASS**; export exit 0, upload COMPLETE, build VALID, internal IN_BETA_TESTING |
+| Encrypted IPA and full release archive | Exact artifact hashes below | **PASS**; download/readback and restored application signature verified |
 | Signed V7 Shortcut source binding and native import | Exact known V7 source and unsigned input | **PASS**; ZIP published with proper Shortcut names |
 
 The service tests verify copy staging versus destination changes, append selection,
@@ -49,8 +50,48 @@ Service log SHA-256:
 [focused UI result](QA/Evidence-20261201/ui-ipad-c204-focused-summary.json),
 [service receipt](QA/Evidence-20261201/service-tests-0880003.json), and
 [restored Shortcuts preference](QA/Evidence-20261201/shortcuts-sharing-restored-final.json)
-are retained with their exact bytes. Full XCTest result bundles and logs remain in
-the scoped Mac validation directory pending the archive receipt.
+are retained with their exact bytes. Full XCTest result bundles, source and signed
+archive are preserved in the verified encrypted release container described below.
+The original local artifacts were retained.
+
+## TestFlight delivery and artifact preservation
+
+At **2026-12-01 01:30:43 UTC**, App Store Connect reported the exact build as
+VALID and unexpired. Its upload completed with no reported errors or warnings.
+The existing internal group **בדיקה** includes the build and reports
+**IN_BETA_TESTING**. This is internal TestFlight delivery; it does not assert
+external beta approval or installation on a physical iPad.
+
+| Field | Observed value |
+| --- | --- |
+| App Store Connect app | `6840483652` |
+| Upload/build ID | `4e2d7f50-bdbf-4bf6-bd00-80a474b387cc` |
+| Version/build | **1.5.1 / 2026120101** |
+| IPA size | 33,892,046 bytes |
+| IPA SHA-256 | `af28271c159632c1076e9a924db07cc1c525133696c1cb9f09da6dc47f218e92` |
+| Archive container size | 293,516,862 bytes |
+| Archive container SHA-256 | `164e567785576f86e1dccb5f1433b6206a878f2170434f51a5ac0b3584b737ba` |
+| Restored entries checked | **4,189**, matching bytes, modes and symbolic-link targets |
+| Restored application signature | **PASS** |
+
+[ASC observation](QA/Evidence-20261201/asc-observation-20261201T013043Z.json),
+[IPA export](QA/Evidence-20261201/export-r2.json),
+[signing-context diagnosis](QA/Evidence-20261201/gui-signing-diagnostic.json),
+[encrypted IPA receipt](QA/Evidence-20261201/archive-ipa-put.json), and
+[full archive readback](QA/Evidence-20261201/release-archive-readback.json)
+record the exact source, artifact hashes and result.
+
+All five app/extension bundles carry the expected version/build, and the exported
+App Intent/resource audits passed. The first export failed because the existing
+distribution identity was not visible in that process's default keychain search.
+Exporting the same signed archive with the same options in the existing m1 GUI
+session succeeded; no identity, keychain ACL or provisioning profile was replaced.
+The release tooling now diagnoses that visibility requirement before signing.
+
+The existing encrypted archive paths are
+`dev_archive_crypt:IPA/Notebook/1f796bd52ef0-1.5.1-2026120101/Notebook.ipa` and
+`dev_archive_crypt:archives/Notebook/1f796bd52ef0-1.5.1-2026120101/Notebook-release-1f796-20261201.tar.gz`.
+These are internal archive identifiers, not public download links.
 
 ## Signed Shortcuts
 
@@ -75,6 +116,13 @@ attempts remain evidence; only their two cases were rerun, both passing. The fiv
 unique final UI cases have no failures or skips. The simulator's original light
 appearance was restored after both dark-mode runs.
 
+A separate new notes-list reminder case has not yet been accepted. Its second
+attempt executed one case and failed during debug-fixture startup before reaching
+any reminder assertion. The failure and result bundle are preserved. The test-only
+follow-up `584514491c6fc830663485e6ff46052f2bfdd1a2` adds an explicit startup-ready
+handshake and screenshot/launch-arguments/response-log/accessibility diagnostics;
+its single-case rerun is pending.
+
 ## Acceptance still requiring its own environment
 
 Physical iPad testing is separate from simulator/Mac tests and TestFlight delivery.
@@ -84,16 +132,16 @@ duplicate automation attempts and an inventory over 100 notes. No physical devic
 was registered in the Mac's live device inventory at preflight.
 
 The real Nextcloud File Provider picker/bookmark/relaunch/missing-parent-folder
-scenario remains distinct from WebDAV and local filesystem controls. Arbitrary
-non-image/scanned attachment transport is still under investigation. The separate
+scenario remains distinct from WebDAV and local filesystem controls. An actual
+synthetic Notes WebArchive contains a 4,502-byte PDF subresource, but the shipping
+Shortcut's image extraction drops it. A bounded PDF-import follow-up is being
+implemented separately; arbitrary scans and attachment formats remain unverified.
+The separate
 Notebook/Pinkha managed-storage branches are not included in this normal release.
 
 ## Prior release
 
-The last independently observed ASC release before this candidate was
+The independently observed ASC release preceding this delivered build was
 **1.5.0 / 2026112904**, build ID
-`9b5ca258-389d-44fd-852e-a9d5b81d0a7c`, VALID and unexpired. It is not evidence
-that 1.5.1 has already been uploaded.
-
-This record must be updated with actual artifact hashes, upload/processing receipts
-and delivery links before describing the new release as delivered.
+`9b5ca258-389d-44fd-852e-a9d5b81d0a7c`, VALID and unexpired. The separate receipts
+above establish delivery of 1.5.1.

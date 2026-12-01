@@ -1,0 +1,33 @@
+{
+  "state": "PASSED",
+  "startedAt": "2026-12-01T01:44:24.200982+00:00",
+  "sourceSHA": "1f796bd52ef0009b290f84b51b926ca783e4ea79",
+  "containerBytes": 293516862,
+  "containerSHA256": "164e567785576f86e1dccb5f1433b6206a878f2170434f51a5ac0b3584b737ba",
+  "release-archive-put": {
+    "exitCode": 0,
+    "stdout": "{\"schema\": 1, \"at\": \"2026-12-01T01:44:54.009230+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/notebook-hebrew-release-20261127/archive-staging/Notebook-release-1f796-20261201.tar.gz\", \"remote\": \"dev_archive_crypt:archives/Notebook/1f796bd52ef0-1.5.1-2026120101/Notebook-release-1f796-20261201.tar.gz\", \"bytes\": 293516862, \"sha256\": \"164e567785576f86e1dccb5f1433b6206a878f2170434f51a5ac0b3584b737ba\", \"local_deleted\": false}\n",
+    "stderr": "2026/12/01 02:44:25 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/01 02:44:39 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+  },
+  "encryptedRemote": "dev_archive_crypt:archives/Notebook/1f796bd52ef0-1.5.1-2026120101/Notebook-release-1f796-20261201.tar.gz",
+  "release-archive-get": {
+    "exitCode": 0,
+    "stdout": "{\"schema\": 1, \"at\": \"2026-12-01T01:45:33.537514+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:archives/Notebook/1f796bd52ef0-1.5.1-2026120101/Notebook-release-1f796-20261201.tar.gz\", \"destination\": \"/Users/m1/builds/notebook-hebrew-release-20261127/archive-staging/restored-Notebook-release-1f796-20261201.tar.gz\", \"bytes\": 293516862, \"sha256\": \"164e567785576f86e1dccb5f1433b6206a878f2170434f51a5ac0b3584b737ba\"}\n",
+    "stderr": "2026/12/01 02:44:54 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+  },
+  "release-archive-extract": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "restoredEntriesVerified": 4189,
+  "restoreFailures": [],
+  "restoreProofPath": "/Users/m1/builds/notebook-hebrew-release-20261127/archive-staging/restore-proof-1f796",
+  "release-restored-codesign": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "localSourcesPreserved": true,
+  "finishedAt": "2026-12-01T01:45:35.886815+00:00"
+}
