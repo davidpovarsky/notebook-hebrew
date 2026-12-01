@@ -12,7 +12,6 @@ export_dir = root / "export" / sha[:12]
 
 assert unsigned_archive.exists(), f"Missing unsigned archive: {unsigned_archive}"
 assert not signed_archive.exists(), "Preserve existing archive; use a new attempt path"
-shutil.copytree(unsigned_archive, signed_archive, symlinks=True)
 
 app = signed_archive / "Products/Applications/Notebook.app"
 prof_dir = root / "provisioning-appstore"
@@ -22,6 +21,17 @@ keychain = str(Path.home() / "Library/Keychains/apple-signing.keychain-db")
 valid_identities = subprocess.check_output(["/usr/bin/security", "find-identity", "-v", "-p", "codesigning", keychain], text=True)
 assert identity in valid_identities, "Installed distribution identity is not valid in the authorized keychain"
 team_id = os.environ["APPLE_TEAM_ID"]
+
+# Xcode's exporter discovers identities from its execution session. An identity
+# usable by explicit codesign --keychain can still be invisible to headless Xcode.
+# Check before creating a signed archive so a context failure leaves no partial attempt.
+default_identities = subprocess.check_output(
+    ["/usr/bin/security", "find-identity", "-v", "-p", "codesigning"], text=True)
+assert identity.lower() in default_identities.lower(), (
+    "The installed distribution identity is not visible to this export session. "
+    "Run this tool through the existing signed-in user's GUI execution context."
+)
+shutil.copytree(unsigned_archive, signed_archive, symlinks=True)
 
 # 1. Sign frameworks and bundles inside Notebook.app
 for fw in sorted((app / "Frameworks").glob("*.framework")):

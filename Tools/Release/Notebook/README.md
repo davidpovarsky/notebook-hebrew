@@ -34,3 +34,23 @@ the exported app's English and Hebrew resources. Preserve all logs, signed
 Shortcuts, archive receipts and release artifacts under the development
 archive policy. A TestFlight receipt does not satisfy physical-iPad, File
 Provider, background, notification or lock-screen acceptance.
+
+
+## Export execution context
+
+The installed distribution identity must be discoverable by Xcode in the process
+that performs the export. On the configured Mac, explicit keychain lookup and
+manual codesign can succeed in the headless Sentinel session while Xcode's default
+identity search returns no identity. The same installed identity is visible in the
+existing signed-in user's GUI execution context.
+
+Preflight records both checks as `identityValidInInstalledKeychain` and
+`defaultKeychainSearchIdentityVisible`. When
+`exportRequiresExistingGUIContext` is true, the native build owner runs the exact
+sign/export command through that user's established GUI runner. The sign/export
+tool checks discoverability before copying or signing an archive. This requires no
+new certificate, profile or global keychain search-list change.
+
+A failed export attempt and its signed archive are retained. An export-only retry
+uses the already verified signed archive and the same approved ExportOptions in a
+new attempt directory; it does not rerun compilation or overwrite the failed attempt.
