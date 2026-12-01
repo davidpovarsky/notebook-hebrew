@@ -1,6 +1,6 @@
 # קבלת iPad פיזי — Notebook 1.5.2 (2026120102)
 
-**מועמד ומסמך ביצוע; קבלת iPad פיזי טרם הורצה.** המסמך מתייחס למקור המשולב החדש ולנקודת ההמשך ב־SDK. יש למלא את נתוני המסירה והחתימה רק לאחר אימותם בפועל. בדיקת סימולטור, קבלה ב־Mac או חתימה תקינה אינן סוגרות שער iPad פיזי.
+**המועמד נמסר ל־TestFlight; קבלת iPad פיזי טרם הורצה.** המסמך מתייחס למקור המשולב החדש ולנקודת ההמשך ב־SDK. יש למלא את נתוני המסירה והחתימה רק לאחר אימותם בפועל. בדיקת סימולטור, קבלה ב־Mac או חתימה תקינה אינן סוגרות שער iPad פיזי.
 
 ## זיהוי המועמד ורשומת הריצה
 
@@ -8,12 +8,12 @@
 |---|---|
 | מקור האפליקציה | [1e6abbfbd22de34eef7d9ee634ec7a50000662ba](https://github.com/davidpovarsky/notebook-hebrew/tree/1e6abbfbd22de34eef7d9ee634ec7a50000662ba) |
 | גרסה ובנייה | **1.5.2 / 2026120102** |
-| App Store Connect build ID | טרם נמסר למועמד זה; למלא רק מזהה שנקרא בפועל מ־ASC. |
-| מסירה / עיבוד / גישת TestFlight | **NOT_DELIVERED בעת הכנת מסמך זה.** נדרשים COMPLETE / VALID / IN_BETA_TESTING בקבוצה הפנימית בדיקה, עם זמן וראיה של הבנייה החדשה. |
-| חבילת קיצורים | נדרשת חבילה חתומה של המקור החדש בן 127 הפעולות; קישור מסירה ו־manifest יירשמו לאחר אימות. אין להחליף אותה בחבילת V7 הישנה. |
-| SHA-256 של ZIP | למילוי מתוך חבילת המסירה המאומתת. |
-| מקור Notebook Notes Sync | 127 פעולות; SHA-256 של Cherri: `56d6aefa56b5c53b9065024defc171a875009ced0dd2149b0037de4b6a0cb145`. hash של הקיצור החתום יתווסף לאחר חתימה/ייבוא אמיתיים. |
-| Notebook Notes Resume.shortcut | לשמור את השם המדויק; לאמת תאימות ו־hash מול manifest המסירה של המועמד. |
+| App Store Connect build ID | `f214c95f-b344-4bb9-9b1d-703903d35902` |
+| מסירה / עיבוד / גישת TestFlight | **נמסר ואומת ב־01.12.2026 12:38:35 UTC / 14:38:35 ישראל:** COMPLETE ללא errors/warnings, VALID, IN_BETA_TESTING בקבוצה הפנימית הקיימת בדיקה. [קבלת המסירה](https://github.com/davidpovarsky/notebook-hebrew/blob/a793250ce2798796b2ee920f2bbec0f399d1812d/Documentation/QA/Evidence/Notebook-152-1e6/signed-testflight-release.json). |
+| חבילת קיצורים | [ZIP חתום ל־1.5.2, בן 127 פעולות וקיצור Resume](https://github.com/davidpovarsky/notebook-hebrew/blob/a793250ce2798796b2ee920f2bbec0f399d1812d/Tools/Shortcuts/Releases/1.5.2/Notebook-Notes-Shortcuts-1.5.2.zip); [manifest מאומת](https://github.com/davidpovarsky/notebook-hebrew/blob/a793250ce2798796b2ee920f2bbec0f399d1812d/Tools/Shortcuts/Releases/1.5.2/delivery.json). |
+| SHA-256 של ZIP | `e3eebbdb42e97438c02c47c832a96b13680094aed958f0c4ef5ff16ee34b290b`; 58,618 bytes. |
+| מקור Notebook Notes Sync | 127 פעולות; Cherri: `56d6aefa56b5c53b9065024defc171a875009ced0dd2149b0037de4b6a0cb145`; הקיצור החתום: `476a9293db485d89aa382a590a8853d5d9c8ec7326c125cd6613654bc6c927fd`. |
+| Notebook Notes Resume.shortcut | SHA-256 `098b230cedaea915b05b7cf3e4066c098830aa1089fc9e8c085ab0f186bde01d`; לשמור את השם המדויק. ה־ZIP מכיל את קיצור 1.5.1 החתום ללא שינוי בבתים, עם אימות במניפסט המסירה. |
 | מכשיר / iPadOS / בודק / זמן UTC | למלא: דגם, גרסת OS ובנייה, שפה, מצב חלון, בודק, התחלה וסיום |
 | בידוד | מזהה ריצת QA; חשבון/ספריית Notes סינתטיים בלבד; יעד Notebook ותיקיית staging ייעודיים; תיקיית Nextcloud QA |
 | מצב התחלתי | לצלם/לרשום כיוון סנכרון, גודל מנה, יעד, אוטומציות, הרשאות התראות/Live Activity, שפה/תצוגה/גודל טקסט וכל הגדרה שבאמת תשונה |
