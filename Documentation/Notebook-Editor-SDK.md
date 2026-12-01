@@ -53,7 +53,9 @@ with the editor's Markdown. For an object that cannot be safely projected, retur
 capabilities while retaining a readable fallback.
 
 A successful save returns the exact acknowledged source/title, same logical and projection IDs,
-same syntax, and a nonempty revision. An invalid acknowledgement retains the unresolved operation.
+same syntax, and a changed nonempty revision. Source/title, document/projection identities and revision
+are compared as exact UTF-8 bytes, including canonically equivalent Unicode. A normalized reply is
+not an acknowledgement of different source bytes. An invalid acknowledgement retains the unresolved operation.
 Capabilities may be narrowed by a returned snapshot. The host owns migration, rollback and storage
 selection; legacy Notebook files and shared storage remain separate provider choices.
 
@@ -101,7 +103,8 @@ NotebookEditorEmbeddedContentReference carries documentID, projectionID and inst
 fallback label/summary. NotebookEditorEmbeddedContentHost accepts a host-supplied View builder for
 the existing Hanlin renderer/runtime. It shows a fallback until explicit activation, checks the
 current document/projection, then mounts that view with the same instance ID. Activation emits an
-event; it grants no runtime or network permission.
+event; it grants no runtime or network permission. Reference equality/hashing and document/projection
+activation checks preserve exact identity bytes; equivalent-looking instance IDs do not share activation.
 
 This is a native mounting/activation hook. It does not implement a MiniApps runtime, compiler,
 portable manifest, inline source parser or independent widget store. The integration owner must
@@ -114,8 +117,16 @@ markers and opaque data remain unchanged.
 Focused native tests cover exact Markdown/AsciiDoc and unknown-data preservation; original native
 SwiftUI mounting; typing during asynchronous saves; lost-ACK idempotent retry; busy/dirty/cancel
 guards; explicit conflict handling; selection coordinates; read-only/capability controls; and
-embedded instance ownership. The test command, exact source SHA, toolchain and results are recorded
-in the companion validation receipt after execution.
+embedded instance ownership. Two follow-up cases prove NFC/NFD source/title edits and exact ACKs,
+newer equivalent typing during save, normalized load/save identity refusal, distinct opaque revision
+tokens and embedded instance identity. There are 16 distinct cases: the previous 13 plus asset-revocation
+1 are reused; only the new 2 ran at d940198. The exact commands, source pins, toolchain and results
+are recorded in the companion validation receipt.
+
+The first 14 checks have a verified encrypted archive. The Unicode2 container is retained with identical
+SHA-256 on Mac and Google; its single encrypted upload attempt failed with the shared Drive client
+Queries/minute quota (403). No encrypted verification is claimed for that follow-up and no local copy
+was deleted.
 
 This SDK work does not repeat the accepted 10,000-note NotesSyncKit writer/readback and does not
 upload TestFlight builds. Physical iPad/background/locked and complete three-app acceptance remain

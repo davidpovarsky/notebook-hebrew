@@ -2,7 +2,7 @@
   "schema": 1,
   "scope": "PRO-01 original Notebook editor SDK",
   "conversation_id": "conv-3b3f1c5888e048daa80dd707b6a202fc",
-  "source": "e7ac497c3a89d38ea57347814bca2dc7a781ba20",
+  "source": "d940198bfd2af613180bf5e36bb7cdb8442706df",
   "base": "2cc1fa7e459f098607f65d425fec6a39a44b27d6",
   "toolchain": {
     "host": "scaleway-mac",
@@ -24,7 +24,7 @@
       "logSHA256": "6a8ce5cc913e100e57b6cfc5a152552c4abf4878e2826b6b907b48897449fd47",
       "elapsedSeconds": 59.892768144607544,
       "status": "PASS_REUSED",
-      "reuseReason": "Final e7 change adds nil asset-base revocation; all prior fixtures have nil asset base, the unchanged nil/nil path is a no-op, and original nonnil folderMoved behavior is preserved."
+      "reuseReason": "Final e7 change adds nil asset-base revocation; all prior fixtures have nil asset base, the unchanged nil/nil path is a no-op, and original nonnil folderMoved behavior is preserved. At d940, the earlier fixtures use byte-identical values or strings unequal under both equality predicates; the new exact Unicode cases cover the changed boundary."
     },
     {
       "sha": "e7ac497c3a89d38ea57347814bca2dc7a781ba20",
@@ -33,7 +33,31 @@
       "exit": 0,
       "logSHA256": "ddcab663d5b4e1e8300dbe0ddc0c6caaa2275da9250ac06e52dcd356461f0915",
       "elapsedSeconds": 129.02167296409607,
-      "status": "PASS"
+      "status": "PASS_REUSED",
+      "reuseReason": "Unicode content/identity comparison changes do not touch asset-base revocation; fixture A/AB and ASCII identities behave identically."
+    },
+    {
+      "sha": "d940198bfd2af613180bf5e36bb7cdb8442706df",
+      "scope": "EditorSDKTests/test(CanonicalUnicode|OpaqueUnicode)",
+      "count": 2,
+      "exit": 0,
+      "logSHA256": "3e10e001525d7fa5d141759350de21ef116b443afcafe5f48f1e48e627adf8f4",
+      "elapsedSeconds": 141.57205390930176,
+      "testSeconds": 0.857,
+      "status": "PASS",
+      "command": [
+        "xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-sdk-d940198-20261201/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/DerivedData/notebook-pro01-editor-sdk",
+        "--jobs",
+        "2",
+        "--filter",
+        "EditorSDKTests/test(CanonicalUnicode|OpaqueUnicode)"
+      ]
     }
   ],
   "historical_failure": {
@@ -66,7 +90,22 @@
     "Integrated iOS app/UIKit build owned by native_acceptance",
     "Physical iPad acceptance unavailable",
     "Unified storage adapter and cross-app acceptance owned by coordinated PRO lanes",
-    "Original Hanlin runtime/inline placement acceptance; generic host hook alone is not complete runtime integration"
+    "Original Hanlin runtime/inline placement acceptance; generic host hook alone is not complete runtime integration",
+    "Final Unicode2 evidence encrypted archive upload: shared Google Drive client403 rate limit; exact Mac and Google copies retained."
   ],
-  "release": "No main merge or TestFlight upload from this SDK lane"
+  "release": "No main merge or TestFlight upload from this SDK lane",
+  "distinct_checked_cases": 16,
+  "all_cases_rerun_at_latest_source": false,
+  "followup_archive": {
+    "source": "d940198bfd2af613180bf5e36bb7cdb8442706df",
+    "status": "UPLOAD_FAILED_RATE_LIMIT",
+    "remote": "dev_archive_crypt:evidence/notebook/pro01-editor-sdk-20261201-d940198/notebook-editor-sdk-d940198-evidence.tar.gz",
+    "sha256": "953d39e19ba8cce1bdbd1343ea406cb1cc6124f6179efdac4acdc7252dab5340",
+    "bytes": 26577,
+    "google_copy_sha256_verified": true,
+    "google_directory": "/mnt/development/projects/evidence/notebook-pro01-editor-sdk-unicode-20261201",
+    "local_deleted": false,
+    "attempts": 1,
+    "failure": "Google Drive403 RATE_LIMIT_EXCEEDED shared client project Queries/minute; raw copyto exit1; no encrypted readback verified."
+  }
 }
