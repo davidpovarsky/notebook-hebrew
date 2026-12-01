@@ -43,6 +43,9 @@ The default input scope sends only the selected text. Full-projection text is se
 only with `.document`. UTF-16 selections are checked against the actual source,
 including surrogate boundaries. A draft digest binds a returning result to the
 same unsaved text without transporting the rest of that text for selection input.
+Opaque scope, document, projection, app and revision identifiers are compared as
+exact UTF-8 bytes. Canonically equivalent Unicode is not authority to consume a
+different request. Selection block IDs and host receipt identities use the same rule.
 
 Use the original picker from a sheet or panel:
 

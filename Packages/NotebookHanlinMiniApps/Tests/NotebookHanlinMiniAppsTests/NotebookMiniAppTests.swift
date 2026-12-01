@@ -40,6 +40,59 @@ final class NotebookMiniAppTests: XCTestCase, @unchecked Sendable {
         XCTAssertEqual(full.inputs.first?.text, a.source)
     }
 
+
+    func testCanonicallyEquivalentIdentitiesCannotCrossResultFence() async throws {
+        let nfc = "caf\u{00e9}", nfd = "cafe\u{0301}"
+        XCTAssertEqual(nfc, nfd, "Swift canonical equality is too broad for opaque identity")
+        XCTAssertFalse(nfc.utf8.elementsEqual(nfd.utf8))
+        let instance = UUID()
+        func make(scope: String = "caf\u{00e9}", document: String = "caf\u{00e9}", projection: String = "caf\u{00e9}",
+                  revision: String = "caf\u{00e9}", sourceApp: String = "caf\u{00e9}") throws -> NotebookMiniAppDocumentContext {
+            try .init(scopeID: scope, documentID: document, projectionID: projection,
+                      revision: revision, instanceID: instance, sourceAppID: sourceApp,
+                      sourceDisplayName: "Notebook", title: "Title", source: "שלום",
+                      selection: .init(location: 0, length: 4, text: "שלום", blockIDs: [projection]))
+        }
+        let current = try make()
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let bridge = try MiniAppBridgeStore(containerURL: folder)
+        let request = try current.invocation(appID: "original.hanlin.app", operation: .replaceSelection)
+        _ = try bridge.enqueue(request)
+        try bridge.complete(.init(requestID: request.id, operation: .replaceSelection,
+                                  items: [.init(kind: .text, text: "updated")]))
+        let consumer = try NotebookMiniAppConsumer(bridge: bridge, sourceAppID: current.sourceAppID)
+        for changed in [try make(scope: nfd), try make(document: nfd), try make(projection: nfd),
+                        try make(revision: nfd), try make(sourceApp: nfd)] {
+            do {
+                _ = try await consumer.commitResult(requestID: request.id, current: changed) { _, _ in
+                    XCTFail("byte-different identity must be refused before the host mutation")
+                    throw NotebookMiniAppError.unverifiedCommit
+                }
+                XCTFail("expected a context mismatch")
+            } catch NotebookMiniAppError.wrongContext {}
+        }
+        for identity in [(nfd, nfc, nfc), (nfc, nfd, nfc), (nfc, nfc, nfd)] {
+            do {
+                _ = try await consumer.commitResult(requestID: request.id, current: current) { _, _ in
+                    .init(requestID: request.id, scopeID: identity.0, documentID: identity.1,
+                          projectionID: identity.2, revision: "next", disposition: .applied)
+                }
+                XCTFail("a normalized receipt must not acknowledge the original request")
+            } catch NotebookMiniAppError.unverifiedCommit {}
+        }
+        XCTAssertEqual(try bridge.pendingResults(sourceAppID: current.sourceAppID).count, 1)
+        XCTAssertThrowsError(try NotebookMiniAppDocumentContext(
+            scopeID: nfc, documentID: nfc, projectionID: nfc, revision: nfc, instanceID: instance,
+            sourceAppID: nfc, sourceDisplayName: "Notebook", title: "Title", source: "שלום",
+            selection: .init(location: 0, length: 4, text: "שלום", blockIDs: [nfd])))
+        _ = try await consumer.commitResult(requestID: request.id, current: current) { _, _ in
+            .init(requestID: request.id, scopeID: nfc, documentID: nfc, projectionID: nfc,
+                  revision: "next", disposition: .applied)
+        }
+        XCTAssertTrue(try bridge.pendingResults(sourceAppID: current.sourceAppID).isEmpty)
+    }
+
     func testUTF16SurrogateSplitIsRejected() throws {
         XCTAssertThrowsError(try NotebookMiniAppDocumentContext(
             scopeID: "scope", documentID: "doc", projectionID: "block", revision: "v",

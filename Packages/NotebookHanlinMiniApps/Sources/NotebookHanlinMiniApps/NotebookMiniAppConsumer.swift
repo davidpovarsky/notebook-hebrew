@@ -42,7 +42,7 @@ public struct NotebookMiniAppDocumentContext: Sendable {
                   selection.length <= source.utf16.count - selection.location,
                   let swiftRange = Range(range, in: source),
                   source[swiftRange].utf8.elementsEqual(selection.text.utf8),
-                  selection.blockIDs.allSatisfy({ $0 == projectionID }) else {
+                  selection.blockIDs.allSatisfy({ exactMiniAppString($0, projectionID) }) else {
                 throw NotebookMiniAppError.invalidSelection
             }
         }
@@ -92,20 +92,20 @@ public struct NotebookMiniAppDocumentContext: Sendable {
     fileprivate func validatesIdentity(_ request: MiniAppInvocation) -> Bool {
         let context = request.source
         let metadata = context.metadata
-        return context.appID == sourceAppID
-            && context.documentID == documentID
-            && context.kind == "notebook.editor-projection"
-            && metadata["notebook.scopeID"] == scopeID
-            && metadata["notebook.projectionID"] == projectionID
-            && metadata["notebook.instanceID"] == instanceID.uuidString.lowercased()
+        return exactMiniAppString(context.appID, sourceAppID)
+            && exactMiniAppString(context.documentID, documentID)
+            && exactMiniAppString(context.kind, "notebook.editor-projection")
+            && exactMiniAppString(metadata["notebook.scopeID"], scopeID)
+            && exactMiniAppString(metadata["notebook.projectionID"], projectionID)
+            && exactMiniAppString(metadata["notebook.instanceID"], instanceID.uuidString.lowercased())
             && NotebookMiniAppInputScope(rawValue: metadata["notebook.inputScope"] ?? "") != nil
     }
 
     fileprivate func validates(_ request: MiniAppInvocation) -> Bool {
         validatesIdentity(request)
-            && request.source.revision == revision
-            && request.source.metadata["notebook.draftSHA256"] == Self.digest(source)
-            && request.source.selection == selection
+            && exactMiniAppString(request.source.revision, revision)
+            && exactMiniAppString(request.source.metadata["notebook.draftSHA256"], Self.digest(source))
+            && exactMiniAppSelection(request.source.selection, selection)
     }
 
     private static func digest(_ source: String) -> String {
@@ -169,9 +169,9 @@ public actor NotebookMiniAppConsumer {
         try Task.checkCancellation()
         let receipt = try await commit(request, result)
         guard receipt.requestID == requestID,
-              receipt.scopeID == current.scopeID,
-              receipt.documentID == current.documentID,
-              receipt.projectionID == current.projectionID,
+              exactMiniAppString(receipt.scopeID, current.scopeID),
+              exactMiniAppString(receipt.documentID, current.documentID),
+              exactMiniAppString(receipt.projectionID, current.projectionID),
               !receipt.revision.isEmpty else { throw NotebookMiniAppError.unverifiedCommit }
         _ = try bridge.acknowledgeResult(id: requestID, sourceAppID: sourceAppID)
         return receipt
@@ -189,7 +189,7 @@ public actor NotebookMiniAppConsumer {
     ) async throws -> NotebookMiniAppCommitReceipt {
         guard processing.insert(requestID).inserted else { throw NotebookMiniAppError.operationInProgress }
         defer { processing.remove(requestID) }
-        guard current.sourceAppID == sourceAppID,
+        guard exactMiniAppString(current.sourceAppID, sourceAppID),
               let request = try bridge.request(id: requestID),
               current.validatesIdentity(request) else { throw NotebookMiniAppError.wrongContext }
         guard let result = try bridge.result(id: requestID),
@@ -199,9 +199,9 @@ public actor NotebookMiniAppConsumer {
         }
         guard let receipt = try await recover(request, result),
               receipt.requestID == requestID,
-              receipt.scopeID == current.scopeID,
-              receipt.documentID == current.documentID,
-              receipt.projectionID == current.projectionID,
+              exactMiniAppString(receipt.scopeID, current.scopeID),
+              exactMiniAppString(receipt.documentID, current.documentID),
+              exactMiniAppString(receipt.projectionID, current.projectionID),
               !receipt.revision.isEmpty,
               case .alreadyApplied = receipt.disposition else {
             throw NotebookMiniAppError.unverifiedCommit
@@ -231,7 +231,7 @@ public actor NotebookMiniAppConsumer {
 
     private func read(_ id: UUID, current: NotebookMiniAppDocumentContext)
         throws -> (MiniAppInvocation, MiniAppResult) {
-        guard current.sourceAppID == sourceAppID,
+        guard exactMiniAppString(current.sourceAppID, sourceAppID),
               let request = try bridge.request(id: id), current.validates(request) else {
             throw NotebookMiniAppError.wrongContext
         }
@@ -239,5 +239,25 @@ public actor NotebookMiniAppConsumer {
             throw NotebookMiniAppError.missingResult
         }
         return (request, result)
+    }
+}
+
+private func exactMiniAppString(_ lhs: String?, _ rhs: String?) -> Bool {
+    switch (lhs, rhs) {
+    case (nil, nil): return true
+    case let (lhs?, rhs?): return lhs.utf8.elementsEqual(rhs.utf8)
+    default: return false
+    }
+}
+
+private func exactMiniAppSelection(_ lhs: MiniAppTextSelection?, _ rhs: MiniAppTextSelection?) -> Bool {
+    switch (lhs, rhs) {
+    case (nil, nil): return true
+    case let (lhs?, rhs?):
+        return lhs.location == rhs.location && lhs.length == rhs.length
+            && exactMiniAppString(lhs.text, rhs.text)
+            && lhs.blockIDs.count == rhs.blockIDs.count
+            && zip(lhs.blockIDs, rhs.blockIDs).allSatisfy { exactMiniAppString($0.0, $0.1) }
+    default: return false
     }
 }
