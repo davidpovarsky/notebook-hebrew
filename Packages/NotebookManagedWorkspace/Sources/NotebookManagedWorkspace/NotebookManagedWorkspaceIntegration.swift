@@ -68,7 +68,8 @@ private final class NotebookManagedWorkspaceCoordinator {
     @ObservationIgnored private var drainTask: Task<Void, Never>?
     @ObservationIgnored private var needsDrain = false
 
-    /// The unchanged native configuration selects this app's private container
+    /// The selected native configuration supplies the runtime and a private draft directory.
+    /// Ordinary builds keep the app's private container
     /// and credential owner. DEBUG synthetic acceptance uses the existing
     /// --native-ui-tests / --native-ui-test-scope pair, not a second auth path.
     func prepare() async {
@@ -83,7 +84,7 @@ private final class NotebookManagedWorkspaceCoordinator {
                     dataDirectory: configuration.dataDirectory,
                     credentialService: configuration.credentialService)
                 self.application = application
-                runtimeDirectory = configuration.dataDirectory
+                runtimeDirectory = configuration.localDraftDirectory
                 // The exact existing launch namespace, not an auth identifier
                 // invented by the draft store. No credential value is included.
                 let namespace = [configuration.dataDirectory.resolvingSymlinksInPath().standardizedFileURL.path,
