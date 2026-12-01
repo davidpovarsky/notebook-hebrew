@@ -46,6 +46,7 @@ public final class AppleNotesSyncService {
     @ObservationIgnored private let stateRoot: URL?
     @ObservationIgnored private let creationOptions: URL.BookmarkCreationOptions
     @ObservationIgnored private let resolutionOptions: URL.BookmarkResolutionOptions
+    @ObservationIgnored private let readMarkdown: @Sendable (URL) throws -> String
     @ObservationIgnored private let readExport: @Sendable (URL) throws -> AppleNotesSyncEngine.Snapshot
     public private(set) var isRunning = false
     public private(set) var status = ""
@@ -77,11 +78,13 @@ public final class AppleNotesSyncService {
 
     init(defaults: UserDefaults = .standard, stateRoot: URL? = nil,
          bookmarkCreationOptions: URL.BookmarkCreationOptions? = nil, bookmarkResolutionOptions: URL.BookmarkResolutionOptions? = nil,
+         readMarkdown: @escaping @Sendable (URL) throws -> String = { try String(contentsOf: $0, encoding: .utf8) },
          readExport: @escaping @Sendable (URL) throws -> AppleNotesSyncEngine.Snapshot = { try AppleNotesSyncExports.read($0) }) {
         self.defaults = defaults
         self.stateRoot = stateRoot
         self.creationOptions = bookmarkCreationOptions ?? Self.createOptions
         self.resolutionOptions = bookmarkResolutionOptions ?? Self.resolveOptions
+        self.readMarkdown = readMarkdown
         self.readExport = readExport
         batchSize = min(100, max(1, defaults.object(forKey: "AppleNotesSync.batchSize.v2") as? Int ?? 100))
         syncDirection = defaults.string(forKey: "AppleNotesSync.direction.v2") == "importOnly" ? "importOnly" : "both"
@@ -89,6 +92,7 @@ public final class AppleNotesSyncService {
             .flatMap { try? JSONDecoder().decode(Configuration.self, from: $0) } ?? Configuration()
     }
 
+    public var destinationIdentifier: String { configuration.identifier }
     public var destinationName: String { configuration.destinationName }
     public var sourceName: String { configuration.sourceName }
     public var hasDestination: Bool { configuration.destinationBookmark != nil }
@@ -288,6 +292,34 @@ public final class AppleNotesSyncService {
     func enqueue(kind: AppleNotesSyncEngine.Outbound.Kind, id: String?, title: String, markdown: String, requestID: String) async throws {
         let captured = try connection(configuration); defer { captured.access.stop() }
         _ = try await captured.engine.enqueue(kind: kind, sourceNoteID: id, title: title, markdown: markdown, requestID: requestID)
+    }
+
+    /// Capture the destination before saving/reading the selected document. The settings picker cannot
+    /// switch it during staging, and a later workspace selection cannot change the submitted title.
+    func enqueueCopy(of localURL: URL, title: String, requestID: String) async throws {
+        try beginSync(); defer { isRunning = false }
+        do {
+            let captured = try connection(configuration); defer { captured.access.stop() }
+            await NoteDocument.save(atOrInside: localURL)
+            let reader = readMarkdown
+            let markdown = try await Task.detached(priority: .userInitiated) { try reader(localURL) }.value
+            _ = try await captured.engine.enqueue(kind: .create, sourceNoteID: nil, title: title,
+                                                  markdown: markdown, requestID: requestID)
+        } catch { lastError = error.localizedDescription; throw error }
+    }
+
+    /// The displayed source ID is only a UI hint. Resolve the clicked document again using the same
+    /// captured destination that receives the outbox entry, never a stale selection from the view.
+    func enqueueAppend(to localURL: URL, title: String, markdown: String, requestID: String) async throws {
+        try beginSync(); defer { isRunning = false }
+        do {
+            let captured = try connection(configuration); defer { captured.access.stop() }
+            guard let source = try await captured.engine.sourceID(for: localURL), source.hasPrefix("created:") else {
+                throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Choose a note and enter text to send."))
+            }
+            _ = try await captured.engine.enqueue(kind: .append, sourceNoteID: source, title: title,
+                                                  markdown: markdown, requestID: requestID)
+        } catch { lastError = error.localizedDescription; throw error }
     }
 
     func sourceID(for localURL: URL) async throws -> String? {

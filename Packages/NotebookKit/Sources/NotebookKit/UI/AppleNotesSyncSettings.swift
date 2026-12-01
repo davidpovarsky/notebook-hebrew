@@ -20,6 +20,13 @@ public struct AppleNotesSyncSettings: View {
     @State private var confirmingBatchRecovery = false
     @State private var showingAdvanced = false
     private let shortcutURL = URL(string: "shortcuts://run-shortcut?name=Notebook%20Notes%20Sync")!
+    private struct Selection: Hashable {
+        let destination: String
+        let note: URL?
+    }
+    private var selection: Selection {
+        Selection(destination: service.destinationIdentifier, note: workspace.currentURL)
+    }
 
     public init(workspace: Workspace) { self.workspace = workspace }
     private func text(_ value: String) -> String { String(localized: String.LocalizationValue(value), bundle: .module) }
@@ -95,19 +102,24 @@ public struct AppleNotesSyncSettings: View {
                 Section {
                     Button { queueCurrentCopy() } label: {
                         Label(text("Create a copy of the open note in Apple Notes"), systemImage: "square.and.arrow.up")
-                    }.disabled(!service.hasDestination || workspace.currentURL == nil || queues)
+                    }.disabled(!service.hasDestination || workspace.currentURL == nil || queues || service.isRunning)
+                        .accessibilityIdentifier("notesSync.createCopy")
                     if currentSourceID?.hasPrefix("created:") == true {
                         DisclosureGroup(text("Append to the original note")) {
                             TextField(text("Text to append to the original note"), text: $appendText, axis: .vertical).lineLimit(3...8)
+                                .accessibilityIdentifier("notesSync.appendText")
                             Button(text("Queue append to original note")) {
-                                let value = appendText, source = currentSourceID
+                                guard let url = workspace.currentURL else { return }
+                                let value = appendText, title = workspace.currentTitle
                                 perform {
-                                    try await service.enqueue(kind: .append, id: source, title: workspace.currentTitle,
-                                                              markdown: value, requestID: UUID().uuidString)
+                                    try await service.enqueueAppend(to: url, title: title, markdown: value,
+                                                                    requestID: UUID().uuidString)
                                     appendText = ""; try await refreshPending()
                                 }
-                            }.disabled(appendText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || queues)
-                        }
+                            }.disabled(appendText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                                       || workspace.currentURL == nil || queues || service.isRunning)
+                                .accessibilityIdentifier("notesSync.queueAppend")
+                        }.accessibilityIdentifier("notesSync.append")
                     }
                     if !pending.isEmpty {
                         DisclosureGroup(text("Queued changes") + " (\(pending.count))") {
@@ -177,7 +189,7 @@ public struct AppleNotesSyncSettings: View {
         .alert(text("Apple Notes Sync"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button(text("OK")) { message = nil }
         } message: { Text(message ?? "") }
-        .task {
+        .task(id: selection) {
             try? await refreshPending()
             if let progress = try? await service.refreshBatchProgress() { await presentation.update(progress) }
         }
@@ -238,9 +250,16 @@ public struct AppleNotesSyncSettings: View {
         }
     }
     private func refreshPending() async throws {
+        let captured = selection
+        pending = []; currentSourceID = nil
         guard service.hasDestination else { return }
-        pending = try await service.pending()
-        if let current = workspace.currentURL { currentSourceID = try await service.sourceID(for: current) }
+        let operations = try await service.pending()
+        let source: String?
+        if let current = captured.note { source = try await service.sourceID(for: current) }
+        else { source = nil }
+        guard !Task.isCancelled, captured == selection else { return }
+        pending = operations
+        currentSourceID = source
     }
     private func perform(_ action: @escaping @MainActor () async throws -> Void) {
         queues = true
@@ -253,11 +272,10 @@ public struct AppleNotesSyncSettings: View {
         guard let url = workspace.currentURL, ["md", "markdown"].contains(url.pathExtension.lowercased()) else {
             message = text("Open a Markdown note to send it to Apple Notes."); return
         }
+        let title = workspace.currentTitle
         workspace.saveAll()
         perform {
-            await NoteDocument.save(atOrInside: url)
-            let value = try await Task.detached(priority: .userInitiated) { try String(contentsOf: url, encoding: .utf8) }.value
-            try await service.enqueue(kind: .create, id: nil, title: workspace.currentTitle, markdown: value, requestID: UUID().uuidString)
+            try await service.enqueueCopy(of: url, title: title, requestID: UUID().uuidString)
             try await refreshPending()
         }
     }

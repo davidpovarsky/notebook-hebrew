@@ -22,7 +22,7 @@ Live Activity shows committed counts, current stage and last real update with su
 
 The user authorized implementation, fixes, Git publication and a new signed TestFlight build for this wave on 2026-11-29. Continue authorized work without redundant permission prompts. Do not expand this into unrelated account/security changes or public App Store submission.
 
-Use isolated worktrees with one accountable owner per file/task. Canonical edits/Git are on Oracle; Apple SDK compilation, simulator tests, signing and TestFlight use the existing Scaleway Mac. Reuse compatible source/caches and prior evidence; run each new required check once with an owner. Preserve signing material, active work and release/test evidence during any bounded storage cleanup.
+Use isolated worktrees with one accountable owner per file/task. Canonical edits/Git are on Google Cloud `development-server` under `/mnt/development/projects`; the old Oracle server is retained only for its existing services and scoped recovery. Apple SDK compilation, simulator tests, signing and TestFlight use the existing Scaleway Mac. Reuse compatible source/caches and prior evidence; run each new required check once with an owner. Preserve signing material, active work and release/test evidence during any bounded storage cleanup.
 
 Record exact source SHA, toolchain, command, tested behavior, exit status, logs and artifact hashes. Require actual App Intent discovery, focused durability/concurrency/boundary tests and signed archive validation. Verify App Store Connect upload completion, build processing VALID and existing tester-group availability independently. Preserve the framework App Intents metadata packaging fix and Siri invocation phrase guard against 90626.
 
