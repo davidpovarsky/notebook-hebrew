@@ -1,0 +1,62 @@
+{
+  "scope": "Source structure only; Swift tests, native signed import and checkpoint replay NOT_RUN",
+  "baseAppSource": "c562bac5bfa2f68468a610430833eae3876faa7d",
+  "source": "Tools/Shortcuts/cherri-sdk-checkpoint-20261201/Notebook Notes Sync.cherri",
+  "sourceSHA256": "56d6aefa56b5c53b9065024defc171a875009ced0dd2149b0037de4b6a0cb145",
+  "baselineSHA256": "c9b50b84645b5c499a230c5f44a97210c054beba651853e6ca3381678f244a4c",
+  "baselineActions": 134,
+  "candidateActions": 127,
+  "checkpointOwner": "existing NotesSyncKit durable session ledger",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "exact previously accepted PDF source",
+      "status": "PASS"
+    },
+    {
+      "name": "workflow identity and bounded action delta",
+      "status": "PASS"
+    },
+    {
+      "name": "exactly seven external-checkpoint plumbing actions retired",
+      "status": "PASS"
+    },
+    {
+      "name": "all other Notes selection, outbound, PDF, PNG, commit and continuation actions unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "one read-only SDK checkpoint action without Files input",
+      "status": "PASS"
+    },
+    {
+      "name": "same discoverable installed application intent descriptor",
+      "status": "PASS"
+    },
+    {
+      "name": "prepare uses the SDK metadata string",
+      "status": "PASS"
+    },
+    {
+      "name": "no persistent external checkpoint path or file reader",
+      "status": "PASS"
+    },
+    {
+      "name": "only batched export staging uses Save File",
+      "status": "PASS"
+    },
+    {
+      "name": "continuation still receives the exact committed envelope",
+      "status": "PASS"
+    },
+    {
+      "name": "all output references resolve to prior retained actions",
+      "status": "PASS"
+    },
+    {
+      "name": "no generated or signed artifact claimed on Google",
+      "status": "PASS"
+    }
+  ]
+}

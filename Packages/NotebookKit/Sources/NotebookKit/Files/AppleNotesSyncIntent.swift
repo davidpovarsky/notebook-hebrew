@@ -4,7 +4,7 @@ import NotesSyncKit
 
 public enum AppleNotesSyncAction: String, AppEnum {
     case importFiles, importFolder, importManifest, pendingChanges, acknowledgeChanges
-    case prepareSync, commitSync, continueSync, syncStatus, pauseSync, resumeSync, heartbeatSync
+    case prepareSync, commitSync, continueSync, checkpointSync, syncStatus, pauseSync, resumeSync, heartbeatSync
     public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Notes Sync Action"
     public static let caseDisplayRepresentations: [Self: DisplayRepresentation] = [
         .importFiles: "Import exported notes",
@@ -15,6 +15,7 @@ public enum AppleNotesSyncAction: String, AppEnum {
         .prepareSync: "Prepare next note batch",
         .commitSync: "Save note batch",
         .continueSync: "Continue after saved checkpoint",
+        .checkpointSync: "Read saved note sync checkpoint",
         .syncStatus: "Get note sync progress",
         .pauseSync: "Pause note sync",
         .resumeSync: "Resume note sync",
@@ -79,6 +80,8 @@ public enum AppleNotesSyncBridge {
         case .continueSync:
             guard let payload else { throw NotesSyncBatchError.invalidCheckpoint }
             value = try await service.continueBatchSync(payload: payload)
+        case .checkpointSync:
+            value = try await service.batchCheckpointJSON()
         case .syncStatus:
             value = try await service.batchStatusJSON()
         case .pauseSync:

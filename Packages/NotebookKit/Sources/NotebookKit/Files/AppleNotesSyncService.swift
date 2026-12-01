@@ -418,7 +418,8 @@ public final class AppleNotesSyncService {
         let captured = try connection(configuration); defer { captured.access.stop() }
         let progress = try await captured.engine.authorizeContinuation(acknowledged)
         await publish(progress, connection: captured)
-        // Shortcuts calls this only after saving the exact checkpoint. No implicit trigger in commit/refresh.
+        // The SDK rereads its durable session and verifies the exact ACK before continuation.
+        // A temporary Shortcuts file is never the checkpoint authority. No trigger in commit/refresh.
         if progress.status == .waitingNext { try await continuationHandler?(progress) }
         return try Self.encodeBridge(progress)
     }
@@ -429,6 +430,15 @@ public final class AppleNotesSyncService {
         let progress = try await captured.engine.heartbeatBatch(prepared)
         await publish(progress, connection: captured)
         return try Self.encodeBridge(progress)
+    }
+
+    /// Metadata-only read from the same durable SDK session that produced the ACK.
+    /// Absence is empty only when this destination has no session; corruption is an error.
+    /// Shortcuts export files are staging and may be retired by the system.
+    func batchCheckpointJSON() async throws -> String {
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        guard let checkpoint = try await captured.engine.currentCheckpoint() else { return "" }
+        return try checkpoint.canonicalJSON()
     }
 
     func batchStatusJSON() async throws -> String {

@@ -1,0 +1,85 @@
+{
+  "at": "2026-12-01T04:03:36.177403+00:00",
+  "state": "PASSED_APP_DURABLE_COMPLETED_CHECKPOINT_REPLAY_EXTERNAL_FILE_FOLLOWUP",
+  "sourceSHA": "c562bac5bfa2f68468a610430833eae3876faa7d",
+  "cli": {
+    "state": "CLI_COMPLETED_REQUIRES_DURABLE_READBACK",
+    "sourceSHA": "c562bac5bfa2f68468a610430833eae3876faa7d",
+    "shortcutUUID": "78326419-A516-4D4A-B936-704FE27846DC",
+    "startedAt": "2026-12-01T04:01:47.635919+00:00",
+    "context": "GUI501",
+    "scope": "Two named synthetic notes only; same saved completed checkpoint replay; require unchanged files and ledger",
+    "pid": 70823,
+    "exitCode": 0,
+    "finishedAt": "2026-12-01T04:02:09.658167+00:00",
+    "freeBytes": 3676434432
+  },
+  "stateSHA256Before": "5d3a8fddede50d115770f75b4f27ecaef336e24c60282eabe1efddf7f98bdec3",
+  "stateSHA256After": "5d3a8fddede50d115770f75b4f27ecaef336e24c60282eabe1efddf7f98bdec3",
+  "stateByteIdentical": true,
+  "sessionByteIdentical": true,
+  "sessionSHA256Before": "8061e6907c56c6fc9412a597258587404e443305a340e2c689472f93622e10ab",
+  "sessionSHA256After": "8061e6907c56c6fc9412a597258587404e443305a340e2c689472f93622e10ab",
+  "output": {
+    "checkpoint": {
+      "cursor": 2,
+      "leaseEpoch": 1,
+      "manifestRevision": "bad0c6347857e4ee0d79ef0e14fb71b100833a0ad4cca42202661a313f15c018",
+      "receiptID": "2797B1EA-8BC9-4B78-9AE5-4C8F3387412B",
+      "schemaVersion": 2,
+      "sessionID": "D531DB31-A617-4136-997E-0DD5D86E2AEB"
+    },
+    "leaseEpoch": 1,
+    "manifestRevision": "bad0c6347857e4ee0d79ef0e14fb71b100833a0ad4cca42202661a313f15c018",
+    "nextAction": "finish",
+    "progress": {
+      "batchNumber": 1,
+      "canResume": false,
+      "committedCount": 2,
+      "deferredCount": 0,
+      "leaseEpoch": 1,
+      "sessionID": "D531DB31-A617-4136-997E-0DD5D86E2AEB",
+      "status": "completed",
+      "totalCount": 2,
+      "updatedAt": "2026-12-01T04:00:35Z"
+    },
+    "schemaVersion": 2,
+    "selectedEntries": [],
+    "selectedIndices": [],
+    "sessionID": "D531DB31-A617-4136-997E-0DD5D86E2AEB",
+    "status": "completed"
+  },
+  "files": [
+    {
+      "path": "/Users/m1/Downloads/Notebook V7 QA 20261130/Notebook Local QA 20261130/Notebook Local QA 08 — PNG image.md",
+      "expectedSHA256": "ca17c44ad49a70fa1c940fbf1dc5e150eca512a21fa158d6240cb24c346a7814",
+      "actualSHA256": "ca17c44ad49a70fa1c940fbf1dc5e150eca512a21fa158d6240cb24c346a7814",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/m1/Downloads/Notebook V7 QA 20261130/Notes/Notebook PDF WebArchive QA 20261201.md",
+      "expectedSHA256": "58288edd4611e5d01800688565f84997e9ead830495c2627df22f78bf4c8d637",
+      "actualSHA256": "58288edd4611e5d01800688565f84997e9ead830495c2627df22f78bf4c8d637",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/m1/Downloads/Notebook V7 QA 20261130/Notes/.assets/apple-notes/c539f27bf4dd70c7-502f041a70ee-Notebook-PDF-WebArchive-QA-20261201.pdf",
+      "expectedSHA256": "c539f27bf4dd70c7f8901c7a615df929ec403eb06f9e7743ed7fb023bcf0ef5f",
+      "actualSHA256": "c539f27bf4dd70c7f8901c7a615df929ec403eb06f9e7743ed7fb023bcf0ef5f",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/m1/Downloads/Notebook V7 QA 20261130/Notebook Local QA 20261130/.assets/apple-notes/64a28ab0c1f7f500-229dfe2e28bc-Notebook-QA-Color-Grid-20261130.png",
+      "expectedSHA256": "64a28ab0c1f7f5001d70c989307eecc0a452b33eb97d0a3d5d8dfb0e9c56e435",
+      "actualSHA256": "64a28ab0c1f7f5001d70c989307eecc0a452b33eb97d0a3d5d8dfb0e9c56e435",
+      "unchanged": true
+    }
+  ],
+  "checkpoint": {
+    "path": "/Users/m1/Downloads/Notebook-PDF-Checkpoint-QA-20261201/NotebookSync-PDF-QA-c562-20261201/checkpoint.json",
+    "beforeSHA256": "515a24a7399b52832b57d69d024d35c1e6d78eb9930baadda15133bdfab1dd96",
+    "existsAfter": false,
+    "finding": "External file absent after Shortcuts completed-checkpoint read; no tool deletion; source ownership diagnosis requested."
+  },
+  "appendMarkerExactlyOnce": true
+}

@@ -2,9 +2,12 @@
 
 ## Current status
 
-**1.5.2 / 2026120102 is a validation candidate.** The matching app and 134-action
-Shortcut are being checked on the sole Apple validation host. This record does
-not yet establish their complete Notes import path or TestFlight delivery.
+**1.5.2 / 2026120102 is a validation candidate.** The c562 app and the scoped
+134-action workflow have passed actual PDF import/open, PNG update, UI-enqueued
+append and a replay that preserved the complete durable session byte for byte.
+A delayed external-checkpoint-file loss remains a separate failure. A new
+127-action candidate reads the existing durable SDK checkpoint; its matching
+native app/Shortcut acceptance and TestFlight delivery are pending.
 The delivered build remains [1.5.1 / 2026120101](Notes-Sync-1.5.1-Release.md).
 
 | Field | Exact value |
@@ -43,7 +46,10 @@ Notebook × Pinkha storage experiment is excluded.
 | Matching Shortcut source and fixture contract | **9/9 PASS**, 134 actions | [Release source receipt](QA/Evidence/PDF-WebArchive-20261201/release-source-contract-1.5.2.json) |
 | Localization source regeneration | Canonical source and generated catalogs reconciled; native presentation still checked in app | [Original PDF localization receipt](QA/Evidence/PDF-WebArchive-20261201/localization-source-contract.json) |
 | Matching Mac application build and signature | **PASS**, exact 1.5.2 / 2026120102 | [Native build receipt](QA/Evidence/PDF-WebArchive-20261201/build-mac-c562bac-r2.json) |
-| Matching app/Shortcut, PDF open and PNG replay | **PENDING** | Sole native owner |
+| Matching c562 app/scoped Shortcut, PDF open and PNG replay | **PASS** on the native Mac, synthetic fixtures only | [Run 3](QA/Evidence/PDF-WebArchive-20261201/native-pdf-png-replay-c562-run3.json), [Quick Look](QA/Evidence/PDF-WebArchive-20261201/native-pdf-quicklook-selected-ax.json), [Run 4](QA/Evidence/PDF-WebArchive-20261201/native-completed-replay-c562-run4.json) |
+| UI-enqueued append and independent Notes readback | **PASS**, marker once, queue and leases empty | [Run 2 durable readback](QA/Evidence/PDF-WebArchive-20261201/native-import-and-ui-append-c562-run2.json), Run 3 |
+| External checkpoint-file retention | **FAILED / follow-up**; immediate read succeeded but later file was absent | Run 3/4; SDK replacement below |
+| SDK checkpoint transport source | **12/12 structure checks PASS**, 127 actions; native acceptance **PENDING** | [Source receipt](QA/Evidence/PDF-WebArchive-20261201/sdk-checkpoint-source-contract.json) |
 | Signed 1.5.2 Shortcut delivery, archive and TestFlight | **PENDING** | Requires the complete native path above |
 | Physical iPad interruptions, notification and lock behavior | **PENDING** | Separate physical-device acceptance |
 
@@ -73,8 +79,9 @@ records all 16,009 restored entries and 1,146,220,544 bytes of net observed reco
 The next build used the measured existing cache footprint and a bounded
 replacement estimate under the unchanged 2 GiB free-space margin. It finished
 with exit 0 at 2026-12-01 03:15:08 UTC. The built app reports version 1.5.2,
-build 2026120102 and passes deep/strict signature verification. This establishes
-the Mac build only; import execution, signing the delivery pair and TestFlight
+build 2026120102 and passes deep/strict signature verification. The subsequent scoped
+native execution is recorded below. The SDK-checkpoint successor requires its own
+matching build and execution; signing the final delivery pair and TestFlight
 remain separate gates.
 
 ## Supported boundary and required native check
@@ -89,12 +96,39 @@ The exact synthetic captured archive contains a 4,502-byte PDF with SHA-256
 Notes transformed the original input, so byte acceptance compares the imported
 file with the captured resource.
 
-Native acceptance must use a selected synthetic PDF note and a PNG control,
-open the resulting PDF, compare their exact captured/imported bytes, verify the
-local attachment link and source identity, then replay without duplicate notes
-or assets. The new companion bridge requires the matching 1.5.2 app; the 1.5.1 app
-does not consume it. Scans, audio and arbitrary attachment formats require their
-own evidence.
+Native acceptance used exactly two selected synthetic Notes: one PDF and one PNG
+control. Run 3 exited 0, with zero created, one updated PNG and one unchanged PDF;
+the imported PDF and PNG match the captured bytes. A double-click on the PDF card
+in Notebook opened a real Quick Look window with a PDF page and the expected
+filename. The selected accessibility subtree is published with the original
+capture's hash; unrelated application windows are omitted.
+
+The UI-enqueued append request was acknowledged, its marker independently read
+from Notes exactly once, and both queue and leases were empty. Run 4 exited 0 and
+preserved state, session, imported notes and assets byte for byte. The original
+Run 2 CLI exit 1 remains a failure even though the app had committed and the append
+was acknowledged. The receipt separates those observed outcomes.
+
+The external checkpoint file was saved and read after Run 3, then absent after
+Run 4. A file-reader control with no Notebook App Intent also showed delayed
+absence after an initially successful read. The deleting actor has not been
+identified; this is not treated as proof that Notebook or a particular system
+component deleted it.
+
+The new [SDK checkpoint candidate](QA/Notes-Sync-SDK-Checkpoint-20261201.md)
+returns metadata from the existing destination-scoped durable session. The commit
+already writes that session before returning its ACK, and continuation verifies
+the exact ACK against the current session. Seven external-checkpoint plumbing
+actions are removed; the Notes selection, outbound markers, PDF/PNG staging,
+commit and continuation actions are preserved. Two service tests cover reopening,
+destination isolation, corruption refusal and no outbox consumption; their native
+execution is still pending. The matching 127-action signed Shortcut must also be
+accepted through actual native execution and delayed readback.
+
+The companion bridge requires the matching 1.5.2 app; the 1.5.1 app does not consume
+it. Scans, audio and arbitrary attachment formats require their own evidence.
+The original native UI/PDF evidence was [encrypted, downloaded and verified](QA/Evidence/PDF-WebArchive-20261201/native-ui-pdf-encrypted-readback.json):
+213 entries, with all source bodies preserved.
 
 ## Related delivery and remaining project gates
 

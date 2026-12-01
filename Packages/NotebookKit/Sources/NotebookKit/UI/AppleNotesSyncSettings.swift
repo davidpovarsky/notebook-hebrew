@@ -96,7 +96,7 @@ public struct AppleNotesSyncSettings: View {
                     #endif
                 }
             } header: { Text(text("Shortcut setup")) }
-              footer: { Text(text("The Notes shortcut stays short: it selects a batch, passes the files to Notebook and saves the confirmed checkpoint.")) }
+              footer: { Text(text("The Notes shortcut selects a batch and passes the files to Notebook. Notebook saves and verifies the checkpoint before continuing.")) }
 
             if service.syncDirection == "both" {
                 Section {
