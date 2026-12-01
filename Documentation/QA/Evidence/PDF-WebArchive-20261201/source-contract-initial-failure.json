@@ -1,0 +1,7 @@
+{
+  "scope": "Static verifier first attempt; not a product execution",
+  "command": "python3 Tools/Shortcuts/cherri-webarchive-pdf-20261201/check_source_contract.py",
+  "exitCode": 1,
+  "error": "KeyError: UUID",
+  "correction": "Some unchanged legacy actions have no UUID. The verifier now permits those original actions, requires all present UUIDs to be unique, and compares every retained action to baseline."
+}

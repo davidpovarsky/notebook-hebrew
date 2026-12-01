@@ -48,7 +48,7 @@ let package = Package(
         ),
         .testTarget(
             name: "NotebookKitTests",
-            dependencies: ["NotebookKit", "NotebookCapture", "NotebookTestSupport"],
+            dependencies: ["NotebookKit", "NotebookCapture", "NotebookTestSupport", .product(name: "NotesSyncKit", package: "NotesSyncKit")],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
     ]
