@@ -573,8 +573,16 @@ public actor NotesSyncEngine {
                 }
             }
             if let existing = state.outbox.first(where: { $0.id == requestID }) {
-                guard existing.kind == kind, existing.sourceNoteID == sourceNoteID,
-                      existing.title == title, existing.markdown == markdown else {
+                let sameSourceID: Bool
+                switch (existing.sourceNoteID, sourceNoteID) {
+                case (nil, nil): sameSourceID = true
+                case let (existing?, incoming?): sameSourceID = existing.utf8.elementsEqual(incoming.utf8)
+                default: sameSourceID = false
+                }
+                // A retry must preserve bytes, including canonically equivalent Unicode.
+                guard existing.kind == kind, sameSourceID,
+                      existing.title.utf8.elementsEqual(title.utf8),
+                      existing.markdown.utf8.elementsEqual(markdown.utf8) else {
                     throw Failure.invalid(NotesSyncText.text("A queued change ID was reused with different contents."))
                 }
                 return existing
