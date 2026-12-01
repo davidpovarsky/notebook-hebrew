@@ -2,7 +2,7 @@
   "schema": 1,
   "scope": "PRO-01 original Notebook editor SDK",
   "conversation_id": "conv-3b3f1c5888e048daa80dd707b6a202fc",
-  "source": "d940198bfd2af613180bf5e36bb7cdb8442706df",
+  "source": "662e32f1558381c695cf993606681b2bc74f7c3b",
   "base": "2cc1fa7e459f098607f65d425fec6a39a44b27d6",
   "toolchain": {
     "host": "scaleway-mac",
@@ -11,9 +11,10 @@
     "swift": "6.4 arm64"
   },
   "source_readback": {
-    "files": 373,
+    "source": "e1377cc254eec70c45231b28285c4273b6268164",
+    "files": 402,
     "mismatches": 0,
-    "scope": "Packages/NotebookKit and Packages/NotesSyncKit"
+    "scope": "Exact combined root NotebookKit/NotesSyncKit including original import facade"
   },
   "checks": [
     {
@@ -44,7 +45,7 @@
       "logSHA256": "3e10e001525d7fa5d141759350de21ef116b443afcafe5f48f1e48e627adf8f4",
       "elapsedSeconds": 141.57205390930176,
       "testSeconds": 0.857,
-      "status": "PASS",
+      "status": "PASS_REUSED",
       "command": [
         "xcrun",
         "swift",
@@ -57,6 +58,31 @@
         "2",
         "--filter",
         "EditorSDKTests/test(CanonicalUnicode|OpaqueUnicode)"
+      ],
+      "reuseReason": "New explicit committed-resolution method/event is additive; existing Unicode save/load/activation paths unchanged. Only the new resolution case is executed at combined e137."
+    },
+    {
+      "sha": "e1377cc254eec70c45231b28285c4273b6268164",
+      "sdkComponentSHA": "662e32f1558381c695cf993606681b2bc74f7c3b",
+      "scope": "EditorSDKTests/testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice",
+      "count": 1,
+      "exit": 0,
+      "logSHA256": "1c2c962b18b98ba8c1d9741499bcf7d3b42d6d559e496ef82c658499c996114f",
+      "elapsedSeconds": 369.5312719345093,
+      "testSeconds": 8.994,
+      "status": "PASS",
+      "command": [
+        "xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-sdk-e1377cc-20261201/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/DerivedData/notebook-pro01-editor-sdk",
+        "--jobs",
+        "2",
+        "--filter",
+        "EditorSDKTests/testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice"
       ]
     }
   ],
@@ -94,7 +120,7 @@
     "Final Unicode2 evidence encrypted archive upload: shared Google Drive client403 rate limit; exact Mac and Google copies retained."
   ],
   "release": "No main merge or TestFlight upload from this SDK lane",
-  "distinct_checked_cases": 16,
+  "distinct_checked_cases": 17,
   "all_cases_rerun_at_latest_source": false,
   "followup_archive": {
     "source": "d940198bfd2af613180bf5e36bb7cdb8442706df",
@@ -107,5 +133,18 @@
     "local_deleted": false,
     "attempts": 1,
     "failure": "Google Drive403 RATE_LIMIT_EXCEEDED shared client project Queries/minute; raw copyto exit1; no encrypted readback verified."
+  },
+  "tested_combined_source": "e1377cc254eec70c45231b28285c4273b6268164",
+  "resolution_archive": {
+    "source": "e1377cc254eec70c45231b28285c4273b6268164",
+    "archive": "notebook-editor-resolution-e1377cc-evidence.tar.gz",
+    "bytes": 28416,
+    "sha256": "6736b72cfd5c7250f203aba00d4cd1200dcabbd5a9c4e7b070db03294dadfdc4",
+    "encrypted_status": "NOT_ATTEMPTED_SHARED_QUOTA_ACTIVE",
+    "google_copy_sha256_verified": true,
+    "google_directory": "/mnt/development/projects/evidence/notebook-pro01-editor-resolution-20261201",
+    "mac_path": "/Users/m1/builds/notebook-editor-sdk-e1377cc-20261201/notebook-editor-resolution-e1377cc-evidence.tar.gz",
+    "local_deleted": false,
+    "reason": "No new encrypted put while the shared Drive client per-minute quota is failing. Exact local copies retained."
   }
 }

@@ -90,6 +90,29 @@ Selection uses UTF-16 source NSRange, as TextKit does, even while Markdown punct
 folded. select rejects out-of-bounds/overflow ranges. replaceSelection uses the original editor's
 undo, parser and editing delegate path.
 
+## Explicit resolution after an authored commit
+
+A shared provider can prove that the original operation committed while a later writer has
+already changed the current document. This is distinct from a failed/no-write save. Preserve
+the original receipt and present the actual current state and local draft to the user.
+
+After that host decision, call resolveCommittedSave(operationID:currentDocument:draftPolicy:).
+The operation must match pendingSaveOperationID; document/projection identity uses exact bytes,
+syntax must match, revision must be a real nonempty current token, and no lifecycle write may
+be active. The host/provider owns authoritative commit proof; matching text alone is not proof.
+
+keepLocalDraft is the default. The local source/title/selection stay intact against the supplied
+current baseline, and differing content remains dirty. A later explicit save creates a new UUID
+against that baseline. adoptCurrent explicitly discards the draft. Neither choice writes,
+automatically rebases, retries the old mutation or labels it a no-write conflict.
+committedSaveResolved is a distinct event containing identity and the resulting dirty state.
+
+Resolve the provider's matching in-memory operation in the same main-actor action as the
+editor. The optional NotebookUnifiedDocuments adapter supplies resolveCommittedSave(in:draftPolicy:)
+to validate the original native receipt/current read and resolve both atomically; it rolls back its
+own state if the editor rejects a mismatched operation, scope or lifecycle. Original durable
+journal receipts remain intact.
+
 ## Attachments
 
 The original editor resolves relative pictures/files from assetBaseURL. New asset writes require
@@ -119,14 +142,18 @@ SwiftUI mounting; typing during asynchronous saves; lost-ACK idempotent retry; b
 guards; explicit conflict handling; selection coordinates; read-only/capability controls; and
 embedded instance ownership. Two follow-up cases prove NFC/NFD source/title edits and exact ACKs,
 newer equivalent typing during save, normalized load/save identity refusal, distinct opaque revision
-tokens and embedded instance identity. There are 16 distinct cases: the previous 13 plus asset-revocation
-1 are reused; only the new 2 ran at d940198. The exact commands, source pins, toolchain and results
+tokens and embedded instance identity. There are 17 distinct cases: the initial 13 plus asset-revocation1 and Unicode2 are reused;
+only the new committed-resolution1 ran at combined source e1377cc (SDK component662e32f).
+That case covers busy/wrong-operation/wrong-projection refusal, later draft/selection retention,
+a new CAS/UUID only on a later explicit save, and explicit adopt-current. The same compile includes
+the original Apple Notes import facade. The exact commands, source pins, toolchain and results
 are recorded in the companion validation receipt.
 
 The first 14 checks have a verified encrypted archive. The Unicode2 container is retained with identical
 SHA-256 on Mac and Google; its single encrypted upload attempt failed with the shared Drive client
 Queries/minute quota (403). No encrypted verification is claimed for that follow-up and no local copy
-was deleted.
+was deleted. The resolution1 evidence is also retained with identical SHA-256 on both hosts;
+no new encrypted upload was attempted while that shared quota was failing.
 
 This SDK work does not repeat the accepted 10,000-note NotesSyncKit writer/readback and does not
 upload TestFlight builds. Physical iPad/background/locked and complete three-app acceptance remain
