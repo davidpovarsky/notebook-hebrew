@@ -1,0 +1,122 @@
+{
+  "state": "PASSED",
+  "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+  "at": "2026-12-01T12:56:13.819737+00:00",
+  "priorNativeUIEnqueueEvidence": "1.5.2 c562 verified separately",
+  "queueSetup": {
+    "at": "2026-12-01T12:47:10.982605+00:00",
+    "stateSHA256": "dfc4d7697acd46d55903fdc8a6564f0a7ce7b2ec66b54dada8ee771ec50f1d8a",
+    "scope": "Existing production NotesSyncKit fixture tool, exact source-linked; only synthetic destination",
+    "enqueueMethod": "SDK fixture after native Settings harness could not focus append disclosure",
+    "operation": {
+      "id": "75F5D427-4A7D-4633-A420-91DAE3B82980",
+      "kind": "append",
+      "markdown": "NBQA_S07_ACK_BREAK_1E6_20261201T1237Z",
+      "sourceNoteID": "created:2026-11-30T03:12:51Z",
+      "title": "Notebook Local QA 08 — PNG image"
+    }
+  },
+  "faultInjection": {
+    "description": "Exit explicitly after native append and marker readback, before app ACK",
+    "addedActionAtIndex": 82,
+    "allOtherActionsEqual": true,
+    "unsignedSHA256": "3fbc11f19d7d0584389a29fc6df84754055ef24da50ae67f2f4e7905087d3d12",
+    "syntheticOnly": true
+  },
+  "beforeAck": {
+    "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+    "phase": "interrupted",
+    "state": "PASSED_NATIVE_WRITE_BEFORE_ACK",
+    "startedAt": "2026-12-01T12:49:57.066097+00:00",
+    "shortcutUUID": "C91740CE-D9F4-48B1-8465-E74CCFF0C247",
+    "shortcutName": "Notebook S07 Append ACK Interruption QA 1e6",
+    "expectedSyntheticOperation": "75F5D427-4A7D-4633-A420-91DAE3B82980",
+    "pid": 18761,
+    "exitCode": 0,
+    "finishedAt": "2026-12-01T12:52:56.964497+00:00",
+    "remainingOutbox": [
+      "75F5D427-4A7D-4633-A420-91DAE3B82980"
+    ],
+    "leases": [
+      "75F5D427-4A7D-4633-A420-91DAE3B82980"
+    ],
+    "acknowledged": false,
+    "output": [
+      "75F5D427-4A7D-4633-A420-91DAE3B82980"
+    ]
+  },
+  "explicitRecovery": {
+    "at": "2026-12-01T12:53:52.469397+00:00",
+    "previousNativeShortcutExitVerified": true,
+    "operationRetained": "75F5D427-4A7D-4633-A420-91DAE3B82980",
+    "leaseReleased": true,
+    "noAckWritten": true,
+    "stateSHA256": "9cfd0d7e14e1b63b6f6de1ba41d0d5a621c2d76ff88159d8acdfa8b572bb3976",
+    "method": "Explicit synthetic recovery through exact source-linked SDK after verified native Shortcut exit"
+  },
+  "realShortcutReplay": {
+    "sourceSHA": "1e6abbfbd22de34eef7d9ee634ec7a50000662ba",
+    "phase": "replay",
+    "state": "PASSED_NATIVE_ACK_REPLAY",
+    "startedAt": "2026-12-01T12:53:57.091480+00:00",
+    "shortcutUUID": "9ACC7613-0E5A-47C9-B4B4-D9A6D8C939BA",
+    "shortcutName": "Notebook SDK Checkpoint QA Catalog 1e6",
+    "expectedSyntheticOperation": "75F5D427-4A7D-4633-A420-91DAE3B82980",
+    "pid": 25107,
+    "exitCode": 0,
+    "finishedAt": "2026-12-01T12:55:45.332074+00:00",
+    "remainingOutbox": [],
+    "leases": [],
+    "acknowledged": true,
+    "output": {
+      "batchID": "DB385B19-CDE0-470D-8CEC-DFDBA734E0DB",
+      "checkpoint": {
+        "cursor": 2,
+        "leaseEpoch": 1,
+        "manifestRevision": "1c8363129446cfa7572eb09dbeec08474edd0231fb7ef1ba5dcc9df1a385a7c0",
+        "receiptID": "DB385B19-CDE0-470D-8CEC-DFDBA734E0DB",
+        "schemaVersion": 2,
+        "sessionID": "33A126E1-5F21-4876-879C-7E70906A3F5D"
+      },
+      "leaseEpoch": 1,
+      "manifestRevision": "1c8363129446cfa7572eb09dbeec08474edd0231fb7ef1ba5dcc9df1a385a7c0",
+      "nextAction": "finish",
+      "progress": {
+        "batchNumber": 1,
+        "canResume": false,
+        "committedCount": 2,
+        "deferredCount": 0,
+        "leaseEpoch": 1,
+        "sessionID": "33A126E1-5F21-4876-879C-7E70906A3F5D",
+        "status": "completed",
+        "totalCount": 2,
+        "updatedAt": "2026-12-01T12:55:38Z"
+      },
+      "receipt": {
+        "completedAt": "2026-12-01T12:55:38Z",
+        "conflicts": 0,
+        "created": 0,
+        "missingFromSource": 0,
+        "missingLocally": 0,
+        "renamed": 0,
+        "replayed": false,
+        "runID": "DB385B19-CDE0-470D-8CEC-DFDBA734E0DB",
+        "unchanged": 1,
+        "updated": 1
+      },
+      "schemaVersion": 2,
+      "selectedEntries": [],
+      "selectedIndices": [],
+      "sessionID": "33A126E1-5F21-4876-879C-7E70906A3F5D",
+      "status": "completed"
+    }
+  },
+  "secondAppendPermissionRequested": false,
+  "importedFreshReadback": {
+    "appendTextOccurrences": 1,
+    "operationMarkerOccurrences": 1,
+    "nativeSourceReadback": "Actual native Notes Shortcut read after recovery and synced selected updated note through 1e6",
+    "PNGUnchangedSHA256": "64a28ab0c1f7f5001d70c989307eecc0a452b33eb97d0a3d5d8dfb0e9c56e435"
+  },
+  "productionDataChanged": false
+}
