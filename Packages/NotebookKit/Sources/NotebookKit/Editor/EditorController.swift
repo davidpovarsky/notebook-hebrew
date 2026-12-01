@@ -25,6 +25,8 @@ public struct LinkSuggestion: Equatable, Sendable {
 @MainActor
 public protocol EditorControllerDelegate: AnyObject {
     func editorTextDidChange(_ editor: EditorController)
+    func editorSelectionDidChange(_ editor: EditorController)
+    func editorTitleDidChange(_ editor: EditorController)
     func editor(_ editor: EditorController, open target: LinkTarget.Kind)
     func editor(_ editor: EditorController, quickLook url: URL)
     func editor(_ editor: EditorController, commitTitle title: String)
@@ -66,6 +68,8 @@ public enum TodoPart: Sendable {
 }
 
 public extension EditorControllerDelegate {
+    func editorSelectionDidChange(_ editor: EditorController) {}
+    func editorTitleDidChange(_ editor: EditorController) {}
     func editorOutlineDidChange(_ editor: EditorController) {}
     func editorPositionDidChange(_ editor: EditorController) {}
     func editorEditingDidChange(_ editor: EditorController) {}
@@ -152,6 +156,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     public var isReadOnly = false {
         didSet { updateEditability() }
     }
+    /// Host capabilities for the embedded editor. Defaults preserve the full Notebook app.
+    public var allowsTitleEditing = true { didSet { updateEditability() } }
+    public var supportedCommands = Set(FormatCommand.allCases)
     private var isApplyingStyle = false
     /// True while the editor changes the text itself, so its own changes aren't taken for typing.
     var isPerformingEdit = false
@@ -1089,6 +1096,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         // The heading's level tag follows the caret, whether or not its #s show.
         marginNeedsDisplay()
         updateCaretContext()
+        if !isLoading { delegate?.editorSelectionDidChange(self) }
     }
 
     /// The selection moved: the lines it left and the ones it is on are drawn again, for the rings round selected

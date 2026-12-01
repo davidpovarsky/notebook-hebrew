@@ -1,0 +1,122 @@
+# Notebook Document Editor SDK
+
+The public editor SDK is part of the existing **NotebookKit** Swift package/product. It instantiates
+Notebook's original EditorController and its original AppKit/ UIKit SwiftUI hosts. There is no
+second renderer, document serializer, database or sync loop.
+
+## Embedding in Otzaria, Pinkha or another host
+
+Import NotebookKit and retain one NotebookEditorSession per simultaneously visible editor. Inject
+a NotebookEditorStorage implementation over the host's existing storage authority:
+
+    @State private var session: NotebookEditorSession
+
+    init(store: any NotebookEditorStorage) {
+        _session = State(initialValue: NotebookEditorSession(storage: store))
+    }
+
+    var body: some View {
+        NotebookEditorView(session: session)
+            .task { try? await session.open(documentID: logicalDocumentID) }
+    }
+
+In production, surface errors from open/save/create to the user; the abbreviated example only
+illustrates ownership. Place the view in the app's normal window, split pane or navigation screen.
+Use separate sessions for simultaneous panes; do not mount one native controller twice.
+
+NotebookEditorView uses the original toolbar command names, symbols and native editor, including
+Markdown/AsciiDoc styling, tables, images, file cards, math, drawings and paragraph-level Hebrew/English
+direction. The host's system appearance and SwiftUI environment apply as usual. The SDK does not
+change the app-wide language preference.
+
+Configuration exposes supportedCommands, toolbarCommands, isReadOnly and showsWritingBar. Set
+showsToolbar: false to use a host toolbar and call session.perform(command). Restricted command
+sets suppress the app-level iOS writing bar. Command configuration is a UI capability, not source
+validation: a user can still type Markdown manually. Storage must enforce write permissions.
+
+## Storage contract
+
+NotebookEditorStorage is a main-actor protocol whose asynchronous methods may forward to an
+existing storage actor. It has load(documentID:), create(request:) and save(changes:basedOn:).
+
+NotebookEditorDocument contains stable documentID, projectionID, opaque revision, title, source,
+syntax, optional authorized assetBaseURL, opaqueState and capabilities. It is an in-memory projection,
+not a persisted format. Revision is never parsed. For a block store, use its native block ID as
+projectionID. Store raw host blocks/unknown fields in opaqueState or associate the snapshot with an
+existing native record; the editor never decodes, rewrites, serializes or emits that data in events.
+
+A save receives only supported changed fields plus the original baseline. Nil means unchanged;
+an empty source means an intentional deletion of the projected text. The provider must atomically
+compare the baseline revision and apply a narrow edit to its projection. Preserve all unrelated
+blocks, metadata, attachments and unknown fields. Never flatten a multi-block object and replace it
+with the editor's Markdown. For an object that cannot be safely projected, return readOnly
+capabilities while retaining a readable fallback.
+
+A successful save returns the exact acknowledged source/title, same logical and projection IDs,
+same syntax, and a nonempty revision. An invalid acknowledgement retains the unresolved operation.
+Capabilities may be narrowed by a returned snapshot. The host owns migration, rollback and storage
+selection; legacy Notebook files and shared storage remain separate provider choices.
+
+The provider must make operationID idempotent. The session retains the exact operation and baseline
+after an unknown error, cancellation or lost acknowledgement. Calling save again retries that
+operation. It refuses to discard or switch documents while its outcome is unknown. The explicit
+NotebookEditorStorageError cases mean **no write committed** and release the operation so a conflict
+can be shown or a new authoritative snapshot loaded. Do not translate an ambiguous transport error
+into one of these definitive cases.
+
+A create request also carries an operationID. Retain/reuse the same request if creation's
+acknowledgement is lost. The provider owns durable receipts; the session is not a sync engine.
+
+## Draft and lifecycle events
+
+open preserves the current document/draft on failure or cancellation and refuses to replace unsaved
+content unless the caller explicitly passes discardingUnsavedChanges: true. cancelEditing restores
+the last acknowledged snapshot only when there is no active or unresolved write.
+
+While save is awaiting storage, typing may continue. The returned revision becomes the new baseline,
+but later text/selection stays in the native editor and remains unsaved. One save captures one edit;
+a second save can commit subsequent typing. No competing open/create/save lifecycle calls run in
+one session.
+
+onEvent reports documentChanged, edited, saved (including hasFurtherEdits), cancelled, selectionChanged,
+editingChanged, openLink, quickLook, reminder actions and embeddedContentRequested. It does not emit
+private source or opaqueState. The host can read source explicitly and store drafts through its existing
+recovery mechanism. The host must retain or recover drafts before disposing of a session. The SDK does
+not silently persist drafts in another storage location.
+
+Selection uses UTF-16 source NSRange, as TextKit does, even while Markdown punctuation is visually
+folded. select rejects out-of-bounds/overflow ranges. replaceSelection uses the original editor's
+undo, parser and editing delegate path.
+
+## Attachments
+
+The original editor resolves relative pictures/files from assetBaseURL. New asset writes require
+importAttachments + editSource capabilities, an exact base-folder match and an explicit mayWriteAssets
+callback. File URLs alone do not grant permission. The provider/host owns security-scoped access,
+asset transaction/ingestion and portable references. Unsupported asset content remains in source.
+
+## Original Hanlin / interactive components
+
+NotebookEditorEmbeddedContentReference carries documentID, projectionID and instanceID plus a
+fallback label/summary. NotebookEditorEmbeddedContentHost accepts a host-supplied View builder for
+the existing Hanlin renderer/runtime. It shows a fallback until explicit activation, checks the
+current document/projection, then mounts that view with the same instance ID. Activation emits an
+event; it grants no runtime or network permission.
+
+This is a native mounting/activation hook. It does not implement a MiniApps runtime, compiler,
+portable manifest, inline source parser or independent widget store. The integration owner must
+connect the original Hanlin SDK and validate inline positions, runtime grants, attachments/state
+convergence and full-screen continuity before claiming complete MiniApps integration. Unsupported
+markers and opaque data remain unchanged.
+
+## Validation
+
+Focused native tests cover exact Markdown/AsciiDoc and unknown-data preservation; original native
+SwiftUI mounting; typing during asynchronous saves; lost-ACK idempotent retry; busy/dirty/cancel
+guards; explicit conflict handling; selection coordinates; read-only/capability controls; and
+embedded instance ownership. The test command, exact source SHA, toolchain and results are recorded
+in the companion validation receipt after execution.
+
+This SDK work does not repeat the accepted 10,000-note NotesSyncKit writer/readback and does not
+upload TestFlight builds. Physical iPad/background/locked and complete three-app acceptance remain
+owned by the integration/release lane.

@@ -116,7 +116,7 @@ extension EditorController: NSTextViewDelegate, NSTextFieldDelegate {
         let editable = !isWaitingForText
         textView.isEditable = editable && !isReadOnly
         textView.isSelectable = editable
-        textView.titleField.isEditable = editable && !isReadOnly
+        textView.titleField.isEditable = editable && !isReadOnly && allowsTitleEditing
         textView.titleField.isSelectable = editable
     }
 
@@ -342,6 +342,10 @@ extension EditorController: NSTextViewDelegate, NSTextFieldDelegate {
         default:
             return false
         }
+    }
+
+    public func controlTextDidChange(_ notification: Notification) {
+        delegate?.editorTitleDidChange(self)
     }
 
     public func controlTextDidEndEditing(_ notification: Notification) {
