@@ -224,6 +224,59 @@ final class NotesSyncBatchTests: XCTestCase {
         XCTAssertThrowsError(try JSONDecoder().decode(NotesSyncPrepareRequest.self, from: Data("{\"schemaVersion\":2,\"manifest\":[],\"checkpoint\":\"bad\"}".utf8)))
     }
 
+    func testOutboxRetryRequiresExactUTF8AndPreservesOriginalQueue() async throws {
+        let (_, stateFolder, engine) = try fixture()
+        let requestID = UUID().uuidString
+        let title = "Caf\u{00E9}"
+        let markdown = "Body: caf\u{00E9}"
+        let sourceID = "opaque:caf\u{00E9}"
+        let decomposedTitle = "Cafe\u{0301}"
+        let decomposedMarkdown = "Body: cafe\u{0301}"
+        let decomposedSourceID = "opaque:cafe\u{0301}"
+        XCTAssertEqual(title, decomposedTitle)
+        XCTAssertEqual(markdown, decomposedMarkdown)
+        XCTAssertEqual(sourceID, decomposedSourceID)
+        XCTAssertNotEqual(Data(title.utf8), Data(decomposedTitle.utf8))
+        XCTAssertNotEqual(Data(markdown.utf8), Data(decomposedMarkdown.utf8))
+        XCTAssertNotEqual(Data(sourceID.utf8), Data(decomposedSourceID.utf8))
+
+        let original = try await engine.enqueue(kind: .create, sourceNoteID: sourceID,
+                                                title: title, markdown: markdown, requestID: requestID)
+        let stateURL = stateFolder.appendingPathComponent("state.json")
+        let originalQueueBytes = try Data(contentsOf: stateURL)
+        let replay = try await engine.enqueue(kind: .create, sourceNoteID: sourceID,
+                                              title: title, markdown: markdown, requestID: requestID)
+        XCTAssertEqual(replay.id, original.id)
+        XCTAssertEqual(Data(replay.title.utf8), Data(title.utf8))
+        XCTAssertEqual(Data(replay.markdown.utf8), Data(markdown.utf8))
+        XCTAssertEqual(Data(try XCTUnwrap(replay.sourceNoteID).utf8), Data(sourceID.utf8))
+        XCTAssertEqual(try Data(contentsOf: stateURL), originalQueueBytes)
+
+        let changed: [(label: String, title: String, markdown: String, sourceID: String?)] = [
+            ("title", decomposedTitle, markdown, sourceID),
+            ("body", title, decomposedMarkdown, sourceID),
+            ("source identity", title, markdown, decomposedSourceID),
+            ("missing source identity", title, markdown, nil)
+        ]
+        for change in changed {
+            do {
+                _ = try await engine.enqueue(kind: .create, sourceNoteID: change.sourceID,
+                                             title: change.title, markdown: change.markdown, requestID: requestID)
+                XCTFail("Reused operation accepted changed \(change.label) bytes")
+            } catch NotesSyncEngine.Failure.invalid(_) {
+                // A different request cannot take over the original operation ID.
+            }
+            XCTAssertEqual(try Data(contentsOf: stateURL), originalQueueBytes, change.label)
+        }
+        let pending = try await engine.pendingChanges()
+        XCTAssertEqual(pending.count, 1)
+        let retained = try XCTUnwrap(pending.first)
+        XCTAssertEqual(retained.id, original.id)
+        XCTAssertEqual(Data(retained.title.utf8), Data(title.utf8))
+        XCTAssertEqual(Data(retained.markdown.utf8), Data(markdown.utf8))
+        XCTAssertEqual(Data(try XCTUnwrap(retained.sourceNoteID).utf8), Data(sourceID.utf8))
+    }
+
     func testOutboxIsCappedAndClaimDoesNotExpireWithPartialAck() async throws {
         let (_, _, engine) = try fixture()
         for index in 0..<101 {
