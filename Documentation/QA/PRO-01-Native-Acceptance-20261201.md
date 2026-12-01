@@ -16,12 +16,44 @@ This checkpoint records completed native builds, accepted observations and unres
 | Integrated editor/performance candidate staged for native build | `e853541792ec7a9bc6baf787bc1d5bc4802a5640` |
 | Canonical cancellation acceptance test, on that candidate | `6eeff7534c835acb61fc04332cde770e3f140899` |
 | Whole-application build baseline | `718d21f2127c0b2e561f807f2ffed81f202e3ca8` |
-| Final accepted application compile | `e1377cc254eec70c45231b28285c4273b6268164` |
+| Earlier accepted application compile | `e1377cc254eec70c45231b28285c4273b6268164` |
 | Final iPad confirmation test-only correction | `9c7df14b4281919d281388bf7cb0e12509e96161` |
+| Latest SDK/Notes follow-up native compile | `402f4c3fc5c2e48c2e639e91b720e4159edae7e4` |
 
-The initial e853/6ee staging contained 830 verified files and was not compiled while the product pin was still moving. The final accepted application source is e137, preceded by the whole-application build at 718. The later 9c7 revision changes only the cancellation UI test. Exact native results and provenance follow.
+The initial e853/6ee staging contained 830 verified files and was not compiled while the product pin was still moving. Historical application builds at 718/e137 and the test-only 9c revision retain their source attribution. The later SDK/Notes follow-up source 402 is qualified separately below; it is now the source of this lane’s warm native Products.
 
 Canonical work and Git are on Google Cloud. Native execution and raw logs are on Scaleway Mac. This worker alone owns the 10,000-note readback and final Notes controls application acceptance; the editor worker owns its focused SDK tests. PRO-03 owns final integration/release.
+
+## SDK draft and exact UTF-8 follow-up — 402f4c3
+
+The final product source for this follow-up is **`402f4c3fc5c2e48c2e639e91b720e4159edae7e4`**. It combines the reviewed SDK draft/recovery source 6a900a5 with the minimal Notes retry guard 7b6c58d. The editor owner's earlier source-bound SDK/consumer results remain separate; this lane did not rerun them.
+
+| Gate | Observed result |
+| --- | --- |
+| `NotesSyncBatchTests.testOutboxRetryRequiresExactUTF8AndPreservesOriginalQueue` | **PASS**, exit 0, exactly one XCTest and zero failures; completed 18:37:18.043984 UTC; 24.141158709 seconds including compilation, 0.036 seconds in the case |
+| Incremental iOS Simulator `build-for-testing` | **PASS**, exit 0 at 18:39:29.421098 UTC; 34.553219459 seconds; Xcode 27.0 (27A266a), Swift 6.4 |
+| Full source readback | All **946 tracked files** matched before and after both runs |
+| UI execution on 402 | **Not performed**. Earlier English/Hebrew passes remain attributed to e137; corrected cancellation remains unverified after the 9c startup failure. |
+| Physical-device, native S07 continuation and File Provider gates | Still open as described below; this compile does not close them. |
+
+The single new Notes case proves exact replay succeeds, NFC/NFD changes in retry title/body/opaque source identity are refused, and the original serialized queue stays byte-identical. The case used a dedicated SwiftPM scratch directory and `--jobs 2`. It did not run Apple Notes, Shortcuts, a simulator or another synchronization producer.
+
+The application build reused this lane's compatible DerivedData `bb927e43bab4515a7281b904`. The router computed package-download key `d6e65e8df433475ae1966ef2`; the original private iTorahShortcutsKit commit `927141c25475f99a0f2a5e1b4e2318005bc99fa1`, tree `11ac0a44aa7e7313c8d73576b5f99a586348aa78`, was verified and independently mirrored from the prior local cache before resolution. No private network clone, credentials change or cache deletion was used.
+
+| Exact 402 artifact | SHA-256 |
+| --- | --- |
+| Notes retry log | `5cfb26070ed9071804da2a1ab697ec6bdd134cd2632af3a452379b1fcf6f3c08` |
+| iOS build log | `072604fc39cbcc0d9345e206c58c0577e0c8bc4322fc2dfb9f577a5a11971297` |
+| Notebook executable | `cd0be022d2efcd77a23b11fc765b2f987ea2bd3eaf54606286d666adca539c69` |
+| NotebookKit framework | `fcbe87da4e8e2e377a53341dee657a63ec5ec7804ff52767d486106714d08510` |
+| NotebookUITests executable | `4ceb03c898d315a2da45a502e0bb9b752a515bc0281dbb96cacf494a418e194f` |
+| Matching xctestrun | `4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137` |
+
+Bundle metadata remained 1.5.2/build 2026120102 for this ad-hoc simulator build. This is not a new distribution archive or TestFlight upload, and it does not replace the previously reported distributed-source identity.
+
+The 18:32:05–18:32:07 UTC preflight confirmed a real fork in 0.011 seconds, Xcode/Swift CLI responses in 0.449/0.579 seconds, a 31% memory-pressure free query and 151,033,421,824 free disk bytes. It also retained the high CPU/system activity, load and swap snapshot. Admission used observed responsiveness and the bounded work requirement. Earlier Sentinel -32603 dispatch errors and one Errno 35 fork response are retained; they were not misreported as permission failures or application regressions. Before the successful delta transfer, direct receipts confirmed the failed staging attempts had not altered the old 9c source. All 889 prior tracked files were verified before applying the final delta.
+
+The closed source, command, process, cache, test-count and artifact binding receipts are in [Final-App/402f4c3](PRO-01-Native-Acceptance-20261201-Evidence/Final-App/402f4c3/). The original raw logs and exact copied files are on Google at `/mnt/development/projects/evidence/pro-01-native-acceptance-20261201/build-402f4c3/`; the native originals are at `/Users/m1/builds/notebook-pro01-native-718d21f-20261201/revisions/402f4c3/`.
 
 ## Integrated iOS build and focused UI acceptance
 
@@ -48,7 +80,7 @@ At 16:36:54.492140 the bounded host snapshot recorded load averages 351.8618/293
 
 - Xcode 27.0 (27A266a), Swift 6.4 (`swiftlang-6.4.0.34.1 clang-2100.3.34.1`).
 - Source readback: 875 tracked files at 718; 889 at e137; 889 at 9c7; zero mismatches for each accepted build.
-- Managed workspace: `/Users/m1/builds/notebook-pro01-native-718d21f-20261201/source`. Its name preserves the baseline run; `CURRENT_SOURCE.json` and revision manifests identify the current source, 9c7.
+- Managed workspace: `/Users/m1/builds/notebook-pro01-native-718d21f-20261201/source`. Its name preserves the baseline run; the historical 9c checkpoint is retained, while `CURRENT_SOURCE.json` now identifies the later 402 follow-up.
 - Managed DerivedData and source dependency cache key: `bb927e43bab4515a7281b904`. No other worker's mutable cache was used.
 - e137 and 9c7 app binary SHA-256: `1f0b3540422d223c2aeeb556a75ec7082c63e0ced12e5e99ea9d61744b22241d`.
 - e137 and 9c7 NotebookKit framework SHA-256: `103f3617aa8a72e8a1d9b540279cf7b9578117dd0afe265331ec41bd6fce70e0`.
@@ -114,13 +146,30 @@ Only this worker's simulator `51231720-0D9C-4B0A-9B0B-26D842FB3E3F` was parked, 
 
 ### Focused cancellation gate
 
-PRO-03 should integrate the canonical test-only correction `9c7df14b4281919d281388bf7cb0e12509e96161` with the chosen application source. Reuse the accepted English/Hebrew results when the relevant product code is unchanged. After shared-host owners establish that the simulator is responsive, record a current bounded preflight and invoke only:
+The current warm DerivedData now contains **402f4c3**, including the canonical 9c test correction. It no longer provides the historical e137/9c app binaries. Keep the two accepted English/Hebrew UI results attributed to e137 and the failed startup attributed to 9c; **no UI pass is claimed for 402**.
+
+After PRO-03 establishes a responsive, owned simulator and a matching Xcode/iOS runtime, verify all four product hashes in [402 artifact-bindings.json](PRO-01-Native-Acceptance-20261201-Evidence/Final-App/402f4c3/artifact-bindings.json): the xctestrun, Notebook executable, NotebookKit framework and NotebookUITests executable. The live matching xctestrun is:
 
 ```text
--only-testing:NotebookUITests/NotesSyncWave3UITests/testNativeCancellationConfirmationAndRestartSurface
+/Users/m1/caches/managed/derived/bb927e43bab4515a7281b904/Build/Products/NotebookUITests_iphonesimulator27.0-arm64.xctestrun
 ```
 
-Use the matching accepted `.xctestrun` and a new result-bundle path. The existing command and exact simulator identity are in `Final-App/9c7df14/ui-run.json`. If startup fails again, capture actual process arguments and runtime UserDefaults/debug-file access before choosing a fix. Do not infer a root cause from a timeout, raise the timeout cosmetically, or silently label the corrected test passed. The current accepted application binaries do not require another full build merely to retry a test after the environment recovers.
+If those hashes still match, select only the affected case with a new result-bundle path:
+
+```text
+xcodebuild test-without-building \
+  -xctestrun <verified-402-xctestrun-path> \
+  -destination "platform=iOS Simulator,id=<validated-owned-UDID>" \
+  -resultBundlePath <new-result-bundle-path> \
+  -parallel-testing-enabled NO \
+  -only-testing:NotebookUITests/NotesSyncWave3UITests/testNativeCancellationConfirmationAndRestartSurface
+```
+
+This command is a continuation recipe, not an executed test. If the warm cache has changed, restore the immutable 402 closure described below to a new directory, verify its manifest and all four binding hashes, preserve the Build/Products relative layout, and inspect any explicit xctestrun path bindings before executing a separately recorded relocated copy. Do not silently point an old receipt at new live products.
+
+Alternatively, an explicitly historical 9c test may use the separately retained e137/9c portable archive and its complete restore proof, with matching historical product hashes and correctly relocated xctestrun paths. Its old command's original bb927 path now points at 402 and is not evidence that a 9c binary is still live.
+
+If startup fails, capture actual process arguments and runtime UserDefaults/debug-file access before choosing a fix. Do not infer a root cause from a timeout, extend the timeout cosmetically, or label the corrected cancellation case passed. The existing [22-row physical iPad guide](Physical-iPad-Acceptance-1.5.1.md) remains historical and must be bound to PRO-03's actual selected source/build for new execution.
 
 ### Guarded continuation of the isolated S07 fixture
 
@@ -179,7 +228,7 @@ The completed writer fixture, readback, supplemental S07 receipts, restoration a
 
 ## Final simulator disposition
 
-The final owned simulator `ACBF9137-D9FD-4037-99AE-7ECAA474C4DE` was safely shut down at 16:43:25.497704 UTC, exit 0, with device state 3 → 1. Its completed test process PID was absent before shutdown. Other simulators were not touched. See `Final-App/9c7df14/park-simulator.json`. No further test run or product workaround was performed after the host-pressure/bootstrap failure.
+The final owned simulator `ACBF9137-D9FD-4037-99AE-7ECAA474C4DE` was safely shut down at 16:43:25.497704 UTC, exit 0, with device state 3 → 1. Its completed test process PID was absent before shutdown. Other simulators were not touched. See `Final-App/9c7df14/park-simulator.json`. No further UI test or speculative startup workaround was performed after that failure. The later headless 402 regression and compile are recorded above.
 
 ## Closed e137/9c7 archive: locally verified, remote offload pending
 
@@ -197,3 +246,19 @@ The distinct source-scoped iOS evidence object was packaged with macOS bsdtar `-
 The adjacent `Final-Archive` directory preserves the exact failure, copy receipt, manifest reference, restore recipe and scoped archive driver. When the archive owner resolves the query quota, reuse this immutable object and verify the helper's readback result; there is no reason to rerun a native test or rebuild this closed source scope for that transfer. No new OAuth configuration or quota-changing action was performed.
 
 The lightweight host observation at 16:59:54.012126 UTC recorded load 446.7764/360.0952/331.1582 and 178,038,280,192 free bytes, with this worker's simulator already shut down. Later SDK source changes require their own source-bound compile receipt; the e137/9c7 results remain attributed to their original sources.
+
+## Closed 402 artifact retention
+
+The complete matching 402 app/framework/UI-test/xctestrun closure, build XCResult and source-bound receipts were preserved in a metadata-aware portable container. Full local extraction and comparison passed at **18:47:43.126635 UTC**: **637 entries / 468 files / 244,004,941 logical bytes**, with no mismatch in regular-file SHA-256, symlink targets, modes, file flags, ACL entries or extended attributes. Source artifacts stayed unchanged.
+
+- Artifact: **82,001,650 bytes**; SHA-256 `e506e0918f2c83fec2e673b54a339df357ba30a29854b6b3c373f874e9349877`.
+- Mac: `/Users/m1/builds/notebook-pro01-ios-402f4c3-20261201/pro-01-ios-402f4c3-20261201.tar.gz`.
+- Independently copied and verified on Google at **18:50:27.270531 UTC**: `/mnt/development/projects/evidence/pro-01-native-acceptance-20261201/ios-402f4c3-archive/pro-01-ios-402f4c3-20261201.tar.gz`.
+- Local restore proof: `/Users/m1/builds/notebook-pro01-ios-402f4c3-20261201/restore-proof/`. It retains the original `Build/Products` relative paths.
+- Intended encrypted destination: `dev_archive_crypt:evidence/Notebook/pro-01-ios-402f4c3-20261201/pro-01-ios-402f4c3-20261201.tar.gz`.
+- **Encrypted offload remains pending.** No upload was attempted for this object while the earlier shared Drive HTTP 403 query-quota failure remains unresolved. No credential, permission or global archive-verifier change was made.
+- Original files, the portable object, full restore proof and verified Google copy are retained. No space reclamation is claimed.
+
+See [Archive-402f4c3](PRO-01-Native-Acceptance-20261201-Evidence/Archive-402f4c3/) for the original archive/copy receipts, complete payload manifest, restore instructions and scoped driver. This closure preserves actual binaries independently of the mutable warm cache; it is not merely a list of hashes pointing at that cache.
+
+The terminal [native-lane-completion.json](PRO-01-Native-Acceptance-20261201-Evidence/Final-App/402f4c3/native-lane-completion.json) confirms all five owned Notes/build/archive runner and child PIDs were absent. No UI, simulator command, Shortcuts run or native Notes producer was dispatched in this follow-up. The previously parked simulator was not touched. PRO-03 retains integration, release and remaining acceptance ownership.

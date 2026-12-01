@@ -1,0 +1,55 @@
+{
+  "owner": "PRO-01-native-acceptance",
+  "conversationID": "conv-3b3f1c5888e048daa80dd707b6a202fc",
+  "sourceSHA": "402f4c3fc5c2e48c2e639e91b720e4159edae7e4",
+  "state": "TARGETED_TEST_PASSED",
+  "startedAt": "2026-12-01T18:36:53.281849+00:00",
+  "jobs": 2,
+  "selectedMethod": "testOutboxRetryRequiresExactUTF8AndPreservesOriginalQueue",
+  "scope": "one targeted NotesSyncKit regression; no native Notes or simulator producer",
+  "trackedFilesBefore": 946,
+  "scratchPath": "/Users/m1/caches/DerivedData/notebook-pro01-native-notes-retry-402f4c3",
+  "freeDiskBytesBefore": 149995581440,
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/notebook-pro01-native-718d21f-20261201/source/Packages/NotesSyncKit",
+    "--scratch-path",
+    "/Users/m1/caches/DerivedData/notebook-pro01-native-notes-retry-402f4c3",
+    "--jobs",
+    "2",
+    "--filter",
+    "NotesSyncBatchTests.testOutboxRetryRequiresExactUTF8AndPreservesOriginalQueue"
+  ],
+  "testStartedAt": "2026-12-01T18:36:53.578880+00:00",
+  "testPID": 77031,
+  "exitCode": 0,
+  "wallSeconds": 24.141158709,
+  "logSHA256": "5cfb26070ed9071804da2a1ab697ec6bdd134cd2632af3a452379b1fcf6f3c08",
+  "passedCaseLines": [
+    "Test Case '-[NotesSyncKitTests.NotesSyncBatchTests testOutboxRetryRequiresExactUTF8AndPreservesOriginalQueue]' passed (0.036 seconds)."
+  ],
+  "failedCaseLines": [],
+  "reportedCounts": [
+    {
+      "executed": 1,
+      "failures": 0
+    },
+    {
+      "executed": 1,
+      "failures": 0
+    },
+    {
+      "executed": 1,
+      "failures": 0
+    }
+  ],
+  "selectedCaseCount": 1,
+  "exactOnePassed": true,
+  "trackedFilesAfter": 946,
+  "sourceZeroMismatches": true,
+  "finishedAt": "2026-12-01T18:37:18.043984+00:00",
+  "freeDiskBytesAfter": 149668204544
+}

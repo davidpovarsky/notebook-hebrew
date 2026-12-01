@@ -1,0 +1,131 @@
+{
+  "owner": "PRO-01-native-acceptance",
+  "conversationID": "conv-3b3f1c5888e048daa80dd707b6a202fc",
+  "kind": "single-lightweight-capacity-preflight",
+  "startedAt": "2026-12-01T18:32:05.503380+00:00",
+  "candidateSourceSHA": "402f4c3fc5c2e48c2e639e91b720e4159edae7e4",
+  "sourceFrozen": true,
+  "buildDispatched": false,
+  "simulatorCommandDispatched": false,
+  "broadProcessScanPerformed": false,
+  "loadAtStart": [
+    263.75390625,
+    543.0673828125,
+    555.21923828125
+  ],
+  "commands": {
+    "forkProbe": {
+      "command": [
+        "/usr/bin/true"
+      ],
+      "timeoutSeconds": 4,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wallSeconds": 0.010698583000000012
+    },
+    "system": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "hw.ncpu",
+        "hw.memsize",
+        "vm.swapusage",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "timeoutSeconds": 5,
+      "exitCode": 0,
+      "stdout": "hw.ncpu: 10\nhw.memsize: 17179869184\nvm.swapusage: total = 9216.00M  used = 7983.31M  free = 1232.69M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "stderr": "",
+      "wallSeconds": 0.007770416999999974
+    },
+    "cpuInterval": {
+      "command": [
+        "/usr/sbin/iostat",
+        "-c",
+        "2",
+        "-w",
+        "1"
+      ],
+      "timeoutSeconds": 6,
+      "exitCode": 0,
+      "stdout": "              disk0              disk10               disk4       cpu    load average\n    KB/t  tps  MB/s     KB/t  tps  MB/s     KB/t  tps  MB/s  us sy id   1m   5m   15m\n   53.40 2020 105.35    19.54    4  0.08    47.74  146  6.80  35 16 49  263.75 543.07 555.22\n  280.48 2941 805.50     0.00    0  0.00    67.06  770 50.44  42 57  2  271.78 540.09 554.10\n",
+      "stderr": "",
+      "wallSeconds": 1.0225354169999998
+    },
+    "vmPages": {
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "timeoutSeconds": 4,
+      "exitCode": 0,
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4717.\nPages active:                                 157838.\nPages inactive:                               142296.\nPages speculative:                             13922.\nPages throttled:                                   0.\nPages wired down:                             419374.\nPages purgeable:                                  10.\n\"Translation faults\":                    32865798942.\nPages copy-on-write:                       833587214.\nPages zero filled:                       15355386764.\nPages reactivated:                        1957684450.\nPages purged:                              100470683.\nFile-backed pages:                            156430.\nAnonymous pages:                              157626.\nPages stored in compressor:                   641735.\nPages occupied by compressor:                 276777.\nDecompressions:                           1553287965.\nCompressions:                             2271948036.\nPageins:                                  1637024535.\nPageouts:                                    7630196.\nSwapins:                                    16098985.\nSwapouts:                                   19400800.\n",
+      "stderr": "",
+      "wallSeconds": 0.010096167000000156
+    },
+    "memoryPressureQuery": {
+      "command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "timeoutSeconds": 4,
+      "exitCode": 0,
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n",
+      "stderr": "",
+      "wallSeconds": 0.011448625000000101
+    },
+    "xcodeVersion": {
+      "command": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "timeoutSeconds": 8,
+      "exitCode": 0,
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+      "stderr": "",
+      "wallSeconds": 0.449156417
+    },
+    "swiftVersion": {
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "--version"
+      ],
+      "timeoutSeconds": 8,
+      "exitCode": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 ",
+      "wallSeconds": 0.5791092500000001
+    },
+    "disk": {
+      "command": [
+        "/bin/df",
+        "-k",
+        "/System/Volumes/Data"
+      ],
+      "timeoutSeconds": 4,
+      "exitCode": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 283029608 147493576    66% 3364449 1474935760    0%   /System/Volumes/Data\n",
+      "stderr": "",
+      "wallSeconds": 0.011741541000000133
+    }
+  },
+  "memoryPageSizeBytes": 16384,
+  "memoryPageBytes": {
+    "Pages free": 77283328,
+    "Pages active": 2586017792,
+    "Pages inactive": 2331377664,
+    "Pages speculative": 228098048,
+    "Pages wired down": 6871023616,
+    "Pages purgeable": 163840,
+    "Pages occupied by compressor": 4534714368
+  },
+  "basicCLIsSucceeded": true,
+  "loadAtEnd": [
+    271.78125,
+    540.09423828125,
+    554.0986328125
+  ],
+  "diskFreeBytes": 151033421824,
+  "finishedAt": "2026-12-01T18:32:07.615993+00:00",
+  "receipt": "/Users/m1/builds/notebook-pro01-sdk-followup-20261201/capacity-preflight-20261201T183205Z.json"
+}
