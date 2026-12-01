@@ -90,4 +90,15 @@ Google:
 - `/mnt/development/projects/agent-workspaces/notebook-pro-01-native-20261201/` — this evidence branch.
 - `/mnt/development/projects/agent-workspaces/notebook-pro-01-native-ui-20261201/` — canonical cancellation test branch.
 
-The adjacent [native evidence directory](PRO-01-Native-Acceptance-20261201-Evidence/) contains the small, original receipts and a SHA-256 manifest. Larger XCResult/raw logs remain in the named native locations and are to be retained in the existing encrypted development archive when this worker's native scope is closed.
+The adjacent [native evidence directory](PRO-01-Native-Acceptance-20261201-Evidence/) contains the small, original receipts and a SHA-256 manifest. Larger XCResult/raw logs remain in the named native locations. The closed-scope archive receipt below records their verified encrypted retention.
+
+## Closed-scope encrypted archive receipt
+
+The completed writer fixture, readback, supplemental S07 receipts, restoration and diagnostic XCResult were archived and independently verified by the existing archive helper at 2026-12-01T15:07:48Z. The final integrated application is a later, distinct source scope and is not claimed by this object.
+
+- Remote: dev_archive_crypt:evidence/Notebook/pro-01-native-closed-20261201/pro-01-native-closed-20261201.tar.gz.
+- Artifact: 20,806,689 bytes; SHA-256 0767734b9e86fde51a8e092e7d9ac7172ee451fed9de049f14ec23853bdbd70b.
+- Payload: 10,072 files, 25,823,913 logical bytes; the object includes its per-file SHA-256 manifest.
+- Helper result: VERIFIED_OFFLOAD_OK; local files were retained. No space reclamation is claimed.
+- Mac free disk after upload: 62,404,747,264 bytes.
+- Small original receipts are retained in PRO-01-Native-Acceptance-20261201-Evidence/Archive/.
