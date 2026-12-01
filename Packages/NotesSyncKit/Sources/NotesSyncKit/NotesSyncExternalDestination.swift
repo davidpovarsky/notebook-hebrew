@@ -1,5 +1,9 @@
 import Foundation
 
+enum NotesSyncExact {
+    static func string(_ lhs: String, _ rhs: String) -> Bool { lhs.utf8.elementsEqual(rhs.utf8) }
+}
+
 /// These levels describe different evidence. A local commit is not a remote acknowledgement.
 public enum NotesSyncAcknowledgement: String, Codable, Sendable, CaseIterable {
     case localDurable, verifiedReadback, remoteReplicated
@@ -22,6 +26,13 @@ public struct NotesSyncExternalBinding: Codable, Sendable, Equatable {
         self.providerID = providerID; self.accountID = accountID; self.workspaceID = workspaceID
         self.spaceID = spaceID; self.sourceNamespace = sourceNamespace
         self.requiredAcknowledgement = requiredAcknowledgement
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        NotesSyncExact.string(lhs.providerID, rhs.providerID) && NotesSyncExact.string(lhs.accountID, rhs.accountID)
+            && NotesSyncExact.string(lhs.workspaceID, rhs.workspaceID) && NotesSyncExact.string(lhs.spaceID, rhs.spaceID)
+            && NotesSyncExact.string(lhs.sourceNamespace, rhs.sourceNamespace)
+            && lhs.requiredAcknowledgement == rhs.requiredAcknowledgement
     }
 
     func validate() throws {
@@ -66,6 +77,11 @@ public struct NotesSyncExternalDocumentReference: Codable, Sendable, Equatable {
     public init(documentID: String, nativeObjectID: String, revision: String, projectionID: String) {
         self.documentID = documentID; self.nativeObjectID = nativeObjectID
         self.revision = revision; self.projectionID = projectionID
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        NotesSyncExact.string(lhs.documentID, rhs.documentID) && NotesSyncExact.string(lhs.nativeObjectID, rhs.nativeObjectID)
+            && NotesSyncExact.string(lhs.revision, rhs.revision) && NotesSyncExact.string(lhs.projectionID, rhs.projectionID)
     }
 
     var isValid: Bool { [documentID, nativeObjectID, revision, projectionID].allSatisfy(NotesSyncExternalBinding.valid) }

@@ -18,7 +18,7 @@ final class NotesSyncExternalDestinationTests: XCTestCase {
 
     /// Test authority only. Production adapters must use Unified Documents' native identity/journal.
     private actor Authority {
-        enum Behavior: Equatable { case normal, loseACK, failBeforeCommit, omitAsset, claimRemote, replaceIdentity, revokeAfterCommit }
+        enum Behavior: Equatable { case normal, loseACK, failBeforeCommit, omitAsset, claimRemote, replaceIdentity, revokeAfterCommit, canonicalAlias, canonicalIdentity }
         var behavior: Behavior = .normal
         var receipts: [String: NotesSyncExternalReceipt] = [:]
         var documents: [String: (NotesSyncExternalDocumentReference, String, String)] = [:]
@@ -28,8 +28,10 @@ final class NotesSyncExternalDestinationTests: XCTestCase {
         var holding = false
         var gate: CheckedContinuation<Void, Never>?
         var started: CheckedContinuation<Void, Never>?
+        var initialDocumentID: String?
 
         func configure(_ behavior: Behavior = .normal, hold: Bool = false) { self.behavior = behavior; holding = hold }
+        func setInitialDocumentID(_ value: String) { initialDocumentID = value }
         func waitForCommit() async { if attempts.isEmpty { await withCheckedContinuation { started = $0 } } }
         func release() { holding = false; gate?.resume(); gate = nil }
         func counts() -> (Int, Int) { (attempts.count, recoveries) }
@@ -54,7 +56,7 @@ final class NotesSyncExternalDestinationTests: XCTestCase {
                 if let expected = item.previous, previous?.0 != expected { throw TestFailure.conflict }
                 if item.previous == nil, let previous, previous.1 != item.sourceHash { throw TestFailure.conflict }
                 let reference = NotesSyncExternalDocumentReference(
-                    documentID: previous?.0.documentID ?? UUID().uuidString,
+                    documentID: previous?.0.documentID ?? initialDocumentID ?? UUID().uuidString,
                     nativeObjectID: previous?.0.nativeObjectID ?? "native-" + UUID().uuidString,
                     revision: "version-" + UUID().uuidString,
                     projectionID: previous?.0.projectionID ?? "block-" + UUID().uuidString)
@@ -72,6 +74,18 @@ final class NotesSyncExternalDestinationTests: XCTestCase {
             if behavior == .claimRemote {
                 return .init(operationID: receipt.operationID, payloadHash: receipt.payloadHash, binding: receipt.binding,
                     acknowledgement: .remoteReplicated, documents: results, completedAt: receipt.completedAt)
+            }
+            if behavior == .canonicalAlias || behavior == .canonicalIdentity {
+                let changed = results.map { item in
+                    NotesSyncExternalDocumentReceipt(sourceID: item.sourceID, sourceHash: item.sourceHash,
+                        reference: .init(documentID: behavior == .canonicalIdentity ? item.reference.documentID.precomposedStringWithCanonicalMapping : item.reference.documentID,
+                            nativeObjectID: item.reference.nativeObjectID, revision: item.reference.revision,
+                            projectionID: item.reference.projectionID), outcome: item.outcome,
+                        assets: item.assets.map { .init(sourceAlias: behavior == .canonicalAlias ? $0.sourceAlias.precomposedStringWithCanonicalMapping : $0.sourceAlias,
+                            sha256: $0.sha256, byteCount: $0.byteCount, nativeAssetID: $0.nativeAssetID) })
+                }
+                return .init(operationID: receipt.operationID, payloadHash: receipt.payloadHash, binding: receipt.binding,
+                    acknowledgement: receipt.acknowledgement, documents: changed, completedAt: receipt.completedAt)
             }
             if behavior == .omitAsset || behavior == .replaceIdentity {
                 let changed = results.map { item -> NotesSyncExternalDocumentReceipt in
@@ -376,5 +390,36 @@ final class NotesSyncExternalDestinationTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: root.appendingPathComponent("session-v2.json")), before)
         XCTAssertNil(try ledger(root).externalCommit)
         let counts = await authority.counts(); XCTAssertEqual(counts.0, 0)
+    }
+
+    func testUnicodeBindingsReferencesAndAssetAliasesRemainByteExact() async throws {
+        let (root, _, authority, _) = try fixture()
+        let decomposed = "e\u{301}", composed = "\u{e9}"
+        XCTAssertEqual(decomposed, composed, "Swift's text equality alone is not an identity fence")
+        func binding(_ suffix: String) -> NotesSyncExternalBinding {
+            .init(providerID: "native-provider", accountID: "account-a", workspaceID: "workspace-a",
+                  spaceID: "space-a", sourceNamespace: "apple-library-" + suffix)
+        }
+        let originalBinding = binding(decomposed), foreignBinding = binding(composed)
+        let engine = try NotesSyncEngine(externalDestination: originalBinding, stateFolder: root)
+        let destination = Destination(authority, binding: originalBinding)
+        let prepared = try await engine.prepareBatch(.init(manifest: inventory()))
+        let foreign = try NotesSyncEngine(externalDestination: foreignBinding, stateFolder: root)
+        try await expect(.wrongDestination) { _ = try await foreign.batchProgress() }
+        var notes = try await content(engine, prepared, assets: true)
+        let alias = "sync-asset/" + decomposed + ".pdf"
+        notes[0].assets[0].path = alias
+        notes[0].markdown = "[PDF](" + alias + ")"
+        await authority.setInitialDocumentID("document-" + decomposed)
+        await authority.configure(.canonicalAlias)
+        try await expect(.invalidReceipt) { _ = try await engine.commitExternalBatch(prepared, notes: notes, using: destination) }
+        let ack = try await engine.recoverExternalBatch(prepared, using: destination)
+        let wrongLookup = try await engine.sourceID(forDocumentID: "document-" + composed)
+        XCTAssertNil(wrongLookup)
+        let next = try await engine.prepareBatch(.init(manifest: inventory(revision: 1), checkpoint: ack.checkpoint))
+        var changed = try await content(engine, next); changed[0].markdown += "edit"
+        await authority.configure(.canonicalIdentity)
+        try await expect(.invalidReceipt) { _ = try await engine.commitExternalBatch(next, notes: changed, using: destination) }
+        XCTAssertNotNil(try ledger(root).externalCommit)
     }
 }

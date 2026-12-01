@@ -211,3 +211,8 @@ read limit, independently of note/attachment body sizes. An oversized prepared
 record is rejected before native dispatch and leaves the previous checkpoint
 readable; an oversized native receipt cannot produce an ACK. A host must expose
 this capacity failure and retain the source/pending operation.
+
+Binding fields, native references, source metadata and attachment aliases use
+exact UTF-8 identity checks. Swift's canonical-equivalent String equality cannot
+merge two provider namespaces, retarget a native ID, or validate a different
+asset alias. This is a boundary rule; it does not normalize document content.

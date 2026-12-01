@@ -87,7 +87,7 @@ extension NotesSyncEngine {
         guard externalBinding != nil else { throw NotesSyncExternalError.wrongDestination }
         return try locked {
             let state = try load()
-            let matches = (state.externalLinks ?? [:]).filter { $0.value.reference.documentID == documentID }
+            let matches = (state.externalLinks ?? [:]).filter { NotesSyncExact.string($0.value.reference.documentID, documentID) }
             guard matches.count == 1, let match = matches.first else { return nil }
             if let created = match.value.legacyCreatedAt,
                !(state.ambiguousCreationDates ?? []).contains(created), sourceCount(createdAt: created, state: state) == 1 {
@@ -186,7 +186,7 @@ extension NotesSyncEngine {
 
     private func validateAdapter(_ destination: any NotesSyncExternalDestination,
                                  binding: NotesSyncExternalBinding, generation: String) throws {
-        guard destination.binding == binding, destination.sessionGeneration == generation else {
+        guard destination.binding == binding, NotesSyncExact.string(destination.sessionGeneration, generation) else {
             throw NotesSyncExternalError.wrongDestination
         }
     }
@@ -233,7 +233,7 @@ extension NotesSyncEngine {
               validHash(operation.contentHash), pending.payloadHash == (try operation.payloadHash),
               operation.items.allSatisfy({ item in
                   validHash(item.sourceHash) && (item.previous?.isValid ?? true) && item.assets.count <= 10_000
-                    && Set(item.assets.map(\.sourceAlias)).count == item.assets.count
+                    && Set(item.assets.map { Data($0.sourceAlias.utf8) }).count == item.assets.count
                     && item.assets.allSatisfy { NotesSyncExternalBinding.valid($0.sourceAlias) && validHash($0.sha256)
                         && $0.byteCount >= 0 && $0.byteCount <= 128 * 1024 * 1024 }
               }) else { throw NotesSyncBatchError.invalidCheckpoint }
@@ -269,8 +269,9 @@ extension NotesSyncEngine {
         let metadata = Dictionary(uniqueKeysWithValues: claim.items.map { ($0.identity, $0) })
         guard notes.allSatisfy({ note in
             guard let item = metadata[note.id] else { return false }
-            return note.title == item.title && note.folder == item.folder && note.legacyCreatedAt == item.createdAt
-                && Set(note.assets.map(\.path)).count == note.assets.count
+            return NotesSyncExact.string(note.title, item.title) && NotesSyncExact.string(note.folder, item.folder)
+                && note.legacyCreatedAt == item.createdAt
+                && Set(note.assets.map { Data($0.path.utf8) }).count == note.assets.count
                 && note.assets.allSatisfy { NotesSyncExternalBinding.valid($0.path) && $0.data.count <= capabilities.maximumAssetBytes }
         }), externalByteCount(notes) <= capabilities.maximumBatchBytes else {
             throw NotesSyncExternalError.unsupportedCapabilities
@@ -303,24 +304,24 @@ extension NotesSyncEngine {
               receipt.completedAt.timeIntervalSince1970.isFinite,
               receipt.documents.count == operation.items.count,
               Set(receipt.documents.map(\.sourceID)) == Set(operation.items.map(\.sourceID)),
-              Set(receipt.documents.map { $0.reference.documentID }).count == receipt.documents.count,
-              Set(receipt.documents.map { $0.reference.nativeObjectID }).count == receipt.documents.count else {
+              Set(receipt.documents.map { Data($0.reference.documentID.utf8) }).count == receipt.documents.count,
+              Set(receipt.documents.map { Data($0.reference.nativeObjectID.utf8) }).count == receipt.documents.count else {
             throw NotesSyncExternalError.invalidReceipt
         }
         let expected = Dictionary(uniqueKeysWithValues: operation.items.map { ($0.sourceID, $0) })
         for document in receipt.documents {
             guard let item = expected[document.sourceID], document.sourceHash == item.sourceHash,
                   document.reference.isValid, document.assets.count == item.assets.count,
-                  Set(document.assets.map(\.sourceAlias)).count == document.assets.count else { throw NotesSyncExternalError.invalidReceipt }
+                  Set(document.assets.map { Data($0.sourceAlias.utf8) }).count == document.assets.count else { throw NotesSyncExternalError.invalidReceipt }
             if let previous = item.previous {
-                guard document.reference.documentID == previous.documentID,
-                      document.reference.nativeObjectID == previous.nativeObjectID,
-                      document.reference.projectionID == previous.projectionID,
+                guard NotesSyncExact.string(document.reference.documentID, previous.documentID),
+                      NotesSyncExact.string(document.reference.nativeObjectID, previous.nativeObjectID),
+                      NotesSyncExact.string(document.reference.projectionID, previous.projectionID),
                       document.outcome != .created else { throw NotesSyncExternalError.invalidReceipt }
             }
-            let assets = Dictionary(uniqueKeysWithValues: document.assets.map { ($0.sourceAlias, $0) })
+            let assets = Dictionary(uniqueKeysWithValues: document.assets.map { (Data($0.sourceAlias.utf8), $0) })
             for asset in item.assets {
-                guard let observed = assets[asset.sourceAlias], observed.sha256 == asset.sha256,
+                guard let observed = assets[Data(asset.sourceAlias.utf8)], observed.sha256 == asset.sha256,
                       observed.byteCount == asset.byteCount, NotesSyncExternalBinding.valid(observed.nativeAssetID) else {
                     throw NotesSyncExternalError.invalidReceipt
                 }
@@ -352,8 +353,8 @@ extension NotesSyncEngine {
         let metadata = Dictionary(uniqueKeysWithValues: claim.items.map { ($0.identity, $0) })
         for document in receipt.documents {
             guard !links.contains(where: { $0.key != document.sourceID
-                && ($0.value.reference.documentID == document.reference.documentID
-                    || $0.value.reference.nativeObjectID == document.reference.nativeObjectID) }) else {
+                && (NotesSyncExact.string($0.value.reference.documentID, document.reference.documentID)
+                    || NotesSyncExact.string($0.value.reference.nativeObjectID, document.reference.nativeObjectID)) }) else {
                 throw NotesSyncExternalError.invalidReceipt
             }
             links[document.sourceID] = .init(reference: document.reference, sourceHash: document.sourceHash,
