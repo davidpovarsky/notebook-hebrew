@@ -65,3 +65,26 @@ Three missing actionable SDK subtasks were created under parent `122105762863913
 - Original Hanlin MiniApps runtime: `1221060611704925`.
 
 Each links P1, PRO-03 MASTER and UD-G2, with accepted component evidence separated from outstanding native/product/physical gates. A read-only review of NotebookUnifiedDocuments found a read-only selection precedence concern; the owner confirmed its correction and focused case. A read-only review of Nextcloud manager/UI/localization/tests at `89ed5328c7632b98cd81a28f5e0069552c62da65` found no blocking issue. That review ran no tests and did not edit owner files; the root/native owner owns the two Nextcloud tests.
+
+## Integration update — 2026-12-01
+
+The converter-exposure requirement in item 2 above is now complete.
+`NotebookAppleNotesImport` was added in
+`5abd0d2a25f350dda3dd9c1c20e07d76559d1ad9` and integrated in root candidate
+`e1377cc254eec70c45231b28285c4273b6268164`. Its public
+`readExport(at:)` and `convertBatch(_:items:files:)` methods delegate to the
+original `AppleNotesSyncExports.read` and `AppleNotesSyncEngine.batchNotes`.
+Hosts can reuse that implementation through NotebookKit; no parser, importer,
+storage implementation or synchronization loop was copied. See the
+[public import API and host example](../../../../Documentation/Notebook-Apple-Notes-Import-SDK.md).
+
+The native acceptance owner reported the integrated `e1377cc` iOS incremental
+compile PASS at 2026-12-01T16:08:14Z, log SHA-256
+`ceb21c2b78296a24d309c8e5f578e7d9b2d5a861896514d22c2efc1da65bd735`.
+This closes the facade's compilation gate without rerunning parser or large
+inventory tests. The earlier test history and counts above remain unchanged.
+
+Atomic native source binding/recovery, provider asset capabilities and mounted
+shared Apple Notes/physical-device acceptance remain open integration gates.
+The public facade and this compile receipt do not establish live shared-provider
+acceptance.
