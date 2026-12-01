@@ -106,6 +106,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     /// The caller owns/reuses the request if acknowledgement of creation is lost.
     public func create(_ request: NotebookEditorCreateRequest,
                        discardingUnsavedChanges: Bool = false) async throws {
+        guard !configuration.isReadOnly else { throw NotebookEditorError.readOnly }
         try prepareToOpen(discardingUnsavedChanges: discardingUnsavedChanges)
         isBusy = true
         isLoadingDocument = true
@@ -145,7 +146,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
             guard saved.documentID == request.baseline.documentID,
                   saved.projectionID == request.baseline.projectionID,
                   saved.syntax == request.baseline.syntax,
-                  !saved.revision.isEmpty,
+                  !saved.revision.isEmpty, saved.revision != request.baseline.revision,
                   saved.source == (request.changes.source ?? request.baseline.source),
                   saved.title == (request.changes.title ?? request.baseline.title) else {
                 throw NotebookEditorError.invalidStorageResponse

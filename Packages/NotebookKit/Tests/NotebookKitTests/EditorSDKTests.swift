@@ -172,7 +172,7 @@ final class EditorSDKTests: XCTestCase {
         editor.controller.perform(.bold)
         XCTAssertEqual(editor.source, "text")
         editor.controller.perform(.italic)
-        XCTAssertEqual(editor.source, "*text*")
+        XCTAssertEqual(editor.source, "_text_")
     }
 
     func testSelectionEventsAndCancellationKeepSourceCoordinates() async throws {
@@ -218,6 +218,40 @@ final class EditorSDKTests: XCTestCase {
         mount.layoutSubtreeIfNeeded()
     }
 
+    func testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused() async throws {
+        _ = NSApplication.shared
+        let store = EditorSDKStore(fixture())
+        let editor = NotebookEditorSession(storage: store)
+        let request = NotebookEditorCreateRequest(title: "חדש", source: "תוכן", syntax: .asciidoc,
+            opaqueContext: Data([7, 8, 9]))
+        try await editor.create(request)
+        XCTAssertEqual(editor.document?.documentID, request.operationID.uuidString)
+        XCTAssertEqual(editor.source, "תוכן")
+        XCTAssertEqual(editor.document?.opaqueState, request.opaqueContext)
+        XCTAssertEqual(editor.controller.syntax, .asciidoc)
+        editor.configuration.isReadOnly = true
+        do { try await editor.create(.init(title: "Forbidden")); XCTFail("Read-only create") }
+        catch { XCTAssertEqual(error as? NotebookEditorError, .readOnly) }
+        XCTAssertEqual(editor.document?.documentID, request.operationID.uuidString)
+    }
+
+    func testInvalidAcknowledgementCannotReplaceDocumentIdentity() async throws {
+        let store = EditorSDKStore(fixture(source: "A"))
+        let editor = try await session(store)
+        try append("B", to: editor)
+        store.corruptsNextReply = true
+        do { _ = try await editor.save(); XCTFail("Invalid ACK") }
+        catch { XCTAssertEqual(error as? NotebookEditorError, .invalidStorageResponse) }
+        XCTAssertEqual(editor.source, "AB")
+        XCTAssertEqual(editor.document?.revision, "v1")
+        XCTAssertEqual(editor.document?.projectionID, "block-42")
+        XCTAssertTrue(editor.hasUnacknowledgedSave)
+        _ = try await editor.save()
+        XCTAssertEqual(editor.document?.revision, "v2")
+        XCTAssertEqual(store.writeCount, 1)
+        XCTAssertEqual(store.requests[0].operationID, store.requests[1].operationID)
+    }
+
     private func waitForSave(_ store: EditorSDKStore) async {
         for _ in 0..<1000 {
             if store.saveGate != nil { return }
@@ -239,6 +273,7 @@ private final class EditorSDKStore: NotebookEditorStorage {
     var suspendsSaves = false
     var suspendsLoads = false
     var losesNextAcknowledgement = false
+    var corruptsNextReply = false
     var saveGate: CheckedContinuation<Void, Never>?
     var loadGate: CheckedContinuation<NotebookEditorDocument, Error>?
     private var receipts: [UUID: NotebookEditorDocument] = [:]
@@ -271,6 +306,10 @@ private final class EditorSDKStore: NotebookEditorStorage {
             syntax: basedOn.syntax, assetBaseURL: basedOn.assetBaseURL, opaqueState: basedOn.opaqueState,
             capabilities: basedOn.capabilities)
         receipts[changes.operationID] = current
+        if corruptsNextReply {
+            corruptsNextReply = false
+            return NotebookEditorDocument(documentID: current.documentID, projectionID: "wrong-block", revision: current.revision, title: current.title, source: current.source)
+        }
         if losesNextAcknowledgement {
             losesNextAcknowledgement = false
             throw URLError(.networkConnectionLost)
