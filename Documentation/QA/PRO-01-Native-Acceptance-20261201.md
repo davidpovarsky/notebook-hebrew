@@ -148,7 +148,7 @@ Only this worker's simulator `51231720-0D9C-4B0A-9B0B-26D842FB3E3F` was parked, 
 
 The current warm DerivedData now contains **402f4c3**, including the canonical 9c test correction. It no longer provides the historical e137/9c app binaries. Keep the two accepted English/Hebrew UI results attributed to e137 and the failed startup attributed to 9c; **no UI pass is claimed for 402**.
 
-After PRO-03 establishes a responsive, owned simulator and a matching Xcode/iOS runtime, verify all four product hashes in [402 artifact-bindings.json](PRO-01-Native-Acceptance-20261201-Evidence/Final-App/402f4c3/artifact-bindings.json): the xctestrun, Notebook executable, NotebookKit framework and NotebookUITests executable. The live matching xctestrun is:
+After the PRO-01 native acceptance owner establishes a responsive, owned simulator and a matching Xcode/iOS runtime, verify all four product hashes in [402 artifact-bindings.json](PRO-01-Native-Acceptance-20261201-Evidence/Final-App/402f4c3/artifact-bindings.json): the xctestrun, Notebook executable, NotebookKit framework and NotebookUITests executable. The live matching xctestrun is:
 
 ```text
 /Users/m1/caches/managed/derived/bb927e43bab4515a7281b904/Build/Products/NotebookUITests_iphonesimulator27.0-arm64.xctestrun
@@ -261,4 +261,4 @@ The complete matching 402 app/framework/UI-test/xctestrun closure, build XCResul
 
 See [Archive-402f4c3](PRO-01-Native-Acceptance-20261201-Evidence/Archive-402f4c3/) for the original archive/copy receipts, complete payload manifest, restore instructions and scoped driver. This closure preserves actual binaries independently of the mutable warm cache; it is not merely a list of hashes pointing at that cache.
 
-The terminal [native-lane-completion.json](PRO-01-Native-Acceptance-20261201-Evidence/Final-App/402f4c3/native-lane-completion.json) confirms all five owned Notes/build/archive runner and child PIDs were absent. No UI, simulator command, Shortcuts run or native Notes producer was dispatched in this follow-up. The previously parked simulator was not touched. PRO-03 retains integration, release and remaining acceptance ownership.
+The terminal [native-lane-completion.json](PRO-01-Native-Acceptance-20261201-Evidence/Final-App/402f4c3/native-lane-completion.json) confirms all five owned Notes/build/archive runner and child PIDs were absent. No UI, simulator command, Shortcuts run or native Notes producer was dispatched in this follow-up. The previously parked simulator was not touched. PRO-03 retains integration and release ownership. PRO-01 native acceptance retains the cancellation UI and S07 gates; device/provider acceptance remains assigned explicitly in the main handoff.
