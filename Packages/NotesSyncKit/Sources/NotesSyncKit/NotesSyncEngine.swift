@@ -80,6 +80,8 @@ public actor NotesSyncEngine {
     public struct State: Codable {
         public var version = 1
         public var sourceID: String?
+        // Only present in an interrupted v2 checkpoint. A completed state remains v1.
+        fileprivate var entryJournalID: UUID?
         public var entries: [String: Entry] = [:]
         public var completedRuns: [String: String] = [:]
         public var completedReceipts: [String: Receipt]?
@@ -156,11 +158,60 @@ public actor NotesSyncEngine {
     private var stateURL: URL { stateFolder.appendingPathComponent("state.json") }
     private var journalURL: URL { stateFolder.appendingPathComponent("pending.json") }
 
+    // Under the destination flock, this sidecar describes the already published entries in
+    // one window. pending.json still protects the single file write that may be in flight.
+    private struct EntryJournal: Codable {
+        var id = UUID()
+        var entries: [String: Entry] = [:]
+    }
+    private static let entryWindowSize = 100
+    private var entryJournalURL: URL { stateFolder.appendingPathComponent("entry-window.json") }
+
     private func load() throws -> State {
         guard fm.fileExists(atPath: stateURL.path) else { return State() }
-        let state = try JSONDecoder().decode(State.self, from: Data(contentsOf: stateURL))
-        guard state.version == 1 else { throw Failure.invalid(NotesSyncText.text("The sync data was created by a newer version.")) }
+        var state = try JSONDecoder().decode(State.self, from: Data(contentsOf: stateURL))
+        if state.version == 1 && state.entryJournalID == nil { return state }
+        guard state.version == 2, let id = state.entryJournalID else {
+            throw Failure.invalid(NotesSyncText.text("The sync data was created by a newer version."))
+        }
+        let window = try JSONDecoder().decode(EntryJournal.self, from: Data(contentsOf: entryJournalURL))
+        guard window.id == id, window.entries.count <= Self.entryWindowSize else {
+            throw Failure.invalid(NotesSyncText.text("The sync entry journal does not match its checkpoint."))
+        }
+        state.entries.merge(window.entries) { _, published in published }
+        state.version = 1
+        state.entryJournalID = nil
+        try finishWindow(state)
         return state
+    }
+
+    private func beginWindow(_ state: State) throws -> EntryJournal {
+        let window = EntryJournal()
+        try NotesSyncDurableFile.write(JSONEncoder().encode(window), to: entryJournalURL)
+        // Publish the binding before any note mutation. Earlier clients reject this transient
+        // version instead of editing a stale v1 snapshot after an interrupted window.
+        var checkpoint = state
+        checkpoint.version = 2
+        checkpoint.entryJournalID = window.id
+        try store(checkpoint)
+        return window
+    }
+
+    private func finishWindow(_ state: State) throws {
+        // A crash after the atomic v1 checkpoint leaves an unreferenced sidecar. A future
+        // window replaces it only after the previous snapshot has become authoritative.
+        try store(state)
+        try fm.removeItem(at: entryJournalURL)
+    }
+
+    private func publish(_ entry: Entry, id: String, state: inout State, window: inout EntryJournal?) throws {
+        state.entries[id] = entry
+        if window != nil {
+            window?.entries[id] = entry
+            try NotesSyncDurableFile.write(JSONEncoder().encode(window), to: entryJournalURL)
+        } else {
+            try store(state)
+        }
     }
 
     private func store(_ state: State) throws {
@@ -261,6 +312,11 @@ public actor NotesSyncEngine {
     }
 
     private func recover(_ state: inout State) throws {
+        var window: EntryJournal?
+        try recover(&state, window: &window)
+    }
+
+    private func recover(_ state: inout State, window: inout EntryJournal?) throws {
         guard fm.fileExists(atPath: journalURL.path) else { return }
         var journal = try JSONDecoder().decode(Journal.self, from: Data(contentsOf: journalURL))
         let incoming = Self.hash(journal.data)
@@ -304,18 +360,17 @@ public actor NotesSyncEngine {
             if let error { throw error }
             if let failure { throw failure }
         }
-        state.entries[journal.id] = journal.stateEntry ?? journal.entry
-        try store(state)
+        try publish(journal.stateEntry ?? journal.entry, id: journal.id, state: &state, window: &window)
         try fm.removeItem(at: journalURL)
     }
 
     private func commit(id: String, entry: Entry, data: Data, expected: String?,
                         previousPath: String? = nil, previousHash: String? = nil,
-                        stateEntry: Entry? = nil, state: inout State) throws {
+                        stateEntry: Entry? = nil, state: inout State, window: inout EntryJournal?) throws {
         let journal = Journal(id: id, entry: entry, data: data, expectedHash: expected,
                               previousPath: previousPath, previousHash: previousHash, stateEntry: stateEntry)
         try NotesSyncDurableFile.write(JSONEncoder().encode(journal), to: journalURL)
-        try recover(&state)
+        try recover(&state, window: &window)
     }
 
     private func path(for note: Note, suffix: String = "") -> String {
@@ -419,8 +474,16 @@ public actor NotesSyncEngine {
             }
             state.ambiguousCreationDates = Array(Set(state.ambiguousCreationDates ?? [])
                 .union(identitiesByDate.filter { $0.value.count > 1 }.keys))
-            try store(state) // Bind the source before any journal can survive an interrupted first run.
-            for note in snapshot.notes {
+            // Bind the source and ambiguity metadata before publishing any file. A one-note
+            // import retains its existing v1 write path. Larger snapshots compact every 100 notes.
+            var window: EntryJournal?
+            if snapshot.notes.count > 1 { window = try beginWindow(state) }
+            else { try store(state) }
+            for (index, note) in snapshot.notes.enumerated() {
+                if index > 0 && index.isMultiple(of: Self.entryWindowSize) {
+                    try finishWindow(state)
+                    window = try beginWindow(state)
+                }
                 try Task.checkCancellation()
                 let old = state.entries[note.id]
                 let folder = note.folder.split(separator: "/").map { Self.safeComponent(String($0)) }.joined(separator: "/")
@@ -443,12 +506,13 @@ public actor NotesSyncEngine {
                             let incoming = Entry(path: conflict, importedHash: incomingHash, remoteHash: remoteHash,
                                                  sourceTitle: note.title, sourceFolder: note.folder, legacyCreatedAt: note.legacyCreatedAt)
                             try commit(id: note.id, entry: incoming, data: data, expected: nil,
-                                       stateEntry: kept, state: &state)
+                                       stateEntry: kept, state: &state, window: &window)
                             receipt.conflicts += 1
-                        } else { receipt.unchanged += 1 }
-                        kept.remoteHash = remoteHash
-                        state.entries[note.id] = kept
-                        try store(state)
+                        } else {
+                            receipt.unchanged += 1
+                            kept.remoteHash = remoteHash
+                            try publish(kept, id: note.id, state: &state, window: &window)
+                        }
                         continue
                     }
                     let desired = path(for: note)
@@ -458,7 +522,7 @@ public actor NotesSyncEngine {
                     let entry = Entry(path: target, importedHash: incomingHash, remoteHash: remoteHash,
                                       sourceTitle: note.title, sourceFolder: note.folder, legacyCreatedAt: note.legacyCreatedAt)
                     try commit(id: note.id, entry: entry, data: data, expected: target == old.path ? existing : nil,
-                               previousPath: target != old.path ? old.path : nil, previousHash: old.importedHash, state: &state)
+                               previousPath: target != old.path ? old.path : nil, previousHash: old.importedHash, state: &state, window: &window)
                     if target != old.path { receipt.renamed += 1 }
                     if existing != incomingHash { receipt.updated += 1 }
                     else if target == old.path { receipt.unchanged += 1 }
@@ -466,7 +530,7 @@ public actor NotesSyncEngine {
                     let target = try available(path(for: note), id: note.id)
                     let entry = Entry(path: target, importedHash: incomingHash, remoteHash: remoteHash,
                                       sourceTitle: note.title, sourceFolder: note.folder, legacyCreatedAt: note.legacyCreatedAt)
-                    try commit(id: note.id, entry: entry, data: data, expected: nil, state: &state)
+                    try commit(id: note.id, entry: entry, data: data, expected: nil, state: &state, window: &window)
                     receipt.created += 1
                 }
             }
@@ -482,7 +546,8 @@ public actor NotesSyncEngine {
                 state.completedRuns = [snapshot.runID: snapshotHash]
                 state.completedReceipts = [snapshot.runID: receipt]
             }
-            try store(state)
+            if window != nil { try finishWindow(state) }
+            else { try store(state) }
             return receipt
     }
 

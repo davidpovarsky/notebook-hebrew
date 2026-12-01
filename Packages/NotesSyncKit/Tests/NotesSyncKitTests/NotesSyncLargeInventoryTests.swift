@@ -10,10 +10,12 @@ final class NotesSyncLargeInventoryTests: XCTestCase {
             throw XCTSkip("Opt in with NOTES_SYNC_RUN_LARGE_STRESS=1 for the bounded 10,000-write stress gate.")
         }
         let started = Date()
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("notes-sdk-large-" + UUID().uuidString)
+        let retainedParent = ProcessInfo.processInfo.environment["NOTES_SYNC_STRESS_FIXTURE_PARENT"]
+        let parent = retainedParent.map { URL(fileURLWithPath: $0, isDirectory: true) } ?? FileManager.default.temporaryDirectory
+        let root = parent.appendingPathComponent("notes-sdk-large-" + UUID().uuidString)
         let destination = root.appendingPathComponent("Notes"), state = root.appendingPathComponent("State")
         try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
-        addTeardownBlock { try? FileManager.default.removeItem(at: root) }
+        if retainedParent == nil { addTeardownBlock { try FileManager.default.removeItem(at: root) } }
         let engine = NotesSyncEngine(destination: destination, stateFolder: state, normalizer: { text, _, _ in text })
         let manifest = (0..<10_000).map {
             NotesSyncManifestItem(title: String(format: "Stress %05d", $0), folder: "QA",
@@ -79,6 +81,7 @@ final class NotesSyncLargeInventoryTests: XCTestCase {
         let sorted = batchSeconds.sorted()
         let receipt: [String: Any] = [
             "gate": "10000 actual synthetic note writes",
+            "fixture": root.path,
             "notes": total,
             "batches": rounds,
             "finalFiles": before.count,
