@@ -189,6 +189,7 @@ public struct AppleNotesSyncSettings: View {
         .alert(text("Apple Notes Sync"), isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button(text("OK")) { message = nil }
         } message: { Text(message ?? "") }
+        .onChange(of: selection) { _, _ in appendText = "" }
         .task(id: selection) {
             try? await refreshPending()
             if let progress = try? await service.refreshBatchProgress() { await presentation.update(progress) }
