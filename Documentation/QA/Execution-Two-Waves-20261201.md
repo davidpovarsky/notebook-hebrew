@@ -34,7 +34,7 @@ A task's implementation wave does not waive its device acceptance.
 
 | Task | Wave | Owner/model | Classification at dispatch | Remaining scope |
 | --- | --- | --- | --- | --- |
-| [P1 — Notebook × Pinkha: אחסון מסמכים משותף ללא E2EE (ענפי ניסוי נפרדים)](https://app.asana.com/0/0/1221023840458267) | 1 | notebook_shared_storage — GPT-6.2 Astra High | IMPLEMENT_GAP | שימור ושילוב rich/recovery בצד Notebook בענף ניסוי, בדיקות native ממוקדות. שינויי Pinkha/Anytype וקבלת שני מוצרים דורשים בעלי שיחות Desktop עצמאיות לפי מדיניות HQ; אינם מסורים לתת-סוכן. |
+| [P1 — Notebook × Pinkha: אחסון מסמכים משותף ללא E2EE (ענפי ניסוי נפרדים)](https://app.asana.com/0/0/1221023840458267) | 1 | notebook_shared_storage — GPT-6.2 Astra High | IMPLEMENT_GAP | P1 across Notebook and Pinkha/Anytype in isolated experimental worktrees, including remaining runtime/identity/assets/macOS/network/migration acceptance. The owner explicitly authorized built-in subagents for the Pinkha side of this request. The first Notebook increment passed 49 checks; physical-device gates remain open. |
 | [S11 — קבלת גרסת TestFlight באייפד פיזי וסגירת שערי המשימה](https://app.asana.com/0/0/1220975988582793) | 2 | השיחה הראשית — תיאום קבלה; משתמש — התקנה והרשאות במכשיר | BLOCKED_EXTERNAL | המשתמש אישר בשיחה ב-01.12.2026 שאין מכשיר זמין כרגע. יש להשאיר פתוח את 26 תרחישי TestFlight/iPad/רקע/נעילה; מסירת IPA או סימולטור אינה ביצוע קבלה. |
 | [S03 — אחסון checkpoint עמיד, ACK ו-replay בטוח](https://app.asana.com/0/0/1220975988549833) | 1 | notebook_release — GPT-6.2 Sol High | VERIFY_REGRESSION | שימוש חוזר בשתי בדיקות checkpoint שעברו על 1e6; השלמת קיצור 127 פעולות, הרצה תואמת וקריאה מאוחרת. force quit/reboot/הרשאות פיזיים יישארו פתוחים עד מכשיר. |
 | [S07 — דו-כיווניות בטוחה במנות ושימור outbox](https://app.asana.com/0/0/1220975988539945) | 1 | notebook_release — GPT-6.2 Sol High | VERIFY_REGRESSION | שימוש חוזר בראיות Append ו-marker יחיד; השלמת בדיקות הפרעת כתיבה/ACK אפשריות ב-Mac, תוך שימור תורים ומצבי כתיבה לא ודאיים. |
@@ -84,12 +84,21 @@ A synthetic WebDAV test is not actual Nextcloud File Provider acceptance.
 No new account, password, provider configuration or permission is assumed.
 No personal Notes or existing user data may be used as a fixture.
 
-P1 spans Pinkha/Anytype, where the owner's HQ policy requires independently
-visible top-level Desktop chats, verified UUIDs and ASSIGN/ACK. A nested Notebook
-worker is not authorized to edit those repositories. This lane finishes the
-Notebook experiment within the existing public runtime contract and records the
-remaining cross-product owner/runtime/app/identity/network/migration gates.
-It does not claim full P1 completion from component or HTTP tests.
+P1 spans Pinkha/Anytype. After the coordinator raised the earlier HQ top-level-chat
+rule, the owner explicitly instructed this conversation to use Codex built-in
+subagents and continue. For this request that later instruction overrides the
+owner's earlier top-level-only restriction. The Astra lane now owns the remaining
+P1 implementation in both repositories and the necessary isolated runtime work.
+Authentication, signatures, ACL, TLS, synthetic stores, preservation and release
+isolation remain required. No extra Desktop chat is needed for this assignment.
+
+The first Notebook increment is accepted: tested product source
+`cc3d9d6c77da167db7f714d7e9309d297c935f35`, published source and report
+`17efb292791d0c0f0bc5f94e47ba0e74c0b43735`. All 49 component/editor checks and
+a generic iOS NotebookKit build passed. The 171,734-byte evidence bundle with
+SHA-256 `26ebb0f7a66ea7159c90fb759ad5cf0afd01a172050bacedb5251aacdb29cc04`
+was verified in the encrypted archive. This does not close P1's remaining full
+product/identity/assets/network/migration/device acceptance.
 
 ## Closing rules
 
