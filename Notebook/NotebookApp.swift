@@ -1,6 +1,7 @@
 import AppIntents
 import NotebookKit
 import NotebookTorahIntegration
+import NotebookHanlinIntegration
 import SwiftUI
 
 @main
@@ -17,11 +18,11 @@ struct NotebookApp: App {
         NotesSyncHostIntegration.install()
         #endif
         // Creates the original source owner; network work begins only after a source action.
-        try? NotebookWorkspaceTorahHost.shared.installSefariaIfNeeded()
+        try? NotebookWorkspaceTorahHost.shared.installSharedSourcesIfNeeded(makeAI: NotebookHanlinWorkspace.makeAI)
         NotebookShortcuts.updateAppShortcutParameters()
     }
 
     var body: some Scene {
-        NotebookScene(workspaceExtension: torahHost.workspaceExtension)
+        NotebookScene(workspaceExtension: NotebookHanlinWorkspace.workspaceExtension(torahHost: torahHost))
     }
 }

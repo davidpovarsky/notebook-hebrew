@@ -19,6 +19,16 @@ public struct NotebookWorkspaceExtension {
         self.decorate = { AnyView(decorate($0, $1)) }
     }
 
+    /// Compose an additional native root surface without replacing the original
+    /// editor action, existing decoration or Workspace controller.
+    public func decoratingRoot<Decorated: View>(
+        @ViewBuilder _ additional: @escaping @MainActor (AnyView, Workspace) -> Decorated
+    ) -> NotebookWorkspaceExtension {
+        NotebookWorkspaceExtension(title: title, systemImage: systemImage, onInvoke: invoke) { content, workspace in
+            additional(self.root(content, workspace: workspace), workspace)
+        }
+    }
+
     func perform(in workspace: Workspace) {
         do { invoke(.success(try workspace.captureNativeSelection())) }
         catch { invoke(.failure(error as? NotebookWorkspaceEditError ?? .noActiveNote)) }

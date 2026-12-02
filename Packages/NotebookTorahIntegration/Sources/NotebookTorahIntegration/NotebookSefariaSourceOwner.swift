@@ -27,28 +27,8 @@ public final class NotebookSefariaSourceOwner {
         return NotebookWorkspaceTorahRuntime(repository: repository, configuration: configuration,
             onlineSourceName: String(localized: "Sefaria", bundle: .module),
             resolveSource: { [weak self] query in
-                try NotebookSefariaSourceOwner.requireCurrent(self)
-                let resolved = try await workspace.resolveReference(query, providerID: "sefaria")
-                try NotebookSefariaSourceOwner.requireCurrent(self)
-                let reference: String
-                if resolved.isEmbeddableSource {
-                    reference = resolved.canonical
-                } else if let section = resolved.firstAvailableSectionRef, !section.isEmpty {
-                    reference = section
-                } else {
-                    throw TorahError.referenceTooBroad
-                }
-                // The original provider returns the section boundary. No colon
-                // splitting or guessed segment identity is introduced here.
-                let document = try await repository.document(for: reference, providerID: "sefaria")
-                try NotebookSefariaSourceOwner.requireCurrent(self)
-                let preferred = document.segments.first(where: {
-                    $0.canonicalRef.utf8.elementsEqual(resolved.canonical.utf8)
-                })?.canonicalRef
-                return TorahInspectorSelection(providerID: document.providerID,
-                    canonicalRef: document.sectionRef, preferredSegmentRef: preferred,
-                    scope: preferred == nil ? .section : .segment,
-                    displayMetadata: .init(english: resolved.labelEn, hebrew: resolved.labelHe))
+                try await NotebookSourceResolver.resolve(query, providerID: "sefaria", workspace: workspace,
+                    repository: repository, validate: { try NotebookSefariaSourceOwner.requireCurrent(self) })
             }, validateHost: { [weak self] in
                 guard let self else { throw NotebookTorahFailure.unavailable }
                 try self.validate()

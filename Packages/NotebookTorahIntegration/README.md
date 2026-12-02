@@ -19,34 +19,41 @@ scope. Replacement uses the original controller's TextKit `replace` method and
 its unchanged Workspace delegate, `NoteDocument.typed`, coordinated save, conflict
 and recovery path. No second `NotebookEditorSession` is made for the main app.
 
-The app installs the original `AnytypeTorahWorkspace.sefaria()` source reader
-through `NotebookSefariaSourceOwner`; initialization performs no network request.
-The native action shows the online provider before requesting a reference. Only
-the user-entered reference is sent. Selected note text is never copied into that
-field. The original provider resolves the reference and supplies its section
-metadata, text, relationships and attribution. Default source browsing has no
-write callback or AI capability, so those actions are absent. It does not supply
-an artificial permission handler.
+The app now installs `NotebookSharedTorahSourceOwner`, using the same
+`PinkhaSharedTorahService` product as Pinkha. The existing source action presents
+an explicit Otzaria/on-device versus Sefaria/online picker. Only the typed source
+query is sent to Sefaria; selected note text is never copied into the field. The
+lookup sheet must actually dismiss before the original Inspector opens.
 
-The shared corpus/document composition owner can install its own
-`NotebookWorkspaceTorahRuntime` into `NotebookWorkspaceTorahHost.shared`. The
-registry initializer uses the actual shared Kit registry's read/links/topics and
-provider-returned canonical reference. Its default network policy is denied.
-The owner supplies its actual scope validator, shared insertion consent and
-canonical AI factory. None is inferred from a source citation or file URL.
-If source initialization fails or the runtime is removed, the app action displays a localized explicit
-unavailable message. It does not create a fake source provider, no-op chat, or
-always-allow authorization. Selected note text is not automatically transmitted.
+`PinkhaSharedTorah` delegates to the original PinkhaKit Sefaria client and the
+original Maktabah `OtzariaSharedZayitRuntime`. It resolves the existing
+`group.com.davidpovarsky.itorah` App Group and original production profile,
+verifies the real installation and original index opener, and retains one
+original runtime. There is no installer, private corpus fallback, SQL/index copy
+or new relation store. Without the original native artifact, an entitled
+container or a valid installation, local reading remains explicitly unavailable.
+It does not silently retry the query online. Sefaria remains independently usable.
 
-The existing Sefaria package is `anytype-swift/Modules/PinkhaKit` (product
-`PinkhaKit`): `AnytypeTorahWorkspace.sefaria()` and
-`TorahInspectorRepositoryFactory.make(workspace:)` are the original reusable
-reader, resolver and Inspector factory, without Anytype storage/UI dependencies.
-`SefariaTextProvider` already conforms to the shared Core `TextProvider`. The
-original application owner can supply these objects or register the same provider
-through the shared registry. A second HTTP or corpus implementation is not needed.
-Maktabah's `BackendCoordinator` remains original app code; sharing its corpus
-still requires its genuine engine/lease composition, never a copied SQLite reader.
+The original PinkhaKit manifest pins the reader to Maktabah
+`ea148d6551f5068b51070f07a0281affd05fdb92`, including the public original-read
+provenance encoder. A native job may set
+`OTZARIA_SHARED_CORPUS_ROOT` to that exact original checkout. Enabling the actual
+iOS Zayit product additionally requires the owner-verified package-relative
+`OTZARIA_ORIGINAL_ZAYIT_XCFRAMEWORK` artifact; absence and macOS do not claim
+native search capability. PRO-03 owns the signed entitlement/profile gate.
+
+The shared provider workspace installs its original provenance validator.
+Before a native quote insertion it decodes the provider envelope, reopens the
+exact edition/profile/generation through the live registry, and verifies source
+bytes and attribution. Sefaria exact-edition reads use its original provider and
+documented language-family/version selector. This is source validation, never
+native write permission or a durable mutation receipt.
+
+The owner can still install `NotebookWorkspaceTorahRuntime` with an actual
+common insertion-consent callback and canonical AI factory. Default source
+browsing supplies neither. `NotebookSefariaSourceOwner` remains available for
+existing source-only integrations; it and the shared owner use the same original
+`NotebookSourceResolver`, with provider-returned section metadata.
 
 `NotebookWorkspaceSelection.fileURL` is the original local file's identity. It is
 not represented as a Unified Documents logical ID or a durable native receipt.
@@ -62,6 +69,9 @@ account/workspace/scene/generation authority and `authorizeInsertion` from the
 host's common consent boundary. Never use an always-successful closure in a
 production host. The same host validator and consent must be used by the common
 Hanlin tool registry; this package is not a second external execution path.
+When supplying the shared corpus workspace, pass its `verifySourceTransfer`
+method through `verifyTransfer` so managed editor insertions also perform the
+original live provenance/edition check before their final native authorization.
 
 The native source action resolves a real source first, then calls
 `present(resolvedSource:)`. `currentContext()` is an explicit, bounded selection
@@ -105,19 +115,21 @@ containing `Modules/PinkhaKit`; this reuses the same environment binding as
 `NotebookUnifiedDocuments`. Its PinkhaKit manifest must have the same Kit pin or
 local override. Stage the original adjacent NotebookKit and NotesSyncKit as well.
 
-Nine focused native XCTest cases exercise actual Notebook editor replacement
+At the earlier immutable consumer checkpoint `ce690426a983665c0231729b9ccc79cf311164f0`,
+nine focused native XCTest cases passed for actual Notebook editor replacement
 with a storage boundary double: exact Hebrew quote and identity/opaque-state
 preservation, consent denial, changed selection, changed native revision, invented
 source rejection, revocation while the source provider awaits, cancellation while
 consent awaits, permanent owner retirement, and an exact source/selection round
 trip during consent that must not revive the earlier native intention. These tests do not substitute for
 real corpus, cross-app native runtime, real model tool, signed iPad or UI acceptance.
-Three additional focused `WorkspaceExtensionTests` in the original NotebookKit
+Three additional focused `WorkspaceExtensionTests` passed at the same checkpoint and in the original NotebookKit
 target cover source/selection round trips and an unchanged native selection
 notification. They test the transient scope fence, not a durable file revision.
 
-Pending with original owners: canonical embedded Hanlin mount contract and shared
-conversation pin; local shared-corpus/common authority installation and
-Unified Documents file mapping; persisted source relation;
-actual App Group entitlements; signed native/device acceptance and PRO-03 release.
+The shared-provider/picker change has not yet received its native validation
+receipt. Pending with original owners: canonical Notebook embedded Hanlin
+host/factory and shared conversation identity; Unified Documents file mapping;
+persisted source relation; the signed App Group/profile and native artifact
+admission; native/device acceptance and PRO-03 release.
 No unqualified test or product completion is claimed by adding this package.

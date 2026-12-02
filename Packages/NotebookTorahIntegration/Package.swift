@@ -36,6 +36,7 @@ let package = Package(
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
             .product(name: "TorahInspectorUI", package: "TorahInspectorKit"),
             .product(name: "PinkhaKit", package: "PinkhaKit"),
+            .product(name: "PinkhaSharedTorah", package: "PinkhaKit"),
         ], resources: [.process("Resources/Localization")]),
         .testTarget(name: "NotebookTorahIntegrationTests", dependencies: [
             "NotebookTorahIntegration",

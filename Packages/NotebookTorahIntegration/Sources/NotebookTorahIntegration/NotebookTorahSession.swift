@@ -42,6 +42,7 @@ public struct NotebookTorahInsertion: Sendable {
 public final class NotebookTorahSession {
     public typealias ValidateHost = @MainActor () throws -> Void
     public typealias AuthorizeInsertion = @MainActor (NotebookTorahEditorContext, TorahSourceTransfer) async throws -> Bool
+    public typealias VerifyTransfer = @MainActor (TorahSourceTransfer) async throws -> TorahSourceTransfer
 
     public let editor: NotebookEditorSession
     public let repository: TorahInspectorRepository
@@ -53,6 +54,7 @@ public final class NotebookTorahSession {
 
     @ObservationIgnored private let validateHost: ValidateHost
     @ObservationIgnored private let authorizeInsertion: AuthorizeInsertion
+    @ObservationIgnored private let verifyTransfer: VerifyTransfer?
     @ObservationIgnored private var capture: Capture?
     @ObservationIgnored private var insertionTask: Task<Void, Never>?
     private var isRetired = false
@@ -70,11 +72,13 @@ public final class NotebookTorahSession {
     /// host consent mechanism used by embedded and external tool dispatch.
     public init(editor: NotebookEditorSession, repository: TorahInspectorRepository,
                 validateHost: @escaping ValidateHost,
-                authorizeInsertion: @escaping AuthorizeInsertion) {
+                authorizeInsertion: @escaping AuthorizeInsertion,
+                verifyTransfer: VerifyTransfer? = nil) {
         self.editor = editor
         self.repository = repository
         self.validateHost = validateHost
         self.authorizeInsertion = authorizeInsertion
+        self.verifyTransfer = verifyTransfer
     }
 
     /// The source selection must come from an actual registered provider. The
@@ -133,6 +137,8 @@ public final class NotebookTorahSession {
         guard try await authorizeInsertion(captured.context, requested) else {
             throw NotebookTorahFailure.denied
         }
+        try validate(captured)
+        let requested = try await verifyTransfer?(requested) ?? requested
         try validate(captured)
         let verified = try await NotebookTorahQuoteVerifier.verify(requested, repository: repository)
         try validate(captured)

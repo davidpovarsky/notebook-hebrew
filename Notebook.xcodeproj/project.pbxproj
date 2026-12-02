@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F20300000000000000000003 /* NotebookHanlinIntegration in Frameworks */ = {isa = PBXBuildFile; productRef = F20300000000000000000002 /* NotebookHanlinIntegration */; };
 		F20200000000000000000003 /* NotebookTorahIntegration in Frameworks */ = {isa = PBXBuildFile; productRef = F20200000000000000000002 /* NotebookTorahIntegration */; };
 		F20000000000000000000001 /* iTorahShortcutsKit in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = F20000000000000000000002 /* iTorahShortcutsKit */; };
 		F10000000000000000000001 /* NotebookKit in Frameworks */ = {isa = PBXBuildFile; productRef = F10000000000000000000010 /* NotebookKit */; };
@@ -154,6 +155,7 @@
 			files = (
 				F10000000000000000000001 /* NotebookKit in Frameworks */,
 				F20200000000000000000003 /* NotebookTorahIntegration in Frameworks */,
+				F20300000000000000000003 /* NotebookHanlinIntegration in Frameworks */,
 				F20000000000000000000001 /* iTorahShortcutsKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -279,6 +281,7 @@
 			packageProductDependencies = (
 				F10000000000000000000010 /* NotebookKit */,
 				F20200000000000000000002 /* NotebookTorahIntegration */,
+				F20300000000000000000002 /* NotebookHanlinIntegration */,
 				F20000000000000000000002 /* iTorahShortcutsKit */,
 			);
 			productName = Notebook;
@@ -444,6 +447,7 @@
 			packageReferences = (
 				F1000000000000000000000F /* XCLocalSwiftPackageReference "Packages/NotebookKit" */,
 				F20200000000000000000001 /* XCLocalSwiftPackageReference "Packages/NotebookTorahIntegration" */,
+				F20300000000000000000001 /* XCLocalSwiftPackageReference "Packages/NotebookHanlinIntegration" */,
 				F20000000000000000000003 /* XCRemoteSwiftPackageReference "iTorahShortcutsKit" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -754,6 +758,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_OBJC_INTEROP_MODE[sdk=iphone*]" = objcxx;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -795,6 +800,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_OBJC_INTEROP_MODE[sdk=iphone*]" = objcxx;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -837,6 +843,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_OBJC_INTEROP_MODE[sdk=iphone*]" = objcxx;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1392,6 +1399,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		F20300000000000000000001 /* XCLocalSwiftPackageReference "Packages/NotebookHanlinIntegration" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/NotebookHanlinIntegration;
+		};
 		F20200000000000000000001 /* XCLocalSwiftPackageReference "Packages/NotebookTorahIntegration" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/NotebookTorahIntegration;
@@ -1411,6 +1422,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		F20300000000000000000002 /* NotebookHanlinIntegration */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F20300000000000000000001 /* XCLocalSwiftPackageReference "Packages/NotebookHanlinIntegration" */;
+			productName = NotebookHanlinIntegration;
+		};
 		F20200000000000000000002 /* NotebookTorahIntegration */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = F20200000000000000000001 /* XCLocalSwiftPackageReference "Packages/NotebookTorahIntegration" */;
