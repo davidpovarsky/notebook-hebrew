@@ -3,6 +3,25 @@ import NotebookCapture
 import XCTest
 
 final class NotesSyncActivityPublicationTests: XCTestCase {
+    func testOnlyAnUnfinishedWriterHasAStaleDeadline() {
+        let updatedAt = Date(timeIntervalSince1970: 1_000)
+        var state = NotesSyncViewState(
+            sessionID: "synthetic-session", batchID: nil, leaseEpoch: 3,
+            phase: "waitingNext", committedCount: 100, totalCount: 201,
+            batchNumber: 1, updatedAt: updatedAt, canResume: true, errorCode: nil)
+        XCTAssertNil(state.staleDeadline)
+        XCTAssertFalse(state.isStale)
+        state.phase = "paused"
+        XCTAssertNil(state.staleDeadline)
+        state.phase = "committing"
+        XCTAssertEqual(state.staleDeadline, updatedAt.addingTimeInterval(90))
+        state.phase = "waitingNext"
+        state.cancelRequested = true
+        XCTAssertEqual(state.staleDeadline, updatedAt.addingTimeInterval(90))
+        state.phase = "cancelled"
+        XCTAssertNil(state.staleDeadline)
+    }
+
     func testNewLeasePublishesImmediatelyWhileHeartbeatRemainsThrottled() {
         let publishedAt = Date(timeIntervalSince1970: 1_000)
         let previous = NotesSyncViewState(

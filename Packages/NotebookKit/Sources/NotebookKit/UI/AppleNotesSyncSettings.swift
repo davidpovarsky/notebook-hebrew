@@ -13,17 +13,24 @@ public struct AppleNotesSyncSettings: View {
     @State private var choosingDestination = false
     @State private var showingFolderPicker = false
     @State private var pending: [AppleNotesSyncEngine.Outbound] = []
+    @State private var undoableIDs: Set<String> = []
+    @State private var outgoingClaim: NotesSyncEngine.OutboundClaim?
+    @State private var outboxDestination: String?
     @State private var currentSourceID: String?
     @State private var appendText = ""
     @State private var message: String?
     @State private var queues = false
-    @State private var confirmingRecovery = false
-    @State private var confirmingBatchRecovery = false
+    @State private var sendRecoveryControl: SendRecoveryControl?
+    @State private var batchRecoveryControl: BatchControl?
     @State private var cancellationControl: BatchControl?
     @State private var cancellationRetirementControl: BatchControl?
     @State private var cancelledRestartControl: BatchControl?
     @State private var showingAdvanced = false
     private let shortcutURL = URL(string: "shortcuts://run-shortcut?name=Notebook%20Notes%20Sync")!
+    private struct SendRecoveryControl {
+        let destination: String
+        let claim: NotesSyncEngine.OutboundClaim
+    }
     private struct BatchControl {
         let destination: String
         let progress: NotesSyncViewState
@@ -31,6 +38,10 @@ public struct AppleNotesSyncSettings: View {
     private struct Selection: Hashable {
         let destination: String
         let note: URL?
+    }
+    private struct OutboxSelection: Equatable {
+        let selection: Selection
+        let revision: Int
     }
     private var selection: Selection {
         Selection(destination: service.destinationIdentifier, note: workspace.currentURL)
@@ -146,7 +157,29 @@ public struct AppleNotesSyncSettings: View {
                     if !pending.isEmpty {
                         DisclosureGroup(text("Queued changes") + " (\(pending.count))") {
                             ForEach(pending) { operation in
-                                LabeledContent(operation.title, value: operation.kind == .create ? text("Create") : text("Append"))
+                                LabeledContent(operation.title) {
+                                    HStack {
+                                        Text(operation.kind == .create ? text("Create") : text("Append"))
+                                        if undoableIDs.contains(operation.id) {
+                                            Button {
+                                                guard let destination = outboxDestination else { return }
+                                                perform {
+                                                    do {
+                                                        try await service.withdrawPendingChange(operation.id, destination: destination)
+                                                    } catch {
+                                                        try? await refreshPending()
+                                                        throw error
+                                                    }
+                                                }
+                                            } label: {
+                                                Label(text("Undo queued change"), systemImage: "arrow.uturn.backward")
+                                                    .labelStyle(.iconOnly)
+                                            }
+                                            .buttonStyle(.borderless)
+                                            .disabled(queues || service.isRunning)
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -179,10 +212,14 @@ public struct AppleNotesSyncSettings: View {
                             .accessibilityIdentifier("notesSync.finishCancellation")
                     } else if let progress = presentation.progress,
                               progress.isWriting || progress.phase == "stale" || progress.phase == "blocked" {
-                        Button(text("Recover interrupted batch")) { confirmingBatchRecovery = true }.disabled(queues || service.isRunning)
+                        Button(text("Recover interrupted batch")) {
+                            batchRecoveryControl = BatchControl(destination: service.destinationIdentifier, progress: progress)
+                        }.disabled(queues || service.isRunning)
                     }
-                    if !pending.isEmpty {
-                        Button(text("Resume interrupted send")) { confirmingRecovery = true }.disabled(queues || service.isRunning)
+                    if let outgoingClaim, let outboxDestination {
+                        Button(text("Resume interrupted send")) {
+                            sendRecoveryControl = SendRecoveryControl(destination: outboxDestination, claim: outgoingClaim)
+                        }.disabled(queues || service.isRunning)
                     }
                     if let last = service.lastSync {
                         LabeledContent(text("Last completed sync")) { Text(last, format: .dateTime.day().month().hour().minute()) }
@@ -204,16 +241,24 @@ public struct AppleNotesSyncSettings: View {
                 else { try service.chooseSource(url) }
             } catch { message = error.localizedDescription }
         }
-        .confirmationDialog(text("Resume interrupted send"), isPresented: $confirmingRecovery) {
+        .confirmationDialog(text("Resume interrupted send"), isPresented: Binding(
+            get: { sendRecoveryControl != nil }, set: { if !$0 { sendRecoveryControl = nil } }),
+            presenting: sendRecoveryControl) { control in
             Button(text("The previous shortcut has ended — resume")) {
-                perform { try await service.resumeInterruptedSend(); try await refreshPending() }
+                perform { try await service.resumeInterruptedSend(destination: control.destination, claim: control.claim) }
             }
             Button(text("Cancel"), role: .cancel) {}
-        } message: { Text(text("End the previous Notes shortcut first, including any permission dialog. Resuming while it is still running can send a change twice. Pending changes and their retry markers are retained.")) }
-        .confirmationDialog(text("Recover interrupted batch"), isPresented: $confirmingBatchRecovery) {
-            Button(text("The previous shortcut has ended — resume")) { recoverBatch() }
+        } message: { _ in
+            Text(text("End the previous Notes shortcut first, including any permission dialog. Resuming while it is still running can send a change twice. Pending changes and their retry markers are retained."))
+        }
+        .confirmationDialog(text("Recover interrupted batch"), isPresented: Binding(
+            get: { batchRecoveryControl != nil }, set: { if !$0 { batchRecoveryControl = nil } }),
+            presenting: batchRecoveryControl) { control in
+            Button(text("The previous shortcut has ended — resume")) { recoverBatch(control) }
             Button(text("Cancel"), role: .cancel) {}
-        } message: { Text(text("End the previous Notes shortcut first, including any permission dialog. Notebook will retain saved notes and retry only the unfinished batch. Old callbacks will be rejected.")) }
+        } message: { _ in
+            Text(text("End the previous Notes shortcut first, including any permission dialog. Notebook will retain saved notes and retry only the unfinished batch. Old callbacks will be rejected."))
+        }
         .confirmationDialog(text("Cancel sync"), isPresented: Binding(
             get: { cancellationControl != nil }, set: { if !$0 { cancellationControl = nil } }),
             presenting: cancellationControl) { control in
@@ -244,9 +289,21 @@ public struct AppleNotesSyncSettings: View {
             Button(text("OK")) { message = nil }
         } message: { Text(message ?? "") }
         .onChange(of: selection) { _, _ in appendText = "" }
-        .task(id: selection) {
+        .task(id: service.destinationIdentifier) {
+            let destination = service.destinationIdentifier
+            do {
+                let progress = try await service.refreshBatchProgress()
+                guard !Task.isCancelled, destination == service.destinationIdentifier else { return }
+                if let progress { await presentation.update(progress) }
+                else { await presentation.clearProgress() }
+            } catch {
+                guard !Task.isCancelled, destination == service.destinationIdentifier else { return }
+                await presentation.clearProgress()
+                message = text(error.localizedDescription)
+            }
+        }
+        .task(id: OutboxSelection(selection: selection, revision: service.outboxRevision)) {
             try? await refreshPending()
-            if let progress = try? await service.refreshBatchProgress() { await presentation.update(progress) }
         }
         .onChange(of: service.batchProgress?.updatedAt) { _, _ in
             if let progress = service.batchProgress { Task { await presentation.update(progress) } }
@@ -300,12 +357,12 @@ public struct AppleNotesSyncSettings: View {
             openURL(shortcutURL)
         }
     }
-    private func recoverBatch() {
-        guard let progress = presentation.progress else { return }
+    private func recoverBatch(_ control: BatchControl) {
         perform {
-            _ = try await service.recoverInterruptedBatch(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch,
-                                                        confirmedPreviousRunEnded: true)
-            openURL(shortcutURL)
+            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }
+            _ = try await service.recoverInterruptedBatch(sessionID: control.progress.sessionID, leaseEpoch: control.progress.leaseEpoch,
+                                                          confirmedPreviousRunEnded: true)
+            if control.destination == service.destinationIdentifier { openURL(shortcutURL) }
         }
     }
     private func cancelBatch(_ control: BatchControl, confirmedEnded: Bool = false) {
@@ -330,15 +387,21 @@ public struct AppleNotesSyncSettings: View {
     }
     private func refreshPending() async throws {
         let captured = selection
+        let revision = service.outboxRevision
         pending = []; currentSourceID = nil
+        undoableIDs = []; outgoingClaim = nil; outboxDestination = nil
         guard service.hasDestination else { return }
-        let operations = try await service.pending()
-        let source: String?
-        if let current = captured.note { source = try await service.sourceID(for: current) }
-        else { source = nil }
-        guard !Task.isCancelled, captured == selection else { return }
-        pending = operations
-        currentSourceID = source
+        let snapshot = try await service.pendingChangeSnapshot()
+        guard !Task.isCancelled, captured == selection, revision == service.outboxRevision else { return }
+        pending = snapshot.changes
+        undoableIDs = snapshot.undoableIDs
+        outgoingClaim = snapshot.claim
+        outboxDestination = captured.destination
+        if let current = captured.note {
+            let source = try await service.sourceID(for: current)
+            guard !Task.isCancelled, captured == selection, revision == service.outboxRevision else { return }
+            currentSourceID = source
+        }
     }
     private func perform(_ action: @escaping @MainActor () async throws -> Void) {
         queues = true

@@ -64,8 +64,15 @@ enum NotesSyncHostIntegration {
             catch { presentation.triggerMessage = error.localizedDescription; throw error }
         }
         Task {
-            if let progress = try? await AppleNotesSyncService.shared.refreshBatchProgress() {
-                await presentation.update(progress)
+            let service = AppleNotesSyncService.shared
+            let destination = service.destinationIdentifier
+            do {
+                let progress = try await service.refreshBatchProgress()
+                if progress == nil, service.destinationIdentifier == destination {
+                    await presentation.clearProgress()
+                }
+            } catch {
+                // The settings surface reports bookmark or ledger errors when opened.
             }
         }
     }

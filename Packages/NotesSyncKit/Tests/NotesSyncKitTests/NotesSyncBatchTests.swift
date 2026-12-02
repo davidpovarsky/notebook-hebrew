@@ -276,6 +276,72 @@ final class NotesSyncBatchTests: XCTestCase {
         XCTAssertEqual(Data(try XCTUnwrap(retained.sourceNoteID).utf8), Data(sourceID.utf8))
     }
 
+    func testUndoUnclaimedOutboundPersistsAndRejectsReplay() async throws {
+        let (destination, state, engine) = try fixture()
+        let undoneID = UUID().uuidString
+        let retainedID = UUID().uuidString
+        for id in [undoneID, retainedID] {
+            _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "QA", markdown: "Body", requestID: id)
+        }
+        let before = try await engine.pendingChangeSnapshot()
+        XCTAssertEqual(before.undoableIDs, [undoneID, retainedID])
+        try await engine.withdrawPendingChange(undoneID)
+
+        let reopened = NotesSyncEngine(destination: destination, stateFolder: state) { text, _, _ in text }
+        try await reopened.withdrawPendingChange(undoneID)
+        do {
+            _ = try await reopened.enqueue(kind: .create, sourceNoteID: nil, title: "QA", markdown: "Body", requestID: undoneID)
+            XCTFail("Recreated a withdrawn operation")
+        } catch NotesSyncEngine.Failure.invalid(_) {}
+        let claimed = try await reopened.claimPendingChanges()
+        XCTAssertEqual(claimed.map(\.id), [retainedID])
+    }
+
+    func testUndoPreservesClaimedRecoveredAndLegacyOutbound() async throws {
+        let (destination, state, engine) = try fixture()
+        let legacyID = UUID().uuidString
+        let claimedID = UUID().uuidString
+        let safeID = UUID().uuidString
+        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Old", markdown: "Body", requestID: legacyID)
+        let stateURL = state.appendingPathComponent("state.json")
+        var legacyState = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: stateURL)) as? [String: Any])
+        legacyState.removeValue(forKey: "unclaimedOutboxIDs")
+        try JSONSerialization.data(withJSONObject: legacyState).write(to: stateURL)
+
+        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Claimed", markdown: "Body", requestID: claimedID)
+        let claimed = try await engine.claimPendingChanges()
+        XCTAssertEqual(claimed.map(\.id), [legacyID, claimedID])
+        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Pending", markdown: "Body", requestID: safeID)
+        let before = try await engine.pendingChangeSnapshot()
+        let previousClaim = try XCTUnwrap(before.claim)
+        XCTAssertEqual(before.undoableIDs, [safeID])
+        do {
+            try await engine.withdrawPendingChange(claimedID)
+            XCTFail("Removed a claimed operation")
+        } catch NotesSyncEngine.Failure.invalid(_) {}
+        try await engine.resumeInterruptedSend(expectedClaim: previousClaim)
+
+        let reopened = NotesSyncEngine(destination: destination, stateFolder: state) { text, _, _ in text }
+        let recovered = try await reopened.pendingChangeSnapshot()
+        XCTAssertNil(recovered.claim)
+        XCTAssertEqual(recovered.undoableIDs, [safeID])
+        for id in [legacyID, claimedID] {
+            do {
+                try await reopened.withdrawPendingChange(id)
+                XCTFail("Removed an operation with an uncertain Notes result")
+            } catch NotesSyncEngine.Failure.invalid(_) {}
+        }
+        try await reopened.withdrawPendingChange(safeID)
+        let retry = try await reopened.claimPendingChanges()
+        XCTAssertEqual(retry.map(\.marker), claimed.map(\.marker))
+        do {
+            try await reopened.resumeInterruptedSend(expectedClaim: previousClaim)
+            XCTFail("A stale confirmation released a new lease for the same operations")
+        } catch NotesSyncEngine.Failure.invalid(_) {}
+        let current = try await reopened.pendingChangeSnapshot()
+        XCTAssertNotNil(current.claim)
+    }
+
     func testOutboxIsCappedAndClaimDoesNotExpireWithPartialAck() async throws {
         let (_, _, engine) = try fixture()
         for index in 0..<101 {

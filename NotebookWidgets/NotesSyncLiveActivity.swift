@@ -73,6 +73,8 @@ private struct NotesSyncActivityView: View {
             if let fraction = state.fraction {
                 ProgressView(value: fraction).tint(.accentColor)
                     .accessibilityLabel(Text("Saved progress"))
+            } else if state.isWriting && !isStale {
+                ProgressView().accessibilityLabel(Text(state.statusTitle))
             }
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 3) {

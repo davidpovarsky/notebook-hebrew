@@ -33,8 +33,14 @@ actor AppleNotesSyncEngine {
     }
     func sourceID(for url: URL) async throws -> String? { try await core.sourceID(for: url) }
     func pendingChanges() async throws -> [Outbound] { try await core.pendingChanges() }
+    func pendingChangeSnapshot() async throws -> (changes: [Outbound], undoableIDs: Set<String>, claim: NotesSyncEngine.OutboundClaim?) {
+        try await core.pendingChangeSnapshot()
+    }
+    func withdrawPendingChange(_ id: String) async throws { try await core.withdrawPendingChange(id) }
     func claimPendingChanges(now: Date = Date()) async throws -> [Outbound] { try await core.claimPendingChanges(now: now) }
-    func resumeInterruptedSend() async throws { try await core.resumeInterruptedSend() }
+    func resumeInterruptedSend(expectedClaim: NotesSyncEngine.OutboundClaim? = nil) async throws {
+        try await core.resumeInterruptedSend(expectedClaim: expectedClaim)
+    }
     func acknowledge(_ ids: [String]) async throws { try await core.acknowledge(ids) }
     func prepareBatch(_ request: NotesSyncPrepareRequest, batchSize: Int) async throws -> NotesSyncBatchEnvelope {
         try await core.prepareBatch(request, batchSize: batchSize)

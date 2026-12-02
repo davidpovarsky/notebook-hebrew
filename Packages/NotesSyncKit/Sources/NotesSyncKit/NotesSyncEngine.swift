@@ -67,6 +67,11 @@ public actor NotesSyncEngine {
         public var marker: String { "[notebook-sync:" + id + "]" }
     }
 
+    public struct OutboundClaim: Equatable, Sendable {
+        fileprivate let generation: UUID?
+        fileprivate let operationIDs: [String]
+    }
+
     public struct Entry: Codable, Sendable {
         public var path: String
         public var importedHash: String
@@ -88,6 +93,15 @@ public actor NotesSyncEngine {
         public var outbox: [Outbound] = []
         public var acknowledged: [String] = []
         public var outboxLeaseIDs: [String]?
+        fileprivate var outboxClaimGeneration: UUID?
+        fileprivate var outboundClaim: OutboundClaim? {
+            guard let ids = outboxLeaseIDs, !ids.isEmpty else { return nil }
+            return OutboundClaim(generation: outboxClaimGeneration, operationIDs: ids)
+        }
+        // A pending ID is undoable only when this ledger can prove it has never been claimed.
+        // Older ledgers omit this field, so their existing requests stay pending.
+        fileprivate var unclaimedOutboxIDs: [String]?
+        fileprivate var withdrawnOutboxIDs: [String]?
         public var ambiguousCreationDates: [String]?
     }
 
@@ -590,8 +604,13 @@ public actor NotesSyncEngine {
             guard !state.acknowledged.contains(requestID) else {
                 throw Failure.invalid(NotesSyncText.text("This change has already been acknowledged."))
             }
+            guard state.withdrawnOutboxIDs?.contains(requestID) != true else {
+                throw Failure.invalid(NotesSyncText.text("This queued change was already undone."))
+            }
             let change = Outbound(id: requestID, kind: kind, sourceNoteID: sourceNoteID, title: title, markdown: markdown)
-            state.outbox.append(change); try store(state)
+            state.outbox.append(change)
+            state.unclaimedOutboxIDs = (state.unclaimedOutboxIDs ?? []) + [requestID]
+            try store(state)
             return change
         }
     }
@@ -612,6 +631,31 @@ public actor NotesSyncEngine {
 
     public func pendingChanges() throws -> [Outbound] { try locked { try load().outbox } }
 
+    public func pendingChangeSnapshot() throws -> (changes: [Outbound], undoableIDs: Set<String>, claim: OutboundClaim?) {
+        try locked {
+            let state = try load()
+            let claimed = Set(state.outboxLeaseIDs ?? [])
+            return (state.outbox, Set(state.unclaimedOutboxIDs ?? []).subtracting(claimed), state.outboundClaim)
+        }
+    }
+
+    /// Undo only work that the app has never handed to Shortcuts. The same lock protects both claim and undo.
+    public func withdrawPendingChange(_ id: String) throws {
+        try locked {
+            var state = try load()
+            if state.withdrawnOutboxIDs?.contains(id) == true { return }
+            guard let index = state.outbox.firstIndex(where: { $0.id == id }),
+                  state.unclaimedOutboxIDs?.contains(id) == true,
+                  state.outboxLeaseIDs?.contains(id) != true else {
+                throw Failure.invalid(NotesSyncText.text("Only changes that have not been sent to Shortcuts can be undone."))
+            }
+            state.outbox.remove(at: index)
+            state.unclaimedOutboxIDs?.removeAll { $0 == id }
+            state.withdrawnOutboxIDs = (state.withdrawnOutboxIDs ?? []) + [id]
+            try store(state)
+        }
+    }
+
     /// A claimed batch has no timeout: a paused Shortcuts permission dialog can outlive any lease.
     /// The owner can explicitly recover an interrupted run only after confirming that it has ended.
     public func claimPendingChanges(now _: Date = Date()) throws -> [Outbound] {
@@ -625,16 +669,27 @@ public actor NotesSyncEngine {
                     && state.entries.values.filter({ $0.legacyCreatedAt == created }).count == 1
             }.prefix(100))
             guard !pending.isEmpty else { return [] }
-            state.outboxLeaseIDs = pending.map(\.id)
+            let ids = pending.map(\.id)
+            state.outboxLeaseIDs = ids
+            state.outboxClaimGeneration = UUID()
+            let claimed = Set(ids)
+            state.unclaimedOutboxIDs?.removeAll { claimed.contains($0) }
             try store(state)
             return pending
         }
     }
 
-    public func resumeInterruptedSend() throws {
+    public func resumeInterruptedSend(expectedClaim: OutboundClaim? = nil) throws {
         try locked {
             var state = try load()
+            if let expectedClaim, state.outboundClaim != expectedClaim {
+                throw Failure.invalid(NotesSyncText.text("The outgoing send changed. Review the queue and try again."))
+            }
+            guard let claim = state.outboundClaim else { return }
+            let claimed = Set(claim.operationIDs)
+            state.unclaimedOutboxIDs?.removeAll { claimed.contains($0) }
             state.outboxLeaseIDs = nil
+            state.outboxClaimGeneration = nil
             try store(state)
         }
     }
@@ -644,9 +699,12 @@ public actor NotesSyncEngine {
             var state = try load()
             let known = Set(state.outbox.map(\.id)).union(state.acknowledged)
             guard Set(ids).isSubset(of: known) else { throw Failure.invalid(NotesSyncText.text("The acknowledgement names an unknown change.")) }
-            state.outbox.removeAll { ids.contains($0.id) }
-            state.acknowledged = Array(Set(state.acknowledged).union(ids))
-            state.outboxLeaseIDs = state.outboxLeaseIDs?.filter { !ids.contains($0) }
+            let confirmed = Set(ids)
+            state.outbox.removeAll { confirmed.contains($0.id) }
+            state.unclaimedOutboxIDs?.removeAll { confirmed.contains($0) }
+            state.acknowledged = Array(Set(state.acknowledged).union(confirmed))
+            state.outboxLeaseIDs = state.outboxLeaseIDs?.filter { !confirmed.contains($0) }
+            if state.outboxLeaseIDs?.isEmpty == true { state.outboxClaimGeneration = nil }
             try store(state)
         }
     }

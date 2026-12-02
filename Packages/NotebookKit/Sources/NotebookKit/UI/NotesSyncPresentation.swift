@@ -51,6 +51,20 @@ public final class NotesSyncPresentation {
         #endif
     }
 
+    public func clearProgress() async {
+        progress = nil
+        triggerMessage = nil
+        activityMessage = nil
+        activityErrorCode = nil
+        lastPublished = nil
+        lastPublishAt = .distantPast
+        #if os(iOS)
+        for activity in Activity<NotesSyncActivityAttributes>.activities {
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
+        #endif
+    }
+
     public func setAutomaticContinuation(_ enabled: Bool) async throws {
         if enabled {
             guard let authorizeContinuation, try await authorizeContinuation() else { throw PresentationFailure.notifications }
@@ -90,8 +104,7 @@ public final class NotesSyncPresentation {
         // Every control/display change bypasses the heartbeat-only throttle.
         guard shown.shouldPublishActivity(comparedTo: lastPublished,
             lastPublishedAt: lastPublishAt, now: Date(), force: force) else { return }
-        let content = ActivityContent(state: shown,
-            staleDate: shown.isTerminal ? nil : shown.updatedAt.addingTimeInterval(90))
+        let content = ActivityContent(state: shown, staleDate: shown.staleDeadline)
         let existing = Activity<NotesSyncActivityAttributes>.activities
         for old in existing where old.attributes.sessionID != shown.sessionID {
             await old.end(nil, dismissalPolicy: .immediate)

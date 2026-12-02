@@ -38,7 +38,8 @@ public struct NotesSyncViewState: Codable, Hashable, Sendable {
 
     public var isWriting: Bool { cancelRequested == true || ["discovering", "exporting", "committing", "stale"].contains(phase) }
     public var isTerminal: Bool { ["completed", "cancelled"].contains(phase) }
-    public var isStale: Bool { phase == "stale" || (isWriting && Date().timeIntervalSince(updatedAt) >= 90) }
+    public var staleDeadline: Date? { isWriting && !isTerminal ? updatedAt.addingTimeInterval(90) : nil }
+    public var isStale: Bool { phase == "stale" || staleDeadline.map { Date() >= $0 } == true }
     public var fraction: Double? {
         guard let totalCount, totalCount > 0 else { return nil }
         return min(1, max(0, Double(committedCount) / Double(totalCount)))

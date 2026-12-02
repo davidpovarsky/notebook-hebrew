@@ -53,6 +53,7 @@ public final class AppleNotesSyncService {
     public private(set) var lastError: String?
     private var lastAttempt = Date.distantPast
     public private(set) var batchProgress: NotesSyncProgress?
+    private(set) var outboxRevision = 0
     @ObservationIgnored public var progressHandler: (@MainActor @Sendable (NotesSyncProgress) async -> Void)?
     @ObservationIgnored public var continuationHandler: (@MainActor @Sendable (NotesSyncProgress) async throws -> Void)?
     public var batchSize = 100 {
@@ -157,6 +158,7 @@ public final class AppleNotesSyncService {
         let key = Self.destinationKey(url)
         let identifier = known[key] ?? UUID().uuidString
         known[key] = identifier
+        if configuration.identifier != identifier { batchProgress = nil }
         configuration.identifier = identifier
         configuration.destinationIdentifiers = known
         configuration.destinationBookmark = bookmark
@@ -274,19 +276,36 @@ public final class AppleNotesSyncService {
         return try await captured.engine.pendingChanges()
     }
 
-    func claimPending() async throws -> [AppleNotesSyncEngine.Outbound] {
+    func pendingChangeSnapshot() async throws -> (changes: [AppleNotesSyncEngine.Outbound], undoableIDs: Set<String>, claim: NotesSyncEngine.OutboundClaim?) {
         let captured = try connection(configuration); defer { captured.access.stop() }
-        return try await captured.engine.claimPendingChanges()
+        return try await captured.engine.pendingChangeSnapshot()
     }
 
-    func resumeInterruptedSend() async throws {
+    func withdrawPendingChange(_ id: String, destination: String) async throws {
+        guard destination == configuration.identifier else { throw NotesSyncBatchError.unknownSession }
         let captured = try connection(configuration); defer { captured.access.stop() }
-        try await captured.engine.resumeInterruptedSend()
+        try await captured.engine.withdrawPendingChange(id)
+        if configuration.identifier == captured.identifier { outboxRevision &+= 1 }
+    }
+
+    func claimPending() async throws -> [AppleNotesSyncEngine.Outbound] {
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let changes = try await captured.engine.claimPendingChanges()
+        if !changes.isEmpty, configuration.identifier == captured.identifier { outboxRevision &+= 1 }
+        return changes
+    }
+
+    func resumeInterruptedSend(destination: String, claim: NotesSyncEngine.OutboundClaim) async throws {
+        guard destination == configuration.identifier else { throw NotesSyncBatchError.unknownSession }
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        try await captured.engine.resumeInterruptedSend(expectedClaim: claim)
+        if configuration.identifier == captured.identifier { outboxRevision &+= 1 }
     }
 
     func acknowledge(_ ids: [String]) async throws {
         let captured = try connection(configuration); defer { captured.access.stop() }
         try await captured.engine.acknowledge(ids)
+        if !ids.isEmpty, configuration.identifier == captured.identifier { outboxRevision &+= 1 }
     }
 
     func enqueue(kind: AppleNotesSyncEngine.Outbound.Kind, id: String?, title: String, markdown: String, requestID: String) async throws {
