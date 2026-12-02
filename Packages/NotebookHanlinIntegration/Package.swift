@@ -41,7 +41,16 @@ let package = Package(
         .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK"),
         .product(name: "HanlinApplication", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
     ], resources: [.process("Resources/Localization")],
-       swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))])],
+       swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
+        .testTarget(name: "NotebookHanlinIntegrationTests", dependencies: [
+            "NotebookHanlinIntegration",
+            .product(name: "HanlinAgentCore", package: "HanlinSDK"),
+            .product(name: "HanlinHostContracts", package: "HanlinSDK"),
+            .product(name: "HanlinPlatformContracts", package: "HanlinSDK"),
+            .product(name: "HanlinExternalBridge", package: "HanlinSDK"),
+            .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK"),
+        ], swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
+    ],
     swiftLanguageModes: [.v6],
     cxxLanguageStandard: .gnucxx20
 )

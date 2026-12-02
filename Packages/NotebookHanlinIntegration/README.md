@@ -72,7 +72,8 @@ retained, while a preparation never awaits its own retirement task.
 ## Original external bridge authority
 
 `NotebookHanlinWorkspace.workspaceExtension(torahHost:makeBridgeInstallation:)`
-accepts the existing external authority factory and supplies the same original
+keeps its existing exact callable signature as a convenience for an authority
+factory fixed for one Workspace's lifetime. It supplies that exact original
 Workspace. Its result is the original `HanlinBridgeHostInstallation`, including
 the real client, fresh SessionProvider, native validation, revocation and checked
 drain. The default is honestly unconfigured and creates no endpoint, principal,
@@ -81,20 +82,41 @@ lifetime and join the previous exact external registration before every fresh
 activation. Source changes revoke synchronously and notify the original client;
 visibility uses the original reversible suspension.
 
-The current native roots have a stable Workspace identity. Both macOS
-`NotebookScene.swift` and iOS `TouchScene.swift` own a private `@State` initialized
-from `Workspace.shared`, which is a `public static let`. Those are the only
-callsites of the internal `NotebookWorkspaceExtensionModifier`; neither root
-accepts or assigns a replacement Workspace. Opening another note, changing
-folders or switching between the iPhone and iPad layouts keeps that same owner.
-The bridge factory therefore captures the same Workspace for the root's lifetime.
+For account, factory or authority callback replacement, supply
+`NotebookHanlinBridgeConfiguration(generation:makeInstallation:)` through the
+`workspaceExtension(torahHost:bridgeConfiguration:)` overload. The real owner
+keeps that generation stable while the configuration is unchanged and supplies
+a new generation when replacing it. The generation is a UI lifetime identity,
+not a session, conversation or permission. No random generation is minted during
+SwiftUI body evaluation.
 
-The unexpected-identity guard deliberately retires the previous scene and does
-not admit a successor. It is a fail-closed boundary, not an implemented Workspace
-replacement flow. If a future native root supports owner replacement, it must
-first await the previous scene's throwing `retire().value`, retain any failure,
-then create a fresh scene and factory bound to the exact new Workspace. Rebuilding
-the SwiftUI value or observing disappearance is not proof that this drain passed.
+The retained root owner keys replacement by the actual Workspace object and the
+explicit configuration generation. Its source task also includes this key, so
+two welcome screens with identical `(note: nil, url: nil)` still trigger the
+correct owner transition. It revokes the old original P3 scene synchronously,
+retains and awaits the original throwing `retire().value`, then publishes a
+fresh scene whose lazy factory captures the exact replacement Workspace. A
+failed drain stays retained and blocks every later generation. A cancelled or
+obsolete waiter cannot overwrite a newer scene, and stale disappearance cannot
+retire its successor. The editor subtree is never reset with `.id` to escape
+cleanup. These sequencing rules follow the original MAIN boundary in
+`AI_HLY/Downstream/SDK/HanlinApplicationBridge.swift` at
+`ca789617791f81b5918ce524a5cb08284aef2aa7`.
+
+The original chrome continues to own phase changes. Synchronous root observations
+record the actual active/background witness together with the mount key; a stale
+old-key callback is rejected. An inactive observation synchronously suspends the
+same original scene, invalidating an already-entered visible transition before
+its await can finish. After a source operation awaits, availability is
+restored from that current witness, never from its previously captured phase.
+Phase-only updates do not cancel or reissue the source-context operation.
+
+The current macOS `NotebookScene.swift` and iOS `TouchScene.swift` still initialize
+their private `@State` from `Workspace.shared`. That existing callsite invariant
+does not weaken the supported replacement boundary. Normal note changes within
+the same Workspace keep the original reversible source suspension. Disappearance
+requests retirement; it is not a successful drain receipt. A later mount must
+join the same retained checked task before exposing another factory.
 
 Configured account replacement or an exclusive local/external handoff must join
 the original native and bridge cleanup barriers and refuse successor issuance
@@ -102,6 +124,19 @@ on failure. Ordinary view disappearance and a Void cancellation completion are
 not those receipts. No downstream live connection, shared-history, model run,
 write or signed-device acceptance is claimed by these source callsites.
 
-The parent native runner owns compilation and focused validation. Existing
-Notebook source/epoch tests and original P3 host tests are reused; no copied
-engine test suite or implementation-mirroring fixture is added here.
+The parent native runner owns compilation and focused validation. The existing
+12 Notebook editor/source/epoch cases are unchanged and are not rerun by this
+change. Four new `NotebookBridgeRootReplacementTests` methods exercise the real
+Notebook owner around the original P3 scene, dispatcher, client and checked drain:
+
+- `emptySourceWorkspaceReplacementWaitsForOriginalDrain`
+- `failedDrainRemainsAcrossConfigurationGenerations`
+- `obsoleteCompletionAndDisappearanceCannotReplaceLatestWorkspace`
+- `delayedSourceCompletionUsesCurrentBackgroundWitness`
+
+The fixtures reject authorization before a network token or native session can
+be issued. They assert actual cleanup ordering and retained failure, not a live
+external connection or real document/model acceptance. Their preparation status
+is **NOT RUN**. The sole Native runner can select
+`NotebookBridgeRootReplacementTests` in this package with the same verified
+original SDK and provider/document checkout overrides above.
