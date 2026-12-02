@@ -124,7 +124,7 @@ final class EditorHarness: NSObject, EditorControllerDelegate {
     func isVisible(_ index: Int) -> Bool {
         let layout = editor.layoutManager
         let glyph = layout.glyphIndexForCharacter(at: index)
-        return layout.propertyForGlyph(at: glyph) != .controlCharacter
+        return !layout.propertyForGlyph(at: glyph).contains(.controlCharacter)
     }
 
     func visibleText(in range: NSRange) -> String {

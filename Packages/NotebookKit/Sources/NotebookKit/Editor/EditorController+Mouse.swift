@@ -39,7 +39,7 @@ extension EditorController {
         guard rect.insetBy(dx: -1, dy: -2).contains(local) else { return nil }
         let index = layoutManager.characterIndexForGlyph(at: glyph)
 
-        if layoutManager.propertyForGlyph(at: glyph) == .controlCharacter, let object = layoutManager.object(at: index) {
+        if layoutManager.propertyForGlyph(at: glyph).contains(.controlCharacter), let object = layoutManager.object(at: index) {
             let range = object.range(at: index)
             switch object.kind {
             case .checkbox:
