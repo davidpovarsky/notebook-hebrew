@@ -120,6 +120,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// Counts the notes loaded, so pictures that finish loading late, or are dropped after another note was opened,
     /// go only into the note they were meant for.
     var loadCount = 0
+    /// Transient native extension fence; never a storage revision.
+    public private(set) var inspectionGeneration: UInt64 = 0
+    private var inspectionSelection = NSRange(location: 0, length: 0)
 
     private(set) var document = MarkdownParser.parse("")
     /// What the note is written in: Markdown, or AsciiDoc for an `.adoc` file. It is read, drawn and typed in that.
@@ -489,6 +492,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
 
     public func textStorage(_ textStorage: NSTextStorage, didProcessEditing editedMask: NSTextStorageEditActions, range editedRange: NSRange, changeInLength delta: Int) {
         guard editedMask.contains(.editedCharacters), !isApplyingStyle else { return }
+        inspectionGeneration &+= 1
         #if os(iOS)
         let oldRange = NSRange(location: editedRange.location, length: editedRange.length - delta)
         let removed = shadowText.substring(with: oldRange)
@@ -1083,6 +1087,10 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
 
     /// The selection moved: show the Markdown next to the caret, follow a link being typed.
     func selectionChanged() {
+        if inspectionSelection != selection {
+            inspectionGeneration &+= 1
+            inspectionSelection = selection
+        }
         flushGlyphs()
         if !isLoading { caretWasPlaced = true }
         // A row or column marked by Delete stays only while nothing else happens.

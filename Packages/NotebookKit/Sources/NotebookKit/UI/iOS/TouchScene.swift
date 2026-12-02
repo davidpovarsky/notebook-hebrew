@@ -5,9 +5,11 @@ import UIKit
 /// The app's window on iPhone and iPad, and the menus of an iPad's menu bar and hardware keyboard. The app target only
 /// has to show this scene.
 public struct NotebookScene: Scene {
+    private let workspaceExtension: NotebookWorkspaceExtension?
     @State private var workspace = Workspace.shared
 
-    public init() {
+    public init(workspaceExtension: NotebookWorkspaceExtension? = nil) {
+        self.workspaceExtension = workspaceExtension
         // Before a tap on a reminder's notification, which can be what started the app, reaches it.
         ReminderNotifications.activate()
         // Before the first frame, which would otherwise show the welcome screen until the locations are read.
@@ -17,6 +19,7 @@ public struct NotebookScene: Scene {
     public var body: some Scene {
         WindowGroup {
             TouchRootView(workspace: workspace)
+                .modifier(NotebookWorkspaceExtensionModifier(host: workspaceExtension, workspace: workspace))
                 .onAppear {
                     #if DEBUG
                     DebugRemote.startIfRequested(workspace: workspace)

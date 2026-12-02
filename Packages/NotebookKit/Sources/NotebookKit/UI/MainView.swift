@@ -83,6 +83,7 @@ struct MainView: View {
 /// on the right. Search is at the top of the sidebar.
 struct DocumentToolbar: ToolbarContent {
     let workspace: Workspace
+    @Environment(\.notebookWorkspaceExtension) private var editorExtension
 
     var body: some ToolbarContent {
         ToolbarItemGroup(placement: .navigation) {
@@ -131,6 +132,12 @@ struct DocumentToolbar: ToolbarContent {
             ToolbarItemGroup(placement: .principal) {
                 FormatMenu(workspace: workspace)
                     .disabled(!note.isLoaded)
+                if let editorExtension {
+                    Button { editorExtension.perform(in: workspace) } label: {
+                        Label(editorExtension.title, systemImage: editorExtension.systemImage)
+                    }
+                    .disabled(!note.isLoaded)
+                }
                 Button { workspace.editor.beginEditing(then: .checklist) } label: { Label(String(localized: "Checklist", bundle: .module), systemImage: "checklist") }
                     .help(String(localized: "Checklist (⇧⌘L)", bundle: .module))
                     .disabled(!note.isLoaded)
