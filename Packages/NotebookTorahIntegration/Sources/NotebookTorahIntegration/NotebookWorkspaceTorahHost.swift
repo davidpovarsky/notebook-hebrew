@@ -40,6 +40,8 @@ public struct NotebookWorkspaceTorahRuntime {
     public let onDraftInsertion: OnDraftInsertion
     public let sourceOptions: [NotebookTorahSourceOption]
     public let verifyTransfer: VerifyTransfer?
+    public let sourceSearchAllowsNetwork: Bool
+    public let corpus: TorahInspectorCorpusCapability?
 
     /// resolveSource must use the original registered provider. validateHost and
     /// authorizeInsertion come from the same authority as common tool dispatch.
@@ -53,7 +55,9 @@ public struct NotebookWorkspaceTorahRuntime {
                 makeAI: @escaping MakeAI = { _ in nil },
                 onDraftInsertion: @escaping OnDraftInsertion = { _, _, _ in },
                 sourceOptions: [NotebookTorahSourceOption] = [],
-                verifyTransfer: VerifyTransfer? = nil) {
+                verifyTransfer: VerifyTransfer? = nil,
+                sourceSearchAllowsNetwork: Bool = false,
+                corpus: TorahInspectorCorpusCapability? = nil) {
         self.repository = repository
         self.configuration = configuration
         self.onlineSourceName = onlineSourceName
@@ -64,6 +68,8 @@ public struct NotebookWorkspaceTorahRuntime {
         self.onDraftInsertion = onDraftInsertion
         self.sourceOptions = sourceOptions
         self.verifyTransfer = verifyTransfer
+        self.sourceSearchAllowsNetwork = sourceSearchAllowsNetwork
+        self.corpus = corpus
     }
 
     /// Thin binding to the shared Kit registry. Engines, source identity, lease
@@ -86,16 +92,16 @@ public struct NotebookWorkspaceTorahRuntime {
                 let resolved = try await registry.read(.init(reference: reference),
                     providerID: requestedProvider ?? providerID, allowNetwork: allowNetwork)
                 return try await registry.topics(for: resolved.source, allowNetwork: allowNetwork)
-            })
+            }, sourceRegistry: registry, allowNetwork: allowNetwork)
         self.init(repository: repository, configuration: configuration,
                   onlineSourceName: allowNetwork ? providerID : nil, resolveSource: { reference in
             let resolved = try await registry.read(.init(reference: reference), providerID: providerID,
                                                    allowNetwork: allowNetwork)
-            return TorahInspectorSelection(providerID: resolved.document.providerID,
-                canonicalRef: resolved.document.canonicalRef,
-                preferredSegmentRef: resolved.document.segments.first?.canonicalRef, scope: .section)
+            return TorahInspectorSelection(providerID: resolved.source.providerID,
+                canonicalRef: resolved.source.canonicalRef, scope: .section,
+                expectedSource: resolved.source)
         }, validateHost: validateHost, authorizeInsertion: authorizeInsertion, makeAI: makeAI,
-           onDraftInsertion: onDraftInsertion)
+           onDraftInsertion: onDraftInsertion, sourceSearchAllowsNetwork: allowNetwork)
     }
 }
 
@@ -249,8 +255,31 @@ public final class NotebookWorkspaceTorahHost {
     fileprivate var actions: TorahInspectorHostActions {
         let insertion: ((TorahSourceTransfer) -> Void)? = runtime?.authorizeInsertion == nil
             ? nil : { [weak self] source in self?.insert(source) }
-        return TorahInspectorHostActions(onClose: { [weak self] in self?.dismiss() },
+        var actions = TorahInspectorHostActions(onClose: { [weak self] in self?.dismiss() },
             onInsertSegment: insertion, ai: ai, showsCloseButton: true)
+        if let binding, let runtime, let selection, let registry = runtime.repository.sourceRegistry {
+            let selectionID = selection.id
+            // Only UI ownership: these are the existing native binding,
+            // repository and source intention, never a new document identity.
+            let identity = [String(describing: ObjectIdentifier(binding)),
+                            String(describing: ObjectIdentifier(runtime.repository)), selectionID]
+            guard let encodedIdentity = try? JSONEncoder().encode(identity) else { return actions }
+            let ownerID = encodedIdentity.base64EncodedString()
+            actions.search = TorahInspectorSearchCapability(registry: registry, ownerID: ownerID,
+                allowNetwork: runtime.sourceSearchAllowsNetwork, corpus: runtime.corpus,
+                theme: runtime.configuration.theme) { [weak self] in
+                    guard let self, self.binding === binding,
+                          self.runtime?.repository === runtime.repository,
+                          self.selection?.id == selectionID else { throw NotebookTorahFailure.staleContext }
+                    try self.validate(binding, runtime: runtime)
+                    // An injected original authority may synchronously retire
+                    // the captured editor/source; do not publish after it does.
+                    guard self.binding === binding, self.runtime?.repository === runtime.repository,
+                          self.selection?.id == selectionID else { throw NotebookTorahFailure.staleContext }
+                    try binding.validate()
+                }
+        }
+        return actions
     }
 
     private func insert(_ requested: TorahSourceTransfer) {
