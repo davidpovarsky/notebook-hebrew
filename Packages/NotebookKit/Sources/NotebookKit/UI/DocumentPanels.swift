@@ -62,9 +62,33 @@ struct InspectorPanel: View {
 }
 #endif
 
+/// The outline's labels follow their text, while its controls follow the interface.
+enum OutlineTextDirection {
+    // Match strong bidi classes and isolate boundaries in logical order. Ignore isolated content when
+    // determining the surrounding paragraph's direction (Unicode bidirectional algorithm P2/P3).
+    private static let pattern = try? NSRegularExpression(
+        pattern: #"(\p{bc=L})|([\p{bc=R}\p{bc=AL}])|([\u2066-\u2068])|(\u2069)"#
+    )
+
+    static func direction(of text: String, fallback: LayoutDirection) -> LayoutDirection {
+        var depth = 0
+        var direction = fallback
+        pattern?.enumerateMatches(in: text, range: NSRange(text.startIndex..<text.endIndex, in: text)) { match, _, stop in
+            guard let match else { return }
+            if match.range(at: 3).location != NSNotFound { depth += 1; return }
+            if match.range(at: 4).location != NSNotFound { depth = max(0, depth - 1); return }
+            guard depth == 0 else { return }
+            direction = match.range(at: 1).location != NSNotFound ? .leftToRight : .rightToLeft
+            stop.pointee = true
+        }
+        return direction
+    }
+}
+
 /// The inspector: the note's headings, the one you are reading selected, and how long the note is.
 struct OutlinePanel: View {
     let workspace: Workspace
+    @Environment(\.layoutDirection) private var layoutDirection
     /// In a sheet titled "Outline", the list doesn't say it again.
     var showsHeader = true
 
@@ -92,12 +116,18 @@ struct OutlinePanel: View {
                     Section {
                         Text(workspace.currentTitle)
                             .fontWeight(.medium)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .multilineTextAlignment(.leading)
+                            .environment(\.layoutDirection, OutlineTextDirection.direction(of: workspace.currentTitle, fallback: layoutDirection))
                             .tag(-1)
                             .id(-1)
                         ForEach(workspace.outline) { heading in
                             Text(heading.title)
                                 .lineLimit(2)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .multilineTextAlignment(.leading)
                                 .padding(.leading, CGFloat(heading.level - base + 1) * 12)
+                                .environment(\.layoutDirection, OutlineTextDirection.direction(of: heading.title, fallback: layoutDirection))
                                 .tag(heading.id)
                                 .id(heading.id)
                         }
