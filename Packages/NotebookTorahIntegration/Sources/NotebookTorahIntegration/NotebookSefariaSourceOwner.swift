@@ -1,4 +1,5 @@
 import Foundation
+import NotebookKit
 import PinkhaKit
 import TorahInspectorCore
 import TorahInspectorUI
