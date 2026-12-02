@@ -397,10 +397,9 @@ final class TableModel {
             let glyph = layout.glyphIndexForCharacter(at: character)
             let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
             let location = layout.location(forGlyphAt: glyph)
-            var x = line.minX + location.x
-            if place == length {
-                x = layout.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container).maxX
-            }
+            let box = layout.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container)
+            let rtl = layout.isRightToLeftGlyph(glyph)
+            let x = place == length ? (rtl ? box.minX : box.maxX) : (rtl ? box.maxX : box.minX)
             let font = (text.attribute(.font, at: character, effectiveRange: nil) as? NSFont) ?? fallback
             return Self.caret(x: frame.minX + x, baseline: frame.minY + line.minY + location.y, font: font)
         }
@@ -417,11 +416,11 @@ final class TableModel {
             let local = CGPoint(x: point.x - frame.minX, y: min(max(point.y - frame.minY, 0), max(0, layout.usedRect(for: container).height - 1)))
             var fraction: CGFloat = 0
             let glyph = layout.glyphIndex(for: local, in: container, fractionOfDistanceThroughGlyph: &fraction)
-            let character = layout.characterIndexForGlyph(at: glyph)
-            let line = layout.lineFragmentUsedRect(forGlyphAt: glyph, effectiveRange: nil)
-            // Past the end of a line, the caret goes after its last letter.
-            if local.x >= line.maxX { return min(text.length, NSMaxRange(layout.characterRange(forGlyphRange: layout.glyphRange(forBoundingRect: line, in: container), actualGlyphRange: nil))) }
-            return min(text.length, character + (fraction > 0.5 ? 1 : 0))
+            guard glyph < layout.numberOfGlyphs else { return text.length }
+            let characters = layout.characterRange(forGlyphRange: NSRange(location: glyph, length: 1), actualGlyphRange: nil)
+            let composed = (text.string as NSString).rangeOfComposedCharacterSequences(for: characters)
+            // TextKit's fraction follows the logical glyph direction, not the physical left/right edge.
+            return min(text.length, fraction > 0.5 ? composed.upperBound : composed.location)
         }
     }
 
@@ -630,6 +629,14 @@ enum CellText {
 }
 
 extension NSLayoutManager {
+    /// The direction belongs to the shaped glyph, including LTR runs inside RTL text.
+    func isRightToLeftGlyph(_ glyph: Int) -> Bool {
+        var level: UInt8 = 0
+        guard glyph >= 0, glyph < numberOfGlyphs else { return false }
+        getGlyphs(in: NSRange(location: glyph, length: 1), glyphs: nil, properties: nil, characterIndexes: nil, bidiLevels: &level)
+        return level & 1 != 0
+    }
+
     /// Where the baseline of an empty line of this font is, from its top.
     func defaultBaselineOffsetFor(_ font: NSFont) -> CGFloat {
         #if os(macOS)

@@ -33,6 +33,20 @@ final class TableGridTests: XCTestCase {
         XCTAssertEqual(grid(h)?.cell(at: h.selection.location).map { [$0.row, $0.column] }, [2, 1])
     }
 
+    func testRightToLeftCellCaretAndClickAgreeAtWordEdges() throws {
+        let word = "\u{05E9}\u{05DC}\u{05D5}\u{05DD}"
+        let source = "| Word | English |\n| --- | --- |\n| \(word) | world |"
+        let h = EditorHarness(source)
+        h.caret(h.range(of: word).location + 1)
+        let drawn = try XCTUnwrap(h.editor.gridDrawing(try XCTUnwrap(grid(h))))
+        let first = try XCTUnwrap(drawn.model.caretRect(row: 1, column: 0, at: 0, in: drawn.rect))
+        let last = try XCTUnwrap(drawn.model.caretRect(row: 1, column: 0, at: word.utf16.count, in: drawn.rect))
+        XCTAssertGreaterThan(first.minX, last.minX)
+        XCTAssertEqual(drawn.model.offset(row: 1, column: 0, at: CGPoint(x: first.minX + 1, y: first.midY), in: drawn.rect), 0)
+        XCTAssertEqual(drawn.model.offset(row: 1, column: 0, at: CGPoint(x: last.minX - 1, y: last.midY), in: drawn.rect), word.utf16.count)
+        XCTAssertEqual(h.text, source)
+    }
+
     func testTypingGoesIntoTheCellAndAPipeStaysInIt() {
         let h = EditorHarness(Self.table)
         h.caret(h.range(of: "Doing").upperBound)
