@@ -19,7 +19,42 @@ versions follow [semantic versioning](https://semver.org).
 - Hebrew localization throughout Notebook and its extensions, including menus, settings, errors, accessibility, Shortcuts, permission prompts, emoji labels and sample notes. English remains available.
 - Content-aware bidirectional editing for Hebrew and mixed-language notes, including RTL lists, checkboxes, heading margins and table carets, while preserving code, URLs and the exact saved Markdown.
 - Hebrew natural-language reminder dates, localized recurring-task labels and right-aligned notebook-paper margins for new Hebrew handwritten notes.
+- On the Mac, To-dos can have the month beside it: the calendar button at the end of the toolbar, View › Show Calendar
+  or ⌃⌘I opens it on the right. A dot marks every day with an open to-do or a note reminder, `‹`, `›` and Today move
+  through the months, and a click on a day lists its to-dos and reminders under the month, to tick or open. Drag a
+  to-do from the list onto a day and its date moves in its note, keeping the time it had; ⌘Z puts the old date back.
+  With To-dos limited to a folder, the month shows only that folder's. It starts closed and stays as you leave it.
 
+### Changed
+
+- On the Mac, the outline on the right reaches the top of the window, as the sidebar on the left does: the toolbar ends
+  at its edge and its button sits above it. With the outline hidden, the button is at the end of the toolbar, where it
+  was.
+
+### Fixed
+
+- On iPhone and iPad, a folder chosen with Choose a Folder or Open Folder shows its notes again. Since 1.3.0 Notebook
+  gave up the access the Files app's picker gives right after you chose the folder, so it couldn't read it and showed
+  it as Empty, also after Notebook was quit. A folder Notebook can't read now says so, with Choose Again…, which opens
+  the picker at it: tap Open there and its notes show, also for a folder you chose with 1.3.0 or 1.4.0.
+- On iPhone and iPad, with your notes kept on the iPhone or iPad itself, a new note made outside a folder goes to a
+  Notes folder there instead of Inbox. iOS keeps that Inbox for the files other apps send Notebook, from Mail or
+  AirDrop, and an app can't add files to it. In iCloud Drive or a folder you chose, Inbox stays where they go.
+- When a new note can't be made, the alert says why, such as no permission or a full disk, where it only said that
+  Notebook couldn't write in the folder. A new note never takes the place of a file that came under the same name at
+  the same moment, from another device, say.
+- In the outline on iPhone and iPad, Remind Me opens in a sheet, as it does from a note's menu, so its times and buttons
+  stay inside the window.
+- On iPhone and iPad, a folder chosen in the picker that isn't there any more, or is in an app that wants you to sign in
+  first, says so, rather than that its app gives other apps only single files.
+
+## [1.4.0] – not released yet
+
+A question before a note with something in it is deleted; on iPad, Apple Pencil starting a drawing anywhere in a
+note; To-dos for one folder; single files from apps such as Nextcloud on iPhone and iPad; and writing on PDFs that
+stays ink, and sharp, in Preview and Files.
+
+### Added
 
 - Deleting a note with something in it now asks first, on the Mac, iPhone and iPad, from a menu, a swipe, ⌘⌫ or ⌘K, and
   the note stays where it is until you answer. An empty note, or one with only spaces, goes right away as before, and
@@ -72,9 +107,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
-- New typed and handwritten notes coordinate destination creation with the file provider, preserve the provider’s error, and never overwrite a file that takes the same name concurrently. On iOS, only the app’s reserved Documents/Inbox redirects new notes to its writable Notes folder.
-- Choosing a supported document in the folder picker opens the document; unavailable items have a separate message, without attributing every failure to Nextcloud.
-- The inspector’s reminder picker uses the system sheet on iPhone and iPad, including when the outline is already a sheet, so controls fit either edge and orientation. Outline headings follow the direction of their text.
+- Outline headings follow the direction of their text.
 - In Dark Mode, the notes in Recent's cards are dark too, as the notes themselves are, instead of bright white pages.
   On iPhone and iPad the cards also follow a switch between light and dark at once, where they kept the look they had.
 - On iPhone, a tap on the To-dos tile opened Favorites; it opens To-dos now.
@@ -108,7 +141,7 @@ versions follow [semantic versioning](https://semver.org).
   and leaves the others in place behind it. Before, the whole row of cards came out with it, though the menu was the
   one card's.
 
-## [1.3.0] – not released yet
+## [1.3.0] – 2026-11-13
 
 Tables you type in as in Notes; AsciiDoc notes; Quick Look and thumbnails that show a note as Notebook does; the
 toolbar, the first screen and the icon laid out as in Apple's own apps; and typing that stays light in long notes.
