@@ -16,8 +16,8 @@ The normal Notebook candidate integrates the upstream outline/table/menu updates
 | Latest closed diagnostic source | `3f163b1b320e6595f85a937a48aaed883fb57519`; hold-gesture acceptance remains open |
 | Integration branch | `integration/upstream-product-release-20261203` |
 | Signed IPA bytes / SHA-256 | **34,323,978 bytes**, `346fb197012411dc545a6cd2aec958df7e77cc93aceab190d7601d1b5fce11f0` |
-| Signed archive / export | Verified by the release owner for the signed source above; exact export timestamp and receipt reference remain to be bound |
-| Bundle/profile audit receipt | **PENDING exact-source receipt binding**; record the actual bundle count and checks from the signed export verification |
+| Signed archive / export | **VERIFIED**, 3 December 2026, **16:47:58.951865 UTC**; `ipa-verification.json` |
+| Bundle/profile audit | **5/5 PASS**; version/build/team match, distribution entitlements, identity and required-entitlement preflight flags verified |
 | App Store Connect app | `6840483652` |
 | Existing internal tester group | **בדיקה**, `87e4847f-6797-4b45-af74-739901d9e8df` |
 | App Store Connect build ID | **PENDING — record only the exact uploaded build** |
@@ -44,9 +44,10 @@ Git comparison of that signed source to diagnostic source `3f163b1b320e6595f85a9
 | Sync UI — iPhone English / Hebrew | **PASS**, 40.545 s / 31.177 s, on source `55978de` | Product and test blobs unchanged in the new candidate |
 | Sync visual review | Seven captures per device reviewed, reported by the release owner | Attach the existing iPad/iPhone capture references |
 | Native preview/menu/drag acceptance | **INCOMPLETE**: four focused gates passed; hold-gesture case failed on `3f163b1`, 167.244 s | Bind individual passing receipts and the closed failure; final accepted harness/results remain pending |
-| Other reused native engine/regression evidence | **PENDING final evidence binding** | Identify unchanged product paths and original runs; selective reruns are not a clean full-suite pass |
-| Signed IPA identity | Signed export verified by the release owner; exact bytes and SHA-256 above | Bind the existing `ipa-verification.json` for source `97c77a140587`; retain its actual profile/signature results |
-| App Intents and English/Hebrew exported resources | **PENDING exact-source receipt binding** | Bind both audits to the signed `97c77a140587` archive/IPA |
+| Reused source/regression evidence | **BOUND**: 50 unchanged paths and two named individual iPhone passes | `reused-source-evidence.json`; original phase exit 65 and failed hold/slide cases are retained |
+| Signed IPA identity and profiles | **PASS**, exact bytes/hash and all 5 signed bundles verified | `ipa-verification.json` and `signing-preflight.json`, hashed below |
+| App Intents metadata, unsigned archive | **PASS**: discoverable `AppleNotesSyncIntent`, framework metadata recorded | `final-unsigned-registered-actions.json`; static metadata evidence |
+| Exported English/Hebrew resources | **11/11 bundles PASS**, zero string-table parse errors | `final-export-bundle-localization.json`, exact exported IPA |
 | Published commit-pinned manifest and signed files | Release owner verified HTTP 200 and both artifact hashes on **3 December 2026, 14:19 UTC** | Preserve the download receipt; artifact bytes are unchanged |
 | Stable catalog on `feat/hebrew-localization` | **PENDING canonical publication** | Re-fetch the stable URL after publication and compare the catalog |
 | Apple pre-upload validation | **PENDING for the new exact IPA** | Older candidate validation is not transferable |
@@ -55,6 +56,47 @@ Git comparison of that signed source to diagnostic source `3f163b1b320e6595f85a9
 | Existing tester-group availability | **PENDING** | Independently observe the exact build in group בדיקה / IN_BETA_TESTING |
 
 [App Store Connect](https://appstoreconnect.apple.com/apps/6840483652/testflight/ios).
+
+## Exact-source audit receipts
+
+All five closed receipts below identify signed product `97c77a1405870f3ae97950983a885b95ba262b06`. They were read directly from `/Users/m1/builds/notebook-hebrew-release-20261127/validation/97c77a140587`; this documentation update did not rerun their audits.
+
+| Receipt | Recorded time | Bytes | Receipt SHA-256 |
+| --- | --- | ---: | --- |
+| `ipa-verification.json` | 2026-12-03 16:47:58.951865 UTC | 5410 | `fb617dd0f3ac0c11d1c082a525a6a04b586f45afe90aea4fe64cabc48a534bac` |
+| `final-export-bundle-localization.json` | 2026-12-03 16:48:00.166182 UTC | 12312 | `3afa4f0bd36da8297ca578fd4173c394f2ee96a0fe9b3c3944238ecad43038eb` |
+| `final-unsigned-registered-actions.json` | 2026-12-03 16:47:43.637014 UTC | 5615 | `d4bfbb8b93e7ab79d1bcd0f887761a043fe54361abe4ed354e9241c7a2d0ccdb` |
+| `signing-preflight.json` | 2026-12-03 16:40:59.063772 UTC | 1581 | `2d377d03070c50050b73896b0fd6f237cfea5a78875f4a4bedf1e807888a87d4` |
+| `reused-source-evidence.json` | 2026-12-03 16:42:18.729857 UTC | 4988 | `da3634a4c1b7bb09d4aebcabe9765acc09f7f8daa1be39843a0b1d50c2e484ea` |
+
+### Signing and export
+
+`ipa-verification.json` records verification at **16:47:58.951865 UTC**, the exact IPA size/hash above, and `unsignedArchivePreserved: true`. The signed archive is `archives/97c77a140587/NotebookSigned.xcarchive`, and the IPA is `export/97c77a140587/Notebook.ipa`, under the release root.
+
+All **5/5 signed bundles** report version **1.5.2**, build **2026120303**, profile/signing team `NA6HPWARQ2`, matching application identifiers and `get-task-allow: false`: the main app and its QuickLook, Share, Thumbnail and Widgets extensions.
+
+`signing-preflight.json` records `identityValidInInstalledKeychain: true`, `defaultKeychainSearchIdentityVisible: true` and `exportRequiresExistingGUIContext: false`. All **5/5 provisioning profiles** have `validIdentityMatched: true` and `requiredEntitlementsAllowed: true`.
+
+### Exported English and Hebrew resources
+
+`final-export-bundle-localization.json` reports `allHaveEnglishAndHebrew: true` for **11/11 bundles**: the app, four extensions and six resource bundles. All **34 inspected string tables** have `parseError: null`; each Localizable table has **5,938 keys**. This audit reads the unpacked exported IPA.
+
+### Registered sync-action metadata
+
+`final-unsigned-registered-actions.json` records the **unsigned archive** metadata check for `Notebook.AppleNotesSyncIntent`, identifier `AppleNotesSyncIntent`, title **Synchronize Apple Notes**. It is discoverable (`isDiscoverable: true`), has `openAppWhenRun: false`, and declares the `action`, `files` and `payload` parameters. The receipt also records hashes for the framework's `extract.actionsdata`, `extract.packagedata` and `version.json`.
+
+The metadata receipt has phase `final-unsigned`, version 1.5.2 and build 2026120303. It establishes the checked registration metadata; the real Shortcut execution gate below remains open.
+
+### Reused regression evidence
+
+`reused-source-evidence.json` binds **50 unchanged sync, distribution, SDK and test/evidence paths** to the earlier verified source `55978de03b6e0eab7792c0c507baaf633be12a2f`.
+
+It also retains these individual iPhone passes from `a0d6feb9cb1170a7e5c9194bdd4ada3471c8371f`:
+
+- `DeleteFlowUITests.testDeleteTheNoteOpenedLast`: **48.684 s, PASS**.
+- `NoteContextPreviewAcceptanceTests.testHebrewLongPreviewIsBoundedReadOnlyAndOpensExactNote`: **300.413 s, PASS**.
+
+The original phase exited **65** because other hold/slide cases failed. These are individual retained passes, not a passing full phase. The original log is `/Users/m1/builds/notebook-final-a0d6feb/iphone.log`, SHA-256 `a1f8d4187d50a34b833061f38be5b2652e2c3cbc0a274b4d05b63d6fbcf8a7d2`. The receipt records `configurationUnchanged: true`, the owned drag-lift change in `UI/Menus/SystemMenus+UIKit.swift`, and `currentNativeAcceptance: pending` at collection time.
 
 ### Evidence reuse between 55978de and 97c77a
 
