@@ -376,7 +376,11 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         let folderRow = labelled("בדיקות")
         XCTAssertTrue(folderRow.waitForExistence(timeout: 20), app.debugDescription)
         folderRow.tap()
-        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
+        // iPad list rows expose the note icon and title separately; the icon
+        // shares the title label but is not a hittable note target.
+        let row = UIDevice.current.userInterfaceIdiom == .pad
+            ? app.collectionViews.staticTexts.matching(NSPredicate(format: "label == %@", title)).firstMatch
+            : app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 10), app.debugDescription)
         let before = try currentPath()
 
@@ -460,7 +464,8 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         let folderRow = labelled("Drag checks")
         XCTAssertTrue(folderRow.waitForExistence(timeout: 20), app.debugDescription)
         folderRow.tap()
-        let sourceRow = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Source note")).firstMatch
+        let sourceRow = app.collectionViews.staticTexts
+            .matching(NSPredicate(format: "label == %@", "Source note")).firstMatch
         let destinationRow = app.buttons.matching(NSPredicate(format: "label == %@", "Destination")).firstMatch
         XCTAssertTrue(sourceRow.waitForExistence(timeout: 20), app.debugDescription)
         XCTAssertTrue(destinationRow.waitForExistence(timeout: 20), app.debugDescription)
