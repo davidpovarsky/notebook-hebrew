@@ -2,48 +2,51 @@
 
 ## Current status
 
-**Candidate source prepared; final native preview acceptance, archive/signing and TestFlight delivery are pending.** This record does not claim that build 2026120303 has been uploaded or made available to testers. The last independently verified delivered build recorded in the user guide is 2026120301.
+**Signed candidate; final native acceptance and TestFlight delivery remain pending.** Product source `97c77a1405870f3ae97950983a885b95ba262b06` has a signed IPA and verified encrypted IPA/archive backups. Four focused native gates have passed, while the latest hold-gesture case failed on diagnostic source `3f163b1` in 167.244 s; investigation remains open. Build 2026120303 has no verified upload or tester availability recorded here. The last independently verified delivered build recorded in the user guide remains 2026120301.
 
-The normal Notebook candidate integrates the upstream outline/table/menu updates, managed Notes import destination, compact synchronization settings, bounded native note previews, and separate updateable Sync/Resume installation destinations. Source `d513d0e` adds the native preview commit path through the originating row menu. The explicit regression that taps the preview and verifies the exact note remains required. The independent Notebook × Pinkha storage experiment is excluded.
+The normal Notebook candidate integrates the upstream outline/table/menu updates, managed Notes import destination, compact synchronization settings, bounded native note previews, and separate updateable Sync/Resume installation destinations. The signed source includes the originating-row preview commit path and native menu/drag ownership changes. Final acceptance must retain exact-note opening, cancellation, menu selection and ordinary drag coverage. The independent Notebook × Pinkha storage experiment is excluded.
 
 ## Exact candidate
 
 | Field | Value |
 | --- | --- |
 | App version / build | **1.5.2 / 2026120303** |
-| Candidate product source | `10df74a0b2e0f919d2d32057720a1ab2febf3386` |
-| Candidate source tree | `640975bd49431eda27c6c72506754329035a5b11` |
+| Signed product source | `97c77a1405870f3ae97950983a885b95ba262b06` |
+| Signed product source tree | `b9ce59b70f65b94d023e05b7fee01766a6a242c2` |
+| Latest closed diagnostic source | `3f163b1b320e6595f85a937a48aaed883fb57519`; hold-gesture acceptance remains open |
 | Integration branch | `integration/upstream-product-release-20261203` |
-| Signed IPA source, bytes and SHA-256 | **PENDING — fill from the new exact-source export receipt** |
-| Signed archive and export verification time | **PENDING** |
-| Bundle/profile signature checks | **PENDING for this candidate** |
+| Signed IPA bytes / SHA-256 | **34,323,978 bytes**, `346fb197012411dc545a6cd2aec958df7e77cc93aceab190d7601d1b5fce11f0` |
+| Signed archive / export | Verified by the release owner for the signed source above; exact export timestamp and receipt reference remain to be bound |
+| Bundle/profile audit receipt | **PENDING exact-source receipt binding**; record the actual bundle count and checks from the signed export verification |
 | App Store Connect app | `6840483652` |
 | Existing internal tester group | **בדיקה**, `87e4847f-6797-4b45-af74-739901d9e8df` |
 | App Store Connect build ID | **PENDING — record only the exact uploaded build** |
 | Upload / processing / group verification | **PENDING** |
-| Final encrypted IPA/archive readback receipt | **PENDING — the superseded IPA backup below is a separate artifact** |
+| Encrypted IPA / archive backups | **VERIFIED**, 16:59:40 UTC / 17:23:44 UTC on 3 December 2026; see the backup record below |
 
-The release helper derives archive/export/validation locations from the first twelve characters of the exact source SHA. Final receipts belong under `10df74a0b2e0` when this candidate remains the product source. Keep the source recorded inside the signed IPA receipt distinct from later test-only or documentation commits.
+The release helper derives archive/export/validation locations from the first twelve characters of the exact source SHA. Receipts for the signed product belong under `97c77a140587`. Keep the source recorded inside the signed IPA receipt distinct from later test-only or documentation commits.
 
 ## Build number and source continuity
 
 The final release attempt uses **2026120303**. At **14:52:59 UTC on 3 December 2026**, App Store Connect returned no 2026120302 build but an **AWAITING_UPLOAD** record, `1efc37e0-4144-4def-8772-17aae4449e64`, created at **13:12:40 UTC** by the earlier preflight validation, with no uploaded date. The corresponding 2026120303 build/upload queries were empty. Preserve the existing record and the duplicate-upload guard; the observation is not proof that either candidate was delivered.
 
-Git comparison of `d513d0e` to `10df74a` is empty after excluding documentation and `Config/Shared.xcconfig`. That configuration changes exactly `CURRENT_PROJECT_VERSION = 2026120302` to `2026120303`; `MARKETING_VERSION = 1.5.2` is unchanged. Native behavior tests remain attributed to `d513d0e`, while the new archive, IPA and Apple receipts must identify `10df74a`. [Historical 0302 candidates and reservation](Notes-Sync-1.5.2-2026120302-Release.md).
+Earlier candidate `10df74a` advanced the build number from 2026120302 to 2026120303 after the preview-commit change in `d513d0e`. Those are historical stages. The current signed product is `97c77a1405870f3ae97950983a885b95ba262b06`.
+
+Git comparison of that signed source to diagnostic source `3f163b1b320e6595f85a937a48aaed883fb57519` changes only `NotebookUITests/SystemMenuTests.swift`; the product diff is empty. The later rejected product experiment was reverted before this diagnostic source. Record each native run against its actual harness SHA, and retain the signed product SHA for the archive, IPA and Apple receipts. Final acceptance is still pending. [Historical 0302 candidates and reservation](Notes-Sync-1.5.2-2026120302-Release.md).
 
 ## Verification ledger
 
 | Gate | Observed result | Receipt / remaining action |
 | --- | --- | --- |
-| Version and source identity | Verified in Git: 1.5.2 / 2026120303, exact source and tree above | Bind the new archive and IPA to that source |
+| Version and source identity | Verified in Git: 1.5.2 / 2026120303, exact signed source and tree above | Preserve source identity separately from later test/documentation commits |
 | Shortcut catalog native tests | **8/8 PASS** on the preceding candidate, reported by the release owner | Catalog code/tests are unchanged; attach the original native receipt |
 | Sync UI — iPad English / Hebrew | **PASS**, 53.296 s / 41.198 s, on source `55978de` | Product and test blobs unchanged in the new candidate |
 | Sync UI — iPhone English / Hebrew | **PASS**, 40.545 s / 31.177 s, on source `55978de` | Product and test blobs unchanged in the new candidate |
 | Sync visual review | Seven captures per device reviewed, reported by the release owner | Attach the existing iPad/iPhone capture references |
-| Native preview tap, exact-note commit and Open action | **PENDING on corrected source `d513d0e`** | Preserve the prior failure; record final test source, destinations and results |
+| Native preview/menu/drag acceptance | **INCOMPLETE**: four focused gates passed; hold-gesture case failed on `3f163b1`, 167.244 s | Bind individual passing receipts and the closed failure; final accepted harness/results remain pending |
 | Other reused native engine/regression evidence | **PENDING final evidence binding** | Identify unchanged product paths and original runs; selective reruns are not a clean full-suite pass |
-| New signed IPA identity, profiles and signatures | **PENDING** | Fill from `ipa-verification.json` for the final product source |
-| App Intents and English/Hebrew exported resources | **PENDING for the new export** | Bind both audits to the new archive/IPA |
+| Signed IPA identity | Signed export verified by the release owner; exact bytes and SHA-256 above | Bind the existing `ipa-verification.json` for source `97c77a140587`; retain its actual profile/signature results |
+| App Intents and English/Hebrew exported resources | **PENDING exact-source receipt binding** | Bind both audits to the signed `97c77a140587` archive/IPA |
 | Published commit-pinned manifest and signed files | Release owner verified HTTP 200 and both artifact hashes on **3 December 2026, 14:19 UTC** | Preserve the download receipt; artifact bytes are unchanged |
 | Stable catalog on `feat/hebrew-localization` | **PENDING canonical publication** | Re-fetch the stable URL after publication and compare the catalog |
 | Apple pre-upload validation | **PENDING for the new exact IPA** | Older candidate validation is not transferable |
@@ -53,9 +56,9 @@ Git comparison of `d513d0e` to `10df74a` is empty after excluding documentation 
 
 [App Store Connect](https://appstoreconnect.apple.com/apps/6840483652/testflight/ios).
 
-### Evidence reuse between 55978de and d513d0e
+### Evidence reuse between 55978de and 97c77a
 
-The complete source difference contains two product files, `UI/Menus/SystemMenus+UIKit.swift` and `UI/iOS/NoteContextPreview.swift`, plus `NotebookUITests/SystemMenuTests.swift`. Synchronization UI and catalog behavior were not modified by this preview fix.
+The following three blobs were directly compared between `55978de03b6e0eab7792c0c507baaf633be12a2f` and the signed source `97c77a1405870f3ae97950983a885b95ba262b06`. They are identical. This is a scoped evidence-reuse check; preview/menu/drag changes require their own native acceptance.
 
 | Unchanged path | Git blob in both sources |
 | --- | --- |
@@ -65,17 +68,25 @@ The complete source difference contains two product files, `UI/Menus/SystemMenus
 
 This permits specific prior sync/catalog evidence to be attributed accurately. It does not validate the changed preview implementation, new archive or Apple delivery.
 
+## Verified backups of the signed candidate
+
+The release owner verified encrypted readback of the **34,323,978-byte IPA** at **16:59:40 UTC on 3 December 2026**, matching SHA-256 `346fb197012411dc545a6cd2aec958df7e77cc93aceab190d7601d1b5fce11f0`. Bind the original IPA-backup receipt path when assembling the final evidence index.
+
+The archive backup container is **90,121,135 bytes**, SHA-256 `de3a48076381a98b37564541dadcc44423fa299bbdcc0edb82482fcadde3c8bd`. Restore, signature and hash verification completed at **17:23:44 UTC**. Its receipt is `validation/97c77a140587/xcarchives-storage-20261203.json` under `/Users/m1/builds/notebook-hebrew-release-20261127`.
+
+These backup receipts establish retention of the signed candidate. Native acceptance and Apple delivery remain separately recorded gates.
+
 ## Superseded signed candidate
 
 Source `55978de03b6e0eab7792c0c507baaf633be12a2f`, tree `a4c62e4ea0e9c41ab460528c06592debf1ced348`, was signed as **1.5.2 / 2026120302** but **not uploaded**. Its IPA was **34,304,908 bytes**, SHA-256 `5aa34b077f17be8ccd73f582e7014275aecc98765e9364e4623399f0d86a3bf9`, with five bundle/profile signature checks passed.
 
 Native acceptance then found that tapping a regular-row preview dismissed it without opening the selected note; the explicit Open action passed. The release owner superseded that candidate and retained the exact-note tap assertion while correcting the native commit path.
 
-The superseded IPA's encrypted backup/readback was reported verified at **14:36:52 UTC on 3 December 2026**, with the same SHA-256 above; source receipt `559archive-storage-20261203.json`. This receipt preserves that candidate. It does not establish backup, signature validation, UI acceptance or TestFlight delivery of its replacement.
+The superseded IPA's encrypted backup/readback was reported verified at **14:36:52 UTC on 3 December 2026**, with the same SHA-256 above; source receipt `validation/55978de03b6e/archive-storage-20261203.json`. This receipt preserves that candidate. It does not establish backup, signature validation, UI acceptance or TestFlight delivery of its replacement.
 
 Retain the `archives/55978de03b6e`, `export/55978de03b6e` and `validation/55978de03b6e` evidence independently. Do not overwrite its paths or copy its success statuses onto the new candidate.
 
-## Shortcuts delivered with this candidate
+## Signed shortcut artifacts
 
 | Shortcut | Exact signed artifact | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
@@ -88,10 +99,11 @@ The app reads [the stable catalog](https://raw.githubusercontent.com/davidpovars
 
 ## Separate acceptance still open
 
+- **Actual execution of the current Shortcut:** the [clean sync UI task](https://app.asana.com/1/1219597879016953/project/1220940805360104/task/1221127934575617) requires a verified real Shortcut run before closure. Catalog/contract tests, signed downloads and TestFlight availability do not supply this execution evidence.
 - **Real iCloud sharing/install links:** no verified iCloud URLs are present in the catalog. The current destinations are signed-file downloads. The read-only Mac probe found the Sync shortcut, no exact Resume entry, and unresponsive UI automation; it did not prove that the Apple account is signed out. [S08 installation follow-up](https://app.asana.com/0/1220940805360104/1221117167899861).
 - **Physical iPad Fix3 and background/lock acceptance:** not established by simulator tests or TestFlight availability. Keep the device gate open until observed. [S11](https://app.asana.com/0/1220940805360104/1220975988582793).
 - **Fix3 content boundary:** plain-text fallback may lose formatting. The iPad alternative does not export WebArchive/PDF, and successful ACKs cannot prove export of content unavailable to Shortcuts.
-- **Upstream contributions awaiting maintainer feedback:** tracked independently; this fork release is not proof of upstream acceptance.
+- **Upstream review:** the requested #414 cleanup and three consecutive upstream-baseline test passes are [verified and archived](Upstream-Reminder-414-20261203.md), with candidate `c9d4d4f` published in the fork; maintainer review/merge remains pending. Other upstream coordination is tracked separately from this release.
 
 ## Earlier evidence
 

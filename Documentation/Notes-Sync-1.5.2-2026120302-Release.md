@@ -10,8 +10,8 @@ The release owner retained this record and advanced the new attempt to 202612030
 
 Source `55978de03b6e0eab7792c0c507baaf633be12a2f` was signed as 1.5.2 / 2026120302 but not uploaded. Its IPA was **34,304,908 bytes**, SHA-256 `5aa34b077f17be8ccd73f582e7014275aecc98765e9364e4623399f0d86a3bf9`, with five signature/profile checks passed.
 
-Native acceptance found that tapping a regular-row preview dismissed it without opening the selected note; its explicit Open action passed. Source `d513d0e40eca32c9704e2839bcab57dc829e7aca` implements the corrected native commit path. The later release source `10df74a0b2e0f919d2d32057720a1ab2febf3386` changes only the build number and documentation relative to that tested product source.
+Native acceptance found that tapping a regular-row preview dismissed it without opening the selected note; its explicit Open action passed. Source `d513d0e40eca32c9704e2839bcab57dc829e7aca` implements the corrected native commit path. The first 0303 candidate, `10df74a0b2e0f919d2d32057720a1ab2febf3386`, changed only the build number and documentation relative to `d513d0e`. These remain historical candidate stages; the current signed product is `97c77a1405870f3ae97950983a885b95ba262b06`, with acceptance and delivery tracked in the 0303 record.
 
-The superseded IPA's encrypted readback was reported verified at **14:36:52 UTC**, with the same SHA-256, receipt `559archive-storage-20261203.json`. Preserve its archive/export/validation directory prefix `55978de03b6e`. These receipts do not validate or archive the replacement IPA.
+The superseded IPA's encrypted readback was reported verified at **14:36:52 UTC**, with the same SHA-256, receipt `validation/55978de03b6e/archive-storage-20261203.json`. Preserve its archive/export/validation directory prefix `55978de03b6e`. These receipts do not validate or archive the replacement IPA.
 
 The current native test, signing, Apple processing and device-acceptance status belongs in the [0303 release record](Notes-Sync-1.5.2-2026120303-Release.md).
