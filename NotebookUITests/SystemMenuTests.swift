@@ -417,24 +417,22 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
 
 private let noteContextPreviewReadyIdentifier = "note.context.preview.ready"
 
-/// The ready identifier belongs to UIKit's offscreen render source. The on-screen
-/// native card is an Other ancestor (labelled "Preview" in English). Identify it by
-/// ancestry and window geometry so this also works in Hebrew without guessing a
-/// translated system label or selecting the hidden source/snapshot host.
+/// These are the native Other container labels recorded in the English and Hebrew
+/// simulator AX trees. Query the card directly: index-bound ancestor queries failed
+/// to resolve even while this container remained present in the failure snapshot.
+private func nativeNoteContextPreview(_ app: XCUIApplication) -> XCUIElement {
+    app.otherElements.matching(NSPredicate(format: "label == %@ OR label == %@", "Preview", "תצוגה מקדימה")).firstMatch
+}
+
+/// The ready identifier belongs to UIKit's offscreen render source. Only the actual
+/// native card supplies screen geometry, screenshots and the direct-tap target.
 private func visibleNoteContextPreview(_ app: XCUIApplication) -> XCUIElement? {
-    let source = app.descendants(matching: .any)[noteContextPreviewReadyIdentifier].firstMatch
-    guard source.exists else { return nil }
-    let sourceSize = source.frame.size
+    let preview = nativeNoteContextPreview(app)
+    guard preview.exists else { return nil }
+    let frame = preview.frame
     let windowFrame = app.windows.firstMatch.frame.insetBy(dx: -1, dy: -1)
-    return app.otherElements.containing(.any, identifier: noteContextPreviewReadyIdentifier)
-        .allElementsBoundByIndex.filter { element in
-            let frame = element.frame
-            return frame.width > 0 && frame.height > 0
-                && frame.width <= sourceSize.width + 1 && frame.height <= sourceSize.height + 1
-                && windowFrame.contains(frame)
-        }.min { lhs, rhs in
-            lhs.frame.width * lhs.frame.height < rhs.frame.width * rhs.frame.height
-        }
+    guard frame.width > 0, frame.height > 0, windowFrame.contains(frame) else { return nil }
+    return preview
 }
 
 private func waitForVisibleNoteContextPreview(_ app: XCUIApplication, timeout: TimeInterval) throws -> XCUIElement {
@@ -451,7 +449,7 @@ private func waitForVisibleNoteContextPreview(_ app: XCUIApplication, timeout: T
 private func waitForNoteContextPreviewDismissal(_ app: XCUIApplication, actionLabels: [String],
                                                timeout: TimeInterval) -> Bool {
     let dismissed = NSPredicate { _, _ in
-        visibleNoteContextPreview(app) == nil && actionLabels.allSatisfy { label in
+        !nativeNoteContextPreview(app).exists && actionLabels.allSatisfy { label in
             !app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch.exists
         }
     }
