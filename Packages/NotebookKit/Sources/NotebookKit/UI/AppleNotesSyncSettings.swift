@@ -124,6 +124,11 @@ public struct AppleNotesSyncSettings: View {
                     }
                 }
                 .accessibilityIdentifier("notesSync.installSyncShortcut")
+                .contextMenu {
+                    Link(destination: shortcuts.downloadURL(for: .sync)) {
+                        Label(text("Download shortcut"), systemImage: "arrow.down.doc")
+                    }
+                }
                 Link(destination: shortcuts.installURL(for: .resume)) {
                     Label {
                         Text(verbatim: "Notebook Notes Resume")
@@ -132,6 +137,11 @@ public struct AppleNotesSyncSettings: View {
                     }
                 }
                 .accessibilityIdentifier("notesSync.installResumeShortcut")
+                .contextMenu {
+                    Link(destination: shortcuts.downloadURL(for: .resume)) {
+                        Label(text("Download shortcut"), systemImage: "arrow.down.doc")
+                    }
+                }
             } header: {
                 Text(text("Install or update the Notes shortcut"))
             }
