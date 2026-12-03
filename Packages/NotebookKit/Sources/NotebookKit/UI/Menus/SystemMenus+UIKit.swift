@@ -117,6 +117,83 @@ extension View {
     }
 }
 
+/// A menu on the existing list cell, leaving its SwiftUI navigation, selection, drag
+/// and swipe handling in place. Hosting the row again would lose its navigation environment.
+struct ListRowContextMenu: UIViewRepresentable {
+    let makePreview: UIContextMenuContentPreviewProvider
+    let onPreviewCommit: () -> Void
+    @MenuContent var entries: () -> [MenuEntry]
+
+    func makeUIView(context: Context) -> ListRowMenuAnchor { ListRowMenuAnchor() }
+
+    func updateUIView(_ view: ListRowMenuAnchor, context: Context) {
+        view.menu.entries = entries
+        view.menu.makePreview = makePreview
+        view.menu.onPreviewCommit = onPreviewCommit
+        view.attachToRow()
+    }
+
+    static func dismantleUIView(_ view: ListRowMenuAnchor, coordinator: ()) { view.detach() }
+}
+
+/// The background finds its cell without covering the row or intercepting any touches.
+/// Only the interaction belongs to us; never remove the list's own interactions.
+@MainActor
+final class ListRowMenuAnchor: UIView {
+    let menu = ViewMenu()
+    private lazy var interaction = UIContextMenuInteraction(delegate: menu)
+
+    init() {
+        super.init(frame: .zero)
+        isUserInteractionEnabled = false
+        isAccessibilityElement = false
+        backgroundColor = .clear
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+
+    override func didMoveToSuperview() {
+        super.didMoveToSuperview()
+        attachToRow()
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        attachToRow()
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        attachToRow()
+    }
+
+    func attachToRow() {
+        guard window != nil else { detach(); return }
+        var ancestor = superview
+        while let view = ancestor {
+            let row: UIView?
+            if let cell = view as? UICollectionViewCell {
+                row = cell.contentView
+            } else if let cell = view as? UITableViewCell {
+                row = cell.contentView
+            } else {
+                row = nil
+            }
+            if let row {
+                if interaction.view !== row {
+                    detach()
+                    row.addInteraction(interaction)
+                }
+                return
+            }
+            ancestor = view.superview
+        }
+        detach()
+    }
+
+    func detach() { interaction.view?.removeInteraction(interaction) }
+}
+
 /// A view in a list's row next to others with menus of their own, such as one of Recent's cards. A list lifts its whole
 /// row for a menu touched and held anywhere in it (`appContextMenu`), so every card would come out for the one held.
 /// Hosted apart from the list, the view has a menu of its own, the system's, which lifts it alone, with its own
@@ -187,10 +264,10 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
 
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
                                 configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
-        let entries = entries
-        return UIContextMenuConfiguration(identifier: nil, previewProvider: makePreview) { [weak view = interaction.view] _ in
-            MainActor.assumeIsolated { UIMenu(children: SystemMenuElements.elements(of: entries(), from: view)) }
-        }
+        // A list can reuse its row while the menu is up. Keep both the actions and the
+        // preview commit tied to the file that opened this configuration.
+        let menu = UIMenu(children: SystemMenuElements.elements(of: entries(), from: interaction.view))
+        return UIContextMenuConfiguration(identifier: PreviewCommit(onPreviewCommit), previewProvider: makePreview) { _ in menu }
     }
 
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, configuration: UIContextMenuConfiguration,
@@ -204,8 +281,14 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
     }
 
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willPerformPreviewActionForMenuWith configuration: UIContextMenuConfiguration, animator: any UIContextMenuInteractionCommitAnimating) {
-        guard let commit = onPreviewCommit else { return }
+        guard let commit = (configuration.identifier as? PreviewCommit)?.action else { return }
         animator.addCompletion { MainActor.assumeIsolated { commit() } }
+    }
+
+    private final class PreviewCommit: NSObject, NSCopying {
+        let action: (() -> Void)?
+        init(_ action: (() -> Void)?) { self.action = action }
+        func copy(with zone: NSZone? = nil) -> Any { self }
     }
 
     private func preview(in interaction: UIContextMenuInteraction) -> UITargetedPreview? {

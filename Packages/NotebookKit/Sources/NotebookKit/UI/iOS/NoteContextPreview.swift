@@ -7,7 +7,6 @@ import UIKit
 struct NoteContextPreview: View {
     let workspace: Workspace
     let url: URL
-    var open: (() -> Void)? = nil
     @State private var preview: NotePreview?
     @State private var unavailable = false
 
@@ -42,7 +41,6 @@ struct NoteContextPreview: View {
         .background(Color.theme(Theme.panel))
         .clipped()
         .contentShape(Rectangle())
-        .onTapGesture { if workspace.mayPreviewNote(url) { open?() } }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(title))
         .accessibilityIdentifier(preview != nil && workspace.mayPreviewNote(url) ? "note.context.preview.ready" : "note.context.preview")
@@ -132,17 +130,37 @@ extension View {
     func fileContextMenu(_ workspace: Workspace, url: URL?, isFolder: Bool = false,
                          open: (() -> Void)? = nil, @MenuContent _ entries: @escaping () -> [MenuEntry]) -> some View {
         if let url, !isFolder, NoteSyntax.isNote(pathExtension: url.pathExtension) {
-            let openNote = open ?? { workspace.open(url) }
-            appContextMenu {
-                MenuEntry(String(localized: "Open", bundle: .module), "arrow.up.forward.app", enabled: workspace.mayPreviewNote(url)) { openNote() }
-                MenuEntry.divider
-                entries()
-            } preview: {
-                NoteContextPreview(workspace: workspace, url: url, open: openNote)
-            }
+            modifier(NoteRowContextMenu(workspace: workspace, url: url, open: open ?? { workspace.open(url) }, entries: entries))
         } else {
             appContextMenu { entries() }
         }
+    }
+}
+
+/// The native preview is a separate controller. UIKit commits its card after dismissing
+/// the menu; a tap gesture in the preview's SwiftUI content does not receive that action.
+private struct NoteRowContextMenu: ViewModifier {
+    let workspace: Workspace
+    let url: URL
+    let open: () -> Void
+    let entries: () -> [MenuEntry]
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content.background {
+            ListRowContextMenu(makePreview: {
+                NoteContextPreview.controller(workspace: workspace, url: url, colorScheme: colorScheme)
+            }, onPreviewCommit: openIfAvailable) {
+                MenuEntry(String(localized: "Open", bundle: .module), "arrow.up.forward.app", enabled: workspace.mayPreviewNote(url)) { openIfAvailable() }
+                MenuEntry.divider
+                entries()
+            }
+        }
+    }
+
+    private func openIfAvailable() {
+        guard workspace.mayPreviewNote(url) else { return }
+        open()
     }
 }
 #endif
