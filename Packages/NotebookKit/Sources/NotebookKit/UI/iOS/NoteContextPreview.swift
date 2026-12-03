@@ -74,8 +74,47 @@ struct NoteContextPreview: View {
 
 private struct NoteContextEditorHost: UIViewRepresentable {
     let preview: NotePreview
-    func makeUIView(context: Context) -> UIView { preview.view }
-    func updateUIView(_ uiView: UIView, context: Context) {}
+
+    func makeUIView(context: Context) -> NoteContextEditorContainer {
+        NoteContextEditorContainer(preview: preview)
+    }
+
+    func updateUIView(_ uiView: NoteContextEditorContainer, context: Context) {}
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: NoteContextEditorContainer, context: Context) -> CGSize? {
+        NoteContextPreview.preferredSize
+    }
+}
+
+/// A text view with scrolling disabled advertises its full content size to SwiftUI.
+/// The system's preview must instead lay out the editor in the actual card bounds;
+/// otherwise a wide note can be centered at its intrinsic width and clipped on both sides.
+@MainActor
+private final class NoteContextEditorContainer: UIView {
+    private let textView: MarkdownTextView
+
+    init(preview: NotePreview) {
+        textView = preview.editor.textView
+        super.init(frame: .zero)
+        clipsToBounds = true
+        isUserInteractionEnabled = false
+        textView.clipsToBounds = true
+        textView.textContainer.widthTracksTextView = false
+        addSubview(textView)
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.width > 0, bounds.height > 0 else { return }
+        if textView.frame != bounds { textView.frame = bounds }
+        textView.updateInsets()
+        let width = max(1, bounds.width - textView.textContainerInset.left - textView.textContainerInset.right)
+        let size = CGSize(width: width, height: CGFloat.greatestFiniteMagnitude)
+        if textView.textContainer.size != size { textView.textContainer.size = size }
+        if textView.contentOffset != .zero { textView.setContentOffset(.zero, animated: false) }
+    }
 }
 
 extension Workspace {

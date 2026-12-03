@@ -35,9 +35,14 @@ final class SystemMenuTests: XCTestCase {
         XCTAssertGreaterThan(preview.frame.height, 200)
         XCTAssertTrue(labelled("Duplicate").exists)
         XCTAssertTrue(labelled("Open").exists)
+        XCTAssertLessThanOrEqual(preview.frame.width, app.frame.width)
         keepPicture("note-preview")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.97)).tap()
-        XCTAssertTrue(preview.waitForNonExistence(timeout: 5))
+        // Avoid the iPad window resize handle in the bottom-right corner.
+        // Tap the unobstructed backdrop above the menu, outside the preview.
+        let backdrop = app.coordinate(withNormalizedOffset: CGVector(dx: 0.82, dy: 0.25))
+        XCTAssertFalse(preview.frame.contains(backdrop.screenPoint))
+        backdrop.tap()
+        XCTAssertTrue(preview.waitForNonExistence(timeout: 5), app.debugDescription)
         XCTAssertTrue(weekend.exists)
     }
 
