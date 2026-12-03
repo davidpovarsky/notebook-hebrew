@@ -192,6 +192,8 @@ final class ListRowMenuAnchor: UIView {
                 if menu.dragURL != nil {
                     let drag = dragInteraction ?? UIDragInteraction(delegate: menu)
                     if dragInteraction == nil {
+                        // Let the row's long-press menu activate before lifting a file.
+                        if #available(iOS 27.0, *) { drag.liftBehavior = .extended }
                         drag.isEnabled = true
                         dragInteraction = drag
                     }
@@ -341,7 +343,11 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate, UIDragInteract
     }
 
     func dragInteraction(_ interaction: UIDragInteraction, itemsForBeginning session: any UIDragSession) -> [UIDragItem] {
-        dragItems()
+        let items = dragItems()
+        #if DEBUG
+        traceDrag(interaction, phase: "items-for-begin", count: items.count)
+        #endif
+        return items
     }
 
     func dragInteraction(_ interaction: UIDragInteraction, itemsForAddingTo session: any UIDragSession,
@@ -362,6 +368,22 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate, UIDragInteract
     }
 
     #if DEBUG
+    func dragInteraction(_ interaction: UIDragInteraction, sessionWillBegin session: any UIDragSession) {
+        traceDrag(interaction, phase: "session-will-begin", count: session.items.count)
+    }
+
+    func dragInteraction(_ interaction: UIDragInteraction, session: any UIDragSession, didEndWith operation: UIDropOperation) {
+        traceDrag(interaction, phase: "session-ended operation=\(operation.rawValue)", count: session.items.count)
+    }
+
+    private func traceDrag(_ interaction: UIDragInteraction, phase: String, count: Int) {
+        guard let file = UserDefaults.standard.string(forKey: "debugCommandFile"), !file.isEmpty else { return }
+        func identity(_ object: AnyObject) -> String {
+            "\(String(describing: type(of: object)).prefix(180))@\(Unmanaged.passUnretained(object).toOpaque())"
+        }
+        DebugRemote.log("NATIVE_MENU_DRAG \(phase) time=\(Date().timeIntervalSince1970) interaction=\(identity(interaction)) source=\(interaction.view.map { identity($0) } ?? "none") items=\(count) previewDisplayed=\(displayedPreview != nil)")
+    }
+
     /// Inspect only public interaction state in an explicitly requested debug session.
     /// No labels, note contents or paths; no gesture state or configuration is changed.
     private func traceInteractions(_ interaction: UIContextMenuInteraction, phase: String) {
