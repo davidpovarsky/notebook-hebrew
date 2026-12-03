@@ -479,7 +479,8 @@ private func dismissNoteContextPreview(_ app: XCUIApplication, preview: XCUIElem
         let entry = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
         return entry.exists ? entry.frame : nil
     }
-    var occupied = [preview.frame] + app.menus.allElementsBoundByIndex.map(\.frame)
+    let previewFrame = preview.frame
+    var occupied = [previewFrame] + app.menus.allElementsBoundByIndex.map(\.frame)
     // UIKit exposes this context menu as a collection view on current iOS.
     for label in actionLabels {
         occupied += app.collectionViews.containing(.button, identifier: label).allElementsBoundByIndex.map(\.frame)
@@ -495,8 +496,14 @@ private func dismissNoteContextPreview(_ app: XCUIApplication, preview: XCUIElem
     let point = try XCTUnwrap(candidates.first { point in
         frame.insetBy(dx: 16, dy: 32).contains(point) && !occupied.contains { $0.contains(point) }
     }, "No unobstructed backdrop point outside preview/menu: \(occupied)")
-    // A concrete window preserves the simulator display/window in synthesized events;
-    // app.coordinate produced display 0 and a zero-size parent on the landscape iPad.
-    window.coordinate(withNormalizedOffset: .zero)
-        .withOffset(CGVector(dx: point.x - frame.minX, dy: point.y - frame.minY)).tap()
+    // Associate the touch with the presented native menu at the same backdrop point.
+    // A main-window tap reached underlying iPad controls while its card stayed up.
+    let offset = CGVector(dx: point.x - previewFrame.minX, dy: point.y - previewFrame.minY)
+    XCTContext.runActivity(named: "Dismiss native preview from its backdrop") { activity in
+        let geometry = XCTAttachment(string: "window=\(frame)\npreview=\(previewFrame)\nbackdrop=\(point)\noffset=\(offset)\n")
+        geometry.name = "preview-dismissal-geometry"
+        geometry.lifetime = .keepAlways
+        activity.add(geometry)
+        preview.coordinate(withNormalizedOffset: .zero).withOffset(offset).tap()
+    }
 }
