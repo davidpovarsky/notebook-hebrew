@@ -9,19 +9,29 @@ import XCTest
 /// `TEST_RUNNER_MENU_SHOTS` set to a folder, it keeps pictures there.
 final class SystemMenuTests: XCTestCase {
     var app: XCUIApplication!
+    private var diagnosticsRoot: URL!
+    private var commands: URL!
 
-    override func setUp() {
-        super.setUp()
+    override func setUpWithError() throws {
+        try super.setUpWithError()
         continueAfterFailure = false
         if isPad { XCUIDevice.shared.orientation = .landscapeLeft }
+        diagnosticsRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("SystemMenuDiagnostics-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: diagnosticsRoot, withIntermediateDirectories: true)
+        commands = diagnosticsRoot.appendingPathComponent("commands.txt")
+        try Data().write(to: commands)
         app = XCUIApplication()
         app.launchArguments = ["-NotebookLibrary", "~/Documents/UITests-\(UUID().uuidString)", "-NotebookLibraryName", "Library",
-                               "-NotebookDemo", "YES", "-NotebookTips", "hide", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+                               "-NotebookDemo", "YES", "-NotebookTips", "hide", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+                               "-debugCommandFile", commands.path]
         app.launch()
     }
 
     override func tearDown() {
         app?.terminate()
+        keepDebugCommandLog(commands, in: self)
+        if let diagnosticsRoot { try? FileManager.default.removeItem(at: diagnosticsRoot) }
         super.tearDown()
     }
 
@@ -291,6 +301,7 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
 
     override func tearDown() {
         app?.terminate()
+        keepDebugCommandLog(commands, in: self)
         if let fixtureRoot { try? FileManager.default.removeItem(at: fixtureRoot) }
         super.tearDown()
     }
@@ -448,6 +459,17 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
             add(card)
         }
     }
+}
+
+/// Keep the isolated channel even when an assertion aborts a gesture test.
+private func keepDebugCommandLog(_ commands: URL?, in test: XCTestCase) {
+    guard let commands else { return }
+    let log = commands.appendingPathExtension("log")
+    let contents = (try? String(contentsOf: log, encoding: .utf8)) ?? "No debug command log was generated."
+    let attachment = XCTAttachment(string: contents)
+    attachment.name = "native-context-menu-debug-log"
+    attachment.lifetime = .keepAlways
+    test.add(attachment)
 }
 
 private let noteContextPreviewReadyIdentifier = "note.context.preview.ready"
