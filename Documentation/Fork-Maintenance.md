@@ -62,12 +62,12 @@ Upstream main: `705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81`. The upstream mirror i
 - #414: cleanup candidate `c9d4d4f3c534e844fb8fc74be780e39aeb685042`, based on upstream main `705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81`, passed the new notes-list test three consecutive times on the same iPad simulator, with zero failures or skips. The fork branch is published and the [exact run evidence and encrypted archive](Upstream-Reminder-414-20261203.md) are recorded. Maintainer review/merge remains pending.
 - Gate integration on native tests and review, then merge with the latest product and independently active sync settings/preview/SDK branches, preserving their work; build/sign/release under our own identity. Record exact tested commit and actual device acceptance separately.
 
-## Product integration candidate — 3 December 2026
+## Product integration — 3 December 2026
 
-Normal storage lane only (not the separate Unified Documents/P2 experiment).
-Includes upstream integration 02d4484, simplified Apple Notes settings d17c805,
-native note previews ff4d07b and cumulative signed Shortcut fixes through 1df7857.
-The default managed destination on macOS now uses app-owned Application Support
-storage, separate from the ledger; iOS retains the app's Files-visible Documents.
-Existing configured destinations, IDs and ledger paths are not migrated.
-The build is 1.5.2 / 2026120302; this source record is not release acceptance.
+The normal storage lane includes upstream integration `02d4484`, simplified Apple Notes settings `d17c805`, native note previews `ff4d07b` and cumulative signed Shortcut fixes through `1df7857`. The separate Unified Documents/P2 experiment remains outside this product.
+
+The default managed destination on macOS uses app-owned Application Support storage, separate from the ledger; iOS retains the app's Files-visible Documents. Existing configured destinations, IDs and ledger paths are not migrated.
+
+Build **1.5.2 / 2026120302** was an earlier candidate stage. The signed product is now **1.5.2 / 2026120303**, source `97c77a1405870f3ae97950983a885b95ba262b06`. Five individually accepted native cases bind the unchanged product to harnesses `94ae923` and `3d0f7fd`; historical failed phases remain retained, without a whole-suite pass claim.
+
+Canonical `feat/hebrew-localization` and integration `integration/upstream-product-release-20261203` were advanced normally and atomically to `84920172ee178e0f2daf44eaab82172b33689aba`. The stable public catalog and both pinned Shortcut files were verified against their exact Git bytes. Apple independently confirmed **COMPLETE / VALID / IN_BETA_TESTING** and exact membership in the existing internal group **בדיקה** at **19:18:08 UTC**, with direct upload-detail confirmation at **19:19:22 UTC**. The [public TestFlight receipt](QA/Notebook-TestFlight-2026120303-Receipt.json) binds the exact source, IPA and Apple observations. See the [exact release, native, publication and archive evidence](Notes-Sync-1.5.2-2026120303-Release.md).

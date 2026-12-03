@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "delivered": true,
+  "recordedAtUTC": "2026-12-03T19:21:08.947174+00:00",
+  "sourceSHA": "97c77a1405870f3ae97950983a885b95ba262b06",
+  "sourceTree": "b9ce59b70f65b94d023e05b7fee01766a6a242c2",
+  "marketingVersion": "1.5.2",
+  "buildNumber": "2026120303",
+  "appID": "6840483652",
+  "testflightURL": "https://appstoreconnect.apple.com/apps/6840483652/testflight/ios",
+  "ipa": {
+    "file": "Notebook.ipa",
+    "bytes": 34323978,
+    "sha256": "346fb197012411dc545a6cd2aec958df7e77cc93aceab190d7601d1b5fce11f0",
+    "signedBundleCount": 5,
+    "verification": {
+      "file": "ipa-verification.json",
+      "bytes": 5410,
+      "sha256": "fb617dd0f3ac0c11d1c082a525a6a04b586f45afe90aea4fe64cabc48a534bac"
+    }
+  },
+  "apple": {
+    "uploadID": "73891e4b-4380-42b8-b80f-798cc0695e27",
+    "buildID": "73891e4b-4380-42b8-b80f-798cc0695e27",
+    "uploadState": "COMPLETE",
+    "uploadErrors": [],
+    "uploadWarnings": [],
+    "uploadInfos": [],
+    "buildProcessingState": "VALID",
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "READY_FOR_BETA_SUBMISSION",
+    "expired": false,
+    "usesNonExemptEncryption": false,
+    "uploadAcceptedAtUTC": "2026-12-03T19:00:36+00:00",
+    "buildUploadedAtUTC": "2026-12-03T19:09:33+00:00",
+    "verifiedAtUTC": "2026-12-03T19:18:08.128086+00:00",
+    "uploadDetailConfirmedAtUTC": "2026-12-03T19:19:22.151397+00:00",
+    "existingInternalGroup": {
+      "id": "87e4847f-6797-4b45-af74-739901d9e8df",
+      "name": "בדיקה",
+      "isInternalGroup": true,
+      "hasAccessToAllBuilds": true,
+      "exactBuildMembershipVerified": true
+    },
+    "validationCommandExit": 0,
+    "uploadCommandExit": 0,
+    "uploadWrapperExit": 0,
+    "observation": {
+      "file": "asc-observation-20261203T191808Z.json",
+      "bytes": 8623,
+      "sha256": "0ee388d2eb084c57c0131faa83291c25dd8c6decff2dadce83703b1ed1265412"
+    },
+    "individualUploadObservation": {
+      "file": "asc-upload-detail-20261203T191922Z.json",
+      "bytes": 2367,
+      "sha256": "1ea828b8cb126386e6a423907f7539e2b75dc2b88ba15a88ed8a83d7d57835e3"
+    },
+    "validationLog": {
+      "file": "altool-validate-r1.log",
+      "bytes": 666,
+      "sha256": "8c748d330b3226d96a7b4892ea389d7cce001c59b69152e080e57419e3c12d88"
+    },
+    "uploadLog": {
+      "file": "altool-upload-r1.log",
+      "bytes": 920,
+      "sha256": "79d8faecd7440fbbaf7fde016841ec952fe8ebf3aa4e76c01e80546549336813"
+    }
+  },
+  "nativeAcceptance": {
+    "accepted": true,
+    "individualCaseCount": 5,
+    "singleCleanSuite": false,
+    "receipt": {
+      "file": "native-acceptance.json",
+      "bytes": 10161,
+      "sha256": "eddd724bff77a52402198fe661345f2d6182d76bf473fb148ed9615bbb782f36"
+    },
+    "cases": [
+      {
+        "harness": "94ae923",
+        "platform": "ipad",
+        "testIdentifier": "NoteContextPreviewAcceptanceTests/testDraggingNoteIntoFolderMovesOnlySource()",
+        "result": "PASS",
+        "durationSeconds": 80.503,
+        "phaseExit": 0
+      },
+      {
+        "harness": "94ae923",
+        "platform": "ipad",
+        "testIdentifier": "NoteContextPreviewAcceptanceTests/testHebrewLongPreviewIsBoundedReadOnlyAndOpensExactNote()",
+        "result": "PASS",
+        "durationSeconds": 279.914,
+        "phaseExit": 0
+      },
+      {
+        "harness": "94ae923",
+        "platform": "iphone",
+        "testIdentifier": "SystemMenuTests/testPhoneRichNoteMenuScrollsToLowerActionsAndDuplicates()",
+        "result": "PASS",
+        "durationSeconds": 274.471,
+        "phaseExit": 65
+      },
+      {
+        "harness": "94ae923",
+        "platform": "iphone",
+        "testIdentifier": "SystemMenuTests/testSlideOverAnOpenMenu()",
+        "result": "PASS",
+        "durationSeconds": 24.664,
+        "phaseExit": 65
+      },
+      {
+        "harness": "3d0f7fd",
+        "platform": "ipad",
+        "testIdentifier": "NoteContextPreviewAcceptanceTests/testFittingNoteMenuLongPressThenTapDuplicates()",
+        "result": "PASS",
+        "durationSeconds": 223.27651691436768,
+        "phaseExit": 0
+      }
+    ],
+    "historicalFailedDiagnosticsRetained": true,
+    "note": "Five individual cases across identical signed product; historical failing full phases and held-gesture experiments remain failed. Fresh native action and actual file drag are separately accepted."
+  },
+  "codePublication": {
+    "repository": "https://github.com/davidpovarsky/notebook-hebrew",
+    "canonicalBranch": "feat/hebrew-localization",
+    "initialPublishedAcceptedHead": "84920172ee178e0f2daf44eaab82172b33689aba",
+    "publishedAtUTC": "2026-12-03T18:58:25.5251638Z",
+    "normalAtomicFastForward": true,
+    "receipt": {
+      "file": "canonical-publication-84920172.json",
+      "bytes": 609,
+      "sha256": "b3a07a3c9bb8988661448e7dcb3cb8376bb371792e6b5b10ad1aa3b5a3583489"
+    },
+    "productCodeIdenticalToSignedSource": true
+  },
+  "staticIntentMetadataScope": "Final unsigned archive metadata; not proof of physical Shortcut execution.",
+  "physicalDeviceAvailability": {
+    "checkedAtUTC": "2026-12-03T19:07:28.441631+00:00",
+    "command": "xcrun xcdevice list --timeout 5",
+    "exit": 0,
+    "simulatorCount": 74,
+    "physicalIOSCount": 0,
+    "availablePhysicalIOSCount": 0,
+    "reportedBy": "/root/task_review"
+  },
+  "remainingGates": [
+    {
+      "taskID": "1220975988582793",
+      "scope": "26 physical iPad, Shortcut, background, lock and recovery scenarios",
+      "state": "NOT_RUN"
+    },
+    {
+      "taskID": "1221117167899861",
+      "scope": "Genuine iCloud sharing links and device installation/update acceptance",
+      "state": "OPEN"
+    },
+    {
+      "taskID": "1221127934575617",
+      "scope": "Clean sync UI implemented; task still requires actual current Shortcut execution",
+      "state": "OPEN"
+    },
+    {
+      "taskID": "1220973374452024",
+      "scope": "Configured physical Nextcloud File Provider workflow",
+      "state": "BLOCKED_EXTERNAL"
+    },
+    {
+      "taskID": "1221127777563746",
+      "scope": "Upstream maintainer response/review and physical original-app New Note baseline",
+      "state": "OPEN"
+    }
+  ],
+  "appStorePublicReleaseSubmitted": false
+}

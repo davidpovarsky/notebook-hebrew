@@ -1,10 +1,10 @@
 # Notebook 1.5.2 / 2026120302 — superseded candidates
 
-**Build number 2026120302 is not the final delivery candidate.** Continue with the [1.5.2 / 2026120303 release record](Notes-Sync-1.5.2-2026120303-Release.md).
+**Build number 2026120302 was superseded before final delivery.** Its validation reservation and signed candidate are preserved here. The delivered build is documented in the [1.5.2 / 2026120303 release record](Notes-Sync-1.5.2-2026120303-Release.md).
 
 At **14:52:59 UTC on 3 December 2026**, the read-only App Store Connect check found no build for 2026120302, but did find upload record `1efc37e0-4144-4def-8772-17aae4449e64` in **AWAITING_UPLOAD**, with `uploadedDate: null`. It was created at **13:12:40 UTC** during the earlier `8cfa90a` preflight validation, which reported validation success at 13:13:43 UTC. This is an upload reservation, not proof of a delivered or processed build.
 
-The release owner retained this record and advanced the new attempt to 2026120303 without weakening the duplicate-upload guard. The corresponding 2026120303 build/upload queries were empty at that observation; a fresh check remains part of final delivery.
+The release owner retained this record and advanced the new attempt to 2026120303 without weakening the duplicate-upload guard. The corresponding 2026120303 build/upload queries were empty at that observation. Subsequent native acceptance, successful upload and App Store Connect processing observations belong to the linked 0303 record.
 
 ## Preserved signed candidate
 

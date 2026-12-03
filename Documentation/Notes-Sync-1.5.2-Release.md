@@ -1,6 +1,6 @@
 # Notebook 1.5.2 release and acceptance record
 
-> Historical delivery record for **1.5.2 / 2026120102**, verified on 1 December 2026. The [3 December signed-candidate record](Notes-Sync-1.5.2-2026120303-Release.md) tracks build 2026120303, whose native acceptance and TestFlight delivery remain pending. All original receipts below remain evidence for their stated source and build.
+> Historical delivery record for **1.5.2 / 2026120102**, verified on 1 December 2026. The [3 December release record](Notes-Sync-1.5.2-2026120303-Release.md) tracks build 2026120303, whose five individual native acceptance cases and Apple upload succeeded. The exact upload/build is verified COMPLETE / VALID / IN_BETA_TESTING and available to the existing internal group, with its own source-bound receipts. All original receipts below remain evidence for their stated source and build.
 
 ## Delivery verified on 1 December 2026
 
