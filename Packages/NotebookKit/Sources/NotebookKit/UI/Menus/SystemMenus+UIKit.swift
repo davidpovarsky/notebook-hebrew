@@ -328,7 +328,13 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
         for view in descendants + ancestors where seen.insert(ObjectIdentifier(view)).inserted {
             let interactions = view.interactions.compactMap { item -> String? in
                 if let drag = item as? UIDragInteraction {
-                    return "drag=\(identity(drag)) enabled=\(drag.isEnabled) lift=\(drag.liftBehavior.rawValue) simultaneous=\(drag.allowsSimultaneousRecognitionDuringLift) delegate=\(drag.delegate.map { identity($0) } ?? "none")"
+                    let lift: String
+                    if #available(iOS 27.0, *) {
+                        lift = String(drag.liftBehavior.rawValue)
+                    } else {
+                        lift = "unavailable"
+                    }
+                    return "drag=\(identity(drag)) enabled=\(drag.isEnabled) lift=\(lift) simultaneous=\(drag.allowsSimultaneousRecognitionDuringLift) delegate=\(drag.delegate.map { identity($0) } ?? "none")"
                 }
                 if let menu = item as? UIContextMenuInteraction {
                     return "menu=\(identity(menu)) appearance=\(menu.menuAppearance.rawValue) delegate=\(menu.delegate.map { identity($0) } ?? "none")"
