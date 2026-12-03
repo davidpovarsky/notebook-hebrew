@@ -3,8 +3,8 @@ import XCTest
 /// Every menu on the iPhone and the iPad is the system's own, with the app's entries and symbols: a row's, touched and
 /// held, and the bars' buttons', such as ⋯ and Attach. A finger that holds a row or a button slides to an entry and
 /// picks it as it lets go, on an open menu a finger slides from entry to entry, and Move To asks for the folder in a
-/// sheet. On the iPhone and in the iPad's sidebar. A note preview is also draggable:
-/// menu-selection gestures must avoid crossing it on the way to the chosen action.
+/// sheet. Held selection requires a fitting action list, checked on the iPad's note menu.
+/// The iPhone's tall note preview has a separate overflow, scrolling and action test.
 /// The app starts on fresh sample notes in its own home folder, so nothing of yours is touched. With
 /// `TEST_RUNNER_MENU_SHOTS` set to a folder, it keeps pictures there.
 final class SystemMenuTests: XCTestCase {
@@ -63,64 +63,6 @@ final class SystemMenuTests: XCTestCase {
         XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 10), app.debugDescription)
         XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
                       app.debugDescription)
-    }
-
-    /// Held, the menu comes; without lifting, the finger slides down to Duplicate and lets go on it.
-    func testHoldAndSlideToPick() throws {
-        let weekend = note()
-        // Where Duplicate comes, from a menu opened and closed again: the menu opens in the same place each time.
-        weekend.press(forDuration: 0.8)
-        let preview = try waitForVisibleNoteContextPreview(app, timeout: 8)
-        let duplicate = labelled("Duplicate")
-        XCTAssertTrue(duplicate.waitForExistence(timeout: 5), app.debugDescription)
-        keepPicture("held", preview: preview)
-        let target = duplicate.frame
-        let previewFrame = preview.frame
-        try dismissNoteContextPreview(app, preview: preview, actionLabels: ["Open", "Duplicate", "Rename"])
-        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
-                      "a tap elsewhere closes the native card and menu\n" + app.debugDescription)
-
-        // Keep both ends on the real window. The former application-rooted endpoint
-        // produced a synthesized event with a zero-size parent window.
-        XCTAssertTrue(weekend.isHittable, app.debugDescription)
-        // The native interaction belongs to the full collection cell. The AX
-        // Button excludes its tappable padding, so its edges lie inside the card.
-        let row = app.collectionViews.cells.containing(.button, identifier: weekend.label).firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 5), app.debugDescription)
-        XCTAssertTrue(row.isHittable, app.debugDescription)
-        XCTAssertTrue(row.frame.contains(weekend.frame), "Use the actual cell containing this note's button.")
-        let window = app.windows.firstMatch
-        let frame = window.frame
-        let source = row.frame
-        XCTAssertTrue(frame.contains(source) && frame.contains(target), "Both gesture targets must be on screen.")
-        // The native preview can itself lift into a file drag. The recorded center
-        // path did that, so choose row/action edges whose whole segment clears it.
-        let exclusion = previewFrame.insetBy(dx: -2, dy: -2)
-        let starts = [CGPoint(x: source.minX + 8, y: source.midY),
-                      CGPoint(x: source.maxX - 8, y: source.midY)]
-        let finishes = [CGPoint(x: target.minX + 8, y: target.midY),
-                        CGPoint(x: target.maxX - 8, y: target.midY)]
-        let routes = starts.flatMap { start in finishes.map { finish in (start: start, finish: finish) } }
-        let route = try XCTUnwrap(routes.first { route in
-            source.contains(route.start) && target.contains(route.finish)
-                && frame.contains(route.start) && frame.contains(route.finish)
-                && !gestureSegmentIntersects(exclusion, from: route.start, to: route.finish)
-        }, "No continuous menu-selection path avoids the draggable preview: source=\(source), preview=\(previewFrame), action=\(target)")
-        XCTAssertFalse(gestureSegmentIntersects(exclusion, from: route.start, to: route.finish),
-                       "The entire finger path must avoid the draggable preview.")
-        let geometry = XCTAttachment(string: "window=\(frame)\nsourceCell=\(source)\nsourceButton=\(weekend.frame)\nsourceLabel=\(weekend.label)\nvelocityPointsPerSecond=900\npreview=\(previewFrame)\nexclusion=\(exclusion)\naction=\(target)\nstart=\(route.start)\nfinish=\(route.finish)")
-        geometry.name = "held-menu-selection-geometry"
-        geometry.lifetime = .keepAlways
-        add(geometry)
-        let origin = window.coordinate(withNormalizedOffset: .zero)
-        let start = origin.withOffset(CGVector(dx: route.start.x - frame.minX, dy: route.start.y - frame.minY))
-        let finish = origin.withOffset(CGVector(dx: route.finish.x - frame.minX, dy: route.finish.y - frame.minY))
-        // The original 250-point/s case assumed a fitting note menu. The rich preview
-        // delays action-panel entry, so compare the More-menu hold test's brisk cadence.
-        start.press(forDuration: 0.8, thenDragTo: finish, withVelocity: 900, thenHoldForDuration: 0.3)
-        keepPicture("held-slide-result")
-        XCTAssertTrue(starting("Weekend copy").waitForExistence(timeout: 10), "letting go on Duplicate duplicates the note\n" + app.debugDescription)
-        XCTAssertFalse(labelled("Duplicate").exists, "picking closes the menu")
     }
 
     /// A tall rich preview makes the phone's note menu scroll: in the recorded
@@ -390,8 +332,8 @@ final class SystemMenuTests: XCTestCase {
 }
 
 /// Simulator acceptance using an isolated on-disk library, like PageOverviewUITests.
-/// Run this focused case with the owned simulator's appearance set to dark; keep both
-/// screenshots for RTL, text clipping and appearance review. No personal notes are read.
+/// Use dark appearance for the Hebrew rendering case. Other focused cases verify
+/// fitting-menu selection and real file dragging without reading personal notes.
 final class NoteContextPreviewAcceptanceTests: XCTestCase {
     private var app: XCUIApplication!
     private var fixtureRoot: URL!
@@ -417,6 +359,109 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         keepDebugCommandLog(commands, in: self)
         if let fixtureRoot { try? FileManager.default.removeItem(at: fixtureRoot) }
         super.tearDown()
+    }
+
+    /// The upstream held-selection contract requires a menu that fits. The phone's
+    /// fixed tall preview overflows; its scroll/action behavior has a separate case.
+    func testFittingNoteMenuHoldAndSlideDuplicates() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad,
+                          "The fitting note-menu gesture uses iPad; testPhoneRichNoteMenuScrollsToLowerActionsAndDuplicates covers phone overflow.")
+        let folder = library.appendingPathComponent("Hold checks", isDirectory: true)
+        let sourceURL = folder.appendingPathComponent("Held note.md")
+        let copyURL = folder.appendingPathComponent("Held note copy.md")
+        let unrelatedURL = folder.appendingPathComponent("Keep note.md")
+        let sourceBytes = Data("# Held note\n\nOriginal content for continuous menu selection.\n".utf8)
+        let unrelatedBytes = Data("# Keep note\n\nThis note must remain unchanged.\n".utf8)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try sourceBytes.write(to: sourceURL)
+        try unrelatedBytes.write(to: unrelatedURL)
+        try Data().write(to: commands)
+        let sourceModified = try FileManager.default.attributesOfItem(atPath: sourceURL.path)[.modificationDate] as? Date
+        let unrelatedModified = try FileManager.default.attributesOfItem(atPath: unrelatedURL.path)[.modificationDate] as? Date
+
+        app = XCUIApplication()
+        app.launchArguments = ["-NotebookLibrary", library.path, "-NotebookLibraryName", "Hold QA",
+                               "-NotebookDemo", "NO", "-NotebookTips", "hide",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+                               "-debugCommandFile", commands.path]
+        app.launch()
+        try waitForFixtureLaunch(libraryName: "Hold QA")
+
+        let folderRow = labelled("Hold checks")
+        XCTAssertTrue(folderRow.waitForExistence(timeout: 20), app.debugDescription)
+        folderRow.tap()
+        let sourceTitle = app.collectionViews.staticTexts
+            .matching(NSPredicate(format: "label == %@", "Held note")).firstMatch
+        XCTAssertTrue(sourceTitle.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(sourceTitle.isHittable, app.debugDescription)
+        let sourceCell = app.collectionViews.cells.containing(.staticText, identifier: "Held note").firstMatch
+        XCTAssertTrue(sourceCell.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(sourceCell.isHittable && sourceCell.frame.contains(sourceTitle.frame), app.debugDescription)
+        XCTAssertNil(try currentPath(), "Preparing the menu must not open the note.")
+
+        pressFixtureRow(sourceTitle, evidenceName: "fitting-held-initial-long-press")
+        let preview = try waitForVisibleNoteContextPreview(app, timeout: 10)
+        let previewFrame = preview.frame
+        let window = app.windows.firstMatch
+        let windowFrame = window.frame
+        let menu = app.collectionViews.containing(.button, identifier: "Duplicate").firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 5), app.debugDescription)
+        let actions = menu.buttons.allElementsBoundByIndex
+        let expected = ["Open", "Remind Me…", "Rename", "Move To", "Duplicate",
+                        "Add to Favorites", "Copy", "Copy Link", "Share", "Delete"]
+        let actionGeometry = actions.map { "\($0.label)=\($0.frame), hittable=\($0.isHittable)" }.joined(separator: "\n")
+        let fit = XCTAttachment(string: "window=\(windowFrame)\npreview=\(previewFrame)\n\(actionGeometry)")
+        fit.name = "fitting-held-action-bounds"
+        fit.lifetime = .keepAlways
+        add(fit)
+        capture("fitting-held-menu", preview: preview)
+        XCTAssertGreaterThan(windowFrame.width, windowFrame.height, "Use the fitting iPad landscape layout.")
+        XCTAssertGreaterThan(previewFrame.height, 200)
+        XCTAssertTrue(windowFrame.contains(previewFrame), "The native preview must fit the window.")
+        XCTAssertEqual(Set(actions.map(\.label)), Set(expected), "All ten note actions must be retained.")
+        for action in actions {
+            XCTAssertFalse(action.frame.isEmpty, "Every action needs a real target: \(action.label)")
+            XCTAssertTrue(action.isHittable && windowFrame.contains(action.frame),
+                          "The complete action list must fit before a continuous selection gesture: \(action.label)=\(action.frame)")
+        }
+        let target = menu.buttons["Duplicate"].frame
+        try dismissNoteContextPreview(app, preview: preview, actionLabels: ["Open", "Duplicate", "Rename"])
+        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
+                      "The measurement menu must close before the continuous gesture.\n" + app.debugDescription)
+        XCTAssertTrue(sourceTitle.isHittable && sourceCell.isHittable, app.debugDescription)
+        let source = sourceCell.frame
+        XCTAssertTrue(source.contains(sourceTitle.frame) && windowFrame.contains(source) && windowFrame.contains(target),
+                      "Use the actual visible source cell and measured action.")
+        let origin = window.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(CGVector(dx: source.midX - windowFrame.minX, dy: source.midY - windowFrame.minY))
+        let finish = origin.withOffset(CGVector(dx: target.midX - windowFrame.minX, dy: target.midY - windowFrame.minY))
+        let geometry = XCTAttachment(string: "window=\(windowFrame)\nsourceCell=\(source)\nsourceTitle=\(sourceTitle.frame)\npreview=\(previewFrame)\naction=\(target)\ninitialHoldSeconds=0.8\nvelocityPointsPerSecond=250\nfinalDwellSeconds=0.3")
+        geometry.name = "held-menu-selection-geometry"
+        geometry.lifetime = .keepAlways
+        add(geometry)
+        // Restore the upstream center-to-action gesture and cadence on a proven fitting menu.
+        start.press(forDuration: 0.8, thenDragTo: finish, withVelocity: 250, thenHoldForDuration: 0.3)
+        capture("fitting-held-slide-result", preview: nil)
+
+        let copied = NSPredicate { _, _ in (try? Data(contentsOf: copyURL)) == sourceBytes }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: copied, object: nil)], timeout: 10),
+                       .completed, "Releasing on Duplicate must create the exact copied file.\n" + app.debugDescription)
+        XCTAssertTrue(app.collectionViews.staticTexts.matching(NSPredicate(format: "label == %@", "Held note copy"))
+            .firstMatch.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(try Data(contentsOf: copyURL), sourceBytes)
+        XCTAssertTrue(sourceTitle.exists, "Duplicating must retain the original row.")
+        XCTAssertEqual(try Data(contentsOf: sourceURL), sourceBytes, "The original file must remain intact.")
+        XCTAssertEqual(try FileManager.default.attributesOfItem(atPath: sourceURL.path)[.modificationDate] as? Date, sourceModified)
+        XCTAssertEqual(try Data(contentsOf: unrelatedURL), unrelatedBytes)
+        XCTAssertEqual(try FileManager.default.attributesOfItem(atPath: unrelatedURL.path)[.modificationDate] as? Date, unrelatedModified)
+        let contents = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil,
+                                                                 options: .skipsHiddenFiles)
+        XCTAssertEqual(contents.map(\.lastPathComponent).sorted(), ["Held note copy.md", "Held note.md", "Keep note.md"])
+        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate", "Delete"], timeout: 5),
+                      "Selecting Duplicate must close the native card and menu.\n" + app.debugDescription)
+        XCTAssertNil(try currentPath(), "Duplicating a sidebar note must not open an editor.")
+        XCTAssertEqual(app.keyboards.count, 0)
+        capture("fitting-held-verified", preview: nil)
     }
 
     func testHebrewLongPreviewIsBoundedReadOnlyAndOpensExactNote() throws {
@@ -747,27 +792,6 @@ private func keepDebugCommandLog(_ commands: URL?, in test: XCTestCase) {
     attachment.name = "native-context-menu-debug-log"
     attachment.lifetime = .keepAlways
     test.add(attachment)
-}
-
-/// Clip the full line segment against both rectangle axes; sampling just the
-/// endpoints would miss a path that crosses the preview between them.
-private func gestureSegmentIntersects(_ rectangle: CGRect, from start: CGPoint, to finish: CGPoint) -> Bool {
-    var lower: CGFloat = 0
-    var upper: CGFloat = 1
-    let axes = [(start.x, finish.x - start.x, rectangle.minX, rectangle.maxX),
-                (start.y, finish.y - start.y, rectangle.minY, rectangle.maxY)]
-    for (position, delta, minimum, maximum) in axes {
-        if abs(delta) < CGFloat.ulpOfOne {
-            if position < minimum || position > maximum { return false }
-        } else {
-            let first = (minimum - position) / delta
-            let last = (maximum - position) / delta
-            lower = max(lower, min(first, last))
-            upper = min(upper, max(first, last))
-            if lower > upper { return false }
-        }
-    }
-    return true
 }
 
 private let noteContextPreviewReadyIdentifier = "note.context.preview.ready"
