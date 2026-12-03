@@ -26,6 +26,7 @@ final class SystemMenuTests: XCTestCase {
                                "-NotebookDemo", "YES", "-NotebookTips", "hide", "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
                                "-debugCommandFile", commands.path]
         app.launch()
+        try waitForIsolatedLaunch(app, commands: commands, libraryName: "Library", in: self)
     }
 
     override func tearDown() {
@@ -536,54 +537,8 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
             .press(forDuration: 0.8)
     }
 
-    /// A recorded first Simulator launch ignored both the library and debug options
-    /// and showed Welcome. Recover only that observed state, once, retaining it first.
     private func waitForFixtureLaunch(libraryName: String) throws {
-        let log = commands.appendingPathExtension("log")
-        let readyLine = "ready \(commands.path)"
-        func waitForReady() -> XCTWaiter.Result {
-            let ready = NSPredicate { _, _ in
-                ((try? String(contentsOf: log, encoding: .utf8)) ?? "")
-                    .components(separatedBy: .newlines).contains(readyLine)
-            }
-            return XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: nil)], timeout: 45)
-        }
-        var result = waitForReady()
-        if result == .timedOut {
-            let response = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
-            let chooseFolder = app.buttons.matching(NSPredicate(
-                format: "label == %@ OR label == %@", "Choose a Folder", "בחירת תיקייה"
-            )).firstMatch
-            let sampleNotes = app.buttons.matching(NSPredicate(
-                format: "label == %@ OR label == %@", "Try Sample Notes", "התנסות בפתקים לדוגמה"
-            )).firstMatch
-            if response.isEmpty, app.state == .runningForeground, !labelled(libraryName).exists,
-               chooseFolder.exists, sampleNotes.exists, chooseFolder.isHittable, sampleNotes.isHittable {
-                let reason = "PREVIEW_FIXTURE_LAUNCH_RECOVERY: Welcome is visible, the configured library is absent, "
-                    + "and the debug log is empty after the startup deadline. Relaunching once."
-                captureFixtureLaunch("preview-fixture-ignored-launch", expected: readyLine, reason: reason)
-                print(reason)
-                app.terminate()
-                try Data().write(to: commands)
-                try Data().write(to: log)
-                app.launch()
-                result = waitForReady()
-            }
-        }
-        if result != .completed {
-            captureFixtureLaunch("preview-fixture-launch-timeout", expected: readyLine,
-                                 reason: "The app did not acknowledge this fixture's exact debug command path.")
-        }
-        XCTAssertEqual(result, .completed, "The isolated app must acknowledge its exact debug command path.")
-    }
-
-    private func captureFixtureLaunch(_ name: String, expected: String, reason: String) {
-        let log = (try? String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8)) ?? ""
-        let detail = XCTAttachment(string: "\(reason)\nexpected=\(expected)\nresponse=\(log)\n" + app.debugDescription)
-        detail.name = name + "-diagnostics"
-        detail.lifetime = .keepAlways
-        add(detail)
-        capture(name, preview: nil)
+        try waitForIsolatedLaunch(app, commands: commands, libraryName: libraryName, in: self)
     }
 
     /// Read-only UIKit hit testing through the fixture's existing debug channel.
@@ -644,6 +599,61 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
             add(card)
         }
     }
+}
+
+/// The recorded first Simulator launch can ignore the library and debug options
+/// and show Welcome. Both menu fixtures recover only that exact state, once.
+private func waitForIsolatedLaunch(_ app: XCUIApplication, commands: URL,
+                                   libraryName: String, in test: XCTestCase) throws {
+    let log = commands.appendingPathExtension("log")
+    let readyLine = "ready \(commands.path)"
+    func waitForReady() -> XCTWaiter.Result {
+        let ready = NSPredicate { _, _ in
+            ((try? String(contentsOf: log, encoding: .utf8)) ?? "")
+                .components(separatedBy: .newlines).contains(readyLine)
+        }
+        return XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: nil)], timeout: 45)
+    }
+    func captureLaunch(_ name: String, reason: String) {
+        let response = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+        let detail = XCTAttachment(string: "\(reason)\nexpected=\(readyLine)\nresponse=\(response)\n" + app.debugDescription)
+        detail.name = name + "-diagnostics"
+        detail.lifetime = .keepAlways
+        test.add(detail)
+        let screen = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screen.name = name
+        screen.lifetime = .keepAlways
+        test.add(screen)
+    }
+    var result = waitForReady()
+    if result == .timedOut {
+        let response = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+        let library = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", libraryName)).firstMatch
+        let chooseFolder = app.buttons.matching(NSPredicate(
+            format: "label == %@ OR label == %@", "Choose a Folder", "בחירת תיקייה"
+        )).firstMatch
+        let sampleNotes = app.buttons.matching(NSPredicate(
+            format: "label == %@ OR label == %@", "Try Sample Notes", "התנסות בפתקים לדוגמה"
+        )).firstMatch
+        if response.isEmpty, app.state == .runningForeground, !library.exists,
+           chooseFolder.exists, sampleNotes.exists, chooseFolder.isHittable, sampleNotes.isHittable {
+            let reason = "PREVIEW_FIXTURE_LAUNCH_RECOVERY: Welcome is visible, the configured library is absent, "
+                + "and the debug log is empty after the startup deadline. Relaunching once."
+            captureLaunch("preview-fixture-ignored-launch", reason: reason)
+            print(reason)
+            app.terminate()
+            try Data().write(to: commands)
+            try Data().write(to: log)
+            app.launch()
+            result = waitForReady()
+        }
+    }
+    if result != .completed {
+        captureLaunch("preview-fixture-launch-timeout",
+                      reason: "The app did not acknowledge this fixture's exact debug command path.")
+    }
+    XCTAssertEqual(result, .completed, "The isolated app must acknowledge its exact debug command path.")
 }
 
 /// Keep the isolated channel even when an assertion aborts a gesture test.
