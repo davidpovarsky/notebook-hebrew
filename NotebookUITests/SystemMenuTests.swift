@@ -108,14 +108,16 @@ final class SystemMenuTests: XCTestCase {
         }, "No continuous menu-selection path avoids the draggable preview: source=\(source), preview=\(previewFrame), action=\(target)")
         XCTAssertFalse(gestureSegmentIntersects(exclusion, from: route.start, to: route.finish),
                        "The entire finger path must avoid the draggable preview.")
-        let geometry = XCTAttachment(string: "window=\(frame)\nsourceCell=\(source)\nsourceButton=\(weekend.frame)\nsourceLabel=\(weekend.label)\npreview=\(previewFrame)\nexclusion=\(exclusion)\naction=\(target)\nstart=\(route.start)\nfinish=\(route.finish)")
+        let geometry = XCTAttachment(string: "window=\(frame)\nsourceCell=\(source)\nsourceButton=\(weekend.frame)\nsourceLabel=\(weekend.label)\nvelocityPointsPerSecond=900\npreview=\(previewFrame)\nexclusion=\(exclusion)\naction=\(target)\nstart=\(route.start)\nfinish=\(route.finish)")
         geometry.name = "held-menu-selection-geometry"
         geometry.lifetime = .keepAlways
         add(geometry)
         let origin = window.coordinate(withNormalizedOffset: .zero)
         let start = origin.withOffset(CGVector(dx: route.start.x - frame.minX, dy: route.start.y - frame.minY))
         let finish = origin.withOffset(CGVector(dx: route.finish.x - frame.minX, dy: route.finish.y - frame.minY))
-        start.press(forDuration: 0.8, thenDragTo: finish, withVelocity: 250, thenHoldForDuration: 0.3)
+        // The original 250-point/s case assumed a fitting note menu. The rich preview
+        // delays action-panel entry, so compare the More-menu hold test's brisk cadence.
+        start.press(forDuration: 0.8, thenDragTo: finish, withVelocity: 900, thenHoldForDuration: 0.3)
         keepPicture("held-slide-result")
         XCTAssertTrue(starting("Weekend copy").waitForExistence(timeout: 10), "letting go on Duplicate duplicates the note\n" + app.debugDescription)
         XCTAssertFalse(labelled("Duplicate").exists, "picking closes the menu")
