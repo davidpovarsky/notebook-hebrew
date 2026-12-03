@@ -8,6 +8,7 @@ import UIKit
 struct StyleEnvironment {
     /// The folder of the note, which relative paths start from.
     var folder: URL?
+    var restrictPreviewAssets = false
     /// The file a `[[link]]` goes to, if there is one.
     var resolve: (String) -> URL? = { _ in nil }
     /// For Quick Look while it can't read the note's folder, as on iPhone and iPad: a `[[link]]` it can't find there may
@@ -824,12 +825,17 @@ enum MarkdownStyler {
     }
 
     static func fileURL(_ source: String, env: StyleEnvironment) -> URL? {
+        let candidate: URL?
         if let url = URL(string: source), let scheme = url.scheme, scheme.count > 1 {
-            return scheme == "file" ? url : nil
+            candidate = scheme == "file" ? url : nil
+        } else {
+            let path = source.removingPercentEncoding ?? source
+            candidate = path.hasPrefix("/") ? URL(fileURLWithPath: path) : env.folder?.appendingPathComponent(path).standardizedFileURL
         }
-        let path = source.removingPercentEncoding ?? source
-        if path.hasPrefix("/") { return URL(fileURLWithPath: path) }
-        return env.folder?.appendingPathComponent(path).standardizedFileURL
+        if env.restrictPreviewAssets {
+            return candidate.flatMap { ContextNotePreviewPolicy.localImage($0, in: env.folder) }
+        }
+        return candidate
     }
 
     private static func linkKind(_ destination: String, env: StyleEnvironment) -> LinkTarget.Kind {

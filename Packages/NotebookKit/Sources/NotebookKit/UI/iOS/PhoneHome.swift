@@ -100,7 +100,7 @@ struct HomeFileRows: View {
             } else {
                 NavigationLink(value: Page(url: row.node.url, isFolder: false)) { row.node.row(in: workspace) }
                     .fileDragAndDrop(row.node.url, isFolder: false, workspace: workspace)
-                    .appContextMenu { FileActions.entries(workspace, row.node.url) { newFolderIn = $0 } }
+                    .fileContextMenu(workspace, url: row.node.url) { FileActions.entries(workspace, row.node.url) { newFolderIn = $0 } }
             }
         }
     }
@@ -181,7 +181,7 @@ struct KeptFileRows: View {
                 ForEach(kept, id: \.self) { url in
                     NavigationLink(value: Page(url: url, isFolder: false)) { workspace.row(for: url) }
                         .fileDragAndDrop(url, isFolder: false, workspace: workspace)
-                        .appContextMenu { FileActions.entries(workspace, url) { newFolderIn = $0 } }
+                        .fileContextMenu(workspace, url: url) { FileActions.entries(workspace, url) { newFolderIn = $0 } }
                         .swipeActions(edge: .trailing) {
                             Button { withAnimation { workspace.removeKeptFile(url) } } label: {
                                 Label(String(localized: "Remove", bundle: .module), systemImage: "minus.circle")
@@ -215,7 +215,7 @@ struct FavoritesScreen: View {
                         NavigationLink(value: Page(url: url, isFolder: row.kind == .folder)) { row }
                     }
                 }
-                .appContextMenu { FileActions.entries(workspace, url) { newFolderIn = $0 } }
+                .fileContextMenu(workspace, url: url, isFolder: row.kind == .folder) { FileActions.entries(workspace, url) { newFolderIn = $0 } }
                 .swipeActions(edge: .trailing) {
                     Button { withAnimation { workspace.toggleFavorite(url) } } label: {
                         Label(String(localized: "Unfavorite", bundle: .module), systemImage: "star.slash")

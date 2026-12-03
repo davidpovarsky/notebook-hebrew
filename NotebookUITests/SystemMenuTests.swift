@@ -27,6 +27,30 @@ final class SystemMenuTests: XCTestCase {
 
     // MARK: A row's menu
 
+    func testNoteContextMenuShowsLargePreviewAndPreservesActions() {
+        let weekend = note()
+        weekend.press(forDuration: 0.8)
+        let preview = app.descendants(matching: .any)["note.context.preview.ready"].firstMatch
+        XCTAssertTrue(preview.waitForExistence(timeout: 8), app.debugDescription)
+        XCTAssertGreaterThan(preview.frame.height, 200)
+        XCTAssertTrue(labelled("Duplicate").exists)
+        XCTAssertTrue(labelled("Open").exists)
+        keepPicture("note-preview")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.97)).tap()
+        XCTAssertTrue(preview.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(weekend.exists)
+    }
+
+    func testPreviewMenuOpenOpensCorrectNote() {
+        note().press(forDuration: 0.8)
+        XCTAssertTrue(app.descendants(matching: .any)["note.context.preview.ready"].firstMatch.waitForExistence(timeout: 8))
+        let open = labelled("Open")
+        XCTAssertTrue(open.waitForExistence(timeout: 5))
+        open.tap()
+        XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(app.descendants(matching: .any)["note.context.preview.ready"].firstMatch.exists)
+    }
+
     /// Held, the menu comes; without lifting, the finger slides down to Duplicate and lets go on it.
     func testHoldAndSlideToPick() {
         let weekend = note()

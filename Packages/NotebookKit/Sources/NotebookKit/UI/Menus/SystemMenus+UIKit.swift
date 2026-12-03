@@ -128,6 +128,8 @@ struct HostedWithMenu<Content: View>: UIViewControllerRepresentable {
     /// The appearance of the screen around it, which the hosted view doesn't follow by itself: given by the view that
     /// shows it, which reads it, so that a switch between light and dark updates this one.
     var colorScheme: ColorScheme?
+    var makePreview: UIContextMenuContentPreviewProvider? = nil
+    var onPreviewCommit: (() -> Void)? = nil
     @MenuContent var entries: () -> [MenuEntry]
     @ViewBuilder var content: Content
 
@@ -152,6 +154,8 @@ struct HostedWithMenu<Content: View>: UIViewControllerRepresentable {
         host.rootView = HostedContent(content: content, colorScheme: scheme)
         context.coordinator.entries = entries
         context.coordinator.cornerRadius = cornerRadius
+        context.coordinator.makePreview = makePreview
+        context.coordinator.onPreviewCommit = onPreviewCommit
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiViewController host: UIHostingController<HostedContent<Content>>, context: Context) -> CGSize? {
@@ -178,11 +182,13 @@ struct HostedContent<Content: View>: View {
 final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
     var entries: () -> [MenuEntry] = { [] }
     var cornerRadius: CGFloat = 0
+    var makePreview: UIContextMenuContentPreviewProvider?
+    var onPreviewCommit: (() -> Void)?
 
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
                                 configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
         let entries = entries
-        return UIContextMenuConfiguration(identifier: nil, previewProvider: nil) { [weak view = interaction.view] _ in
+        return UIContextMenuConfiguration(identifier: nil, previewProvider: makePreview) { [weak view = interaction.view] _ in
             MainActor.assumeIsolated { UIMenu(children: SystemMenuElements.elements(of: entries(), from: view)) }
         }
     }
@@ -195,6 +201,11 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, configuration: UIContextMenuConfiguration,
                                 dismissalPreviewForItemWithIdentifier identifier: any NSCopying) -> UITargetedPreview? {
         preview(in: interaction)
+    }
+
+    func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willPerformPreviewActionForMenuWith configuration: UIContextMenuConfiguration, animator: any UIContextMenuInteractionCommitAnimating) {
+        guard let commit = onPreviewCommit else { return }
+        animator.addCompletion { MainActor.assumeIsolated { commit() } }
     }
 
     private func preview(in interaction: UIContextMenuInteraction) -> UITargetedPreview? {
