@@ -83,9 +83,15 @@ final class SystemMenuTests: XCTestCase {
         // Keep both ends on the real window. The former application-rooted endpoint
         // produced a synthesized event with a zero-size parent window.
         XCTAssertTrue(weekend.isHittable, app.debugDescription)
+        // The native interaction belongs to the full collection cell. The AX
+        // Button excludes its tappable padding, so its edges lie inside the card.
+        let row = app.collectionViews.cells.containing(.button, identifier: weekend.label).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(row.isHittable, app.debugDescription)
+        XCTAssertTrue(row.frame.contains(weekend.frame), "Use the actual cell containing this note's button.")
         let window = app.windows.firstMatch
         let frame = window.frame
-        let source = weekend.frame
+        let source = row.frame
         XCTAssertTrue(frame.contains(source) && frame.contains(target), "Both gesture targets must be on screen.")
         // The native preview can itself lift into a file drag. The recorded center
         // path did that, so choose row/action edges whose whole segment clears it.
@@ -102,7 +108,7 @@ final class SystemMenuTests: XCTestCase {
         }, "No continuous menu-selection path avoids the draggable preview: source=\(source), preview=\(previewFrame), action=\(target)")
         XCTAssertFalse(gestureSegmentIntersects(exclusion, from: route.start, to: route.finish),
                        "The entire finger path must avoid the draggable preview.")
-        let geometry = XCTAttachment(string: "window=\(frame)\nsource=\(source)\npreview=\(previewFrame)\nexclusion=\(exclusion)\naction=\(target)\nstart=\(route.start)\nfinish=\(route.finish)")
+        let geometry = XCTAttachment(string: "window=\(frame)\nsourceCell=\(source)\nsourceButton=\(weekend.frame)\nsourceLabel=\(weekend.label)\npreview=\(previewFrame)\nexclusion=\(exclusion)\naction=\(target)\nstart=\(route.start)\nfinish=\(route.finish)")
         geometry.name = "held-menu-selection-geometry"
         geometry.lifetime = .keepAlways
         add(geometry)
