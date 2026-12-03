@@ -87,7 +87,15 @@ public final class AppleNotesSyncService {
          readExport: @escaping @Sendable (URL) throws -> AppleNotesSyncEngine.Snapshot = { try AppleNotesSyncExports.read($0) }) {
         self.defaults = defaults
         self.stateRoot = stateRoot
-        self.managedRoot = managedRoot ?? Workspace.onDeviceFolder
+        #if os(macOS)
+        // Match the app-owned storage convention on Mac; keep documents separate from the sync ledger.
+        let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        let defaultManagedRoot = support.appendingPathComponent(Bundle.main.bundleIdentifier ?? "Notebook", isDirectory: true)
+            .appendingPathComponent("Imported Notes", isDirectory: true)
+        #else
+        let defaultManagedRoot = Workspace.onDeviceFolder
+        #endif
+        self.managedRoot = managedRoot ?? defaultManagedRoot
         self.creationOptions = bookmarkCreationOptions ?? Self.createOptions
         self.resolutionOptions = bookmarkResolutionOptions ?? Self.resolveOptions
         self.readMarkdown = readMarkdown

@@ -60,3 +60,13 @@ Upstream main: `705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81`. The upstream mirror i
 - #410: only one focused upstream contribution at a time. Requested #417 in [the issue](https://github.com/lukaskaibel/notebook/issues/417#issuecomment-7377478426). Wait for maintainer feedback before opening a PR. For #417, start from fresh main; determine direction from visible first strong letter, exclude list/quote/check markers, link destinations, callout kinds, code, maths, and picture addresses; leave code blocks/tables/front matter and pure LTR paths unchanged. Test Hebrew, Arabic, mixed notes, EditorSmoothnessTests and real long-note typing before/after with short recording. Follow with #418 (markers/quote bars), #419 (heading tag/tables/title), #420 (caret/arrows/VoiceOver) only in agreed sequence.
 - #421: verify New Note on upstream iPhone Shortcuts first, then propose metadata fix only if reproducible. #170: progress and cancellation of existing one-way import planned for 1.5.0; agree on scope before PR. #153 remains backlog. #414 follow-up: test cleanup and three consecutive passes against upstream main on the same simulator before offering the new note-list test. Do not treat fork validation as upstream validation.
 - Gate integration on native tests and review, then merge with the latest product and independently active sync settings/preview/SDK branches, preserving their work; build/sign/release under our own identity. Record exact tested commit and actual device acceptance separately.
+
+## Product integration candidate — 3 December 2026
+
+Normal storage lane only (not the separate Unified Documents/P2 experiment).
+Includes upstream integration 02d4484, simplified Apple Notes settings d17c805,
+native note previews ff4d07b and cumulative signed Shortcut fixes through 1df7857.
+The default managed destination on macOS now uses app-owned Application Support
+storage, separate from the ledger; iOS retains the app's Files-visible Documents.
+Existing configured destinations, IDs and ledger paths are not migrated.
+The build is 1.5.2 / 2026120302; this source record is not release acceptance.
