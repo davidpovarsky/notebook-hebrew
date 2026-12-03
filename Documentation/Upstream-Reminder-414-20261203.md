@@ -81,4 +81,21 @@ The earlier attempt encountered a Google shared-client per-minute quota HTTP 403
 
 Lukas's [#414 response](https://github.com/lukaskaibel/notebook/pull/414#issuecomment-7377314369) accepted the startup/diagnostic changes through #424 and requested reminder cleanup plus three consecutive passes against upstream main before the new test is offered again. This source and the receipts above supply that requested implementation and run evidence.
 
-**Upstream review and merge remain pending.** This fork documentation commit does not submit, reopen or modify an upstream pull request. The original contribution and its discussion remain at [PR #414](https://github.com/lukaskaibel/notebook/pull/414).
+At the time the original acceptance record was written, no replacement pull request had been submitted; that documentation step did not submit, reopen or modify an upstream pull request. The original contribution and discussion remain at [PR #414](https://github.com/lukaskaibel/notebook/pull/414), which is closed and unmerged.
+
+## Replacement pull request submitted
+
+The tested cleanup was submitted as **[upstream PR #425](https://github.com/lukaskaibel/notebook/pull/425)** on **3 December 2026 at 19:30:54 UTC**, following the maintainer's invitation to resubmit after cleanup and three consecutive passes. The release owner verified the created PR by readback:
+
+| Field | Verified value |
+| --- | --- |
+| Pull request | [lukaskaibel/notebook #425](https://github.com/lukaskaibel/notebook/pull/425) |
+| State | **OPEN**, `isDraft: false`, `mergedAt: null` |
+| Head repository / branch | `davidpovarsky/notebook-hebrew` / `contrib/reminder-cleanup-414-20261203` |
+| Exact head | `c9d4d4f3c534e844fb8fc74be780e39aeb685042` — the source tested above |
+| Base branch / exact source | `main` / `705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81` |
+| Mergeability at readback | `mergeStateStatus: CLEAN` |
+
+The PR description cites #414 and #424 and includes the exact three-run results and receipt. The branch-specific PR inventory returned exactly #425. The tested source and evidence remain unchanged.
+
+**Maintainer review and merge remain pending.** The CLEAN merge state records Git mergeability; approval and a merge have not yet been observed.
