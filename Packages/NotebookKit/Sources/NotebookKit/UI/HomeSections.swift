@@ -264,7 +264,16 @@ struct RecentCardRow: View {
         #if os(iOS)
         // On the iPhone and the iPad the row is in a list, which would lift all of it for the one card touched and
         // held: each card has a menu of its own (`HostedWithMenu`).
-        HostedWithMenu(cornerRadius: HomeStyle.cardRadius, colorScheme: colorScheme) { RecentCardMenu.entries(workspace, url, newFolder: newFolder) } content: { button }
+        let isNote = NoteSyntax.isNote(pathExtension: url.pathExtension)
+        HostedWithMenu(cornerRadius: HomeStyle.cardRadius, colorScheme: colorScheme,
+                       makePreview: isNote ? { NoteContextPreview.controller(workspace: workspace, url: url, colorScheme: colorScheme) } : nil,
+                       onPreviewCommit: isNote ? { if workspace.mayPreviewNote(url) { open(url) } } : nil) {
+            if isNote {
+                MenuEntry(String(localized: "Open", bundle: .module), "arrow.up.forward.app", enabled: workspace.mayPreviewNote(url)) { open(url) }
+                MenuEntry.divider
+            }
+            RecentCardMenu.entries(workspace, url, newFolder: newFolder)
+        } content: { button }
         #else
         button
             .clearsCardsBeneath()

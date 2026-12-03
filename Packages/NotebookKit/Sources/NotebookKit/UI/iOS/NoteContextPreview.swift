@@ -1,0 +1,109 @@
+#if os(iOS)
+import SwiftUI
+import UIKit
+
+/// Read-only page shown by the native context menu, not the live workspace editor.
+@MainActor
+struct NoteContextPreview: View {
+    let workspace: Workspace
+    let url: URL
+    var open: (() -> Void)? = nil
+    @State private var preview: NotePreview?
+    @State private var unavailable = false
+
+    static var preferredSize: CGSize {
+        UIDevice.current.userInterfaceIdiom == .pad ? CGSize(width: 360, height: 460) : CGSize(width: 300, height: 390)
+    }
+
+    private var title: String { url.deletingPathExtension().lastPathComponent }
+
+    var body: some View {
+        Group {
+            if let preview, workspace.mayPreviewNote(url) {
+                NoteContextEditorHost(preview: preview)
+                    .allowsHitTesting(false)
+            } else {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(title).font(.title2.bold()).lineLimit(2)
+                    if unavailable || !workspace.mayPreviewNote(url) {
+                        Label(String(localized: "Preview unavailable", bundle: .module), systemImage: "doc.text")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        ProgressView()
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(24)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .frame(width: Self.preferredSize.width, height: Self.preferredSize.height)
+        .background(Color.theme(Theme.panel))
+        .clipped()
+        .contentShape(Rectangle())
+        .onTapGesture { if workspace.mayPreviewNote(url) { open?() } }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text(title))
+        .accessibilityIdentifier(preview != nil && workspace.mayPreviewNote(url) ? "note.context.preview.ready" : "note.context.preview")
+        .task(id: url) {
+            preview = nil
+            unavailable = false
+            guard workspace.mayPreviewNote(url) else { unavailable = true; return }
+            let reader = NotePreview(thumbnail: true, followAppLook: false)
+            do {
+                let openText = workspace.currentURL == url && workspace.note != nil && !workspace.editor.isWaitingForText ? workspace.editor.text : nil
+                try await reader.showForContextMenu(url, allowsLocalImages: workspace.location(containing: url) != nil, openText: openText)
+                guard !Task.isCancelled, workspace.mayPreviewNote(url) else { return }
+                preview = reader
+            } catch {
+                if !Task.isCancelled { unavailable = true }
+            }
+        }
+        .onDisappear { preview = nil }
+    }
+
+    static func controller(workspace: Workspace, url: URL, colorScheme: ColorScheme) -> UIViewController {
+        let host = UIHostingController(rootView: Self(workspace: workspace, url: url).environment(\.colorScheme, colorScheme))
+        host.overrideUserInterfaceStyle = colorScheme == .dark ? .dark : .light
+        host.preferredContentSize = preferredSize
+        host.safeAreaRegions = []
+        return host
+    }
+}
+
+private struct NoteContextEditorHost: UIViewRepresentable {
+    let preview: NotePreview
+    func makeUIView(context: Context) -> UIView { preview.view }
+    func updateUIView(_ uiView: UIView, context: Context) {}
+}
+
+extension Workspace {
+    func mayPreviewNote(_ url: URL) -> Bool {
+        guard url.isFileURL, NoteSyntax.isNote(pathExtension: url.pathExtension),
+              !isThrownAway(url), !index.isHidden(url) else { return false }
+        if let location = location(containing: url) { return !isUnreadable(location) }
+        return isKept(url)
+    }
+}
+
+extension View {
+    /// Preserve original row actions, drag, swipe and ordinary navigation.
+    @ViewBuilder
+    func fileContextMenu(_ workspace: Workspace, url: URL?, isFolder: Bool = false,
+                         open: (() -> Void)? = nil, @MenuContent _ entries: @escaping () -> [MenuEntry]) -> some View {
+        if let url, !isFolder, NoteSyntax.isNote(pathExtension: url.pathExtension) {
+            let openNote = open ?? { workspace.open(url) }
+            appContextMenu {
+                MenuEntry(String(localized: "Open", bundle: .module), "arrow.up.forward.app", enabled: workspace.mayPreviewNote(url)) { openNote() }
+                MenuEntry.divider
+                entries()
+            } preview: {
+                NoteContextPreview(workspace: workspace, url: url, open: openNote)
+            }
+        } else {
+            appContextMenu { entries() }
+        }
+    }
+}
+#endif

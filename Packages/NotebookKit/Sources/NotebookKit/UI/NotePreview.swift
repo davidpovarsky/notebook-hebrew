@@ -37,11 +37,11 @@ public final class NotePreview: EditorControllerDelegate {
 
     public convenience init() { self.init(thumbnail: false) }
 
-    init(thumbnail: Bool, readsFolder: Bool = false) {
+    init(thumbnail: Bool, readsFolder: Bool = false, followAppLook: Bool = true) {
         isThumbnail = thumbnail
         self.readsFolder = readsFolder
         // The typeface and heading marks set in Notebook now, before the editor takes them.
-        NotebookSettings.shared.followAppLook()
+        if followAppLook { NotebookSettings.shared.followAppLook() }
         editor = EditorController()
         editor.delegate = self
         editor.isReadOnly = true
@@ -61,7 +61,26 @@ public final class NotePreview: EditorControllerDelegate {
     public var view: UIView { editor.view }
     #endif
 
-    /// Reads the note at `url` in the background and shows it. Throws when it can't be read.
+    #if os(iOS)
+    /// Render a bounded read-only snapshot without changing workspace or Quick Look settings.
+    func showForContextMenu(_ url: URL, allowsLocalImages: Bool, openText: String?) async throws {
+        let text: String
+        if let openText {
+            text = ContextNotePreviewPolicy.prefix(openText)
+        } else {
+            text = try await Task.detached(priority: .userInitiated) { try ContextNotePreviewPolicy.read(url) }.value
+        }
+        try Task.checkCancellation()
+        editor.restrictPreviewAssets = true
+        folder = allowsLocalImages ? url.deletingLastPathComponent() : nil
+        editor.load(text: text, folder: folder, title: url.deletingPathExtension().lastPathComponent, meta: "", syntax: NoteSyntax(url: url))
+        editor.textView.isUserInteractionEnabled = false
+        editor.textView.isScrollEnabled = false
+        editor.textView.contentInsetAdjustmentBehavior = .never
+    }
+    #endif
+
+    /// Reads the note at url in the background and shows it. Throws when it cannot be read.
     public func show(_ url: URL) async throws {
         let (text, modified) = try await Task.detached(priority: .userInitiated) {
             guard let text = NoteDocument.decode(try Data(contentsOf: url)) else { throw CocoaError(.fileReadInapplicableStringEncoding) }
@@ -154,6 +173,14 @@ public final class NotePreview: EditorControllerDelegate {
     public func editor(_ editor: EditorController, resolve target: String) -> URL? {
         guard let folder, !target.isEmpty else { return nil }
         let name = target.split(separator: "#", maxSplits: 1).first.map(String.init) ?? target
+        if editor.restrictPreviewAssets {
+            let path = name.removingPercentEncoding ?? name
+            guard !path.hasPrefix("/"), URL(string: path)?.scheme == nil else { return nil }
+            for base in ["", ".assets/"] {
+                if let image = ContextNotePreviewPolicy.localImage(folder.appendingPathComponent(base + path), in: folder) { return image }
+            }
+            return nil
+        }
         let names = (name as NSString).pathExtension.isEmpty ? NoteSyntax.noteExtensions.sorted().map { name + "." + $0 } + [name] : [name]
         for base in ["", ".assets/"] {
             for name in names {

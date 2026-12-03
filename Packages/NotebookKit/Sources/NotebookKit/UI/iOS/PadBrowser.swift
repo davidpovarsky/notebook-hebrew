@@ -266,7 +266,7 @@ struct PadSidebar: View {
                                     .tag(url)
                                     .id(url)
                                     .fileDragAndDrop(url, isFolder: false, workspace: workspace)
-                                    .appContextMenu { FileActions.entries(workspace, url) }
+                                    .fileContextMenu(workspace, url: url) { FileActions.entries(workspace, url) }
                             }
                         }
                     }
@@ -361,7 +361,7 @@ struct FolderTree: View {
                     .tag(node.url)
                     .id(node.url)
                     .fileDragAndDrop(node.url, isFolder: false, workspace: workspace)
-                    .appContextMenu { FileActions.entries(workspace, node.url) { newFolderIn = $0 } }
+                    .fileContextMenu(workspace, url: node.url) { FileActions.entries(workspace, node.url) { newFolderIn = $0 } }
             }
         }
     }

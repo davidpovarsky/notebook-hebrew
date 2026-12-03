@@ -149,6 +149,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     public private(set) var isWaitingForText = false
     /// Shows a note without letting it be changed: an earlier version of it, in Version History. Its text can still be
     /// selected and copied.
+    var restrictPreviewAssets = false
     public var isReadOnly = false {
         didSet { updateEditability() }
     }
@@ -465,7 +466,11 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     var environment: StyleEnvironment {
         StyleEnvironment(
             folder: folder,
-            resolve: { [weak self] target in self.flatMap { $0.delegate?.editor($0, resolve: target) } },
+            restrictPreviewAssets: restrictPreviewAssets,
+            resolve: { [weak self] target in
+                guard let self, let url = self.delegate?.editor(self, resolve: target) else { return nil }
+                return self.restrictPreviewAssets ? ContextNotePreviewPolicy.localImage(url, in: self.folder) : url
+            },
             linksOutOfReach: isFolderOutOfReach,
             activeBlock: activeBlock,
             composing: suggestionAnchor,

@@ -380,7 +380,7 @@ struct SearchResultsList: View {
                     ForEach(items) { item in
                         Button { open(item.result) } label: { row(item) }
                             .buttonStyle(.plain)
-                            .appContextMenu {
+                            .fileContextMenu(workspace, url: item.result.url, isFolder: item.kind == .folder, open: { open(item.result) }) {
                                 if let url = item.result.url { FileActions.entries(workspace, url) }
                             }
                     }
