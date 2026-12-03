@@ -194,6 +194,8 @@ final class ListRowMenuAnchor: UIView {
                     if dragInteraction == nil {
                         // Let the row's long-press menu activate before lifting a file.
                         if #available(iOS 27.0, *) { drag.liftBehavior = .extended }
+                        // Let another recognized gesture cancel the file lift instead of failing.
+                        drag.allowsSimultaneousRecognitionDuringLift = true
                         drag.isEnabled = true
                         dragInteraction = drag
                     }
