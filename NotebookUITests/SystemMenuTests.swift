@@ -27,7 +27,7 @@ final class SystemMenuTests: XCTestCase {
 
     // MARK: A row's menu
 
-    func testNoteContextMenuShowsLargePreviewAndPreservesActions() {
+    func testNoteContextMenuShowsLargePreviewAndPreservesActions() throws {
         let weekend = note()
         weekend.press(forDuration: 0.8)
         let preview = app.descendants(matching: .any)["note.context.preview.ready"].firstMatch
@@ -37,11 +37,7 @@ final class SystemMenuTests: XCTestCase {
         XCTAssertTrue(labelled("Open").exists)
         XCTAssertLessThanOrEqual(preview.frame.width, app.frame.width)
         keepPicture("note-preview")
-        // Avoid the iPad window resize handle in the bottom-right corner.
-        // Tap the unobstructed backdrop above the menu, outside the preview.
-        let backdrop = app.coordinate(withNormalizedOffset: CGVector(dx: 0.82, dy: 0.25))
-        XCTAssertFalse(preview.frame.contains(backdrop.screenPoint))
-        backdrop.tap()
+        try dismissNoteContextPreview(app, preview: preview, actionLabels: ["Open", "Duplicate", "Rename"])
         XCTAssertTrue(preview.waitForNonExistence(timeout: 5), app.debugDescription)
         XCTAssertTrue(weekend.exists)
     }
@@ -241,8 +237,187 @@ final class SystemMenuTests: XCTestCase {
     }
 
     private func keepPicture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
         guard let folder = ProcessInfo.processInfo.environment["MENU_SHOTS"] else { return }
         let device = isPad ? "pad" : "phone"
         try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: folder).appendingPathComponent("\(device)-\(name).png"))
     }
+}
+
+/// Simulator acceptance using an isolated on-disk library, like PageOverviewUITests.
+/// Run this focused case with the owned simulator's appearance set to dark; keep both
+/// screenshots for RTL, text clipping and appearance review. No personal notes are read.
+final class NoteContextPreviewAcceptanceTests: XCTestCase {
+    private var app: XCUIApplication!
+    private var fixtureRoot: URL!
+    private var library: URL!
+    private var commands: URL!
+    private var noteURL: URL!
+    private let title = "תצוגה ארוכה"
+    private let firstLine = "שורה ראשונה מימין — English 123"
+
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = UIDevice.current.userInterfaceIdiom == .pad ? .landscapeLeft : .portrait
+        fixtureRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("NotePreview-\(UUID().uuidString)", isDirectory: true)
+        library = fixtureRoot.appendingPathComponent("Library", isDirectory: true)
+        commands = fixtureRoot.appendingPathComponent("commands.txt")
+        noteURL = library.appendingPathComponent("בדיקות/\(title).md")
+    }
+
+    override func tearDown() {
+        app?.terminate()
+        if let fixtureRoot { try? FileManager.default.removeItem(at: fixtureRoot) }
+        super.tearDown()
+    }
+
+    func testHebrewLongPreviewIsBoundedReadOnlyAndOpensExactNote() throws {
+        let folder = noteURL.deletingLastPathComponent()
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let text = """
+        # \(title)
+
+        \(firstLine)
+
+        - [ ] משימה שטרם הושלמה
+        - [x] משימה שהושלמה
+
+        > [!note] הערה
+        > תוכן עברי עם English בתוך אותה פסקה.
+
+        """ + String(repeating: "\nפסקה ארוכה לבדיקת תצוגה מקדימה. The original note must remain complete.\n", count: 900)
+            + "\nסוף הפתק — נשמר במלואו.\n"
+        let original = Data(text.utf8)
+        XCTAssertGreaterThan(original.count, 64 * 1024, "The fixture crosses the bounded preview read limit.")
+        try original.write(to: noteURL)
+        try Data("A different note.\n".utf8).write(to: folder.appendingPathComponent("פתק אחר.md"))
+        try Data().write(to: commands)
+        let originalModified = try FileManager.default.attributesOfItem(atPath: noteURL.path)[.modificationDate] as? Date
+
+        app = XCUIApplication()
+        app.launchArguments = ["-NotebookLibrary", library.path, "-NotebookLibraryName", "Preview QA",
+                               "-NotebookDemo", "NO", "-NotebookTips", "hide",
+                               "-AppleLanguages", "(he)", "-AppleLocale", "he_IL",
+                               "-debugCommandFile", commands.path]
+        app.launch()
+        let responseLog = commands.appendingPathExtension("log")
+        let ready = NSPredicate { _, _ in
+            ((try? String(contentsOf: responseLog, encoding: .utf8)) ?? "").contains("ready ")
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: nil)], timeout: 45), .completed)
+
+        let folderRow = labelled("בדיקות")
+        XCTAssertTrue(folderRow.waitForExistence(timeout: 20), app.debugDescription)
+        folderRow.tap()
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10), app.debugDescription)
+        let before = try currentPath()
+
+        row.press(forDuration: 0.8)
+        let preview = app.descendants(matching: .any)["note.context.preview.ready"].firstMatch
+        XCTAssertTrue(preview.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(preview.label, title)
+        XCTAssertGreaterThan(preview.frame.height, 200)
+        XCTAssertTrue(app.frame.insetBy(dx: -1, dy: -1).contains(preview.frame),
+                      "The whole preview must fit the current device: \(preview.frame) in \(app.frame)")
+        capture("preview-he-long-dark", preview: preview)
+        let paragraph = preview.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", firstLine)).firstMatch
+        XCTAssertTrue(paragraph.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(preview.frame.insetBy(dx: -1, dy: -1).contains(paragraph.frame),
+                      "The first mixed-direction paragraph must not be clipped horizontally.")
+        XCTAssertTrue(labelled("פתיחה").exists)
+        XCTAssertTrue(labelled("שכפול").exists)
+        XCTAssertEqual(app.keyboards.count, 0, "A long press must not begin editing.")
+        XCTAssertEqual(try currentPath(), before, "Preview must not change the selected note.")
+
+        try dismissNoteContextPreview(app, preview: preview, actionLabels: ["פתיחה", "שכפול", "שינוי שם"])
+        XCTAssertTrue(preview.waitForNonExistence(timeout: 5), app.debugDescription)
+        XCTAssertEqual(try currentPath(), before, "Dismiss must preserve the original selection.")
+        XCTAssertEqual(try Data(contentsOf: noteURL), original, "Preview and dismissal must not alter the source.")
+        XCTAssertEqual(try FileManager.default.attributesOfItem(atPath: noteURL.path)[.modificationDate] as? Date, originalModified)
+
+        // A direct tap on the card is a separate path from the menu's Open action.
+        XCTAssertTrue(row.isHittable, app.debugDescription)
+        row.press(forDuration: 0.8)
+        XCTAssertTrue(preview.waitForExistence(timeout: 10), app.debugDescription)
+        preview.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap()
+        XCTAssertTrue(preview.waitForNonExistence(timeout: 10), app.debugDescription)
+        let opened = try XCTUnwrap(try currentPath())
+        XCTAssertEqual(URL(fileURLWithPath: opened).resolvingSymlinksInPath().standardizedFileURL,
+                       noteURL.resolvingSymlinksInPath().standardizedFileURL,
+                       "Tapping the preview must open that exact file.")
+        XCTAssertEqual(try Data(contentsOf: noteURL), original, "Opening must preserve the complete long note.")
+        capture("preview-he-long-opened", preview: nil)
+    }
+
+    private func labelled(_ label: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+    }
+
+    private func currentPath() throws -> String? {
+        let log = commands.appendingPathExtension("log")
+        let before = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+        let handle = try FileHandle(forWritingTo: commands)
+        try handle.seekToEnd()
+        try handle.write(contentsOf: Data("dump\nwait 0.01\n".utf8))
+        try handle.close()
+        let end = Date().addingTimeInterval(10)
+        repeat {
+            let now = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+            let added = String(now.dropFirst(before.count))
+            if let start = added.range(of: "current "),
+               let finish = added.range(of: " editing ", range: start.upperBound..<added.endIndex) {
+                let path = String(added[start.upperBound..<finish.lowerBound])
+                return path == "none" ? nil : path
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        } while Date() < end
+        XCTFail("No state response from the isolated debug channel.\n" + app.debugDescription)
+        throw CocoaError(.fileReadUnknown)
+    }
+
+    private func capture(_ name: String, preview: XCUIElement?) {
+        let screen = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screen.name = name
+        screen.lifetime = .keepAlways
+        add(screen)
+        if let preview {
+            let card = XCTAttachment(screenshot: preview.screenshot())
+            card.name = name + "-card"
+            card.lifetime = .keepAlways
+            add(card)
+        }
+    }
+}
+
+/// Choose an actual backdrop point outside the card and the native menu. The old fixed
+/// iPad coordinate can land inside the card on a narrow phone; the bottom corners can be
+/// occupied by iPad window controls. No menu action is substituted for dismissal.
+private func dismissNoteContextPreview(_ app: XCUIApplication, preview: XCUIElement,
+                                       actionLabels: [String]) throws {
+    let frame = app.frame
+    let entries = actionLabels.compactMap { label -> CGRect? in
+        let entry = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+        return entry.exists ? entry.frame : nil
+    }
+    var occupied = [preview.frame] + app.menus.allElementsBoundByIndex.map(\.frame)
+    if let first = entries.first { occupied.append(entries.dropFirst().reduce(first) { $0.union($1) }) }
+    occupied = occupied.map { $0.insetBy(dx: -12, dy: -12) }
+    let verticalFractions: [CGFloat] = [0.18, 0.40, 0.62, 0.78]
+    let candidates = verticalFractions.flatMap { fraction in
+        [CGPoint(x: frame.minX + 24, y: frame.minY + frame.height * fraction),
+         CGPoint(x: frame.maxX - 24, y: frame.minY + frame.height * fraction),
+         CGPoint(x: frame.midX, y: frame.minY + frame.height * fraction)]
+    }
+    let point = try XCTUnwrap(candidates.first { point in
+        frame.insetBy(dx: 16, dy: 32).contains(point) && !occupied.contains { $0.contains(point) }
+    }, "No unobstructed backdrop point outside preview/menu: \(occupied)")
+    app.coordinate(withNormalizedOffset: .zero)
+        .withOffset(CGVector(dx: point.x - frame.minX, dy: point.y - frame.minY)).tap()
 }
