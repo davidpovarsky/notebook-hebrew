@@ -379,7 +379,7 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 10), app.debugDescription)
         let before = try currentPath()
 
-        row.press(forDuration: 0.8)
+        pressFixtureRow(row, evidenceName: "preview-initial-long-press-geometry")
         let preview = try waitForVisibleNoteContextPreview(app, timeout: 10)
         let source = app.descendants(matching: .any)[noteContextPreviewReadyIdentifier].firstMatch
         XCTAssertEqual(source.label, title)
@@ -414,7 +414,7 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
 
         // A direct tap on the card is a separate path from the menu's Open action.
         XCTAssertTrue(row.isHittable, app.debugDescription)
-        row.press(forDuration: 0.8)
+        pressFixtureRow(row, evidenceName: "preview-reopened-long-press-geometry")
         let reopenedPreview = try waitForVisibleNoteContextPreview(app, timeout: 10)
         XCTAssertTrue(reopenedPreview.isHittable, app.debugDescription)
         reopenedPreview.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap()
@@ -511,6 +511,29 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
                       "A completed drop must leave no context menu behind.\n" + app.debugDescription)
         capture("note-drag-verified", preview: nil)
+    }
+
+    /// Preserve the visible row-label point and press duration while anchoring the
+    /// synthesized touch to the landscape window instead of a zero-size parent.
+    private func pressFixtureRow(_ row: XCUIElement, evidenceName: String) {
+        XCTAssertTrue(row.isHittable, app.debugDescription)
+        let window = app.windows.firstMatch
+        let frame = window.frame
+        let source = row.frame
+        let point = CGPoint(x: source.midX, y: source.midY)
+        XCTAssertGreaterThan(source.width, 0)
+        XCTAssertGreaterThan(source.height, 0)
+        XCTAssertTrue(frame.contains(source) && frame.contains(point), "The row target must fit the actual window.")
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            XCTAssertGreaterThan(frame.width, frame.height, "The iPad fixture must remain in landscape.")
+        }
+        let geometry = XCTAttachment(string: "window=\(frame)\nsource=\(source)\npoint=\(point)\nduration=0.8")
+        geometry.name = evidenceName
+        geometry.lifetime = .keepAlways
+        add(geometry)
+        window.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: point.x - frame.minX, dy: point.y - frame.minY))
+            .press(forDuration: 0.8)
     }
 
     /// A recorded first Simulator launch ignored both the library and debug options
