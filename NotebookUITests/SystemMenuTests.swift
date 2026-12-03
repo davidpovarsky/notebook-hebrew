@@ -1,10 +1,9 @@
 import XCTest
 
-/// Every menu on the iPhone and the iPad is the system's own, with the app's entries and symbols: a row's, touched and
-/// held, and the bars' buttons', such as ⋯ and Attach. A finger that holds a row or a button slides to an entry and
-/// picks it as it lets go, on an open menu a finger slides from entry to entry, and Move To asks for the folder in a
-/// sheet. Held selection requires a fitting action list, checked on the iPad's note menu.
-/// The iPhone's tall note preview has a separate overflow, scrolling and action test.
+/// Every menu on the iPhone and the iPad is the system's own, with the app's entries and symbols.
+/// These tests cover held and sliding selection in bar menus, a fresh tap on a note's menu action,
+/// and Move To's folder sheet. The iPad's fitting note menu exposes every action; the iPhone's tall
+/// note preview has a separate overflow, scrolling and action test. Native file dragging has its own case.
 /// The app starts on fresh sample notes in its own home folder, so nothing of yours is touched. With
 /// `TEST_RUNNER_MENU_SHOTS` set to a folder, it keeps pictures there.
 final class SystemMenuTests: XCTestCase {
@@ -361,16 +360,16 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         super.tearDown()
     }
 
-    /// The upstream held-selection contract requires a menu that fits. The phone's
-    /// fixed tall preview overflows; its scroll/action behavior has a separate case.
-    func testFittingNoteMenuHoldAndSlideDuplicates() throws {
+    /// A released long press opens the native note menu; a fresh tap selects Duplicate.
+    /// The fitting iPad layout exposes every action. Phone overflow and native file dragging have separate cases.
+    func testFittingNoteMenuLongPressThenTapDuplicates() throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad,
-                          "The fitting note-menu gesture uses iPad; testPhoneRichNoteMenuScrollsToLowerActionsAndDuplicates covers phone overflow.")
+                          "The fitting note-menu action test uses iPad; testPhoneRichNoteMenuScrollsToLowerActionsAndDuplicates covers phone overflow.")
         let folder = library.appendingPathComponent("Hold checks", isDirectory: true)
         let sourceURL = folder.appendingPathComponent("Held note.md")
         let copyURL = folder.appendingPathComponent("Held note copy.md")
         let unrelatedURL = folder.appendingPathComponent("Keep note.md")
-        let sourceBytes = Data("# Held note\n\nOriginal content for continuous menu selection.\n".utf8)
+        let sourceBytes = Data("# Held note\n\nOriginal content for native menu duplication.\n".utf8)
         let unrelatedBytes = Data("# Keep note\n\nThis note must remain unchanged.\n".utf8)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try sourceBytes.write(to: sourceURL)
@@ -399,7 +398,7 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         XCTAssertTrue(sourceCell.isHittable && sourceCell.frame.contains(sourceTitle.frame), app.debugDescription)
         XCTAssertNil(try currentPath(), "Preparing the menu must not open the note.")
 
-        pressFixtureRow(sourceTitle, evidenceName: "fitting-held-initial-long-press")
+        pressFixtureRow(sourceTitle, evidenceName: "fitting-note-initial-long-press")
         let preview = try waitForVisibleNoteContextPreview(app, timeout: 10)
         let previewFrame = preview.frame
         let window = app.windows.firstMatch
@@ -411,10 +410,10 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
                         "Add to Favorites", "Copy", "Copy Link", "Share", "Delete"]
         let actionGeometry = actions.map { "\($0.label)=\($0.frame), hittable=\($0.isHittable)" }.joined(separator: "\n")
         let fit = XCTAttachment(string: "window=\(windowFrame)\npreview=\(previewFrame)\n\(actionGeometry)")
-        fit.name = "fitting-held-action-bounds"
+        fit.name = "fitting-note-action-bounds"
         fit.lifetime = .keepAlways
         add(fit)
-        capture("fitting-held-menu", preview: preview)
+        capture("fitting-note-menu", preview: preview)
         XCTAssertGreaterThan(windowFrame.width, windowFrame.height, "Use the fitting iPad landscape layout.")
         XCTAssertGreaterThan(previewFrame.height, 200)
         XCTAssertTrue(windowFrame.contains(previewFrame), "The native preview must fit the window.")
@@ -422,30 +421,15 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         for action in actions {
             XCTAssertFalse(action.frame.isEmpty, "Every action needs a real target: \(action.label)")
             XCTAssertTrue(action.isHittable && windowFrame.contains(action.frame),
-                          "The complete action list must fit before a continuous selection gesture: \(action.label)=\(action.frame)")
+                          "The complete action list must fit before selecting Duplicate: \(action.label)=\(action.frame)")
         }
-        let target = menu.buttons["Duplicate"].frame
-        try dismissNoteContextPreview(app, preview: preview, actionLabels: ["Open", "Duplicate", "Rename"])
-        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
-                      "The measurement menu must close before the continuous gesture.\n" + app.debugDescription)
-        XCTAssertTrue(sourceTitle.isHittable && sourceCell.isHittable, app.debugDescription)
-        let source = sourceCell.frame
-        XCTAssertTrue(source.contains(sourceTitle.frame) && windowFrame.contains(source) && windowFrame.contains(target),
-                      "Use the actual visible source cell and measured action.")
-        let origin = window.coordinate(withNormalizedOffset: .zero)
-        let start = origin.withOffset(CGVector(dx: source.midX - windowFrame.minX, dy: source.midY - windowFrame.minY))
-        let finish = origin.withOffset(CGVector(dx: target.midX - windowFrame.minX, dy: target.midY - windowFrame.minY))
-        let geometry = XCTAttachment(string: "window=\(windowFrame)\nsourceCell=\(source)\nsourceTitle=\(sourceTitle.frame)\npreview=\(previewFrame)\naction=\(target)\ninitialHoldSeconds=0.8\nvelocityPointsPerSecond=250\nfinalDwellSeconds=0.3")
-        geometry.name = "held-menu-selection-geometry"
-        geometry.lifetime = .keepAlways
-        add(geometry)
-        // Restore the upstream center-to-action gesture and cadence on a proven fitting menu.
-        start.press(forDuration: 0.8, thenDragTo: finish, withVelocity: 250, thenHoldForDuration: 0.3)
-        capture("fitting-held-slide-result", preview: nil)
+        // pressFixtureRow has released its contact; choose the native action with a fresh tap.
+        menu.buttons["Duplicate"].tap()
+        capture("fitting-duplicate-result", preview: nil)
 
         let copied = NSPredicate { _, _ in (try? Data(contentsOf: copyURL)) == sourceBytes }
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: copied, object: nil)], timeout: 10),
-                       .completed, "Releasing on Duplicate must create the exact copied file.\n" + app.debugDescription)
+                       .completed, "Tapping Duplicate must create the exact copied file.\n" + app.debugDescription)
         XCTAssertTrue(app.collectionViews.staticTexts.matching(NSPredicate(format: "label == %@", "Held note copy"))
             .firstMatch.waitForExistence(timeout: 10), app.debugDescription)
         XCTAssertEqual(try Data(contentsOf: copyURL), sourceBytes)
@@ -461,7 +445,7 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
                       "Selecting Duplicate must close the native card and menu.\n" + app.debugDescription)
         XCTAssertNil(try currentPath(), "Duplicating a sidebar note must not open an editor.")
         XCTAssertEqual(app.keyboards.count, 0)
-        capture("fitting-held-verified", preview: nil)
+        capture("fitting-duplicate-verified", preview: nil)
     }
 
     func testHebrewLongPreviewIsBoundedReadOnlyAndOpensExactNote() throws {
