@@ -362,7 +362,8 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         XCTAssertEqual(app.keyboards.count, 0, "A long press must not begin editing.")
         XCTAssertEqual(try currentPath(), before, "Preview must not change the selected note.")
 
-        try dismissNoteContextPreview(app, preview: preview, actionLabels: ["פתיחה", "שכפול", "שינוי שם"])
+        try dismissNoteContextPreview(app, preview: preview, actionLabels: ["פתיחה", "שכפול", "שינוי שם"],
+                                      beforeTap: { point in try self.captureBackdropHit(at: point) })
         XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["פתיחה", "שכפול"], timeout: 5),
                       app.debugDescription)
         XCTAssertEqual(try currentPath(), before, "Dismiss must preserve the original selection.")
@@ -387,6 +388,30 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
 
     private func labelled(_ label: String) -> XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+    }
+
+    /// Read-only UIKit hit testing through the fixture's existing debug channel.
+    /// Preserve this independently of the acceptance assertions to diagnose tap routing.
+    private func captureBackdropHit(at point: CGPoint) throws {
+        let log = commands.appendingPathExtension("log")
+        let before = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+        let handle = try FileHandle(forWritingTo: commands)
+        try handle.seekToEnd()
+        try handle.write(contentsOf: Data("hit \(point.x) \(point.y)\nwait 0.01\n".utf8))
+        try handle.close()
+        let end = Date().addingTimeInterval(5)
+        var response = ""
+        repeat {
+            let now = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+            response = String(now.dropFirst(before.count))
+            if response.contains("hit: ") { break }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        } while Date() < end
+        if !response.contains("hit: ") { response += "\nNo hit-test response within five seconds.\n" }
+        let attachment = XCTAttachment(string: "backdrop=\(point)\n" + response)
+        attachment.name = "preview-backdrop-hit-test"
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     private func currentPath() throws -> String? {
@@ -472,7 +497,7 @@ private func waitForNoteContextPreviewDismissal(_ app: XCUIApplication, actionLa
 /// iPad coordinate can land inside the card on a narrow phone; the bottom corners can be
 /// occupied by iPad window controls. No menu action is substituted for dismissal.
 private func dismissNoteContextPreview(_ app: XCUIApplication, preview: XCUIElement,
-                                       actionLabels: [String]) throws {
+                                       actionLabels: [String], beforeTap: ((CGPoint) throws -> Void)? = nil) throws {
     let window = app.windows.firstMatch
     let frame = window.frame
     let entries = actionLabels.compactMap { label -> CGRect? in
@@ -496,6 +521,7 @@ private func dismissNoteContextPreview(_ app: XCUIApplication, preview: XCUIElem
     let point = try XCTUnwrap(candidates.first { point in
         frame.insetBy(dx: 16, dy: 32).contains(point) && !occupied.contains { $0.contains(point) }
     }, "No unobstructed backdrop point outside preview/menu: \(occupied)")
+    try beforeTap?(point)
     // Associate the touch with the presented native menu at the same backdrop point.
     // A main-window tap reached underlying iPad controls while its card stayed up.
     let offset = CGVector(dx: point.x - previewFrame.minX, dy: point.y - previewFrame.minY)
