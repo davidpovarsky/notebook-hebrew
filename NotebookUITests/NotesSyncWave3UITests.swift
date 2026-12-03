@@ -25,6 +25,9 @@ final class NotesSyncWave3UITests: XCTestCase {
         try openSyncSettings(label: "Apple Notes Sync")
         XCTAssertTrue(app.buttons["notesSync.resume"].waitForExistence(timeout: 10), app.debugDescription)
         XCTAssertFalse(app.buttons["notesSync.start"].exists)
+        XCTAssertTrue(app.switches["notesSync.enabled"].exists)
+        XCTAssertFalse(app.staticTexts["Import destination"].exists)
+        XCTAssertFalse(app.staticTexts["Notes per batch"].exists)
         let progress = app.descendants(matching: .any).matching(identifier: "notesSync.progress").firstMatch
         XCTAssertTrue(progress.exists, app.debugDescription)
         capture("notes-sync-en-paused")
@@ -47,6 +50,7 @@ final class NotesSyncWave3UITests: XCTestCase {
         let advanced = app.descendants(matching: .any).matching(identifier: "notesSync.advanced").firstMatch
         XCTAssertTrue(reveal(advanced), app.debugDescription)
         advanced.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["notesSync.destinationInfo"].firstMatch.waitForExistence(timeout: 8), app.debugDescription)
         capture("notes-sync-he-advanced")
     }
 

@@ -21,6 +21,8 @@ public final class AppleNotesSyncService {
     private struct Configuration: Codable {
         var identifier = UUID().uuidString
         var destinationBookmark: Data?
+        var managedDestinationName: String?
+        var enabled: Bool?
         var sourceBookmark: Data?
         var destinationName = ""
         var sourceName = ""
@@ -44,6 +46,8 @@ public final class AppleNotesSyncService {
     private var configuration: Configuration
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let stateRoot: URL?
+    @ObservationIgnored private let managedRoot: URL
+    @ObservationIgnored private let invalidConfiguration: Bool
     @ObservationIgnored private let creationOptions: URL.BookmarkCreationOptions
     @ObservationIgnored private let resolutionOptions: URL.BookmarkResolutionOptions
     @ObservationIgnored private let readMarkdown: @Sendable (URL) throws -> String
@@ -77,26 +81,30 @@ public final class AppleNotesSyncService {
         }
     }
 
-    init(defaults: UserDefaults = .standard, stateRoot: URL? = nil,
+    init(defaults: UserDefaults = .standard, stateRoot: URL? = nil, managedRoot: URL? = nil,
          bookmarkCreationOptions: URL.BookmarkCreationOptions? = nil, bookmarkResolutionOptions: URL.BookmarkResolutionOptions? = nil,
          readMarkdown: @escaping @Sendable (URL) throws -> String = { try String(contentsOf: $0, encoding: .utf8) },
          readExport: @escaping @Sendable (URL) throws -> AppleNotesSyncEngine.Snapshot = { try AppleNotesSyncExports.read($0) }) {
         self.defaults = defaults
         self.stateRoot = stateRoot
+        self.managedRoot = managedRoot ?? Workspace.onDeviceFolder
         self.creationOptions = bookmarkCreationOptions ?? Self.createOptions
         self.resolutionOptions = bookmarkResolutionOptions ?? Self.resolveOptions
         self.readMarkdown = readMarkdown
         self.readExport = readExport
         batchSize = min(100, max(1, defaults.object(forKey: "AppleNotesSync.batchSize.v2") as? Int ?? 100))
         syncDirection = defaults.string(forKey: "AppleNotesSync.direction.v2") == "importOnly" ? "importOnly" : "both"
-        configuration = defaults.data(forKey: Self.key)
-            .flatMap { try? JSONDecoder().decode(Configuration.self, from: $0) } ?? Configuration()
+        let stored = defaults.data(forKey: Self.key)
+        let decoded = stored.flatMap { try? JSONDecoder().decode(Configuration.self, from: $0) }
+        self.invalidConfiguration = defaults.object(forKey: Self.key) != nil && decoded == nil
+        configuration = decoded ?? Configuration()
     }
 
     public var destinationIdentifier: String { configuration.identifier }
     public var destinationName: String { configuration.destinationName }
     public var sourceName: String { configuration.sourceName }
-    public var hasDestination: Bool { configuration.destinationBookmark != nil }
+    public var hasDestination: Bool { configuration.destinationBookmark != nil || configuration.managedDestinationName != nil }
+    public var isSyncEnabled: Bool { configuration.enabled ?? hasDestination }
     public var hasSource: Bool { configuration.sourceBookmark != nil }
     public var lastSync: Date? { configuration.lastSync }
     public var automatically: Bool {
@@ -105,6 +113,7 @@ public final class AppleNotesSyncService {
     }
 
     private func save() {
+        guard !invalidConfiguration else { return }
         if let data = try? JSONEncoder().encode(configuration) { defaults.set(data, forKey: Self.key) }
     }
 
@@ -138,7 +147,92 @@ public final class AppleNotesSyncService {
         }
     }
 
+    /// An existing selection (including its journal identity) is never replaced automatically.
+    /// New setups reserve a fresh app-owned folder, without adopting an unrelated existing folder.
+    @discardableResult
+    func ensureDestination() throws -> URL {
+        guard !invalidConfiguration else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The saved sync configuration could not be read.")) }
+        guard !isRunning else { throw AppleNotesSyncEngine.Failure.busy }
+        if hasDestination {
+            let access = try destinationAccess(configuration)
+            defer { access.stop() }
+            return access.url
+        }
+        let fm = FileManager.default
+        try fm.createDirectory(at: managedRoot, withIntermediateDirectories: true)
+        for index in 1...1000 {
+            let name = index == 1 ? "Apple Notes" : "Apple Notes (\(index))"
+            let url = managedRoot.appendingPathComponent(name, isDirectory: true)
+            if fm.fileExists(atPath: url.path) { continue }
+            if let source = configuration.sourceBookmark {
+                let (access, _) = try resolve(source)
+                defer { access.stop() }
+                try Self.separate(access.url, url)
+            }
+            do {
+                try fm.createDirectory(at: url, withIntermediateDirectories: false)
+            } catch let error as CocoaError where error.code == .fileWriteFileExists {
+                continue
+            }
+            configuration.managedDestinationName = name
+            configuration.destinationName = name
+            configuration.enabled = true
+            var known = configuration.destinationIdentifiers ?? [:]
+            known[Self.destinationKey(url)] = configuration.identifier
+            configuration.destinationIdentifiers = known
+            save()
+            return url
+        }
+        throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Could not create the Apple Notes folder."))
+    }
+
+    /// Disabling is a preference, not cancellation or deletion. Do not retire a live lease or
+    /// an uncertain outgoing write; the existing recovery controls must settle it first.
+    public func setSyncEnabled(_ enabled: Bool) async throws {
+        guard !invalidConfiguration else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The saved sync configuration could not be read.")) }
+        guard !isRunning else { throw AppleNotesSyncEngine.Failure.busy }
+        if enabled {
+            _ = try ensureDestination()
+            configuration.enabled = true
+            save()
+        } else {
+            if hasDestination {
+                try beginSync()
+                defer { isRunning = false }
+                let captured = try connection(configuration)
+                defer { captured.access.stop() }
+                if let progress = try await captured.engine.batchProgress(),
+                   ![SyncPhase.idle, .completed, .cancelled].contains(progress.status) {
+                    throw AppleNotesSyncEngine.Failure.busy
+                }
+                let outgoing = try await captured.engine.pendingChangeSnapshot()
+                guard outgoing.claim == nil else { throw AppleNotesSyncEngine.Failure.busy }
+            }
+            configuration.enabled = false
+            save()
+        }
+    }
+
+    private func ensureDestinationForStart() throws {
+        guard configuration.enabled != false else {
+            throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Enable Apple Notes sync first."))
+        }
+        _ = try ensureDestination()
+    }
+
+    /// Register only the newly managed location, never another copy of an existing folder.
+    func showManagedDestination(in workspace: Workspace) {
+        guard configuration.managedDestinationName != nil,
+              let access = try? destinationAccess(configuration) else { return }
+        defer { access.stop() }
+        workspace.start()
+        if workspace.location(containing: access.url) == nil {
+            workspace.addLocation(access.url)
+        }
+    }
+
     public func chooseDestination(_ url: URL) throws {
+        guard !invalidConfiguration else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The saved sync configuration could not be read.")) }
         guard !isRunning else { throw AppleNotesSyncEngine.Failure.busy }
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
@@ -162,11 +256,14 @@ public final class AppleNotesSyncService {
         configuration.identifier = identifier
         configuration.destinationIdentifiers = known
         configuration.destinationBookmark = bookmark
+        configuration.managedDestinationName = nil
+        configuration.enabled = true
         configuration.destinationName = url.lastPathComponent
         save()
     }
 
     public func chooseSource(_ url: URL) throws {
+        guard !invalidConfiguration else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The saved sync configuration could not be read.")) }
         guard !isRunning else { throw AppleNotesSyncEngine.Failure.busy }
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
@@ -193,8 +290,26 @@ public final class AppleNotesSyncService {
     }
 
     private func destinationAccess(_ captured: Configuration) throws -> Access {
+        if let name = captured.managedDestinationName {
+            guard !name.isEmpty, name != ".", name != "..", !name.contains("/"), !name.contains("\\") else {
+                throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The Apple Notes folder is unavailable."))
+            }
+            let url = managedRoot.appendingPathComponent(name, isDirectory: true)
+            let resolved = url.resolvingSymlinksInPath().standardizedFileURL
+            let expected = managedRoot.resolvingSymlinksInPath().standardizedFileURL.appendingPathComponent(name, isDirectory: true)
+            guard resolved.path == expected.path,
+                  (try? url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey]))?.isDirectory == true,
+                  (try? url.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink != true else {
+                throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The Apple Notes folder is unavailable."))
+            }
+            return Access(url: url, started: false)
+        }
         guard let bookmark = captured.destinationBookmark else { throw AppleNotesSyncEngine.Failure.missingSetup }
         let (access, fresh) = try resolve(bookmark)
+        guard (try? access.url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true else {
+            access.stop()
+            throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The Apple Notes folder is unavailable."))
+        }
         if let fresh, configuration.identifier == captured.identifier,
            configuration.destinationBookmark == captured.destinationBookmark {
             configuration.destinationBookmark = fresh; save()
@@ -235,6 +350,7 @@ public final class AppleNotesSyncService {
     }
 
     func synchronize(_ snapshot: AppleNotesSyncEngine.Snapshot) async throws -> String {
+        try ensureDestinationForStart()
         try beginSync()
         defer { isRunning = false }
         let captured = configuration
@@ -245,6 +361,8 @@ public final class AppleNotesSyncService {
     }
 
     public func synchronizeExports() async throws {
+        guard hasSource else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Choose an export folder, or run the Notes shortcut.")) }
+        try ensureDestinationForStart()
         try beginSync() // Includes staging, not just the final file writes.
         defer { isRunning = false }
         let captured = configuration
@@ -265,7 +383,7 @@ public final class AppleNotesSyncService {
     }
 
     public func synchronizeOnActivation() async {
-        guard automatically, hasSource, !isRunning, Date().timeIntervalSince(lastAttempt) >= 20 else { return }
+        guard isSyncEnabled, automatically, hasSource, !isRunning, Date().timeIntervalSince(lastAttempt) >= 20 else { return }
         lastAttempt = Date()
         do { try await synchronizeExports() }
         catch { lastError = error.localizedDescription }
@@ -289,6 +407,9 @@ public final class AppleNotesSyncService {
     }
 
     func claimPending() async throws -> [AppleNotesSyncEngine.Outbound] {
+        guard !invalidConfiguration else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The saved sync configuration could not be read.")) }
+        guard hasDestination, isSyncEnabled, syncDirection == "both" else { return [] }
+        try beginSync(); defer { isRunning = false }
         let captured = try connection(configuration); defer { captured.access.stop() }
         let changes = try await captured.engine.claimPendingChanges()
         if !changes.isEmpty, configuration.identifier == captured.identifier { outboxRevision &+= 1 }
@@ -303,6 +424,8 @@ public final class AppleNotesSyncService {
     }
 
     func acknowledge(_ ids: [String]) async throws {
+        guard !invalidConfiguration else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The saved sync configuration could not be read.")) }
+        if !hasDestination && ids.isEmpty { return }
         let captured = try connection(configuration); defer { captured.access.stop() }
         try await captured.engine.acknowledge(ids)
         if !ids.isEmpty, configuration.identifier == captured.identifier { outboxRevision &+= 1 }
@@ -316,6 +439,7 @@ public final class AppleNotesSyncService {
     /// Capture the destination before saving/reading the selected document. The settings picker cannot
     /// switch it during staging, and a later workspace selection cannot change the submitted title.
     func enqueueCopy(of localURL: URL, title: String, requestID: String) async throws {
+        guard isSyncEnabled, syncDirection == "both" else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Enable Apple Notes sync first.")) }
         try beginSync(); defer { isRunning = false }
         do {
             let captured = try connection(configuration); defer { captured.access.stop() }
@@ -324,12 +448,14 @@ public final class AppleNotesSyncService {
             let markdown = try await Task.detached(priority: .userInitiated) { try reader(localURL) }.value
             _ = try await captured.engine.enqueue(kind: .create, sourceNoteID: nil, title: title,
                                                   markdown: markdown, requestID: requestID)
+            outboxRevision &+= 1
         } catch { lastError = error.localizedDescription; throw error }
     }
 
     /// The displayed source ID is only a UI hint. Resolve the clicked document again using the same
     /// captured destination that receives the outbox entry, never a stale selection from the view.
     func enqueueAppend(to localURL: URL, title: String, markdown: String, requestID: String) async throws {
+        guard isSyncEnabled, syncDirection == "both" else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("Enable Apple Notes sync first.")) }
         try beginSync(); defer { isRunning = false }
         do {
             let captured = try connection(configuration); defer { captured.access.stop() }
@@ -338,6 +464,7 @@ public final class AppleNotesSyncService {
             }
             _ = try await captured.engine.enqueue(kind: .append, sourceNoteID: source, title: title,
                                                   markdown: markdown, requestID: requestID)
+            outboxRevision &+= 1
         } catch { lastError = error.localizedDescription; throw error }
     }
 
@@ -365,6 +492,7 @@ public final class AppleNotesSyncService {
     }
 
     public func refreshBatchProgress() async throws -> NotesSyncProgress? {
+        guard !invalidConfiguration else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The saved sync configuration could not be read.")) }
         guard hasDestination else { batchProgress = nil; return nil }
         let captured = try connection(configuration); defer { captured.access.stop() }
         let progress = try await captured.engine.batchProgress()
@@ -419,8 +547,9 @@ public final class AppleNotesSyncService {
     }
 
     func prepareBatchSync(payload: String) async throws -> String {
-        try beginSync(); defer { isRunning = false }
         let request = try Self.decodeBridge(NotesSyncPrepareRequest.self, payload: payload, limit: 12 * 1024 * 1024)
+        try ensureDestinationForStart()
+        try beginSync(); defer { isRunning = false }
         let captured = try connection(configuration); defer { captured.access.stop() }
         do {
             let result = try await captured.engine.prepareBatch(request, batchSize: batchSize)
@@ -487,6 +616,8 @@ public final class AppleNotesSyncService {
     /// Absence is empty only when this destination has no session; corruption is an error.
     /// Shortcuts export files are staging and may be retired by the system.
     func batchCheckpointJSON() async throws -> String {
+        guard !invalidConfiguration else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text("The saved sync configuration could not be read.")) }
+        guard hasDestination else { return "" }
         let captured = try connection(configuration); defer { captured.access.stop() }
         guard let checkpoint = try await captured.engine.currentCheckpoint() else { return "" }
         return try checkpoint.canonicalJSON()
@@ -588,13 +719,19 @@ public struct AppleNotesSyncLifecycle: ViewModifier {
 
     public func body(content: Content) -> some View {
         content
-            .task { await AppleNotesSyncService.shared.synchronizeOnActivation() }
+            .task {
+                AppleNotesSyncService.shared.showManagedDestination(in: workspace)
+                await AppleNotesSyncService.shared.synchronizeOnActivation()
+            }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
                     workspace.saveAll()
                     Task { await AppleNotesSyncService.shared.synchronizeOnActivation() }
                 }
             }
-            .onReceive(NotificationCenter.default.publisher(for: .appleNotesSyncDidChange)) { _ in workspace.refresh(thoroughly: true) }
+            .onReceive(NotificationCenter.default.publisher(for: .appleNotesSyncDidChange)) { _ in
+                AppleNotesSyncService.shared.showManagedDestination(in: workspace)
+                workspace.refresh(thoroughly: true)
+            }
     }
 }
