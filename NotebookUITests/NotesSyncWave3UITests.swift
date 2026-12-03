@@ -28,6 +28,9 @@ final class NotesSyncWave3UITests: XCTestCase {
         XCTAssertTrue(app.switches["notesSync.enabled"].exists)
         XCTAssertFalse(app.staticTexts["Import destination"].exists)
         XCTAssertFalse(app.staticTexts["Notes per batch"].exists)
+        XCTAssertFalse(app.staticTexts["Your notes in both apps"].exists)
+        XCTAssertFalse(app.staticTexts["Keep your Notebook and Apple Notes in sync."].exists,
+                       "The main sync screen should contain status and controls without explanatory paragraphs.")
         let progress = app.descendants(matching: .any).matching(identifier: "notesSync.progress").firstMatch
         XCTAssertTrue(progress.exists, app.debugDescription)
         capture("notes-sync-en-paused")
@@ -38,6 +41,8 @@ final class NotesSyncWave3UITests: XCTestCase {
         try fixture("completed")
         XCTAssertTrue(app.buttons["notesSync.start"].waitForExistence(timeout: 10), app.debugDescription)
         capture("notes-sync-en-completed")
+        assertShortcutInstallLinks()
+        capture("notes-sync-en-shortcut-installs")
     }
 
     func testHebrewSettingsAndRecoveryControls() throws {
@@ -46,12 +51,28 @@ final class NotesSyncWave3UITests: XCTestCase {
         try openSyncSettings(label: "סנכרון עם Apple Notes")
         XCTAssertTrue(app.buttons["notesSync.resume"].waitForExistence(timeout: 10), app.debugDescription)
         XCTAssertFalse(app.staticTexts["Sync status"].exists, "The new status interface must use Hebrew.")
+        XCTAssertFalse(app.staticTexts["הפתקים שלך, בשתי האפליקציות"].exists)
+        XCTAssertFalse(app.staticTexts["סנכרון הפתקים בין מחברת ל־Apple Notes."].exists,
+                       "The Hebrew main screen should use the same compact layout.")
         capture("notes-sync-he-paused")
+        assertShortcutInstallLinks()
+        capture("notes-sync-he-shortcut-installs")
         let advanced = app.descendants(matching: .any).matching(identifier: "notesSync.advanced").firstMatch
         XCTAssertTrue(reveal(advanced), app.debugDescription)
         advanced.tap()
         XCTAssertTrue(app.descendants(matching: .any)["notesSync.destinationInfo"].firstMatch.waitForExistence(timeout: 8), app.debugDescription)
         capture("notes-sync-he-advanced")
+    }
+
+    private func assertShortcutInstallLinks() {
+        let sync = app.descendants(matching: .any)
+            .matching(identifier: "notesSync.installSyncShortcut").firstMatch
+        XCTAssertTrue(reveal(sync), "The main shortcut must have an accessible install/update action.\n" + app.debugDescription)
+        XCTAssertEqual(sync.label, "Notebook Notes Sync")
+        let resume = app.descendants(matching: .any)
+            .matching(identifier: "notesSync.installResumeShortcut").firstMatch
+        XCTAssertTrue(reveal(resume), "The resume shortcut must have its own accessible install/update action.\n" + app.debugDescription)
+        XCTAssertEqual(resume.label, "Notebook Notes Resume")
     }
 
     private func launch(language: String, locale: String) throws {
