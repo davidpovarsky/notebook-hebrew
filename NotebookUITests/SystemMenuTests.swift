@@ -421,7 +421,9 @@ private let noteContextPreviewReadyIdentifier = "note.context.preview.ready"
 /// simulator AX trees. Query the card directly: index-bound ancestor queries failed
 /// to resolve even while this container remained present in the failure snapshot.
 private func nativeNoteContextPreview(_ app: XCUIApplication) -> XCUIElement {
-    app.otherElements.matching(NSPredicate(format: "label == %@ OR label == %@", "Preview", "תצוגה מקדימה")).firstMatch
+    let english = app.otherElements.matching(NSPredicate(format: "label == %@", "Preview")).firstMatch
+    if english.exists { return english }
+    return app.otherElements.matching(NSPredicate(format: "label == %@", "תצוגה מקדימה")).firstMatch
 }
 
 /// The ready identifier belongs to UIKit's offscreen render source. Only the actual
