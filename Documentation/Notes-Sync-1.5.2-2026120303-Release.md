@@ -2,7 +2,7 @@
 
 ## Current status
 
-**Signed candidate; final native acceptance and TestFlight delivery remain pending.** Product source `97c77a1405870f3ae97950983a885b95ba262b06` has a signed IPA and verified encrypted IPA/archive backups. Four focused native gates have passed, while the latest hold-gesture case failed on diagnostic source `3f163b1` in 167.244 s; investigation remains open. Build 2026120303 has no verified upload or tester availability recorded here. The last independently verified delivered build recorded in the user guide remains 2026120301.
+**Signed candidate; final native acceptance and TestFlight delivery remain pending.** Product source `97c77a1405870f3ae97950983a885b95ba262b06` has a signed IPA and verified encrypted IPA/archive backups. Four focused native gates have passed. The latest continuous hold-to-Duplicate case failed on diagnostic source `9f980f4` in **233.880 s**: the owned drag began and no menu action or copy occurred. The release owner adopted the native long-press, release and fresh-tap acceptance described below; its real Duplicate result is still **PENDING**. Build 2026120303 has no verified upload or tester availability recorded here. The last independently verified delivered build recorded in the user guide remains 2026120301.
 
 The normal Notebook candidate integrates the upstream outline/table/menu updates, managed Notes import destination, compact synchronization settings, bounded native note previews, and separate updateable Sync/Resume installation destinations. The signed source includes the originating-row preview commit path and native menu/drag ownership changes. Final acceptance must retain exact-note opening, cancellation, menu selection and ordinary drag coverage. The independent Notebook × Pinkha storage experiment is excluded.
 
@@ -13,7 +13,8 @@ The normal Notebook candidate integrates the upstream outline/table/menu updates
 | App version / build | **1.5.2 / 2026120303** |
 | Signed product source | `97c77a1405870f3ae97950983a885b95ba262b06` |
 | Signed product source tree | `b9ce59b70f65b94d023e05b7fee01766a6a242c2` |
-| Latest closed diagnostic source | `3f163b1b320e6595f85a937a48aaed883fb57519`; hold-gesture acceptance remains open |
+| Latest closed diagnostic source | `9f980f4bff519188daa265a8bcec369de77103fd`; continuous hold-to-Duplicate failed, 233.880 s |
+| Replacement native action-selection gate | **PENDING** — long press, release, then native Duplicate tap; exact harness and closed result must be recorded |
 | Integration branch | `integration/upstream-product-release-20261203` |
 | Signed IPA bytes / SHA-256 | **34,323,978 bytes**, `346fb197012411dc545a6cd2aec958df7e77cc93aceab190d7601d1b5fce11f0` |
 | Signed archive / export | **VERIFIED**, 3 December 2026, **16:47:58.951865 UTC**; `ipa-verification.json` |
@@ -32,7 +33,7 @@ The final release attempt uses **2026120303**. At **14:52:59 UTC on 3 December 2
 
 Earlier candidate `10df74a` advanced the build number from 2026120302 to 2026120303 after the preview-commit change in `d513d0e`. Those are historical stages. The current signed product is `97c77a1405870f3ae97950983a885b95ba262b06`.
 
-Git comparison of that signed source to diagnostic source `3f163b1b320e6595f85a937a48aaed883fb57519` changes only `NotebookUITests/SystemMenuTests.swift`; the product diff is empty. The later rejected product experiment was reverted before this diagnostic source. Record each native run against its actual harness SHA, and retain the signed product SHA for the archive, IPA and Apple receipts. Final acceptance is still pending. [Historical 0302 candidates and reservation](Notes-Sync-1.5.2-2026120302-Release.md).
+Git comparison of that signed source to diagnostic source `3f163b1b320e6595f85a937a48aaed883fb57519` changes only `NotebookUITests/SystemMenuTests.swift`; the product diff is empty. The rejected product experiment was reverted before this diagnostic source. Later diagnostic source `9f980f4bff519188daa265a8bcec369de77103fd` (tree `1654b6e253851613fe804971d87302c4cd501430`) and documentation integration `0c8883174f7c72296f62f6030fb5511184416ec3` differ from signed `97c77a1` only in Documentation and `NotebookUITests/SystemMenuTests.swift`; direct Git comparison again found no product difference. Record each native run against its actual harness SHA, and retain the signed product SHA for the archive, IPA and Apple receipts. Final acceptance is still pending. [Historical 0302 candidates and reservation](Notes-Sync-1.5.2-2026120302-Release.md).
 
 ## Verification ledger
 
@@ -43,7 +44,7 @@ Git comparison of that signed source to diagnostic source `3f163b1b320e6595f85a9
 | Sync UI — iPad English / Hebrew | **PASS**, 53.296 s / 41.198 s, on source `55978de` | Product and test blobs unchanged in the new candidate |
 | Sync UI — iPhone English / Hebrew | **PASS**, 40.545 s / 31.177 s, on source `55978de` | Product and test blobs unchanged in the new candidate |
 | Sync visual review | Seven captures per device reviewed, reported by the release owner | Attach the existing iPad/iPhone capture references |
-| Native preview/menu/drag acceptance | **INCOMPLETE**: four focused gates passed; hold-gesture case failed on `3f163b1`, 167.244 s | Bind individual passing receipts and the closed failure; final accepted harness/results remain pending |
+| Native preview/menu/drag acceptance | **INCOMPLETE**: four focused gates passed; continuous hold-to-Duplicate failed on `9f980f4`, 233.880 s, after owned drag began | Native long-press/release/Duplicate-tap gate pending; preserve historical failures and bind the actual final harness/result |
 | Reused source/regression evidence | **BOUND**: 50 unchanged paths and two named individual iPhone passes | `reused-source-evidence.json`; original phase exit 65 and failed hold/slide cases are retained |
 | Signed IPA identity and profiles | **PASS**, exact bytes/hash and all 5 signed bundles verified | `ipa-verification.json` and `signing-preflight.json`, hashed below |
 | App Intents metadata, unsigned archive | **PASS**: discoverable `AppleNotesSyncIntent`, framework metadata recorded | `final-unsigned-registered-actions.json`; static metadata evidence |
@@ -56,6 +57,24 @@ Git comparison of that signed source to diagnostic source `3f163b1b320e6595f85a9
 | Existing tester-group availability | **PENDING** | Independently observe the exact build in group בדיקה / IN_BETA_TESTING |
 
 [App Store Connect](https://appstoreconnect.apple.com/apps/6840483652/testflight/ios).
+
+## Native menu acceptance and observed gesture routing
+
+The closed `9f980f4` test, `NoteContextPreviewAcceptanceTests/testFittingNoteMenuHoldAndSlideDuplicates`, failed in **233.880 s**. The release owner's native trace showed a fitting iPad panel with all ten actions, the intended continuous gesture, and the owned `UIDragInteraction` beginning about **1.056 s after menu configuration**, while the contact was still within the preview. The menu ended without a Duplicate action or a new copy. This is a retained **FAIL**, not a successful action-selection result. The preceding `3f163b1` hold case also remains a recorded failure (**167.244 s**).
+
+Apple's [WWDC19 session 224, Modernizing Your UI for iOS 13](https://developer.apple.com/videos/play/wwdc2019/224/), explicitly describes automatic coordination of `UIContextMenuInteraction` with `UIDragInteraction`: a person can transition into dragging before or after the menu appears without lifting the original finger. The observed transition is consistent with that documented route. It does not, by itself, establish that every part of the app's touch routing is correct.
+
+The [UIContextMenuInteraction documentation](https://developer.apple.com/documentation/uikit/uicontextmenuinteraction) assigns menu interaction handling to UIKit. The [context-menu HIG](https://developer.apple.com/design/human-interface-guidelines/context-menus) distinguishes choosing a command, tapping a preview to open it and dragging a preview elsewhere. Apple's [Files guide for iPad](https://support.apple.com/en-tm/guide/ipad/ipadeb120505/27/ipados/27) describes touch-and-hold followed by tapping context commands.
+
+The reviewed primary sources do not promise that the original held contact must select an action while leaving a draggable preview, and they expose no documented switch that gives that route priority while retaining the same drag interaction. This bounded documentation finding is **not a claim that continuous menu selection is impossible or universally unsupported**. The iOS 27 [`liftBehavior = .extended` API](https://developer.apple.com/documentation/uikit/uidraginteraction/liftbehavior-swift.property) changes initial lift timing and second-touch cancellation. [`allowsSimultaneousRecognitionDuringLift`](https://developer.apple.com/documentation/uikit/uidraginteraction/allowssimultaneousrecognitionduringlift) set to true cancels the drag when another gesture recognizes; its documentation also states a long-press exception. Neither documents persistent menu-action priority. The rejected `9279357` experiment remains rejected.
+
+The release owner therefore adopted the following acceptance boundary for the requested native behaviors, with no product change:
+
+- Long press presents the bounded, read-only preview and native FileActions menu.
+- After the invocation touch is released, a fresh native tap on Duplicate must create the exact expected copy. The test retains all ten actions' fit/hittability, original and unrelated file bytes and modification dates, directory listing, strict menu dismissal and no-editor assertions.
+- Exact-note preview opening, cancellation, native file dragging and existing row swipe/tap behavior retain their separate real-outcome assertions. Highlighting an action, dismissing a menu or observing a drag callback alone is insufficient.
+
+**The replacement long-press/release/Duplicate-tap test is pending.** Record its actual harness SHA, device, duration, result and evidence when the native run closes. Historical continuous-Hold failures remain separate observations and must not be relabeled as passes. Apple validation, upload and TestFlight availability are also pending.
 
 ## Exact-source audit receipts
 
@@ -117,6 +136,25 @@ The release owner verified encrypted readback of the **34,323,978-byte IPA** at 
 The archive backup container is **90,121,135 bytes**, SHA-256 `de3a48076381a98b37564541dadcc44423fa299bbdcc0edb82482fcadde3c8bd`. Restore, signature and hash verification completed at **17:23:44 UTC**. Its receipt is `validation/97c77a140587/xcarchives-storage-20261203.json` under `/Users/m1/builds/notebook-hebrew-release-20261127`.
 
 These backup receipts establish retention of the signed candidate. Native acceptance and Apple delivery remain separately recorded gates.
+
+## Archived native evidence
+
+The closed-run evidence archive completed encrypted readback and restore verification at **18:31:56 UTC on 3 December 2026**. The receipt was read directly and its hash checked when preparing this record.
+
+| Field | Verified value |
+| --- | --- |
+| Container | `native-preview-signed97-94ae923-5c55b85-9279357-3f163b1.zip` |
+| Bytes / SHA-256 | **149,229,450 bytes**, `d9110ec5fa9729386b20d767e3a0d2a35c03ee9f8aec583cfb05841d5a7af852` |
+| Encrypted remote | `dev_archive_crypt:evidence/Notebook/native-preview-signed97-closed-runs-20261203/native-preview-signed97-94ae923-5c55b85-9279357-3f163b1.zip` |
+| Receipt | `/Users/m1/builds/notebook-native-preview-evidence-20261203/archive-retry-1-receipt.json` |
+| Receipt bytes / SHA-256 | **8,878 bytes**, `f4e9f5565d0b116139b81fc58b8c2edd287b5fe63f23bbd53a286966664ef54c` |
+| Restore comparison | **732 entries**, content/hash, kind, mode, owner/group, flags, symlink target, extended attributes and ACL |
+| Closed status | `VERIFIED_NATIVE_EVIDENCE_ARCHIVE_AND_RESTORE`, exit 0; remote readback `VERIFIED_SHA256_AND_BYTES` |
+| Retention | Original source evidence unchanged; originals, staging and restored files retained |
+
+The archive preserves the complete phases, including failures: `94ae923` contains four accepted individual tests **and** its failed Hold case (the whole iPhone phase exited 65); `5c55b85` and `3f163b1` contain failed Hold diagnostics; `9279357` is a rejected product experiment. Archival success does not change those native results.
+
+The archive **excludes `9f980f4`** and the replacement fresh-tap gate. The release owner retained the `9f980f4` evidence locally; do not imply encrypted archival coverage until a separate receipt establishes it. The original preflight-timeout receipt was preserved unchanged; the scoped continuation performed one immutable put and verified readback.
 
 ## Superseded signed candidate
 
