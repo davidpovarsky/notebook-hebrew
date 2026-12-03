@@ -80,12 +80,46 @@ final class NotesSyncWave3UITests: XCTestCase {
         app = XCUIApplication()
         // A fresh process must consume this test's isolated library and debug channel.
         app.terminate()
-        app.launchArguments = ["-NotebookLibrary", "~/Documents/SyncWave3QA-" + UUID().uuidString,
-                               "-NotebookLibraryName", "Sync QA", "-NotebookDemo", "YES", "-NotebookTips", "hide",
+        let libraryID = UUID().uuidString
+        let libraryName = "Sync QA " + libraryID
+        app.launchArguments = ["-NotebookLibrary", "~/Documents/SyncWave3QA-" + libraryID,
+                               "-NotebookLibraryName", libraryName, "-NotebookDemo", "YES", "-NotebookTips", "hide",
                                "-NotebookSyncQAFixture", "YES", "-AppleLanguages", "(\(language))",
                                "-AppleLocale", locale, "-debugCommandFile", commands.path]
         app.launch()
-        try waitForLog("ready ", timeout: 45)
+        let ready = "ready " + commands.path
+        var result = waitForResponse(ready, timeout: 45, exactLine: true)
+        // A recorded Simulator launch displayed Welcome without consuming either launch option.
+        // Only that observed launch-contract failure gets one fresh process, never a slow fixture or app error.
+        if result == .timedOut, launchConfigurationWasIgnored(libraryName: libraryName) {
+            let reason = "NOTES_SYNC_LAUNCH_CONTRACT_RECOVERY: Welcome is visible, the isolated library is absent, "
+                + "and the command response is empty after the startup deadline. Relaunching once."
+            captureDiagnostics("notes-sync-ignored-launch-configuration", waitingFor: ready, reason: reason)
+            print(reason)
+            app.terminate()
+            try Data().write(to: commands)
+            try Data().write(to: commands.appendingPathExtension("log"))
+            app.launch()
+            result = waitForResponse(ready, timeout: 45, exactLine: true)
+        }
+        if result != .completed {
+            captureDiagnostics("notes-sync-command-timeout", waitingFor: ready)
+        }
+        XCTAssertEqual(result, .completed, "The isolated app did not acknowledge its exact debug command path.")
+    }
+
+    private func launchConfigurationWasIgnored(libraryName: String) -> Bool {
+        let log = (try? String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8)) ?? ""
+        guard log.isEmpty, app.state == .runningForeground else { return false }
+        let library = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", libraryName)).firstMatch
+        guard !library.exists else { return false }
+        let chooseFolder = app.buttons.matching(NSPredicate(
+            format: "label == %@ OR label == %@", "Choose a Folder", "בחירת תיקייה"
+        )).firstMatch
+        let sampleNotes = app.buttons.matching(NSPredicate(
+            format: "label == %@ OR label == %@", "Try Sample Notes", "התנסות בפתקים לדוגמה"
+        )).firstMatch
+        return chooseFolder.exists && sampleNotes.exists && chooseFolder.isHittable && sampleNotes.isHittable
     }
 
     private func fixture(_ phase: String) throws {
@@ -147,27 +181,37 @@ final class NotesSyncWave3UITests: XCTestCase {
         try handle.close()
     }
 
-    private func waitForLog(_ marker: String, timeout: TimeInterval) throws {
+    private func waitForResponse(_ marker: String, timeout: TimeInterval, exactLine: Bool = false) -> XCTWaiter.Result {
         let predicate = NSPredicate { [commands] _, _ in
             let text = (try? String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8)) ?? ""
+            if exactLine { return text.components(separatedBy: .newlines).contains(marker) }
             return text.contains(marker) || text.contains("notessyncfixture ERROR")
         }
-        let result = XCTWaiter.wait(
+        return XCTWaiter.wait(
             for: [XCTNSPredicateExpectation(predicate: predicate, object: nil)], timeout: timeout
         )
+    }
+
+    private func waitForLog(_ marker: String, timeout: TimeInterval) throws {
+        let result = waitForResponse(marker, timeout: timeout)
         if result != .completed {
-            capture("notes-sync-command-timeout")
-            let log = (try? String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8))
-                ?? "(response log was not created)"
-            let diagnostics = XCTAttachment(string:
-                "Waiting for: " + marker + "\nLaunch arguments: " + app.launchArguments.joined(separator: " ")
-                    + "\nResponse log:\n" + log + "\nAccessibility tree:\n" + app.debugDescription
-            )
-            diagnostics.name = "notes-sync-command-diagnostics"
-            diagnostics.lifetime = .keepAlways
-            add(diagnostics)
+            captureDiagnostics("notes-sync-command-timeout", waitingFor: marker)
         }
         XCTAssertEqual(result, .completed, "The debug command channel did not produce: " + marker)
+    }
+
+    private func captureDiagnostics(_ name: String, waitingFor marker: String, reason: String? = nil) {
+        capture(name)
+        let log = (try? String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8))
+            ?? "(response log was not created)"
+        let diagnostics = XCTAttachment(string:
+            (reason.map { $0 + "\n" } ?? "")
+                + "Waiting for: " + marker + "\nLaunch arguments: " + app.launchArguments.joined(separator: " ")
+                + "\nResponse log:\n" + log + "\nAccessibility tree:\n" + app.debugDescription
+        )
+        diagnostics.name = name + "-diagnostics"
+        diagnostics.lifetime = .keepAlways
+        add(diagnostics)
     }
 
     private func capture(_ name: String) {
