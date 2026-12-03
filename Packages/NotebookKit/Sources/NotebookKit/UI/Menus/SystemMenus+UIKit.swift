@@ -1,5 +1,6 @@
 #if os(iOS)
 import SwiftUI
+import CoreTransferable
 import UIKit
 
 // The iPhone's and the iPad's menus are the system's own, built from the same entries as the Mac's glass ones, with a
@@ -117,11 +118,12 @@ extension View {
     }
 }
 
-/// A menu on the existing list cell, leaving its SwiftUI navigation, selection, drag
-/// and swipe handling in place. Hosting the row again would lose its navigation environment.
+/// A menu and optional file drag on the existing list cell, keeping SwiftUI navigation,
+/// selection and swipe handling. Hosting the row again would lose its navigation environment.
 struct ListRowContextMenu: UIViewRepresentable {
     let makePreview: UIContextMenuContentPreviewProvider
     let onPreviewCommit: () -> Void
+    var dragURL: URL? = nil
     @MenuContent var entries: () -> [MenuEntry]
 
     func makeUIView(context: Context) -> ListRowMenuAnchor { ListRowMenuAnchor() }
@@ -130,6 +132,7 @@ struct ListRowContextMenu: UIViewRepresentable {
         view.menu.entries = entries
         view.menu.makePreview = makePreview
         view.menu.onPreviewCommit = onPreviewCommit
+        view.menu.dragURL = dragURL
         view.attachToRow()
     }
 
@@ -137,11 +140,12 @@ struct ListRowContextMenu: UIViewRepresentable {
 }
 
 /// The background finds its cell without covering the row or intercepting any touches.
-/// Only the interaction belongs to us; never remove the list's own interactions.
+/// Only these interactions belong to us; never remove the list's own interactions.
 @MainActor
 final class ListRowMenuAnchor: UIView {
     let menu = ViewMenu()
     private lazy var interaction = UIContextMenuInteraction(delegate: menu)
+    private var dragInteraction: UIDragInteraction?
 
     init() {
         super.init(frame: .zero)
@@ -184,6 +188,20 @@ final class ListRowMenuAnchor: UIView {
                     detach()
                     row.addInteraction(interaction)
                 }
+                // Co-located native interactions let UIKit coordinate menu selection and dragging.
+                if menu.dragURL != nil {
+                    let drag = dragInteraction ?? UIDragInteraction(delegate: menu)
+                    if dragInteraction == nil {
+                        drag.isEnabled = true
+                        dragInteraction = drag
+                    }
+                    if drag.view !== row {
+                        drag.view?.removeInteraction(drag)
+                        row.addInteraction(drag)
+                    }
+                } else if let drag = dragInteraction {
+                    drag.view?.removeInteraction(drag)
+                }
                 return
             }
             ancestor = view.superview
@@ -191,7 +209,10 @@ final class ListRowMenuAnchor: UIView {
         detach()
     }
 
-    func detach() { interaction.view?.removeInteraction(interaction) }
+    func detach() {
+        interaction.view?.removeInteraction(interaction)
+        if let drag = dragInteraction { drag.view?.removeInteraction(drag) }
+    }
 }
 
 /// A view in a list's row next to others with menus of their own, such as one of Recent's cards. A list lifts its whole
@@ -254,13 +275,15 @@ struct HostedContent<Content: View>: View {
     }
 }
 
-/// The menu of a `HostedWithMenu`: its entries, made when it opens, and the view lifted out with its corners.
+/// Native menus and optional row drags: actions and payloads stay tied to the file that opened the preview.
 @MainActor
-final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
+final class ViewMenu: NSObject, UIContextMenuInteractionDelegate, UIDragInteractionDelegate {
     var entries: () -> [MenuEntry] = { [] }
     var cornerRadius: CGFloat = 0
     var makePreview: UIContextMenuContentPreviewProvider?
     var onPreviewCommit: (() -> Void)?
+    var dragURL: URL?
+    private var displayedPreview: PreviewCommit?
 
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
                                 configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
@@ -270,7 +293,7 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
         // A list can reuse its row while the menu is up. Keep both the actions and the
         // preview commit tied to the file that opened this configuration.
         let menu = UIMenu(children: SystemMenuElements.elements(of: entries(), from: interaction.view))
-        return UIContextMenuConfiguration(identifier: PreviewCommit(onPreviewCommit), previewProvider: makePreview) { _ in menu }
+        return UIContextMenuConfiguration(identifier: PreviewCommit(onPreviewCommit, dragURL: dragURL), previewProvider: makePreview) { _ in menu }
     }
 
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, configuration: UIContextMenuConfiguration,
@@ -291,17 +314,54 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
         animator.addCompletion { MainActor.assumeIsolated { commit() } }
     }
 
-    #if DEBUG
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willDisplayMenuFor configuration: UIContextMenuConfiguration,
                                 animator: (any UIContextMenuInteractionAnimating)?) {
+        // A displayed preview keeps its original drag payload even if its cell is reused.
+        // A configuration cancelled before display must not leave a stale payload behind.
+        displayedPreview = configuration.identifier as? PreviewCommit
+        #if DEBUG
         traceInteractions(interaction, phase: "will-display")
+        #endif
     }
 
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willEndFor configuration: UIContextMenuConfiguration,
                                 animator: (any UIContextMenuInteractionAnimating)?) {
+        #if DEBUG
         traceInteractions(interaction, phase: "will-end")
+        #endif
+        guard let ended = configuration.identifier as? PreviewCommit else { return }
+        let clear: @MainActor () -> Void = { [weak self] in
+            if self?.displayedPreview === ended { self?.displayedPreview = nil }
+        }
+        if let animator {
+            animator.addCompletion { MainActor.assumeIsolated { clear() } }
+        } else {
+            clear()
+        }
     }
 
+    func dragInteraction(_ interaction: UIDragInteraction, itemsForBeginning session: any UIDragSession) -> [UIDragItem] {
+        dragItems()
+    }
+
+    func dragInteraction(_ interaction: UIDragInteraction, itemsForAddingTo session: any UIDragSession,
+                         withTouchAt point: CGPoint) -> [UIDragItem] {
+        dragItems(excluding: session.items)
+    }
+
+    private func dragItems(excluding existing: [UIDragItem] = []) -> [UIDragItem] {
+        // Preserve a captured nil, too: a reused row must not make a non-draggable preview draggable.
+        let url = if let displayedPreview { displayedPreview.dragURL } else { dragURL }
+        guard let url, !existing.contains(where: { ($0.localObject as? URL) == url }) else { return [] }
+        let provider = NSItemProvider()
+        // Use the same URL Transferable representation as SwiftUI's draggable/dropDestination.
+        provider.register(url)
+        let item = UIDragItem(itemProvider: provider)
+        item.localObject = url
+        return [item]
+    }
+
+    #if DEBUG
     /// Inspect only public interaction state in an explicitly requested debug session.
     /// No labels, note contents or paths; no gesture state or configuration is changed.
     private func traceInteractions(_ interaction: UIContextMenuInteraction, phase: String) {
@@ -356,7 +416,11 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
 
     private final class PreviewCommit: NSObject, NSCopying {
         let action: (() -> Void)?
-        init(_ action: (() -> Void)?) { self.action = action }
+        let dragURL: URL?
+        init(_ action: (() -> Void)?, dragURL: URL?) {
+            self.action = action
+            self.dragURL = dragURL
+        }
         func copy(with zone: NSZone? = nil) -> Any { self }
     }
 

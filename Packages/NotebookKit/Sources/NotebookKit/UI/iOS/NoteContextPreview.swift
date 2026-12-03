@@ -127,10 +127,15 @@ extension Workspace {
 extension View {
     /// Preserve original row actions, drag, swipe and ordinary navigation.
     @ViewBuilder
-    func fileContextMenu(_ workspace: Workspace, url: URL?, isFolder: Bool = false,
+    func fileContextMenu(_ workspace: Workspace, url: URL?, isFolder: Bool = false, allowsDragAndDrop: Bool = false,
                          open: (() -> Void)? = nil, @MenuContent _ entries: @escaping () -> [MenuEntry]) -> some View {
         if let url, !isFolder, NoteSyntax.isNote(pathExtension: url.pathExtension) {
-            modifier(NoteRowContextMenu(workspace: workspace, url: url, open: open ?? { workspace.open(url) }, entries: entries))
+            modifier(NoteRowContextMenu(workspace: workspace, url: url,
+                                        dragURL: allowsDragAndDrop && !workspace.isLinkedFolder(url) ? url : nil,
+                                        open: open ?? { workspace.open(url) }, entries: entries))
+        } else if let url, allowsDragAndDrop {
+            fileDragAndDrop(url, isFolder: isFolder, workspace: workspace)
+                .appContextMenu { entries() }
         } else {
             appContextMenu { entries() }
         }
@@ -142,6 +147,7 @@ extension View {
 private struct NoteRowContextMenu: ViewModifier {
     let workspace: Workspace
     let url: URL
+    let dragURL: URL?
     let open: () -> Void
     let entries: () -> [MenuEntry]
     @Environment(\.colorScheme) private var colorScheme
@@ -150,7 +156,7 @@ private struct NoteRowContextMenu: ViewModifier {
         content.background {
             ListRowContextMenu(makePreview: {
                 NoteContextPreview.controller(workspace: workspace, url: url, colorScheme: colorScheme)
-            }, onPreviewCommit: openIfAvailable) {
+            }, onPreviewCommit: openIfAvailable, dragURL: dragURL) {
                 MenuEntry(String(localized: "Open", bundle: .module), "arrow.up.forward.app", enabled: workspace.mayPreviewNote(url)) { openIfAvailable() }
                 MenuEntry.divider
                 entries()

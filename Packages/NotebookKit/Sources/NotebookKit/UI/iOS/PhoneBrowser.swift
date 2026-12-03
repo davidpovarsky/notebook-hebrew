@@ -322,8 +322,7 @@ struct FolderScreen: View {
                     NavigationLink(value: Page(url: node.url, isFolder: node.isFolder)) {
                         node.row(in: workspace, showsDetail: true)
                     }
-                    .fileDragAndDrop(node.url, isFolder: node.isFolder, workspace: workspace)
-                    .fileContextMenu(workspace, url: node.url, isFolder: node.isFolder) { FileActions.entries(workspace, node.url) { newFolderIn = $0 } }
+                    .fileContextMenu(workspace, url: node.url, isFolder: node.isFolder, allowsDragAndDrop: true) { FileActions.entries(workspace, node.url) { newFolderIn = $0 } }
                     .swipeActions(edge: .trailing) {
                         if !node.isLinked {
                             // Red as in Notes and Mail: a destructive swipe would take the app's ink instead. It would
