@@ -370,11 +370,7 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
                                "-AppleLanguages", "(he)", "-AppleLocale", "he_IL",
                                "-debugCommandFile", commands.path]
         app.launch()
-        let responseLog = commands.appendingPathExtension("log")
-        let ready = NSPredicate { _, _ in
-            ((try? String(contentsOf: responseLog, encoding: .utf8)) ?? "").contains("ready ")
-        }
-        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: nil)], timeout: 45), .completed)
+        try waitForFixtureLaunch(libraryName: "Preview QA")
 
         let folderRow = labelled("בדיקות")
         XCTAssertTrue(folderRow.waitForExistence(timeout: 20), app.debugDescription)
@@ -458,12 +454,7 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
                                "-debugCommandFile", commands.path]
         app.launch()
-        let log = commands.appendingPathExtension("log")
-        let readyLine = "ready \(commands.path)\n"
-        let ready = NSPredicate { _, _ in
-            ((try? String(contentsOf: log, encoding: .utf8)) ?? "").contains(readyLine)
-        }
-        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: nil)], timeout: 45), .completed)
+        try waitForFixtureLaunch(libraryName: "Drag QA")
 
         let folderRow = labelled("Drag checks")
         XCTAssertTrue(folderRow.waitForExistence(timeout: 20), app.debugDescription)
@@ -520,6 +511,56 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
                       "A completed drop must leave no context menu behind.\n" + app.debugDescription)
         capture("note-drag-verified", preview: nil)
+    }
+
+    /// A recorded first Simulator launch ignored both the library and debug options
+    /// and showed Welcome. Recover only that observed state, once, retaining it first.
+    private func waitForFixtureLaunch(libraryName: String) throws {
+        let log = commands.appendingPathExtension("log")
+        let readyLine = "ready \(commands.path)"
+        func waitForReady() -> XCTWaiter.Result {
+            let ready = NSPredicate { _, _ in
+                ((try? String(contentsOf: log, encoding: .utf8)) ?? "")
+                    .components(separatedBy: .newlines).contains(readyLine)
+            }
+            return XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: nil)], timeout: 45)
+        }
+        var result = waitForReady()
+        if result == .timedOut {
+            let response = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+            let chooseFolder = app.buttons.matching(NSPredicate(
+                format: "label == %@ OR label == %@", "Choose a Folder", "בחירת תיקייה"
+            )).firstMatch
+            let sampleNotes = app.buttons.matching(NSPredicate(
+                format: "label == %@ OR label == %@", "Try Sample Notes", "התנסות בפתקים לדוגמה"
+            )).firstMatch
+            if response.isEmpty, app.state == .runningForeground, !labelled(libraryName).exists,
+               chooseFolder.exists, sampleNotes.exists, chooseFolder.isHittable, sampleNotes.isHittable {
+                let reason = "PREVIEW_FIXTURE_LAUNCH_RECOVERY: Welcome is visible, the configured library is absent, "
+                    + "and the debug log is empty after the startup deadline. Relaunching once."
+                captureFixtureLaunch("preview-fixture-ignored-launch", expected: readyLine, reason: reason)
+                print(reason)
+                app.terminate()
+                try Data().write(to: commands)
+                try Data().write(to: log)
+                app.launch()
+                result = waitForReady()
+            }
+        }
+        if result != .completed {
+            captureFixtureLaunch("preview-fixture-launch-timeout", expected: readyLine,
+                                 reason: "The app did not acknowledge this fixture's exact debug command path.")
+        }
+        XCTAssertEqual(result, .completed, "The isolated app must acknowledge its exact debug command path.")
+    }
+
+    private func captureFixtureLaunch(_ name: String, expected: String, reason: String) {
+        let log = (try? String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8)) ?? ""
+        let detail = XCTAttachment(string: "\(reason)\nexpected=\(expected)\nresponse=\(log)\n" + app.debugDescription)
+        detail.name = name + "-diagnostics"
+        detail.lifetime = .keepAlways
+        add(detail)
+        capture(name, preview: nil)
     }
 
     /// Read-only UIKit hit testing through the fixture's existing debug channel.
