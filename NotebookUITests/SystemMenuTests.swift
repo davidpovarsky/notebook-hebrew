@@ -401,6 +401,92 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
     }
 
+    /// A real file drag shares the note row with its native context menu.
+    func testDraggingNoteIntoFolderMovesOnlySource() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "This case verifies the iPad sidebar drop target.")
+        let folder = library.appendingPathComponent("Drag checks", isDirectory: true)
+        let destination = folder.appendingPathComponent("Destination", isDirectory: true)
+        let sourceURL = folder.appendingPathComponent("Source note.md")
+        let movedURL = destination.appendingPathComponent("Source note.md")
+        let unrelatedURL = folder.appendingPathComponent("Keep note.md")
+        let sourceBytes = Data("# Source note\n\nExact drag payload: English 123 and עברית.\n".utf8)
+        let unrelatedBytes = Data("# Keep note\n\nThis separate note must not change.\n".utf8)
+        try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
+        try sourceBytes.write(to: sourceURL)
+        try unrelatedBytes.write(to: unrelatedURL)
+        try Data().write(to: commands)
+        let unrelatedModified = try FileManager.default.attributesOfItem(atPath: unrelatedURL.path)[.modificationDate] as? Date
+
+        app = XCUIApplication()
+        app.launchArguments = ["-NotebookLibrary", library.path, "-NotebookLibraryName", "Drag QA",
+                               "-NotebookDemo", "NO", "-NotebookTips", "hide",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+                               "-debugCommandFile", commands.path]
+        app.launch()
+        let log = commands.appendingPathExtension("log")
+        let readyLine = "ready \(commands.path)\n"
+        let ready = NSPredicate { _, _ in
+            ((try? String(contentsOf: log, encoding: .utf8)) ?? "").contains(readyLine)
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: nil)], timeout: 45), .completed)
+
+        let folderRow = labelled("Drag checks")
+        XCTAssertTrue(folderRow.waitForExistence(timeout: 20), app.debugDescription)
+        folderRow.tap()
+        let sourceRow = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Source note")).firstMatch
+        let destinationRow = app.buttons.matching(NSPredicate(format: "label == %@", "Destination")).firstMatch
+        XCTAssertTrue(sourceRow.waitForExistence(timeout: 20), app.debugDescription)
+        XCTAssertTrue(destinationRow.waitForExistence(timeout: 20), app.debugDescription)
+        XCTAssertTrue(sourceRow.isHittable && destinationRow.isHittable, app.debugDescription)
+        XCTAssertNil(try currentPath(), "Preparing the drag must not open a note.")
+        XCTAssertEqual(app.keyboards.count, 0)
+        capture("note-drag-before", preview: nil)
+
+        let window = app.windows.firstMatch
+        let windowFrame = window.frame
+        let sourceFrame = sourceRow.frame
+        let destinationFrame = destinationRow.frame
+        XCTAssertTrue(windowFrame.contains(sourceFrame) && windowFrame.contains(destinationFrame),
+                      "Both file-drag targets must be visible in the same window.")
+        let origin = window.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(CGVector(dx: sourceFrame.midX - windowFrame.minX,
+                                              dy: sourceFrame.midY - windowFrame.minY))
+        let finish = origin.withOffset(CGVector(dx: destinationFrame.midX - windowFrame.minX,
+                                               dy: destinationFrame.midY - windowFrame.minY))
+        let geometry = XCTAttachment(string: "window=\(windowFrame)\nsource=\(sourceFrame)\ndestination=\(destinationFrame)\n")
+        geometry.name = "note-drag-geometry"
+        geometry.lifetime = .keepAlways
+        add(geometry)
+        // A deliberate hold starts the actual drag; no debug command moves the file.
+        start.press(forDuration: 2, thenDragTo: finish, withVelocity: .slow, thenHoldForDuration: 0.8)
+        capture("note-drag-after", preview: nil)
+
+        let moved = NSPredicate { _, _ in
+            !FileManager.default.fileExists(atPath: sourceURL.path) &&
+                (try? Data(contentsOf: movedURL)) == sourceBytes
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: moved, object: nil)], timeout: 20),
+                       .completed, "The native drop must move the exact source file into Destination.\n" + app.debugDescription)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: sourceURL.path))
+        XCTAssertEqual(try Data(contentsOf: movedURL), sourceBytes)
+        XCTAssertEqual(try Data(contentsOf: unrelatedURL), unrelatedBytes)
+        XCTAssertEqual(try FileManager.default.attributesOfItem(atPath: unrelatedURL.path)[.modificationDate] as? Date,
+                       unrelatedModified)
+        let contents = try FileManager.default.contentsOfDirectory(at: destination, includingPropertiesForKeys: nil,
+                                                                 options: .skipsHiddenFiles)
+        XCTAssertEqual(contents.map(\.lastPathComponent).sorted(), ["Source note.md"],
+                       "The drag must create exactly the intended destination file.")
+        let remaining = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil,
+                                                                  options: .skipsHiddenFiles)
+        XCTAssertEqual(remaining.map(\.lastPathComponent).sorted(), ["Destination", "Keep note.md"],
+                       "The original folder must contain no duplicate or renamed source.")
+        XCTAssertNil(try currentPath(), "Moving a sidebar note must not select it or open an editor.")
+        XCTAssertEqual(app.keyboards.count, 0, "A drag must not begin editing.")
+        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
+                      "A completed drop must leave no context menu behind.\n" + app.debugDescription)
+        capture("note-drag-verified", preview: nil)
+    }
+
     /// Read-only UIKit hit testing through the fixture's existing debug channel.
     /// Preserve this independently of the acceptance assertions to diagnose tap routing.
     private func captureBackdropHit(at point: CGPoint) throws {
