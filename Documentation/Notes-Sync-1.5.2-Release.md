@@ -1,6 +1,8 @@
 # Notebook 1.5.2 release and acceptance record
 
-## Current status
+> Historical delivery record for **1.5.2 / 2026120102**, verified on 1 December 2026. The [3 December candidate record](Notes-Sync-1.5.2-2026120302-Release.md) tracks build 2026120302 separately. All original receipts below remain evidence for their stated source and build.
+
+## Delivery verified on 1 December 2026
 
 **Notebook 1.5.2 / 2026120102 is available to the existing internal TestFlight group בדיקה.** App Store Connect reported the upload COMPLETE, the exact build VALID, and the group IN_BETA_TESTING at 12:38:35 UTC on 1 December 2026. [App Store Connect](https://appstoreconnect.apple.com/apps/6840483652/testflight/ios)
 
