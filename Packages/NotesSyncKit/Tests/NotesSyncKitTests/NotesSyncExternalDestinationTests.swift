@@ -392,6 +392,127 @@ final class NotesSyncExternalDestinationTests: XCTestCase {
         let counts = await authority.counts(); XCTAssertEqual(counts.0, 0)
     }
 
+    func testOriginalSourceIDsRemainExactAcrossColdRetry() async throws {
+        let (root, engine, authority, destination) = try fixture()
+        let decomposed = "notes:\u{e9}:\u{0}:e\u{301}"
+        let composed = decomposed.precomposedStringWithCanonicalMapping
+        XCTAssertEqual(decomposed, composed)
+        XCTAssertNotEqual(Data(decomposed.utf8), Data(composed.utf8))
+        var manifest = inventory(3)
+        manifest[0].sourceID = decomposed
+        manifest[1].sourceID = composed
+        manifest[2].sourceID = nil
+        let prepared = try await engine.prepareBatch(.init(manifest: manifest))
+        let notes = Array(try await content(engine, prepared).reversed())
+
+        await authority.configure(.failBeforeCommit)
+        do {
+            _ = try await engine.commitExternalBatch(prepared, notes: notes, using: destination)
+            XCTFail("Expected a retained prepared operation")
+        } catch TestFailure.unavailable { }
+
+        let pending = try XCTUnwrap(try ledger(root).externalCommit)
+        XCTAssertEqual(pending.operation.contractVersion, 2)
+        let items = Dictionary(uniqueKeysWithValues: pending.operation.items.map { ($0.sourceID, $0) })
+        for source in manifest {
+            let item = try XCTUnwrap(items[source.identity])
+            XCTAssertEqual(item.originalSourceID.map { Data($0.utf8) }, source.sourceID.map { Data($0.utf8) })
+        }
+
+        let reopened = try NotesSyncEngine(externalDestination: Self.binding(), stateFolder: root)
+        await authority.configure()
+        let ack = try await reopened.commitExternalBatch(prepared, notes: notes, using: destination,
+                                                         confirmedPreviousRunEnded: true)
+        XCTAssertEqual(ack.checkpoint.cursor, 3)
+        XCTAssertEqual(ack.externalReceipt?.payloadHash, pending.payloadHash)
+        let operations = await authority.operations()
+        XCTAssertEqual(operations.count, 2)
+        let initial = try XCTUnwrap(operations.first)
+        let retried = try XCTUnwrap(operations.last)
+        XCTAssertEqual(try bytes(initial), try bytes(retried))
+    }
+
+    func testAlteredOrMissingOriginalSourceIDRejectsRehashedPendingOperation() async throws {
+        let (root, engine, authority, destination) = try fixture()
+        var manifest = inventory()
+        manifest[0].sourceID = "notes:e\u{301}"
+        let prepared = try await engine.prepareBatch(.init(manifest: manifest))
+        let notes = try await content(engine, prepared)
+        await authority.configure(.failBeforeCommit)
+        do {
+            _ = try await engine.commitExternalBatch(prepared, notes: notes, using: destination)
+            XCTFail("Expected a retained prepared operation")
+        } catch TestFailure.unavailable { }
+
+        var saved = try ledger(root)
+        let original = try XCTUnwrap(saved.externalCommit?.operation)
+        let item = try XCTUnwrap(original.items.first)
+        let normalized = try XCTUnwrap(item.originalSourceID).precomposedStringWithCanonicalMapping
+        let replacements: [(Int, String?)] = [
+            (2, normalized), (2, nil), (2, ""), (1, item.originalSourceID), (3, item.originalSourceID)
+        ]
+        for (version, replacement) in replacements {
+            let changedItem = NotesSyncExternalItem(sourceID: item.sourceID, originalSourceID: replacement,
+                sourceHash: item.sourceHash, previous: item.previous, assets: item.assets)
+            let changed = NotesSyncExternalOperation(contractVersion: version,
+                operationID: original.operationID, binding: original.binding, sessionID: original.sessionID,
+                leaseEpoch: original.leaseEpoch, manifestRevision: original.manifestRevision,
+                contentHash: original.contentHash, items: [changedItem], byteCount: original.byteCount)
+            XCTAssertNotEqual(changed, original)
+            saved.externalCommit = .init(operation: changed, payloadHash: try changed.payloadHash, receipt: nil)
+            try NotesSyncDurableFile.write(bytes(saved), to: root.appendingPathComponent("session-v2.json"))
+
+            let reopened = try NotesSyncEngine(externalDestination: Self.binding(), stateFolder: root)
+            do {
+                _ = try await reopened.recoverExternalBatch(prepared, using: destination)
+                XCTFail("Expected source association mismatch")
+            } catch NotesSyncBatchError.invalidCheckpoint { }
+        }
+        let counts = await authority.counts()
+        XCTAssertEqual(counts.0, 1)
+        XCTAssertEqual(counts.1, 0)
+    }
+
+    func testVersionOnePendingSourceOperationKeepsOriginalEncodingAndReceipt() async throws {
+        let (root, engine, authority, destination) = try fixture()
+        let prepared = try await engine.prepareBatch(.init(manifest: inventory()))
+        let notes = try await content(engine, prepared)
+        await authority.configure(.failBeforeCommit)
+        do {
+            _ = try await engine.commitExternalBatch(prepared, notes: notes, using: destination)
+            XCTFail("Expected a retained prepared operation")
+        } catch TestFailure.unavailable { }
+
+        var saved = try ledger(root)
+        let current = try XCTUnwrap(saved.externalCommit?.operation)
+        var oldRecord = try XCTUnwrap(try JSONSerialization.jsonObject(with: bytes(current)) as? [String: Any])
+        oldRecord["contractVersion"] = 1
+        var oldItems = try XCTUnwrap(oldRecord["items"] as? [[String: Any]])
+        for index in oldItems.indices { oldItems[index].removeValue(forKey: "originalSourceID") }
+        oldRecord["items"] = oldItems
+        let oldBytes = try JSONSerialization.data(withJSONObject: oldRecord, options: [.sortedKeys])
+        let oldHash = NotesSyncEngine.hash(oldBytes)
+        let oldOperation = try JSONDecoder().decode(NotesSyncExternalOperation.self, from: oldBytes)
+        XCTAssertNil(oldOperation.items.first?.originalSourceID)
+        XCTAssertEqual(try bytes(oldOperation), oldBytes)
+        XCTAssertEqual(try oldOperation.payloadHash, oldHash)
+        saved.externalCommit = .init(operation: oldOperation, payloadHash: oldHash, receipt: nil)
+        try NotesSyncDurableFile.write(bytes(saved), to: root.appendingPathComponent("session-v2.json"))
+
+        let reopened = try NotesSyncEngine(externalDestination: Self.binding(), stateFolder: root)
+        await authority.configure()
+        let ack = try await reopened.commitExternalBatch(prepared, notes: notes, using: destination,
+                                                         confirmedPreviousRunEnded: true)
+        XCTAssertEqual(ack.checkpoint.cursor, 1)
+        XCTAssertEqual(ack.externalReceipt?.payloadHash, oldHash)
+        let operations = await authority.operations()
+        XCTAssertEqual(operations.count, 2)
+        let retried = try XCTUnwrap(operations.last)
+        XCTAssertEqual(try bytes(retried), oldBytes)
+        let recovered = try await reopened.recoverExternalBatch(prepared, using: destination)
+        XCTAssertEqual(recovered.externalReceipt, ack.externalReceipt)
+    }
+
     func testUnicodeBindingsReferencesAndAssetAliasesRemainByteExact() async throws {
         let (root, _, authority, _) = try fixture()
         let decomposed = "e\u{301}", composed = "\u{e9}"

@@ -226,7 +226,7 @@ extension NotesSyncEngine {
         func validHash(_ value: String) -> Bool {
             value.utf8.count == 64 && value.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
         }
-        guard operation.contractVersion == 1, operation.items.count == claim.items.count,
+        guard operation.hasSupportedContractVersion, operation.items.count == claim.items.count,
               Set(operation.items.map(\.sourceID)).count == operation.items.count,
               Set(operation.items.map(\.sourceID)) == Set(claim.items.map(\.identity)),
               operation.byteCount >= 0, operation.byteCount <= 128 * 1024 * 1024,
@@ -237,6 +237,19 @@ extension NotesSyncEngine {
                     && item.assets.allSatisfy { NotesSyncExternalBinding.valid($0.sourceAlias) && validHash($0.sha256)
                         && $0.byteCount >= 0 && $0.byteCount <= 128 * 1024 * 1024 }
               }) else { throw NotesSyncBatchError.invalidCheckpoint }
+        if operation.contractVersion == NotesSyncExternalOperation.legacyContractVersion {
+            guard operation.items.allSatisfy({ $0.originalSourceID == nil }) else {
+                throw NotesSyncBatchError.invalidCheckpoint
+            }
+        } else {
+            let claimedItems = Dictionary(uniqueKeysWithValues: claim.items.map { ($0.identity, $0) })
+            guard operation.items.contains(where: { $0.originalSourceID != nil }),
+                  operation.items.allSatisfy({ item in
+                      if let originalID = item.originalSourceID,
+                         originalID.isEmpty || originalID.utf8.count > 8_192 { return false }
+                      return NotesSyncExact.optionalString(item.originalSourceID, claimedItems[item.sourceID]?.sourceID)
+                  }) else { throw NotesSyncBatchError.invalidCheckpoint }
+        }
     }
 
     private func prepareExternal(_ prepared: NotesSyncBatchEnvelope, notes: [Note]?,
@@ -280,11 +293,14 @@ extension NotesSyncEngine {
         let state = try load()
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
         let items = try notes.map { note in
-            NotesSyncExternalItem(sourceID: note.id, sourceHash: Self.hash(try encoder.encode(note)),
+            NotesSyncExternalItem(sourceID: note.id, originalSourceID: metadata[note.id]?.sourceID,
+                sourceHash: Self.hash(try encoder.encode(note)),
                 previous: state.externalLinks?[note.id]?.reference,
                 assets: note.assets.map { .init(sourceAlias: $0.path, sha256: Self.hash($0.data), byteCount: $0.data.count) })
         }
-        let operation = NotesSyncExternalOperation(contractVersion: 1, operationID: batchID, binding: binding,
+        let contractVersion = items.contains(where: { $0.originalSourceID != nil })
+            ? NotesSyncExternalOperation.originalSourceIDContractVersion : NotesSyncExternalOperation.legacyContractVersion
+        let operation = NotesSyncExternalOperation(contractVersion: contractVersion, operationID: batchID, binding: binding,
             sessionID: ledger.sessionID, leaseEpoch: claim.leaseEpoch, manifestRevision: ledger.manifestRevision,
             contentHash: contentHash, items: items, byteCount: externalByteCount(notes))
         let pending = ExternalPreparedCommit(operation: operation, payloadHash: try operation.payloadHash, receipt: nil)
@@ -297,7 +313,7 @@ extension NotesSyncEngine {
 
     private func validateExternalReceipt(_ receipt: NotesSyncExternalReceipt, operation: NotesSyncExternalOperation,
                                          maximum: NotesSyncAcknowledgement?) throws {
-        guard operation.contractVersion == 1, receipt.operationID == operation.operationID,
+        guard operation.hasSupportedContractVersion, receipt.operationID == operation.operationID,
               receipt.payloadHash == (try operation.payloadHash), receipt.binding == operation.binding,
               receipt.acknowledgement.rank >= operation.binding.requiredAcknowledgement.rank,
               maximum == nil || receipt.acknowledgement.rank <= maximum!.rank,

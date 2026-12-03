@@ -2,6 +2,14 @@ import Foundation
 
 enum NotesSyncExact {
     static func string(_ lhs: String, _ rhs: String) -> Bool { lhs.utf8.elementsEqual(rhs.utf8) }
+
+    static func optionalString(_ lhs: String?, _ rhs: String?) -> Bool {
+        switch (lhs, rhs) {
+        case let (lhs?, rhs?): return string(lhs, rhs)
+        case (nil, nil): return true
+        default: return false
+        }
+    }
 }
 
 /// These levels describe different evidence. A local commit is not a remote acknowledgement.
@@ -95,18 +103,43 @@ public struct NotesSyncExternalAsset: Codable, Sendable, Equatable {
 }
 
 public struct NotesSyncExternalItem: Codable, Sendable, Equatable {
-    /// NotesSyncManifestItem.identity. Only a genuine source ID yields a native: identity.
+    /// The NotesSyncManifestItem.identity ledger key used to match exports and receipts.
     public let sourceID: String
+    /// The source-supplied opaque identifier, with original UTF-8 bytes. Absent for
+    /// legacy claims without a genuine ID and for all contract-version-1 operations.
+    public let originalSourceID: String?
     public let sourceHash: String
     /// A cache of the last verified native reference, never a second source of truth.
     public let previous: NotesSyncExternalDocumentReference?
     public let assets: [NotesSyncExternalAsset]
+
+    init(sourceID: String, originalSourceID: String? = nil, sourceHash: String,
+         previous: NotesSyncExternalDocumentReference?, assets: [NotesSyncExternalAsset]) {
+        self.sourceID = sourceID
+        self.originalSourceID = originalSourceID
+        self.sourceHash = sourceHash
+        self.previous = previous
+        self.assets = assets
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.sourceID == rhs.sourceID && NotesSyncExact.optionalString(lhs.originalSourceID, rhs.originalSourceID)
+            && lhs.sourceHash == rhs.sourceHash && lhs.previous == rhs.previous && lhs.assets == rhs.assets
+    }
 }
 
 /// Persisted intent metadata. Body and asset bytes remain owned by the source/provider, not a shadow
 /// document store. Re-exporting a changed input cannot replace this operation's original hash or CAS base.
 public struct NotesSyncExternalOperation: Codable, Sendable, Equatable {
+    static let legacyContractVersion = 1
+    static let originalSourceIDContractVersion = 2
+
+    /// Version 2 binds any original source identifiers supplied by the manifest.
     public let contractVersion: Int
+    var hasSupportedContractVersion: Bool {
+        contractVersion == Self.legacyContractVersion || contractVersion == Self.originalSourceIDContractVersion
+    }
+
     public let operationID: String
     public let binding: NotesSyncExternalBinding
     public let sessionID: String
