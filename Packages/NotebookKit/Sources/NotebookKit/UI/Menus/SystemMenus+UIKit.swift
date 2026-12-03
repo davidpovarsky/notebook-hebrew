@@ -264,6 +264,9 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
 
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
                                 configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
+        #if DEBUG
+        traceInteractions(interaction, phase: "configuration")
+        #endif
         // A list can reuse its row while the menu is up. Keep both the actions and the
         // preview commit tied to the file that opened this configuration.
         let menu = UIMenu(children: SystemMenuElements.elements(of: entries(), from: interaction.view))
@@ -282,8 +285,68 @@ final class ViewMenu: NSObject, UIContextMenuInteractionDelegate {
 
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willPerformPreviewActionForMenuWith configuration: UIContextMenuConfiguration, animator: any UIContextMenuInteractionCommitAnimating) {
         guard let commit = (configuration.identifier as? PreviewCommit)?.action else { return }
+        #if DEBUG
+        traceInteractions(interaction, phase: "commit")
+        #endif
         animator.addCompletion { MainActor.assumeIsolated { commit() } }
     }
+
+    #if DEBUG
+    func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willDisplayMenuFor configuration: UIContextMenuConfiguration,
+                                animator: (any UIContextMenuInteractionAnimating)?) {
+        traceInteractions(interaction, phase: "will-display")
+    }
+
+    func contextMenuInteraction(_ interaction: UIContextMenuInteraction, willEndFor configuration: UIContextMenuConfiguration,
+                                animator: (any UIContextMenuInteractionAnimating)?) {
+        traceInteractions(interaction, phase: "will-end")
+    }
+
+    /// Inspect only public interaction state in an explicitly requested debug session.
+    /// No labels, note contents or paths; no gesture state or configuration is changed.
+    private func traceInteractions(_ interaction: UIContextMenuInteraction, phase: String) {
+        guard let file = UserDefaults.standard.string(forKey: "debugCommandFile"), !file.isEmpty,
+              let source = interaction.view else { return }
+        func identity(_ object: AnyObject) -> String {
+            "\(String(describing: type(of: object)).prefix(180))@\(Unmanaged.passUnretained(object).toOpaque())"
+        }
+        var ancestors: [UIView] = []
+        var parent = source.superview
+        while let view = parent, ancestors.count < 24 {
+            ancestors.append(view)
+            parent = view.superview
+        }
+        let row = ancestors.first { $0 is UICollectionViewCell || $0 is UITableViewCell } ?? source
+        var pending = [row]
+        var descendants: [UIView] = []
+        while descendants.count < 128, let view = pending.popLast() {
+            descendants.append(view)
+            pending.append(contentsOf: view.subviews)
+        }
+        var seen = Set<ObjectIdentifier>()
+        var lines = ["NATIVE_MENU_TRACE \(phase) time=\(Date().timeIntervalSince1970) source=\(identity(source)) row=\(identity(row))"]
+        for view in descendants + ancestors where seen.insert(ObjectIdentifier(view)).inserted {
+            let interactions = view.interactions.compactMap { item -> String? in
+                if let drag = item as? UIDragInteraction {
+                    return "drag=\(identity(drag)) enabled=\(drag.isEnabled) lift=\(drag.liftBehavior.rawValue) simultaneous=\(drag.allowsSimultaneousRecognitionDuringLift) delegate=\(drag.delegate.map { identity($0) } ?? "none")"
+                }
+                if let menu = item as? UIContextMenuInteraction {
+                    return "menu=\(identity(menu)) appearance=\(menu.menuAppearance.rawValue) delegate=\(menu.delegate.map { identity($0) } ?? "none")"
+                }
+                return nil
+            }
+            guard !interactions.isEmpty || view === source || view === row else { continue }
+            let frame = view.convert(view.bounds, to: view.window)
+            let gestures = (view.gestureRecognizers ?? []).map {
+                "\(identity($0)) enabled=\($0.isEnabled) state=\($0.state.rawValue) touches=\($0.numberOfTouches)"
+            }
+            lines.append("owner=\(identity(view)) parent=\(view.superview.map { identity($0) } ?? "none") frame=\(frame) \(interactions.joined(separator: " | "))")
+            lines.append("gestures=\(gestures.joined(separator: " | "))")
+        }
+        lines.append("NATIVE_MENU_TRACE_END descendants=\(descendants.count) ancestors=\(ancestors.count) bounded=\(!pending.isEmpty)")
+        DebugRemote.log(lines.joined(separator: "\n"))
+    }
+    #endif
 
     private final class PreviewCommit: NSObject, NSCopying {
         let action: (() -> Void)?
