@@ -96,19 +96,13 @@ public struct Location: Identifiable, Codable, Equatable, Sendable {
         HiddenFolders.withoutPrivate(url.standardizedFileURL.path) == HiddenFolders.withoutPrivate(other.standardizedFileURL.path)
     }
 
-    /// Only the app's own Documents/Inbox is reserved by iOS for files opened from other apps. Keep imported
-    /// files there intact, while new notes and previously saved defaults use a writable sibling. An Inbox in
-    /// iCloud Drive or any other chosen folder keeps its name and location.
-    static func noteCreationFolder(_ folder: URL, documents: URL) -> URL {
-        guard isFolder(folder, documents.appendingPathComponent("Inbox", isDirectory: true)) else { return folder }
+    /// Where new notes go when none is chosen, for `inbox` at the top of the first location: Notes in its place when it is
+    /// the Inbox in Notebook's own folder on an iPhone or iPad (`documents`). iOS keeps that one for files other apps
+    /// send Notebook, from Mail or AirDrop, and an app can't write new files in it. An Inbox anywhere else, in iCloud
+    /// Drive or a folder inside Notebook's own, is a folder like any other.
+    static func inbox(_ inbox: URL, documents: URL) -> URL {
+        guard isFolder(inbox, documents.appendingPathComponent("Inbox", isDirectory: true)) else { return inbox }
         return documents.appendingPathComponent("Notes", isDirectory: true)
-    }
-
-    /// The default under a location, including the unusual case that only the app's import Inbox was added.
-    static func defaultNotesFolder(in root: URL, documents: URL) -> URL {
-        let writable = noteCreationFolder(root, documents: documents)
-        if !isFolder(writable, root) { return writable }
-        return noteCreationFolder(root.appendingPathComponent("Inbox", isDirectory: true), documents: documents)
     }
 
     /// What is at a folder's address, looked at without reading the folder. A folder chosen from some apps is a `file`:
@@ -259,19 +253,34 @@ enum LocationStore {
         if let data = try? JSONEncoder().encode(locations) { UserDefaults.standard.set(data, forKey: key) }
     }
 
-    /// A location for a folder you just chose, to show at once: its bookmark comes from `bookmark(for:)`.
-    static func make(for url: URL, besides locations: [Location]) -> Location {
+    /// A location for a folder you just chose, to show at once, with the `bookmark` made from the URL the folder picker
+    /// gave, or else one from `bookmark(for:)` a moment later.
+    static func make(for url: URL, bookmark: Data? = nil, besides locations: [Location]) -> Location {
         startAccessing(url)
-        return Location(id: UUID(), name: Location.placeName(for: url, bookmark: nil, among: locations) ?? url.lastPathComponent,
-                        path: url.standardizedFileURL.path, bookmark: nil)
+        return Location(id: UUID(), name: Location.placeName(for: url, bookmark: bookmark, among: locations) ?? url.lastPathComponent,
+                        path: url.standardizedFileURL.path, bookmark: bookmark)
     }
 
     /// The bookmark that finds the folder again next time, and the name the Finder gives it ("Dokumente" for
     /// Documents in German). Off the main thread.
     nonisolated static func bookmark(for url: URL) -> (bookmark: Data?, name: String) {
         let bookmark = try? url.bookmarkData(options: creating, includingResourceValuesForKeys: nil, relativeTo: nil)
-        let name = url.path == Location.iCloudDrivePath || Location.isICloudDriveRoot(url) ? "iCloud Drive" : FileManager.default.displayName(atPath: url.path)
-        return (bookmark, name)
+        return (bookmark, name(for: url))
+    }
+
+    /// The name the Finder gives a location's folder. Off the main thread.
+    nonisolated static func name(for url: URL) -> String {
+        url.path == Location.iCloudDrivePath || Location.isICloudDriveRoot(url) ? "iCloud Drive" : FileManager.default.displayName(atPath: url.path)
+    }
+
+    /// Starts access to a folder through the very URL the folder picker gave, and keeps it for the run. Once that URL
+    /// has stopped its access, no other URL to the folder gets it back, not one made with `standardizedFileURL` nor
+    /// one made from its path: Notebook couldn't read the folder and showed it empty (#404). So this asks that URL
+    /// itself, also when another URL to the folder started access before (one from a bookmark that carried none).
+    nonisolated static func keepAccess(through picked: URL) -> Bool {
+        guard picked.startAccessingSecurityScopedResource() else { return false }
+        accessing.withLock { _ = $0.insert(picked.path) }
+        return true
     }
 
     /// Where a saved location's folder is now, with a fresh bookmark when the old one is stale, and access to it
