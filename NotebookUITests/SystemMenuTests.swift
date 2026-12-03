@@ -535,20 +535,25 @@ private func dismissNoteContextPreview(_ app: XCUIApplication, preview: XCUIElem
     if let first = entries.first { occupied.append(entries.dropFirst().reduce(first) { $0.union($1) }) }
     occupied = occupied.map { $0.insetBy(dx: -12, dy: -12) }
     let verticalFractions: [CGFloat] = [0.18, 0.40, 0.62, 0.78]
-    let candidates = verticalFractions.flatMap { fraction in
+    // Keep the first candidates in the card's presentation column. A global-left
+    // point hit the unrelated detail column when the iPad sidebar was on the right.
+    let columnCandidates = verticalFractions.map { fraction in
+        CGPoint(x: previewFrame.midX, y: frame.minY + frame.height * fraction)
+    }
+    let perimeterCandidates = verticalFractions.flatMap { fraction in
         [CGPoint(x: frame.minX + 24, y: frame.minY + frame.height * fraction),
          CGPoint(x: frame.maxX - 24, y: frame.minY + frame.height * fraction),
          CGPoint(x: frame.midX, y: frame.minY + frame.height * fraction)]
     }
+    let candidates = columnCandidates + perimeterCandidates
     let point = try XCTUnwrap(candidates.first { point in
         frame.insetBy(dx: 16, dy: 32).contains(point) && !occupied.contains { $0.contains(point) }
     }, "No unobstructed backdrop point outside preview/menu: \(occupied)")
     try beforeTap?(point)
-    // Associate the touch with the presented native menu at the same backdrop point.
-    // A main-window tap reached underlying iPad controls while its card stayed up.
+    // Base the touch on the actual native card, not its offscreen render source.
     let offset = CGVector(dx: point.x - previewFrame.minX, dy: point.y - previewFrame.minY)
     XCTContext.runActivity(named: "Dismiss native preview from its backdrop") { activity in
-        let geometry = XCTAttachment(string: "window=\(frame)\npreview=\(previewFrame)\nbackdrop=\(point)\noffset=\(offset)\n")
+        let geometry = XCTAttachment(string: "window=\(frame)\npreview=\(previewFrame)\noccupied=\(occupied)\nbackdrop=\(point)\noffset=\(offset)\n")
         geometry.name = "preview-dismissal-geometry"
         geometry.lifetime = .keepAlways
         activity.add(geometry)
