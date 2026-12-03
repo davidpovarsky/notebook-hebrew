@@ -115,29 +115,76 @@ final class SystemMenuTests: XCTestCase {
         XCTAssertFalse(labelled("Duplicate").exists, "picking closes the menu")
     }
 
-    /// On an open menu, a finger comes down on Rename, slides to Duplicate and lets go there: Duplicate is picked.
-    func testSlideOverAnOpenMenu() {
+    /// A tall rich preview makes the phone's note menu scroll: in the recorded
+    /// 874-point window, its 390-point preview placed Delete at y=935...977.
+    /// Lower actions must remain reachable, and Duplicate must create a real copy.
+    func testPhoneRichNoteMenuScrollsToLowerActionsAndDuplicates() throws {
+        try XCTSkipIf(isPad, "The iPad presents the preview and actions beside one another.")
         note().press(forDuration: 0.8)
-        let rename = labelled("Rename")
+        let preview = try waitForVisibleNoteContextPreview(app, timeout: 8)
+        let windowFrame = app.windows.firstMatch.frame
+        XCTAssertGreaterThan(preview.frame.height, 200)
+        XCTAssertTrue(windowFrame.contains(preview.frame), "The tall card must initially fit the phone window.")
         let duplicate = labelled("Duplicate")
+        let delete = labelled("Delete")
         XCTAssertTrue(duplicate.waitForExistence(timeout: 5), app.debugDescription)
-        XCTAssertTrue(rename.isHittable && duplicate.isHittable, app.debugDescription)
+        XCTAssertTrue(delete.exists, "The lower action must be retained in the rich menu.")
+        XCTAssertGreaterThan(delete.frame.maxY, windowFrame.maxY,
+                             "This case exercises the overflowing phone menu, not a fitting menu.")
+        let menu = app.collectionViews.containing(.button, identifier: "Delete").firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(menu.frame.contains(delete.frame), "Use the native action collection, not the note list.")
+        keepPicture("rich-menu-before-scroll", preview: preview)
+
+        scrollMenu(menu, upward: true, evidenceName: "rich-menu-scroll-up-geometry")
+        let lowerActionIsVisible = NSPredicate { _, _ in
+            delete.exists && delete.isHittable && windowFrame.contains(delete.frame)
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: lowerActionIsVisible, object: nil)],
+                                     timeout: 10), .completed,
+                       "Native upward scrolling must make Delete fully reachable without selecting it.\n" + app.debugDescription)
+        keepPicture("rich-menu-lower-actions")
+
+        // A short viewport can scroll Duplicate above its visible area. Return
+        // once through the same native menu, then select its actual action.
+        if !duplicate.isHittable || !windowFrame.contains(duplicate.frame) {
+            scrollMenu(menu, upward: false, evidenceName: "rich-menu-scroll-down-geometry")
+        }
+        XCTAssertTrue(duplicate.isHittable && windowFrame.contains(duplicate.frame), app.debugDescription)
+        duplicate.tap()
+        XCTAssertTrue(starting("Weekend copy").waitForExistence(timeout: 10),
+                      "Duplicate must create the real note copy.\n" + app.debugDescription)
+        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate", "Delete"], timeout: 5),
+                      "Selecting Duplicate must dismiss the card and native menu.\n" + app.debugDescription)
+        keepPicture("rich-menu-duplicated")
+    }
+
+    /// On the fitting home menu, a finger slides from Keep Folders on Top to
+    /// Settings and releases. The rich note menu's scrolling is covered above.
+    func testSlideOverAnOpenMenu() {
+        let more = app.buttons[isPad ? "More for Notebook" : "More"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 20), app.debugDescription)
+        more.tap()
+        let foldersOnTop = labelled("Keep Folders on Top")
+        let settings = labelled("Settings")
+        XCTAssertTrue(settings.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(foldersOnTop.isHittable && settings.isHittable, app.debugDescription)
         let window = app.windows.firstMatch
         let frame = window.frame
-        let source = rename.frame
-        let target = duplicate.frame
-        XCTAssertTrue(frame.contains(source) && frame.contains(target), "Both menu actions must be on screen.")
+        let source = foldersOnTop.frame
+        let target = settings.frame
+        XCTAssertTrue(frame.contains(source) && frame.contains(target), "Both actions in the fitting menu must be on screen.")
         let geometry = XCTAttachment(string: "window=\(frame)\nsource=\(source)\naction=\(target)")
         geometry.name = "open-menu-selection-geometry"
         geometry.lifetime = .keepAlways
         add(geometry)
-        // Preserve the exact action centers and timings while giving XCTest the
-        // real window's orientation, as for the continuous row gesture above.
+        keepPicture("fitting-menu-before-slide")
         let origin = window.coordinate(withNormalizedOffset: .zero)
         let start = origin.withOffset(CGVector(dx: source.midX - frame.minX, dy: source.midY - frame.minY))
         let finish = origin.withOffset(CGVector(dx: target.midX - frame.minX, dy: target.midY - frame.minY))
         start.press(forDuration: 0.15, thenDragTo: finish, withVelocity: 200, thenHoldForDuration: 0.2)
-        XCTAssertTrue(starting("Weekend copy").waitForExistence(timeout: 10), "letting go on Duplicate duplicates the note\n" + app.debugDescription)
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 10),
+                      "Releasing on Settings must select that action.\n" + app.debugDescription)
         keepPicture("slid")
     }
 
@@ -292,6 +339,28 @@ final class SystemMenuTests: XCTestCase {
     /// A note's row, which reads its date and first line after its name.
     private func starting(_ label: String) -> XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
+    }
+
+    /// The native collection's AX frame can extend below the display. Touch only
+    /// its visible intersection with the window so a swipe cannot start offscreen.
+    private func scrollMenu(_ menu: XCUIElement, upward: Bool, evidenceName: String) {
+        let window = app.windows.firstMatch
+        let frame = window.frame
+        let visible = menu.frame.intersection(frame.insetBy(dx: 16, dy: 36))
+        XCTAssertFalse(visible.isNull || visible.isEmpty, "The native menu needs a visible scrolling region.")
+        XCTAssertGreaterThan(visible.height, 100)
+        let high = CGPoint(x: visible.midX, y: visible.minY + 24)
+        let low = CGPoint(x: visible.midX, y: visible.maxY - 24)
+        let startPoint = upward ? low : high
+        let endPoint = upward ? high : low
+        let geometry = XCTAttachment(string: "window=\(frame)\nmenu=\(menu.frame)\nvisible=\(visible)\nstart=\(startPoint)\nfinish=\(endPoint)")
+        geometry.name = evidenceName
+        geometry.lifetime = .keepAlways
+        add(geometry)
+        let origin = window.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(CGVector(dx: startPoint.x - frame.minX, dy: startPoint.y - frame.minY))
+        let finish = origin.withOffset(CGVector(dx: endPoint.x - frame.minX, dy: endPoint.y - frame.minY))
+        start.press(forDuration: 0.05, thenDragTo: finish, withVelocity: 400, thenHoldForDuration: 0.1)
     }
 
     private func keepPicture(_ name: String, preview: XCUIElement? = nil) {
