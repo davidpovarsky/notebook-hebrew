@@ -24,6 +24,7 @@ public struct AppleNotesSyncSettings: View {
     @State private var cancelledRestartControl: BatchControl?
     @State private var showingAdvanced = false
     private let shortcutURL = URL(string: "shortcuts://run-shortcut?name=Notebook%20Notes%20Sync")!
+    private let shortcutGuideURL = URL(string: "https://github.com/davidpovarsky/notebook-hebrew/blob/feat/hebrew-localization/Documentation/Apple-Notes-Sync.md")!
     private struct SendRecoveryControl {
         let destination: String
         let claim: NotesSyncEngine.OutboundClaim
@@ -51,25 +52,15 @@ public struct AppleNotesSyncSettings: View {
     public var body: some View {
         Form {
             Section {
-                VStack(spacing: 12) {
-                    HStack(spacing: 18) {
-                        connectionIcon("book.closed.fill", color: .accentColor)
-                        Image(systemName: "arrow.left.arrow.right")
-                            .font(.title2.weight(.medium))
-                            .foregroundStyle(.secondary)
-                            .accessibilityHidden(true)
-                        connectionIcon("note.text", color: .orange)
-                    }
-                    .accessibilityHidden(true)
-                    Text(text("Your notes in both apps"))
-                        .font(.title2.bold())
-                        .multilineTextAlignment(.center)
-                    Text(text("Keep your Notebook and Apple Notes in sync."))
-                        .font(.subheadline)
+                HStack(spacing: 18) {
+                    connectionIcon("book.closed.fill", color: .accentColor)
+                    Image(systemName: "arrow.left.arrow.right")
+                        .font(.title2.weight(.medium))
                         .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
+                    connectionIcon("note.text", color: .orange)
                 }
-                .padding(.vertical, 16)
+                .accessibilityHidden(true)
+                .padding(.vertical, 12)
                 .frame(maxWidth: .infinity)
                 .listRowBackground(Color.clear)
             }
@@ -124,7 +115,7 @@ public struct AppleNotesSyncSettings: View {
             }
 
             Section {
-                Link(destination: URL(string: "https://github.com/davidpovarsky/notebook-hebrew/blob/feat/hebrew-localization/Documentation/Apple-Notes-Sync.md")!) {
+                Link(destination: shortcutGuideURL) {
                     Label(text("Install or update the Notes shortcut"), systemImage: "square.and.arrow.down")
                 }
                 Button { showingAdvanced = true } label: {
@@ -331,14 +322,6 @@ public struct AppleNotesSyncSettings: View {
                 LabeledContent(text("Notes needing attention"), value: deferred.formatted())
                     .foregroundStyle(.secondary)
             }
-            if progress.isStale && progress.cancelRequested != true {
-                Text(text("No recent update does not mean the shortcut has stopped. Check it before recovering the batch."))
-                    .font(.footnote).foregroundStyle(.secondary)
-            }
-            if progress.cancelRequested == true {
-                Text(text("Waiting for the current batch to finish."))
-                    .font(.footnote).foregroundStyle(.secondary)
-            }
         } else {
             Label(text("Ready to sync"), systemImage: "checkmark.circle")
                 .font(.headline)
@@ -380,12 +363,8 @@ public struct AppleNotesSyncSettings: View {
                 if let activityMessage = presentation.activityMessage {
                     Text(activityMessage).font(.footnote).foregroundStyle(.secondary)
                 }
-                DisclosureGroup(text("Set up automatic continuation")) {
-                    Text(text("1. Install Notebook Notes Sync and run it once. Allow Notes and Notebook access when asked."))
-                    Text(text("2. Use a supported automation on your device to pass the original associated content to Notebook Notes Resume. If this route is unavailable, resume from Notebook."))
-                    Text(text("3. Choose Run Immediately when available, then enable automatic continuation here. Keep only one Notes sync automation enabled."))
-                    Text(text("You can also run Notebook Notes Sync when Notes closes. The system controls whether an automation can run while locked or in the background."))
-                        .font(.footnote).foregroundStyle(.secondary)
+                Link(destination: shortcutGuideURL) {
+                    Label(text("Set up automatic continuation"), systemImage: "arrow.up.right.square")
                 }
                 #endif
             } header: { Text(text("Apple Notes connection")) }
@@ -438,7 +417,6 @@ public struct AppleNotesSyncSettings: View {
                     .disabled(!service.isSyncEnabled || service.isRunning || hasUnfinishedSession)
                 }
             } header: { Text(text("Legacy file import")) }
-              footer: { Text(text("An export folder is only needed for files saved by another shortcut.")) }
 
             Section {
                 LabeledContent(text("Notes per batch"), value: service.batchSize.formatted())
@@ -452,10 +430,6 @@ public struct AppleNotesSyncSettings: View {
                 if let code = presentation.activityErrorCode {
                     LabeledContent(text("Live progress diagnostic"), value: code).font(.caption)
                 }
-                Text(text("A local edit and a changed source are kept as two files. Missing notes are reported; they are never automatically deleted."))
-                    .font(.footnote).foregroundStyle(.secondary)
-                Text(text("Outgoing changes transfer Markdown text. Files linked from the notebook are not uploaded to Notes."))
-                    .font(.footnote).foregroundStyle(.secondary)
             } header: { Text(text("Diagnostics")) }
         }
         .navigationTitle(text("Advanced"))
