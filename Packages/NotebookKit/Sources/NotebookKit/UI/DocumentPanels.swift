@@ -105,7 +105,7 @@ struct OutlinePanel: View {
                             .fontWeight(.medium)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .multilineTextAlignment(.leading)
-                            .environment(\.layoutDirection, contentDirection(workspace.currentTitle))
+                            .environment(\.layoutDirection, OutlineTextDirection.direction(of: workspace.currentTitle, fallback: layoutDirection))
                             .accessibilityIdentifier("outline-title")
                             .tag(-1)
                             .id(-1)
@@ -115,7 +115,7 @@ struct OutlinePanel: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .multilineTextAlignment(.leading)
                                 .padding(.leading, CGFloat(heading.level - base + 1) * 12)
-                                .environment(\.layoutDirection, contentDirection(heading.title))
+                                .environment(\.layoutDirection, OutlineTextDirection.direction(of: heading.title, fallback: layoutDirection))
                                 .accessibilityIdentifier("outline-heading-\(heading.id)")
                                 .tag(heading.id)
                                 .id(heading.id)
@@ -140,16 +140,6 @@ struct OutlinePanel: View {
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)
             }
-        }
-    }
-
-    /// Headings belong to the note: English keeps its left indent in a Hebrew interface, and Hebrew keeps
-    /// its right indent in an English one. The inspector's controls and labels still follow the interface.
-    private func contentDirection(_ text: String) -> LayoutDirection {
-        switch NoteTextDirection.firstStrong(in: text) {
-        case .leftToRight: .leftToRight
-        case .rightToLeft: .rightToLeft
-        default: layoutDirection
         }
     }
 

@@ -165,7 +165,7 @@ final class TableModel {
         var size: CGSize
     }
 
-    /// TextKit positions each paragraph inside its cell, including Hebrew and mixed-language text. Drawing and
+    /// TextKit positions each paragraph inside its cell, including right-to-left and mixed-direction text. Drawing and
     /// caret hit testing share this exact paragraph style and the same full-width text container.
     private static func aligned(_ rows: [[NSAttributedString]], columns: [TableAlignment]) -> [[NSAttributedString]] {
         rows.map { row in
@@ -381,7 +381,7 @@ final class TableModel {
                       width: layout.columnWidths[column], height: layout.rowHeights[row])
     }
 
-    /// Where a cell's text is drawn: inside its padding, moved over as its column is aligned.
+    /// Where a cell's text is drawn: inside its padding. The cell's paragraph style lines it up in there (`aligned`).
     func textFrame(row: Int, column: Int, in rect: CGRect) -> CGRect? {
         guard let cell = cellFrame(row: row, column: column, in: rect) else { return nil }
         let width = max(10, cell.width - Self.padding.width * 2)
@@ -396,15 +396,24 @@ final class TableModel {
             let length = text.length
             let place = min(max(0, offset), length)
             guard length > 0 else {
-                return Self.caret(x: frame.minX, baseline: frame.minY + layout.defaultBaselineOffsetFor(fallback), font: fallback)
+                // No letters to go by: the caret waits where the first one will appear, as its column is aligned.
+                var x = frame.minX
+                switch alignments[safe: column] ?? .leading {
+                case .center: x = frame.midX
+                case .trailing: x = frame.maxX
+                case .leading: break
+                }
+                return Self.caret(x: x, baseline: frame.minY + layout.defaultBaselineOffsetFor(fallback), font: fallback)
             }
             let character = place < length ? place : length - 1
             let glyph = layout.glyphIndexForCharacter(at: character)
             let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
             let location = layout.location(forGlyphAt: glyph)
-            let box = layout.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container)
-            let rtl = layout.isRightToLeftGlyph(glyph)
-            let x = place == length ? (rtl ? box.minX : box.maxX) : (rtl ? box.maxX : box.minX)
+            // TextKit's own caret places, which know the direction of every run: before the first letter of a
+            // Hebrew word is at its right end.
+            let points = layout.insertionPoints(forCharacterAt: character)
+            let point = points.first { $0.index == place } ?? points.last { $0.index < place }
+            let x = line.minX + (point?.x ?? location.x)
             let font = (text.attribute(.font, at: character, effectiveRange: nil) as? NSFont) ?? fallback
             return Self.caret(x: frame.minX + x, baseline: frame.minY + line.minY + location.y, font: font)
         }
@@ -419,13 +428,13 @@ final class TableModel {
         guard let frame = textFrame(row: row, column: column, in: rect), let text = rows[safe: row]?[safe: column], text.length > 0 else { return 0 }
         return CellText.measure(text, width: frame.width) { layout, container in
             let local = CGPoint(x: point.x - frame.minX, y: min(max(point.y - frame.minY, 0), max(0, layout.usedRect(for: container).height - 1)))
-            var fraction: CGFloat = 0
-            let glyph = layout.glyphIndex(for: local, in: container, fractionOfDistanceThroughGlyph: &fraction)
-            let characters = layout.characterRange(forGlyphRange: NSRange(location: glyph, length: 1), actualGlyphRange: nil)
-            let composed = (text.string as NSString).rangeOfComposedCharacterSequences(for: characters)
-            // TextKit measures toward the next logical glyph, including in an RTL run. Reversing its fraction
-            // again would put clicks beyond a Hebrew word's ends one character inside the word.
-            return min(text.length, fraction > 0.5 ? composed.upperBound : composed.location)
+            // The caret place on the clicked line nearest the click, in Hebrew as in English, never inside a letter
+            // with vowel points or an emoji.
+            let glyph = layout.glyphIndex(for: local, in: container)
+            let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
+            let points = layout.insertionPoints(forCharacterAt: layout.characterIndexForGlyph(at: glyph))
+            let nearest = points.min { abs(line.minX + $0.x - local.x) < abs(line.minX + $1.x - local.x) }
+            return min(text.length, nearest?.index ?? 0)
         }
     }
 
@@ -433,13 +442,15 @@ final class TableModel {
     /// are not visual positions in bidi text; sorting the laid-out insertion points avoids reversing code or words.
     func horizontalOffset(row: Int, column: Int, from offset: Int, right: Bool, in rect: CGRect) -> Int? {
         guard let frame = textFrame(row: row, column: column, in: rect), let text = rows[safe: row]?[safe: column], text.length > 0 else { return nil }
-        return CellText.measure(text, width: frame.width) { layout, container in
+        return CellText.measure(text, width: frame.width) { layout, _ in
             func point(_ place: Int) -> CGPoint {
                 let glyph = layout.glyphIndexForCharacter(at: min(place, text.length - 1))
-                let box = layout.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container)
-                let rtl = layout.isRightToLeftGlyph(glyph)
-                let x = place == text.length ? (rtl ? box.minX : box.maxX) : (rtl ? box.maxX : box.minX)
-                return CGPoint(x: x, y: box.midY)
+                let character = min(place, text.length - 1)
+                let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
+                let location = layout.location(forGlyphAt: glyph)
+                let points = layout.insertionPoints(forCharacterAt: character)
+                let insertion = points.first { $0.index == place } ?? points.last { $0.index < place }
+                return CGPoint(x: line.minX + (insertion?.x ?? location.x), y: line.midY)
             }
             let current = point(min(max(0, offset), text.length))
             let string = text.string as NSString
@@ -665,12 +676,15 @@ enum CellText {
 }
 
 extension NSLayoutManager {
-    /// TextKit's bidi level belongs to the shaped glyph, so an English run inside Hebrew still has LTR carets.
-    func isRightToLeftGlyph(_ glyph: Int) -> Bool {
-        var level: UInt8 = 0
-        guard glyph >= 0, glyph < numberOfGlyphs else { return false }
-        getGlyphs(in: NSRange(location: glyph, length: 1), glyphs: nil, properties: nil, characterIndexes: nil, bidiLevels: &level)
-        return level & 1 != 0
+    /// Where the caret can go on the line fragment with this character, as TextKit places it: in the order of the
+    /// text, each with its distance from the fragment's left edge, between whole characters only.
+    func insertionPoints(forCharacterAt index: Int) -> [(index: Int, x: CGFloat)] {
+        let count = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: false, inDisplayOrder: false, positions: nil, characterIndexes: nil)
+        guard count > 0 else { return [] }
+        var positions = [CGFloat](repeating: 0, count: count)
+        var indexes = [Int](repeating: 0, count: count)
+        _ = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: false, inDisplayOrder: false, positions: &positions, characterIndexes: &indexes)
+        return zip(indexes, positions).map { (index: $0, x: $1) }
     }
 
     /// Where the baseline of an empty line of this font is, from its top.
