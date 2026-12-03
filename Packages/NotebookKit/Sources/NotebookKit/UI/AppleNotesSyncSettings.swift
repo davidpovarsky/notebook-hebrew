@@ -10,6 +10,7 @@ public struct AppleNotesSyncSettings: View {
     @Environment(\.openURL) private var openURL
     @State private var service = AppleNotesSyncService.shared
     @State private var presentation = NotesSyncPresentation.shared
+    @State private var shortcuts = NotebookShortcutDistribution.shared
     @State private var showingFolderPicker = false
     @State private var pending: [AppleNotesSyncEngine.Outbound] = []
     @State private var undoableIDs: Set<String> = []
@@ -115,9 +116,27 @@ public struct AppleNotesSyncSettings: View {
             }
 
             Section {
-                Link(destination: shortcutGuideURL) {
-                    Label(text("Install or update the Notes shortcut"), systemImage: "square.and.arrow.down")
+                Link(destination: shortcuts.installURL(for: .sync)) {
+                    Label {
+                        Text(verbatim: "Notebook Notes Sync")
+                    } icon: {
+                        Image(systemName: "square.and.arrow.down")
+                    }
                 }
+                .accessibilityIdentifier("notesSync.installSyncShortcut")
+                Link(destination: shortcuts.installURL(for: .resume)) {
+                    Label {
+                        Text(verbatim: "Notebook Notes Resume")
+                    } icon: {
+                        Image(systemName: "square.and.arrow.down")
+                    }
+                }
+                .accessibilityIdentifier("notesSync.installResumeShortcut")
+            } header: {
+                Text(text("Install or update the Notes shortcut"))
+            }
+
+            Section {
                 Button { showingAdvanced = true } label: {
                     HStack {
                         Label(text("Advanced"), systemImage: "gearshape")
@@ -130,6 +149,7 @@ public struct AppleNotesSyncSettings: View {
         }
         .accessibilityIdentifier("notesSync.settings")
         .navigationTitle(text("Apple Notes Sync"))
+        .task { await shortcuts.refresh() }
         .sheet(isPresented: $showingAdvanced) {
             NavigationStack { advancedSettings }
             #if os(macOS)
