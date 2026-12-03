@@ -16,8 +16,9 @@ if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_
 }
 guard let originalSDKRoot = ProcessInfo.processInfo.environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"],
       originalSDKRoot.hasPrefix("/"),
-      FileManager.default.fileExists(atPath: originalSDKRoot + "/Modules/PinkhaKit/Package.swift") else {
-    fatalError("Set NOTEBOOK_UNIFIED_DOCUMENTS_ROOT to the verified original anytype-swift checkout containing Modules/PinkhaKit.")
+      FileManager.default.fileExists(atPath: originalSDKRoot + "/Modules/PinkhaKit/Package.swift"),
+      FileManager.default.fileExists(atPath: originalSDKRoot + "/Modules/PinkhaSharedTorah/Package.swift") else {
+    fatalError("Set NOTEBOOK_UNIFIED_DOCUMENTS_ROOT to the verified original anytype-swift checkout containing Modules/PinkhaKit and Modules/PinkhaSharedTorah.")
 }
 
 let package = Package(
@@ -29,6 +30,7 @@ let package = Package(
         .package(path: "../NotebookKit"),
         inspectorDependency,
         .package(name: "PinkhaKit", path: originalSDKRoot + "/Modules/PinkhaKit"),
+        .package(name: "PinkhaSharedTorah", path: originalSDKRoot + "/Modules/PinkhaSharedTorah"),
     ],
     targets: [
         .target(name: "NotebookTorahIntegration", dependencies: [
@@ -36,7 +38,7 @@ let package = Package(
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
             .product(name: "TorahInspectorUI", package: "TorahInspectorKit"),
             .product(name: "PinkhaKit", package: "PinkhaKit"),
-            .product(name: "PinkhaSharedTorah", package: "PinkhaKit"),
+            .product(name: "PinkhaSharedTorah", package: "PinkhaSharedTorah"),
         ], resources: [.process("Resources/Localization")]),
         .testTarget(name: "NotebookTorahIntegrationTests", dependencies: [
             "NotebookTorahIntegration",
