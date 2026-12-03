@@ -55,21 +55,31 @@ final class SystemMenuTests: XCTestCase {
     }
 
     /// Held, the menu comes; without lifting, the finger slides down to Duplicate and lets go on it.
-    func testHoldAndSlideToPick() {
+    func testHoldAndSlideToPick() throws {
         let weekend = note()
         // Where Duplicate comes, from a menu opened and closed again: the menu opens in the same place each time.
         weekend.press(forDuration: 0.8)
+        let preview = try waitForVisibleNoteContextPreview(app, timeout: 8)
         let duplicate = labelled("Duplicate")
         XCTAssertTrue(duplicate.waitForExistence(timeout: 5), app.debugDescription)
-        keepPicture("held")
+        keepPicture("held", preview: preview)
         let target = duplicate.frame
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.97)).tap()
-        XCTAssertTrue(duplicate.waitForNonExistence(timeout: 5), "a tap elsewhere closes the menu")
+        try dismissNoteContextPreview(app, preview: preview, actionLabels: ["Open", "Duplicate", "Rename"])
+        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
+                      "a tap elsewhere closes the native card and menu\n" + app.debugDescription)
 
-        let origin = app.coordinate(withNormalizedOffset: .zero)
-        weekend.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .press(forDuration: 0.8, thenDragTo: origin.withOffset(CGVector(dx: target.midX, dy: target.midY)),
-                   withVelocity: 250, thenHoldForDuration: 0.3)
+        // Keep both ends on the real window. The former application-rooted endpoint
+        // produced a synthesized event with a zero-size parent window.
+        XCTAssertTrue(weekend.isHittable, app.debugDescription)
+        let window = app.windows.firstMatch
+        let frame = window.frame
+        let source = weekend.frame
+        XCTAssertTrue(frame.contains(source) && frame.contains(target), "Both gesture targets must be on screen.")
+        let origin = window.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(CGVector(dx: source.midX - frame.minX, dy: source.midY - frame.minY))
+        let finish = origin.withOffset(CGVector(dx: target.midX - frame.minX, dy: target.midY - frame.minY))
+        start.press(forDuration: 0.8, thenDragTo: finish, withVelocity: 250, thenHoldForDuration: 0.3)
+        keepPicture("held-slide-result")
         XCTAssertTrue(starting("Weekend copy").waitForExistence(timeout: 10), "letting go on Duplicate duplicates the note\n" + app.debugDescription)
         XCTAssertFalse(labelled("Duplicate").exists, "picking closes the menu")
     }
