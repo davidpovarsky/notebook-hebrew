@@ -30,26 +30,28 @@ final class SystemMenuTests: XCTestCase {
     func testNoteContextMenuShowsLargePreviewAndPreservesActions() throws {
         let weekend = note()
         weekend.press(forDuration: 0.8)
-        let preview = app.descendants(matching: .any)["note.context.preview.ready"].firstMatch
-        XCTAssertTrue(preview.waitForExistence(timeout: 8), app.debugDescription)
+        let preview = try waitForVisibleNoteContextPreview(app, timeout: 8)
         XCTAssertGreaterThan(preview.frame.height, 200)
         XCTAssertTrue(labelled("Duplicate").exists)
         XCTAssertTrue(labelled("Open").exists)
-        XCTAssertLessThanOrEqual(preview.frame.width, app.frame.width)
-        keepPicture("note-preview")
+        XCTAssertTrue(app.windows.firstMatch.frame.insetBy(dx: -1, dy: -1).contains(preview.frame),
+                      "The visible native preview must fit the window: \(preview.frame)")
+        keepPicture("note-preview", preview: preview)
         try dismissNoteContextPreview(app, preview: preview, actionLabels: ["Open", "Duplicate", "Rename"])
-        XCTAssertTrue(preview.waitForNonExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
+                      app.debugDescription)
         XCTAssertTrue(weekend.exists)
     }
 
-    func testPreviewMenuOpenOpensCorrectNote() {
+    func testPreviewMenuOpenOpensCorrectNote() throws {
         note().press(forDuration: 0.8)
-        XCTAssertTrue(app.descendants(matching: .any)["note.context.preview.ready"].firstMatch.waitForExistence(timeout: 8))
+        _ = try waitForVisibleNoteContextPreview(app, timeout: 8)
         let open = labelled("Open")
         XCTAssertTrue(open.waitForExistence(timeout: 5))
         open.tap()
         XCTAssertTrue(app.textViews.firstMatch.waitForExistence(timeout: 10), app.debugDescription)
-        XCTAssertFalse(app.descendants(matching: .any)["note.context.preview.ready"].firstMatch.exists)
+        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
+                      app.debugDescription)
     }
 
     /// Held, the menu comes; without lifting, the finger slides down to Duplicate and lets go on it.
@@ -236,14 +238,21 @@ final class SystemMenuTests: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
     }
 
-    private func keepPicture(_ name: String) {
-        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+    private func keepPicture(_ name: String, preview: XCUIElement? = nil) {
+        let screenshot = XCUIScreen.main.screenshot()
+        let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+        if let preview {
+            let card = XCTAttachment(screenshot: preview.screenshot())
+            card.name = name + "-card"
+            card.lifetime = .keepAlways
+            add(card)
+        }
         guard let folder = ProcessInfo.processInfo.environment["MENU_SHOTS"] else { return }
         let device = isPad ? "pad" : "phone"
-        try? app.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: folder).appendingPathComponent("\(device)-\(name).png"))
+        try? screenshot.pngRepresentation.write(to: URL(fileURLWithPath: folder).appendingPathComponent("\(device)-\(name).png"))
     }
 }
 
@@ -319,25 +328,33 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         let before = try currentPath()
 
         row.press(forDuration: 0.8)
-        let preview = app.descendants(matching: .any)["note.context.preview.ready"].firstMatch
-        XCTAssertTrue(preview.waitForExistence(timeout: 10), app.debugDescription)
-        XCTAssertEqual(preview.label, title)
+        let preview = try waitForVisibleNoteContextPreview(app, timeout: 10)
+        let source = app.descendants(matching: .any)[noteContextPreviewReadyIdentifier].firstMatch
+        XCTAssertEqual(source.label, title)
         XCTAssertGreaterThan(preview.frame.height, 200)
-        XCTAssertTrue(app.frame.insetBy(dx: -1, dy: -1).contains(preview.frame),
-                      "The whole preview must fit the current device: \(preview.frame) in \(app.frame)")
+        let windowFrame = app.windows.firstMatch.frame
+        XCTAssertTrue(windowFrame.insetBy(dx: -1, dy: -1).contains(preview.frame),
+                      "The whole visible preview must fit the current device: \(preview.frame) in \(windowFrame)")
         capture("preview-he-long-dark", preview: preview)
-        let paragraph = preview.descendants(matching: .any)
+        let paragraph = source.descendants(matching: .any)
             .matching(NSPredicate(format: "label == %@", firstLine)).firstMatch
         XCTAssertTrue(paragraph.waitForExistence(timeout: 5), app.debugDescription)
-        XCTAssertTrue(preview.frame.insetBy(dx: -1, dy: -1).contains(paragraph.frame),
-                      "The first mixed-direction paragraph must not be clipped horizontally.")
+        // UIKit renders this source offscreen, then scales it into the native card.
+        // Compare text in source-local coordinates; neither source frame is a screen rectangle.
+        let paragraphFrame = paragraph.frame.offsetBy(dx: -source.frame.minX, dy: -source.frame.minY)
+        let sourceBounds = CGRect(origin: .zero, size: source.frame.size)
+        XCTAssertGreaterThan(paragraphFrame.width, 0)
+        XCTAssertGreaterThan(paragraphFrame.height, 0)
+        XCTAssertTrue(sourceBounds.insetBy(dx: -1, dy: -1).contains(paragraphFrame),
+                      "The first mixed-direction paragraph must fit the rendered card source: \(paragraphFrame) in \(sourceBounds)")
         XCTAssertTrue(labelled("פתיחה").exists)
         XCTAssertTrue(labelled("שכפול").exists)
         XCTAssertEqual(app.keyboards.count, 0, "A long press must not begin editing.")
         XCTAssertEqual(try currentPath(), before, "Preview must not change the selected note.")
 
         try dismissNoteContextPreview(app, preview: preview, actionLabels: ["פתיחה", "שכפול", "שינוי שם"])
-        XCTAssertTrue(preview.waitForNonExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["פתיחה", "שכפול"], timeout: 5),
+                      app.debugDescription)
         XCTAssertEqual(try currentPath(), before, "Dismiss must preserve the original selection.")
         XCTAssertEqual(try Data(contentsOf: noteURL), original, "Preview and dismissal must not alter the source.")
         XCTAssertEqual(try FileManager.default.attributesOfItem(atPath: noteURL.path)[.modificationDate] as? Date, originalModified)
@@ -345,9 +362,11 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
         // A direct tap on the card is a separate path from the menu's Open action.
         XCTAssertTrue(row.isHittable, app.debugDescription)
         row.press(forDuration: 0.8)
-        XCTAssertTrue(preview.waitForExistence(timeout: 10), app.debugDescription)
-        preview.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap()
-        XCTAssertTrue(preview.waitForNonExistence(timeout: 10), app.debugDescription)
+        let reopenedPreview = try waitForVisibleNoteContextPreview(app, timeout: 10)
+        XCTAssertTrue(reopenedPreview.isHittable, app.debugDescription)
+        reopenedPreview.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap()
+        XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["פתיחה", "שכפול"], timeout: 10),
+                      app.debugDescription)
         let opened = try XCTUnwrap(try currentPath())
         XCTAssertEqual(URL(fileURLWithPath: opened).resolvingSymlinksInPath().standardizedFileURL,
                        noteURL.resolvingSymlinksInPath().standardizedFileURL,
@@ -396,17 +415,65 @@ final class NoteContextPreviewAcceptanceTests: XCTestCase {
     }
 }
 
+private let noteContextPreviewReadyIdentifier = "note.context.preview.ready"
+
+/// The ready identifier belongs to UIKit's offscreen render source. The on-screen
+/// native card is an Other ancestor (labelled "Preview" in English). Identify it by
+/// ancestry and window geometry so this also works in Hebrew without guessing a
+/// translated system label or selecting the hidden source/snapshot host.
+private func visibleNoteContextPreview(_ app: XCUIApplication) -> XCUIElement? {
+    let source = app.descendants(matching: .any)[noteContextPreviewReadyIdentifier].firstMatch
+    guard source.exists else { return nil }
+    let sourceSize = source.frame.size
+    let windowFrame = app.windows.firstMatch.frame.insetBy(dx: -1, dy: -1)
+    return app.otherElements.containing(.any, identifier: noteContextPreviewReadyIdentifier)
+        .allElementsBoundByIndex.filter { element in
+            let frame = element.frame
+            return frame.width > 0 && frame.height > 0
+                && frame.width <= sourceSize.width + 1 && frame.height <= sourceSize.height + 1
+                && windowFrame.contains(frame)
+        }.min { lhs, rhs in
+            lhs.frame.width * lhs.frame.height < rhs.frame.width * rhs.frame.height
+        }
+}
+
+private func waitForVisibleNoteContextPreview(_ app: XCUIApplication, timeout: TimeInterval) throws -> XCUIElement {
+    let source = app.descendants(matching: .any)[noteContextPreviewReadyIdentifier].firstMatch
+    XCTAssertTrue(source.waitForExistence(timeout: timeout), app.debugDescription)
+    let visible = NSPredicate { _, _ in visibleNoteContextPreview(app) != nil }
+    XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: visible, object: nil)], timeout: timeout),
+                   .completed, app.debugDescription)
+    return try XCTUnwrap(visibleNoteContextPreview(app), "No visible native preview card.\n" + app.debugDescription)
+}
+
+/// The offscreen render source may remain cached after dismissal. The visible card
+/// and its native menu actions must both disappear, including after the Open action.
+private func waitForNoteContextPreviewDismissal(_ app: XCUIApplication, actionLabels: [String],
+                                               timeout: TimeInterval) -> Bool {
+    let dismissed = NSPredicate { _, _ in
+        visibleNoteContextPreview(app) == nil && actionLabels.allSatisfy { label in
+            !app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch.exists
+        }
+    }
+    return XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: dismissed, object: nil)], timeout: timeout) == .completed
+}
+
 /// Choose an actual backdrop point outside the card and the native menu. The old fixed
 /// iPad coordinate can land inside the card on a narrow phone; the bottom corners can be
 /// occupied by iPad window controls. No menu action is substituted for dismissal.
 private func dismissNoteContextPreview(_ app: XCUIApplication, preview: XCUIElement,
                                        actionLabels: [String]) throws {
-    let frame = app.frame
+    let window = app.windows.firstMatch
+    let frame = window.frame
     let entries = actionLabels.compactMap { label -> CGRect? in
         let entry = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
         return entry.exists ? entry.frame : nil
     }
     var occupied = [preview.frame] + app.menus.allElementsBoundByIndex.map(\.frame)
+    // UIKit exposes this context menu as a collection view on current iOS.
+    for label in actionLabels {
+        occupied += app.collectionViews.containing(.button, identifier: label).allElementsBoundByIndex.map(\.frame)
+    }
     if let first = entries.first { occupied.append(entries.dropFirst().reduce(first) { $0.union($1) }) }
     occupied = occupied.map { $0.insetBy(dx: -12, dy: -12) }
     let verticalFractions: [CGFloat] = [0.18, 0.40, 0.62, 0.78]
@@ -418,6 +485,8 @@ private func dismissNoteContextPreview(_ app: XCUIApplication, preview: XCUIElem
     let point = try XCTUnwrap(candidates.first { point in
         frame.insetBy(dx: 16, dy: 32).contains(point) && !occupied.contains { $0.contains(point) }
     }, "No unobstructed backdrop point outside preview/menu: \(occupied)")
-    app.coordinate(withNormalizedOffset: .zero)
+    // A concrete window preserves the simulator display/window in synthesized events;
+    // app.coordinate produced display 0 and a zero-size parent on the landscape iPad.
+    window.coordinate(withNormalizedOffset: .zero)
         .withOffset(CGVector(dx: point.x - frame.minX, dy: point.y - frame.minY)).tap()
 }
