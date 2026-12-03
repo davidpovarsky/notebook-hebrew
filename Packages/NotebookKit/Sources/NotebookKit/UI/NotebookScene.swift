@@ -95,6 +95,17 @@ public struct NotebookScene: Scene {
                 // The file of the window you are working in, a note's own window or this one, as in Notes.
                 // Dimmed with Settings in front or the main window closed: no file to act on.
                 let file = workspace.fileInFront
+                if let file, AppleNotesNoteCommands.isAvailable(for: file) {
+                    Menu(ANSyncText.text("Apple Notes")) {
+                        Button(ANSyncText.text("Create a copy in Apple Notes")) {
+                            AppleNotesNoteCommands.queueCopy(of: file, workspace: workspace)
+                        }
+                        Button(ANSyncText.text("Append to the original note")) {
+                            AppleNotesNoteCommands.promptAppend(to: file, workspace: workspace)
+                        }
+                    }
+                    .disabled(!workspace.hasNoteInFront || AppleNotesSyncService.shared.isRunning)
+                }
                 MoveToMenu(workspace: workspace, url: file)
                     .disabled(file == nil)
                 Button { if let file { workspace.duplicate(file) } } label: { Label(String(localized: "Duplicate", bundle: .module), systemImage: "plus.square.on.square") }

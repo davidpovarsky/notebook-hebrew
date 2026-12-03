@@ -11,6 +11,11 @@ struct DocumentScreen: View {
     var isInSplitView = false
     @State private var showsOutline = false
     @State private var exportedPDF: ExportedFile?
+    @State private var canAppendToAppleNotes = false
+    @State private var showingAppleNotesAppend = false
+    @State private var appleNotesAppendText = ""
+    @State private var appleNotesAppendBusy = false
+    @State private var appleNotesAppendError: String?
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     private var kind: FileKind { FileKind(url: url, isDirectory: false) }
@@ -36,6 +41,50 @@ struct DocumentScreen: View {
                             ToolbarItem(placement: .confirmationAction) { Button(String(localized: "Done", bundle: .module)) { showsOutline = false } }
                         }
                 }
+                .presentationDetents([.medium, .large])
+            }
+            .task(id: AppleNotesNoteCommands.identity(for: url)) {
+                canAppendToAppleNotes = false
+                if isNote {
+                    let result = await AppleNotesNoteCommands.canAppend(to: url)
+                    if !Task.isCancelled { canAppendToAppleNotes = result }
+                }
+            }
+            .sheet(isPresented: $showingAppleNotesAppend) {
+                NavigationStack {
+                    Form {
+                        TextField(ANSyncText.text("Text to append to the original note"), text: $appleNotesAppendText, axis: .vertical)
+                            .lineLimit(4...12)
+                        if let appleNotesAppendError {
+                            Text(appleNotesAppendError).font(.footnote).foregroundStyle(.red)
+                        }
+                    }
+                    .navigationTitle(ANSyncText.text("Append to the original note"))
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(ANSyncText.text("Cancel")) { showingAppleNotesAppend = false }
+                                .disabled(appleNotesAppendBusy)
+                        }
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button(ANSyncText.text("Queue append to original note")) {
+                                let captured = appleNotesAppendText
+                                appleNotesAppendBusy = true
+                                appleNotesAppendError = nil
+                                Task {
+                                    defer { appleNotesAppendBusy = false }
+                                    do {
+                                        try await AppleNotesNoteCommands.queueAppend(to: url, text: captured, workspace: workspace)
+                                        showingAppleNotesAppend = false
+                                    } catch {
+                                        appleNotesAppendError = error.localizedDescription
+                                    }
+                                }
+                            }
+                            .disabled(appleNotesAppendBusy || appleNotesAppendText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        }
+                    }
+                }
+                .interactiveDismissDisabled(appleNotesAppendBusy)
                 .presentationDetents([.medium, .large])
             }
             .sheet(item: $exportedPDF) { file in
@@ -255,6 +304,20 @@ struct DocumentScreen: View {
                 MenuEntry(String(localized: "Copy Link", bundle: .module), "link") { workspace.copyLink(url) }
                 MenuEntry(String(localized: "Export as PDF", bundle: .module), "doc.richtext", enabled: isLoaded) { export() }
                 MenuEntry(String(localized: "Print", bundle: .module), "printer", keys: "⌘P", enabled: isLoaded) { NoteExporter.print(workspace.editor, title: name) }
+                if AppleNotesNoteCommands.isAvailable(for: url) {
+                    MenuEntry.submenu(ANSyncText.text("Apple Notes"), "note.text") {
+                        MenuEntry(ANSyncText.text("Create a copy in Apple Notes"), "square.and.arrow.up", enabled: isLoaded && !AppleNotesSyncService.shared.isRunning) {
+                            AppleNotesNoteCommands.queueCopy(of: url, workspace: workspace)
+                        }
+                        if canAppendToAppleNotes {
+                            MenuEntry(ANSyncText.text("Append to the original note"), "text.append", enabled: isLoaded && !AppleNotesSyncService.shared.isRunning) {
+                                appleNotesAppendText = ""
+                                appleNotesAppendError = nil
+                                showingAppleNotesAppend = true
+                            }
+                        }
+                    }
+                }
                 MenuEntry.divider
                 if isKept {
                     MenuEntry(String(localized: "Remove from Notebook", bundle: .module), "minus.circle", destructive: true) { workspace.removeKeptFile(url) }
