@@ -1,0 +1,13 @@
+# Notebook Notes Sync — iPad WebArchive fix (03.12.2026)
+
+**Install:** Download `Notebook Notes Sync.shortcut` and open it on the iPad in Shortcuts. Replace the existing shortcut with the **exact same name**, do not keep both enabled. `Notebook Notes Resume` is unchanged and does not need replacement. Open Notebook once, select the existing destination, and test one **non-personal** sample note before a full scan. Do not delete the original Apple Notes or clear Notebook checkpoints. Disable any old sync automation until the new shortcut has been manually tested.
+
+**Root cause:** The released 127-action Cherri source requested `com.apple.webarchive` from an Apple Notes entity. On the owner's physical iPad, the action failed with `Entity export produced no file representation for type com.apple.webarchive`, aborting the entire batch.
+
+**Change:** The exact shipped 127-action source `cherri-sdk-checkpoint-20261201` was adapted; four WebArchive conversion/companion actions were removed, and `Get Images from Input` now reads the selected Notes object directly. All 123 retained actions preserve the original identities, callbacks and the durable Notebook `checkpointSync → prepareSync → commitSync → continueSync` protocol, outbound operations and ACK. This is a best-effort Apple Notes text/image bridge, not a guarantee of complete attachment export.
+
+**Important:** Embedded PDFs or other unsupported attachments that were previously obtained only through WebArchive **will not be imported by this fallback**. Do not treat a completed text sync as proof that every attachment was copied. Keep the source Notes and manually export important PDF attachments until a separately tested attachment-safe path is available.
+
+**Acceptance:** Cherri R31 (`6bcc2dbc`, v2.3.1-p10r15-trigger-preview.1) compiled this source as a 123-action unsigned shortcut. Byte-for-byte comparison of native action property graphs against the patched Cherri source passed, 0 dangling action references; 12 existing Notebook bridge tests passed. HubSign returned an AEA1 signed file with SHA-256 matching its signed receipt. **Physical iPad import, Notes synchronization, PDF preservation and background automation are NOT verified**, so this is a test candidate, not a final product acceptance.
+
+**Rebuild:** `python3 Tools/Shortcuts/cherri-ipad-safe-20261203/generate_cherri_source.py`, then compile `Notebook Notes Sync.cherri` with pinned Cherri R31 in `--mode=v2 --skip-sign` and run `verify_ipad_safe_source.py` against the unsigned output. The independent signing receipt and exact source hashes are in `release-receipt.json`.
