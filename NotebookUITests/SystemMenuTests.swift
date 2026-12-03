@@ -3,8 +3,8 @@ import XCTest
 /// Every menu on the iPhone and the iPad is the system's own, with the app's entries and symbols: a row's, touched and
 /// held, and the bars' buttons', such as ⋯ and Attach. A finger that holds a row or a button slides to an entry and
 /// picks it as it lets go, on an open menu a finger slides from entry to entry, and Move To asks for the folder in a
-/// sheet. On the iPhone and in the iPad's sidebar. The sliding off a row is done on a note, whose menu fits on the
-/// screen: a folder's is longer on the iPhone, and the system scrolls a menu that doesn't fit under a sliding finger.
+/// sheet. On the iPhone and in the iPad's sidebar. A note preview is also draggable:
+/// menu-selection gestures must avoid crossing it on the way to the chosen action.
 /// The app starts on fresh sample notes in its own home folder, so nothing of yours is touched. With
 /// `TEST_RUNNER_MENU_SHOTS` set to a folder, it keeps pictures there.
 final class SystemMenuTests: XCTestCase {
@@ -74,6 +74,7 @@ final class SystemMenuTests: XCTestCase {
         XCTAssertTrue(duplicate.waitForExistence(timeout: 5), app.debugDescription)
         keepPicture("held", preview: preview)
         let target = duplicate.frame
+        let previewFrame = preview.frame
         try dismissNoteContextPreview(app, preview: preview, actionLabels: ["Open", "Duplicate", "Rename"])
         XCTAssertTrue(waitForNoteContextPreviewDismissal(app, actionLabels: ["Open", "Duplicate"], timeout: 5),
                       "a tap elsewhere closes the native card and menu\n" + app.debugDescription)
@@ -85,9 +86,28 @@ final class SystemMenuTests: XCTestCase {
         let frame = window.frame
         let source = weekend.frame
         XCTAssertTrue(frame.contains(source) && frame.contains(target), "Both gesture targets must be on screen.")
+        // The native preview can itself lift into a file drag. The recorded center
+        // path did that, so choose row/action edges whose whole segment clears it.
+        let exclusion = previewFrame.insetBy(dx: -2, dy: -2)
+        let starts = [CGPoint(x: source.minX + 8, y: source.midY),
+                      CGPoint(x: source.maxX - 8, y: source.midY)]
+        let finishes = [CGPoint(x: target.minX + 8, y: target.midY),
+                        CGPoint(x: target.maxX - 8, y: target.midY)]
+        let routes = starts.flatMap { start in finishes.map { finish in (start: start, finish: finish) } }
+        let route = try XCTUnwrap(routes.first { route in
+            source.contains(route.start) && target.contains(route.finish)
+                && frame.contains(route.start) && frame.contains(route.finish)
+                && !gestureSegmentIntersects(exclusion, from: route.start, to: route.finish)
+        }, "No continuous menu-selection path avoids the draggable preview: source=\(source), preview=\(previewFrame), action=\(target)")
+        XCTAssertFalse(gestureSegmentIntersects(exclusion, from: route.start, to: route.finish),
+                       "The entire finger path must avoid the draggable preview.")
+        let geometry = XCTAttachment(string: "window=\(frame)\nsource=\(source)\npreview=\(previewFrame)\nexclusion=\(exclusion)\naction=\(target)\nstart=\(route.start)\nfinish=\(route.finish)")
+        geometry.name = "held-menu-selection-geometry"
+        geometry.lifetime = .keepAlways
+        add(geometry)
         let origin = window.coordinate(withNormalizedOffset: .zero)
-        let start = origin.withOffset(CGVector(dx: source.midX - frame.minX, dy: source.midY - frame.minY))
-        let finish = origin.withOffset(CGVector(dx: target.midX - frame.minX, dy: target.midY - frame.minY))
+        let start = origin.withOffset(CGVector(dx: route.start.x - frame.minX, dy: route.start.y - frame.minY))
+        let finish = origin.withOffset(CGVector(dx: route.finish.x - frame.minX, dy: route.finish.y - frame.minY))
         start.press(forDuration: 0.8, thenDragTo: finish, withVelocity: 250, thenHoldForDuration: 0.3)
         keepPicture("held-slide-result")
         XCTAssertTrue(starting("Weekend copy").waitForExistence(timeout: 10), "letting go on Duplicate duplicates the note\n" + app.debugDescription)
@@ -100,7 +120,22 @@ final class SystemMenuTests: XCTestCase {
         let rename = labelled("Rename")
         let duplicate = labelled("Duplicate")
         XCTAssertTrue(duplicate.waitForExistence(timeout: 5), app.debugDescription)
-        rename.press(forDuration: 0.15, thenDragTo: duplicate, withVelocity: 200, thenHoldForDuration: 0.2)
+        XCTAssertTrue(rename.isHittable && duplicate.isHittable, app.debugDescription)
+        let window = app.windows.firstMatch
+        let frame = window.frame
+        let source = rename.frame
+        let target = duplicate.frame
+        XCTAssertTrue(frame.contains(source) && frame.contains(target), "Both menu actions must be on screen.")
+        let geometry = XCTAttachment(string: "window=\(frame)\nsource=\(source)\naction=\(target)")
+        geometry.name = "open-menu-selection-geometry"
+        geometry.lifetime = .keepAlways
+        add(geometry)
+        // Preserve the exact action centers and timings while giving XCTest the
+        // real window's orientation, as for the continuous row gesture above.
+        let origin = window.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(CGVector(dx: source.midX - frame.minX, dy: source.midY - frame.minY))
+        let finish = origin.withOffset(CGVector(dx: target.midX - frame.minX, dy: target.midY - frame.minY))
+        start.press(forDuration: 0.15, thenDragTo: finish, withVelocity: 200, thenHoldForDuration: 0.2)
         XCTAssertTrue(starting("Weekend copy").waitForExistence(timeout: 10), "letting go on Duplicate duplicates the note\n" + app.debugDescription)
         keepPicture("slid")
     }
@@ -556,6 +591,27 @@ private func keepDebugCommandLog(_ commands: URL?, in test: XCTestCase) {
     attachment.name = "native-context-menu-debug-log"
     attachment.lifetime = .keepAlways
     test.add(attachment)
+}
+
+/// Clip the full line segment against both rectangle axes; sampling just the
+/// endpoints would miss a path that crosses the preview between them.
+private func gestureSegmentIntersects(_ rectangle: CGRect, from start: CGPoint, to finish: CGPoint) -> Bool {
+    var lower: CGFloat = 0
+    var upper: CGFloat = 1
+    let axes = [(start.x, finish.x - start.x, rectangle.minX, rectangle.maxX),
+                (start.y, finish.y - start.y, rectangle.minY, rectangle.maxY)]
+    for (position, delta, minimum, maximum) in axes {
+        if abs(delta) < CGFloat.ulpOfOne {
+            if position < minimum || position > maximum { return false }
+        } else {
+            let first = (minimum - position) / delta
+            let last = (maximum - position) / delta
+            lower = max(lower, min(first, last))
+            upper = min(upper, max(first, last))
+            if lower > upper { return false }
+        }
+    }
+    return true
 }
 
 private let noteContextPreviewReadyIdentifier = "note.context.preview.ready"
