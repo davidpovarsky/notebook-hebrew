@@ -121,6 +121,9 @@ enum MarkdownStyler {
         let style = existing.mutableCopy() as! NSMutableParagraphStyle
         style.baseWritingDirection = literal ? .leftToRight : NoteTextDirection.paragraph(line, in: text)
         style.alignment = literal ? .left : .natural
+        if !literal, let rich = RichStyleRenderer.paragraphStyle(in: line.spans, fallbackToFirstRun: true) {
+            RichStyleRenderer.paragraph(rich, into: style)
+        }
         storage.addAttribute(.paragraphStyle, value: style, range: line.fullRange)
     }
 
@@ -706,6 +709,9 @@ enum MarkdownStyler {
             case .highlight:
                 s.addAttribute(.notebookDecoration, value: Decoration(.highlight), range: span.content)
                 markers(s, span)
+            case .richStyle(let rich):
+                RichStyleRenderer.apply(rich, to: s, range: span.content)
+                for marker in span.markers { hide(s, marker, .always) }
             case .code:
                 restyleFont(s, span.range) { NSFont.monospacedSystemFont(ofSize: $0.pointSize * 0.88, weight: EditorStyle.weight(of: $0) > 0.2 ? .semibold : .regular) }
                 s.addAttribute(.writingDirection, value: NoteTextDirection.leftToRightEmbedding, range: span.range)

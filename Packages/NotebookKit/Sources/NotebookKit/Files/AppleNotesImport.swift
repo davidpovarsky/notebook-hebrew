@@ -1,5 +1,6 @@
 import Foundation
 import UniformTypeIdentifiers
+import NotesRichImport
 
 /// Import from Apple Notes: what Notes' own Markdown export wrote, put into a folder the way Notebook keeps notes.
 /// Notes exports with File › Export as › Markdown on the Mac, several selected notes at once, and with Share › Export
@@ -56,7 +57,7 @@ enum AppleNotesImport {
     }
 
     static func isNote(_ url: URL) -> Bool {
-        ["md", "markdown"].contains(url.pathExtension.lowercased())
+        ["md", "markdown", "webarchive"].contains(url.pathExtension.lowercased())
     }
 
     // MARK: - A note's text
@@ -445,13 +446,23 @@ enum AppleNotesImport {
         func writeNotes() {
             for (source, planned) in notes {
                 let plannedKey = planned.path
-                guard let text = FileOperations.read(source, coordinator: NSFileCoordinator()) else {
-                    failed.insert(plannedKey)
-                    problem(source, String(localized: "couldn’t be read", bundle: .module))
-                    continue
-                }
                 let title = source.deletingPathExtension().lastPathComponent
-                let converted = AppleNotesImport.convert(text, title: title) { self.linkTarget($0, in: source, goingTo: planned) }
+                let converted: String
+                if source.pathExtension.lowercased() == "webarchive" {
+                    do { converted = try richArchive(source, into: planned) }
+                    catch {
+                        failed.insert(plannedKey)
+                        problem(source, String(localized: "couldn’t be read", bundle: .module))
+                        continue
+                    }
+                } else {
+                    guard let text = FileOperations.read(source, coordinator: NSFileCoordinator()) else {
+                        failed.insert(plannedKey)
+                        problem(source, String(localized: "couldn’t be read", bundle: .module))
+                        continue
+                    }
+                    converted = AppleNotesImport.convert(text, title: title) { self.linkTarget($0, in: source, goingTo: planned) }
+                }
                 let dates = try? FileManager.default.attributesOfItem(atPath: source.path)
                 // A note of the name may have come meanwhile, from iCloud say: it stays, and this one takes the next name.
                 var destination = planned
@@ -473,6 +484,40 @@ enum AppleNotesImport {
                 if FileNode.samePath(destination.deletingLastPathComponent(), target) { added.append(destination) }
             }
             relinkRenamed()
+        }
+
+        /// The archive is read once with a bounded coordinated read. All stored assets
+        /// are actual archived bytes, never bytes fetched from an HTML link.
+        private func richArchive(_ source: URL, into destination: URL) throws -> String {
+            var bytes: Data?
+            NSFileCoordinator().coordinate(readingItemAt: source, options: [], error: nil) { url in
+                guard let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+                      size <= NotesRichArchive.maximumBytes,
+                      let file = try? FileHandle(forReadingFrom: url) else { return }
+                defer { try? file.close() }
+                bytes = try? file.read(upToCount: NotesRichArchive.maximumBytes + 1)
+            }
+            guard let bytes else { throw NotesRichArchive.Failure.invalidArchive }
+            let result = try NotesRichArchive.convert(bytes)
+            let temporary = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-rich-" + UUID().uuidString)
+            try FileManager.default.createDirectory(at: temporary, withIntermediateDirectories: false)
+            defer { try? FileManager.default.removeItem(at: temporary) }
+            var paths: [String: String] = [:]
+            for (index, resource) in result.resources.enumerated() {
+                // Unique temporary parent keeps original names without creating path aliases.
+                let folder = temporary.appendingPathComponent(String(index))
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+                let file = folder.appendingPathComponent((resource.path as NSString).lastPathComponent)
+                try resource.data.write(to: file, options: .withoutOverwriting)
+                guard let name = asset(file, in: destination.deletingLastPathComponent()) else {
+                    throw CocoaError(.fileWriteUnknown)
+                }
+                paths[resource.path] = LinkUpdate.encoded(".assets/" + name)
+            }
+            return AppleNotesImport.convert(result.markdown, title: source.deletingPathExtension().lastPathComponent) { address in
+                guard let path = paths[address.removingPercentEncoding ?? address] else { return nil }
+                return .asset(path, isPicture: AppleNotesImport.isPicture(path))
+            }
         }
 
         /// Notes written before a note they link to had to take another name link to it again.

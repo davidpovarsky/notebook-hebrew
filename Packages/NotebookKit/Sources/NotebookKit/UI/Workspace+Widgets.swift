@@ -376,6 +376,11 @@ extension Workspace {
                 case .strikethrough: run.struck = true
                 case .code: run.code = true
                 case .highlight: run.highlight = true
+                case .richStyle(let style):
+                    run.bold = run.bold || style.bold == true
+                    run.italic = run.italic || style.italic == true
+                    run.struck = run.struck || style.strike == true
+                    run.highlight = run.highlight || style.background != nil
                 case .link, .wikiLink, .autolink: run.link = true
                 default: break
                 }

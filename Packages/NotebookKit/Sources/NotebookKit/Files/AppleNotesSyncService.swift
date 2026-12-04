@@ -230,12 +230,16 @@ public final class AppleNotesSyncService {
 
     /// Register only the newly managed location, never another copy of an existing folder.
     func showManagedDestination(in workspace: Workspace) {
-        guard configuration.managedDestinationName != nil,
-              let access = try? destinationAccess(configuration) else { return }
+        guard hasDestination, let access = try? destinationAccess(configuration) else { return }
         defer { access.stop() }
         workspace.start()
         if workspace.location(containing: access.url) == nil {
-            workspace.addLocation(access.url)
+            if let bookmark = configuration.destinationBookmark, configuration.managedDestinationName == nil {
+                LocationStore.startAccessing(access.url)
+                workspace.addLocation(access.url, bookmark: bookmark)
+            } else {
+                workspace.addLocation(access.url)
+            }
         }
     }
 
@@ -734,6 +738,8 @@ public struct AppleNotesSyncLifecycle: ViewModifier {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
                     workspace.saveAll()
+                    AppleNotesSyncService.shared.showManagedDestination(in: workspace)
+                    workspace.refresh(thoroughly: true)
                     Task { await AppleNotesSyncService.shared.synchronizeOnActivation() }
                 }
             }

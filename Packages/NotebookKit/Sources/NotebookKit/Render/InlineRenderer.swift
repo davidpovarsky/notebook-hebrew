@@ -30,6 +30,8 @@ enum InlineRenderer {
                 result.addAttributes([.strikethroughStyle: NSUnderlineStyle.single.rawValue, .foregroundColor: Theme.textTertiary], range: span.content)
             case .highlight:
                 result.addAttribute(.backgroundColor, value: Theme.highlight, range: span.content)
+            case .richStyle(let rich):
+                RichStyleRenderer.apply(rich, to: result, range: span.content)
             case .code:
                 result.addAttributes([.font: NSFont.monospacedSystemFont(ofSize: font.pointSize * 0.9, weight: .regular), .backgroundColor: Theme.inlineCode,
                                       .writingDirection: NoteTextDirection.leftToRightEmbedding], range: span.content)
@@ -50,6 +52,7 @@ enum InlineRenderer {
                 break
             }
         }
+        RichStyleRenderer.applyCellParagraph(in: spans, to: result)
         let edits = markers.map { ($0, "") } + signs
         for (range, text) in edits.sorted(by: { $0.0.location > $1.0.location }) where range.upperBound <= result.length {
             result.replaceCharacters(in: range, with: text)
@@ -66,9 +69,11 @@ enum InlineRenderer {
         let range = NSRange(location: 0, length: units.count)
         var hidden = IndexSet()
         var signs: [(Int, String)] = []
-        for span in InlineParser.spans(in: units, range: range) {
+        let spans = InlineParser.spans(in: units, range: range)
+        for span in spans {
             let isPipe = span.kind == .escape && span.content.length == 1 && units[span.content.location] == 124
-            let shows = !isPipe && revealing.contains(span.range)
+            let isRich: Bool = { if case .richStyle = span.kind { return true }; return false }()
+            let shows = !isRich && !isPipe && revealing.contains(span.range)
             if case .replacement(let shown) = span.kind {
                 // The sign in the place of its first character, what is written next to the caret.
                 if !shows, shown.utf16.count == 1, span.range.upperBound <= units.count {
@@ -93,6 +98,8 @@ enum InlineRenderer {
                 result.addAttributes([.strikethroughStyle: NSUnderlineStyle.single.rawValue, .foregroundColor: Theme.textTertiary], range: span.content)
             case .highlight:
                 result.addAttribute(.backgroundColor, value: Theme.highlight, range: span.content)
+            case .richStyle(let rich):
+                RichStyleRenderer.apply(rich, to: result, range: span.content)
             case .code:
                 result.addAttributes([.font: NSFont.monospacedSystemFont(ofSize: font.pointSize * 0.9, weight: .regular), .backgroundColor: Theme.inlineCode,
                                       .writingDirection: NoteTextDirection.leftToRightEmbedding], range: span.content)
@@ -111,6 +118,7 @@ enum InlineRenderer {
         for index in 0..<max(0, units.count - 1) where units[index] == 92 && units[index + 1] == 124 && !hidden.contains(index) {
             if index == 0 || units[index - 1] != 92 { hidden.insert(index) }
         }
+        RichStyleRenderer.applyCellParagraph(in: spans, to: result)
         var map = [Int](repeating: 0, count: units.count + 1)
         var shown = 0
         for index in 0...units.count {

@@ -105,15 +105,17 @@ public struct NotesSyncPrepareRequest: Decodable, Sendable {
     public var manifest: [NotesSyncManifestItem]
     public var checkpoint: NotesSyncCheckpoint?
     public var trigger: NotesSyncTrigger?
+    public var captureFormat: String?
 
-    public init(manifest: [NotesSyncManifestItem], checkpoint: NotesSyncCheckpoint? = nil, trigger: NotesSyncTrigger? = nil) {
-        schemaVersion = 2; self.manifest = manifest; self.checkpoint = checkpoint; self.trigger = trigger
+    public init(manifest: [NotesSyncManifestItem], checkpoint: NotesSyncCheckpoint? = nil, trigger: NotesSyncTrigger? = nil, captureFormat: String? = nil) {
+        schemaVersion = 2; self.manifest = manifest; self.checkpoint = checkpoint; self.trigger = trigger; self.captureFormat = captureFormat
     }
 
-    enum CodingKeys: String, CodingKey { case schemaVersion, manifest, checkpoint, trigger, manifestJSON, checkpointJSON, triggerJSON }
+    enum CodingKeys: String, CodingKey { case schemaVersion, manifest, checkpoint, trigger, manifestJSON, checkpointJSON, triggerJSON, captureFormat }
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         schemaVersion = try values.decode(Int.self, forKey: .schemaVersion)
+        captureFormat = try values.decodeIfPresent(String.self, forKey: .captureFormat)
         if let text = try values.decodeIfPresent(String.self, forKey: .manifestJSON) {
             guard text.utf8.count <= 8 * 1024 * 1024 else { throw NotesSyncBatchError.invalidManifest }
             manifest = try JSONDecoder().decode([NotesSyncManifestItem].self, from: Data(text.utf8))
@@ -163,6 +165,8 @@ public struct NotesSyncBatchEnvelope: Codable, Sendable {
     public var checkpoint: NotesSyncCheckpoint
     public var receipt: NotesSyncEngine.Receipt?
     public var progress: NotesSyncProgress
+    /// Optional on old schema-2 envelopes. Bound to the reserved claim, not caller preference.
+    public var captureFormat: String? = nil
 }
 
 public enum NotesSyncBatchError: Error, LocalizedError {

@@ -57,7 +57,8 @@ extension Workspace {
         guard let folder = folderForNewNote else { return }
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true
-        panel.canChooseFiles = false
+        panel.canChooseFiles = true
+        panel.allowedContentTypes = [.folder, UTType(filenameExtension: "webarchive") ?? .data]
         panel.allowsMultipleSelection = true
         panel.prompt = String(localized: "Import", bundle: .module)
         panel.message = String(localized: "Choose the folder Notes made with File › Export as › Markdown. Its notes go into “\(place(of: folder))”, with their pictures and files.", bundle: .module)
@@ -84,7 +85,7 @@ struct AppleNotesImporter: ViewModifier {
     func body(content: Content) -> some View {
         content
             .fileImporter(isPresented: Binding(get: { workspace.appleNotesImportFolder != nil }, set: { if !$0 { workspace.appleNotesImportFolder = nil } }),
-                          allowedContentTypes: [.folder], allowsMultipleSelection: true) { result in
+                          allowedContentTypes: [.folder, UTType(filenameExtension: "webarchive") ?? .data], allowsMultipleSelection: true) { result in
                 guard case .success(let urls) = result, let folder else { return }
                 workspace.importFromAppleNotes(urls, into: folder)
             }

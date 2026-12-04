@@ -1,5 +1,6 @@
 import Foundation
 import NotesSyncKit
+import NotesRichImport
 
 /// App adapter: retains Notebook's existing Markdown converter and legacy export contract.
 /// Persistence, journal, batching and outbox have one implementation in the shared package.
@@ -94,7 +95,26 @@ actor AppleNotesSyncEngine {
         var result: [Note] = []
         for (item, selected) in zip(items, prepared.selectedEntries) {
             let basename = selected.exportBasename
-            guard basename == "nsync-" + Self.hash(Data(item.identity.utf8)),
+            guard basename == "nsync-" + Self.hash(Data(item.identity.utf8)) else { throw NotesSyncBatchError.invalidBatch }
+            // A separate explicit suffix prevents changing the interpretation of an old
+            // .md + .webarchive receipt when an interrupted legacy ACK is replayed.
+            if let rich = exports[basename + ".rich.webarchive"] {
+                guard prepared.captureFormat == "webarchive-v1",
+                      exports[basename + ".md"] == nil, exports[basename + ".webarchive"] == nil,
+                      !files.contains(where: { $0.name.hasPrefix(basename + "^") }) else {
+                    throw NotesSyncBatchError.invalidBatch
+                }
+                let converted = try NotesRichArchive.convert(rich.data)
+                let attached = converted.resources.map { Asset(path: $0.path, data: $0.data) }
+                guard attached.reduce(0, { $0 + $1.data.count }) <= 64 * 1024 * 1024 else {
+                    throw NotesSyncBatchError.invalidBatch
+                }
+                used.insert(rich.name)
+                result.append(Note(id: item.identity, title: item.title, folder: item.folder,
+                                   markdown: converted.markdown, assets: attached, legacyCreatedAt: item.createdAt))
+                continue
+            }
+            guard prepared.captureFormat != "webarchive-v1",
                   let markdown = exports[basename + ".md"],
                   markdown.data.count <= 8 * 1024 * 1024,
                   let text = String(data: markdown.data, encoding: .utf8) else { throw NotesSyncBatchError.missingExport }
