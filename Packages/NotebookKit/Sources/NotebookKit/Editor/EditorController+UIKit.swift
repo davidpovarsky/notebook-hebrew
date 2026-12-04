@@ -639,6 +639,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
                 return true
             }
         }
+        if let html = pasteboard.data(forPasteboardType: UTType.html.identifier), pasteRichHTML(html, at: target) { return true }
         if let string = pasteboard.string {
             pasteText(string, at: target)
             return true

@@ -69,4 +69,40 @@ final class RichNotesImportTests: XCTestCase {
         let urls=FileManager.default.enumerator(at:notes,includingPropertiesForKeys:nil)!.allObjects.compactMap{$0 as? URL}
         XCTAssertTrue(urls.contains{(try? Data(contentsOf:$0))==data})
     }
+
+    func testPartialLegacySessionRestartsSafelyWithFencedRichStart() async throws {
+        let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let notes=root.appendingPathComponent("Notes")
+        try FileManager.default.createDirectory(at:notes,withIntermediateDirectories:true)
+        defer { try? FileManager.default.removeItem(at:root) }
+        let engine=AppleNotesSyncEngine(destination:notes,stateFolder:root.appendingPathComponent("State"))
+        let manifest=(0..<3).map{NotesSyncManifestItem(sourceID:"note-\($0)",title:"QA \($0)",createdAt:"2026-12-01T01:00:0\($0)Z")}
+        let old=try await engine.prepareBatch(.init(manifest:manifest),batchSize:1)
+        let base=try XCTUnwrap(old.selectedEntries.first?.exportBasename)
+        let ack=try await engine.commitBatch(old,files:[.init(name:base+".md",data:Data("Old".utf8))])
+        XCTAssertEqual(ack.checkpoint.cursor,1)
+        let start=NotesSyncStartRequest(destinationID:"destination",requestID:UUID().uuidString,expiresAtUnix:Date().timeIntervalSince1970+60)
+        let rich=try await engine.prepareBatch(.init(manifest:manifest,checkpoint:ack.checkpoint,captureFormat:"webarchive-v1",start:start),batchSize:8)
+        XCTAssertNotEqual(rich.sessionID,old.sessionID)
+        XCTAssertEqual(rich.selectedEntries.count,3)
+        let data=try archive()
+        let files=rich.selectedEntries.map{AppleNotesSyncEngine.ExportFile(name:$0.exportBasename+".rich.webarchive",data:data)}
+        let result=try await engine.commitBatch(rich,files:files)
+        XCTAssertEqual(result.checkpoint.cursor,3)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath:notes.path).filter{$0.hasSuffix(".md")}.count,3)
+        let duplicate=try await engine.prepareBatch(.init(manifest:manifest,checkpoint:result.checkpoint,captureFormat:"webarchive-v1",start:start),batchSize:8)
+        XCTAssertEqual(duplicate.nextAction,"finish")
+        XCTAssertTrue(duplicate.selectedEntries.isEmpty)
+    }
+
+    @MainActor func testRichTableKeepsFirstRowUnstyledAsHeader() throws {
+        let result=try NotesRichArchive.convertHTML("<table><tr><td>א</td><td>ב</td></tr><tr><td>ג</td><td>ד</td></tr></table>")
+        let document=MarkdownParser.parse(result.markdown)
+        let block=try XCTUnwrap(document.blocks.first)
+        guard case .table(let alignments)=block.kind else { return XCTFail("table not recognized") }
+        let model=TableModel(text:result.markdown as NSString,lines:Array(document.lines[block.lines]),alignments:alignments)
+        XCTAssertFalse(model.hasHeader)
+        XCTAssertEqual(model.rows.map{$0.map(\.string)},[["א","ב"],["ג","ד"]])
+    }
+
 }

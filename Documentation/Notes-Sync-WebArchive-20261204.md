@@ -1,0 +1,13 @@
+# Apple Notes WebArchive-first import
+
+The archive-first shortcut obtains the WebArchive representation of the whole Note entity, rather than flattening its body to Markdown. The app reads the archive offline, converts supported HTML structure and CSS to native Markdown and bounded rich style markers, stores the original archive plus embedded resources without altering their bytes, and records converter limitations separately. This does not promise pixel-identical rendering or access to Apple Notes data absent from the export.
+
+The new transport explicitly requests captureFormat=webarchive-v1. It uses the existing journal, session/lease identity, commit acknowledgements and continuation machinery. The original Markdown/PDF transport remains available for compatibility. A legacy partial session can be retired and rebuilt in rich format only when no outstanding claim exists; stable note identity and the normal conflict rules apply. Do not reset the owner's journal or replace their files in bulk. On interrupted rich batches, recovery retains already committed data and uses bounded, smaller batches.
+
+The app's iOS start and continuation actions use the existing iTorahShortcutsKit notification bridge rather than opening the Shortcuts app. An owner-installed, enabled notification automation with immediate execution remains necessary on iPadOS. Diagnostic details are kept out of normal controls; a failed continuation notification must not turn an acknowledged commit into a failed commit. Manual archive import and self-contained HTML paste share the parser. Existing Apple Markdown direction wrappers are normalized without touching code fences.
+
+## Acceptance
+- Verify offline parsing of original user-supplied sample privately, including byte-for-byte raw archive and PNG, five links, RTL, colors/alpha, font sizes, and headerless table. Never commit private fixtures.
+- Automated Swift parser and native editor/import/sync tests; verify old Markdown and PDF behavior, duplicate requests, conflict preservation, partial migration.
+- Compile the exact candidate on iOS with the pinned SDK; sign and deliver only with a matching signed shortcut and verified distribution metadata.
+- Physical iPad acceptance: enable notification automation once, choose a representative note with attachments, compare source/rendered output, check editable native text and table, verify resume without opening Shortcuts; then run the 338-note inventory, including interruption/recovery and previously imported identities. Verify committed notes are visible, no duplicates, original files are retained, and acknowledgements agree with journal. Verify additional attachment types and unsupported/locked notes individually.

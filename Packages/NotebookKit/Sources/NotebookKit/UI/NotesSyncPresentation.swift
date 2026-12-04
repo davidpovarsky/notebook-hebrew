@@ -15,6 +15,8 @@ public final class NotesSyncPresentation {
     public private(set) var activityMessage: String?
     public private(set) var activityErrorCode: String?
     public var triggerMessage: String?
+    public var needsAutomationAttention = false
+    public var waitingForStart = false
     public var opensSettings = false
     public var automaticContinuation: Bool {
         didSet { UserDefaults.standard.set(automaticContinuation, forKey: Self.automationKey) }
@@ -24,6 +26,7 @@ public final class NotesSyncPresentation {
     }
 
     @ObservationIgnored public var authorizeContinuation: (@MainActor @Sendable () async throws -> Bool)?
+    @ObservationIgnored public var requestStart: (@MainActor @Sendable () async throws -> Void)?
     @ObservationIgnored public var requestContinuation: (@MainActor @Sendable (String, Int, String) async throws -> Void)?
     @ObservationIgnored public var cancelContinuation: (@MainActor @Sendable () async -> Void)?
     /// Set by the host. The reminder delegate consults it only for SDK-owned identifiers.
@@ -46,6 +49,8 @@ public final class NotesSyncPresentation {
             canResume: value.canResume, errorCode: value.errorCode.map { _ in "sync_needs_attention" },
             cancelRequested: value.cancelRequested)
         progress = snapshot
+        if !snapshot.isTerminal { waitingForStart = false }
+        if snapshot.phase == "exporting" || snapshot.phase == "committing" { needsAutomationAttention = false }
         #if os(iOS)
         await publish(snapshot)
         #endif
@@ -53,6 +58,7 @@ public final class NotesSyncPresentation {
 
     public func clearProgress() async {
         progress = nil
+        waitingForStart = false; needsAutomationAttention = false
         triggerMessage = nil
         activityMessage = nil
         activityErrorCode = nil
@@ -74,6 +80,29 @@ public final class NotesSyncPresentation {
         #if os(iOS)
         if let progress { await publish(progress, force: true) }
         #endif
+    }
+
+    /// A direct user tap authorizes the one-time notification permission.
+    /// No Shortcuts URL is opened by the ordinary iPad sync path.
+    public func startFromApp() async {
+        waitingForStart = true; needsAutomationAttention = false; triggerMessage = nil
+        do {
+            if !automaticContinuation { try await setAutomaticContinuation(true) }
+            guard let requestStart else { throw PresentationFailure.automation }
+            try await requestStart()
+        } catch {
+            waitingForStart = false; needsAutomationAttention = true; triggerMessage = error.localizedDescription
+        }
+    }
+
+    public func resumeFromApp(_ snapshot: NotesSyncViewState) async {
+        needsAutomationAttention = false; triggerMessage = nil
+        do {
+            if !automaticContinuation { try await setAutomaticContinuation(true) }
+            try await continueFrom(snapshot)
+        } catch {
+            needsAutomationAttention = true; triggerMessage = error.localizedDescription
+        }
     }
 
     public func continueFrom(_ snapshot: NotesSyncViewState, purpose: String = "resume") async throws {

@@ -66,7 +66,7 @@ enum AppleNotesImport {
     /// `target` says, and the first line goes when it is only the title again.
     static func convert(_ text: String, title: String, target: (String) -> Target?) -> String {
         let text = text.replacingOccurrences(of: "\r\n", with: "\n")
-        return withoutTitle(rewritingLinks(text, target), title: title)
+        return RichMarkdownStyle.normalizeAppleDirectionBlocks(withoutTitle(rewritingLinks(text, target), title: title))
     }
 
     /// `[text](address)` and `![text](address)` whose address `target` knows, rewritten: to notes as `[[links]]` or

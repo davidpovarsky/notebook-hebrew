@@ -79,4 +79,48 @@ public struct RichMarkdownStyle: Codable, Equatable, Sendable {
         }
         return output + rest
     }
+
+    /// Apple Markdown exports can contain bare div direction wrappers. Interpret
+    /// only these exact balanced wrappers, never arbitrary HTML or literal code.
+    public static func normalizeAppleDirectionBlocks(_ markdown: String) -> String {
+        guard markdown.contains("<div"), markdown.contains("dir="),
+              let opening = try? NSRegularExpression(pattern: #"^\s*<div\s+dir=["'](rtl|ltr|auto)["']\s*>\s*$"#),
+              let single = try? NSRegularExpression(pattern: #"^\s*<div\s+dir=["'](rtl|ltr|auto)["']\s*>(.*?)</div>\s*$"#),
+              let structural = try? NSRegularExpression(pattern: #"^\s*(?:#{1,6}\s+|[-+*]\s+(?:\[[ xX]\]\s+)?|\d+\.\s+|>\s*)"#) else { return markdown }
+        var directions = [String](), lines = [String](), fence: String?
+        func styled(_ line: String, _ direction: String) -> String {
+            let trim = line.trimmingCharacters(in: .whitespaces)
+            if trim.isEmpty || trim.hasPrefix("|") || trim.hasPrefix("![") || trim.hasPrefix("<span data-nb-style=") ||
+                trim == "---" || line.hasPrefix("    ") || line.hasPrefix("\t") { return line }
+            var style = Self(); style.paragraph = true; style.direction = direction
+            let ns = line as NSString
+            let prefix = structural.firstMatch(in:line, range:NSRange(location:0,length:ns.length))?.range.length ?? 0
+            return ns.substring(to:prefix) + style.wrap("") + ns.substring(from:prefix)
+        }
+        for line in markdown.components(separatedBy:"\n") {
+            let trim = line.trimmingCharacters(in: .whitespaces)
+            if let active = fence {
+                lines.append(line)
+                if trim.hasPrefix(active) { fence = nil }
+                continue
+            }
+            if trim.hasPrefix("```") || trim.hasPrefix("~~~") {
+                let character = trim.first!
+                fence = String(trim.prefix(while: { $0 == character }))
+                lines.append(line); continue
+            }
+            let ns = line as NSString, range = NSRange(location:0,length:ns.length)
+            if let match = single.firstMatch(in:line,range:range) {
+                lines.append(styled(ns.substring(with:match.range(at:2)),ns.substring(with:match.range(at:1))))
+            } else if let match = opening.firstMatch(in:line,range:range) {
+                directions.append(ns.substring(with:match.range(at:1)))
+            } else if trim == "</div>", !directions.isEmpty {
+                directions.removeLast()
+            } else {
+                lines.append(directions.last.map{styled(line,$0)} ?? line)
+            }
+        }
+        return directions.isEmpty ? lines.joined(separator:"\n") : markdown
+    }
+
 }

@@ -117,6 +117,14 @@ extension NotesSyncEngine {
         return try locked {
             var existing = try loadSession()
             try validateCheckpoint(request.checkpoint, ledger: existing)
+            if let start = request.start {
+                guard request.trigger == nil, request.captureFormat == "webarchive-v1", start.isValid(now: now) else {
+                    throw NotesSyncBatchError.unknownSession
+                }
+                if let saved = existing, saved.consumedTriggers[start.requestID] != nil {
+                    return envelope(saved, nextAction: saved.status == .completed ? "finish" : "wait", now: now)
+                }
+            }
             if let trigger = request.trigger {
                 guard trigger.schemaVersion == 2, ["resume", "nextBatch"].contains(trigger.purpose),
                       UUID(uuidString: trigger.requestID) != nil,
@@ -141,7 +149,10 @@ extension NotesSyncEngine {
                 return envelope(saved, nextAction: "finish", now: now)
             }
             if let saved = existing,
-               saved.status == .completed || (saved.status == .blocked && saved.errorCode == "sourceChanged" && saved.manifestRevision != revision) {
+               saved.status == .completed ||
+               (saved.captureFormat == nil && request.captureFormat == "webarchive-v1" &&
+                [.waitingNext, .retryableFailure].contains(saved.status)) ||
+               (saved.status == .blocked && saved.errorCode == "sourceChanged" && saved.manifestRevision != revision) {
                 try archiveSession(saved)
                 existing = nil
             }
@@ -169,6 +180,7 @@ extension NotesSyncEngine {
                 estimatedBytes += estimate
             }
             if let trigger = request.trigger { ledger.consumedTriggers[trigger.requestID] = ledger.leaseEpoch }
+            if let start = request.start { ledger.consumedTriggers[start.requestID] = ledger.leaseEpoch }
             ledger.updatedAt = now
             if selected.isEmpty {
                 ledger.status = ledger.committed.count == ledger.manifest.count ? .completed : .blocked
@@ -443,6 +455,10 @@ extension NotesSyncEngine {
         try locked {
             guard var ledger = try loadSession() else { throw NotesSyncBatchError.unknownSession }
             _ = try validate(prepared, ledger: ledger)
+            if let claim = ledger.claim, claim.captureFormat == "webarchive-v1" {
+                // A failed large batch is reduced only on an explicitly fenced recovery.
+                ledger.suggestedBatchSize = max(1, min(ledger.suggestedBatchSize, claim.items.count / 2))
+            }
             ledger.status = .retryableFailure
             ledger.errorCode = String(errorCode.prefix(80))
             ledger.updatedAt = now

@@ -100,15 +100,33 @@ public struct NotesSyncTrigger: Codable, Sendable {
     }
 }
 
+public struct NotesSyncStartRequest: Codable, Sendable {
+    public var schemaVersion = 2
+    public var purpose = "start"
+    public var destinationID: String
+    public var requestID: String
+    public var expiresAtUnix: Double
+    public init(destinationID: String, requestID: String, expiresAtUnix: Double) {
+        self.destinationID = destinationID; self.requestID = requestID; self.expiresAtUnix = expiresAtUnix
+    }
+    public func isValid(now: Date) -> Bool {
+        schemaVersion == 2 && purpose == "start" && UUID(uuidString: requestID) != nil &&
+        !destinationID.isEmpty && destinationID.utf8.count <= 256 &&
+        expiresAtUnix.isFinite && expiresAtUnix >= now.timeIntervalSince1970 &&
+        expiresAtUnix <= now.timeIntervalSince1970 + 15 * 60
+    }
+}
+
 public struct NotesSyncPrepareRequest: Decodable, Sendable {
     public var schemaVersion: Int
     public var manifest: [NotesSyncManifestItem]
     public var checkpoint: NotesSyncCheckpoint?
     public var trigger: NotesSyncTrigger?
     public var captureFormat: String?
+    public var start: NotesSyncStartRequest?
 
-    public init(manifest: [NotesSyncManifestItem], checkpoint: NotesSyncCheckpoint? = nil, trigger: NotesSyncTrigger? = nil, captureFormat: String? = nil) {
-        schemaVersion = 2; self.manifest = manifest; self.checkpoint = checkpoint; self.trigger = trigger; self.captureFormat = captureFormat
+    public init(manifest: [NotesSyncManifestItem], checkpoint: NotesSyncCheckpoint? = nil, trigger: NotesSyncTrigger? = nil, captureFormat: String? = nil, start: NotesSyncStartRequest? = nil) {
+        schemaVersion = 2; self.manifest = manifest; self.checkpoint = checkpoint; self.trigger = trigger; self.captureFormat = captureFormat; self.start = start
     }
 
     enum CodingKeys: String, CodingKey { case schemaVersion, manifest, checkpoint, trigger, manifestJSON, checkpointJSON, triggerJSON, captureFormat }
@@ -127,7 +145,12 @@ public struct NotesSyncPrepareRequest: Decodable, Sendable {
         }
         if let text = try values.decodeIfPresent(String.self, forKey: .triggerJSON), !text.isEmpty {
             guard text.utf8.count <= 64 * 1024 else { throw NotesSyncBatchError.unknownSession }
-            trigger = try JSONDecoder().decode(NotesSyncTrigger.self, from: Data(text.utf8))
+            let data = Data(text.utf8)
+            if let initial = try? JSONDecoder().decode(NotesSyncStartRequest.self, from: data), initial.purpose == "start" {
+                start = initial
+            } else {
+                trigger = try JSONDecoder().decode(NotesSyncTrigger.self, from: data)
+            }
         }
         if values.contains(.checkpoint), try !values.decodeNil(forKey: .checkpoint) {
             if let text = try? values.decode(String.self, forKey: .checkpoint) {
@@ -140,6 +163,7 @@ public struct NotesSyncPrepareRequest: Decodable, Sendable {
             let container = try values.nestedContainer(keyedBy: TriggerKeys.self, forKey: .trigger)
             if !container.allKeys.isEmpty { trigger = try values.decode(NotesSyncTrigger.self, forKey: .trigger) }
         }
+        guard start == nil || trigger == nil else { throw NotesSyncBatchError.unknownSession }
     }
     enum TriggerKeys: String, CodingKey { case schemaVersion, purpose, sessionID, leaseEpoch, requestID }
 }

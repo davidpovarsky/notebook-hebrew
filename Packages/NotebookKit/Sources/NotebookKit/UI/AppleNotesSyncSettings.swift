@@ -326,6 +326,13 @@ public struct AppleNotesSyncSettings: View {
     }
 
     @ViewBuilder private var statusView: some View {
+        if presentation.needsAutomationAttention {
+            Label(text("Sync needs attention"), systemImage: "exclamationmark.circle")
+                .foregroundStyle(.orange)
+        } else if presentation.waitingForStart {
+            Label(text("Synchronizing…"), systemImage: "clock")
+                .foregroundStyle(.secondary)
+        }
         if let progress = presentation.progress {
             HStack(spacing: 8) {
                 Image(systemName: progress.isStale ? "clock.badge.exclamationmark" : progress.symbol)
@@ -363,9 +370,13 @@ public struct AppleNotesSyncSettings: View {
             guard service.isSyncEnabled else { return }
             _ = try service.ensureDestination()
             service.showManagedDestination(in: workspace)
+            #if os(iOS)
+            await presentation.startFromApp()
+            #else
             openURL(shortcutURL) { accepted in
                 if !accepted { message = text("Install or update the Notes shortcut") }
             }
+            #endif
         }
     }
 
@@ -483,13 +494,11 @@ public struct AppleNotesSyncSettings: View {
     private func resume(_ progress: NotesSyncViewState) {
         perform {
             #if os(iOS)
-            if presentation.automaticContinuation {
-                try await presentation.continueFrom(progress)
-                return
-            }
-            #endif
+            await presentation.resumeFromApp(progress)
+            #else
             _ = try await service.resumeBatchSync(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
             openURL(shortcutURL)
+            #endif
         }
     }
     private func recoverBatch(_ control: BatchControl) {
@@ -497,7 +506,13 @@ public struct AppleNotesSyncSettings: View {
             guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }
             _ = try await service.recoverInterruptedBatch(sessionID: control.progress.sessionID, leaseEpoch: control.progress.leaseEpoch,
                                                           confirmedPreviousRunEnded: true)
-            if control.destination == service.destinationIdentifier { openURL(shortcutURL) }
+            if control.destination == service.destinationIdentifier {
+                #if os(iOS)
+                if let progress = presentation.progress { await presentation.resumeFromApp(progress) }
+                #else
+                openURL(shortcutURL)
+                #endif
+            }
         }
     }
     private func cancelBatch(_ control: BatchControl, confirmedEnded: Bool = false) {
@@ -517,7 +532,13 @@ public struct AppleNotesSyncSettings: View {
             guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }
             let progress = try await service.restartCancelledBatch(sessionID: control.progress.sessionID,
                 leaseEpoch: control.progress.leaseEpoch, confirmedRestart: true)
-            if progress.canResume, control.destination == service.destinationIdentifier { openURL(shortcutURL) }
+            if progress.canResume, control.destination == service.destinationIdentifier {
+                #if os(iOS)
+                if let snapshot = presentation.progress { await presentation.resumeFromApp(snapshot) }
+                #else
+                openURL(shortcutURL)
+                #endif
+            }
         }
     }
     private func refreshPending() async throws {

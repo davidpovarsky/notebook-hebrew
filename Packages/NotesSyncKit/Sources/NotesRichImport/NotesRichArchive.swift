@@ -94,6 +94,11 @@ public enum NotesRichArchive {
             markdown += "\n\n" + (isImage(asset.mime) ? "![]" : "![Attachment]") + "(" + asset.path + ")"
         }
         resources.append(Resource(path: "rich-assets/source.webarchive", data: archive, mime: "application/x-webarchive"))
+        if !converter.limitations.isEmpty {
+            let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+            let report = try encoder.encode(converter.limitations.sorted())
+            resources.append(Resource(path: "rich-assets/import-limitations.json", data: report, mime: "application/json"))
+        }
         guard markdown.utf8.count <= maximumHTMLBytes else { throw Failure.tooLarge }
         return Result(markdown: markdown, resources: resources, limitations: converter.limitations.sorted())
     }

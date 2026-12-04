@@ -84,4 +84,23 @@ final class NotesRichArchiveTests: XCTestCase {
         style.fontSize=1_000
         XCTAssertEqual(style.wrap("text"),"text")
     }
+
+    func testAppleMarkdownDirectionWrapperRetainsMarkdownAndLiteralCode() throws {
+        let original = """
+        <div dir="rtl">
+        # כותרת
+        **טקסט**
+        </div>
+        ```html
+        <div dir="rtl">literal</div>
+        ```
+        """
+        let rich = RichMarkdownStyle.normalizeAppleDirectionBlocks(original)
+        let plain = RichMarkdownStyle.plainMarkup(rich)
+        XCTAssertTrue(plain.hasPrefix("# כותרת\n**טקסט**"))
+        XCTAssertTrue(plain.contains("<div dir=\"rtl\">literal</div>"))
+        XCTAssertEqual(try styles(rich).filter{$0.paragraph==true && $0.direction=="rtl"}.count,2)
+        XCTAssertEqual(RichMarkdownStyle.normalizeAppleDirectionBlocks("<div dir=\"rtl\">\ntext"),"<div dir=\"rtl\">\ntext")
+    }
+
 }

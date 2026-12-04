@@ -561,6 +561,11 @@ public final class AppleNotesSyncService {
     func prepareBatchSync(payload: String) async throws -> String {
         let request = try Self.decodeBridge(NotesSyncPrepareRequest.self, payload: payload, limit: 12 * 1024 * 1024)
         try ensureDestinationForStart()
+        if let start = request.start {
+            guard start.destinationID == destinationIdentifier, start.isValid(now: Date()) else {
+                throw NotesSyncBatchError.unknownSession
+            }
+        }
         try beginSync(); defer { isRunning = false }
         let captured = try connection(configuration); defer { captured.access.stop() }
         do {
