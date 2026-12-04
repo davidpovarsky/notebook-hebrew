@@ -2,7 +2,7 @@ import XCTest
 @testable import NotebookKit
 
 final class NotebookShortcutDistributionTests: XCTestCase {
-    private let appBuild = 2026120302
+    private let appBuild = 2026120401
 
     private func encoded(_ change: (inout NotebookShortcutCatalog) -> Void = { _ in }) throws -> Data {
         var catalog = NotebookShortcutCatalog.bundled
@@ -45,7 +45,7 @@ final class NotebookShortcutDistributionTests: XCTestCase {
         let unsafe = [
             url.replacingOccurrences(of: "https:", with: "http:"),
             url.replacingOccurrences(of: "davidpovarsky/", with: "another-owner/"),
-            url.replacingOccurrences(of: "1df78577ebab53b30034e84b3fae376626d31f0b", with: "main"),
+            url.replacingOccurrences(of: "fe8a6723d991239c24bf8af03e3ede05bc329954", with: "main"),
             url.replacingOccurrences(of: "Releases/", with: "Releases/../"),
             url.replacingOccurrences(of: ".shortcut", with: ".unsigned.shortcut"),
             url.replacingOccurrences(of: "Notebook%20Notes%20Sync", with: "Notebook%2520Notes%2520Sync"),
@@ -60,7 +60,7 @@ final class NotebookShortcutDistributionTests: XCTestCase {
         let mutations: [(inout NotebookShortcutCatalog) -> Void] = [
             { $0.schemaVersion = 2 },
             { $0.bridgeContractVersion = 3 },
-            { $0.minimumAppBuild = 2026120303 },
+            { $0.minimumAppBuild = 2026120402 },
             { $0.maximumAppBuild = 2026120301 },
             { $0.minimumAppBuild = 0 }
         ]
@@ -97,7 +97,7 @@ final class NotebookShortcutDistributionTests: XCTestCase {
         XCTAssertTrue(service.accept(data))
         let accepted = service.catalog
         XCTAssertFalse(service.accept(Data("invalid json".utf8)))
-        XCTAssertFalse(service.accept(try encoded { $0.minimumAppBuild = 2026120401 }))
+        XCTAssertFalse(service.accept(try encoded { $0.minimumAppBuild = 2026120402 }))
         XCTAssertEqual(service.catalog, accepted)
         let restored = NotebookShortcutDistribution(defaults: defaults, appBuild: appBuild)
         XCTAssertEqual(restored.catalog, accepted)
