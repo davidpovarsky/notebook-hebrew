@@ -8,6 +8,7 @@ import UniformTypeIdentifiers
 public struct AppleNotesSyncSettings: View {
     let workspace: Workspace
     @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
     @State private var service = AppleNotesSyncService.shared
     @State private var presentation = NotesSyncPresentation.shared
     @State private var shortcuts = NotebookShortcutDistribution.shared
@@ -72,7 +73,7 @@ public struct AppleNotesSyncSettings: View {
                     set: { enabled in
                         perform {
                             try await service.setSyncEnabled(enabled)
-                            service.showManagedDestination(in: workspace)
+                            service.showDestination(in: workspace)
                             workspace.refresh()
                             try await refreshPending()
                         }
@@ -99,6 +100,22 @@ public struct AppleNotesSyncSettings: View {
                             syncControls
                         }
                         .padding(.vertical, 5)
+                    }
+                    if service.hasDestination, service.lastSync != nil || (presentation.progress?.committedCount ?? 0) > 0 {
+                        Button {
+                            guard let folder = service.showDestination(in: workspace) else {
+                                message = text("Choose a folder for imported notes.")
+                                return
+                            }
+                            workspace.refresh(thoroughly: true)
+                            workspace.openFolder(folder)
+                            #if os(iOS)
+                            dismiss()
+                            #endif
+                        } label: {
+                            Label(text("Show imported notes"), systemImage: "folder")
+                        }
+                        .accessibilityIdentifier("notesSync.showImported")
                     }
                     if outgoingClaim != nil, let claim = outgoingClaim, let destination = outboxDestination {
                         Button {
@@ -280,6 +297,15 @@ public struct AppleNotesSyncSettings: View {
                     .controlSize(.large)
                     .disabled(queues || service.isRunning || !service.hasDestination)
                     .accessibilityIdentifier("notesSync.resume")
+                    #if os(iOS)
+                    if presentation.automaticContinuation && !presentation.needsAutomationAttention {
+                        Button { perform { try await runResumeShortcut(progress) } } label: {
+                            Label(text("Run Notes shortcut directly"), systemImage: "arrow.up.forward.app")
+                        }
+                        .disabled(queues || service.isRunning || !service.hasDestination)
+                        .accessibilityIdentifier("notesSync.resumeDirect")
+                    }
+                    #endif
                 }
                 HStack(spacing: 12) {
                     if progress.phase != "paused" && !progress.isStale {
@@ -369,7 +395,7 @@ public struct AppleNotesSyncSettings: View {
         perform {
             guard service.isSyncEnabled else { return }
             _ = try service.ensureDestination()
-            service.showManagedDestination(in: workspace)
+            service.showDestination(in: workspace)
             #if os(iOS)
             await presentation.startFromApp()
             #else
@@ -492,26 +518,34 @@ public struct AppleNotesSyncSettings: View {
     }
 
     private func resume(_ progress: NotesSyncViewState) {
-        perform {
-            #if os(iOS)
+        perform { try await resumeUsingAvailableRoute(progress) }
+    }
+
+    private func resumeUsingAvailableRoute(_ progress: NotesSyncViewState) async throws {
+        #if os(iOS)
+        if presentation.automaticContinuation && !presentation.needsAutomationAttention {
             await presentation.resumeFromApp(progress)
-            #else
-            _ = try await service.resumeBatchSync(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
-            openURL(shortcutURL)
-            #endif
+            return
+        }
+        #endif
+        try await runResumeShortcut(progress)
+    }
+
+    private func runResumeShortcut(_ progress: NotesSyncViewState) async throws {
+        let route = try await service.manualResumeURL(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
+        openURL(route) { accepted in
+            if !accepted { message = text("Install or update the Notes shortcut") }
         }
     }
+
     private func recoverBatch(_ control: BatchControl) {
         perform {
             guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }
-            _ = try await service.recoverInterruptedBatch(sessionID: control.progress.sessionID, leaseEpoch: control.progress.leaseEpoch,
-                                                          confirmedPreviousRunEnded: true)
+            let recovered = try await service.recoverInterruptedBatch(sessionID: control.progress.sessionID,
+                leaseEpoch: control.progress.leaseEpoch, confirmedPreviousRunEnded: true)
             if control.destination == service.destinationIdentifier {
-                #if os(iOS)
-                if let progress = presentation.progress { await presentation.resumeFromApp(progress) }
-                #else
-                openURL(shortcutURL)
-                #endif
+                await presentation.update(recovered)
+                if let progress = presentation.progress { try await resumeUsingAvailableRoute(progress) }
             }
         }
     }
@@ -533,11 +567,8 @@ public struct AppleNotesSyncSettings: View {
             let progress = try await service.restartCancelledBatch(sessionID: control.progress.sessionID,
                 leaseEpoch: control.progress.leaseEpoch, confirmedRestart: true)
             if progress.canResume, control.destination == service.destinationIdentifier {
-                #if os(iOS)
-                if let snapshot = presentation.progress { await presentation.resumeFromApp(snapshot) }
-                #else
-                openURL(shortcutURL)
-                #endif
+                await presentation.update(progress)
+                if let snapshot = presentation.progress { try await resumeUsingAvailableRoute(snapshot) }
             }
         }
     }

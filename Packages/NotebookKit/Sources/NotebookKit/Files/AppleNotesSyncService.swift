@@ -228,19 +228,18 @@ public final class AppleNotesSyncService {
         _ = try ensureDestination()
     }
 
-    /// Register only the newly managed location, never another copy of an existing folder.
-    func showManagedDestination(in workspace: Workspace) {
-        guard hasDestination, let access = try? destinationAccess(configuration) else { return }
+    /// Keep the existing destination and make it available to the workspace reader.
+    @discardableResult
+    func showDestination(in workspace: Workspace) -> URL? {
+        guard hasDestination, let access = try? destinationAccess(configuration) else { return nil }
         defer { access.stop() }
+        let bookmark = configuration.managedDestinationName == nil ? configuration.destinationBookmark : nil
+        if bookmark != nil { LocationStore.startAccessing(access.url) }
         workspace.start()
         if workspace.location(containing: access.url) == nil {
-            if let bookmark = configuration.destinationBookmark, configuration.managedDestinationName == nil {
-                LocationStore.startAccessing(access.url)
-                workspace.addLocation(access.url, bookmark: bookmark)
-            } else {
-                workspace.addLocation(access.url)
-            }
+            workspace.addLocation(access.url, bookmark: bookmark)
         }
+        return access.url
     }
 
     public func chooseDestination(_ url: URL) throws {
@@ -525,6 +524,27 @@ public final class AppleNotesSyncService {
         return progress
     }
 
+    /// A user-initiated resume can run without the notification dispatcher. Bind
+    /// the shortcut input to the newly fenced session so an older request cannot take the batch.
+    func manualResumeURL(sessionID: String, leaseEpoch: Int) async throws -> URL {
+        let destination = destinationIdentifier
+        guard isSyncEnabled, leaseEpoch < Int.max else { throw NotesSyncBatchError.unknownSession }
+        let progress = try await resumeBatchSync(sessionID: sessionID, leaseEpoch: leaseEpoch)
+        guard destinationIdentifier == destination, progress.canResume else { throw NotesSyncBatchError.unknownSession }
+        let trigger = NotesSyncTrigger(purpose: "resume", sessionID: progress.sessionID,
+                                       leaseEpoch: progress.leaseEpoch, requestID: UUID().uuidString)
+        var url = URLComponents()
+        url.scheme = "shortcuts"
+        url.host = "run-shortcut"
+        url.queryItems = [
+            URLQueryItem(name: "name", value: "Notebook Notes Sync"),
+            URLQueryItem(name: "input", value: "text"),
+            URLQueryItem(name: "text", value: try Self.encodeBridge(trigger))
+        ]
+        guard let shortcutURL = url.url else { throw NotesSyncBatchError.invalidManifest }
+        return shortcutURL
+    }
+
     public func recoverInterruptedBatch(sessionID: String, leaseEpoch: Int, confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {
         let captured = try connection(configuration); defer { captured.access.stop() }
         let progress = try await captured.engine.recoverInterruptedBatch(sessionID: sessionID, leaseEpoch: leaseEpoch,
@@ -737,19 +757,19 @@ public struct AppleNotesSyncLifecycle: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .task {
-                AppleNotesSyncService.shared.showManagedDestination(in: workspace)
+                AppleNotesSyncService.shared.showDestination(in: workspace)
                 await AppleNotesSyncService.shared.synchronizeOnActivation()
             }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
                     workspace.saveAll()
-                    AppleNotesSyncService.shared.showManagedDestination(in: workspace)
+                    AppleNotesSyncService.shared.showDestination(in: workspace)
                     workspace.refresh(thoroughly: true)
                     Task { await AppleNotesSyncService.shared.synchronizeOnActivation() }
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: .appleNotesSyncDidChange)) { _ in
-                AppleNotesSyncService.shared.showManagedDestination(in: workspace)
+                AppleNotesSyncService.shared.showDestination(in: workspace)
                 workspace.refresh(thoroughly: true)
             }
     }
