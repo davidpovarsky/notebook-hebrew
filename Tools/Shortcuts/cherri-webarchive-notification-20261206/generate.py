@@ -46,17 +46,6 @@ def build():
         "WFTriggerUUID": p.uid("Notebook notification trigger"),
         "WFTriggerSerializedParameters": {
             "SelectedApps": {"BundleIdentifier": BUNDLE},
-            "Conditions": {
-                "WFSerializationType": "WFContentPredicateTableTemplate",
-                "Value": {
-                    "WFActionParameterFilterPrefix": 1,
-                    "WFActionParameterFilterTemplates": [
-                        {"Operator": 0, "Property": "Title", "Removable": True, "Values": {"Title": title}}
-                        for title in ("Notes sync", "סנכרון פתקים")
-                    ],
-                    "WFContentPredicateBoundedDate": False,
-                },
-            },
         },
     })
     workflow_xml = plistlib.dumps(workflow, fmt=plistlib.FMT_XML, sort_keys=False).decode()
@@ -76,6 +65,14 @@ def build():
 
     prefix = [
         p.condition("Notebook notification available", notification),
+        p.act("gettext", "Read Notebook notification title", WFTextActionText=p.tokens(action_property(notification, "Title"))),
+        p.condition("Outside English Notebook sync title", p.r("Read Notebook notification title"), 5,
+                    WFConditionalActionString="Notes sync"),
+        p.condition("Outside Hebrew Notebook sync title", p.r("Read Notebook notification title"), 5,
+                    WFConditionalActionString="סנכרון פתקים"),
+        p.act("output", "Leave unrelated Notebook notifications untouched"),
+        p.branch("Outside Hebrew Notebook sync title", 2),
+        p.branch("Outside English Notebook sync title", 2),
         p.condition("Notebook linked content available", associated_content),
         bridge(descriptor, receive_label, "receive", associated_content, removeNotification=True),
         p.act("setvariable", "Keep Notebook notification request", WFInput=p.attachment(received),
