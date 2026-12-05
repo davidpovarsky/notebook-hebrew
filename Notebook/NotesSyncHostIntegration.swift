@@ -100,7 +100,7 @@ enum NotesSyncHostIntegration {
         var payload = BridgePayload()
         payload.json = String(decoding: try JSONEncoder().encode(probe), as: UTF8.self)
         let row = try await iTorahHostBridge.submit(BridgeSubmission(action: "notebook.notes-sync.connection",
-            title: text("Notebook connection check"), delivery: .silent, sound: false, delay: 1, expiresAfter: 30,
+            title: text("Notebook connection check"), delivery: .silent, sound: false, delay: 1, expiresAfter: 65,
             shortcutRoute: .init(name: shortcutName, input: .json), payload: payload))
 
         do {
@@ -119,7 +119,8 @@ enum NotesSyncHostIntegration {
 
     private static func waitForRequest(_ id: String, until accepts: (BridgeRequest) -> Bool) async throws -> Bool {
         let clock = ContinuousClock()
-        let expires = clock.now.advanced(by: .seconds(25))
+        // Shortcuts may process the notification after iOS has delivered it.
+        let expires = clock.now.advanced(by: .seconds(55))
         let bridge = iTorahBridge.shared
         repeat {
             try Task.checkCancellation()
