@@ -5,7 +5,6 @@ import NotebookCapture
 import NotebookKit
 import NotesSyncKit
 import iTorahShortcutsKit
-import UserNotifications
 
 /// The only app-specific adapter. Storage, native associated content and notification lifecycle come from
 /// iTorahShortcutsKit at the pinned revision; the notebook's sync ledger still decides whether a batch may run.
@@ -91,16 +90,11 @@ enum NotesSyncHostIntegration {
     }
 
     private static func probeShortcutConnection() async throws -> NotesSyncPresentation.ShortcutConnection {
-        let center = UNUserNotificationCenter.current()
         let bridge = iTorahBridge.shared
-        var settings = await center.notificationSettings()
-        if settings.authorizationStatus == .notDetermined {
-            _ = try await bridge.requestAuthorization()
-            settings = await center.notificationSettings()
-        }
+        // The system prompts once and returns its stored decision on later visits.
+        let allowed = try await bridge.requestAuthorization()
         try Task.checkCancellation()
-        guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus),
-              settings.notificationCenterSetting != .disabled else { return .notificationsDisabled }
+        guard allowed else { return .notificationsDisabled }
 
         let probe = ConnectionProbe()
         var payload = BridgePayload()
