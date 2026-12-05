@@ -100,11 +100,11 @@ enum NotesSyncHostIntegration {
         var payload = BridgePayload()
         payload.json = String(decoding: try JSONEncoder().encode(probe), as: UTF8.self)
         let row = try await iTorahHostBridge.submit(BridgeSubmission(action: "notebook.notes-sync.connection",
-            title: text("Notebook connection check"), delivery: .silent, sound: false, delay: 1, expiresAfter: 65,
+            title: text("Notebook connection check"), delivery: .silent, sound: false, delay: 1, expiresAfter: 125,
             shortcutRoute: .init(name: shortcutName, input: .json), payload: payload))
 
         do {
-            let connected = try await waitForRequest(row.id) { row in
+            let connected = try await waitForRequest(row.id, timeout: .seconds(110)) { row in
                 guard row.status == "completed", let json = row.result?.json else { return false }
                 return (try? JSONDecoder().decode(ConnectionProbe.self, from: Data(json.utf8))) == probe
             }
@@ -117,10 +117,11 @@ enum NotesSyncHostIntegration {
         }
     }
 
-    private static func waitForRequest(_ id: String, until accepts: (BridgeRequest) -> Bool) async throws -> Bool {
+    private static func waitForRequest(_ id: String, timeout: Duration = .seconds(55),
+                                       until accepts: (BridgeRequest) -> Bool) async throws -> Bool {
         let clock = ContinuousClock()
         // Shortcuts may process the notification after iOS has delivered it.
-        let expires = clock.now.advanced(by: .seconds(55))
+        let expires = clock.now.advanced(by: timeout)
         let bridge = iTorahBridge.shared
         repeat {
             try Task.checkCancellation()
