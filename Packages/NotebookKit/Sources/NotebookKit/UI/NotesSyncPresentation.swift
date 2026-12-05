@@ -104,13 +104,14 @@ public final class NotesSyncPresentation {
 
     /// Keep the waiting state until the notification has been acknowledged by the shortcut.
     public func startFromApp() async {
+        guard !waitingForStart else { return }
         waitingForStart = true; needsAutomationAttention = false; triggerMessage = nil
+        defer { waitingForStart = false }
         do {
             if !automaticContinuation { try await setAutomaticContinuation(true) }
             guard let requestStart else { throw PresentationFailure.automation }
             try await requestStart()
         } catch {
-            waitingForStart = false
             switch error as? PresentationFailure {
             case .shortcutDidNotRespond: shortcutConnection = .noResponse
             case .notifications: shortcutConnection = .notificationsDisabled
