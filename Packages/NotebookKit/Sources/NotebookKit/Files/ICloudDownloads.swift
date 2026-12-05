@@ -54,6 +54,7 @@ final class ICloudDownloads {
     func download(_ url: URL) {
         let key = url.standardizedFileURL
         guard starting[key] == nil else { return }
+        if case .downloading = statuses[key] { return }
         starting[key] = .now.advanced(by: .seconds(6))
         statuses[key] = .downloading(nil)
         startPolling()

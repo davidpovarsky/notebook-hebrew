@@ -225,11 +225,13 @@ private struct ICloudDownloadAccessory: View {
                             .font(.caption)
                     }
                     .buttonStyle(.borderless)
+                } else {
+                    Text(String(localized: "Retry Download", bundle: .module))
+                        .font(.caption)
                 }
             }
         }
     }
-
 }
 
 extension FileNode {

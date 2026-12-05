@@ -1100,6 +1100,11 @@ public final class Workspace: NSObject {
             #endif
             return
         }
+        #if os(iOS)
+        if iCloudDownloads.status(for: target) == .failed {
+            iCloudDownloads.download(target)
+        }
+        #endif
         if target == currentURL {
             if focusTitle { editor.focusTitle() }
             return
