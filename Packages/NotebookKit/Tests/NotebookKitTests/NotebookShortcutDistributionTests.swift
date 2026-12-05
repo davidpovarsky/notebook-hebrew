@@ -13,7 +13,11 @@ final class NotebookShortcutDistributionTests: XCTestCase {
     func testBundledSignedDestinationsMatchManifestContract() throws {
         let catalog = try NotebookShortcutCatalog.decode(encoded(), appBuild: appBuild)
         XCTAssertEqual(catalog.entries.count, 2)
-        XCTAssertEqual(catalog.entry(for: .sync).installURL, catalog.entry(for: .sync).downloadURL)
+        let sync = catalog.entry(for: .sync)
+        XCTAssertEqual(sync.installURL, sync.downloadURL)
+        XCTAssertEqual(sync.version, "1.5.2-webarchive-notification-20261206")
+        XCTAssertEqual(sync.sha256, "bcdc3dfae7a1b2ffad54a09aa79479e5f80b63b74c7aedfae9ea48807ec7f076")
+        XCTAssertTrue(sync.downloadURL.path.contains("/975e9d748954783bf2f4ce2d5da22792f4dd0f4d/"))
         XCTAssertEqual(catalog.entry(for: .resume).name, "Notebook Notes Resume")
         XCTAssertTrue(NotebookShortcutCatalog.isOwnedDownload(catalog.entry(for: .resume).downloadURL, shortcut: .resume))
         XCTAssertFalse(NotebookShortcutCatalog.isOwnedDownload(catalog.entry(for: .resume).downloadURL, shortcut: .sync))
@@ -41,11 +45,13 @@ final class NotebookShortcutDistributionTests: XCTestCase {
     }
 
     func testDownloadMustBelongToPinnedSignedReleaseFile() {
-        let url = NotebookShortcutCatalog.bundled.entry(for: .sync).downloadURL.absoluteString
+        let download = NotebookShortcutCatalog.bundled.entry(for: .sync).downloadURL
+        let url = download.absoluteString
+        let revision = download.pathComponents[3]
         let unsafe = [
             url.replacingOccurrences(of: "https:", with: "http:"),
             url.replacingOccurrences(of: "davidpovarsky/", with: "another-owner/"),
-            url.replacingOccurrences(of: "fe8a6723d991239c24bf8af03e3ede05bc329954", with: "main"),
+            url.replacingOccurrences(of: revision, with: "main"),
             url.replacingOccurrences(of: "Releases/", with: "Releases/../"),
             url.replacingOccurrences(of: ".shortcut", with: ".unsigned.shortcut"),
             url.replacingOccurrences(of: "Notebook%20Notes%20Sync", with: "Notebook%2520Notes%2520Sync"),
@@ -103,6 +109,18 @@ final class NotebookShortcutDistributionTests: XCTestCase {
         XCTAssertEqual(restored.catalog, accepted)
         let incompatibleApp = NotebookShortcutDistribution(defaults: defaults, appBuild: 1)
         XCTAssertEqual(incompatibleApp.catalog, .bundled)
+    }
+
+    @MainActor func testUpgradeDoesNotUseThePreNotificationCatalogCache() throws {
+        let suite = "NotebookShortcutUpgradeTests." + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let previous = try encoded { $0.entries[0].version = "1.5.2-webarchive-20261204" }
+        defaults.set(previous, forKey: "NotebookShortcutDistribution.lastValid.v1")
+
+        let service = NotebookShortcutDistribution(defaults: defaults, appBuild: 2026120601)
+
+        XCTAssertEqual(service.catalog, .bundled)
     }
 
     @MainActor func testCompatibleRollbackDoesNotRequireNewAppBinary() throws {

@@ -145,6 +145,12 @@ public struct AppleNotesSyncSettings: View {
                     Link(destination: shortcuts.downloadURL(for: .sync)) {
                         Label(text("Download shortcut"), systemImage: "arrow.down.doc")
                     }
+                    if let file = shortcuts.bundledSyncFile {
+                        ShareLink(item: file) {
+                            Label(text("Share bundled shortcut"), systemImage: "square.and.arrow.up")
+                        }
+                        .accessibilityIdentifier("notesSync.shareBundledSync")
+                    }
                 }
                 Link(destination: shortcuts.installURL(for: .resume)) {
                     Label {
@@ -161,6 +167,10 @@ public struct AppleNotesSyncSettings: View {
                 }
             } header: {
                 Text(text("Install or update the Notes shortcut"))
+            } footer: {
+                #if os(iOS)
+                Text(text("After installing Notebook Notes Sync, enable its notification automation in Shortcuts."))
+                #endif
             }
 
             Section {
