@@ -2,6 +2,9 @@ import NotebookCapture
 import NotesSyncKit
 import SwiftUI
 import UniformTypeIdentifiers
+#if os(iOS)
+import UIKit
+#endif
 
 /// A compact native sync surface; advanced configuration and diagnostics live on a separate screen.
 /// Notes permissions and automations remain under user control.
@@ -9,6 +12,7 @@ public struct AppleNotesSyncSettings: View {
     let workspace: Workspace
     @Environment(\.openURL) private var openURL
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @State private var service = AppleNotesSyncService.shared
     @State private var presentation = NotesSyncPresentation.shared
     @State private var shortcuts = NotebookShortcutDistribution.shared
@@ -91,6 +95,10 @@ public struct AppleNotesSyncSettings: View {
                 }
             }
 
+            #if os(iOS)
+            Section { shortcutConnectionView }
+            #endif
+
             if service.isSyncEnabled || hasUnfinishedSession {
                 Section {
                     TimelineView(.periodic(from: .now, by: 15)) { _ in
@@ -167,10 +175,6 @@ public struct AppleNotesSyncSettings: View {
                 }
             } header: {
                 Text(text("Install or update the Notes shortcut"))
-            } footer: {
-                #if os(iOS)
-                Text(text("After installing Notebook Notes Sync, enable its notification automation in Shortcuts."))
-                #endif
             }
 
             Section {
@@ -187,6 +191,12 @@ public struct AppleNotesSyncSettings: View {
         .accessibilityIdentifier("notesSync.settings")
         .navigationTitle(text("Apple Notes Sync"))
         .task { await shortcuts.refresh() }
+        #if os(iOS)
+        .task { await presentation.checkShortcutConnection() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await presentation.checkShortcutConnection() } }
+        }
+        #endif
         .sheet(isPresented: $showingAdvanced) {
             NavigationStack { advancedSettings }
             #if os(macOS)
@@ -356,17 +366,53 @@ public struct AppleNotesSyncSettings: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .disabled(queues || service.isRunning || !service.isSyncEnabled)
+            .disabled(queues || service.isRunning || !service.isSyncEnabled || cannotStartWithShortcut)
             .accessibilityIdentifier("notesSync.start")
         }
     }
+
+    private var cannotStartWithShortcut: Bool {
+        #if os(iOS)
+        return presentation.shortcutConnection != .connected
+        #else
+        return false
+        #endif
+    }
+
+    #if os(iOS)
+    @ViewBuilder private var shortcutConnectionView: some View {
+        switch presentation.shortcutConnection {
+        case .unknown, .checking:
+            ProgressView(text("Checking shortcut connection…"))
+                .accessibilityIdentifier("notesSync.connectionChecking")
+        case .connected:
+            Label(text("Notes shortcut connected"), systemImage: "checkmark.circle")
+                .accessibilityIdentifier("notesSync.connectionReady")
+        case .notificationsDisabled:
+            Label(text("Allow notifications for Notebook"), systemImage: "bell.slash")
+            if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                Link(text("Open Notification Settings"), destination: url)
+                    .accessibilityIdentifier("notesSync.openNotificationSettings")
+            }
+        case .noResponse:
+            Label(text("The Notes shortcut did not respond."), systemImage: "exclamationmark.circle")
+            Link(text("Install Notebook Notes Sync"), destination: shortcuts.installURL(for: .sync))
+                .accessibilityIdentifier("notesSync.installAfterNoResponse")
+            Text(text("If it is already installed, check that its name is exactly Notebook Notes Sync and its notification automation is enabled in Shortcuts."))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        case .unavailable:
+            Label(text("Could not check the shortcut connection."), systemImage: "exclamationmark.circle")
+        }
+    }
+    #endif
 
     @ViewBuilder private var statusView: some View {
         if presentation.needsAutomationAttention {
             Label(text("Sync needs attention"), systemImage: "exclamationmark.circle")
                 .foregroundStyle(.orange)
         } else if presentation.waitingForStart {
-            Label(text("Synchronizing…"), systemImage: "clock")
+            Label(text("Waiting for the Notes shortcut…"), systemImage: "clock")
                 .foregroundStyle(.secondary)
         }
         if let progress = presentation.progress {
@@ -395,7 +441,7 @@ public struct AppleNotesSyncSettings: View {
                 LabeledContent(text("Notes needing attention"), value: deferred.formatted())
                     .foregroundStyle(.secondary)
             }
-        } else {
+        } else if !presentation.waitingForStart && !cannotStartWithShortcut {
             Label(text("Ready to sync"), systemImage: "checkmark.circle")
                 .font(.headline)
         }

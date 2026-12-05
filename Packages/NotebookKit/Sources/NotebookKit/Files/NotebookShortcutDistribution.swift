@@ -36,12 +36,12 @@ struct NotebookShortcutCatalog: Codable, Equatable {
 
     static let bundled = NotebookShortcutCatalog(
         schemaVersion: 1, bridgeContractVersion: supportedBridgeContractVersion,
-        minimumAppBuild: 2026120401, maximumAppBuild: nil,
+        minimumAppBuild: 2026120602, maximumAppBuild: nil,
         entries: [
-            Entry(id: .sync, name: NotebookShortcutID.sync.name, version: "1.5.2-webarchive-notification-20261206",
+            Entry(id: .sync, name: NotebookShortcutID.sync.name, version: "1.5.2-webarchive-connection-20261206",
                   iCloudURL: nil,
-                  downloadURL: URL(string: "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/975e9d748954783bf2f4ce2d5da22792f4dd0f4d/Tools/Shortcuts/Releases/1.5.2-webarchive-notification-20261206/Notebook%20Notes%20Sync.shortcut")!,
-                  sha256: "bcdc3dfae7a1b2ffad54a09aa79479e5f80b63b74c7aedfae9ea48807ec7f076"),
+                  downloadURL: URL(string: "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/b58fb2e9653654de218c45bcb68eccc98c638a7e/Tools/Shortcuts/Releases/1.5.2-webarchive-connection-20261206/Notebook%20Notes%20Sync.shortcut")!,
+                  sha256: "63d747ea40ab0cd96c983533a62fbd0bc0fb704f12b21a28ebe38c69bc37fce1"),
             Entry(id: .resume, name: NotebookShortcutID.resume.name, version: "1.5.2",
                   iCloudURL: nil,
                   downloadURL: URL(string: "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/a61b57512bd35696d5483d2ea52b52b970fb7d42/Tools/Shortcuts/Releases/1.5.2/Notebook%20Notes%20Resume.shortcut")!,
@@ -128,7 +128,7 @@ struct NotebookShortcutCatalog: Codable, Equatable {
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let appBuild: Int
     @ObservationIgnored private var refreshing = false
-    private static let cacheKey = "NotebookShortcutDistribution.lastValid.v2"
+    private static let cacheKey = "NotebookShortcutDistribution.lastValid.v3"
 
     init(defaults: UserDefaults = .standard,
          appBuild: Int = Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "") ?? 0) {

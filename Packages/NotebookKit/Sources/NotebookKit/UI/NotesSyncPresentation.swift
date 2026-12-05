@@ -17,6 +17,11 @@ public final class NotesSyncPresentation {
     public var triggerMessage: String?
     public var needsAutomationAttention = false
     public var waitingForStart = false
+    public private(set) var shortcutConnection: ShortcutConnection = .unknown
+
+    public enum ShortcutConnection: Equatable, Sendable {
+        case unknown, checking, connected, notificationsDisabled, noResponse, unavailable
+    }
     public var opensSettings = false
     public var automaticContinuation: Bool {
         didSet { UserDefaults.standard.set(automaticContinuation, forKey: Self.automationKey) }
@@ -26,6 +31,7 @@ public final class NotesSyncPresentation {
     }
 
     @ObservationIgnored public var authorizeContinuation: (@MainActor @Sendable () async throws -> Bool)?
+    @ObservationIgnored public var probeShortcutConnection: (@MainActor @Sendable () async throws -> ShortcutConnection)?
     @ObservationIgnored public var requestStart: (@MainActor @Sendable () async throws -> Void)?
     @ObservationIgnored public var requestContinuation: (@MainActor @Sendable (String, Int, String) async throws -> Void)?
     @ObservationIgnored public var cancelContinuation: (@MainActor @Sendable () async -> Void)?
@@ -82,8 +88,21 @@ public final class NotesSyncPresentation {
         #endif
     }
 
-    /// A direct user tap authorizes the one-time notification permission.
-    /// No Shortcuts URL is opened by the ordinary iPad sync path.
+    public func checkShortcutConnection() async {
+        guard shortcutConnection != .checking, let probeShortcutConnection else { return }
+        shortcutConnection = .checking
+        do {
+            let state = try await probeShortcutConnection()
+            try Task.checkCancellation()
+            shortcutConnection = state
+        } catch is CancellationError {
+            shortcutConnection = .unknown
+        } catch {
+            shortcutConnection = .unavailable
+        }
+    }
+
+    /// Keep the waiting state until the notification has been acknowledged by the shortcut.
     public func startFromApp() async {
         waitingForStart = true; needsAutomationAttention = false; triggerMessage = nil
         do {
@@ -91,7 +110,12 @@ public final class NotesSyncPresentation {
             guard let requestStart else { throw PresentationFailure.automation }
             try await requestStart()
         } catch {
-            waitingForStart = false; needsAutomationAttention = true; triggerMessage = error.localizedDescription
+            waitingForStart = false
+            switch error as? PresentationFailure {
+            case .shortcutDidNotRespond: shortcutConnection = .noResponse
+            case .notifications: shortcutConnection = .notificationsDisabled
+            default: needsAutomationAttention = true; triggerMessage = error.localizedDescription
+            }
         }
     }
 
@@ -161,11 +185,12 @@ public final class NotesSyncPresentation {
 
     nonisolated public static func text(_ key: String) -> String { String(localized: String.LocalizationValue(key), bundle: .module) }
     public enum PresentationFailure: Error, LocalizedError {
-        case automation, notifications
+        case automation, notifications, shortcutDidNotRespond
         public var errorDescription: String? {
             switch self {
             case .automation: NotesSyncPresentation.text("Set up the notification automation, or run the Notes shortcut directly.")
             case .notifications: NotesSyncPresentation.text("Allow notifications for Notebook in Settings to use automatic continuation.")
+            case .shortcutDidNotRespond: NotesSyncPresentation.text("The Notes shortcut did not respond.")
             }
         }
     }

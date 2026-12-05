@@ -5,6 +5,7 @@ import NotebookCapture
 import NotebookKit
 import NotesSyncKit
 import iTorahShortcutsKit
+import UserNotifications
 
 /// The only app-specific adapter. Storage, native associated content and notification lifecycle come from
 /// iTorahShortcutsKit at the pinned revision; the notebook's sync ledger still decides whether a batch may run.
@@ -16,6 +17,16 @@ enum NotesSyncHostIntegration {
     private static let shortcutName = "Notebook Notes Sync"
 
     private typealias TriggerReceipt = NotesSyncTriggerBudget.Receipt
+
+    private struct ConnectionProbe: Codable, Equatable {
+        let kind: String
+        let nonce: UUID
+
+        init() {
+            kind = "notebook-notes-connection-v1"
+            nonce = UUID()
+        }
+    }
 
     private struct TriggerRoute: Decodable {
         let schemaVersion: Int
@@ -40,6 +51,7 @@ enum NotesSyncHostIntegration {
         let presentation = NotesSyncPresentation.shared
         presentation.authorizeContinuation = { try await iTorahBridge.shared.requestAuthorization() }
         presentation.notificationPresentation = { await iTorahBridge.shared.presentationOptions(for: $0) }
+        presentation.probeShortcutConnection = { try await probeShortcutConnection() }
         presentation.requestStart = { try await requestStart() }
         presentation.requestContinuation = { try await request(sessionID: $0, leaseEpoch: $1, purpose: $2) }
         presentation.cancelContinuation = {
@@ -78,6 +90,53 @@ enum NotesSyncHostIntegration {
         }
     }
 
+    private static func probeShortcutConnection() async throws -> NotesSyncPresentation.ShortcutConnection {
+        let center = UNUserNotificationCenter.current()
+        let bridge = iTorahBridge.shared
+        var settings = await center.notificationSettings()
+        if settings.authorizationStatus == .notDetermined {
+            _ = try await bridge.requestAuthorization()
+            settings = await center.notificationSettings()
+        }
+        try Task.checkCancellation()
+        guard [.authorized, .provisional, .ephemeral].contains(settings.authorizationStatus),
+              settings.notificationCenterSetting != .disabled else { return .notificationsDisabled }
+
+        let probe = ConnectionProbe()
+        var payload = BridgePayload()
+        payload.json = String(decoding: try JSONEncoder().encode(probe), as: UTF8.self)
+        let row = try await iTorahHostBridge.submit(BridgeSubmission(action: "notebook.notes-sync.connection",
+            title: text("Notebook connection check"), delivery: .silent, sound: false, delay: 1, expiresAfter: 30,
+            shortcutRoute: .init(name: shortcutName, input: .json), payload: payload))
+
+        do {
+            let connected = try await waitForRequest(row.id) { row in
+                guard row.status == "completed", let json = row.result?.json else { return false }
+                return (try? JSONDecoder().decode(ConnectionProbe.self, from: Data(json.utf8))) == probe
+            }
+            if connected { return .connected }
+            _ = try? await bridge.cancel(id: row.id)
+            return .noResponse
+        } catch {
+            _ = try? await bridge.cancel(id: row.id)
+            throw error
+        }
+    }
+
+    private static func waitForRequest(_ id: String, until accepts: (BridgeRequest) -> Bool) async throws -> Bool {
+        let clock = ContinuousClock()
+        let expires = clock.now.advanced(by: .seconds(25))
+        let bridge = iTorahBridge.shared
+        repeat {
+            try Task.checkCancellation()
+            let row = try await bridge.request(id)
+            if accepts(row) { return true }
+            if ["completed", "cancelled", "failed", "send failed"].contains(row.status) { return false }
+            try await Task.sleep(for: .milliseconds(500))
+        } while clock.now < expires
+        return false
+    }
+
     private static func requestStart() async throws {
         let service = AppleNotesSyncService.shared
         let destination = service.destinationIdentifier
@@ -86,7 +145,7 @@ enum NotesSyncHostIntegration {
         let bridge = iTorahBridge.shared
         let now = Date()
         let rows = try await bridge.requests()
-        let outstanding = rows.contains { row in
+        let outstanding = rows.first { row in
             guard row.action == "notebook.notes-sync.start", row.expiresAt > now,
                   let json = row.payload.json,
                   let route = try? JSONDecoder().decode(NotesSyncStartRequest.self, from: Data(json.utf8)),
@@ -94,15 +153,22 @@ enum NotesSyncHostIntegration {
             return row.status == "scheduled" || (row.status == "acknowledged" && now.timeIntervalSince(row.createdAt) < 180)
         }
         guard service.destinationIdentifier == destination else { throw NotesSyncResumeError.openNotebook }
-        if outstanding { return }
-        var payload = BridgePayload()
-        let start = NotesSyncStartRequest(destinationID: destination, requestID: UUID().uuidString,
-                                          expiresAtUnix: now.timeIntervalSince1970 + 15 * 60)
-        payload.json = String(decoding: try JSONEncoder().encode(start), as: UTF8.self)
-        _ = try await iTorahHostBridge.submit(BridgeSubmission(action: "notebook.notes-sync.start",
-            title: text("Notes sync"), body: text("Ready to continue syncing your notes."), delivery: .silent,
-            sound: false, delay: 1, expiresAfter: 15 * 60,
-            shortcutRoute: .init(name: shortcutName, input: .json), payload: payload))
+        let row: BridgeRequest
+        if let outstanding {
+            row = outstanding
+        } else {
+            var payload = BridgePayload()
+            let start = NotesSyncStartRequest(destinationID: destination, requestID: UUID().uuidString,
+                                              expiresAtUnix: now.timeIntervalSince1970 + 15 * 60)
+            payload.json = String(decoding: try JSONEncoder().encode(start), as: UTF8.self)
+            row = try await iTorahHostBridge.submit(BridgeSubmission(action: "notebook.notes-sync.start",
+                title: text("Notes sync"), body: text("Ready to continue syncing your notes."), delivery: .silent,
+                sound: false, delay: 1, expiresAfter: 15 * 60,
+                shortcutRoute: .init(name: shortcutName, input: .json), payload: payload))
+        }
+        guard try await waitForRequest(row.id, until: { ["acknowledged", "completed"].contains($0.status) }) else {
+            throw NotesSyncPresentation.PresentationFailure.shortcutDidNotRespond
+        }
     }
 
     private static func receipts() -> [String: TriggerReceipt] {

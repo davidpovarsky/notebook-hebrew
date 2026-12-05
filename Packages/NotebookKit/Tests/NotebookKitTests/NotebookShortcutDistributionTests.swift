@@ -2,7 +2,7 @@ import XCTest
 @testable import NotebookKit
 
 final class NotebookShortcutDistributionTests: XCTestCase {
-    private let appBuild = 2026120401
+    private let appBuild = 2026120602
 
     private func encoded(_ change: (inout NotebookShortcutCatalog) -> Void = { _ in }) throws -> Data {
         var catalog = NotebookShortcutCatalog.bundled
@@ -15,9 +15,9 @@ final class NotebookShortcutDistributionTests: XCTestCase {
         XCTAssertEqual(catalog.entries.count, 2)
         let sync = catalog.entry(for: .sync)
         XCTAssertEqual(sync.installURL, sync.downloadURL)
-        XCTAssertEqual(sync.version, "1.5.2-webarchive-notification-20261206")
-        XCTAssertEqual(sync.sha256, "bcdc3dfae7a1b2ffad54a09aa79479e5f80b63b74c7aedfae9ea48807ec7f076")
-        XCTAssertTrue(sync.downloadURL.path.contains("/975e9d748954783bf2f4ce2d5da22792f4dd0f4d/"))
+        XCTAssertEqual(sync.version, "1.5.2-webarchive-connection-20261206")
+        XCTAssertEqual(sync.sha256, "63d747ea40ab0cd96c983533a62fbd0bc0fb704f12b21a28ebe38c69bc37fce1")
+        XCTAssertTrue(sync.downloadURL.path.contains("/b58fb2e9653654de218c45bcb68eccc98c638a7e/"))
         XCTAssertEqual(catalog.entry(for: .resume).name, "Notebook Notes Resume")
         XCTAssertTrue(NotebookShortcutCatalog.isOwnedDownload(catalog.entry(for: .resume).downloadURL, shortcut: .resume))
         XCTAssertFalse(NotebookShortcutCatalog.isOwnedDownload(catalog.entry(for: .resume).downloadURL, shortcut: .sync))
@@ -66,7 +66,7 @@ final class NotebookShortcutDistributionTests: XCTestCase {
         let mutations: [(inout NotebookShortcutCatalog) -> Void] = [
             { $0.schemaVersion = 2 },
             { $0.bridgeContractVersion = 3 },
-            { $0.minimumAppBuild = 2026120402 },
+            { $0.minimumAppBuild = 2026120603 },
             { $0.maximumAppBuild = 2026120301 },
             { $0.minimumAppBuild = 0 }
         ]
@@ -103,7 +103,7 @@ final class NotebookShortcutDistributionTests: XCTestCase {
         XCTAssertTrue(service.accept(data))
         let accepted = service.catalog
         XCTAssertFalse(service.accept(Data("invalid json".utf8)))
-        XCTAssertFalse(service.accept(try encoded { $0.minimumAppBuild = 2026120402 }))
+        XCTAssertFalse(service.accept(try encoded { $0.minimumAppBuild = 2026120603 }))
         XCTAssertEqual(service.catalog, accepted)
         let restored = NotebookShortcutDistribution(defaults: defaults, appBuild: appBuild)
         XCTAssertEqual(restored.catalog, accepted)
@@ -116,9 +116,9 @@ final class NotebookShortcutDistributionTests: XCTestCase {
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let previous = try encoded { $0.entries[0].version = "1.5.2-webarchive-20261204" }
-        defaults.set(previous, forKey: "NotebookShortcutDistribution.lastValid.v1")
+        defaults.set(previous, forKey: "NotebookShortcutDistribution.lastValid.v2")
 
-        let service = NotebookShortcutDistribution(defaults: defaults, appBuild: 2026120601)
+        let service = NotebookShortcutDistribution(defaults: defaults, appBuild: 2026120602)
 
         XCTAssertEqual(service.catalog, .bundled)
     }
