@@ -21,7 +21,7 @@ Cherri v2.3.1-p10r15-trigger-preview.1 built anew from 174bddee87313445c3ce16e2e
 - iPad Air 11-inch M4, iPadOS 27.2: actual import succeeded; two initial UI harness failures due to iPad editor title and sidebar cell selection were retained, before app connection. R3 reused the installed signed shortcut, enabled notification automation and passed HE/EN connection, 74.435 s, xcresult PASS.
 - Unified log on iPad: 2026-12-06 15:14:48.633 Mac time: Primitive connection receipt accepted; titleLanguage=he. 15:15:15.923: titleLanguage=en.
 - Unsigned archive PASS, App Intents registration metadata PASS. Signed IPA and four extensions verified. IPA 38,500,874 bytes SHA256 5de96076eb1e05b0be9c73fc90b9b16e4c69bbeb74f943ff1b0fd81011e1e59c. Embedded shortcut matches.
-- Apple validation and upload exit 0. App Store Connect upload f6d32038-926d-475c-b9f1-f9da9e4d3a21; processing still being observed.
+- Apple validation and upload exit 0. App Store Connect build/upload f6d32038-926d-475c-b9f1-f9da9e4d3a21 verified 2026-12-06 14:18:07.710232 UTC: COMPLETE / VALID / IN_BETA_TESTING, member of existing internal group בדיקה.
 - IPA and QA evidence archived with verified readback. QA evidence 4,758,000 bytes SHA256 a42733303be359f1f627067536419b22163d63f62628bac89dc0c1c9b63b4508. Signed xcarchive and zip preserved locally: encrypted archive upload hit Drive rateLimitExceeded twice; do not delete or duplicate the release.
 
 Physical iPad and actual 339-note export/import, rich attachments and locked/background continuation remain unverified. Do not reset user data. After TestFlight update, replace the old shortcut with the matching signed file and confirm its automation is enabled.
