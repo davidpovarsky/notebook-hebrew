@@ -39,7 +39,7 @@ for n,slug in [("Notebook Local QA 01 — English","qa-text"),("Notebook Local Q
  act("dictionary","QA entry "+slug,WFItems={"Value":{"WFDictionaryFieldValueItems":[field("index",v("Repeat Index")),field("exportBasename",slug)]},"WFSerializationType":"WFDictionaryFieldValue"}),
  act("appendvariable","QA select "+slug,WFInput=att(r("QA entry "+slug)),WFVariableName=arr),p.branch(label,2)])
 out.extend([p.branch("QA exact fixture folder",2),act("repeat.each",qa+" end",GroupingIdentifier=p.uid(qa+" group"),WFControlFlowMode=2),
- act("count","QA exact fixture count",WFInput=att(v(arr)),WFCountType="Items"),
+ act("count","QA exact fixture count",Input=att(v(arr)),WFCountType="Items"),
  act("gettext","QA count as text",WFTextActionText=t(r("QA exact fixture count"))),
  p.condition("QA exactly two fixtures",r("QA count as text"),4,WFConditionalActionString="2"),
  ("is.workflow.actions.getvariable",{"UUID":"EA7F2F96-606B-5C7E-BF14-B19031B2B317","WFVariable":att(v(arr))}),
