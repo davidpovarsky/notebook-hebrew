@@ -36,12 +36,12 @@ struct NotebookShortcutCatalog: Codable, Equatable {
 
     static let bundled = NotebookShortcutCatalog(
         schemaVersion: 1, bridgeContractVersion: supportedBridgeContractVersion,
-        minimumAppBuild: 2026120604, maximumAppBuild: nil,
+        minimumAppBuild: 2026120605, maximumAppBuild: nil,
         entries: [
-            Entry(id: .sync, name: NotebookShortcutID.sync.name, version: "1.5.2-webarchive-primitive-20261206",
+            Entry(id: .sync, name: NotebookShortcutID.sync.name, version: "1.5.2-webarchive-native-receive-20261206",
                   iCloudURL: nil,
-                  downloadURL: URL(string: "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/4b27f71717d9ff16a404aed94567e53c918677eb/Tools/Shortcuts/Releases/1.5.2-webarchive-primitive-20261206/Notebook%20Notes%20Sync.shortcut")!,
-                  sha256: "a9b7287d3c9d916bf0f61107d63320371a6053a7544b72527cec769902549882"),
+                  downloadURL: URL(string: "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/bd0db3755f1e46335ab571e4553a68d51eda00fd/Tools/Shortcuts/Releases/1.5.2-webarchive-native-receive-20261206/Notebook%20Notes%20Sync.shortcut")!,
+                  sha256: "8ca50c932f6e4b763f8137e4c33eaea51c06047b649c32c9484d72758fa434bb"),
             Entry(id: .resume, name: NotebookShortcutID.resume.name, version: "1.5.2",
                   iCloudURL: nil,
                   downloadURL: URL(string: "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/a61b57512bd35696d5483d2ea52b52b970fb7d42/Tools/Shortcuts/Releases/1.5.2/Notebook%20Notes%20Resume.shortcut")!,
