@@ -117,6 +117,42 @@ enum NotesSyncHostIntegration {
         }
     }
 
+    /// Complete only the uniquely matched, already-received app-owned transport request.
+    /// Shortcuts passes the immutable JSON string; no AppEntity is reserialized between actions.
+    static func finishNotification(_ payload: String?) async throws -> String {
+        guard let payload, let host = Bundle.main.bundleIdentifier,
+              !payload.isEmpty, payload.utf8.count <= 64 * 1024 else {
+            throw BridgeFailure.invalidInput
+        }
+        let bridge = iTorahBridge.shared
+        let rows = try await bridge.requests().filter { row in
+            NotesSyncTransportReceipt.matches(
+                payload: payload, storedPayload: row.payload.json, action: row.action,
+                sourceApp: row.sourceApp, hostBundleID: host, shortcutName: row.shortcutRoute?.name,
+                status: row.status, cleanup: row.cleanup)
+        }
+        guard rows.count == 1, let row = rows.first else { throw BridgeFailure.invalidRequest }
+        var result = BridgePayload()
+        if row.action == "notebook.notes-sync.connection" {
+            guard let probe = try? JSONDecoder().decode(ConnectionProbe.self, from: Data(payload.utf8)),
+                  probe.kind == "notebook-notes-connection-v1",
+                  row.expiresAt > Date() else { throw BridgeFailure.invalidInput }
+            result.json = row.payload.json
+        }
+        if row.status == "completed" {
+            guard row.result?.json == result.json else { throw BridgeFailure.invalidState }
+            return payload
+        }
+        do {
+            _ = try await bridge.complete(id: row.id, payload: result)
+        } catch {
+            // Repeated/concurrent receipt delivery must not change the result.
+            let current = try await bridge.request(row.id)
+            guard current.status == "completed", current.result?.json == result.json else { throw error }
+        }
+        return payload
+    }
+
     private static func waitForRequest(_ id: String, timeout: Duration = .seconds(55),
                                        until accepts: (BridgeRequest) -> Bool) async throws -> Bool {
         let clock = ContinuousClock()

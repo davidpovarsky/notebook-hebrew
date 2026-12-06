@@ -5,6 +5,7 @@ import NotesSyncKit
 public enum AppleNotesSyncAction: String, AppEnum {
     case importFiles, importFolder, importManifest, pendingChanges, acknowledgeChanges
     case prepareSync, commitSync, continueSync, checkpointSync, syncStatus, pauseSync, resumeSync, heartbeatSync
+    case finishNotification
     public static let typeDisplayRepresentation: TypeDisplayRepresentation = "Notes Sync Action"
     public static let caseDisplayRepresentations: [Self: DisplayRepresentation] = [
         .importFiles: "Import exported notes",
@@ -19,8 +20,32 @@ public enum AppleNotesSyncAction: String, AppEnum {
         .syncStatus: "Get note sync progress",
         .pauseSync: "Pause note sync",
         .resumeSync: "Resume note sync",
-        .heartbeatSync: "Update note sync progress"
+        .heartbeatSync: "Update note sync progress",
+        .finishNotification: "Confirm Notebook notification"
     ]
+}
+
+/// A receipt is scoped to an exact, already-received host notification.
+public enum NotesSyncTransportReceipt {
+    public static let actions: Set<String> = [
+        "notebook.notes-sync.connection", "notebook.notes-sync.start",
+        "notebook.notes-sync.resume", "notebook.notes-sync.nextBatch"
+    ]
+
+    public static func matches(payload: String, storedPayload: String?, action: String,
+                               sourceApp: String, hostBundleID: String, shortcutName: String?,
+                               status: String, cleanup: String) -> Bool {
+        guard !payload.isEmpty, payload.utf8.count <= 64 * 1024,
+              let storedPayload, storedPayload.utf8.count <= 64 * 1024,
+              actions.contains(action), !hostBundleID.isEmpty, sourceApp == hostBundleID,
+              shortcutName == "Notebook Notes Sync",
+              ["acknowledged", "completed"].contains(status),
+              ["removed", "kept"].contains(cleanup)
+        else { return false }
+        // The immutable route includes a unique request ID or connection nonce.
+        // Do not infer identity from a localized notification title or its age.
+        return Data(payload.utf8) == Data(storedPayload.utf8)
+    }
 }
 
 /// The sync service bridge stays in NotebookKit; the discoverable intent lives in the application target.
@@ -90,6 +115,9 @@ public enum AppleNotesSyncBridge {
         case .resumeSync:
             guard let payload else { throw NotesSyncBatchError.unknownSession }
             value = try await service.resumeBatchSyncJSON(payload: payload)
+        case .finishNotification:
+            // Only the iOS host owns the notification ledger and may complete a request.
+            throw NotesSyncBatchError.invalidManifest
         case .heartbeatSync:
             guard let payload else { throw NotesSyncBatchError.invalidBatch }
             value = try await service.heartbeatBatchSync(payload: payload)

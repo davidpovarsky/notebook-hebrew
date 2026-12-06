@@ -30,6 +30,9 @@ struct AppleNotesSyncIntent: AppIntent {
     public func perform() async throws -> some IntentResult & ReturnsValue<String> {
         #if os(iOS)
         NotesSyncHostIntegration.install()
+        if action == .finishNotification {
+            return .result(value: try await NotesSyncHostIntegration.finishNotification(payload))
+        }
         #endif
         return .result(value: try await AppleNotesSyncBridge.perform(action: action, files: files, payload: payload))
     }
