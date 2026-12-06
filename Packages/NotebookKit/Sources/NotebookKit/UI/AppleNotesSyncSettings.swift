@@ -395,14 +395,14 @@ public struct AppleNotesSyncSettings: View {
                     .accessibilityIdentifier("notesSync.openNotificationSettings")
             }
         case .unknown, .noResponse, .unavailable:
-            Label(text("The Notes shortcut did not respond."), systemImage: "exclamationmark.circle")
+            Label(text("Notes shortcut not connected"), systemImage: "exclamationmark.circle")
             Link(text("Install Notebook Notes Sync"), destination: shortcuts.installURL(for: .sync))
                 .accessibilityIdentifier("notesSync.installAfterNoResponse")
             Text(text("If it is already installed, check that its name is exactly Notebook Notes Sync and its notification automation is enabled in Shortcuts."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             Button(text("Check shortcut connection")) {
-                Task { await presentation.checkShortcutConnection() }
+                Task { await presentation.checkShortcutConnection(force: true) }
             }
         }
     }

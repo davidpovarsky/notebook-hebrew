@@ -37,13 +37,14 @@ public final class NotesSyncPresentation {
     @ObservationIgnored public var cancelContinuation: (@MainActor @Sendable () async -> Void)?
     /// Set by the host. The reminder delegate consults it only for SDK-owned identifiers.
     @ObservationIgnored public var notificationPresentation: (@MainActor @Sendable (UNNotification) async -> UNNotificationPresentationOptions?)?
-    @ObservationIgnored private var connectionProbeInFlight = false
+    @ObservationIgnored private var connectionProbeTask: Task<Void, Never>?
+    @ObservationIgnored private var connectionProbeID: UUID?
     @ObservationIgnored private var lastPublished: NotesSyncViewState?
     @ObservationIgnored private var lastPublishAt = Date.distantPast
     private static let automationKey = "NotesSync.notificationAutomation.enabled.v1"
     private static let activityKey = "NotesSync.liveActivity.enabled.v1"
 
-    private init() {
+    init() {
         automaticContinuation = UserDefaults.standard.bool(forKey: Self.automationKey)
         liveActivityEnabled = UserDefaults.standard.object(forKey: Self.activityKey) as? Bool ?? true
     }
@@ -89,25 +90,44 @@ public final class NotesSyncPresentation {
         #endif
     }
 
-    public func checkShortcutConnection() async {
-        guard !connectionProbeInFlight, let probeShortcutConnection else { return }
-        connectionProbeInFlight = true
-        defer { connectionProbeInFlight = false }
-        shortcutConnection = .checking
-        let deadline = Task { @MainActor in
-            do { try await Task.sleep(for: .seconds(5)) } catch { return }
-            if shortcutConnection == .checking { shortcutConnection = .noResponse }
-        }
-        defer { deadline.cancel() }
-        do {
-            let state = try await probeShortcutConnection()
-            try Task.checkCancellation()
-            shortcutConnection = state
-        } catch is CancellationError {
-            shortcutConnection = .noResponse
-        } catch {
+    public func checkShortcutConnection(force: Bool = false) async {
+        guard let probeShortcutConnection else {
             shortcutConnection = .unavailable
+            return
         }
+        if let existing = connectionProbeTask {
+            guard force else { return }
+            existing.cancel()
+        }
+        let id = UUID()
+        connectionProbeID = id
+        shortcutConnection = .checking
+        let task = Task { @MainActor [weak self] in
+            guard let self else { return }
+            let deadline = Task { @MainActor in
+                do { try await Task.sleep(for: .seconds(5)) } catch { return }
+                guard self.connectionProbeID == id, self.shortcutConnection == .checking else { return }
+                self.shortcutConnection = .noResponse
+            }
+            defer {
+                deadline.cancel()
+                if self.connectionProbeID == id {
+                    self.connectionProbeTask = nil
+                    self.connectionProbeID = nil
+                }
+            }
+            do {
+                let state = try await probeShortcutConnection()
+                try Task.checkCancellation()
+                guard self.connectionProbeID == id else { return }
+                self.shortcutConnection = state
+            } catch {
+                guard self.connectionProbeID == id else { return }
+                self.shortcutConnection = error is CancellationError ? .noResponse : .unavailable
+            }
+        }
+        connectionProbeTask = task
+        await task.value
     }
 
     /// Keep the waiting state until the notification has been acknowledged by the shortcut.
