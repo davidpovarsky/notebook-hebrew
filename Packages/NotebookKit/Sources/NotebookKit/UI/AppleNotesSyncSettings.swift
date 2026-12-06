@@ -175,6 +175,12 @@ public struct AppleNotesSyncSettings: View {
                 }
             } header: {
                 Text(text("Install or update the Notes shortcut"))
+            } footer: {
+                #if os(iOS)
+                Text(text("Notes sync sharing permission iOS"))
+                #else
+                Text(text("Notes sync sharing permission Mac"))
+                #endif
             }
 
             Section {
