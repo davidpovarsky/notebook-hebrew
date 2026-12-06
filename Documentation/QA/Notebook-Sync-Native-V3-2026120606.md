@@ -21,7 +21,7 @@ Unsigned SHA256 f54233a384a62467649936dfa98e5a7902d275d4b6ed2d72c5c5c969d31d0f47
 - Direct native receiver logs: 2026-12-06 17:13:17.664 Mac time, Native connection receipt accepted; titleLanguage=he. 17:13:49.369, titleLanguage=en. Thus not an old primitive receipt or just a connected UI assertion.
 - iOS archive and AppleNotesNotificationIntent metadata audit passed; IPA signature and five bundle identities verified. 38,506,720 bytes, SHA256 b14358e7a2af7b5c32fc7db821f02865f9c6dd27b5b19e0bbb916485b0cea8f4. Exact new shortcut embedded.
 - Encrypted archive verified readback: IPA 38,506,720 bytes; xcarchive ZIP 50,851,107 bytes SHA256 cff675af30f53c4eaea2baf891a8afdde47a57e23f4686d022c578cf472e5425; QA ZIP 2,985,148 bytes SHA256 02cad73542aa3908176904f36bb35096303d3acb661f182abe48ef049047eb8d. Local files retained.
-- Apple upload in progress at documentation checkpoint; final ASC receipt will be recorded when observed.
+- Apple validation and upload exited 0. App Store Connect build/upload e1bf1398-b3ab-4aed-a3fa-b505b45f0235 verified 2026-12-06 16:20:43.908014 UTC: COMPLETE / VALID / IN_BETA_TESTING, member of existing internal group בדיקה.
 
 ## Physical acceptance
 
