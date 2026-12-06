@@ -1,6 +1,7 @@
 #if os(iOS)
 import AppIntents
 import Foundation
+import OSLog
 import NotebookCapture
 import NotebookKit
 import NotesSyncKit
@@ -149,6 +150,13 @@ enum NotesSyncHostIntegration {
             // Repeated/concurrent receipt delivery must not change the result.
             let current = try await bridge.request(row.id)
             guard current.status == "completed", current.result?.json == result.json else { throw error }
+        }
+        // Fixed, non-personal diagnostic for proving the real localized automation branch.
+        if row.action == "notebook.notes-sync.connection" {
+            let language = row.title == "בדיקת חיבור למחברת" ? "he" :
+                (row.title == "Notebook connection check" ? "en" : "other")
+            Logger(subsystem: "com.davidpovarsky.NotebookHebrew", category: "NotesSyncTransport")
+                .notice("Primitive connection receipt accepted; titleLanguage=\(language, privacy: .public)")
         }
         return payload
     }
