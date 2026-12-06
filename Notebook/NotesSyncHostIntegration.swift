@@ -118,6 +118,45 @@ enum NotesSyncHostIntegration {
         }
     }
 
+    /// The first and only typed AppEntity input comes directly from Associated Content.
+    /// Never ask Shortcuts to project a deferred property or reserialize the entity.
+    static func receiveNotification(_ request: TriggerRequestEntity) async throws -> String {
+        guard request.id != TriggerRequestEntity.unboundID,
+              let host = Bundle.main.bundleIdentifier, request.sourceApp == host else {
+            throw BridgeFailure.missingLinkedContent
+        }
+        let bridge = iTorahBridge.shared
+        let original = try await bridge.request(request.id)
+        guard original.sourceApp == host,
+              NotesSyncTransportReceipt.actions.contains(original.action),
+              original.shortcutRoute?.name == shortcutName,
+              original.shortcutRoute?.input == .json,
+              let route = original.payload.json,
+              !route.isEmpty, route.utf8.count <= 64 * 1024 else {
+            throw BridgeFailure.invalidRequest
+        }
+        // Validate the connection nonce before acknowledging any request.
+        if original.action == "notebook.notes-sync.connection" {
+            guard let probe = try? JSONDecoder().decode(ConnectionProbe.self, from: Data(route.utf8)),
+                  probe.kind == "notebook-notes-connection-v1" else {
+                throw BridgeFailure.invalidPayload
+            }
+        }
+        // Receive enforces exact ID, due time, expiry, duplicate protection and notification cleanup.
+        let row = try await bridge.receive(id: original.id, remove: true)
+        if row.action == "notebook.notes-sync.connection" {
+            var receipt = BridgePayload()
+            receipt.json = route
+            _ = try await bridge.complete(id: row.id, payload: receipt)
+            let language = row.title == "בדיקת חיבור למחברת" ? "he" :
+                (row.title == "Notebook connection check" ? "en" : "other")
+            Logger(subsystem: "com.davidpovarsky.NotebookHebrew", category: "NotesSyncTransport")
+                .notice("Native connection receipt accepted; titleLanguage=\(language, privacy: .public)")
+        }
+        // For sync, the original durable batch/checkpoint path still owns completion.
+        return route
+    }
+
     /// Complete only the uniquely matched, already-received app-owned transport request.
     /// Shortcuts passes the immutable JSON string; no AppEntity is reserialized between actions.
     static func finishNotification(_ payload: String?) async throws -> String {

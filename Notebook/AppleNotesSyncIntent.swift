@@ -42,3 +42,26 @@ struct AppleNotesSyncIntent: AppIntent {
 // ActivityKit permits this intent to publish real sync progress while Shortcuts runs it.
 extension AppleNotesSyncIntent: LiveActivityIntent {}
 #endif
+
+
+#if os(iOS)
+/// Accept Associated Content directly and return a plain, host-validated route.
+struct AppleNotesNotificationIntent: AppIntent {
+    static let title: LocalizedStringResource = "Receive Notes sync notification"
+    static let description = IntentDescription("Receives an exact Notebook notification and confirms a connection or returns its sync request.")
+    static let supportedModes: IntentModes = .background
+
+    @Parameter(title: "Notification request", inputConnectionBehavior: .connectToPreviousIntentResult)
+    var request: TriggerRequestEntity
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Receive Notes sync notification \(\.$request)")
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        NotesSyncHostIntegration.install()
+        return .result(value: try await NotesSyncHostIntegration.receiveNotification(request))
+    }
+}
+#endif

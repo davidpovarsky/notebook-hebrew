@@ -15,6 +15,10 @@ assert a["fullyQualifiedTypeName"]=="Notebook.AppleNotesSyncIntent" and a["isDis
 assert set(p["name"] for p in a["parameters"])=={"action","files","payload"}
 assert any(a["actionIdentifier"]=="AppleNotesSyncIntent" for a in x["autoShortcuts"])
 assert any(action["identifier"]=="iTorahBridgeIntent" for action in acts), "Original SDK host intent missing"
+receiver=next(action for action in acts if action["identifier"]=="AppleNotesNotificationIntent")
+assert receiver["fullyQualifiedTypeName"]=="Notebook.AppleNotesNotificationIntent" and receiver["isDiscoverable"] and not receiver["openAppWhenRun"]
+assert set(p["name"] for p in receiver["parameters"])=={"request"}
+
 assert any("ResumeNotesSyncIntent" in action["identifier"] for action in acts) or b"ResumeNotesSyncIntent" in (f/"extract.actionsdata").read_bytes(), "Resume intent missing"
 phrases=[p["key"] for shortcut in x["autoShortcuts"] for p in shortcut["phraseTemplates"]]
 assert all("apple" not in p.casefold() for p in phrases), phrases
