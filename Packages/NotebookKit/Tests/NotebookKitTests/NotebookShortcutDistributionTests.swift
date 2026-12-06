@@ -2,7 +2,7 @@ import XCTest
 @testable import NotebookKit
 
 final class NotebookShortcutDistributionTests: XCTestCase {
-    private let appBuild = 2026120302
+    private let appBuild = 2026120602
 
     private func encoded(_ change: (inout NotebookShortcutCatalog) -> Void = { _ in }) throws -> Data {
         var catalog = NotebookShortcutCatalog.bundled
@@ -13,7 +13,11 @@ final class NotebookShortcutDistributionTests: XCTestCase {
     func testBundledSignedDestinationsMatchManifestContract() throws {
         let catalog = try NotebookShortcutCatalog.decode(encoded(), appBuild: appBuild)
         XCTAssertEqual(catalog.entries.count, 2)
-        XCTAssertEqual(catalog.entry(for: .sync).installURL, catalog.entry(for: .sync).downloadURL)
+        let sync = catalog.entry(for: .sync)
+        XCTAssertEqual(sync.installURL, sync.downloadURL)
+        XCTAssertEqual(sync.version, "1.5.2-webarchive-typed-20261206")
+        XCTAssertEqual(sync.sha256, "287d93e6f0a6ff1dac97b1945c130e42195caeb9af5d1b68879d43b5b02e5a0e")
+        XCTAssertTrue(sync.downloadURL.path.contains("/6dbf1cb5096892c9805c5fe82ee313457c9ca2ba/"))
         XCTAssertEqual(catalog.entry(for: .resume).name, "Notebook Notes Resume")
         XCTAssertTrue(NotebookShortcutCatalog.isOwnedDownload(catalog.entry(for: .resume).downloadURL, shortcut: .resume))
         XCTAssertFalse(NotebookShortcutCatalog.isOwnedDownload(catalog.entry(for: .resume).downloadURL, shortcut: .sync))
@@ -41,11 +45,13 @@ final class NotebookShortcutDistributionTests: XCTestCase {
     }
 
     func testDownloadMustBelongToPinnedSignedReleaseFile() {
-        let url = NotebookShortcutCatalog.bundled.entry(for: .sync).downloadURL.absoluteString
+        let download = NotebookShortcutCatalog.bundled.entry(for: .sync).downloadURL
+        let url = download.absoluteString
+        let revision = download.pathComponents[3]
         let unsafe = [
             url.replacingOccurrences(of: "https:", with: "http:"),
             url.replacingOccurrences(of: "davidpovarsky/", with: "another-owner/"),
-            url.replacingOccurrences(of: "1df78577ebab53b30034e84b3fae376626d31f0b", with: "main"),
+            url.replacingOccurrences(of: revision, with: "main"),
             url.replacingOccurrences(of: "Releases/", with: "Releases/../"),
             url.replacingOccurrences(of: ".shortcut", with: ".unsigned.shortcut"),
             url.replacingOccurrences(of: "Notebook%20Notes%20Sync", with: "Notebook%2520Notes%2520Sync"),
@@ -60,7 +66,7 @@ final class NotebookShortcutDistributionTests: XCTestCase {
         let mutations: [(inout NotebookShortcutCatalog) -> Void] = [
             { $0.schemaVersion = 2 },
             { $0.bridgeContractVersion = 3 },
-            { $0.minimumAppBuild = 2026120303 },
+            { $0.minimumAppBuild = 2026120603 },
             { $0.maximumAppBuild = 2026120301 },
             { $0.minimumAppBuild = 0 }
         ]
@@ -97,12 +103,24 @@ final class NotebookShortcutDistributionTests: XCTestCase {
         XCTAssertTrue(service.accept(data))
         let accepted = service.catalog
         XCTAssertFalse(service.accept(Data("invalid json".utf8)))
-        XCTAssertFalse(service.accept(try encoded { $0.minimumAppBuild = 2026120401 }))
+        XCTAssertFalse(service.accept(try encoded { $0.minimumAppBuild = 2026120603 }))
         XCTAssertEqual(service.catalog, accepted)
         let restored = NotebookShortcutDistribution(defaults: defaults, appBuild: appBuild)
         XCTAssertEqual(restored.catalog, accepted)
         let incompatibleApp = NotebookShortcutDistribution(defaults: defaults, appBuild: 1)
         XCTAssertEqual(incompatibleApp.catalog, .bundled)
+    }
+
+    @MainActor func testUpgradeDoesNotUseThePreNotificationCatalogCache() throws {
+        let suite = "NotebookShortcutUpgradeTests." + UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let previous = try encoded { $0.entries[0].version = "1.5.2-webarchive-20261204" }
+        defaults.set(previous, forKey: "NotebookShortcutDistribution.lastValid.v2")
+
+        let service = NotebookShortcutDistribution(defaults: defaults, appBuild: 2026120602)
+
+        XCTAssertEqual(service.catalog, .bundled)
     }
 
     @MainActor func testCompatibleRollbackDoesNotRequireNewAppBinary() throws {

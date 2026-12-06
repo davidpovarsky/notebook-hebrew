@@ -30,34 +30,38 @@ struct FileRow: View {
     var body: some View {
         // Hidden folders show dimmed, as hidden files in the Files app and the Finder.
         let dimmed = NotebookSettings.shared.dimsOtherFiles && kind != .folder && kind != .note || isHidden
-        Label {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(name)
-                    // At the largest text sizes a name goes on over a few lines, as in Files, rather than losing its
-                    // middle.
-                    .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
-                    .truncationMode(.middle)
-                    .foregroundStyle(dimmed || isInCloud || isQuiet ? .secondary : .primary)
-                if showsDetail, let detail {
-                    Text(detail)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+        HStack(spacing: 8) {
+            Label {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name)
+                        // Files shows more of the name at accessibility text sizes.
+                        .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+                        .truncationMode(.middle)
+                        .foregroundStyle(dimmed || downloadStatus != .local || isQuiet ? .secondary : .primary)
+                    if showsDetail, let detail {
+                        Text(detail)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
                 }
-            }
-        } icon: {
-            Group {
-                if let emoji = icon?.emoji {
-                    Text(emoji)
-                } else {
-                    Image(systemName: icon.flatMap { $0.symbol == nil ? nil : $0.shownSymbol } ?? symbol ?? kind.symbol)
-                        .foregroundStyle(tint)
+            } icon: {
+                Group {
+                    if let emoji = icon?.emoji {
+                        Text(emoji)
+                    } else {
+                        Image(systemName: icon.flatMap { $0.symbol == nil ? nil : $0.shownSymbol } ?? symbol ?? kind.symbol)
+                            .foregroundStyle(tint)
+                    }
                 }
+                .opacity(dimmed ? 0.5 : 1)
             }
-            .opacity(dimmed ? 0.5 : 1)
+            .accessibilityLabel(accessibilityName)
+            if kind != .folder {
+                ICloudDownloadAccessory(workspace: workspace, url: url, initiallyInCloud: isInCloud)
+            }
         }
         .badge(badge)
-        .accessibilityLabel(accessibilityName)
         // Folders on screen are read ahead, so opening one shows its files straight away.
         .onAppear { if kind == .folder { workspace.prefetch(url) } }
     }
@@ -66,16 +70,21 @@ struct FileRow: View {
         kind == .note ? workspace.reminder(for: url) : nil
     }
 
-    /// A reminder's bell, red once its time has passed, before the cloud of a file still in iCloud.
+    private var downloadStatus: ICloudDownloadStatus {
+        guard kind != .folder else { return .local }
+        return workspace.iCloudDownloads.status(for: url) ?? (isInCloud ? .remote : .local)
+    }
+
+    /// A reminder's bell, red once its time has passed.
     private var badge: Text? {
         if kind == .folder, let count { return Text(count, format: .number) }
         if let reminder { return Text(Image(systemName: reminder.date == nil ? "location.fill" : "bell.fill")).foregroundStyle(reminder.isOverdue ? Color.red : Color.secondary) }
-        return isInCloud ? Text(Image(systemName: "icloud.and.arrow.down")) : nil
+        return nil
     }
 
     private var accessibilityName: String {
         if let reminder { return String(localized: "\(name), reminder \(reminder.text)", bundle: .module) }
-        return isHidden ? String(localized: "\(name), hidden", bundle: .module) : isInCloud ? String(localized: "\(name), in iCloud", bundle: .module) : name
+        return isHidden ? String(localized: "\(name), hidden", bundle: .module) : downloadStatus == .remote ? String(localized: "\(name), in iCloud", bundle: .module) : name
     }
 
     private var tint: Color {
@@ -125,6 +134,106 @@ struct FileRow: View {
     }
 }
 
+private struct ICloudDownloadAccessory: View {
+    let workspace: Workspace
+    let url: URL
+    let initiallyInCloud: Bool
+    var allowsDownloadButton = true
+    @State private var observedCloudURL: URL?
+
+    var body: some View {
+        Group {
+            if downloadStatus != .local {
+                Spacer(minLength: 0)
+                downloadIndicator
+            }
+        }
+        .onAppear { updateCloudObservation() }
+        .onChange(of: cloudURL) { _, _ in updateCloudObservation() }
+        .onDisappear {
+            if let observedCloudURL { workspace.iCloudDownloads.stopObserving(observedCloudURL) }
+            observedCloudURL = nil
+        }
+    }
+
+    private var cloudURL: URL? {
+        guard initiallyInCloud || workspace.iCloudDownloads.status(for: url) != nil else { return nil }
+        return url
+    }
+
+    private var downloadStatus: ICloudDownloadStatus {
+        workspace.iCloudDownloads.status(for: url) ?? (initiallyInCloud ? .remote : .local)
+    }
+
+    private func updateCloudObservation() {
+        let next = cloudURL
+        guard next != observedCloudURL else { return }
+        if let observedCloudURL { workspace.iCloudDownloads.stopObserving(observedCloudURL) }
+        observedCloudURL = next
+        if let next { workspace.iCloudDownloads.observe(next) }
+    }
+
+    @ViewBuilder private var downloadIndicator: some View {
+        switch downloadStatus {
+        case .local:
+            EmptyView()
+        case .remote:
+            if allowsDownloadButton {
+                Button {
+                    workspace.iCloudDownloads.download(url)
+                } label: {
+                    Image(systemName: "icloud.and.arrow.down")
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(Text(String(localized: "Download from iCloud", bundle: .module)))
+            } else {
+                Image(systemName: "icloud.and.arrow.down")
+                    .accessibilityLabel(Text(String(localized: "In iCloud, not downloaded", bundle: .module)))
+            }
+        case .downloading(let fraction):
+            if let fraction {
+                HStack(spacing: 4) {
+                    ZStack {
+                        Circle().strokeBorder(.secondary.opacity(0.2), lineWidth: 2)
+                        Circle().trim(from: 0, to: CGFloat(fraction))
+                            .stroke(.tint, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                            .rotationEffect(.degrees(-90))
+                    }
+                    .frame(width: 16, height: 16)
+                    Text(fraction, format: .percent.precision(.fractionLength(0)))
+                        .monospacedDigit()
+                        .font(.caption2)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(String(localized: "Downloading from iCloud…", bundle: .module)))
+                .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
+            } else {
+                ProgressView()
+                    .controlSize(.small)
+                    .accessibilityLabel(Text(String(localized: "Downloading from iCloud…", bundle: .module)))
+            }
+        case .failed:
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(String(localized: "iCloud download failed", bundle: .module))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                if allowsDownloadButton {
+                    Button {
+                        workspace.iCloudDownloads.download(url)
+                    } label: {
+                        Label(String(localized: "Retry Download", bundle: .module), systemImage: "arrow.clockwise")
+                            .font(.caption)
+                    }
+                    .buttonStyle(.borderless)
+                } else {
+                    Text(String(localized: "Retry Download", bundle: .module))
+                        .font(.caption)
+                }
+            }
+        }
+    }
+}
+
 extension FileNode {
     /// A row for this file in a list.
     @MainActor
@@ -167,7 +276,9 @@ extension Workspace {
         // A favourite folder shows the look you gave it, else a star.
         let icon = kind == .folder && !isLocation ? folderIcon(for: url) : nil
         let symbol = isLocation ? (Location.isICloudDriveRoot(url) || url.path == Location.iCloudDrivePath ? "icloud" : "externaldrive") : favorite && kind == .folder && icon == nil ? "star" : nil
-        return FileRow(workspace: self, url: url, name: name, kind: kind, symbol: symbol, icon: icon, showsDetail: showsDetail)
+        let isInCloud = node(for: url, reading: false)?.isInCloud ?? false
+        return FileRow(workspace: self, url: url, name: name, kind: kind, isInCloud: isInCloud,
+                       symbol: symbol, icon: icon, showsDetail: showsDetail)
     }
 }
 
@@ -394,25 +505,31 @@ struct SearchResultsList: View {
     @ViewBuilder
     private func row(_ item: SearchItem) -> some View {
         if let kind = item.kind {
-            Label {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(item.title).lineLimit(1)
-                    if let snippet = item.snippet {
-                        Text(highlighted(snippet, matches: item.matches))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(2)
-                    } else if let place = item.place {
-                        Text(place).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+            HStack(spacing: 8) {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(item.title).lineLimit(1)
+                        if let snippet = item.snippet {
+                            Text(highlighted(snippet, matches: item.matches))
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(2)
+                        } else if let place = item.place {
+                            Text(place).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                    }
+                } icon: {
+                    // A folder as the sidebar shows it: its emoji, or its symbol in its colour.
+                    if let emoji = item.emoji {
+                        Text(emoji)
+                    } else {
+                        Image(systemName: item.isInCloud ? (item.symbol ?? kind.symbol) : item.image)
+                            .foregroundStyle(item.symbol != nil ? Color.secondary : item.folderIcon?.color?.color ?? Color.theme(kind.tint))
                     }
                 }
-            } icon: {
-                // A folder as the sidebar shows it: its emoji, or its symbol in its colour.
-                if let emoji = item.emoji {
-                    Text(emoji)
-                } else {
-                    Image(systemName: item.image)
-                        .foregroundStyle(item.symbol != nil ? Color.secondary : item.folderIcon?.color?.color ?? Color.theme(kind.tint))
+                if kind != .folder, let url = item.result.url {
+                    ICloudDownloadAccessory(workspace: workspace, url: url, initiallyInCloud: item.isInCloud,
+                                            allowsDownloadButton: false)
                 }
             }
             .contentShape(Rectangle())

@@ -33,6 +33,7 @@ let package = Package(
             dependencies: [
                 "NotebookCapture",
                 .product(name: "NotesSyncKit", package: "NotesSyncKit"),
+                .product(name: "NotesRichImport", package: "NotesSyncKit"),
                 .product(name: "BeautifulMermaid", package: "beautiful-mermaid-swift"),
                 .product(name: "SwiftMath", package: "SwiftMath"),
             ],
@@ -48,7 +49,7 @@ let package = Package(
         ),
         .testTarget(
             name: "NotebookKitTests",
-            dependencies: ["NotebookKit", "NotebookCapture", "NotebookTestSupport", .product(name: "NotesSyncKit", package: "NotesSyncKit")],
+            dependencies: ["NotebookKit", "NotebookCapture", "NotebookTestSupport", .product(name: "NotesSyncKit", package: "NotesSyncKit"), .product(name: "NotesRichImport", package: "NotesSyncKit")],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
     ]

@@ -1,4 +1,5 @@
 import Foundation
+import NotesRichImport
 
 /// Inline Markdown inside one line: emphasis by CommonMark's delimiter rules, code spans, links, images, Obsidian
 /// links and embeds, math, autolinks, footnote references and backslash escapes.
@@ -11,6 +12,35 @@ enum InlineParser {
         var result = parse(u, range, typing: typing)
         result.sort { $0.range.location < $1.range.location || ($0.range.location == $1.range.location && $0.range.length > $1.range.length) }
         return result
+    }
+
+    private static let richPrefix = Array(RichMarkdownStyle.prefix.utf16)
+    private static let richSuffix = Array(RichMarkdownStyle.suffix.utf16)
+
+    private static func richSpan(_ u: [UInt16], start: Int, end: Int) -> InlineSpan? {
+        let tokenStart = start + richPrefix.count
+        guard tokenStart < end, u[start..<tokenStart].elementsEqual(richPrefix) else { return nil }
+        let limit = min(end, tokenStart + RichMarkdownStyle.maximumTokenLength + 2)
+        guard let quote = (tokenStart..<limit).first(where: { u[$0] == 34 }),
+              quote + 1 < end, u[quote + 1] == 62,
+              let style = RichMarkdownStyle.decode(string(u, NSRange(location: tokenStart, length: quote - tokenStart))) else { return nil }
+        let contentStart = quote + 2
+        var close = contentStart
+        while close + richSuffix.count <= end {
+            if u[close] == 60 {
+                if u[close..<close + richSuffix.count].elementsEqual(richSuffix) {
+                    let finish = close + richSuffix.count
+                    return InlineSpan(kind: .richStyle(style),
+                        range: NSRange(location: start, length: finish - start),
+                        markers: [NSRange(location: start, length: contentStart - start), NSRange(location: close, length: richSuffix.count)],
+                        content: NSRange(location: contentStart, length: close - contentStart))
+                }
+                // The importer emits sibling spans, not nested or cross-line markup.
+                if close + richPrefix.count <= end, u[close..<close + richPrefix.count].elementsEqual(richPrefix) { return nil }
+            }
+            close += 1
+        }
+        return nil
     }
 
     private struct Delimiter {
@@ -132,7 +162,13 @@ enum InlineParser {
                     i += 1
                 }
 
-            case 60: // < autolink
+            case 60: // < autolink or the validated rich Markdown extension
+                if let span = richSpan(u, start: i, end: end) {
+                    spans.append(span)
+                    if span.content.length > 0 { spans.append(contentsOf: parse(u, span.content, typing: typing)) }
+                    i = span.range.upperBound
+                    continue
+                }
                 // An HTML comment: nothing in it is Markdown, and the `-->` that ends it is no arrow.
                 if i + 3 < end, u[i + 1] == 33, u[i + 2] == 45, u[i + 3] == 45 {
                     var j = i + 4

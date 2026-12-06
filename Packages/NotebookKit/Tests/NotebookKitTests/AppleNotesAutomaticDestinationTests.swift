@@ -174,6 +174,97 @@ final class AppleNotesAutomaticDestinationTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: try service.ensureDestination().appendingPathComponent("Folder/Subfolder/First.md").path))
     }
 
+    func testSavedBatchIsVisibleAndFencedManualResumeCompletes338WithoutDuplicates() async throws {
+        let f = try fixture()
+        defer { f.clean() }
+        let oldDestination = f.root.appendingPathComponent("Existing", isDirectory: true)
+        let library = f.root.appendingPathComponent("Library", isDirectory: true)
+        for directory in [oldDestination, library] {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        }
+        let priorLibrary = UserDefaults.standard.object(forKey: "NotebookLibrary")
+        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        defer { UserDefaults.standard.set(priorLibrary, forKey: "NotebookLibrary") }
+
+        let notes = (1...338).map {
+            NotesSyncManifestItem(sourceID: "note-\($0)", title: "Sample \($0)", folder: "Imported",
+                                  createdAt: "2026-12-01T04:00:00Z")
+        }
+        let manifest = String(decoding: try JSONEncoder().encode(notes), as: UTF8.self)
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        func prepare(_ service: AppleNotesSyncService, trigger: String = "") async throws -> (String, NotesSyncBatchEnvelope) {
+            let checkpoint = try await service.batchCheckpointJSON()
+            let data = try JSONSerialization.data(withJSONObject: [
+                "schemaVersion": 2, "manifestJSON": manifest, "checkpointJSON": checkpoint, "triggerJSON": trigger
+            ])
+            let result = try await service.prepareBatchSync(payload: String(decoding: data, as: UTF8.self))
+            return (result, try decoder.decode(NotesSyncBatchEnvelope.self, from: Data(result.utf8)))
+        }
+        func commit(_ service: AppleNotesSyncService, _ prepared: (String, NotesSyncBatchEnvelope)) async throws -> NotesSyncBatchEnvelope {
+            let files = prepared.1.selectedEntries.map { entry in
+                let contents = notes[entry.index - 1].title + "\n\nSaved content"
+                return AppleNotesSyncEngine.ExportFile(name: entry.exportBasename + ".md", data: Data(contents.utf8))
+            }
+            let result = try await service.commitBatchSync(payload: prepared.0, files: files)
+            return try decoder.decode(NotesSyncBatchEnvelope.self, from: Data(result.utf8))
+        }
+
+        let first = f.service()
+        try first.chooseDestination(oldDestination)
+        let firstBatch = try await prepare(first)
+        let firstAck = try await commit(first, firstBatch)
+        XCTAssertEqual(firstAck.checkpoint.cursor, 100)
+
+        let service = f.service()
+        let workspace = Workspace()
+        let shown = try XCTUnwrap(service.showDestination(in: workspace))
+        XCTAssertTrue(samePath(shown, oldDestination))
+        XCTAssertEqual(service.destinationIdentifier, first.destinationIdentifier)
+        workspace.openFolder(shown)
+        XCTAssertTrue(samePath(try XCTUnwrap(workspace.selectedFolder), oldDestination))
+        let imported = shown.appendingPathComponent("Imported", isDirectory: true)
+        await withCheckedContinuation { done in workspace.readFolders(to: imported, including: true) { done.resume() } }
+        XCTAssertEqual(workspace.node(for: imported, reading: false)?.children?.filter { $0.url.pathExtension == "md" }.count, 100)
+
+        let status = try await service.refreshBatchProgress()
+        let progress = try XCTUnwrap(status)
+        let url = try await service.manualResumeURL(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
+        let query = try XCTUnwrap(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
+        XCTAssertEqual(url.scheme, "shortcuts")
+        XCTAssertEqual(url.host, "run-shortcut")
+        XCTAssertEqual(query.first { $0.name == "name" }?.value, "Notebook Notes Sync")
+        XCTAssertEqual(query.first { $0.name == "input" }?.value, "text")
+        let route = try XCTUnwrap(query.first { $0.name == "text" }?.value)
+        let trigger = try decoder.decode(NotesSyncTrigger.self, from: Data(route.utf8))
+        XCTAssertEqual(trigger.sessionID, progress.sessionID)
+        XCTAssertEqual(trigger.leaseEpoch, progress.leaseEpoch + 1)
+
+        let old = NotesSyncTrigger(purpose: "nextBatch", sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch,
+                                   requestID: UUID().uuidString)
+        do {
+            _ = try await prepare(service, trigger: String(decoding: try JSONEncoder().encode(old), as: UTF8.self))
+            XCTFail("An older notification must not claim the manually resumed batch")
+        } catch NotesSyncBatchError.staleLease {}
+        let second = try await prepare(service, trigger: route)
+        let secondAck = try await commit(service, second)
+        XCTAssertEqual(secondAck.checkpoint.cursor, 200)
+        let replayed = try await commit(service, second)
+        XCTAssertEqual(replayed.checkpoint, secondAck.checkpoint)
+        for count in [300, 338] {
+            let prepared = try await prepare(service)
+            let ack = try await commit(service, prepared)
+            XCTAssertEqual(ack.checkpoint.cursor, count)
+        }
+
+        let completion = try await service.refreshBatchProgress()
+        XCTAssertEqual(completion?.status, .completed)
+        let files = try FileManager.default.contentsOfDirectory(at: imported, includingPropertiesForKeys: nil)
+            .filter { $0.pathExtension == "md" }
+        XCTAssertEqual(Set(files.map(\.lastPathComponent)), Set(notes.map { $0.title + ".md" }))
+        XCTAssertTrue(try String(contentsOf: XCTUnwrap(files.first), encoding: .utf8).contains("Saved content"))
+    }
+
     func testCorruptConfigurationDoesNotCreateANewDestination() async throws {
         let f = try fixture(); defer { f.clean() }
         let key = "AppleNotesSync.configuration.v1"

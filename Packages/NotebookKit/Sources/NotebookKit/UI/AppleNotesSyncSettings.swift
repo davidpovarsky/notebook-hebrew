@@ -2,12 +2,17 @@ import NotebookCapture
 import NotesSyncKit
 import SwiftUI
 import UniformTypeIdentifiers
+#if os(iOS)
+import UIKit
+#endif
 
 /// A compact native sync surface; advanced configuration and diagnostics live on a separate screen.
 /// Notes permissions and automations remain under user control.
 public struct AppleNotesSyncSettings: View {
     let workspace: Workspace
     @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @State private var service = AppleNotesSyncService.shared
     @State private var presentation = NotesSyncPresentation.shared
     @State private var shortcuts = NotebookShortcutDistribution.shared
@@ -72,7 +77,7 @@ public struct AppleNotesSyncSettings: View {
                     set: { enabled in
                         perform {
                             try await service.setSyncEnabled(enabled)
-                            service.showManagedDestination(in: workspace)
+                            service.showDestination(in: workspace)
                             workspace.refresh()
                             try await refreshPending()
                         }
@@ -90,6 +95,10 @@ public struct AppleNotesSyncSettings: View {
                 }
             }
 
+            #if os(iOS)
+            Section { shortcutConnectionView }
+            #endif
+
             if service.isSyncEnabled || hasUnfinishedSession {
                 Section {
                     TimelineView(.periodic(from: .now, by: 15)) { _ in
@@ -99,6 +108,22 @@ public struct AppleNotesSyncSettings: View {
                             syncControls
                         }
                         .padding(.vertical, 5)
+                    }
+                    if service.hasDestination, service.lastSync != nil || (presentation.progress?.committedCount ?? 0) > 0 {
+                        Button {
+                            guard let folder = service.showDestination(in: workspace) else {
+                                message = text("Choose a folder for imported notes.")
+                                return
+                            }
+                            workspace.refresh(thoroughly: true)
+                            workspace.openFolder(folder)
+                            #if os(iOS)
+                            dismiss()
+                            #endif
+                        } label: {
+                            Label(text("Show imported notes"), systemImage: "folder")
+                        }
+                        .accessibilityIdentifier("notesSync.showImported")
                     }
                     if outgoingClaim != nil, let claim = outgoingClaim, let destination = outboxDestination {
                         Button {
@@ -127,6 +152,12 @@ public struct AppleNotesSyncSettings: View {
                 .contextMenu {
                     Link(destination: shortcuts.downloadURL(for: .sync)) {
                         Label(text("Download shortcut"), systemImage: "arrow.down.doc")
+                    }
+                    if let file = shortcuts.bundledSyncFile {
+                        ShareLink(item: file) {
+                            Label(text("Share bundled shortcut"), systemImage: "square.and.arrow.up")
+                        }
+                        .accessibilityIdentifier("notesSync.shareBundledSync")
                     }
                 }
                 Link(destination: shortcuts.installURL(for: .resume)) {
@@ -160,6 +191,12 @@ public struct AppleNotesSyncSettings: View {
         .accessibilityIdentifier("notesSync.settings")
         .navigationTitle(text("Apple Notes Sync"))
         .task { await shortcuts.refresh() }
+        #if os(iOS)
+        .task { await presentation.checkShortcutConnection() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await presentation.checkShortcutConnection() } }
+        }
+        #endif
         .sheet(isPresented: $showingAdvanced) {
             NavigationStack { advancedSettings }
             #if os(macOS)
@@ -280,6 +317,15 @@ public struct AppleNotesSyncSettings: View {
                     .controlSize(.large)
                     .disabled(queues || service.isRunning || !service.hasDestination)
                     .accessibilityIdentifier("notesSync.resume")
+                    #if os(iOS)
+                    if presentation.automaticContinuation && !presentation.needsAutomationAttention {
+                        Button { perform { try await runResumeShortcut(progress) } } label: {
+                            Label(text("Run Notes shortcut directly"), systemImage: "arrow.up.forward.app")
+                        }
+                        .disabled(queues || service.isRunning || !service.hasDestination)
+                        .accessibilityIdentifier("notesSync.resumeDirect")
+                    }
+                    #endif
                 }
                 HStack(spacing: 12) {
                     if progress.phase != "paused" && !progress.isStale {
@@ -320,12 +366,56 @@ public struct AppleNotesSyncSettings: View {
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .disabled(queues || service.isRunning || !service.isSyncEnabled)
+            .disabled(queues || service.isRunning || !service.isSyncEnabled || cannotStartWithShortcut)
             .accessibilityIdentifier("notesSync.start")
         }
     }
 
+    private var cannotStartWithShortcut: Bool {
+        #if os(iOS)
+        return presentation.shortcutConnection != .connected
+        #else
+        return false
+        #endif
+    }
+
+    #if os(iOS)
+    @ViewBuilder private var shortcutConnectionView: some View {
+        switch presentation.shortcutConnection {
+        case .checking:
+            ProgressView(text("Checking shortcut connection…"))
+                .accessibilityIdentifier("notesSync.connectionChecking")
+        case .connected:
+            Label(text("Notes shortcut connected"), systemImage: "checkmark.circle")
+                .accessibilityIdentifier("notesSync.connectionReady")
+        case .notificationsDisabled:
+            Label(text("Allow notifications for Notebook"), systemImage: "bell.slash")
+            if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                Link(text("Open Notification Settings"), destination: url)
+                    .accessibilityIdentifier("notesSync.openNotificationSettings")
+            }
+        case .unknown, .noResponse, .unavailable:
+            Label(text("Notes shortcut not connected"), systemImage: "exclamationmark.circle")
+            Link(text("Install Notebook Notes Sync"), destination: shortcuts.installURL(for: .sync))
+                .accessibilityIdentifier("notesSync.installAfterNoResponse")
+            Text(text("If it is already installed, check that its name is exactly Notebook Notes Sync and its notification automation is enabled in Shortcuts."))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            Button(text("Check shortcut connection")) {
+                Task { await presentation.checkShortcutConnection(force: true) }
+            }
+        }
+    }
+    #endif
+
     @ViewBuilder private var statusView: some View {
+        if presentation.needsAutomationAttention {
+            Label(text("Sync needs attention"), systemImage: "exclamationmark.circle")
+                .foregroundStyle(.orange)
+        } else if presentation.waitingForStart {
+            Label(text("Waiting for the Notes shortcut…"), systemImage: "clock")
+                .foregroundStyle(.secondary)
+        }
         if let progress = presentation.progress {
             HStack(spacing: 8) {
                 Image(systemName: progress.isStale ? "clock.badge.exclamationmark" : progress.symbol)
@@ -352,7 +442,7 @@ public struct AppleNotesSyncSettings: View {
                 LabeledContent(text("Notes needing attention"), value: deferred.formatted())
                     .foregroundStyle(.secondary)
             }
-        } else {
+        } else if !presentation.waitingForStart && !cannotStartWithShortcut {
             Label(text("Ready to sync"), systemImage: "checkmark.circle")
                 .font(.headline)
         }
@@ -362,10 +452,14 @@ public struct AppleNotesSyncSettings: View {
         perform {
             guard service.isSyncEnabled else { return }
             _ = try service.ensureDestination()
-            service.showManagedDestination(in: workspace)
+            service.showDestination(in: workspace)
+            #if os(iOS)
+            await presentation.startFromApp()
+            #else
             openURL(shortcutURL) { accepted in
                 if !accepted { message = text("Install or update the Notes shortcut") }
             }
+            #endif
         }
     }
 
@@ -481,23 +575,35 @@ public struct AppleNotesSyncSettings: View {
     }
 
     private func resume(_ progress: NotesSyncViewState) {
-        perform {
-            #if os(iOS)
-            if presentation.automaticContinuation {
-                try await presentation.continueFrom(progress)
-                return
-            }
-            #endif
-            _ = try await service.resumeBatchSync(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
-            openURL(shortcutURL)
+        perform { try await resumeUsingAvailableRoute(progress) }
+    }
+
+    private func resumeUsingAvailableRoute(_ progress: NotesSyncViewState) async throws {
+        #if os(iOS)
+        if presentation.automaticContinuation && !presentation.needsAutomationAttention {
+            await presentation.resumeFromApp(progress)
+            return
+        }
+        #endif
+        try await runResumeShortcut(progress)
+    }
+
+    private func runResumeShortcut(_ progress: NotesSyncViewState) async throws {
+        let route = try await service.manualResumeURL(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
+        openURL(route) { accepted in
+            if !accepted { message = text("Install or update the Notes shortcut") }
         }
     }
+
     private func recoverBatch(_ control: BatchControl) {
         perform {
             guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }
-            _ = try await service.recoverInterruptedBatch(sessionID: control.progress.sessionID, leaseEpoch: control.progress.leaseEpoch,
-                                                          confirmedPreviousRunEnded: true)
-            if control.destination == service.destinationIdentifier { openURL(shortcutURL) }
+            let recovered = try await service.recoverInterruptedBatch(sessionID: control.progress.sessionID,
+                leaseEpoch: control.progress.leaseEpoch, confirmedPreviousRunEnded: true)
+            if control.destination == service.destinationIdentifier {
+                await presentation.update(recovered)
+                if let progress = presentation.progress { try await resumeUsingAvailableRoute(progress) }
+            }
         }
     }
     private func cancelBatch(_ control: BatchControl, confirmedEnded: Bool = false) {
@@ -517,7 +623,10 @@ public struct AppleNotesSyncSettings: View {
             guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }
             let progress = try await service.restartCancelledBatch(sessionID: control.progress.sessionID,
                 leaseEpoch: control.progress.leaseEpoch, confirmedRestart: true)
-            if progress.canResume, control.destination == service.destinationIdentifier { openURL(shortcutURL) }
+            if progress.canResume, control.destination == service.destinationIdentifier {
+                await presentation.update(progress)
+                if let snapshot = presentation.progress { try await resumeUsingAvailableRoute(snapshot) }
+            }
         }
     }
     private func refreshPending() async throws {

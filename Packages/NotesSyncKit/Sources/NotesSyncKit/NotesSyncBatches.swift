@@ -8,6 +8,7 @@ extension NotesSyncEngine {
         var selection: [NotesSyncSelectedEntry]
         var createdAt: Date
         var contentHash: String?
+        var captureFormat: String? = nil
     }
 
     struct BatchCommit: Codable {
@@ -37,6 +38,8 @@ extension NotesSyncEngine {
         // Missing in older schema-2 ledgers; nil means no cancellation request.
         var cancelRequested: Bool?
         var suggestedBatchSize = 100
+        /// Version of the capture used when this inventory was started.
+        var captureFormat: String? = nil
     }
 
     private var sessionURL: URL { stateFolder.appendingPathComponent("session-v2.json") }
@@ -86,7 +89,7 @@ extension NotesSyncEngine {
             nextAction: nextAction,
             checkpoint: NotesSyncCheckpoint(sessionID: ledger.sessionID, manifestRevision: ledger.manifestRevision,
                 cursor: ledger.committed.count, leaseEpoch: ledger.leaseEpoch, receiptID: ledger.lastReceiptID),
-            receipt: receipt, progress: progress(ledger, now: now))
+            receipt: receipt, progress: progress(ledger, now: now), captureFormat: ledger.claim?.captureFormat ?? ledger.captureFormat)
     }
 
     private func validateCheckpoint(_ checkpoint: NotesSyncCheckpoint?, ledger: SessionLedger?) throws {
@@ -102,7 +105,8 @@ extension NotesSyncEngine {
     /// Atomically reserves at most 100 identities. A second prepare gets no selection while any claim exists.
     /// An ordinal is only an ephemeral selector into this request's metadata; it is never the stored cursor.
     public func prepareBatch(_ request: NotesSyncPrepareRequest, batchSize: Int = 100, now: Date = Date()) throws -> NotesSyncBatchEnvelope {
-        guard request.schemaVersion == 2, request.manifest.count <= 25_000 else { throw NotesSyncBatchError.invalidManifest }
+        guard request.schemaVersion == 2, request.manifest.count <= 25_000,
+              request.captureFormat == nil || request.captureFormat == "webarchive-v1" else { throw NotesSyncBatchError.invalidManifest }
         let inventory = try request.manifest.map { try $0.validated() }
         guard Set(inventory.map(\.identity)).count == inventory.count else { throw NotesSyncBatchError.ambiguousIdentity }
         let canonical = inventory.sorted { $0.identity < $1.identity }
@@ -113,6 +117,14 @@ extension NotesSyncEngine {
         return try locked {
             var existing = try loadSession()
             try validateCheckpoint(request.checkpoint, ledger: existing)
+            if let start = request.start {
+                guard request.trigger == nil, request.captureFormat == "webarchive-v1", start.isValid(now: now) else {
+                    throw NotesSyncBatchError.unknownSession
+                }
+                if let saved = existing, saved.consumedTriggers[start.requestID] != nil {
+                    return envelope(saved, nextAction: saved.status == .completed ? "finish" : "wait", now: now)
+                }
+            }
             if let trigger = request.trigger {
                 guard trigger.schemaVersion == 2, ["resume", "nextBatch"].contains(trigger.purpose),
                       UUID(uuidString: trigger.requestID) != nil,
@@ -128,34 +140,47 @@ extension NotesSyncEngine {
             if let saved = existing, saved.status == .paused || saved.status == .cancelled || saved.cancelRequested == true {
                 return envelope(saved, nextAction: "wait", now: now)
             }
-            if let saved = existing, saved.status == .completed, saved.manifestRevision == revision {
+            if let saved = existing, saved.captureFormat == "webarchive-v1", request.captureFormat != saved.captureFormat {
+                // Never downgrade an archive-first session to the lossy legacy shortcut.
+                throw NotesSyncBatchError.invalidManifest
+            }
+            if let saved = existing, saved.status == .completed, saved.manifestRevision == revision,
+               (saved.captureFormat == request.captureFormat || request.trigger != nil) {
                 return envelope(saved, nextAction: "finish", now: now)
             }
             if let saved = existing,
-               saved.status == .completed || (saved.status == .blocked && saved.errorCode == "sourceChanged" && saved.manifestRevision != revision) {
+               saved.status == .completed ||
+               (saved.captureFormat == nil && request.captureFormat == "webarchive-v1" &&
+                [.waitingNext, .retryableFailure].contains(saved.status)) ||
+               (saved.status == .blocked && saved.errorCode == "sourceChanged" && saved.manifestRevision != revision) {
                 try archiveSession(saved)
                 existing = nil
             }
-            var ledger = existing ?? SessionLedger(sessionID: UUID().uuidString, manifestRevision: revision, manifest: canonical)
+            var ledger = existing ?? SessionLedger(sessionID: UUID().uuidString, manifestRevision: revision, manifest: canonical, captureFormat: request.captureFormat)
             if ledger.status == .blocked { return envelope(ledger, nextAction: "wait", now: now) }
             let current = Dictionary(uniqueKeysWithValues: inventory.enumerated().map { ($0.element.identity, ($0.offset + 1, $0.element)) })
             var selected: [NotesSyncManifestItem] = []
             var selection: [NotesSyncSelectedEntry] = []
             var estimatedBytes = 0
-            let maximum = min(100, max(1, min(batchSize, ledger.suggestedBatchSize)))
+            // Each rich archive is retained alongside its extracted assets, potentially
+            // twice the transport size. Use a bounded initial window; actual successful
+            // byte counts can shrink it further. Legacy batches remain unchanged.
+            let richCapture = request.captureFormat == "webarchive-v1"
+            let maximum = min(richCapture ? 8 : 100, max(1, min(batchSize, ledger.suggestedBatchSize)))
             for item in ledger.manifest where !ledger.committed.contains(item.identity) {
                 guard let (index, candidate) = current[item.identity], item.revision == candidate.revision else {
                     ledger.deferred[item.identity] = "sourceChanged"
                     continue
                 }
                 ledger.deferred.removeValue(forKey: item.identity)
-                let estimate = item.estimatedBytes ?? 256 * 1024
+                let estimate = item.estimatedBytes ?? (richCapture ? 4 * 1024 * 1024 : 256 * 1024)
                 if !selected.isEmpty && (selected.count >= maximum || estimatedBytes + estimate > 32 * 1024 * 1024) { break }
                 selected.append(item)
                 selection.append(NotesSyncSelectedEntry(index: index, exportBasename: "nsync-" + Self.hash(Data(item.identity.utf8))))
                 estimatedBytes += estimate
             }
             if let trigger = request.trigger { ledger.consumedTriggers[trigger.requestID] = ledger.leaseEpoch }
+            if let start = request.start { ledger.consumedTriggers[start.requestID] = ledger.leaseEpoch }
             ledger.updatedAt = now
             if selected.isEmpty {
                 ledger.status = ledger.committed.count == ledger.manifest.count ? .completed : .blocked
@@ -168,7 +193,7 @@ extension NotesSyncEngine {
             ledger.status = .exporting
             ledger.errorCode = nil
             ledger.claim = BatchClaim(batchID: UUID().uuidString, leaseEpoch: ledger.leaseEpoch,
-                items: selected, selection: selection, createdAt: now)
+                items: selected, selection: selection, createdAt: now, captureFormat: request.captureFormat)
             try storeSession(ledger)
             return envelope(ledger, nextAction: "export", selection: selection, now: now)
         }
@@ -179,7 +204,8 @@ extension NotesSyncEngine {
               envelope.manifestRevision == ledger.manifestRevision else { throw NotesSyncBatchError.unknownSession }
         guard envelope.leaseEpoch == ledger.leaseEpoch else { throw NotesSyncBatchError.staleLease }
         guard let claim = ledger.claim, envelope.batchID == claim.batchID,
-              claim.leaseEpoch == envelope.leaseEpoch, envelope.selectedEntries == claim.selection else {
+              claim.leaseEpoch == envelope.leaseEpoch, envelope.selectedEntries == claim.selection,
+              envelope.captureFormat == claim.captureFormat else {
             throw NotesSyncBatchError.invalidBatch
         }
         return claim
@@ -193,7 +219,8 @@ extension NotesSyncEngine {
                 guard envelope.sessionID == ledger.sessionID,
                       envelope.leaseEpoch == receipt.envelope.leaseEpoch,
                       envelope.manifestRevision == receipt.envelope.manifestRevision,
-                      envelope.selectedEntries == receipt.selection else { throw NotesSyncBatchError.invalidBatch }
+                      envelope.selectedEntries == receipt.selection,
+                      envelope.captureFormat == receipt.envelope.captureFormat else { throw NotesSyncBatchError.invalidBatch }
                 return receipt.items
             }
             return try validate(envelope, ledger: ledger).items
@@ -217,7 +244,8 @@ extension NotesSyncEngine {
                 guard committed.contentHash == contentHash,
                       committed.envelope.leaseEpoch == prepared.leaseEpoch,
                       committed.envelope.manifestRevision == prepared.manifestRevision,
-                      committed.selection == prepared.selectedEntries else { throw NotesSyncBatchError.changedReplay }
+                      committed.selection == prepared.selectedEntries,
+                      committed.envelope.captureFormat == prepared.captureFormat else { throw NotesSyncBatchError.changedReplay }
                 return committed.envelope
             }
             let claim = try validate(prepared, ledger: ledger)
@@ -257,7 +285,10 @@ extension NotesSyncEngine {
                 else if ledger.committed.count + ledger.deferred.count == ledger.manifest.count {
                     ledger.status = .blocked; ledger.errorCode = "sourceChanged"
                 } else { ledger.status = .waitingNext }
-                let result = envelope(ledger, nextAction: ledger.status == .completed ? "finish" : (ledger.status == .waitingNext ? "nextBatch" : "wait"), receipt: receipt, now: now)
+                var result = envelope(ledger, nextAction: ledger.status == .completed ? "finish" : (ledger.status == .waitingNext ? "nextBatch" : "wait"), receipt: receipt, now: now)
+                // A legacy session may be upgraded between batches. Preserve the exact
+                // capture format of this claim in its immutable ACK for replay.
+                result.captureFormat = claim.captureFormat
                 ledger.receipts[batchID] = BatchCommit(contentHash: contentHash, envelope: result, items: claim.items, selection: claim.selection)
                 try storeSession(ledger)
                 return result
@@ -424,6 +455,10 @@ extension NotesSyncEngine {
         try locked {
             guard var ledger = try loadSession() else { throw NotesSyncBatchError.unknownSession }
             _ = try validate(prepared, ledger: ledger)
+            if let claim = ledger.claim, claim.captureFormat == "webarchive-v1" {
+                // A failed large batch is reduced only on an explicitly fenced recovery.
+                ledger.suggestedBatchSize = max(1, min(ledger.suggestedBatchSize, claim.items.count / 2))
+            }
             ledger.status = .retryableFailure
             ledger.errorCode = String(errorCode.prefix(80))
             ledger.updatedAt = now

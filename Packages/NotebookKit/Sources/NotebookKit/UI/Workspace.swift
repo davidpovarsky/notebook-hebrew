@@ -9,6 +9,9 @@ import SwiftUI
 @MainActor
 @Observable
 public final class Workspace: NSObject {
+    #if os(iOS)
+    let iCloudDownloads = ICloudDownloads()
+    #endif
     public static let shared = Workspace()
 
     public private(set) var locations: [Location] = []
@@ -1097,6 +1100,11 @@ public final class Workspace: NSObject {
             #endif
             return
         }
+        #if os(iOS)
+        if iCloudDownloads.status(for: target) == .failed {
+            iCloudDownloads.download(target)
+        }
+        #endif
         if target == currentURL {
             if focusTitle { editor.focusTitle() }
             return
@@ -1114,7 +1122,11 @@ public final class Workspace: NSObject {
         keepPlace()
         leaveCurrentNote()
         if (try? target.resourceValues(forKeys: [.ubiquitousItemDownloadingStatusKey]).ubiquitousItemDownloadingStatus) == .notDownloaded {
+            #if os(iOS)
+            iCloudDownloads.download(target)
+            #else
             try? FileManager.default.startDownloadingUbiquitousItem(at: target)
+            #endif
         }
         currentURL = target
         selectedFolder = nil

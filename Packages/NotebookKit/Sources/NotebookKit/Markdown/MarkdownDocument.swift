@@ -1,4 +1,5 @@
 import Foundation
+import NotesRichImport
 
 /// A Markdown file read line by line, the way the editor needs it: every line knows what it is, which characters
 /// are Markdown punctuation and which are the text you read. Ranges count UTF-16 code units, as `NSString` does. An
@@ -313,6 +314,8 @@ public struct InlineSpan: Equatable {
         case strikethrough
         /// `==marked==` text.
         case highlight
+        /// Validated, versioned rich Markdown metadata, not executable HTML.
+        case richStyle(RichMarkdownStyle)
         case code
         case link(destination: String)
         case image(source: String, alt: String)

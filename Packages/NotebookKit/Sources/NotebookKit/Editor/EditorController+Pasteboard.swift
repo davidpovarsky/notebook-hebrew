@@ -4,6 +4,7 @@ import AppKit
 import UIKit
 #endif
 import UniformTypeIdentifiers
+import NotesRichImport
 
 /// Copy and paste as in Notes: a copied picture comes along as a picture, Markdown keeps its formatting, and pictures
 /// and files dropped or pasted in are stored next to the note in `.assets`, hidden from the Finder.
@@ -104,6 +105,7 @@ extension EditorController {
             return true
         }
 
+        if let html = pasteboard.data(forType: .html), pasteRichHTML(html, at: target) { return true }
         if let string = pasteboard.string(forType: .string) {
             pasteText(string, at: target)
             return true
@@ -254,6 +256,17 @@ extension EditorController {
     }
 
     /// Plain text, with its line breaks made Unix ones.
+    /// Preserve rich HTML text when its content is self-contained. Existing image and
+    /// file paste paths remain authoritative; unresolved attachments never replace them.
+    func pasteRichHTML(_ data: Data, at target: NSRange) -> Bool {
+        guard syntax == .markdown, data.count <= 512 * 1024,
+              let html = String(data: data, encoding: .utf8),
+              let converted = try? NotesRichArchive.convertHTML(html),
+              !converted.markdown.isEmpty, converted.limitations.isEmpty else { return false }
+        pasteText(converted.markdown, at: target)
+        return true
+    }
+
     func pasteText(_ string: String, at target: NSRange) {
         let normalized = string.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
         if pasteDocument(normalized, at: target) { return }

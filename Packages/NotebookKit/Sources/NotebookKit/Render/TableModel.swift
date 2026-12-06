@@ -45,10 +45,18 @@ final class TableModel {
         var maps: [[[Int]]] = []
         var signature = ""
         let grid = Self.fitsGrid(units, lines: lines, columns: alignments.count)
+        var headerless = false
         for line in lines where line.kind != .tableDelimiter {
             let slots = MarkdownParser.tableSlots(units, line.range)
             let cells = MarkdownParser.tableCells(units, line.range)
-            let isHeader = line.kind == .tableHeader
+            if rows.isEmpty, let first = cells.first {
+                let source = Array(text.substring(with: first).utf16)
+                headerless = InlineParser.spans(in: source, range: NSRange(location: 0, length: source.count)).contains {
+                    if case .richStyle(let style) = $0.kind { return style.tableHeaderless == true }
+                    return false
+                }
+            }
+            let isHeader = line.kind == .tableHeader && !headerless
             let rowIndex = rows.count
             var row: [NSAttributedString] = []
             var rowMaps: [[Int]] = []
@@ -76,7 +84,7 @@ final class TableModel {
         self.focus = grid ? focus : nil
         self.signature = signature + (focus.map { "\($0.row),\($0.column),\($0.revealing)" } ?? "")
         weights = []
-        hasHeader = true
+        hasHeader = !headerless
     }
 
     /// Whether a table is typed in as a grid: every row has as many cells as the table has columns. A row with more
@@ -171,12 +179,15 @@ final class TableModel {
         rows.map { row in
             row.enumerated().map { column, text in
                 let result = NSMutableAttributedString(attributedString: text)
-                let style = NSMutableParagraphStyle()
-                style.baseWritingDirection = .natural
-                switch columns[safe: column] ?? .leading {
-                case .leading: style.alignment = .natural
-                case .center: style.alignment = .center
-                case .trailing: style.alignment = .right
+                let imported = result.length > 0 ? result.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle : nil
+                let style = imported?.mutableCopy() as? NSMutableParagraphStyle ?? NSMutableParagraphStyle()
+                if imported == nil {
+                    style.baseWritingDirection = .natural
+                    switch columns[safe: column] ?? .leading {
+                    case .leading: style.alignment = .natural
+                    case .center: style.alignment = .center
+                    case .trailing: style.alignment = .right
+                    }
                 }
                 if result.length > 0 { result.addAttribute(.paragraphStyle, value: style, range: NSRange(location: 0, length: result.length)) }
                 return result
@@ -463,7 +474,8 @@ final class TableModel {
             let candidates = places.filter { $0 != offset }.map { ($0, point($0)) }
             let sameLine = candidates.filter { abs($0.1.y - current.y) < 1 && (right ? $0.1.x > current.x + 0.5 : $0.1.x < current.x - 0.5) }
             if let nearest = sameLine.min(by: { abs($0.1.x - current.x) < abs($1.1.x - current.x) }) { return nearest.0 }
-            let rtl = NoteTextDirection.firstStrong(in: text.string) == .rightToLeft
+            let explicit = text.length > 0 ? (text.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle)?.baseWritingDirection : nil
+            let rtl = (explicit == .rightToLeft || (explicit != .leftToRight && NoteTextDirection.firstStrong(in: text.string) == .rightToLeft))
             let forward = right != rtl
             let otherLines = candidates.filter { forward ? $0.1.y > current.y + 1 : $0.1.y < current.y - 1 }
             guard let nextY = otherLines.min(by: { abs($0.1.y - current.y) < abs($1.1.y - current.y) })?.1.y else { return nil }

@@ -36,12 +36,12 @@ struct NotebookShortcutCatalog: Codable, Equatable {
 
     static let bundled = NotebookShortcutCatalog(
         schemaVersion: 1, bridgeContractVersion: supportedBridgeContractVersion,
-        minimumAppBuild: 2026120301, maximumAppBuild: nil,
+        minimumAppBuild: 2026120602, maximumAppBuild: nil,
         entries: [
-            Entry(id: .sync, name: NotebookShortcutID.sync.name, version: "1.5.2-ipadfix3-20261203",
+            Entry(id: .sync, name: NotebookShortcutID.sync.name, version: "1.5.2-webarchive-typed-20261206",
                   iCloudURL: nil,
-                  downloadURL: URL(string: "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/1df78577ebab53b30034e84b3fae376626d31f0b/Tools/Shortcuts/Releases/1.5.2-ipadfix3-20261203/Notebook%20Notes%20Sync.shortcut")!,
-                  sha256: "8643e19a471b9c4d81c7fa76d33e121ddc48dfd9e609b9c6b030e2d18364c44f"),
+                  downloadURL: URL(string: "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/6dbf1cb5096892c9805c5fe82ee313457c9ca2ba/Tools/Shortcuts/Releases/1.5.2-webarchive-typed-20261206/Notebook%20Notes%20Sync.shortcut")!,
+                  sha256: "287d93e6f0a6ff1dac97b1945c130e42195caeb9af5d1b68879d43b5b02e5a0e"),
             Entry(id: .resume, name: NotebookShortcutID.resume.name, version: "1.5.2",
                   iCloudURL: nil,
                   downloadURL: URL(string: "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/a61b57512bd35696d5483d2ea52b52b970fb7d42/Tools/Shortcuts/Releases/1.5.2/Notebook%20Notes%20Resume.shortcut")!,
@@ -128,7 +128,7 @@ struct NotebookShortcutCatalog: Codable, Equatable {
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let appBuild: Int
     @ObservationIgnored private var refreshing = false
-    private static let cacheKey = "NotebookShortcutDistribution.lastValid.v1"
+    private static let cacheKey = "NotebookShortcutDistribution.lastValid.v3"
 
     init(defaults: UserDefaults = .standard,
          appBuild: Int = Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "") ?? 0) {
@@ -144,6 +144,11 @@ struct NotebookShortcutCatalog: Codable, Equatable {
 
     func installURL(for shortcut: NotebookShortcutID) -> URL { catalog.entry(for: shortcut).installURL }
     func downloadURL(for shortcut: NotebookShortcutID) -> URL { catalog.entry(for: shortcut).downloadURL }
+
+    /// Xcode copies the signed release into the main app's resource bundle.
+    var bundledSyncFile: URL? {
+        Bundle.main.url(forResource: NotebookShortcutID.sync.name, withExtension: "shortcut")
+    }
 
     /// Keep the last compatible catalog on a timeout, outage, bad URL, or incompatible release.
     func refresh() async {
