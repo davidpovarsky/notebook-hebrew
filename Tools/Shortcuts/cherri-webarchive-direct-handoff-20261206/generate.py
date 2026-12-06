@@ -9,6 +9,7 @@ S=importlib.util.spec_from_file_location("direct_repeat",D.parent/"cherri-webarc
 base=importlib.util.module_from_spec(S);S.loader.exec_module(base)
 p=base.p
 REMOVE={
+"77E076E7-9177-5353-9EB3-2B5F48D49C8C", # obsolete checkpoint folder; ledger is app-owned
 "F0AEC350-11BF-5C81-9835-F090095DA2E4", # batch ID used only for staging directory
 "0A5441C6-1DB6-5012-956D-9DDA7A96DC53", # create staging directory
 "9C260E3D-AA66-5FC2-AB71-F1F583172B7B", # diagnostic marker text
@@ -28,7 +29,8 @@ def build():
  base.validate(a)
  # Every other action, including connection, guard, heartbeat, commit and
  # continuation, remains identical to the previous generated candidate.
- assert len(a)==173
+ assert len(a)==172
+ assert not any("documentpicker" in i or i.endswith(".file.createfolder") for i,_ in a)
  for i,q in old:
   if q.get("UUID") not in REMOVE|{APPEND}:
    assert (i,q) in a
