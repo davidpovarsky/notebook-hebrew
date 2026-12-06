@@ -15,6 +15,12 @@ enum NotesSyncHostIntegration {
     private static var queuing = Set<String>()
     private static let receiptKey = "NotesSync.triggerReceipts.v2"
     private static let shortcutName = "Notebook Notes Sync"
+    // The old installed workflows filter by their former titles. A new request
+    // must never be claimed by an older automation after a Shortcuts Replace.
+    private static let probeTitle = "Notebook connection verification v3"
+    private static let probeTitles: Set<String> = ["Notebook connection verification v3", "בדיקת חיבור למחברת v3"]
+    private static let syncTitle = "Notebook sync request v3"
+    private static let syncTitles: Set<String> = ["Notebook sync request v3", "בקשת סנכרון מחברת v3", "Notes sync", "סנכרון פתקים"]
 
     private typealias TriggerReceipt = NotesSyncTriggerBudget.Receipt
 
@@ -23,7 +29,7 @@ enum NotesSyncHostIntegration {
         let nonce: UUID
 
         init() {
-            kind = "notebook-notes-connection-v1"
+            kind = "notebook-notes-connection-v3"
             nonce = UUID()
         }
     }
@@ -101,7 +107,7 @@ enum NotesSyncHostIntegration {
         var payload = BridgePayload()
         payload.json = String(decoding: try JSONEncoder().encode(probe), as: UTF8.self)
         let row = try await iTorahHostBridge.submit(BridgeSubmission(action: "notebook.notes-sync.connection",
-            title: text("Notebook connection check"), delivery: .silent, sound: false, delay: 1, expiresAfter: 125,
+            title: text(probeTitle), delivery: .silent, sound: false, delay: 1, expiresAfter: 125,
             shortcutRoute: .init(name: shortcutName, input: .json), payload: payload))
 
         do {
@@ -137,10 +143,12 @@ enum NotesSyncHostIntegration {
         }
         // Validate the connection nonce before acknowledging any request.
         if original.action == "notebook.notes-sync.connection" {
-            guard let probe = try? JSONDecoder().decode(ConnectionProbe.self, from: Data(route.utf8)),
-                  probe.kind == "notebook-notes-connection-v1" else {
+            guard probeTitles.contains(original.title), let probe = try? JSONDecoder().decode(ConnectionProbe.self, from: Data(route.utf8)),
+                  probe.kind == "notebook-notes-connection-v3" else {
                 throw BridgeFailure.invalidPayload
             }
+        } else {
+            guard syncTitles.contains(original.title) else { throw BridgeFailure.invalidRequest }
         }
         // Receive enforces exact ID, due time, expiry, duplicate protection and notification cleanup.
         let row = try await bridge.receive(id: original.id, remove: true)
@@ -148,8 +156,8 @@ enum NotesSyncHostIntegration {
             var receipt = BridgePayload()
             receipt.json = route
             _ = try await bridge.complete(id: row.id, payload: receipt)
-            let language = row.title == "בדיקת חיבור למחברת" ? "he" :
-                (row.title == "Notebook connection check" ? "en" : "other")
+            let language = row.title == "בדיקת חיבור למחברת v3" ? "he" :
+                (row.title == probeTitle ? "en" : "other")
             Logger(subsystem: "com.davidpovarsky.NotebookHebrew", category: "NotesSyncTransport")
                 .notice("Native connection receipt accepted; titleLanguage=\(language, privacy: .public)")
         }
@@ -172,13 +180,12 @@ enum NotesSyncHostIntegration {
                 status: row.status, cleanup: row.cleanup)
         }
         guard rows.count == 1, let row = rows.first else { throw BridgeFailure.invalidRequest }
-        var result = BridgePayload()
-        if row.action == "notebook.notes-sync.connection" {
-            guard let probe = try? JSONDecoder().decode(ConnectionProbe.self, from: Data(payload.utf8)),
-                  probe.kind == "notebook-notes-connection-v1",
-                  row.expiresAt > Date() else { throw BridgeFailure.invalidInput }
-            result.json = row.payload.json
+        // Connection receipts are exclusively completed by the direct v3 receiver.
+        // An older shortcut cannot make this build report a false positive.
+        guard row.action != "notebook.notes-sync.connection" else {
+            throw BridgeFailure.invalidRequest
         }
+        let result = BridgePayload()
         if row.status == "completed" {
             guard row.result?.json == result.json else { throw BridgeFailure.invalidState }
             return payload
@@ -189,13 +196,6 @@ enum NotesSyncHostIntegration {
             // Repeated/concurrent receipt delivery must not change the result.
             let current = try await bridge.request(row.id)
             guard current.status == "completed", current.result?.json == result.json else { throw error }
-        }
-        // Fixed, non-personal diagnostic for proving the real localized automation branch.
-        if row.action == "notebook.notes-sync.connection" {
-            let language = row.title == "בדיקת חיבור למחברת" ? "he" :
-                (row.title == "Notebook connection check" ? "en" : "other")
-            Logger(subsystem: "com.davidpovarsky.NotebookHebrew", category: "NotesSyncTransport")
-                .notice("Primitive connection receipt accepted; titleLanguage=\(language, privacy: .public)")
         }
         return payload
     }
@@ -241,7 +241,7 @@ enum NotesSyncHostIntegration {
                                               expiresAtUnix: now.timeIntervalSince1970 + 15 * 60)
             payload.json = String(decoding: try JSONEncoder().encode(start), as: UTF8.self)
             row = try await iTorahHostBridge.submit(BridgeSubmission(action: "notebook.notes-sync.start",
-                title: text("Notes sync"), body: text("Ready to continue syncing your notes."), delivery: .silent,
+                title: text(syncTitle), body: text("Ready to continue syncing your notes."), delivery: .silent,
                 sound: false, delay: 1, expiresAfter: 15 * 60,
                 shortcutRoute: .init(name: shortcutName, input: .json), payload: payload))
         }
@@ -355,7 +355,7 @@ enum NotesSyncHostIntegration {
             "leaseEpoch": progress.leaseEpoch, "requestID": receipt.requestID, "syncRequestKey": key]
         var payload = BridgePayload()
         payload.json = String(decoding: try JSONSerialization.data(withJSONObject: route, options: [.sortedKeys]), as: UTF8.self)
-        let draft = BridgeSubmission(action: "notebook.notes-sync.\(purpose)", title: text("Notes sync"),
+        let draft = BridgeSubmission(action: "notebook.notes-sync.\(purpose)", title: text(syncTitle),
             body: text("Ready to continue syncing your notes."), delivery: .silent, sound: false, delay: 1,
             expiresAfter: 15 * 60, shortcutRoute: .init(name: shortcutName, input: .json), payload: payload)
         let result = try await iTorahHostBridge.submit(draft)
