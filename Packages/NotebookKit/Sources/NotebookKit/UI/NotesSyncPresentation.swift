@@ -37,6 +37,7 @@ public final class NotesSyncPresentation {
     @ObservationIgnored public var cancelContinuation: (@MainActor @Sendable () async -> Void)?
     /// Set by the host. The reminder delegate consults it only for SDK-owned identifiers.
     @ObservationIgnored public var notificationPresentation: (@MainActor @Sendable (UNNotification) async -> UNNotificationPresentationOptions?)?
+    @ObservationIgnored private var connectionProbeInFlight = false
     @ObservationIgnored private var lastPublished: NotesSyncViewState?
     @ObservationIgnored private var lastPublishAt = Date.distantPast
     private static let automationKey = "NotesSync.notificationAutomation.enabled.v1"
@@ -89,14 +90,21 @@ public final class NotesSyncPresentation {
     }
 
     public func checkShortcutConnection() async {
-        guard shortcutConnection != .checking, let probeShortcutConnection else { return }
+        guard !connectionProbeInFlight, let probeShortcutConnection else { return }
+        connectionProbeInFlight = true
+        defer { connectionProbeInFlight = false }
         shortcutConnection = .checking
+        let deadline = Task { @MainActor in
+            do { try await Task.sleep(for: .seconds(5)) } catch { return }
+            if shortcutConnection == .checking { shortcutConnection = .noResponse }
+        }
+        defer { deadline.cancel() }
         do {
             let state = try await probeShortcutConnection()
             try Task.checkCancellation()
             shortcutConnection = state
         } catch is CancellationError {
-            shortcutConnection = .unknown
+            shortcutConnection = .noResponse
         } catch {
             shortcutConnection = .unavailable
         }

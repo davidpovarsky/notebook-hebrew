@@ -382,7 +382,7 @@ public struct AppleNotesSyncSettings: View {
     #if os(iOS)
     @ViewBuilder private var shortcutConnectionView: some View {
         switch presentation.shortcutConnection {
-        case .unknown, .checking:
+        case .checking:
             ProgressView(text("Checking shortcut connection…"))
                 .accessibilityIdentifier("notesSync.connectionChecking")
         case .connected:
@@ -394,15 +394,16 @@ public struct AppleNotesSyncSettings: View {
                 Link(text("Open Notification Settings"), destination: url)
                     .accessibilityIdentifier("notesSync.openNotificationSettings")
             }
-        case .noResponse:
+        case .unknown, .noResponse, .unavailable:
             Label(text("The Notes shortcut did not respond."), systemImage: "exclamationmark.circle")
             Link(text("Install Notebook Notes Sync"), destination: shortcuts.installURL(for: .sync))
                 .accessibilityIdentifier("notesSync.installAfterNoResponse")
             Text(text("If it is already installed, check that its name is exactly Notebook Notes Sync and its notification automation is enabled in Shortcuts."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-        case .unavailable:
-            Label(text("Could not check the shortcut connection."), systemImage: "exclamationmark.circle")
+            Button(text("Check shortcut connection")) {
+                Task { await presentation.checkShortcutConnection() }
+            }
         }
     }
     #endif
