@@ -161,16 +161,9 @@ enum NotesSyncHostIntegration {
             Logger(subsystem: "com.davidpovarsky.NotebookHebrew", category: "NotesSyncTransport")
                 .notice("Native connection receipt accepted; titleLanguage=\(language, privacy: .public)")
         }
-        if ["notebook.notes-sync.resume", "notebook.notes-sync.nextBatch"].contains(row.action),
-           let trigger = try? JSONDecoder().decode(NotesSyncTrigger.self, from: Data(route.utf8)),
-           row.action == "notebook.notes-sync.\(trigger.purpose)",
-           let current = try await AppleNotesSyncService.shared.refreshBatchProgress(),
-           trigger.isObsolete(sessionID: current.sessionID, leaseEpoch: current.leaseEpoch) {
-            // The shortcut stops on empty routing text. Completing this exact
-            // obsolete transport receipt does not acknowledge any note batch.
-            _ = try await bridge.complete(id: row.id, payload: BridgePayload())
-            return ""
-        }
+        // Keep the original trigger attached through prepareSync, even when late.
+        // Never turn a stale notification into an unscoped manual invocation.
+        // The durable prepare bridge returns a read-only wait for obsolete epochs.
         // For sync, the original durable batch/checkpoint path still owns completion.
         return route
     }
