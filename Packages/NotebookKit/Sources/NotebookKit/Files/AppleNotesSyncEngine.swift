@@ -46,6 +46,9 @@ actor AppleNotesSyncEngine {
     func prepareBatch(_ request: NotesSyncPrepareRequest, batchSize: Int) async throws -> NotesSyncBatchEnvelope {
         try await core.prepareBatch(request, batchSize: batchSize)
     }
+    func obsoleteTriggerWait(_ trigger: NotesSyncTrigger) async throws -> NotesSyncBatchEnvelope? {
+        try await core.obsoleteTriggerWait(trigger)
+    }
     func authorizeContinuation(_ acknowledged: NotesSyncBatchEnvelope) async throws -> NotesSyncProgress { try await core.authorizeContinuation(acknowledged) }
     func batchProgress() async throws -> NotesSyncProgress? { try await core.batchProgress() }
     func currentCheckpoint() async throws -> NotesSyncCheckpoint? { try await core.currentCheckpoint() }

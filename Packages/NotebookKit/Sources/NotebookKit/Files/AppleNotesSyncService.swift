@@ -589,7 +589,20 @@ public final class AppleNotesSyncService {
         try beginSync(); defer { isRunning = false }
         let captured = try connection(configuration); defer { captured.access.stop() }
         do {
-            let result = try await captured.engine.prepareBatch(request, batchSize: batchSize)
+            let result: NotesSyncBatchEnvelope
+            do {
+                result = try await captured.engine.prepareBatch(request, batchSize: batchSize)
+            } catch NotesSyncBatchError.staleLease {
+                // The transport can arrive after an explicit resume or another
+                // successful reservation. Do not refresh its lease or retry its
+                // write. The existing shortcut already stops on nextAction=wait.
+                guard let trigger = request.trigger,
+                      let obsolete = try await captured.engine.obsoleteTriggerWait(trigger) else {
+                    throw NotesSyncBatchError.staleLease
+                }
+                await publish(obsolete.progress, connection: captured)
+                return try Self.encodeBridge(obsolete)
+            }
             await publish(result.progress, connection: captured)
             return try Self.encodeBridge(result)
         } catch { lastError = ANSyncText.text(error.localizedDescription); throw error }

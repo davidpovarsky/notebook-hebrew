@@ -213,6 +213,59 @@ final class NotesSyncBatchTests: XCTestCase {
         catch NotesSyncBatchError.staleLease {}
     }
 
+    func testObsoleteNotificationWaitPreservesLedgerAndFreshContinuation() async throws {
+        let (destination, state, engine) = try fixture()
+        let inventory = manifest(3)
+        let first = try await engine.prepareBatch(.init(manifest: inventory), batchSize: 1)
+        let firstNotes = try await notes(engine, first)
+        let ack = try await engine.commitBatch(first, notes: firstNotes)
+        let old = NotesSyncTrigger(purpose: "nextBatch", sessionID: ack.sessionID,
+            leaseEpoch: ack.leaseEpoch, requestID: UUID().uuidString)
+        let resumed = try await engine.resumeBatch(sessionID: ack.sessionID, leaseEpoch: ack.leaseEpoch)
+        let ledgerURL = state.appendingPathComponent("session-v2.json")
+        let before = try Data(contentsOf: ledgerURL)
+        do {
+            _ = try await engine.prepareBatch(.init(manifest: inventory, trigger: old))
+            XCTFail("Strict prepare accepted an obsolete trigger")
+        } catch NotesSyncBatchError.staleLease {}
+        let ignored = try await engine.obsoleteTriggerWait(old)
+        XCTAssertEqual(ignored?.nextAction, "wait")
+        XCTAssertTrue(ignored?.selectedEntries.isEmpty == true)
+        XCTAssertNil(ignored?.receipt)
+        XCTAssertEqual(ignored?.checkpoint.cursor, 1)
+        XCTAssertEqual(try Data(contentsOf: ledgerURL), before)
+        let fresh = NotesSyncTrigger(purpose: "resume", sessionID: resumed.sessionID,
+            leaseEpoch: resumed.leaseEpoch, requestID: UUID().uuidString)
+        let second = try await engine.prepareBatch(.init(manifest: inventory, trigger: fresh), batchSize: 1)
+        let claimedBytes = try Data(contentsOf: ledgerURL)
+        let overlap = try await engine.obsoleteTriggerWait(old)
+        XCTAssertEqual(overlap?.nextAction, "wait")
+        XCTAssertTrue(overlap?.selectedEntries.isEmpty == true)
+        XCTAssertEqual(try Data(contentsOf: ledgerURL), claimedBytes)
+        let future = NotesSyncTrigger(purpose: "resume", sessionID: resumed.sessionID,
+            leaseEpoch: second.leaseEpoch + 1, requestID: UUID().uuidString)
+        let futureResult = try await engine.obsoleteTriggerWait(future)
+        XCTAssertNil(futureResult)
+        let foreign = NotesSyncTrigger(purpose: "resume", sessionID: UUID().uuidString,
+            leaseEpoch: 0, requestID: UUID().uuidString)
+        let foreignResult = try await engine.obsoleteTriggerWait(foreign)
+        XCTAssertNil(foreignResult)
+        var invalid = old; invalid.requestID = "invalid"
+        let invalidResult = try await engine.obsoleteTriggerWait(invalid)
+        XCTAssertNil(invalidResult)
+        XCTAssertEqual(try Data(contentsOf: ledgerURL), claimedBytes)
+        let secondNotes = try await notes(engine, second)
+        let secondAck = try await engine.commitBatch(second, notes: secondNotes)
+        let thirdTrigger = NotesSyncTrigger(purpose: "nextBatch", sessionID: secondAck.sessionID,
+            leaseEpoch: secondAck.leaseEpoch, requestID: UUID().uuidString)
+        let third = try await engine.prepareBatch(.init(manifest: inventory, trigger: thirdTrigger), batchSize: 1)
+        let thirdNotes = try await notes(engine, third)
+        let done = try await engine.commitBatch(third, notes: thirdNotes)
+        XCTAssertEqual(done.status, .completed)
+        XCTAssertEqual(done.checkpoint.cursor, 3)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: destination.appendingPathComponent("QA").path).count, 3)
+    }
+
     func testCheckpointInputAcceptsObjectAndStringRejectsGarbage() throws {
         let checkpoint = NotesSyncCheckpoint(sessionID: UUID().uuidString, manifestRevision: "abc", cursor: 0, leaseEpoch: 0)
         let canonical = try checkpoint.canonicalJSON()

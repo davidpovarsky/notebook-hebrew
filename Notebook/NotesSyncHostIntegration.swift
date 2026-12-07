@@ -161,6 +161,16 @@ enum NotesSyncHostIntegration {
             Logger(subsystem: "com.davidpovarsky.NotebookHebrew", category: "NotesSyncTransport")
                 .notice("Native connection receipt accepted; titleLanguage=\(language, privacy: .public)")
         }
+        if ["notebook.notes-sync.resume", "notebook.notes-sync.nextBatch"].contains(row.action),
+           let trigger = try? JSONDecoder().decode(NotesSyncTrigger.self, from: Data(route.utf8)),
+           row.action == "notebook.notes-sync.\(trigger.purpose)",
+           let current = try await AppleNotesSyncService.shared.refreshBatchProgress(),
+           trigger.isObsolete(sessionID: current.sessionID, leaseEpoch: current.leaseEpoch) {
+            // The shortcut stops on empty routing text. Completing this exact
+            // obsolete transport receipt does not acknowledge any note batch.
+            _ = try await bridge.complete(id: row.id, payload: BridgePayload())
+            return ""
+        }
         // For sync, the original durable batch/checkpoint path still owns completion.
         return route
     }
@@ -377,7 +387,9 @@ enum NotesSyncHostIntegration {
         let bridge = iTorahBridge.shared
         for receipt in receipts().values where receipt.sessionID == progress.sessionID {
             guard let id = receipt.sdkRequestID,
-                  progress.committedCount > receipt.committedCount || ["completed", "paused", "cancelled"].contains(progress.status.rawValue),
+                  progress.leaseEpoch > receipt.leaseEpoch ||
+                    progress.committedCount > receipt.committedCount ||
+                    ["completed", "paused", "cancelled"].contains(progress.status.rawValue),
                   let row = try? await bridge.request(id) else { continue }
             if row.status == "scheduled" {
                 // A manual run can overtake a pending event. Cancel only this proven obsolete app-owned request.

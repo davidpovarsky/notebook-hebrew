@@ -199,6 +199,16 @@ extension NotesSyncEngine {
         }
     }
 
+    /// A stale delivery can be acknowledged without changing the ledger.
+    /// Never return a selection or a continuation ACK from an obsolete trigger.
+    public func obsoleteTriggerWait(_ trigger: NotesSyncTrigger, now: Date = Date()) throws -> NotesSyncBatchEnvelope? {
+        try locked {
+            guard let ledger = try loadSession(),
+                  trigger.isObsolete(sessionID: ledger.sessionID, leaseEpoch: ledger.leaseEpoch) else { return nil }
+            return envelope(ledger, nextAction: "wait", now: now)
+        }
+    }
+
     private func validate(_ envelope: NotesSyncBatchEnvelope, ledger: SessionLedger) throws -> BatchClaim {
         guard envelope.schemaVersion == 2, envelope.sessionID == ledger.sessionID,
               envelope.manifestRevision == ledger.manifestRevision else { throw NotesSyncBatchError.unknownSession }

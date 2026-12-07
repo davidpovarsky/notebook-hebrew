@@ -98,6 +98,14 @@ public struct NotesSyncTrigger: Codable, Sendable {
     public init(purpose: String, sessionID: String, leaseEpoch: Int, requestID: String) {
         self.purpose = purpose; self.sessionID = sessionID; self.leaseEpoch = leaseEpoch; self.requestID = requestID
     }
+
+    /// A delayed trigger cannot reserve a current writer. Only the same session
+    /// and a strictly older, valid epoch qualify for benign retirement.
+    public func isObsolete(sessionID currentSessionID: String, leaseEpoch currentEpoch: Int) -> Bool {
+        schemaVersion == 2 && ["resume", "nextBatch"].contains(purpose) &&
+        UUID(uuidString: requestID) != nil && UUID(uuidString: sessionID) != nil &&
+        sessionID == currentSessionID && leaseEpoch >= 0 && leaseEpoch < currentEpoch
+    }
 }
 
 public struct NotesSyncStartRequest: Codable, Sendable {
