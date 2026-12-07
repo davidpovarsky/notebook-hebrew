@@ -96,6 +96,65 @@ final class AppleNotesSyncCheckpointBridgeTests: XCTestCase {
         XCTAssertNotEqual(sessionBytes, nextSessionBytes, "Only the explicit next prepare reserves a new batch")
     }
 
+    func testOldNotificationStopsWithoutChangingLedgerThenCurrentResumeCommits() async throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("notes-stale-bridge-" + UUID().uuidString)
+        let destination = root.appendingPathComponent("Notes"), state = root.appendingPathComponent("State")
+        try fm.createDirectory(at: destination, withIntermediateDirectories: true)
+        let suite = "notes-stale-bridge-" + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite); try? fm.removeItem(at: root) }
+        let service = AppleNotesSyncService(defaults: defaults, stateRoot: state,
+            bookmarkCreationOptions: [], bookmarkResolutionOptions: [])
+        try service.chooseDestination(destination)
+        service.batchSize = 1
+        let manifest = [
+            NotesSyncManifestItem(sourceID: "old", title: "First", createdAt: "2026-12-01T04:00:00Z"),
+            NotesSyncManifestItem(sourceID: "new", title: "Second", createdAt: "2026-12-01T04:01:00Z")
+        ]
+        let firstJSON = try await service.prepareBatchSync(payload: preparePayload(manifest))
+        let first = try decode(firstJSON, as: NotesSyncBatchEnvelope.self)
+        let selected = try XCTUnwrap(first.selectedEntries.first)
+        let firstACK = try await service.commitBatchSync(payload: firstJSON, files: [
+            .init(name: selected.exportBasename + ".md", data: Data("Synthetic body".utf8))
+        ])
+        let ack = try decode(firstACK, as: NotesSyncBatchEnvelope.self)
+        let old = NotesSyncTrigger(purpose: "nextBatch", sessionID: ack.sessionID,
+            leaseEpoch: ack.leaseEpoch, requestID: UUID().uuidString)
+        let resumed = try await service.resumeBatchSync(sessionID: ack.sessionID, leaseEpoch: ack.leaseEpoch)
+        let checkpoint = try await service.batchCheckpointJSON()
+        func request(_ trigger: NotesSyncTrigger) throws -> String {
+            let data = try JSONSerialization.data(withJSONObject: [
+                "schemaVersion": 2,
+                "manifestJSON": String(decoding: try JSONEncoder().encode(manifest), as: UTF8.self),
+                "checkpointJSON": checkpoint,
+                "triggerJSON": String(decoding: try JSONEncoder().encode(trigger), as: UTF8.self)
+            ], options: [.sortedKeys])
+            return String(decoding: data, as: UTF8.self)
+        }
+        let ledgerURL = try sessionFile(in: state)
+        let before = try Data(contentsOf: ledgerURL)
+        let noOpJSON = try await service.prepareBatchSync(payload: request(old))
+        let noOp = try decode(noOpJSON, as: NotesSyncBatchEnvelope.self)
+        XCTAssertEqual(noOp.nextAction, "wait")
+        XCTAssertTrue(noOp.selectedEntries.isEmpty)
+        XCTAssertNil(noOp.receipt)
+        XCTAssertEqual(noOp.checkpoint.cursor, 1)
+        XCTAssertEqual(try Data(contentsOf: ledgerURL), before)
+        let fresh = NotesSyncTrigger(purpose: "resume", sessionID: resumed.sessionID,
+            leaseEpoch: resumed.leaseEpoch, requestID: UUID().uuidString)
+        let nextJSON = try await service.prepareBatchSync(payload: request(fresh))
+        let next = try decode(nextJSON, as: NotesSyncBatchEnvelope.self)
+        let other = try XCTUnwrap(next.selectedEntries.first)
+        XCTAssertNotEqual(other.index, selected.index)
+        let doneJSON = try await service.commitBatchSync(payload: nextJSON, files: [
+            .init(name: other.exportBasename + ".md", data: Data("Second synthetic body".utf8))
+        ])
+        let done = try decode(doneJSON, as: NotesSyncBatchEnvelope.self)
+        XCTAssertEqual(done.status, .completed)
+        XCTAssertEqual(done.checkpoint.cursor, 2)
+    }
+
     func testDestinationScopedReadRejectsCorruptLedgerWithoutResettingIt() async throws {
         let fm = FileManager.default
         let root = fm.temporaryDirectory.appendingPathComponent("notes-sdk-checkpoint-scope-" + UUID().uuidString)
