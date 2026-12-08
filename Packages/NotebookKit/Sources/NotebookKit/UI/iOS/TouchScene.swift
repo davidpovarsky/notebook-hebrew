@@ -44,6 +44,7 @@ struct TouchRootView: View {
     @Bindable var workspace: Workspace
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
+    @State private var embeddedBackgroundSave = NotebookEmbeddedBackgroundSave()
 
     var body: some View {
         Group {
@@ -75,14 +76,18 @@ struct TouchRootView: View {
             NoteDocument.mayBeEnded = phase != .active
             switch phase {
             case .background:
-                workspace.saveAll()
+                embeddedBackgroundSave.request(workspace: workspace, backgroundTime: true)
                 workspace.scheduleReminderRefresh()
-            case .inactive: workspace.saveAll()
+            case .inactive:
+                embeddedBackgroundSave.request(workspace: workspace, backgroundTime: true)
             case .active:
                 workspace.refresh()
                 // Back in front: a note that couldn't be written is tried again, and a copy kept meanwhile goes once
-                // it is.
+                // it is. Unacknowledged embedded input still joins its original controller before persistence.
                 workspace.note?.saveNow()
+                if workspace.editor.needsEmbeddedContentDrain {
+                    embeddedBackgroundSave.request(workspace: workspace, backgroundTime: false)
+                }
             @unknown default: break
             }
         }
@@ -90,6 +95,50 @@ struct TouchRootView: View {
 
     private var conflictTitle: String {
         String(localized: "“\(workspace.currentTitle)” was changed somewhere else.", bundle: .module)
+    }
+}
+
+/// Keeps the original native input/save operation owned across scene changes.
+/// Expiring background time ends only the OS lease. It never cancels a write,
+/// retires its renderer or turns an unknown persistence result into an ACK.
+@MainActor
+private final class NotebookEmbeddedBackgroundSave {
+    private var task: Task<Void, Never>?
+    private var lease: UIBackgroundTaskIdentifier = .invalid
+    private var requestedAgain = false
+
+    func request(workspace: Workspace, backgroundTime: Bool) {
+        requestedAgain = true
+        if backgroundTime, lease == .invalid {
+            lease = UIApplication.shared.beginBackgroundTask(withName: "Save Notebook Note") { [weak self] in
+                Task { @MainActor in self?.endLease() }
+            }
+        }
+        guard task == nil else { return }
+        task = Task { @MainActor in
+            defer {
+                task = nil
+                endLease()
+            }
+            repeat {
+                requestedAgain = false
+                do {
+                    try await workspace.saveAllWithEmbeddedContent()
+                } catch {
+                    // The existing native draft/recovery and original input
+                    // controller remain available for an explicit or foreground retry.
+                    workspace.reportEmbeddedContentFailure(error)
+                    return
+                }
+            } while requestedAgain
+        }
+    }
+
+    private func endLease() {
+        guard lease != .invalid else { return }
+        let current = lease
+        lease = .invalid
+        UIApplication.shared.endBackgroundTask(current)
     }
 }
 

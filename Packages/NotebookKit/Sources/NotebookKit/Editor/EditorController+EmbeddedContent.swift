@@ -360,6 +360,9 @@ extension EditorController {
         guard embeddedContentBinding === binding, loadCount == binding.generation else {
             throw NotebookEmbeddedContentError.closed
         }
+        // Original input may arrive after its frontier ACK while native I/O is
+        // suspended. A saved older snapshot cannot authorize retiring that input.
+        guard !hasPendingEmbeddedContentInput else { throw NotebookEmbeddedContentError.notDurable }
         for receipt in receipts where binding.staged[receipt.reference.instanceID] == receipt {
             binding.staged.removeValue(forKey: receipt.reference.instanceID)
         }
