@@ -45,9 +45,9 @@ A decision to recover a component is not acceptance of its current provider pin,
 | `fix/storage-reminder-20261129` | SUPERSEDED | Retain historical fork fixes; current coordinated creation/reminder integration wins. |
 | `fix/ud-final-notes-original-source-id-20261203` | INTEGRATE_SCOPED_GATED | Recover exact originalSourceID three-file delta after current external-destination seam is reconciled; coordinate draft PR1 owner. Keep v1 pending identity/ledger bytes intact. |
 | `otz/final04-notebook-sharedtorah-20261203` | CONTENT_EQUIVALENT_COMBINED_DONOR | Treat as combined P2 SharedTorah manifest plus originalSourceID checkpoint. Avoid double intake. |
-| `otz/final04-notebook-sharedtorah-intake-20261203` | ALREADY_IN_P2 | No separate intake; merged PR2 already incorporated into 02227624. |
-| `pro02/notebook-torah-20261202` | CONTAINED_IN_DONOR | Use later 02227624 donor for original Torah/bridge-lifetime hooks; do not reapply its four commits separately. |
-| `pro02/notebook-unified-search-20261202` | CONTAINED_IN_DONOR | Use later 02227624 donor and verified current registry/provider contract. |
+| `otz/final04-notebook-sharedtorah-intake-20261203` | ALREADY_IN_P2 | No separate intake; merged PR2 already incorporated into02227624. |
+| `pro02/notebook-torah-20261202` | CONTAINED_IN_DONOR | Use later02227624 donor for original Torah/bridge-lifetime hooks; do not reapply its four commits separately. |
+| `pro02/notebook-unified-search-20261202` | CONTAINED_IN_DONOR | Use later02227624 donor and verified current registry/provider contract. |
 | `upstream/bidi-table-caret-20261202` | SUPERSEDED_BY_REVIEW | Keep current reviewed TextKit insertion-point behavior, not earlier glyph-box algorithm. |
 | `upstream/control-glyph-flags-20261202` | RETAIN_FORK_REVIEW | No blind merge; compare any future focused RTL contribution against current fork/source and upstream #417-420 scope. |
 | `upstream/notes-list-reminder-regression-20261202` | SUPERSEDED | Use current cleanup-safe product test and pending PR425; retain historical branch. |
@@ -74,7 +74,7 @@ Sources: [#409](https://github.com/lukaskaibel/notebook/issues/409#issuecomment-
 
 The GCP audit is read-only outside these two report files. It examined immediate Notebook-named candidates under `/mnt/development/projects`, canonical worktrees and 26 saved Git bundles. At observation, the canonical repo plus four newly assigned recovery worktrees were clean at product `8cd13b0`; the older local `feat/hebrew-localization` ref still pointed to `bd8fdad`, while `origin/feat/hebrew-localization` pointed to `8cd13b0`. There were no local-branch-only commits against that known remote in the current canonical repository before the recovery workers wrote changes.
 
-Fifteen historical worktrees retain `.git` pointers into common directories that no longer exist. They were not repaired, reset, pruned or deleted. A bounded source/text scan checked **6,437 files**: **6,401** match exact blobs in one of the 60 published branch heads; **36 occurrences (27 distinct blobs)** did not match those HEAD snapshots. The companion JSON retains every unresolved path, Git blob and SHA-256. This is not a claim that 27 unpublished changes exist: older committed versions can be absent from current branch heads. Historical/owner provenance remains open.
+Fifteen historical worktrees retain `.git` pointers into common directories that no longer exist. They were not repaired, reset, pruned or deleted. A bounded source/text scan checked **6,437 files**: **6,401** match exact blobs in one of the 60 published branch heads; **36 occurrences (27 distinct blobs)** did not match those HEAD snapshots. The companion JSON retains every unresolved path, Git blob and SHA-256. This is not a claim that 27 unpublished changes exist: older committed versions can be absent from current branch heads. A later bounded remote-object follow-up is recorded below; the opening HEAD-only counts and all original paths/hashes remain intact.
 
 Twenty-one of 26 bundle heads are verified ancestors of product. The remaining 5 are four acceptance-guide stages plus the separate upstream reminder PR425 source. Preserve these bundles and their original evidence. Do not relabel old physical acceptance as current. The full historical reachable-object walk timed out at 40 seconds; a later bounded object-type probe timed out at 30 seconds. Neither supplies a passing provenance result. The successful bounded snapshot comparison remains separate from those failed probes.
 
@@ -100,6 +100,23 @@ A matching directory, `managed-native-notebook-network-20261201`, belongs to the
 | `notebook-webarchive-fidelity-20261204` | 561 | 561 | 0 |
 | `p1-managed-assets-notebook-20261201` | 3 | 3 | 0 |
 
+## Historical blob follow-up and source handoff
+
+A bounded GitHub object lookup resolved **25 of the 27** distinct historical blobs: the returned UTF-8 content recomputes to the exact Git blob hash of the retained local file. This accounts for **34 of the 36** unmatched file occurrences. There were no content-hash mismatches. The companion JSON records each object URL and result. This is evidence of remotely available historical content; it does not recreate missing Git indexes or prove a particular branch's former dirty state.
+
+Two exact objects returned `NOT_FOUND`. Neither 404 is treated as proof of unpublished development:
+
+| Retained residual | Git blob | Decision |
+| --- | --- | --- |
+| `notebook-apple-sync-20261129/.../UI/AppleNotesSyncSettings.swift` | `f2c318f727711b6dfe12b0b53c3d2885d5194049` | Preserve 10,052 bytes, SHA-256 `1241508979f30c394f6663b2406e0dcc4e70db3b5a8cb386d1a594a1809a18df`. Its historical 169-line destination/export-folder UI is superseded by the current 657-line guarded sync/catalog/recovery surface. Do not graft it over current Apple Notes. |
+| `notebook-wave3-shortcuts-20261129/.../native-qa-status/Notebook-QA-Sync-Status.signing-receipt.json` | `e3dd4e4497930f0bbe8aeb9631e7092436676aa6` | Preserve generated evidence, 906 bytes, SHA-256 `35a6b74970447cec3696bd9f12e32681c7ece2fd7c8bb5b24695ce29426b25d7`. Original receipt is dated 29 November and explicitly records native import and native execution as false. It is artifact-signing evidence only. |
+
+No legacy worktree, residual file or bundle was changed, repaired or deleted. The prior timed-out history probes remain failed observations, separate from this successful exact-content lookup. Original owner/index reconstruction and out-of-scope host inventories remain open.
+
+The first scoped SDK handoff is [`ba393eb07440a8484ed0f25f9fe67eb452a51f0c`](https://github.com/davidpovarsky/notebook-hebrew/commit/ba393eb07440a8484ed0f25f9fe67eb452a51f0c) on `feature/notebook-editor-sdk-recovery-20261209-f19b6fc7`. Six original SDK files and both original test files match P2 donor blobs exactly. The sole existing Swift file changed by A is `FormatCommand.swift`; the four original editor-core files remain B's exclusive ownership. The focused core-hooks patch is SHA-256 `8afe17047ee269067e15203d0228be1723de0fc518ee29eab79d8e4f2d160189`.
+
+The patch passed `git apply --check` against product `8cd13b0`, and the complete staged source passed `git diff --check`. An initial whitespace check found only blank context-marker lines inside the patch artifact; normalizing those markers retained the same hunks and both checks then passed. A normal push and exact remote-ref readback verified the SDK handoff. These are source checks: A launched no native build or test. The coordinator owns the combined native gate after B composes the current editor hooks.
+
 ## Safe intake sequence
 
 1. Keep current product `8cd13b0` and create isolated worktrees with explicit path ownership; root owns the central integration branch.
@@ -117,6 +134,7 @@ A matching directory, `managed-native-notebook-network-20261201`, belongs to the
 | `A-branch60` | PASSED | 60 branch heads and ancestry compared to product; final empty pagination page observed. |
 | `A-content30` | PASSED | 30 divergent branch trees and explicit dispositions reviewed; not a claim that all changes were integrated. |
 | `A-local-snapshot` | PASSED | GCP top-level Notebook candidates, current worktrees, 26 bundle heads and 6,437 selected text/source files from 15 orphan worktrees inspected read-only. |
-| `A-local-unique` | INCOMPLETE | Missing legacy Git common directories prevent original index/dirty reconstruction; 27 distinct blobs unmatched to current remote heads need historical/owner provenance. Mac/Windows local inventories remain coordinator/native-owner work. |
+| `A-local-remote25` | PASSED | 25 historical blobs / 34 occurrences fetched from GitHub and recomputed to exact Git blob identity; 2 NOT_FOUND residuals retained separately. |
+| `A-local-unique` | INCOMPLETE | Missing legacy common directories prevent original index/dirty reconstruction. The 2 remaining blobs have preserve-only dispositions; Mac/Windows inventories remain coordinator/native-owner work. |
 
-This lane ran no application test suite and made no release claim. Documentation verification is limited to JSON shape/counts, exact branch/source identities and `git diff --check`. The final commit and push receipt are returned to the coordinator separately.
+This lane ran no application test suite and made no release claim. The SDK source handoff is recorded separately from application acceptance. Documentation verification is limited to JSON shape/counts, exact branch/source identities and `git diff --check`. The final commit and push receipt are returned to the coordinator separately.
