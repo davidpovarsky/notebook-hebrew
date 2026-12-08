@@ -213,7 +213,7 @@ final class NotebookEmbeddedContentTests: XCTestCase {
             XCTAssertEqual(error as? NotebookEmbeddedContentError, .notDurable)
         }
         XCTAssertEqual(try String(contentsOf: url, encoding: .utf8), text)
-        note.endMove()
+        note.endMove(to: nil)
         note.saveNow()
         await note.saved()
         h.editor.retireEmbeddedContent()
