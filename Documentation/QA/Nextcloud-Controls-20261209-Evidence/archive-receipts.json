@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "sourceSHA": "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1",
+  "upload": {
+    "jobID": "job_e3db9c6546f4",
+    "status": "succeeded",
+    "exitCode": 0,
+    "startedAt": "2026-12-08T22:24:58.595549+00:00",
+    "finishedAt": "2026-12-08T22:25:41.603445+00:00",
+    "durationSeconds": 43.01,
+    "outputTruncated": false,
+    "records": [
+      {
+        "sourceSHA": "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1",
+        "archiveSHA256": "b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46",
+        "command": [
+          "python3",
+          "/Users/m1/.local/bin/archive-object.py",
+          "put",
+          "--category",
+          "evidence",
+          "--subpath",
+          "Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/nextcloud-d72940a",
+          "--source",
+          "/Users/m1/builds/notebook-recovery-nextcloud-f19b6fc7/notebook-nextcloud-d72940a-native-evidence.tar.gz"
+        ],
+        "startedAt": "2026-12-08T22:24:58.674303+00:00",
+        "pid": 87492,
+        "exitCode": 0,
+        "timedOut": false,
+        "endedAt": "2026-12-08T22:25:41.586874+00:00",
+        "logSHA256": "f1047828c03ae79e7c25abf84d9998fd84a69a0872d85d03c886c16d40973ec4"
+      },
+      {
+        "schema": 1,
+        "at": "2026-12-08T22:25:41.541429+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/notebook-recovery-nextcloud-f19b6fc7/notebook-nextcloud-d72940a-native-evidence.tar.gz",
+        "remote": "dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/nextcloud-d72940a/notebook-nextcloud-d72940a-native-evidence.tar.gz",
+        "bytes": 46509,
+        "sha256": "b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46",
+        "local_deleted": false
+      }
+    ],
+    "rawOutput": "{\"sourceSHA\": \"d72940a476bbbd1304ac65b60bc7c9e832d7ceb1\", \"archiveSHA256\": \"b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46\", \"command\": [\"python3\", \"/Users/m1/.local/bin/archive-object.py\", \"put\", \"--category\", \"evidence\", \"--subpath\", \"Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/nextcloud-d72940a\", \"--source\", \"/Users/m1/builds/notebook-recovery-nextcloud-f19b6fc7/notebook-nextcloud-d72940a-native-evidence.tar.gz\"], \"startedAt\": \"2026-12-08T22:24:58.674303+00:00\", \"pid\": 87492, \"exitCode\": 0, \"timedOut\": false, \"endedAt\": \"2026-12-08T22:25:41.586874+00:00\", \"logSHA256\": \"f1047828c03ae79e7c25abf84d9998fd84a69a0872d85d03c886c16d40973ec4\"}\n2026/12/08 23:24:58 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/08 23:25:18 ERROR : Attempt 1/2 failed with 1 errors and: couldn't list directory: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/202264815644\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"840000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded\n2026/12/08 23:25:37 ERROR : Attempt 2/2 succeeded\n2026/12/08 23:25:37 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-08T22:25:41.541429+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/notebook-recovery-nextcloud-f19b6fc7/notebook-nextcloud-d72940a-native-evidence.tar.gz\", \"remote\": \"dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/nextcloud-d72940a/notebook-nextcloud-d72940a-native-evidence.tar.gz\", \"bytes\": 46509, \"sha256\": \"b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46\", \"local_deleted\": false}"
+  },
+  "restore": {
+    "jobID": "job_549426cba631",
+    "status": "succeeded",
+    "exitCode": 0,
+    "startedAt": "2026-12-08T22:26:43.920219+00:00",
+    "finishedAt": "2026-12-08T22:26:48.090202+00:00",
+    "durationSeconds": 4.17,
+    "outputTruncated": false,
+    "records": [
+      {
+        "sourceSHA": "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1",
+        "command": [
+          "python3",
+          "/Users/m1/.local/bin/archive-object.py",
+          "get",
+          "--remote",
+          "evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/nextcloud-d72940a/notebook-nextcloud-d72940a-native-evidence.tar.gz",
+          "--sha256",
+          "b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46",
+          "--dest",
+          "/Users/m1/builds/notebook-recovery-nextcloud-f19b6fc7/archive-restore-verification/restored-evidence.tar.gz"
+        ],
+        "startedAt": "2026-12-08T22:26:44.008906+00:00",
+        "pid": 87808,
+        "exitCode": 0,
+        "timedOut": false,
+        "archiveSHA256": "b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46",
+        "bytes": 46509,
+        "verifiedMembers": 9,
+        "verifiedPayloads": 8,
+        "result": "VERIFIED_RESTORE_OK",
+        "endedAt": "2026-12-08T22:26:48.080929+00:00",
+        "logSHA256": "5a01a3df1d8b2a94ff6bf1c83b8cad6106a480cb05a59f963512d2386d50b013"
+      },
+      {
+        "schema": 1,
+        "at": "2026-12-08T22:26:48.041769+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/nextcloud-d72940a/notebook-nextcloud-d72940a-native-evidence.tar.gz",
+        "destination": "/Users/m1/builds/notebook-recovery-nextcloud-f19b6fc7/archive-restore-verification/restored-evidence.tar.gz",
+        "bytes": 46509,
+        "sha256": "b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46"
+      }
+    ],
+    "rawOutput": "{\"sourceSHA\": \"d72940a476bbbd1304ac65b60bc7c9e832d7ceb1\", \"command\": [\"python3\", \"/Users/m1/.local/bin/archive-object.py\", \"get\", \"--remote\", \"evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/nextcloud-d72940a/notebook-nextcloud-d72940a-native-evidence.tar.gz\", \"--sha256\", \"b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46\", \"--dest\", \"/Users/m1/builds/notebook-recovery-nextcloud-f19b6fc7/archive-restore-verification/restored-evidence.tar.gz\"], \"startedAt\": \"2026-12-08T22:26:44.008906+00:00\", \"pid\": 87808, \"exitCode\": 0, \"timedOut\": false, \"archiveSHA256\": \"b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46\", \"bytes\": 46509, \"verifiedMembers\": 9, \"verifiedPayloads\": 8, \"result\": \"VERIFIED_RESTORE_OK\", \"endedAt\": \"2026-12-08T22:26:48.080929+00:00\", \"logSHA256\": \"5a01a3df1d8b2a94ff6bf1c83b8cad6106a480cb05a59f963512d2386d50b013\"}\n2026/12/08 23:26:44 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n{\"schema\": 1, \"at\": \"2026-12-08T22:26:48.041769+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/nextcloud-d72940a/notebook-nextcloud-d72940a-native-evidence.tar.gz\", \"destination\": \"/Users/m1/builds/notebook-recovery-nextcloud-f19b6fc7/archive-restore-verification/restored-evidence.tar.gz\", \"bytes\": 46509, \"sha256\": \"b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46\"}"
+  }
+}
