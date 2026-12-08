@@ -17,6 +17,7 @@ struct DocumentScreen: View {
     @State private var appleNotesAppendBusy = false
     @State private var appleNotesAppendError: String?
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.notebookWorkspaceExtension) private var editorExtension
 
     private var kind: FileKind { FileKind(url: url, isDirectory: false) }
     private var isNote: Bool { kind == .note }
@@ -283,6 +284,11 @@ struct DocumentScreen: View {
     private var moreMenu: some View {
         AppMenuButton {
             if isNote {
+                if let editorExtension {
+                    MenuEntry(editorExtension.title, editorExtension.systemImage, enabled: isLoaded) {
+                        editorExtension.perform(in: workspace)
+                    }
+                }
                 MenuEntry(String(localized: "Find in Note", bundle: .module), "magnifyingglass", keys: "⌘F", enabled: isLoaded) { workspace.editor.findInNote() }
                 if !isInSplitView {
                     MenuEntry(String(localized: "Outline", bundle: .module), "list.bullet.indent") { showsOutline = true }

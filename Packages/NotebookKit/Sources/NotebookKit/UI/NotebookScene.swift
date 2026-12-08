@@ -4,10 +4,12 @@ import SwiftUI
 
 /// The app's window, its settings and its menus. The app target only has to show this scene.
 public struct NotebookScene: Scene {
+    private let workspaceExtension: NotebookWorkspaceExtension?
     @State private var workspace = Workspace.shared
     @State private var settings = NotebookSettings.shared
 
-    public init() {
+    public init(workspaceExtension: NotebookWorkspaceExtension? = nil) {
+        self.workspaceExtension = workspaceExtension
         AppIconTip.configure()
         ReminderNotifications.activate()
     }
@@ -15,6 +17,7 @@ public struct NotebookScene: Scene {
     public var body: some Scene {
         Window(String(localized: "Notebook", bundle: .module), id: "main") {
             RootView()
+                .modifier(NotebookWorkspaceExtensionModifier(host: workspaceExtension, workspace: workspace))
                 .onAppear {
                     workspace.start()
                     AppIconStore.shared.start()
