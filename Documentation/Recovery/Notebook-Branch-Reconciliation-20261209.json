@@ -2155,5 +2155,98 @@
       "initial_verification_note": "Initial diff check flagged 11 whitespace-only blank context-marker lines in the patch artifact; normalizing empty patch context lines retained identical hunks and passed both apply and whitespace checks.",
       "native_checks": "Not run in A. Coordinator owns one combined native regression after B composes original core hooks and MiniApps changes."
     }
-  ]
+  ],
+  "windows_followup": {
+    "observed_by": "root via SentinelX, read-only Windows observation; A independently reconciled supplied full SHAs against the source inventory",
+    "observed_at_utc": "2026-12-08T23:25:28.7269280Z",
+    "evidence_path": "Documentation/Recovery/Notebook-Windows-Inventory-20261209.json",
+    "evidence_sha256": "4df9eb9ed868b31abe340b06a80aea9655faab72f11687ae74dcb9a6f6d88d84",
+    "source_path": "C:\\Users\\DAVID\\Code\\notebook-upstream-sync-publish-20261202.git",
+    "is_bare": true,
+    "check_id": "A-Windows-known8",
+    "status": "PASS_FOR_THE_EIGHT_ENUMERATED_HEADS",
+    "heads": [
+      {
+        "local_ref": "refs/heads/contrib/outline-direction-20261202",
+        "sha": "8c92d212c4f3f4f139f0c155e8657e98ed0543d5",
+        "matches_origin_tracking": true,
+        "matches_opening_remote_inventory": true,
+        "content_decision": "REUSE_UPSTREAM",
+        "action": "Keep upstream #422 implementation and fork accessibility IDs; no duplicate cherry-pick."
+      },
+      {
+        "local_ref": "refs/heads/contrib/reminder-tests-20261202",
+        "sha": "17086ff88e46666b81e660ea71173af0808245ff",
+        "matches_origin_tracking": true,
+        "matches_opening_remote_inventory": true,
+        "content_decision": "SUPERSEDED",
+        "action": "Preserve original closed PR414 history; use current product cleanup and diagnostics."
+      },
+      {
+        "local_ref": "refs/heads/contrib/rtl-glyphs-tables-20261202",
+        "sha": "211980ee60c2e811df9a5119005dcf3a624791e7",
+        "matches_origin_tracking": true,
+        "matches_opening_remote_inventory": true,
+        "content_decision": "REUSE_REVIEWED_SPLIT",
+        "action": "Retain reviewed upstream table/caret behavior and fork-specific RTL work. Do not replace current tables with earlier combined patch."
+      },
+      {
+        "local_ref": "refs/heads/integration/upstream-sync-20261202",
+        "sha": "962eb6ae729dd1c76915d79a8a556dd5e0dda59d",
+        "matches_origin_tracking": true,
+        "matches_opening_remote_inventory": true,
+        "content_decision": "ALREADY_CONTAINED",
+        "action": "Already in the current product ancestry; no additional merge."
+      },
+      {
+        "local_ref": "refs/heads/upstream/bidi-table-caret-20261202",
+        "sha": "75fb55d8a6d8c131bbfc32bc514b88581ae2e63a",
+        "matches_origin_tracking": true,
+        "matches_opening_remote_inventory": true,
+        "content_decision": "SUPERSEDED_BY_REVIEW",
+        "action": "Keep current reviewed TextKit insertion-point behavior, not earlier glyph-box algorithm."
+      },
+      {
+        "local_ref": "refs/heads/upstream/control-glyph-flags-20261202",
+        "sha": "98ca4289749887e3abd5e67439e8bb6cee0b6b00",
+        "matches_origin_tracking": true,
+        "matches_opening_remote_inventory": true,
+        "content_decision": "RETAIN_FORK_REVIEW",
+        "action": "No blind merge; compare any future focused RTL contribution against current fork/source and upstream #417-420 scope."
+      },
+      {
+        "local_ref": "refs/heads/upstream/notes-list-reminder-regression-20261202",
+        "sha": "8e4734b26e71b3b447d1aa4ea991898d01e96630",
+        "matches_origin_tracking": true,
+        "matches_opening_remote_inventory": true,
+        "content_decision": "SUPERSEDED",
+        "action": "Use current cleanup-safe product test and pending PR425; retain historical branch."
+      },
+      {
+        "local_ref": "refs/heads/upstream/outline-content-direction-20261202",
+        "sha": "9d38dfb7e0f6bcb9279e2bb475eae1e21ba7b6ae",
+        "matches_origin_tracking": true,
+        "matches_opening_remote_inventory": true,
+        "content_decision": "SUPERSEDED_BY_REVIEW",
+        "action": "Use current upstream #422 helper and fork identifiers; retain history."
+      }
+    ],
+    "metadata_refs": [
+      {
+        "ref": "refs/notebook-sync/release",
+        "sha": "368710373f4616058a188ae465591cc17f16db91",
+        "classification": "historical_sync_metadata_preserved",
+        "is_product_ancestor": true
+      },
+      {
+        "ref": "refs/notebook-sync/upstream",
+        "sha": "4f789ab308adf8c62364b5f1f1fdc961b15504de",
+        "classification": "historical_sync_metadata_preserved",
+        "is_product_ancestor": true
+      }
+    ],
+    "release_handoff_is_git": false,
+    "coverage_limit": "Bounded C: development roots only. G: access was denied by OS in earlier read; not retried and no permissions changed. No claim of complete Windows recovery.",
+    "global_local_unique_status": "INCOMPLETE: GCP orphan-index residuals, OS-denied G: and remaining host-specific coverage are not closed by this observation."
+  }
 }
