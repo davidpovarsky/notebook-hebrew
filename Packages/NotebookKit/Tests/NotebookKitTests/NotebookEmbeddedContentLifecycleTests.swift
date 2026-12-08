@@ -191,6 +191,38 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertEqual(renderer.revokes, 1)
     }
 
+    func testNewRemoteConflictDuringDrainDoesNotReceiveThePreviousUserDecision() async throws {
+        let (workspace, renderer, first, _, _, original) = try setup()
+        let note = try XCTUnwrap(workspace.note)
+        let approvedRemote = original.replacingOccurrences(of: "Before\n", with: "Approved remote version\n")
+        let newerRemote = original.replacingOccurrences(of: "Before\n", with: "Newer unapproved remote version\n")
+        try await Task.detached { try FileOperations.replace(first, with: Data(approvedRemote.utf8)) }.value
+        note.presentedItemDidChange()
+        try await until { note.conflict?.otherText == approvedRemote && note.isEmbeddedContentDraftEditable }
+        renderer.suspend = true
+        workspace.resolveConflict(.takeOther)
+        try await until { renderer.gate != nil }
+        try await Task.detached { try FileOperations.replace(first, with: Data(newerRemote.utf8)) }.value
+        note.presentedItemDidChange()
+        try await until { note.conflict?.otherText == newerRemote && note.isEmbeddedContentDraftEditable }
+        renderer.release()
+        try await until { workspace.embeddedContentLifecycle.pending == 0 && !renderer.failures.isEmpty }
+        XCTAssertEqual(workspace.currentURL, first)
+        XCTAssertEqual(note.conflict?.otherText, newerRemote)
+        XCTAssertEqual(try String(contentsOf: first, encoding: .utf8), newerRemote)
+        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(workspace.editor.text).blocks.first?.content.payload, renderer.nextPayload)
+        XCTAssertTrue(workspace.editor.text.hasPrefix("Before\n"), "The old Take Other decision did not replace the local draft")
+        XCTAssertTrue(renderer.failures.contains { error in
+            if case NotebookEmbeddedContentLifecycleError.changedConflict = error { return true }
+            return false
+        })
+        workspace.resolveConflict(.keepBoth)
+        try await until { workspace.embeddedContentLifecycle.pending == 0 && note.conflict == nil }
+        await note.saved()
+        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(try String(contentsOf: first, encoding: .utf8)).blocks.first?.content.payload,
+                       renderer.nextPayload, "A new explicit decision can keep the drained draft")
+    }
+
     func testDuplicateWithoutOriginalRemapperFailsAndCopiedByteRaceNeverPublishes() async throws {
         let (workspace, renderer, first, _, _, _) = try setup()
         renderer.pending = false

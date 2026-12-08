@@ -316,7 +316,8 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
             default: .keepBoth
             }
             if self.editor.embeddedContentBinding != nil {
-                Workspace.shared.resolveEmbeddedContentConflict(resolution, document: self.note, editor: self.editor) { [weak self] in
+                Workspace.shared.resolveEmbeddedContentConflict(resolution, document: self.note, editor: self.editor,
+                                                                approvedConflict: conflict) { [weak self] in
                     self?.note.isClosed == false
                 }
             } else {
