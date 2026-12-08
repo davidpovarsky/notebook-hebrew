@@ -93,6 +93,7 @@ final class MarkdownTextView: NSTextView {
         let changed = newSize != frame.size
         super.setFrameSize(newSize)
         updateInsets()
+        if changed { controller?.scheduleEmbeddedContentLayout() }
         // Drawings are as wide as the text, and the last one reaches down to the end of the page: their canvases
         // follow.
         if changed, controller?.isDrawing == true {
