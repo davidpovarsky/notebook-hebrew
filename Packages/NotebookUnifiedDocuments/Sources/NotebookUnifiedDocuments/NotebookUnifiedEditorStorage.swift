@@ -12,6 +12,7 @@ public enum NotebookUnifiedProjectionSelection: Sendable, Equatable {
 
 public enum NotebookUnifiedEditorError: Error, Equatable, Sendable {
     case busy
+    case ownerRevoked
     case invalidDocumentID
     case invalidReference
     case invalidProjection
@@ -34,6 +35,8 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
 
     public let selection: NotebookUnifiedProjectionSelection
     public let syntax: NoteSyntax
+    /// Revocation fences admission/publication; it never discards a pending native intention.
+    public private(set) var isRevoked = false
     public var currentSnapshot: UnifiedDocumentSnapshot? { capture?.snapshot }
     /// A separately observed native current state; it is never a fabricated receipt/CAS.
     public private(set) var latestObservedSnapshot: UnifiedDocumentSnapshot?
@@ -76,6 +79,8 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
     /// syntax is the host's established source-format classification. This adapter does
     /// not invent a persisted format field. Assets may resolve through an already
     /// authorized local materialization; binary ingestion uses the original asset API.
+    /// This initializer requires directly owned adapter/queue lifetimes. Do not pass
+    /// facades borrowed from performEditorOperation; use the scoped initializer below.
     public convenience init(store: ManagedDocumentsAdapter,
                             queue: ManagedDocumentsOfflineQueue,
                             queueDrainPolicy: NotebookUnifiedQueueDrainPolicy = .hostManaged,
@@ -87,6 +92,37 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
         self.init(client: NotebookUnifiedClient(store, queue: queue, drainPolicy: queueDrainPolicy), resolveReference: resolveReference,
                   registerReference: registerReference, selection: selection, syntax: syntax,
                   assetBaseURL: assetBaseURL)
+    }
+
+    /// Uses the host's original borrower for every SDK and registry operation.
+    /// scope is the existing logical mapping, not an authority grant. The provider
+    /// must construct its facades from the current original owner inside each call.
+    public convenience init(scope: UnifiedDocumentScope,
+                            operations: any NotebookUnifiedOperationProvider,
+                            queueDrainPolicy: NotebookUnifiedQueueDrainPolicy = .hostManaged,
+                            resolveReference: @escaping ReferenceResolver,
+                            registerReference: @escaping ReferenceRegistration,
+                            selection: NotebookUnifiedProjectionSelection = .singleTextBlock,
+                            syntax: NoteSyntax = .markdown,
+                            assetBaseURL: @escaping AssetBaseResolver = { _ in nil }) {
+        self.init(client: NotebookUnifiedClient(scope: scope, operations: operations,
+                                               drainPolicy: queueDrainPolicy),
+                  resolveReference: resolveReference, registerReference: registerReference,
+                  selection: selection, syntax: syntax, assetBaseURL: assetBaseURL)
+    }
+
+    /// Called synchronously by the ORIGINAL workspace's registered revoke callback.
+    /// The host also unmounts/revokes its original editor UI. Pending IDs, captures
+    /// and already observed receipts remain available for original reconciliation.
+    /// This does not close the owner or claim that an uncertain write rolled back.
+    public func revoke() {
+        isRevoked = true
+    }
+
+    private func requireCurrent() throws {
+        guard !isRevoked else { throw NotebookUnifiedEditorError.ownerRevoked }
+        try client.requireCurrent()
+        try Task.checkCancellation()
     }
 
     init(client: NotebookUnifiedClient,
@@ -114,18 +150,24 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
               Self.exact(documentID, Self.documentID(for: logicalID)) else {
             throw NotebookUnifiedEditorError.invalidDocumentID
         }
-        let reference = try await resolveReference(logicalID)
+        let reference = try await client.performHostOperation {
+            try await self.resolveReference(logicalID)
+        }
+        try requireCurrent()
         guard reference.scope == client.scope, reference.logicalID == logicalID else {
             throw NotebookUnifiedEditorError.invalidReference
         }
         let capabilities = try await client.capabilities()
+        try requireCurrent()
         guard capabilities.supports(.read) else { throw NotebookEditorStorageError.permissionDenied }
         let snapshot = try await client.read(reference)
+        try requireCurrent()
         guard snapshot.reference == reference else { throw NotebookUnifiedEditorError.invalidReference }
         let retained = try await client.retainedEdits(reference)
+        try requireCurrent()
         let unresolved = retained.contains { $0.state == .captured || $0.state == .attempted }
-        let next = try makeCapture(snapshot, capabilities: capabilities, forcingReadOnly: unresolved)
-        try Task.checkCancellation()
+        let next = try await makeCapture(snapshot, capabilities: capabilities, forcingReadOnly: unresolved)
+        try requireCurrent()
         retainedNativeEdits = retained
         capture = next
         committedResolution = nil
@@ -134,6 +176,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
     }
 
     public func create(request: NotebookEditorCreateRequest) async throws -> NotebookEditorDocument {
+        try requireCurrent()
         guard !isBusy else { throw NotebookUnifiedEditorError.busy }
         if let pending { throw NotebookUnifiedEditorError.unresolvedWrite(pending.changes.operationID) }
         if let previous = pendingCreation, !Self.sameCreation(previous, request) {
@@ -157,6 +200,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
             if alreadyAttempted { throw NotebookUnifiedEditorError.unresolvedCreation(request.operationID) }
             throw error
         }
+        try requireCurrent()
         guard capabilities.supports(.create) else {
             if alreadyAttempted { throw NotebookUnifiedEditorError.unresolvedCreation(request.operationID) }
             throw NotebookEditorStorageError.permissionDenied
@@ -190,12 +234,16 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
             throw NotebookUnifiedEditorError.invalidAcknowledgement(request.operationID)
         }
         lastAcknowledgement = acknowledgement
+        try requireCurrent()
         // A replayed creation can have newer content from another editor. It still
         // opens the same authored identity; it never rewrites that content to the seed.
         do {
-            let next = try makeCapture(result.snapshot, capabilities: capabilities,
+            let next = try await makeCapture(result.snapshot, capabilities: capabilities,
                                        preferCreatedSingleBlock: true)
-            try await registerReference(result.snapshot.reference)
+            try await client.performHostOperation {
+                try await self.registerReference(result.snapshot.reference)
+            }
+            try requireCurrent()
             capture = next
             pendingCreation = nil
             return next.document
@@ -211,6 +259,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
 
     public func save(changes: NotebookEditorChanges,
                      basedOn: NotebookEditorDocument) async throws -> NotebookEditorDocument {
+        try requireCurrent()
         guard !isBusy else { throw NotebookUnifiedEditorError.busy }
         if let pendingCreation { throw NotebookUnifiedEditorError.unresolvedCreation(pendingCreation.operationID) }
         if let original = pending {
@@ -234,7 +283,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
                 pending = nil
                 throw NotebookEditorStorageError.conflict(currentRevision: nil)
             }
-            return try accept(result, pending: original)
+            return try await accept(result, pending: original)
         }
 
         guard let capture, Self.sameDocument(basedOn, capture.document),
@@ -246,9 +295,17 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
         guard let source = changes.source else { return basedOn }
         if Self.exact(source, basedOn.source) { return basedOn }
 
+        // Preparation now re-enters the original async owner. Retain admission
+        // throughout that await so a second save/load cannot replace its baseline.
+        isBusy = true
+        defer { isBusy = false }
         let edit: UnifiedTextEdit
         do {
-            edit = try client.prepare(projection, source, changes.operationID)
+            edit = try await client.prepare(projection, source, changes.operationID)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch NotebookUnifiedEditorError.ownerRevoked {
+            throw NotebookUnifiedEditorError.ownerRevoked
         } catch UnifiedDocumentFailure.wrongOwner {
             throw NotebookEditorStorageError.permissionDenied
         } catch {
@@ -256,6 +313,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
             // uncertain native operation because none has been dispatched.
             throw NotebookEditorStorageError.unsupportedProjection
         }
+        try requireCurrent()
         guard edit.operationID == changes.operationID,
               edit.original.reference == capture.snapshot.reference,
               Self.exact(edit.original.nativeVersion, basedOn.revision),
@@ -266,8 +324,6 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
         let operation = Pending(changes: changes, baseline: basedOn,
                                 edit: edit, capabilities: capture.capabilities)
         pending = operation
-        isBusy = true
-        defer { isBusy = false }
         let result: NotebookUnifiedClient.SaveResult
         do {
             result = try await client.apply(edit)
@@ -277,7 +333,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
             pending = nil
             throw NotebookEditorStorageError.conflict(currentRevision: nil)
         }
-        return try accept(result, pending: operation)
+        return try await accept(result, pending: operation)
     }
 
     /// Recovers an ORIGINAL retained intention after reopening a storage/session.
@@ -286,6 +342,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
     /// under an old UUID, never replaces the current editor, and never serializes a body.
     @discardableResult
     public func recoverQueuedEdit(operationID: UUID) async throws -> UnifiedAcknowledgement {
+        try requireCurrent()
         guard !isBusy else { throw NotebookUnifiedEditorError.busy }
         if let pending { throw NotebookUnifiedEditorError.unresolvedWrite(pending.changes.operationID) }
         if let pendingCreation { throw NotebookUnifiedEditorError.unresolvedCreation(pendingCreation.operationID) }
@@ -314,13 +371,17 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
             throw NotebookUnifiedEditorError.invalidAcknowledgement(operationID)
         }
         lastAcknowledgement = acknowledgement
+        try requireCurrent()
+        let retained = try await client.retainedEdits(original.document)
+        try requireCurrent()
         latestObservedSnapshot = result.currentSnapshot
         lastRecoveredNativeEdit = original
-        retainedNativeEdits = try await client.retainedEdits(original.document)
+        retainedNativeEdits = retained
         return acknowledgement
     }
 
     private func beginReplacement() throws {
+        try requireCurrent()
         guard !isBusy else { throw NotebookUnifiedEditorError.busy }
         if let pending { throw NotebookUnifiedEditorError.unresolvedWrite(pending.changes.operationID) }
         if let pendingCreation { throw NotebookUnifiedEditorError.unresolvedCreation(pendingCreation.operationID) }
@@ -331,7 +392,8 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
                              capabilities: UnifiedDocumentCapabilities,
                              preferCreatedSingleBlock: Bool = false,
                              requiredBlockID: String? = nil,
-                             forcingReadOnly: Bool = false) throws -> Capture {
+                             forcingReadOnly: Bool = false) async throws -> Capture {
+        try requireCurrent()
         guard snapshot.reference.scope == client.scope, !snapshot.nativeVersion.isEmpty else {
             throw NotebookUnifiedEditorError.invalidReference
         }
@@ -359,7 +421,8 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
         // AsciiDoc is preserved as an existing paragraph's exact source. This does
         // not claim a rich native block conversion or flatten surrounding blocks.
         if let block, syntax != .asciidoc || block.type == "paragraph" {
-            let value = try client.project(snapshot, block.id)
+            let value = try await client.project(snapshot, block.id)
+            try requireCurrent()
             guard value.document == snapshot.reference,
                   Self.exact(value.projectionID, block.id),
                   Self.exact(value.revision, snapshot.nativeVersion),
@@ -384,6 +447,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
                 title: snapshot.title, source: snapshot.markdown, syntax: .markdown,
                 assetBaseURL: baseURL, opaqueState: snapshot.responses.blockQuery, capabilities: .readOnly)
         }
+        try requireCurrent()
         return Capture(snapshot: snapshot, projection: projection,
                        document: document, capabilities: capabilities)
     }
@@ -393,6 +457,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
     /// No native write, retry, automatic merge or new operation is performed here.
     public func resolveCommittedSave(in session: NotebookEditorSession,
                                      draftPolicy: NotebookEditorCommittedDraftPolicy = .keepLocalDraft) throws {
+        try requireCurrent()
         guard !isBusy else { throw NotebookUnifiedEditorError.busy }
         guard let operation = pending, let next = committedResolution,
               let acknowledgement = lastAcknowledgement,
@@ -418,7 +483,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
         }
     }
 
-    private func accept(_ result: NotebookUnifiedClient.SaveResult, pending operation: Pending) throws -> NotebookEditorDocument {
+    private func accept(_ result: NotebookUnifiedClient.SaveResult, pending operation: Pending) async throws -> NotebookEditorDocument {
         let acknowledgement = result.acknowledgement
         guard acknowledgement.operationID == operation.changes.operationID,
               acknowledgement.document == operation.edit.original.reference,
@@ -432,6 +497,9 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
             throw NotebookUnifiedEditorError.unresolvedWrite(operation.changes.operationID)
         }
         lastAcknowledgement = acknowledgement
+        // Keep the valid historical receipt even when cancellation/revocation
+        // refuses delivery. Pending is cleared only after a current final capture.
+        try requireCurrent()
         guard let snapshot = result.currentSnapshot else {
             throw NotebookUnifiedEditorError.acknowledgedCurrentStateUnavailable(operation.changes.operationID)
         }
@@ -445,7 +513,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
                 throw NotebookUnifiedEditorError.invalidAcknowledgement(operation.changes.operationID)
             }
         }
-        let next = try makeCapture(snapshot, capabilities: operation.capabilities,
+        let next = try await makeCapture(snapshot, capabilities: operation.capabilities,
                                    requiredBlockID: operation.baseline.projectionID)
         guard Self.exact(next.document.source, operation.changes.source ?? operation.baseline.source),
               Self.exact(next.document.title, operation.baseline.title),

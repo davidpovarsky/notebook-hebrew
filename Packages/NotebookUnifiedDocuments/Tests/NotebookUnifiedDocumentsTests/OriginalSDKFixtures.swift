@@ -25,6 +25,10 @@ final class OriginalSDKFixtures {
     var readFailure: (any Error)?
     var registryFailures = 0
     var registryError: any Error = FixtureError.registryUnavailable
+    var beforeRead: (() async throws -> Void)?
+    var beforePrepare: (() async throws -> Void)?
+    var beforeApply: (() async throws -> Void)?
+    var beforeRegister: (() async throws -> Void)?
     var readCalls = 0
     var projectCalls = 0
     var applyCalls: [UnifiedTextEdit] = []
@@ -131,6 +135,7 @@ final class OriginalSDKFixtures {
             capabilities: { self.capabilities },
             read: { reference in
                 self.readCalls += 1
+                try await self.beforeRead?()
                 if let failure = self.readFailure { throw failure }
                 guard reference == self.readable.reference else { throw UnifiedDocumentFailure.invalidReference }
                 return self.readable
@@ -150,12 +155,14 @@ final class OriginalSDKFixtures {
                     opaqueState: self.opaqueState(snapshot, blockID: blockID))
             },
             prepare: { projection, source, operationID in
+                try await self.beforePrepare?()
                 self.prepareProjections.append(projection)
                 guard let original = self.snapshots[projection.revision] else { throw UnifiedDocumentFailure.invalidReference }
                 return .init(operationID: operationID, original: original, blockID: projection.projectionID, text: source)
             },
             apply: { edit in
                 self.applyCalls.append(edit)
+                try await self.beforeApply?()
                 if let resultForEdit = self.resultForEdit {
                     let value = try resultForEdit(edit)
                     return (value.acknowledgement, value.currentSnapshot)
@@ -178,6 +185,7 @@ final class OriginalSDKFixtures {
             },
             registerReference: { value in
                 self.registrationCalls.append(value)
+                try await self.beforeRegister?()
                 if self.registryFailures > 0 { self.registryFailures -= 1; throw self.registryError }
                 self.registry[value.logicalID] = value
             }, selection: selection, syntax: syntax)
