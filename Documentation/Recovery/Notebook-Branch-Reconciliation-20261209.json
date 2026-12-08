@@ -46,9 +46,14 @@
       "scope": "GCP top-level Notebook candidates, current worktrees, 26 bundle heads and 6,437 selected text/source files from 15 orphan worktrees inspected read-only."
     },
     {
+      "id": "A-local-remote25",
+      "result": "PASSED",
+      "scope": "25 historical blobs (34 file occurrences) fetched from GitHub by hash and recomputed to exact original Git blob identity; 2 NOT_FOUND residuals preserved separately."
+    },
+    {
       "id": "A-local-unique",
       "result": "INCOMPLETE",
-      "scope": "Missing legacy Git common directories prevent original index/dirty reconstruction; 27 distinct blobs unmatched to current remote heads need historical/owner provenance. Mac/Windows local inventories remain coordinator/native-owner work."
+      "scope": "Missing legacy common directories prevent original index/dirty reconstruction. Follow-up resolved 25 of 27 distinct historical blobs by exact remote content; 2 residuals have preserve-only dispositions. Mac/Windows local inventories remain coordinator/native-owner work."
     }
   ],
   "branches": [
@@ -962,7 +967,7 @@
       "branch": "otz/final04-notebook-sharedtorah-intake-20261203",
       "sha": "f44167d9262c7af19c8d34f52bca64185ebf5d4b",
       "classification": "ALREADY_IN_P2",
-      "action": "No separate intake; merged PR2 already incorporated into 02227624.",
+      "action": "No separate intake; merged PR2 already incorporated into02227624.",
       "evidence": "Bounded standalone PinkhaSharedTorah Package.swift change; retain native ABI/corpus/three-host gate separately.",
       "owner": "D/root"
     },
@@ -970,7 +975,7 @@
       "branch": "pro02/notebook-torah-20261202",
       "sha": "d05a7099dad771c9faf2ea959080638f76b85a3a",
       "classification": "CONTAINED_IN_DONOR",
-      "action": "Use later 02227624 donor for original Torah/bridge-lifetime hooks; do not reapply its four commits separately.",
+      "action": "Use later02227624 donor for original Torah/bridge-lifetime hooks; do not reapply its four commits separately.",
       "evidence": "308c9a11 -> d05a7099 is +4; d05 is ancestor of4345785 and02227624.",
       "owner": "C/D/root"
     },
@@ -978,7 +983,7 @@
       "branch": "pro02/notebook-unified-search-20261202",
       "sha": "4345785d5dbaf808ff89c4e191aff0c9ab86c670",
       "classification": "CONTAINED_IN_DONOR",
-      "action": "Use later 02227624 donor and verified current registry/provider contract.",
+      "action": "Use later02227624 donor and verified current registry/provider contract.",
       "evidence": "d05a7099 ->4345785 is +1;4345785 ->02227624 is +3, unchanged consumed source except manifests.",
       "owner": "D/root"
     },
@@ -1903,6 +1908,252 @@
         "outcome": "SentinelX30-second timeout; no trustworthy result",
         "effect": "unknown blob provenance remains open"
       }
-    ]
-  }
+    ],
+    "remote_historical_blob_followup": {
+      "observation_date_local": "2026-12-09",
+      "method": "GET exact GitHub Git blob object for each of the 27 unmatched distinct content hashes; recompute Git blob SHA-1 from returned UTF-8 bytes. No local history walk or lazy-fetch retry.",
+      "hash_self_checks": [
+        "empty Git blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "hello Git blob b6fc4c620b67d95f953a5c1c1230aaab5db5a1b0"
+      ],
+      "distinct_requested": 27,
+      "remote_content_hash_matches": 25,
+      "remote_occurrences_resolved": 34,
+      "remote_not_found": 2,
+      "content_hash_mismatches": 0,
+      "proof_limit": "Remote blob existence proves matching content is already available from the repository object endpoint; it does not reconstruct deleted Git indexes, original branch reachability or current dirty status. A 404 does not prove unpublished work.",
+      "records": [
+        {
+          "blob": "f2c318f727711b6dfe12b0b53c3d2885d5194049",
+          "remoteObjectFound": false,
+          "status": "NOT_FOUND",
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/f2c318f727711b6dfe12b0b53c3d2885d5194049"
+        },
+        {
+          "blob": "9c28592d0d2c6c5acc8441bf86a15d68d7f62fbc",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 51578,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/9c28592d0d2c6c5acc8441bf86a15d68d7f62fbc"
+        },
+        {
+          "blob": "306e34e22aec30d97d7806a76d7ce750a93916e9",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 104307,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/306e34e22aec30d97d7806a76d7ce750a93916e9"
+        },
+        {
+          "blob": "30f8dbe770efb359893c0def801c17e064084109",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 92108,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/30f8dbe770efb359893c0def801c17e064084109"
+        },
+        {
+          "blob": "f92ea9ef7337b8a92dc94cb29c77d7d054c6b7ff",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 9051,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/f92ea9ef7337b8a92dc94cb29c77d7d054c6b7ff"
+        },
+        {
+          "blob": "6b469bc877bc0f4c110b1de6d36a1f40267179fd",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 14388,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/6b469bc877bc0f4c110b1de6d36a1f40267179fd"
+        },
+        {
+          "blob": "d077bc756bfe4e6fda0cd9160866963d3bde80a1",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 23510,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/d077bc756bfe4e6fda0cd9160866963d3bde80a1"
+        },
+        {
+          "blob": "0f962fb78a33a3017bc8789503b2aa50862e9703",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 17088,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/0f962fb78a33a3017bc8789503b2aa50862e9703"
+        },
+        {
+          "blob": "0c229351229cd72bdff9d7e6c7d71da125c25d20",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 160386,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/0c229351229cd72bdff9d7e6c7d71da125c25d20"
+        },
+        {
+          "blob": "2a585777728c062b0c75bdd93ba6149477a1cf84",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 22391,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/2a585777728c062b0c75bdd93ba6149477a1cf84"
+        },
+        {
+          "blob": "3c79b367fafcec4352efabdc337c806f0c7712fb",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 27560,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/3c79b367fafcec4352efabdc337c806f0c7712fb"
+        },
+        {
+          "blob": "7f06e92fc3443eab18b9372b9e48964cee5347b4",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 19987,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/7f06e92fc3443eab18b9372b9e48964cee5347b4"
+        },
+        {
+          "blob": "6f19702fc238cc78990306f25abc9a01537fcb91",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 17203,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/6f19702fc238cc78990306f25abc9a01537fcb91"
+        },
+        {
+          "blob": "2a82c5f3577de2d89e4a501c5e9fce4e372d53f2",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 12582,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/2a82c5f3577de2d89e4a501c5e9fce4e372d53f2"
+        },
+        {
+          "blob": "94f283dd9524db905b127b0d72b66d2cc89a0679",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 33698,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/94f283dd9524db905b127b0d72b66d2cc89a0679"
+        },
+        {
+          "blob": "736ec8bb8e828e69c085f35c50e786a287661a85",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 20526,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/736ec8bb8e828e69c085f35c50e786a287661a85"
+        },
+        {
+          "blob": "2eb680bcdade0ae9ddc21c9de0309c6e6ad9a35d",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 4232,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/2eb680bcdade0ae9ddc21c9de0309c6e6ad9a35d"
+        },
+        {
+          "blob": "b59ad0d5cc3207ab8b7d8ca80b2eaca5270e3508",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 106930,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/b59ad0d5cc3207ab8b7d8ca80b2eaca5270e3508"
+        },
+        {
+          "blob": "1a5634dbd944b07a13509ca6c93caa142d97b565",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 93735,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/1a5634dbd944b07a13509ca6c93caa142d97b565"
+        },
+        {
+          "blob": "fc6c1abed4bc0541e33bbf77d02756c2a0233f26",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 5483,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/fc6c1abed4bc0541e33bbf77d02756c2a0233f26"
+        },
+        {
+          "blob": "84e9e257f83f2dcb89b5054c8ec8c829891ba090",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 54202,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/84e9e257f83f2dcb89b5054c8ec8c829891ba090"
+        },
+        {
+          "blob": "ed06e9c2d7ed1baa92ef0f624331a0485a8d373c",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 445,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/ed06e9c2d7ed1baa92ef0f624331a0485a8d373c"
+        },
+        {
+          "blob": "81f3ef1cdcbbe04f7f88a2fb966f694351df3f1c",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 1400,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/81f3ef1cdcbbe04f7f88a2fb966f694351df3f1c"
+        },
+        {
+          "blob": "76315bf8373ff8958db3e7bd7a8e50e2313e19b9",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 3006,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/76315bf8373ff8958db3e7bd7a8e50e2313e19b9"
+        },
+        {
+          "blob": "e72c11b99d1d6a703ed461ae04aa41595f06ec66",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 4664,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/e72c11b99d1d6a703ed461ae04aa41595f06ec66"
+        },
+        {
+          "blob": "3e019fb2f83d5efb91cf5bf4154756897415bb56",
+          "remoteObjectFound": true,
+          "contentHashMatched": true,
+          "remoteBytes": 4274,
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/3e019fb2f83d5efb91cf5bf4154756897415bb56"
+        },
+        {
+          "blob": "e3dd4e4497930f0bbe8aeb9631e7092436676aa6",
+          "remoteObjectFound": false,
+          "status": "NOT_FOUND",
+          "url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/git/blobs/e3dd4e4497930f0bbe8aeb9631e7092436676aa6"
+        }
+      ],
+      "residuals": [
+        {
+          "path": "/mnt/development/projects/notebook-apple-sync-20261129/Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift",
+          "blob": "f2c318f727711b6dfe12b0b53c3d2885d5194049",
+          "sha256": "1241508979f30c394f6663b2406e0dcc4e70db3b5a8cb386d1a594a1809a18df",
+          "bytes": 10052,
+          "disposition": "PRESERVE_LEGACY_SOURCE_NO_INTAKE",
+          "reason": "Historical 169-line destination/export-folder UI is superseded by current 657-line guarded sync, remote shortcut catalog and resume/recovery UI. Do not replace current Apple Notes flow. Keep exact bytes for owner provenance/encrypted archive."
+        },
+        {
+          "path": "/mnt/development/projects/notebook-wave3-shortcuts-20261129/Tools/Shortcuts/batched-1.5.0/native-qa-status/Notebook-QA-Sync-Status.signing-receipt.json",
+          "blob": "e3dd4e4497930f0bbe8aeb9631e7092436676aa6",
+          "sha256": "35a6b74970447cec3696bd9f12e32681c7ece2fd7c8bb5b24695ce29426b25d7",
+          "bytes": 906,
+          "disposition": "PRESERVE_GENERATED_EVIDENCE_NO_SOURCE_INTAKE",
+          "created_at": "2026-11-29T19:27:31.589402+00:00",
+          "verification_tier": "SIGNED_ARTIFACT_HASH_AND_AEA1_ONLY",
+          "native_import_verified": false,
+          "native_execution_verified": false,
+          "reason": "Generated QA Shortcut signing receipt; not application source or proof of native import/execution. Preserve exact evidence for archive, with original limitations."
+        }
+      ]
+    }
+  },
+  "source_handoffs": [
+    {
+      "owner": "A",
+      "branch": "feature/notebook-editor-sdk-recovery-20261209-f19b6fc7",
+      "commit": "ba393eb07440a8484ed0f25f9fe67eb452a51f0c",
+      "base": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+      "donor": "022276248f25c4041483f8219d73e379e2ec737a",
+      "scope": "Six original EditorSDK files and two original test files match donor Git blobs; only existing Swift edit is FormatCommand API/capability guard. Four existing core files remain B ownership.",
+      "core_patch": "Documentation/Recovery/Notebook-EditorSDK-CoreHooks.patch",
+      "core_patch_sha256": "8afe17047ee269067e15203d0228be1723de0fc518ee29eab79d8e4f2d160189",
+      "source_checks": [
+        "8 donor blob identities matched",
+        "git apply --check core patch PASS against base",
+        "git diff --cached --check PASS",
+        "normal push and exact ls-remote readback",
+        "worktree clean"
+      ],
+      "initial_verification_note": "Initial diff check flagged 11 whitespace-only blank context-marker lines in the patch artifact; normalizing empty patch context lines retained identical hunks and passed both apply and whitespace checks.",
+      "native_checks": "Not run in A. Coordinator owns one combined native regression after B composes original core hooks and MiniApps changes."
+    }
+  ]
 }
