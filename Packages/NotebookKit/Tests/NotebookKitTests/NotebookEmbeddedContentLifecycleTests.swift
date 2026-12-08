@@ -11,11 +11,13 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     private var renderers: [PendingInput] = []
     private var windows: [FileWindowController] = []
     private var nativeWindows: [NSWindow] = []
+    private var additionalDocuments: [NoteDocument] = []
 
     override func setUp() async throws { _ = NSApplication.shared }
 
     override func tearDown() async throws {
         for renderer in renderers { renderer.release(); renderer.fail = false; renderer.pending = false }
+        try await until { Workspace.shared.embeddedContentLifecycle.pending == 0 }
         for workspace in workspaces {
             try await until { workspace.embeddedContentLifecycle.pending == 0 }
             workspace.editor.retireEmbeddedContent()
@@ -26,6 +28,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             window.closeAfterEmbeddedContentDrain()
         }
         for window in nativeWindows { window.close() }
+        for document in additionalDocuments { document.close() }
         await NoteDocument.allWritten()
         for folder in folders { try? FileManager.default.removeItem(at: folder) }
     }
@@ -369,9 +372,134 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertTrue(sidebar.outline.undoManager === manager)
         XCTAssertTrue(firstRenderer.failures.isEmpty)
     }
+
+    func testSDKNativeUndoUpdatesOnlyOriginalDraftBeforeRebinding() async throws {
+        let (workspace, renderer, _, _, _, original) = try setup()
+        let note = try XCTUnwrap(workspace.note)
+        let window = nativeWindow(for: workspace)
+        XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
+        let manager = try XCTUnwrap(workspace.editor.textView.undoManager)
+        let host = SDKNativeUndoDelegate(nativeDraft: note)
+        workspace.editor.delegate = host
+        let lifecycle = Workspace.shared.embeddedContentLifecycle
+        let previousFailure = lifecycle.onFailure
+        lifecycle.onFailure = { renderer.failures.append($0) }
+        defer { lifecycle.onFailure = previousFailure }
+        renderer.suspend = true
+        workspace.editor.textView.undo(nil)
+        try await until { renderer.gate != nil }
+        XCTAssertFalse(manager.isUndoing)
+        renderer.release()
+        try await until { lifecycle.pending == 0 }
+        XCTAssertGreaterThan(host.unpropagatedUndoCallbacks, 0, "The SDK callback did not synchronously update the native draft")
+        XCTAssertEqual(workspace.editor.text, original)
+        XCTAssertEqual(note.text, original)
+        XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === note)
+        XCTAssertTrue(workspace.editor.delegate === host)
+        XCTAssertTrue(workspace.editor.textView.undoManager === manager)
+        XCTAssertTrue(manager.canRedo)
+        XCTAssertTrue(renderer.failures.isEmpty)
+    }
+
+    func testSDKNativeUndoCallbackCannotRebindOldAuthorityOverReplacementDocument() async throws {
+        let (workspace, renderer, _, second, _, original) = try setup()
+        renderer.pending = false
+        let oldNote = try XCTUnwrap(workspace.note)
+        let window = nativeWindow(for: workspace)
+        XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
+        let manager = try XCTUnwrap(workspace.editor.textView.undoManager)
+        let replacementSource = try source().1
+        try replacementSource.write(to: second, atomically: true, encoding: .utf8)
+        let replacement = NoteDocument(url: second)
+        additionalDocuments.append(replacement)
+        let host = SDKNativeUndoDelegate(nativeDraft: oldNote)
+        workspace.editor.delegate = host
+        let lifecycle = Workspace.shared.embeddedContentLifecycle
+        let previousFailure = lifecycle.onFailure
+        lifecycle.onFailure = { renderer.failures.append($0) }
+        defer { lifecycle.onFailure = previousFailure }
+        let oldLoad = workspace.editor.loadCount
+        host.nativeUndoAction = {
+            XCTAssertTrue(manager.isUndoing)
+            workspace.editor.load(text: replacementSource, folder: second.deletingLastPathComponent(), title: "Replacement", meta: "", syntax: .markdown)
+            do {
+                try workspace.editor.configureEmbeddedContent(document: replacement, allowedAppIDs: ["notebook"], factory: renderer.make)
+            } catch { renderer.failures.append(error) }
+        }
+        manager.beginUndoGrouping()
+        manager.registerUndo(withTarget: host) { $0.nativeUndoAction?() }
+        manager.endUndoGrouping()
+        workspace.editor.textView.undo(nil)
+        try await until { lifecycle.pending == 0 && !renderer.failures.isEmpty }
+        XCTAssertGreaterThan(workspace.editor.loadCount, oldLoad)
+        XCTAssertEqual(workspace.editor.text, replacementSource)
+        XCTAssertEqual(replacement.text, replacementSource)
+        XCTAssertEqual(oldNote.text, original)
+        XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === replacement)
+        XCTAssertTrue(renderer.failures.contains {
+            if case NotebookEmbeddedContentLifecycleError.changedDocument = $0 { return true }
+            return false
+        })
+    }
+
+    func testSDKNativeUndoDoesNotOverwriteIndependentDraftMutationInCallback() async throws {
+        let (workspace, renderer, _, _, _, original) = try setup()
+        renderer.pending = false
+        let note = try XCTUnwrap(workspace.note)
+        let window = nativeWindow(for: workspace)
+        XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
+        let manager = try XCTUnwrap(workspace.editor.textView.undoManager)
+        let host = SDKNativeUndoDelegate(nativeDraft: note)
+        workspace.editor.delegate = host
+        let lifecycle = Workspace.shared.embeddedContentLifecycle
+        let previousFailure = lifecycle.onFailure
+        lifecycle.onFailure = { renderer.failures.append($0) }
+        defer { lifecycle.onFailure = previousFailure }
+        let independent = "New host draft\n\n" + original
+        host.nativeUndoAction = {
+            XCTAssertTrue(manager.isUndoing)
+            note.update(text: independent)
+        }
+        manager.beginUndoGrouping()
+        manager.registerUndo(withTarget: host) { $0.nativeUndoAction?() }
+        manager.endUndoGrouping()
+        workspace.editor.textView.undo(nil)
+        try await until { lifecycle.pending == 0 && !renderer.failures.isEmpty }
+        XCTAssertEqual(note.text, independent)
+        XCTAssertEqual(workspace.editor.text, original)
+        XCTAssertNil(workspace.editor.embeddedContentBinding)
+        XCTAssertTrue(renderer.failures.contains {
+            if case NotebookEmbeddedContentLifecycleError.changedDocument = $0 { return true }
+            return false
+        })
+    }
 }
 
 private enum FixtureError: Error { case rejected, timeout }
+
+/// Like NotebookEditorSession's original edit callback, this host reports changes without synchronously
+/// accepting them into a native NoteDocument or acknowledging a provider save.
+@MainActor
+private final class SDKNativeUndoDelegate: EditorControllerDelegate {
+    weak var nativeDraft: NoteDocument?
+    var unpropagatedUndoCallbacks = 0
+    var nativeUndoAction: (() -> Void)?
+
+    init(nativeDraft: NoteDocument) { self.nativeDraft = nativeDraft }
+
+    func editorTextDidChange(_ editor: EditorController) {
+        if editor.textView.undoManager?.isUndoing == true,
+           let nativeDraft, !nativeDraft.text.utf8.elementsEqual(editor.text.utf8) {
+            unpropagatedUndoCallbacks += 1
+        }
+    }
+    func editor(_ editor: EditorController, open target: LinkTarget.Kind) {}
+    func editor(_ editor: EditorController, quickLook url: URL) {}
+    func editor(_ editor: EditorController, commitTitle title: String) {}
+    func editor(_ editor: EditorController, suggestionsFor query: String) -> [LinkSuggestion] { [] }
+    func editor(_ editor: EditorController, resolve target: String) -> URL? { nil }
+    func editorNoteName(_ editor: EditorController) -> String { "SDK native undo fixture" }
+}
 
 @MainActor
 private final class PendingInput {

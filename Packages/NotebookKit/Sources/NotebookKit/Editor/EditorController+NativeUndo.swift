@@ -38,9 +38,11 @@ extension EditorController {
     /// The native text view and UIKit's manager both use this gate, including the system's Undo gestures.
     func deferNativeUndo(in manager: UndoManager, direction: NotebookNativeUndoDirection) -> Bool {
         let expectedLoad = loadCount
-        let stillCurrent: @MainActor () -> Bool = { [weak self, weak manager] in
+        let hadDelegate = delegate != nil
+        let stillCurrent: @MainActor () -> Bool = { [weak self, weak manager, weak owner = delegate] in
             guard let self, let manager else { return false }
-            return self.loadCount == expectedLoad && self.textView.undoManager === manager
+            guard !hadDelegate || owner != nil else { return false }
+            return self.loadCount == expectedLoad && self.textView.undoManager === manager && self.delegate === owner
         }
         if let workspace = delegate as? Workspace {
             return workspace.deferNativeUndo(in: manager, direction: direction, isCurrent: stillCurrent)
@@ -61,14 +63,44 @@ extension EditorController {
         guard !workspace.embeddedContentLifecycle.applying else { return false }
         let task = workspace.embeddedContentLifecycle.enqueue { [self] in
             guard stillCurrent(), embeddedContentBinding === binding,
-                  let document = binding.document, document.isEmbeddedContentWritable else {
+                  let document = binding.document, document.isEmbeddedContentWritable,
+                  !isReadOnly, !isWaitingForText else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
+            let originalURL = document.url
             try await closeEmbeddedContent()
-            guard stillCurrent(), document.isEmbeddedContentWritable else {
+            guard stillCurrent(), embeddedContentBinding == nil,
+                  document.isEmbeddedContentWritable, document.url == originalURL,
+                  !isReadOnly, !isWaitingForText else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
+            let draftBeforeReplay = document.text
             workspace.embeddedContentLifecycle.apply { direction.perform(in: manager) }
+
+            // Original Undo callbacks are synchronous host code. They can load another editor context or
+            // install a different authority; the retired renderer must never be rebound over that decision.
+            guard stillCurrent(), embeddedContentBinding == nil,
+                  document.isEmbeddedContentWritable, document.url == originalURL,
+                  !isReadOnly, !isWaitingForText else {
+                throw NotebookEmbeddedContentLifecycleError.changedDocument
+            }
+            let sourceAfterReplay = text
+            let currentDraft = document.text
+            guard currentDraft.utf8.elementsEqual(draftBeforeReplay.utf8)
+                    || currentDraft.utf8.elementsEqual(sourceAfterReplay.utf8) else {
+                throw NotebookEmbeddedContentLifecycleError.changedDocument
+            }
+            // The SDK delegate reports an edit, but need not synchronously update this native draft. Keep
+            // that draft through its original update/history/save path; this is not a provider save or ACK.
+            if !currentDraft.utf8.elementsEqual(sourceAfterReplay.utf8) {
+                document.update(text: sourceAfterReplay)
+            }
+            guard stillCurrent(), embeddedContentBinding == nil,
+                  document.isEmbeddedContentWritable, document.url == originalURL,
+                  document.text.utf8.elementsEqual(sourceAfterReplay.utf8),
+                  !isReadOnly, !isWaitingForText else {
+                throw NotebookEmbeddedContentLifecycleError.changedDocument
+            }
             try configureEmbeddedContent(document: document, allowedAppIDs: binding.allowedAppIDs,
                                          factory: binding.factory)
         }
