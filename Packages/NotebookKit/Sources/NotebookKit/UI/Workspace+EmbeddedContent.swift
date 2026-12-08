@@ -52,6 +52,7 @@ final class NotebookEmbeddedContentLifecycle {
 
 enum NotebookEmbeddedContentLifecycleError: Error {
     case changedDocument
+    case changedConflict
     case supersededNavigation
     case duplicateNeedsRemapper
     case invalidDuplicate
@@ -165,6 +166,8 @@ extension Workspace {
         #endif
         let message: String
         switch error {
+        case NotebookEmbeddedContentLifecycleError.changedConflict:
+            message = String(localized: "This note changed again. Your draft is kept. Review the latest version before choosing.", bundle: .module)
         case NotebookEmbeddedContentLifecycleError.duplicateNeedsRemapper,
              NotebookEmbeddedContentLifecycleError.invalidDuplicate:
             message = String(localized: "This mini app cannot be duplicated yet. The original note is unchanged.", bundle: .module)
@@ -332,15 +335,24 @@ extension Workspace {
     /// A conflict is an explicit user decision. Drain into the existing local draft before the original resolver
     /// keeps this version, both versions or the other version. This input-only join is never a durability ACK.
     func resolveEmbeddedContentConflict(_ resolution: NoteDocument.Resolution, document: NoteDocument,
-                                        editor target: EditorController, isCurrent: @escaping @MainActor () -> Bool) {
+                                        editor target: EditorController, approvedConflict: NoteDocument.Conflict,
+                                        isCurrent: @escaping @MainActor () -> Bool) {
         let expectedLoad = target.loadCount
         let task = embeddedContentLifecycle.enqueue { [self] in
             guard isCurrent(), target.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
+            guard sameEmbeddedContentConflict(document.conflict, approvedConflict) else {
+                throw NotebookEmbeddedContentLifecycleError.changedConflict
+            }
             try await target.drainEmbeddedContentInput()
             guard isCurrent(), target.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
+            }
+            // A newer remote version can arrive while its original fields are being drained. A decision approved
+            // for the previous version never authorizes accepting or overwriting that new conflict.
+            guard sameEmbeddedContentConflict(document.conflict, approvedConflict) else {
+                throw NotebookEmbeddedContentLifecycleError.changedConflict
             }
             document.update(text: target.text)
             let resolved = document.resolve(resolution)
@@ -349,6 +361,12 @@ extension Workspace {
             try await target.flushEmbeddedContent()
         }
         reportEmbeddedContentResult(task)
+    }
+
+    private func sameEmbeddedContentConflict(_ current: NoteDocument.Conflict?, _ approved: NoteDocument.Conflict) -> Bool {
+        guard let current else { return false }
+        return current.date == approved.date && current.otherText.utf8.elementsEqual(approved.otherText.utf8)
+            && current.source.utf8.elementsEqual(approved.source.utf8)
     }
 
     /// Validates that a host remapper did not leave any active identity shared with the original note.

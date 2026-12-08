@@ -2990,7 +2990,8 @@ public final class Workspace: NSObject {
     func resolveConflict(_ resolution: NoteDocument.Resolution) {
         guard let note else { return }
         if editor.embeddedContentBinding != nil {
-            resolveEmbeddedContentConflict(resolution, document: note, editor: editor) { [weak self, weak note] in
+            guard let conflict = note.conflict else { return }
+            resolveEmbeddedContentConflict(resolution, document: note, editor: editor, approvedConflict: conflict) { [weak self, weak note] in
                 note != nil && self?.note === note
             }
             return
