@@ -249,6 +249,30 @@ final class NotebookEmbeddedContentTests: XCTestCase {
         XCTAssertEqual(h.editor.text, "Another note")
     }
 
+    func testSynchronousFactoryReentryRevokesReturnedPresentation() throws {
+        let initial = try content(UUID()), text = try source([initial]), h = EditorHarness(text)
+        let url = h.folder.appendingPathComponent("Reentry.md")
+        try text.write(to: url, atomically: true, encoding: .utf8)
+        let note = NoteDocument(url: url)
+        defer { note.close() }
+        var returnedPresentationWasRevoked = false
+        try h.editor.configureEmbeddedContent(document: note, allowedAppIDs: ["notebook"]) { _, _ in
+            h.editor.load(text: "Replacement note", folder: h.folder, title: "Replacement", meta: "")
+            return NotebookEmbeddedContentPresentation(view: AnyView(EmptyView()),
+                commitPendingChanges: {}, replaceDocument: { _ in },
+                revoke: { returnedPresentationWasRevoked = true })
+        }
+        let session = try XCTUnwrap(h.editor.embeddedContentBinding?.mounts[initial.reference.instanceID]?.session)
+        XCTAssertThrowsError(try h.editor.activateEmbeddedContent(session)) {
+            XCTAssertEqual($0 as? NotebookEmbeddedContentError, .closed)
+        }
+        XCTAssertTrue(returnedPresentationWasRevoked)
+        XCTAssertNil(session.presentation)
+        XCTAssertFalse(session.active)
+        XCTAssertNil(h.editor.embeddedContentBinding)
+        XCTAssertEqual(h.editor.text, "Replacement note")
+    }
+
     func testFirstInsertionPreservesFrontmatterAndAllocatesIdentityOnlyOnce() throws {
         let original = "---\ntitle: original\n---\n\nBody\n", h = EditorHarness(original)
         let url = h.folder.appendingPathComponent("Insert.md")
