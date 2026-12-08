@@ -64,11 +64,19 @@ struct NextcloudSettingsView: View {
                         Task { await manager.synchronize(workspace: workspace) }
                     } label: {
                         HStack {
-                            Label(String(localized: "Synchronize now", bundle: .module), systemImage: "arrow.triangle.2.circlepath")
+                            Label(manager.isPaused ? String(localized: "Resume synchronization", bundle: .module) : String(localized: "Synchronize now", bundle: .module), systemImage: "arrow.triangle.2.circlepath")
                             if manager.isRunning { Spacer(); ProgressView() }
                         }
                     }
                     .disabled(manager.isRunning || isConnecting)
+                    if manager.canPause || manager.isPausing {
+                        Button {
+                            manager.pauseSynchronization()
+                        } label: {
+                            Label(manager.isPausing ? String(localized: "Pausing synchronization…", bundle: .module) : String(localized: "Pause synchronization", bundle: .module), systemImage: "pause.fill")
+                        }
+                        .disabled(manager.isPausing)
+                    }
                     if let date = manager.lastSync { LabeledContent(String(localized: "Last synchronization", bundle: .module)) { Text(date, style: .relative) } }
                     if !manager.summary.isEmpty { Text(manager.summary).font(.footnote).foregroundStyle(.secondary) }
                 } footer: {
