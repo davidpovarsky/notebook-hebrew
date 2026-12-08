@@ -1,0 +1,116 @@
+import SwiftUI
+
+/// Embeds Notebook's own AppKit/UIKit editor host. Place it in the host's existing navigation,
+/// window or split view. A session is one native editor; use separate sessions for simultaneous panes.
+@MainActor
+public struct NotebookEditorView: View {
+    @Bindable private var session: NotebookEditorSession
+    private let showsToolbar: Bool
+    public init(session: NotebookEditorSession, showsToolbar: Bool = true) {
+        self.session = session
+        self.showsToolbar = showsToolbar
+    }
+
+    public var body: some View {
+        nativeEditor
+            .allowsHitTesting(!session.hasPendingRecovery && !session.isClosedForRecovery)
+            .toolbar {
+                if showsToolbar {
+                    ToolbarItemGroup(placement: .automatic) {
+                        ForEach(session.configuration.toolbarCommands.filter(session.configuration.supportedCommands.contains)) { command in
+                            Button { session.perform(command) } label: {
+                                Label(command.name, systemImage: command.symbol)
+                            }
+                            .disabled(session.controller.isReadOnly || !session.hasEditingContext)
+                            .accessibilityLabel(command.name)
+                        }
+                    }
+                }
+            }
+    }
+
+    @ViewBuilder private var nativeEditor: some View {
+        #if os(macOS)
+        NoteEditorView(editor: session.controller)
+        #else
+        NoteEditorHost(editor: session.controller)
+        #endif
+    }
+}
+
+/// A host-resolved reference to an original interactive renderer/runtime. It grants no capability
+/// and stores no widget state. The same instanceID must be used for inline and full-screen views.
+public struct NotebookEditorEmbeddedContentReference: Sendable, Equatable, Hashable {
+    public let documentID: String
+    public let projectionID: String
+    public let instanceID: String
+    public let title: String
+    public let fallbackSummary: String
+    public init(documentID: String, projectionID: String, instanceID: String,
+                title: String, fallbackSummary: String = "") {
+        self.documentID = documentID
+        self.projectionID = projectionID
+        self.instanceID = instanceID
+        self.title = title
+        self.fallbackSummary = fallbackSummary
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        NotebookEditorSession.exactText(lhs.documentID, rhs.documentID)
+            && NotebookEditorSession.exactText(lhs.projectionID, rhs.projectionID)
+            && NotebookEditorSession.exactText(lhs.instanceID, rhs.instanceID)
+            && NotebookEditorSession.exactText(lhs.title, rhs.title)
+            && NotebookEditorSession.exactText(lhs.fallbackSummary, rhs.fallbackSummary)
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        // String hashing folds canonical Unicode just like String equality. Hash
+        // the same exact bytes as this reference's equality/activation boundary.
+        for value in [documentID, projectionID, instanceID, title, fallbackSummary] {
+            hasher.combine(value.utf8.count)
+            for byte in value.utf8 { hasher.combine(byte) }
+        }
+    }
+}
+
+/// A snapshot-first mount for a host's original Hanlin/MiniApps view. The host resolves and checks
+/// the reference and supplies the existing renderer. Scrolling does not construct the runtime;
+/// explicit activation does. This is a mounting hook, not an inline parser or a second MiniApps engine.
+@MainActor
+public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
+    private let session: NotebookEditorSession
+    private let reference: NotebookEditorEmbeddedContentReference
+    private let content: (NotebookEditorEmbeddedContentReference) -> Content
+    @State private var activeReference: NotebookEditorEmbeddedContentReference?
+
+    public init(session: NotebookEditorSession, reference: NotebookEditorEmbeddedContentReference,
+                @ViewBuilder content: @escaping (NotebookEditorEmbeddedContentReference) -> Content) {
+        self.session = session
+        self.reference = reference
+        self.content = content
+    }
+    public var body: some View {
+        if matchesDocument, activeReference == reference {
+            content(reference)
+        } else {
+            Button {
+                guard session.activateEmbeddedContent(reference) else { return }
+                activeReference = reference
+            } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Label(reference.title, systemImage: "play.rectangle")
+                    if !reference.fallbackSummary.isEmpty {
+                        Text(reference.fallbackSummary).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .disabled(!matchesDocument)
+            .accessibilityHint(String(localized: "Open", bundle: .module))
+        }
+    }
+    private var matchesDocument: Bool {
+        guard let document = session.document else { return false }
+        return NotebookEditorSession.exactText(document.documentID, reference.documentID)
+            && NotebookEditorSession.exactText(document.projectionID, reference.projectionID)
+    }
+}
