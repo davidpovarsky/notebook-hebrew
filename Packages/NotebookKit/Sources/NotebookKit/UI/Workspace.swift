@@ -33,6 +33,7 @@ public final class Workspace: NSObject {
         didSet { if note !== oldValue { closeVersions() } }
     }
     @ObservationIgnored public let editor = EditorController()
+    @ObservationIgnored let embeddedContentLifecycle = NotebookEmbeddedContentLifecycle()
     let index = SearchIndex()
 
     private(set) var history: [URL] = []
@@ -793,6 +794,7 @@ public final class Workspace: NSObject {
     }
 
     public func removeLocation(_ id: UUID) {
+        if deferEmbeddedContentAuthorityChange({ [weak self] in self?.removeLocation(id) }) { return }
         locations.removeAll { $0.id == id }
         unreadableLocations.remove(id)
         nameLocations()
@@ -1055,6 +1057,7 @@ public final class Workspace: NSObject {
 
     /// Opens a note scrolled to a place in it, with that selected; a PDF at the words on their page.
     func open(_ url: URL, at place: NotePlace, page: Int? = nil) {
+        if deferEmbeddedContentTransition({ [weak self] in self?.open(url, at: place, page: page) }) { return }
         let target = url.standardizedFileURL
         if FileKind(url: target, isDirectory: false) == .pdf {
             if case .words(let words) = place { pdfFind = (target, PDFFind(words: words, page: page)) }
@@ -1087,6 +1090,7 @@ public final class Workspace: NSObject {
     }
 
     public func open(_ url: URL, recordHistory: Bool = true, focusTitle: Bool = false) {
+        if deferEmbeddedContentTransition({ [weak self] in self?.open(url, recordHistory: recordHistory, focusTitle: focusTitle) }) { return }
         let target = url.standardizedFileURL
         // Words found by search show in the PDF opened for them, not when you come back to it later.
         if let pdfFind, !FileNode.samePath(pdfFind.url, target) { self.pdfFind = nil }
@@ -1137,7 +1141,11 @@ public final class Workspace: NSObject {
             // Opened with its title to type: a new note, which goes away again if it is left empty.
             document.isNew = focusTitle
             let place = recordHistory ? nil : places[target]
-            document.onExternalChange = { [weak self] text in self?.editor.reload(text: text) }
+            document.onExternalChange = { [weak self, weak document] text in
+                guard let self, let document, self.note === document else { return }
+                self.editor.reload(text: text)
+                self.bindEmbeddedContent(document, editor: self.editor)
+            }
             // Only while it is open: put in the Trash, a closed note can still hear that it went there.
             document.onMove = { [weak self, weak document] url in
                 guard let self, self.note === document else { return }
@@ -1212,10 +1220,17 @@ public final class Workspace: NSObject {
     /// Puts the open note in the editor: its text, or only its title while the text is on its way. Back and Forward
     /// come back to `place` once the text is there.
     private func show(_ document: NoteDocument, focusTitle: Bool, place: EditorController.Place?) {
+        if deferEmbeddedContentMutation(editor: editor, isCurrent: { [weak self, weak document] in
+            document != nil && self?.note === document
+        }, { [weak self, weak document] in
+            guard let self, let document else { return }
+            self.show(document, focusTitle: focusTitle, place: place)
+        }) { return }
         assetsInUse = FileOperations.assetNames(in: document.text)
         editor.load(text: document.isLoaded ? document.text : nil, folder: document.url.deletingLastPathComponent(),
                     title: focusTitle ? "" : document.url.deletingPathExtension().lastPathComponent, meta: meta(for: document), focusTitle: focusTitle,
                     syntax: NoteSyntax(url: document.url))
+        bindEmbeddedContent(document, editor: editor)
         updateReminderLine()
         if document.isLoaded, let place { restore(place) }
         if document.isLoaded, let pending = pendingPlace {
@@ -1238,6 +1253,7 @@ public final class Workspace: NSObject {
     /// Leaves the file that is open, for the folder it is in: the iPhone's Back.
     public func closeFile() {
         guard currentURL != nil else { return }
+        if deferEmbeddedContentTransition({ [weak self] in self?.closeFile() }) { return }
         let wrote = wroteInOpenFile
         keepSnapshot()
         keepPlace()
@@ -1448,6 +1464,7 @@ public final class Workspace: NSObject {
         leaveNewHandwrittenNote()
         #endif
         guard let note else { return }
+        editor.retireEmbeddedContent()
         #if os(iOS)
         if freshNote.map({ FileNode.samePath($0, note.url) }) == true { freshNote = nil }
         #endif
@@ -1641,6 +1658,7 @@ public final class Workspace: NSObject {
     var canGoForward: Bool { historyIndex < history.count - 1 }
 
     public func goBack() {
+        if deferEmbeddedContentTransition({ [weak self] in self?.goBack() }) { return }
         while canGoBack {
             historyIndex -= 1
             if goTo(history[historyIndex]) { return }
@@ -1648,6 +1666,7 @@ public final class Workspace: NSObject {
     }
 
     public func goForward() {
+        if deferEmbeddedContentTransition({ [weak self] in self?.goForward() }) { return }
         while canGoForward {
             historyIndex += 1
             if goTo(history[historyIndex]) { return }
@@ -1709,6 +1728,7 @@ public final class Workspace: NSObject {
     /// Shows the To-dos list limited to a folder and the folders in it, or with every to-do. Already showing, it only
     /// changes what it lists, which is a step in the history too.
     func showTodos(in folder: URL?, recordHistory: Bool = true) {
+        if deferEmbeddedContentTransition({ [weak self] in self?.showTodos(in: folder, recordHistory: recordHistory) }) { return }
         guard NotebookSettings.shared.showsTodos else { return }
         let list = Self.todosURL(in: folder)
         guard !showsTodos || list != Self.todosURL(in: todosFolder) else { return }
@@ -1732,6 +1752,7 @@ public final class Workspace: NSObject {
 
     /// Shows your favourites in place of the file that is open, as To-dos is shown.
     public func showFavorites(recordHistory: Bool = true) {
+        if deferEmbeddedContentTransition({ [weak self] in self?.showFavorites(recordHistory: recordHistory) }) { return }
         guard !showsFavorites else { return }
         showList(Self.favoritesURL, recordHistory: recordHistory)
         sidebarSelectList()
@@ -1798,6 +1819,8 @@ public final class Workspace: NSObject {
     }
 
     private func currentNoteDeleted() {
+        if deferEmbeddedContentTransition({ [weak self] in self?.currentNoteDeleted() }) { return }
+        editor.retireEmbeddedContent()
         note?.close()
         note = nil
         currentURL = nil
@@ -2110,6 +2133,7 @@ public final class Workspace: NSObject {
     @discardableResult
     public func newNote(in folder: URL? = nil, title: String? = nil, text: String = "", assetsFrom source: URL? = nil,
                         actionName: String? = nil) -> Task<URL?, Never> {
+        let request = embeddedContentLifecycle.nextNavigation()
         let actionName = actionName ?? String(localized: "New Note", bundle: .module)
         let folder = folder ?? folderForNewNote
         // The default folder gone from the disk, thrown away in the Finder, say: the note goes to the Inbox instead.
@@ -2120,6 +2144,13 @@ public final class Workspace: NSObject {
                 dropFromUndo(change)
                 return nil
             }
+            let inputText = text
+            let text: String
+            do {
+                try await prepareEmbeddedContentCreation(request)
+                text = try sourceForEmbeddedContentDuplicate(inputText, syntax: .markdown)
+            } catch { dropFromUndo(change); bindOpenEmbeddedContent(); reportEmbeddedContentFailure(error); return nil }
+            defer { bindOpenEmbeddedContent() }
             let inbox = inbox.map(follow)
             let result = await Task.detached(priority: .userInitiated) { () -> Result<(url: URL, folder: URL, listing: FileNode.Listing?, folderListing: FileNode.Listing?, snapshot: FileSnapshot?), Error> in
                 Result {
@@ -2150,6 +2181,7 @@ public final class Workspace: NSObject {
             let parent = folder.deletingLastPathComponent()
             showChanges(in: made.folderListing != nil ? [parent, folder] : [folder],
                         adding: (made.listing.map { [$0] } ?? []) + (made.folderListing.map { [$0] } ?? []))
+            guard request == embeddedContentLifecycle.navigation else { return made.url }
             open(made.url, focusTitle: title == nil)
             // After opening it: a new note left empty for this one goes, with its own New Note.
             if title == nil { newNoteChange = change }
@@ -2163,6 +2195,7 @@ public final class Workspace: NSObject {
     /// A new handwritten note: a PDF of a page of paper, in the folder new notes go to, opened with the pen on.
     @discardableResult
     public func newHandwrittenNote(in folder: URL? = nil, paper: PaperStyle? = nil) -> Task<URL?, Never> {
+        let request = embeddedContentLifecycle.nextNavigation()
         let folder = folder ?? folderForNewNote
         let inbox = folder.flatMap { folder in chosenDefaultFolder.map { FileNode.samePath(URL(fileURLWithPath: $0), folder) } == true ? inboxFolder : nil }
         let paper = paper ?? NotebookSettings.shared.paper
@@ -2173,6 +2206,9 @@ public final class Workspace: NSObject {
                 dropFromUndo(change)
                 return nil
             }
+            do { try await prepareEmbeddedContentCreation(request) }
+            catch { dropFromUndo(change); bindOpenEmbeddedContent(); reportEmbeddedContentFailure(error); return nil }
+            defer { bindOpenEmbeddedContent() }
             let inbox = inbox.map(follow)
             let result = await Task.detached(priority: .userInitiated) { () -> Result<(url: URL, folder: URL, listing: FileNode.Listing?, folderListing: FileNode.Listing?, snapshot: FileSnapshot?), Error> in
                 Result {
@@ -2194,6 +2230,7 @@ public final class Workspace: NSObject {
             let parent = folder.deletingLastPathComponent()
             showChanges(in: made.folderListing != nil ? [parent, folder] : [folder],
                         adding: (made.listing.map { [$0] } ?? []) + (made.folderListing.map { [$0] } ?? []))
+            guard request == embeddedContentLifecycle.navigation else { return made.url }
             open(made.url)
             // A new handwritten note left without anything written in it goes, as a new note left empty does.
             newNoteChange = change
@@ -2300,6 +2337,9 @@ public final class Workspace: NSObject {
     /// or (`fileName`) to a file name as it is, as Undo does. Nil when the name is taken, which an alert says. The links
     /// it rewrites are kept in `change`, and when `undoing` it, the links its rename rewrote are put back.
     func renameNow(_ url: URL, to name: String, fileName: Bool = false, updatingLinks: Bool, change: FileChange? = nil, undoing: Bool = false) async -> URL? {
+        do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+        catch { reportEmbeddedContentFailure(error); return nil }
+        defer { finishEmbeddedContentFileMutation() }
         let isNote = FileKind(url: url, isDirectory: false) == .note
         let links = updatingLinks && !undoing ? linkSnapshot() : nil
         let document = noteMoving(with: url)
@@ -2350,6 +2390,9 @@ public final class Workspace: NSObject {
     /// gives it back (`fileName`), with a number when that is taken there. The links it rewrites are kept in `change`,
     /// and when `undoing` it, the links its move rewrote are put back.
     func moveNow(_ url: URL, into folder: URL, fileName: String? = nil, change: FileChange? = nil, undoing: Bool = false) async -> URL? {
+        do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+        catch { reportEmbeddedContentFailure(error); return nil }
+        defer { finishEmbeddedContentFileMutation() }
         let source = url.deletingLastPathComponent()
         // Already there: nothing to do (rather than a copy of its name with a number).
         guard !FileNode.samePath(source, folder) else { return url }
@@ -2473,16 +2516,26 @@ public final class Workspace: NSObject {
         changeFiles { [self] follow in
             let folder = follow(folder)
             let sources = copies.map(follow)
-            let made = await Task.detached(priority: .userInitiated) {
-                sources.map { url -> (url: URL, listing: FileNode.Listing?, snapshot: FileSnapshot?)? in
-                    let destination = FileOperations.uniqueURL(in: folder, name: url.deletingPathExtension().lastPathComponent, extension: url.pathExtension.isEmpty ? nil : url.pathExtension)
-                    let accessing = url.startAccessingSecurityScopedResource()
-                    defer { if accessing { url.stopAccessingSecurityScopedResource() } }
-                    guard (try? FileManager.default.copyItem(at: url, to: destination)) != nil else { return nil }
-                    NoteHistory.shared.made(destination)
-                    return (destination, FileNode.listing(of: destination), FileSnapshot(of: destination))
+            var made: [(url: URL, listing: FileNode.Listing?, snapshot: FileSnapshot?)?] = []
+            for url in sources {
+                let accessing = url.startAccessingSecurityScopedResource()
+                defer { if accessing { url.stopAccessingSecurityScopedResource() } }
+                do {
+                    try await prepareEmbeddedContentFileMutation(atOrInside: url)
+                    defer { finishEmbeddedContentFileMutation() }
+                    await NoteDocument.save(atOrInside: url)
+                    let plan = try await prepareEmbeddedContentCopy(from: url)
+                    let copied = await Task.detached(priority: .userInitiated) { () -> (url: URL, listing: FileNode.Listing?, snapshot: FileSnapshot?)? in
+                        let destination = FileOperations.uniqueURL(in: folder, name: url.deletingPathExtension().lastPathComponent, extension: url.pathExtension.isEmpty ? nil : url.pathExtension)
+                        guard let copy = FileOperations.duplicate(url, to: destination, transform: { try plan.apply(to: $0) }) else { return nil }
+                        return (copy, FileNode.listing(of: copy), FileSnapshot(of: copy))
+                    }.value
+                    made.append(copied)
+                } catch {
+                    reportEmbeddedContentFailure(error)
+                    made.append(nil)
                 }
-            }.value
+            }
             for (change, copy) in zip(changes, made) {
                 change.made = copy?.snapshot
                 changeDone(change, to: copy?.url)
@@ -2573,12 +2626,18 @@ public final class Workspace: NSObject {
         #else
         let change = keepForUndo(FileChange(.trash, String(localized: "Move to Trash", bundle: .module), from: url))
         let open = currentURL.flatMap { FileNode.isSameOrInside($0, url) ? $0 : nil }
-        if open != nil { closeThrownAway() }
-        beginLeaving(url)
+        // An embedded input frontier is joined in trashNow before the note or row goes away.
+        if !editor.needsEmbeddedContentDrain {
+            if open != nil { closeThrownAway() }
+            beginLeaving(url)
+        }
         #endif
         return changeFiles { [self] follow in
             // Out of the lists under the name a rename before this gave it, too (`replacePath`).
             let url = follow(url)
+            do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+            catch { dropFromUndo(change); reportEmbeddedContentFailure(error); return false }
+            defer { finishEmbeddedContentFileMutation() }
             var remembered = remembered(url)
             #if os(iOS)
             // Closed already, it opens again with Undo all the same.
@@ -2607,6 +2666,9 @@ public final class Workspace: NSObject {
     /// Moves a file or folder to the Trash, in a change to files under way: closed first when it is open, or the open
     /// note is in it. Says where in the Trash it went.
     func trashNow(_ url: URL, next: URL? = nil) async -> (done: Bool, place: URL?) {
+        do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+        catch { reportEmbeddedContentFailure(error); return (false, nil) }
+        defer { finishEmbeddedContentFileMutation() }
         let wasCurrent = currentURL.map { FileNode.isSameOrInside($0, url) } ?? false
         if wasCurrent { closeThrownAway() }
         #if os(macOS)
@@ -2635,6 +2697,7 @@ public final class Workspace: NSObject {
     /// Closes the open note, which goes to the Trash or is deleted, or is in a folder that does: what was typed is
     /// saved first (`NoteDocument.save(atOrInside:)`). On iPhone and iPad its screen keeps a picture of it as it goes.
     private func closeThrownAway() {
+        editor.retireEmbeddedContent()
         #if os(iOS)
         keepSnapshot()
         #endif
@@ -2647,6 +2710,7 @@ public final class Workspace: NSObject {
     /// Deletes for good, after you agreed to it: only where there is no Recently Deleted. Undo still brings it back
     /// while Notebook is open. It is out of the lists until it is done.
     func deleteImmediately(_ url: URL) {
+        if deferEmbeddedContentTransition({ [weak self] in self?.deleteImmediately(url) }) { return }
         let change = keepForUndo(FileChange(.trash, String(localized: "Delete", bundle: .module), from: url))
         change.forGood = true
         beginLeaving(url)
@@ -2666,6 +2730,9 @@ public final class Workspace: NSObject {
 
     /// Deletes for good, in a change to files under way, and says where it waits for Undo, if anywhere.
     func deleteNow(_ url: URL) async -> (done: Bool, place: URL?) {
+        do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+        catch { reportEmbeddedContentFailure(error); return (false, nil) }
+        defer { finishEmbeddedContentFileMutation() }
         if let current = currentURL, FileNode.isSameOrInside(current, url) { closeThrownAway() }
         await NoteDocument.save(atOrInside: url)
         await PDFDrawingSession.save(atOrInside: url)
@@ -2747,8 +2814,17 @@ public final class Workspace: NSObject {
         let change = keepForUndo(FileChange(.make, String(localized: "Duplicate", bundle: .module)))
         return changeFiles { [self] follow in
             let url = follow(url)
+            do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+            catch { dropFromUndo(change); reportEmbeddedContentFailure(error); return nil }
+            defer { finishEmbeddedContentFileMutation() }
+            let plan: NotebookEmbeddedContentCopyPlan
+            do {
+                await NoteDocument.save(atOrInside: url)
+                plan = try await prepareEmbeddedContentCopy(from: url)
+            }
+            catch { dropFromUndo(change); reportEmbeddedContentFailure(error); return nil }
             let result = await Task.detached(priority: .userInitiated) { () -> (url: URL, listing: FileNode.Listing?, snapshot: FileSnapshot?)? in
-                guard let copy = FileOperations.duplicate(url) else { return nil }
+                guard let copy = FileOperations.duplicate(url, transform: { try plan.apply(to: $0) }) else { return nil }
                 return (copy, FileNode.listing(of: copy), FileSnapshot(of: copy))
             }.value
             change.made = result?.snapshot
@@ -2776,6 +2852,7 @@ public final class Workspace: NSObject {
     /// Opens a file apart from this window, as a double-click in the Finder does: a note in a window of its own, any
     /// other file in the app the Mac has for it (Preview, QuickTime Player).
     func openOnItsOwn(_ url: URL) {
+        if deferEmbeddedContentTransition({ [weak self] in self?.openOnItsOwn(url) }) { return }
         guard FileKind(url: url, isDirectory: false) != .note else { return FileWindows.shared.open(url) }
         // Without waiting for the app; when there is none, the system says so and offers to choose one.
         NSWorkspace.shared.open(url, configuration: NSWorkspace.OpenConfiguration())
@@ -2870,6 +2947,14 @@ public final class Workspace: NSObject {
     /// Saves everything; called when the app goes to the background or (`quitting`) quits, when drawings are written
     /// before it goes on and the notes are left: quitting waits for them to be written (`NoteDocument.isWriting`).
     public func saveAll(quitting: Bool = false) {
+        if !embeddedContentLifecycle.applying,
+           editor.needsEmbeddedContentDrain || embeddedContentLifecycle.pending > 0 || hasEmbeddedContentFileWindows {
+            Task { @MainActor in
+                do { try await saveAllWithEmbeddedContent(quitting: quitting) }
+                catch { reportEmbeddedContentFailure(error) }
+            }
+            return
+        }
         if quitting {
             guard !hasQuit else { return }
             hasQuit = true
@@ -2904,8 +2989,15 @@ public final class Workspace: NSObject {
 
     func resolveConflict(_ resolution: NoteDocument.Resolution) {
         guard let note else { return }
+        if editor.embeddedContentBinding != nil {
+            resolveEmbeddedContentConflict(resolution, document: note, editor: editor) { [weak self, weak note] in
+                note != nil && self?.note === note
+            }
+            return
+        }
         let text = note.resolve(resolution)
         editor.reload(text: text)
+        bindEmbeddedContent(note, editor: editor)
     }
 
     // MARK: - Quick Look

@@ -42,7 +42,9 @@ public final class FileWindows {
     /// Closes the windows of the notes at or inside a file or folder going to the Trash; what was typed in them is
     /// saved first, where they are.
     func close(atOrInside url: URL) {
-        for controller in controllers.values where FileNode.isSameOrInside(controller.url, url) { controller.close() }
+        for controller in Array(controllers.values) where FileNode.isSameOrInside(controller.url, url) {
+            controller.closeAfterEmbeddedContentDrain()
+        }
     }
 
     public func open(_ url: URL) {
@@ -88,6 +90,24 @@ public final class FileWindows {
         for controller in controllers.values { controller.save(quitting: quitting) }
     }
 
+    var needsEmbeddedContentDrain: Bool {
+        controllers.values.contains { $0.editor.needsEmbeddedContentDrain }
+    }
+
+    func bindEmbeddedContent() {
+        for controller in Array(controllers.values) { controller.bindEmbeddedContent() }
+    }
+
+    func flushEmbeddedContent() async throws {
+        for controller in Array(controllers.values) { try await controller.editor.flushEmbeddedContent() }
+    }
+
+    func closeEmbeddedContent(atOrInside url: URL? = nil) async throws {
+        for controller in Array(controllers.values) where url.map({ FileNode.isSameOrInside(controller.url, $0) }) ?? true {
+            try await controller.editor.closeEmbeddedContent()
+        }
+    }
+
     func refreshLinks(changed: Set<String>? = nil) {
         for controller in controllers.values { controller.editor.refreshLinks(changed: changed) }
     }
@@ -124,6 +144,8 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
     var noteDocument: NoteDocument { note }
     let editor = EditorController()
     var onClose: (() -> Void)?
+    private var embeddedCloseApproved = false
+    private var embeddedCloseRequested = false
 
     init(url: URL) {
         self.url = url
@@ -145,16 +167,22 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
         window.setFrameAutosaveName("NotebookFile")
         if window.frame.origin == .zero { window.center() }
         editor.delegate = self
-        note.onExternalChange = { [weak self] text in self?.editor.reload(text: text) }
+        note.onExternalChange = { [weak self] text in
+            guard let self else { return }
+            self.editor.reload(text: text)
+            self.bindEmbeddedContent()
+        }
         note.onMove = { [weak self] url in self?.moved(to: url) }
-        note.onDelete = { [weak self] in self?.window?.close() }
+        note.onDelete = { [weak self] in self?.close() }
         // A note still in iCloud: its title now, its text once it has come down, and the wait in between.
         note.onLoad = { [weak self] text in
             guard let self else { return }
             self.editor.load(text: text, folder: self.url.deletingLastPathComponent(), title: self.url.deletingPathExtension().lastPathComponent, meta: "", syntax: NoteSyntax(url: self.url))
+            self.bindEmbeddedContent()
             self.window?.makeFirstResponder(self.editor.textView)
         }
         editor.load(text: note.isLoaded ? note.text : nil, folder: url.deletingLastPathComponent(), title: window.title, meta: "", syntax: NoteSyntax(url: url))
+        bindEmbeddedContent()
         let waiting = PassThroughHostingView(rootView: NoteWaitingView(note: note))
         waiting.sizingOptions = []
         waiting.frame = editor.scrollView.bounds
@@ -170,7 +198,50 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
         window?.makeFirstResponder(editor.textView)
     }
 
+    func bindEmbeddedContent() {
+        guard !embeddedCloseApproved else { return }
+        Workspace.shared.bindEmbeddedContent(note, editor: editor)
+    }
+
+    private func requestEmbeddedContentClose() -> Bool {
+        guard !embeddedCloseApproved else { return false }
+        guard editor.needsEmbeddedContentDrain || Workspace.shared.embeddedContentLifecycle.pending > 0 else { return false }
+        guard !embeddedCloseRequested else { return true }
+        embeddedCloseRequested = true
+        let expectedLoad = editor.loadCount
+        let workspace = Workspace.shared
+        let task = workspace.embeddedContentLifecycle.enqueue { [self] in
+            defer { embeddedCloseRequested = false }
+            guard !note.isClosed, editor.loadCount == expectedLoad else {
+                throw NotebookEmbeddedContentLifecycleError.changedDocument
+            }
+            try await editor.closeEmbeddedContent()
+            guard !note.isClosed, editor.loadCount == expectedLoad else {
+                throw NotebookEmbeddedContentLifecycleError.changedDocument
+            }
+            embeddedCloseApproved = true
+            close()
+        }
+        workspace.reportEmbeddedContentResult(task)
+        return true
+    }
+
+    func windowShouldClose(_ sender: NSWindow) -> Bool { !requestEmbeddedContentClose() }
+
+    override func close() {
+        guard !requestEmbeddedContentClose() else { return }
+        super.close()
+    }
+
+    /// Called by the original file-mutation queue after its targeted input/persistence barrier.
+    func closeAfterEmbeddedContentDrain() {
+        guard !editor.needsEmbeddedContentDrain else { close(); return }
+        embeddedCloseApproved = true
+        close()
+    }
+
     func windowWillClose(_ notification: Notification) {
+        editor.retireEmbeddedContent()
         if Workspace.shared.keyFileNote === note {
             Workspace.shared.keyFileNote = nil
             Workspace.shared.keyFileWindow = nil
@@ -184,6 +255,18 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
     }
 
     func save(quitting: Bool) {
+        let workspace = Workspace.shared
+        if !workspace.embeddedContentLifecycle.applying, editor.needsEmbeddedContentDrain {
+            let expectedLoad = editor.loadCount
+            let task = workspace.embeddedContentLifecycle.enqueue { [self] in
+                guard !note.isClosed, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
+                if quitting { try await editor.closeEmbeddedContent() } else { try await editor.flushEmbeddedContent() }
+                guard !note.isClosed, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
+                workspace.embeddedContentLifecycle.apply { save(quitting: quitting) }
+            }
+            workspace.reportEmbeddedContentResult(task)
+            return
+        }
         editor.saveDrawingsNow(waiting: quitting)
         note.update(text: editor.text)
         note.keepCopyOfChanges()
@@ -232,7 +315,14 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
             case .alertThirdButtonReturn: .takeOther
             default: .keepBoth
             }
-            self.editor.reload(text: self.note.resolve(resolution))
+            if self.editor.embeddedContentBinding != nil {
+                Workspace.shared.resolveEmbeddedContentConflict(resolution, document: self.note, editor: self.editor) { [weak self] in
+                    self?.note.isClosed == false
+                }
+            } else {
+                self.editor.reload(text: self.note.resolve(resolution))
+                self.bindEmbeddedContent()
+            }
         }
     }
 
@@ -275,8 +365,11 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
         // Off the main thread, as in the main window: in iCloud Drive the write can wait for iCloud. The note saves
         // what is typed meanwhile once it is done, under the new name.
         let (url, note, library) = (url, note, library)
-        note.beginMove()
         Task {
+            do { try await Workspace.shared.prepareEmbeddedContentFileMutation(atOrInside: url) }
+            catch { Workspace.shared.reportEmbeddedContentFailure(error); return }
+            defer { Workspace.shared.finishEmbeddedContentFileMutation() }
+            note.beginMove()
             var next: LinkTargets?
             let renamed: URL?
             if let library {
@@ -353,6 +446,7 @@ final class PassThroughHostingView<Content: View>: NSHostingView<Content> {
 /// Files opened from the Finder or dropped on the Dock icon open in windows of their own, folders in the sidebar, and notes
 /// picked in Spotlight in the main window.
 public final class NotebookAppDelegate: NSObject, NSApplicationDelegate {
+    @MainActor private var embeddedTerminationPending = false
     /// Before a click on a reminder's notification, which can be what started the app, reaches it.
     public func applicationWillFinishLaunching(_ notification: Notification) {
         MainActor.assumeIsolated {
@@ -365,19 +459,29 @@ public final class NotebookAppDelegate: NSObject, NSApplicationDelegate {
     public func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         MainActor.assumeIsolated {
             let workspace = Workspace.shared
-            workspace.saveAll(quitting: true)
-            PDFDrawingSession.saveAll()
-            guard NoteDocument.isWriting || workspace.isWritingTodos || PDFInk.isWriting else { return .terminateNow }
-            // The to-dos and PDFs are waited for ten seconds at most: quitting never gets stuck.
-            let reply = QuitReply()
+            guard !embeddedTerminationPending else { return .terminateLater }
+            embeddedTerminationPending = true
             Task { @MainActor in
-                await workspace.todosWritten()
-                await PDFInk.written()
-                reply.send()
-            }
-            Task { @MainActor in
-                try? await Task.sleep(for: .seconds(10))
-                reply.send()
+                do {
+                    // No timeout can release an original renderer whose input or native receipt is still unknown.
+                    try await workspace.saveAllWithEmbeddedContent(quitting: true)
+                    PDFDrawingSession.saveAll()
+                    let reply = QuitReply()
+                    Task { @MainActor in
+                        await workspace.todosWritten()
+                        await PDFInk.written()
+                        reply.send()
+                    }
+                    // Preserve the original to-do/PDF timeout, starting only after the embedded input was saved.
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .seconds(10))
+                        reply.send()
+                    }
+                } catch {
+                    embeddedTerminationPending = false
+                    workspace.reportEmbeddedContentFailure(error)
+                    sender.reply(toApplicationShouldTerminate: false)
+                }
             }
             return .terminateLater
         }
