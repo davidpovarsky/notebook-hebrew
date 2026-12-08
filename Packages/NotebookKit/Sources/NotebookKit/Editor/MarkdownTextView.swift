@@ -7,6 +7,19 @@ import AppKit
 final class MarkdownTextView: NSTextView {
     weak var controller: EditorController?
 
+    /// Admit native Undo before AppKit opens the replay group. Its original manager and registrations stay intact.
+    @objc func undo(_ sender: Any?) {
+        guard let manager = undoManager else { return }
+        if controller?.deferNativeUndo(in: manager, direction: .undo) == true { return }
+        NotebookNativeUndoDirection.undo.perform(in: manager)
+    }
+
+    @objc func redo(_ sender: Any?) {
+        guard let manager = undoManager else { return }
+        if controller?.deferNativeUndo(in: manager, direction: .redo) == true { return }
+        NotebookNativeUndoDirection.redo.perform(in: manager)
+    }
+
     /// True while the mouse button is down and AppKit is tracking a click or drag. Markdown doesn't show next to the
     /// caret until the button comes up, so selecting never moves text around under the pointer.
     var isTrackingMouse = false

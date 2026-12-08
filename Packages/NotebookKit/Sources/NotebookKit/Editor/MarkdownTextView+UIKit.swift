@@ -7,7 +7,9 @@ import UIKit
 /// in the middle, the heading level in the margin, and the keys of a hardware keyboard.
 @MainActor
 final class MarkdownTextView: UITextView {
-    weak var controller: EditorController?
+    weak var controller: EditorController? {
+        didSet { controller?.undoStack.editor = controller }
+    }
 
     let titleField = TitleField()
     let metaLabel = UILabel()
