@@ -105,13 +105,16 @@ struct TouchRootView: View {
 private final class NotebookEmbeddedBackgroundSave {
     private var task: Task<Void, Never>?
     private var lease: UIBackgroundTaskIdentifier = .invalid
+    private var leaseGeneration: UInt64 = 0
     private var requestedAgain = false
 
     func request(workspace: Workspace, backgroundTime: Bool) {
         requestedAgain = true
         if backgroundTime, lease == .invalid {
+            leaseGeneration &+= 1
+            let generation = leaseGeneration
             lease = UIApplication.shared.beginBackgroundTask(withName: "Save Notebook Note") { [weak self] in
-                Task { @MainActor in self?.endLease() }
+                Task { @MainActor in self?.endLease(expectedGeneration: generation) }
             }
         }
         guard task == nil else { return }
@@ -134,8 +137,11 @@ private final class NotebookEmbeddedBackgroundSave {
         }
     }
 
-    private func endLease() {
-        guard lease != .invalid else { return }
+    private func endLease(expectedGeneration: UInt64? = nil) {
+        // An old expiration callback can be delivered after a new save began.
+        // It owns only the lease captured when that callback was registered.
+        guard expectedGeneration == nil || expectedGeneration == leaseGeneration,
+              lease != .invalid else { return }
         let current = lease
         lease = .invalid
         UIApplication.shared.endBackgroundTask(current)
