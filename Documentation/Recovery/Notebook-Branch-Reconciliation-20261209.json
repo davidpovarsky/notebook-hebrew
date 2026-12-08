@@ -1,0 +1,1908 @@
+{
+  "schema_version": 1,
+  "snapshot_date_local": "2026-12-09",
+  "observation_scope": "Opening remote snapshot before this recovery's pushes; code/classification audit, not an integration or release acceptance claim.",
+  "owner": {
+    "lane": "A",
+    "conversation_id": "conv-f19b6fc77c8943949985c2d70c6f8cf0",
+    "agent_id": "agent-ac77a131c8d44343bea1f58b0694168c",
+    "run_id": "chat-0fe620a3bbcb489f89abe699401e5570"
+  },
+  "repository": "davidpovarsky/notebook-hebrew",
+  "base": {
+    "product_sha": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+    "product_branches": [
+      "feat/hebrew-localization",
+      "fix/notebook-stale-trigger-20261207"
+    ],
+    "signed_source_sha": "40dd34903ed4021a661a54eb41ef8564e96d286d",
+    "recorded_release": "1.5.2 / 2026120702",
+    "upstream_sha": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+    "main_sha": "2d183931dbb792d59f835e853c8564201e5d5b81",
+    "main_behind_product": 233
+  },
+  "counts": {
+    "remote_branches": 60,
+    "diverged": 30,
+    "ancestors": 28,
+    "identical": 2,
+    "recursive_trees_read": 60,
+    "truncated_trees": 0
+  },
+  "checks": [
+    {
+      "id": "A-branch60",
+      "result": "PASSED",
+      "scope": "60 branch heads and ancestry compared to product; final empty pagination page observed."
+    },
+    {
+      "id": "A-content30",
+      "result": "PASSED",
+      "scope": "30 divergent branch trees and explicit dispositions reviewed; not a claim that all changes were integrated."
+    },
+    {
+      "id": "A-local-snapshot",
+      "result": "PASSED",
+      "scope": "GCP top-level Notebook candidates, current worktrees, 26 bundle heads and 6,437 selected text/source files from 15 orphan worktrees inspected read-only."
+    },
+    {
+      "id": "A-local-unique",
+      "result": "INCOMPLETE",
+      "scope": "Missing legacy Git common directories prevent original index/dirty reconstruction; 27 distinct blobs unmatched to current remote heads need historical/owner provenance. Mac/Windows local inventories remain coordinator/native-owner work."
+    }
+  ],
+  "branches": [
+    {
+      "branch": "agent/pro-01-notebook-integration-20261201",
+      "sha": "308c9a11c1bc6bcebc2b0538d8f0af393bb10091",
+      "status": "diverged",
+      "ahead": 55,
+      "behind": 145,
+      "changed_from_merge_base": 191,
+      "decision": "INTEGRATE_SCOPED",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 172,
+        "different_present_paths": 19
+      }
+    },
+    {
+      "branch": "backup/bug-fixes-with-78",
+      "sha": "7a4f721882fc5237ac98514ca01fb727cc7649d3",
+      "status": "diverged",
+      "ahead": 6,
+      "behind": 370,
+      "changed_from_merge_base": 23,
+      "decision": "RETAIN_HISTORICAL",
+      "content": {
+        "exact_present_blob_matches": 1,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 22
+      }
+    },
+    {
+      "branch": "claude/app-store-1-0-blockers-524680",
+      "sha": "800e9b356ab2ce56c5ef81910b66b2a0ef85e5ec",
+      "status": "diverged",
+      "ahead": 16,
+      "behind": 366,
+      "changed_from_merge_base": 44,
+      "decision": "RETAIN_HISTORICAL",
+      "content": {
+        "exact_present_blob_matches": 7,
+        "both_absent": 0,
+        "missing_product_paths": 1,
+        "different_present_paths": 36
+      }
+    },
+    {
+      "branch": "claude/quick-look-bookmarks-prototype",
+      "sha": "78da515f921673bc23048e56337f7c749171d1b2",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 287,
+      "changed_from_merge_base": 7,
+      "decision": "EXCLUDE_PROTOTYPE",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 4,
+        "different_present_paths": 3
+      }
+    },
+    {
+      "branch": "claude/widget-and-controls",
+      "sha": "3475a6c656a3f0dad284bc1bff3b13d38d436cbc",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 361,
+      "changed_from_merge_base": 35,
+      "decision": "REUSE_SUPERSEDED",
+      "content": {
+        "exact_present_blob_matches": 5,
+        "both_absent": 1,
+        "missing_product_paths": 1,
+        "different_present_paths": 28
+      }
+    },
+    {
+      "branch": "codex/notebook-152-acceptance-guide-20261201",
+      "sha": "e5b52e03aa19925d39049ef631374a905eabcc28",
+      "status": "diverged",
+      "ahead": 5,
+      "behind": 150,
+      "changed_from_merge_base": 10,
+      "decision": "RETAIN_EVIDENCE",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 4,
+        "different_present_paths": 6
+      }
+    },
+    {
+      "branch": "codex/notebook-apple-notes-20261203",
+      "sha": "24abbe6749b96ba8102d26b6917325edaa2fbb22",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 143,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "codex/notebook-completion-20261201",
+      "sha": "3bde4f34cddddad17a2214472e23ce026259c463",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 159,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "codex/notebook-p2-kit-fc4-20261203",
+      "sha": "022276248f25c4041483f8219d73e379e2ec737a",
+      "status": "diverged",
+      "ahead": 63,
+      "behind": 145,
+      "changed_from_merge_base": 223,
+      "decision": "INTEGRATE_SCOPED",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 196,
+        "different_present_paths": 27
+      }
+    },
+    {
+      "branch": "codex/notebook-pdf-import-20261201",
+      "sha": "3d822635c49f0c456d0e579bee7be4648dde8ddc",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 165,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "codex/notebook-pdf-release-20261201",
+      "sha": "368710373f4616058a188ae465591cc17f16db91",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 152,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "codex/notebook-sdk-checkpoint-20261201",
+      "sha": "af4c492682e087b69b5b7a9abed8e29a5c11d0b7",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 151,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "codex/notebook-store-perf-20261201",
+      "sha": "6b9af1f3ffb199b4f4bd55e76a80cfdeb9a974a2",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 148,
+      "changed_from_merge_base": 5,
+      "decision": "REUSE_ACCEPTED",
+      "content": {
+        "exact_present_blob_matches": 2,
+        "both_absent": 0,
+        "missing_product_paths": 2,
+        "different_present_paths": 1
+      }
+    },
+    {
+      "branch": "codex/notebook-sync-controls-20261201",
+      "sha": "2cc1fa7e459f098607f65d425fec6a39a44b27d6",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 146,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "contrib/outline-direction-20261202",
+      "sha": "8c92d212c4f3f4f139f0c155e8657e98ed0543d5",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 244,
+      "changed_from_merge_base": 4,
+      "decision": "REUSE_UPSTREAM",
+      "content": {
+        "exact_present_blob_matches": 2,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 2
+      }
+    },
+    {
+      "branch": "contrib/reminder-cleanup-414-20261203",
+      "sha": "c9d4d4f3c534e844fb8fc74be780e39aeb685042",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 239,
+      "changed_from_merge_base": 1,
+      "decision": "REUSE_PRODUCT_RETAIN_PR",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 1
+      }
+    },
+    {
+      "branch": "contrib/reminder-tests-20261202",
+      "sha": "17086ff88e46666b81e660ea71173af0808245ff",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 244,
+      "changed_from_merge_base": 1,
+      "decision": "SUPERSEDED",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 1
+      }
+    },
+    {
+      "branch": "contrib/rtl-glyphs-tables-20261202",
+      "sha": "211980ee60c2e811df9a5119005dcf3a624791e7",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 244,
+      "changed_from_merge_base": 6,
+      "decision": "REUSE_REVIEWED_SPLIT",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 6
+      }
+    },
+    {
+      "branch": "docs/pro03-unified-documents-20261201",
+      "sha": "610f13720ccfe6d600e087fe78023c3093613648",
+      "status": "diverged",
+      "ahead": 15,
+      "behind": 159,
+      "changed_from_merge_base": 71,
+      "decision": "PRESERVE_EXPERIMENT_AND_CONTRACT",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 43,
+        "different_present_paths": 28
+      }
+    },
+    {
+      "branch": "docs/unified-ai-torah-20261201",
+      "sha": "afc4e4e31141c04795c26059f671b8889d8433c9",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 233,
+      "changed_from_merge_base": 1,
+      "decision": "RESTORE_APPROVED_PLAN",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 1,
+        "different_present_paths": 0
+      }
+    },
+    {
+      "branch": "experiment/managed-documents-20261130",
+      "sha": "20c827b4d25b7b0013394123b52cd708dc47c8f5",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 173,
+      "changed_from_merge_base": 7,
+      "decision": "EXCLUDE_EXPERIMENT",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 7,
+        "different_present_paths": 0
+      }
+    },
+    {
+      "branch": "experiment/managed-documents-ui-20261201",
+      "sha": "3bfa7482adc7ca0c5ee4ead2aaca72254bf08dc2",
+      "status": "diverged",
+      "ahead": 3,
+      "behind": 173,
+      "changed_from_merge_base": 12,
+      "decision": "EXCLUDE_EXPERIMENT",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 12,
+        "different_present_paths": 0
+      }
+    },
+    {
+      "branch": "experiment/managed-draft-recovery-20261201",
+      "sha": "9ee9e3274ca9785a65a4ad5bea52889a9a69a58d",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 159,
+      "changed_from_merge_base": 41,
+      "decision": "PRESERVE_EXPERIMENT_EVIDENCE",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 23,
+        "different_present_paths": 18
+      }
+    },
+    {
+      "branch": "experiment/managed-rich-markdown-20261201",
+      "sha": "654bf64cb9817db6240128b0b4a9039f8bf3f3f0",
+      "status": "diverged",
+      "ahead": 14,
+      "behind": 159,
+      "changed_from_merge_base": 70,
+      "decision": "PRESERVE_EXPERIMENT_EVIDENCE",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 43,
+        "different_present_paths": 27
+      }
+    },
+    {
+      "branch": "experiment/managed-workspace-product-20261201",
+      "sha": "2e518b92663379d654b4ff7e0511dfa6d99fddb2",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 159,
+      "changed_from_merge_base": 33,
+      "decision": "EXCLUDE_EXPERIMENT",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 15,
+        "different_present_paths": 18
+      }
+    },
+    {
+      "branch": "feat/hebrew-localization",
+      "sha": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+      "status": "identical",
+      "ahead": 0,
+      "behind": 0,
+      "changed_from_merge_base": 0,
+      "decision": "CURRENT_PRODUCT"
+    },
+    {
+      "branch": "feat/notebook-native-note-preview-20261203",
+      "sha": "ff4d07b959dcca81a2ced359e7abc486ba9aa108",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 145,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "feat/notebook-simple-notes-sync-20261203",
+      "sha": "d17c805527568526f731faee2c19a4b1b86a4fe1",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 142,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "feat/notebook-sync-wave3-20261129",
+      "sha": "0d8d8a24062318feb566ea2f75668fa7c734773d",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 173,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "feat/notebook-webarchive-fidelity-20261204",
+      "sha": "7d419c26e0f58e224bd4efe73ddb9eb39f4906c5",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 68,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/creation-reminder-upstream-20261129",
+      "sha": "ed9895a66a8a40f30f53ad02d8f8c0b58480993f",
+      "status": "diverged",
+      "ahead": 10,
+      "behind": 245,
+      "changed_from_merge_base": 8,
+      "decision": "REUSE_UPSTREAM",
+      "content": {
+        "exact_present_blob_matches": 1,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 7
+      }
+    },
+    {
+      "branch": "fix/notebook-connection-icloud-20261206",
+      "sha": "67f9fa008b9f1fe319984b44466357a370748474",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 56,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/notebook-fast-probe-20261206",
+      "sha": "ffb29647f0a8b20b30724b4af106bfe73ae5af72",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 52,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/notebook-ipad-shortcut-cherri-r31-20261203",
+      "sha": "e3383c8c4235a4578bc98b399272cb2c8319e6b6",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 142,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/notebook-macos-notes-sync-20261130",
+      "sha": "01d1aa7508ce61e111c3c7ff436ee9d3e94f9f77",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 171,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/notebook-native-export-20261206",
+      "sha": "bd8fdadc01c53f8fa13a41a775a69142ab43ab1e",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 6,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/notebook-native-receive-20261206",
+      "sha": "997af1f0590eb7270d240acdee2674bf586817f5",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 36,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/notebook-notification-trigger-20261206",
+      "sha": "975e9d748954783bf2f4ce2d5da22792f4dd0f4d",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 65,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/notebook-primitive-ack-20261206",
+      "sha": "e397d0976d986ca1e3738866987a32b2cf685d3c",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 44,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/notebook-shortcut-markdown-fallback-20261203",
+      "sha": "1df78577ebab53b30034e84b3fae376626d31f0b",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 140,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/notebook-shortcut-verified-handoff-20261203",
+      "sha": "bcede1d8bb05adbf9eefc0a174cac25dffc69c32",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 141,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "fix/notebook-stale-trigger-20261207",
+      "sha": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+      "status": "identical",
+      "ahead": 0,
+      "behind": 0,
+      "changed_from_merge_base": 0,
+      "decision": "CURRENT_PRODUCT"
+    },
+    {
+      "branch": "fix/storage-reminder-20261129",
+      "sha": "4fc9beb853a22aeebccd972474aa4d4ba32b0f8b",
+      "status": "diverged",
+      "ahead": 8,
+      "behind": 233,
+      "changed_from_merge_base": 7,
+      "decision": "SUPERSEDED",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 7
+      }
+    },
+    {
+      "branch": "fix/ud-final-notes-original-source-id-20261203",
+      "sha": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+      "status": "diverged",
+      "ahead": 62,
+      "behind": 145,
+      "changed_from_merge_base": 223,
+      "decision": "INTEGRATE_SCOPED_GATED",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 196,
+        "different_present_paths": 27
+      }
+    },
+    {
+      "branch": "integration/notebook-release-20261129",
+      "sha": "a5597793fd9eb2de4ccda509a1141c73a69ab921",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 208,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "integration/notebook-urgent-release-20261205",
+      "sha": "958bffb5e09c2627aab253924682d9ab062093ae",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 67,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "integration/upstream-product-release-20261203",
+      "sha": "68936752695245c71581328be01d8c123750937e",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 72,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "integration/upstream-sync-20261202",
+      "sha": "962eb6ae729dd1c76915d79a8a556dd5e0dda59d",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 146,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "integration/upstream-sync-20261203",
+      "sha": "02d44842c5f217ae9ca2285ed91ae5293673a444",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 129,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "main",
+      "sha": "2d183931dbb792d59f835e853c8564201e5d5b81",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 233,
+      "changed_from_merge_base": 0,
+      "decision": "PRESERVE_PENDING_BRANCH_POLICY"
+    },
+    {
+      "branch": "otz/final04-notebook-sharedtorah-20261203",
+      "sha": "7f6ccbf478b7fef145953cdb0d1226956f2366aa",
+      "status": "diverged",
+      "ahead": 63,
+      "behind": 145,
+      "changed_from_merge_base": 223,
+      "decision": "CONTENT_EQUIVALENT_COMBINED_DONOR",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 196,
+        "different_present_paths": 27
+      }
+    },
+    {
+      "branch": "otz/final04-notebook-sharedtorah-intake-20261203",
+      "sha": "f44167d9262c7af19c8d34f52bca64185ebf5d4b",
+      "status": "diverged",
+      "ahead": 62,
+      "behind": 145,
+      "changed_from_merge_base": 223,
+      "decision": "ALREADY_IN_P2",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 196,
+        "different_present_paths": 27
+      }
+    },
+    {
+      "branch": "pro02/notebook-torah-20261202",
+      "sha": "d05a7099dad771c9faf2ea959080638f76b85a3a",
+      "status": "diverged",
+      "ahead": 59,
+      "behind": 145,
+      "changed_from_merge_base": 222,
+      "decision": "CONTAINED_IN_DONOR",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 195,
+        "different_present_paths": 27
+      }
+    },
+    {
+      "branch": "pro02/notebook-unified-search-20261202",
+      "sha": "4345785d5dbaf808ff89c4e191aff0c9ab86c670",
+      "status": "diverged",
+      "ahead": 60,
+      "behind": 145,
+      "changed_from_merge_base": 223,
+      "decision": "CONTAINED_IN_DONOR",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 196,
+        "different_present_paths": 27
+      }
+    },
+    {
+      "branch": "release/notebook-notification-20261206",
+      "sha": "1acbd811ec7e39a68e5ef99770316c8ac9da0c25",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 64,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    },
+    {
+      "branch": "upstream/bidi-table-caret-20261202",
+      "sha": "75fb55d8a6d8c131bbfc32bc514b88581ae2e63a",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 244,
+      "changed_from_merge_base": 2,
+      "decision": "SUPERSEDED_BY_REVIEW",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 2
+      }
+    },
+    {
+      "branch": "upstream/control-glyph-flags-20261202",
+      "sha": "98ca4289749887e3abd5e67439e8bb6cee0b6b00",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 244,
+      "changed_from_merge_base": 3,
+      "decision": "RETAIN_FORK_REVIEW",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 3
+      }
+    },
+    {
+      "branch": "upstream/notes-list-reminder-regression-20261202",
+      "sha": "8e4734b26e71b3b447d1aa4ea991898d01e96630",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 244,
+      "changed_from_merge_base": 1,
+      "decision": "SUPERSEDED",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 1
+      }
+    },
+    {
+      "branch": "upstream/outline-content-direction-20261202",
+      "sha": "9d38dfb7e0f6bcb9279e2bb475eae1e21ba7b6ae",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 244,
+      "changed_from_merge_base": 2,
+      "decision": "SUPERSEDED_BY_REVIEW",
+      "content": {
+        "exact_present_blob_matches": 0,
+        "both_absent": 0,
+        "missing_product_paths": 0,
+        "different_present_paths": 2
+      }
+    },
+    {
+      "branch": "upstream-mirror",
+      "sha": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 239,
+      "changed_from_merge_base": 0,
+      "decision": "ALREADY_CONTAINED"
+    }
+  ],
+  "divergent_decisions": [
+    {
+      "branch": "agent/pro-01-notebook-integration-20261201",
+      "sha": "308c9a11c1bc6bcebc2b0538d8f0af393bb10091",
+      "classification": "INTEGRATE_SCOPED",
+      "action": "Recover original EditorSDK, MiniApps consumer, UnifiedDocuments adapter and Nextcloud lifecycle through current product seams. Do not replace current app or Notes core wholesale.",
+      "evidence": "Original SDK directories and MiniApps package are absent in product; contained in later P2 head.",
+      "owner": "B/C/D/root"
+    },
+    {
+      "branch": "backup/bug-fixes-with-78",
+      "sha": "7a4f721882fc5237ac98514ca01fb727cc7649d3",
+      "classification": "RETAIN_HISTORICAL",
+      "action": "Retain inherited upstream backup; no direct product merge.",
+      "evidence": "October upstream backup; FolderReader.swift is blob-identical to current product; other files evolved through upstream.",
+      "owner": "A/root"
+    },
+    {
+      "branch": "claude/app-store-1-0-blockers-524680",
+      "sha": "800e9b356ab2ce56c5ef81910b66b2a0ef85e5ec",
+      "classification": "RETAIN_HISTORICAL",
+      "action": "Retain upstream store preparation history. Do not import upstream release identities/metadata into the fork.",
+      "evidence": "October upstream packaging branch; current fork has separate signing/release pipeline.",
+      "owner": "A/root"
+    },
+    {
+      "branch": "claude/quick-look-bookmarks-prototype",
+      "sha": "78da515f921673bc23048e56337f7c749171d1b2",
+      "classification": "EXCLUDE_PROTOTYPE",
+      "action": "Keep isolated, do not merge prototype bookmarks/entitlements/type registration.",
+      "evidence": "Commit explicitly says prototype not for merging; has test-only Quick Look identity and manual bookmark injection.",
+      "owner": "A/root"
+    },
+    {
+      "branch": "claude/widget-and-controls",
+      "sha": "3475a6c656a3f0dad284bc1bff3b13d38d436cbc",
+      "classification": "REUSE_SUPERSEDED",
+      "action": "Preserve current widgets and NotebookCapture intent architecture; no whole branch merge.",
+      "evidence": "NewNoteControl.swift and NewNoteWidget.swift match; original UI/NewNoteIntent moved to NotebookCapture and current scoped entitlement configs supersede old file.",
+      "owner": "A/root"
+    },
+    {
+      "branch": "codex/notebook-152-acceptance-guide-20261201",
+      "sha": "e5b52e03aa19925d39049ef631374a905eabcc28",
+      "classification": "RETAIN_EVIDENCE",
+      "action": "Retain historical 1.5.2 acceptance guides; port only still-current checklist requirements with original source attribution.",
+      "evidence": "Documentation-only divergence; build 0102-era evidence cannot establish current physical gates.",
+      "owner": "F/root"
+    },
+    {
+      "branch": "codex/notebook-p2-kit-fc4-20261203",
+      "sha": "022276248f25c4041483f8219d73e379e2ec737a",
+      "classification": "INTEGRATE_SCOPED",
+      "action": "Use as consolidated original consumer donor with current provider pins, owner ACK and native checks. Preserve latest product Notes, upstream/editor/rendering changes.",
+      "evidence": "Contains PRO01 -> Torah -> unified search -> pin corrections and SharedTorah manifest; 27 paths differ from product and 196 added paths are absent.",
+      "owner": "B/D/root"
+    },
+    {
+      "branch": "codex/notebook-store-perf-20261201",
+      "sha": "6b9af1f3ffb199b4f4bd55e76a80cfdeb9a974a2",
+      "classification": "REUSE_ACCEPTED",
+      "action": "Do not reapply storage engine change or rerun 10k writer solely for branch divergence. Recover missing diagnostic tools/evidence if needed.",
+      "evidence": "All 76 nonblank added production lines from ba65eb1d retained exactly; two performance test files are blob-identical. Two diagnostic tools absent but included in PRO01/P2.",
+      "owner": "E/F/root"
+    },
+    {
+      "branch": "contrib/outline-direction-20261202",
+      "sha": "8c92d212c4f3f4f139f0c155e8657e98ed0543d5",
+      "classification": "REUSE_UPSTREAM",
+      "action": "Keep upstream #422 implementation and fork accessibility IDs; no duplicate cherry-pick.",
+      "evidence": "OutlineTextDirection.swift and OutlineTextDirectionTests.swift exact blobs match current product; reviewed integration is already ancestor.",
+      "owner": "A/root"
+    },
+    {
+      "branch": "contrib/reminder-cleanup-414-20261203",
+      "sha": "c9d4d4f3c534e844fb8fc74be780e39aeb685042",
+      "classification": "REUSE_PRODUCT_RETAIN_PR",
+      "action": "Keep upstream PR425 pending maintainer review; do not duplicate its already-present product behavior.",
+      "evidence": "Product has unique library, scoped currentReminder, clearTestReminder in both scenarios and teardown cleanup, retaining HE/EN coverage.",
+      "owner": "A/F/root"
+    },
+    {
+      "branch": "contrib/reminder-tests-20261202",
+      "sha": "17086ff88e46666b81e660ea71173af0808245ff",
+      "classification": "SUPERSEDED",
+      "action": "Preserve original closed PR414 history; use current product cleanup and diagnostics.",
+      "evidence": "Lukas excluded repeat-unsafe original scenario; replacement PR425 and current fork fix supersede it.",
+      "owner": "A/F/root"
+    },
+    {
+      "branch": "contrib/rtl-glyphs-tables-20261202",
+      "sha": "211980ee60c2e811df9a5119005dcf3a624791e7",
+      "classification": "REUSE_REVIEWED_SPLIT",
+      "action": "Retain reviewed upstream table/caret behavior and fork-specific RTL work. Do not replace current tables with earlier combined patch.",
+      "evidence": "Lukas #423 changed insertion-point handling, retained empty-cell alignment, excluded broad protectMarkupGlyphs pending scoped perf work.",
+      "owner": "A/D/root"
+    },
+    {
+      "branch": "docs/pro03-unified-documents-20261201",
+      "sha": "610f13720ccfe6d600e087fe78023c3093613648",
+      "classification": "PRESERVE_EXPERIMENT_AND_CONTRACT",
+      "action": "Retain original shared-authority/editor ownership instructions and evidence as contract input. Do not merge its experimental managed storage route into production.",
+      "evidence": "Branch contains managed-rich experiment plus instructions; AGENTS explicitly isolates non-E2EE experiment and requires original authority/owner handoff.",
+      "owner": "D/root"
+    },
+    {
+      "branch": "docs/unified-ai-torah-20261201",
+      "sha": "afc4e4e31141c04795c26059f671b8889d8433c9",
+      "classification": "RESTORE_APPROVED_PLAN",
+      "action": "Carry approved consumer plan as documentation, reconcile against latest parent tasks and provider owners.",
+      "evidence": "Single missing docs/unified-ai-torah-20261201/CONSUMER.md; no runtime implementation claim.",
+      "owner": "C/D/root"
+    },
+    {
+      "branch": "experiment/managed-documents-20261130",
+      "sha": "20c827b4d25b7b0013394123b52cd708dc47c8f5",
+      "classification": "EXCLUDE_EXPERIMENT",
+      "action": "Keep isolated; consume approved original SDK only after shared acceptance, no automatic migration.",
+      "evidence": "Experimental managed adapter has no product adoption evidence; user explicitly excludes unencrypted storage experiments on real data.",
+      "owner": "D/root"
+    },
+    {
+      "branch": "experiment/managed-documents-ui-20261201",
+      "sha": "3bfa7482adc7ca0c5ee4ead2aaca72254bf08dc2",
+      "classification": "EXCLUDE_EXPERIMENT",
+      "action": "Preserve experiment and native evidence, do not enable its route in current product.",
+      "evidence": "Guarded managed editor/probe is experiment, not proof of original production multi-app acceptance.",
+      "owner": "D/root"
+    },
+    {
+      "branch": "experiment/managed-draft-recovery-20261201",
+      "sha": "9ee9e3274ca9785a65a4ad5bea52889a9a69a58d",
+      "classification": "PRESERVE_EXPERIMENT_EVIDENCE",
+      "action": "Reuse accepted recovery findings where exact contract applies; keep experiment route isolated.",
+      "evidence": "Retained protected-draft experiment with original owner fencing; no release/migration claimed.",
+      "owner": "D/root"
+    },
+    {
+      "branch": "experiment/managed-rich-markdown-20261201",
+      "sha": "654bf64cb9817db6240128b0b4a9039f8bf3f3f0",
+      "classification": "PRESERVE_EXPERIMENT_EVIDENCE",
+      "action": "Keep managed rich/source/assets experiment isolated. Port only through current original editor and shared SDK contracts.",
+      "evidence": "Different storage route and source lineage; rich-source proof is not authority to replace encrypted user storage.",
+      "owner": "D/root"
+    },
+    {
+      "branch": "experiment/managed-workspace-product-20261201",
+      "sha": "2e518b92663379d654b4ff7e0511dfa6d99fddb2",
+      "classification": "EXCLUDE_EXPERIMENT",
+      "action": "Do not mount historical guarded workspace as new default product storage.",
+      "evidence": "Commit explicitly claims no production merge/native product acceptance; current product path stays intact.",
+      "owner": "D/root"
+    },
+    {
+      "branch": "fix/creation-reminder-upstream-20261129",
+      "sha": "ed9895a66a8a40f30f53ad02d8f8c0b58480993f",
+      "classification": "REUSE_UPSTREAM",
+      "action": "Retain Lukas-reviewed #399 result already in current upstream ancestry; no original pre-review rollback.",
+      "evidence": "Maintainer changed creation coordination, Inbox fallback and macOS popover before merge; current product preserves integrated reviewed source.",
+      "owner": "A/root"
+    },
+    {
+      "branch": "fix/storage-reminder-20261129",
+      "sha": "4fc9beb853a22aeebccd972474aa4d4ba32b0f8b",
+      "classification": "SUPERSEDED",
+      "action": "Retain historical fork fixes; current coordinated creation/reminder integration wins.",
+      "evidence": "Early Nov29 branch precedes #399 review and later product UI acceptance.",
+      "owner": "A/root"
+    },
+    {
+      "branch": "fix/ud-final-notes-original-source-id-20261203",
+      "sha": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+      "classification": "INTEGRATE_SCOPED_GATED",
+      "action": "Recover exact originalSourceID three-file delta after current external-destination seam is reconciled; coordinate draft PR1 owner. Keep v1 pending identity/ledger bytes intact.",
+      "evidence": "Distinct optional source identity, not new ledger key; five focused native controls recorded. No whole-branch Notes rollback.",
+      "owner": "D/E/root"
+    },
+    {
+      "branch": "otz/final04-notebook-sharedtorah-20261203",
+      "sha": "7f6ccbf478b7fef145953cdb0d1226956f2366aa",
+      "classification": "CONTENT_EQUIVALENT_COMBINED_DONOR",
+      "action": "Treat as combined P2 SharedTorah manifest plus originalSourceID checkpoint. Avoid double intake.",
+      "evidence": "SharedTorah Package.swift blob equals02227624. Only three originalSourceID files differ in endpoint tree comparison.",
+      "owner": "D/E/root"
+    },
+    {
+      "branch": "otz/final04-notebook-sharedtorah-intake-20261203",
+      "sha": "f44167d9262c7af19c8d34f52bca64185ebf5d4b",
+      "classification": "ALREADY_IN_P2",
+      "action": "No separate intake; merged PR2 already incorporated into 02227624.",
+      "evidence": "Bounded standalone PinkhaSharedTorah Package.swift change; retain native ABI/corpus/three-host gate separately.",
+      "owner": "D/root"
+    },
+    {
+      "branch": "pro02/notebook-torah-20261202",
+      "sha": "d05a7099dad771c9faf2ea959080638f76b85a3a",
+      "classification": "CONTAINED_IN_DONOR",
+      "action": "Use later 02227624 donor for original Torah/bridge-lifetime hooks; do not reapply its four commits separately.",
+      "evidence": "308c9a11 -> d05a7099 is +4; d05 is ancestor of4345785 and02227624.",
+      "owner": "C/D/root"
+    },
+    {
+      "branch": "pro02/notebook-unified-search-20261202",
+      "sha": "4345785d5dbaf808ff89c4e191aff0c9ab86c670",
+      "classification": "CONTAINED_IN_DONOR",
+      "action": "Use later 02227624 donor and verified current registry/provider contract.",
+      "evidence": "d05a7099 ->4345785 is +1;4345785 ->02227624 is +3, unchanged consumed source except manifests.",
+      "owner": "D/root"
+    },
+    {
+      "branch": "upstream/bidi-table-caret-20261202",
+      "sha": "75fb55d8a6d8c131bbfc32bc514b88581ae2e63a",
+      "classification": "SUPERSEDED_BY_REVIEW",
+      "action": "Keep current reviewed TextKit insertion-point behavior, not earlier glyph-box algorithm.",
+      "evidence": "Upstream #423 explicitly replaces earlier caret strategy and adds empty/aligned-cell regression.",
+      "owner": "A/D/root"
+    },
+    {
+      "branch": "upstream/control-glyph-flags-20261202",
+      "sha": "98ca4289749887e3abd5e67439e8bb6cee0b6b00",
+      "classification": "RETAIN_FORK_REVIEW",
+      "action": "No blind merge; compare any future focused RTL contribution against current fork/source and upstream #417-420 scope.",
+      "evidence": "Fork and upstream split has evolved. #417 request remains unanswered; no new upstream PR until maintainer response.",
+      "owner": "A/D/root"
+    },
+    {
+      "branch": "upstream/notes-list-reminder-regression-20261202",
+      "sha": "8e4734b26e71b3b447d1aa4ea991898d01e96630",
+      "classification": "SUPERSEDED",
+      "action": "Use current cleanup-safe product test and pending PR425; retain historical branch.",
+      "evidence": "Original regression version precedes repeatability correction.",
+      "owner": "A/F/root"
+    },
+    {
+      "branch": "upstream/outline-content-direction-20261202",
+      "sha": "9d38dfb7e0f6bcb9279e2bb475eae1e21ba7b6ae",
+      "classification": "SUPERSEDED_BY_REVIEW",
+      "action": "Use current upstream #422 helper and fork identifiers; retain history.",
+      "evidence": "Reviewed helper/test already present in product and original #413 closed after selected source merged.",
+      "owner": "A/D/root"
+    }
+  ],
+  "verified_content": {
+    "performance": {
+      "source": "ba65eb1d51d69a41a84e3a262834998d47ec7b8b",
+      "added_nonblank_production_lines": 76,
+      "exact_lines_retained": 76,
+      "test_paths_blob_identical": [
+        "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncEntryWindowTests.swift",
+        "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncLargeInventoryTests.swift"
+      ],
+      "missing_diagnostic_paths": [
+        "Tools/Diagnostics/NotebookStorePerformanceInterop.swift",
+        "Tools/Diagnostics/NotebookStorePerformanceVerify.py"
+      ],
+      "acceptance_evidence": "https://github.com/davidpovarsky/notebook-hebrew/blob/308c9a11c1bc6bcebc2b0538d8f0af393bb10091/Documentation/QA/Notes-Sync-Store-Performance-20261201-Acceptance.md"
+    },
+    "nextcloud": {
+      "product_manager_blob": "085da971d8f37dd6cbe766ad51eb8ea6a24dbd39",
+      "donor_manager_blob": "dac5f0dabe3b4d4e997eded918acae779edb4705",
+      "missing_behavior": [
+        "owned synchronization task",
+        "cooperative pause without releasing writer",
+        "persisted paused state",
+        "parent cancellation forwarding",
+        "explicit resume suppressing automatic restart"
+      ],
+      "owner": "C/E lane; independent scoped intake"
+    },
+    "sdk_lineage": [
+      "308c9a11c1bc6bcebc2b0538d8f0af393bb10091",
+      "d05a7099dad771c9faf2ea959080638f76b85a3a",
+      "4345785d5dbaf808ff89c4e191aff0c9ab86c670",
+      "022276248f25c4041483f8219d73e379e2ec737a"
+    ],
+    "sharedtorah": {
+      "p2": "022276248f25c4041483f8219d73e379e2ec737a",
+      "combined": "7f6ccbf478b7fef145953cdb0d1226956f2366aa",
+      "manifest_blob_identical": true,
+      "distinct_files": [
+        "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncExternalCommit.swift",
+        "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncExternalDestination.swift",
+        "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncExternalDestinationTests.swift"
+      ]
+    },
+    "reminder_product": {
+      "blob": "596bb4c8d9e944bfd2e3280cf306970ddf3fc89b",
+      "behavior": [
+        "unique demo library per run",
+        "current-library reminder scoping",
+        "explicit cleanup for notes-list and outline",
+        "teardown fallback",
+        "fork Hebrew/English cases retained"
+      ],
+      "upstream_pr": 425,
+      "upstream_state": "OPEN"
+    }
+  },
+  "upstream": {
+    "main_contained_in_product": true,
+    "pr399": "merged with maintainer amendments",
+    "prs412_413_414": "closed; selected source landed through422-424",
+    "pr425": "open; source c9d4d4f3c534e844fb8fc74be780e39aeb685042",
+    "issue417": "only our ownership request observed; no maintainer response",
+    "fork_only": [
+      "full localization",
+      "Hebrew reminder parsing",
+      "two-way Apple Notes bridge",
+      "ledger/Live Activity/Shortcuts",
+      "Nextcloud",
+      "private integrations"
+    ],
+    "links": [
+      "https://github.com/lukaskaibel/notebook/issues/409#issuecomment-7377287483",
+      "https://github.com/lukaskaibel/notebook/issues/410#issuecomment-7377287025",
+      "https://github.com/lukaskaibel/notebook/issues/417#issuecomment-7377478426",
+      "https://github.com/lukaskaibel/notebook/pull/425"
+    ]
+  },
+  "branch_policy": {
+    "canonical": "feat/hebrew-localization",
+    "integration": "integration/notebook-final-recovery-20261209-f19b6fc7",
+    "main": "retain until controlled publication decision; ordinary FF is ancestry-compatible but not side-effect-free",
+    "testflight_workflow": {
+      "id": 432257083,
+      "state": "disabled_manually"
+    },
+    "website_workflow": {
+      "id": 432257084,
+      "state": "active",
+      "triggers": "push main for Website/**, selected Design assets or website.yml; workflow_dispatch"
+    },
+    "rewrites": "none"
+  },
+  "gcp_local": {
+    "inventory_scope": "Immediate /mnt/development/projects entries containing notebook, plus canonical worktree list. Bounded source scan excludes generated/cache/assets/QA and >1MB files.",
+    "canonical_repo": "/mnt/development/projects/notebook-stale-trigger-20261207",
+    "current_worktrees": [
+      {
+        "path": "/mnt/development/projects/notebook-final-recovery-f19b6fc7",
+        "head": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+        "status_at_observation": "",
+        "local_only_against_known_remote": ""
+      },
+      {
+        "path": "/mnt/development/projects/notebook-recovery-miniapps-f19b6fc7",
+        "head": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+        "status_at_observation": "",
+        "local_only_against_known_remote": ""
+      },
+      {
+        "path": "/mnt/development/projects/notebook-recovery-nextcloud-f19b6fc7",
+        "head": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+        "status_at_observation": "",
+        "local_only_against_known_remote": ""
+      },
+      {
+        "path": "/mnt/development/projects/notebook-recovery-source-f19b6fc7",
+        "head": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+        "status_at_observation": "",
+        "local_only_against_known_remote": ""
+      },
+      {
+        "path": "/mnt/development/projects/notebook-stale-trigger-20261207",
+        "head": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+        "status_at_observation": "",
+        "local_only_against_known_remote": ""
+      }
+    ],
+    "stale_local_feat_ref": "bd8fdadc01c53f8fa13a41a775a69142ab43ab1e; origin/feat at8cd13b0. No ref rewrite performed.",
+    "orphan_worktrees": [
+      {
+        "path": "/mnt/development/projects/notebook-apple-sync-20261129",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-hebrew/.git/worktrees/notebook-apple-sync-20261129",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-integration-20261129",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-hebrew/.git/worktrees/notebook-integration-20261129",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-mac-sync-qa-20261130",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-hebrew/.git/worktrees/notebook-mac-sync-qa-20261130",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-managed-recovery-20261201",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-managed-product-20261201/.git/worktrees/notebook-managed-recovery-20261201",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-native-export-20261206",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-upstream-response-20261203/.git/worktrees/notebook-native-export-20261206",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-nextcloud-20261129",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-hebrew/.git/worktrees/notebook-nextcloud-20261129",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-shortcuts-final-20261203",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-upstream-response-20261203/.git/worktrees/notebook-shortcuts-final-20261203",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-upstream-storage-20261129",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-hebrew/.git/worktrees/notebook-upstream-storage-20261129",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-wave3-core-20261129",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-hebrew/.git/worktrees/notebook-wave3-core-20261129",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-wave3-integration-20261129",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-hebrew/.git/worktrees/notebook-wave3-integration-20261129",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-wave3-live-20261129",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-hebrew/.git/worktrees/notebook-wave3-live-20261129",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-wave3-shortcuts-20261129",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-hebrew/.git/worktrees/notebook-wave3-shortcuts-20261129",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-wave3-uiqa-20261129",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-hebrew/.git/worktrees/notebook-wave3-uiqa-20261129",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/notebook-webarchive-fidelity-20261204",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-upstream-response-20261203/.git/worktrees/notebook-webarchive-fidelity-20261204",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      },
+      {
+        "path": "/mnt/development/projects/p1-managed-assets-notebook-20261201",
+        "git_pointer": "gitdir: /mnt/development/projects/notebook-managed-rich-20261201/.git/worktrees/p1-managed-assets-notebook-20261201",
+        "reason": "missing referenced Git directory; preserve; no repair/reset/prune"
+      }
+    ],
+    "orphan_snapshot_counts": {
+      "checked": 6437,
+      "matching_published_head_blobs": 6401,
+      "unmatched_occurrences": 36,
+      "unmatched_distinct_blobs": 27,
+      "proof_limit": "Matches establish byte reuse at a published head; absence from all heads does not prove unpublished history."
+    },
+    "orphan_snapshot_records": [
+      {
+        "path": "/mnt/development/projects/notebook-apple-sync-20261129",
+        "checked": 391,
+        "published_head_blob_count": 390,
+        "unknown_count": 1,
+        "oversized_omitted": 0,
+        "unknown": [
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift",
+            "blob": "f2c318f727711b6dfe12b0b53c3d2885d5194049",
+            "sha256": "1241508979f30c394f6663b2406e0dcc4e70db3b5a8cb386d1a594a1809a18df",
+            "bytes": 10052
+          }
+        ]
+      },
+      {
+        "path": "/mnt/development/projects/notebook-integration-20261129",
+        "checked": 413,
+        "published_head_blob_count": 413,
+        "unknown_count": 0,
+        "oversized_omitted": 0,
+        "unknown": []
+      },
+      {
+        "path": "/mnt/development/projects/notebook-mac-sync-qa-20261130",
+        "checked": 461,
+        "published_head_blob_count": 461,
+        "unknown_count": 0,
+        "oversized_omitted": 0,
+        "unknown": []
+      },
+      {
+        "path": "/mnt/development/projects/notebook-managed-recovery-20261201",
+        "checked": 518,
+        "published_head_blob_count": 518,
+        "unknown_count": 0,
+        "oversized_omitted": 0,
+        "unknown": []
+      },
+      {
+        "path": "/mnt/development/projects/notebook-native-export-20261206",
+        "checked": 619,
+        "published_head_blob_count": 619,
+        "unknown_count": 0,
+        "oversized_omitted": 0,
+        "unknown": []
+      },
+      {
+        "path": "/mnt/development/projects/notebook-nextcloud-20261129",
+        "checked": 389,
+        "published_head_blob_count": 389,
+        "unknown_count": 0,
+        "oversized_omitted": 0,
+        "unknown": []
+      },
+      {
+        "path": "/mnt/development/projects/notebook-shortcuts-final-20261203",
+        "checked": 552,
+        "published_head_blob_count": 551,
+        "unknown_count": 1,
+        "oversized_omitted": 0,
+        "unknown": [
+          {
+            "path": "NotebookUITests/SystemMenuTests.swift",
+            "blob": "9c28592d0d2c6c5acc8441bf86a15d68d7f62fbc",
+            "sha256": "91c6ac5f8af9b8e91090c9c4da876bee1d7343c10fbe1b70ebe98252fbc92db6",
+            "bytes": 51578
+          }
+        ]
+      },
+      {
+        "path": "/mnt/development/projects/notebook-upstream-storage-20261129",
+        "checked": 372,
+        "published_head_blob_count": 357,
+        "unknown_count": 15,
+        "oversized_omitted": 0,
+        "unknown": [
+          {
+            "path": "README.md",
+            "blob": "306e34e22aec30d97d7806a76d7ce750a93916e9",
+            "sha256": "fe2a7cc8abe60d90578f54d55b69f103d681525b6ea74fc4d529814e7e246c0d",
+            "bytes": 104307
+          },
+          {
+            "path": "CHANGELOG.md",
+            "blob": "30f8dbe770efb359893c0def801c17e064084109",
+            "sha256": "cf6278fe7620b86629dd440d79b2852ad96bca0c2e27add434448296acac0a23",
+            "bytes": 92108
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/UI/DocumentPanels.swift",
+            "blob": "f92ea9ef7337b8a92dc94cb29c77d7d054c6b7ff",
+            "sha256": "6beae19e3538b5f14a322f27557e189fbc1b7deb6334847d5dedb28268039923",
+            "bytes": 9051
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/UI/PaletteCommands.swift",
+            "blob": "6b469bc877bc0f4c110b1de6d36a1f40267179fd",
+            "sha256": "ab6ae093f5d85d6e72839f18f02317b7e683d65916001fc771b90c281fb4d0d4",
+            "bytes": 14388
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+            "blob": "d077bc756bfe4e6fda0cd9160866963d3bde80a1",
+            "sha256": "d073d02f6c7e5f5fc871c189a98a1f32e5b2420a81366c737b121e891259162b",
+            "bytes": 23510
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/UI/MainView.swift",
+            "blob": "0f962fb78a33a3017bc8789503b2aa50862e9703",
+            "sha256": "4a41631323df22c113eacf6201e004db6e10b9ff2c17ff796333f02762335b02",
+            "bytes": 17088
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+            "blob": "0c229351229cd72bdff9d7e6c7d71da125c25d20",
+            "sha256": "f3668a96a6009432068b81224b14be7bcb6bd645a103ffa1b8a3905a266e078f",
+            "bytes": 160386
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PhoneBrowser.swift",
+            "blob": "2a585777728c062b0c75bdd93ba6149477a1cf84",
+            "sha256": "ee5f24069cfa67e6ebcfda7e22c03f9fa7a5cea5321cb34e2ae03758fb03af19",
+            "bytes": 22391
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/FileRows.swift",
+            "blob": "3c79b367fafcec4352efabdc337c806f0c7712fb",
+            "sha256": "ff77df7358b716c0aa8f4dbff79c21c73d66a2cfb922e60ad13bb9f392f6e1f6",
+            "bytes": 27560
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PadBrowser.swift",
+            "blob": "7f06e92fc3443eab18b9372b9e48964cee5347b4",
+            "sha256": "58c373be6316d258cd1c044e510a760f250872b15b3077e2186304cbb29a3c5b",
+            "bytes": 19987
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/Files/Location.swift",
+            "blob": "6f19702fc238cc78990306f25abc9a01537fcb91",
+            "sha256": "6d24b63c321594dc8a4202a33712999676f6ac712b3541b1a240b1f2ef9feb4c",
+            "bytes": 17203
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/Files/FolderAccess.swift",
+            "blob": "2a82c5f3577de2d89e4a501c5e9fce4e372d53f2",
+            "sha256": "c6b55b836a9dff6929009fd46c592c1089f9edc46c71b82f3459cb36115e868d",
+            "bytes": 12582
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/Files/FileOperations.swift",
+            "blob": "94f283dd9524db905b127b0d72b66d2cc89a0679",
+            "sha256": "7cb2dd3c3cdc1204ed2b02cf30a4bc877afb6aefb22b172089481d9145fb23a1",
+            "bytes": 33698
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/Index/TodoList.swift",
+            "blob": "736ec8bb8e828e69c085f35c50e786a287661a85",
+            "sha256": "6fe050fc123e6b1d994e6a09d33f181d7e4fcbe7221dc589aca49c494588a79b",
+            "bytes": 20526
+          },
+          {
+            "path": "Config/Shared.xcconfig",
+            "blob": "2eb680bcdade0ae9ddc21c9de0309c6e6ad9a35d",
+            "sha256": "187914b4d83fc54c3fc8e97093c441888117f3ce46591da0f3faa87f9f4d074d",
+            "bytes": 4232
+          }
+        ]
+      },
+      {
+        "path": "/mnt/development/projects/notebook-wave3-core-20261129",
+        "checked": 445,
+        "published_head_blob_count": 442,
+        "unknown_count": 3,
+        "oversized_omitted": 0,
+        "unknown": [
+          {
+            "path": "README.md",
+            "blob": "b59ad0d5cc3207ab8b7d8ca80b2eaca5270e3508",
+            "sha256": "9b76f6189b816bf071a0bede1a6252f275d122f0cf4ac7a675fca40c1f7f230c",
+            "bytes": 106930
+          },
+          {
+            "path": "CHANGELOG.md",
+            "blob": "1a5634dbd944b07a13509ca6c93caa142d97b565",
+            "sha256": "18ded95fa0b5a8cf15d547a0c865d5f040af804677ba63c269db5e29de027db0",
+            "bytes": 93735
+          },
+          {
+            "path": "NotebookUITests/NotesSyncWave3UITests.swift",
+            "blob": "fc6c1abed4bc0541e33bbf77d02756c2a0233f26",
+            "sha256": "66b16ff13ecf21d0da7be34afdbfbec69dc243ff7337179a561842fcd8bd3137",
+            "bytes": 5483
+          }
+        ]
+      },
+      {
+        "path": "/mnt/development/projects/notebook-wave3-integration-20261129",
+        "checked": 450,
+        "published_head_blob_count": 450,
+        "unknown_count": 0,
+        "oversized_omitted": 0,
+        "unknown": []
+      },
+      {
+        "path": "/mnt/development/projects/notebook-wave3-live-20261129",
+        "checked": 416,
+        "published_head_blob_count": 410,
+        "unknown_count": 6,
+        "oversized_omitted": 0,
+        "unknown": [
+          {
+            "path": "Notebook.xcodeproj/project.pbxproj",
+            "blob": "84e9e257f83f2dcb89b5054c8ec8c829891ba090",
+            "sha256": "2192ce81492c299b308f5c1179e2726d3cc16f4676bcb40401dd552074af609d",
+            "bytes": 54202
+          },
+          {
+            "path": "Notebook/NotebookApp.swift",
+            "blob": "ed06e9c2d7ed1baa92ef0f624331a0485a8d373c",
+            "sha256": "de2bfc116e37efa31c5584ce1349c9415dc36713d9839dd5a023db6721e8cbc8",
+            "bytes": 445
+          },
+          {
+            "path": "Notebook/AppleNotesSyncIntent.swift",
+            "blob": "81f3ef1cdcbbe04f7f88a2fb966f694351df3f1c",
+            "sha256": "8af2762ff3c72bd8b7724078e06a1d78a11a8992d662f42f31a1aba5726b4a06",
+            "bytes": 1400
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncIntent.swift",
+            "blob": "76315bf8373ff8958db3e7bd7a8e50e2313e19b9",
+            "sha256": "1fe2dc31dcda6a22d09d9254ee18be81911804f5e2f38385596c4f301e5915f4",
+            "bytes": 3006
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookCapture/NotesSyncActivity.swift",
+            "blob": "e72c11b99d1d6a703ed461ae04aa41595f06ec66",
+            "sha256": "631dc4a0f0985ff45027fb68c83356e56514a9b1ba08f955ef81877ee3662f30",
+            "bytes": 4664
+          },
+          {
+            "path": "Config/Shared.xcconfig",
+            "blob": "3e019fb2f83d5efb91cf5bf4154756897415bb56",
+            "sha256": "b8b012fe19a088229a7d2eb72413adc121072185a94e3c09d94bccff81e29a23",
+            "bytes": 4274
+          }
+        ]
+      },
+      {
+        "path": "/mnt/development/projects/notebook-wave3-shortcuts-20261129",
+        "checked": 422,
+        "published_head_blob_count": 416,
+        "unknown_count": 6,
+        "oversized_omitted": 0,
+        "unknown": [
+          {
+            "path": "Notebook.xcodeproj/project.pbxproj",
+            "blob": "84e9e257f83f2dcb89b5054c8ec8c829891ba090",
+            "sha256": "2192ce81492c299b308f5c1179e2726d3cc16f4676bcb40401dd552074af609d",
+            "bytes": 54202
+          },
+          {
+            "path": "Notebook/NotebookApp.swift",
+            "blob": "ed06e9c2d7ed1baa92ef0f624331a0485a8d373c",
+            "sha256": "de2bfc116e37efa31c5584ce1349c9415dc36713d9839dd5a023db6721e8cbc8",
+            "bytes": 445
+          },
+          {
+            "path": "Notebook/AppleNotesSyncIntent.swift",
+            "blob": "81f3ef1cdcbbe04f7f88a2fb966f694351df3f1c",
+            "sha256": "8af2762ff3c72bd8b7724078e06a1d78a11a8992d662f42f31a1aba5726b4a06",
+            "bytes": 1400
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncIntent.swift",
+            "blob": "76315bf8373ff8958db3e7bd7a8e50e2313e19b9",
+            "sha256": "1fe2dc31dcda6a22d09d9254ee18be81911804f5e2f38385596c4f301e5915f4",
+            "bytes": 3006
+          },
+          {
+            "path": "Tools/Shortcuts/batched-1.5.0/native-qa-status/Notebook-QA-Sync-Status.signing-receipt.json",
+            "blob": "e3dd4e4497930f0bbe8aeb9631e7092436676aa6",
+            "sha256": "35a6b74970447cec3696bd9f12e32681c7ece2fd7c8bb5b24695ce29426b25d7",
+            "bytes": 906
+          },
+          {
+            "path": "Config/Shared.xcconfig",
+            "blob": "3e019fb2f83d5efb91cf5bf4154756897415bb56",
+            "sha256": "b8b012fe19a088229a7d2eb72413adc121072185a94e3c09d94bccff81e29a23",
+            "bytes": 4274
+          }
+        ]
+      },
+      {
+        "path": "/mnt/development/projects/notebook-wave3-uiqa-20261129",
+        "checked": 425,
+        "published_head_blob_count": 421,
+        "unknown_count": 4,
+        "oversized_omitted": 0,
+        "unknown": [
+          {
+            "path": "README.md",
+            "blob": "b59ad0d5cc3207ab8b7d8ca80b2eaca5270e3508",
+            "sha256": "9b76f6189b816bf071a0bede1a6252f275d122f0cf4ac7a675fca40c1f7f230c",
+            "bytes": 106930
+          },
+          {
+            "path": "CHANGELOG.md",
+            "blob": "1a5634dbd944b07a13509ca6c93caa142d97b565",
+            "sha256": "18ded95fa0b5a8cf15d547a0c865d5f040af804677ba63c269db5e29de027db0",
+            "bytes": 93735
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncIntent.swift",
+            "blob": "76315bf8373ff8958db3e7bd7a8e50e2313e19b9",
+            "sha256": "1fe2dc31dcda6a22d09d9254ee18be81911804f5e2f38385596c4f301e5915f4",
+            "bytes": 3006
+          },
+          {
+            "path": "Packages/NotebookKit/Sources/NotebookCapture/NotesSyncActivity.swift",
+            "blob": "e72c11b99d1d6a703ed461ae04aa41595f06ec66",
+            "sha256": "631dc4a0f0985ff45027fb68c83356e56514a9b1ba08f955ef81877ee3662f30",
+            "bytes": 4664
+          }
+        ]
+      },
+      {
+        "path": "/mnt/development/projects/notebook-webarchive-fidelity-20261204",
+        "checked": 561,
+        "published_head_blob_count": 561,
+        "unknown_count": 0,
+        "oversized_omitted": 0,
+        "unknown": []
+      },
+      {
+        "path": "/mnt/development/projects/p1-managed-assets-notebook-20261201",
+        "checked": 3,
+        "published_head_blob_count": 3,
+        "unknown_count": 0,
+        "oversized_omitted": 0,
+        "unknown": []
+      }
+    ],
+    "bundles": [
+      {
+        "name": "notebook-152-acceptance-guide-20261201-physical-delivered.bundle",
+        "bytes": 1400,
+        "heads": [
+          {
+            "sha": "e5b52e03aa19925d39049ef631374a905eabcc28",
+            "ref": "HEAD",
+            "object_exists": true,
+            "product_ancestry": "not_product_ancestor"
+          }
+        ]
+      },
+      {
+        "name": "notebook-152-acceptance-guide-20261201-two-wave-delivery.bundle",
+        "bytes": 2784,
+        "heads": [
+          {
+            "sha": "ec84ae8c5630012889d6fd7956d38b7a01f75c35",
+            "ref": "HEAD",
+            "object_exists": true,
+            "product_ancestry": "not_product_ancestor"
+          }
+        ]
+      },
+      {
+        "name": "notebook-152-acceptance-guide-20261201-two-wave-override.bundle",
+        "bytes": 1966,
+        "heads": [
+          {
+            "sha": "7f25f4b0a4bcbb63d3b6a3b2ea5aa01b6f508a81",
+            "ref": "HEAD",
+            "object_exists": true,
+            "product_ancestry": "not_product_ancestor"
+          }
+        ]
+      },
+      {
+        "name": "notebook-152-acceptance-guide-20261201-two-wave.bundle",
+        "bytes": 7681,
+        "heads": [
+          {
+            "sha": "bd369978243c2237612a63defc933e79abf82625",
+            "ref": "HEAD",
+            "object_exists": true,
+            "product_ancestry": "not_product_ancestor"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-accepted-20261203.bundle",
+        "bytes": 3797,
+        "heads": [
+          {
+            "sha": "84920172ee178e0f2daf44eaab82172b33689aba",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-adaptive-tests-20261203.bundle",
+        "bytes": 3921,
+        "heads": [
+          {
+            "sha": "94ae923a3eec12ecb10d1dfe5489c33d1dc22f70",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-arbitration-20261203.bundle",
+        "bytes": 1461,
+        "heads": [
+          {
+            "sha": "9279357078e72773d7981991500d1f7785e992ba",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-brisk-menu-20261203.bundle",
+        "bytes": 1832,
+        "heads": [
+          {
+            "sha": "3f163b1b320e6595f85a937a48aaed883fb57519",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-build-0303-20261203.bundle",
+        "bytes": 6124,
+        "heads": [
+          {
+            "sha": "10df74a0b2e0f919d2d32057720a1ab2febf3386",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-delivery-20261203.bundle",
+        "bytes": 26622,
+        "heads": [
+          {
+            "sha": "68936752695245c71581328be01d8c123750937e",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-fitting-menu-20261203.bundle",
+        "bytes": 10215,
+        "heads": [
+          {
+            "sha": "9f980f4bff519188daa265a8bcec369de77103fd",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-held-cell-20261203.bundle",
+        "bytes": 931,
+        "heads": [
+          {
+            "sha": "5c55b85794289ecc603786be18e35616f6c0a509",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-lift-20261203.bundle",
+        "bytes": 5515,
+        "heads": [
+          {
+            "sha": "97c77a1405870f3ae97950983a885b95ba262b06",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-native-action-20261203.bundle",
+        "bytes": 3959,
+        "heads": [
+          {
+            "sha": "3d0f7fd82d17baa52a52edda30b2a96b47787f3a",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-native-tests-20261203.bundle",
+        "bytes": 3975,
+        "heads": [
+          {
+            "sha": "55978de03b6e0eab7792c0c507baaf633be12a2f",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-final-sync-shortcuts-20261203.bundle",
+        "bytes": 101097,
+        "heads": [
+          {
+            "sha": "2ec308f7910a2fd08f5630245b17203d1b155e8c",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-native-drag-owner-20261203.bundle",
+        "bytes": 5627,
+        "heads": [
+          {
+            "sha": "a0d6feb9cb1170a7e5c9194bdd4ada3471c8371f",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-native-menu-trace-20261203.bundle",
+        "bytes": 4179,
+        "heads": [
+          {
+            "sha": "3368e228d235c503c18aad22f815bbf0b3ff96dc",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-native-preview-commit-fix-20261203.bundle",
+        "bytes": 3794,
+        "heads": [
+          {
+            "sha": "d513d0e40eca32c9704e2839bcab57dc829e7aca",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-preview-backdrop-diagnostic-20261203.bundle",
+        "bytes": 8049,
+        "heads": [
+          {
+            "sha": "2d7ce164b163c470986646fd3ad1d9d3a0f01a97",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-preview-visible-selector-20261203.bundle",
+        "bytes": 1469,
+        "heads": [
+          {
+            "sha": "003512743dfb87bca9971c4a384df4830e12620f",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-upstream-preview-fix-20261203.bundle",
+        "bytes": 2291,
+        "heads": [
+          {
+            "sha": "b4f494809d122d8cca8aa6d804c6ef5e0b83312f",
+            "ref": "HEAD",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-upstream-product-docs-20261203.bundle",
+        "bytes": 2084,
+        "heads": [
+          {
+            "sha": "68514ed0e6c421dd15df0047f97bd7f6adbc4ca7",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-upstream-product-release-20261203.bundle",
+        "bytes": 78976,
+        "heads": [
+          {
+            "sha": "8cfa90a1cbded023a819032eaabe014ae9911e95",
+            "ref": "refs/heads/integration/upstream-product-release-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      },
+      {
+        "name": "notebook-upstream-reminder-414-20261203.bundle",
+        "bytes": 1753,
+        "heads": [
+          {
+            "sha": "c9d4d4f3c534e844fb8fc74be780e39aeb685042",
+            "ref": "refs/heads/contrib/reminder-cleanup-414-20261203",
+            "object_exists": true,
+            "product_ancestry": "not_product_ancestor"
+          }
+        ]
+      },
+      {
+        "name": "notebook-upstream-response-20261203.bundle",
+        "bytes": 79515,
+        "heads": [
+          {
+            "sha": "02d44842c5f217ae9ca2285ed91ae5293673a444",
+            "ref": "refs/heads/integration/upstream-sync-20261203",
+            "object_exists": true,
+            "product_ancestry": "contained_in_product"
+          }
+        ]
+      }
+    ],
+    "other_owner": {
+      "path": "/mnt/development/projects/managed-native-notebook-network-20261201",
+      "head": "ec3aba187f608173c201fe7fc2bbbad41541a2c6",
+      "dirty_paths_count": 9,
+      "decision": "Other original native-store owner. Preserve and coordinate through PRO02/03; not Notebook product source."
+    },
+    "failed_probes": [
+      {
+        "check": "full historical reachable-object walk",
+        "outcome": "40-second subprocess timeout; not retried",
+        "effect": "no source edit or index repair"
+      },
+      {
+        "check": "bounded individual historical object-type probe",
+        "outcome": "SentinelX30-second timeout; no trustworthy result",
+        "effect": "unknown blob provenance remains open"
+      }
+    ]
+  }
+}
