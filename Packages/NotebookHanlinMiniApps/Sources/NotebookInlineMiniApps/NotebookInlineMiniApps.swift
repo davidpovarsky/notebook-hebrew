@@ -84,7 +84,8 @@ public enum NotebookInlineMiniApps {
             view: AnyView(NotebookOriginalInlineMiniAppView(session: session)),
             commitPendingChanges: { try await session.commitPendingChanges() },
             replaceDocument: { try session.replaceDocument($0) },
-            revoke: { session.revoke() })
+            revoke: { session.revoke() },
+            hasPendingChanges: { session.controller.hasPendingChanges || session.stagingError != nil })
     }
 
     static func decodePreserving(_ payload: Data, expected: PresentationMessageIdentity) throws -> HanlinRichDocument {
