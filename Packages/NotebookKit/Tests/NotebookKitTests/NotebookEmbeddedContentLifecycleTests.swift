@@ -1,0 +1,267 @@
+import AppKit
+import SwiftUI
+import XCTest
+@testable import NotebookKit
+
+/// Native ownership tests. The injected input fixture qualifies the host boundary, not the original Hanlin UI.
+@MainActor
+final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
+    private var folders: [URL] = []
+    private var workspaces: [Workspace] = []
+    private var renderers: [PendingInput] = []
+    private var windows: [FileWindowController] = []
+
+    override func setUp() async throws { _ = NSApplication.shared }
+
+    override func tearDown() async throws {
+        for renderer in renderers { renderer.release(); renderer.fail = false; renderer.pending = false }
+        for workspace in workspaces {
+            try await until { workspace.embeddedContentLifecycle.pending == 0 }
+            workspace.editor.retireEmbeddedContent()
+            workspace.note?.close()
+        }
+        for window in windows {
+            window.editor.retireEmbeddedContent()
+            window.closeAfterEmbeddedContentDrain()
+        }
+        await NoteDocument.allWritten()
+        for folder in folders { try? FileManager.default.removeItem(at: folder) }
+    }
+
+    private func until(_ condition: () -> Bool, file: StaticString = #filePath, line: UInt = #line) async throws {
+        let deadline = Date().addingTimeInterval(TestRun.patience)
+        while !condition() {
+            guard Date() < deadline else {
+                XCTFail("The original lifecycle gate did not settle", file: file, line: line)
+                throw FixtureError.timeout
+            }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+    }
+
+    private func folder() throws -> URL {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-embedded-lifecycle-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        folders.append(folder)
+        return folder
+    }
+
+    private func source() throws -> (NotebookEmbeddedContent, String) {
+        let content = try NotebookEmbeddedContent(documentID: UUID(), appID: "notebook", title: "Native fixture",
+            fallbackSummary: "one", payload: Data(#"{"count":1,"unknown":"עברית"}"#.utf8))
+        return (content, "Before\n\n" + (try NotebookEmbeddedContentFormat.source(content, syntax: .markdown))
+            + "\n\nAfter\n\n" + NotebookEmbeddedContentFormat.documentMetadata(content.reference.documentID, syntax: .markdown) + "\n")
+    }
+
+    private func setup() throws -> (Workspace, PendingInput, URL, URL, URL, String) {
+        let folder = try folder()
+        let first = folder.appendingPathComponent("First.md"), second = folder.appendingPathComponent("Second.md"), third = folder.appendingPathComponent("Third.md")
+        let (content, text) = try source()
+        try text.write(to: first, atomically: true, encoding: .utf8)
+        try "Second note".write(to: second, atomically: true, encoding: .utf8)
+        try "Third note".write(to: third, atomically: true, encoding: .utf8)
+        let workspace = Workspace(), renderer = PendingInput()
+        workspaces.append(workspace); renderers.append(renderer)
+        workspace.embeddedContentLifecycle.onFailure = { renderer.failures.append($0) }
+        workspace.installEmbeddedContent(allowedAppIDs: ["notebook"], factory: renderer.make)
+        workspace.open(first)
+        workspace.editor.updateEmbeddedContentViews()
+        let session = try XCTUnwrap(workspace.editor.embeddedContentBinding?.mounts[content.reference.instanceID]?.session)
+        try workspace.editor.activateEmbeddedContent(session)
+        renderer.pending = true
+        return (workspace, renderer, first, second, third, text)
+    }
+
+    func testNavigationJoinsInputAndOnlyLatestDestinationChangesHistory() async throws {
+        let (workspace, renderer, first, second, third, _) = try setup()
+        let originalNote = try XCTUnwrap(workspace.note)
+        let history = workspace.history
+        renderer.suspend = true
+        workspace.open(second)
+        try await until { renderer.gate != nil }
+        XCTAssertEqual(workspace.currentURL, first)
+        XCTAssertEqual(workspace.history, history)
+        XCTAssertFalse(originalNote.isClosed)
+        XCTAssertEqual(renderer.revokes, 0)
+        workspace.open(third)
+        renderer.release()
+        try await until { workspace.embeddedContentLifecycle.pending == 0 }
+        XCTAssertEqual(workspace.currentURL, third)
+        XCTAssertEqual(workspace.history, history + [third])
+        XCTAssertTrue(originalNote.isClosed)
+        XCTAssertTrue(renderer.failures.isEmpty)
+        let saved = NotebookEmbeddedContentFormat.scan(try String(contentsOf: first, encoding: .utf8))
+        XCTAssertEqual(saved.blocks.first?.content.payload, renderer.nextPayload)
+        XCTAssertEqual(renderer.revokes, 1)
+    }
+
+    func testFailedInputPreservesNoteHistoryAndQuitAndDoesNotCreateNewFile() async throws {
+        let (workspace, renderer, first, second, _, text) = try setup()
+        let note = try XCTUnwrap(workspace.note), history = workspace.history
+        renderer.fail = true
+        workspace.open(second)
+        try await until { workspace.embeddedContentLifecycle.pending == 0 && !renderer.failures.isEmpty }
+        XCTAssertEqual(workspace.currentURL, first)
+        XCTAssertEqual(workspace.history, history)
+        XCTAssertEqual(workspace.editor.text, text)
+        XCTAssertFalse(note.isClosed)
+        XCTAssertEqual(renderer.revokes, 0)
+        do {
+            try await workspace.saveAllWithEmbeddedContent(quitting: true)
+            XCTFail("A rejected input frontier cannot authorize termination")
+        } catch { XCTAssertTrue(error is FixtureError) }
+        XCTAssertFalse(workspace.hasQuit)
+        XCTAssertFalse(note.isClosed)
+        let made = await workspace.newNote(in: first.deletingLastPathComponent(), title: "Must not exist").value
+        XCTAssertNil(made)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: first.deletingLastPathComponent().appendingPathComponent("Must not exist.md").path))
+        XCTAssertEqual(workspace.currentURL, first)
+        XCTAssertTrue(renderer.pending)
+    }
+
+    func testCancelledCallerDoesNotReleaseSuspendedWriteOrAdmitConcurrentDrain() async throws {
+        let (workspace, renderer, first, _, _, _) = try setup()
+        renderer.suspend = true
+        let firstFlush = Task { try await workspace.flushEmbeddedContent() }
+        try await until { renderer.gate != nil }
+        firstFlush.cancel()
+        let followingSave = Task { try await workspace.saveAllWithEmbeddedContent() }
+        await Task.yield()
+        XCTAssertEqual(renderer.starts, 1)
+        XCTAssertTrue(renderer.pending)
+        renderer.release()
+        try await firstFlush.value
+        try await followingSave.value
+        XCTAssertEqual(renderer.maximumConcurrentDrains, 1)
+        XCTAssertEqual(renderer.events, ["start", "finish", "start", "finish"])
+        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(try String(contentsOf: first, encoding: .utf8)).blocks.first?.content.payload,
+                       renderer.nextPayload)
+        XCTAssertFalse(renderer.pending)
+    }
+
+    func testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained() async throws {
+        let (workspace, renderer, first, _, _, original) = try setup()
+        let note = try XCTUnwrap(workspace.note)
+        let remote = original.replacingOccurrences(of: "Before\n", with: "Before changed elsewhere\n")
+        XCTAssertEqual(note.text, note.savedText, "Pending original fields are not yet native source")
+        XCTAssertTrue(note.hasPendingEmbeddedInput?() == true)
+        try await Task.detached {
+            var failure: Error?
+            NSFileCoordinator().coordinate(writingItemAt: first, options: .forReplacing, error: nil) { url in
+                do { try FileOperations.replace(url, with: Data(remote.utf8)) } catch { failure = error }
+            }
+            if let failure { throw failure }
+        }.value
+        note.presentedItemDidChange()
+        try await until { note.conflict != nil && note.isEmbeddedContentDraftEditable }
+        XCTAssertEqual(note.conflict?.otherText, remote)
+        XCTAssertEqual(note.text, original)
+        XCTAssertEqual(workspace.editor.text, original)
+        XCTAssertTrue(renderer.pending)
+        XCTAssertFalse(note.isEmbeddedContentWritable)
+        XCTAssertTrue(note.isEmbeddedContentDraftEditable)
+        workspace.resolveConflict(.keepBoth)
+        try await until { workspace.embeddedContentLifecycle.pending == 0 && note.conflict == nil }
+        await note.saved()
+        XCTAssertTrue(renderer.failures.isEmpty)
+        XCTAssertFalse(renderer.pending)
+        let saved = try String(contentsOf: first, encoding: .utf8)
+        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(saved).blocks.first?.content.payload, renderer.nextPayload)
+        XCTAssertTrue(saved.hasPrefix("Before\n"))
+        let copies = try FileManager.default.contentsOfDirectory(at: first.deletingLastPathComponent(), includingPropertiesForKeys: nil)
+        XCTAssertTrue(copies.filter { $0 != first }.contains { (try? String(contentsOf: $0, encoding: .utf8)) == remote },
+                      "The original native Keep Both must preserve the remote source")
+    }
+
+    func testRestoreVersionJoinsPendingInputBeforeOriginalUndoableReplacement() async throws {
+        let (workspace, renderer, first, _, _, original) = try setup()
+        let note = try XCTUnwrap(workspace.note)
+        let target = Workspace.VersionTarget(note: note, editor: workspace.editor, window: nil) { [weak workspace, weak note] in
+            note != nil && workspace?.note === note
+        }
+        renderer.suspend = true
+        workspace.restore("Restored native version", in: target, actionName: "Restore fixture")
+        try await until { renderer.gate != nil }
+        XCTAssertEqual(workspace.editor.text, original)
+        renderer.release()
+        try await until { workspace.embeddedContentLifecycle.pending == 0 }
+        XCTAssertEqual(workspace.currentURL, first)
+        XCTAssertEqual(workspace.editor.text, "Restored native version")
+        XCTAssertTrue(renderer.failures.isEmpty)
+        XCTAssertEqual(renderer.revokes, 1)
+    }
+
+    func testDuplicateWithoutOriginalRemapperFailsAndCopiedByteRaceNeverPublishes() async throws {
+        let (workspace, renderer, first, _, _, _) = try setup()
+        renderer.pending = false
+        let refusedDuplicate = await workspace.duplicate(first).value
+        XCTAssertNil(refusedDuplicate)
+        XCTAssertFalse(renderer.failures.isEmpty)
+        XCTAssertEqual(workspace.currentURL, first)
+        let plain = try folder().appendingPathComponent("Plain.md")
+        try "Prepared ordinary text".write(to: plain, atomically: true, encoding: .utf8)
+        let plan = try await workspace.prepareEmbeddedContentCopy(from: plain)
+        let raced = try source().1
+        try raced.write(to: plain, atomically: true, encoding: .utf8)
+        let destination = plain.deletingLastPathComponent().appendingPathComponent("Copy.md")
+        let copy = await Task.detached {
+            FileOperations.duplicate(plain, to: destination, transform: { try plan.apply(to: $0) })
+        }.value
+        XCTAssertNil(copy)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: destination.path))
+        XCTAssertEqual(try String(contentsOf: plain, encoding: .utf8), raced)
+    }
+
+    func testFailedTransformLeavesOriginalAndExistingDestinationUntouched() async throws {
+        let directory = try folder(), original = directory.appendingPathComponent("Original.md")
+        let destination = directory.appendingPathComponent("Copy.md")
+        try "Original source".write(to: original, atomically: true, encoding: .utf8)
+        let failed = await Task.detached {
+            FileOperations.duplicate(original, to: destination, transform: { _ in throw FixtureError.rejected })
+        }.value
+        XCTAssertNil(failed)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: destination.path))
+        try "Existing copy".write(to: destination, atomically: true, encoding: .utf8)
+        let refused = await Task.detached {
+            FileOperations.duplicate(original, to: destination, transform: { _ in })
+        }.value
+        XCTAssertNil(refused)
+        XCTAssertEqual(try String(contentsOf: original, encoding: .utf8), "Original source")
+        XCTAssertEqual(try String(contentsOf: destination, encoding: .utf8), "Existing copy")
+    }
+}
+
+private enum FixtureError: Error { case rejected, timeout }
+
+@MainActor
+private final class PendingInput {
+    var pending = false
+    var suspend = false
+    var fail = false
+    var starts = 0
+    var concurrentDrains = 0
+    var maximumConcurrentDrains = 0
+    var revokes = 0
+    var events: [String] = []
+    var failures: [Error] = []
+    var gate: CheckedContinuation<Void, Never>?
+    let nextPayload = Data(#"{"count":9,"unknown":"עברית"}"#.utf8)
+
+    func release() { let held = gate; gate = nil; held?.resume() }
+
+    func make(_ content: NotebookEmbeddedContent, changed: @escaping NotebookEmbeddedContentChangeHandler) throws -> NotebookEmbeddedContentPresentation {
+        NotebookEmbeddedContentPresentation(view: AnyView(Text(content.reference.title)), commitPendingChanges: { [self] in
+            starts += 1; concurrentDrains += 1
+            maximumConcurrentDrains = max(maximumConcurrentDrains, concurrentDrains)
+            events.append("start")
+            defer { concurrentDrains -= 1 }
+            if suspend {
+                suspend = false
+                await withCheckedContinuation { gate = $0 }
+            }
+            if fail { throw FixtureError.rejected }
+            if pending { try changed(nextPayload, "nine"); pending = false }
+            events.append("finish")
+        }, replaceDocument: { _ in }, revoke: { [self] in revokes += 1 }, hasPendingChanges: { [self] in pending })
+    }
+}

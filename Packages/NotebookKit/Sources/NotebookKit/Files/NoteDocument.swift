@@ -55,6 +55,8 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     var conflict: Conflict?
     /// Called when the file changed on disk and the new text was taken in.
     @ObservationIgnored var onExternalChange: ((String) -> Void)?
+    /// Pending original renderer fields keep an external source in the existing conflict until the user resolves it.
+    @ObservationIgnored var hasPendingEmbeddedInput: (() -> Bool)?
     @ObservationIgnored var onMove: ((URL) -> Void)?
     @ObservationIgnored var onDelete: (() -> Void)?
     /// Called when the text came in, read in the background.
@@ -774,6 +776,12 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     private func takeIn(_ disk: String, modified: Date?) {
         guard disk != savedText else { return }
         if let modified { self.modified = modified }
+        // Native source can still equal its saved version while an original renderer owns uncommitted fields.
+        // Keep the incoming source in the original conflict instead of replacing the editor beneath that input.
+        if disk != text, hasPendingEmbeddedInput?() == true, !isClosed {
+            conflict = Conflict(otherText: disk, source: String(localized: "another device", bundle: .module), date: self.modified)
+            return
+        }
         if disk == text {
             savedText = disk
         } else if text == savedText {
@@ -1072,6 +1080,10 @@ public final class NoteDocument: NSObject, NSFilePresenter {
 // MARK: - Original native document persistence for inline content
 
 extension NoteDocument {
+    var isEmbeddedContentDraftEditable: Bool {
+        isLoaded && !isClosed && !isDeleted.withLock { $0 }
+    }
+
     var isEmbeddedContentWritable: Bool {
         isLoaded && !isClosed && conflict == nil && !isDeleted.withLock { $0 }
     }
