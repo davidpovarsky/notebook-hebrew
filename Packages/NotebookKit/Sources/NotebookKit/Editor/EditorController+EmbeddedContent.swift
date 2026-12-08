@@ -19,15 +19,18 @@ public final class NotebookEmbeddedContentPresentation {
     let commitPendingChanges: @MainActor () async throws -> Void
     let replaceDocument: @MainActor (Data) throws -> Void
     let revoke: @MainActor () -> Void
+    let hasPendingChanges: @MainActor () -> Bool
 
     public init(view: AnyView,
                 commitPendingChanges: @escaping @MainActor () async throws -> Void,
                 replaceDocument: @escaping @MainActor (Data) throws -> Void,
-                revoke: @escaping @MainActor () -> Void) {
+                revoke: @escaping @MainActor () -> Void,
+                hasPendingChanges: @escaping @MainActor () -> Bool = { false }) {
         self.view = view
         self.commitPendingChanges = commitPendingChanges
         self.replaceDocument = replaceDocument
         self.revoke = revoke
+        self.hasPendingChanges = hasPendingChanges
     }
 }
 
@@ -256,7 +259,20 @@ extension EditorController {
         }
         embeddedContentBinding = NotebookEmbeddedContentBinding(document: note, generation: loadCount,
                                                                 allowedAppIDs: allowedAppIDs, factory: factory)
+        // A pending original input is a draft even before its serialized snapshot arrives.
+        // The weak binding makes retirement revoke this query without retaining another note.
+        let binding = embeddedContentBinding
+        note.hasPendingEmbeddedInput = { [weak self, weak binding] in
+            guard let self, let binding, self.embeddedContentBinding === binding,
+                  self.loadCount == binding.generation else { return false }
+            return self.hasPendingEmbeddedContentInput
+        }
         updateEmbeddedContentViews()
+    }
+
+    public var hasPendingEmbeddedContentInput: Bool {
+        guard let binding = embeddedContentBinding, binding.generation == loadCount else { return false }
+        return binding.mounts.values.contains { $0.session.presentation?.hasPendingChanges() == true }
     }
 
     public var embeddedDocumentID: UUID? { embeddedContentScan.documentID }
@@ -310,7 +326,7 @@ extension EditorController {
     func stageEmbeddedContent(_ session: NotebookEmbeddedContentSession, payload: Data, summary: String) throws {
         guard let binding = embeddedContentBinding, binding.generation == loadCount,
               binding.mounts[session.content.reference.instanceID]?.session === session,
-              binding.document?.isEmbeddedContentWritable == true, !isReadOnly else { throw NotebookEmbeddedContentError.closed }
+              binding.document?.isEmbeddedContentDraftEditable == true, !isReadOnly else { throw NotebookEmbeddedContentError.closed }
         if session.content.payload == payload,
            session.content.reference.fallbackSummary.utf8.elementsEqual(summary.utf8) { return }
         let updated = try NotebookEmbeddedContentFormat.replacing(in: text, expected: session.content.reference,
@@ -338,14 +354,7 @@ extension EditorController {
         guard !binding.isFlushing else { throw NotebookEmbeddedContentError.notDurable }
         binding.isFlushing = true
         defer { binding.isFlushing = false }
-        let active = binding.mounts.values.map(\.session).filter(\.active)
-        for session in active {
-            try Task.checkCancellation()
-            try await session.presentation?.commitPendingChanges()
-            guard embeddedContentBinding === binding, loadCount == binding.generation,
-                  binding.mounts[session.content.reference.instanceID]?.session === session
-            else { throw NotebookEmbeddedContentError.closed }
-        }
+        try await drainEmbeddedContentInput(binding)
         let receipts = Array(binding.staged.values)
         try await note.persistEmbeddedContent(receipts, from: self, generation: binding.generation)
         guard embeddedContentBinding === binding, loadCount == binding.generation else {
@@ -353,6 +362,31 @@ extension EditorController {
         }
         for receipt in receipts where binding.staged[receipt.reference.instanceID] == receipt {
             binding.staged.removeValue(forKey: receipt.reference.instanceID)
+        }
+    }
+
+    /// Joins the original input frontier into the existing native draft. This performs no
+    /// durable write and issues no receipt; conflict resolution may then use the original
+    /// Keep Both / Keep This / Use Other decision without discarding unacknowledged input.
+    public func drainEmbeddedContentInput() async throws {
+        guard let binding = embeddedContentBinding else { return }
+        guard binding.generation == loadCount, binding.document != nil else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        guard !binding.isFlushing else { throw NotebookEmbeddedContentError.notDurable }
+        binding.isFlushing = true
+        defer { binding.isFlushing = false }
+        try await drainEmbeddedContentInput(binding)
+    }
+
+    private func drainEmbeddedContentInput(_ binding: NotebookEmbeddedContentBinding) async throws {
+        let active = binding.mounts.values.map(\.session).filter(\.active)
+        for session in active {
+            try Task.checkCancellation()
+            try await session.presentation?.commitPendingChanges()
+            guard embeddedContentBinding === binding, loadCount == binding.generation,
+                  binding.mounts[session.content.reference.instanceID]?.session === session
+            else { throw NotebookEmbeddedContentError.closed }
         }
     }
 
