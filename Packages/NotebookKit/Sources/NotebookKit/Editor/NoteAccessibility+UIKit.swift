@@ -49,6 +49,7 @@ final class NoteReader {
         }
         let all: [Any] = above + readingElements().map { element -> Any in
             if case .picture(_, let url?) = element.item.hit, let canvas = canvases[url] { return canvas }
+            if let embedded = view.controller?.embeddedContentView(at: element.item.range.location) { return embedded }
             return element
         }
         given = (above, canvases, all)

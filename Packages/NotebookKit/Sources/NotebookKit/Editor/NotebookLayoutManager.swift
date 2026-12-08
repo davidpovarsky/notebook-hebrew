@@ -21,10 +21,12 @@ protocol EditorLayoutSource: AnyObject {
     func showsCanvas(for picture: URL) -> Bool
     /// What is drawn over the table that starts here while it is typed in or the pointer is over it.
     func tableOverlay(for location: Int) -> TableModel.Overlay
+    func embeddedContentHeight(for instanceID: UUID) -> CGFloat
 }
 
 extension EditorLayoutSource {
     func tableOverlay(for location: Int) -> TableModel.Overlay { TableModel.Overlay() }
+    func embeddedContentHeight(for instanceID: UUID) -> CGFloat { 148 }
 }
 
 /// TextKit 1 layout with Notebook's live preview: hidden Markdown punctuation gets no glyph at all, objects (checkboxes,
@@ -233,6 +235,8 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
             return NSRect(x: 0, y: 0, width: min(width, 440), height: 68)
         case .noteEmbed:
             return NSRect(x: 0, y: 0, width: width, height: 116)
+        case .interactive(let reference):
+            return NSRect(x: 0, y: 0, width: width, height: source?.embeddedContentHeight(for: reference.instanceID) ?? 148)
         case .horizontalRule:
             return NSRect(x: 0, y: 0, width: width, height: 4)
         case .table(let model):
@@ -529,6 +533,12 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
 
         case .noteEmbed(let target, let url):
             drawNoteEmbed(target: target, url: url, in: rect)
+
+        case .interactive(let reference):
+            // Printed/exported/unconfigured editors retain a readable fallback; native views cover
+            // this exact original TextKit object rectangle only after explicit host configuration.
+            drawPlaceholder(reference.title + "\n" + reference.fallbackSummary,
+                            symbol: "square.stack.3d.up", in: rect)
 
         case .horizontalRule:
             Theme.cardBorder.setFill()

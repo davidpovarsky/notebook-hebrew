@@ -25,6 +25,8 @@ public struct LinkSuggestion: Equatable, Sendable {
 @MainActor
 public protocol EditorControllerDelegate: AnyObject {
     func editorTextDidChange(_ editor: EditorController)
+    func editorSelectionDidChange(_ editor: EditorController)
+    func editorTitleDidChange(_ editor: EditorController)
     func editor(_ editor: EditorController, open target: LinkTarget.Kind)
     func editor(_ editor: EditorController, quickLook url: URL)
     func editor(_ editor: EditorController, commitTitle title: String)
@@ -66,6 +68,8 @@ public enum TodoPart: Sendable {
 }
 
 public extension EditorControllerDelegate {
+    func editorSelectionDidChange(_ editor: EditorController) {}
+    func editorTitleDidChange(_ editor: EditorController) {}
     func editorOutlineDidChange(_ editor: EditorController) {}
     func editorPositionDidChange(_ editor: EditorController) {}
     func editorEditingDidChange(_ editor: EditorController) {}
@@ -116,6 +120,13 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// Counts the notes loaded, so pictures that finish loading late, or are dropped after another note was opened,
     /// go only into the note they were meant for.
     var loadCount = 0
+    /// Transient native extension fence; never a storage revision.
+    public private(set) var inspectionGeneration: UInt64 = 0
+    private var inspectionSelection = NSRange(location: 0, length: 0)
+    var embeddedContentBinding: NotebookEmbeddedContentBinding?
+    var embeddedContentScan = NotebookEmbeddedContentFormat.scan("")
+    var embeddedContentByLine: [Int: NotebookEmbeddedContentBlock] = [:]
+    var embeddedContentLayoutScheduled = false
 
     private(set) var document = MarkdownParser.parse("")
     /// What the note is written in: Markdown, or AsciiDoc for an `.adoc` file. It is read, drawn and typed in that.
@@ -151,8 +162,14 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// selected and copied.
     var restrictPreviewAssets = false
     public var isReadOnly = false {
-        didSet { updateEditability() }
+        didSet {
+            updateEditability()
+            if isReadOnly { retireEmbeddedContent() }
+        }
     }
+    /// Host capabilities for the embedded editor. Defaults preserve the full Notebook app.
+    public var allowsTitleEditing = true { didSet { updateEditability() } }
+    public var supportedCommands = Set(FormatCommand.allCases)
     private var isApplyingStyle = false
     /// True while the editor changes the text itself, so its own changes aren't taken for typing.
     var isPerformingEdit = false
@@ -305,6 +322,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// note is loaded again with it.
     public func load(text: String?, folder: URL?, title: String, meta: String, focusTitle: Bool = false, syntax: NoteSyntax = .markdown) {
         endDrawing()
+        retireEmbeddedContent()
         self.syntax = syntax
         if isWaitingForText, text != nil, isInWindow { fadeInNextChange() }
         let waiting = text == nil
@@ -436,7 +454,12 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// The note's folder was renamed or moved, or the note into another: pictures and relative links start from where
     /// it is now. The text stays as it is, with the caret and where it is scrolled to.
     public func folderMoved(to folder: URL) {
-        guard folder.standardizedFileURL != self.folder?.standardizedFileURL else { return }
+        updateAssetBaseURL(folder)
+    }
+
+    /// Rebinds or revokes a provider's asset base without reloading text, undo or selection.
+    public func updateAssetBaseURL(_ folder: URL?) {
+        guard folder?.standardizedFileURL != self.folder?.standardizedFileURL else { return }
         self.folder = folder
         // Pictures by relative path are other files now, which tells their lines apart.
         refreshLinks(changed: [])
@@ -476,12 +499,15 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
             composing: suggestionAnchor,
             previewHeight: { [weak self] block in self?.previewHeight(for: block) ?? 0 },
             tablesAsMarkdown: NotebookSettings.shared.editsTablesAsMarkdown,
-            tableFocus: tableFocus
+            tableFocus: tableFocus,
+            embeddedContentByLine: embeddedContentByLine,
+            embeddedMetadataLines: embeddedContentScan.metadataLines
         )
     }
 
     public func textStorage(_ textStorage: NSTextStorage, didProcessEditing editedMask: NSTextStorageEditActions, range editedRange: NSRange, changeInLength delta: Int) {
         guard editedMask.contains(.editedCharacters), !isApplyingStyle else { return }
+        inspectionGeneration &+= 1
         #if os(iOS)
         let oldRange = NSRange(location: editedRange.location, length: editedRange.length - delta)
         let removed = shadowText.substring(with: oldRange)
@@ -502,6 +528,8 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         let update = MarkdownParser.update(document, storage.mutableString, edited: editedRange, changeInLength: delta,
                                            typing: isTypingIn, syntax: syntax)
         document = update.document
+        let oldEmbeddedLines = Set(embeddedContentByLine.keys).union(embeddedContentScan.metadataLines)
+        refreshEmbeddedContent()
         // Keep the revealed punctuation where it was until the caret settles, moved along with the edit.
         let oldEnd = editedRange.location + editedRange.length - delta
         let oldRevealed = revealed
@@ -538,6 +566,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
             if let oldIndex, oldIndex >= 0, oldIndex < oldSignatures.count, oldSignatures[oldIndex] == signatures[index] { continue }
             lines.append(index)
         }
+        // Changing only a payload comment also changes the object on its first source line.
+        let embeddedLines = oldEmbeddedLines.union(embeddedContentByLine.keys).union(embeddedContentScan.metadataLines)
+        lines = Array(Set(lines).union(embeddedLines.filter { document.lines.indices.contains($0) })).sorted()
         lineSignatures = signatures
         isApplyingStyle = true
         if isLoading {
@@ -1076,6 +1107,10 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
 
     /// The selection moved: show the Markdown next to the caret, follow a link being typed.
     func selectionChanged() {
+        if inspectionSelection != selection {
+            inspectionGeneration &+= 1
+            inspectionSelection = selection
+        }
         flushGlyphs()
         if !isLoading { caretWasPlaced = true }
         // A row or column marked by Delete stays only while nothing else happens.
@@ -1094,6 +1129,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         // The heading's level tag follows the caret, whether or not its #s show.
         marginNeedsDisplay()
         updateCaretContext()
+        if !isLoading { delegate?.editorSelectionDidChange(self) }
     }
 
     /// The selection moved: the lines it left and the ones it is on are drawn again, for the rings round selected
@@ -1135,6 +1171,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         updateCaretContext()
         // A change from another device, or an undo, may have moved the drawings or taken one away.
         if isDrawing { DispatchQueue.main.async { [weak self] in self?.updateDrawingCanvases() } }
+        scheduleEmbeddedContentLayout()
     }
 
     func mouseTrackingEnded() {

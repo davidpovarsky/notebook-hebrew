@@ -451,6 +451,7 @@ extension EditorController {
     /// starts on a new line at its end, as in Notes, rather than making its first line a to-do, and a table goes in at
     /// its end.
     func beginEditing(then command: FormatCommand? = nil) {
+        guard !isReadOnly, !isWaitingForText, command.map(supports) ?? true else { return }
         if !isFocused {
             if command == .checklist, !hasPlacedCaret {
                 startChecklistAtEnd()
