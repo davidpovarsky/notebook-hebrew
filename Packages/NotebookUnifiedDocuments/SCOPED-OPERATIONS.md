@@ -109,7 +109,9 @@ For ordinary child unmount, the host uses its existing dirty/pending navigation 
 
 Package.swift remains byte-identical to the original consumer. It requires the explicit absolute `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` and the original local Modules/UnifiedDocumentsSDK, PinkhaAnyEngine and PinkhaAnyHost; NotebookKit remains the original sibling package. Swift tools6.0 and the Notebook macOS/iOS27 floor remain unchanged.
 
-The restored Package.resolved is historical, not a new resolved-graph receipt:
+Recovery b1f04d9 restored the following historical Package.resolved. It was subsequently superseded by generated lock 8946369 after the original resolver reconciled b849 with current NotebookKit. The current seven pins, exact command and preserved resolve attempts are in [the native gate report](NativeGate-20261209.md).
+
+Historical restored pins:
 
 | Package | Original revision |
 |---|---|
@@ -120,11 +122,11 @@ The restored Package.resolved is historical, not a new resolved-graph receipt:
 | SwiftMath1.7.3 |fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7 |
 | TorahInspectorKit |6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de |
 
-The integration owner must use an immutable b849 checkout and reconcile the actual common dependency graph with the assembled NotebookKit/Hanlin/Torah pins. A path existing or contract string matching does not prove exact-source/native-binary compatibility. This patch does not silently resolve packages or touch producer source/locks.
+The native gate used an immutable 572-file b849 snapshot and current Notebook 74a7d49. Original producer manifests and locks stayed byte-identical. The consumer lock adds the existing NotesSyncKit SwiftSoup2.14.4 dependency and uses the fc4 Torah revision required by original PinkhaKit. A path existing or contract string matching alone still does not establish native-host compatibility.
 
 ## Authored focused controls
 
-All seven methods in NotebookUnifiedScopedOperationTests are NOT_RUN:
+All seven methods in NotebookUnifiedScopedOperationTests passed in the native21 gate at 74a7d49, together with all 14 affected original regressions. Their initial dd3c308 source-only delivery was NOT_RUN. They cover:
 
 - Every SDK and async host-registry entry re-enters the provider; a revoked provider denies further admission.
 - A cancelled caller does not enter a new borrow.
@@ -136,4 +138,4 @@ All seven methods in NotebookUnifiedScopedOperationTests are NOT_RUN:
 
 The routing probe deliberately refuses before receiving SDK facades; it proves routing, not execution of an invented SDK. Other tests use original public SDK value fixtures with explicit transport/registry boundaries and controlled suspension. They do not qualify original native journal durability, actual borrower cancellation/drain, ACL, current native binary, UI, three-app behavior or encrypted production enrollment.
 
-Future acceptance must compile the assembled consumer graph, run these changed controls and affected original consumer regressions, then validate the actual original host composition and teardown while work is admitted. Preserve original failures. No production route should be enabled from source presence or syntax checks alone.
+The assembled consumer now compiles and all 21 affected controls pass; raw failures and source hashes remain preserved. Future acceptance must validate the actual original host composition and teardown while work is admitted. The returned-receipt fixture covers a receipt delivered to the consumer; a native owner that refuses a late scoped return retains its receipt in the original journal, not necessarily in local lastAcknowledgement. No production route should be enabled from this component gate alone.

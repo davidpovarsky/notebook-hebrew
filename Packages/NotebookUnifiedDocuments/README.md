@@ -117,7 +117,11 @@ present the actual current content and local draft. Then explicitly call
 `.adoptCurrent` for a deliberate discard. Both states resolve atomically on the main
 actor, without a write. A later explicit save uses a new UUID and actual current CAS.
 
-## Qualification and remaining integration gates
+## Current recovery qualification
+
+All 21 distinct consumer controls passed together at assembled Notebook 74a7d49 with original provider b849 on 9 December 2026: 14 affected original regressions and 7 scoped-operation controls. The generated seven-pin lock is committed as 8946369. The raw wrapper diagnostic, exact native result, independent source rehash and encrypted archive/fresh-restore receipts are retained in [the native gate report](NativeGate-20261209.md). Actual original-host mounting, native drain and full-app acceptance remain open.
+
+## Historical qualification and remaining integration gates
 
 Thirteen native consumer tests passed, using the original SDK value types and an
 internal transport-failure seam. They cover opaque preservation, precise block edits,

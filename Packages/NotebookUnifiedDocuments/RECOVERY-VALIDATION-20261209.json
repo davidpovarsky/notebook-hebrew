@@ -11,52 +11,70 @@
     "workspaceBlob": "6f0360045e367f79b5a1840b7c6dd62d7565f29d",
     "lifetimeBlob": "45cc719e6aebc1559620589710fa6acf78f7656c"
   },
-  "nativeTestStatus": "NOT_RUN",
+  "nativeTestStatus": "PASS_COMPONENT_TESTS",
   "fullHostStatus": "NOT_RUN",
   "productionRouteEnabled": false,
   "packageManifestChanged": false,
-  "packageLockChanged": false,
+  "packageLockChanged": true,
   "originalLibraryChanged": false,
   "tests": [
     {
       "name": "testEverySDKAndRegistryEntryReentersTheOriginalOperationProvider",
-      "status": "NOT_RUN"
+      "status": "PASS",
+      "source": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6"
     },
     {
       "name": "testCancelledCallerDoesNotEnterANewBorrow",
-      "status": "NOT_RUN"
+      "status": "PASS",
+      "source": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6"
     },
     {
       "name": "testAsyncPreparationRetainsAdmissionAndCancellationDoesNotDispatch",
-      "status": "NOT_RUN"
+      "status": "PASS",
+      "source": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6"
     },
     {
       "name": "testRevocationDuringReadCannotPublishALateCapture",
-      "status": "NOT_RUN"
+      "status": "PASS",
+      "source": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6"
     },
     {
       "name": "testCancellationKeepsInflightSaveOwnedUntilReturnAndReconcilesSameID",
-      "status": "NOT_RUN"
+      "status": "PASS",
+      "source": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6"
     },
     {
       "name": "testRevocationAfterReturnedWriteReceiptRetainsPendingAndDoesNotPublishSave",
-      "status": "NOT_RUN"
+      "status": "PASS",
+      "source": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6"
     },
     {
       "name": "testRevocationDuringRegistryAwaitKeepsOriginalCreationAndReceipt",
-      "status": "NOT_RUN"
+      "status": "PASS",
+      "source": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6"
     }
   ],
   "boundaries": [
     "Routing probe refuses before original SDK callback; no substitute SDK or native owner.",
     "Storage tests use original SDK value fixtures and explicit transport/registry callbacks.",
     "Original provider owns actual cancellation and native drain; host composition acceptance remains required.",
-    "Historical 14 consumer results remain at original pins; affected current regressions must be run after assembly."
+    "All 14 original affected consumer regressions and 7 new controls passed together at assembled74a7d49; historical source receipts remain unchanged.",
+    "Local ACK retention covers validated receipts delivered past borrow; late scoped native receipts remain owned by original journal."
   ],
   "checks": {
     "originalEightFileRecovery": "PASS exact donor blobs",
     "gitDiffCheck": "PASS",
-    "syntaxParse": "NOT_RUN compiler not in PATH",
-    "nativeCompile": "NOT_RUN no native launch authorized for this source lane"
-  }
+    "syntaxParse": "Covered by original native compiler; no separate syntax-only run",
+    "nativeCompile": "PASS same original native21 command at 74a7d49, Swift 6.4 / Xcode 27.0"
+  },
+  "initialSourceDeliveryNativeStatus": "NOT_RUN at dd3c308",
+  "nativeFrozenSource": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6",
+  "nativeTestCount": 21,
+  "originalRegressionCount": 14,
+  "newControlCount": 7,
+  "nativeSourceInputCount": 990,
+  "nativeAcceptanceReceipt": "NativeGate-Evidence-20261209/NATIVE-RESULT-RECONCILIATION.json",
+  "generatedLockCommit": "8946369cd271b37895f2512b4c916abbfb6e5966",
+  "archiveSHA256": "57010615058015353f49d6a90d1952dcf3fcc4720fc738b7dfb4eb484e723bfe",
+  "freshArchiveRestoreStatus": "VERIFIED 40 payloads and 990 source files"
 }
