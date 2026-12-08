@@ -279,6 +279,8 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
         let manager = try XCTUnwrap(workspace.editor.textView.undoManager)
         XCTAssertFalse(manager.canUndo)
+        let undoItem = NSMenuItem(title: "Undo", action: #selector(MarkdownTextView.undo(_:)), keyEquivalent: "z")
+        XCTAssertTrue(workspace.editor.textView.validateUserInterfaceItem(undoItem), "The native menu admits the first pending renderer edit")
         renderer.suspend = true
         XCTAssertTrue(workspace.editor.textView.tryToPerform(#selector(MarkdownTextView.undo(_:)), with: nil))
         try await until { renderer.gate != nil }

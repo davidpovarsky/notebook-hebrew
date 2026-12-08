@@ -1292,7 +1292,9 @@ final class SidebarOutlineView: NSOutlineView {
     override func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
         if item.action == #selector(undo(_:)) {
             if let menuItem = item as? NSMenuItem { menuItem.title = undoManager?.undoMenuItemTitle ?? String(localized: "Undo", bundle: .module) }
-            return undoManager?.canUndo == true
+            if undoManager?.canUndo == true { return true }
+            guard let editor = controller?.workspace.editor, let manager = undoManager else { return false }
+            return editor.textView.undoManager === manager && editor.hasPendingEmbeddedContentInput
         }
         if item.action == #selector(redo(_:)) {
             if let menuItem = item as? NSMenuItem { menuItem.title = undoManager?.redoMenuItemTitle ?? String(localized: "Redo", bundle: .module) }
