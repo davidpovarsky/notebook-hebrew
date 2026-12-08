@@ -6,6 +6,8 @@ import UIKit
 /// another device. So the editor keeps the record itself, of every change to the text from wherever it comes,
 /// and the text view's undo manager is this one. Typing in one place is undone in one step, as in UIKit.
 final class EditorUndoManager: UndoManager {
+    /// Installed by the original text view; a weak owner does not extend a document's lifetime.
+    @MainActor weak var editor: EditorController?
     /// Off while UIKit's text view would register its own record of typing, which this manager doesn't keep.
     fileprivate var acceptsRegistrations = false
     fileprivate var allowsClearing = false
@@ -108,6 +110,7 @@ final class EditorUndoManager: UndoManager {
     override var redoMenuItemTitle: String { filesFirstForRedo?.redoMenuItemTitle ?? super.redoMenuItemTitle }
 
     override func undo() {
+        if MainActor.assumeIsolated({ editor?.deferNativeUndo(in: self, direction: .undo) == true }) { return }
         if let files = filesFirst { return files.undo() }
         guard super.canUndo else { return }
         if !undoOrders.isEmpty { undoOrders.removeLast() }
@@ -116,6 +119,7 @@ final class EditorUndoManager: UndoManager {
     }
 
     override func redo() {
+        if MainActor.assumeIsolated({ editor?.deferNativeUndo(in: self, direction: .redo) == true }) { return }
         if let files = filesFirstForRedo { return files.redo() }
         guard super.canRedo else { return }
         if !redoOrders.isEmpty { redoOrders.removeLast() }

@@ -10,6 +10,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     private var workspaces: [Workspace] = []
     private var renderers: [PendingInput] = []
     private var windows: [FileWindowController] = []
+    private var nativeWindows: [NSWindow] = []
 
     override func setUp() async throws { _ = NSApplication.shared }
 
@@ -24,6 +25,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             window.editor.retireEmbeddedContent()
             window.closeAfterEmbeddedContentDrain()
         }
+        for window in nativeWindows { window.close() }
         await NoteDocument.allWritten()
         for folder in folders { try? FileManager.default.removeItem(at: folder) }
     }
@@ -260,6 +262,110 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertNil(refused)
         XCTAssertEqual(try String(contentsOf: original, encoding: .utf8), "Original source")
         XCTAssertEqual(try String(contentsOf: destination, encoding: .utf8), "Existing copy")
+    }
+
+    private func nativeWindow(for workspace: Workspace) -> NSWindow {
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 600),
+                              styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = workspace.editor.view
+        nativeWindows.append(window)
+        return window
+    }
+
+    func testNativeTextUndoJoinsOriginalInputBeforeReplayAndKeepsRedo() async throws {
+        let (workspace, renderer, _, _, _, original) = try setup()
+        let window = nativeWindow(for: workspace)
+        XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
+        let manager = try XCTUnwrap(workspace.editor.textView.undoManager)
+        XCTAssertFalse(manager.canUndo)
+        renderer.suspend = true
+        XCTAssertTrue(workspace.editor.textView.tryToPerform(#selector(MarkdownTextView.undo(_:)), with: nil))
+        try await until { renderer.gate != nil }
+        XCTAssertEqual(workspace.editor.text, original)
+        XCTAssertFalse(manager.isUndoing)
+        XCTAssertFalse(manager.canRedo)
+        renderer.release()
+        try await until { workspace.embeddedContentLifecycle.pending == 0 }
+        XCTAssertEqual(workspace.editor.text, original, "Undo takes back the newly drained original input")
+        XCTAssertTrue(workspace.editor.textView.undoManager === manager)
+        XCTAssertTrue(manager.canRedo, "The reciprocal registration was made inside the original replay")
+        XCTAssertTrue(renderer.failures.isEmpty)
+        XCTAssertTrue(workspace.editor.textView.tryToPerform(#selector(MarkdownTextView.redo(_:)), with: nil))
+        try await until { workspace.embeddedContentLifecycle.pending == 0 }
+        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(workspace.editor.text).blocks.first?.content.payload, renderer.nextPayload)
+        XCTAssertTrue(manager.canUndo)
+        XCTAssertFalse(manager.isUndoing || manager.isRedoing)
+    }
+
+    func testNativeUndoFailureKeepsOriginalStackAndUnserializedInput() async throws {
+        let (workspace, renderer, _, _, _, original) = try setup()
+        let window = nativeWindow(for: workspace)
+        XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
+        XCTAssertTrue(workspace.editor.restore(text: original + "\nOriginal text edit", actionName: "Original text edit"))
+        let manager = try XCTUnwrap(workspace.editor.textView.undoManager)
+        let before = workspace.editor.text, action = manager.undoActionName
+        renderer.fail = true
+        workspace.editor.textView.undo(nil)
+        try await until { workspace.embeddedContentLifecycle.pending == 0 && !renderer.failures.isEmpty }
+        XCTAssertEqual(workspace.editor.text, before)
+        XCTAssertEqual(manager.undoActionName, action)
+        XCTAssertTrue(manager.canUndo)
+        XCTAssertFalse(manager.canRedo)
+        XCTAssertTrue(renderer.pending)
+        XCTAssertEqual(renderer.revokes, 0)
+        XCTAssertFalse(manager.isUndoing || manager.isRedoing)
+    }
+
+    func testSidebarNativeFileUndoWaitsForAnotherOpenNoteBeforeHistoryReplay() async throws {
+        let (workspace, firstRenderer, first, _, _, _) = try setup()
+        firstRenderer.pending = false
+        let window = nativeWindow(for: workspace)
+        let sidebar = SidebarController(workspace: workspace)
+        window.contentView?.addSubview(sidebar.scrollView)
+        XCTAssertTrue(window.makeFirstResponder(sidebar.outline))
+        let manager = try XCTUnwrap(sidebar.outline.undoManager)
+
+        let otherURL = first.deletingLastPathComponent().appendingPathComponent("Moved.md")
+        let originalURL = first.deletingLastPathComponent().appendingPathComponent("Before Move.md")
+        let (content, otherText) = try source()
+        try otherText.write(to: otherURL, atomically: true, encoding: .utf8)
+        FileWindows.shared.open(otherURL)
+        let otherEditor = try XCTUnwrap(FileWindows.shared.editor(showing: otherURL))
+        let owner = try XCTUnwrap(otherEditor.textView.window?.windowController as? FileWindowController)
+        windows.append(owner)
+        let otherRenderer = PendingInput()
+        renderers.append(otherRenderer)
+        try otherEditor.configureEmbeddedContent(document: owner.noteDocument, allowedAppIDs: ["notebook"], factory: otherRenderer.make)
+        otherEditor.updateEmbeddedContentViews()
+        let session = try XCTUnwrap(otherEditor.embeddedContentBinding?.mounts[content.reference.instanceID]?.session)
+        try otherEditor.activateEmbeddedContent(session)
+        otherRenderer.pending = true
+        otherRenderer.suspend = true
+
+        // The original file history and writer, with a move that this request must take back.
+        let change = FileChange(.move, "Move", from: originalURL)
+        change.after = otherURL
+        workspace.keepForUndo(change, in: manager)
+        XCTAssertTrue(sidebar.outline.validateUserInterfaceItem(NSMenuItem(title: "Undo", action: #selector(SidebarOutlineView.undo(_:)), keyEquivalent: "z")))
+        sidebar.outline.undo(nil)
+        try await until { otherRenderer.gate != nil }
+        XCTAssertTrue(manager.canUndo)
+        XCTAssertFalse(manager.canRedo)
+        XCTAssertTrue(workspace.fileUndoLog.nextUndo === change)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: otherURL.path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: originalURL.path))
+        otherRenderer.release()
+        try await until { workspace.embeddedContentLifecycle.pending == 0 }
+        await workspace.changeFiles { _ in () }.value
+        XCTAssertTrue(FileManager.default.fileExists(atPath: originalURL.path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: otherURL.path))
+        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(try String(contentsOf: originalURL, encoding: .utf8)).blocks.first?.content.payload,
+                       otherRenderer.nextPayload)
+        XCTAssertTrue(workspace.fileUndoLog.nextRedo === change)
+        XCTAssertTrue(manager.canRedo)
+        XCTAssertTrue(sidebar.outline.undoManager === manager)
+        XCTAssertTrue(firstRenderer.failures.isEmpty)
     }
 }
 
