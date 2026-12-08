@@ -390,6 +390,15 @@ extension EditorController {
             else { throw NotebookEmbeddedContentError.closed }
             try self.stageEmbeddedContent(session, payload: payload, summary: summary)
         }
+        // A synchronous host factory can itself close, reload or reconfigure the editor.
+        // Never attach its returned presentation to a session retired during that call.
+        guard embeddedContentBinding === binding, loadCount == generation,
+              session.rendererGeneration == rendererGeneration,
+              binding.mounts[session.content.reference.instanceID]?.session === session,
+              binding.document?.isEmbeddedContentWritable == true, !isReadOnly else {
+            presentation.revoke()
+            throw NotebookEmbeddedContentError.closed
+        }
         session.presentation = presentation
         session.active = true
         if let block = embeddedContentScan.blocks.first(where: { $0.content.reference.instanceID == session.content.reference.instanceID }) {
