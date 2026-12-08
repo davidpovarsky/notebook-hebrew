@@ -102,7 +102,9 @@ final class EditorUndoManager: UndoManager {
         }
     }
 
-    override var canUndo: Bool { super.canUndo || filesFirst != nil }
+    override var canUndo: Bool {
+        super.canUndo || filesFirst != nil || MainActor.assumeIsolated { editor?.hasPendingEmbeddedContentInput == true }
+    }
     override var canRedo: Bool { super.canRedo || filesFirstForRedo != nil }
     override var undoActionName: String { filesFirst?.undoActionName ?? super.undoActionName }
     override var redoActionName: String { filesFirstForRedo?.redoActionName ?? super.redoActionName }
