@@ -4,7 +4,7 @@
 
 This recovery restores the original external-destination subsystem to the current product-based NotesSyncKit. The base is `23e903105346c197da650958f2d97019fed7eedd`; its NotesSyncKit implementation is the shipped `8cd13b0615b518b6c94afe83f7ff478a07c76187` product implementation. The donor is `7162a75e0c8d5783959aac69b7e049fea2c61165`. P2 `022276248f25c4041483f8219d73e379e2ec737a` predates the original-source-ID correction in three affected files and is not substituted for it.
 
-The first recovery commit preserves these three complete original files byte-for-byte:
+Recovery commit `3defbb09861a9067cf55c816bfc72be0dd1f711b` preserves these three complete original files byte-for-byte:
 
 | File | Original Git blob |
 | --- | --- |
@@ -47,8 +47,8 @@ The provider remains responsible for authenticated session fencing at mutation t
 
 ## Current validation
 
-At this source-only recovery commit, the integrated native gate is **NOT_RUN**. The separate compatibility follow-up must preserve the current capture-format replay guard in the restored external API and add a focused regression without changing the 17 original tests.
+At this source-only recovery and compatibility follow-up, the integrated native gate is **NOT_RUN**. The follow-up adds only captureFormat equality at the two external cached-receipt return guards. The original destination contract file and 17-test file remain byte-identical to 7162. A separate two-case compatibility file verifies nil/WebArchive capture format across initial dispatch, durable ACK, cold replay and read-only recovery, plus current outbox Undo and claim-generation guards in an external schema-v3 state folder.
 
-The planned bounded gate runs those 17 original external controls plus affected current local batch, cancellation, outbox, stale-trigger and entry-window controls. It does not repeat the accepted 10,000-note actual writer or unchanged WebArchive parser tests. Frozen source, source hashes, actual commands, raw results and acceptance limits will be appended after execution.
+The planned bounded gate runs 49 controls: 17 original external, two compatibility, 22 current batch/outbox/stale-trigger, five cancellation and three entry-window controls. It does not repeat the accepted 10,000-note actual writer or unchanged WebArchive parser tests. Frozen source, source hashes, actual commands, raw results and acceptance limits will be appended after execution.
 
 Actual native provider composition, original owner drain, full batch/attachment mapping across Notebook/Pinkha/Otzaria, production authorization/E2EE, physical Apple Notes/Shortcuts/background behavior and complete app acceptance remain separate open gates.

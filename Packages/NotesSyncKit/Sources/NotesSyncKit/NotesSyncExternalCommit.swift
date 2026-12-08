@@ -262,7 +262,8 @@ extension NotesSyncEngine {
                   saved.envelope.externalReceipt?.binding == binding,
                   saved.envelope.leaseEpoch == prepared.leaseEpoch,
                   saved.envelope.manifestRevision == prepared.manifestRevision,
-                  saved.selection == prepared.selectedEntries else { throw NotesSyncBatchError.changedReplay }
+                  saved.selection == prepared.selectedEntries,
+                  saved.envelope.captureFormat == prepared.captureFormat else { throw NotesSyncBatchError.changedReplay }
             return .acknowledged(saved.envelope)
         }
         let claim = try validate(prepared, ledger: ledger)
@@ -349,7 +350,8 @@ extension NotesSyncEngine {
                                  receipt: NotesSyncExternalReceipt, now: Date) throws -> NotesSyncBatchEnvelope {
         guard var ledger = try loadSession(), ledger.sessionID == operation.sessionID else { throw NotesSyncBatchError.unknownSession }
         if let saved = ledger.receipts[operation.operationID] {
-            guard saved.contentHash == operation.contentHash, saved.envelope.externalReceipt == receipt else {
+            guard saved.contentHash == operation.contentHash, saved.envelope.externalReceipt == receipt,
+                  saved.envelope.captureFormat == prepared.captureFormat else {
                 throw NotesSyncBatchError.changedReplay
             }
             return saved.envelope
