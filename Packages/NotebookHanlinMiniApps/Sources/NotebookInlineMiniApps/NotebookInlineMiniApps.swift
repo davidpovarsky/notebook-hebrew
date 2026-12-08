@@ -179,16 +179,22 @@ final class NotebookInlineMiniAppSession {
     /// Original renderer onChange is synchronous and non-throwing. Retain a failed native stage so
     /// the later original input commit can never turn it into a successful save/close.
     func receive(_ next: HanlinRichDocument) {
+        let expected = generation
         do {
-            try requireLive(generation)
+            try requireLive(expected)
             try next.validate(expectedIdentity: identity)
             try NotebookInlineMiniApps.validateLiveProfile(next)
             let payload = Data(try next.encodedJSON().utf8)
             try changed(payload, NotebookInlineMiniApps.summary(next.plainText))
+            // The native staging callback can synchronously Undo, replace or close
+            // its document. An old original emission must not overwrite that result.
+            try requireLive(expected)
             document = next
             stagingError = nil
         } catch {
-            stagingError = error
+            // Keep errors for this generation. An authoritative replacement owns
+            // a new generation and must not inherit the retired callback's error.
+            if generation == expected { stagingError = error }
             onStagingError?(error)
         }
     }

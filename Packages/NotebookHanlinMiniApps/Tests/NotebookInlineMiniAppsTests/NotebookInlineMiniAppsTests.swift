@@ -147,6 +147,51 @@ final class NotebookInlineMiniAppsTests: XCTestCase {
         }
     }
 
+    func testSynchronousNativeReplacementCannotBeOverwrittenByRetiredEmission() async throws {
+        let initial = try form()
+        let original = try NotebookInlineMiniApps.validatedDocument(initial)
+        var replacement = original
+        replacement.snapshot.values["name"] = .string("Authoritative Undo")
+        let replacementPayload = Data(try replacement.encodedJSON().utf8)
+        weak var session: NotebookInlineMiniAppSession?
+        var reported: [NotebookInlineMiniAppError] = []
+        let active = try NotebookInlineMiniAppSession(content: initial, changed: { _, _ in
+            try session?.replaceDocument(replacementPayload)
+        }, handler: nil, onStagingError: {
+            if let error = $0 as? NotebookInlineMiniAppError { reported.append(error) }
+        })
+        session = active
+        var retiredEmission = original
+        retiredEmission.snapshot.values["name"] = .string("Retired native input")
+        active.receive(retiredEmission)
+        XCTAssertEqual(active.document.snapshot.values["name"], .string("Authoritative Undo"))
+        XCTAssertNil(active.stagingError, "A retired emission may not poison the new authoritative generation")
+        XCTAssertEqual(reported, [.revoked])
+        try await active.commitPendingChanges()
+        XCTAssertEqual(active.document.snapshot.values["name"], .string("Authoritative Undo"))
+    }
+
+    func testSynchronousNativeRevocationCannotPublishTheRetiredDocument() async throws {
+        let initial = try form()
+        weak var session: NotebookInlineMiniAppSession?
+        let active = try NotebookInlineMiniAppSession(content: initial, changed: { _, _ in
+            session?.revoke()
+        }, handler: nil)
+        session = active
+        let original = active.document
+        var retiredEmission = original
+        retiredEmission.snapshot.values["name"] = .string("Closed native input")
+        active.receive(retiredEmission)
+        XCTAssertTrue(active.isRevoked)
+        XCTAssertEqual(active.document, original)
+        do {
+            try await active.commitPendingChanges()
+            XCTFail("A synchronous native close cannot become a successful input commit")
+        } catch {
+            XCTAssertEqual(error as? NotebookInlineMiniAppError, .revoked)
+        }
+    }
+
     func testDefaultActionsAreDeniedAndSuspendedExplicitActionIsFencedOnRevoke() async throws {
         let content = try form()
         let original = try NotebookInlineMiniApps.validatedDocument(content)
