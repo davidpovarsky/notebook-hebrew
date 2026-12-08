@@ -138,3 +138,26 @@ The patch passed `git apply --check` against product `8cd13b0`, and the complete
 | `A-local-unique` | INCOMPLETE | Missing legacy common directories prevent original index/dirty reconstruction. The 2 remaining blobs have preserve-only dispositions; Mac/Windows inventories remain coordinator/native-owner work. |
 
 This lane ran no application test suite and made no release claim. The SDK source handoff is recorded separately from application acceptance. Documentation verification is limited to JSON shape/counts, exact branch/source identities and `git diff --check`. The final commit and push receipt are returned to the coordinator separately.
+
+## Windows bare repository follow-up — original eight heads
+
+Root observed the Windows repository read-only at **2026-12-08T23:25:28.7269280Z**. A read the resulting inventory and independently resolved all eight full commit IDs against the opening remote inventory and existing content decisions; A did not run another Windows scan. The source is `C:\Users\DAVID\Code\notebook-upstream-sync-publish-20261202.git`. The evidence is [Notebook-Windows-Inventory-20261209.json](Notebook-Windows-Inventory-20261209.json), SHA-256 `4df9eb9ed868b31abe340b06a80aea9655faab72f11687ae74dcb9a6f6d88d84`.
+
+Each of the eight local heads equals its recorded origin-tracking head and the previously audited GitHub head. This bounded repository contributes no new unpushed branch head to the integration backlog. Existing reviewed-content decisions remain in force:
+
+| Local branch | Full SHA | Existing disposition |
+|---|---|---|
+| `contrib/outline-direction-20261202` | `8c92d212c4f3f4f139f0c155e8657e98ed0543d5` | REUSE_UPSTREAM |
+| `contrib/reminder-tests-20261202` | `17086ff88e46666b81e660ea71173af0808245ff` | SUPERSEDED |
+| `contrib/rtl-glyphs-tables-20261202` | `211980ee60c2e811df9a5119005dcf3a624791e7` | REUSE_REVIEWED_SPLIT |
+| `integration/upstream-sync-20261202` | `962eb6ae729dd1c76915d79a8a556dd5e0dda59d` | ALREADY_CONTAINED |
+| `upstream/bidi-table-caret-20261202` | `75fb55d8a6d8c131bbfc32bc514b88581ae2e63a` | SUPERSEDED_BY_REVIEW |
+| `upstream/control-glyph-flags-20261202` | `98ca4289749887e3abd5e67439e8bb6cee0b6b00` | RETAIN_FORK_REVIEW |
+| `upstream/notes-list-reminder-regression-20261202` | `8e4734b26e71b3b447d1aa4ea991898d01e96630` | SUPERSEDED |
+| `upstream/outline-content-direction-20261202` | `9d38dfb7e0f6bcb9279e2bb475eae1e21ba7b6ae` | SUPERSEDED_BY_REVIEW |
+
+The integration head is already contained; the outline, table/caret and reminder branches retain the previously documented upstream review or supersession decisions. `upstream/control-glyph-flags-20261202` remains a focused fork/upstream review item, not an instruction to overwrite the current editor. No historical branch or metadata ref was deleted, merged again or rewritten.
+
+The bare repository also preserves release metadata `368710373f4616058a188ae465591cc17f16db91` and older upstream metadata `4f789ab308adf8c62364b5f1f1fdc961b15504de`. These historical synchronization pointers are not the current product or current Lukas head. The reported release handoff directory is not a Git repository.
+
+`A-Windows-known8` is **PASS for the eight enumerated heads only**. The inventory covered bounded C: development roots. G: returned OS access denied; no permissions were changed and that coverage remains open. This follow-up does not close the GCP orphan-index residuals or certify every local worktree, unreachable object or host. The opening 60-head/30-disposition counts are preserved as their original snapshot.
