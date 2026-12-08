@@ -5,6 +5,15 @@ and Otzaria. The package supplies `NotebookUnifiedEditorStorage`; it reuses
 `NotebookKit.NotebookEditorSession` and `NotebookEditorView`, the original
 `UnifiedDocumentsSDK.ManagedDocumentsAdapter`, and the host's original durable queue.
 
+## Scoped managed-workspace recovery — 2026-12-09
+
+For a borrowed original AnyNativeManagedWorkspace, use the new public scoped
+initializer and NotebookUnifiedOperationProvider. Each SDK and async registry
+operation must finish within the original owner's operation slot. Read
+[SCOPED-OPERATIONS.md](SCOPED-OPERATIONS.md) for exact b849 source/API composition,
+cancellation/revocation behavior, dependency ownership and NOT_RUN gates.
+No production route or native acceptance is introduced by this source recovery.
+
 ## Exact sources and platform requirements
 
 | Component | Source |
@@ -14,7 +23,7 @@ and Otzaria. The package supplies `NotebookUnifiedEditorStorage`; it reuses
 | Original provider compiled in that run | `7a678a10ca6afa3b384d804ad9ab2c9a5cff7c7d`, contract 0.1.1, in anytype-swift |
 | Reserved creation follow-up, one additional case | `9ef8ecf55c7296f18d94526de4dc331cc6baa91f` in notebook-hebrew |
 | Combined source used by that follow-up | `6a900a5a18a868c7bcea7e81aef930c9bf0617b5` with owned immutable original provider c526fd1/0.1.2 |
-| Recommended provider for integration | `c526fd1154cda126d0022ce0da8706716d43b16e`, contract 0.1.2, in anytype-swift |
+| Historical provider recommendation for that cohort | `c526fd1154cda126d0022ce0da8706716d43b16e`, contract 0.1.2, in anytype-swift |
 
 Swift tools 6.0; macOS 27 and iOS 27, matching the original NotebookKit floor. The shared
 provider's lower platform floor does not lower the editor's requirement.
@@ -44,6 +53,10 @@ This consumer does not download a substitute engine, copy SDK source, or open an
 native runtime.
 
 ## Mount and identify a document
+
+The raw adapter/queue example below is for directly host-owned lifetimes only.
+Do not retain facades returned from a scoped managed-workspace callback; use the
+scoped initializer described above for that owner.
 
 Pass the already-open native adapter, the same host-owned
 `ManagedDocumentsOfflineQueue`, and the host's existing logical-ID registry functions:

@@ -13,11 +13,12 @@ public enum NotebookUnifiedQueueDrainPolicy: Sendable, Equatable {
 struct NotebookUnifiedClient {
     typealias SaveResult = (acknowledgement: UnifiedAcknowledgement, currentSnapshot: UnifiedDocumentSnapshot?)
     let scope: UnifiedDocumentScope
+    private let operations: (any NotebookUnifiedOperationProvider)?
     let capabilities: () async throws -> UnifiedDocumentCapabilities
     let read: (UnifiedDocumentReference) async throws -> UnifiedDocumentSnapshot
     let create: (UnifiedDocumentCreationIntent) async throws -> UnifiedCreationResult
-    let project: (UnifiedDocumentSnapshot, String) throws -> UnifiedEditorProjection
-    let prepare: (UnifiedEditorProjection, String, UUID) throws -> UnifiedTextEdit
+    let project: (UnifiedDocumentSnapshot, String) async throws -> UnifiedEditorProjection
+    let prepare: (UnifiedEditorProjection, String, UUID) async throws -> UnifiedTextEdit
     let apply: (UnifiedTextEdit) async throws -> SaveResult
     let reconcile: ((UnifiedTextEdit) async throws -> SaveResult)?
     let retainedEdits: (UnifiedDocumentReference) async throws -> [UnifiedQueuedTextEdit]
@@ -26,6 +27,7 @@ struct NotebookUnifiedClient {
     init(_ store: ManagedDocumentsAdapter, queue: ManagedDocumentsOfflineQueue,
          drainPolicy: NotebookUnifiedQueueDrainPolicy) {
         scope = store.scope
+        operations = nil
         capabilities = { try await queue.capabilities(using: store) }
         read = { try await store.read($0) }
         create = { try await store.create($0) }
@@ -49,18 +51,115 @@ struct NotebookUnifiedClient {
          capabilities: @escaping () async throws -> UnifiedDocumentCapabilities,
          read: @escaping (UnifiedDocumentReference) async throws -> UnifiedDocumentSnapshot,
          create: @escaping (UnifiedDocumentCreationIntent) async throws -> UnifiedCreationResult,
-         project: @escaping (UnifiedDocumentSnapshot, String) throws -> UnifiedEditorProjection,
-         prepare: @escaping (UnifiedEditorProjection, String, UUID) throws -> UnifiedTextEdit,
+         project: @escaping (UnifiedDocumentSnapshot, String) async throws -> UnifiedEditorProjection,
+         prepare: @escaping (UnifiedEditorProjection, String, UUID) async throws -> UnifiedTextEdit,
          apply: @escaping (UnifiedTextEdit) async throws -> SaveResult,
          reconcile: ((UnifiedTextEdit) async throws -> SaveResult)? = nil,
          retainedEdits: @escaping (UnifiedDocumentReference) async throws -> [UnifiedQueuedTextEdit] = { _ in [] },
          recoverQueued: @escaping (UUID, UnifiedDocumentReference) async throws -> SaveResult = {
              id, _ in throw UnifiedDocumentFailure.unresolvedWrite(id)
          }) {
-        self.scope = scope; self.capabilities = capabilities; self.read = read
+        self.scope = scope; self.operations = nil; self.capabilities = capabilities; self.read = read
         self.create = create; self.project = project; self.prepare = prepare
         self.apply = apply; self.reconcile = reconcile
         self.retainedEdits = retainedEdits; self.recoverQueued = recoverQueued
+    }
+
+    /// Keeps only the host's original operation provider. Each closure borrows
+    /// fresh SDK facades inside the fully awaited original owner slot.
+    init(scope: UnifiedDocumentScope, operations: any NotebookUnifiedOperationProvider,
+         drainPolicy: NotebookUnifiedQueueDrainPolicy) {
+        self.scope = scope
+        self.operations = operations
+        capabilities = {
+            try await Self.borrow(operations, scope: scope) { store, queue in
+                try await queue.capabilities(using: store)
+            }
+        }
+        read = { reference in
+            try await Self.borrow(operations, scope: scope) { store, _ in
+                try await store.read(reference)
+            }
+        }
+        create = { intent in
+            try await Self.borrow(operations, scope: scope) { store, _ in
+                try await store.create(intent)
+            }
+        }
+        project = { snapshot, blockID in
+            try await Self.borrow(operations, scope: scope) { store, _ in
+                try store.editorProjection(in: snapshot, blockID: blockID)
+            }
+        }
+        prepare = { projection, source, operationID in
+            try await Self.borrow(operations, scope: scope) { store, _ in
+                try store.prepareTextEdit(from: projection, source: source, operationID: operationID)
+            }
+        }
+        apply = { edit in
+            try await Self.borrow(operations, scope: scope) { store, queue in
+                try await Self.perform(edit, using: store, queue: queue,
+                                       policy: drainPolicy, enqueue: true)
+            }
+        }
+        reconcile = { edit in
+            try await Self.borrow(operations, scope: scope) { store, queue in
+                try await Self.perform(edit, using: store, queue: queue,
+                                       policy: drainPolicy, enqueue: false)
+            }
+        }
+        retainedEdits = { reference in
+            try await Self.borrow(operations, scope: scope) { _, queue in
+                try await queue.pendingEdits(includeTerminal: true).filter { $0.document == reference }
+            }
+        }
+        recoverQueued = { operationID, reference in
+            try await Self.borrow(operations, scope: scope) { store, queue in
+                try await Self.requireReconciliation(using: store, queue: queue)
+                guard let entry = try await queue.pendingEdits(includeTerminal: true).first(where: {
+                    $0.operationID == operationID && $0.document == reference
+                }) else { throw UnifiedDocumentFailure.unresolvedWrite(operationID) }
+                return try await Self.finish(entry, using: store, queue: queue, policy: drainPolicy)
+            }
+        }
+    }
+
+    func requireCurrent() throws {
+        if let operations, !operations.isCurrent {
+            throw NotebookUnifiedEditorError.ownerRevoked
+        }
+    }
+
+    /// Registry callbacks also finish inside an original owner slot. A late
+    /// callback cannot outlive native teardown or publish into a replacement.
+    func performHostOperation<Value: Sendable>(
+        _ operation: @escaping @MainActor @Sendable () async throws -> Value
+    ) async throws -> Value {
+        guard let operations else { return try await operation() }
+        return try await Self.borrow(operations, scope: scope) { _, _ in
+            try await operation()
+        }
+    }
+
+    private static func borrow<Value: Sendable>(
+        _ operations: any NotebookUnifiedOperationProvider,
+        scope: UnifiedDocumentScope,
+        _ operation: @escaping @Sendable (
+            ManagedDocumentsAdapter, ManagedDocumentsOfflineQueue
+        ) async throws -> Value
+    ) async throws -> Value {
+        try Task.checkCancellation()
+        guard operations.isCurrent else { throw NotebookUnifiedEditorError.ownerRevoked }
+        let result = try await operations.withOperation { store, queue in
+            let queueScope = await queue.scope
+            guard store.scope == scope, queueScope == scope else {
+                throw UnifiedDocumentFailure.wrongOwner
+            }
+            return try await operation(store, queue)
+        }
+        try Task.checkCancellation()
+        guard operations.isCurrent else { throw NotebookUnifiedEditorError.ownerRevoked }
+        return result
     }
 
     private static func requireReconciliation(using store: ManagedDocumentsAdapter,

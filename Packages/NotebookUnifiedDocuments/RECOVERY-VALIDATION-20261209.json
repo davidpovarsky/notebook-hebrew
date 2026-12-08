@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "scope": "NotebookUnifiedDocuments consumer source recovery and scoped-operation lifetime patch",
+  "ownerConversation": "conv-f19b6fc77c8943949985c2d70c6f8cf0",
+  "originalNotebookSource": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+  "originalRecoveryCommit": "b1f04d9c068c287d9dabc948a6d8fc87a1467bfc",
+  "originalProvider": {
+    "repository": "davidpovarsky/anytype-swift",
+    "commit": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+    "contractVersion": "0.1.6",
+    "workspaceBlob": "6f0360045e367f79b5a1840b7c6dd62d7565f29d",
+    "lifetimeBlob": "45cc719e6aebc1559620589710fa6acf78f7656c"
+  },
+  "nativeTestStatus": "NOT_RUN",
+  "fullHostStatus": "NOT_RUN",
+  "productionRouteEnabled": false,
+  "packageManifestChanged": false,
+  "packageLockChanged": false,
+  "originalLibraryChanged": false,
+  "tests": [
+    {
+      "name": "testEverySDKAndRegistryEntryReentersTheOriginalOperationProvider",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testCancelledCallerDoesNotEnterANewBorrow",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testAsyncPreparationRetainsAdmissionAndCancellationDoesNotDispatch",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testRevocationDuringReadCannotPublishALateCapture",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testCancellationKeepsInflightSaveOwnedUntilReturnAndReconcilesSameID",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testRevocationAfterReturnedWriteReceiptRetainsPendingAndDoesNotPublishSave",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testRevocationDuringRegistryAwaitKeepsOriginalCreationAndReceipt",
+      "status": "NOT_RUN"
+    }
+  ],
+  "boundaries": [
+    "Routing probe refuses before original SDK callback; no substitute SDK or native owner.",
+    "Storage tests use original SDK value fixtures and explicit transport/registry callbacks.",
+    "Original provider owns actual cancellation and native drain; host composition acceptance remains required.",
+    "Historical 14 consumer results remain at original pins; affected current regressions must be run after assembly."
+  ],
+  "checks": {
+    "originalEightFileRecovery": "PASS exact donor blobs",
+    "gitDiffCheck": "PASS",
+    "syntaxParse": "NOT_RUN compiler not in PATH",
+    "nativeCompile": "NOT_RUN no native launch authorized for this source lane"
+  }
+}
