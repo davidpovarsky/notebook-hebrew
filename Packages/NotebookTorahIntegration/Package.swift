@@ -14,11 +14,15 @@ if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_
     inspectorDependency = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
                                   revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea")
 }
-guard let originalSDKRoot = ProcessInfo.processInfo.environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"],
-      originalSDKRoot.hasPrefix("/"),
+// The app pins the ORIGINAL shared repository. Explicit native validation
+// checkouts keep their existing override and are never silently replaced.
+let originalSDKRoot = ProcessInfo.processInfo.environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"]
+    ?? URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        .appendingPathComponent("../../Vendor/UnifiedDocuments").standardizedFileURL.path
+guard originalSDKRoot.hasPrefix("/"),
       FileManager.default.fileExists(atPath: originalSDKRoot + "/Modules/PinkhaKit/Package.swift"),
       FileManager.default.fileExists(atPath: originalSDKRoot + "/Modules/PinkhaSharedTorah/Package.swift") else {
-    fatalError("Set NOTEBOOK_UNIFIED_DOCUMENTS_ROOT to the verified original anytype-swift checkout containing Modules/PinkhaKit and Modules/PinkhaSharedTorah.")
+    fatalError("Initialize the pinned Vendor/UnifiedDocuments submodule or set NOTEBOOK_UNIFIED_DOCUMENTS_ROOT to the verified original checkout containing Modules/PinkhaKit and Modules/PinkhaSharedTorah.")
 }
 
 let package = Package(

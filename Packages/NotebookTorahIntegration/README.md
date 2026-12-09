@@ -4,62 +4,35 @@ This package connects the original `NotebookEditorSession` to the original
 TorahInspectorKit sheet. It is additive: no source editor, document engine,
 provider engine, database, synchronization loop or AI runtime is copied.
 
-## Original Notebook application
+## Current Notebook application composition
 
-`NotebookApp` now supplies `NotebookWorkspaceTorahHost.shared.workspaceExtension`
-to the existing `NotebookScene`. Its root decorator mounts the original Inspector;
-the existing Mac document toolbar and iOS More menu invoke the same native
-selection action. `NotebookKit` knows only a neutral `NotebookWorkspaceExtension`.
-It does not import TorahInspectorKit, PinkhaKit or Hanlin.
+The recovery application now composes the retained original MiniApps and Torah
+hosts through the same NotebookScene and Workspace. The original Mac toolbar
+and iOS More menu expose each original action separately. Each invocation
+captures its own native selection; no binding is shared between consumers.
 
-The extension captures the actual `Workspace.editor` and `NoteDocument`, their
-native load/mutation/selection epoch, original file URL, modification date, saved
-text and exact draft selection. A change followed by Undo does not revive the old
-scope. Replacement uses the original controller's TextKit `replace` method and
-its unchanged Workspace delegate, `NoteDocument.typed`, coordinated save, conflict
-and recovery path. No second `NotebookEditorSession` is made for the main app.
+The app installs the original Sefaria source owner without issuing a request.
+Only an explicit typed reference lookup reaches the original PinkhaKit transport.
+The original Inspector Insert gesture is authorized against a fresh capture of
+the same current note, saved modification, selection range and exact selected
+text. The host independently revalidates its retained original binding before
+and after every asynchronous boundary, verifies the real quotation and applies
+the original native draft replacement. That is not a durable-save receipt.
 
-The app now installs `NotebookSharedTorahSourceOwner`, using the same
-`PinkhaSharedTorahService` product as Pinkha. The existing source action presents
-an explicit Otzaria/on-device versus Sefaria/online picker. Only the typed source
-query is sent to Sefaria; selected note text is never copied into the field. The
-lookup sheet must actually dismiss before the original Inspector opens.
+This application composition is an unqualified integration candidate. The actual
+new graph, online source, native Inspector visuals and two-action routing still
+require acceptance. See [the exact source and gates](../../Documentation/QA/Notebook-Torah-App-Composition-20261209.md).
 
-`PinkhaSharedTorah` delegates to the original PinkhaKit Sefaria client and the
-original Maktabah `OtzariaSharedZayitRuntime`. It resolves the existing
-`group.com.davidpovarsky.itorah` App Group and original production profile,
-verifies the real installation and original index opener, and retains one
-original runtime. There is no installer, private corpus fallback, SQL/index copy
-or new relation store. Without the original native artifact, an entitled
-container or a valid installation, local reading remains explicitly unavailable.
-It does not silently retry the query online. Sefaria remains independently usable.
+The recovered shared corpus owner remains available for its original qualified
+host. It is not installed by this source-only online composition: the original
+native Zayit artifact, entitled shared container, actual corpus and original
+source-relation owner remain separate gates. No local corpus failure is silently
+retried online, and no new database, corpus copy or synchronization engine is made.
 
-The original PinkhaKit manifest pins the reader to Maktabah
-`ea148d6551f5068b51070f07a0281affd05fdb92`, including the public original-read
-provenance encoder. A native job may set
-`OTZARIA_SHARED_CORPUS_ROOT` to that exact original checkout. Enabling the actual
-iOS Zayit product additionally requires the owner-verified package-relative
-`OTZARIA_ORIGINAL_ZAYIT_XCFRAMEWORK` artifact; absence and macOS do not claim
-native search capability. PRO-03 owns the signed entitlement/profile gate.
-
-The shared provider workspace installs its original provenance validator.
-Before a native quote insertion it decodes the provider envelope, reopens the
-exact edition/profile/generation through the live registry, and verifies source
-bytes and attribution. Sefaria exact-edition reads use its original provider and
-documented language-family/version selector. This is source validation, never
-native write permission or a durable mutation receipt.
-
-The owner can still install `NotebookWorkspaceTorahRuntime` with an actual
-common insertion-consent callback and canonical AI factory. Default source
-browsing supplies neither. `NotebookSefariaSourceOwner` remains available for
-existing source-only integrations; it and the shared owner use the same original
-`NotebookSourceResolver`, with provider-returned section metadata.
-
-`NotebookWorkspaceSelection.fileURL` is the original local file's identity. It is
-not represented as a Unified Documents logical ID or a durable native receipt.
-The original SDK mapping owner must provide that join before a model write tool
-can be advertised. `onDraftInsertion` returns the verified source and exact native
-range for that existing owner; it does not manufacture a persisted source relation.
+Missing canonical Hanlin conversation authority leaves AI unavailable. A local
+file URL is not a Unified Documents identity or an external write token. The
+original SDK mapping owner must provide that binding and the real shared
+conversation factory before common AI document tools can be advertised.
 
 ## Host integration
 
@@ -107,11 +80,12 @@ association/Unified Documents authority once that owner supplies the binding.
 
 ## Validation and remaining integration gates
 
-The default Kit dependency is the verified published revision
-`968893c1eb902b7a78e227cb6df9aa26980f96f2`. A native validation job may set
-`TORAH_INSPECTOR_KIT_ROOT` to its exact original checkout. Set
-`NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` to the verified original anytype-swift checkout
-containing `Modules/PinkhaKit`; this reuses the same environment binding as
+The default Kit dependency is the verified original revision
+`fc4b0aca347e6ad9f9172231b3f06d0fba184fea`. A native validation job may set
+`TORAH_INSPECTOR_KIT_ROOT` to its exact original checkout. The application uses the original pinned `Vendor/UnifiedDocuments` submodule.
+An SDK/native validation host may explicitly set `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT`
+to the verified original anytype-swift checkout containing both `Modules/PinkhaKit`
+and `Modules/PinkhaSharedTorah`; this shares the existing override with
 `NotebookUnifiedDocuments`. Its PinkhaKit manifest must have the same Kit pin or
 local override. Stage the original adjacent NotebookKit and NotesSyncKit as well.
 

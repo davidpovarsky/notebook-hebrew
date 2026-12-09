@@ -2,12 +2,14 @@
 import Foundation
 import PackageDescription
 
-// The host/integrator supplies a verified checkout of the ORIGINAL shared modules.
-// An explicit path prevents silently building a different engine or a copied SDK.
-guard let sourceRoot = ProcessInfo.processInfo.environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"],
-      sourceRoot.hasPrefix("/"),
+// Consume the exact ORIGINAL shared repository pinned by the application.
+// Native/SDK hosts may still supply their explicitly verified original checkout.
+let sourceRoot = ProcessInfo.processInfo.environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"]
+    ?? URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        .appendingPathComponent("../../Vendor/UnifiedDocuments").standardizedFileURL.path
+guard sourceRoot.hasPrefix("/"),
       FileManager.default.fileExists(atPath: sourceRoot + "/Modules/UnifiedDocumentsSDK/Package.swift") else {
-    fatalError("Set NOTEBOOK_UNIFIED_DOCUMENTS_ROOT to the verified original anytype-swift checkout containing Modules/UnifiedDocumentsSDK.")
+    fatalError("Initialize the pinned Vendor/UnifiedDocuments submodule or set NOTEBOOK_UNIFIED_DOCUMENTS_ROOT to the verified original checkout containing Modules/UnifiedDocumentsSDK.")
 }
 
 let package = Package(
