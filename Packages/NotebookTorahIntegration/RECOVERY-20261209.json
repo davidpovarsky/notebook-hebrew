@@ -118,7 +118,7 @@
     "nativeLookupCompletion": "Retained original presentation token/binding/generation; stale completion and cancel ignored",
     "retainedLookupControlCallbacks": "Same exact presentation ID/binding/generation gates field reads, setters, onSubmit, Open and Cancel",
     "fixtureActivation": "Standard AppKit regular policy in transient owned XCTest host; restore previous policy; no production foreground check relaxed",
-    "fixtureRetest": "NOT_RUN: six cases await next coordinated native slot; original nine matching evidence retained"
+    "fixtureRetest": "NOT_RUN: standard AppKit finishLaunching once plus unchanged six cases; prior two failures retained"
   },
   "nativeGate01": {
     "sourceSHA": "3f1ece43476bf9360ff23db005f4e4f74a06fb7b",
@@ -129,5 +129,17 @@
     "dependencyCheckoutsUnchanged": 7,
     "logSHA256": "b42fd5f2c416c173b59bfc5779c047f029c085d18016f99a9743eccb4e1757d3",
     "lockSHA256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189"
+  },
+  "nativeGate02": {
+    "sourceSHA": "bc36607d4437fb859e73341dd5d08cb946f40000",
+    "status": "FAIL",
+    "cases": 6,
+    "passed": 0,
+    "observedInitialActivationPolicy": 2,
+    "regularPolicyAssertion": "PASS",
+    "failure": "actual foreground/visible-window fixture wait before authority scenarios",
+    "sourceEntriesUnchanged": 583,
+    "dependencyCheckoutsUnchanged": 7,
+    "logSHA256": "7366b343b8ae435df7afed1fc33d12a7d4172c6a232de1b7c29e9f9695c5937d"
   }
 }

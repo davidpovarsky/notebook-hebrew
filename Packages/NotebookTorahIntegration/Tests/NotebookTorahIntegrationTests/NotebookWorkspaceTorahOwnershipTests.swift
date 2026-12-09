@@ -15,6 +15,7 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
     private var windows: [NSWindow] = []
     private var hosts: [NotebookWorkspaceTorahHost] = []
     private var originalActivationPolicy: NSApplication.ActivationPolicy?
+    private static var didFinishLaunching = false
 
     override func setUp() async throws {
         let application = NSApplication.shared
@@ -24,6 +25,12 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         // The production binding still requires the actual foreground window.
         XCTAssertTrue(application.setActivationPolicy(.regular))
         XCTAssertEqual(application.activationPolicy(), .regular)
+        if !Self.didFinishLaunching {
+            // XCTest owns the event loop instead of NSApplication.run(), which
+            // normally performs this documented AppKit launch initialization.
+            application.finishLaunching()
+            Self.didFinishLaunching = true
+        }
     }
 
     override func tearDown() async throws {
@@ -68,7 +75,12 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         windows.append(window)
         window.makeKeyAndOrderFront(nil)
         NSApplication.shared.activate(ignoringOtherApps: true)
-        try await until { NSApplication.shared.isActive && window.isVisible }
+        do {
+            try await until { NSApplication.shared.isActive && window.isVisible }
+        } catch {
+            print("Notebook Torah XCTest foreground failure: active=\(NSApplication.shared.isActive), visible=\(window.isVisible), policy=\(NSApplication.shared.activationPolicy().rawValue), running=\(NSApplication.shared.isRunning)")
+            throw error
+        }
         print("Notebook Torah XCTest foreground: \(NSApplication.shared.isActive), visible: \(window.isVisible)")
         XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
         workspace.editor.textView.setSelectedRange(NSRange(location: 0, length: 8))
