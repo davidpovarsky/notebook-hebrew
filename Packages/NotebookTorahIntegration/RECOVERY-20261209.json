@@ -157,5 +157,59 @@
     "sourceEntriesUnchanged": 583,
     "dependencyCheckoutsUnchanged": 7,
     "logSHA256": "924c4e0b057477bc38936c18ecbfd5ec73a2fa309a2b0cc8480e9f78bbb5f484"
+  },
+  "nativeAppHostGate01": {
+    "sourceSHA": "847d31a73696479fda32db93e10becb34721da60",
+    "status": "FAIL",
+    "bftExitCode": 0,
+    "bftDurationSeconds": 141.22231221199036,
+    "strictSignatureAdmission": "PASS",
+    "firstDescriptorValidator": "FAIL: wrong executable assumption preserved; corrected separate admission uses original Xcode man5 app-directory contract without modifying artifact/descriptor",
+    "testExitCode": 65,
+    "testDurationSeconds": 49.41595196723938,
+    "cases": 6,
+    "passed": 0,
+    "failed": 6,
+    "skipped": 0,
+    "xcresultExactIdentitiesMatched": true,
+    "sourceEntriesUnchanged": 589,
+    "dependencyCheckoutsUnchanged": 7,
+    "descriptorUnchanged": true,
+    "signedArtifactsUnchanged": true,
+    "actualState": {
+      "active": false,
+      "visible": true,
+      "policy": 0,
+      "running": true
+    },
+    "logSHA256": "fcb9a3ad99a0b77b7764fbf2daa9f08b6c83df52fa991bbe9724c7e8bff8d6f1",
+    "receiptSHA256": "b3aa6a578fe97984a570b8f8ee9ef7b943207345ec9082655e16b7fc03666ef8",
+    "terminalUtc": "2026-12-09T02:03:57Z",
+    "lease": "Explicitly returned C; no A process/lock remained",
+    "diagnostics": {
+      "LSUIElement": "absent",
+      "LSBackgroundOnly": "absent",
+      "frontmost": "UserNotificationCenter observed after gate; alert not identified or dismissed",
+      "lockState": "NOT_ESTABLISHED",
+      "screenCapture": "Existing preflight authorized; actual isolated-window capture failed without permissions change"
+    }
+  },
+  "additionalIOSCompanion": {
+    "status": "AUTHORED_NOT_RUN",
+    "cases": 6,
+    "sameScenarioBodies": true,
+    "originalMacFailureRetained": true,
+    "fixture": "Real foreground UIWindowScene and original native binding",
+    "appActivation": "NO_PRODUCT_ACTIVATION"
+  },
+  "providerExportProvenanceCorrection": {
+    "originalRepository": "https://github.com/davidpovarsky/anytype-swift.git",
+    "sourceSHA": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+    "actualRootTree": "d3ce20f797297bdcded635efc09e25baae0735b6",
+    "exportManifestSHA256": "7b9065b9cfaacfee933cd493839ad0d350781a9319c3a6b4866f551c01edaaa3",
+    "exportRootTreeFieldCorrection": "The preserved original export manifest root_tree field contains the commit ID, not the root tree. It is retained unchanged; actual tree verified against the complete original Git checkout is recorded here.",
+    "qualifiedSubsetEntries": 135,
+    "allFileBytesGitBlobsModesAndSixSymlinksMatch": true,
+    "scope": "Only original Torah135 subset equivalence; not full Anytype/provider acceptance"
   }
 }

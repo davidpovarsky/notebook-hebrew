@@ -1,0 +1,50 @@
+{
+  "purpose": "Additional iOS companion for same six original native Workspace ownership scenarios; Mac FAIL remains separately open",
+  "sourceBase": "847d31a73696479fda32db93e10becb34721da60",
+  "testMethodCount": 6,
+  "scenarioBodiesSHA256": "59110d6b607234fa0828ff68a340ed7ae737ec66153f98959a67869aa0d5dd3f",
+  "scenarioBodiesByteIdenticalToBase": true,
+  "platformFixture": "Actual foreground UIWindowScene and UIWindow, original Workspace.editor/NoteDocument, real first responder/selection; no injected activation state",
+  "packageManifestSHA256": "718406a5d29904902c92aa4eacd7d0764e448600a1faa6c6f37154eb459ededf",
+  "originalProviderSHA": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+  "inspectorSHA": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "lockSeedSHA256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189",
+  "nativeStatus": "NOT_RUN",
+  "lockAdmission": "NOT_RUN for iOS Xcode graph; require exact accepted seven pins",
+  "macNativeResult": {
+    "sourceSHA": "847d31a73696479fda32db93e10becb34721da60",
+    "status": "FAIL",
+    "passed": 0,
+    "failed": 6,
+    "skipped": 0,
+    "reason": "Actual foreground readiness: running=true, regular policy, visible=true, active=false",
+    "logSHA256": "fcb9a3ad99a0b77b7764fbf2daa9f08b6c83df52fa991bbe9724c7e8bff8d6f1"
+  },
+  "files": [
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.swift",
+      "sha256": "3b9efc23b1f8fbc5a47c9d8f825235224235b36ca9da5892dfeb0af30684643f"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+      "sha256": "770d0cc87917eed5228254b3da5b5262d0020098f5f8cb6011263294ed1d5874"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj/project.pbxproj",
+      "sha256": "0cad703beb9f36eb7cb35c990fd9d87b18ecf7acc886c040011957ce05e410ed"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookTorahNativeHost.xcscheme",
+      "sha256": "ffd19fdce5e33061af7ad7585ea954cc226242f3add9be0eb9764c1fb126c926"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/README.md",
+      "sha256": "e5b64daf7bb9afc21e44101e5a53d667ac1d49f77c27a39df1513e33b696df21"
+    }
+  ],
+  "providerData": "Unchanged explicit repository data fixtures; no live-provider acceptance"
+}
