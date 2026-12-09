@@ -54,3 +54,28 @@ the independent Mac1 simulator host diagnostic did not reach an application UI.
 No physical-device, shared-store, MiniApps runtime or distribution acceptance is
 implied. Version/build1.5.2/2026120702 are retained fixture metadata, not a new
 upload. The later Torah app composition0aec7c4 has its own required new graph gate.
+
+
+## Encrypted archive and fresh restore
+
+The closed signed Simulator build/evidence packet was uploaded with the original
+archive-object.py helper, then fetched into a new destination. Both operations
+exited0; the actual fresh restore completed on9December2026 at02:51:58 UTC.
+The portable container contains80,496,805 bytes, SHA-256
+d80c7eb1ee893fd8e6380cc2511968006b5d0a322cd79f112aa5f3fabe89b684.
+
+All464 indexed payloads,437 signed app files, POSIX modes and the exact index
+were verified after extraction. Metadata admission recorded no source extended
+attributes, ACLs or symbolic links. Strict verification of the restored app and
+four extensions, and deep app verification, all exited0. Root independently
+checked the seven mirrored receipt/log hashes, actual helper return states,
+matching source/remote/hash/length and all six restored signature outcomes.
+The original packet, preserved signed product and original evidence remain
+retained; no new runtime or distribution gate is implied by archival success.
+
+Logical destination:
+dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/fullapp-7328a6bb/notebook-7328a6bb-signed-simulator-build-only.tar.gz
+
+[Archive and restore receipt](Evidence/Notebook-Single-Scene-20261209/Archive/RESULT.json)
+SHA-25647c52b1db60d2805b6c9c1d7be29a0ef556059ab1d26c6e80868e758cf61e0ad
+retains both actual commands and terminal outcomes.
