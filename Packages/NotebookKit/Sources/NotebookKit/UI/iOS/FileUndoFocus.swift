@@ -56,12 +56,12 @@ final class FileUndoView: UIView {
         alert.addAction(UIAlertAction(title: String(localized: "Cancel", bundle: .module), style: .cancel) { [weak self] _ in self?.takeFocusSoon() })
         if undoes, manager.canRedo {
             alert.addAction(UIAlertAction(title: String(localized: "Redo", bundle: .module), style: .default) { [weak self] _ in
-                manager.redo()
+                self?.performNativeUndo(.redo, in: manager)
                 self?.takeFocusSoon()
             })
         }
         alert.addAction(UIAlertAction(title: undoes ? String(localized: "Undo", bundle: .module) : String(localized: "Redo", bundle: .module), style: .default) { [weak self] _ in
-            if undoes { manager.undo() } else { manager.redo() }
+            self?.performNativeUndo(undoes ? .undo : .redo, in: manager)
             self?.takeFocusSoon()
         })
         presenter.present(alert, animated: true)
@@ -79,11 +79,22 @@ final class FileUndoView: UIView {
     }
 
     @objc func undo(_ sender: Any?) {
-        workspace?.fileUndoManager.undo()
+        guard let manager = undoManager else { return }
+        performNativeUndo(.undo, in: manager)
     }
 
     @objc func redo(_ sender: Any?) {
-        workspace?.fileUndoManager.redo()
+        guard let manager = undoManager else { return }
+        performNativeUndo(.redo, in: manager)
+    }
+
+    private func performNativeUndo(_ direction: NotebookNativeUndoDirection, in manager: UndoManager) {
+        guard let workspace else { return }
+        if workspace.deferNativeUndo(in: manager, direction: direction, isCurrent: { [weak self, weak manager] in
+            guard let self, let manager else { return false }
+            return self.workspace === workspace && self.undoManager === manager
+        }) { return }
+        direction.perform(in: manager)
     }
 
     override func canPerformAction(_ action: Selector, withSender sender: Any?) -> Bool {

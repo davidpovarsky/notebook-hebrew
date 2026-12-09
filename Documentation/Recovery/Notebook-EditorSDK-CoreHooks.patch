@@ -1,0 +1,163 @@
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift
+index 0f789b6538011f695029545e0192395a333996ac..99936944acf908c0a12597bb1d93f7f644cacaa3 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift
+@@ -25,6 +25,8 @@
+ @MainActor
+ public protocol EditorControllerDelegate: AnyObject {
+     func editorTextDidChange(_ editor: EditorController)
++    func editorSelectionDidChange(_ editor: EditorController)
++    func editorTitleDidChange(_ editor: EditorController)
+     func editor(_ editor: EditorController, open target: LinkTarget.Kind)
+     func editor(_ editor: EditorController, quickLook url: URL)
+     func editor(_ editor: EditorController, commitTitle title: String)
+@@ -66,6 +68,8 @@
+ }
+
+ public extension EditorControllerDelegate {
++    func editorSelectionDidChange(_ editor: EditorController) {}
++    func editorTitleDidChange(_ editor: EditorController) {}
+     func editorOutlineDidChange(_ editor: EditorController) {}
+     func editorPositionDidChange(_ editor: EditorController) {}
+     func editorEditingDidChange(_ editor: EditorController) {}
+@@ -116,6 +120,9 @@
+     /// Counts the notes loaded, so pictures that finish loading late, or are dropped after another note was opened,
+     /// go only into the note they were meant for.
+     var loadCount = 0
++    /// Transient native extension fence; never a storage revision.
++    public private(set) var inspectionGeneration: UInt64 = 0
++    private var inspectionSelection = NSRange(location: 0, length: 0)
+
+     private(set) var document = MarkdownParser.parse("")
+     /// What the note is written in: Markdown, or AsciiDoc for an `.adoc` file. It is read, drawn and typed in that.
+@@ -153,6 +160,9 @@
+     public var isReadOnly = false {
+         didSet { updateEditability() }
+     }
++    /// Host capabilities for the embedded editor. Defaults preserve the full Notebook app.
++    public var allowsTitleEditing = true { didSet { updateEditability() } }
++    public var supportedCommands = Set(FormatCommand.allCases)
+     private var isApplyingStyle = false
+     /// True while the editor changes the text itself, so its own changes aren't taken for typing.
+     var isPerformingEdit = false
+@@ -436,7 +446,12 @@
+     /// The note's folder was renamed or moved, or the note into another: pictures and relative links start from where
+     /// it is now. The text stays as it is, with the caret and where it is scrolled to.
+     public func folderMoved(to folder: URL) {
+-        guard folder.standardizedFileURL != self.folder?.standardizedFileURL else { return }
++        updateAssetBaseURL(folder)
++    }
++
++    /// Rebinds or revokes a provider's asset base without reloading text, undo or selection.
++    public func updateAssetBaseURL(_ folder: URL?) {
++        guard folder?.standardizedFileURL != self.folder?.standardizedFileURL else { return }
+         self.folder = folder
+         // Pictures by relative path are other files now, which tells their lines apart.
+         refreshLinks(changed: [])
+@@ -482,6 +497,7 @@
+
+     public func textStorage(_ textStorage: NSTextStorage, didProcessEditing editedMask: NSTextStorageEditActions, range editedRange: NSRange, changeInLength delta: Int) {
+         guard editedMask.contains(.editedCharacters), !isApplyingStyle else { return }
++        inspectionGeneration &+= 1
+         #if os(iOS)
+         let oldRange = NSRange(location: editedRange.location, length: editedRange.length - delta)
+         let removed = shadowText.substring(with: oldRange)
+@@ -1076,6 +1092,10 @@
+
+     /// The selection moved: show the Markdown next to the caret, follow a link being typed.
+     func selectionChanged() {
++        if inspectionSelection != selection {
++            inspectionGeneration &+= 1
++            inspectionSelection = selection
++        }
+         flushGlyphs()
+         if !isLoading { caretWasPlaced = true }
+         // A row or column marked by Delete stays only while nothing else happens.
+@@ -1094,6 +1114,7 @@
+         // The heading's level tag follows the caret, whether or not its #s show.
+         marginNeedsDisplay()
+         updateCaretContext()
++        if !isLoading { delegate?.editorSelectionDidChange(self) }
+     }
+
+     /// The selection moved: the lines it left and the ones it is on are drawn again, for the rings round selected
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift
+index 52563277eae0f96112367a2628c69a27e3b5adf5..e8aa72adb520a8298ea8f89a9897126cdfa78583 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift
+@@ -103,7 +103,12 @@
+         set { textView.titleField.stringValue = newValue }
+     }
+
+-    var isEditingTitle: Bool { textView.window?.firstResponder === textView.titleField.currentEditor() }
++    var isEditingTitle: Bool {
++        // A detached editor has neither responder. Two nil references are identical,
++        // but do not represent an active title edit or prevent a committed title update.
++        guard let fieldEditor = textView.titleField.currentEditor() else { return false }
++        return textView.window?.firstResponder === fieldEditor
++    }
+     var titleFrame: NSRect { textView.titleField.frame }
+
+     var metaText: String {
+@@ -116,7 +121,7 @@
+         let editable = !isWaitingForText
+         textView.isEditable = editable && !isReadOnly
+         textView.isSelectable = editable
+-        textView.titleField.isEditable = editable && !isReadOnly
++        textView.titleField.isEditable = editable && !isReadOnly && allowsTitleEditing
+         textView.titleField.isSelectable = editable
+     }
+
+@@ -344,6 +349,10 @@
+         }
+     }
+
++    public func controlTextDidChange(_ notification: Notification) {
++        delegate?.editorTitleDidChange(self)
++    }
++
+     public func controlTextDidEndEditing(_ notification: Notification) {
+         // Loading another note isn't leaving the title: the name was taken as the note was left.
+         guard (notification.object as? NSTextField) === textView.titleField, !isLoading else { return }
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Editing.swift b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Editing.swift
+index b3e30995c6bbb434d5b67b1300dae3a03a9cf9ec..0fb53ce4d0b07698dd799061f1d2db13148c6dae 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Editing.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Editing.swift
+@@ -451,6 +451,7 @@
+     /// starts on a new line at its end, as in Notes, rather than making its first line a to-do, and a table goes in at
+     /// its end.
+     func beginEditing(then command: FormatCommand? = nil) {
++        guard !isReadOnly, !isWaitingForText, command.map(supports) ?? true else { return }
+         if !isFocused {
+             if command == .checklist, !hasPlacedCaret {
+                 startChecklistAtEnd()
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+UIKit.swift b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+UIKit.swift
+index a69d018cbeac87d41be0e21fd81c65b1e8ac1e5b..905df0affdca728458fa517c9b7d1b7e7ad2357d 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+UIKit.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+UIKit.swift
+@@ -27,6 +27,7 @@
+         view.delegate = self
+         view.titleField.delegate = self
+         view.titleField.addTarget(self, action: #selector(titleReturn), for: .editingDidEndOnExit)
++        view.titleField.addTarget(self, action: #selector(embeddedTitleChanged), for: .editingChanged)
+         let bar = WritingBar(editor: self)
+         writingBar = bar
+         view.inputAccessoryView = bar
+@@ -131,7 +132,7 @@
+     /// Nothing can be typed while the note's text is on its way, in the note or its title.
+     func updateEditability() {
+         textView.isEditable = !isWaitingForText && !isReadOnly
+-        textView.titleField.isEnabled = !isWaitingForText && !isReadOnly
++        textView.titleField.isEnabled = !isWaitingForText && !isReadOnly && allowsTitleEditing
+         // What a double-tap on a line or a to-do does depends on it.
+         textView.reader.invalidate()
+     }
+@@ -363,6 +364,8 @@
+     }
+
+     // MARK: - Title
++
++    @objc private func embeddedTitleChanged() { delegate?.editorTitleDidChange(self) }
+
+     public func textFieldDidBeginEditing(_ textField: UITextField) {
+         closeSuggestions()

@@ -199,6 +199,8 @@ public struct NotesSyncBatchEnvelope: Codable, Sendable {
     public var progress: NotesSyncProgress
     /// Optional on old schema-2 envelopes. Bound to the reserved claim, not caller preference.
     public var captureFormat: String? = nil
+    /// Present only for an external native destination; carries the actual acknowledgement level.
+    public var externalReceipt: NotesSyncExternalReceipt? = nil
 }
 
 public enum NotesSyncBatchError: Error, LocalizedError {

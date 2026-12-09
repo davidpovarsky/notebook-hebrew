@@ -97,7 +97,8 @@ final class NotesSyncBatchTests: XCTestCase {
 
     func testConcurrentPrepareCannotIssueSecondWriteLease() async throws {
         let (_, state, first) = try fixture()
-        let second = NotesSyncEngine(destination: await first.destination, stateFolder: state, normalizer: { text, _, _ in text })
+        let localDestination = await first.destination
+        let second = NotesSyncEngine(destination: try XCTUnwrap(localDestination), stateFolder: state, normalizer: { text, _, _ in text })
         let initial = try await first.prepareBatch(.init(manifest: manifest(101)))
         let overlapping = try await second.prepareBatch(.init(manifest: manifest(101)))
         XCTAssertEqual(initial.selectedEntries.count, 100)

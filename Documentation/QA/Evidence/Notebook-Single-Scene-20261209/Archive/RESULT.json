@@ -1,0 +1,63 @@
+{
+  "status": "ENCRYPTED_ARCHIVE_AND_FRESH_RESTORE_VERIFIED",
+  "sourceSHA": "7328a6bbdf68f8aa1bfc27bf30994381cda4b1dd",
+  "archive": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/closed-build02-packet/notebook-7328a6bb-signed-simulator-build-only.tar.gz",
+  "sha256": "d80c7eb1ee893fd8e6380cc2511968006b5d0a322cd79f112aa5f3fabe89b684",
+  "bytes": 80496805,
+  "remote": "dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/fullapp-7328a6bb/notebook-7328a6bb-signed-simulator-build-only.tar.gz",
+  "started": 1796784695.5363572,
+  "driverPID": 43892,
+  "commands": [
+    {
+      "name": "put",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/fullapp-7328a6bb",
+        "--source",
+        "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/closed-build02-packet/notebook-7328a6bb-signed-simulator-build-only.tar.gz"
+      ],
+      "started": 1796784695.6249359,
+      "deadline": 240,
+      "stdout": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/put.stdout.json",
+      "stderr": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/put.stderr.log",
+      "pid": 43895,
+      "processGroup": 43895,
+      "exit": 0,
+      "seconds": 14.177181243896484
+    },
+    {
+      "name": "get",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "get",
+        "--remote",
+        "dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/fullapp-7328a6bb/notebook-7328a6bb-signed-simulator-build-only.tar.gz",
+        "--sha256",
+        "d80c7eb1ee893fd8e6380cc2511968006b5d0a322cd79f112aa5f3fabe89b684",
+        "--dest",
+        "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh-restored.tar.gz"
+      ],
+      "started": 1796784709.802537,
+      "deadline": 240,
+      "stdout": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/get.stdout.json",
+      "stderr": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/get.stderr.log",
+      "pid": 43913,
+      "processGroup": 43913,
+      "exit": 0,
+      "seconds": 6.8475940227508545
+    }
+  ],
+  "verifiedPayloads": 464,
+  "verifiedAppFiles": 437,
+  "verifiedIndex": true,
+  "restoredStrictAppAndFourExtensions": "PASS",
+  "restoredDeepSignature": "PASS",
+  "finished": 1796784718.071578,
+  "freeAfter": 11923128320
+}

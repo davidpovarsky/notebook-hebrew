@@ -9,6 +9,8 @@ Notebook can keep a local working copy of one Nextcloud folder. Notes and attach
 3. Use **Choose server folder** to browse collections, or enter the relative folder path. **Test and save connection** verifies that the folder can be listed before saving the connection.
 4. Choose **Synchronize now**. The local folder is added to the existing Notebook workspace. **Synchronize when Notebook opens** also requests synchronization when Notebook enters the foreground, with a minimum 60-second interval between automatic attempts.
 
+During a run, **Pause synchronization** requests cancellation. Notebook keeps the current operation owned until it actually ends; a second run cannot overtake it. Completed file checkpoints remain intact. The paused preference survives reopening and suppresses automatic attempts until **Resume synchronization** is chosen. Cancelling the parent foreground task also cancels its owned work.
+
 No credentials or server are supplied by the application. A live account and an existing accessible folder are required to connect. Credentials are entered on the device, never in source code or tests. The account ID must be the server's actual user ID, which can differ from its display name.
 
 ## Behavior

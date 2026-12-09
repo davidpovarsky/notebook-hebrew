@@ -1,0 +1,583 @@
+{
+  "sourceSHA": "eb753bf2230500b0a0ccc12a8179f482f590b941",
+  "outcome": "PASSED",
+  "phase": "complete",
+  "startedAt": "2026-12-09T00:01:59.548430+00:00",
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501,
+    "parent": 1
+  },
+  "sourceFilesVerified": 410,
+  "changedFiles": [
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+NativeUndo.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorUndo+UIKit.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView+UIKit.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/FileUndoFocus.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentLifecycleTests.swift"
+  ],
+  "freeBytesBefore": 16871579648,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/DerivedData/notebook-recovery-nextcloud-f19b6fc7",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 55.57066583633423,
+      "sha256": "50e3e1faaa13d0e19d69da571782e80b90b14595b9929e973b854547afbbaf6b"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/DerivedData/notebook-recovery-nextcloud-f19b6fc7",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "seconds": 7.898810863494873,
+      "sha256": "213c1274565885b378ddceb62fef7afbc1913d5f3136731b6c9b35d931bf1aa1"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/DerivedData/notebook-recovery-nextcloud-f19b6fc7",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "CopyFileTests|EditorSDKDraftLifecycleTests|EditorSDKTests|FileUndoTests|NotebookEmbeddedContentLifecycleTests|NotebookEmbeddedContentPendingInputTests|NotebookEmbeddedContentTests|VersionCopyTests|VersionHistoryTests"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "seconds": 30.066224098205566,
+      "sha256": "47748cc2073e6f509b40dfb25c0030d15658cc582e70ee83377c73ad115b8e6d"
+    }
+  ],
+  "selectedTests": [
+    "NotebookKitTests.CopyFileTests/testAFileGoneSinceItWasCopiedIsntPasted",
+    "NotebookKitTests.CopyFileTests/testAFileStillInICloudIsLinked",
+    "NotebookKitTests.CopyFileTests/testAFolderFromElsewhereStaysOut",
+    "NotebookKitTests.CopyFileTests/testALocationsFolderGoesInAsALink",
+    "NotebookKitTests.CopyFileTests/testANoteWrittenForADropIsCopied",
+    "NotebookKitTests.CopyFileTests/testCopiedPictureIsTheFileAndThePicture",
+    "NotebookKitTests.CopyFileTests/testCopiedVideoAndFolderAreTheirAddresses",
+    "NotebookKitTests.CopyFileTests/testFilesFromElsewhereAndOptionDropsAreCopied",
+    "NotebookKitTests.CopyFileTests/testFilesOfTheLocationsGoInAsLinks",
+    "NotebookKitTests.CopyFileTests/testFilesTheIndexDoesntReadAreCopied",
+    "NotebookKitTests.CopyFileTests/testLinkAfterAPictureGoesOnItsOwnLine",
+    "NotebookKitTests.CopyFileTests/testLinkHasTheFoldersItTakes",
+    "NotebookKitTests.CopyFileTests/testLocationsFindFilesByEitherAddress",
+    "NotebookKitTests.CopyFileTests/testMarkdownPastedInTheSidebarIsANoteNamedByItsHeading",
+    "NotebookKitTests.CopyFileTests/testOddNamesAndFoldersGoInAsMarkdownLinks",
+    "NotebookKitTests.CopyFileTests/testOtherTextPastedInTheSidebarIsANoteToName",
+    "NotebookKitTests.CopyFileTests/testPackagesAreCopiedInTheBackgroundAndNeverIntoThemselves",
+    "NotebookKitTests.CopyFileTests/testPasteInTheSidebarCopiesFilesIntoTheSelectedFolder",
+    "NotebookKitTests.CopyFileTests/testPicturesInAssetsAreNotLinked",
+    "NotebookKitTests.CopyFileTests/testSidebarMenuAndKeysCopyTheFile",
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries",
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice",
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift",
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent",
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft",
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping",
+    "NotebookKitTests.EditorSDKTests/testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes",
+    "NotebookKitTests.EditorSDKTests/testCancelledLoadRetainsCurrentDocument",
+    "NotebookKitTests.EditorSDKTests/testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact",
+    "NotebookKitTests.EditorSDKTests/testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice",
+    "NotebookKitTests.EditorSDKTests/testConflictRefusalPreservesDraftAndPermitsExplicitReload",
+    "NotebookKitTests.EditorSDKTests/testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused",
+    "NotebookKitTests.EditorSDKTests/testDirtySwitchAndBusyLifecycleAreRejected",
+    "NotebookKitTests.EditorSDKTests/testFailedReplacementLoadRetainsUnsavedDraft",
+    "NotebookKitTests.EditorSDKTests/testInvalidAcknowledgementCannotReplaceDocumentIdentity",
+    "NotebookKitTests.EditorSDKTests/testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard",
+    "NotebookKitTests.EditorSDKTests/testNativeProjectionPreservesOpaqueDataAndUnknownSource",
+    "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity",
+    "NotebookKitTests.EditorSDKTests/testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes",
+    "NotebookKitTests.EditorSDKTests/testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor",
+    "NotebookKitTests.EditorSDKTests/testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits",
+    "NotebookKitTests.EditorSDKTests/testSelectionEventsAndCancellationKeepSourceCoordinates",
+    "NotebookKitTests.EditorSDKTests/testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision",
+    "NotebookKitTests.FileUndoTests/testACopyChangedIsNoLongerAsMade",
+    "NotebookKitTests.FileUndoTests/testANameAlreadyTakenLeavesNothingToUndo",
+    "NotebookKitTests.FileUndoTests/testANewFolderIsAsMadeWhileNothingIsInIt",
+    "NotebookKitTests.FileUndoTests/testANewNoteIsAsMadeUntilItIsWrittenIn",
+    "NotebookKitTests.FileUndoTests/testANewNoteLeftEmptyLeavesNothingToUndo",
+    "NotebookKitTests.FileUndoTests/testOneUndoTakesBackADrop",
+    "NotebookKitTests.FileUndoTests/testUndoAtOnceWaitsForTheChange",
+    "NotebookKitTests.FileUndoTests/testUndoMoveTakesTheNoteBackWithItsPicture",
+    "NotebookKitTests.FileUndoTests/testUndoPutsATrashedNoteBackAndRedoThrowsItAwayAgain",
+    "NotebookKitTests.FileUndoTests/testUndoRenameGivesTheNameBack",
+    "NotebookKitTests.FileUndoTests/testUndoTakesANewNoteWrittenInToTheTrash",
+    "NotebookKitTests.FileUndoTests/testUndoTakesBackTypingAndFilesNewestFirst",
+    "NotebookKitTests.FileUndoTests/testUndoTakesNewFilesAway",
+    "NotebookKitTests.FileUndoTests/testWhatNotebookKnewComesBackFromTheTrash",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testCancelledCallerDoesNotReleaseSuspendedWriteOrAdmitConcurrentDrain",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testDuplicateWithoutOriginalRemapperFailsAndCopiedByteRaceNeverPublishes",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testFailedInputPreservesNoteHistoryAndQuitAndDoesNotCreateNewFile",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testFailedTransformLeavesOriginalAndExistingDestinationUntouched",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNativeTextUndoJoinsOriginalInputBeforeReplayAndKeepsRedo",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNativeUndoFailureKeepsOriginalStackAndUnserializedInput",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNavigationJoinsInputAndOnlyLatestDestinationChangesHistory",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNewRemoteConflictDuringDrainDoesNotReceiveThePreviousUserDecision",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testRestoreVersionJoinsPendingInputBeforeOriginalUndoableReplacement",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSDKNativeUndoCallbackCannotRebindOldAuthorityOverReplacementDocument",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSDKNativeUndoDoesNotOverwriteIndependentDraftMutationInCallback",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSDKNativeUndoUpdatesOnlyOriginalDraftBeforeRebinding",
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSidebarNativeFileUndoWaitsForAnotherOpenNoteBeforeHistoryReplay",
+    "NotebookKitTests.NotebookEmbeddedContentPendingInputTests/testInputAfterAcknowledgedFrontierPreventsCloseUntilItsOwnSave",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testAtomicNativePersistenceAndReopenKeepIndependentSnapshots",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testCASChangesOnlyItsOwnInstanceAndRejectsStaleRevision",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testFinitePayloadAndInstanceLimits",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testFirstInsertionPreservesFrontmatterAndAllocatesIdentityOnlyOnce",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testForeignDuplicateAndAmbiguousIdentitiesFailClosed",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testHeldNativeSaveCannotPublishDurableReceipt",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testLiteralCodeNeverExecutesMetadata",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testOldRendererCallbackIsRevokedAfterAuthoritativeUndoAndDocumentSwitch",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testOriginalTextKitPositionsBothObjectsAndRetainsExactSource",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testReplayIsIdempotentAndCannotChangeCommittedPayload",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testSynchronousFactoryReentryRevokesReturnedPresentation",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testTwoIndependentInstancesPreserveUnknownOriginalBytesInBothSyntaxes",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testUnicodeEquivalenceDoesNotWeakenByteIdentityCAS",
+    "NotebookKitTests.NotebookEmbeddedContentTests/testUnknownEnvelopeKeepsReadableFallbackAndOpaqueBytes",
+    "NotebookKitTests.VersionCopyTests/testAChangeFromElsewhereAloneIsLeftToItsDevice",
+    "NotebookKitTests.VersionCopyTests/testAChangeFromElsewhereKeepsWhatYouWroteAndIt",
+    "NotebookKitTests.VersionCopyTests/testAMergeKeepsBothTexts",
+    "NotebookKitTests.VersionCopyTests/testCopiesWaitForARenameAndGoWhereTheNoteWent",
+    "NotebookKitTests.VersionCopyTests/testLeavingANoteInAConflictKeepsWhatYouWroteAsAVersion",
+    "NotebookKitTests.VersionCopyTests/testOpeningANoteAnotherAppChangedKeepsIt",
+    "NotebookKitTests.VersionCopyTests/testRevertToKnowsWhetherTheTextIsAsItOpened",
+    "NotebookKitTests.VersionCopyTests/testStoppingKeepsWhatWasWritten",
+    "NotebookKitTests.VersionCopyTests/testStoppingWithoutWritingKeepsNothing",
+    "NotebookKitTests.VersionCopyTests/testTheFirstChangeKeepsTheNoteAsItWasOnce",
+    "NotebookKitTests.VersionCopyTests/testUseOtherCanBeTakenBack",
+    "NotebookKitTests.VersionCopyTests/testWritingKeepsACopyNowAndThen",
+    "NotebookKitTests.VersionHistoryTests/testADuplicateStartsWithoutVersions",
+    "NotebookKitTests.VersionHistoryTests/testANoteMadeWhereVersionsWereLeftStartsWithoutThem",
+    "NotebookKitTests.VersionHistoryTests/testANoteOpenInAWindowOfItsOwnTakesWhatWasTypedToTheTrash",
+    "NotebookKitTests.VersionHistoryTests/testAVersionIsNeverRestoredIntoAnotherNote",
+    "NotebookKitTests.VersionHistoryTests/testAnotherVersionsChangesNeverShowForTheOnePicked",
+    "NotebookKitTests.VersionHistoryTests/testRestoreIsOneChangeUndoTakesBackAndKeepsWhatWasThere",
+    "NotebookKitTests.VersionHistoryTests/testRestoreKeepsTheCaretWhereTheChangeBegins",
+    "NotebookKitTests.VersionHistoryTests/testRevertToFollowsTheNoteWindowYouAreIn",
+    "NotebookKitTests.VersionHistoryTests/testRevertToFollowsTheWindowThatBecameKey",
+    "NotebookKitTests.VersionHistoryTests/testRevertToLastOpened",
+    "NotebookKitTests.VersionHistoryTests/testShowChangesKeepsThePlaceYouWereAt",
+    "NotebookKitTests.VersionHistoryTests/testTheBrowserListsReadsAndShowsChanges",
+    "NotebookKitTests.VersionHistoryTests/testTheVersionShowsReadOnlyWithItsChangesMarked",
+    "NotebookKitTests.VersionHistoryTests/testTheVersionsGoWhenAnotherNoteOpensAndAreLetGo",
+    "NotebookKitTests.VersionHistoryTests/testVersionsComeBackUnderTheNameANotePutBackGets",
+    "NotebookKitTests.VersionHistoryTests/testVersionsFollowARenamedFolder",
+    "NotebookKitTests.VersionHistoryTests/testVersionsFollowRenamesAndMovesAndComeBackWithUndo",
+    "NotebookKitTests.VersionHistoryTests/testVersionsGoToTheTrashWithTheNoteAndComeBackWithUndo"
+  ],
+  "testCountExpected": 116,
+  "caseResults": {
+    "NotebookKitTests.CopyFileTests/testAFileGoneSinceItWasCopiedIsntPasted": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testAFileStillInICloudIsLinked": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testAFolderFromElsewhereStaysOut": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testALocationsFolderGoesInAsALink": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testANoteWrittenForADropIsCopied": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testCopiedPictureIsTheFileAndThePicture": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testCopiedVideoAndFolderAreTheirAddresses": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testFilesFromElsewhereAndOptionDropsAreCopied": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testFilesOfTheLocationsGoInAsLinks": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testFilesTheIndexDoesntReadAreCopied": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testLinkAfterAPictureGoesOnItsOwnLine": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testLinkHasTheFoldersItTakes": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testLocationsFindFilesByEitherAddress": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testMarkdownPastedInTheSidebarIsANoteNamedByItsHeading": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testOddNamesAndFoldersGoInAsMarkdownLinks": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testOtherTextPastedInTheSidebarIsANoteToName": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testPackagesAreCopiedInTheBackgroundAndNeverIntoThemselves": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testPasteInTheSidebarCopiesFilesIntoTheSelectedFolder": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testPicturesInAssetsAreNotLinked": [
+      "passed"
+    ],
+    "NotebookKitTests.CopyFileTests/testSidebarMenuAndKeysCopyTheFile": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testCancelledLoadRetainsCurrentDocument": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testConflictRefusalPreservesDraftAndPermitsExplicitReload": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testDirtySwitchAndBusyLifecycleAreRejected": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testFailedReplacementLoadRetainsUnsavedDraft": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testInvalidAcknowledgementCannotReplaceDocumentIdentity": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testNativeProjectionPreservesOpaqueDataAndUnknownSource": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testSelectionEventsAndCancellationKeepSourceCoordinates": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testACopyChangedIsNoLongerAsMade": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testANameAlreadyTakenLeavesNothingToUndo": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testANewFolderIsAsMadeWhileNothingIsInIt": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testANewNoteIsAsMadeUntilItIsWrittenIn": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testANewNoteLeftEmptyLeavesNothingToUndo": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testOneUndoTakesBackADrop": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testUndoAtOnceWaitsForTheChange": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testUndoMoveTakesTheNoteBackWithItsPicture": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testUndoPutsATrashedNoteBackAndRedoThrowsItAwayAgain": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testUndoRenameGivesTheNameBack": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testUndoTakesANewNoteWrittenInToTheTrash": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testUndoTakesBackTypingAndFilesNewestFirst": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testUndoTakesNewFilesAway": [
+      "passed"
+    ],
+    "NotebookKitTests.FileUndoTests/testWhatNotebookKnewComesBackFromTheTrash": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testCancelledCallerDoesNotReleaseSuspendedWriteOrAdmitConcurrentDrain": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testDuplicateWithoutOriginalRemapperFailsAndCopiedByteRaceNeverPublishes": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testFailedInputPreservesNoteHistoryAndQuitAndDoesNotCreateNewFile": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testFailedTransformLeavesOriginalAndExistingDestinationUntouched": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNativeTextUndoJoinsOriginalInputBeforeReplayAndKeepsRedo": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNativeUndoFailureKeepsOriginalStackAndUnserializedInput": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNavigationJoinsInputAndOnlyLatestDestinationChangesHistory": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNewRemoteConflictDuringDrainDoesNotReceiveThePreviousUserDecision": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testRestoreVersionJoinsPendingInputBeforeOriginalUndoableReplacement": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSDKNativeUndoCallbackCannotRebindOldAuthorityOverReplacementDocument": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSDKNativeUndoDoesNotOverwriteIndependentDraftMutationInCallback": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSDKNativeUndoUpdatesOnlyOriginalDraftBeforeRebinding": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSidebarNativeFileUndoWaitsForAnotherOpenNoteBeforeHistoryReplay": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentPendingInputTests/testInputAfterAcknowledgedFrontierPreventsCloseUntilItsOwnSave": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testAtomicNativePersistenceAndReopenKeepIndependentSnapshots": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testCASChangesOnlyItsOwnInstanceAndRejectsStaleRevision": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testFinitePayloadAndInstanceLimits": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testFirstInsertionPreservesFrontmatterAndAllocatesIdentityOnlyOnce": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testForeignDuplicateAndAmbiguousIdentitiesFailClosed": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testHeldNativeSaveCannotPublishDurableReceipt": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testLiteralCodeNeverExecutesMetadata": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testOldRendererCallbackIsRevokedAfterAuthoritativeUndoAndDocumentSwitch": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testOriginalTextKitPositionsBothObjectsAndRetainsExactSource": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testReplayIsIdempotentAndCannotChangeCommittedPayload": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testSynchronousFactoryReentryRevokesReturnedPresentation": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testTwoIndependentInstancesPreserveUnknownOriginalBytesInBothSyntaxes": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testUnicodeEquivalenceDoesNotWeakenByteIdentityCAS": [
+      "passed"
+    ],
+    "NotebookKitTests.NotebookEmbeddedContentTests/testUnknownEnvelopeKeepsReadableFallbackAndOpaqueBytes": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testAChangeFromElsewhereAloneIsLeftToItsDevice": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testAChangeFromElsewhereKeepsWhatYouWroteAndIt": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testAMergeKeepsBothTexts": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testCopiesWaitForARenameAndGoWhereTheNoteWent": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testLeavingANoteInAConflictKeepsWhatYouWroteAsAVersion": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testOpeningANoteAnotherAppChangedKeepsIt": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testRevertToKnowsWhetherTheTextIsAsItOpened": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testStoppingKeepsWhatWasWritten": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testStoppingWithoutWritingKeepsNothing": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testTheFirstChangeKeepsTheNoteAsItWasOnce": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testUseOtherCanBeTakenBack": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionCopyTests/testWritingKeepsACopyNowAndThen": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testADuplicateStartsWithoutVersions": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testANoteMadeWhereVersionsWereLeftStartsWithoutThem": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testANoteOpenInAWindowOfItsOwnTakesWhatWasTypedToTheTrash": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testAVersionIsNeverRestoredIntoAnotherNote": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testAnotherVersionsChangesNeverShowForTheOnePicked": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testRestoreIsOneChangeUndoTakesBackAndKeepsWhatWasThere": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testRestoreKeepsTheCaretWhereTheChangeBegins": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testRevertToFollowsTheNoteWindowYouAreIn": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testRevertToFollowsTheWindowThatBecameKey": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testRevertToLastOpened": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testShowChangesKeepsThePlaceYouWereAt": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testTheBrowserListsReadsAndShowsChanges": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testTheVersionShowsReadOnlyWithItsChangesMarked": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testTheVersionsGoWhenAnotherNoteOpensAndAreLetGo": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testVersionsComeBackUnderTheNameANotePutBackGets": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testVersionsFollowARenamedFolder": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testVersionsFollowRenamesAndMovesAndComeBackWithUndo": [
+      "passed"
+    ],
+    "NotebookKitTests.VersionHistoryTests/testVersionsGoToTheTrashWithTheNoteAndComeBackWithUndo": [
+      "passed"
+    ]
+  },
+  "testCountPassed": 116,
+  "missingOrFailed": [],
+  "sourceMismatches": [],
+  "nativeExitCode": 0,
+  "failureLines": [],
+  "summaries": [
+    "\t Executed 20 tests, with 0 failures (0 unexpected) in 3.619 (3.621) seconds",
+    "\t Executed 6 tests, with 0 failures (0 unexpected) in 0.065 (0.065) seconds",
+    "\t Executed 17 tests, with 0 failures (0 unexpected) in 0.079 (0.080) seconds",
+    "\t Executed 14 tests, with 0 failures (0 unexpected) in 4.608 (4.609) seconds",
+    "\t Executed 14 tests, with 0 failures (0 unexpected) in 1.993 (1.994) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.118 (0.118) seconds",
+    "\t Executed 14 tests, with 0 failures (0 unexpected) in 1.797 (1.797) seconds",
+    "\t Executed 12 tests, with 0 failures (0 unexpected) in 0.575 (0.576) seconds",
+    "\t Executed 18 tests, with 0 failures (0 unexpected) in 7.500 (7.502) seconds",
+    "\t Executed 116 tests, with 0 failures (0 unexpected) in 20.354 (20.362) seconds",
+    "\t Executed 116 tests, with 0 failures (0 unexpected) in 20.354 (20.363) seconds"
+  ],
+  "nativeLogSHA256": "47748cc2073e6f509b40dfb25c0030d15658cc582e70ee83377c73ad115b8e6d",
+  "endedAt": "2026-12-09T00:03:33.549893+00:00",
+  "freeBytesAfter": 16556654592
+}

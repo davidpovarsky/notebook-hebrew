@@ -1,0 +1,220 @@
+{
+  "sourceSHA": "3aa1959c970eaa3f9ddb384279db12e92628ae9d",
+  "sourceTree": "91461fbd1ec69fb9361436f0bb8732f7b76390d3",
+  "command": [
+    "swift",
+    "test",
+    "--jobs",
+    "2",
+    "--package-path",
+    "/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit",
+    "--scratch-path",
+    "/Users/m1/caches/DerivedData/notebook-recovery-nextcloud-f19b6fc7",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--filter",
+    "EditorSDKTests|EditorSDKDraftLifecycleTests|NotebookEmbeddedContentTests"
+  ],
+  "startedAt": "2026-12-08T22:39:54.473945+00:00",
+  "pid": 286,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "freeBytesBefore": 37148790784,
+  "estimatedIncrementalBytes": 3221225472,
+  "OSMarginBytes": 2147483648,
+  "sourceFilesVerified": 403,
+  "selectors": [
+    [
+      "EditorSDKTests",
+      "testNativeProjectionPreservesOpaqueDataAndUnknownSource"
+    ],
+    [
+      "EditorSDKTests",
+      "testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes"
+    ],
+    [
+      "EditorSDKTests",
+      "testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision"
+    ],
+    [
+      "EditorSDKTests",
+      "testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard"
+    ],
+    [
+      "EditorSDKTests",
+      "testFailedReplacementLoadRetainsUnsavedDraft"
+    ],
+    [
+      "EditorSDKTests",
+      "testCancelledLoadRetainsCurrentDocument"
+    ],
+    [
+      "EditorSDKTests",
+      "testDirtySwitchAndBusyLifecycleAreRejected"
+    ],
+    [
+      "EditorSDKTests",
+      "testConflictRefusalPreservesDraftAndPermitsExplicitReload"
+    ],
+    [
+      "EditorSDKTests",
+      "testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor"
+    ],
+    [
+      "EditorSDKTests",
+      "testSelectionEventsAndCancellationKeepSourceCoordinates"
+    ],
+    [
+      "EditorSDKTests",
+      "testNativeSwiftUIHostAndEmbeddedContentIdentity"
+    ],
+    [
+      "EditorSDKTests",
+      "testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused"
+    ],
+    [
+      "EditorSDKTests",
+      "testInvalidAcknowledgementCannotReplaceDocumentIdentity"
+    ],
+    [
+      "EditorSDKTests",
+      "testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits"
+    ],
+    [
+      "EditorSDKTests",
+      "testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact"
+    ],
+    [
+      "EditorSDKTests",
+      "testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes"
+    ],
+    [
+      "EditorSDKTests",
+      "testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testTwoIndependentInstancesPreserveUnknownOriginalBytesInBothSyntaxes"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testForeignDuplicateAndAmbiguousIdentitiesFailClosed"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testLiteralCodeNeverExecutesMetadata"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testFinitePayloadAndInstanceLimits"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testCASChangesOnlyItsOwnInstanceAndRejectsStaleRevision"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testReplayIsIdempotentAndCannotChangeCommittedPayload"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testUnknownEnvelopeKeepsReadableFallbackAndOpaqueBytes"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testUnicodeEquivalenceDoesNotWeakenByteIdentityCAS"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testOriginalTextKitPositionsBothObjectsAndRetainsExactSource"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testAtomicNativePersistenceAndReopenKeepIndependentSnapshots"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testHeldNativeSaveCannotPublishDurableReceipt"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testOldRendererCallbackIsRevokedAfterAuthoritativeUndoAndDocumentSwitch"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testFirstInsertionPreservesFrontmatterAndAllocatesIdentityOnlyOnce"
+    ]
+  ],
+  "endedAt": "2026-12-08T22:41:14.720452+00:00",
+  "exitCode": 1,
+  "timedOut": false,
+  "casePass": {
+    "EditorSDKTests.testNativeProjectionPreservesOpaqueDataAndUnknownSource": false,
+    "EditorSDKTests.testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes": false,
+    "EditorSDKTests.testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision": false,
+    "EditorSDKTests.testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard": false,
+    "EditorSDKTests.testFailedReplacementLoadRetainsUnsavedDraft": false,
+    "EditorSDKTests.testCancelledLoadRetainsCurrentDocument": false,
+    "EditorSDKTests.testDirtySwitchAndBusyLifecycleAreRejected": false,
+    "EditorSDKTests.testConflictRefusalPreservesDraftAndPermitsExplicitReload": false,
+    "EditorSDKTests.testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor": false,
+    "EditorSDKTests.testSelectionEventsAndCancellationKeepSourceCoordinates": false,
+    "EditorSDKTests.testNativeSwiftUIHostAndEmbeddedContentIdentity": false,
+    "EditorSDKTests.testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused": false,
+    "EditorSDKTests.testInvalidAcknowledgementCannotReplaceDocumentIdentity": false,
+    "EditorSDKTests.testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits": false,
+    "EditorSDKTests.testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact": false,
+    "EditorSDKTests.testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes": false,
+    "EditorSDKTests.testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice": false,
+    "EditorSDKDraftLifecycleTests.testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping": false,
+    "EditorSDKDraftLifecycleTests.testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft": false,
+    "EditorSDKDraftLifecycleTests.testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries": false,
+    "EditorSDKDraftLifecycleTests.testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice": false,
+    "EditorSDKDraftLifecycleTests.testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent": false,
+    "EditorSDKDraftLifecycleTests.testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift": false,
+    "NotebookEmbeddedContentTests.testTwoIndependentInstancesPreserveUnknownOriginalBytesInBothSyntaxes": false,
+    "NotebookEmbeddedContentTests.testForeignDuplicateAndAmbiguousIdentitiesFailClosed": false,
+    "NotebookEmbeddedContentTests.testLiteralCodeNeverExecutesMetadata": false,
+    "NotebookEmbeddedContentTests.testFinitePayloadAndInstanceLimits": false,
+    "NotebookEmbeddedContentTests.testCASChangesOnlyItsOwnInstanceAndRejectsStaleRevision": false,
+    "NotebookEmbeddedContentTests.testReplayIsIdempotentAndCannotChangeCommittedPayload": false,
+    "NotebookEmbeddedContentTests.testUnknownEnvelopeKeepsReadableFallbackAndOpaqueBytes": false,
+    "NotebookEmbeddedContentTests.testUnicodeEquivalenceDoesNotWeakenByteIdentityCAS": false,
+    "NotebookEmbeddedContentTests.testOriginalTextKitPositionsBothObjectsAndRetainsExactSource": false,
+    "NotebookEmbeddedContentTests.testAtomicNativePersistenceAndReopenKeepIndependentSnapshots": false,
+    "NotebookEmbeddedContentTests.testHeldNativeSaveCannotPublishDurableReceipt": false,
+    "NotebookEmbeddedContentTests.testOldRendererCallbackIsRevokedAfterAuthoritativeUndoAndDocumentSwitch": false,
+    "NotebookEmbeddedContentTests.testFirstInsertionPreservesFrontmatterAndAllocatesIdentityOnlyOnce": false
+  },
+  "sourceMismatches": [],
+  "freeBytesAfter": 37094109184,
+  "logBytes": 56499,
+  "logSHA256": "6cb0a0588a7b30b130fe388fccc3f959fa75c9c943eaf35c823e69527659f901",
+  "outcome": "FAILED"
+}

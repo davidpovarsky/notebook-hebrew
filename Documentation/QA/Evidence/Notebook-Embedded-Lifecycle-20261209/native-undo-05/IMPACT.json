@@ -1,0 +1,26 @@
+{
+  "priorAcceptedGate": "d91f55cab59ba972492dd8bd9f3e0a00154107c3 / evidence-04 /190PASS",
+  "newSource": "eb753bf2230500b0a0ccc12a8179f482f590b941",
+  "impact": "Native Undo admission and SDK post-replay authority changed; original native Undo/copy/version plus SDK/embedded/lifecycle suites. Reuse unchanged NoteDocument47/FileChange18/duplicate3/pure VersionChanges12 from prior190 gate.",
+  "classes": [
+    "CopyFileTests",
+    "EditorSDKDraftLifecycleTests",
+    "EditorSDKTests",
+    "FileUndoTests",
+    "NotebookEmbeddedContentLifecycleTests",
+    "NotebookEmbeddedContentPendingInputTests",
+    "NotebookEmbeddedContentTests",
+    "VersionCopyTests",
+    "VersionHistoryTests"
+  ],
+  "expectedActualCases": 116,
+  "environment": "Original unchanged submit_gui_job.py / ordinary m1 Aqua GUI501",
+  "notClaimed": [
+    "Hanlin native renderer",
+    "full app UI",
+    "iOS Undo gestures",
+    "iOS background runtime",
+    "physical device",
+    "TestFlight"
+  ]
+}

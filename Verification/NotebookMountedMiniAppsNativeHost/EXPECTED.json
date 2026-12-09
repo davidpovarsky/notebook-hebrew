@@ -1,0 +1,39 @@
+{
+  "target": "NotebookMountedMiniAppsNativeTests",
+  "declared_methods": 14,
+  "suites": [
+    {
+      "id": "original_adapter_11",
+      "class": "NotebookInlineMiniAppsTests",
+      "source": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineMiniAppsTests.swift",
+      "sha256": "74182c6ff5ee00bd7b0af0d93eb1fc329167ba1756af7f1cbeb8bdec04f3df76",
+      "methods": [
+        "testOriginalAuthoringAndIdentityProduceIndependentDocuments",
+        "testForeignNativeDocumentOrInstanceNeverRebindsOriginalPayload",
+        "testUnknownTopLevelAndNestedOriginalFieldsStayOpaque",
+        "testSetOrderIsSemanticButStateArrayOrderAndDuplicateSetMembersArePreserved",
+        "testImportedProfileCannotGrantItselfCapabilitiesOrCatalogs",
+        "testSummaryIsBoundedWhileOriginalPlainTextAndStateRemainComplete",
+        "testNativeStagingErrorRemainsUntilSuccessfulStageOrAuthoritativeReplacement",
+        "testSynchronousNativeReplacementCannotBeOverwrittenByRetiredEmission",
+        "testSynchronousNativeRevocationCannotPublishTheRetiredDocument",
+        "testDefaultActionsAreDeniedAndSuspendedExplicitActionIsFencedOnRevoke",
+        "testFactoryRefusesBeforeMountUntilOriginalLiveMediaPolicyExists"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "mounted_editor_3",
+      "class": "NotebookMountedEditorMiniAppsTests",
+      "source": "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift",
+      "sha256": "41be872dffcd27250f302071711e9ac9f52ab7d4b1389efe0370a95ebe298065",
+      "methods": [
+        "testTwoOriginalInlineInputsPersistBetweenParagraphsAndReopenWithIndependentState",
+        "testOriginalMountedInputsRemainIsolatedAcrossNativeDocumentsAndWindows",
+        "testOriginalFullScreenRouteCommitsInputAndReturnsToTheSamePersistedInstance"
+      ],
+      "status": "NOT_RUN"
+    }
+  ],
+  "acceptance": "Reconcile original11 and mounted3 independently; every whole case must execute, with no skipped, missing or substituted assertion"
+}

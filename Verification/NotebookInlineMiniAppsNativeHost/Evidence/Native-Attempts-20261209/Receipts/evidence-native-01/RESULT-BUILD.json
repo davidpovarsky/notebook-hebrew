@@ -1,0 +1,16 @@
+{
+  "sourceSHA": "cb0260464e8ef2e0b50770342de5951cca623331",
+  "state": "FAIL_PRELAUNCH",
+  "nativeTests": "NOT_RUN",
+  "startedAt": "2026-12-09T02:07:11.787638+00:00",
+  "expectedNativeInvocations": 11,
+  "declaredMethods": 11,
+  "error": "FileNotFoundError(2, 'No such file or directory')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-inline-uikit-f19b6fc7/evidence-native-01/BFT-RUNNER.py\", line 89, in <module>\n    source=pathlib.Path(record['path']);assert sha(source)==record['sha256'],name\n                                               ^^^^^^^^^^^\n  File \"/Users/m1/builds/notebook-inline-uikit-f19b6fc7/evidence-native-01/BFT-RUNNER.py\", line 17, in sha\n    def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Intermediates.noindex/BuildToolPluginIntermediates/a2ui.output/A2UIJSON/A2UISchemaGeneratorPlugin/GeneratedA2UIJSONSchemas.swift'\n",
+  "finishedAt": "2026-12-09T02:07:14.477158+00:00",
+  "phases": [],
+  "changedInputs": [],
+  "inputFiles": 2784,
+  "freeAfterBytes": 18233970688,
+  "lockAfterSHA256": "819ab3a6376679e1264ed11ad0a462455a6e0889705b99f0b9b1d06685477b0f"
+}
