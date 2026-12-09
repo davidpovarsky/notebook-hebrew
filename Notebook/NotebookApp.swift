@@ -1,9 +1,11 @@
 import AppIntents
 import NotebookKit
+import NotebookMiniAppsHost
 import SwiftUI
 
 @main
 struct NotebookApp: App {
+    @State private var miniApps = NotebookMiniAppsHost()
     #if os(macOS)
     @NSApplicationDelegateAdaptor(NotebookAppDelegate.self) private var appDelegate
     #endif
@@ -18,6 +20,6 @@ struct NotebookApp: App {
     }
 
     var body: some Scene {
-        NotebookScene()
+        NotebookScene(workspaceExtension: miniApps.workspaceExtension)
     }
 }
