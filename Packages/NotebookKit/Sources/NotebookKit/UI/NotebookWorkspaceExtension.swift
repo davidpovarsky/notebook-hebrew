@@ -39,28 +39,32 @@ public struct NotebookWorkspaceExtension {
     }
 }
 
-private struct NotebookWorkspaceExtensionKey: EnvironmentKey {
-    static let defaultValue: NotebookWorkspaceExtension? = nil
+private struct NotebookWorkspaceExtensionsKey: EnvironmentKey {
+    static let defaultValue: [NotebookWorkspaceExtension] = []
 }
 
 extension EnvironmentValues {
-    var notebookWorkspaceExtension: NotebookWorkspaceExtension? {
-        get { self[NotebookWorkspaceExtensionKey.self] }
-        set { self[NotebookWorkspaceExtensionKey.self] = newValue }
+    var notebookWorkspaceExtensions: [NotebookWorkspaceExtension] {
+        get { self[NotebookWorkspaceExtensionsKey.self] }
+        set { self[NotebookWorkspaceExtensionsKey.self] = newValue }
     }
 }
 
 @MainActor
 struct NotebookWorkspaceExtensionModifier: ViewModifier {
-    let host: NotebookWorkspaceExtension?
+    let hosts: [NotebookWorkspaceExtension]
     let workspace: Workspace
 
     @ViewBuilder
     func body(content: Content) -> some View {
-        if let host {
-            host.root(AnyView(content.environment(\.notebookWorkspaceExtension, host)), workspace: workspace)
-        } else {
+        if hosts.isEmpty {
             content
+        } else {
+            // Keep each original surface in the caller's order around the SAME
+            // native root. Mounting a surface never captures an edit capability.
+            hosts.reduce(AnyView(content.environment(\.notebookWorkspaceExtensions, hosts))) { root, host in
+                host.root(root, workspace: workspace)
+            }
         }
     }
 }

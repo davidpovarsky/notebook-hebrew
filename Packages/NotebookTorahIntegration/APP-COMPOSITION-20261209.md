@@ -60,3 +60,40 @@ ownership six-case gate is independently frozen at fixture847d31a, awaiting its
 standard macOS app-host execution. The old nine session passes remain scoped
 to unchanged production source and the accepted dependency graph; they are not
 relabeled as proof of this new opt-in composition API.
+
+
+## Implemented neutral composition API
+
+The separate Kit follow-up implements the ordered collection without changing
+`NotebookWorkspaceExtension.perform(in:)` or its native capture/binding. Both
+platform Scene definitions now accept:
+
+```swift
+NotebookScene(workspaceExtensions: [
+    miniApps.workspaceExtension,
+    torah.workspaceExtension
+])
+```
+
+The existing `NotebookScene()` and `NotebookScene(workspaceExtension:)` APIs
+remain source-compatible and delegate to the same startup behavior. Empty
+composition leaves the native content unchanged; one extension keeps its prior
+action and accessibility identifier. Multiple extensions decorate the same
+root in caller order and each has one entry in the existing Mac toolbar group
+and iOS More menu. Mac accessibility identifiers are distinct by the stable
+array position. The original iOS MenuContent builder already supports this
+ordered loop. No additional toolbar, editor, scene, dispatcher or document
+owner is created, and composition itself never captures a selection.
+
+Each button/menu callback closes over only its selected extension and calls
+that extension's unchanged `perform(in:)` at invocation. It does not create,
+cache or distribute a shared binding to the other hosts. The app retains the
+actual hosts in a stable scene composition; their existing owner retirement
+contracts still apply when it replaces a provider. Original TouchScene
+background-save lease and all later lifecycle/keyboard code are byte-identical.
+
+This change is NOT_RUN in a native app. The central product owner still needs
+the actual two-action composition, Mac/iOS visual/routing acceptance and an
+explicit current-note insertion callback. The independently frozen847 native
+six-case gate does not qualify this later collection API or product activation.
+No implementation-mirroring test is counted as an acceptance result.
