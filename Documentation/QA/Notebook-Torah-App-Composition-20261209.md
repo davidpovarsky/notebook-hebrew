@@ -37,14 +37,16 @@ a2a44d34 Maktabah default. Explicit verified native checkout overrides still wor
 The original SDK itself is unchanged. Existing Hanlin and Apple Notes pins,
 shortcut/ledger code, App Intents resource packaging, signing and entitlements
 are unchanged. The new application graph requires genuine resolver admission;
-the prior 24-pin lock remains its prior receipt until that happens.
+the prior 24-pin lock remains preserved as its prior receipt. The actual27-pin
+resolver result below now freezes the new application graph.
 
 ## Remaining gates
 
 | Gate | Current evidence |
 | --- | --- |
 | Focused source/graph review | Two original actions, separate bindings and original provider composition; no alternative engine |
-| Actual application resolution and compilation | NOT_RUN for this new graph |
+| Actual application dependency resolution | PASS at0aec7c4e: raw exit0,27 exact clean checkout identities; all prior24 records unchanged |
+| Actual application compilation | NOT_RUN for the newly frozen27-pin graph |
 | Original macOS ownership six | FAIL at847d31a: six foreground preconditions failed; substantive cases not qualified |
 | Original iOS ownership companion | Separate pending gate; cannot relabel macOS failures |
 | Real Sefaria lookup, Inspector presentation and citation insertion | NOT_RUN in the integrated application |
@@ -57,3 +59,34 @@ the prior 24-pin lock remains its prior receipt until that happens.
 On source-owner initialization failure the original host retains the error for
 its existing native alert surface. The app does not substitute a provider or
 silently advertise an AI, corpus or shared write capability.
+
+
+## Actual native resolver admission
+
+The original managed Xcode27.2 application resolver ran on Mac1 from frozen
+0aec7c4e9656e2a9393de6df77b0bdc9903b493a and exited0 in161.809s. Across3370
+recorded source files/modes/symlinks, the only changed input was the application's
+Package.resolved. Root independently verified all10 mirrored files by size/SHA256,
+the original command/exit, every literal lock record and all27 clean checkout
+HEADs in the admission receipt. No URL normalization or handwritten pin was used.
+
+The old24 records remain byte-for-byte equal as JSON records, including original
+Hanlin streaming-Markdown, SwiftSoup2.14.4, Shortcuts and recovered uim. Only the
+expected original Maktabah a2a44d34d312fa2eb229a6b4e003ed88b068faad,
+TorahInspectorKit fc4b0aca347e6ad9f9172231b3f06d0fba184fea and zstd1.5.7
+f8745da6ff1ad1e7bab384bd1f9d742439278e99 records were added. The generated
+originHash changed with the real graph; it was not manually reconstructed.
+
+Previous lock SHA256:
+819ab3a6376679e1264ed11ad0a462455a6e0889705b99f0b9b1d06685477b0f.
+Actual new lock SHA256:
+eaff266c5d9f37a388e8923c22011a2f990285eb0845957d2785f462e3c32a4c.
+Resolver raw log SHA256:
+7afef82d16b8266491662597bcfaf4e48c741f3f93d408f3439d021ec4c8b63f.
+
+Receipts are retained under Evidence/Notebook-Torah-App-Resolver-20261209.
+The full before/after lock and workspace state mirrors remain in the original
+source-bound evidence directory. This commit admits the actual generated lock
+for the next clean native compile; it does not turn earlier401/732 build evidence
+into acceptance of this newer app composition. No native UI, provider request,
+renderer activation or distribution occurred in the resolver.
