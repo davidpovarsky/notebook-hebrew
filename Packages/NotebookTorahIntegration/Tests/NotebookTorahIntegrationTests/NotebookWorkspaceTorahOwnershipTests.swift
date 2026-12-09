@@ -99,13 +99,14 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             XCTAssertEqual(workspace.currentURL, first)
         }))
         host.workspaceExtension.perform(in: workspace)
+        let presentation = try XCTUnwrap(host.makeLookupPresentation())
         XCTAssertTrue(host.lookupPresented)
         XCTAssertEqual(host.lookupQuery, "", "The selected native note text is not an online query")
         host.lookupQuery = "Genesis 1:1"
         host.resolve()
         try await until { queries.count == 1 && !host.isResolving }
         XCTAssertFalse(host.lookupPresented)
-        host.lookupDidDismiss()
+        presentation.didDismiss()
         XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1")
         XCTAssertEqual(queries, ["Genesis 1:1"])
         XCTAssertGreaterThanOrEqual(validations, 4)
@@ -136,6 +137,7 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             host.notice = "Replacement status"
         }))
         host.workspaceExtension.perform(in: workspace)
+        let presentation = try XCTUnwrap(host.makeLookupPresentation())
         XCTAssertEqual(oldValidations, 1)
         XCTAssertEqual(workspace.currentURL, second)
         XCTAssertTrue(host.lookupPresented)
@@ -144,7 +146,7 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         XCTAssertTrue(host.runtime?.repository === repository, "Both installations intentionally share the same original repository")
         host.resolve()
         try await until { !replacementQueries.isEmpty && !host.isResolving }
-        host.lookupDidDismiss()
+        presentation.didDismiss()
         XCTAssertEqual(replacementQueries, ["Replacement reference"])
         XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1", "The replacement owns a usable original native binding")
     }
@@ -207,19 +209,68 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             }
         }))
         host.workspaceExtension.perform(in: workspace)
+        let presentation = try XCTUnwrap(host.makeLookupPresentation())
         host.lookupQuery = "Genesis 1:1"
         host.resolve()
         try await until { queries.count == 1 && !host.isResolving }
         XCTAssertFalse(host.lookupPresented)
         XCTAssertNil(host.selection)
         replaceOnValidation = true
-        host.lookupDidDismiss()
+        presentation.didDismiss()
         XCTAssertGreaterThanOrEqual(validations, 4)
         XCTAssertTrue(host.lookupPresented)
         XCTAssertNil(host.selection, "The old lookup result cannot open an Inspector over the replacement")
         XCTAssertEqual(host.lookupQuery, "New original source intention")
         XCTAssertEqual(host.notice, "New owner status", "A stale validation error must not dismiss the new owner")
     }
+
+    func testRetiredLookupCompletionAndCancelCannotDismissReplacement() async throws {
+        let (workspace, _, second) = try await fixture()
+        let host = host(), repository = repository()
+        var queries: [String] = []
+        let runtime = NotebookWorkspaceTorahRuntime(repository: repository, resolveSource: { query in
+            queries.append(query)
+            return Self.resolved
+        }, validateHost: {})
+        host.install(runtime)
+        host.workspaceExtension.perform(in: workspace)
+        let retired = try XCTUnwrap(host.makeLookupPresentation())
+
+        workspace.open(second)
+        host.install(runtime) // Same original repository, different installation and native binding.
+        host.workspaceExtension.perform(in: workspace)
+        let current = try XCTUnwrap(host.makeLookupPresentation())
+        XCTAssertNotEqual(retired.id, current.id)
+        host.lookupQuery = "Replacement typed reference"
+        host.notice = "Replacement lookup status"
+        retired.didDismiss() // Real original sheet completion, delivered after replacement.
+        retired.cancel() // A late interactive binding callback belongs to the same retired presentation.
+        XCTAssertTrue(host.lookupPresented)
+        XCTAssertEqual(host.lookupPresentationID, current.id)
+        XCTAssertEqual(host.lookupQuery, "Replacement typed reference")
+        XCTAssertEqual(host.notice, "Replacement lookup status")
+        XCTAssertEqual(workspace.currentURL, second)
+
+        host.resolve()
+        try await until { queries.count == 1 && !host.isResolving }
+        current.didDismiss()
+        XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1")
+        XCTAssertNil(host.lookupPresentationID)
+        retired.didDismiss()
+        current.didDismiss() // Native completion is one-use even after successful Inspector presentation.
+        XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1")
+        XCTAssertEqual(queries, ["Replacement typed reference"])
+
+        host.workspaceExtension.perform(in: workspace)
+        let canceled = try XCTUnwrap(host.makeLookupPresentation())
+        XCTAssertTrue(host.lookupPresented)
+        canceled.cancel()
+        canceled.didDismiss()
+        XCTAssertFalse(host.lookupPresented)
+        XCTAssertNil(host.lookupPresentationID)
+        XCTAssertNil(host.selection, "Cancel still retires the current original presentation")
+    }
+
 }
 
 private enum OwnershipFixtureError: Error { case timeout }
