@@ -132,12 +132,14 @@ public final class NotebookWorkspaceTorahHost {
     @ObservationIgnored private var originalSefariaOwner: NotebookSefariaSourceOwner?
     @ObservationIgnored private var originalSharedOwner: NotebookSharedTorahSourceOwner?
     @ObservationIgnored private var resolvedLookupSource: TorahInspectorSelection?
+    @ObservationIgnored private var runtimeGeneration: UInt64 = 0
 
     public init() {}
 
     /// Called by the existing app/provider composition owner with real services.
     /// Replacing or removing an owner retires the old native intention first.
     public func install(_ runtime: NotebookWorkspaceTorahRuntime?) {
+        runtimeGeneration &+= 1
         dismiss()
         originalSefariaOwner?.invalidate()
         originalSefariaOwner = nil
@@ -188,24 +190,45 @@ public final class NotebookWorkspaceTorahHost {
     private func open(_ result: Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>) {
         dismiss()
         notice = nil
+        let id = UUID()
+        let generation = runtimeGeneration
+        actionID = id
+        var capturedBinding: NotebookWorkspaceEditBinding?
         do {
             let binding = try result.get()
+            capturedBinding = binding
             guard let runtime else {
                 binding.invalidate()
+                actionID = nil
                 notice = String(localized: "Torah sources are not connected to this document yet.", bundle: .module)
                 return
             }
             try binding.validate()
             try runtime.validateHost()
+            // The original authority can synchronously replace or dismiss this
+            // host. Its replacement owns the new presentation, even when both
+            // installations deliberately borrow the same repository.
+            guard actionID == id, runtimeGeneration == generation,
+                  self.binding == nil, self.runtime?.repository === runtime.repository else {
+                binding.invalidate()
+                return
+            }
+            try binding.validate()
             self.binding = binding
             lookupQuery = "" // Selected note text is not sent to any service on mount.
             selectedSourceID = runtime.sourceOptions.first?.id ?? ""
             lookupPresented = true
-        } catch { report(error) }
+            actionID = nil
+        } catch {
+            capturedBinding?.invalidate()
+            guard actionID == id, runtimeGeneration == generation else { return }
+            report(error)
+        }
     }
 
-    fileprivate func resolve() {
+    func resolve() {
         guard let binding, let runtime, pending == nil else { return }
+        let generation = runtimeGeneration
         let query = lookupQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty, query.utf8.count <= 4_096 else {
             notice = String(localized: "Enter a short source reference.", bundle: .module)
@@ -224,9 +247,9 @@ public final class NotebookWorkspaceTorahHost {
             guard let self else { return }
             defer { if self.actionID == id { self.pending = nil; self.actionID = nil; self.isResolving = false } }
             do {
-                try self.validate(binding, runtime: runtime)
+                try self.validate(binding, runtime: runtime, generation: generation)
                 let source = try await (resolver ?? runtime.resolveSource)(query)
-                try self.validate(binding, runtime: runtime)
+                try self.validate(binding, runtime: runtime, generation: generation)
                 guard self.selectedSourceID == sourceID else { throw NotebookTorahFailure.staleContext }
                 self.resolvedLookupSource = source
                 self.lookupPresented = false
@@ -240,16 +263,20 @@ public final class NotebookWorkspaceTorahHost {
 
     /// Open the original Inspector only after the lookup sheet actually closed.
     /// A canceled lookup retires its original native selection and queued read.
-    fileprivate func lookupDidDismiss() {
+    func lookupDidDismiss() {
         guard let source = resolvedLookupSource, let binding, let runtime else {
             dismiss()
             return
         }
         resolvedLookupSource = nil
+        let generation = runtimeGeneration
         do {
-            try validate(binding, runtime: runtime)
+            try validate(binding, runtime: runtime, generation: generation)
             selection = source
-        } catch { report(error) }
+        } catch {
+            guard self.binding === binding, runtimeGeneration == generation else { return }
+            report(error)
+        }
     }
 
     fileprivate var actions: TorahInspectorHostActions {
@@ -259,6 +286,7 @@ public final class NotebookWorkspaceTorahHost {
             onInsertSegment: insertion, ai: ai, showsCloseButton: true)
         if let binding, let runtime, let selection, let registry = runtime.repository.sourceRegistry {
             let selectionID = selection.id
+            let generation = runtimeGeneration
             // Only UI ownership: these are the existing native binding,
             // repository and source intention, never a new document identity.
             let identity = [String(describing: ObjectIdentifier(binding)),
@@ -271,7 +299,7 @@ public final class NotebookWorkspaceTorahHost {
                     guard let self, self.binding === binding,
                           self.runtime?.repository === runtime.repository,
                           self.selection?.id == selectionID else { throw NotebookTorahFailure.staleContext }
-                    try self.validate(binding, runtime: runtime)
+                    try self.validate(binding, runtime: runtime, generation: generation)
                     // An injected original authority may synchronously retire
                     // the captured editor/source; do not publish after it does.
                     guard self.binding === binding, self.runtime?.repository === runtime.repository,
@@ -286,20 +314,21 @@ public final class NotebookWorkspaceTorahHost {
         guard let binding, let runtime, let authorizeInsertion = runtime.authorizeInsertion,
               pending == nil else { return }
         let id = UUID()
+        let generation = runtimeGeneration
         actionID = id
         pending = Task { @MainActor [weak self] in
             guard let self else { return }
             defer { if self.actionID == id { self.pending = nil; self.actionID = nil } }
             do {
-                try self.validate(binding, runtime: runtime)
+                try self.validate(binding, runtime: runtime, generation: generation)
                 guard try await authorizeInsertion(binding.selection, requested) else {
                     throw NotebookTorahFailure.denied
                 }
-                try self.validate(binding, runtime: runtime)
+                try self.validate(binding, runtime: runtime, generation: generation)
                 let requested = try await runtime.verifyTransfer?(requested) ?? requested
-                try self.validate(binding, runtime: runtime)
+                try self.validate(binding, runtime: runtime, generation: generation)
                 let verified = try await NotebookTorahQuoteVerifier.verify(requested, repository: runtime.repository)
-                try self.validate(binding, runtime: runtime)
+                try self.validate(binding, runtime: runtime, generation: generation)
                 let range = try binding.replaceSelection(with: NotebookTorahQuoteVerifier.insertionText(verified))
                 // Native delegate has received the draft edit. Only the original
                 // file owner can report a later durable save or source relation.
@@ -313,11 +342,16 @@ public final class NotebookWorkspaceTorahHost {
         }
     }
 
-    private func validate(_ binding: NotebookWorkspaceEditBinding, runtime: NotebookWorkspaceTorahRuntime) throws {
+    private func validate(_ binding: NotebookWorkspaceEditBinding, runtime: NotebookWorkspaceTorahRuntime,
+                          generation: UInt64) throws {
         try Task.checkCancellation()
-        guard self.binding === binding else { throw NotebookTorahFailure.staleContext }
+        guard self.binding === binding, runtimeGeneration == generation,
+              self.runtime?.repository === runtime.repository else { throw NotebookTorahFailure.staleContext }
         try binding.validate()
         try runtime.validateHost()
+        guard self.binding === binding, runtimeGeneration == generation,
+              self.runtime?.repository === runtime.repository else { throw NotebookTorahFailure.staleContext }
+        try binding.validate()
     }
 
     private func report(_ error: Error) {
