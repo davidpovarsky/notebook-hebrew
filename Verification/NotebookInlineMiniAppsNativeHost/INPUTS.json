@@ -1,0 +1,72 @@
+{
+  "purpose": "Exact original eleven Notebook inline-adapter controls in a real UIKit application test host; not mounted editor or release acceptance",
+  "notebook_base_sha": "401b4711605f8b98896b1261cdc45e6c4fb14e61",
+  "original_hanlin_sha": "4391d7f2cf0325e3a3aa46482e0bbf9829cb8be0",
+  "original_fixture": "Vendor/Hanlin/Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj",
+  "original_fixture_sha256": "9443466ee77dac5545cc112957379ccd1ccc116673571eeac4d767e29b2773a4",
+  "host_route": "Original SwiftUI app source, app target dependency, TEST_HOST/BUNDLE_LOADER and original LLDB TestAction",
+  "signing_route": "Standard Xcode Automatic simulator signing; strict app/test/framework signature admission before unchanged-descriptor launch",
+  "notebook_dynamic_framework_route": "Original main-app resource script and CodeSignOnCopy embedding, with only source paths rebased",
+  "notebook_resource_script": {
+    "path": "Config/notebookkit-resources.sh",
+    "sha256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971"
+  },
+  "test_sources": [
+    {
+      "path": "Vendor/Hanlin/Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
+      "sha256": "5e927de5426a858fc6faebed0556a4b8ede949ef3eb689b1f6d7f6173bf1a20e",
+      "target": "NotebookInlineMiniAppsNativeHost"
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineMiniAppsTests.swift",
+      "sha256": "74182c6ff5ee00bd7b0af0d93eb1fc329167ba1756af7f1cbeb8bdec04f3df76",
+      "target": "NotebookInlineMiniAppsNativeTests"
+    }
+  ],
+  "package_manifests": [
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+      "sha256": "2c2f29909b42cb24b7505a4277786b526a97f988f868e0d88d410c07aa57e6b9"
+    },
+    {
+      "path": "Packages/NotebookKit/Package.swift",
+      "sha256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b"
+    },
+    {
+      "path": "Packages/NotesSyncKit/Package.swift",
+      "sha256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483"
+    },
+    {
+      "path": "Vendor/Hanlin/Packages/HanlinPresentationSDK/Package.swift",
+      "sha256": "5f0f12fa159842b94c624ebe6d3b2ae4f6661fcb371ae250cfeb245d5fc98576"
+    },
+    {
+      "path": "Vendor/Hanlin/Packages/HanlinMiniAppsBridge/Package.swift",
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e"
+    }
+  ],
+  "generated_graph_sha256": "801933c184e7ff534a8a665bc058a93d42ebf499568f3b882e29378126284dc1",
+  "generated_scheme_sha256": "04eed60be74c7cee0b82836f9b56db5f4bf244c562d56c09afba48f599f87eff",
+  "initial_lock": {
+    "source": "Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "sha256": "819ab3a6376679e1264ed11ad0a462455a6e0889705b99f0b9b1d06685477b0f",
+    "pins": 24,
+    "policy": "Original admitted lock; preserve/report any strict resolver discrepancy before compilation"
+  },
+  "expected_test_class": "NotebookInlineMiniAppsTests",
+  "expected_methods": [
+    "testOriginalAuthoringAndIdentityProduceIndependentDocuments",
+    "testForeignNativeDocumentOrInstanceNeverRebindsOriginalPayload",
+    "testUnknownTopLevelAndNestedOriginalFieldsStayOpaque",
+    "testSetOrderIsSemanticButStateArrayOrderAndDuplicateSetMembersArePreserved",
+    "testImportedProfileCannotGrantItselfCapabilitiesOrCatalogs",
+    "testSummaryIsBoundedWhileOriginalPlainTextAndStateRemainComplete",
+    "testNativeStagingErrorRemainsUntilSuccessfulStageOrAuthoritativeReplacement",
+    "testSynchronousNativeReplacementCannotBeOverwrittenByRetiredEmission",
+    "testSynchronousNativeRevocationCannotPublishTheRetiredDocument",
+    "testDefaultActionsAreDeniedAndSuspendedExplicitActionIsFencedOnRevoke",
+    "testFactoryRefusesBeforeMountUntilOriginalLiveMediaPolicyExists"
+  ],
+  "test_status": "NOT_RUN",
+  "factory_activation": false
+}
