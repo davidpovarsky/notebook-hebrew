@@ -65,9 +65,9 @@ public enum NotebookInlineMiniApps {
                                onStagingError: (@MainActor (any Error) -> Void)? = nil) -> NotebookEmbeddedContentFactory {
         { content, _ in
             _ = try validatedDocument(content)
-            // Pinned e3a9 exposes live AsyncImage acquisition but no live media grant boundary.
-            // Do not mount it on arbitrary note content until the original owner's reviewed API
-            // is pinned and supplied here. There is deliberately no Boolean bypass.
+            // The pinned original policy contribution is still awaiting native qualification
+            // and its original owner's API acceptance. Keep the public activation boundary
+            // closed until both are supplied; there is deliberately no Boolean bypass.
             throw NotebookInlineMiniAppError.originalMediaPolicyUnavailable
         }
     }
@@ -248,6 +248,7 @@ private struct NotebookOriginalInlineMiniAppView: View {
 
     var body: some View {
         HanlinRichDocumentView(document: session.document, controller: session.controller,
+                               configuration: .init(mediaPolicy: .bundledOnly),
                                onChange: session.receive, perform: session.perform)
             .allowsHitTesting(!session.isRevoked)
     }
