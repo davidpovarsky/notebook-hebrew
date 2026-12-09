@@ -1,0 +1,45 @@
+{
+  "sourceSHA": "2a49ce0a59645da2131a9e6e91725f01be434021",
+  "executedReason": "Changed native NoteDocument/Workspace/FileOperations lifecycle and duplicate publication; affected original history/file/EditorSDK cases plus new reentry, duplicate and lifecycle controls.",
+  "scope": [
+    "EditorSDKTests",
+    "EditorSDKDraftLifecycleTests",
+    "NotebookEmbeddedContentTests",
+    "NotebookEmbeddedContentDuplicateTests",
+    "NotebookEmbeddedContentLifecycleTests",
+    "NoteDocumentTests",
+    "FileUndoTests",
+    "CopyFileTests",
+    "FileChangeTests",
+    "VersionChangesTests",
+    "VersionHistoryTests"
+  ],
+  "notClaimed": [
+    "actual Hanlin interpreter",
+    "full app UI",
+    "physical device",
+    "release",
+    "root uncommitted composer/background/Undo changes"
+  ],
+  "reused": "Nextcloud original2 exact d72940a result unchanged code; no repeat",
+  "changedFiles": [
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent+Duplicate.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/Files/FileOperations.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/FileWindow.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/MainView.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookWorkspaceExtension.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Undo.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Versions.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/DocumentScreen.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/TouchScene.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentDuplicateTests.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentLifecycleTests.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTests.swift"
+  ],
+  "cacheOwnershipTransfer": "E ACK 2026-12-08T22:32; last root job100998501c79 terminal; root sole writer. B original policy uses separate cache."
+}
