@@ -241,17 +241,28 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         host.workspaceExtension.perform(in: workspace)
         let current = try XCTUnwrap(host.makeLookupPresentation())
         XCTAssertNotEqual(retired.id, current.id)
-        host.lookupQuery = "Replacement typed reference"
+        current.setQuery("Replacement typed reference")
+        current.setSourceID("fixture")
+        XCTAssertEqual(current.query(), "Replacement typed reference")
+        XCTAssertEqual(current.sourceID(), "fixture")
         host.notice = "Replacement lookup status"
+        retired.setQuery("Retired text-field event")
+        retired.setSourceID("retired-provider")
+        retired.resolve()
+        XCTAssertEqual(retired.query(), "", "A retired view cannot read the replacement query")
+        XCTAssertEqual(retired.sourceID(), "")
+        XCTAssertFalse(host.isResolving)
+        XCTAssertTrue(queries.isEmpty, "A queued old Open action cannot dispatch the new query")
         retired.didDismiss() // Real original sheet completion, delivered after replacement.
         retired.cancel() // A late interactive binding callback belongs to the same retired presentation.
         XCTAssertTrue(host.lookupPresented)
         XCTAssertEqual(host.lookupPresentationID, current.id)
         XCTAssertEqual(host.lookupQuery, "Replacement typed reference")
+        XCTAssertEqual(host.selectedSourceID, "fixture")
         XCTAssertEqual(host.notice, "Replacement lookup status")
         XCTAssertEqual(workspace.currentURL, second)
 
-        host.resolve()
+        current.resolve()
         try await until { queries.count == 1 && !host.isResolving }
         current.didDismiss()
         XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1")

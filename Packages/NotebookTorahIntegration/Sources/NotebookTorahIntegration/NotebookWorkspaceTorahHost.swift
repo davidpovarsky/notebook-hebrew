@@ -112,6 +112,11 @@ struct NotebookTorahLookupPresentation: Identifiable {
     let id: UUID
     let didDismiss: @MainActor () -> Void
     let cancel: @MainActor () -> Void
+    let query: @MainActor () -> String
+    let setQuery: @MainActor (String) -> Void
+    let sourceID: @MainActor () -> String
+    let setSourceID: @MainActor (String) -> Void
+    let resolve: @MainActor () -> Void
 }
 
 /// Application composition for the existing NotebookScene. One host borrows
@@ -278,13 +283,32 @@ public final class NotebookWorkspaceTorahHost {
     func makeLookupPresentation() -> NotebookTorahLookupPresentation? {
         guard let id = lookupPresentationID, let binding else { return nil }
         let generation = runtimeGeneration
+        let ownsPresentation: @MainActor () -> Bool = { [weak self, weak binding] in
+            guard let self, let binding else { return false }
+            return self.lookupPresentationID == id && self.binding === binding
+                && self.runtimeGeneration == generation
+        }
         return NotebookTorahLookupPresentation(id: id, didDismiss: { [weak self, weak binding] in
             guard let self, let binding else { return }
             self.lookupDidDismiss(id: id, binding: binding, generation: generation)
-        }, cancel: { [weak self, weak binding] in
-            guard let self, let binding, self.lookupPresentationID == id,
-                  self.binding === binding, self.runtimeGeneration == generation else { return }
+        }, cancel: { [weak self] in
+            guard let self, ownsPresentation() else { return }
             self.dismiss()
+        }, query: { [weak self] in
+            guard let self, ownsPresentation() else { return "" }
+            return self.lookupQuery
+        }, setQuery: { [weak self] value in
+            guard let self, ownsPresentation() else { return }
+            self.lookupQuery = value
+        }, sourceID: { [weak self] in
+            guard let self, ownsPresentation() else { return "" }
+            return self.selectedSourceID
+        }, setSourceID: { [weak self] value in
+            guard let self, ownsPresentation() else { return }
+            self.selectedSourceID = value
+        }, resolve: { [weak self] in
+            guard let self, ownsPresentation() else { return }
+            self.resolve()
         })
     }
 
@@ -476,14 +500,14 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
         NavigationStack {
             Form {
                 if let options = host.runtime?.sourceOptions, !options.isEmpty {
-                    Picker(String(localized: "Source provider", bundle: .module), selection: $host.selectedSourceID) {
+                    Picker(String(localized: "Source provider", bundle: .module), selection: Binding(get: presentation.sourceID, set: presentation.setSourceID)) {
                         ForEach(options) { Text($0.title).tag($0.id) }
                     }
                     .disabled(host.isResolving)
                 }
-                TextField(String(localized: "Reference or book", bundle: .module), text: $host.lookupQuery)
+                TextField(String(localized: "Reference or book", bundle: .module), text: Binding(get: presentation.query, set: presentation.setQuery))
                     .disabled(host.isResolving)
-                    .onSubmit { host.resolve() }
+                    .onSubmit { presentation.resolve() }
                 if let selected = host.runtime?.sourceOptions.first(where: { $0.id == host.selectedSourceID }) {
                     Text(selected.isOnline
                         ? String(localized: "Only this typed reference will be sent to the selected online source.", bundle: .module)
@@ -501,8 +525,8 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
                     Button(String(localized: "Cancel", bundle: .module), role: .cancel) { presentation.cancel() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Open", bundle: .module)) { host.resolve() }
-                        .disabled(host.isResolving || host.lookupQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    Button(String(localized: "Open", bundle: .module)) { presentation.resolve() }
+                        .disabled(host.isResolving || presentation.query().trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
             .frame(minWidth: 320, minHeight: 260)
