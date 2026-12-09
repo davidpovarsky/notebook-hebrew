@@ -5,6 +5,38 @@
 	};
 	"objectVersion" = "56";
 	"objects" = {
+		"936F699FA13383FDFE7CB993" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "88C7C6DB99E76F9F310BB304";
+			"settings" = { "ATTRIBUTES" = ("CodeSignOnCopy", ); };
+		};
+		"C6C1F44695CEC737E6E9F6B6" = {
+			"isa" = "PBXCopyFilesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"dstPath" = "";
+			"dstSubfolderSpec" = "10";
+			"files" = ("936F699FA13383FDFE7CB993", );
+			"name" = "Embed Frameworks";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"1E6FEA379DEC850EE3599BCB" = {
+			"isa" = "PBXShellScriptBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"inputFileListPaths" = ();
+			"inputPaths" = (
+				"$(SRCROOT)/../../../../Config/notebookkit-resources.sh",
+				"$(SRCROOT)/../../../../Packages/NotebookKit/PrivacyInfo.xcprivacy",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/NotebookKit_NotebookKit.bundle",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/SwiftMath_SwiftMath.bundle",
+			);
+			"name" = "NotebookKit's resources";
+			"outputFileListPaths" = ();
+			"outputPaths" = ("$(DERIVED_FILE_DIR)/notebookkit-resources.stamp", );
+			"runOnlyForDeploymentPostprocessing" = "0";
+			"shellPath" = "/bin/sh";
+			"shellScript" = "\"$SRCROOT/../../../../Config/notebookkit-resources.sh\"\n";
+		};
 		"7640C3398B9A6AF0A0B62881" = {
 			"isa" = "PBXGroup";
 			"children" = ("43BCD5ECAEC840C3DA97E5CA", "387916457AB18BC722950961", );
@@ -129,6 +161,7 @@
 			"buildSettings" = {
 				"PRODUCT_NAME" = "NotebookTorahNativeHost";
 				"PRODUCT_MODULE_NAME" = "NotebookTorahNativeHost";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "NO";
 				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.notebook.torah-native-host-ios.f19b6fc7";
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"CODE_SIGN_STYLE" = "Automatic";
@@ -149,6 +182,7 @@
 			"buildSettings" = {
 				"PRODUCT_NAME" = "NotebookTorahNativeHost";
 				"PRODUCT_MODULE_NAME" = "NotebookTorahNativeHost";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "NO";
 				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.notebook.torah-native-host-ios.f19b6fc7";
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"CODE_SIGN_STYLE" = "Automatic";
@@ -169,7 +203,7 @@
 		"05D2D95C111B4FCF8C109DFD" = {
 			"isa" = "PBXNativeTarget";
 			"buildConfigurationList" = "CC4E93429CA3E71B313A3384";
-			"buildPhases" = ("1B95E45243183D63CA4ACED3", "4505BFED806651FF660E9572", "2D52C076A426084D71CA4AFC", );
+			"buildPhases" = ("1B95E45243183D63CA4ACED3", "4505BFED806651FF660E9572", "2D52C076A426084D71CA4AFC", "1E6FEA379DEC850EE3599BCB", "C6C1F44695CEC737E6E9F6B6", );
 			"buildRules" = ();
 			"dependencies" = ();
 			"name" = "NotebookTorahNativeHost";
