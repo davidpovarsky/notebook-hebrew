@@ -31,7 +31,7 @@
     },
     {
       "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj/project.pbxproj",
-      "sha256": "0cad703beb9f36eb7cb35c990fd9d87b18ecf7acc886c040011957ce05e410ed"
+      "sha256": "e41038f6584bac3241943c63a3dbffd1d93ed559558db860fc562e80a1460a5e"
     },
     {
       "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookTorahNativeHost.xcscheme",
@@ -43,8 +43,37 @@
     },
     {
       "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/README.md",
-      "sha256": "e5b64daf7bb9afc21e44101e5a53d667ac1d49f77c27a39df1513e33b696df21"
+      "sha256": "094492712896cd1beb673ef1a6890051d4423e269e2b59f4d38eaba0922d98b4"
+    },
+    {
+      "path": "Config/notebookkit-resources.sh",
+      "sha256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971"
+    },
+    {
+      "path": "Config/Shared.xcconfig",
+      "sha256": "15b19743d6fc4e330e8ca676b8d10803b7bbd0699a89772a5e619f2ea1d19bb6"
     }
   ],
-  "providerData": "Unchanged explicit repository data fixtures; no live-provider acceptance"
+  "providerData": "Unchanged explicit repository data fixtures; no live-provider acceptance",
+  "originalEmbedding": {
+    "sourceProject": "Notebook.xcodeproj/project.pbxproj",
+    "resourcePhase": "F10000000000000000000115",
+    "embedPhase": "F10000000000000000000114",
+    "order": [
+      "Sources",
+      "Frameworks",
+      "Resources",
+      "NotebookKit resources",
+      "CodeSignOnCopy Embed Frameworks"
+    ],
+    "resourceScript": "Config/notebookkit-resources.sh",
+    "resourceScriptSHA256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971",
+    "originalBuildConfiguration": "Config/Shared.xcconfig",
+    "originalBuildConfigurationSHA256": "15b19743d6fc4e330e8ca676b8d10803b7bbd0699a89772a5e619f2ea1d19bb6",
+    "resourceBuildSetting": "ENABLE_USER_SCRIPT_SANDBOXING=NO matches original Shared.xcconfig; no runtime or OS permissions changed",
+    "decodedShellCommand": "\"$SRCROOT/../../../../Config/notebookkit-resources.sh\"\n",
+    "decodedCommandMatchesOriginalAfterPathRebase": true,
+    "generatedAppIntents": "Required original generated extract.actionsdata/extract.packagedata; never synthesized",
+    "signatureGate": "Strict app + embedded NotebookKit.framework + XCTest; NOT_RUN"
+  }
 }

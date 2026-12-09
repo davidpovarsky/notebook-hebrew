@@ -35,3 +35,24 @@ or substituted assertions are allowed.
 Current iOS graph, build, signatures and all six scenarios: NOT_RUN.
 No live corpus, source service, production Inspector visual, physical-device,
 full app, shared-AI or release acceptance is claimed by this fixture.
+
+## Original dynamic framework and resources
+
+The fixture follows the original main app's NotebookKit resource phase and
+CodeSignOnCopy Embed Frameworks phase, in that order. It invokes the SAME
+Config/notebookkit-resources.sh bytes, with only the project-relative path
+rebased. The original script requires and copies the real generated AppIntents
+metadata, moves the actual NotebookKit and SwiftMath resource bundles, and
+copies the original privacy manifest before the embedded framework is signed.
+
+The app target uses the original resource-build script setting from
+Config/Shared.xcconfig. It does not import production bundle identifiers,
+App Groups, runtime entitlements or signing exceptions. The source script is
+unchanged. The serialized phase command was decoded and compared with the
+original command after path rebasing, including its real trailing newline.
+
+Native admission must verify the strict app, embedded NotebookKit framework
+and XCTest signatures; real resource bundles, privacy manifest and generated
+AppIntents metadata; the unmodified descriptor; and original dependency pins.
+These are required gates, not claimed results. Graph/build/runtime remain
+NOT_RUN for this source.
