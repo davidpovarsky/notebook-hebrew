@@ -131,6 +131,11 @@ def generate():
                           and original_objects[x].get("name") == "NotebookKit's resources")
     resource = deepcopy(resource_phase)
     resource["inputPaths"] = [x.replace("$(SRCROOT)/", "$(SRCROOT)/../../") for x in resource["inputPaths"]]
+    # The original parser preserves the PBX quoted-string newline escape.
+    # Feed the serializer an actual newline so Xcode executes the original
+    # command, not a path with a literal trailing "n".
+    assert resource["shellScript"].endswith("\\n")
+    resource["shellScript"] = resource["shellScript"][:-2] + "\n"
     resource["shellScript"] = resource["shellScript"].replace("$SRCROOT/Config/", "$SRCROOT/../../Config/")
     resource_id = identifier("original-notebook-resource-phase")
     objects[resource_id] = resource

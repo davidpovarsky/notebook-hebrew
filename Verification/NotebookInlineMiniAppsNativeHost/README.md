@@ -59,3 +59,7 @@ closed admission boundary. It does not enable the factory or prove mounted inlin
 rendering, real user document persistence, full Notebook UX, physical devices,
 shared storage, network providers or release acceptance. The existing source test
 that requires originalMediaPolicyUnavailable remains unchanged and must pass.
+
+## Preserved fixture build failure
+
+The first actual BFT at cb026046 exited65 before any original case executed. The original PBX parser preserves a quoted newline escape; the fixture serialized that escape again and produced a shell path ending in resources.shn. The generator now normalizes only that copied command escape before using the original serializer. Its resulting serialized PBX command is byte-identical to the original main-app command after the required source-path rebase. The resource script, all original resource/App Intents checks, signing route, implementation and eleven test methods remain unchanged. The raw failure and generated-script digest are recorded in Evidence/Fixture-Shell-Newline-20261209.json. A native retry remains required; source correction alone is not PASS.
