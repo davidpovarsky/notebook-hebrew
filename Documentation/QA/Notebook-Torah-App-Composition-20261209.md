@@ -1,7 +1,7 @@
 # Original Torah Inspector in Notebook — application composition
 
 Source baseline before composition: `464500535974492dfb7ca86b049dd598ea2a305f`.
-This is an integration candidate. Native app/provider/UI acceptance is NOT_RUN.
+This is an integration candidate. Exact806 compilation passed; actual app launch/provider/UI acceptance is NOT_RUN.
 
 ## Application behavior
 
@@ -46,7 +46,7 @@ resolver result below now freezes the new application graph.
 | --- | --- |
 | Focused source/graph review | Two original actions, separate bindings and original provider composition; no alternative engine |
 | Actual application dependency resolution | PASS at0aec7c4e: raw exit0,27 exact clean checkout identities; all prior24 records unchanged |
-| Actual application compilation | NOT_RUN for the newly frozen27-pin graph |
+| Actual application compilation | PASS at80630aa1: raw exit0, original27 pins, normal simulator signatures and resources |
 | Original macOS ownership six | FAIL at847d31a: six foreground preconditions failed; substantive cases not qualified |
 | Original iOS ownership companion | Separate pending gate; cannot relabel macOS failures |
 | Real Sefaria lookup, Inspector presentation and citation insertion | NOT_RUN in the integrated application |
@@ -90,3 +90,35 @@ source-bound evidence directory. This commit admits the actual generated lock
 for the next clean native compile; it does not turn earlier401/732 build evidence
 into acceptance of this newer app composition. No native UI, provider request,
 renderer activation or distribution occurred in the resolver.
+
+
+## Exact806 signed application compilation
+
+The resolved composition was frozen at `80630aa1c4f958004445bf492bfed22c3c5218a3`
+and built in the original Mac1 Aqua/gui501 context with process-scoped
+Xcode27.2 (27B52). Actual managed xcodebuild exited0 in157.931s; the complete
+run closed at03:18:27Z. No resolver rerun, source substitution or disabled
+signing override was used. All3393 recorded source entries, six original
+symlinks, the literal27-pin lock and27 clean checkout identities stayed unchanged.
+
+Root independently checked all18 mirrored raw receipts by size/SHA256, the
+actual command and exit, identical before/after recorded checkouts, six strict
+simulator signature verifications (app, original NotebookKit and four extensions),
+deep verification and the458-file retained product. Original generated AppIntents
+match the embedded bytes; original privacy/resources and actual single-scene
+Info.plist were verified. No runtime permission setting was relaxed.
+
+Executable SHA256: `12627169df58dce631ab3bf5492a5b3b3aad40ee7bc36ea9f471c6efdbf9489a`.
+RUN SHA256: `40960c00d4d83fb75b904632b7bf2ee97a75eca517167217a4da8570897199c4`.
+Raw build log SHA256: `8112c18991e41234d258f3986ae16b9680d9b280adc878671c522b5bd383cd07`.
+Compact original receipts and a separate root review are under
+`Evidence/Notebook-Torah-App-Build-20261209`. Full raw log/source/xcresult remain
+in their recorded evidence locations. The original metadata-preserving retained
+app copy was rechecked against458 file bytes/modes and all signatures. Its
+encrypted archive has not yet been uploaded.
+
+This qualifies compilation and ordinary simulator signing for exact806 only.
+The1.5.2/2026120702 values are unchanged test-product metadata, not a release.
+Actual app launch, visible Inspector/provider behavior, MiniApps routing and
+mounted persistence remain separate gates. No product/main ref or TestFlight
+version was changed.
