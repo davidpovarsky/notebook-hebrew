@@ -1,0 +1,42 @@
+{
+  "purpose": "Six real native Workspace ownership cases in a standard macOS application-hosted XCTest lifecycle; no app/product/provider acceptance",
+  "sourceBase": "de63c1bbba4cd6d4484460ed271c986873255104",
+  "fixtureOnlyChanges": "Standard SwiftUI macOS application host, actual NSApplication.isRunning requirement and original load readiness; substantive six scenario assertions unchanged",
+  "packageManifestSHA256": "718406a5d29904902c92aa4eacd7d0764e448600a1faa6c6f37154eb459ededf",
+  "originalProviderSHA": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+  "inspectorSHA": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "lockSeedSHA256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189",
+  "lockAdmission": "NOT_RUN in Xcode; retain only exact accepted seven pins",
+  "appHost": "NSApplication lifecycle from standard SwiftUI App; TEST_HOST/BUNDLE_LOADER point to the actual macOS application executable",
+  "nativeStatus": "NOT_RUN",
+  "testMethodCount": 6,
+  "originalNine": "Byte-identical session cases; existing native01 PASS is retained",
+  "files": [
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/macOS/NotebookTorahNativeHost.swift",
+      "sha256": "3b9efc23b1f8fbc5a47c9d8f825235224235b36ca9da5892dfeb0af30684643f"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+      "sha256": "1a77e05d7f6b9ae4703a376740ffa3bac11739f30599e102973a5147c16a9e78"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/macOS/NotebookTorahNativeHost.xcodeproj/project.pbxproj",
+      "sha256": "694478b34219c8ff90714745feed95fa3cb8493079069293a176e362520053f0"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/macOS/NotebookTorahNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookTorahNativeHost.xcscheme",
+      "sha256": "ffd19fdce5e33061af7ad7585ea954cc226242f3add9be0eb9764c1fb126c926"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/macOS/NotebookTorahNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189"
+    }
+  ],
+  "nativeLaunchRoute": {
+    "source": "Notebook.xcodeproj/xcshareddata/xcschemes/Notebook.xcscheme",
+    "sourceSHA256": "3fbbc90d2ad1c083f05d7fac0e295f9aa033ab313ca6ce007be941deb58aa876",
+    "selectedDebuggerIdentifier": "Xcode.DebuggerFoundation.Debugger.LLDB",
+    "selectedLauncherIdentifier": "Xcode.DebuggerFoundation.Launcher.LLDB"
+  }
+}
