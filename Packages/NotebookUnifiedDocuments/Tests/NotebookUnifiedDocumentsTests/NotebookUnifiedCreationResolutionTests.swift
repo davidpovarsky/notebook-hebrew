@@ -187,6 +187,31 @@ final class NotebookUnifiedCreationResolutionTests: XCTestCase {
         XCTAssertEqual(value.fixture.creationCalls.count, 1)
     }
 
+    func testOriginalRetiredSessionRefusalRestoresAdapterAndKeepsRecoveryOwnership() async throws {
+        let value = try prepare()
+        try await attemptAdvanced(value)
+        let reserved = try XCTUnwrap(value.editor.draft)
+        let acknowledgement = try XCTUnwrap(value.storage.lastAcknowledgement)
+        try value.editor.markCommittedWithoutOwnership(operationID: value.operation,
+            documentID: reserved.documentID, projectionID: reserved.projectionID,
+            receipt: acknowledgement.nativeResponse)
+        XCTAssertTrue(value.editor.hasPendingRecovery)
+        XCTAssertFalse(value.editor.hasUnacknowledgedCreation,
+                       "The original retirement API records authored commitment without current ownership")
+        XCTAssertThrowsError(try value.storage.resolveCommittedCreation(in: value.editor)) {
+            XCTAssertEqual($0 as? NotebookEditorError, .recoveryRequired)
+        }
+        XCTAssertTrue(value.storage.hasUnresolvedCreation)
+        XCTAssertNil(value.storage.currentSnapshot)
+        XCTAssertNil(value.editor.document)
+        XCTAssertTrue(value.editor.hasPendingRecovery)
+        XCTAssertEqual(value.editor.pendingCreateRequest?.operationID, value.operation)
+        XCTAssertEqual(value.editor.committedWithoutOwnership?.receipt, acknowledgement.nativeResponse)
+        XCTAssertEqual(value.editor.source, value.seed)
+        XCTAssertEqual(value.fixture.creationCalls.count, 1)
+        XCTAssertTrue(value.fixture.applyCalls.isEmpty)
+    }
+
     func testRegistrationReentrancyCannotResolveWhileOriginalCreateIsInFlight() async throws {
         let value = try prepare()
         try await attemptAdvanced(value)
