@@ -163,12 +163,23 @@ public final class NotebookWorkspaceTorahHost {
         self.runtime = runtime
     }
 
-    /// Default app composition: the original online source reader, instantiated
-    /// once without issuing a request. A caller-installed shared owner is kept.
-    public func installSefariaIfNeeded() throws {
+    /// The original online source reader is retained once without issuing a
+    /// request. Default capabilities are public-source browsing only. The app
+    /// supplies its real native insertion authority and canonical AI capability
+    /// at first installation; an existing caller-installed owner is preserved.
+    public func installSefariaIfNeeded(
+        configuration: TorahInspectorConfiguration = .init(),
+        additionalAuthority: NotebookWorkspaceTorahRuntime.ValidateHost? = nil,
+        authorizeInsertion: NotebookWorkspaceTorahRuntime.AuthorizeInsertion? = nil,
+        makeAI: @escaping NotebookWorkspaceTorahRuntime.MakeAI = { _ in nil },
+        onDraftInsertion: @escaping NotebookWorkspaceTorahRuntime.OnDraftInsertion = { _, _, _ in }
+    ) throws {
         guard runtime == nil else { return }
         let owner = try NotebookSefariaSourceOwner()
-        install(owner.runtime())
+        install(owner.runtime(configuration: configuration,
+                              additionalAuthority: additionalAuthority,
+                              authorizeInsertion: authorizeInsertion,
+                              makeAI: makeAI, onDraftInsertion: onDraftInsertion))
         originalSefariaOwner = owner
     }
 
