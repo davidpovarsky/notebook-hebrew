@@ -11,6 +11,12 @@
     "path": "Config/notebookkit-resources.sh",
     "sha256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971"
   },
+  "notebook_resource_build_context": {
+    "path": "Config/Shared.xcconfig",
+    "sha256": "15b19743d6fc4e330e8ca676b8d10803b7bbd0699a89772a5e619f2ea1d19bb6",
+    "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
+    "scope": "Original build-phase setting only; no runtime boundary change; verify actual app build settings before compilation"
+  },
   "test_sources": [
     {
       "path": "Vendor/Hanlin/Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
@@ -24,7 +30,7 @@
     },
     {
       "path": "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift",
-      "sha256": "51fafab9491cab4c98775a98ab3cb6552ac48d604847b2aaaa957da2d8fe4aea",
+      "sha256": "41be872dffcd27250f302071711e9ac9f52ab7d4b1389efe0370a95ebe298065",
       "target": "NotebookMountedMiniAppsNativeTests"
     }
   ],
@@ -50,7 +56,7 @@
       "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e"
     }
   ],
-  "generated_graph_sha256": "6d42f2343b957312e753f980794d8f30dade1cf29085316121db0ffdd765871b",
+  "generated_graph_sha256": "c4136f34899deca5c10e1692862aef53c955744460f834ef60686a50a9f7c7ed",
   "generated_scheme_sha256": "95e585df1d5d2b190afa54d206c4d8c3c1838fa0f5554c3abd9887e5dbea146d",
   "initial_lock": {
     "source": "Verification/NotebookInlineMiniAppsNativeHost/NotebookInlineMiniAppsNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
@@ -83,7 +89,7 @@
       "id": "mounted_editor_3",
       "class": "NotebookMountedEditorMiniAppsTests",
       "source": "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift",
-      "sha256": "51fafab9491cab4c98775a98ab3cb6552ac48d604847b2aaaa957da2d8fe4aea",
+      "sha256": "41be872dffcd27250f302071711e9ac9f52ab7d4b1389efe0370a95ebe298065",
       "methods": [
         "testTwoOriginalInlineInputsPersistBetweenParagraphsAndReopenWithIndependentState",
         "testOriginalMountedInputsRemainIsolatedAcrossNativeDocumentsAndWindows",
