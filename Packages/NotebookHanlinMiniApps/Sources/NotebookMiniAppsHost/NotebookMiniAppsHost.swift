@@ -44,6 +44,11 @@ public final class NotebookMiniAppsHost {
             })
     }
 
+    fileprivate func close(_ composer: NotebookMiniAppComposer) {
+        guard self.composer === composer else { return }
+        self.composer = nil
+    }
+
     private func open(_ result: Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>) {
         do {
             guard composer == nil, let workspace else { throw NotebookWorkspaceEditError.noActiveNote }
@@ -67,7 +72,7 @@ private struct NotebookMiniAppsRoot: View {
             .onAppear { host.attach(workspace) }
             .sheet(item: $host.composer) { composer in
                 NotebookMiniAppComposerView(composer: composer) {
-                    host.composer = nil
+                    host.close(composer)
                 }
             }
             .alert(String(localized: "Mini App Unavailable", bundle: .module), isPresented: $host.showsOpenError) {
@@ -80,7 +85,8 @@ private struct NotebookMiniAppsRoot: View {
 
 /// The draft retains the captured original editor capability. A successful
 /// insertion retires it immediately, so a failed save can retry without inserting
-/// the same instance twice. The draft stays visible until native persistence ACK.
+/// the same instance twice. Normal dismissal waits for native persistence ACK;
+/// an explicit return after insertion leaves recovery with the original note.
 @MainActor @Observable
 fileprivate final class NotebookMiniAppComposer: Identifiable {
     let id = UUID()
@@ -138,11 +144,19 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
         }
     }
 
-    func discard() {
+    func returnToNote() -> Bool {
+        // The payload already belongs to the original native draft. This exit
+        // permits its existing conflict/recovery UI; it is not a durability ACK.
+        inserted && !isSaving
+    }
+
+    @discardableResult
+    func discard() -> Bool {
         // Once inserted, the existing native note owns the draft and recovery.
         // There is no second delete/rollback path in this consumer.
-        guard !inserted, !isSaving else { return }
+        guard !inserted, !isSaving else { return false }
         binding.invalidate()
+        return true
     }
 }
 
@@ -168,7 +182,9 @@ private struct NotebookMiniAppComposerView: View {
                 .padding()
                 .disabled(composer.isSaving || composer.inserted)
                 if composer.showsSaveError {
-                    Text(String(localized: "Your changes could not be saved. Keep this window open and try again.", bundle: .module))
+                    Text(composer.inserted
+                        ? String(localized: "Your mini app is in this note’s draft. Return to the note to resolve the save problem.", bundle: .module)
+                        : String(localized: "Your changes could not be saved. Keep this window open and try again.", bundle: .module))
                         .foregroundStyle(.red)
                         .padding()
                         .accessibilityIdentifier("notebook-miniapp-save-error")
@@ -177,14 +193,24 @@ private struct NotebookMiniAppComposerView: View {
             .navigationTitle(String(localized: "Add Mini App", bundle: .module))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "Cancel", bundle: .module)) {
-                        if composer.hasDraft { confirmsDiscard = true }
-                        else { composer.discard(); close() }
+                    if composer.inserted {
+                        Button(String(localized: "Return to Note", bundle: .module)) {
+                            if composer.returnToNote() { close() }
+                        }
+                        .disabled(composer.isSaving)
+                        .accessibilityIdentifier("notebook-miniapp-return-to-note")
+                    } else {
+                        Button(String(localized: "Cancel", bundle: .module)) {
+                            if composer.hasDraft { confirmsDiscard = true }
+                            else if composer.discard() { close() }
+                        }
+                        .disabled(composer.isSaving)
                     }
-                    .disabled(composer.isSaving || composer.inserted)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Insert", bundle: .module)) {
+                    Button(composer.inserted
+                        ? String(localized: "Retry Saving", bundle: .module)
+                        : String(localized: "Insert", bundle: .module)) {
                         Task { @MainActor in
                             if await composer.save() { close() }
                         }
@@ -198,8 +224,7 @@ private struct NotebookMiniAppComposerView: View {
         .interactiveDismissDisabled(true)
         .confirmationDialog(String(localized: "Discard this mini app?", bundle: .module), isPresented: $confirmsDiscard) {
             Button(String(localized: "Discard", bundle: .module), role: .destructive) {
-                composer.discard()
-                close()
+                if composer.discard() { close() }
             }
             Button(String(localized: "Keep Editing", bundle: .module), role: .cancel) {}
         }
