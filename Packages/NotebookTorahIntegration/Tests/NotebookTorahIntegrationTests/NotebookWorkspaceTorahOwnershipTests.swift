@@ -14,9 +14,16 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
     private var workspaces: [Workspace] = []
     private var windows: [NSWindow] = []
     private var hosts: [NotebookWorkspaceTorahHost] = []
+    private var originalActivationPolicy: NSApplication.ActivationPolicy?
 
     override func setUp() async throws {
-        _ = NSApplication.shared
+        let application = NSApplication.shared
+        originalActivationPolicy = application.activationPolicy()
+        print("Notebook Torah XCTest activation policy before window: \(application.activationPolicy().rawValue)")
+        // This command-line XCTest host must become a normal AppKit application.
+        // The production binding still requires the actual foreground window.
+        XCTAssertTrue(application.setActivationPolicy(.regular))
+        XCTAssertEqual(application.activationPolicy(), .regular)
     }
 
     override func tearDown() async throws {
@@ -26,6 +33,9 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         for window in windows { window.close() }
         await NoteDocument.allWritten()
         for folder in folders { try? FileManager.default.removeItem(at: folder) }
+        if let originalActivationPolicy {
+            XCTAssertTrue(NSApplication.shared.setActivationPolicy(originalActivationPolicy))
+        }
     }
 
     private func until(_ condition: () -> Bool, file: StaticString = #filePath, line: UInt = #line) async throws {
@@ -59,6 +69,7 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         window.makeKeyAndOrderFront(nil)
         NSApplication.shared.activate(ignoringOtherApps: true)
         try await until { NSApplication.shared.isActive && window.isVisible }
+        print("Notebook Torah XCTest foreground: \(NSApplication.shared.isActive), visible: \(window.isVisible)")
         XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
         workspace.editor.textView.setSelectedRange(NSRange(location: 0, length: 8))
         XCTAssertEqual(try workspace.captureNativeSelection().selection.selectedText, "Private ")
