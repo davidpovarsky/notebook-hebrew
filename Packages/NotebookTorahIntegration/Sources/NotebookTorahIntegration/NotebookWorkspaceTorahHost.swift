@@ -105,6 +105,15 @@ public struct NotebookWorkspaceTorahRuntime {
     }
 }
 
+/// The completion belongs to one original native lookup presentation. It does
+/// not grant source/document authority and cannot retire a replacement binding.
+@MainActor
+struct NotebookTorahLookupPresentation: Identifiable {
+    let id: UUID
+    let didDismiss: @MainActor () -> Void
+    let cancel: @MainActor () -> Void
+}
+
 /// Application composition for the existing NotebookScene. One host borrows
 /// Workspace's actual controller; no NotebookEditorSession is constructed here.
 @MainActor @Observable
@@ -115,6 +124,7 @@ public final class NotebookWorkspaceTorahHost {
     public var selectedTool: TorahStudyToolID = .commentaries
     public var selectedDetent: TorahInspectorSheetDetent = .medium
     public var lookupPresented = false
+    private(set) var lookupPresentationID: UUID?
     public var lookupQuery = ""
     public var selectedSourceID = ""
     public private(set) var isResolving = false
@@ -183,6 +193,7 @@ public final class NotebookWorkspaceTorahHost {
         binding?.invalidate()
         binding = nil
         selection = nil
+        lookupPresentationID = nil
         lookupPresented = false
         resolvedLookupSource = nil
     }
@@ -217,6 +228,7 @@ public final class NotebookWorkspaceTorahHost {
             self.binding = binding
             lookupQuery = "" // Selected note text is not sent to any service on mount.
             selectedSourceID = runtime.sourceOptions.first?.id ?? ""
+            lookupPresentationID = id
             lookupPresented = true
             actionID = nil
         } catch {
@@ -261,20 +273,39 @@ public final class NotebookWorkspaceTorahHost {
         }
     }
 
-    /// Open the original Inspector only after the lookup sheet actually closed.
-    /// A canceled lookup retires its original native selection and queued read.
-    func lookupDidDismiss() {
-        guard let source = resolvedLookupSource, let binding, let runtime else {
+    /// Capture once for the actual native sheet. A later onDismiss or interactive
+    /// cancel must carry this presentation's binding, not read the current one.
+    func makeLookupPresentation() -> NotebookTorahLookupPresentation? {
+        guard let id = lookupPresentationID, let binding else { return nil }
+        let generation = runtimeGeneration
+        return NotebookTorahLookupPresentation(id: id, didDismiss: { [weak self, weak binding] in
+            guard let self, let binding else { return }
+            self.lookupDidDismiss(id: id, binding: binding, generation: generation)
+        }, cancel: { [weak self, weak binding] in
+            guard let self, let binding, self.lookupPresentationID == id,
+                  self.binding === binding, self.runtimeGeneration == generation else { return }
+            self.dismiss()
+        })
+    }
+
+    /// Open the original Inspector only after this lookup sheet actually closed.
+    /// A canceled lookup retires only its original native selection and read.
+    private func lookupDidDismiss(id: UUID, binding: NotebookWorkspaceEditBinding, generation: UInt64) {
+        guard lookupPresentationID == id, self.binding === binding,
+              runtimeGeneration == generation, let runtime else { return }
+        guard let source = resolvedLookupSource else {
             dismiss()
             return
         }
         resolvedLookupSource = nil
-        let generation = runtimeGeneration
         do {
             try validate(binding, runtime: runtime, generation: generation)
+            guard lookupPresentationID == id else { return }
+            lookupPresentationID = nil
             selection = source
         } catch {
-            guard self.binding === binding, runtimeGeneration == generation else { return }
+            guard lookupPresentationID == id, self.binding === binding,
+                  runtimeGeneration == generation else { return }
             report(error)
         }
     }
@@ -379,13 +410,31 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
     @Bindable var host: NotebookWorkspaceTorahHost
     let workspace: Workspace
     @Environment(\.scenePhase) private var scenePhase
+    @State private var presentedLookup: NotebookTorahLookupPresentation?
+    @State private var lookupIsPresented = false
+    @State private var lookupHasAppeared = false
 
     @ViewBuilder
     func body(content: Content) -> some View {
         inspector(content)
-            .sheet(isPresented: $host.lookupPresented, onDismiss: host.lookupDidDismiss) {
-                lookup
+            .sheet(isPresented: Binding(get: { lookupIsPresented }, set: { value in
+                if !value && host.lookupPresented { presentedLookup?.cancel() }
+                lookupIsPresented = value
+            }), onDismiss: finishLookupPresentation) {
+                if let presentation = presentedLookup {
+                    lookup(for: presentation)
+                        .disabled(presentation.id != host.lookupPresentationID)
+                        .onAppear {
+                            guard presentedLookup?.id == presentation.id else { return }
+                            lookupHasAppeared = true
+                            synchronizeLookupPresentation()
+                        }
+                }
             }
+            .onChange(of: host.lookupPresentationID, initial: true) { _, _ in
+                synchronizeLookupPresentation()
+            }
+            .onChange(of: host.lookupPresented) { _, _ in synchronizeLookupPresentation() }
             .alert(String(localized: "Torah Sources", bundle: .module), isPresented: Binding(get: { host.notice != nil },
                 set: { if !$0 { host.notice = nil } })) {
                     Button(String(localized: "OK", bundle: .module), role: .cancel) { host.notice = nil }
@@ -399,7 +448,31 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
             .onDisappear { host.dismiss() }
     }
 
-    private var lookup: some View {
+    private func synchronizeLookupPresentation() {
+        if let presentedLookup {
+            // Retain the actual completion until native onDismiss. If an
+            // opening is retired before its first appearance, let it appear
+            // and then close so the native completion is not lost entirely.
+            if lookupHasAppeared && (!host.lookupPresented || presentedLookup.id != host.lookupPresentationID) {
+                lookupIsPresented = false
+            }
+        } else if host.lookupPresented, let presentation = host.makeLookupPresentation() {
+            presentedLookup = presentation
+            lookupHasAppeared = false
+            lookupIsPresented = true
+        }
+    }
+
+    private func finishLookupPresentation() {
+        guard let presentation = presentedLookup else { return }
+        presentedLookup = nil
+        lookupHasAppeared = false
+        lookupIsPresented = false
+        presentation.didDismiss()
+        synchronizeLookupPresentation()
+    }
+
+    private func lookup(for presentation: NotebookTorahLookupPresentation) -> some View {
         NavigationStack {
             Form {
                 if let options = host.runtime?.sourceOptions, !options.isEmpty {
@@ -425,7 +498,7 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
             .navigationTitle(String(localized: "Torah Source", bundle: .module))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "Cancel", bundle: .module), role: .cancel) { host.dismiss() }
+                    Button(String(localized: "Cancel", bundle: .module), role: .cancel) { presentation.cancel() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Open", bundle: .module)) { host.resolve() }
