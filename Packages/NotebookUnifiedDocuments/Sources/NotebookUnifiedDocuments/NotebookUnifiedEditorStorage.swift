@@ -57,6 +57,7 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
     private var pending: Pending?
     private var committedResolution: Capture?
     private var pendingCreation: NotebookEditorCreateRequest?
+    private var committedCreationResolution: Capture?
     private var isBusy = false
 
     private struct Capture {
@@ -244,8 +245,21 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
                 try await self.registerReference(result.snapshot.reference)
             }
             try requireCurrent()
+            latestObservedSnapshot = result.snapshot
+            if request.reservedDocumentID != nil,
+               !Self.exact(next.document.source, request.source)
+                || !Self.exact(next.document.title, request.title)
+                || next.document.syntax != request.syntax {
+                // The original reserved draft still owns its uncertain creation. Keep
+                // both sides pending until the host explicitly chooses how to retain
+                // that draft alongside the separately proven current native content.
+                committedCreationResolution = next
+                throw NotebookUnifiedEditorError.committedButAdvanced(
+                    operationID: request.operationID, currentRevision: result.snapshot.nativeVersion)
+            }
             capture = next
             pendingCreation = nil
+            committedCreationResolution = nil
             return next.document
         } catch {
             // A host registration/readback error follows a validated authored native ACK.
@@ -450,6 +464,44 @@ public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
         try requireCurrent()
         return Capture(snapshot: snapshot, projection: projection,
                        document: document, capabilities: capabilities)
+    }
+
+    /// Reconciles a reserved creation whose original historical receipt already names
+    /// newer native content. The original editor owns the explicit draft policy; this
+    /// method performs no native write and never grants authority or retries creation.
+    public func resolveCommittedCreation(in session: NotebookEditorSession,
+                                         draftPolicy: NotebookEditorCommittedDraftPolicy = .keepLocalDraft) throws {
+        try requireCurrent()
+        guard !isBusy else { throw NotebookUnifiedEditorError.busy }
+        guard let operation = pendingCreation, operation.reservedDocumentID != nil,
+              let next = committedCreationResolution,
+              let editorRequest = session.pendingCreateRequest,
+              Self.sameCreation(operation, editorRequest),
+              let acknowledgement = lastAcknowledgement,
+              acknowledgement.operationID == operation.operationID,
+              acknowledgement.document.logicalID == operation.operationID,
+              acknowledgement.document.scope == client.scope,
+              acknowledgement.document == next.snapshot.reference,
+              acknowledgement.strength == .historicalCreation,
+              acknowledgement.observedEditorVersion == next.snapshot.nativeVersion,
+              !acknowledgement.nativeResponse.isEmpty else {
+            throw NotebookEditorError.invalidCommittedResolution
+        }
+        // Publish adapter state before the original synchronous resolution event.
+        // A session refusal restores the exact adapter capture and pending creation.
+        let previous = capture
+        capture = next
+        pendingCreation = nil
+        committedCreationResolution = nil
+        do {
+            try session.resolveCommittedCreation(operationID: operation.operationID,
+                currentDocument: next.document, draftPolicy: draftPolicy)
+        } catch {
+            capture = previous
+            pendingCreation = operation
+            committedCreationResolution = next
+            throw error
+        }
     }
 
     /// Explicit host reconciliation for a historical commit followed by a newer native
