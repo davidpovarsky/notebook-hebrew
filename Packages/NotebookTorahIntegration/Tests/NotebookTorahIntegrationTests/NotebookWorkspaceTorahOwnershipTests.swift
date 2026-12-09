@@ -14,23 +14,13 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
     private var workspaces: [Workspace] = []
     private var windows: [NSWindow] = []
     private var hosts: [NotebookWorkspaceTorahHost] = []
-    private var originalActivationPolicy: NSApplication.ActivationPolicy?
-    private static var didFinishLaunching = false
-
     override func setUp() async throws {
         let application = NSApplication.shared
-        originalActivationPolicy = application.activationPolicy()
-        print("Notebook Torah XCTest activation policy before window: \(application.activationPolicy().rawValue)")
-        // This command-line XCTest host must become a normal AppKit application.
-        // The production binding still requires the actual foreground window.
-        XCTAssertTrue(application.setActivationPolicy(.regular))
+        // XCTest is injected into the dedicated native macOS application.
+        // Its real NSApplication.run loop must own activation and event delivery.
+        XCTAssertTrue(application.isRunning, "Run the NotebookTorahNativeHost scheme in the GUI session")
         XCTAssertEqual(application.activationPolicy(), .regular)
-        if !Self.didFinishLaunching {
-            // XCTest owns the event loop instead of NSApplication.run(), which
-            // normally performs this documented AppKit launch initialization.
-            application.finishLaunching()
-            Self.didFinishLaunching = true
-        }
+        print("Notebook Torah native app host: running=\(application.isRunning), policy=\(application.activationPolicy().rawValue)")
     }
 
     override func tearDown() async throws {
@@ -40,9 +30,6 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         for window in windows { window.close() }
         await NoteDocument.allWritten()
         for folder in folders { try? FileManager.default.removeItem(at: folder) }
-        if let originalActivationPolicy {
-            XCTAssertTrue(NSApplication.shared.setActivationPolicy(originalActivationPolicy))
-        }
     }
 
     private func until(_ condition: () -> Bool, file: StaticString = #filePath, line: UInt = #line) async throws {
@@ -82,6 +69,8 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             throw error
         }
         print("Notebook Torah XCTest foreground: \(NSApplication.shared.isActive), visible: \(window.isVisible)")
+        try await until { workspace.note?.isLoaded == true && !workspace.editor.isWaitingForText }
+        XCTAssertEqual(workspace.currentURL, first)
         XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
         workspace.editor.textView.setSelectedRange(NSRange(location: 0, length: 8))
         XCTAssertEqual(try workspace.captureNativeSelection().selection.selectedText, "Private ")

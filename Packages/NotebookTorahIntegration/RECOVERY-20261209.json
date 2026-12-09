@@ -117,8 +117,8 @@
     "focusedNativeCohort": 15,
     "nativeLookupCompletion": "Retained original presentation token/binding/generation; stale completion and cancel ignored",
     "retainedLookupControlCallbacks": "Same exact presentation ID/binding/generation gates field reads, setters, onSubmit, Open and Cancel",
-    "fixtureActivation": "Standard AppKit regular policy in transient owned XCTest host; restore previous policy; no production foreground check relaxed",
-    "fixtureRetest": "NOT_RUN: standard AppKit finishLaunching once plus unchanged six cases; prior two failures retained"
+    "fixtureActivation": "Standard SwiftUI macOS app owns the real NSApplication.run lifecycle; fixture asserts running, regular policy, active visible window and original loaded note/editor",
+    "fixtureRetest": "NOT_RUN: standard macOS application-hosted XCTest; no more standalone activation retries"
   },
   "nativeGate01": {
     "sourceSHA": "3f1ece43476bf9360ff23db005f4e4f74a06fb7b",
@@ -141,5 +141,21 @@
     "sourceEntriesUnchanged": 583,
     "dependencyCheckoutsUnchanged": 7,
     "logSHA256": "7366b343b8ae435df7afed1fc33d12a7d4172c6a232de1b7c29e9f9695c5937d"
+  },
+  "nativeGate03": {
+    "sourceSHA": "de63c1bbba4cd6d4484460ed271c986873255104",
+    "status": "FAIL",
+    "cases": 6,
+    "passed": 0,
+    "actualState": {
+      "active": false,
+      "visible": true,
+      "policy": 0,
+      "running": false
+    },
+    "durationSeconds": 47.06090497970581,
+    "sourceEntriesUnchanged": 583,
+    "dependencyCheckoutsUnchanged": 7,
+    "logSHA256": "924c4e0b057477bc38936c18ecbfd5ec73a2fa309a2b0cc8480e9f78bbb5f484"
   }
 }
