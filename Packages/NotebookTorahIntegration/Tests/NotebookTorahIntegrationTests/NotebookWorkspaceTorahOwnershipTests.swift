@@ -1,0 +1,226 @@
+#if os(macOS)
+import AppKit
+import Foundation
+import XCTest
+import TorahInspectorCore
+@testable import NotebookKit
+@testable import NotebookTorahIntegration
+
+/// Real native Workspace/NoteDocument/window ownership. Provider data is a
+/// fixture; these cases do not qualify a live corpus, online API or Inspector UI.
+@MainActor
+final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
+    private var folders: [URL] = []
+    private var workspaces: [Workspace] = []
+    private var windows: [NSWindow] = []
+    private var hosts: [NotebookWorkspaceTorahHost] = []
+
+    override func setUp() async throws {
+        _ = NSApplication.shared
+    }
+
+    override func tearDown() async throws {
+        for host in hosts { host.install(nil) }
+        await Task.yield()
+        for workspace in workspaces { workspace.note?.close() }
+        for window in windows { window.close() }
+        await NoteDocument.allWritten()
+        for folder in folders { try? FileManager.default.removeItem(at: folder) }
+    }
+
+    private func until(_ condition: () -> Bool, file: StaticString = #filePath, line: UInt = #line) async throws {
+        let deadline = Date().addingTimeInterval(5)
+        while !condition() {
+            guard Date() < deadline else {
+                XCTFail("The original native host did not reach the expected state", file: file, line: line)
+                throw OwnershipFixtureError.timeout
+            }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+    }
+
+    private func fixture() async throws -> (Workspace, URL, URL) {
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("notebook-torah-ownership-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        folders.append(folder)
+        let first = folder.appendingPathComponent("First.md")
+        let second = folder.appendingPathComponent("Second.md")
+        try "Private selected note text\n".write(to: first, atomically: true, encoding: .utf8)
+        try "Replacement note\n".write(to: second, atomically: true, encoding: .utf8)
+        let workspace = Workspace()
+        workspaces.append(workspace)
+        workspace.open(first)
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 600),
+                              styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = workspace.editor.view
+        windows.append(window)
+        window.makeKeyAndOrderFront(nil)
+        NSApplication.shared.activate(ignoringOtherApps: true)
+        try await until { NSApplication.shared.isActive && window.isVisible }
+        XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
+        workspace.editor.textView.setSelectedRange(NSRange(location: 0, length: 8))
+        XCTAssertEqual(try workspace.captureNativeSelection().selection.selectedText, "Private ")
+        return (workspace, first, second)
+    }
+
+    private func host() -> NotebookWorkspaceTorahHost {
+        let host = NotebookWorkspaceTorahHost()
+        hosts.append(host)
+        return host
+    }
+
+    private static var resolved: TorahInspectorSelection {
+        .init(providerID: "fixture", canonicalRef: "Genesis 1:1", preferredSegmentRef: "Genesis 1:1")
+    }
+
+    private func repository() -> TorahInspectorRepository {
+        let document = TorahTextDocument(providerID: "fixture", requestedRef: "Genesis 1:1",
+            canonicalRef: "Genesis 1:1", hebrewRef: "בראשית א א", sectionRef: "Genesis 1",
+            segments: [.init(canonicalRef: "Genesis 1:1", hebrewRef: "בראשית א א", text: "בראשית", ordinal: 0)],
+            version: .init(language: "hebrew", versionTitle: "original fixture", license: "fixture"),
+            rawProviderPayload: "{}")
+        return .init(textFetcher: { _, _ in document }, linksFetcher: { _, _ in [] }, topicsFetcher: { _, _ in [] })
+    }
+
+    func testCurrentOriginalWorkspaceResolvesTypedReferenceAndKeepsNativeDraft() async throws {
+        let (workspace, first, _) = try await fixture()
+        let host = host(), repository = repository()
+        let original = workspace.editor.text
+        var queries: [String] = []
+        var validations = 0
+        host.install(.init(repository: repository, resolveSource: { query in
+            queries.append(query)
+            await Task.yield()
+            return Self.resolved
+        }, validateHost: {
+            validations += 1
+            XCTAssertEqual(workspace.currentURL, first)
+        }))
+        host.workspaceExtension.perform(in: workspace)
+        XCTAssertTrue(host.lookupPresented)
+        XCTAssertEqual(host.lookupQuery, "", "The selected native note text is not an online query")
+        host.lookupQuery = "Genesis 1:1"
+        host.resolve()
+        try await until { queries.count == 1 && !host.isResolving }
+        XCTAssertFalse(host.lookupPresented)
+        host.lookupDidDismiss()
+        XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1")
+        XCTAssertEqual(queries, ["Genesis 1:1"])
+        XCTAssertGreaterThanOrEqual(validations, 4)
+        XCTAssertNil(host.notice)
+        XCTAssertEqual(workspace.editor.text, original)
+        XCTAssertEqual(try String(contentsOf: first, encoding: .utf8), original)
+    }
+
+    func testSynchronousReplacementDuringOpenKeepsNewNativeBindingAndLookup() async throws {
+        let (workspace, first, second) = try await fixture()
+        let host = host(), repository = repository()
+        var oldValidations = 0
+        var replacementQueries: [String] = []
+        let replacement = NotebookWorkspaceTorahRuntime(repository: repository, resolveSource: { query in
+            replacementQueries.append(query)
+            return Self.resolved
+        }, validateHost: { XCTAssertEqual(workspace.currentURL, second) })
+        host.install(.init(repository: repository, resolveSource: { _ in
+            XCTFail("The retired original resolver cannot run")
+            return Self.resolved
+        }, validateHost: {
+            oldValidations += 1
+            XCTAssertEqual(workspace.currentURL, first)
+            workspace.open(second)
+            host.install(replacement)
+            host.workspaceExtension.perform(in: workspace)
+            host.lookupQuery = "Replacement reference"
+            host.notice = "Replacement status"
+        }))
+        host.workspaceExtension.perform(in: workspace)
+        XCTAssertEqual(oldValidations, 1)
+        XCTAssertEqual(workspace.currentURL, second)
+        XCTAssertTrue(host.lookupPresented)
+        XCTAssertEqual(host.lookupQuery, "Replacement reference")
+        XCTAssertEqual(host.notice, "Replacement status")
+        XCTAssertTrue(host.runtime?.repository === repository, "Both installations intentionally share the same original repository")
+        host.resolve()
+        try await until { !replacementQueries.isEmpty && !host.isResolving }
+        host.lookupDidDismiss()
+        XCTAssertEqual(replacementQueries, ["Replacement reference"])
+        XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1", "The replacement owns a usable original native binding")
+    }
+
+    func testSynchronousDismissalDuringOpenPreservesRetirementNotice() async throws {
+        let (workspace, first, _) = try await fixture()
+        let host = host(), repository = repository()
+        var validations = 0
+        host.install(.init(repository: repository, resolveSource: { _ in
+            XCTFail("A dismissed authority cannot resolve a source")
+            return Self.resolved
+        }, validateHost: {
+            validations += 1
+            host.dismiss()
+            host.notice = "Retired by the original authority"
+        }))
+        host.workspaceExtension.perform(in: workspace)
+        XCTAssertEqual(validations, 1)
+        XCTAssertFalse(host.lookupPresented)
+        XCTAssertNil(host.selection)
+        XCTAssertEqual(host.notice, "Retired by the original authority")
+        XCTAssertEqual(workspace.currentURL, first)
+    }
+
+    func testNativeDocumentChangedInsideAuthorityCannotPublishOldCapture() async throws {
+        let (workspace, _, second) = try await fixture()
+        let host = host(), repository = repository()
+        host.install(.init(repository: repository, resolveSource: { _ in
+            XCTFail("The old native document capture cannot resolve a source")
+            return Self.resolved
+        }, validateHost: { workspace.open(second) }))
+        host.workspaceExtension.perform(in: workspace)
+        XCTAssertEqual(workspace.currentURL, second)
+        XCTAssertFalse(host.lookupPresented)
+        XCTAssertNil(host.selection)
+        XCTAssertNotNil(host.notice)
+        XCTAssertEqual(workspace.editor.text, "Replacement note\n")
+    }
+
+    func testReplacementDuringLookupDismissalCannotPublishOldInspectorOrError() async throws {
+        let (workspace, _, _) = try await fixture()
+        let host = host(), repository = repository()
+        var validations = 0
+        var queries: [String] = []
+        var replaceOnValidation = false
+        let replacement = NotebookWorkspaceTorahRuntime(repository: repository, resolveSource: { _ in
+            Self.resolved
+        }, validateHost: {})
+        host.install(.init(repository: repository, resolveSource: { query in
+            queries.append(query)
+            await Task.yield()
+            return Self.resolved
+        }, validateHost: {
+            validations += 1
+            if replaceOnValidation {
+                host.install(replacement)
+                host.workspaceExtension.perform(in: workspace)
+                host.lookupQuery = "New original source intention"
+                host.notice = "New owner status"
+            }
+        }))
+        host.workspaceExtension.perform(in: workspace)
+        host.lookupQuery = "Genesis 1:1"
+        host.resolve()
+        try await until { queries.count == 1 && !host.isResolving }
+        XCTAssertFalse(host.lookupPresented)
+        XCTAssertNil(host.selection)
+        replaceOnValidation = true
+        host.lookupDidDismiss()
+        XCTAssertGreaterThanOrEqual(validations, 4)
+        XCTAssertTrue(host.lookupPresented)
+        XCTAssertNil(host.selection, "The old lookup result cannot open an Inspector over the replacement")
+        XCTAssertEqual(host.lookupQuery, "New original source intention")
+        XCTAssertEqual(host.notice, "New owner status", "A stale validation error must not dismiss the new owner")
+    }
+}
+
+private enum OwnershipFixtureError: Error { case timeout }
+#endif
