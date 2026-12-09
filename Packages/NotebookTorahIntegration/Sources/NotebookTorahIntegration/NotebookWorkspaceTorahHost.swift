@@ -1,0 +1,413 @@
+import Foundation
+import NotebookKit
+import Observation
+import SwiftUI
+import TorahInspectorCore
+import TorahInspectorUI
+
+@MainActor
+public struct NotebookTorahSourceOption: Identifiable {
+    public let id: String
+    public let title: String
+    public let isOnline: Bool
+    public let resolve: NotebookWorkspaceTorahRuntime.ResolveSource
+
+    public init(id: String, title: String, isOnline: Bool,
+                resolve: @escaping NotebookWorkspaceTorahRuntime.ResolveSource) {
+        self.id = id; self.title = title; self.isOnline = isOnline; self.resolve = resolve
+    }
+}
+
+/// Original services supplied by the existing corpus/document/tool owners.
+/// This value stores bindings, not another registry, engine or document store.
+@MainActor
+public struct NotebookWorkspaceTorahRuntime {
+    public typealias ResolveSource = @MainActor (String) async throws -> TorahInspectorSelection
+    public typealias ValidateHost = @MainActor () throws -> Void
+    public typealias AuthorizeInsertion = @MainActor (NotebookWorkspaceSelection, TorahSourceTransfer) async throws -> Bool
+    /// Pure capability projection. Original session/factory work begins only in
+    /// the mounted AI surface; SwiftUI may read this again when availability changes.
+    public typealias MakeAI = @MainActor (NotebookWorkspaceEditBinding) -> TorahInspectorAICapability?
+    public typealias OnDraftInsertion = @MainActor (NotebookWorkspaceSelection, TorahSourceTransfer, NSRange) -> Void
+    public typealias VerifyTransfer = @MainActor (TorahSourceTransfer) async throws -> TorahSourceTransfer
+    public let repository: TorahInspectorRepository
+    public let configuration: TorahInspectorConfiguration
+    public let onlineSourceName: String?
+    public let resolveSource: ResolveSource
+    public let validateHost: ValidateHost
+    public let authorizeInsertion: AuthorizeInsertion?
+    public let makeAI: MakeAI
+    public let onDraftInsertion: OnDraftInsertion
+    public let sourceOptions: [NotebookTorahSourceOption]
+    public let verifyTransfer: VerifyTransfer?
+    public let sourceSearchAllowsNetwork: Bool
+    public let corpus: TorahInspectorCorpusCapability?
+
+    /// resolveSource must use the original registered provider. validateHost and
+    /// authorizeInsertion come from the same authority as common tool dispatch.
+    /// makeAI must use the canonical retained chat and its live mount contract.
+    public init(repository: TorahInspectorRepository,
+                configuration: TorahInspectorConfiguration = .init(),
+                onlineSourceName: String? = nil,
+                resolveSource: @escaping ResolveSource,
+                validateHost: @escaping ValidateHost,
+                authorizeInsertion: AuthorizeInsertion? = nil,
+                makeAI: @escaping MakeAI = { _ in nil },
+                onDraftInsertion: @escaping OnDraftInsertion = { _, _, _ in },
+                sourceOptions: [NotebookTorahSourceOption] = [],
+                verifyTransfer: VerifyTransfer? = nil,
+                sourceSearchAllowsNetwork: Bool = false,
+                corpus: TorahInspectorCorpusCapability? = nil) {
+        self.repository = repository
+        self.configuration = configuration
+        self.onlineSourceName = onlineSourceName
+        self.resolveSource = resolveSource
+        self.validateHost = validateHost
+        self.authorizeInsertion = authorizeInsertion
+        self.makeAI = makeAI
+        self.onDraftInsertion = onDraftInsertion
+        self.sourceOptions = sourceOptions
+        self.verifyTransfer = verifyTransfer
+        self.sourceSearchAllowsNetwork = sourceSearchAllowsNetwork
+        self.corpus = corpus
+    }
+
+    /// Thin binding to the shared Kit registry. Engines, source identity, lease
+    /// validation and network policy stay with the registered original provider.
+    public init(registry: TorahProviderRegistry, providerID: String, allowNetwork: Bool = false,
+                configuration: TorahInspectorConfiguration = .init(),
+                validateHost: @escaping ValidateHost,
+                authorizeInsertion: AuthorizeInsertion? = nil,
+                makeAI: @escaping MakeAI = { _ in nil },
+                onDraftInsertion: @escaping OnDraftInsertion = { _, _, _ in }) {
+        let repository = TorahInspectorRepository(
+            textFetcher: { reference, requestedProvider in
+                try await registry.read(.init(reference: reference), providerID: requestedProvider ?? providerID,
+                                        allowNetwork: allowNetwork).document
+            }, linksFetcher: { reference, requestedProvider in
+                let resolved = try await registry.read(.init(reference: reference),
+                    providerID: requestedProvider ?? providerID, allowNetwork: allowNetwork)
+                return try await registry.links(for: resolved.source, allowNetwork: allowNetwork)
+            }, topicsFetcher: { reference, requestedProvider in
+                let resolved = try await registry.read(.init(reference: reference),
+                    providerID: requestedProvider ?? providerID, allowNetwork: allowNetwork)
+                return try await registry.topics(for: resolved.source, allowNetwork: allowNetwork)
+            }, sourceRegistry: registry, allowNetwork: allowNetwork)
+        self.init(repository: repository, configuration: configuration,
+                  onlineSourceName: allowNetwork ? providerID : nil, resolveSource: { reference in
+            let resolved = try await registry.read(.init(reference: reference), providerID: providerID,
+                                                   allowNetwork: allowNetwork)
+            return TorahInspectorSelection(providerID: resolved.source.providerID,
+                canonicalRef: resolved.source.canonicalRef, scope: .section,
+                expectedSource: resolved.source)
+        }, validateHost: validateHost, authorizeInsertion: authorizeInsertion, makeAI: makeAI,
+           onDraftInsertion: onDraftInsertion, sourceSearchAllowsNetwork: allowNetwork)
+    }
+}
+
+/// Application composition for the existing NotebookScene. One host borrows
+/// Workspace's actual controller; no NotebookEditorSession is constructed here.
+@MainActor @Observable
+public final class NotebookWorkspaceTorahHost {
+    public static let shared = NotebookWorkspaceTorahHost()
+
+    public var selection: TorahInspectorSelection?
+    public var selectedTool: TorahStudyToolID = .commentaries
+    public var selectedDetent: TorahInspectorSheetDetent = .medium
+    public var lookupPresented = false
+    public var lookupQuery = ""
+    public var selectedSourceID = ""
+    public private(set) var isResolving = false
+    public var notice: String?
+    public private(set) var runtime: NotebookWorkspaceTorahRuntime?
+    /// Resolve against the same captured native intention while SwiftUI observes
+    /// the original factory's availability. Do not snapshot a nil factory forever.
+    public var ai: TorahInspectorAICapability? {
+        guard selection != nil, let binding, let runtime else { return nil }
+        return runtime.makeAI(binding)
+    }
+    @ObservationIgnored private var binding: NotebookWorkspaceEditBinding?
+    @ObservationIgnored private var pending: Task<Void, Never>?
+    @ObservationIgnored private var actionID: UUID?
+    @ObservationIgnored private var originalSefariaOwner: NotebookSefariaSourceOwner?
+    @ObservationIgnored private var originalSharedOwner: NotebookSharedTorahSourceOwner?
+    @ObservationIgnored private var resolvedLookupSource: TorahInspectorSelection?
+
+    public init() {}
+
+    /// Called by the existing app/provider composition owner with real services.
+    /// Replacing or removing an owner retires the old native intention first.
+    public func install(_ runtime: NotebookWorkspaceTorahRuntime?) {
+        dismiss()
+        originalSefariaOwner?.invalidate()
+        originalSefariaOwner = nil
+        originalSharedOwner?.invalidate()
+        originalSharedOwner = nil
+        self.runtime = runtime
+    }
+
+    /// Default app composition: the original online source reader, instantiated
+    /// once without issuing a request. A caller-installed shared owner is kept.
+    public func installSefariaIfNeeded() throws {
+        guard runtime == nil else { return }
+        let owner = try NotebookSefariaSourceOwner()
+        install(owner.runtime())
+        originalSefariaOwner = owner
+    }
+
+    public func installSharedSourcesIfNeeded(
+        makeAI: @escaping NotebookWorkspaceTorahRuntime.MakeAI = { _ in nil }
+    ) throws {
+        guard runtime == nil else { return }
+        let owner = try NotebookSharedTorahSourceOwner()
+        install(owner.runtime(makeAI: makeAI))
+        originalSharedOwner = owner
+    }
+
+    public var workspaceExtension: NotebookWorkspaceExtension {
+        NotebookWorkspaceExtension(title: String(localized: "Torah Sources", bundle: .module), systemImage: "books.vertical",
+            onInvoke: { [weak self] in self?.open($0) }) { [weak self] root, workspace in
+                if let self {
+                    root.modifier(NotebookWorkspaceTorahModifier(host: self, workspace: workspace))
+                } else { root }
+            }
+    }
+
+    public func dismiss() {
+        pending?.cancel()
+        pending = nil
+        isResolving = false
+        actionID = nil
+        binding?.invalidate()
+        binding = nil
+        selection = nil
+        lookupPresented = false
+        resolvedLookupSource = nil
+    }
+
+    private func open(_ result: Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>) {
+        dismiss()
+        notice = nil
+        do {
+            let binding = try result.get()
+            guard let runtime else {
+                binding.invalidate()
+                notice = String(localized: "Torah sources are not connected to this document yet.", bundle: .module)
+                return
+            }
+            try binding.validate()
+            try runtime.validateHost()
+            self.binding = binding
+            lookupQuery = "" // Selected note text is not sent to any service on mount.
+            selectedSourceID = runtime.sourceOptions.first?.id ?? ""
+            lookupPresented = true
+        } catch { report(error) }
+    }
+
+    fileprivate func resolve() {
+        guard let binding, let runtime, pending == nil else { return }
+        let query = lookupQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty, query.utf8.count <= 4_096 else {
+            notice = String(localized: "Enter a short source reference.", bundle: .module)
+            return
+        }
+        let id = UUID()
+        let sourceID = selectedSourceID
+        let resolver = runtime.sourceOptions.first(where: { $0.id == sourceID })?.resolve
+        guard runtime.sourceOptions.isEmpty || resolver != nil else {
+            report(NotebookTorahFailure.unavailable)
+            return
+        }
+        actionID = id
+        isResolving = true
+        pending = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { if self.actionID == id { self.pending = nil; self.actionID = nil; self.isResolving = false } }
+            do {
+                try self.validate(binding, runtime: runtime)
+                let source = try await (resolver ?? runtime.resolveSource)(query)
+                try self.validate(binding, runtime: runtime)
+                guard self.selectedSourceID == sourceID else { throw NotebookTorahFailure.staleContext }
+                self.resolvedLookupSource = source
+                self.lookupPresented = false
+            } catch is CancellationError {
+            } catch {
+                guard self.actionID == id, self.binding === binding, !Task.isCancelled else { return }
+                self.report(error)
+            }
+        }
+    }
+
+    /// Open the original Inspector only after the lookup sheet actually closed.
+    /// A canceled lookup retires its original native selection and queued read.
+    fileprivate func lookupDidDismiss() {
+        guard let source = resolvedLookupSource, let binding, let runtime else {
+            dismiss()
+            return
+        }
+        resolvedLookupSource = nil
+        do {
+            try validate(binding, runtime: runtime)
+            selection = source
+        } catch { report(error) }
+    }
+
+    fileprivate var actions: TorahInspectorHostActions {
+        let insertion: ((TorahSourceTransfer) -> Void)? = runtime?.authorizeInsertion == nil
+            ? nil : { [weak self] source in self?.insert(source) }
+        var actions = TorahInspectorHostActions(onClose: { [weak self] in self?.dismiss() },
+            onInsertSegment: insertion, ai: ai, showsCloseButton: true)
+        if let binding, let runtime, let selection, let registry = runtime.repository.sourceRegistry {
+            let selectionID = selection.id
+            // Only UI ownership: these are the existing native binding,
+            // repository and source intention, never a new document identity.
+            let identity = [String(describing: ObjectIdentifier(binding)),
+                            String(describing: ObjectIdentifier(runtime.repository)), selectionID]
+            guard let encodedIdentity = try? JSONEncoder().encode(identity) else { return actions }
+            let ownerID = encodedIdentity.base64EncodedString()
+            actions.search = TorahInspectorSearchCapability(registry: registry, ownerID: ownerID,
+                allowNetwork: runtime.sourceSearchAllowsNetwork, corpus: runtime.corpus,
+                theme: runtime.configuration.theme) { [weak self] in
+                    guard let self, self.binding === binding,
+                          self.runtime?.repository === runtime.repository,
+                          self.selection?.id == selectionID else { throw NotebookTorahFailure.staleContext }
+                    try self.validate(binding, runtime: runtime)
+                    // An injected original authority may synchronously retire
+                    // the captured editor/source; do not publish after it does.
+                    guard self.binding === binding, self.runtime?.repository === runtime.repository,
+                          self.selection?.id == selectionID else { throw NotebookTorahFailure.staleContext }
+                    try binding.validate()
+                }
+        }
+        return actions
+    }
+
+    private func insert(_ requested: TorahSourceTransfer) {
+        guard let binding, let runtime, let authorizeInsertion = runtime.authorizeInsertion,
+              pending == nil else { return }
+        let id = UUID()
+        actionID = id
+        pending = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { if self.actionID == id { self.pending = nil; self.actionID = nil } }
+            do {
+                try self.validate(binding, runtime: runtime)
+                guard try await authorizeInsertion(binding.selection, requested) else {
+                    throw NotebookTorahFailure.denied
+                }
+                try self.validate(binding, runtime: runtime)
+                let requested = try await runtime.verifyTransfer?(requested) ?? requested
+                try self.validate(binding, runtime: runtime)
+                let verified = try await NotebookTorahQuoteVerifier.verify(requested, repository: runtime.repository)
+                try self.validate(binding, runtime: runtime)
+                let range = try binding.replaceSelection(with: NotebookTorahQuoteVerifier.insertionText(verified))
+                // Native delegate has received the draft edit. Only the original
+                // file owner can report a later durable save or source relation.
+                runtime.onDraftInsertion(binding.selection, verified, range)
+                self.dismiss()
+            } catch is CancellationError {
+            } catch {
+                guard self.actionID == id, self.binding === binding, !Task.isCancelled else { return }
+                self.report(error)
+            }
+        }
+    }
+
+    private func validate(_ binding: NotebookWorkspaceEditBinding, runtime: NotebookWorkspaceTorahRuntime) throws {
+        try Task.checkCancellation()
+        guard self.binding === binding else { throw NotebookTorahFailure.staleContext }
+        try binding.validate()
+        try runtime.validateHost()
+    }
+
+    private func report(_ error: Error) {
+        dismiss()
+        switch error {
+        case NotebookWorkspaceEditError.accessDenied, NotebookTorahFailure.denied, NotebookTorahFailure.readOnly:
+            notice = String(localized: "You do not have permission to perform this action in this document.", bundle: .module)
+        case NotebookWorkspaceEditError.noActiveNote, NotebookWorkspaceEditError.unavailableWindow:
+            notice = String(localized: "Open a note in the active window and select where to insert the source.", bundle: .module)
+        case NotebookWorkspaceEditError.conflict:
+            notice = String(localized: "Resolve the note's version conflict first.", bundle: .module)
+        case NotebookWorkspaceEditError.staleSelection, NotebookTorahFailure.staleContext:
+            notice = String(localized: "The note or selection changed. Select again and reopen the source.", bundle: .module)
+        case NotebookTorahFailure.sourceMismatch:
+            notice = String(localized: "The quotation does not match the source text.", bundle: .module)
+        default:
+            notice = (error as? any LocalizedError)?.errorDescription
+                ?? String(localized: "The source is currently unavailable. Try again from the active note.", bundle: .module)
+        }
+    }
+}
+
+@MainActor
+private struct NotebookWorkspaceTorahModifier: ViewModifier {
+    @Bindable var host: NotebookWorkspaceTorahHost
+    let workspace: Workspace
+    @Environment(\.scenePhase) private var scenePhase
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        inspector(content)
+            .sheet(isPresented: $host.lookupPresented, onDismiss: host.lookupDidDismiss) {
+                lookup
+            }
+            .alert(String(localized: "Torah Sources", bundle: .module), isPresented: Binding(get: { host.notice != nil },
+                set: { if !$0 { host.notice = nil } })) {
+                    Button(String(localized: "OK", bundle: .module), role: .cancel) { host.notice = nil }
+                } message: { Text(host.notice ?? "") }
+            .onChange(of: workspace.note.map { ObjectIdentifier($0) }) { _, _ in host.dismiss() }
+            .onChange(of: workspace.currentURL) { _, _ in host.dismiss() }
+            .onChange(of: scenePhase) { _, phase in if phase != .active { host.dismiss() } }
+            .onChange(of: host.selection) { old, current in
+                if old != nil, current == nil { host.dismiss() }
+            }
+            .onDisappear { host.dismiss() }
+    }
+
+    private var lookup: some View {
+        NavigationStack {
+            Form {
+                if let options = host.runtime?.sourceOptions, !options.isEmpty {
+                    Picker(String(localized: "Source provider", bundle: .module), selection: $host.selectedSourceID) {
+                        ForEach(options) { Text($0.title).tag($0.id) }
+                    }
+                    .disabled(host.isResolving)
+                }
+                TextField(String(localized: "Reference or book", bundle: .module), text: $host.lookupQuery)
+                    .disabled(host.isResolving)
+                    .onSubmit { host.resolve() }
+                if let selected = host.runtime?.sourceOptions.first(where: { $0.id == host.selectedSourceID }) {
+                    Text(selected.isOnline
+                        ? String(localized: "Only this typed reference will be sent to the selected online source.", bundle: .module)
+                        : String(localized: "Read from the installed shared Otzaria corpus on this device.", bundle: .module))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } else if let provider = host.runtime?.onlineSourceName {
+                    Text(String(localized: "This reference will be requested from \(provider) online.", bundle: .module))
+                }
+                if host.isResolving { ProgressView() }
+            }
+            .navigationTitle(String(localized: "Torah Source", bundle: .module))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(String(localized: "Cancel", bundle: .module), role: .cancel) { host.dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(String(localized: "Open", bundle: .module)) { host.resolve() }
+                        .disabled(host.isResolving || host.lookupQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+            .frame(minWidth: 320, minHeight: 260)
+        }
+    }
+
+    @ViewBuilder
+    private func inspector(_ content: Content) -> some View {
+        if let runtime = host.runtime {
+            content.torahInspectorSheet(selection: $host.selection, repository: runtime.repository,
+                selectedTool: $host.selectedTool, selectedDetent: $host.selectedDetent,
+                configuration: runtime.configuration, actions: host.actions)
+        } else { content }
+    }
+}
