@@ -1,0 +1,30 @@
+{
+  "sourceBase": "740fd2c0b183558d6908c1302fcf0f3ccb4c25a6",
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_RUN",
+  "original11SHA256": "74182c6ff5ee00bd7b0af0d93eb1fc329167ba1756af7f1cbeb8bdec04f3df76",
+  "threeScenarioBodiesByteIdentical": true,
+  "scenarioBodySHA256": {
+    "testTwoOriginalInlineInputsPersistBetweenParagraphsAndReopenWithIndependentState": "7400a36a5efd874bf4a97466653ce49f06209d779531a7b71d51c8d3da349741",
+    "testOriginalMountedInputsRemainIsolatedAcrossNativeDocumentsAndWindows": "9e5c1496e718ea03c598924c63a57a743e7efec0296a0ee59ebb225f7ada7cbd",
+    "testOriginalFullScreenRouteCommitsInputAndReturnsToTheSamePersistedInstance": "122164f6151a57259b123fc3bc832229ff56d34ec397c7cb15db5d0710610641"
+  },
+  "previousMountedFileSHA256": "51fafab9491cab4c98775a98ab3cb6552ac48d604847b2aaaa957da2d8fe4aea",
+  "currentMountedFileSHA256": "41be872dffcd27250f302071711e9ac9f52ab7d4b1389efe0370a95ebe298065",
+  "originalSharedConfiguration": {
+    "path": "Config/Shared.xcconfig",
+    "sha256": "15b19743d6fc4e330e8ca676b8d10803b7bbd0699a89772a5e619f2ea1d19bb6",
+    "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
+    "scope": "Original build-phase setting only; no runtime boundary change; verify actual app build settings before compilation"
+  },
+  "changes": [
+    "Retain synthetic fixture bytes on any recorded test failure",
+    "Retain failed-close original hosts through test-process lifetime with nonthrowing read-only evidence",
+    "Require fresh foreground/key/visible/attached state for native snapshots",
+    "Match original Notebook resource build-phase context only"
+  ],
+  "reviewers": [
+    "source_recovery bounded740 source review",
+    "root failure-evidence and original build-context review"
+  ],
+  "priorStaticReceiptPreservedByteIdentically": "c4d03f5d9c84238b4f454082015e73053bd8b748a7abb13793c777bc9c44b54c"
+}

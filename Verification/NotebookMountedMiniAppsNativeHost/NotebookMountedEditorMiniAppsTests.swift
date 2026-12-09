@@ -1,5 +1,6 @@
 #if canImport(UIKit)
 import Foundation
+import CryptoKit
 import SwiftUI
 import UIKit
 import XCTest
@@ -17,6 +18,7 @@ final class NotebookMountedEditorMiniAppsTests: XCTestCase {
     private var folders: [URL] = []
     private var hosts: [MountedEditor] = []
     private var retainsFailedFixture = false
+    private static var failedCloseHosts: [MountedEditor] = []
 
     @MainActor private final class Observation {
         var presentedInstances: [UUID] = []
@@ -53,15 +55,28 @@ final class NotebookMountedEditorMiniAppsTests: XCTestCase {
     }
 
     override func tearDown() async throws {
+        if hasRecordedFailure {
+            retainsFailedFixture = true
+            captureDiskFixtures(phase: "before-native-cleanup")
+            for host in hosts { captureFailureEvidence(host, phase: "before-native-cleanup") }
+        }
         for host in hosts.reversed() where !host.closed {
             do { try await close(host) }
             catch {
                 retainsFailedFixture = true
-                XCTFail("Original close failed; preserve the fixture at \(host.url.path): \(error)")
+                // Preserve the actual authority and pending renderer after the
+                // normal per-test owners are released. This is process-lifetime
+                // retention, with explicit observations; no durability claim.
+                Self.failedCloseHosts.append(host)
+                captureFailureEvidence(host, phase: "failed-original-close")
+                XCTFail("Original close failed; native host and fixture retained at \(host.url.path): \(error)")
             }
         }
         await NoteDocument.allWritten()
-        if !retainsFailedFixture {
+        if hasRecordedFailure { retainsFailedFixture = true }
+        if retainsFailedFixture {
+            captureDiskFixtures(phase: "after-native-cleanup")
+        } else {
             for folder in folders { try FileManager.default.removeItem(at: folder) }
         }
         hosts.removeAll()
@@ -403,8 +418,106 @@ final class NotebookMountedEditorMiniAppsTests: XCTestCase {
         host.closed = true
     }
 
+    private var hasRecordedFailure: Bool {
+        // A missing run record cannot justify deleting a synthetic fixture.
+        testRun.map { $0.totalFailureCount > 0 } ?? true
+    }
+
+    private func captureDiskFixtures(phase: String) {
+        for folder in folders {
+            guard let files = try? FileManager.default.contentsOfDirectory(
+                at: folder, includingPropertiesForKeys: nil) else {
+                keepAttachment(XCTAttachment(string: "Could not enumerate retained fixture: \(folder.path)"),
+                               named: "Fixture preservation diagnostic — \(phase)")
+                continue
+            }
+            for file in files where file.pathExtension.lowercased() == "md" {
+                do {
+                    let bytes = try Data(contentsOf: file)
+                    keepAttachment(XCTAttachment(data: bytes, uniformTypeIdentifier: "public.data"),
+                                   named: "\(phase) — exact disk file — \(file.lastPathComponent)")
+                    keepAttachment(XCTAttachment(string:
+                        "\(file.path)\nbytes=\(bytes.count)\nsha256=\(digest(bytes))"),
+                        named: "\(phase) — disk file identity")
+                } catch {
+                    keepAttachment(XCTAttachment(string: "\(file.path)\n\(error)"),
+                                   named: "\(phase) — disk read failure")
+                }
+            }
+        }
+    }
+
+    private func captureFailureEvidence(_ host: MountedEditor, phase: String) {
+        // Diagnostics are read-only, best-effort and nonthrowing. They never
+        // turn a failed assertion/close into a successful state or hide it.
+        let draft = Data(host.workspace.editor.text.utf8)
+        keepAttachment(XCTAttachment(data: draft, uniformTypeIdentifier: "public.utf8-plain-text"),
+                       named: "\(phase) — original editor source — \(host.url.lastPathComponent)")
+        let nativeFields: [[String: Any]] = textFields(in: host.window).map { field in
+            var record: [String: Any] = [
+                "text": field.text ?? "",
+                "isFirstResponder": field.isFirstResponder,
+                "hasMarkedInput": field.markedTextRange != nil,
+                "attachedToOwnedWindow": field.window === host.window,
+            ]
+            if let marked = field.markedTextRange {
+                record["markedStart"] = field.offset(from: field.beginningOfDocument, to: marked.start)
+                record["markedEnd"] = field.offset(from: field.beginningOfDocument, to: marked.end)
+            }
+            return record
+        }
+        var details: [String: Any] = [
+            "phase": phase, "path": host.url.path, "nativeClosed": host.closed,
+            "editorSourceBytes": draft.count, "editorSourceSHA256": digest(draft),
+            "pendingOriginalInput": host.workspace.editor.hasPendingEmbeddedContentInput,
+            "nativeFieldObservations": nativeFields,
+            "windowIsKey": host.window.isKeyWindow, "windowIsHidden": host.window.isHidden,
+            "windowSceneState": host.window.windowScene?.activationState.rawValue ?? -1,
+            "applicationState": UIApplication.shared.applicationState.rawValue,
+            "rootAttached": host.root.view.window === host.window,
+            "retention": "A failed-close host is retained until this isolated test process exits; these attachments are observations, not a durable renderer ACK.",
+        ]
+        if canCaptureSnapshot(host) {
+            var rendered = false
+            let image = UIGraphicsImageRenderer(bounds: host.window.bounds).image { _ in
+                rendered = host.window.drawHierarchy(in: host.window.bounds, afterScreenUpdates: true)
+            }
+            details["nativeWindowImageRendered"] = rendered
+            if rendered {
+                keepAttachment(XCTAttachment(image: image), named: "\(phase) — actual native failure window")
+            }
+        } else {
+            details["nativeWindowImageSkipped"] = "The original foreground/key/visible/attached-window requirements were not met."
+        }
+        if let bytes = try? JSONSerialization.data(withJSONObject: details, options: [.sortedKeys, .prettyPrinted]) {
+            keepAttachment(XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json"),
+                           named: "\(phase) — original native failure observations")
+        } else {
+            keepAttachment(XCTAttachment(string: "Could not encode failure observations for \(host.url.path)"),
+                           named: "\(phase) — evidence encoding diagnostic")
+        }
+    }
+
+    private func keepAttachment(_ attachment: XCTAttachment, named name: String) {
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    private func digest(_ bytes: Data) -> String {
+        SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private func canCaptureSnapshot(_ host: MountedEditor) -> Bool {
+        UIApplication.shared.applicationState == .active &&
+        host.window.windowScene?.activationState == .foregroundActive &&
+        host.window.isKeyWindow && !host.window.isHidden &&
+        host.root.view.window === host.window && !host.window.bounds.isEmpty
+    }
+
     private func snapshot(_ host: MountedEditor, named name: String) throws {
-        try require(!host.window.bounds.isEmpty, "A real native window is available for the screenshot")
+        try require(canCaptureSnapshot(host),
+                    "Capture only the active app, foreground scene and key/visible/attached original window")
         var rendered = false
         let image = UIGraphicsImageRenderer(bounds: host.window.bounds).image { _ in
             rendered = host.window.drawHierarchy(in: host.window.bounds, afterScreenUpdates: true)

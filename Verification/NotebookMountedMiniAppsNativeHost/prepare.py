@@ -51,6 +51,9 @@ def generate():
     assert len(mounted_methods) == 3 and len(set(mounted_methods)) == 3
     methods = re.findall(r"^\s*func (test\w+)\(", (ROOT / TEST_SOURCE).read_text(), re.MULTILINE)
     assert len(methods) == 11 and len(set(methods)) == 11
+    shared_config = ROOT / "Config/Shared.xcconfig"
+    resource_sandbox = re.search(r"^ENABLE_USER_SCRIPT_SANDBOXING\s*=\s*(\w+)\s*$", shared_config.read_text(), re.MULTILINE)
+    assert resource_sandbox and resource_sandbox.group(1) == "NO"
     graph = parse_project((ORIGINAL / "project.pbxproj").read_text())
     objects = graph["objects"]
     app = next(v for v in objects.values() if v.get("isa") == "PBXNativeTarget" and v["name"] == "AI_Hanlin")
@@ -71,6 +74,9 @@ def generate():
                 settings["TEST_HOST"] = "$(BUILT_PRODUCTS_DIR)/" + SCHEME + ".app/" + SCHEME
                 settings["BUNDLE_LOADER"] = "$(TEST_HOST)"
             else:
+                # Match the ORIGINAL Notebook resource-copy phase context.
+                # This setting does not alter the runtime sandbox or media policy.
+                settings["ENABLE_USER_SCRIPT_SANDBOXING"] = resource_sandbox.group(1)
                 # Same original dynamic-framework lookup as Notebook's iOS app.
                 settings["LD_RUNPATH_SEARCH_PATHS"] = ["$(inherited)", "@executable_path/Frameworks"]
         for key in target["buildPhases"]:
@@ -208,6 +214,7 @@ def generate():
         "signing_route": "Standard Xcode Automatic simulator signing; strict app/test/framework signature admission before unchanged-descriptor launch",
         "notebook_dynamic_framework_route": "Original main-app resource script and CodeSignOnCopy embedding, with only source paths rebased",
         "notebook_resource_script": {"path": "Config/notebookkit-resources.sh", "sha256": digest(ROOT / "Config/notebookkit-resources.sh")},
+        "notebook_resource_build_context": {"path": "Config/Shared.xcconfig", "sha256": digest(shared_config), "ENABLE_USER_SCRIPT_SANDBOXING": resource_sandbox.group(1), "scope": "Original build-phase setting only; no runtime boundary change; verify actual app build settings before compilation"},
         "test_sources": inputs,
         "package_manifests": [{"path": p, "sha256": digest(ROOT / p)} for p in manifest_paths],
         "generated_graph_sha256": digest(destination / "project.pbxproj"),
@@ -241,6 +248,8 @@ def generate():
             assert settings["SWIFT_VERSION"] == "6.0" and settings["ENABLE_TESTABILITY"] == "YES"
             assert settings["ONLY_ACTIVE_ARCH"] == "YES" and settings["CODE_SIGN_STYLE"] == "Automatic"
             assert "CODE_SIGNING_ALLOWED" not in settings and "CODE_SIGNING_REQUIRED" not in settings
+            if target is app:
+                assert settings["ENABLE_USER_SCRIPT_SANDBOXING"] == resource_sandbox.group(1)
     print(json.dumps(manifest, indent=2))
 
 if __name__ == "__main__":
