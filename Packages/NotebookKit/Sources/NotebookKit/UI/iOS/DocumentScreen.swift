@@ -17,7 +17,7 @@ struct DocumentScreen: View {
     @State private var appleNotesAppendBusy = false
     @State private var appleNotesAppendError: String?
     @Environment(\.horizontalSizeClass) private var sizeClass
-    @Environment(\.notebookWorkspaceExtension) private var editorExtension
+    @Environment(\.notebookWorkspaceExtensions) private var editorExtensions
 
     private var kind: FileKind { FileKind(url: url, isDirectory: false) }
     private var isNote: Bool { kind == .note }
@@ -284,7 +284,7 @@ struct DocumentScreen: View {
     private var moreMenu: some View {
         AppMenuButton {
             if isNote {
-                if let editorExtension {
+                for editorExtension in editorExtensions {
                     MenuEntry(editorExtension.title, editorExtension.systemImage, enabled: isLoaded) {
                         editorExtension.perform(in: workspace)
                     }
