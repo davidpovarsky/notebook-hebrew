@@ -1,0 +1,37 @@
+# Original Notebook editor + Hanlin input: isolated native acceptance
+
+**Source preparation only. All 14 prospective XCTest cases are NOT_RUN.**
+
+This separate fixture combines two explicit ledgers: the entire unchanged original eleven-method `NotebookInlineMiniAppsTests.swift`, and three new whole mounted-editor cases in `NotebookMountedEditorMiniAppsTests.swift`. It preserves the failed C11 attempts at cb026/78da and never converts those attempts into a pass.
+
+## Actual source and boundary
+
+The Notebook base is `80630aa1c4f958004445bf492bfed22c3c5218a3`; original Hanlin remains `4391d7f2cf0325e3a3aa46482e0bbf9829cb8be0`. The source tree, original package manifests, public factory and original eleven tests are unchanged. Only this Verification directory is new.
+
+The test bundle uses `@testable` to call the existing internal `NotebookInlineMiniApps.presentation` through the existing Workspace renderer seam. This is isolated qualification, not a public activation switch or a product media/permission bypass. The unchanged eleven-case suite still requires the public factory to reject before mount. No privileged action handler is supplied; the synthetic input document requests no filesystem, network, model, conversation or external-document capability.
+
+The native surface is the original `NoteEditorHost` / `EditorContainer` containing the same Workspace's original EditorController. The fixture requires the real foreground UIWindowScene, actual EditorContainer/editor identity, original delegate, actual NoteDocument binding and mounted descendants. It never uses a second renderer, a state-store substitute or a standalone screenshot to assert interaction.
+
+## New mounted cases
+
+1. **Two inline instances between real paragraphs, Hebrew RTL, disk reopen.** Insert through the original editor API, activate the original presentation, locate each actual Hanlin UITextField below its own native TextKit mount, enter marked input, await Workspace.flushEmbeddedContent, inspect the original persisted envelope/identity/revision, then retire the editor and open the same file with a new Workspace/controller/NoteDocument. Both fields must recover their different values. This is native editor teardown/reopen, not a full process-relaunch or AI-generation claim.
+2. **Two native documents/windows, English LTR, independent state.** Distinct document and instance UUIDs use the same original app/input variable. Draining the first window while marked input is focused in the second must leave that second responder and its marked input intact. Each native file must contain only its own original document state.
+3. **Existing product full-screen and return route.** Invoke the actual original `NotebookEmbeddedContentSession.expand()` and `returnToNote()` actions. The existing SwiftUI sheet must appear as an actual UIKit presentation containing the original Hanlin input; its input must persist before the original inline instance returns and after disk reopen. No fixture full-screen controller, navigation substitute or direct state injection is added. A missing or broken original route fails this case.
+
+All writes come from actual UIKit input callbacks through the original renderer and native writer. There is no call to `session.receive`, direct snapshot mutation, assignment to a text field's text, or replacement document injection. Test setup creates synthetic temporary Markdown files only. Failed close retains those temporary files and does not report a successful drain.
+
+Native window images are attached using XCTest's actual UIKit hierarchy rendering and must be visually reviewed after a real run. Their source code is not evidence that any image or layout has yet passed.
+
+## Exact dependency graph
+
+The fixture links the same four original products as the C11 fixture: NotebookInlineMiniApps, NotebookKit, HanlinPresentationKit and HanlinRichUI. It preserves the already resolved 24-pin lock `819ab3a6376679e1264ed11ad0a462455a6e0889705b99f0b9b1d06685477b0f` from the original isolated C11 graph. Every one of its structured pins exactly matches the main806 27-pin lock `eaff266c5d9f37a388e8923c22011a2f990285eb0845957d2785f462e3c32a4c`; the full app additionally links maktabah, torahinspectorkit and zstd through its Torah integration. This fixture does not import that unrelated provider graph. Both original lock identities and the subset comparison are recorded in INPUTS.json.
+
+Before any compiler, use the original strict resolver flags, capture any discrepancy, and verify actual checkout identities and unchanged source/lock. Do not silently regenerate a lock, downgrade a parser or alter an original manifest.
+
+## Native host and future acceptance
+
+`prepare.py` imports the original Hanlin project parser/renderer and original Composer host graph. It references the unchanged original SwiftUI host source, keeps the real app dependency and TEST_HOST/BUNDLE_LOADER, and aligns to the original LLDB TestAction. Automatic simulator signing stays enabled. It preserves Notebook's original resource/AppIntents shell phase and NotebookKit CodeSignOnCopy phase; the one PBX newline normalization from the frozen C11 correction is retained.
+
+Run generation on the canonical source, freeze/publish the new commit, export immutable Git objects and original pinned dependencies, then stage/verify with an owned native lease. The intended target is `NotebookMountedMiniAppsNativeTests`. Build-for-testing must pass with strict complete app/framework/test signatures; then execute the generated xctestrun unchanged under the original Aqua/gui501 route. Expected identities come from EXPECTED.json and must reconcile separately as original11 and mounted3, with zero skipped, missing or substituted cases.
+
+No native command is authorized while the current Mac2 owner is running. Current preparation does not establish a successful build, signature, simulator launch, mounted input, screenshot, process restart, release or physical-device gate.
