@@ -1,5 +1,9 @@
+#if os(macOS) || os(iOS)
 #if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import Foundation
 import XCTest
 import TorahInspectorCore
@@ -12,22 +16,48 @@ import TorahInspectorCore
 final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
     private var folders: [URL] = []
     private var workspaces: [Workspace] = []
+    #if os(macOS)
     private var windows: [NSWindow] = []
+    #else
+    private var windows: [UIWindow] = []
+    private var previousKeyWindows: [UIWindow] = []
+    #endif
     private var hosts: [NotebookWorkspaceTorahHost] = []
     override func setUp() async throws {
+        #if os(macOS)
         let application = NSApplication.shared
         // XCTest is injected into the dedicated native macOS application.
         // Its real NSApplication.run loop must own activation and event delivery.
         XCTAssertTrue(application.isRunning, "Run the NotebookTorahNativeHost scheme in the GUI session")
         XCTAssertEqual(application.activationPolicy(), .regular)
         print("Notebook Torah native app host: running=\(application.isRunning), policy=\(application.activationPolicy().rawValue)")
+        #else
+        // The application host must supply a genuine foreground scene.
+        // Never synthesize activation state or bypass native binding checks.
+        try await until {
+            UIApplication.shared.applicationState == .active &&
+                UIApplication.shared.connectedScenes.contains {
+                    ($0 as? UIWindowScene)?.activationState == .foregroundActive
+                }
+        }
+        #endif
     }
 
     override func tearDown() async throws {
         for host in hosts { host.install(nil) }
         await Task.yield()
         for workspace in workspaces { workspace.note?.close() }
+        #if os(macOS)
         for window in windows { window.close() }
+        #else
+        for window in windows {
+            window.isHidden = true
+            window.rootViewController = nil
+        }
+        for window in previousKeyWindows where window.windowScene?.activationState == .foregroundActive {
+            window.makeKeyAndVisible()
+        }
+        #endif
         await NoteDocument.allWritten()
         for folder in folders { try? FileManager.default.removeItem(at: folder) }
     }
@@ -55,6 +85,7 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         let workspace = Workspace()
         workspaces.append(workspace)
         workspace.open(first)
+        #if os(macOS)
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 600),
                               styleMask: [.titled, .closable], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
@@ -69,10 +100,39 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             throw error
         }
         print("Notebook Torah XCTest foreground: \(NSApplication.shared.isActive), visible: \(window.isVisible)")
+        #else
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        if let previous = scene.windows.first(where: \.isKeyWindow) {
+            previousKeyWindows.append(previous)
+        }
+        let window = UIWindow(windowScene: scene)
+        window.frame = scene.coordinateSpace.bounds
+        window.rootViewController = workspace.editor
+        windows.append(window)
+        window.makeKeyAndVisible()
+        do {
+            try await until {
+                UIApplication.shared.applicationState == .active &&
+                    scene.activationState == .foregroundActive &&
+                    window.windowScene === scene && !window.isHidden && window.isKeyWindow
+            }
+        } catch {
+            print("Notebook Torah UIKit foreground failure: app=\(UIApplication.shared.applicationState.rawValue), scene=\(scene.activationState.rawValue), hidden=\(window.isHidden), key=\(window.isKeyWindow)")
+            throw error
+        }
+        window.layoutIfNeeded()
+        #endif
         try await until { workspace.note?.isLoaded == true && !workspace.editor.isWaitingForText }
         XCTAssertEqual(workspace.currentURL, first)
+        #if os(macOS)
         XCTAssertTrue(window.makeFirstResponder(workspace.editor.textView))
         workspace.editor.textView.setSelectedRange(NSRange(location: 0, length: 8))
+        #else
+        XCTAssertTrue(workspace.editor.textView.becomeFirstResponder())
+        workspace.editor.textView.selectedRange = NSRange(location: 0, length: 8)
+        #endif
         XCTAssertEqual(try workspace.captureNativeSelection().selection.selectedText, "Private ")
         return (workspace, first, second)
     }

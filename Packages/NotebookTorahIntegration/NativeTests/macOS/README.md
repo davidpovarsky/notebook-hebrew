@@ -27,5 +27,9 @@ selection. The six scenario bodies and provider fixtures remain the same.
 The successful original nine session cases remain separately reusable because
 their source, implementation and accepted dependencies have not changed.
 
-Current app-host qualification: NOT_RUN. Previous command-line failures and
-exact logs remain recorded in RECOVERY-20261209.md and its JSON counterpart.
+Actual app-host qualification at847d31a: build-for-testing and strict signatures
+PASS; six scenarios FAIL before substantive assertions because isActive=false,
+while isRunning=true, regular policy and a visible window were verified.
+xcresult records0passed/6failed/0skipped. The original logs, signed artifacts and
+descriptor are retained. The additional iOS companion does not close this gate.
+All previous failures remain in RECOVERY-20261209.md and its JSON counterpart.
