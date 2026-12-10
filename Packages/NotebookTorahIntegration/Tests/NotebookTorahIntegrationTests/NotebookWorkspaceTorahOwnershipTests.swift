@@ -356,6 +356,207 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         XCTAssertNil(host.selection, "Cancel still retires the current original presentation")
     }
 
+    func testRetiredInspectorCloseAndSheetSetterCannotDismissReplacement() async throws {
+        let (workspace, first, second) = try await fixture()
+        let host = host(), repository = repository()
+        host.install(.init(repository: repository, resolveSource: { _ in Self.resolved }, validateHost: {}))
+        try await presentInspector(host, in: workspace)
+        let retiredActions = host.actions
+        let retiredSelection = host.inspectorSelection
+        XCTAssertNotNil(retiredActions.onClose)
+        XCTAssertEqual(retiredSelection.wrappedValue?.canonicalRef, "Genesis 1:1")
+
+        try await moveToReplacement(workspace, second)
+        try await presentInspector(host, in: workspace)
+        let currentActions = host.actions
+        let currentSelection = host.inspectorSelection
+        host.notice = "Replacement Inspector status"
+        // The original Kit close button writes this Binding, then its native
+        // onDismiss invokes the retained host action. Neither belongs to the new note.
+        retiredSelection.wrappedValue = nil
+        retiredActions.onClose?()
+        XCTAssertNil(retiredSelection.wrappedValue, "A retired sheet cannot read its replacement")
+        XCTAssertEqual(currentSelection.wrappedValue?.canonicalRef, "Genesis 1:1")
+        XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1")
+        XCTAssertEqual(host.notice, "Replacement Inspector status")
+        XCTAssertEqual(workspace.currentURL, second)
+        XCTAssertEqual(workspace.editor.text, "Replacement note\n")
+        XCTAssertEqual(try String(contentsOf: first, encoding: .utf8), "Private selected note text\n")
+
+        currentSelection.wrappedValue = nil
+        currentActions.onClose?()
+        XCTAssertNil(host.selection, "The genuine current sheet close still retires its intention")
+        XCTAssertFalse(host.lookupPresented)
+        try await presentInspector(host, in: workspace)
+        XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1", "The original host remains usable")
+    }
+
+    func testRetiredInspectorInsertCannotBorrowReplacementNativeSelection() async throws {
+        let (workspace, first, second) = try await fixture()
+        let host = host()
+        let (repository, oldQuote, currentQuote) = actionRepository()
+        var authorized: [(URL, String)] = []
+        var drafts: [(URL, String, NSRange)] = []
+        host.install(.init(repository: repository, resolveSource: { _ in Self.resolved }, validateHost: {},
+            authorizeInsertion: { selection, quote in
+                authorized.append((selection.fileURL, quote.canonicalRef))
+                return true
+            }, onDraftInsertion: { selection, quote, range in
+                drafts.append((selection.fileURL, quote.canonicalRef, range))
+            }))
+        try await presentInspector(host, in: workspace)
+        let retiredActions = host.actions
+        XCTAssertNotNil(retiredActions.onInsertSegment)
+        try await moveToReplacement(workspace, second)
+        try await presentInspector(host, in: workspace)
+        let currentActions = host.actions
+        XCTAssertNotNil(currentActions.onInsertSegment)
+
+        // The late action precedes the legitimate action without yielding.
+        // It must not occupy pending, authorize against, or edit the replacement.
+        retiredActions.onInsertSegment?(oldQuote)
+        currentActions.onInsertSegment?(currentQuote)
+        try await until { host.selection == nil }
+        XCTAssertEqual(authorized.count, 1)
+        XCTAssertEqual(authorized.first?.0, second)
+        XCTAssertEqual(authorized.first?.1, "Genesis 1:2")
+        XCTAssertEqual(drafts.count, 1)
+        XCTAssertEqual(drafts.first?.0, second)
+        XCTAssertEqual(drafts.first?.1, "Genesis 1:2")
+        XCTAssertEqual(drafts.first?.2, NSRange(location: 0, length: ("והארץ\n(בראשית א ב)" as NSString).length))
+        XCTAssertEqual(workspace.editor.text, "והארץ\n(בראשית א ב) note\n")
+        XCTAssertEqual(try String(contentsOf: first, encoding: .utf8), "Private selected note text\n")
+        XCTAssertNil(host.notice)
+    }
+
+    func testDraftReceiptReopeningInspectorCannotBeDismissedByCompletedInsertion() async throws {
+        let (workspace, _, second) = try await fixture()
+        let host = host()
+        let (repository, quote, _) = actionRepository()
+        var receipts = 0
+        let replacement = NotebookWorkspaceTorahRuntime(repository: repository,
+            resolveSource: { _ in Self.resolved }, validateHost: {})
+        host.install(.init(repository: repository, resolveSource: { _ in Self.resolved }, validateHost: {},
+            authorizeInsertion: { _, _ in true }, onDraftInsertion: { _, verified, _ in
+                XCTAssertEqual(verified.canonicalRef, "Genesis 1:1")
+                receipts += 1
+                workspace.open(second)
+                host.install(replacement)
+                host.workspaceExtension.perform(in: workspace)
+                host.lookupQuery = "Replacement original source"
+                host.notice = "Replacement draft receipt status"
+            }))
+        try await presentInspector(host, in: workspace)
+        let actions = host.actions
+        actions.onInsertSegment?(quote)
+        try await until { receipts == 1 }
+        XCTAssertEqual(workspace.currentURL, second)
+        XCTAssertTrue(host.lookupPresented)
+        XCTAssertNil(host.selection)
+        XCTAssertEqual(host.lookupQuery, "Replacement original source")
+        XCTAssertEqual(host.notice, "Replacement draft receipt status")
+        let replacementPresentation = try XCTUnwrap(host.makeLookupPresentation())
+        replacementPresentation.resolve()
+        try await until { !host.isResolving }
+        replacementPresentation.didDismiss()
+        XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1")
+        XCTAssertEqual(workspace.editor.text, "Replacement note\n")
+    }
+
+    func testCurrentInspectorDeniedInsertionReportsFailureWithoutEditingDraft() async throws {
+        let (workspace, first, _) = try await fixture()
+        let host = host()
+        let (repository, quote, _) = actionRepository()
+        var authorizations = 0
+        var receipts = 0
+        host.install(.init(repository: repository, resolveSource: { _ in Self.resolved }, validateHost: {},
+            authorizeInsertion: { selection, _ in
+                authorizations += 1
+                XCTAssertEqual(selection.fileURL, first)
+                return false
+            }, onDraftInsertion: { _, _, _ in receipts += 1 }))
+        try await presentInspector(host, in: workspace)
+        let actions = host.actions
+        XCTAssertNotNil(actions.onInsertSegment)
+        actions.onInsertSegment?(quote)
+        try await until { host.notice != nil }
+        XCTAssertEqual(authorizations, 1)
+        XCTAssertEqual(receipts, 0)
+        XCTAssertFalse(try XCTUnwrap(host.notice).isEmpty)
+        XCTAssertNil(host.selection)
+        XCTAssertEqual(workspace.editor.text, "Private selected note text\n")
+        XCTAssertEqual(try String(contentsOf: first, encoding: .utf8), "Private selected note text\n")
+    }
+
+
+    func testQueuedWorkspaceObservationsPreserveCurrentBindingButRetireStaleBinding() async throws {
+        let (workspace, first, second) = try await fixture()
+        let host = host(), repository = repository()
+        host.install(.init(repository: repository, resolveSource: { _ in Self.resolved }, validateHost: {}))
+        try await presentInspector(host, in: workspace)
+        try await moveToReplacement(workspace, second)
+        try await presentInspector(host, in: workspace)
+        host.notice = "Current original Inspector status"
+
+        // Both native observations may be queued before the successor captures
+        // the already loaded second note. They do not own that valid binding.
+        host.nativeWorkspaceDidChange()
+        host.nativeWorkspaceDidChange()
+        let retiredObservation = Task { @MainActor in
+            withUnsafeCurrentTask { $0?.cancel() }
+            host.nativeWorkspaceDidChange()
+        }
+        await retiredObservation.value
+        XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1")
+        XCTAssertEqual(host.notice, "Current original Inspector status")
+        XCTAssertEqual(workspace.currentURL, second)
+        XCTAssertEqual(try workspace.captureNativeSelection().selection.selectedText, "Replacement")
+
+        // A real note change without a fresh capture still retires the old UI.
+        workspace.open(first)
+        host.nativeWorkspaceDidChange()
+        host.nativeWorkspaceDidChange()
+        XCTAssertNil(host.selection)
+        XCTAssertFalse(host.lookupPresented)
+        XCTAssertNil(host.lookupPresentationID)
+        XCTAssertEqual(workspace.currentURL, first)
+    }
+
+    private func presentInspector(_ host: NotebookWorkspaceTorahHost, in workspace: Workspace) async throws {
+        host.workspaceExtension.perform(in: workspace)
+        let presentation = try XCTUnwrap(host.makeLookupPresentation())
+        presentation.setQuery("Genesis 1:1")
+        presentation.resolve()
+        try await until { !host.isResolving }
+        XCTAssertFalse(host.lookupPresented)
+        presentation.didDismiss()
+        XCTAssertEqual(try XCTUnwrap(host.selection).canonicalRef, "Genesis 1:1")
+    }
+
+    private func moveToReplacement(_ workspace: Workspace, _ url: URL) async throws {
+        workspace.open(url)
+        try await until { workspace.note?.isLoaded == true && !workspace.editor.isWaitingForText }
+        #if os(macOS)
+        workspace.editor.textView.setSelectedRange(NSRange(location: 0, length: 11))
+        #else
+        workspace.editor.textView.selectedRange = NSRange(location: 0, length: 11)
+        #endif
+        XCTAssertEqual(try workspace.captureNativeSelection().selection.selectedText, "Replacement")
+    }
+
+    private func actionRepository() -> (TorahInspectorRepository, TorahSourceTransfer, TorahSourceTransfer) {
+        let first = TorahTextSegment(canonicalRef: "Genesis 1:1", hebrewRef: "בראשית א א", text: "בראשית", ordinal: 0)
+        let second = TorahTextSegment(canonicalRef: "Genesis 1:2", hebrewRef: "בראשית א ב", text: "והארץ", ordinal: 1)
+        let document = TorahTextDocument(providerID: "fixture", requestedRef: "Genesis 1",
+            canonicalRef: "Genesis 1", hebrewRef: "בראשית א", sectionRef: "Genesis 1",
+            segments: [first, second],
+            version: .init(language: "hebrew", versionTitle: "original fixture", license: "fixture"),
+            rawProviderPayload: "{}")
+        let repository = TorahInspectorRepository(textFetcher: { _, _ in document },
+            linksFetcher: { _, _ in [] }, topicsFetcher: { _, _ in [] })
+        return (repository, .init(segment: first, document: document), .init(segment: second, document: document))
+    }
+
 }
 
 private enum OwnershipFixtureError: Error { case timeout }
