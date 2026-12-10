@@ -356,4 +356,121 @@ final class NotebookEmbeddedContentCloseTests: XCTestCase {
         XCTAssertEqual(newInput.content.reference.instanceID, fixture.contents[0].reference.instanceID)
         oldInput.onRevoke = nil
     }
+
+    func testExpandCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts() async throws {
+        try await checkReplacementBeforeTransitionTask(expanding: true)
+    }
+
+    func testReturnCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts() async throws {
+        try await checkReplacementBeforeTransitionTask(expanding: false)
+    }
+
+    private func checkReplacementBeforeTransitionTask(expanding: Bool) async throws {
+        let fixture = try makeFixture(), session = try fixture.session()
+        try fixture.editor.activateEmbeddedContent(session)
+        if !expanding {
+            session.expand()
+            try await until { !session.busy }
+            XCTAssertTrue(session.fullScreen)
+        }
+        let originalRoute = session.fullScreen
+        let oldInput = try XCTUnwrap(inputs.last)
+        let originalDisk = try String(contentsOf: fixture.url, encoding: .utf8)
+
+        if expanding { session.expand() } else { session.returnToNote() }
+        XCTAssertTrue(session.busy)
+        // No suspension: replace the renderer after the user's command and
+        // before its asynchronous work can start, as in the original Close case.
+        let replacement = try NotebookEmbeddedContentFormat.replacing(in: fixture.editor.text,
+            expected: session.content.reference, payload: Data(#"{"value":64}"#.utf8),
+            fallbackSummary: "Replacement before transition", operationID: UUID())
+        XCTAssertTrue(fixture.editor.restore(text: replacement.text, actionName: "Replace before transition task"))
+        fixture.editor.updateEmbeddedContentViews()
+        let newInput = try XCTUnwrap(inputs.last), newPresentation = try XCTUnwrap(session.presentation)
+        XCTAssertTrue(newInput !== oldInput)
+        session.error = "Status owned by the replacement"
+        try await until { !session.busy }
+
+        XCTAssertTrue(session.active)
+        XCTAssertTrue(session.presentation === newPresentation)
+        XCTAssertEqual(session.fullScreen, originalRoute, "A retired command cannot move its replacement")
+        XCTAssertEqual(session.error, "Status owned by the replacement")
+        XCTAssertEqual(oldInput.starts, 0)
+        XCTAssertEqual(newInput.starts, 0, "The retired command must not drain the new renderer")
+        XCTAssertEqual(oldInput.revokes, 1)
+        XCTAssertEqual(newInput.revokes, 0)
+        XCTAssertEqual(fixture.editor.text, replacement.text)
+        XCTAssertEqual(try String(contentsOf: fixture.url, encoding: .utf8), originalDisk)
+    }
+
+    func testReturnCleanupCannotOverwriteASynchronouslyReopenedPresentationOrItsStatus() async throws {
+        let fixture = try makeFixture(), session = try fixture.session()
+        try fixture.editor.activateEmbeddedContent(session)
+        session.expand()
+        try await until { !session.busy }
+        XCTAssertTrue(session.fullScreen)
+        let oldInput = try XCTUnwrap(inputs.last)
+        var reopenedPresentation: NotebookEmbeddedContentPresentation?
+        var reopenedInput: Input?
+        var reopenError: Error?
+        oldInput.onRevoke = {
+            do { try fixture.editor.activateEmbeddedContent(session) }
+            catch { reopenError = error }
+            reopenedPresentation = session.presentation
+            reopenedInput = self.inputs.last
+            session.error = "Status owned by the reopened renderer"
+        }
+        defer { oldInput.onRevoke = nil }
+
+        session.returnToNote()
+        try await until { !session.busy }
+
+        XCTAssertNil(reopenError)
+        let presentation = try XCTUnwrap(reopenedPresentation), input = try XCTUnwrap(reopenedInput)
+        XCTAssertTrue(input !== oldInput)
+        XCTAssertTrue(session.active)
+        XCTAssertTrue(session.presentation === presentation)
+        XCTAssertTrue(session.fullScreen, "The reopened owner retains its original route")
+        XCTAssertEqual(session.error, "Status owned by the reopened renderer")
+        XCTAssertEqual(oldInput.revokes, 1)
+        XCTAssertEqual(input.revokes, 0)
+        XCTAssertEqual(input.starts, 0)
+        XCTAssertEqual(input.content.reference.instanceID, fixture.contents[0].reference.instanceID)
+    }
+
+    func testRejectedExpandKeepsTheCurrentRendererAndCanRetryItsOriginalInput() async throws {
+        let fixture = try makeFixture(), session = try fixture.session()
+        try fixture.editor.activateEmbeddedContent(session)
+        let input = try XCTUnwrap(inputs.first), presentation = try XCTUnwrap(session.presentation)
+        input.pending = true
+        input.fail = true
+        let originalDisk = try String(contentsOf: fixture.url, encoding: .utf8)
+
+        session.expand()
+        try await until { !session.busy }
+
+        XCTAssertNotNil(session.error, "A current renderer's real input failure remains visible")
+        XCTAssertTrue(session.active)
+        XCTAssertTrue(session.presentation === presentation)
+        XCTAssertFalse(session.fullScreen)
+        XCTAssertEqual(input.revokes, 0)
+        XCTAssertTrue(fixture.editor.hasPendingEmbeddedContentInput)
+        XCTAssertEqual(try String(contentsOf: fixture.url, encoding: .utf8), originalDisk)
+
+        input.fail = false
+        input.nextPayload = Data(#"{"value":77}"#.utf8)
+        session.expand()
+        try await until { !session.busy }
+
+        XCTAssertNil(session.error)
+        XCTAssertTrue(session.active)
+        XCTAssertTrue(session.fullScreen)
+        XCTAssertEqual(input.revokes, 1)
+        let expanded = try XCTUnwrap(inputs.last)
+        XCTAssertTrue(expanded !== input)
+        XCTAssertEqual(expanded.content.payload, Data(#"{"value":77}"#.utf8))
+        XCTAssertEqual(expanded.content.reference.instanceID, fixture.contents[0].reference.instanceID)
+        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(try String(contentsOf: fixture.url, encoding: .utf8))
+            .blocks.first?.content.payload, expanded.content.payload)
+    }
 }
