@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "instruction": "Schema only. Root records actual phase values after joining owners/resources, not historical or guessed admission.",
+  "rootAgentID": "agent-59c1a58904ab4494a660a555d22a11c7",
+  "phase": "workspace11-resolve OR workspace11-build OR workspace11-test",
+  "hostname": "Exact actual host name",
+  "observedAtEpoch": "Unix seconds;0<=age<180 at active preflight",
+  "workspaceOwnershipConfirmed": true,
+  "packageCacheLaneOwnershipConfirmed": true,
+  "ownershipEvidence": "Actual root owner/cache/managed-lock join reference",
+  "ownNeedGiB": "Positive real incremental disk estimate",
+  "foreignMarginGiB": "Actual remaining joined peer disk>=0",
+  "osMarginGiB": "OS disk margin>=1",
+  "ownRAMNeedGiB": "Positive real phase RAM estimate",
+  "foreignRAMMarginGiB": "Actual remaining joined peer RAM>=0",
+  "osRAMMarginGiB": "OS RAM margin>=1",
+  "numericRule": "Finite actual numbers. Initial estimates in README are not an admission or reservation."
+}
