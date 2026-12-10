@@ -7,8 +7,8 @@
   "branch": "qa/notebook-pro01-components-20261210-010da439",
   "worktree": "/mnt/development/projects/notebook-pro01-components-010da439",
   "baseSHA": "f206f7a9747022e76d00fe34d374fc3ef12efb11",
-  "sourceAssemblySHA": "b9f30461036cc2a159e7127c26b8957c186c025b",
-  "sourceAssemblyTree": "aa3fdc0398ddfe70a3a39100be27b7ce4c5a3d24",
+  "sourceAssemblySHA": "349e6274273dccd4c7ff752aeb62b4ab8a408333",
+  "sourceAssemblyTree": "64512ff43eb5e0329b54e974a4cf00fc2476611c",
   "status": "SOURCE_ASSEMBLED_COMBINED_BUILD_AND_NATIVE_NOT_RUN",
   "scope": {
     "productionFiles": [
@@ -16,14 +16,18 @@
       "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
       "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
       "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
-      "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookWorkspaceTorahHost.swift"
+      "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookWorkspaceTorahHost.swift",
+      "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahSession.swift",
+      "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahInspector.swift",
+      "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift"
     ],
     "testFiles": [
       "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
       "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
       "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
       "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
-      "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift"
+      "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift",
+      "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookTorahSessionTests.swift"
     ],
     "supportingChanges": "Original component documentation and fixture INPUTS/EXPECTED evidence are preserved. A fresh original fixture generation/freeze is required before any combined compiler/native run.",
     "noConflictResolutionRequired": true
@@ -101,6 +105,18 @@
       ],
       "owner": "/root/hanlin_torah",
       "review": "GREEN by ui_upstream and editor_ud; original native binding, original Kit Sheet and source authority preserved."
+    },
+    {
+      "component": "Torah Session callbacks, authority revalidation and queued-action ownership",
+      "sourceTip": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+      "sourceCommits": [
+        "7a39880d766599e132e74a592d1df71a499548d9",
+        "07dcb955c4dd5500db976220f50a8982706f3ce1",
+        "0e9d25695cf784a193430e249d9b6714ce7d616c"
+      ],
+      "parentSHA": "032c228157c5d70ca80ad7c3d1384a7f4118e75c",
+      "owner": "/root/hanlin_torah",
+      "review": "GREEN by ui_upstream and editor_ud; original Sheet, original provider and native editor remain in use."
     }
   ],
   "cherryPicks": [
@@ -211,6 +227,32 @@
       "paths": [
         "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookWorkspaceTorahHost.swift",
         "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift"
+      ]
+    },
+    {
+      "sourceSHA": "7a39880d766599e132e74a592d1df71a499548d9",
+      "assemblySHA": "f1464261fe5bf8f88fb7035f3ff7ca119f178a8e",
+      "paths": [
+        "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahInspector.swift",
+        "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahSession.swift",
+        "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookTorahSessionTests.swift"
+      ]
+    },
+    {
+      "sourceSHA": "07dcb955c4dd5500db976220f50a8982706f3ce1",
+      "assemblySHA": "9c7b99a686e2550ca8d88dfa422e53e162d16f50",
+      "paths": [
+        "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift",
+        "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahSession.swift",
+        "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookTorahSessionTests.swift"
+      ]
+    },
+    {
+      "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+      "assemblySHA": "349e6274273dccd4c7ff752aeb62b4ab8a408333",
+      "paths": [
+        "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahSession.swift",
+        "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookTorahSessionTests.swift"
       ]
     }
   ],
@@ -352,6 +394,34 @@
         "sourceBlob": "3a3506f6ccc998cff5ae6c8f2fcd9b46f785aa93",
         "assemblyBlob": "3a3506f6ccc998cff5ae6c8f2fcd9b46f785aa93",
         "identical": true
+      },
+      {
+        "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+        "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahSession.swift",
+        "sourceBlob": "869d135b431f1817191406f317eb8d75b6c4b960",
+        "assemblyBlob": "869d135b431f1817191406f317eb8d75b6c4b960",
+        "identical": true
+      },
+      {
+        "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+        "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahInspector.swift",
+        "sourceBlob": "7728250215d50dd50f2ad57c48300ef6d599826d",
+        "assemblyBlob": "7728250215d50dd50f2ad57c48300ef6d599826d",
+        "identical": true
+      },
+      {
+        "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+        "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift",
+        "sourceBlob": "81710021dff1116b44b4f62e344730a562944271",
+        "assemblyBlob": "81710021dff1116b44b4f62e344730a562944271",
+        "identical": true
+      },
+      {
+        "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+        "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookTorahSessionTests.swift",
+        "sourceBlob": "02635b1259c797c228fc61e764206af7657f6034",
+        "assemblyBlob": "02635b1259c797c228fc61e764206af7657f6034",
+        "identical": true
       }
     ],
     "sourceChangesVsBase": [
@@ -375,7 +445,11 @@
       "Packages/NotebookTorahIntegration/NativeTests/iOS/FIXTURE-CORRECTION-20261210.json",
       "Packages/NotebookTorahIntegration/NativeTests/iOS/INPUTS.json",
       "Packages/NotebookTorahIntegration/NativeTests/iOS/README.md",
+      "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift",
+      "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahInspector.swift",
+      "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahSession.swift",
       "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookWorkspaceTorahHost.swift",
+      "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookTorahSessionTests.swift",
       "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
       "Packages/NotebookUnifiedDocuments/SCOPED-OPERATIONS.md",
       "Verification/NotebookMountedMiniAppsNativeHost/EXPECTED.json",
@@ -387,9 +461,21 @@
     ],
     "sourceReceipt": "/mnt/development/projects/evidence/notebook-pro01-components-010da439/SOURCE-VERIFICATION.json",
     "cherryPickReceipt": "/mnt/development/projects/evidence/notebook-pro01-components-010da439/CHERRY-PICK-RECEIPT.json",
-    "latestSourceReceipt": "/mnt/development/projects/evidence/notebook-pro01-components-010da439/ACTOR-TORAH-CHERRY-PICKS.json",
-    "comparedSourceBlobCount": 10,
-    "allComparedSourceBlobsIdentical": true
+    "latestSourceReceipt": "/mnt/development/projects/evidence/notebook-pro01-components-010da439/FINAL-TORAH-CHERRY-PICKS.json",
+    "comparedSourceBlobCount": 14,
+    "allComparedSourceBlobsIdentical": true,
+    "latestProtectedPaths": [
+      "Packages/NotesSyncKit",
+      "Notebook",
+      "Config",
+      "Notebook.xcodeproj",
+      "fastlane",
+      ".github",
+      "Vendor",
+      "Packages/NotebookUnifiedDocuments/Sources",
+      "Packages/NotebookHanlinMiniApps"
+    ],
+    "latestProtectedPathsIdenticalToBase": true
   },
   "componentGates": [
     {
@@ -433,10 +519,9 @@
     {
       "component": "Embedded content Close/Expand/Return",
       "sourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
-      "buildStatus": "ROOT_OWNED_RESULT_PENDING_FOR_CORRECTED_SOURCE",
-      "nativeStatus": "NOT_RUN_AT_PREPARATION_READBACK",
+      "buildStatus": "PASS",
+      "nativeStatus": "PASS",
       "expectedCases": 11,
-      "executedCasesAtPreparation": 0,
       "testNames": [
         "NotebookKitTests.NotebookEmbeddedContentCloseTests/testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
         "NotebookKitTests.NotebookEmbeddedContentCloseTests/testClosePreservesSavedInstanceAndReleasesCapacityForReopen",
@@ -458,7 +543,52 @@
         "status": "GREEN",
         "testSHA256": "69e6bbffb6cb23c8c8e3d93341abe451c423d93b929ac4c32315321dea36d91c"
       },
-      "executionPreparation": {
+      "nativeScope": "Original NotebookKit/AppKit harness with controlled renderer callbacks, not actual Hanlin runtime acceptance.",
+      "previousB5CompilerAttempt": {
+        "sourceSHA": "b5d41fe60839714dd082d965fac645dd0d970f07",
+        "exitCode": 1,
+        "durationSeconds": 55.416548459092155,
+        "executedCases": 0,
+        "endedAt": "2026-12-10T18:36:30.511420+00:00",
+        "buildLogSHA256": "054e2f946787d9a088f103beaa2575c6aa3823e98f6a85efe73b832de9a30d2c",
+        "rawDirectory": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/native11-actor-fix/original-b5-build",
+        "physicalClosureSHA256": "d4f2c1a0e93ccbafa4a5ce80285ed5d1fc5efef16d526061e0cfbc3a6a02b4c4",
+        "compilerIssue": "Nested Fixture actor-isolated reads inside nonisolated XCTUnwrap autoclosure; actual production controller compiled."
+      },
+      "historical34AndB5SnapshotsRetained": true,
+      "executedCases": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "evidenceSHA": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+      "evidencePath": "Documentation/Validation/MiniApp-Close-Transitions-20261210/RESULT.json",
+      "acceptance": {
+        "receiptURL": "https://github.com/davidpovarsky/notebook-hebrew/blob/8f0c0d20f4fe6becb3b280ae11073f31c3248a0c/Documentation/Validation/MiniApp-Close-Transitions-20261210/RESULT.json",
+        "rawResultSHA256": "246a9eca7717bb06bc758dcd512b2c0c60c91e2e85c4cd55221878a26e4149ab",
+        "sourceManifestSHA256": "803f33adcb9a035672db7ac3e6f182a4c3c98dcb1e4e884415d1f4a74370aa50",
+        "sourceInputs": 433,
+        "physicalClosureSHA256": "9f95662b7aa74e38f3ac79479790abfdd52cc47e9384f9f62b32a1beacd63b6c",
+        "nativeEndedAt": "2026-12-10T18:58:16.281999+00:00",
+        "physicalClosureAt": "2026-12-10T19:00:03.348000+00:00",
+        "buildElapsedSeconds": 21.60928575,
+        "nativeCommandElapsedSeconds": 9.9991272,
+        "nativeCaseElapsedSeconds": 2.537,
+        "compilerExitCode": 0,
+        "nativeExitCode": 0,
+        "discoveryAndNativeExact11": true,
+        "unexpectedMissingSkippedCases": 0,
+        "originalFourDependencyPinsClean": true,
+        "sourceUnchanged": true,
+        "owner": "/root",
+        "rawArchiveSHA256": "72abaac9c2edd819bb45004db44c53e53f6e324279f9aa20caaca7f1ef56e1ef",
+        "rawArchiveBytes": 101335,
+        "rawFiles": 23,
+        "githubReadback": "VERIFIED",
+        "priorCompilerFailuresPreserved": true,
+        "actualHanlinRuntimeAccepted": false,
+        "combinedAssemblyAccepted": false
+      },
+      "historicalPreparationRetained": {
         "status": "MAC1_NATIVE11_02_PREPARATION_READBACK_VERIFIED",
         "at": "2026-12-10T18:47:59.799639+00:00",
         "host": "Mac1",
@@ -475,20 +605,7 @@
         "scriptNormalization": "Only new source/manifest identity and evidence path; original jobs2, build900/discovery60/native300 timeouts, commands, checks and parser unchanged.",
         "allocationPresentAtReadback": false,
         "guiLaunchByPreparingAgent": false
-      },
-      "nativeScope": "Original NotebookKit/AppKit harness with controlled renderer callbacks, not actual Hanlin runtime acceptance.",
-      "previousB5CompilerAttempt": {
-        "sourceSHA": "b5d41fe60839714dd082d965fac645dd0d970f07",
-        "exitCode": 1,
-        "durationSeconds": 55.416548459092155,
-        "executedCases": 0,
-        "endedAt": "2026-12-10T18:36:30.511420+00:00",
-        "buildLogSHA256": "054e2f946787d9a088f103beaa2575c6aa3823e98f6a85efe73b832de9a30d2c",
-        "rawDirectory": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/native11-actor-fix/original-b5-build",
-        "physicalClosureSHA256": "d4f2c1a0e93ccbafa4a5ce80285ed5d1fc5efef16d526061e0cfbc3a6a02b4c4",
-        "compilerIssue": "Nested Fixture actor-isolated reads inside nonisolated XCTUnwrap autoclosure; actual production controller compiled."
-      },
-      "historical34AndB5SnapshotsRetained": true
+      }
     },
     {
       "component": "Torah Workspace Inspector action ownership",
@@ -516,7 +633,68 @@
       "sourceEvidence": "/mnt/development/projects/evidence/notebook-torah-action-010da439",
       "priorFixtureSource": "7e17a1bdbe85cb736704b3875643e9d70745d080",
       "historicalBFTCreditForCurrentSource": false,
-      "beforeNative": "Regenerate original applicable11-case fixture inputs from this exact source; historical6-case manifests remain provenance only."
+      "beforeNative": "Freeze and execute the genuine original UIKit host11 using final0e9d256 inputs; historical6-case manifests remain provenance only.",
+      "qualificationSourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+      "testNames": [
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testCurrentOriginalWorkspaceResolvesTypedReferenceAndKeepsNativeDraft",
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testSynchronousReplacementDuringOpenKeepsNewNativeBindingAndLookup",
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testSynchronousDismissalDuringOpenPreservesRetirementNotice",
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testNativeDocumentChangedInsideAuthorityCannotPublishOldCapture",
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testReplacementDuringLookupDismissalCannotPublishOldInspectorOrError",
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testRetiredLookupCompletionAndCancelCannotDismissReplacement",
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testRetiredInspectorCloseAndSheetSetterCannotDismissReplacement",
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testRetiredInspectorInsertCannotBorrowReplacementNativeSelection",
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testDraftReceiptReopeningInspectorCannotBeDismissedByCompletedInsertion",
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testCurrentInspectorDeniedInsertionReportsFailureWithoutEditingDraft",
+        "NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests/testQueuedWorkspaceObservationsPreserveCurrentBindingButRetireStaleBinding"
+      ]
+    },
+    {
+      "component": "Torah Session callback and authority ownership",
+      "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+      "buildStatus": "NOT_RUN",
+      "nativeStatus": "NOT_RUN",
+      "mountedUIStatus": "NOT_RUN",
+      "expectedCases": 15,
+      "executedCases": 0,
+      "originalCases": 9,
+      "newCases": 6,
+      "testNames": [
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testExactNativeInsertionRetainsIdentityUnknownStateAndCitation",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testDeniedConsentLeavesOriginalTextAndStorageUntouched",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSelectionMovedDuringConsentIsRejected",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testOriginalRevisionChangedDuringConsentIsRejected",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSourceRoundTripDuringConsentDoesNotReviveOldCapture",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testProviderTextMismatchCannotEnterNativeEditor",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRevocationWhileOriginalProviderAwaitsPreventsInsertion",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testCancellationWhileConsentAwaitsPreventsInsertion",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRetiredHostCannotReopenOrReuseIdenticalEditor",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRetiredHostCloseAndOriginalSheetBindingCannotDismissNewContext",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRetiredHostInsertCannotBorrowNewContextOrBlockCurrentInsertion",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testCurrentHostActionReportsRevocationAndStillClosesItsOwnContext",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSynchronousAuthorityInvalidationCannotReopenRetiredSession",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSefariaRuntimeRevalidatesAfterAuthorityInvalidatesOriginalOwner",
+        "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testQueuedOldHostActionCannotBlockReplacementBeforeTaskStarts"
+      ],
+      "sourcePeerReview": {
+        "reviewers": [
+          "/root/ui_upstream",
+          "/root/editor_ud"
+        ],
+        "status": "GREEN",
+        "sessionSHA256": "655ea2d9db47d5cf14d5d6fdc57bde35addfd6d99bce7fa9df0189c94af0cdb8",
+        "testSHA256": "adc9c477d72fbea9e9a6f3c082ebcc97c9c045327ffc2415feff9d289d3dc200"
+      },
+      "originalKitPin": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "behavior": "Captured context/source owns the original Sheet binding and host callbacks; revalidate after owner callbacks; a replacement can retire only an obsolete queued action while an actual in-flight insertion retains its original busy guard.",
+      "freshCohortRequiredBecause": "Final source changes shared availability validation reached by original9 and previous3 plus authority2 and pending-action1; historical9 not finalsource acceptance",
+      "historicalSession9CreditForFinalSource": false,
+      "nativeCaseManifest": "/mnt/development/projects/evidence/notebook-torah-pending-action-010da439/native-handoff/EXPECTED-TESTS.json",
+      "nativeCaseManifestSHA256": "cedba1047f679643e36f6a445e26dbf4e20a19eed3b3279dd306faf3ab4e77de",
+      "sourceDeltaManifest": "/mnt/development/projects/evidence/notebook-torah-pending-action-010da439/DELTA-0e9d256.json",
+      "sourceDeltaManifestSHA256": "ad112f3930787b7a956823306dd38d3a08216f0841a42266ec7a606225b6f5f7",
+      "sourceDeltaArchiveSHA256": "3d70f947e858beca8c208946d0aaa04ba1f81bafd3b506b9e3ece7de683955c8",
+      "sourceDeltaArchiveBytes": 19905
     },
     {
       "component": "Mounted MiniApps fixture",
@@ -572,9 +750,10 @@
     "Before a combined run, regenerate the applicable original fixture inputs and freeze the exact assembled source/dependency manifest under an owned allocation. Preserve prior component receipts.",
     "No product merge, Vendor repin, runtime clone, factory opening, shared-write activation, signing change, upstream PR, or TestFlight action occurred.",
     "Current Close/Expand/Return execution plan is a single11-case component run at b5d41fe. The earlier7-case34a9 preparation was not executed and is preserved in historicalComponentGates; it is not an additional test credit.",
-    "The b5 Mac1 native11 build failed at the test helper and executed zero cases. Its original log, physical closure and source snapshots remain retained. Corrected b032809 and Torah032c228 require their own actual component gates; no historical BFT is transferred."
+    "The b5 Mac1 native11 build failed at the test helper and executed zero cases. Its original log, physical closure and source snapshots remain retained. At revision3, corrected b032809 and Torah032c228 still required their own actual component gates. Revision4 records the actual b032809 acceptance; Torah and combined gates remain pending, and no historical BFT is transferred.",
+    "Actual b032809 native11 PASS is immutable component evidence. Final Torah0e9d256 changes shared authority validation, requiring one fresh Session15 cohort plus the separate genuine UIKit Workspace11; old Session9 results are not final-source acceptance."
   ],
-  "recordedAt": "2026-12-10T18:50:53.178209+00:00",
+  "recordedAt": "2026-12-10T19:23:10.806449+00:00",
   "historicalComponentGates": [
     {
       "component": "Embedded content close and reopen",
@@ -711,6 +890,67 @@
       "reason": "All four native attempts retained; original app install/handshake followed by wait_for_debugger launch stall. Latest attempt timed out after 360 seconds; no TestCase output.",
       "scenarioBodiesAndAssertions": "Unchanged; original editor.view mounted in a real UIViewController.",
       "appliesTo": "Historical7e17 component inputs only; original native6 executed zero cases. New032c228 production host change and11-case cohort have no compiler/native acceptance."
+    },
+    {
+      "component": "Embedded content Close/Expand/Return",
+      "sourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
+      "buildStatus": "ROOT_OWNED_RESULT_PENDING_FOR_CORRECTED_SOURCE",
+      "nativeStatus": "NOT_RUN_AT_PREPARATION_READBACK",
+      "expectedCases": 11,
+      "executedCasesAtPreparation": 0,
+      "testNames": [
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testClosePreservesSavedInstanceAndReleasesCapacityForReopen",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testExpandCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testHeldNativeWriteKeepsTheStagedRendererUntilDurableRetry",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedExpandKeepsTheCurrentRendererAndCanRetryItsOriginalInput",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedInputKeepsTheSameActiveRendererUntilSuccessfulRetry",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCleanupCannotOverwriteASynchronouslyReopenedPresentationOrItsStatus",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeAnAuthoritativeReplacementRenderer",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeSameIdentityInANewBinding",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSynchronousReopenDuringCleanupIsNotOverwrittenByRetiredClose"
+      ],
+      "allElevenScenarioBodiesAndInputRendererFixtureUnchanged": true,
+      "productionUnchangedFromB5": true,
+      "testHelperChange": "Explicit MainActor Fixture; evaluate original optional session before XCTest nonisolated autoclosure.",
+      "sourcePeerReview": {
+        "reviewer": "/root/editor_ud",
+        "status": "GREEN",
+        "testSHA256": "69e6bbffb6cb23c8c8e3d93341abe451c423d93b929ac4c32315321dea36d91c"
+      },
+      "executionPreparation": {
+        "status": "MAC1_NATIVE11_02_PREPARATION_READBACK_VERIFIED",
+        "at": "2026-12-10T18:47:59.799639+00:00",
+        "host": "Mac1",
+        "workspace": "/Users/m1/builds/notebook-miniapp-close-010da439/source",
+        "executionDirectory": "/Users/m1/builds/notebook-miniapp-close-010da439/native11-02",
+        "sourceFiles": 433,
+        "sourceManifestSHA256": "803f33adcb9a035672db7ac3e6f182a4c3c98dcb1e4e884415d1f4a74370aa50",
+        "sourceCustodySHA256": "03f34e24f98068283be3e394b1bf65ff79fb45a0491979563f945b2fd42e3414",
+        "readyReceipt": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-02/READY.json",
+        "readyReceiptSHA256": "950cbc2163e258b3354def6bdc41790a3c29a5da4260607f6224aa02f5c25e49",
+        "commands": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-02/COMMANDS.json",
+        "buildScriptSHA256": "b46ed60f39084bc229aa39b34833134521ecd86667577006abb9a7b4cb641e9a",
+        "testScriptSHA256": "a145698c692eae68fdb7f71f4f03695a880ced78497860291d5d8871c6f018e0",
+        "scriptNormalization": "Only new source/manifest identity and evidence path; original jobs2, build900/discovery60/native300 timeouts, commands, checks and parser unchanged.",
+        "allocationPresentAtReadback": false,
+        "guiLaunchByPreparingAgent": false
+      },
+      "nativeScope": "Original NotebookKit/AppKit harness with controlled renderer callbacks, not actual Hanlin runtime acceptance.",
+      "previousB5CompilerAttempt": {
+        "sourceSHA": "b5d41fe60839714dd082d965fac645dd0d970f07",
+        "exitCode": 1,
+        "durationSeconds": 55.416548459092155,
+        "executedCases": 0,
+        "endedAt": "2026-12-10T18:36:30.511420+00:00",
+        "buildLogSHA256": "054e2f946787d9a088f103beaa2575c6aa3823e98f6a85efe73b832de9a30d2c",
+        "rawDirectory": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/native11-actor-fix/original-b5-build",
+        "physicalClosureSHA256": "d4f2c1a0e93ccbafa4a5ce80285ed5d1fc5efef16d526061e0cfbc3a6a02b4c4",
+        "compilerIssue": "Nested Fixture actor-isolated reads inside nonisolated XCTUnwrap autoclosure; actual production controller compiled."
+      },
+      "historical34AndB5SnapshotsRetained": true,
+      "appliesTo": "Preparation snapshot only, before the actual accepted b032809 build/native11 execution. Superseded by the immutable accepted component receipt."
     }
   ],
   "assemblyHistory": [
@@ -725,7 +965,13 @@
       "sourceAssemblySHA": "00438527d241497cb056cb9a869f577390497817",
       "sourceAssemblyTree": "796a99b1b98832788dd04cd98764c2e1c0706c62",
       "status": "SOURCE_ASSEMBLED_COMBINED_BUILD_AND_NATIVE_NOT_RUN"
+    },
+    {
+      "deliverySHA": "eabb90933436c6fe7272eddc97f5b221729f6287",
+      "sourceAssemblySHA": "b9f30461036cc2a159e7127c26b8957c186c025b",
+      "sourceAssemblyTree": "aa3fdc0398ddfe70a3a39100be27b7ce4c5a3d24",
+      "status": "SOURCE_ASSEMBLED_COMBINED_BUILD_AND_NATIVE_NOT_RUN"
     }
   ],
-  "revision": 3
+  "revision": 4
 }
