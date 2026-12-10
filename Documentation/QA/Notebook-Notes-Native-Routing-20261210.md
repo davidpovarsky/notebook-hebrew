@@ -104,3 +104,7 @@ Original native screenshots remain in the corresponding owned Mac `notes-evidenc
 ### Further closed carrier evidence
 
 The v3 field-gate and native carrier observations were restored on GCP at 18:35 UTC: 49 closed files, 34,634 bytes, with exact byte hashes and modes checked. [Transfer receipt](Evidence/Notes-Native-Routing-20261210/NATIVE-CARRIER-TRANSFER-02.json), SHA-256 `bf1f638a62e05028cb797c27998484fb6d50bf15024c8601cbd1c7d273a216f1`. Original Mac files remain preserved. This checkpoint adds no workflow run, Notes mutation, app import, ACK, replay, or release acceptance.
+
+## Later native carrier qualification
+
+The subsequent [native Create and Append carrier record](Notebook-Notes-Native-Create-Append-20261210.md) preserves the actual three-action graph, its output bindings, and the separate signed-QA discovery boundary. It does not replace the failed empty-carrier observations above or claim a probe execution.
