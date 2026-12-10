@@ -1,0 +1,30 @@
+--- frozen-f266/mac_recovery_200.py
++++ trusted/mac_recovery_200_trusted.py
+@@ -140,7 +140,7 @@
+     def run(self, args, timeout=6, check=True, safety=True):
+         if safety:
+             self.check()
+-        p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++        p = subprocess.Popen(["/bin/launchctl", "asuser", "501", "/usr/bin/sudo", "-n", "-u", "m1"] + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              text=True, start_new_session=True)
+         with self.children_lock:
+             self.child_pids.add(p.pid)
+@@ -491,11 +491,17 @@
+         return members
+ 
+     def prepare(self):
+-        assert os.getuid() == 501, "Must execute as the established Aqua account"
++        assert os.getuid() == 0, "Must execute in the original trusted Sentinel controller context"
++        for directory in (self.root, self.attempt):
++            os.chown(directory, 501, 20)
+         assert self.run(["/bin/launchctl", "managername"])["out"].strip() == "Aqua"
+         assert self.plan["sourceSHA"] == SOURCE and self.plan["seed"] == SEED
+         assert file_hash(__file__) == self.plan["runnerSHA256"], "Wrong immutable controller source"
+         assert self.plan["rootGUIAdmitted"] is True
++        trust = self.jxa('ObjC.import("ApplicationServices");JSON.stringify({axTrusted:Boolean($.AXIsProcessTrusted())});')
++        self.event("execution-route-trust", "OBSERVED", existingAXTrust=trust,
++                   route="Original Sentinel -> launchctl asuser501 -> sudo m1")
++        assert trust["axTrusted"] is True, "Existing Sentinel Aqua accessibility trust required; no permission request"
+         admitted = dt.datetime.fromisoformat(self.plan["rootAdmissionAtUTC"])
+         assert 0 <= (dt.datetime.now(dt.timezone.utc) - admitted).total_seconds() <= 300, "Stale root GUI/resource join"
+         assert self.plan["wallSeconds"] == 3600 and self.plan["ownRSSLimitBytes"] == GIB
