@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_35a4149b02a4",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796930343.84193,
+    "started_at": "2026-12-10T19:19:03.913518+00:00",
+    "finished_at": "2026-12-10T19:19:04.042050+00:00",
+    "duration_s": 0.13,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 280,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_3ac7792404df45c1a031ebc763cd22df/script.py\", line 13, in <module>\n    assert free>=requiredDisk and ram*pct/100>=requiredRAM and pressure<4,{\"free\":free,\"pct\":pct,\"pressure\":pressure,\"requiredRAM\":requiredRAM}\nAssertionError: {'free': 11528740864, 'pct': 36, 'pressure': 2, 'requiredRAM': 7272923136}"
+  }
+}

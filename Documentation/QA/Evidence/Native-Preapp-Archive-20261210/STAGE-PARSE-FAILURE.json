@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d0a3b68cd5ed48f089a4a9630b886f50/script.py"
+  ],
+  "output": "File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d0a3b68cd5ed48f089a4a9630b886f50/script.py\", line 7\n    b=p.read_bytes();payload[name]={\"data\":base64.b64encode(b).decode(),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":0o700 if name.endswith(\".py\") else0o600}\n                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: expected 'else' after 'if' expression",
+  "duration": 0.24,
+  "returncode": 1,
+  "hub_request_id": "hreq_39ca13f8c09f4a21"
+}
