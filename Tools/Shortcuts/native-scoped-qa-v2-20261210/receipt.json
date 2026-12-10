@@ -48,9 +48,11 @@
       "signedBytes": 25793,
       "signedSHA256": "983dccb37e4ee864421c8e68dd93d1b4cf2e4b1d5d3fb05831cf950af64c0aa5",
       "nativeImport": "IMPORTED_42_ACTIONS",
-      "nativeScopeStatus": "ANY_AND_FULL_NONEMPTY_LITERALS_OBSERVED; CONTAINS_PLUS_POSTGUARDS_PENDING",
-      "nativeExecution": "NOT_RUN",
-      "nativeWorkflowUUID": "01BF72BF-0B8E-4DEB-9DCF-B62C7764E3AE"
+      "nativeScopeStatus": "QUALIFIED_CONTAINS_PLUS_EXACT_POSTGUARDS",
+      "nativeExecution": "PASS_SCOPE_METADATA_ONLY_ONE_RUN",
+      "nativeWorkflowUUID": "01BF72BF-0B8E-4DEB-9DCF-B62C7764E3AE",
+      "nativeRunAtUTC": "2026-12-10T17:48:49.710644+00:00",
+      "nativeOutputSHA256": "4f295870101b08f9ba7cd51348c8f45cea7e8059fea960cf48dd096b5a39e051"
     },
     {
       "name": "Notebook QA edd324e7 scoped manual v2",
@@ -87,8 +89,6 @@
   "totalSignedBytes": 92092,
   "nativeMacResourceOwnership": "notes_sync; source lane used GCP only and performed no native GUI/Notes/ledger action",
   "acceptanceGatesOpen": [
-    "native inventory exact nonempty predicates and Any logic",
-    "native folder/title/count metadata inventory result",
     "matching isolated QA app and importOnly/batchSize1 configuration",
     "three independent durable ACKs/replay/recovery",
     "native probe Ask Each Time exact selection and create/append/readback/refusal",
@@ -99,5 +99,6 @@
   "productionLedgerModified": false,
   "nativeObservationFile": "native-v2-scope-observation.json",
   "querySemantics": "Native editor displays Any and Name contains for full literal titles. Exact equality is enforced by separate postvalidation, pending native qualification.",
-  "latestProbeReceipt": "probe-v3-receipt.json"
+  "latestProbeReceipt": "probe-v3-receipt.json",
+  "nativeInventoryAcceptanceFile": "native-inventory-v2-receipt.json"
 }

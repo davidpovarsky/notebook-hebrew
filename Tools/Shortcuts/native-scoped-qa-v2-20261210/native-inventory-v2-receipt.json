@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "nativeAcceptance": "PASS_SCOPE_METADATA_ONLY",
+  "observedAtUTC": "2026-12-10T17:48:49.710644+00:00",
+  "sourceSHA": "65ae7a34a476c65b2a9236d8336ec09dc99ba414",
+  "signedSHA256": "983dccb37e4ee864421c8e68dd93d1b4cf2e4b1d5d3fb05831cf950af64c0aa5",
+  "nativeWorkflowName": "Notebook QA edd324e7 inventory v2",
+  "nativeWorkflowUUID": "01BF72BF-0B8E-4DEB-9DCF-B62C7764E3AE",
+  "actionCount": 42,
+  "executionOwner": "notes_sync",
+  "nativeJob": "job_ea832d7529e7",
+  "nativeRunCount": 1,
+  "exitCode": 0,
+  "timedOut": false,
+  "outputBytes": 102,
+  "outputSHA256": "4f295870101b08f9ba7cd51348c8f45cea7e8059fea960cf48dd096b5a39e051",
+  "outputText": "QA_INVENTORY_SCOPE_PASS edd324e7-2d29-453a-8f02-740d0aff92e7 count=3 distinctTitles=3 exactFolder=true",
+  "nativePredicate": {
+    "logic": "Any",
+    "operator": "contains",
+    "fullUniqueTitleLiterals": [
+      "NBQ edd324e7 01 English table",
+      "NBQ edd324e7 02 עברית ותמונה",
+      "NBQ edd324e7 03 PDF"
+    ],
+    "equalityQueryNotEstablished": true
+  },
+  "nativePostguards": [
+    "count is not 3 -> refuse",
+    "exact folder mismatch -> refuse",
+    "each exact title is -> set corresponding Seen to1",
+    "Seen0/Seen1/Seen2 is not1 -> refuse"
+  ],
+  "independentPreRunScope": "Native ID/name readback of only the exact fresh folder established the three expected synthetic notes. Opaque Notes IDs remain in private raw evidence.",
+  "rawEvidence": [
+    {
+      "file": "INVENTORY-RUN-01-RESULT.json",
+      "nativePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-inventory-v2/INVENTORY-RUN-01-RESULT.json",
+      "bytes": 447,
+      "sha256": "69af012a9dcc65caa2f1ad80c886f591481e9d7dafcac7c808ef96ca65807873"
+    },
+    {
+      "file": "INVENTORY-RUN-01.txt",
+      "nativePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-inventory-v2/INVENTORY-RUN-01.txt",
+      "bytes": 102,
+      "sha256": "4f295870101b08f9ba7cd51348c8f45cea7e8059fea960cf48dd096b5a39e051"
+    },
+    {
+      "file": "NATIVE-SCOPE-GATE.json",
+      "nativePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-inventory-v2/NATIVE-SCOPE-GATE.json",
+      "bytes": 1939,
+      "sha256": "68d5d23eda8f92379cf2a9e683080d8a53851a2f73c78425b300310cda609c4e"
+    },
+    {
+      "file": "INDEPENDENT-PRE-RUN-NOTES.json",
+      "nativePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-inventory-v2/INDEPENDENT-PRE-RUN-NOTES.json",
+      "bytes": 493,
+      "sha256": "e9ac41b6ed784374cb0bcab091fad0ae0eb268845eef11e7ec10f9620122cc06"
+    }
+  ],
+  "guardReceiptBindings": {
+    "NATIVE-PREDICATES.json": "8f64e204b0c9fd16d560296652a3ad092de6410b0c837719f8f3ca20c594aaf5",
+    "NATIVE-LEFT-GUARDS-TOP.json": "4456dd6f7f84d9b4387212a40eb38028f50564061512373f0d5e5c70cb92d1fe",
+    "NATIVE-GUARDS-040.json": "674c1de5cedb110d9c8cc51577390944f8612e07eb37450a63cc06576943bfb6",
+    "NATIVE-GUARDS-060.json": "0a1bd357204a639263dd8d3d1ad5c42c75c67b7d55bee8b7365f65a2ec6d2a85",
+    "NATIVE-GUARDS-080.json": "4c94f735f187b376800af08bd78e941e2bd6aebe549cd3e63b6aa2fb4553a4cf",
+    "NATIVE-GUARDS-100.json": "90e64de9a50478b0a323c07bf4d12563a71fd3bf0916f9a75bc0c5830846965e",
+    "INDEPENDENT-PRE-RUN-NOTES.json": "e9ac41b6ed784374cb0bcab091fad0ae0eb268845eef11e7ec10f9620122cc06"
+  },
+  "independentReceiptReadback": {
+    "owner": "shortcuts_live",
+    "job": "job_7a3369424e6e",
+    "resultHashVerified": true,
+    "outputHashAndExactTextVerified": true,
+    "originalFilesChanged": false
+  },
+  "accepted": [
+    "Any + complete nonempty Contains literals in native editor",
+    "native exact folder/count3/distinct exact-title postguards",
+    "one successful real metadata-only inventory run"
+  ],
+  "notClaimed": [
+    "native query equality operator support",
+    "WebArchive body/content/attachment fidelity",
+    "Notebook app writes or durable ACK",
+    "native create/append capability",
+    "manual175 full import",
+    "iOS notification/Resume or Live Activity device acceptance"
+  ],
+  "notesMutation": false,
+  "notebookCalls": false,
+  "oldFailedV1Executed": false,
+  "shipping172Modified": false,
+  "resume4Modified": false
+}

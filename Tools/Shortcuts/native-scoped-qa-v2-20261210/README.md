@@ -2,6 +2,12 @@
 
 This separate QA revision corrects the authored Find Note predicate carrier. The original v1 source and artifacts remain unchanged and blocked in the sibling directory. Shipping Sync172, Resume4, the public catalog, original SDK and approved compiler are unchanged.
 
+## Accepted metadata inventory
+
+The real native inventory42 ran **once** at 17:48:49 UTC and passed. Output independently read back from the native result is: count3, distinctTitles3, exactFoldertrue. The native editor had qualified **Any + Contains over complete fresh title literals**, followed by exact folder/count/distinct-title postvalidation. The native query is not claimed to support equality. [native-inventory-v2-receipt.json](native-inventory-v2-receipt.json) binds source65ae7a34a476c65b2a9236d8336ec09dc99ba414, signed hash983dccb37e4ee864421c8e68dd93d1b4cf2e4b1d5d3fb05831cf950af64c0aa5, workflow UUID, raw hashes and guard screenshots.
+
+This accepts metadata scope only. There was no body export, Notes mutation or Notebook action in this run. Manual175 app/configuration/import ACKs, WebArchive fidelity, probev3 native create/append and physical iOS acceptance remain separate open gates. Do not repeat this unchanged successful inventory merely to recreate its proof.
+
 ## Source of the correction
 
 The preserved S07 signed artifact still matches the hash in its prior native receipt. Its adjacent unsigned128 artifact has two identical five-title predicate carriers: embedded prefix0, Operator99, Values containing String and Unit4, and no WFCompoundType key. The exact read-only capture and its limitation are in native-filter-carrier.json. The generator preserves that carrier and substitutes only the fresh allowed title strings and row count. This is not claimed as cryptographic decryption of the signed graph or as new native acceptance.
@@ -21,7 +27,7 @@ The native operator owns Notes and Shortcuts GUI. Copy each file with its **exac
 
 ## Actual native checkpoint and probe revision
 
-At 17:33:40 UTC, the native GUI owner confirmed inventory v2 UUID01BF72BF-0B8E-4DEB-9DCF-B62C7764E3AE with 42 actions. Its Find card shows Any and all three full nonempty titles, but the native operator is **contains**, not **is**. No inventory run is credited at this checkpoint. See [native-v2-scope-observation.json](native-v2-scope-observation.json) for the signed artifact and screenshot hashes. Root accepted Contains plus qualified exact postvalidation; the current native guard/run receipts remain separate.
+At 17:33:40 UTC, the native GUI owner confirmed inventory v2 UUID01BF72BF-0B8E-4DEB-9DCF-B62C7764E3AE with 42 actions. Its Find card shows Any and all three full nonempty titles, but the native operator is **contains**, not **is**. That earlier capture preceded the subsequently accepted17:48:49 metadata run. See [native-v2-scope-observation.json](native-v2-scope-observation.json) for the signed artifact and screenshot hashes. Root accepted Contains plus qualified exact postvalidation; the final native guard/run receipts are linked in the accepted metadata section above.
 
 The v2 create/append artifact was never staged or run and remains preserved. It is superseded by the separately named v3 probe in [probe-v3-receipt.json](probe-v3-receipt.json). Exactly one action changes from preexisting-target Markdown conversion to metadata-only text; all create/append actions, stable UUIDs and the 69-action count remain intact. Three focused changed-boundary/compiled-parity methods passed. The earlier eight v2 checks were not repeated. Neither test set substitutes for native operation/readback.
 
