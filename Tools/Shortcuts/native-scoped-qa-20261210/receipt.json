@@ -27,7 +27,8 @@
     "followupChange": "Probe contents also start with the exact title; native Name remains explicit.",
     "affectedMethodsRerunPassed": 2,
     "followupLogSHA256": "6f254ec3ff46674be6192f4ba3b2e257608607d7c4449fd3abe37805cf093548",
-    "compiledPayloadParity": "All three actual compiled plists match every authored action identifier/parameter, UUID, header name and disabled triggers."
+    "compiledPayloadParity": "All three actual compiled plists match every authored action identifier/parameter, UUID, header name and disabled triggers.",
+    "nativeSemanticsLimitation": "Payload parity and guard structure passed; native predicate semantics were not established and were subsequently rejected in the editor."
   },
   "artifacts": [
     {
@@ -41,8 +42,10 @@
       "signedFile": "artifacts/signed/Notebook QA edd324e7 inventory.shortcut",
       "signedBytes": 25794,
       "signedSHA256": "8a17bcf7054b96e631d230c434aa7b8689c32a41079452dfe63488b4f6c633e7",
-      "nativeImport": "NOT_RUN",
-      "nativeExecution": "NOT_RUN"
+      "nativeImport": "IMPORTED_WITH_REJECTED_NATIVE_SCOPE",
+      "nativeExecution": "NOT_RUN",
+      "nativeScopeStatus": "BLOCKED_DO_NOT_RUN",
+      "nativeWorkflowUUID": "5D4FB91B-7017-4EBE-ACAF-E728E3FF01E5"
     },
     {
       "name": "Notebook QA edd324e7 scoped manual",
@@ -56,7 +59,8 @@
       "signedBytes": 37716,
       "signedSHA256": "806b064bc504bb397b7675800daff05c185b7de3e4cf3344b7dd9825228a1362",
       "nativeImport": "NOT_RUN",
-      "nativeExecution": "NOT_RUN"
+      "nativeExecution": "NOT_RUN",
+      "nativeScopeStatus": "BLOCKED_DO_NOT_RUN"
     },
     {
       "name": "Notebook QA edd324e7 create append",
@@ -70,7 +74,8 @@
       "signedBytes": 28588,
       "signedSHA256": "7196fcb0c509831a36c5c3fbc437a94376d40d7e2061c302ba6c64ae31237439",
       "nativeImport": "NOT_RUN",
-      "nativeExecution": "NOT_RUN"
+      "nativeExecution": "NOT_RUN",
+      "nativeScopeStatus": "BLOCKED_DO_NOT_RUN"
     }
   ],
   "nativeMacResourceOwnership": "notes_sync; no Mac compiler/GUI action or staging by this source lane",
@@ -81,5 +86,7 @@
     "matching isolated QA app metadata and config",
     "three separate durable batchSize1 ACKs, replay and recovery",
     "physical iOS notification/Resume and full shipping172 workflow"
-  ]
+  ],
+  "nativeValidationStatus": "V1_BLOCKED_DO_NOT_RUN; native Find card All/contains/blank rejected before any execution",
+  "nativeFailureReceipt": "native-v1-rejection.json"
 }

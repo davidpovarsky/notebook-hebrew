@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "sourceSHA": "27affa7b6a6cff9d36bd7793a0605b12700f0b02",
+  "status": "V1_BLOCKED_DO_NOT_RUN",
+  "nativeObservedAtUTC": "2026-12-10T17:11:21Z",
+  "nativeWorkflowName": "Notebook QA edd324e7 inventory",
+  "nativeWorkflowUUID": "5D4FB91B-7017-4EBE-ACAF-E728E3FF01E5",
+  "nativeActionCount": 42,
+  "observedFindCard": {
+    "joinLabel": "All",
+    "rowCount": 3,
+    "propertyLabel": "Name",
+    "operatorLabel": "contains",
+    "values": "All three displayed blank"
+  },
+  "nativeRunPerformed": false,
+  "screenshotRelativeToNotesWorkerEvidence": "notes-evidence/shortcuts-inventory/NATIVE-EDITOR-SCOPE.png",
+  "screenshotSHA256": "66154ebbaf65a5ce9eef70891ad22f897a5e64a91732743c13038fbb5367efd5",
+  "compilerPayloadParity": "Compiled raw parameters exactly match authored QA parameters. Structural parity does not establish native predicate semantics.",
+  "diagnosis": "QA predicate authoring/serialization was not accepted by the native editor. Exact canonical native schema must be recovered before correction.",
+  "doesNotEstablish": [
+    "a compiler lowering defect",
+    "a production172 defect",
+    "a causal WFCompoundType enum mapping"
+  ],
+  "affectedArtifacts": "All three v1 QA artifacts reuse the unqualified predicate helper and must remain unrun.",
+  "nextGate": "Native-author only the owned synthetic Find action, copy that selected action explicitly, inspect its newly copied public NSPasteboard data, generate a separately named v2, inspect nonempty exact predicates and logic, then run inventory metadata only.",
+  "privateDatabaseAccess": false,
+  "priorClipboardContentRead": false,
+  "shipping172Modified": false,
+  "resume4Modified": false,
+  "productionLedgerModified": false
+}
