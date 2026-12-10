@@ -1,0 +1,481 @@
+{
+  "schema": 1,
+  "project": "Notebook",
+  "conversationID": "conv-010da43911c748439d4d1c5e92a92114",
+  "agentID": "agent-88a69ae0cc6047bd8404054444404ce7",
+  "purpose": "Isolated PRO01 component QA assembly for review and later coordinated validation; not a product merge or release.",
+  "branch": "qa/notebook-pro01-components-20261210-010da439",
+  "worktree": "/mnt/development/projects/notebook-pro01-components-010da439",
+  "baseSHA": "f206f7a9747022e76d00fe34d374fc3ef12efb11",
+  "sourceAssemblySHA": "41367f0de4993d9b6decbeacc28e190f1df216c5",
+  "sourceAssemblyTree": "4d63a61a9d35eac2316a37ce08909f97489305e3",
+  "status": "SOURCE_ASSEMBLED_COMBINED_BUILD_AND_NATIVE_NOT_RUN",
+  "scope": {
+    "productionFiles": [
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift"
+    ],
+    "testFiles": [
+      "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+      "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+      "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift"
+    ],
+    "supportingChanges": "Original component documentation and fixture INPUTS/EXPECTED evidence are preserved. A fresh original fixture generation/freeze is required before any combined compiler/native run.",
+    "noConflictResolutionRequired": true
+  },
+  "sourceGroups": [
+    {
+      "component": "Editor authority retirement",
+      "sourceTip": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+      "sourceCommits": [
+        "4c71add73b4da76477b59b8d1b276cce346b3e60"
+      ],
+      "owner": "/root/editor_ud"
+    },
+    {
+      "component": "Editor presentation retirement",
+      "sourceTip": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+      "sourceCommits": [
+        "bae59dec3931fe9b717f41b6bbffc27ff2b1836d",
+        "76bd9ff52f7a78e40154c557ab810675a6521eb7",
+        "1d7b2d517f8972a8ee4a9afe1b22c785102d840b"
+      ],
+      "owner": "/root/editor_ud"
+    },
+    {
+      "component": "Embedded content close and reopen",
+      "sourceTip": "34a9eb2e4db6bf8f2e360821c846d76eec763327",
+      "sourceCommits": [
+        "d9ba27cdf7e8af0aa4366ad536531a35a5f50d9c",
+        "18ab4b2f744446e614c4418cd8b4041083ba783d",
+        "34a9eb2e4db6bf8f2e360821c846d76eec763327"
+      ],
+      "owner": "/root/ui_upstream"
+    },
+    {
+      "component": "Torah actual UIKit fixture",
+      "sourceTip": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+      "sourceCommits": [
+        "7e17a1bdbe85cb736704b3875643e9d70745d080"
+      ],
+      "owner": "/root/hanlin_torah"
+    },
+    {
+      "component": "Mounted MiniApps presentation fixture",
+      "sourceTip": "c2236bc60c754a4c05504dbbbe76b267183c763e",
+      "sourceCommits": [
+        "c2236bc60c754a4c05504dbbbe76b267183c763e"
+      ],
+      "owner": "/root/hanlin_torah"
+    }
+  ],
+  "cherryPicks": [
+    {
+      "sourceSHA": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+      "assemblySHA": "45be7994695701d44488b551425ede6e88f8936f",
+      "paths": [
+        "Documentation/Notebook-Editor-Authority-Retirement-20261210.md",
+        "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+        "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+        "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
+        "Packages/NotebookUnifiedDocuments/SCOPED-OPERATIONS.md"
+      ]
+    },
+    {
+      "sourceSHA": "bae59dec3931fe9b717f41b6bbffc27ff2b1836d",
+      "assemblySHA": "8baa36802e2e602d553a51adacb0b3c7f00b2673",
+      "paths": [
+        "Documentation/Notebook-Editor-Draft-Lifecycle-20261201.md",
+        "Documentation/Notebook-Editor-Draft-Validation-20261201.json",
+        "Documentation/Notebook-Editor-SDK-Validation-20261201.json",
+        "Documentation/Notebook-Editor-SDK.md",
+        "Documentation/QA/Notebook-Editor-Presentation-Retirement-20261210.md",
+        "Documentation/Recovery/Notebook-Editor-Guides-Restored-20261210.json",
+        "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+        "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift"
+      ]
+    },
+    {
+      "sourceSHA": "76bd9ff52f7a78e40154c557ab810675a6521eb7",
+      "assemblySHA": "abb434e4276cc8fa4b929984fc47cba8c682610e",
+      "paths": [
+        "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+        "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift"
+      ]
+    },
+    {
+      "sourceSHA": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+      "assemblySHA": "c9dd9dbb6f4fcca46f8827479b4e9f1d7b6ccc64",
+      "paths": [
+        "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift"
+      ]
+    },
+    {
+      "sourceSHA": "d9ba27cdf7e8af0aa4366ad536531a35a5f50d9c",
+      "assemblySHA": "e8fd2a092731b7ab684ed0f441bc7c1e62b859e2",
+      "paths": [
+        "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+        "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift"
+      ]
+    },
+    {
+      "sourceSHA": "18ab4b2f744446e614c4418cd8b4041083ba783d",
+      "assemblySHA": "df5d35242f39eed7e557808e9c9ccb6173580c3e",
+      "paths": [
+        "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+        "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift"
+      ]
+    },
+    {
+      "sourceSHA": "34a9eb2e4db6bf8f2e360821c846d76eec763327",
+      "assemblySHA": "aecd21ab074b4d89ecf38720d3b3a932e6c2314b",
+      "paths": [
+        "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift"
+      ]
+    },
+    {
+      "sourceSHA": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+      "assemblySHA": "f827d67e19fd0c227afb68aecf66df5fd45b6ed2",
+      "paths": [
+        "Packages/NotebookTorahIntegration/NativeTests/iOS/BUILD-FAILURE-20261209.json",
+        "Packages/NotebookTorahIntegration/NativeTests/iOS/FIXTURE-CORRECTION-20261210.json",
+        "Packages/NotebookTorahIntegration/NativeTests/iOS/INPUTS.json",
+        "Packages/NotebookTorahIntegration/NativeTests/iOS/README.md",
+        "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift"
+      ]
+    },
+    {
+      "sourceSHA": "c2236bc60c754a4c05504dbbbe76b267183c763e",
+      "assemblySHA": "41367f0de4993d9b6decbeacc28e190f1df216c5",
+      "paths": [
+        "Verification/NotebookMountedMiniAppsNativeHost/EXPECTED.json",
+        "Verification/NotebookMountedMiniAppsNativeHost/Evidence/Presentation-Helper-20261210.json",
+        "Verification/NotebookMountedMiniAppsNativeHost/Evidence/Source-Recovery-20261210.json",
+        "Verification/NotebookMountedMiniAppsNativeHost/INPUTS.json",
+        "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift",
+        "Verification/NotebookMountedMiniAppsNativeHost/README.md"
+      ]
+    }
+  ],
+  "verification": {
+    "diffCheck": {
+      "rc": 0,
+      "output": "",
+      "error": ""
+    },
+    "protected": [
+      {
+        "path": "Packages/NotesSyncKit",
+        "unchanged": true,
+        "baseline": "040000 tree b7486a9a1463ab239e121529eca6744fb86f3f7e\tPackages/NotesSyncKit",
+        "assembly": "040000 tree b7486a9a1463ab239e121529eca6744fb86f3f7e\tPackages/NotesSyncKit"
+      },
+      {
+        "path": "Notebook",
+        "unchanged": true,
+        "baseline": "040000 tree 6695f585a471722c69be52c31f03669caeb368cf\tNotebook",
+        "assembly": "040000 tree 6695f585a471722c69be52c31f03669caeb368cf\tNotebook"
+      },
+      {
+        "path": "Config",
+        "unchanged": true,
+        "baseline": "040000 tree fc9661d5995e121de79e0a49d3a999c81d04f2bc\tConfig",
+        "assembly": "040000 tree fc9661d5995e121de79e0a49d3a999c81d04f2bc\tConfig"
+      },
+      {
+        "path": "Notebook.xcodeproj",
+        "unchanged": true,
+        "baseline": "040000 tree d746ac851978a34c3edb8a36a1a2832455558fbd\tNotebook.xcodeproj",
+        "assembly": "040000 tree d746ac851978a34c3edb8a36a1a2832455558fbd\tNotebook.xcodeproj"
+      },
+      {
+        "path": "fastlane",
+        "unchanged": true,
+        "baseline": "040000 tree 001bb0e92d491570ebdfcf238759f95edfcb3222\tfastlane",
+        "assembly": "040000 tree 001bb0e92d491570ebdfcf238759f95edfcb3222\tfastlane"
+      },
+      {
+        "path": ".github",
+        "unchanged": true,
+        "baseline": "040000 tree b4f30b22d20295f2ac8b1160c054a866f06f9a73\t.github",
+        "assembly": "040000 tree b4f30b22d20295f2ac8b1160c054a866f06f9a73\t.github"
+      },
+      {
+        "path": "Vendor",
+        "unchanged": true,
+        "baseline": "040000 tree d980c5148cb165fa2327d933b04d66d52e93fa67\tVendor",
+        "assembly": "040000 tree d980c5148cb165fa2327d933b04d66d52e93fa67\tVendor"
+      },
+      {
+        "path": "Experiments",
+        "unchanged": true,
+        "baseline": "",
+        "assembly": ""
+      },
+      {
+        "path": "Packages/NotebookUnifiedDocuments/Sources",
+        "unchanged": true,
+        "baseline": "040000 tree 4562d5639b833dbce1317f9dd669323cb40146f9\tPackages/NotebookUnifiedDocuments/Sources",
+        "assembly": "040000 tree 4562d5639b833dbce1317f9dd669323cb40146f9\tPackages/NotebookUnifiedDocuments/Sources"
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps",
+        "unchanged": true,
+        "baseline": "040000 tree 092217c77b76949b870be52bb1a64984e5849994\tPackages/NotebookHanlinMiniApps",
+        "assembly": "040000 tree 092217c77b76949b870be52bb1a64984e5849994\tPackages/NotebookHanlinMiniApps"
+      }
+    ],
+    "sourceBlobComparisons": [
+      {
+        "sourceSHA": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+        "sourceBlob": "f38b2c4451488469488a7f0983ed3e0296680308",
+        "assemblyBlob": "f38b2c4451488469488a7f0983ed3e0296680308",
+        "identical": true
+      },
+      {
+        "sourceSHA": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+        "sourceBlob": "272fc9343a5f9ebf666817737d14bcb805977f4c",
+        "assemblyBlob": "272fc9343a5f9ebf666817737d14bcb805977f4c",
+        "identical": true
+      },
+      {
+        "sourceSHA": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
+        "sourceBlob": "41926ddc3d49bd998c43c11ed56b7c8fca04bd55",
+        "assemblyBlob": "41926ddc3d49bd998c43c11ed56b7c8fca04bd55",
+        "identical": true
+      },
+      {
+        "sourceSHA": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+        "sourceBlob": "ec141baefa3fd0cdff9c94602eb20913df7ed73a",
+        "assemblyBlob": "ec141baefa3fd0cdff9c94602eb20913df7ed73a",
+        "identical": true
+      },
+      {
+        "sourceSHA": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+        "sourceBlob": "8bc5cffc6e89d781067ee8d335a5ae37c3908aef",
+        "assemblyBlob": "8bc5cffc6e89d781067ee8d335a5ae37c3908aef",
+        "identical": true
+      },
+      {
+        "sourceSHA": "34a9eb2e4db6bf8f2e360821c846d76eec763327",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+        "sourceBlob": "a4e57453187e7c050cd21310df7c159d7bdd63de",
+        "assemblyBlob": "a4e57453187e7c050cd21310df7c159d7bdd63de",
+        "identical": true
+      },
+      {
+        "sourceSHA": "34a9eb2e4db6bf8f2e360821c846d76eec763327",
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+        "sourceBlob": "14366c1781cfd09b13686b10c14af12cecab817c",
+        "assemblyBlob": "14366c1781cfd09b13686b10c14af12cecab817c",
+        "identical": true
+      },
+      {
+        "sourceSHA": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+        "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+        "sourceBlob": "d9ed83a00276abd0a69210fcc7a046e7c9404af5",
+        "assemblyBlob": "d9ed83a00276abd0a69210fcc7a046e7c9404af5",
+        "identical": true
+      },
+      {
+        "sourceSHA": "c2236bc60c754a4c05504dbbbe76b267183c763e",
+        "path": "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift",
+        "sourceBlob": "2289ab872ef6c359281960c8bc9603668c6a4191",
+        "assemblyBlob": "2289ab872ef6c359281960c8bc9603668c6a4191",
+        "identical": true
+      }
+    ],
+    "allNineComparedBlobsIdentical": true,
+    "sourceChangesVsBase": [
+      "A\tDocumentation/Notebook-Editor-Authority-Retirement-20261210.md",
+      "A\tDocumentation/Notebook-Editor-Draft-Lifecycle-20261201.md",
+      "A\tDocumentation/Notebook-Editor-Draft-Validation-20261201.json",
+      "A\tDocumentation/Notebook-Editor-SDK-Validation-20261201.json",
+      "A\tDocumentation/Notebook-Editor-SDK.md",
+      "A\tDocumentation/QA/Notebook-Editor-Presentation-Retirement-20261210.md",
+      "A\tDocumentation/Recovery/Notebook-Editor-Guides-Restored-20261210.json",
+      "M\tPackages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "M\tPackages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "M\tPackages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+      "M\tPackages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+      "A\tPackages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
+      "A\tPackages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+      "A\tPackages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+      "A\tPackages/NotebookTorahIntegration/NativeTests/iOS/BUILD-FAILURE-20261209.json",
+      "A\tPackages/NotebookTorahIntegration/NativeTests/iOS/FIXTURE-CORRECTION-20261210.json",
+      "M\tPackages/NotebookTorahIntegration/NativeTests/iOS/INPUTS.json",
+      "M\tPackages/NotebookTorahIntegration/NativeTests/iOS/README.md",
+      "M\tPackages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+      "M\tPackages/NotebookUnifiedDocuments/SCOPED-OPERATIONS.md",
+      "M\tVerification/NotebookMountedMiniAppsNativeHost/EXPECTED.json",
+      "A\tVerification/NotebookMountedMiniAppsNativeHost/Evidence/Presentation-Helper-20261210.json",
+      "A\tVerification/NotebookMountedMiniAppsNativeHost/Evidence/Source-Recovery-20261210.json",
+      "M\tVerification/NotebookMountedMiniAppsNativeHost/INPUTS.json",
+      "M\tVerification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift",
+      "M\tVerification/NotebookMountedMiniAppsNativeHost/README.md"
+    ],
+    "sourceReceipt": "/mnt/development/projects/evidence/notebook-pro01-components-010da439/SOURCE-VERIFICATION.json",
+    "cherryPickReceipt": "/mnt/development/projects/evidence/notebook-pro01-components-010da439/CHERRY-PICK-RECEIPT.json"
+  },
+  "componentGates": [
+    {
+      "component": "Editor authority retirement",
+      "sourceSHA": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+      "evidenceSHA": "9aea6724fd9a0a1255db843fd5e946f06174451b",
+      "evidenceURL": "https://github.com/davidpovarsky/notebook-hebrew/blob/9aea6724fd9a0a1255db843fd5e946f06174451b/Documentation/Validation/Editor-Authority-20261210/RESULT.json",
+      "resultGitBlob": "c59f137971b43d6c7396224113006f5e64623b31",
+      "resultSHA256": "660ed517401ba13e8efd96a27ad11d8e8e3564d63d04957d560f80e61c56db01",
+      "selectedTestsSHA256": "642243a7f54f2c9cf5a635138332275bc6722faf885b3bed731ff9c913944b69",
+      "status": "PASSED",
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "sourceFileCount": 433,
+      "startedAt": "2026-12-10T15:06:24.878111+00:00",
+      "endedAt": "2026-12-10T15:09:17.533128+00:00",
+      "nativeLogSHA256": "98b2e85866066a9ebda6acbdaeb2c5afcb1368c480456cc2db971b5543853bb6",
+      "appliesTo": "Original component source and recorded native inputs only; assembled tree not executed."
+    },
+    {
+      "component": "Editor presentation retirement",
+      "sourceSHA": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+      "evidenceSHA": "cfd8f388230753ca4a1244f2bc161f4bd97146af",
+      "evidenceURL": "https://github.com/davidpovarsky/notebook-hebrew/blob/cfd8f388230753ca4a1244f2bc161f4bd97146af/Documentation/Validation/Editor-Presentation-20261210/RESULT.json",
+      "resultGitBlob": "fb1fe00f34da698cef2de3ccbc5f06bbc153aff2",
+      "resultSHA256": "668643df75ab307349d1ee83b56ff77e4d912747cc41cb62bd43e3b2770be517",
+      "selectedTestsSHA256": "940004bec2b0ae47bd8dc5873ef5c674e18567b95c833a5aae750c79ae486eb6",
+      "status": "PASSED",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "sourceFileCount": 434,
+      "startedAt": "2026-12-10T15:46:53.634212+00:00",
+      "endedAt": "2026-12-10T15:49:38.784581+00:00",
+      "nativeLogSHA256": "8b41258f35e5b9f9fe001a1d4533e854bf28a5ef659049c94b2c8530d7f286b0",
+      "appliesTo": "Original component source and recorded native inputs only; assembled tree not executed."
+    },
+    {
+      "component": "Embedded content close and reopen",
+      "sourceSHA": "34a9eb2e4db6bf8f2e360821c846d76eec763327",
+      "buildStatus": "NOT_RUN_FOR_CORRECTED_SOURCE",
+      "nativeStatus": "NOT_RUN",
+      "expectedCases": 7,
+      "executedCases": 0,
+      "sourcePeerReview": {
+        "reviewerTask": "/root/editor_ud",
+        "sourceSHA": "34a9eb2e4db6bf8f2e360821c846d76eec763327",
+        "result": "GREEN_FOR_NATIVE_EXECUTION",
+        "delta": "Only two self.error qualifiers after actual compiler failure; request admission, identity, generation, throwing flush and retirement guards unchanged.",
+        "productionGitBlob": "a4e57453187e7c050cd21310df7c159d7bdd63de",
+        "productionSHA256": "c358cbdea499a581290dfbeb1987a08a63a8d29fc55ad0b06c2d65d72dc62823",
+        "testGitBlob": "14366c1781cfd09b13686b10c14af12cecab817c",
+        "testSHA256": "167d112c3b1d955cbb650aef93eaf17cf1f2913409847de2fbb063993c7404d0"
+      },
+      "previousCompilerAttempt": {
+        "attempt": "native01",
+        "sourceSHA": "18ab4b2f744446e614c4418cd8b4041083ba783d",
+        "outcome": "FAILED",
+        "phase": "build",
+        "exitCode": 1,
+        "executedTests": 0,
+        "testOutcome": "NOT_RUN",
+        "endedAt": "2026-12-10T16:16:49.618543+00:00",
+        "buildLogSHA256": "801e3ee1ff4d18a56050e5cdedb86cd78fb9d46176582a7e4750e045649d3a2c",
+        "rawArchive": "raw-native01-18ab4b2.tar.gz",
+        "rawArchiveSHA256": "60630ab87ee59f8a90712b270e90a58765572a1abe13738edca0303bb9f46b09",
+        "readbackReceipt": "NATIVE01-READBACK.json",
+        "compilerIssue": "Implicit Swift catch error shadowed the error property; source fix34a9 qualifies self.error. No toolchain/guard workaround."
+      },
+      "evidenceRoot": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439",
+      "provenanceFile": "PROVENANCE.json",
+      "nativeScope": "Original NotebookKit/AppKit harness with controlled renderer callbacks, not actual Hanlin runtime acceptance."
+    },
+    {
+      "component": "Torah actual UIKit fixture",
+      "sourceSHA": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+      "evidenceSHA": "06ddeff337362e8201bdce6b958e7e12e1d9d950",
+      "evidenceURL": "https://github.com/davidpovarsky/notebook-hebrew/blob/06ddeff337362e8201bdce6b958e7e12e1d9d950/Packages/NotebookTorahIntegration/NativeTests/iOS/NATIVE-ACCEPTANCE-20261210.json",
+      "buildForTesting": {
+        "status": "PASS_BFT_SIGNATURES_RESOURCES",
+        "durationSeconds": 139.89434504508972,
+        "exitCode": 0,
+        "allSignatureChecksPass": true,
+        "frameworkResourcesVerified": true,
+        "logSHA256": "27ae7878744ab9c515bc513c20a31fb649ce6775936b2d7eb9f410aadf15865a",
+        "descriptorSHA256": "3796b778a7a63cc0cf1f173d1f45eb880778c105b65ce1654662d50539d448cb",
+        "signatureChecksCount": 4,
+        "signatureChecks": "strict app, strict embedded NotebookKit.framework, strict XCTest, deep strict app"
+      },
+      "nativeStatus": "NOT_RUN",
+      "expectedCases": 6,
+      "executedCases": 0,
+      "reason": "All four native attempts retained; original app install/handshake followed by wait_for_debugger launch stall. Latest attempt timed out after 360 seconds; no TestCase output.",
+      "scenarioBodiesAndAssertions": "Unchanged; original editor.view mounted in a real UIViewController."
+    },
+    {
+      "component": "Mounted MiniApps fixture",
+      "sourceSHA": "c2236bc60c754a4c05504dbbbe76b267183c763e",
+      "evidenceURL": "https://github.com/davidpovarsky/notebook-hebrew/blob/c2236bc60c754a4c05504dbbbe76b267183c763e/Verification/NotebookMountedMiniAppsNativeHost/Evidence/Presentation-Helper-20261210.json",
+      "buildStatus": "NOT_RUN",
+      "nativeStatus": "NOT_RUN",
+      "expectedCases": 14,
+      "executedCases": 0,
+      "originalCaseBodiesIdentical": true,
+      "change": "Only invalid NSObject fallback removed; actual root UIKit presentation traversal retained.",
+      "originalGenerator": "PASS at c223 component inputs; not a compiler/native run and not regenerated for this assembled tree."
+    }
+  ],
+  "distinctEditorEvidence": {
+    "reportedRuns": [
+      31,
+      7
+    ],
+    "overlapTests": [
+      "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping",
+      "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity"
+    ],
+    "distinctCases": 36,
+    "allPassAtRespectiveComponentInputs": true,
+    "combinedAcceptance": false
+  },
+  "combinedGates": {
+    "sourceScopeAndBlobIdentity": "PASS",
+    "compiler": "NOT_RUN",
+    "native": "NOT_RUN",
+    "visualUI": "NOT_RUN",
+    "reason": "No native allocation or extra Mac jobs used for assembly. Parent coordinates remaining capacity and exact immutable validation inputs."
+  },
+  "externalDependencies": {
+    "hanlinOriginal59": {
+      "owner": "/root",
+      "sourceCandidate": "6b32cc043d3742effa757b25cbf348e525796258",
+      "acceptance": "PENDING_ROOT_OWNED",
+      "includedInVendor": false
+    },
+    "hanlinVendorPin": "4391d7f2cf0325e3a3aa46482e0bbf9829cb8be0",
+    "originalMiniAppsFactory": "UNCHANGED_GUARDED",
+    "sharedWrites": "NOT_ACTIVATED",
+    "originalHostCompositionAndDrain": "PRODUCER_CONTRACT_AND_ADOPTION_PENDING",
+    "signingAndAppGroups": "UNCHANGED_PRO02_OWNED",
+    "productionRelease": "NOT_REQUESTED_BY_THIS_ASSEMBLY"
+  },
+  "interpretation": [
+    "Individual source receipt status is preserved at its exact source SHA; passing component cases are not transitive acceptance of this combined tree.",
+    "The 31 and 7 original Editor runs overlap by two cases: 36 distinct cases, not 38.",
+    "Source component guides may record their earlier preparation states; the linked immutable native receipts and this gate map state the current verified outcome.",
+    "Before a combined run, regenerate the applicable original fixture inputs and freeze the exact assembled source/dependency manifest under an owned allocation. Preserve prior component receipts.",
+    "No product merge, Vendor repin, runtime clone, factory opening, shared-write activation, signing change, upstream PR, or TestFlight action occurred."
+  ],
+  "recordedAt": "2026-12-10T17:21:54.733077+00:00"
+}
