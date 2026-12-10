@@ -1,0 +1,130 @@
+{
+  "atUTC": "2026-12-10T19:41:44.091629+00:00",
+  "sourceCommit": "e70b4698c8249133be4916b754b7d83fa3e8b4c6",
+  "sourceSHA256": "0dbd3b131d7163814832b65d83d9524702909c2793bcb1dbb8a5addb6214a4f8",
+  "compilerSourceSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "compilerBinarySHA256": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+  "processes": [
+    {
+      "pid": 505637,
+      "pgid": 505637,
+      "label": "compile"
+    },
+    {
+      "pid": 505644,
+      "pgid": 505644,
+      "label": "tests"
+    },
+    {
+      "pid": 505671,
+      "pgid": 505671,
+      "label": "sign"
+    }
+  ],
+  "phases": [
+    {
+      "label": "compile",
+      "command": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-readback-20261210/Notebook QA edd324e7 marker readback v1.cherri",
+        "--skip-sign",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-readback-20261210/artifacts/unsigned/Notebook QA edd324e7 marker readback v1.shortcut"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.217,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "tests",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_readback.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.022,
+      "logSHA256": "3b5695e33b6e82b77453dc2f2d427be1f88a2f5ef2ab441d21a1d308044b276a"
+    },
+    {
+      "label": "sign",
+      "command": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-readback-20261210/Notebook QA edd324e7 marker readback v1.cherri",
+        "--hubsign",
+        "--share=anyone",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-readback-20261210/artifacts/signed/Notebook QA edd324e7 marker readback v1.shortcut"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 4.208,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "nativeExecution": "NOT_RUN",
+  "writesNotesOrNotebook": false,
+  "unsigned": {
+    "path": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-readback-20261210/artifacts/unsigned/Notebook QA edd324e7 marker readback v1.shortcut",
+    "bytes": 24440,
+    "sha256": "8f60714f84cbc8d90e49bef0ff0a70ff9656f96e6764cf29eeb1f82f387bdc0b"
+  },
+  "signed": {
+    "path": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-readback-20261210/artifacts/signed/Notebook QA edd324e7 marker readback v1.shortcut",
+    "bytes": 25217,
+    "sha256": "c7ef551915f63ec3017260784ea9f74beaa0a9b9df5edd59932b7ff430714470"
+  },
+  "status": "PASS_COMPILE_TESTS_SIGN_ONLY",
+  "actions": 25,
+  "testsPassed": 3,
+  "testsFailed": 0,
+  "endedUTC": "2026-12-10T19:41:49.717667+00:00",
+  "elapsedSeconds": 5.449,
+  "schemaVersion": 1,
+  "jobID": "job_2f8c6a167bc9",
+  "nativeImport": "NOT_RUN",
+  "nativeAcceptance": "PENDING_IMPORTED_FIELD_GATES_AND_ONE_READ_ONLY_RUN",
+  "processClosure": {
+    "atUTC": "2026-12-10T19:42:41.642360+00:00",
+    "recordedChildren": [
+      {
+        "pid": 505637,
+        "present": false
+      },
+      {
+        "pid": 505644,
+        "present": false
+      },
+      {
+        "pid": 505671,
+        "present": false
+      }
+    ],
+    "allRecordedChildrenAbsent": true,
+    "nativeMacProcessStarted": false
+  },
+  "original172Modified": false,
+  "resume4Modified": false,
+  "publicCatalogModified": false,
+  "compilerOrSDKModified": false,
+  "nativeOrSyntheticCreateAppendPassClaimed": false,
+  "resultFileSHA256": "fd2af7a9eca060d8370c3f3e52c6bccbb7e634d8daca9ad42bd1b379de0d17fc",
+  "testLog": "test_actual_marker_carrier_is_observed_without_rewriting_or_acceptance_gate (test_readback.ReadOnlyMarkerTests.test_actual_marker_carrier_is_observed_without_rewriting_or_acceptance_gate) ... ok\ntest_compiled_graph_preserves_read_only_bindings (test_readback.ReadOnlyMarkerTests.test_compiled_graph_preserves_read_only_bindings) ... ok\ntest_complete_scope_guards_precede_single_body_read (test_readback.ReadOnlyMarkerTests.test_complete_scope_guards_precede_single_body_read) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.732s\n\nOK\n",
+  "precedingV4Observation": {
+    "sourceCommit": "2a3cd7e1742e666c8b3e4972d026b0fcd9a1f9b0",
+    "artifactCommit": "887e98c112bacb5ef5e4a31f79e984d56d5c0a00",
+    "workflowUUID": "BA7B7A2A-C40C-43E0-A354-0799C1B6AD54",
+    "actions": 70,
+    "runJobID": "job_6f5d98a44170",
+    "outcome": "STOPPED_BEFORE_APPEND_AT_CREATE_MARKER_COUNT",
+    "nativeBodySHA256": "0c83456dc86a5d3155d22a96fa67f73738f43e8e19509061e6ad64aad7c24515",
+    "nativeBodyReadbackReceiptSHA256": "f5429d4ad31953adf6fdef6c636ecce4c569b624d2b3cb203d0b9ef864cf6fda",
+    "independentCreateMarkerCount": 1,
+    "independentAppendMarkerCount": 0,
+    "repeatWriteAuthorizedByDiagnostic": false
+  }
+}
