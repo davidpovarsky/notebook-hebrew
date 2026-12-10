@@ -1,0 +1,40 @@
+{
+  "reason": "Runner reused the in-memory command list after baseline summary was assembled. The final nested baseline command consequently shows the candidate filter. Per-phase baseline-RUN.json and BASELINE-RESULT.json were persisted before mutation and are authoritative for actual baseline command; source SHA, test observations, statuses and logs are unaffected.",
+  "finalRawResultSHA256": "e5055031c3468275e7e46b3334bea57fd73a7530097a0dcd4fd48a4c5d2e2e25",
+  "actualBaselineCommand": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/ff17d578de469eb4844211de",
+    "--jobs",
+    "2",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--filter",
+    "NotesRichArchiveTableTests"
+  ],
+  "actualCandidateCommand": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/ff17d578de469eb4844211de",
+    "--jobs",
+    "2",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--filter",
+    "NotesRichArchiveTests|NotesRichArchiveTableTests"
+  ],
+  "rawEvidenceRetained": true,
+  "testsRerun": false
+}

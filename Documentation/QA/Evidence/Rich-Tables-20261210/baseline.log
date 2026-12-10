@@ -1,0 +1,104 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[62 / 121]
+[64 / 121]
+[66 / 123] SwiftSoup
+[70 / 212]
+[75 / 212]
+[81 / 212]
+[85 / 212]
+[90 / 212]
+[94 / 212]
+[97 / 212]
+[103 / 212]
+[105 / 212]
+[108 / 212]
+[109 / 212]
+[112 / 212]
+[115 / 212]
+[118 / 212]
+[122 / 212]
+[126 / 212]
+[128 / 212]
+[130 / 212]
+[132 / 212]
+[133 / 212]
+[134 / 212]
+[135 / 212]
+[136 / 212]
+[139 / 212] NotesSyncKit
+[140 / 212] SwiftSoup
+[140 / 212] NotesSyncKit
+[143 / 212] NotesSyncKit
+[149 / 212] SwiftSoup
+[150 / 212] SwiftSoup
+[152 / 212] SwiftSoup
+[158 / 212] SwiftSoup
+[159 / 212] SwiftSoup-product
+[160 / 212] SwiftSoup-product
+[161 / 212] SwiftSoup-product
+[162 / 212] NotesSyncKit
+[163 / 212] NotesSyncKitTests-product
+[164 / 212] NotesSyncKit
+[167 / 212] NotesSyncKit
+[168 / 212] NotesRichImport
+[172 / 213] NotesRichImport
+[174 / 216] NotesRichImport
+[176 / 216] NotesRichImport
+[190 / 217] NotesSyncKitTests-product
+[195 / 218] NotesSyncKitTests-product
+[199 / 262]
+[202 / 262]
+[205 / 262]
+[209 / 262]
+[213 / 262]
+[215 / 262]
+[216 / 262]
+[218 / 262]
+[220 / 262]
+[223 / 262]
+[226 / 262]
+[227 / 262]
+[230 / 262] NotesSyncKitTests-product
+[233 / 262] NotesSyncKitTests-product
+[242 / 262] NotesSyncKitTests-product
+[244 / 262] NotesSyncKitTests-product
+[246 / 262] NotesSyncKitTests-product
+[247 / 262] NotesSyncKitTests-product
+[248 / 262] NotesRichImportTests-product
+[249 / 262] NotesRichImportTests-product
+[251 / 262] NotesRichImportTests-product
+[254 / 262] AllIncludingTests
+Build complete! (40,47 secs)
+Test Suite 'Selected tests' started at 2026-12-10 16:04:09.276.
+Test Suite 'NotesSyncKitTests.xctest' started at 2026-12-10 16:04:09.277.
+Test Suite 'NotesSyncKitTests.xctest' passed at 2026-12-10 16:04:09.277.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-10 16:04:09.277.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-10 16:04:09.381.
+Test Suite 'NotesRichImportTests.xctest' started at 2026-12-10 16:04:09.382.
+Test Suite 'NotesRichArchiveTableTests' started at 2026-12-10 16:04:09.382.
+Test Case '-[NotesRichImportTests.NotesRichArchiveTableTests testMaximumSupportedTableRetainsEveryCellAndSourceArchive]' started.
+Test Case '-[NotesRichImportTests.NotesRichArchiveTableTests testMaximumSupportedTableRetainsEveryCellAndSourceArchive]' passed (0.053 seconds).
+Test Case '-[NotesRichImportTests.NotesRichArchiveTableTests testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection]' started.
+/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift:50: error: -[NotesRichImportTests.NotesRichArchiveTableTests testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection] : XCTAssertThrowsError failed: did not throw an error
+/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift:54: error: -[NotesRichImportTests.NotesRichArchiveTableTests testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection] : XCTAssertThrowsError failed: did not throw an error
+Test Case '-[NotesRichImportTests.NotesRichArchiveTableTests testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection]' failed (0.150 seconds).
+Test Case '-[NotesRichImportTests.NotesRichArchiveTableTests testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns]' started.
+/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift:23: error: -[NotesRichImportTests.NotesRichArchiveTableTests testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns] : XCTAssertTrue failed
+/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift:24: error: -[NotesRichImportTests.NotesRichArchiveTableTests testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns] : XCTAssertFalse failed
+Test Case '-[NotesRichImportTests.NotesRichArchiveTableTests testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns]' failed (0.006 seconds).
+Test Case '-[NotesRichImportTests.NotesRichArchiveTableTests testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes]' started.
+/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift:41: error: -[NotesRichImportTests.NotesRichArchiveTableTests testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes] : XCTAssertTrue failed
+Test Case '-[NotesRichImportTests.NotesRichArchiveTableTests testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes]' failed (0.003 seconds).
+Test Suite 'NotesRichArchiveTableTests' failed at 2026-12-10 16:04:09.593.
+	 Executed 4 tests, with 5 failures (0 unexpected) in 0.211 (0.212) seconds
+Test Suite 'NotesRichImportTests.xctest' failed at 2026-12-10 16:04:09.593.
+	 Executed 4 tests, with 5 failures (0 unexpected) in 0.211 (0.212) seconds
+Test Suite 'Selected tests' failed at 2026-12-10 16:04:09.593.
+	 Executed 4 tests, with 5 failures (0 unexpected) in 0.211 (0.213) seconds
+Note: Some test targets reported failures:
+  - NotesRichImportTests (XCTest)
