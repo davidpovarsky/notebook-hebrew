@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "preparedAtUTC": "2026-12-10T19:37:23.030953+00:00",
+  "status": "SPECIFICATION_ONLY_NOT_RUN",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "sourceFiles": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookCapture/NotesSyncActivity.swift",
+      "sha256": "ddfbc04aef4f842f6a4aed0fa4c0ac8311d9d2f59ed1072f1a3164c0ac8c18e9"
+    },
+    {
+      "path": "NotebookWidgets/NotesSyncLiveActivity.swift",
+      "sha256": "a76bbff41552969ea0daba576d9253191f05f57d45a9d93448dda74161ac6ba6"
+    },
+    {
+      "path": "Notebook/NotesSyncHostIntegration.swift",
+      "sha256": "ec4b2f8ec8e4b4382196e10a862a32dbb8c3a3b5fb02135556a256decad4ea2a"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotesSyncPresentation.swift",
+      "sha256": "022a09490ded4be7177986de44b8f39832d6d27f925bfc3e94cc783149513875"
+    },
+    {
+      "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift",
+      "sha256": "e537b2979c5bab22dcff069fddb27ccc0f4f13d2c304d2d9a32dd2a74911d970"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncEngine.swift",
+      "sha256": "e620540a3a8eaab7ced1798cc89bb11d4eef5add6891f2a984d94e192f4b60c9"
+    }
+  ],
+  "canonicalGuide": "Documentation/QA/Notebook-Full-App-Physical-Acceptance-20261210.md",
+  "doesNotIncreaseCanonical54CaseCount": true,
+  "runID": null,
+  "device": {
+    "alias": null,
+    "physical": null,
+    "model": null,
+    "OS": null,
+    "OSBuild": null,
+    "language": null,
+    "appearance": null,
+    "surface": null
+  },
+  "installedApp": {
+    "sourceSHA": null,
+    "version": null,
+    "build": null,
+    "bundleID": null,
+    "artifactSHA256": null,
+    "ASCReceipt": null
+  },
+  "shortcut": {
+    "name": null,
+    "UUID": null,
+    "signedSHA256": null,
+    "actions": null,
+    "scopeProof": null,
+    "QAChangesFromOriginal": null
+  },
+  "readOnlyStateReceiptRoute": null,
+  "fixtureNamespace": null,
+  "cases": [
+    {
+      "detailID": "ACK",
+      "canonicalCheckIDs": [
+        "LA-01"
+      ],
+      "status": "NOT_RUN",
+      "startedAt": null,
+      "endedAt": null,
+      "before": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "inputDispatched": null,
+      "inputAt": null,
+      "dispatchResponse": null,
+      "after": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "expected": null,
+      "observed": null,
+      "evidencePaths": [],
+      "rawReceiptsSHA256": [],
+      "physicalRunCredit": false
+    },
+    {
+      "detailID": "PAUSE",
+      "canonicalCheckIDs": [
+        "LA-01",
+        "REC-05"
+      ],
+      "status": "NOT_RUN",
+      "startedAt": null,
+      "endedAt": null,
+      "before": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "inputDispatched": null,
+      "inputAt": null,
+      "dispatchResponse": null,
+      "after": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "expected": null,
+      "observed": null,
+      "evidencePaths": [],
+      "rawReceiptsSHA256": [],
+      "physicalRunCredit": false
+    },
+    {
+      "detailID": "RESUME",
+      "canonicalCheckIDs": [
+        "LA-01"
+      ],
+      "status": "NOT_RUN",
+      "startedAt": null,
+      "endedAt": null,
+      "before": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "inputDispatched": null,
+      "inputAt": null,
+      "dispatchResponse": null,
+      "after": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "expected": null,
+      "observed": null,
+      "evidencePaths": [],
+      "rawReceiptsSHA256": [],
+      "physicalRunCredit": false
+    },
+    {
+      "detailID": "CANCEL",
+      "canonicalCheckIDs": [
+        "LA-01",
+        "REC-06",
+        "REC-07"
+      ],
+      "status": "NOT_RUN",
+      "startedAt": null,
+      "endedAt": null,
+      "before": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "inputDispatched": null,
+      "inputAt": null,
+      "dispatchResponse": null,
+      "after": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "expected": null,
+      "observed": null,
+      "evidencePaths": [],
+      "rawReceiptsSHA256": [],
+      "physicalRunCredit": false
+    },
+    {
+      "detailID": "STALE",
+      "canonicalCheckIDs": [
+        "LA-01",
+        "REC-08"
+      ],
+      "status": "NOT_RUN",
+      "startedAt": null,
+      "endedAt": null,
+      "before": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "inputDispatched": null,
+      "inputAt": null,
+      "dispatchResponse": null,
+      "after": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "expected": null,
+      "observed": null,
+      "evidencePaths": [],
+      "rawReceiptsSHA256": [],
+      "physicalRunCredit": false
+    },
+    {
+      "detailID": "OLD-FENCE",
+      "canonicalCheckIDs": [
+        "LA-01"
+      ],
+      "status": "NOT_RUN",
+      "startedAt": null,
+      "endedAt": null,
+      "before": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "inputDispatched": null,
+      "inputAt": null,
+      "dispatchResponse": null,
+      "after": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "expected": null,
+      "observed": null,
+      "evidencePaths": [],
+      "rawReceiptsSHA256": [],
+      "physicalRunCredit": false
+    },
+    {
+      "detailID": "UNAVAILABLE",
+      "canonicalCheckIDs": [
+        "LA-02"
+      ],
+      "status": "NOT_RUN",
+      "startedAt": null,
+      "endedAt": null,
+      "before": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "inputDispatched": null,
+      "inputAt": null,
+      "dispatchResponse": null,
+      "after": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "expected": null,
+      "observed": null,
+      "evidencePaths": [],
+      "rawReceiptsSHA256": [],
+      "physicalRunCredit": false
+    },
+    {
+      "detailID": "COMPLETE-UI",
+      "canonicalCheckIDs": [
+        "LA-01"
+      ],
+      "status": "NOT_RUN",
+      "startedAt": null,
+      "endedAt": null,
+      "before": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "inputDispatched": null,
+      "inputAt": null,
+      "dispatchResponse": null,
+      "after": {
+        "sessionID": null,
+        "batchID": null,
+        "leaseEpoch": null,
+        "phase": null,
+        "committedCount": null,
+        "totalCount": null,
+        "updatedAt": null,
+        "pauseRequested": null,
+        "cancelRequested": null,
+        "canResume": null,
+        "staleDate": null
+      },
+      "expected": null,
+      "observed": null,
+      "evidencePaths": [],
+      "rawReceiptsSHA256": [],
+      "physicalRunCredit": false
+    }
+  ],
+  "existingComponentEvidence": {
+    "sdk": {
+      "sourceSHA": "4a4ac82fa4177f6df64256035cff1f815b4dfd34",
+      "testCount": 10,
+      "remote": "dev_archive_crypt:evidence/Notebook/live-controls-d2f85ca0-4a4ac82f-native-sdk-01/native-sdk-01-evidence.tar.gz",
+      "sha256": "afd51cde707a8020f69e960d73cb13ead136ad95cf1d7f2f01076da21bb055fe",
+      "physicalCredit": false
+    },
+    "host": {
+      "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "testCount": 10,
+      "resultSHA256": "a352f4708bd95635197f16282d4de944c1c05dd895216b6a40f6e751f5d7bbb9",
+      "nativeLogSHA256": "c7df9ed63e27dd17404c62be85224e39c1c03a875ac5062e4a511ec695c9acb7",
+      "iOSOnlyIntentTestsRun": false,
+      "physicalCredit": false
+    }
+  }
+}
