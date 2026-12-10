@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "compilerSourceSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "compilerBinarySHA256": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+  "compilerVersion": "v2.3.1-p10r15-trigger-preview.1",
+  "compilerBuiltWith": "go1.24.13 linux/amd64; -p2 -trimpath -buildvcs=false",
+  "compilerSourceClean": true,
+  "compilerBuildJob": "job_b574788d2014",
+  "compileOptions": [
+    "--skip-sign",
+    "--no-ansi",
+    "--derive-uuids"
+  ],
+  "signOptions": [
+    "--hubsign",
+    "--share=anyone",
+    "--no-ansi",
+    "--derive-uuids"
+  ],
+  "signingVerificationTier": "CHERRI_EXIT0_HUBSIGN_EXIT0_AEA1_AND_HASH; native import/runtime not yet accepted",
+  "sourceProduction172SHA256": "1b4ed7c2a3356e0e8a545d0e1f7d16faf11d85562e92970ab773cdc2e00a7707",
+  "structuralTests": {
+    "initialUniqueMethodsPassed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "initialLogSHA256": "bcc360d907b2859704596dce70ff535f75b2d58332a934a450fd3315f3aece96",
+    "followupChange": "Probe contents also start with the exact title; native Name remains explicit.",
+    "affectedMethodsRerunPassed": 2,
+    "followupLogSHA256": "6f254ec3ff46674be6192f4ba3b2e257608607d7c4449fd3abe37805cf093548",
+    "compiledPayloadParity": "All three actual compiled plists match every authored action identifier/parameter, UUID, header name and disabled triggers."
+  },
+  "artifacts": [
+    {
+      "name": "Notebook QA edd324e7 inventory",
+      "actions": 42,
+      "sourceFile": "Notebook QA edd324e7 inventory.cherri",
+      "sourceSHA256": "62954a3897f761ee61e5192bf96210c17a7b520e01828c35c94e636f7750c10c",
+      "unsignedFile": "artifacts/unsigned/Notebook QA edd324e7 inventory.shortcut",
+      "unsignedBytes": 32452,
+      "unsignedSHA256": "3eb793518e925f2069ecf177297d849aa8c7bf594fe5ad15b3138c37eee2ed60",
+      "signedFile": "artifacts/signed/Notebook QA edd324e7 inventory.shortcut",
+      "signedBytes": 25794,
+      "signedSHA256": "8a17bcf7054b96e631d230c434aa7b8689c32a41079452dfe63488b4f6c633e7",
+      "nativeImport": "NOT_RUN",
+      "nativeExecution": "NOT_RUN"
+    },
+    {
+      "name": "Notebook QA edd324e7 scoped manual",
+      "actions": 175,
+      "sourceFile": "Notebook QA edd324e7 scoped manual.cherri",
+      "sourceSHA256": "a664ce36004ad962564365630b9e76790d7a60ebe0f7bf8421364578c93ab529",
+      "unsignedFile": "artifacts/unsigned/Notebook QA edd324e7 scoped manual.shortcut",
+      "unsignedBytes": 155206,
+      "unsignedSHA256": "d9a9f1e9add610b3143e6be6b8e4db7816d52fe991a64ddf84943b5e74c4b082",
+      "signedFile": "artifacts/signed/Notebook QA edd324e7 scoped manual.shortcut",
+      "signedBytes": 37716,
+      "signedSHA256": "806b064bc504bb397b7675800daff05c185b7de3e4cf3344b7dd9825228a1362",
+      "nativeImport": "NOT_RUN",
+      "nativeExecution": "NOT_RUN"
+    },
+    {
+      "name": "Notebook QA edd324e7 create append",
+      "actions": 69,
+      "sourceFile": "Notebook QA edd324e7 create append.cherri",
+      "sourceSHA256": "309abc19cf6d6dddd5303297d81f5be9a39294612059114679496149a8d1f1b2",
+      "unsignedFile": "artifacts/unsigned/Notebook QA edd324e7 create append.shortcut",
+      "unsignedBytes": 58757,
+      "unsignedSHA256": "d3f6150f3fb1f6edb3d8d09f4af481316fa83b697d9955f4e79e89a925003b4a",
+      "signedFile": "artifacts/signed/Notebook QA edd324e7 create append.shortcut",
+      "signedBytes": 28588,
+      "signedSHA256": "7196fcb0c509831a36c5c3fbc437a94376d40d7e2061c302ba6c64ae31237439",
+      "nativeImport": "NOT_RUN",
+      "nativeExecution": "NOT_RUN"
+    }
+  ],
+  "nativeMacResourceOwnership": "notes_sync; no Mac compiler/GUI action or staging by this source lane",
+  "acceptanceGatesOpen": [
+    "native inventory predicate and folder/title gate",
+    "native Folder Ask Each Time recognition and exact folder selection",
+    "actual native create/append/readback and retry refusal",
+    "matching isolated QA app metadata and config",
+    "three separate durable batchSize1 ACKs, replay and recovery",
+    "physical iOS notification/Resume and full shipping172 workflow"
+  ]
+}
