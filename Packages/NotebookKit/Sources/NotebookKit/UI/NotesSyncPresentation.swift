@@ -55,7 +55,7 @@ public final class NotesSyncPresentation {
             totalCount: value.totalCount, batchNumber: value.batchNumber, updatedAt: value.updatedAt,
             // An engine error can contain a filename. The lock-screen transport only carries a fixed category.
             canResume: value.canResume, errorCode: value.errorCode.map { _ in "sync_needs_attention" },
-            cancelRequested: value.cancelRequested)
+            cancelRequested: value.cancelRequested, pauseRequested: value.pauseRequested)
         progress = snapshot
         if !snapshot.isTerminal { waitingForStart = false }
         if snapshot.phase == "exporting" || snapshot.phase == "committing" { needsAutomationAttention = false }

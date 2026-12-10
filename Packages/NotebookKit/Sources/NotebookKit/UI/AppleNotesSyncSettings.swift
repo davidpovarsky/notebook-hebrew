@@ -334,8 +334,10 @@ public struct AppleNotesSyncSettings: View {
                     #endif
                 }
                 HStack(spacing: 12) {
-                    if progress.phase != "paused" && !progress.isStale {
-                        Button { perform { try await service.pauseBatchSync() } } label: {
+                    if progress.canPause && !progress.isStale {
+                        Button { perform {
+                            _ = try await service.pauseBatchSync(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
+                        } } label: {
                             Label(text("Pause sync"), systemImage: "pause")
                                 .frame(maxWidth: .infinity)
                         }
