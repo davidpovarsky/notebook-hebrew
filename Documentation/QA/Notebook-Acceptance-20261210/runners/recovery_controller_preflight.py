@@ -139,6 +139,21 @@ with tempfile.TemporaryDirectory(prefix="recovery-controller-preflight-") as tmp
     checks.append(dict(case="single_observation_error_recorded_then_monitor_recovers", passed=True,
                        samples=observed))
 
+    r.done = TwoSamples()
+    r.sample = lambda: dict(at="mock", ownRSSBytes=1234, freeDiskBytes=4*module.GIB,
+                            trackedWorkingFileAllocatedBytes=1024, pressure="1")
+    real_open = Path.open
+    def fail_resource_log(path, *args, **kwargs):
+        if path.name == "RESOURCE-SAMPLES.jsonl":
+            raise OSError("MOCK_RESOURCE_LOG_IO_FAILURE")
+        return real_open(path, *args, **kwargs)
+    with patch.object(Path, "open", fail_resource_log):
+        r.monitor()
+    assert r.abort.is_set() and r.reason.startswith("RESOURCE_EVIDENCE_WRITE_FAILED:")
+    assert r.last_sample["evidenceWriteError"] == "MOCK_RESOURCE_LOG_IO_FAILURE"
+    checks.append(dict(case="resource_log_write_failure_aborts_main_cohort", passed=True,
+                       reason=r.reason))
+
 receipt = dict(at=dt.datetime.now(dt.timezone.utc).isoformat(),
                runnerSHA256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
                scope="Local Python controller branches with mocked process identities; zero Apple/app executions",
