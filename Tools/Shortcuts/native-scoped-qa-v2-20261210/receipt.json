@@ -47,9 +47,10 @@
       "signedFile": "artifacts/signed/Notebook QA edd324e7 inventory v2.shortcut",
       "signedBytes": 25793,
       "signedSHA256": "983dccb37e4ee864421c8e68dd93d1b4cf2e4b1d5d3fb05831cf950af64c0aa5",
-      "nativeImport": "NOT_RUN",
-      "nativeScopeStatus": "AWAITING_NATIVE_EDITOR_VALIDATION",
-      "nativeExecution": "NOT_RUN"
+      "nativeImport": "IMPORTED_42_ACTIONS",
+      "nativeScopeStatus": "ANY_AND_FULL_NONEMPTY_LITERALS_OBSERVED; CONTAINS_PLUS_POSTGUARDS_PENDING",
+      "nativeExecution": "NOT_RUN",
+      "nativeWorkflowUUID": "01BF72BF-0B8E-4DEB-9DCF-B62C7764E3AE"
     },
     {
       "name": "Notebook QA edd324e7 scoped manual v2",
@@ -78,8 +79,9 @@
       "signedBytes": 28590,
       "signedSHA256": "4e71d51ec5b01dbba9810d9b963525baf38bc48d192be2f143de3f1d6af8d546",
       "nativeImport": "NOT_RUN",
-      "nativeScopeStatus": "AWAITING_NATIVE_EDITOR_VALIDATION",
-      "nativeExecution": "NOT_RUN"
+      "nativeScopeStatus": "SUPERSEDED_BEFORE_NATIVE_IMPORT_BY_PROBE_V3",
+      "nativeExecution": "NOT_RUN",
+      "supersededBy": "Notebook QA edd324e7 create append v3"
     }
   ],
   "totalSignedBytes": 92092,
@@ -94,5 +96,8 @@
   ],
   "shippingWorkflowsModified": false,
   "publicCatalogModified": false,
-  "productionLedgerModified": false
+  "productionLedgerModified": false,
+  "nativeObservationFile": "native-v2-scope-observation.json",
+  "querySemantics": "Native editor displays Any and Name contains for full literal titles. Exact equality is enforced by separate postvalidation, pending native qualification.",
+  "latestProbeReceipt": "probe-v3-receipt.json"
 }
