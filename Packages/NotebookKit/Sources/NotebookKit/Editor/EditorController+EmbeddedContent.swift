@@ -155,12 +155,12 @@ final class NotebookEmbeddedContentSession {
             defer { busy = false }
             do {
                 let generation = try await editor.closeEmbeddedContent(self, request: request)
-                if request.ownsClosedPresentation(self, generation: generation) { error = nil }
+                if request.ownsClosedPresentation(self, generation: generation) { self.error = nil }
             } catch {
                 // A failed input or native write belongs to this renderer. A newer
                 // renderer owns its own status, even when it has the same UUID.
                 if request.ownsPresentation(self) {
-                    error = String(localized: "Your changes could not be saved. Keep this mini app open and try again.", bundle: .module)
+                    self.error = String(localized: "Your changes could not be saved. Keep this mini app open and try again.", bundle: .module)
                 }
             }
         }
