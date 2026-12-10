@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "focused-native-sdk-validation",
+  "dateUTC": "2026-12-10",
+  "sourceSHA": "4a4ac82fa4177f6df64256035cff1f815b4dfd34",
+  "implementationSHA": "8cb99a527f953c692b0e07be3405430bc0f23348",
+  "jobID": "job_778012723423",
+  "status": "PASS",
+  "passed": 10,
+  "failed": 0,
+  "tests": [
+    "NotesSyncKitTests.NotesSyncBatchTests testPauseFinishesReservedBatchThenResumeFencesDuplicateTap",
+    "NotesSyncKitTests.NotesSyncBatchTests testStaleDoesNotReleaseClaimAndConfirmedRecoveryFencesOldWriter",
+    "NotesSyncKitTests.NotesSyncCancellationTests testBetweenBatchCancellationPreservesSavedDataReceiptsAndUncertainOutbox",
+    "NotesSyncKitTests.NotesSyncCancellationTests testFailedStaleCancellationNeedsConfirmedRetirementAndFencesTheLateWriter",
+    "NotesSyncKitTests.NotesSyncCancellationTests testLegacySchemaTwoLedgerAndReceiptWithoutCancellationFieldStillDecodeAndReplay",
+    "NotesSyncKitTests.NotesSyncCancellationTests testOnlyExplicitCurrentFenceRestartResumesUnfinishedIdentities",
+    "NotesSyncKitTests.NotesSyncCancellationTests testPendingCancellationFinishesClaimOnceAndReplaysTheExactCancellationAck",
+    "NotesSyncKitTests.NotesSyncControlTests testFencedPauseDoesNotUndoCancellationAndOldProgressStillDecodes",
+    "NotesSyncKitTests.NotesSyncControlTests testFencedPauseRejectsOtherSessionAndOlderLeaseWithoutChangingLedger",
+    "NotesSyncKitTests.NotesSyncControlTests testFencedPauseRetainsActiveClaimAndWaitsForDurableAck"
+  ],
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/notebook-live-controls-d2f85ca0/source/Packages/NotesSyncKit",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/ff17d578de469eb4844211de",
+    "--jobs",
+    "2",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--filter",
+    "NotesSyncControlTests|NotesSyncCancellationTests|NotesSyncBatchTests.testPauseFinishesReservedBatchThenResumeFencesDuplicateTap|NotesSyncBatchTests.testStaleDoesNotReleaseClaimAndConfirmedRecoveryFencesOldWriter"
+  ],
+  "developerDir": "/Applications/Xcode.app/Contents/Developer",
+  "durationSeconds": 21.76836085319519,
+  "sourceUnchanged": true,
+  "logSHA256": "699dc3f11c228071b66cc7acf229a25a546fbf8aa5406eeccde7c6b133af246f",
+  "closureSHA256": "1af694862e9632a0582d2faaafa918587b94967e85c3d6bee8ab39daac555321",
+  "originalPIDsAbsent": true,
+  "lockReacquiredAndReleased": true,
+  "archive": {
+    "remote": "dev_archive_crypt:evidence/Notebook/live-controls-d2f85ca0-4a4ac82f-native-sdk-01/native-sdk-01-evidence.tar.gz",
+    "bytes": 4981,
+    "sha256": "afd51cde707a8020f69e960d73cb13ead136ad95cf1d7f2f01076da21bb055fe",
+    "putStatus": "VERIFIED_OFFLOAD_OK",
+    "restoreStatus": "VERIFIED_RESTORE_OK",
+    "restorePath": "/Users/m1/builds/notebook-live-controls-d2f85ca0/archive-readback/native-sdk-01-evidence.tar.gz"
+  },
+  "notAcceptedByThisRun": [
+    "NotebookKit host tests",
+    "iOS intent callback tests",
+    "app/widget build",
+    "actual Live Activity button taps and screenshots",
+    "current full 172-action native execution",
+    "iCloud sharing",
+    "physical device acceptance"
+  ],
+  "resourceMeasurements": {
+    "peakRSSMeasured": false,
+    "incrementalDiskMeasured": false,
+    "diskFreeBytesAtClosure": 4142714880
+  }
+}
