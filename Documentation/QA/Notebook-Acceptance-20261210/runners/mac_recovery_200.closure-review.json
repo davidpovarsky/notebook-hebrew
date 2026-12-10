@@ -1,0 +1,83 @@
+{
+  "recordedAtUTC": "2026-12-10T19:30:15Z",
+  "oldUnexecutedRunnerSHA256": "c179b0ed706eb9baaa8b22c23921c912a0cb6ea9db05e29e3ba960e3c1c2f457",
+  "newRunnerSHA256": "b0dabe076a5b1d75f3865b6827875f32937217da2b3aeaeb3b24cb0dcb936590",
+  "reviewer": "/root/shortcuts_live",
+  "findingsAddressed": [
+    "An issued launch is now recorded before open; final cleanup discovers only the exact executable plus synthetic-library scope even if PID assignment failed.",
+    "Normal closure is followed by two scope/PID absence checks before ownership is marked physically closed.",
+    "If closure is unproved, OWNERSHIP.json and HANDOFF-REQUIRED.json retain the owner, unresolved PIDs and unreleased budgets; successor construction refuses non-closed ownership.",
+    "The OS flock is not claimed to persist after process exit. Durable unresolved ownership remains authoritative and requires explicit root physical-closure handoff.",
+    "All cleanup child calls are bounded by the remaining hard deadline. The 3540-second active limit reserves60seconds; actual physical closure must still be observed, never inferred from timer expiry.",
+    "A plan now pins the exact runner SHA; the final cycle checks resource/wall guards before qualification."
+  ],
+  "remainingRisks": [
+    "Native AppKit/AX availability is only qualified by the actual upcoming run; no native case has executed yet.",
+    "If normal app termination or process observation is unavailable, explicit handoff can be required and the runtime reservation stays owned until root verifies closure.",
+    "The run does not establish kill-during-save, pre-ACK, iOS orientation, sanitizer or long-lived-soak coverage."
+  ],
+  "localControllerPreflight": {
+    "at": "2026-12-10T19:30:06.578606+00:00",
+    "runnerSHA256": "b0dabe076a5b1d75f3865b6827875f32937217da2b3aeaeb3b24cb0dcb936590",
+    "scope": "Local Python controller branches only; mock scope identities; zero Apple/app executions",
+    "checks": [
+      {
+        "case": "discover_launch_before_assigned_pid",
+        "passed": true,
+        "physicalChecks": [
+          {
+            "at": "2026-12-10T19:30:04.572086+00:00",
+            "exactScope": [],
+            "knownPIDsStillPresent": []
+          },
+          {
+            "at": "2026-12-10T19:30:05.072256+00:00",
+            "exactScope": [],
+            "knownPIDsStillPresent": []
+          }
+        ]
+      },
+      {
+        "case": "normal_failure_retains_incomplete_scope",
+        "passed": true,
+        "physicalChecks": [
+          {
+            "at": "2026-12-10T19:30:05.572646+00:00",
+            "exactScope": [
+              {
+                "pid": 424242,
+                "ppid": 1,
+                "rssBytes": 1
+              }
+            ],
+            "knownPIDsStillPresent": [
+              424242
+            ]
+          },
+          {
+            "at": "2026-12-10T19:30:06.072810+00:00",
+            "exactScope": [
+              {
+                "pid": 424242,
+                "ppid": 1,
+                "rssBytes": 1
+              }
+            ],
+            "knownPIDsStillPresent": [
+              424242
+            ]
+          }
+        ]
+      },
+      {
+        "case": "never_issued_launch_does_not_claim_an_app",
+        "passed": true
+      },
+      {
+        "case": "unresolved_ownership_blocks_successor_before_attempt_creation",
+        "passed": true
+      }
+    ],
+    "appleAcceptanceCredit": false
+  }
+}
