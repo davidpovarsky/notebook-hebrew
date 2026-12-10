@@ -47,3 +47,9 @@ Source commit `2a3cd7e1742e666c8b3e4972d026b0fcd9a1f9b0` was compiled, checked a
 | Signed70 | 28660 | `e017dfc3892b0767dad06e0983fd1cf96486787c0e39d17d3829f656d3a92323` |
 
 The signed file is an actual signer output. Its signing result does not substitute for the native importer, field, scope, folder-selection or execution gates above.
+
+## Actual first native attempt — guard failure preserved
+
+The distinct70-action workflow BA7B7A2A-C40C-43E0-A354-0799C1B6AD54 ran exactly once in job6f5d98a44170 at19:34:09–19:36:39 UTC. Native fields/picker were qualified first. The CLI returned0, but the semantic result was QA_SCOPE_REJECTED: Before append create marker count verified; Append was never reached. This is **not** a passing Create/Append probe. Independent native readback confirmed one new synthetic note with the exact title, CREATE marker once and APPEND zero times. No retry, Notebook call or ACK occurred. The native run/controller closed. Full hashes and source-bound pointers are in native-observation-01.json; original raw evidence remains with its owner rather than being duplicated.
+
+The original CLI output path was later absent. The already independently captured61bytes were retained with the same SHA256 and an explicit custody record; the cause of disappearance is unproven. Source inspection then identified a concrete distinction: shipping172 explicitly projects Note.Body into Make Markdown, while v4 uses the whole Note. That is not yet a proven cause. Separate read-only comparison30 will observe both exact paths without changing v4 or the new note. Original172/Resume4 remain unchanged.
