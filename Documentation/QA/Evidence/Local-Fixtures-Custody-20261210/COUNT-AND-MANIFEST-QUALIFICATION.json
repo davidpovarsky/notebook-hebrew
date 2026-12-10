@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "at": "2026-12-10T18:01:18.418276+00:00",
+  "status": "PASS",
+  "scope": "closed fixture archive custody only",
+  "archiveSHA256": "d99af0d39b0d373430a5e6921d597906fb9a7e32d0d7afc8b76608ef7ec10810",
+  "archiveBytes": 35152530,
+  "remote": "evidence/notebook-hebrew/local-fixtures-d2f85ca0-01/notebook-local-fixtures-d2f85ca0-01.tar.gz",
+  "freshRestoredPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/fixture-custody-mac2-01/fresh-extraction/local-fixtures-01",
+  "fixtureFiles": 1033,
+  "fixtureBytes": 35341953,
+  "manifestFiles": 1,
+  "manifestBytes": 245037,
+  "allRegularFiles": 1034,
+  "allRegularBytes": 35586990,
+  "directoryEntries": 10,
+  "manifestSHA256": "129e741303f5a5471f2e0bbe3b014915e493be31540a73f74745ee3b2c8402cd",
+  "payloadReceiptSHA256": "dfa8e1e3bea44851b3fc896090e2356dc0943e00fb090ec7c1d48058eb298380",
+  "initialFailurePreservedSHA256": "06e98d5f17bcfc7f238bcf1d7309f80bd59ceab3134efdb67773099b3fcbf1ef",
+  "correction": "Original assertion compared all tar regular files against manifest payload count and omitted the manifest itself. Source manifest and exact member sets independently prove1033 payloads plus1 manifest; no transfer, extraction or metadata rewrite repeated.",
+  "verification": "All payload manifest hashes and all tar member sizes/hashes/modes/PAXmtimeNs match fresh extraction. Linux uid999 maps to Mac501.",
+  "sourceUnchanged": true,
+  "ownedOriginalProcessesClosedTwice": [
+    {
+      "at": "2026-12-10T18:01:16.172766+00:00",
+      "rows": []
+    },
+    {
+      "at": "2026-12-10T18:01:17.250413+00:00",
+      "rows": []
+    }
+  ],
+  "localCopiesRetained": true,
+  "applicationAcceptance": "NOT_RUN"
+}
