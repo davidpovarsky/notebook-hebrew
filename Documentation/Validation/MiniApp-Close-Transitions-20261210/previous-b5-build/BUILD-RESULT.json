@@ -1,0 +1,55 @@
+{
+  "executedTests": 0,
+  "testOutcome": "NOT_RUN",
+  "derivedPath": "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47",
+  "schema": 1,
+  "sourceSHA": "b5d41fe60839714dd082d965fac645dd0d970f07",
+  "outcome": "FAILED",
+  "phase": "build",
+  "startedAt": "2026-12-10T18:35:34.102444+00:00",
+  "sourceFileCount": 433,
+  "expectedTests": 11,
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501
+  },
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "capacityBudget": {
+    "coordinatedAtEpoch": 1796927733.9685388,
+    "ownIncrementalBytes": 1207959552,
+    "ownTransientBytes": 402653184,
+    "peerRemainingBytes": 4294967296,
+    "operatingSystemMarginBytes": 2147483648
+  },
+  "freeBytesBefore": 8360132608,
+  "memoryPressure": "kern.memorystatus_vm_pressure_level: 2\nvm.swapusage: total = 3584.00M  used = 2698.50M  free = 885.50M  (encrypted)\n",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-miniapp-close-010da439/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 1,
+      "seconds": 55.416548459092155,
+      "sha256": "054e2f946787d9a088f103beaa2575c6aa3823e98f6a85efe73b832de9a30d2c"
+    }
+  ],
+  "error": "Original native test build failed",
+  "sourceMismatches": [],
+  "endedAt": "2026-12-10T18:36:30.511420+00:00",
+  "freeBytesAfter": 8124137472
+}

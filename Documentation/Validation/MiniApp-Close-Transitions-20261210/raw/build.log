@@ -1,0 +1,65 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 32] NotebookCapture
+[2 / 13] NotebookKitTests-product
+[5 / 24] NotebookKitTests-product
+[8 / 23] NotebookKitTests-product
+[11 / 23] NotebookKitTests-product
+[13 / 24] NotebookKitTests-product
+/Users/m1/builds/notebook-miniapp-close-010da439/source/Packages/NotebookKit/Tests/NotebookKitTests/TodoListTests.swift:532:22: [1;33mwarning: [1;39mexpression implicitly coerced from 'Date??' to 'Any?'[0;0m
+[0;36m530 |[0;0m         XCTAssertEqual(names(.later), ["later"])
+[0;36m531 |[0;0m         XCTAssertEqual(names(.someday), ["someday", "pharmacy"])
+[0;36m532 |[0;0m         XCTAssertNil([4;39mTodoSection.day(for: .overdue, now: now, calendar: calendar)[0;0m, "nothing can be dragged into Overdue")
+    [0;36m|[0;0m                      |           |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+    [0;36m|[0;0m                      |           |- [1;39mnote: [1;39mforce-unwrap the value to avoid this warning[0;0m
+    [0;36m|[0;0m                      |           `- [1;39mnote: [1;39mexplicitly cast to 'Any?' with 'as Any?' to silence this warning[0;0m
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39mexpression implicitly coerced from 'Date??' to 'Any?'[0;0m
+[0;36m533 |[0;0m         XCTAssertEqual(TodoSection.day(for: .tomorrow, now: now, calendar: calendar), calendar.date(from: DateComponents(year: 2026, month: 10, day: 24)))
+[0;36m534 |[0;0m         XCTAssertEqual(TodoSection.day(for: .someday, now: now, calendar: calendar), .some(nil))
+[15 / 24] NotebookKitTests-product
+[16 / 34] NotebookKitTests-product
+[17 / 34] NotebookKitTests-product
+/Users/m1/builds/notebook-miniapp-close-010da439/source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncServiceTests.swift:18:73: [1;33mwarning: [1;39mbackward matching of the unlabeled trailing closure is deprecated; label the argument with 'readExport' to suppress this warning[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/trailing-closure-matching\TrailingClosureMatching]8;;\]
+ [0;36m16 |[0;0m         let proceed = DispatchSemaphore(value: 0)
+ [0;36m17 |[0;0m         let service = AppleNotesSyncService(defaults: defaults, stateRoot: root.appendingPathComponent("State"),
+ [0;36m18 |[0;0m             bookmarkCreationOptions: [], bookmarkResolutionOptions: []) { _ in
+    [0;36m|[0;0m                                                                         `- [1;33mwarning: [1;39mbackward matching of the unlabeled trailing closure is deprecated; label the argument with 'readExport' to suppress this warning[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/trailing-closure-matching\TrailingClosureMatching]8;;\]
+ [0;36m19 |[0;0m             entered.fulfill()
+ [0;36m20 |[0;0m             guard proceed.wait(timeout: .now() + 10) == .success else { throw CocoaError(.userCancelled) }
+
+NotebookKit.AppleNotesSyncService.init:2:21: [1;39mnote: [1;39m'init(defaults:stateRoot:managedRoot:bookmarkCreationOptions:bookmarkResolutionOptions:readMarkdown:readExport:)' declared here[0;0m
+[0;36m1 |[0;0m class AppleNotesSyncService {
+[0;36m2 |[0;0m @MainActor internal init(defaults: UserDefaults = .standard, stateRoot: URL? = nil, managedRoot: URL? = nil, bookmarkCreationOptions: URL.BookmarkCreationOptions? = nil, bookmarkResolutionOptions: URL.BookmarkResolutionOptions? = nil, readMarkdown: @escaping @Sendable (URL) throws -> String = { try String(contentsOf: $0, encoding: .utf8) }, readExport: @escaping @Sendable (URL) throws -> NotebookKit.AppleNotesSyncEngine.Snapshot = { try AppleNotesSyncExports.read($0) })}
+  [0;36m|[0;0m                     `- [1;39mnote: [1;39m'init(defaults:stateRoot:managedRoot:bookmarkCreationOptions:bookmarkResolutionOptions:readMarkdown:readExport:)' declared here[0;0m
+[0;36m3 |[0;0m 
+
+[#TrailingClosureMatching]: <https://docs.swift.org/compiler/documentation/diagnostics/trailing-closure-matching>
+[19 / 34] NotebookKitTests-product
+[20 / 34] NotebookKitTests-product
+/Users/m1/builds/notebook-miniapp-close-010da439/source/Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift:261:14: [1;33mwarning: [1;39mimmutable value 'image' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m259 |[0;0m 
+[0;36m260 |[0;0m         let started = Date()
+[0;36m261 |[0;0m         let (image, editor) = try await NoteThumbnail.page(of: url, size: NoteThumbnail.size(fitting: CGSize(width: 256, height: 256)), scale: 2)
+    [0;36m|[0;0m              `- [1;33mwarning: [1;39mimmutable value 'image' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m262 |[0;0m         XCTAssertLessThan(Date().timeIntervalSince(started), 5, "the folder isn't read")
+[0;36m263 |[0;0m         XCTAssertNil(editor.folder)
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[21 / 34] NotebookKitTests-product
+[22 / 34] NotebookKitTests-product
+[23 / 34] NotebookKitTests-product
+[25 / 34] NotebookKitTests-product
+/Users/m1/builds/notebook-miniapp-close-010da439/source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift:63:44: [1;33mwarning: [1;39minstance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode[0;0m
+ [0;36m61 |[0;0m         // Folders and files a test made unreadable or unwritable, back as they were, to be deleted.
+ [0;36m62 |[0;0m         if let enumerator = FileManager.default.enumerator(atPath: base.path) {
+ [0;36m63 |[0;0m             for case let path as String in enumerator { chmod(base.appendingPathComponent(path).path, 0o755) }
+    [0;36m|[0;0m                                            `- [1;33mwarning: [1;39minstance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode[0;0m
+ [0;36m64 |[0;0m         }
+ [0;36m65 |[0;0m         try? FileManager.default.removeItem(at: base)
+[26 / 34] NotebookKitTests-product
+[28 / 34] NotebookKitTests-product
+[30 / 34] NotebookKitTests-product
+[32 / 34] NotebookKitTests-product
+Build complete! (20,40 secs)

@@ -1,0 +1,83 @@
+{
+  "executedTests": 0,
+  "testOutcome": "NOT_RUN",
+  "derivedPath": "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47",
+  "schema": 1,
+  "sourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
+  "outcome": "BUILD_PASSED_TESTS_NOT_RUN",
+  "phase": "build-complete",
+  "startedAt": "2026-12-10T18:54:43.750537+00:00",
+  "sourceFileCount": 433,
+  "expectedTests": 11,
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501
+  },
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "capacityBudget": {
+    "coordinatedAtEpoch": 1796928883.633846,
+    "ownIncrementalBytes": 1207959552,
+    "ownTransientBytes": 402653184,
+    "peerRemainingBytes": 4294967296,
+    "operatingSystemMarginBytes": 2147483648
+  },
+  "freeBytesBefore": 9416970240,
+  "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 3584.00M  used = 2618.50M  free = 965.50M  (encrypted)\n",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-miniapp-close-010da439/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 21.60928574996069,
+      "sha256": "1a938a378e34611039cc8ed767abee157e51112ec7c0e5fde4e5a5fad233132f"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    {
+      "name": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    {
+      "name": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    {
+      "name": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    }
+  ],
+  "builtTestExecutables": [
+    {
+      "path": "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47/out/Products/Debug/NotebookKitTests.xctest/Contents/MacOS/NotebookKitTests",
+      "sha256": "eca1905b60842e6a2c2dbbee964c36ed9ffbc7ef77a541a18d8d42d744f6a98f",
+      "bytes": 71664896
+    }
+  ],
+  "sourceMismatches": [],
+  "endedAt": "2026-12-10T18:55:06.606922+00:00",
+  "freeBytesAfter": 9304305664
+}

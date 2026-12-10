@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-12-10T19:11:48.601326+00:00",
+  "sourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
+  "sourceChain": [
+    "d9ba27cdf7e8af0aa4366ad536531a35a5f50d9c",
+    "18ab4b2f744446e614c4418cd8b4041083ba783d",
+    "34a9eb2e4db6bf8f2e360821c846d76eec763327",
+    "b5d41fe60839714dd082d965fac645dd0d970f07",
+    "b032809446cb046d011f75062256b1eb9068168a"
+  ],
+  "rawResultSHA256": "246a9eca7717bb06bc758dcd512b2c0c60c91e2e85c4cd55221878a26e4149ab",
+  "sourceManifestSHA256": "803f33adcb9a035672db7ac3e6f182a4c3c98dcb1e4e884415d1f4a74370aa50",
+  "physicalClosureSHA256": "9f95662b7aa74e38f3ac79479790abfdd52cc47e9384f9f62b32a1beacd63b6c",
+  "buildStatus": "PASS",
+  "nativeStatus": "PASS",
+  "passed": 11,
+  "failed": 0,
+  "skipped": 0,
+  "sourceInputs": 433,
+  "compilerExitCode": 0,
+  "nativeExitCode": 0,
+  "nativeEndedAt": "2026-12-10T18:58:16.281999+00:00",
+  "scope": "Original NotebookKit/AppKit editor with controlled renderer callbacks; original Hanlin mounted runtime acceptance remains separate.",
+  "priorFailures": [
+    {
+      "sourceSHA": "18ab4b2f744446e614c4418cd8b4041083ba783d",
+      "phase": "build",
+      "nativeCases": 0,
+      "reason": "Implicit catch error shadowed error property;34a9 added two self.error qualifiers.",
+      "archive": "raw-native01-18ab4b2.tar.gz",
+      "archiveSHA256": "60630ab87ee59f8a90712b270e90a58765572a1abe13738edca0303bb9f46b09",
+      "buildLogSHA256": "801e3ee1ff4d18a56050e5cdedb86cd78fb9d46176582a7e4750e045649d3a2c"
+    },
+    {
+      "sourceSHA": "b5d41fe60839714dd082d965fac645dd0d970f07",
+      "phase": "build",
+      "nativeCases": 0,
+      "reason": "Nested fixture lacked MainActor isolation; actor-isolated reads occurred in XCTest nonisolated autoclosure. Corrected b032 changes only test helper, preserving all11 bodies and production.",
+      "directory": "previous-b5-build",
+      "buildLogSHA256": "054e2f946787d9a088f103beaa2575c6aa3823e98f6a85efe73b832de9a30d2c"
+    }
+  ],
+  "unchangedProductionSHA256": "5a0c6005811c7659989d236b1646af7f0420a9af258511ecff7504855a728508",
+  "correctedTestSHA256": "69e6bbffb6cb23c8c8e3d93341abe451c423d93b929ac4c32315321dea36d91c",
+  "sourcePeerReview": "GREEN /root/editor_ud; original transition source reviewed by ui_upstream",
+  "testOwner": "/root",
+  "preparationAndCustodyOwner": "/root/ui_upstream",
+  "newNativeRuns": 1,
+  "noRerunRequiredForThisComponentReceipt": true
+}

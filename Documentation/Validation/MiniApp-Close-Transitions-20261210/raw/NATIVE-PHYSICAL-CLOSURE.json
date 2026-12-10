@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-10T19:00:03.357258+00:00",
+  "state": "PHYSICALLY_CLOSED",
+  "sourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
+  "sourceFileCount": 433,
+  "nativePassed": 11,
+  "nativeFailed": 0,
+  "selectedCases": [
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testClosePreservesSavedInstanceAndReleasesCapacityForReopen",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testExpandCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testHeldNativeWriteKeepsTheStagedRendererUntilDurableRetry",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedExpandKeepsTheCurrentRendererAndCanRetryItsOriginalInput",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedInputKeepsTheSameActiveRendererUntilSuccessfulRetry",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCleanupCannotOverwriteASynchronouslyReopenedPresentationOrItsStatus",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeAnAuthoritativeReplacementRenderer",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeSameIdentityInANewBinding",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSynchronousReopenDuringCleanupIsNotOverwrittenByRetiredClose"
+  ],
+  "samples": [
+    {
+      "at": "2026-12-10T19:00:02.192387+00:00",
+      "matches": []
+    },
+    {
+      "at": "2026-12-10T19:00:03.348283+00:00",
+      "matches": []
+    }
+  ],
+  "services": [
+    {
+      "label": "com.notebook.qa.1e6.close11-b032809-mac1-build-02",
+      "exit": 0,
+      "stateFields": [
+        "active count = 0",
+        "state = not running",
+        "last exit code = 0",
+        "state = active",
+        "active count = 1",
+        "state = active",
+        "active count = 1"
+      ],
+      "hasPID": false
+    },
+    {
+      "label": "com.notebook.qa.1e6.close11-b032809-mac1-test-02",
+      "exit": 0,
+      "stateFields": [
+        "active count = 0",
+        "state = not running",
+        "last exit code = 0",
+        "state = active",
+        "active count = 1",
+        "state = active",
+        "active count = 1"
+      ],
+      "hasPID": false
+    }
+  ],
+  "lock": "FREE",
+  "sourceUnchanged": true,
+  "resultSHA256": "246a9eca7717bb06bc758dcd512b2c0c60c91e2e85c4cd55221878a26e4149ab",
+  "nativeLogSHA256": "02c1d9475ebf76dc8f12db7ea5ba30d75e54f4b069759927bc655c1c0ece7d57",
+  "buildResultSHA256": "713fd5aa96a5dc28d8d1640c411a56dd102433822929624f94d58c21cab98d21"
+}

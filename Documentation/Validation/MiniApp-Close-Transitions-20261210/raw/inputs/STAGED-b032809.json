@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "state": "STAGED_SOURCE_AND_RUNNERS_NOT_RUN",
+  "at": "2026-12-10T18:46:21.882777+00:00",
+  "pid": 78997,
+  "processGroup": 78997,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "sourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
+  "sourceManifestSHA256": "803f33adcb9a035672db7ac3e6f182a4c3c98dcb1e4e884415d1f4a74370aa50",
+  "sourceFileCount": 433,
+  "expectedTests": 11,
+  "testNames": [
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testClosePreservesSavedInstanceAndReleasesCapacityForReopen",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testExpandCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testHeldNativeWriteKeepsTheStagedRendererUntilDurableRetry",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedExpandKeepsTheCurrentRendererAndCanRetryItsOriginalInput",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedInputKeepsTheSameActiveRendererUntilSuccessfulRetry",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCleanupCannotOverwriteASynchronouslyReopenedPresentationOrItsStatus",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeAnAuthoritativeReplacementRenderer",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeSameIdentityInANewBinding",
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSynchronousReopenDuringCleanupIsNotOverwrittenByRetiredClose"
+  ],
+  "sourceChanges": [
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+      "beforeSHA256": "baa4be726ad8cf346da1569eb1f00c4b25d36bea3aa901a3c58c8a6717a01900",
+      "afterSHA256": "69e6bbffb6cb23c8c8e3d93341abe451c423d93b929ac4c32315321dea36d91c",
+      "beforeStat": {
+        "mode": 420,
+        "mtimeNS": 1796927468861347834,
+        "device": 16777232,
+        "inode": 144088681
+      },
+      "afterStat": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+        "sha256": "69e6bbffb6cb23c8c8e3d93341abe451c423d93b929ac4c32315321dea36d91c",
+        "mode": 420,
+        "mtimeNS": 1796928381474065848,
+        "device": 16777232,
+        "inode": 144094046,
+        "bytes": 23954
+      },
+      "preimage": "/Users/m1/builds/notebook-miniapp-close-010da439/inputs/snapshot-b5d41fe-before-b032809/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift"
+    }
+  ],
+  "unchangedInputCount": 432,
+  "sourceMismatches": [],
+  "sourceCustody": "/Users/m1/builds/notebook-miniapp-close-010da439/inputs/SOURCE-b032809-CUSTODY.json",
+  "sourceCustodySHA256": "03f34e24f98068283be3e394b1bf65ff79fb45a0491979563f945b2fd42e3414",
+  "oldManifestSHA256": "9bbd26696e94bc52e2f6c58517009ab7eb6da480bbcde42b14a2b1fdad3d3f6d",
+  "oldSourceSnapshot": "/Users/m1/builds/notebook-miniapp-close-010da439/inputs/snapshot-b5d41fe-before-b032809",
+  "fullOriginalSnapshotRetainedOnGCP": {
+    "originalSourceSHA": "34a9eb2e4db6bf8f2e360821c846d76eec763327",
+    "sourceAndCacheArchive": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac2-warm-transfer/close7-warm-34a9eb2.tar.gz",
+    "archiveSHA256": "07460b8ef84eabee3dd7b35c28ce6eb597275e95d1876864032c93096be926f6",
+    "changedFilePreimages": "inputs/snapshot-34a9-before-b5d41fe",
+    "originalMac1SourceAtWarmFreeze": "/Users/m1/builds/notebook-miniapp-close-010da439/source",
+    "subsequentMac1OverlayReceipt": "/mnt/development/projects/evidence/notebook-miniapp-close-010da439/mac1-native11-01/READY.json"
+  },
+  "noWriterProcessReferences": [],
+  "noOpenReferences": [],
+  "storagePlan": {
+    "workspace": "/Users/m1/builds/notebook-miniapp-close-010da439/source",
+    "workspace_lock_key": "dde899df3714561f81316351.workspace.lock",
+    "project": "Notebook",
+    "profile": "macOS-NotebookEmbeddedContentClose-Debug",
+    "job_key": "55bc72f51ba5154daa176d47",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "derived": "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47",
+    "sources": "/Users/m1/caches/managed/sources/55bc72f51ba5154daa176d47",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+  },
+  "packetBytes": 87419,
+  "packetSHA256": "34315e215fda412ef0976da68e549cc41b1aeb251bdb03149f975b59118377e4",
+  "runnerFiles": [
+    {
+      "path": "/Users/m1/builds/notebook-miniapp-close-010da439/native11-02/build_only.py",
+      "sha256": "b46ed60f39084bc229aa39b34833134521ecd86667577006abb9a7b4cb641e9a"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-miniapp-close-010da439/native11-02/test_only.py",
+      "sha256": "a145698c692eae68fdb7f71f4f03695a880ced78497860291d5d8871c6f018e0"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-miniapp-close-010da439/native11-02/submit_gui_job.py",
+      "sha256": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-miniapp-close-010da439/native11-02/storage-plan.json",
+      "sha256": "b8d73ab035c900e191175ec2f774f61b6c3204bd9d5cc25317faae45ebd10d12"
+    }
+  ],
+  "freshExecutionAllocationPresent": false,
+  "guiPlistCreated": false,
+  "compilerStarted": false,
+  "discoveryStarted": false,
+  "nativeStarted": false,
+  "freeBytesAfter": 8096714752,
+  "peakRSSBytes": 66486272
+}
