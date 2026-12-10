@@ -72,6 +72,8 @@ class Recovery:
         self.pid = None
         self.observed_pids = set()
         self.events_lock = threading.Lock()
+        self.children_lock = threading.Lock()
+        self.child_pids = set()
         self.last_sample = None
         self.peak_rss = 0
         self.resume = resume
@@ -131,6 +133,8 @@ class Recovery:
             self.check()
         p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                              text=True, start_new_session=True)
+        with self.children_lock:
+            self.child_pids.add(p.pid)
         try:
             until = self.deadline if safety else self.hard_deadline
             out, err = p.communicate(timeout=min(timeout, max(0.1, until - time.monotonic())))
@@ -143,6 +147,9 @@ class Recovery:
                 os.killpg(p.pid, signal.SIGKILL)
                 out, err = p.communicate(timeout=2)
             raise RuntimeError("OWN_CHILD_TIMEOUT " + args[0])
+        finally:
+            with self.children_lock:
+                self.child_pids.discard(p.pid)
         if check and p.returncode:
             raise RuntimeError("OWN_CHILD_EXIT %s %s" % (p.returncode, err[-1000:]))
         return dict(rc=p.returncode, out=out, err=err)
@@ -219,14 +226,33 @@ end tell''' % (self.pid, self.pid, body)
                        uncertainPartialWrite=True, replayPermitted=False)
             raise
 
-    def apps(self, safety=True):
-        r = self.run(["/bin/ps", "-axww", "-o", "pid=,ppid=,rss=,args="], timeout=5, safety=safety)
-        found = []
+    def pid_rows(self, pids, safety=True):
+        if not pids:
+            return []
+        r = self.run(["/bin/ps", "-ww", "-p", ",".join(str(x) for x in sorted(set(pids))),
+                      "-o", "pid=,ppid=,rss=,args="], timeout=5, safety=safety, check=False)
+        if r["rc"] not in (0, 1) or r["err"].strip():
+            raise RuntimeError("SCOPED_PROCESS_OBSERVATION_UNAVAILABLE " + r["err"][-300:])
+        rows = []
         for line in r["out"].splitlines():
             parts = line.split(None, 3)
-            if len(parts) == 4 and self.exe in parts[3] and str(self.library) in parts[3]:
-                found.append(dict(pid=int(parts[0]), ppid=int(parts[1]), rssBytes=int(parts[2]) * 1024))
-        return found
+            if len(parts) != 4:
+                raise RuntimeError("SCOPED_PROCESS_ROW_UNPARSEABLE")
+            rows.append(dict(pid=int(parts[0]), ppid=int(parts[1]), rssBytes=int(parts[2]) * 1024,
+                             args=parts[3]))
+        return rows
+
+    def scope_matches(self, row):
+        return row["args"].startswith(self.exe + " ") and (
+            " -NotebookLibrary " + str(self.library) + " ") in (" " + row["args"] + " ")
+
+    def apps(self, safety=True):
+        # Public AppKit candidate discovery is already qualified by this app's
+        # earlier native cold-reopen receipt. No global process-table scan.
+        code = '''ObjC.import("AppKit");var a=$.NSRunningApplication.runningApplicationsWithBundleIdentifier(%s);var r=[];
+for(var i=0;i<a.count;i++){var x=a.objectAtIndex(i);if(!x.executableURL.isNil() && x.executableURL.path.js===%s)r.push(Number(x.processIdentifier));}JSON.stringify(r);''' % (json.dumps(BUNDLE), json.dumps(self.exe))
+        candidates = self.jxa(code, safety=safety)
+        return [row for row in self.pid_rows(candidates, safety=safety) if self.scope_matches(row)]
 
     def launch(self):
         assert self.apps() == [], "Owned library already has an app; no duplicate launch"
@@ -318,8 +344,11 @@ end tell''' % (self.pid, self.pid, body)
             checks = []
             for _ in range(2):
                 found = self.apps(safety=False)
-                alive = sorted(pid for pid in self.observed_pids if self.alive(pid))
-                checks.append(dict(at=now(), exactScope=found, knownPIDsStillPresent=alive))
+                known_rows = self.pid_rows(self.observed_pids, safety=False)
+                alive = sorted(row["pid"] for row in known_rows if self.scope_matches(row))
+                reused = sorted(row["pid"] for row in known_rows if not self.scope_matches(row))
+                checks.append(dict(at=now(), exactScope=found, knownPIDsStillPresent=alive,
+                                   priorPIDsNowOutsideOwnedScope=reused))
                 time.sleep(.5)
             receipt["physicalChecks"] = checks
             receipt["physicallyClosed"] = all(not x["exactScope"] and not x["knownPIDsStillPresent"] for x in checks)
@@ -331,29 +360,28 @@ end tell''' % (self.pid, self.pid, body)
     def sample(self):
         s = dict(at=now(), monotonic=time.monotonic())
         try:
-            p = subprocess.run(["/bin/ps", "-axo", "pid=,ppid=,rss=,command="], capture_output=True,
-                               text=True, timeout=3, check=True)
-            rows = []
-            all_rows = []
-            for line in p.stdout.splitlines():
-                a = line.split(None, 3)
-                if len(a) == 4:
-                    all_rows.append((int(a[0]), int(a[1]), int(a[2]) * 1024, a[3]))
-            owned = {os.getpid()}
-            if self.pid:
-                owned.add(self.pid)
-            for _ in range(4):
-                owned.update(x[0] for x in all_rows if x[1] in owned)
-            for pid, ppid, rss, cmd in all_rows:
-                if pid in owned:
-                    rows.append(dict(pid=pid, ppid=ppid, rssBytes=rss))
+            applications = self.apps(safety=False)
+            with self.children_lock:
+                children = set(self.child_pids)
+            owned = {os.getpid()} | children | {x["pid"] for x in applications}
+            observed = self.pid_rows(owned, safety=False)
+            rows = [{key: row[key] for key in ["pid", "ppid", "rssBytes"]} for row in observed
+                    if row["pid"] == os.getpid() or row["pid"] in children or self.scope_matches(row)]
             s.update(ownedProcesses=rows, ownRSSBytes=sum(x["rssBytes"] for x in rows))
+            s["scopeMethod"] = "Public AppKit exact executable + bounded selected-PID argv/RSS; direct children tracked at creation"
         except Exception as exc:
             s.update(ownRSSBytes=None, processObservationUnavailable=str(exc))
         disk = os.statvfs("/System/Volumes/Data")
         s["freeDiskBytes"] = disk.f_bavail * disk.f_frsize
-        paths = [p for root in [self.root, self.library] for p in root.rglob("*") if p.is_file()]
-        s["trackedWorkingFileAllocatedBytes"] = sum(p.stat().st_blocks * 512 for p in paths)
+        try:
+            # Atomic checkpoint replacement can remove a .new file between its
+            # directory listing and stat. Record that read gap, never lose the
+            # monitoring thread or infer zero bytes.
+            paths = [p for root in [self.root, self.library] for p in root.rglob("*") if p.is_file()]
+            s["trackedWorkingFileAllocatedBytes"] = sum(p.stat().st_blocks * 512 for p in paths)
+        except OSError as exc:
+            s["trackedWorkingFileAllocatedBytes"] = None
+            s["workingFilesObservationUnavailable"] = str(exc)
         for key, args in [("pressure", ["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"]),
                           ("memory", ["/usr/bin/memory_pressure", "-Q"]),
                           ("swap", ["/usr/sbin/sysctl", "vm.swapusage"])]:
@@ -368,29 +396,36 @@ end tell''' % (self.pid, self.pid, body)
     def monitor(self):
         critical_since = missing_since = None
         while not self.done.is_set():
-            s = self.sample()
+            try:
+                s = self.sample()
+            except Exception as exc:
+                s = dict(at=now(), ownRSSBytes=None, freeDiskBytes=None,
+                         trackedWorkingFileAllocatedBytes=None, monitorObservationUnavailable=str(exc))
             self.last_sample = s
             with (self.attempt / "RESOURCE-SAMPLES.jsonl").open("a") as out:
                 out.write(json.dumps(s) + "\n")
             rss = s.get("ownRSSBytes")
-            if isinstance(rss, int):
+            resources_observed = all(isinstance(s.get(key), int) for key in (
+                "ownRSSBytes", "freeDiskBytes", "trackedWorkingFileAllocatedBytes")) and s.get("pressure") in {"1", "2", "4"}
+            if resources_observed:
                 missing_since = None
-                self.peak_rss = max(self.peak_rss, rss)
-                if rss > GIB:
-                    self.reason = "OWN_COMBINED_RSS_LIMIT"
             else:
                 missing_since = missing_since or time.monotonic()
                 if time.monotonic() - missing_since >= 30:
                     self.reason = "SUSTAINED_RESOURCE_OBSERVATION_UNAVAILABLE"
+            if isinstance(rss, int):
+                self.peak_rss = max(self.peak_rss, rss)
+                if rss > GIB:
+                    self.reason = "OWN_COMBINED_RSS_LIMIT"
             if s.get("pressure") == "4":
                 critical_since = critical_since or time.monotonic()
                 if time.monotonic() - critical_since >= 20:
                     self.reason = "SUSTAINED_CRITICAL_PRESSURE"
-            else:
+            elif s.get("pressure") in {"1", "2"}:
                 critical_since = None
-            if s["freeDiskBytes"] < 2 * GIB:
+            if isinstance(s.get("freeDiskBytes"), int) and s["freeDiskBytes"] < 2 * GIB:
                 self.reason = "OS_DISK_FLOOR_EXHAUSTED"
-            if s["trackedWorkingFileAllocatedBytes"] > 128 * MIB:
+            if isinstance(s.get("trackedWorkingFileAllocatedBytes"), int) and s["trackedWorkingFileAllocatedBytes"] > 128 * MIB:
                 self.reason = "OWN_TRACKED_WORKING_FILES_LIMIT"
             if time.monotonic() >= self.deadline:
                 self.reason = "ACTIVE_BOUND_RESERVING_HARD_3600S_CLOSURE"
