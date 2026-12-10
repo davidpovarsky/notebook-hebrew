@@ -4,7 +4,7 @@
 
 The current macOS Shortcuts editor produced a three-action carrier with the exact synthetic creation text, an explicit Ask Each Time folder token, and an Append action whose target is the preceding Create Note result. The action files and both output references were copied from the native editor and independently preserved.
 
-The carrier has never run. Actual Apple Notes creation and append acceptance remain open until the separately signed v4 probe is inspected, executed once in the fresh synthetic folder, and independently read back. Current-app WebArchive import, durable ACK, and replay remain separate open gates.
+The three-card carrier has never run. The separately signed v4 probe later ran once: native text creation was independently verified, but its marker guard refused before Append. V4 therefore failed the combined create-and-append gate, and no retry occurred. See [the exact v4 run and independent readback](Notebook-Notes-Native-V4-Run-20261210.md). Current-app WebArchive import, durable ACK, and replay remain separate open gates.
 
 This follows [the native routing record](Notebook-Notes-Native-Routing-20261210.md), including the preserved failed v3 field gate and earlier empty native carrier.
 
@@ -92,7 +92,7 @@ Public NSWorkspace enumeration at 18:44:20 returned two URLs for the same QA bun
 
 One normal Shortcuts quit/reopen was coordinated after preserving all ten windows and all nine editor UUID/name/action-count triples. The old process exited normally. All nine identities/counts and all ten window positions/sizes were restored. The new catalog still showed only the ambiguous name Notebook Hebrew QA and did not expose the unique QA name. [Restored window state](Evidence/Notes-Native-Create-Append-20261210/NORMAL-REFRESH-WINDOW-POSITIONS-RESTORED.json); [observed catalog](Evidence/Notes-Native-Create-Append-20261210/AFTER-REFRESH-CATALOG.json). No registry deletion, cache reset, permission change, or further blind refresh was performed. Manual175 remains unrun.
 
-## Next actual capability gate
+## V4 acceptance boundary established before execution
 
 The separate signed v4 probe must preserve the existing metadata refusal and readback guards. Before its one execution, inspect its native fields and output references, read the whole exact synthetic probe folder to prove it is empty, and record a one-write intent. Select only `Notebook Synthetic Probe edd324e7-2d29-453a-8f02-740d0aff92e7` in the genuine Ask Each Time folder picker.
 
