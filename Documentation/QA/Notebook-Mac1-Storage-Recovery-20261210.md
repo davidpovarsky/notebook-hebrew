@@ -53,7 +53,7 @@ Current source/checkouts/repositories/pins and all logs are outside this candida
 
 No live old-cache handles were observed in the successful scoped probe. The old lock PID 13602 is absent. Main load commands for retained applications 401/732/806 and the running NativeQA0606 application do not reference this old SwiftPM output; the active application uses its separate managed cache.
 
-**This cache has not been retired.** PRO-02 confirms its current native work uses only the new source and scratch8db. The exact PRO-01 planned-use response and coordinator authorization remain pending. A future action must refresh the scoped handle and identity checks and exclude unique evidence, preserved Products, source and all current native paths.
+At the 15:36 UTC snapshot, this cache remained pending. **Update at 15:45:06 UTC:** after the exact PRO-01 no-use ACK and coordinator authorization, only the six generated children listed above were retired; Products, source, pins and all original evidence remain unchanged. The separate [compiler-cache retirement receipt](Notebook-Mac1-Compiler-Cache-Retirement-20261210.md) records fresh handle/identity checks and the observed 682,659,840-byte shared-volume free-space increase.
 
 ## Scope and evidence
 

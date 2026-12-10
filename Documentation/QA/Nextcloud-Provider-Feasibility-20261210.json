@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "observedUTC": "2026-12-10T15:49:06Z",
+  "task": {
+    "gid": "1220973374452024",
+    "modified_at": "2026-12-03T19:38:48.430Z",
+    "completed": false,
+    "commentsRead": 2,
+    "subtasksRead": 0,
+    "status": "BLOCKED_EXTERNAL"
+  },
+  "scope": "Existing authorized Mac1 settings/application metadata only; no personal content or new accounts",
+  "source": {
+    "product": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+    "candidate": "1436d4df20bc907c3d87b8435668caf8f374565f",
+    "acceptedControls": "89ed5328c7632b98cd81a28f5e0069552c62da65",
+    "publishedControls": "308c9a11c1bc6bcebc2b0538d8f0af393bb10091",
+    "configurationKey": "nextcloudConnection.v1",
+    "candidateControlsEquivalent": true,
+    "comparisons": [
+      {
+        "ref": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncManager.swift",
+        "bytes": 9088,
+        "blob": "085da971d8f37dd6cbe766ad51eb8ea6a24dbd39",
+        "sha256": "1d7437666dfaa3bc679bb465759abcede639b76cd9074a2455096da9d5a67a05",
+        "hasPause": false,
+        "hasResume": false,
+        "hasRunningTask": false,
+        "pauseLines": [
+          "summary = String(localized: \"Synchronization paused. Completed files are saved; try again to continue.\", bundle: .module)"
+        ]
+      },
+      {
+        "ref": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NextcloudSettingsView.swift",
+        "bytes": 11124,
+        "blob": "767ff41c93aaf4955752615fed9c3ab83288df07",
+        "sha256": "819e140528f2485f765ee2c2056d40bc1b444f0d204f3ffb2f8e90f21917dc51",
+        "hasPause": false,
+        "hasResume": false,
+        "hasRunningTask": false,
+        "pauseLines": []
+      },
+      {
+        "ref": "1436d4df20bc907c3d87b8435668caf8f374565f",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncManager.swift",
+        "bytes": 11262,
+        "blob": "dac5f0dabe3b4d4e997eded918acae779edb4705",
+        "sha256": "8e36be5481bc16db99a042ead2ed3091458bf6b0c7e7a4d9eb34294ca0252b20",
+        "hasPause": false,
+        "hasResume": false,
+        "hasRunningTask": true,
+        "pauseLines": [
+          "private(set) var isPaused = false",
+          "var canPause: Bool { synchronizationTask != nil && !isPausing }",
+          "private static let pausedKey = \"nextcloudSyncPaused.v1\"",
+          "isPaused = defaults.bool(forKey: Self.pausedKey)",
+          "if old?.id != next.id { lastSync = nil; lastAttempt = nil; setPaused(false) }",
+          "setPaused(false)",
+          "func pauseSynchronization() {",
+          "setPaused(true)",
+          "private func setPaused(_ paused: Bool) {",
+          "isPaused = paused",
+          "defaults.set(paused, forKey: Self.pausedKey)",
+          "setPaused(false)",
+          "if task.isCancelled { setPaused(true) }",
+          "guard !isPaused, connection.syncOnOpen,",
+          "// Completed files/checkpoints survive a pause, including an interrupted network response.",
+          "self.summary = String(localized: \"Synchronization paused. Completed files are saved; try again to continue.\", bundle: .module)",
+          "self.summary = String(localized: \"Synchronization paused. Completed files are saved; try again to continue.\", bundle: .module)"
+        ]
+      },
+      {
+        "ref": "1436d4df20bc907c3d87b8435668caf8f374565f",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NextcloudSettingsView.swift",
+        "bytes": 11706,
+        "blob": "5b31991a42db466bb91e8fcc06d8870c317ba1ff",
+        "sha256": "ebedee9061a6c3bb1b9675f9058d430ac9a52e0bdc42814839e8841592f68aaa",
+        "hasPause": true,
+        "hasResume": false,
+        "hasRunningTask": false,
+        "pauseLines": [
+          "Label(manager.isPaused ? String(localized: \"Resume synchronization\", bundle: .module) : String(localized: \"Synchronize now\", bundle: .module), systemImage: \"arrow.triangle.2.circlepath\")",
+          "if manager.canPause || manager.isPausing {",
+          "manager.pauseSynchronization()",
+          "Label(manager.isPausing ? String(localized: \"Pausing synchronization…\", bundle: .module) : String(localized: \"Pause synchronization\", bundle: .module), systemImage: \"pause.fill\")"
+        ]
+      },
+      {
+        "ref": "308c9a11c1bc6bcebc2b0538d8f0af393bb10091",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncManager.swift",
+        "bytes": 11262,
+        "blob": "dac5f0dabe3b4d4e997eded918acae779edb4705",
+        "sha256": "8e36be5481bc16db99a042ead2ed3091458bf6b0c7e7a4d9eb34294ca0252b20",
+        "hasPause": false,
+        "hasResume": false,
+        "hasRunningTask": true,
+        "pauseLines": [
+          "private(set) var isPaused = false",
+          "var canPause: Bool { synchronizationTask != nil && !isPausing }",
+          "private static let pausedKey = \"nextcloudSyncPaused.v1\"",
+          "isPaused = defaults.bool(forKey: Self.pausedKey)",
+          "if old?.id != next.id { lastSync = nil; lastAttempt = nil; setPaused(false) }",
+          "setPaused(false)",
+          "func pauseSynchronization() {",
+          "setPaused(true)",
+          "private func setPaused(_ paused: Bool) {",
+          "isPaused = paused",
+          "defaults.set(paused, forKey: Self.pausedKey)",
+          "setPaused(false)",
+          "if task.isCancelled { setPaused(true) }",
+          "guard !isPaused, connection.syncOnOpen,",
+          "// Completed files/checkpoints survive a pause, including an interrupted network response.",
+          "self.summary = String(localized: \"Synchronization paused. Completed files are saved; try again to continue.\", bundle: .module)",
+          "self.summary = String(localized: \"Synchronization paused. Completed files are saved; try again to continue.\", bundle: .module)"
+        ]
+      },
+      {
+        "ref": "308c9a11c1bc6bcebc2b0538d8f0af393bb10091",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NextcloudSettingsView.swift",
+        "bytes": 11706,
+        "blob": "5b31991a42db466bb91e8fcc06d8870c317ba1ff",
+        "sha256": "ebedee9061a6c3bb1b9675f9058d430ac9a52e0bdc42814839e8841592f68aaa",
+        "hasPause": true,
+        "hasResume": false,
+        "hasRunningTask": false,
+        "pauseLines": [
+          "Label(manager.isPaused ? String(localized: \"Resume synchronization\", bundle: .module) : String(localized: \"Synchronize now\", bundle: .module), systemImage: \"arrow.triangle.2.circlepath\")",
+          "if manager.canPause || manager.isPausing {",
+          "manager.pauseSynchronization()",
+          "Label(manager.isPausing ? String(localized: \"Pausing synchronization…\", bundle: .module) : String(localized: \"Pause synchronization\", bundle: .module), systemImage: \"pause.fill\")"
+        ]
+      },
+      {
+        "ref": "89ed5328c7632b98cd81a28f5e0069552c62da65",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncManager.swift",
+        "bytes": 11262,
+        "blob": "dac5f0dabe3b4d4e997eded918acae779edb4705",
+        "sha256": "8e36be5481bc16db99a042ead2ed3091458bf6b0c7e7a4d9eb34294ca0252b20",
+        "hasPause": false,
+        "hasResume": false,
+        "hasRunningTask": true,
+        "pauseLines": [
+          "private(set) var isPaused = false",
+          "var canPause: Bool { synchronizationTask != nil && !isPausing }",
+          "private static let pausedKey = \"nextcloudSyncPaused.v1\"",
+          "isPaused = defaults.bool(forKey: Self.pausedKey)",
+          "if old?.id != next.id { lastSync = nil; lastAttempt = nil; setPaused(false) }",
+          "setPaused(false)",
+          "func pauseSynchronization() {",
+          "setPaused(true)",
+          "private func setPaused(_ paused: Bool) {",
+          "isPaused = paused",
+          "defaults.set(paused, forKey: Self.pausedKey)",
+          "setPaused(false)",
+          "if task.isCancelled { setPaused(true) }",
+          "guard !isPaused, connection.syncOnOpen,",
+          "// Completed files/checkpoints survive a pause, including an interrupted network response.",
+          "self.summary = String(localized: \"Synchronization paused. Completed files are saved; try again to continue.\", bundle: .module)",
+          "self.summary = String(localized: \"Synchronization paused. Completed files are saved; try again to continue.\", bundle: .module)"
+        ]
+      },
+      {
+        "ref": "89ed5328c7632b98cd81a28f5e0069552c62da65",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NextcloudSettingsView.swift",
+        "bytes": 11706,
+        "blob": "5b31991a42db466bb91e8fcc06d8870c317ba1ff",
+        "sha256": "ebedee9061a6c3bb1b9675f9058d430ac9a52e0bdc42814839e8841592f68aaa",
+        "hasPause": true,
+        "hasResume": false,
+        "hasRunningTask": false,
+        "pauseLines": [
+          "Label(manager.isPaused ? String(localized: \"Resume synchronization\", bundle: .module) : String(localized: \"Synchronize now\", bundle: .module), systemImage: \"arrow.triangle.2.circlepath\")",
+          "if manager.canPause || manager.isPausing {",
+          "manager.pauseSynchronization()",
+          "Label(manager.isPausing ? String(localized: \"Pausing synchronization…\", bundle: .module) : String(localized: \"Pause synchronization\", bundle: .module), systemImage: \"pause.fill\")"
+        ]
+      }
+    ]
+  },
+  "macApplicationAndInitialSettingsProbe": {
+    "at": "2026-12-10T15:48:10Z",
+    "host": "scaleway-mac",
+    "uid": 501,
+    "nextcloudApplications": [],
+    "settings": [
+      {
+        "domain": "com.davidpovarsky.NotebookHebrew",
+        "key": "nextcloudConnection.v1",
+        "readExit": 1,
+        "keyPresent": false,
+        "valueDisclosed": false,
+        "keychainQueried": false,
+        "preferenceFilesPresent": [
+          "/Users/m1/Library/Preferences/com.davidpovarsky.NotebookHebrew.plist"
+        ]
+      },
+      {
+        "domain": "com.davidpovarsky.NotebookHebrew.NativeQA0606",
+        "key": "nextcloudConnection.v1",
+        "readExit": 1,
+        "keyPresent": false,
+        "valueDisclosed": false,
+        "keychainQueried": false,
+        "preferenceFilesPresent": [
+          "/Users/m1/Library/Preferences/com.davidpovarsky.NotebookHebrew.NativeQA0606.plist"
+        ]
+      }
+    ],
+    "fileProviderQueryExit": 1,
+    "nextcloudFileProviderMatches": [],
+    "networkRequestsMade": 0,
+    "credentialsRead": false,
+    "personalFilesEnumerated": false
+  },
+  "confirmation": {
+    "at": "2026-12-10T15:49:06Z",
+    "settingsConfirmation": [
+      {
+        "domain": "com.davidpovarsky.NotebookHebrew",
+        "key": "nextcloudConnection.v1",
+        "diskPlistReadable": true,
+        "keyPresentOnDisk": false,
+        "defaultsExit": 1,
+        "defaultsReportsMissingPair": false,
+        "valuesDisclosed": false
+      },
+      {
+        "domain": "com.davidpovarsky.NotebookHebrew.NativeQA0606",
+        "key": "nextcloudConnection.v1",
+        "diskPlistReadable": true,
+        "keyPresentOnDisk": false,
+        "defaultsExit": 1,
+        "defaultsReportsMissingPair": false,
+        "valuesDisclosed": false
+      }
+    ],
+    "providerQuery": {
+      "exit": 1,
+      "stderr": "match: Connection invalid\n",
+      "nextcloudMatches": [],
+      "reportedMatchCountLine": []
+    },
+    "networkRequests": 0,
+    "keychainReads": 0,
+    "personalFilesEnumerated": false
+  },
+  "conclusions": {
+    "directWebDAV": "BLOCKED_EXTERNAL_NO_EXISTING_CONFIGURED_CONNECTION_IN_CHECKED_NOTEBOOK_DOMAINS",
+    "nextcloudApplication": "NOT_PRESENT_IN_SYSTEM_OR_USER_APPLICATIONS",
+    "fileProviderRegistration": "UNAVAILABLE_QUERY_ERROR_CONNECTION_INVALID_NOT_AN_ABSENCE_PROOF",
+    "nativeProviderAcceptance": "NOT_RUN_CONFIGURATION_AND_REAL_PROVIDER_ENVIRONMENT_NOT_ESTABLISHED",
+    "sourceChange": "NONE_NEEDED_FOR_PAUSE_RESUME_ALREADY_RESTORED"
+  },
+  "preservation": {
+    "settingsChanged": false,
+    "keychainReads": 0,
+    "networkRequests": 0,
+    "personalFilesEnumerated": false,
+    "nativeLaunches": 0,
+    "testsRerun": 0,
+    "taskClosed": false
+  },
+  "scopeLimit": "Mac1 allocated environment only. No assertion that every other device or account lacks a provider; no current physical-device acceptance result."
+}
