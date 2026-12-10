@@ -40,7 +40,12 @@ on run argv
                 set targetNote to note id wantedNoteID of targetFolder
             end if
             if (name of targetNote) is not wantedTitle then error "Note title readback mismatch" number 1707
-            if (id of container of targetNote) is not wantedFolderID then error "Note folder mismatch" number 1708
+            set nativeNoteID to id of targetNote
+            set scopedMatches to every note of targetFolder whose name is wantedTitle
+            if (count of scopedMatches) is not 1 then error "Note folder membership ambiguous" number 1708
+            set scopedNote to item 1 of scopedMatches
+            if (id of scopedNote) is not nativeNoteID then error "Note folder identity mismatch" number 1708
+            set targetNote to scopedNote
             if (password protected of targetNote) or (shared of targetNote) then error "Synthetic note unexpectedly protected/shared" number 1709
             if modeName is "body" then return body of targetNote
             if modeName is "plaintext" then return plaintext of targetNote

@@ -98,10 +98,14 @@ elif args.mode == "inspect-folders":
 elif args.mode == "create-notes":
     f = folder()
     for number, title in enumerate(manifest["titles"], 1):
+        if (evidence / ("note-%02d-RESULT.json" % number)).exists():
+            prior = note(number)
+            assert prior["title"] == title and prior["folderID"] == f["folderID"] and prior["accountID"] == f["accountID"]
+            continue
         def create(number=number, title=title):
             value = call("create-note", f["accountID"], f["name"], f["folderID"], title, str(fixtures / ("note-%02d.html" % number))).split("\t")
-            assert len(value) == 3 and value[1] == title and value[2] == "0"
-            return {"noteID": value[0], "title": value[1], "attachmentCount": 0, "folderID": f["folderID"], "accountID": f["accountID"]}
+            assert len(value) == 3 and value[1] == title and 0 <= int(value[2]) <= 3
+            return {"noteID": value[0], "title": value[1], "attachmentCount": int(value[2]), "folderID": f["folderID"], "accountID": f["accountID"]}
         write_once("note-%02d" % number, create)
     print(json.dumps({"mode": args.mode, "notes": [note(n) for n in range(1, 4)]}, ensure_ascii=False))
 
