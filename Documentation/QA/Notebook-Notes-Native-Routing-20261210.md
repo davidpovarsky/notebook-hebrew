@@ -1,6 +1,6 @@
 # Native Notes inventory and QA App Intent routing — 10 December 2026
 
-This follows [the original synthetic Notes acceptance receipt](Notebook-Notes-Synthetic-Native-20261210.md). It records actual native results through 18:08 UTC, without replacing earlier failed receipts.
+This follows [the original synthetic Notes acceptance receipt](Notebook-Notes-Synthetic-Native-20261210.md). It records actual native results through 18:35 UTC, without replacing earlier failed receipts.
 
 ## Outcome
 
@@ -78,7 +78,18 @@ The scoped manual workflow remains blocked until the actual native action is pro
 
 A separately named v3 probe was installed as native UUID `F911665F-D09E-48CF-8A8B-11009DB263CC`, 69 actions. Source `21d2dc7abbda45d40ba54cd9dcd42e3b5ca6915b`; signed SHA-256 `2465e35197113e64af85b45ba221c03f837277405bf7e13959d01ad919fa9f65`.
 
-It has not run. Native field recognition, explicit selection of the exact fresh probe folder, a fresh whole-folder emptiness read, one-write intent, and independent create/append marker readback are still required. No PDF/attachment success is inferred from its existence.
+It has not run. At 18:14 UTC the native Create Note card displayed an empty **Contents** placeholder, even though the authored artifact contains the synthetic title and marker. The native Folder label did not establish Ask Each Time semantics. The field gate therefore failed before execution. [Observed Create card](Evidence/Notes-Native-Routing-20261210/V3-NATIVE-CREATE-CARD.json) and the bounded native reads retain this mismatch. The original signed v3 bytes and native installation remain unchanged. This result does not establish an Apple create/append limitation: it establishes that this authored probe did not qualify in the native editor.
+
+A separate authoring-only shortcut, `Notebook QA edd324e7 Notes carrier`, native UUID `2562A239-70EA-4E09-95D8-F5CE946582B1`, was created through normal File/New and renamed in the native title field. One Create Note action was added from the actual Notes catalog. Native action count remained 1, and the carrier was never run. The attempted synthetic Contents edit did not persist: readback still showed an empty Contents button; an AX field reference also returned invalid-index. These failed authoring observations are preserved, and no creation/append capability is inferred from them.
+
+At the clean boundary, only that single selected action was copied through native Edit/Copy. The public pasteboard count advanced from 6 to 7 and exposed exactly `com.apple.shortcuts.action`; count and type were checked before saving the new 377-byte action. SHA-256: `eda39ee0443f538cf8a170f9cf8f8a40709eacc26b233063d89ef6b5d553a1ad`. [Native copied carrier](Evidence/Notes-Native-Routing-20261210/NATIVE-EMPTY-CREATE-COPY-RESULT.json) establishes:
+
+- Action identifier: `com.apple.mobilenotes.SharingExtension`.
+- AppIntentDescriptor: `CreateNoteLinkAction`, bundle `com.apple.Notes`, team `0000000000`, name `Notes`.
+- Native action UUID: `1281D941-7667-4BBA-939A-29DA19CBC231`.
+- No Contents or Folder parameter was committed. This empty action does not establish their supported serialization or returned-note binding.
+
+Explicit native folder selection, a fresh whole-probe-folder emptiness read, a one-write intent, and independent create/append marker readback remain required. No guessed field/entity keys or default-folder fallback have been introduced. No PDF/attachment success is inferred from the probe or carrier.
 
 ## Preservation
 
@@ -89,3 +100,7 @@ GCP evidence root:
 `/mnt/development/projects/evidence/notebook-rich-tables-d2f85ca0/synthetic-notes-edd324e7-2d29-453a-8f02-740d0aff92e7`
 
 Original native screenshots remain in the corresponding owned Mac `notes-evidence` subdirectories; their hashes are in the raw receipts. This receipt does not claim a new encrypted archive upload or full end-to-end acceptance.
+
+### Further closed carrier evidence
+
+The v3 field-gate and native carrier observations were restored on GCP at 18:35 UTC: 49 closed files, 34,634 bytes, with exact byte hashes and modes checked. [Transfer receipt](Evidence/Notes-Native-Routing-20261210/NATIVE-CARRIER-TRANSFER-02.json), SHA-256 `bf1f638a62e05028cb797c27998484fb6d50bf15024c8601cbd1c7d273a216f1`. Original Mac files remain preserved. This checkpoint adds no workflow run, Notes mutation, app import, ACK, replay, or release acceptance.
