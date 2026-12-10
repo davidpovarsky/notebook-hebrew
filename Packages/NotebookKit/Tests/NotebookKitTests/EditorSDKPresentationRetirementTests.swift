@@ -50,6 +50,9 @@ final class EditorSDKPresentationRetirementTests: XCTestCase {
     /// Dispatch a real press/release through this test's owned AppKit window.
     /// The posted release also supports controls whose mouseDown enters native tracking.
     private func clickCenter(_ window: NSWindow) throws {
+        // Focus only this owned native window; the first click must be activation,
+        // not an incidental inactive-window focus transition.
+        window.makeKeyAndOrderFront(nil)
         let view = try XCTUnwrap(window.contentView)
         view.layoutSubtreeIfNeeded()
         let location = view.convert(NSPoint(x: view.bounds.midX, y: view.bounds.midY), to: nil)
