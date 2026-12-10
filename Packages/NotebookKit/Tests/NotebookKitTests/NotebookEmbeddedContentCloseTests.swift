@@ -8,6 +8,7 @@ import XCTest
 @MainActor
 final class NotebookEmbeddedContentCloseTests: XCTestCase {
     private enum FixtureError: Error { case rejectedInput, timeout }
+    @MainActor
     private struct Fixture {
         let harness: EditorHarness
         let note: NoteDocument
@@ -15,7 +16,8 @@ final class NotebookEmbeddedContentCloseTests: XCTestCase {
         let contents: [NotebookEmbeddedContent]
         var editor: EditorController { harness.editor }
         func session(_ index: Int = 0) throws -> NotebookEmbeddedContentSession {
-            try XCTUnwrap(editor.embeddedContentBinding?.mounts[contents[index].reference.instanceID]?.session)
+            let session = editor.embeddedContentBinding?.mounts[contents[index].reference.instanceID]?.session
+            return try XCTUnwrap(session)
         }
     }
 
