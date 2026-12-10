@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPARED_NOT_EXECUTED",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "owner": "/root/native_quality",
+  "qaBundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+  "configurationUUID": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+  "Mac2BuildProduct": "/Users/m1/caches/managed/derived/411a88806ba1be976c3f73aa/Build/Products/Debug/Notebook.app",
+  "Mac1FixtureRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7",
+  "ownership": {
+    "notesFixturesAndEvidence": "/root/notes_sync",
+    "libraryAppEvidenceCommands": "/root/native_quality",
+    "desktopFocus": "Explicit slice from notes_sync on Mac1; no concurrent GUI actions"
+  },
+  "beforeFirstLaunch": [
+    "Require actual full-app build success, source verification, exact bundle identity, normal signature verification and generated App Intents metadata verification.",
+    "Confirm the QA defaults/configuration and the exact fresh ledger UUID are absent. If unexpected data exists, inspect ownership and preserve it; never reset or overwrite an existing configuration/ledger.",
+    "Create the typed QA defaults below and read back values/types before app startup or a scoped shortcut action.",
+    "Use the unique NotebookLibrary path for all manual document edits. Normal Debug macOS has no product App Group or iCloud entitlements; verify actual built entitlements.",
+    "Obtain fresh runtime disk/RAM and GUI ownership allocation; source staging/build preparation grants no runtime phase by itself."
+  ],
+  "typedDefaults": {
+    "AppleNotesSync.configuration.v1": {
+      "type": "NSData containing UTF-8 JSON",
+      "value": {
+        "identifier": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+        "destinationName": "",
+        "sourceName": "",
+        "automatically": false
+      }
+    },
+    "AppleNotesSync.direction.v2": {
+      "type": "String",
+      "value": "importOnly"
+    },
+    "AppleNotesSync.batchSize.v2": {
+      "type": "Integer",
+      "value": 1
+    }
+  },
+  "criticalExecutionBoundary": {
+    "status": "BLOCKED_UNTIL_SEPARATE_SCOPED_SHORTCUT_VALIDATION",
+    "reason": "Original settings/service still invokes shortcuts://run-shortcut?name=Notebook Notes Sync; the QA bundle override does not change this shipping172 shortcut name.",
+    "prohibitedQAAppActions": [
+      "Sync Now",
+      "Resume",
+      "recovery-resume",
+      "widget sync execution controls"
+    ],
+    "allowedSyncUIWork": "Visual inspection of labels, layout and displayed state only.",
+    "manual175Gate": "A separately named QA shortcut may run only after native inspection proves exact synthetic folder filters, exact QA AppIntent bundle/config and scoped data paths. Inventory42 showed ALL/Namecontains/blank values and was NOT_RUN.",
+    "noProductionCustomURLRouting": true
+  },
+  "launchConfiguration": {
+    "NotebookLibrary": "<Mac1FixtureRoot>/library",
+    "NotebookLibraryName": "Notebook PRO02 Mac QA",
+    "NotebookDemo": "NO",
+    "NotebookTips": "hide",
+    "debugCommandFile": "<Mac1FixtureRoot>/commands/<per-run-unique-file>",
+    "languageRuns": [
+      {
+        "AppleLanguages": "(en)",
+        "AppleLocale": "en_US"
+      },
+      {
+        "AppleLanguages": "(he)",
+        "AppleLocale": "he_IL"
+      }
+    ],
+    "whyDemoNo": "Use explicit new synthetic documents, avoiding demo reseeding, sample reminders or history changes. This changes no product source."
+  },
+  "verifiedDebugInstrumentation": {
+    "sourcePath": "Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift",
+    "allowedCommands": [
+      "open <owned path>",
+      "openfile <owned absolute path>",
+      "settings <verified tab>",
+      "windows",
+      "windowstate",
+      "appearance light",
+      "appearance dark",
+      "quit"
+    ],
+    "notAValidCommand": "status",
+    "requirements": "Record these as declared debug routing/appearance instrumentation. Use actual AX window/focus observations and system screenshots for window/visual evidence.",
+    "excludedForRealFocusAcceptance": [
+      "fakekey",
+      "becomemain",
+      "resignactive",
+      "method swizzling",
+      "synthetic activation notifications"
+    ]
+  },
+  "firstWindowChecks": [
+    "Open two different newly created synthetic Markdown documents in separate actual document windows.",
+    "Use normal AX/System Events targeting only the verified QA PID/window; confirm actual distinct windows and actual focus.",
+    "Append different ASCII save markers through real keyboard input to the English and mixed Hebrew/English documents, save, inspect disk content, close and reopen. Preserve both original contents and markers independently.",
+    "Capture actual English/Hebrew and light/dark rendered windows, with declared app-only appearance instrumentation.",
+    "Keep iPhone/iPad Split View, physical-device, Apple Notes end-to-end and long-duration app soak gates separate and open unless actually executed."
+  ],
+  "largerFixtures": {
+    "source": "GCP /mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01",
+    "manifestSHA256": "129e741303f5a5471f2e0bbe3b014915e493be31540a73f74745ee3b2c8402cd",
+    "rootRenderPreflightReceiptSHA256": "43aa2ce5a24b85e5503fd3edf02d8593b62adbac6a2818bed96353947455f9e7",
+    "rootRenderPreflightCommit": "7a27b8e8a2fd64840fdbb626bad88a8d71a1f746",
+    "sourceFiles": 1033,
+    "sourceLogicalBytes": 35341953,
+    "independentRenderPagesPassed": 83,
+    "nativeApplePDFKitAndNotebookAcceptance": "NOT_RUN",
+    "transfer": "Separate future allocation only; excluded from completed64MiB source stage."
+  },
+  "monitoring": "PID-scoped resource observations, bounded retries and explicit gaps. Missing observation is not zero RSS. Preserve own process closure and synthetic data; do not stop unrelated processes.",
+  "runtimeResult": "NOT_RUN"
+}
