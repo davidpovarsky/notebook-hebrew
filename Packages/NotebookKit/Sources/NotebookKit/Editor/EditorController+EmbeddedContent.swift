@@ -121,6 +121,21 @@ final class NotebookEmbeddedContentSession {
         }
     }
 
+    func close() {
+        guard !busy else { return }
+        busy = true
+        Task { @MainActor in
+            defer { busy = false }
+            do {
+                guard let editor else { throw NotebookEmbeddedContentError.closed }
+                try await editor.closeEmbeddedContent(self)
+                error = nil
+            } catch {
+                error = String(localized: "Your changes could not be saved. Keep this mini app open and try again.", bundle: .module)
+            }
+        }
+    }
+
     func retire() {
         presentation?.revoke()
         presentation = nil
@@ -145,6 +160,13 @@ private struct NotebookInlineContentView: View {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
                     }
                     .accessibilityLabel(String(localized: "Open mini app full screen", bundle: .module))
+                    .disabled(session.busy)
+                    Button(action: session.close) {
+                        Image(systemName: "xmark")
+                    }
+                    .accessibilityLabel(String(localized: "Close", bundle: .module))
+                    .accessibilityValue(session.content.reference.title)
+                    .accessibilityIdentifier("notebook-miniapp-close-\(session.content.reference.instanceID.uuidString.lowercased())")
                     .disabled(session.busy)
                 }
             }
@@ -391,6 +413,47 @@ extension EditorController {
                   binding.mounts[session.content.reference.instanceID]?.session === session
             else { throw NotebookEmbeddedContentError.closed }
         }
+    }
+
+    /// Closes one live presentation after the existing original-input and native-write
+    /// receipts. The saved instance stays in the note and can be reopened unchanged.
+    func closeEmbeddedContent(_ session: NotebookEmbeddedContentSession) async throws {
+        let instanceID = session.content.reference.instanceID
+        guard let binding = embeddedContentBinding, binding.generation == loadCount,
+              let note = binding.document, note.isEmbeddedContentWritable, !isReadOnly,
+              session.editor === self, binding.mounts[instanceID]?.session === session,
+              session.active, let presentation = session.presentation else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        let rendererGeneration = session.rendererGeneration
+        try await flushEmbeddedContent()
+        // A durable write does not authorize closing a renderer installed while
+        // its predecessor's input frontier was suspended.
+        guard embeddedContentBinding === binding, loadCount == binding.generation,
+              binding.document === note, note.isEmbeddedContentWritable, !isReadOnly,
+              session.editor === self, binding.mounts[instanceID]?.session === session,
+              session.active, session.presentation === presentation,
+              session.rendererGeneration == rendererGeneration else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        // Revoke the old callback before invoking producer cleanup. Cleanup may
+        // synchronously replace or reopen this instance and owns that new state.
+        let closedGeneration = UUID()
+        session.rendererGeneration = closedGeneration
+        session.presentation = nil
+        session.active = false
+        session.fullScreen = false
+        presentation.revoke()
+        guard embeddedContentBinding === binding, loadCount == binding.generation,
+              session.editor === self, binding.mounts[instanceID]?.session === session,
+              session.rendererGeneration == closedGeneration,
+              session.presentation == nil, !session.active else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        if let block = embeddedContentScan.blocks.first(where: { $0.content.reference.instanceID == instanceID }) {
+            objectNeedsLayout(block.range)
+        }
+        updateEmbeddedContentViews()
     }
 
     public func closeEmbeddedContent() async throws {
