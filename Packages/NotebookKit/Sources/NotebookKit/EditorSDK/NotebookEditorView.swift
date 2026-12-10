@@ -125,6 +125,8 @@ public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
             // This local activation is not permission to remount after ownership changes.
             if !matches { activation = nil }
         }
+        .onChange(of: ObjectIdentifier(session)) { _, _ in activation = nil }
+        .onChange(of: reference) { _, _ in activation = nil }
     }
     private var matchesDocument: Bool {
         guard !session.isEditingAuthorityRevoked, !session.hasPendingRecovery,

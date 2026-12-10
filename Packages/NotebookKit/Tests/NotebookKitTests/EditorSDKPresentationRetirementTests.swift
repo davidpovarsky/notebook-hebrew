@@ -199,6 +199,11 @@ final class EditorSDKPresentationRetirementTests: XCTestCase {
         XCTAssertEqual(lifetime.created, 1, "Logical identity alone does not transfer activation")
         XCTAssertFalse(first.isEditingAuthorityRevoked, "This view must not close a host-owned session")
         XCTAssertEqual(first.document, second.document)
+        holder.session = first
+        try await settle()
+        XCTAssertEqual(lifetime.created, 1, "Returning to the earlier owner must not resurrect its local activation")
+        holder.session = second
+        try await settle()
         try clickCenter(window)
         try await until("The replacement session needs its own explicit activation") {
             lifetime.created == 2
