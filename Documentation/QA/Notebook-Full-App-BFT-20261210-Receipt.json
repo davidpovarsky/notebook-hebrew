@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/native_quality",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "sourceInputsVerified": 710,
+  "status": "FULL_ORIGINAL_IOS_APP_BUILD_FOR_TESTING_PASS",
+  "runtimeTestsExecuted": false,
+  "sourceMismatches": [],
+  "toolchain": "Xcode 27.0\nBuild version 27A266a",
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+    "--project",
+    "Notebook",
+    "--profile",
+    "ios-simulator-sync-quality-d2f85ca0",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "--need-gib",
+    "2",
+    "--margin-gib",
+    "1",
+    "--",
+    "-project",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj",
+    "-scheme",
+    "NotebookUITests",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-ios-bft-01/result.xcresult",
+    "-showBuildTimingSummary",
+    "build-for-testing"
+  ],
+  "startedAt": "2026-12-10T15:46:36.214808+00:00",
+  "endedAt": "2026-12-10T15:50:55.384714+00:00",
+  "exitCode": 0,
+  "stopReason": null,
+  "buildLog": {
+    "bytes": 2440098,
+    "sha256": "110a1cd2cd160819fb721119394daabf61d48142aaa3776527593fbe5b7600a5"
+  },
+  "resultSHA256": "6d7194192ad3e461506f62fb071ff97ae670ff6954899720d5a48f873b779862",
+  "physicalClosureSHA256": "7044c75c687070b02f77551e7e3d7e95bd7d7ab633421b306947df1e4afeb83c",
+  "artifactChecksSHA256": "4c57d3b76277d436726a45ed493126efc7a9b0945e469e94ae862e7541726bd9",
+  "sourcePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+  "actualApp": {
+    "path": "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app",
+    "architecture": "arm64",
+    "info": {
+      "CFBundleIdentifier": "com.davidpovarsky.NotebookHebrew",
+      "CFBundleVersion": "2026120702",
+      "CFBundleShortVersionString": "1.5.2",
+      "NSSupportsLiveActivities": true,
+      "CFBundleSupportedPlatforms": [
+        "iPhoneSimulator"
+      ],
+      "UIApplicationSceneManifest": {
+        "UIApplicationSupportsMultipleScenes": true,
+        "UISceneConfigurations": {}
+      }
+    },
+    "fileManifestSHA256": "0b0743b21b2c6e689c3e86df37a8d480098fb4747315d7db6464798b257ebad6"
+  },
+  "uiTestRunner": {
+    "fileManifestSHA256": "fde2bed5cec0d8d47e22f96c17095d0341698fdec115ec031ae1113d2ac07786",
+    "signing": {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/NotebookUITests-Runner.app"
+      ],
+      "exitCode": 0,
+      "log": "codesign-NotebookUITests-Runner.log",
+      "bytes": 297,
+      "sha256": "1b2199ba49018cd71d920e56b2a3585d0c71c015dbf96eea37d8d17daed5c9be"
+    }
+  },
+  "artifactInfo": [
+    {
+      "path": "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app",
+      "info": {
+        "CFBundleIdentifier": "com.davidpovarsky.NotebookHebrew",
+        "CFBundleVersion": "2026120702",
+        "CFBundleShortVersionString": "1.5.2",
+        "CFBundleSupportedPlatforms": [
+          "iPhoneSimulator"
+        ],
+        "UIApplicationSceneManifest": {
+          "UIApplicationSupportsMultipleScenes": true,
+          "UISceneConfigurations": {}
+        }
+      },
+      "signing": {
+        "command": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--deep",
+          "--strict",
+          "--verbose=4",
+          "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app"
+        ],
+        "exitCode": 0,
+        "log": "codesign-Notebook.log",
+        "bytes": 269,
+        "sha256": "3f7f21c47e08a6ecde51d4b474f065f2970919b7b0f58effdae76a4a7ae2372f"
+      },
+      "entitlements": {
+        "command": [
+          "/usr/bin/codesign",
+          "--display",
+          "--entitlements",
+          "-",
+          "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app"
+        ],
+        "exitCode": 0,
+        "log": "entitlements-Notebook.log",
+        "bytes": 135,
+        "sha256": "b0c1a04cf07cbc03c0060475b18129ebf428dfd509a3cbc16f5409190e0bf918"
+      }
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookWidgets.appex",
+      "info": {
+        "CFBundleIdentifier": "com.davidpovarsky.NotebookHebrew.Widgets",
+        "CFBundleVersion": "2026120702",
+        "CFBundleShortVersionString": "1.5.2",
+        "CFBundleSupportedPlatforms": [
+          "iPhoneSimulator"
+        ],
+        "UIApplicationSceneManifest": null
+      },
+      "signing": {
+        "command": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--deep",
+          "--strict",
+          "--verbose=4",
+          "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookWidgets.appex"
+        ],
+        "exitCode": 0,
+        "log": "codesign-NotebookWidgets.log",
+        "bytes": 329,
+        "sha256": "d9760206444f0d6e599a2f0370731e206478f3972105e27208aa6b39d7d13ea9"
+      },
+      "entitlements": {
+        "command": [
+          "/usr/bin/codesign",
+          "--display",
+          "--entitlements",
+          "-",
+          "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookWidgets.appex"
+        ],
+        "exitCode": 0,
+        "log": "entitlements-NotebookWidgets.log",
+        "bytes": 172,
+        "sha256": "504491dbd01ff1dce51edbbfe4700d69a12625f1cb3a747af56513d4f66e79e4"
+      }
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookShare.appex",
+      "info": {
+        "CFBundleIdentifier": "com.davidpovarsky.NotebookHebrew.Share",
+        "CFBundleVersion": "2026120702",
+        "CFBundleShortVersionString": "1.5.2",
+        "CFBundleSupportedPlatforms": [
+          "iPhoneSimulator"
+        ],
+        "UIApplicationSceneManifest": null
+      },
+      "signing": {
+        "command": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--deep",
+          "--strict",
+          "--verbose=4",
+          "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookShare.appex"
+        ],
+        "exitCode": 0,
+        "log": "codesign-NotebookShare.log",
+        "bytes": 325,
+        "sha256": "757f6528e9c5d284f0204066345db9a7f00a94b31541721798096d11496ab2f3"
+      },
+      "entitlements": {
+        "command": [
+          "/usr/bin/codesign",
+          "--display",
+          "--entitlements",
+          "-",
+          "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookShare.appex"
+        ],
+        "exitCode": 0,
+        "log": "entitlements-NotebookShare.log",
+        "bytes": 168,
+        "sha256": "630161853244bd76ef2248c4205ad0013d7a8a91797177492410f82d84e818ea"
+      }
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookQuickLook.appex",
+      "info": {
+        "CFBundleIdentifier": "com.davidpovarsky.NotebookHebrew.QuickLook",
+        "CFBundleVersion": "2026120702",
+        "CFBundleShortVersionString": "1.5.2",
+        "CFBundleSupportedPlatforms": [
+          "iPhoneSimulator"
+        ],
+        "UIApplicationSceneManifest": null
+      },
+      "signing": {
+        "command": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--deep",
+          "--strict",
+          "--verbose=4",
+          "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookQuickLook.appex"
+        ],
+        "exitCode": 0,
+        "log": "codesign-NotebookQuickLook.log",
+        "bytes": 333,
+        "sha256": "842aa45850c184703a93ca583bc95b848142defe0e1ec743e96b136ee933b8ca"
+      },
+      "entitlements": {
+        "command": [
+          "/usr/bin/codesign",
+          "--display",
+          "--entitlements",
+          "-",
+          "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookQuickLook.appex"
+        ],
+        "exitCode": 0,
+        "log": "entitlements-NotebookQuickLook.log",
+        "bytes": 176,
+        "sha256": "530466b26e1586c2915d14c8819f4a11e57c4b4fe66076ace0633b9b3d0f0fdb"
+      }
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookThumbnail.appex",
+      "info": {
+        "CFBundleIdentifier": "com.davidpovarsky.NotebookHebrew.Thumbnail",
+        "CFBundleVersion": "2026120702",
+        "CFBundleShortVersionString": "1.5.2",
+        "CFBundleSupportedPlatforms": [
+          "iPhoneSimulator"
+        ],
+        "UIApplicationSceneManifest": null
+      },
+      "signing": {
+        "command": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--deep",
+          "--strict",
+          "--verbose=4",
+          "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookThumbnail.appex"
+        ],
+        "exitCode": 0,
+        "log": "codesign-NotebookThumbnail.log",
+        "bytes": 333,
+        "sha256": "bc7d91216e2adff1662b60056941bf27b8055288a307c896709ca68660d569c6"
+      },
+      "entitlements": {
+        "command": [
+          "/usr/bin/codesign",
+          "--display",
+          "--entitlements",
+          "-",
+          "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookThumbnail.appex"
+        ],
+        "exitCode": 0,
+        "log": "entitlements-NotebookThumbnail.log",
+        "bytes": 176,
+        "sha256": "57db44cae88e8e4c282c388f6650c4ed4dcbbad133c2a0268124d2499e2abdd2"
+      }
+    }
+  ],
+  "xctestrun": {
+    "path": "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/NotebookUITests_iphonesimulator27.0-arm64-x86_64.xctestrun",
+    "bytes": 5704,
+    "sha256": "4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137"
+  },
+  "frameworkResources": [
+    "NotebookKit_NotebookKit.bundle",
+    "SwiftMath_SwiftMath.bundle"
+  ],
+  "frameworkLocalizations": [
+    "NotebookKit_NotebookKit.bundle/he.lproj",
+    "NotebookKit_NotebookKit.bundle/en.lproj"
+  ],
+  "metadataVerbatimComparison": [
+    {
+      "name": "version.json",
+      "sha256": "dd4247d69cd8c750931505420148b52da7955333be2932b866fef83e3c713ac4",
+      "bytes": 53
+    },
+    {
+      "name": "extract.actionsdata",
+      "sha256": "d62cb660154cee53b8c59f5ef997f0916f47416799100e844b38d46709552ae4",
+      "bytes": 15184
+    },
+    {
+      "name": "extract.packagedata",
+      "sha256": "7aa10d2b22252fdc2b0833d58dd3a79529e9653a08ccedefbf5e0d43fa1f2751",
+      "bytes": 58
+    }
+  ],
+  "cleanExactPinnedCheckouts": [
+    {
+      "name": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "trackedDirty": ""
+    },
+    {
+      "name": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "trackedDirty": ""
+    },
+    {
+      "name": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "trackedDirty": ""
+    },
+    {
+      "name": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "trackedDirty": ""
+    },
+    {
+      "name": "iTorahShortcutsKit",
+      "revision": "927141c25475f99a0f2a5e1b4e2318005bc99fa1",
+      "trackedDirty": ""
+    }
+  ],
+  "sceneManifestCorrection": {
+    "sourceTemplateSupportsMultipleScenes": false,
+    "actualBuiltAppSupportsMultipleScenes": true,
+    "conclusion": "The built artifact advertises multiple scenes. The earlier source-template-only inference is superseded. Actual multiple-window behavior remains untested."
+  },
+  "resources": {
+    "groupPeakObservedRSSBytes": 228622336,
+    "rssScope": "Observed owned process group, excludes unattached shared Xcode services",
+    "additionalCommandAttributedSamplesBytes": [
+      1190248448,
+      1145421824
+    ],
+    "attributedMemoryReceiptSHA256": "dfbe1ae2b00dab08b2fd1e5d9cbe7bf627ced66d2be448868649106e40fc01f4",
+    "freeBytesBefore": 11260080128,
+    "freeBytesAfter": 11548090368,
+    "sharedVolumeDeltaIsNotExclusiveJobGrowth": true
+  },
+  "closure": {
+    "knownPIDs": [
+      59782,
+      59788,
+      59791
+    ],
+    "processSamples": [
+      {
+        "at": "2026-12-10T15:54:14.418098+00:00",
+        "ownedPIDGroupOrBuildCommandMatches": []
+      },
+      {
+        "at": "2026-12-10T15:54:19.681806+00:00",
+        "ownedPIDGroupOrBuildCommandMatches": []
+      }
+    ],
+    "sourceLock": "FREE"
+  },
+  "evidencePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-ios-bft-01",
+  "openGates": [
+    "Actual iPhone/iPad UI and app runtime",
+    "Mac full app build/runtime/windows",
+    "Real Apple Notes/172-action shortcut end-to-end",
+    "Real provider access",
+    "2/8/24h full-app stability",
+    "Physical device/background/locked acceptance",
+    "Distribution signing/Archive/IPA/Apple validation/TestFlight",
+    "Encrypted archive upload/fresh remote restore while Google Drive API rate-limits the existing client"
+  ],
+  "versionNote": "The QA source still carries1.5.2/2026120702 in build settings. Exact source and binary/file manifests identify this candidate; it is not a new TestFlight upload or proof that it equals the already distributed0702 binary."
+}
