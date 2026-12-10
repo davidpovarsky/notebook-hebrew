@@ -6,11 +6,17 @@ This separate fixture combines two explicit ledgers: the entire unchanged origin
 
 ## Actual source and boundary
 
-The Notebook base is `80630aa1c4f958004445bf492bfed22c3c5218a3`; original Hanlin remains `4391d7f2cf0325e3a3aa46482e0bbf9829cb8be0`. The source tree, original package manifests, public factory and original eleven tests are unchanged. Only this Verification directory is new.
+The fixture was originally prepared on Notebook `80630aa1c4f958004445bf492bfed22c3c5218a3` and recovered on `f206f7a9747022e76d00fe34d374fc3ef12efb11` on 2026-12-10. The historical `notebook_base_sha` in generated INPUTS.json records that preparation base. Original Hanlin remains `4391d7f2cf0325e3a3aa46482e0bbf9829cb8be0`. The recovery changes only this Verification directory; original implementation, package manifests, public factory and original eleven tests are unchanged.
 
 The test bundle uses `@testable` to call the existing internal `NotebookInlineMiniApps.presentation` through the existing Workspace renderer seam. This is isolated qualification, not a public activation switch or a product media/permission bypass. The unchanged eleven-case suite still requires the public factory to reject before mount. No privileged action handler is supplied; the synthetic input document requests no filesystem, network, model, conversation or external-document capability.
 
 The native surface is the original `NoteEditorHost` / `EditorContainer` containing the same Workspace's original EditorController. The fixture requires the real foreground UIWindowScene, actual EditorContainer/editor identity, original delegate, actual NoteDocument binding and mounted descendants. It never uses a second renderer, a state-store substitute or a standalone screenshot to assert interaction.
+
+## Presentation helper correction, 2026-12-10
+
+The mounted fixture passed `host.workspace.editor` to a helper that requires `UIViewController`. The original `EditorController` is an `NSObject`. Remove only that invalid fallback and retain the existing recursive traversal starting at the actual window root controller. The original embedded-content mount attaches its `UIHostingController` as a child of the real UIKit parent, so that existing traversal remains the route to the genuine presented sheet. No replacement controller or presentation is added.
+
+All fourteen original test method bodies and assertions are byte-identical to the recovered fixture. EXPECTED.json and INPUTS.json reflect the changed helper file hash. `Evidence/Presentation-Helper-20261210.json` records the declarations, exact before/after file hashes and per-case body hashes. This is a source-proven type repair with an independent review; compilation, native execution, fullscreen presentation and visual acceptance are still NOT_RUN.
 
 ## New mounted cases
 
@@ -34,7 +40,7 @@ Before any compiler, use the original strict resolver flags, capture any discrep
 
 Run generation on the canonical source, freeze/publish the new commit, export immutable Git objects and original pinned dependencies, then stage/verify with an owned native lease. The intended target is `NotebookMountedMiniAppsNativeTests`. Build-for-testing must pass with strict complete app/framework/test signatures; then execute the generated xctestrun unchanged under the original Aqua/gui501 route. Expected identities come from EXPECTED.json and must reconcile separately as original11 and mounted3, with zero skipped, missing or substituted cases.
 
-No native command is authorized while the current Mac2 owner is running. Current preparation does not establish a successful build, signature, simulator launch, mounted input, screenshot, process restart, release or physical-device gate.
+Native work requires fresh combined capacity and an explicit allocation with the current Mac owners. The 2026-12-10 recovery is holding resolver and BFT while that allocation is joined; actual mounted14 execution also waits for original59 acceptance and a dedicated device handoff. Current preparation does not establish a successful build, signature, simulator launch, mounted input, screenshot, process restart, release or physical-device gate.
 
 ## Failure-evidence API references
 
