@@ -26,14 +26,18 @@ Job `job_778012723423` exited 0 in 21.77 seconds (17.63 seconds build, 0.50 seco
 
 The six-file native evidence bundle is mirrored on GCP and retained in the encrypted Development Archive. Both offload and a restore into a separate local path were verified with the same SHA-256. Exact test names, invocation, source, log hash, closure hash and archive receipt are in [the native SDK receipt](Notebook-Live-Controls-20261210-Receipt.json).
 
-Native NotebookKit host tests, iOS intent callback tests, app/widget compilation, live surface rendering and physical-device acceptance remain **pending** for the root integration lane. The SDK result does not close those gates.
+The combined macOS NotebookKit lane subsequently passed **10/10 tests with zero failures or skips** at source `f0b1de974750e5430bdfc747a3568e60aaba4f57`. This includes both live-control host tests, two activity-publication tests, two Nextcloud tests and four file/location tests. The actual service → adapter → NotesSyncKit pause/commit path passed. The first host compile failure exposed a missing adapter overload; the narrow forwarding fix is `17f465d8c915a048148ba4a9de8406d4800bcdae`, and that failed log is retained.
+
+The host run lasted 86.35 seconds on Xcode 27.0 / 27A266a; all 710 frozen source files remained unchanged, its controller/child processes closed, and the operation lock was released. Result SHA-256: `a352f4708bd95635197f16282d4de944c1c05dd895216b6a40f6e751f5d7bbb9`; native log: `c7df9ed63e27dd17404c62be85224e39c1c03a875ac5062e4a511ec695c9acb7`; physical closure: `7154cd07d5269bb4ae75577bebb716c7537244d98ffe1172a20b0589f842c205`. Root owns its separate native archive.
+
+The two iOS-only intent callback bodies were compiled out of this macOS run and are **not credited**. App/widget compilation, live surface rendering and interaction, iOS callbacks and physical-device acceptance require their own root integration receipts; these SDK/host results do not close those gates.
 
 Focused test coverage:
 
 | Suite | Methods | Scope |
 | --- | ---: | --- |
 | NotesSyncControlTests — native PASS | 3 | Foreign/old fence rejection; active claim and ACK boundary; cancellation retention; old progress decoding |
-| NotesSyncLiveControlTests on macOS | 2 | Real host/service pause and committed count; activity control state and old payload decoding |
+| NotesSyncLiveControlTests on macOS — native PASS | 2 | Real host/service pause and committed count; activity control state and old payload decoding |
 | NotesSyncLiveControlTests on iOS | 2 additional | Actual intent callbacks preserve exact fence and propagate missing handler/rejection |
 
 Root owns the single combined candidate app/widget compilation and GUI/native matrix. The SDK run followed the NotesRichImport worker's explicit native cache release; that cache is now explicitly transferred to root. Existing valid tests are reused except where this model/control interaction requires regression checks.
@@ -48,3 +52,5 @@ The pending-pause translation is also retained in `Tools/Localization/notes-sync
 | Notebook Notes Resume | 22,709 | `098b230cedaea915b05b7cf3e4066c098830aa1089fc9e8c085ab0f186bde01d` |
 
 Both stored signed files still have the AEA1 header. No genuine iCloud share URL has been established by this work. The recorded two-note native QA0606 pass/replay and the incomplete 132-action Mac manual QA remain separate from current full-workflow and physical-device acceptance.
+
+The subsequent native signed-file installation, canonical workflow identities, iOS-only Resume boundary, verified public catalog and retained iCloud block are documented in [the Shortcuts installation report](Notebook-Shortcuts-Installation-20261210.md).
