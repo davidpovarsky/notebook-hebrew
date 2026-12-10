@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "owner": "shortcuts_live",
+  "conversation": "conv-d2f85ca0a5224cbe89f6598b3ced21cc",
+  "startedUTC": "2026-12-10T20:37:12.287429+00:00",
+  "runnerPID": 13741,
+  "runnerPGID": 13741,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "status": "FAILED_RETAINED",
+  "scope": "file-only archive; no GUI, compiler, app or Shortcut execution",
+  "freshFit": {
+    "atUTC": "2026-12-10T20:37:12.297069+00:00",
+    "freeDiskBytes": 20802748416,
+    "memoryFreePercent": 70,
+    "physicalRAMBytes": 17179869184,
+    "pressureLevel": 1,
+    "swap": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+    "peerNewDiskReservationBytes": 13064418099,
+    "retainedFreeDiskBytes": 4294967296,
+    "ownNewDiskLimitBytes": 67108864,
+    "requiredDiskBytes": 17426494259,
+    "peerRAMReservationBytes": 7784628224,
+    "ownRAMLimitBytes": 268435456,
+    "OSRAMAllowanceBytes": 2147483648,
+    "plannedAdditionalRAMBytes": 8053063680,
+    "latestOwnerJoin": {
+      "reference": "msg-71f2e7fb6cbb4b9e877b2cef57704b4d",
+      "priorRecoveryRelease": "msg-dfd4c102daf946b6bab126dc863c742d",
+      "ownSignClosure": "6f40a2e9dee5618cdffc1804754d705df8ac43a12fcde87e74f82f1b8e24afdc",
+      "oldOtz5GiB10GiBStillConservativelyIncluded": true,
+      "originalAllOtherStandingRowsRetained": true
+    },
+    "admissionSHA256": "2a74df815dfb7dcf754b5933e33b6d52808b105a993a668a9e09013870397071",
+    "rootAdmissionIsSeparateFromObservedMetrics": true
+  },
+  "errorType": "RuntimeError",
+  "error": "capsule-1-put exited 2",
+  "endedUTC": "2026-12-10T20:37:16.586013+00:00",
+  "elapsedSeconds": 4.299,
+  "originalPhaseStartUTC": "2026-12-10T20:35:39.205462+00:00",
+  "totalPhaseWallSeconds": 97.381,
+  "exitCode": 1,
+  "peakOwnedRSSBytesSampled": 109789184,
+  "peakWorkspaceBytesSampled": 172082,
+  "finalWorkspaceBytes": 173238,
+  "freeDiskBytesAfter": 20802797568,
+  "processGroups": [
+    13746
+  ],
+  "observedPIDs": {
+    "13741": {
+      "pgid": 13741,
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    "13746": {
+      "pgid": 13746,
+      "comm": "(Python)"
+    },
+    "13748": {
+      "pgid": 13746,
+      "comm": "(rclone)"
+    }
+  },
+  "phases": [
+    {
+      "label": "capsule-1-put",
+      "command": [
+        "python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "Notebook/scoped-shortcuts-v4-and-export-d2f85ca0-7cfe798",
+        "--source",
+        "/Users/m1/builds/notebook-shortcuts-archive-d2f85ca0-03/staged/shortcuts-v4-and-raw-export-7cfe798-evidence.tar.gz"
+      ],
+      "startUTC": "2026-12-10T20:37:12.297547+00:00",
+      "pid": 13746,
+      "pgid": 13746,
+      "exitCode": 2,
+      "durationSeconds": 4.246,
+      "processGroupClosed": true,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "173591b098ab723d18abb57ff9acb964d1e2b0822e058e8f26f2e48b8122fbe7"
+    }
+  ],
+  "verifiedCapsules": [],
+  "sourceDeleted": false,
+  "hostGUIOrCompilerActions": false,
+  "runnerPhysicalClosureRequiresExternalReadback": true
+}
