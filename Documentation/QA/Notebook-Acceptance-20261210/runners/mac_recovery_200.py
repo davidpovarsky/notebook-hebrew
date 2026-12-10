@@ -1,0 +1,577 @@
+#!/usr/bin/env python3
+"""Source-bound Mac application recovery cohort; requires an admitted Aqua plan.
+
+200 verified cycles, 180 normal closes and 20 forced stops AFTER saved readback.
+No save-boundary/ACK fault, iOS orientation, sanitizer or long-soak claim.
+Only this controller's exact app executable and synthetic library may be stopped.
+"""
+import argparse
+import contextlib
+import datetime as dt
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import plistlib
+import random
+import re
+import signal
+import subprocess
+import threading
+import time
+import traceback
+
+SOURCE = "f0b1de974750e5430bdfc747a3568e60aaba4f57"
+BUNDLE = "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0"
+SEED = 202612100402
+GIB = 1024 ** 3
+MIB = 1024 ** 2
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def file_hash(path):
+    return digest(Path(path).read_bytes())
+
+
+def atomic_json(path, value):
+    temp = Path(str(path) + ".new")
+    with temp.open("w") as out:
+        json.dump(value, out, ensure_ascii=False, indent=2)
+        out.write("\n")
+        out.flush()
+        os.fsync(out.fileno())
+    os.replace(temp, path)
+
+
+class Recovery:
+    def __init__(self, plan, attempt, resume):
+        self.plan = plan
+        self.root = Path(plan["evidenceRoot"])
+        self.attempt = self.root / ("attempt-%02d" % attempt)
+        self.library = Path(plan["libraryPath"])
+        self.app = Path(plan["appPath"])
+        self.exe = str(self.app / "Contents/MacOS/Notebook")
+        self.commands = self.root / "commands.txt"
+        self.command_log = Path(str(self.commands) + ".log")
+        self.start = time.monotonic()
+        # Reserve one minute for normal closure and monitor join inside the hard
+        # 3,600-second allocation; active work cannot consume that reserve.
+        self.hard_deadline = self.start + 3600
+        self.deadline = self.hard_deadline - 60
+        self.abort = threading.Event()
+        self.done = threading.Event()
+        self.reason = None
+        self.pid = None
+        self.observed_pids = set()
+        self.events_lock = threading.Lock()
+        self.last_sample = None
+        self.peak_rss = 0
+        self.resume = resume
+        self.cycle = 0
+        self.active_action = None
+        self.attempt.mkdir(parents=True, exist_ok=False)
+        self.lease = (self.root / "runtime.lock").open("a+")
+        fcntl.flock(self.lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        rng = random.Random(SEED)
+        self.targets = [rng.choice(["recovery-en.md", "recovery-he.md"]) for _ in range(200)]
+        self.forced = set(rng.sample(range(1, 201), 20))
+        self.completed = 0
+        self.counts = {"cyclesVerified": 0, "normalClosures": 0, "forcedPostReadbackClosures": 0,
+                       "backgroundVerified": 0, "foregroundVerified": 0, "orientationSkipped": 0,
+                       "actionsSelected": 0, "actionsDispatched": 0, "actionsVerified": 0,
+                       "actionsSkipped": 0, "actionsUnhittable": 0, "failedDispatches": 0,
+                       "verificationFailures": 0, "actionsFailed": 0}
+        self.expected = {}
+
+    def event(self, action, status, **facts):
+        row = dict(at=now(), monotonic=time.monotonic(), cycle=self.cycle,
+                   action=action, status=status, **facts)
+        with self.events_lock, (self.attempt / "EVENTS.jsonl").open("a") as out:
+            out.write(json.dumps(row, ensure_ascii=False) + "\n")
+            out.flush()
+            os.fsync(out.fileno())
+        if status == "SELECTED":
+            self.counts["actionsSelected"] += 1
+        elif status == "DISPATCHED":
+            self.counts["actionsDispatched"] += 1
+        elif status == "VERIFIED":
+            self.counts["actionsVerified"] += 1
+            if action == self.active_action:
+                self.active_action = None
+        elif status == "SKIPPED":
+            self.counts["actionsSkipped"] += 1
+
+    def dispatch(self, action, **facts):
+        self.active_action = action
+        self.event(action, "SELECTED", **facts)
+        self.event(action, "DISPATCHED", **facts)
+
+    def check(self):
+        if time.monotonic() >= self.deadline:
+            raise RuntimeError("ACTIVE_BOUND_RESERVING_HARD_3600S_CLOSURE")
+        if self.abort.is_set():
+            raise RuntimeError(self.reason or "OWN_GUARD_STOP")
+
+    def run(self, args, timeout=6, check=True, safety=True):
+        if safety:
+            self.check()
+        p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             text=True, start_new_session=True)
+        try:
+            out, err = p.communicate(timeout=min(timeout, max(0.1, self.deadline - time.monotonic()))
+                                     if safety else timeout)
+        except subprocess.TimeoutExpired:
+            # Only this newly created, known child group; never a shared app group.
+            os.killpg(p.pid, signal.SIGTERM)
+            try:
+                out, err = p.communicate(timeout=2)
+            except subprocess.TimeoutExpired:
+                os.killpg(p.pid, signal.SIGKILL)
+                out, err = p.communicate(timeout=2)
+            raise RuntimeError("OWN_CHILD_TIMEOUT " + args[0])
+        if check and p.returncode:
+            raise RuntimeError("OWN_CHILD_EXIT %s %s" % (p.returncode, err[-1000:]))
+        return dict(rc=p.returncode, out=out, err=err)
+
+    def jxa(self, code, safety=True):
+        return json.loads(self.run(["/usr/bin/osascript", "-l", "JavaScript", "-e", code],
+                                   safety=safety)["out"])
+
+    def state(self, safety=True):
+        code = '''ObjC.import("AppKit");ObjC.import("CoreGraphics");
+var a=$.NSRunningApplication.runningApplicationWithProcessIdentifier(%d);
+if(a.isNil()) throw new Error("Owned app absent");
+if(a.bundleIdentifier.js!==%s || a.executableURL.path.js!==%s) throw new Error("Wrong app identity");
+var f=$.NSWorkspace.sharedWorkspace.frontmostApplication;
+var windows=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo(17,0))).filter(function(w){return w.kCGWindowOwnerPID===%d && w.kCGWindowLayer===0;});
+JSON.stringify({pid:%d,bundle:a.bundleIdentifier.js,executable:a.executableURL.path.js,hidden:Boolean(a.isHidden),frontmostPID:f.isNil()?0:Number(f.processIdentifier),windows:windows});''' % (self.pid, json.dumps(BUNDLE), json.dumps(self.exe), self.pid, self.pid)
+        return self.jxa(code, safety=safety)
+
+    def app_action(self, action, safety=True):
+        assert action in {"hide", "activate", "terminate"}
+        command = {"hide": "var accepted=Boolean(a.hide);",
+                   "activate": "var unhidden=Boolean(a.unhide);var accepted=Boolean(a.activateWithOptions(3));",
+                   "terminate": "var accepted=Boolean(a.terminate);"}[action]
+        code = '''ObjC.import("AppKit");var a=$.NSRunningApplication.runningApplicationWithProcessIdentifier(%d);
+if(a.isNil() || a.bundleIdentifier.js!==%s || a.executableURL.path.js!==%s) throw new Error("Wrong app identity");
+%s JSON.stringify({pid:%d,action:%s,accepted:accepted});''' % (
+            self.pid, json.dumps(BUNDLE), json.dumps(self.exe), command, self.pid, json.dumps(action))
+        return self.jxa(code, safety=safety)
+
+    def ax_script(self, body):
+        # Direct numeric index is re-qualified every call. Named object aliases can
+        # resolve to another Notebook process and must never be retained.
+        return '''tell application "System Events"
+set ids to unix id of every application process
+set ix to 0
+repeat with k from 1 to count of ids
+if item k of ids is %d then set ix to k
+end repeat
+if ix is 0 then error "QA app absent"
+if unix id of application process ix is not %d then error "PID index changed"
+%s
+end tell''' % (self.pid, self.pid, body)
+
+    def ax_text(self):
+        code = self.ax_script("return value of text area 1 of scroll area 1 of group 2 of splitter group 1 of group 1 of splitter group 1 of group 1 of window 1 of application process ix")
+        return self.run(["/usr/bin/osascript", "-e", code], check=False)
+
+    def wait_text(self, expected, label, seconds=20):
+        until = min(self.deadline, time.monotonic() + seconds)
+        observations = []
+        while time.monotonic() < until:
+            self.check()
+            r = self.ax_text()
+            equal = r["rc"] == 0 and r["out"].rstrip("\n") == expected.rstrip("\n")
+            observations.append(dict(at=now(), rc=r["rc"], equal=equal,
+                                     observedSHA=digest(r["out"].rstrip("\n").encode()), error=r["err"][-300:]))
+            if equal:
+                self.event(label, "OBSERVED", observations=observations)
+                return
+            time.sleep(.15)
+        self.event(label, "FAILED_OBSERVATION", observations=observations)
+        raise RuntimeError("AX_TEXT_MISMATCH_" + label)
+
+    def command(self, text):
+        self.check()
+        try:
+            with self.commands.open("a") as out:
+                out.write(text + "\n")
+                out.flush()
+                os.fsync(out.fileno())
+        except Exception as exc:
+            self.counts["failedDispatches"] += 1
+            self.event(self.active_action or "readiness-query", "FAILED_DISPATCH", error=str(exc),
+                       uncertainPartialWrite=True, replayPermitted=False)
+            raise
+
+    def apps(self):
+        r = self.run(["/bin/ps", "-axww", "-o", "pid=,ppid=,rss=,args="], timeout=5)
+        found = []
+        for line in r["out"].splitlines():
+            parts = line.split(None, 3)
+            if len(parts) == 4 and self.exe in parts[3] and str(self.library) in parts[3]:
+                found.append(dict(pid=int(parts[0]), ppid=int(parts[1]), rssBytes=int(parts[2]) * 1024))
+        return found
+
+    def launch(self):
+        assert self.apps() == [], "Owned library already has an app; no duplicate launch"
+        args = ["/usr/bin/open", "-n", str(self.app), "--args", "-NotebookLibrary", str(self.library),
+                "-NotebookDemo", "NO", "-NotebookDemoExport", "NO", "-AppleLanguages", "(he)",
+                "-AppleLocale", "he_IL", "-debugCommandFile", str(self.commands)]
+        self.run(args, timeout=10)
+        until = time.monotonic() + 20
+        while time.monotonic() < until:
+            found = self.apps()
+            if len(found) == 1:
+                self.pid = found[0]["pid"]
+                self.observed_pids.add(self.pid)
+                self.state()
+                self.app_action("activate")
+                # App startup skips command lines already present when its
+                # listener initializes. Retry only this read-only readiness
+                # query; never retry an uncertain edit or save dispatch.
+                ready_until = min(self.deadline, time.monotonic() + 20)
+                while time.monotonic() < ready_until:
+                    offset = self.command_log.stat().st_size if self.command_log.exists() else 0
+                    self.command("windows")
+                    time.sleep(.2)
+                    tail = self.command_log.read_bytes()[offset:].decode() if self.command_log.exists() else ""
+                    if 'window "' in tail and self.state()["windows"]:
+                        self.event("command-listener-ready", "OBSERVED", pid=self.pid, log=tail)
+                        return
+                raise RuntimeError("COMMAND_LISTENER_NOT_OBSERVED")
+            assert len(found) <= 1, "Duplicate owned apps"
+            time.sleep(.2)
+        raise RuntimeError("APP_LAUNCH_NOT_OBSERVED")
+
+    @staticmethod
+    def alive(pid):
+        try:
+            os.kill(pid, 0)
+            return True
+        except ProcessLookupError:
+            return False
+
+    def close_app(self, forced=False, safety=True):
+        if not self.pid or not self.alive(self.pid):
+            return
+        identity = self.state(safety=safety)
+        old_pid = self.pid
+        if forced:
+            assert safety, "No forced test kill from cleanup"
+            self.event("post-readback-forced-stop", "BOUNDARY", identity=identity,
+                       qualification="Only AFTER exact saved readback; not kill-during-save/pre-ACK")
+            os.kill(old_pid, signal.SIGKILL)
+        else:
+            self.app_action("terminate", safety=safety)
+        until = time.monotonic() + 10
+        while self.alive(old_pid) and time.monotonic() < until:
+            time.sleep(.2)
+        assert not self.alive(old_pid), "Owned app did not close; no duplicate launch"
+        checks = []
+        for _ in range(2):
+            checks.append(dict(at=now(), pid=old_pid, present=self.alive(old_pid)))
+            time.sleep(.15)
+        assert all(not x["present"] for x in checks)
+        self.event("process-closure", "OBSERVED", forced=forced, checks=checks)
+        self.pid = None
+
+    def sample(self):
+        s = dict(at=now(), monotonic=time.monotonic())
+        try:
+            p = subprocess.run(["/bin/ps", "-axo", "pid=,ppid=,rss=,command="], capture_output=True,
+                               text=True, timeout=3, check=True)
+            rows = []
+            all_rows = []
+            for line in p.stdout.splitlines():
+                a = line.split(None, 3)
+                if len(a) == 4:
+                    all_rows.append((int(a[0]), int(a[1]), int(a[2]) * 1024, a[3]))
+            owned = {os.getpid()}
+            if self.pid:
+                owned.add(self.pid)
+            for _ in range(4):
+                owned.update(x[0] for x in all_rows if x[1] in owned)
+            for pid, ppid, rss, cmd in all_rows:
+                if pid in owned:
+                    rows.append(dict(pid=pid, ppid=ppid, rssBytes=rss))
+            s.update(ownedProcesses=rows, ownRSSBytes=sum(x["rssBytes"] for x in rows))
+        except Exception as exc:
+            s.update(ownRSSBytes=None, processObservationUnavailable=str(exc))
+        disk = os.statvfs("/System/Volumes/Data")
+        s["freeDiskBytes"] = disk.f_bavail * disk.f_frsize
+        paths = [p for root in [self.root, self.library] for p in root.rglob("*") if p.is_file()]
+        s["trackedWorkingFileAllocatedBytes"] = sum(p.stat().st_blocks * 512 for p in paths)
+        for key, args in [("pressure", ["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"]),
+                          ("memory", ["/usr/bin/memory_pressure", "-Q"]),
+                          ("swap", ["/usr/sbin/sysctl", "vm.swapusage"])]:
+            try:
+                q = subprocess.run(args, capture_output=True, text=True, timeout=3, check=True)
+                s[key] = q.stdout.strip()
+            except Exception as exc:
+                s[key] = None
+                s[key + "Unavailable"] = str(exc)
+        return s
+
+    def monitor(self):
+        critical_since = missing_since = None
+        while not self.done.is_set():
+            s = self.sample()
+            self.last_sample = s
+            with (self.attempt / "RESOURCE-SAMPLES.jsonl").open("a") as out:
+                out.write(json.dumps(s) + "\n")
+            rss = s.get("ownRSSBytes")
+            if isinstance(rss, int):
+                missing_since = None
+                self.peak_rss = max(self.peak_rss, rss)
+                if rss > GIB:
+                    self.reason = "OWN_COMBINED_RSS_LIMIT"
+            else:
+                missing_since = missing_since or time.monotonic()
+                if time.monotonic() - missing_since >= 30:
+                    self.reason = "SUSTAINED_RESOURCE_OBSERVATION_UNAVAILABLE"
+            if s.get("pressure") == "4":
+                critical_since = critical_since or time.monotonic()
+                if time.monotonic() - critical_since >= 20:
+                    self.reason = "SUSTAINED_CRITICAL_PRESSURE"
+            else:
+                critical_since = None
+            if s["freeDiskBytes"] < 2 * GIB:
+                self.reason = "OS_DISK_FLOOR_EXHAUSTED"
+            if s["trackedWorkingFileAllocatedBytes"] > 128 * MIB:
+                self.reason = "OWN_TRACKED_WORKING_FILES_LIMIT"
+            if time.monotonic() >= self.deadline:
+                self.reason = "ACTIVE_BOUND_RESERVING_HARD_3600S_CLOSURE"
+            if self.reason:
+                self.abort.set()
+            self.done.wait(2)
+
+    def checkpoint(self):
+        cp = dict(at=now(), sourceSHA=SOURCE, seed=SEED, completedCycles=self.completed,
+                  counts=self.counts, expected=self.expected, forcedCycles=sorted(self.forced),
+                  appBinarySHA256=self.plan["appBinarySHA256"], planSHA256=digest(json.dumps(self.plan, sort_keys=True).encode()),
+                  lastAttempt=str(self.attempt), safeCycleBoundary=True)
+        atomic_json(self.root / "CHECKPOINT.json", cp)
+        if self.completed % 25 == 0:
+            atomic_json(self.attempt / ("CHECKPOINT-%03d.json" % self.completed), cp)
+
+    def app_identity(self):
+        members = []
+        for path in sorted(self.app.rglob("*")):
+            relative = str(path.relative_to(self.app))
+            if path.is_symlink():
+                members.append(dict(path=relative, link=os.readlink(path)))
+            elif path.is_file():
+                members.append(dict(path=relative, bytes=path.stat().st_size, sha256=file_hash(path)))
+        return members
+
+    def prepare(self):
+        assert os.getuid() == 501, "Must execute as the established Aqua account"
+        assert self.run(["/bin/launchctl", "managername"])["out"].strip() == "Aqua"
+        assert self.plan["sourceSHA"] == SOURCE and self.plan["seed"] == SEED
+        assert self.plan["rootGUIAdmitted"] is True
+        admitted = dt.datetime.fromisoformat(self.plan["rootAdmissionAtUTC"])
+        assert 0 <= (dt.datetime.now(dt.timezone.utc) - admitted).total_seconds() <= 300, "Stale root GUI/resource join"
+        assert self.plan["wallSeconds"] == 3600 and self.plan["ownRSSLimitBytes"] == GIB
+        assert self.plan["newDiskForecastBytes"] == 128 * MIB
+        assert file_hash(self.app / "Contents/MacOS/Notebook") == self.plan["appBinarySHA256"]
+        assert self.app_identity() == self.plan["appMembers"], "Full app/framework/extension identity differs"
+        self.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(self.app)], timeout=10)
+        manifest = json.loads(Path(self.plan["sourceManifestPath"]).read_text())
+        source_root = Path(self.plan["sourceRoot"])
+        assert manifest["sourceSHA"] == SOURCE and len(manifest["files"]) == 710
+        for row in manifest["files"]:
+            p = source_root / row["path"]
+            assert file_hash(p) == row["sha256"] and (p.stat().st_mode & 511) == int(row["mode"][-3:], 8)
+        pref = self.run(["/usr/bin/defaults", "export", BUNDLE, "-"])["out"].encode()
+        values = plistlib.loads(pref)
+        cfg = json.loads(values["AppleNotesSync.configuration.v1"])
+        assert cfg["automatically"] is False and values["AppleNotesSync.direction.v2"] == "importOnly"
+        assert values["AppleNotesSync.batchSize.v2"] == 1
+        self.library.mkdir(parents=True, exist_ok=True)
+        self.commands.touch(exist_ok=True)
+        if self.resume:
+            cp = json.loads((self.root / "CHECKPOINT.json").read_text())
+            assert cp["sourceSHA"] == SOURCE and cp["seed"] == SEED and cp["safeCycleBoundary"]
+            assert cp["appBinarySHA256"] == self.plan["appBinarySHA256"]
+            prior = json.loads((Path(cp["lastAttempt"]) / "RESULT.json").read_text())
+            assert prior["status"] == "CLOSED_AT_VERIFIED_CYCLE_BOUNDARY", "No replay after an uncertain edit/failure"
+            self.completed = cp["completedCycles"]
+            self.counts = cp["counts"]
+            self.expected = cp["expected"]
+            assert self.forced == set(cp["forcedCycles"])
+        else:
+            assert not (self.root / "CHECKPOINT.json").exists()
+            assert not list(self.library.iterdir()), "A new cohort requires its own empty synthetic library"
+            self.expected = {
+                "recovery-en.md": "# NSQ Recovery English\n\nSynthetic cohort 202612100402.\n",
+                "recovery-he.md": "# בדיקת התאוששות\n\nנתונים סינתטיים בלבד. Seed 202612100402.\n"}
+            for name, body in self.expected.items():
+                (self.library / name).write_text(body)
+        for name, body in self.expected.items():
+            assert (self.library / name).read_text() == body
+        fresh = self.sample()
+        assert fresh["pressure"] == "1" and fresh.get("ownRSSBytes") is not None
+        percent = int(re.search(r"free percentage: (\d+)%", fresh["memory"]).group(1))
+        available = percent / 100 * 16 * GIB
+        assert available >= GIB + self.plan["peerRAMGrowthBytes"] + 2 * GIB
+        assert fresh["freeDiskBytes"] >= 128 * MIB + self.plan["peerDiskGrowthBytes"] + 4 * GIB
+        atomic_json(self.attempt / "ADMISSION.json", dict(at=now(), controllerPID=os.getpid(), sourceSHA=SOURCE,
+                    plan=self.plan, actual=fresh, memoryCapacityIsRoundedEstimate=True))
+        atomic_json(self.attempt / "RUN.json", dict(at=now(), controllerPID=os.getpid(), sourceSHA=SOURCE,
+                    runnerSHA256=file_hash(__file__), seed=SEED, plannedCycles=200, priorVerifiedCycles=self.completed,
+                    plannedTargets=self.targets, plannedForcedPostReadbackCycles=sorted(self.forced)))
+
+    def cycle_once(self, number):
+        self.cycle = number
+        name = self.targets[number - 1]
+        expected = self.expected[name]
+        self.dispatch("open", path=name)
+        self.command("open " + name)
+        self.wait_text(expected, "open-readback")
+        self.event("open", "VERIFIED", path=name)
+        token = "NSQ-RECOVERY-%d-%03d-%s" % (SEED, number, digest((str(SEED)+":"+str(number)).encode())[:12])
+        new_body = expected + "\n" + token + "\n"
+        self.dispatch("edit", path=name, token=token, beforeSHA=digest(expected.encode()), expectedSHA=digest(new_body.encode()))
+        self.command("usewindow main\ncaret %d\ntype \\n%s\\n" % (len(expected.encode("utf-16-le")) // 2, token))
+        self.wait_text(new_body, "typed-token")
+        self.event("edit", "VERIFIED", token=token)
+        self.app_action("activate")
+        until = time.monotonic() + 5
+        while self.state()["frontmostPID"] != self.pid:
+            assert time.monotonic() < until, "Actual foreground not attained"
+            time.sleep(.15)
+        self.dispatch("save", token=token)
+        code = self.ax_script('if frontmost of application process ix is false then error "Not actual foreground"\nkeystroke "s" using command down')
+        try:
+            self.run(["/usr/bin/osascript", "-e", code])
+        except Exception as exc:
+            self.counts["failedDispatches"] += 1
+            self.event("save", "FAILED_DISPATCH", error=str(exc), uncertainActionOutcome=True, replayPermitted=False)
+            raise
+        until = time.monotonic() + 15
+        while (self.library / name).read_text() != new_body:
+            self.check()
+            assert time.monotonic() < until, "Saved bytes not observed; edit must not be replayed"
+            time.sleep(.15)
+        self.wait_text(new_body, "saved-view")
+        self.expected[name] = new_body
+        self.event("save", "VERIFIED", fileSHA=file_hash(self.library / name), token=token)
+        self.dispatch("background")
+        self.app_action("hide")
+        until = time.monotonic() + 5
+        while True:
+            st = self.state()
+            if st["hidden"] and st["frontmostPID"] != self.pid and not any(x.get("kCGWindowIsOnscreen") for x in st["windows"]):
+                break
+            assert time.monotonic() < until, "Actual background not observed"
+            time.sleep(.15)
+        self.counts["backgroundVerified"] += 1
+        self.event("background", "VERIFIED", state=st)
+        self.dispatch("foreground")
+        self.app_action("activate")
+        until = time.monotonic() + 5
+        while True:
+            st = self.state()
+            if not st["hidden"] and st["frontmostPID"] == self.pid and any(x.get("kCGWindowIsOnscreen") for x in st["windows"]):
+                break
+            assert time.monotonic() < until, "Actual foreground not observed"
+            time.sleep(.15)
+        self.counts["foregroundVerified"] += 1
+        self.event("foreground", "VERIFIED", state=st)
+        self.counts["orientationSkipped"] += 1
+        self.event("orientation", "SELECTED")
+        self.event("orientation", "SKIPPED", reason="Mac desktop has no iPhone/iPad orientation; not substituted by resize")
+        forced = number in self.forced
+        self.dispatch("cold-restart", forcedAfterReadback=forced)
+        assert all((self.library / n).read_text() == b for n, b in self.expected.items())
+        self.close_app(forced=forced)
+        self.launch()
+        self.command("open " + name)
+        self.wait_text(new_body, "cold-reopen")
+        assert all((self.library / n).read_text() == b for n, b in self.expected.items())
+        self.counts["forcedPostReadbackClosures" if forced else "normalClosures"] += 1
+        self.event("cold-restart", "VERIFIED", newPID=self.pid, forcedAfterReadback=forced,
+                   fileHashes={n: digest(b.encode()) for n, b in self.expected.items()})
+        self.completed = number
+        self.counts["cyclesVerified"] = number
+        self.checkpoint()
+
+    def execute(self):
+        result = dict(startedAt=now(), sourceSHA=SOURCE, seed=SEED, status="RUNNING", controllerPID=os.getpid())
+        monitor = None
+        try:
+            self.prepare()
+            monitor = threading.Thread(target=self.monitor, daemon=True)
+            monitor.start()
+            self.launch()
+            for number in range(self.completed + 1, 201):
+                self.check()
+                # An external handoff stops only at a verified cycle boundary.
+                if (self.root / "STOP.REQUEST").exists():
+                    result["status"] = "CLOSED_AT_VERIFIED_CYCLE_BOUNDARY"
+                    self.checkpoint()
+                    break
+                self.cycle_once(number)
+            else:
+                assert self.completed == 200
+                assert self.counts["normalClosures"] == 180 and self.counts["forcedPostReadbackClosures"] == 20
+                assert self.counts["backgroundVerified"] == 200 and self.counts["foregroundVerified"] == 200
+                result["status"] = "VERIFIED_200_MAC_RECOVERY_CYCLES"
+        except Exception as exc:
+            self.counts["actionsFailed"] += 1
+            self.counts["verificationFailures"] += 1
+            result.update(status="FAILED_PRESERVED_NO_AUTOMATIC_REPLAY", error=str(exc), traceback=traceback.format_exc(),
+                          unresolvedDispatchedAction=self.active_action)
+            self.event("attempt", "FAILED", error=str(exc), currentCycle=self.cycle)
+        finally:
+            # Cleanup never performs a scheduled force-kill. If normal closure is
+            # blocked, report it and retain ownership until physical follow-up.
+            try:
+                self.close_app(safety=False)
+                result["normalFinalClosure"] = True
+            except Exception as exc:
+                result["normalFinalClosure"] = False
+                result["cleanupError"] = str(exc)
+            self.done.set()
+            if monitor:
+                monitor.join(timeout=12)
+            result.update(endedAt=now(), elapsedSeconds=time.monotonic()-self.start, completedCycles=self.completed,
+                          counts=self.counts, observedAppPIDs=sorted(self.observed_pids), peakObservedCombinedRSSBytes=self.peak_rss,
+                          currentPID=self.pid, noLongSoakCredit=True, noSaveBoundaryOrACKFaultCredit=True,
+                          orientationPlatformGate="NOT_RUN_IOS", finalFileHashes={n:file_hash(self.library/n) for n in self.expected})
+            result["appBinarySHA256After"] = file_hash(self.app / "Contents/MacOS/Notebook")
+            result["fullAppMembersExactAfter"] = self.app_identity() == self.plan["appMembers"]
+            if result["appBinarySHA256After"] != self.plan["appBinarySHA256"]:
+                result["status"] = "FAILED_BINARY_IDENTITY_CHANGED"
+            if not result["fullAppMembersExactAfter"]:
+                result["status"] = "FAILED_FULL_APP_IDENTITY_CHANGED"
+            if not result.get("normalFinalClosure"):
+                result["status"] = "OWN_PROCESS_CLOSURE_INCOMPLETE"
+            atomic_json(self.attempt / "RESULT.json", result)
+            fcntl.flock(self.lease, fcntl.LOCK_UN)
+            self.lease.close()
+            print(json.dumps(result, ensure_ascii=False))
+        return 0 if result["status"] in {"VERIFIED_200_MAC_RECOVERY_CYCLES", "CLOSED_AT_VERIFIED_CYCLE_BOUNDARY"} else 1
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--attempt", type=int, required=True)
+    parser.add_argument("--resume", action="store_true")
+    args = parser.parse_args()
+    return Recovery(json.loads(args.plan.read_text()), args.attempt, args.resume).execute()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
