@@ -85,15 +85,39 @@ private struct NotesSyncActivityView: View {
                     }.font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 8)
+            }
+            HStack(spacing: 8) {
                 if state.canResume && !state.isWriting && !state.isTerminal {
                     Button(intent: ResumeNotesSyncIntent(sessionID: state.sessionID, leaseEpoch: state.leaseEpoch)) {
                         Label("Resume Sync", systemImage: "play.fill")
-                    }.buttonStyle(.borderedProminent)
-                } else if isStale || ["paused", "blocked", "retryableFailure"].contains(state.phase) {
-                    Link(destination: NotesSyncViewState.settingsURL) { Label("Open Notebook", systemImage: "arrow.up.forward.app") }
-                        .buttonStyle(.bordered)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("notesSync.activity.resume")
+                } else if state.canPause {
+                    Button(intent: PauseNotesSyncIntent(sessionID: state.sessionID, leaseEpoch: state.leaseEpoch)) {
+                        Label("Pause sync", systemImage: "pause.fill")
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("notesSync.activity.pause")
+                }
+                if state.canCancel {
+                    Button(intent: CancelNotesSyncIntent(sessionID: state.sessionID, leaseEpoch: state.leaseEpoch)) {
+                        Label("Cancel sync", systemImage: "stop.fill")
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(.red)
+                    .accessibilityIdentifier("notesSync.activity.cancel")
+                }
+                if isStale || state.cancelRequested == true
+                    || (!state.canResume && ["paused", "blocked", "retryableFailure"].contains(state.phase)) {
+                    Link(destination: NotesSyncViewState.settingsURL) {
+                        Label("Open Notebook", systemImage: "arrow.up.forward.app")
+                    }
+                    .labelStyle(.iconOnly)
+                    .buttonStyle(.bordered)
                 }
             }
+            .controlSize(.small)
         }
         .animation(.easeInOut(duration: 0.25), value: state.committedCount)
     }

@@ -19,6 +19,9 @@ public struct NotesSyncProgress: Codable, Sendable {
     public var deferredCount: Int
     /// Optional for schema-2 receipts written before cancellation was supported.
     public var cancelRequested: Bool?
+    /// A cooperative pause keeps an active writer until its durable ACK.
+    /// Optional so older saved receipts and clients remain compatible.
+    public var pauseRequested: Bool? = nil
 }
 
 /// Metadata only. Native IDs may be supplied only if the source actually exposes one.

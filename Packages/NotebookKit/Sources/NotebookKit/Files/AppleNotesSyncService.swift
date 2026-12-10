@@ -517,6 +517,14 @@ public final class AppleNotesSyncService {
         await publish(progress, connection: captured)
     }
 
+    /// Session-bound controls never apply to a replacement destination or a newer lease.
+    public func pauseBatchSync(sessionID: String, leaseEpoch: Int) async throws -> NotesSyncProgress {
+        let captured = try connection(configuration); defer { captured.access.stop() }
+        let progress = try await captured.engine.pauseBatch(sessionID: sessionID, leaseEpoch: leaseEpoch)
+        await publish(progress, connection: captured)
+        return progress
+    }
+
     public func resumeBatchSync(sessionID: String, leaseEpoch: Int) async throws -> NotesSyncProgress {
         let captured = try connection(configuration); defer { captured.access.stop() }
         let progress = try await captured.engine.resumeBatch(sessionID: sessionID, leaseEpoch: leaseEpoch)

@@ -72,6 +72,14 @@ enum NotesSyncHostIntegration {
             }
             try await request(sessionID: sessionID, leaseEpoch: epoch, purpose: "resume")
         }
+        PauseNotesSyncIntent.pause = { sessionID, epoch in
+            _ = try await AppleNotesSyncService.shared.pauseBatchSync(sessionID: sessionID, leaseEpoch: epoch)
+        }
+        CancelNotesSyncIntent.cancel = { sessionID, epoch in
+            // Request only: an external Shortcut may still own the current batch.
+            // Confirmation that it ended remains an explicit in-app recovery action.
+            _ = try await AppleNotesSyncService.shared.requestBatchCancellation(sessionID: sessionID, leaseEpoch: epoch)
+        }
         AppleNotesSyncService.shared.progressHandler = { progress in
             await presentation.update(progress)
             await finishConsumedRequests(progress)
