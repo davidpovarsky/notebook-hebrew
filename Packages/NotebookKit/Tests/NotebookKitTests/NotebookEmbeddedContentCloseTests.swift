@@ -195,10 +195,9 @@ final class NotebookEmbeddedContentCloseTests: XCTestCase {
         input.pending = true
         input.fail = true
         let original = fixture.editor.text
-        do {
-            try await fixture.editor.closeEmbeddedContent(session)
-            XCTFail("A rejected original input frontier cannot close the instance")
-        } catch { XCTAssertTrue(error is FixtureError) }
+        session.close()
+        try await until { !session.busy }
+        XCTAssertNotNil(session.error, "A real input failure remains visible on its current renderer")
         XCTAssertTrue(session.active)
         XCTAssertTrue(session.presentation === presentation)
         XCTAssertEqual(input.revokes, 0)
@@ -208,7 +207,9 @@ final class NotebookEmbeddedContentCloseTests: XCTestCase {
 
         input.fail = false
         input.nextPayload = Data(#"{"value":7}"#.utf8)
-        try await fixture.editor.closeEmbeddedContent(session)
+        session.close()
+        try await until { !session.busy }
+        XCTAssertNil(session.error)
         XCTAssertEqual(input.revokes, 1)
         XCTAssertFalse(session.active)
         XCTAssertEqual(NotebookEmbeddedContentFormat.scan(fixture.note.savedText).blocks.first?.content.payload,
@@ -225,10 +226,9 @@ final class NotebookEmbeddedContentCloseTests: XCTestCase {
         fixture.note.beginMove()
         var held = true
         defer { if held { fixture.note.endMove(to: nil) } }
-        do {
-            try await fixture.editor.closeEmbeddedContent(session)
-            XCTFail("A held native write cannot authorize closing the instance")
-        } catch { XCTAssertEqual(error as? NotebookEmbeddedContentError, .notDurable) }
+        session.close()
+        try await until { !session.busy }
+        XCTAssertNotNil(session.error, "A real native-write failure remains visible on its current renderer")
         XCTAssertTrue(session.active)
         XCTAssertTrue(session.presentation === presentation)
         XCTAssertEqual(input.revokes, 0)
@@ -238,7 +238,9 @@ final class NotebookEmbeddedContentCloseTests: XCTestCase {
 
         fixture.note.endMove(to: nil)
         held = false
-        try await fixture.editor.closeEmbeddedContent(session)
+        session.close()
+        try await until { !session.busy }
+        XCTAssertNil(session.error)
         XCTAssertFalse(session.active)
         XCTAssertEqual(input.revokes, 1)
         XCTAssertEqual(NotebookEmbeddedContentFormat.scan(try String(contentsOf: fixture.url, encoding: .utf8))
@@ -302,6 +304,35 @@ final class NotebookEmbeddedContentCloseTests: XCTestCase {
         XCTAssertEqual(oldInput.revokes, 1)
     }
 
+    func testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts() async throws {
+        let fixture = try makeFixture(), session = try fixture.session()
+        try fixture.editor.activateEmbeddedContent(session)
+        let oldInput = try XCTUnwrap(inputs.first)
+        let originalDisk = try String(contentsOf: fixture.url, encoding: .utf8)
+        session.close()
+        XCTAssertTrue(session.busy)
+        // No suspension: replace the original presentation after the actual UI
+        // command returns and before its scheduled asynchronous work can start.
+        let replacement = try NotebookEmbeddedContentFormat.replacing(in: fixture.editor.text,
+            expected: session.content.reference, payload: Data(#"{"value":64}"#.utf8),
+            fallbackSummary: "New presentation draft", operationID: UUID())
+        XCTAssertTrue(fixture.editor.restore(text: replacement.text, actionName: "Replace before close task"))
+        fixture.editor.updateEmbeddedContentViews()
+        let newInput = try XCTUnwrap(inputs.last), newPresentation = try XCTUnwrap(session.presentation)
+        XCTAssertTrue(newInput !== oldInput)
+        session.error = "Status owned by the replacement"
+        try await until { !session.busy }
+        XCTAssertTrue(session.active)
+        XCTAssertTrue(session.presentation === newPresentation)
+        XCTAssertEqual(session.error, "Status owned by the replacement")
+        XCTAssertEqual(oldInput.starts, 0)
+        XCTAssertEqual(newInput.starts, 0, "The old Close command must not even drain the new presentation")
+        XCTAssertEqual(newInput.revokes, 0)
+        XCTAssertEqual(oldInput.revokes, 1)
+        XCTAssertEqual(fixture.editor.text, replacement.text)
+        XCTAssertEqual(try String(contentsOf: fixture.url, encoding: .utf8), originalDisk)
+    }
+
     func testSynchronousReopenDuringCleanupIsNotOverwrittenByRetiredClose() async throws {
         let fixture = try makeFixture(), session = try fixture.session()
         try fixture.editor.activateEmbeddedContent(session)
@@ -310,12 +341,12 @@ final class NotebookEmbeddedContentCloseTests: XCTestCase {
         oldInput.onRevoke = {
             do { try fixture.editor.activateEmbeddedContent(session) }
             catch { reopenError = error }
+            session.error = "Status owned by the reopened renderer"
         }
-        do {
-            try await fixture.editor.closeEmbeddedContent(session)
-            XCTFail("A replacement installed during producer cleanup is a different live presentation")
-        } catch { XCTAssertEqual(error as? NotebookEmbeddedContentError, .closed) }
+        session.close()
+        try await until { !session.busy }
         XCTAssertNil(reopenError)
+        XCTAssertEqual(session.error, "Status owned by the reopened renderer")
         XCTAssertTrue(session.active)
         XCTAssertNotNil(session.presentation)
         XCTAssertEqual(oldInput.revokes, 1)
