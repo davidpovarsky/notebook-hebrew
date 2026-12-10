@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "state": "PREPARED_NOT_STAGED_OR_EXECUTED",
+  "preparedAtUTC": "2026-12-10T20:24:12.887459+00:00",
+  "macNamespace": "/Users/m1/builds/notebook-shortcuts-archive-d2f85ca0-03",
+  "targetHostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "uid": 501,
+  "preparedRunnerPath": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Documentation/QA/Evidence/Shortcuts-Archive-Refresh-20261210/run_archive.py",
+  "preparedRunnerSHA256": "c988dbfc80458e053dec0aaa5e6809acc24e585dbd2254f6843511b04d54cda3",
+  "sourceRunnerPath": "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/archive-queue-01/run_archive_resume.py",
+  "sourceRunnerSHA256": "5524ca01277b92f52fa9607374913913abeec1579a8aa6619b6353fd3ad33e6c",
+  "originalHelperPath": "/Users/m1/.local/bin/archive-object.py",
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "originalRemote": "dev_archive_crypt:",
+  "ownNewDiskBytes": 67108864,
+  "ownRSSBytes": 268435456,
+  "absolutePhaseSeconds": 600,
+  "reservedClosureSecondsWithinPhase": 15,
+  "rootFreshAdmissionRequired": true,
+  "rootMustSupplyAdmissionFile": "ADMISSION.json",
+  "capsules": [
+    {
+      "source": "/Users/m1/builds/notebook-shortcuts-archive-d2f85ca0-03/staged/shortcuts-v4-and-raw-export-7cfe798-evidence.tar.gz",
+      "gcpSource": "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/scoped-tools-capsule-7cfe798/shortcuts-v4-and-raw-export-7cfe798-evidence.tar.gz",
+      "bytes": 80380,
+      "sha256": "5e9978dfde767e16026281920fa1d06fd6e08d4ae651eec18f6118f97158252b",
+      "subpath": "Notebook/scoped-shortcuts-v4-and-export-d2f85ca0-7cfe798",
+      "remote": "dev_archive_crypt:evidence/Notebook/scoped-shortcuts-v4-and-export-d2f85ca0-7cfe798/shortcuts-v4-and-raw-export-7cfe798-evidence.tar.gz",
+      "expectedMemberCount": 32
+    },
+    {
+      "source": "/Users/m1/builds/notebook-shortcuts-archive-d2f85ca0-03/staged/shortcuts-marker-comparison-ea4559a-evidence.tar.gz",
+      "gcpSource": "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/marker-comparison-capsule-ea4559a/shortcuts-marker-comparison-ea4559a-evidence.tar.gz",
+      "bytes": 69332,
+      "sha256": "2c36f5b8728fc2e33899d610096542d27bd3df0f6dae9ef6a33ff337067c1a24",
+      "subpath": "Notebook/shortcuts-marker-comparison-d2f85ca0-ea4559a",
+      "remote": "dev_archive_crypt:evidence/Notebook/shortcuts-marker-comparison-d2f85ca0-ea4559a/shortcuts-marker-comparison-ea4559a-evidence.tar.gz",
+      "expectedMemberCount": 30
+    }
+  ],
+  "totalCompressedBytes": 149712,
+  "previousFiveVerifiedCapsulesExcluded": true,
+  "priorQuotaRefusal": "Earlier19:12 PDF quota refusal remains recorded by its owner. This is one separately authorized later attempt with no automatic retry or account/route change.",
+  "failurePolicy": "Stop the phase on first failed PUT/GET/verification; retain source, partial outputs and exact logs. Do not replay this namespace.",
+  "physicalClosure": "Root/executor reads recorded runner/groups/PIDs after completion, verifies absence twice and lock availability, and retains budgets if unresolved. Internal successful helper group closure does not prove runner closure.",
+  "nativeOrGUIExecution": false,
+  "syntaxCheckedWithoutExecution": true
+}
