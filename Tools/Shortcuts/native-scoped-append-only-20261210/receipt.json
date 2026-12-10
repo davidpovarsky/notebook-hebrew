@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "4f156cc3014b79d9134198ef09f1d10727cd166f",
+  "compilerSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "binarySHA256": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+  "startedAt": "2026-12-10T20:55:46.772177+00:00",
+  "nativeExecution": "NOT_RUN",
+  "commands": [
+    {
+      "label": "compile",
+      "argv": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-append-only-20261210/Notebook QA edd324e7 append existing v1.cherri",
+        "--skip-sign",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-append-only-20261210/artifacts/unsigned/Notebook QA edd324e7 append existing v1.shortcut"
+      ],
+      "pid": 538180,
+      "exitCode": 0,
+      "elapsedSeconds": 0.166,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pidAbsentAfterWait": true
+    },
+    {
+      "label": "tests",
+      "argv": [
+        "python3",
+        "-B",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-append-only-20261210/test_append.py"
+      ],
+      "pid": 538190,
+      "exitCode": 0,
+      "elapsedSeconds": 1.57,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "8322b0d726fab8f61b9dd12f218c020a3dc479542d9527e830e060d1b3d57258",
+      "pidAbsentAfterWait": true
+    },
+    {
+      "label": "sign",
+      "argv": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-append-only-20261210/Notebook QA edd324e7 append existing v1.cherri",
+        "--hubsign",
+        "--share=anyone",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-append-only-20261210/artifacts/signed/Notebook QA edd324e7 append existing v1.shortcut"
+      ],
+      "pid": 538192,
+      "exitCode": 0,
+      "elapsedSeconds": 4.229,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pidAbsentAfterWait": true
+    }
+  ],
+  "status": "COMPILE_TEST_SIGN_PASS_NATIVE_NOT_RUN",
+  "graphTestsPassed": 3,
+  "actionCount": 67,
+  "appendActions": 1,
+  "createActions": 0,
+  "artifacts": {
+    "source": {
+      "path": "Tools/Shortcuts/native-scoped-append-only-20261210/Notebook QA edd324e7 append existing v1.cherri",
+      "bytes": 61922,
+      "sha256": "3645543d41f78a5ba47d91fed50cd767019250585df6db7003e7645c22a91622"
+    },
+    "unsigned": {
+      "path": "Tools/Shortcuts/native-scoped-append-only-20261210/artifacts/unsigned/Notebook QA edd324e7 append existing v1.shortcut",
+      "bytes": 56041,
+      "sha256": "29b7adfabe6a41c6761f04834b17c67b5d849bc593a977832cc1be69309b5f1c"
+    },
+    "signed": {
+      "path": "Tools/Shortcuts/native-scoped-append-only-20261210/artifacts/signed/Notebook QA edd324e7 append existing v1.shortcut",
+      "bytes": 28353,
+      "sha256": "c16d24ec1ee29b14e708da60813883f0749bd0849500d5a91308f77b71dd688c"
+    }
+  },
+  "endedAt": "2026-12-10T20:55:52.740347+00:00"
+}

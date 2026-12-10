@@ -23,3 +23,7 @@ notes_sync owns native import and any run. Wait for ZIP55 physical closure, impo
 Dispatch at most once. Immediately retain any returned bytes and exact hashes in permanent regular files. Timeout, cancellation, empty output or failed postflight are uncertain outcomes: preserve evidence and inspect p67; never automatically rerun or create another note. After the fresh graph readback, independently read the same p67 directly and the complete exact p42 scope to establish one note and exactly one copy of each marker.
 
 Native execution is NOT_RUN at preparation. Graph tests, compilation and signing are structural evidence only.
+
+## Actual compile/sign preparation
+
+Source4f156cc3014b79d9134198ef09f1d10727cd166f (SHA3645543d41f78a5ba47d91fed50cd767019250585df6db7003e7645c22a91622) compiled67 actions. Approved Cherri174bd actual job job_03886b0c16ab4465882c77a1b37d913b ran20:55:46–20:55:52 UTC: compilation, three graph tests and signing all exited0; recorded GCP children538180/538190/538192 were absent after wait. Signed28,353B SHA c16d24ec1ee29b14e708da60813883f0749bd0849500d5a91308f77b71dd688c; unsigned56,041B SHA29b7adfabe6a41c6761f04834b17c67b5d849bc593a977832cc1be69309b5f1c. Closed RESULT SHAb4e51ae80f9c82d060ce50e8a52ed30e8e9d5b180058c4d06107989cd88dad6e. Native import, field acceptance, append and independent readback remain NOT_RUN.
