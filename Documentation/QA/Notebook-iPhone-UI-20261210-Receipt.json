@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "owner": "/root/native_quality",
+  "overallOutcome": "UI_ACCEPTANCE_OPEN_NO_COMPLETED_TEST_BODIES_OBSERVED",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+  "device": {
+    "udid": "B6AEB010-575C-40AD-AB42-30DC6919A63B",
+    "name": "Notebook-PRO02-Sync-iPhone-d2f85ca0",
+    "type": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "stateAtPhysicalClosure": "Shutdown",
+    "dataRetained": true,
+    "dataPathSizeBytes": 536150016
+  },
+  "appearance": "light",
+  "selectedOriginalTests": [
+    "NotebookUITests/NotesSyncWave3UITests/testEnglishSettingsAndCommittedProgress",
+    "NotebookUITests/NotesSyncWave3UITests/testHebrewSettingsAndRecoveryControls",
+    "NotebookUITests/HebrewLocalizationUITests/testMixedHebrewEnglishNoteSurvivesEditingAndReopening",
+    "NotebookUITests/ShortcutsDiscoveryUITests/testSyncActionIsDiscoverableInSystemEditor"
+  ],
+  "binaryReceipt": "Notebook-Full-App-BFT-20261210-Receipt.json",
+  "xctestrunSHA256": "4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137",
+  "attempts": [
+    {
+      "attempt": 1,
+      "evidencePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-iphone-ui-01",
+      "startedAt": "2026-12-10T16:02:59.139243+00:00",
+      "endedAt": "2026-12-10T16:06:21.204926+00:00",
+      "outcome": "FAILED",
+      "observedCompletedTestBodies": 0,
+      "aggregateCounts": null,
+      "classification": "FIRST_BOOT_MIGRATION_TIMEOUT_BEFORE_XCTEST",
+      "explanation": "First boot exceeded180s during AddressBookLegacy.migrator; simulator was shut down and retained. No test command ran.",
+      "resultSHA256": "2d0a53ed8ce0990c018e971ace7253958c466b26c794b0c819d5b4d2a9f342ad",
+      "runnerSHA256": "94a67d4b9450fe5486208599aa7fb63619f85c6267099594b6e35f186ef0ffa3",
+      "physicalClosureSHA256": "37320e860c38a5b31f812455f8276b89fdc11441b8bd90833e12aa303932534e",
+      "shutdownSHA256": "b7b49c7e015b6b350b9a4118c72739596b885f78aaba834f73d82c3d560bc1be"
+    },
+    {
+      "attempt": 2,
+      "evidencePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-iphone-ui-02",
+      "startedAt": "2026-12-10T16:09:37.113274+00:00",
+      "endedAt": "2026-12-10T16:10:37.878497+00:00",
+      "outcome": "FAILED",
+      "observedCompletedTestBodies": 0,
+      "aggregateCounts": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "result": "unknown"
+      },
+      "classification": "INVALID_RUNNER_OPTION_BEFORE_TEST_EXECUTION",
+      "explanation": "Warm boot succeeded16s. xcodebuild rejected -test-iterations1, which requires a value greater than1. The invalid optional flag was removed only for attempt03.",
+      "resultSHA256": "3021008956d1e512aa0a0f81c3bddadd2f309f8f93a76cebb70202921b903de3",
+      "runnerSHA256": "071bef21b1063489c662e32b6e7a5901aa2def2ead9462152cbb4b4c64c14a0e",
+      "physicalClosureSHA256": "3564cc652987f619bce566f9e7417c5f5c18716c65391307d2fe5cb32533cb4b",
+      "shutdownSHA256": "0aac2ae265ac55dbd73483fdead851656e122946c7f30d22c4584ef2f5b1d73d"
+    },
+    {
+      "attempt": 3,
+      "evidencePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-iphone-ui-03",
+      "startedAt": "2026-12-10T16:21:49.856914+00:00",
+      "endedAt": "2026-12-10T16:36:58.986933+00:00",
+      "outcome": "FAILED",
+      "observedCompletedTestBodies": 0,
+      "aggregateCounts": null,
+      "classification": "HARNESS_OBSERVATION_FAILURE_DURING_XCTEST_STARTUP",
+      "explanation": "Uncaught10s ps observation timeout raised inside own command monitor; command exception handler terminated only its owned UI process group, then finally shut down retained simulator",
+      "actualUiCommand": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+        "--project",
+        "Notebook",
+        "--profile",
+        "ios-simulator-sync-quality-d2f85ca0",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "--need-gib",
+        "2",
+        "--margin-gib",
+        "1",
+        "--",
+        "-xctestrun",
+        "/Users/m1/caches/managed/derived/6397f6f78bc13200cd8af988/Build/Products/NotebookUITests_iphonesimulator27.0-arm64-x86_64.xctestrun",
+        "-destination",
+        "platform=iOS Simulator,id=B6AEB010-575C-40AD-AB42-30DC6919A63B",
+        "-parallel-testing-enabled",
+        "NO",
+        "-maximum-concurrent-test-simulator-destinations",
+        "1",
+        "-test-timeouts-enabled",
+        "YES",
+        "-default-test-execution-time-allowance",
+        "240",
+        "-maximum-test-execution-time-allowance",
+        "300",
+        "-resultBundlePath",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-iphone-ui-03/result.xcresult",
+        "-only-testing:NotebookUITests/NotesSyncWave3UITests/testEnglishSettingsAndCommittedProgress",
+        "-only-testing:NotebookUITests/NotesSyncWave3UITests/testHebrewSettingsAndRecoveryControls",
+        "-only-testing:NotebookUITests/HebrewLocalizationUITests/testMixedHebrewEnglishNoteSurvivesEditingAndReopening",
+        "-only-testing:NotebookUITests/ShortcutsDiscoveryUITests/testSyncActionIsDiscoverableInSystemEditor",
+        "test-without-building"
+      ],
+      "resultSHA256": "b5f53f74df197f48b89349d43b4cf0570107e74b8a675787f1de944f903411cd",
+      "runnerSHA256": "6380cc8688ecbbe086213c1b6e829cd535906033b96041d21cf46915b0bff755",
+      "uiLogSHA256": "c445a06c9a1c9b4d4a0abf065758e1597f71d17126f6f3b5b4b127c1feba873b",
+      "physicalClosureSHA256": "c906b3499c0aa266f26fbef9e46b1ab6094e0741c9974220748b95472b0b72c8",
+      "postmortemSummarySHA256": "156bd39e09dfa010aa54c7678f52442b3926105a22e1c15d3bf9565f7eaa79d7"
+    }
+  ],
+  "attempt03FailureClassification": {
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+    "owner": "/root/native_quality",
+    "at": "2026-12-10T16:42:53.854591+00:00",
+    "classification": "HARNESS_OBSERVATION_FAILURE_DURING_XCTEST_STARTUP",
+    "observedCompletedTestBodies": 0,
+    "xcresultAggregateCounts": null,
+    "xcresultAggregateCountsReason": "Postmortem xcresulttool exit64: incomplete bundle, Info.plist missing; do not fabricate counts",
+    "selectedOriginalTests": [
+      "NotebookUITests/NotesSyncWave3UITests/testEnglishSettingsAndCommittedProgress",
+      "NotebookUITests/NotesSyncWave3UITests/testHebrewSettingsAndRecoveryControls",
+      "NotebookUITests/HebrewLocalizationUITests/testMixedHebrewEnglishNoteSurvivesEditingAndReopening",
+      "NotebookUITests/ShortcutsDiscoveryUITests/testSyncActionIsDiscoverableInSystemEditor"
+    ],
+    "bootSucceeded": true,
+    "bootStatusExitCode": 0,
+    "primaryObservedFailure": "Command '['/bin/ps', '-axo', 'pid=,ppid=,pgid=,rss=,etime=,comm=']' timed out after 10 seconds",
+    "mechanism": "Uncaught10s ps observation timeout raised inside own command monitor; command exception handler terminated only its owned UI process group, then finally shut down retained simulator",
+    "notAnObservedProductAssertionFailure": true,
+    "uiCommandFinalExitCode": null,
+    "uiCommandFinalExitCodeReason": "Monitor raised before ui-RESULT could be written; raw log preserves BUILD INTERRUPTED",
+    "deadlineReachedClaimed": false,
+    "authCorrelation": "Old SecurityAgent30855 was canceled by its assigned owner in the same interval; no causal relationship to ps timeout or preceding stalled XCTest startup is proven",
+    "rawResultSHA256": "b5f53f74df197f48b89349d43b4cf0570107e74b8a675787f1de944f903411cd",
+    "uiLogSHA256": "c445a06c9a1c9b4d4a0abf065758e1597f71d17126f6f3b5b4b127c1feba873b",
+    "runnerSHA256": "6380cc8688ecbbe086213c1b6e829cd535906033b96041d21cf46915b0bff755",
+    "physicalClosureSHA256": "c906b3499c0aa266f26fbef9e46b1ab6094e0741c9974220748b95472b0b72c8",
+    "postmortemSummarySHA256": "156bd39e09dfa010aa54c7678f52442b3926105a22e1c15d3bf9565f7eaa79d7",
+    "sourceMismatchesAfter": [],
+    "productMismatchesAfter": [],
+    "releaseGate": "OPEN",
+    "successorPolicy": "No additional iPhone retry; preserve device data, sequential isolated Mac phase after resource allocation",
+    "uiLogContainsTestCaseLines": false
+  },
+  "physicalClosure": {
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "owner": "/root/native_quality",
+    "at": "2026-12-10T16:40:26.955498+00:00",
+    "runnerTerminal": {
+      "outcome": "FAILED",
+      "error": "Command '['/bin/ps', '-axo', 'pid=,ppid=,pgid=,rss=,etime=,comm=']' timed out after 10 seconds",
+      "endedAt": "2026-12-10T16:36:58.986933+00:00",
+      "resultSHA256": "b5f53f74df197f48b89349d43b4cf0570107e74b8a675787f1de944f903411cd"
+    },
+    "knownPIDs": [
+      98312,
+      98314,
+      98408,
+      98505,
+      98623,
+      98676,
+      98754,
+      98783,
+      98936
+    ],
+    "knownPGIDs": [
+      98314,
+      98408,
+      98505,
+      98623,
+      98676,
+      98754,
+      98783,
+      98936
+    ],
+    "externalSamples": [
+      {
+        "at": "2026-12-10T16:40:13.860655+00:00",
+        "knownLivePIDs": [],
+        "knownLivePGIDs": [],
+        "scopedPs": {
+          "exitCode": 1,
+          "stdout": "  PID  PPID  PGID STAT STARTED                      COMM\n",
+          "stderr": ""
+        }
+      },
+      {
+        "at": "2026-12-10T16:40:18.980533+00:00",
+        "knownLivePIDs": [],
+        "knownLivePGIDs": [],
+        "scopedPs": {
+          "exitCode": 1,
+          "stdout": "  PID  PPID  PGID STAT STARTED                      COMM\n",
+          "stderr": ""
+        }
+      }
+    ],
+    "sourceOperationLock": "FREE",
+    "deviceReadback": {
+      "exitCode": 0,
+      "devices": [
+        {
+          "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/B6AEB010-575C-40AD-AB42-30DC6919A63B/data",
+          "dataPathSize": 536150016,
+          "logPath": "/Users/m1/Library/Logs/CoreSimulator/B6AEB010-575C-40AD-AB42-30DC6919A63B",
+          "udid": "B6AEB010-575C-40AD-AB42-30DC6919A63B",
+          "lastUsedAt": "2026-12-10T16:21:53Z",
+          "isAvailable": true,
+          "logPathSize": 237568,
+          "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+          "state": "Shutdown",
+          "name": "Notebook-PRO02-Sync-iPhone-d2f85ca0"
+        }
+      ],
+      "stderr": ""
+    },
+    "deviceShutdownSHA256": "76218be2f67c1e74e19edf72cc061cbcf856e2e8522e6884335400351018585e",
+    "sourceMismatchesAfter": [],
+    "productMismatchesAfter": [],
+    "dataPreserved": true,
+    "outcome": "CLOSED"
+  },
+  "localArchive": {
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "at": "2026-12-10T16:43:53.798378+00:00",
+    "archive": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/iphone-ui-evidence-archive/notebook-iphone-ui-attempts01-03-f0b1de97-d2f85ca0.tar.gz",
+    "archiveBytes": 134684,
+    "archiveSHA256": "4d6f7982054d5768172734ebcd391b72a4c23490b0df2fd8d0363a38e495a274",
+    "manifestSHA256": "e6c2ee725f095c4f013930eb5bed94a9ccdd4e21858d19cf35cdd8edf078c3c6",
+    "fileCount": 124,
+    "logicalBytes": 758130,
+    "restorePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/iphone-ui-evidence-archive/local-restore-verification",
+    "verifiedFields": [
+      "bytes",
+      "SHA256",
+      "mode",
+      "mtimeNs",
+      "symlinkTarget"
+    ],
+    "mismatches": [],
+    "outcome": "PASS",
+    "uiAcceptanceGate": "OPEN",
+    "encryptedRemoteArchiveGate": "OPEN_QUOTA_BLOCKED_NO_NEW_REQUEST",
+    "remoteUploadOrRestoreClaimed": false
+  },
+  "gcpMirror": {
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "at": "2026-12-10T16:45:26.260513+00:00",
+    "mirrorPath": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/notebook-iphone-ui-attempts01-03-f0b1de97-d2f85ca0.tar.gz",
+    "bytes": 134684,
+    "sha256": "4d6f7982054d5768172734ebcd391b72a4c23490b0df2fd8d0363a38e495a274",
+    "manifestPath": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/IPHONE-UI-ARCHIVE-MANIFEST.json",
+    "manifestSHA256": "e6c2ee725f095c4f013930eb5bed94a9ccdd4e21858d19cf35cdd8edf078c3c6",
+    "fileCountInArchive": 124,
+    "localMacFreshRestore": "PASS bytes/SHA256/mode/mtimeNs/symlinkTarget",
+    "gcpReadback": "PASS",
+    "uiAcceptanceGate": "OPEN",
+    "encryptedArchiveStatus": "OPEN_QUOTA_BLOCKED",
+    "remoteEncryptedRestoreClaimed": false,
+    "receiptSHA256": "ad4bb5742dcab36b0e0b9a6213002c5fbec113d03990231666f4b4ca431ed925"
+  },
+  "encryptedArchiveGate": "OPEN_QUOTA_BLOCKED_NO_REMOTE_UPLOAD_OR_RESTORE_CLAIM",
+  "successor": {
+    "additionalIPhoneRetryAuthorized": false,
+    "nextPhase": "Sequential separately identified macOS QA app only after root resource allocation",
+    "preparedMacRunnerSHA256": "1f33ed6ed2a4731b7677af3fb6868d7532dbfcd7395f5ec0d5e29f29e7728fa7",
+    "monitorRepair": "Scoped own-group ps; two bounded3s attempts; missing observations recorded as null, neverzeroRSS/closure. Originalwall/disk/criticalmemory guards retained."
+  }
+}
