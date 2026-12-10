@@ -340,6 +340,62 @@ final class NotebookTorahSessionTests: XCTestCase {
         XCTAssertEqual(validations, 2, "A retired owner cannot invoke its authority callback again")
     }
 
+    func testQueuedOldHostActionCannotBlockReplacementBeforeTaskStarts() async throws {
+        let storage = ConsumerStorage()
+        let editor = try await editor(storage)
+        let (repository, retiredQuote, currentQuote) = callbackRepository()
+        var authorizations: [(UUID, String)] = []
+        var resumeConsent: CheckedContinuation<Void, Never>?
+        defer { resumeConsent?.resume() }
+        let session = NotebookTorahSession(editor: editor, repository: repository,
+            validateHost: {}, authorizeInsertion: { context, quote in
+                authorizations.append((context.id, quote.canonicalRef))
+                await withCheckedContinuation { resumeConsent = $0 }
+                return true
+            })
+        let retired = try session.present(resolvedSource: selection)
+        let retiredActions = session.hostActions()
+        XCTAssertNotNil(retiredActions.onInsertSegment)
+        retiredActions.onInsertSegment?(retiredQuote)
+
+        // No suspension occurs between A's real callback and B's admission.
+        // A owns a pending task but has not entered the native write.
+        let current = try session.present(resolvedSource: selection)
+        let currentActions = session.hostActions()
+        XCTAssertNotEqual(retired.id, current.id)
+        XCTAssertNotNil(currentActions.onInsertSegment)
+        currentActions.onInsertSegment?(currentQuote)
+        currentActions.onInsertSegment?(retiredQuote)
+        XCTAssertTrue(authorizations.isEmpty)
+        try await untilCallback { resumeConsent != nil }
+        XCTAssertEqual(authorizations.count, 1)
+        XCTAssertEqual(authorizations.first?.0, current.id)
+        XCTAssertEqual(authorizations.first?.1, "book:1:1")
+        XCTAssertEqual(editor.source, storage.current.source)
+        XCTAssertNil(session.lastInsertion)
+
+        // Once the genuine current write awaits consent, its original guard
+        // must exclude presentation replacement and repeated callbacks.
+        XCTAssertThrowsError(try session.present(resolvedSource: selection)) {
+            XCTAssertEqual($0 as? NotebookTorahFailure, .busy)
+        }
+        currentActions.onInsertSegment?(retiredQuote)
+        retiredActions.onInsertSegment?(retiredQuote)
+        let consent = resumeConsent
+        resumeConsent = nil
+        consent?.resume()
+        try await untilCallback { session.lastInsertion != nil || session.lastFailure != nil }
+
+        XCTAssertEqual(authorizations.count, 1)
+        XCTAssertEqual(session.lastInsertion?.context.id, current.id)
+        XCTAssertEqual(session.lastInsertion?.source.canonicalRef, "book:1:1")
+        XCTAssertEqual(Array(editor.source.utf8), Array("שלום 😀 והארץ\n(בראשית א ב) end".utf8))
+        XCTAssertTrue(editor.hasUnsavedChanges)
+        XCTAssertEqual(storage.saves, 0, "The original action returns one native draft, not a durable receipt")
+        XCTAssertNil(session.lastFailure)
+        XCTAssertNil(session.selection)
+    }
+
     private func untilCallback(_ condition: () -> Bool,
                                file: StaticString = #filePath, line: UInt = #line) async throws {
         let deadline = Date().addingTimeInterval(5)

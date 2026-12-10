@@ -59,6 +59,7 @@ public final class NotebookTorahSession {
     @ObservationIgnored private var capture: Capture?
     @ObservationIgnored private var insertionTask: Task<Void, Never>?
     @ObservationIgnored private var insertionActionID: UUID?
+    @ObservationIgnored private var insertionTaskContextID: UUID?
     private var isRetired = false
     private var isInserting = false
 
@@ -183,16 +184,29 @@ public final class NotebookTorahSession {
         // No later callback substitutes a newly captured editor context.
         let canInsert = (try? currentContext())?.id == contextID
         let insertion: ((TorahSourceTransfer) -> Void)? = canInsert ? { [weak self] source in
-            guard let self, self.ownsInspector(contextID: contextID, selectionID: selectionID),
-                  self.insertionTask == nil else { return }
+            guard let self, self.ownsInspector(contextID: contextID, selectionID: selectionID) else { return }
+            if self.insertionTask != nil, let pendingContextID = self.insertionTaskContextID,
+               pendingContextID != contextID, !self.isInserting {
+                // A replaced context may still own a task that has not entered
+                // the native write. Retire only that obsolete pending action.
+                let retiredTask = self.insertionTask
+                self.insertionTask = nil
+                self.insertionActionID = nil
+                self.insertionTaskContextID = nil
+                retiredTask?.cancel()
+            }
+            guard self.insertionTask == nil,
+                  self.ownsInspector(contextID: contextID, selectionID: selectionID) else { return }
             let actionID = UUID()
             self.insertionActionID = actionID
+            self.insertionTaskContextID = contextID
             self.insertionTask = Task { @MainActor [weak self] in
                 guard let self else { return }
                 defer {
                     if self.insertionActionID == actionID {
                         self.insertionTask = nil
                         self.insertionActionID = nil
+                        self.insertionTaskContextID = nil
                     }
                 }
                 guard !Task.isCancelled,
