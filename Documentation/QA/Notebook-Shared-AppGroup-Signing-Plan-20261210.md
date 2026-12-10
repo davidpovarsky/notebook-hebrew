@@ -43,3 +43,17 @@ The original signing lane uses team `NA6HPWARQ2`. Current source configuration i
 6. Only after explicit release-owner transfer, accepted source SHAs, applicable native gates and original signer validation, assemble the release candidate and use the original Archive/export/validation/upload flow. Independently verify COMPLETE / VALID / IN_BETA_TESTING membership in the existing internal group **בדיקה**.
 
 No profile or entitlement change in this plan has executed. The separately signed local QA app does not establish shared-container access or distribution readiness. Independent synchronization fixes may proceed through their appropriate release gates without enabling an unready shared transport.
+
+## Original corpus contract received and verified
+
+The original Torah corpus uses an additional, distinct App Group: `group.com.davidpovarsky.itorah`. Root independently read `TorahInspectorKit` at `fc4b0aca347e6ad9f9172231b3f06d0fba184fea`, `Sources/TorahInspectorCore/TorahCorpusAccess.swift`, Git blob `1227d03fd415d124ca60cc18564e8743cb702b8c`. Its `resolveAppGroup` calls the original container URL and fails with `appGroupUnavailable` when unavailable; it has no private fallback.
+
+| Group | Intended Notebook target | Contract and status |
+| --- | --- | --- |
+| `group.com.davidpovarsky.NotebookHebrew` | Main app and existing four extensions, as already configured | Existing installed profiles support this group. Preserve it. |
+| `group.com.itorah.shared` | Future main app only | Original Hanlin bridge source identified; current producer contract/composition and provisioning still pending. |
+| `group.com.davidpovarsky.itorah` | Future main app only | Original Torah corpus path contract independently verified; provisioning, same-host container access and paired native DB/index/provenance acceptance remain open. |
+
+The corpus production paths remain `Otzaria/seforim.db`, `seforim-installation.json`, `Otzaria/Zayit/zayit-search-index`, `zayit-installation.json` and the index metadata file, together with original `.locks` and `corpus-generation-pending.json` fences. The received chain identifies `PinkhaSharedTorahService.appGroup` on Unified Documents `b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599`; that consumer link is a handoff claim until independently reviewed in the final composition.
+
+This is a capability/profile mapping update only. No entitlements, profiles, App IDs, factory/provider activation, credentials or source of authority were changed. Extensions gain no new shared groups without an actual consumer requirement. The original final release-owner transfer is still required before promotion; component owners' acknowledgement of PRO02 coordination does not substitute for that transfer.

@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "reviewedAtUTC": "2026-12-10T19:42:00Z",
+  "componentSourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
+  "evidenceCommitSHA": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+  "acceptedScope": "Original NotebookKit/AppKit controlled-renderer Close/Expand/Return native component; not actual Hanlin runtime or combined product",
+  "rawResults": {
+    "schema": 1,
+    "sourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
+    "outcome": "PASSED",
+    "phase": "complete",
+    "startedAt": "2026-12-10T18:57:57.139511+00:00",
+    "sourceFileCount": 433,
+    "expectedTests": 11,
+    "bootstrap": {
+      "manager": "Aqua",
+      "managerUID": "501",
+      "uid": 501
+    },
+    "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+    "capacityBudget": {
+      "coordinatedAtEpoch": 1796929077.014789,
+      "ownIncrementalBytes": 134217728,
+      "ownTransientBytes": 134217728,
+      "peerRemainingBytes": 4294967296,
+      "operatingSystemMarginBytes": 2147483648
+    },
+    "freeBytesBefore": 9301327872,
+    "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 3584.00M  used = 2618.50M  free = 965.50M  (encrypted)\n",
+    "reusedBuild": {
+      "receipt": "BUILD-RESULT.json",
+      "sha256": "713fd5aa96a5dc28d8d1640c411a56dd102433822929624f94d58c21cab98d21",
+      "buildLogSHA256": "1a938a378e34611039cc8ed767abee157e51112ec7c0e5fde4e5a5fad233132f",
+      "builtTestExecutables": [
+        {
+          "path": "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47/out/Products/Debug/NotebookKitTests.xctest/Contents/MacOS/NotebookKitTests",
+          "sha256": "eca1905b60842e6a2c2dbbee964c36ed9ffbc7ef77a541a18d8d42d744f6a98f",
+          "bytes": 71664896
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": [
+          "/usr/bin/swift",
+          "test",
+          "--jobs",
+          "2",
+          "--package-path",
+          "/Users/m1/builds/notebook-miniapp-close-010da439/source/Packages/NotebookKit",
+          "--scratch-path",
+          "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47",
+          "--cache-path",
+          "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+          "--disable-automatic-resolution",
+          "--skip-update",
+          "list",
+          "--skip-build"
+        ],
+        "log": "test-list.log",
+        "exitCode": 0,
+        "seconds": 8.515053582843393,
+        "sha256": "3390884877f3545e72b5fac070a4d65553e3cc7065b0f615b16ed7fdc603c90f"
+      },
+      {
+        "command": [
+          "/usr/bin/swift",
+          "test",
+          "--jobs",
+          "2",
+          "--package-path",
+          "/Users/m1/builds/notebook-miniapp-close-010da439/source/Packages/NotebookKit",
+          "--scratch-path",
+          "/Users/m1/caches/managed/derived/55bc72f51ba5154daa176d47",
+          "--cache-path",
+          "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+          "--disable-automatic-resolution",
+          "--skip-update",
+          "--skip-build",
+          "--filter",
+          "NotebookEmbeddedContentCloseTests"
+        ],
+        "log": "native.log",
+        "exitCode": 0,
+        "seconds": 9.999127167044207,
+        "sha256": "02c1d9475ebf76dc8f12db7ea5ba30d75e54f4b069759927bc655c1c0ece7d57"
+      }
+    ],
+    "selectedTests": [
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testClosePreservesSavedInstanceAndReleasesCapacityForReopen",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testExpandCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testHeldNativeWriteKeepsTheStagedRendererUntilDurableRetry",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedExpandKeepsTheCurrentRendererAndCanRetryItsOriginalInput",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedInputKeepsTheSameActiveRendererUntilSuccessfulRetry",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCleanupCannotOverwriteASynchronouslyReopenedPresentationOrItsStatus",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeAnAuthoritativeReplacementRenderer",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeSameIdentityInANewBinding",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSynchronousReopenDuringCleanupIsNotOverwrittenByRetiredClose"
+    ],
+    "caseResults": {
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts": [
+        "passed"
+      ],
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testClosePreservesSavedInstanceAndReleasesCapacityForReopen": [
+        "passed"
+      ],
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testExpandCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts": [
+        "passed"
+      ],
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testHeldNativeWriteKeepsTheStagedRendererUntilDurableRetry": [
+        "passed"
+      ],
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedExpandKeepsTheCurrentRendererAndCanRetryItsOriginalInput": [
+        "passed"
+      ],
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedInputKeepsTheSameActiveRendererUntilSuccessfulRetry": [
+        "passed"
+      ],
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCleanupCannotOverwriteASynchronouslyReopenedPresentationOrItsStatus": [
+        "passed"
+      ],
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts": [
+        "passed"
+      ],
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeAnAuthoritativeReplacementRenderer": [
+        "passed"
+      ],
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeSameIdentityInANewBinding": [
+        "passed"
+      ],
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSynchronousReopenDuringCleanupIsNotOverwrittenByRetiredClose": [
+        "passed"
+      ]
+    },
+    "missingOrFailed": [],
+    "unexpectedCases": [],
+    "nativeExitCode": 0,
+    "testCountPassed": 11,
+    "summaries": [
+      "\t Executed 11 tests, with 0 failures (0 unexpected) in 2.537 (2.538) seconds",
+      "\t Executed 11 tests, with 0 failures (0 unexpected) in 2.537 (2.539) seconds",
+      "\t Executed 11 tests, with 0 failures (0 unexpected) in 2.537 (2.541) seconds"
+    ],
+    "nativeLogSHA256": "02c1d9475ebf76dc8f12db7ea5ba30d75e54f4b069759927bc655c1c0ece7d57",
+    "sourceMismatches": [],
+    "endedAt": "2026-12-10T18:58:16.281999+00:00",
+    "freeBytesAfter": 9299927040
+  },
+  "physicalClosure": {
+    "at": "2026-12-10T19:00:03.357258+00:00",
+    "state": "PHYSICALLY_CLOSED",
+    "sourceSHA": "b032809446cb046d011f75062256b1eb9068168a",
+    "sourceFileCount": 433,
+    "nativePassed": 11,
+    "nativeFailed": 0,
+    "selectedCases": [
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testClosePreservesSavedInstanceAndReleasesCapacityForReopen",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testExpandCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testHeldNativeWriteKeepsTheStagedRendererUntilDurableRetry",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedExpandKeepsTheCurrentRendererAndCanRetryItsOriginalInput",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedInputKeepsTheSameActiveRendererUntilSuccessfulRetry",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCleanupCannotOverwriteASynchronouslyReopenedPresentationOrItsStatus",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeAnAuthoritativeReplacementRenderer",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeSameIdentityInANewBinding",
+      "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSynchronousReopenDuringCleanupIsNotOverwrittenByRetiredClose"
+    ],
+    "samples": [
+      {
+        "at": "2026-12-10T19:00:02.192387+00:00",
+        "matches": []
+      },
+      {
+        "at": "2026-12-10T19:00:03.348283+00:00",
+        "matches": []
+      }
+    ],
+    "services": [
+      {
+        "label": "com.notebook.qa.1e6.close11-b032809-mac1-build-02",
+        "exit": 0,
+        "stateFields": [
+          "active count = 0",
+          "state = not running",
+          "last exit code = 0",
+          "state = active",
+          "active count = 1",
+          "state = active",
+          "active count = 1"
+        ],
+        "hasPID": false
+      },
+      {
+        "label": "com.notebook.qa.1e6.close11-b032809-mac1-test-02",
+        "exit": 0,
+        "stateFields": [
+          "active count = 0",
+          "state = not running",
+          "last exit code = 0",
+          "state = active",
+          "active count = 1",
+          "state = active",
+          "active count = 1"
+        ],
+        "hasPID": false
+      }
+    ],
+    "lock": "FREE",
+    "sourceUnchanged": true,
+    "resultSHA256": "246a9eca7717bb06bc758dcd512b2c0c60c91e2e85c4cd55221878a26e4149ab",
+    "nativeLogSHA256": "02c1d9475ebf76dc8f12db7ea5ba30d75e54f4b069759927bc655c1c0ece7d57",
+    "buildResultSHA256": "713fd5aa96a5dc28d8d1640c411a56dd102433822929624f94d58c21cab98d21"
+  },
+  "hashes": {
+    "README.md": "ecc204596d657263715bf56e188215e875791c1e0bbe647a83428d8fd3e60c59",
+    "ACCEPTANCE-READBACK.json": "d332947f0439afd7cc813e7c9446476976d6cb3aafac704a32f79048641fcd84",
+    "raw/RESULT.json": "246a9eca7717bb06bc758dcd512b2c0c60c91e2e85c4cd55221878a26e4149ab",
+    "raw/NATIVE-PHYSICAL-CLOSURE.json": "9f95662b7aa74e38f3ac79479790abfdd52cc47e9384f9f62b32a1beacd63b6c",
+    "raw/native.log": "02c1d9475ebf76dc8f12db7ea5ba30d75e54f4b069759927bc655c1c0ece7d57"
+  },
+  "sourceMergedIntoPRO02": false,
+  "openGates": [
+    "Original Hanlin native59",
+    "Mounted14",
+    "Final Torah Session15 and UIKit Workspace11",
+    "Current shared producer/factory contract",
+    "Combined compiler/native/visual",
+    "Explicit original Notebook release-owner handoff"
+  ]
+}
