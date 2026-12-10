@@ -111,3 +111,7 @@ Full mirror:
 This does not claim a new encrypted remote archive upload. The previously failed native49 multi-file CLI sink and this Save-picker attempt remain separate retained failures. A separately authored native single-ZIP sink is a distinct pending experiment and requires its own actual native gates; this record does not authorize or claim a replay.
 
 The approved read-only comparison30 of p67 is also separate. Its purpose is to observe native whole-Note versus explicit Body-property Markdown and Match results. It cannot change or relabel the preserved v4 one-Create/no-Append result.
+
+## Subsequent distinct experiment
+
+The separately named [ZIP55 experiment](Notebook-Notes-Native-ZIP55-20261210.md) also timed out without retained bytes and was physically closed. Export61 was not replayed. The separate [comparison30 and Append67 results](Notebook-Notes-Native-Comparison-Append-20261210.md) concern only the Probe note and do not qualify WebArchive export.
