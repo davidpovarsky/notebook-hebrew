@@ -1,0 +1,140 @@
+{
+  "startedAt": "2026-12-10T21:05:03.912318+00:00",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "status": "ORIGINAL_AX_BODY_VERIFIED_READONLY",
+  "controllerPID": 27795,
+  "controllerPGID": 27793,
+  "runnerSHA256": "603320c68ead818b5ec83585c268923672d4ce5144354cbc19ef4f9032119eec",
+  "frozenBaseSHA256": "f2663e2abb31df122a83963c9eecd3dd6edbf735a7a2e7b387390b83f5968890",
+  "route": "Original Sentinel -> launchctl asuser501 -> sudo m1",
+  "wallSeconds": 120,
+  "activeSeconds": 80,
+  "closureReserveSeconds": 40,
+  "oneOpenDispatched": true,
+  "edits": 0,
+  "saves": 0,
+  "recoveryCycles": 0,
+  "libraryHashesBefore": {
+    "recovery-he.md": "f32b65f54da1830e4a72a80059d63794f2b5a149ffcc503496554bfbbb737705",
+    "recovery-en.md": "2a57191d9975f13e4ca3e5092a39721a76ee3690fe60ca8e9f834bff3ed91f19"
+  },
+  "actualAXTrustBeforeAppLaunch": {
+    "axTrusted": true
+  },
+  "appPID": 27867,
+  "stateBeforeBodyRead": {
+    "pid": 27867,
+    "bundle": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "executable": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app/Contents/MacOS/Notebook",
+    "hidden": false,
+    "frontmostPID": 27867,
+    "windows": [
+      {
+        "kCGWindowName": "recovery-he",
+        "kCGWindowLayer": 0,
+        "kCGWindowMemoryUsage": 2432,
+        "kCGWindowIsOnscreen": true,
+        "kCGWindowSharingState": 1,
+        "kCGWindowOwnerPID": 27867,
+        "kCGWindowOwnerName": "מחברת",
+        "kCGWindowNumber": 210,
+        "kCGWindowStoreType": 1,
+        "kCGWindowBounds": {
+          "X": 200,
+          "Height": 760,
+          "Y": 160,
+          "Width": 1160
+        },
+        "kCGWindowAlpha": 1
+      }
+    ]
+  },
+  "screenshotBeforeBodyRead": {
+    "at": "2026-12-10T21:05:07.155103+00:00",
+    "window": {
+      "kCGWindowName": "recovery-he",
+      "kCGWindowLayer": 0,
+      "kCGWindowMemoryUsage": 2432,
+      "kCGWindowIsOnscreen": true,
+      "kCGWindowSharingState": 1,
+      "kCGWindowOwnerPID": 27867,
+      "kCGWindowOwnerName": "מחברת",
+      "kCGWindowNumber": 210,
+      "kCGWindowStoreType": 1,
+      "kCGWindowBounds": {
+        "X": 200,
+        "Height": 760,
+        "Y": 160,
+        "Width": 1160
+      },
+      "kCGWindowAlpha": 1
+    },
+    "rc": 0,
+    "out": "",
+    "err": "",
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-readiness-trusted-01/attempt-01/OWNED-WINDOW-BEFORE-AX.png",
+    "bytes": 93185,
+    "sha256": "50e12364b30001f46231253ba5d59c7b2aa29b7c68a4a36ef4d6f2b710d6ec0b"
+  },
+  "originalSystemEventsAX": {
+    "rc": 0,
+    "out": "# בדיקת התאוששות\n\nנתונים סינתטיים בלבד. Seed 202612100402.\n\n",
+    "err": "",
+    "exactBody": true
+  },
+  "endedAt": "2026-12-10T21:05:09.901527+00:00",
+  "elapsedSeconds": 5.989565499999999,
+  "observedAppPIDs": [
+    27867
+  ],
+  "physicalScopeClosure": {
+    "startedAt": "2026-12-10T21:05:07.693807+00:00",
+    "launchWasIssued": true,
+    "rediscoveries": [
+      {
+        "at": "2026-12-10T21:05:07.792768+00:00",
+        "apps": [
+          {
+            "pid": 27867,
+            "ppid": 1,
+            "rssBytes": 175177728,
+            "args": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app/Contents/MacOS/Notebook -NotebookLibrary /Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-recovery-03-5f215a58/library -NotebookDemo NO -NotebookDemoExport NO -AppleLanguages (he) -AppleLocale he_IL -debugCommandFile /Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-readiness-trusted-01/commands.txt"
+          }
+        ]
+      }
+    ],
+    "normalRequests": [
+      {
+        "pid": 27867,
+        "closed": true
+      }
+    ],
+    "physicalChecks": [
+      {
+        "at": "2026-12-10T21:05:08.772136+00:00",
+        "exactScope": [],
+        "knownPIDsStillPresent": [],
+        "priorPIDsNowOutsideOwnedScope": []
+      },
+      {
+        "at": "2026-12-10T21:05:09.401132+00:00",
+        "exactScope": [],
+        "knownPIDsStillPresent": [],
+        "priorPIDsNowOutsideOwnedScope": []
+      }
+    ],
+    "physicallyClosed": true,
+    "endedAt": "2026-12-10T21:05:09.901359+00:00"
+  },
+  "peakObservedCombinedRSSBytes": 253116416,
+  "resourceGuardReason": null,
+  "libraryHashesAfter": {
+    "recovery-he.md": "f32b65f54da1830e4a72a80059d63794f2b5a149ffcc503496554bfbbb737705",
+    "recovery-en.md": "2a57191d9975f13e4ca3e5092a39721a76ee3690fe60ca8e9f834bff3ed91f19"
+  },
+  "fullAppMembersExactAfter": true,
+  "commandLog": "window \"מחברת\" id=main\nwindow \"recovery-he\" id=main\nseen: |בדיקת התאוששות  text: # בדיקת התאוששות  caret 0 marks shown tag none typedHeading none folding false editingTitle false\n",
+  "noRecoveryOrSoakCredit": true,
+  "libraryUnchanged": true,
+  "sourceFilesExactAfter": true
+}
