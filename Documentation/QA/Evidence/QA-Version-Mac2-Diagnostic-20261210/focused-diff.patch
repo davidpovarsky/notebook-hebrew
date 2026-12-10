@@ -1,0 +1,51 @@
+--- c9750284/sign-qa-version-copy.py
++++ mac2/sign-qa-version-copy-mac2.py
+@@ -1,7 +1,7 @@
+ import os, pathlib, json, plistlib, subprocess, hashlib, datetime, time, signal, stat, re, resource
+ ROOT=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0')
+-SRC=ROOT/'mac-qa-artifact-from-mac2-01/verified/Notebook.app'
+-OUT=ROOT/'qa-team-signature-02'
++SRC=ROOT/'mac-qa-artifact-01/fresh-restore-verification/Notebook.app'
++OUT=ROOT/'qa-team-signature-mac2-02'
+ APP=OUT/'Notebook.app'
+ BUNDLE='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ TEAM='NA6HPWARQ2'
+@@ -34,7 +34,7 @@
+ def entitlements(p):
+     a,b=call(['/usr/bin/codesign','--display','--entitlements','-','--xml',str(p)])
+     return plistlib.loads(a.encode()) if a.strip() else {}
+-assert os.getuid()==501 and os.uname().nodename=='109bcd84-6a7a-475f-9c53-0cf427912d04'
++assert os.getuid()==501 and os.uname().nodename=='b9c3396a-d75c-4700-870e-9cb7387c97ae'
+ identity=os.environ.get('APPLE_CODESIGN_SHA1','')
+ assert re.fullmatch('[0-9a-fA-F]{40}',identity),'Existing identity variable not available'
+ processes=[]
+@@ -51,9 +51,6 @@
+ assert identity.lower() in valid.lower() and TEAM in valid and 'Apple Distribution' in valid
+ call(['/usr/bin/codesign','--verify','--deep','--strict','--verbose=2',str(SRC)])
+ before=inventory(SRC)
+-previous_app=ROOT/'qa-team-signature-01/Notebook.app'
+-assert previous_app.is_dir(),'Preserved signed copy01 is unavailable'
+-previous_inventory=inventory(previous_app)
+ OUT.mkdir(exist_ok=True)
+ record={'schema':1,'startedAt':now(),'controllerPID':os.getpid(),'sourceSHA':SOURCE,'sourceApp':str(SRC),'outputApp':str(APP),'bundleIdentifier':BUNDLE,'version':MARKETING_VERSION+'/'+NEW_BUILD,'sourceVersion':MARKETING_VERSION+'/'+OLD_BUILD,'diagnosticState':'QA version-selection hypothesis only','expectedTeamIdentifier':TEAM,'signingIdentityKind':'existing authorized Apple Distribution','keychainChanged':False,'profilesChanged':False,'productOrSDKSourceChanged':False,'appLaunched':False,'admission':{'freeBytes':free,'pressure':pressure,'freeMemoryPercent':pct,'newDiskForecast':201326592,'rssForecast':268435456},'sourceInventoryBefore':before,'commands':[]}
+ (OUT/'START.json').write_text(json.dumps(record,indent=2)+'\n')
+@@ -115,8 +112,8 @@
+         identities.append({'path':str(p.relative_to(APP)),'team':TEAM,'strictVerification':True})
+     after=inventory(APP)
+     assert {n:after[n] for n in metadata}==metadata,'App Intents metadata changed'
+-    assert inventory(SRC)==before,'Original source app changed'
+-    assert inventory(previous_app)==previous_inventory,'Preserved signed copy01 changed'
++    source_inventory_after=inventory(SRC)
++    assert source_inventory_after==before,'Original source app changed'
+     final_info=plistlib.loads(ip.read_bytes())
+     assert {k:v for k,v in final_info.items() if k not in ('CFBundleName','CFBundleDisplayName','CFBundleVersion')}=={k:v for k,v in original_info.items() if k not in ('CFBundleName','CFBundleDisplayName','CFBundleVersion')}
+     for entry in version_changes:
+@@ -124,7 +121,7 @@
+         assert str(final['CFBundleVersion'])==NEW_BUILD and str(final['CFBundleShortVersionString'])==MARKETING_VERSION
+         assert sha(APP/entry['path'])==entry['derivedInfoSHA256'],'Bundle metadata changed during signing'
+     changed=[n for n in sorted(set(before)|set(after)) if before.get(n)!=after.get(n)]
+-    record.update({'status':'PASS','identityChecks':identities,'entitlementsUnchanged':True,'appIntentsMetadataUnchanged':True,'sourceAppUnchanged':True,'displayName':final_info['CFBundleDisplayName'],'versionChanges':version_changes,'versionChangedPaths':VERSION_PATHS,'marketingVersionsUnchanged':True,'oldAndOriginalCopiesPreserved':True,'previousSignedCopyPath':str(previous_app),'previousSignedCopyInventorySHA256':hashlib.sha256(json.dumps(previous_inventory,sort_keys=True,separators=(',',':')).encode()).hexdigest(),'changedResourceNames':changed_names,'changedPaths':changed,'outputInventory':after,'scope':'Local QA build-version selection diagnostic only; no runtime, release, App Group or profile acceptance'})
++    record.update({'status':'PASS','identityChecks':identities,'entitlementsUnchanged':True,'appIntentsMetadataUnchanged':True,'sourceAppUnchanged':True,'displayName':final_info['CFBundleDisplayName'],'versionChanges':version_changes,'versionChangedPaths':VERSION_PATHS,'marketingVersionsUnchanged':True,'localOriginalCopyPreserved':True,'sourceInventoryAfter':source_inventory_after,'changedResourceNames':changed_names,'changedPaths':changed,'outputInventory':after,'scope':'Local QA build-version selection diagnostic only; no runtime, release, App Group or profile acceptance'})
+ except BaseException as e:
+     record.update({'status':'FAILED','error':type(e).__name__+': '+str(e)})
+     raise

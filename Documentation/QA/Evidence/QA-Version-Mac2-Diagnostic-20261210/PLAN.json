@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "state": "PREPARED_NOT_EXECUTED",
+  "preparedAt": "2026-12-10T20:16:02.758434+00:00",
+  "sourceHelperPath": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Documentation/QA/Evidence/QA-Version-Diagnostic-20261210/sign-qa-version-copy.py",
+  "sourceHelperSHA256": "c9750284e02d7e44fbc39a95d5f644e8e785c56f1ce01e927a97447c3240cf55",
+  "preparedHelperPath": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Documentation/QA/Evidence/QA-Version-Mac2-Diagnostic-20261210/sign-qa-version-copy-mac2.py",
+  "preparedHelperSHA256": "546dc93541e94d216f82f16ce83fbe5447652cf5eaf16629db9ac696019230b6",
+  "reviewDiffSHA256": "506037e690dec01b5da2122c8e8bcd27d758c7ec636eb72a83b84c5f9ab8c2f2",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "sourceApp": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app",
+  "outputNamespace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-02",
+  "hostnamePin": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "uid": 501,
+  "bundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+  "displayName": "Notebook Sync QA d2f85ca0",
+  "oldBuild": "2026120702",
+  "newDerivedBuild": "2026121001",
+  "marketingVersion": "1.5.2",
+  "exactVersionChangedPaths": [
+    "Contents/Info.plist",
+    "Contents/PlugIns/NotebookQuickLook.appex/Contents/Info.plist",
+    "Contents/PlugIns/NotebookShare.appex/Contents/Info.plist",
+    "Contents/PlugIns/NotebookThumbnail.appex/Contents/Info.plist",
+    "Contents/PlugIns/NotebookWidgets.appex/Contents/Info.plist"
+  ],
+  "originalInfoPins": {
+    "Contents/Info.plist": "a4ad75820d87e95d46fc72386bbd3c9f38cc057f2ae819d4bca7b34bc7e61a7b",
+    "Contents/PlugIns/NotebookQuickLook.appex/Contents/Info.plist": "d6c7fe8ce7dff2578cffe9716e24608defbb0cdfbcabc76233d382d51e5dd0d5",
+    "Contents/PlugIns/NotebookShare.appex/Contents/Info.plist": "7261676da79386b4767e4221e05a8885a7c5816f647b313fdf7c6a11e9acff8a",
+    "Contents/PlugIns/NotebookThumbnail.appex/Contents/Info.plist": "33ea19094c98a92d2cdda376d148c3fb24ff55a80e881a86962753bffd7fabdd",
+    "Contents/PlugIns/NotebookWidgets.appex/Contents/Info.plist": "ee9f813aa1e9ca9583c329003a80e5df08b13925539e2cd7c498968346e37569"
+  },
+  "resourcePlan": {
+    "newDiskBytes": 201326592,
+    "rssBytes": 268435456,
+    "outerDeadlineSeconds": 250,
+    "requiresFreshRootAdmission": true,
+    "innerSigningDeadlineSeconds": 180,
+    "existingDiskFloorBytes": 8791261184,
+    "existingMinimumFreeMemoryPercent": 28,
+    "existingMaximumPressureExclusive": 4
+  },
+  "scopeChanges": [
+    "Mac2 hostname pin",
+    "Local original verified Mac2 source path",
+    "Distinct Mac2 output namespace",
+    "Remove Mac1-only signed-copy01 assertions and receipt claims",
+    "Record actual local source inventory after signing and compare with original inventory before signing"
+  ],
+  "preserved": [
+    "All original functions and subprocess mechanisms",
+    "Original uid/signing identity/keychain mechanism",
+    "All five source Info.plist hash pins and exact version path set",
+    "App Intents metadata byte identity",
+    "Entitlements and strict signature verification",
+    "Marketing version1.5.2 and QA bundle ID",
+    "Local original source app before/after inventory equality",
+    "Production source, profile and build number remain outside scope"
+  ],
+  "review": {
+    "pythonSyntax": "PARSED_AND_COMPILED_ONLY_NOT_EXECUTED",
+    "allOriginalFunctionsASTEqual": true,
+    "exactReplacementCount": 6,
+    "previousMac1CopyClaimRemoved": true,
+    "localSourceInventoriesBeforeAfterRecordedAtExecution": true,
+    "nativeExecutionClaim": false
+  },
+  "executionOwner": "root after helper review and fresh resource admission",
+  "guiOwner": "notes_sync",
+  "signingExecutedByThisLane": false,
+  "appLaunched": false,
+  "registrationChanged": false,
+  "nativeResolutionClaim": false,
+  "mac1Copies": "No Mac1 inventory or preservation assertion is made by this Mac2 helper. Separate transfer owner must preserve the Mac1 original and copy01.",
+  "hypothesis": "An Apple staff response describes choosing the newest build when multiple macOS copies share a bundle ID. This2022 answer is a diagnostic lead, not proof of current AppIntents cause or a guaranteed fix.",
+  "primarySource": "https://developer.apple.com/forums/thread/703699"
+}
