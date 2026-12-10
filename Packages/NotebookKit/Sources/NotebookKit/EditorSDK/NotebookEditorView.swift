@@ -13,7 +13,8 @@ public struct NotebookEditorView: View {
 
     public var body: some View {
         nativeEditor
-            .allowsHitTesting(!session.hasPendingRecovery && !session.isClosedForRecovery)
+            .allowsHitTesting(!session.hasPendingRecovery && !session.isClosedForRecovery
+                              && !session.isEditingAuthorityRevoked)
             .toolbar {
                 if showsToolbar {
                     ToolbarItemGroup(placement: .automatic) {
@@ -75,13 +76,20 @@ public struct NotebookEditorEmbeddedContentReference: Sendable, Equatable, Hasha
 
 /// A snapshot-first mount for a host's original Hanlin/MiniApps view. The host resolves and checks
 /// the reference and supplies the existing renderer. Scrolling does not construct the runtime;
-/// explicit activation does. This is a mounting hook, not an inline parser or a second MiniApps engine.
+/// explicit activation does. Retirement removes the supplied original view and lets its normal
+/// teardown run; the owning workspace still supplies cancellation and drain. Activation belongs
+/// to one session object and cannot transfer to a replacement authority with the same logical IDs.
+/// This is a mounting hook, not an inline parser or a second MiniApps engine.
 @MainActor
 public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
     private let session: NotebookEditorSession
     private let reference: NotebookEditorEmbeddedContentReference
     private let content: (NotebookEditorEmbeddedContentReference) -> Content
-    @State private var activeReference: NotebookEditorEmbeddedContentReference?
+    private struct Activation {
+        weak var owner: NotebookEditorSession?
+        let reference: NotebookEditorEmbeddedContentReference
+    }
+    @State private var activation: Activation?
 
     public init(session: NotebookEditorSession, reference: NotebookEditorEmbeddedContentReference,
                 @ViewBuilder content: @escaping (NotebookEditorEmbeddedContentReference) -> Content) {
@@ -90,26 +98,37 @@ public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
         self.content = content
     }
     public var body: some View {
-        if matchesDocument, activeReference == reference {
-            content(reference)
-        } else {
-            Button {
-                guard session.activateEmbeddedContent(reference) else { return }
-                activeReference = reference
-            } label: {
-                VStack(alignment: .leading, spacing: 4) {
-                    Label(reference.title, systemImage: "play.rectangle")
-                    if !reference.fallbackSummary.isEmpty {
-                        Text(reference.fallbackSummary).font(.caption).foregroundStyle(.secondary)
+        Group {
+            if matchesDocument, activation?.owner === session,
+               activation?.reference == reference {
+                content(reference)
+            } else {
+                Button {
+                    // The original host callback may retire this authority synchronously.
+                    guard matchesDocument, session.activateEmbeddedContent(reference),
+                          matchesDocument else { return }
+                    activation = Activation(owner: session, reference: reference)
+                } label: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label(reference.title, systemImage: "play.rectangle")
+                        if !reference.fallbackSummary.isEmpty {
+                            Text(reference.fallbackSummary).font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                 }
+                .disabled(!matchesDocument)
+                .accessibilityHint(String(localized: "Open", bundle: .module))
             }
-            .disabled(!matchesDocument)
-            .accessibilityHint(String(localized: "Open", bundle: .module))
+        }
+        .onChange(of: matchesDocument) { _, matches in
+            // Removing the active branch invokes the supplied original view's teardown.
+            // This local activation is not permission to remount after ownership changes.
+            if !matches { activation = nil }
         }
     }
     private var matchesDocument: Bool {
-        guard let document = session.document else { return false }
+        guard !session.isEditingAuthorityRevoked, !session.hasPendingRecovery,
+              !session.isClosedForRecovery, let document = session.document else { return false }
         return NotebookEditorSession.exactText(document.documentID, reference.documentID)
             && NotebookEditorSession.exactText(document.projectionID, reference.projectionID)
     }

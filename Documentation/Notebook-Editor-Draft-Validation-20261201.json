@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "scope": "PRO-01 original unsaved editor and retired-owner recovery",
+  "conversation_id": "conv-3b3f1c5888e048daa80dd707b6a202fc",
+  "sdk_component_source": "8de1b11cfa114212c14245819f0c1aa87917f978",
+  "tested_combined_source": "6a900a5a18a868c7bcea7e81aef930c9bf0617b5",
+  "consumer_component_source": "9ef8ecf55c7296f18d94526de4dc331cc6baa91f",
+  "provider_source": "c526fd1154cda126d0022ce0da8706716d43b16e",
+  "provider_contract": "0.1.2",
+  "toolchain": {
+    "host": "scaleway-mac",
+    "Xcode": "27.0 (27A266a)",
+    "Swift": "6.4 arm64",
+    "macOS": "27.0"
+  },
+  "qualification": {
+    "status": "PASS_WITH_SOURCE_BOUND_EVIDENCE_REUSE",
+    "new_sdk_cases": 6,
+    "affected_baseline_sdk_cases": 3,
+    "prior_sdk_cases": 17,
+    "distinct_sdk_cases_total": 23,
+    "new_consumer_cases": 1,
+    "prior_consumer_cases": 13,
+    "distinct_consumer_cases_total": 14,
+    "all_cases_rerun_at_latest_source": false,
+    "new_sdk_test_names": [
+      [
+        "NotebookKitTests.EditorSDKDraftLifecycleTests",
+        "testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries"
+      ],
+      [
+        "NotebookKitTests.EditorSDKDraftLifecycleTests",
+        "testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice"
+      ],
+      [
+        "NotebookKitTests.EditorSDKDraftLifecycleTests",
+        "testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift"
+      ],
+      [
+        "NotebookKitTests.EditorSDKDraftLifecycleTests",
+        "testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent"
+      ],
+      [
+        "NotebookKitTests.EditorSDKDraftLifecycleTests",
+        "testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft"
+      ],
+      [
+        "NotebookKitTests.EditorSDKDraftLifecycleTests",
+        "testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping"
+      ]
+    ],
+    "scope": "Original AppKit/SwiftUI editor and actual public provider module with injected storage/transport failures; not live host ledger durability, ACL, physical iPad or three-app acceptance.",
+    "chronology": "SDK9 at396:6 pass/3 fail. Original detached AppKit title responder fix8de integrated6a; only failed3 reran and passed, then consumer1 passed. Six earlier passes retained at396. Prior13 consumer cases remain attributed to7a/0.1.1; new1 uses owned immutablec526/0.1.2.",
+    "failure": "Two absent AppKit responders compared identical, so setTitle skipped a detached committed title update. Guard requires a nonnil field editor. All late-title assertions retained; detached-state and captured-title assertions added.",
+    "initial_failed_assertions": 4,
+    "reuse_reason": "Only the detached title responder predicate changed; the failed title/later-draft cases were rerun, while the other6 checks retain their original source attribution."
+  },
+  "initial_sdk_attempt": {
+    "source": "396677da339c68f0f1009d5236681ff1ddb3711d",
+    "provider_source": "c526fd1154cda126d0022ce0da8706716d43b16e",
+    "owner": "PRO-01-editor-sdk",
+    "runner_pid": 49672,
+    "started_at": 1796147433.528899,
+    "status": "failed_sdk",
+    "steps": [
+      {
+        "name": "sdk",
+        "expected_cases": 9,
+        "command": [
+          "/usr/bin/xcrun",
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/notebook-editor-draft-396677d-20261201/Packages/NotebookKit",
+          "--scratch-path",
+          "/Users/m1/caches/DerivedData/notebook-pro01-editor-sdk",
+          "--jobs",
+          "2",
+          "--force-resolved-versions",
+          "--filter",
+          "EditorSDKDraftLifecycleTests|EditorSDKTests/test(CreateUsesProviderIdentityAndReadOnlyCreationIsRefused|ReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor|SelectionEventsAndCancellationKeepSourceCoordinates)"
+        ],
+        "started_at": 1796147433.875369,
+        "pid": 49674,
+        "exit_code": 1,
+        "completed_at": 1796147812.6415339,
+        "elapsed_seconds": 378.7661647796631,
+        "log_path": "/Users/m1/builds/notebook-editor-draft-396677d-20261201/sdk.log",
+        "log_sha256": "20a8cac6de1d12ac35599979b793ad04b96e67c3f8cf63feb8184d45a5c0c064",
+        "passed_test_names": [
+          [
+            "NotebookKitTests.EditorSDKDraftLifecycleTests",
+            "testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries"
+          ],
+          [
+            "NotebookKitTests.EditorSDKDraftLifecycleTests",
+            "testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice"
+          ],
+          [
+            "NotebookKitTests.EditorSDKDraftLifecycleTests",
+            "testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift"
+          ],
+          [
+            "NotebookKitTests.EditorSDKTests",
+            "testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused"
+          ],
+          [
+            "NotebookKitTests.EditorSDKTests",
+            "testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor"
+          ],
+          [
+            "NotebookKitTests.EditorSDKTests",
+            "testSelectionEventsAndCancellationKeepSourceCoordinates"
+          ]
+        ],
+        "passed_cases": 6,
+        "source_readback": [
+          {
+            "root": "/Users/m1/builds/notebook-editor-draft-396677d-20261201",
+            "files": 413,
+            "mismatches": []
+          },
+          {
+            "root": "/Users/m1/builds/notebook-editor-draft-396677d-20261201/original-provider-c526fd1",
+            "files": 483,
+            "mismatches": []
+          }
+        ]
+      }
+    ],
+    "pre_source_readback": [
+      {
+        "root": "/Users/m1/builds/notebook-editor-draft-396677d-20261201",
+        "files": 413,
+        "mismatches": []
+      },
+      {
+        "root": "/Users/m1/builds/notebook-editor-draft-396677d-20261201/original-provider-c526fd1",
+        "files": 483,
+        "mismatches": []
+      }
+    ],
+    "completed_at": 1796147812.8414102,
+    "elapsed_seconds": 379.3125112056732
+  },
+  "corrected_sdk_then_consumer": {
+    "source": "6a900a5a18a868c7bcea7e81aef930c9bf0617b5",
+    "provider_source": "c526fd1154cda126d0022ce0da8706716d43b16e",
+    "owner": "PRO-01-editor-sdk",
+    "runner_pid": 57926,
+    "started_at": 1796148183.803159,
+    "status": "passed",
+    "steps": [
+      {
+        "name": "sdk",
+        "expected_cases": 3,
+        "command": [
+          "/usr/bin/xcrun",
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/Packages/NotebookKit",
+          "--scratch-path",
+          "/Users/m1/caches/DerivedData/notebook-pro01-editor-sdk",
+          "--jobs",
+          "2",
+          "--force-resolved-versions",
+          "--filter",
+          "EditorSDKDraftLifecycleTests/test(UnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping|UnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft|RetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent)"
+        ],
+        "started_at": 1796148184.105684,
+        "pid": 57927,
+        "exit_code": 0,
+        "completed_at": 1796148527.5579798,
+        "elapsed_seconds": 343.4522957801819,
+        "log_path": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/sdk.log",
+        "log_sha256": "5fcc09008539ff9ce045d6cb7a68a60f87c4334cb26c8b5f2a4b5a1ebb9081f3",
+        "passed_test_names": [
+          [
+            "NotebookKitTests.EditorSDKDraftLifecycleTests",
+            "testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent"
+          ],
+          [
+            "NotebookKitTests.EditorSDKDraftLifecycleTests",
+            "testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft"
+          ],
+          [
+            "NotebookKitTests.EditorSDKDraftLifecycleTests",
+            "testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping"
+          ]
+        ],
+        "passed_cases": 3,
+        "source_readback": [
+          {
+            "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201",
+            "files": 413,
+            "mismatches": []
+          },
+          {
+            "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/original-provider-c526fd1",
+            "files": 483,
+            "mismatches": []
+          }
+        ]
+      },
+      {
+        "name": "consumer",
+        "expected_cases": 1,
+        "command": [
+          "/usr/bin/xcrun",
+          "swift",
+          "test",
+          "--package-path",
+          "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/Packages/NotebookUnifiedDocuments",
+          "--scratch-path",
+          "/Users/m1/caches/DerivedData/notebook-pro01-editor-sdk",
+          "--jobs",
+          "2",
+          "--force-resolved-versions",
+          "--filter",
+          "NotebookUnifiedEditorStorageTests/testReservedCreationIdentityIsRefusedBeforeDispatchAndRetainedOnRetry"
+        ],
+        "started_at": 1796148528.885342,
+        "pid": 60875,
+        "exit_code": 0,
+        "completed_at": 1796148691.986985,
+        "elapsed_seconds": 163.10164308547974,
+        "log_path": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/consumer.log",
+        "log_sha256": "1851d80049d32e3396c50fee1fe6221801bc8f1b7985eba49c43e3627b2ed548",
+        "passed_test_names": [
+          [
+            "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests",
+            "testReservedCreationIdentityIsRefusedBeforeDispatchAndRetainedOnRetry"
+          ]
+        ],
+        "passed_cases": 1,
+        "source_readback": [
+          {
+            "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201",
+            "files": 413,
+            "mismatches": []
+          },
+          {
+            "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/original-provider-c526fd1",
+            "files": 483,
+            "mismatches": []
+          }
+        ]
+      }
+    ],
+    "pre_source_readback": [
+      {
+        "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201",
+        "files": 413,
+        "mismatches": []
+      },
+      {
+        "root": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/original-provider-c526fd1",
+        "files": 483,
+        "mismatches": []
+      }
+    ],
+    "completed_at": 1796148693.205771,
+    "elapsed_seconds": 509.4026119709015
+  },
+  "raw_receipts": {
+    "failed_run": {
+      "googlePath": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/prior-396677d/draft-run.json",
+      "macPath": "/Users/m1/builds/notebook-editor-draft-396677d-20261201/draft-run.json",
+      "sha256": "e64b991815993f45fc3a08ea0359107ba30f2c1385b2dd41335f29fa92f1228a"
+    },
+    "passed_run": {
+      "googlePath": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/draft-run.json",
+      "macPath": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/draft-run.json",
+      "sha256": "134385025db01e6bcc2d85601b47863618a97f22e84c0f71eee0d335f86f6086"
+    },
+    "failed_log": {
+      "googlePath": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/prior-396677d/sdk.log",
+      "sha256": "20a8cac6de1d12ac35599979b793ad04b96e67c3f8cf63feb8184d45a5c0c064"
+    },
+    "sdk_log": {
+      "googlePath": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/sdk.log",
+      "sha256": "5fcc09008539ff9ce045d6cb7a68a60f87c4334cb26c8b5f2a4b5a1ebb9081f3"
+    },
+    "consumer_log": {
+      "googlePath": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/consumer.log",
+      "sha256": "1851d80049d32e3396c50fee1fe6221801bc8f1b7985eba49c43e3627b2ed548"
+    }
+  },
+  "accepted_lockfiles": {
+    "Packages/NotebookKit/Package.resolved": "f6af87ba0e68fbf88c27ed41a504afafaab7b442447a6568d3213813439248df",
+    "Packages/NotebookUnifiedDocuments/Package.resolved": "4fa4d353ab6cd204ffbf6f8034936eb6a6a2db20a7c9797662fa22bf55c1c53f"
+  },
+  "archive": {
+    "mac_path": "/Users/m1/builds/notebook-editor-draft-6a900a5-20261201/notebook-editor-draft-6a900a5-evidence.tar.gz",
+    "google_path": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/notebook-editor-draft-6a900a5-evidence.tar.gz",
+    "bytes": 115203,
+    "sha256": "28b3a5c58d448b38f7f389d7a9b8b6e8cd3e37c360daa1b1195dd2519510b20e",
+    "rawfiles_verified": 29,
+    "google_copy_sha256_verified": true,
+    "encrypted_archive": "NOT_ATTEMPTED_SHARED_QUOTA_ACTIVE",
+    "local_deleted": false
+  },
+  "host_requirements": [
+    "Host reserves identity and operation; beginDraft performs no storage I/O and creates no saved revision.",
+    "Original captured creation and latest typing are separate values persisted by the existing host. Restore performs no I/O and retains the original unknown request.",
+    "NotebookEditorStorageError is definitive pre-dispatch/no-write, never post-commit readback/ownership failure. A retry refusal cannot erase an earlier possible commit.",
+    "Proven commit without current ownership uses explicit durable host handoff, no fabricated saved/current revision or redispatch.",
+    "Unified creation supports the canonical operation UUID as reserved identity; independent IDs are refused before dispatch. Other original host contracts can support independent reserved IDs."
+  ],
+  "remaining_gates": [
+    "Final6a UIKit compile belongs to native_acceptance; this macOS cohort does not claim it.",
+    "Original host selected-text first-save adoption and durable recovery persistence remain PRO-03 integration acceptance.",
+    "Saved Unified editing is one supported selected text block; unsupported content stays read-only and preserved.",
+    "Physical iPad, rich-asset/Hanlin interactions and three-app same-ID/current-version convergence require separate host acceptance.",
+    "Earlier cancellation UI acceptance remains unpassed in native-owner receipts; no UI test ran in this cohort.",
+    "Encrypted archive upload deferred under existing shared Drive quota; exact Mac and Google copies retained."
+  ],
+  "release": "No main merge, duplicate engine/10k test producer or TestFlight upload from this lane."
+}
