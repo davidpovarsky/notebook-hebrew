@@ -1,0 +1,21 @@
+{
+  "scope": "Fixture-only correction after recovered genuine iOS BFT failure; no product or shared SDK mutation.",
+  "baseSHA": "f206f7a9747022e76d00fe34d374fc3ef12efb11",
+  "conversationID": "conv-010da43911c748439d4d1c5e92a92114",
+  "reporter": "agent-7637af56268d448687a0ffcf943ab7c1",
+  "testFile": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+  "oldSHA256": "770d0cc87917eed5228254b3da5b5262d0020098f5f8cb6011263294ed1d5874",
+  "newSHA256": "7066c6f417f5d14259ff0f955268b2aefb71689f0d1bd5b40b21e3be5c76f3eb",
+  "sixScenarioBodiesAndAllFollowingSourceUnchanged": true,
+  "testNames": [
+    "testCurrentOriginalWorkspaceResolvesTypedReferenceAndKeepsNativeDraft",
+    "testSynchronousReplacementDuringOpenKeepsNewNativeBindingAndLookup",
+    "testSynchronousDismissalDuringOpenPreservesRetirementNotice",
+    "testNativeDocumentChangedInsideAuthorityCannotPublishOldCapture",
+    "testReplacementDuringLookupDismissalCannotPublishOldInspectorOrError",
+    "testRetiredLookupCompletionAndCancelCannotDismissReplacement"
+  ],
+  "validation": "git diff --check and source equivalence only; native build and six scenarios pending",
+  "retainedMacResult": "0 passed / 6 failed at real foreground readiness; no iOS result replaces this gate",
+  "retainedOriginal9": "Reuse only within the original documented source/dependency scope; not rerun here"
+}
