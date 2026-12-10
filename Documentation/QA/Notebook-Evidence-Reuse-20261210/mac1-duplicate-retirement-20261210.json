@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "scope": "READ_ONLY_PREFLIGHT_FOR_EXACT_THREE_DUPLICATE_RESTORES",
+  "started": "2026-12-10T15:36:19Z",
+  "uid": 501,
+  "targets": [
+    "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh",
+    "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh-restored.tar.gz",
+    "/Users/m1/builds/notebook-native-preview-evidence-20261203/restore-verification"
+  ],
+  "survivors": [
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/closed-build02-packet/notebook-7328a6bb-signed-simulator-build-only.tar.gz",
+      "bytes": 80496805,
+      "sha256": "d80c7eb1ee893fd8e6380cc2511968006b5d0a322cd79f112aa5f3fabe89b684"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-native-preview-evidence-20261203/native-preview-signed97-94ae923-5c55b85-9279357-3f163b1.zip",
+      "bytes": 149229450,
+      "sha256": "d9110ec5fa9729386b20d767e3a0d2a35c03ee9f8aec583cfb05841d5a7af852"
+    }
+  ],
+  "checks": [
+    {
+      "originalReceiptStatus": "ENCRYPTED_ARCHIVE_AND_FRESH_RESTORE_VERIFIED",
+      "remote": "dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/fullapp-7328a6bb/notebook-7328a6bb-signed-simulator-build-only.tar.gz"
+    },
+    {
+      "originalReceiptStatus": "VERIFIED_NATIVE_EVIDENCE_ARCHIVE_AND_RESTORE",
+      "remote": "dev_archive_crypt:evidence/Notebook/native-preview-signed97-closed-runs-20261203/native-preview-signed97-94ae923-5c55b85-9279357-3f163b1.zip"
+    },
+    {
+      "target": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh",
+      "indexedPayloads": 464,
+      "matchedRemainingPayloads": 457,
+      "previouslyMissingPayloads": [
+        "evidence/build02/Notebook-Signed-7328a6bb.xcresult/Data/data.0~JMsbtcL73djxZAFG8NfGsUsME6agVCbJH7nW7VrilUxmoS90J8h-59rLfQfaDlHvCdHWmeSbQFgiTu60tRa6bA==",
+        "evidence/build02/Notebook-Signed-7328a6bb.xcresult/Data/data.0~LvVMXal7qELhL-W9PftPSN6FoFxicPk2apDMJK_wAiQ80_8VNI0ih9hYB5jqC2kwS3janLhHrM6Xil0Mkzq6yw==",
+        "evidence/build02/Notebook-Signed-7328a6bb.xcresult/Data/data.0~f0t89J7Xca2JVAOwex1Y23zY5MX_H2UV29GVfESmWyTsF-uEmwZIKMb6AplywdmR-PKSgVvvOIzWOyyn38x9GQ==",
+        "evidence/build02/Notebook-Signed-7328a6bb.xcresult/Data/refs.0~JMsbtcL73djxZAFG8NfGsUsME6agVCbJH7nW7VrilUxmoS90J8h-59rLfQfaDlHvCdHWmeSbQFgiTu60tRa6bA==",
+        "evidence/build02/Notebook-Signed-7328a6bb.xcresult/Data/refs.0~LvVMXal7qELhL-W9PftPSN6FoFxicPk2apDMJK_wAiQ80_8VNI0ih9hYB5jqC2kwS3janLhHrM6Xil0Mkzq6yw==",
+        "evidence/build02/Notebook-Signed-7328a6bb.xcresult/Data/refs.0~f0t89J7Xca2JVAOwex1Y23zY5MX_H2UV29GVfESmWyTsF-uEmwZIKMb6AplywdmR-PKSgVvvOIzWOyyn38x9GQ==",
+        "evidence/build02/Notebook-Signed-7328a6bb.xcresult/Info.plist"
+      ],
+      "extraEntries": [],
+      "indexSHA256": "b0394cec05cf053c3e37cd55e7aefe3a23e3a56c2543e33dd1668c16831e32b9",
+      "currentRestorationComplete": false
+    },
+    {
+      "target": "/Users/m1/builds/notebook-native-preview-evidence-20261203/restore-verification",
+      "indexedEntries": 736,
+      "matchedRemainingEntries": 241,
+      "previouslyMissingEntries": 495,
+      "extraEntries": [],
+      "manifestSHA256": "028da1b1f397f64fe8dcbdde61fbfc2c795595f8d08c5806fea085c26ca3821b",
+      "currentRestorationComplete": false
+    }
+  ],
+  "handleChecks": [
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh",
+      "at": "2026-12-10T15:36:20Z",
+      "rc": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh-restored.tar.gz",
+      "at": "2026-12-10T15:36:20Z",
+      "rc": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "/Users/m1/builds/notebook-native-preview-evidence-20261203/restore-verification",
+      "at": "2026-12-10T15:36:21Z",
+      "rc": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "allocatedBytesByTarget": [
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh",
+      "allocatedBytes": 219885568
+    },
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh-restored.tar.gz",
+      "allocatedBytes": 80498688
+    },
+    {
+      "path": "/Users/m1/builds/notebook-native-preview-evidence-20261203/restore-verification",
+      "allocatedBytes": 57528320
+    }
+  ],
+  "allocatedBytesTotal": 357912576,
+  "targetIdentity": [
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh",
+      "inode": 135702407,
+      "device": 16777232,
+      "mtime_ns": 1796831541837970628
+    },
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh-restored.tar.gz",
+      "inode": 135908835,
+      "device": 16777232,
+      "mtime_ns": 1796782868791776410
+    },
+    {
+      "path": "/Users/m1/builds/notebook-native-preview-evidence-20261203/restore-verification",
+      "inode": 113058112,
+      "device": 16777232,
+      "mtime_ns": 1796322686570582020
+    }
+  ],
+  "volumeFreeBytes": 3950678016,
+  "status": "THREE_VERIFIED_DUPLICATE_RESTORES_RETIRED_SURVIVORS_UNCHANGED",
+  "finished": "2026-12-10T15:36:21Z",
+  "authorization": "Root PRO-02 explicit exactly-three-target retirement, preserving canonical archives/apps/receipts/INDEX/manifests and all active source/cache paths.",
+  "mutationResults": [
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh",
+      "removed": true,
+      "at": "2026-12-10T15:36:21Z"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh-restored.tar.gz",
+      "removed": true,
+      "at": "2026-12-10T15:36:21Z"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-native-preview-evidence-20261203/restore-verification",
+      "removed": true,
+      "at": "2026-12-10T15:36:21Z"
+    }
+  ],
+  "protectedProofHashes": [
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/RESULT.json",
+      "sha256": "47c52b1db60d2805b6c9c1d7be29a0ef556059ab1d26c6e80868e758cf61e0ad",
+      "bytes": 2511
+    },
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/put.stdout.json",
+      "sha256": "6bb1777c298048e9554057adc539e5881c35070150adf79daf045964e8fc7205",
+      "bytes": 551
+    },
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/get.stdout.json",
+      "sha256": "9cc3e0f197eaa8d10fb8bb583f966c6c6f94642d493abf3f7d8b335816e1ded2",
+      "bytes": 494
+    },
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/RESTORED-SIGNATURES.json",
+      "sha256": "f58fd51fcf2af156130f6efd5bb2125153f7c7c4e973365f2a7ccdc493a0cd3f",
+      "bytes": 2673
+    },
+    {
+      "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/closed-build02-packet/INDEX.json",
+      "sha256": "b0394cec05cf053c3e37cd55e7aefe3a23e3a56c2543e33dd1668c16831e32b9",
+      "bytes": 117060
+    },
+    {
+      "path": "/Users/m1/builds/notebook-native-preview-evidence-20261203/archive-retry-1-receipt.json",
+      "sha256": "f4e9f5565d0b116139b81fc58b8c2edd287b5fe63f23bbd53a286966664ef54c",
+      "bytes": 8878
+    },
+    {
+      "path": "/Users/m1/builds/notebook-native-preview-evidence-20261203/payload-metadata-manifest.json",
+      "sha256": "028da1b1f397f64fe8dcbdde61fbfc2c795595f8d08c5806fea085c26ca3821b",
+      "bytes": 223468
+    }
+  ],
+  "volumeFreeBeforeBytes": 3950665728,
+  "volumeFreeAfterBytes": 3959304192,
+  "observedVolumeFreeDeltaBytes": 8638464,
+  "freeDeltaCaveat": "Observed shared-volume change, not guaranteed physical reclamation; APFS sharing and concurrent jobs can affect it."
+}
