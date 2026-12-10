@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "revision": "v2",
+  "createdAtUTC": "2026-12-10T17:29:11.990078+00:00",
+  "sourceParentSHA": "d8b47c714c612c59d831f8482d93b23d2ee92cb1",
+  "compilerSourceSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "compilerBinarySHA256": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+  "compilerVersion": "v2.3.1-p10r15-trigger-preview.1",
+  "compilerSourceClean": true,
+  "originalSDKPin": "927141c25475f99a0f2a5e1b4e2318005bc99fa1",
+  "compileJob": "job_14afc58dd28a",
+  "signJob": "job_e140e15836dd",
+  "compileOptions": [
+    "--skip-sign",
+    "--no-ansi",
+    "--derive-uuids"
+  ],
+  "signOptions": [
+    "--hubsign",
+    "--share=anyone",
+    "--no-ansi",
+    "--derive-uuids"
+  ],
+  "signingVerificationTier": "CHERRI_EXIT0_HUBSIGN_EXIT0_AEA1_AND_HASH; native import/runtime not accepted yet",
+  "historicalCarrierFile": "native-filter-carrier.json",
+  "historicalCarrierSHA256": "ab352d7fe34d65671c585b31d66acd774119a22a54b8f7c577c338433c653692",
+  "change": "New QA-only revision copies preserved historical predicate carrier, replacing fresh title strings and row count. Find descriptors retain native-recognized com.apple.mobilenotes. All v1 source/artifacts remain unchanged and blocked.",
+  "sourceProduction172SHA256": "1b4ed7c2a3356e0e8a545d0e1f7d16faf11d85562e92970ab773cdc2e00a7707",
+  "structuralTests": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 4.523,
+    "logSHA256": "90bd7993635f5570c56e47825ccd9c07f69a3d53df58d6d1700482932cb7222b",
+    "actualCompiledPayloadParity": true,
+    "nativeSemanticsLimitation": "Native editor predicates, folder gates and runtime remain mandatory. Golden historical carrier/parity tests are not native acceptance."
+  },
+  "artifacts": [
+    {
+      "name": "Notebook QA edd324e7 inventory v2",
+      "actions": 42,
+      "sourceFile": "Notebook QA edd324e7 inventory v2.cherri",
+      "sourceSHA256": "ab5f10b49530cc115534e295b3edfc8f6ff7a3582f68601d4d5611ae8e0aa09f",
+      "unsignedFile": "artifacts/unsigned/Notebook QA edd324e7 inventory v2.shortcut",
+      "unsignedBytes": 32574,
+      "unsignedSHA256": "fbe30cc34a45876fd3c8aaa4c4073ef0f8e542f29a62638d2ccf2bc0400aa54e",
+      "signedFile": "artifacts/signed/Notebook QA edd324e7 inventory v2.shortcut",
+      "signedBytes": 25793,
+      "signedSHA256": "983dccb37e4ee864421c8e68dd93d1b4cf2e4b1d5d3fb05831cf950af64c0aa5",
+      "nativeImport": "NOT_RUN",
+      "nativeScopeStatus": "AWAITING_NATIVE_EDITOR_VALIDATION",
+      "nativeExecution": "NOT_RUN"
+    },
+    {
+      "name": "Notebook QA edd324e7 scoped manual v2",
+      "actions": 175,
+      "sourceFile": "Notebook QA edd324e7 scoped manual v2.cherri",
+      "sourceSHA256": "9f9095cc1aa9782b7d6be5f233be1013969030b1d53a938f500382673aa2c829",
+      "unsignedFile": "artifacts/unsigned/Notebook QA edd324e7 scoped manual v2.shortcut",
+      "unsignedBytes": 155447,
+      "unsignedSHA256": "e02ab29522da9a658f0c2565c1fcc9fbd8a4b81ebd07236c10edcc2fd364f410",
+      "signedFile": "artifacts/signed/Notebook QA edd324e7 scoped manual v2.shortcut",
+      "signedBytes": 37709,
+      "signedSHA256": "af39dc9862bd8d23f14a705233934890a05c5e5370a1437f9f21e37e61ca97e3",
+      "nativeImport": "NOT_RUN",
+      "nativeScopeStatus": "AWAITING_NATIVE_EDITOR_VALIDATION",
+      "nativeExecution": "NOT_RUN"
+    },
+    {
+      "name": "Notebook QA edd324e7 create append v2",
+      "actions": 69,
+      "sourceFile": "Notebook QA edd324e7 create append v2.cherri",
+      "sourceSHA256": "29881f32db7c0b7ef7ea6c9e40ee57e28ddc5c0c01b91d0b37b425d0cd9f073a",
+      "unsignedFile": "artifacts/unsigned/Notebook QA edd324e7 create append v2.shortcut",
+      "unsignedBytes": 58778,
+      "unsignedSHA256": "31329a01d37e56e65dfab7cce19e8902ffb2fbfef3c0eb945e3d5cd0d421d2bf",
+      "signedFile": "artifacts/signed/Notebook QA edd324e7 create append v2.shortcut",
+      "signedBytes": 28590,
+      "signedSHA256": "4e71d51ec5b01dbba9810d9b963525baf38bc48d192be2f143de3f1d6af8d546",
+      "nativeImport": "NOT_RUN",
+      "nativeScopeStatus": "AWAITING_NATIVE_EDITOR_VALIDATION",
+      "nativeExecution": "NOT_RUN"
+    }
+  ],
+  "totalSignedBytes": 92092,
+  "nativeMacResourceOwnership": "notes_sync; source lane used GCP only and performed no native GUI/Notes/ledger action",
+  "acceptanceGatesOpen": [
+    "native inventory exact nonempty predicates and Any logic",
+    "native folder/title/count metadata inventory result",
+    "matching isolated QA app and importOnly/batchSize1 configuration",
+    "three independent durable ACKs/replay/recovery",
+    "native probe Ask Each Time exact selection and create/append/readback/refusal",
+    "physical iOS shipping172/Resume/notification and Live Activity controls"
+  ],
+  "shippingWorkflowsModified": false,
+  "publicCatalogModified": false,
+  "productionLedgerModified": false
+}
