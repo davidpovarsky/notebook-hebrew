@@ -1,0 +1,134 @@
+{
+  "atUTC": "2026-12-10T19:46:58.078197+00:00",
+  "sourceCommit": "d743fdc37cc685dd1cef11812d94fbd936d62044",
+  "sourceSHA256": "61cbcc21e786f898dc4af1fe44635d57556e64b5b4dce80ca4e8a297f81e0e39",
+  "compilerSourceSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "compilerBinarySHA256": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+  "processes": [
+    {
+      "pid": 509434,
+      "pgid": 509434,
+      "label": "compile"
+    },
+    {
+      "pid": 509447,
+      "pgid": 509447,
+      "label": "tests"
+    },
+    {
+      "pid": 509458,
+      "pgid": 509458,
+      "label": "sign"
+    }
+  ],
+  "phases": [
+    {
+      "label": "compile",
+      "command": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-comparison-v2-20261210/Notebook QA edd324e7 marker comparison v2.cherri",
+        "--skip-sign",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-comparison-v2-20261210/artifacts/unsigned/Notebook QA edd324e7 marker comparison v2.shortcut"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.224,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "tests",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_comparison.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.389,
+      "logSHA256": "f71afa61b5ff73c676eb85484438f76009ad899814b1efadbae0c4c4fd5c148f"
+    },
+    {
+      "label": "sign",
+      "command": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-comparison-v2-20261210/Notebook QA edd324e7 marker comparison v2.cherri",
+        "--hubsign",
+        "--share=anyone",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-comparison-v2-20261210/artifacts/signed/Notebook QA edd324e7 marker comparison v2.shortcut"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 4.295,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "nativeExecution": "NOT_RUN",
+  "writesNotesOrNotebook": false,
+  "unsigned": {
+    "path": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-comparison-v2-20261210/artifacts/unsigned/Notebook QA edd324e7 marker comparison v2.shortcut",
+    "bytes": 31124,
+    "sha256": "279bbe8d5e42bae53a43b3e804ca14bfafbd534ecd42388777e8a51c917d1d43"
+  },
+  "signed": {
+    "path": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-marker-comparison-v2-20261210/artifacts/signed/Notebook QA edd324e7 marker comparison v2.shortcut",
+    "bytes": 25755,
+    "sha256": "f080ef0228c2a3639067ec1506b215b6814d15ebbebfca7776692b2f5163a9c4"
+  },
+  "status": "PASS_COMPILE_TESTS_SIGN_ONLY",
+  "actions": 30,
+  "testsPassed": 3,
+  "testsFailed": 0,
+  "endedUTC": "2026-12-10T19:47:05.240485+00:00",
+  "elapsedSeconds": 6.966,
+  "schemaVersion": 1,
+  "jobID": "job_cee4fd2e6e42",
+  "nativeImport": "NOT_RUN",
+  "nativeAcceptance": "PENDING_IMPORTED_TWO_PATH_FIELD_GATES_AND_ONE_READ_ONLY_RUN",
+  "processClosure": {
+    "atUTC": "2026-12-10T19:48:21.357988+00:00",
+    "recordedChildren": [
+      {
+        "pid": 509434,
+        "present": false
+      },
+      {
+        "pid": 509447,
+        "present": false
+      },
+      {
+        "pid": 509458,
+        "present": false
+      }
+    ],
+    "allRecordedChildrenAbsent": true,
+    "nativeMacProcessStarted": false
+  },
+  "original172Modified": false,
+  "resume4Modified": false,
+  "publicCatalogModified": false,
+  "compilerOrSDKModified": false,
+  "nativeOrSyntheticCreateAppendPassClaimed": false,
+  "testLog": "test_compiled_graph_preserves_exact_two_path_comparison (test_comparison.BodyProjectionComparisonTests.test_compiled_graph_preserves_exact_two_path_comparison) ... ok\ntest_only_second_projection_and_labelled_observation_are_added (test_comparison.BodyProjectionComparisonTests.test_only_second_projection_and_labelled_observation_are_added) ... ok\ntest_original_body_projection_and_both_exact_match_inputs_follow_scope (test_comparison.BodyProjectionComparisonTests.test_original_body_projection_and_both_exact_match_inputs_follow_scope) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 2.054s\n\nOK\n",
+  "resultFileSHA256": "5316acd3c13b5e53d5e65b68e2a79950f09afb8e48df922126a7068e3a780310",
+  "wholeNoteDiagnosticPreserved": {
+    "source": "e70b4698c8249133be4916b754b7d83fa3e8b4c6",
+    "artifact": "752078d13ee8722f0f16d5738cc1c3754df0e169",
+    "nativeExecution": "NOT_RUN"
+  },
+  "shippingBodyProjection": {
+    "shippingSourceSHA256": "1b4ed7c2a3356e0e8a545d0e1f7d16faf11d85562e92970ab773cdc2e00a7707",
+    "actionUUID": "28ADEC2A-B2BE-5F42-81EB-B58224A8EAFE",
+    "Aggrandizements": [
+      {
+        "PropertyName": "Body",
+        "PropertyUserInfo": "body",
+        "Type": "WFPropertyVariableAggrandizement"
+      }
+    ]
+  },
+  "changeScope": "Five added read-only actions and labelled observation only; all original25 metadata guards/whole-Note conversion/match/count/control actions retained"
+}
