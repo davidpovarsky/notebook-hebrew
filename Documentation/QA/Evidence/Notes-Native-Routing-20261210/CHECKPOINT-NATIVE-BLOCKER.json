@@ -1,0 +1,171 @@
+{
+  "atUTC": "2026-12-10T18:04:11.454858+00:00",
+  "dismiss": {
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "36:112: execution error: System Events got an error: Can’t make true ≠ \"Shortcuts\" into type boolean. (-1700)\n"
+  },
+  "workflowRun": false,
+  "actionSelectionChanged": false,
+  "appIntentCalls": 0,
+  "freshLedgerExists": false,
+  "managedDestinationExists": false,
+  "latestGuardianMetric": "{\"atUTC\": \"2026-12-10T18:03:58.903261+00:00\", \"pressureLevel\": 2, \"freeMemoryPercent\": 38, \"physicalMemoryBytes\": 17179869184, \"freeMemoryEstimatedBytes\": 6528350289, \"swapUsedMiB\": 2565.31, \"diskFreeBytes\": 14556655616, \"ownPID\": 59397, \"ownedPIDs\": [59397], \"ownResidentBytes\": 30572544, \"ownDiskGrowthBytes\": 0, \"stopReason\": null}",
+  "actualAppMetadata": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-from-mac2-01/verified/Notebook.app/Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "sha256": "a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80",
+    "enum": [
+      {
+        "assistantDefinedSchemas": [],
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "cases": [
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Import exported notes"
+              }
+            },
+            "identifier": "importFiles"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Import configured folder"
+              }
+            },
+            "identifier": "importFolder"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Import completed manifest"
+              }
+            },
+            "identifier": "importManifest"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Get changes for Apple Notes"
+              }
+            },
+            "identifier": "pendingChanges"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Confirm completed changes"
+              }
+            },
+            "identifier": "acknowledgeChanges"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Prepare next note batch"
+              }
+            },
+            "identifier": "prepareSync"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Save note batch"
+              }
+            },
+            "identifier": "commitSync"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Continue after saved checkpoint"
+              }
+            },
+            "identifier": "continueSync"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Read saved note sync checkpoint"
+              }
+            },
+            "identifier": "checkpointSync"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Get note sync progress"
+              }
+            },
+            "identifier": "syncStatus"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Pause note sync"
+              }
+            },
+            "identifier": "pauseSync"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Resume note sync"
+              }
+            },
+            "identifier": "resumeSync"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Update note sync progress"
+              }
+            },
+            "identifier": "heartbeatSync"
+          },
+          {
+            "displayRepresentation": {
+              "title": {
+                "alternatives": [],
+                "key": "Confirm Notebook notification"
+              }
+            },
+            "identifier": "finishNotification"
+          }
+        ],
+        "displayTypeName": {
+          "alternatives": [],
+          "key": "Notes Sync Action"
+        },
+        "effectiveBundleIdentifiers": [],
+        "fullyQualifiedTypeName": "NotebookKit.AppleNotesSyncAction",
+        "identifier": "AppleNotesSyncAction",
+        "isSystem": false,
+        "mangledTypeName": "11NotebookKit20AppleNotesSyncActionO",
+        "mangledTypeNameByBundleIdentifier": {},
+        "systemProtocolMetadata": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    ]
+  }
+}

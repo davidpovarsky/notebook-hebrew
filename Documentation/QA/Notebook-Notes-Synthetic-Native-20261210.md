@@ -78,3 +78,7 @@ The complete verified GCP copy is:
 The corresponding immutable Mac bundle is below the owned fixture root in `notes-evidence/frozen/native-preapp-v02.tar.gz`. Remote encrypted archive upload remains pending the existing platform rate limit. A temporary download link also returned HTTP 403; permitted structured Sentinel reads completed the exact verified transfer instead. This report does not claim remote archive success.
 
 The latest filesystem-only read at 16:49:09 UTC recorded 7,902,343,168 free bytes and 246,571 bytes in the then-current entire Notes scope. Earlier low-space reports and the account timeout are recorded separately; no causal relationship is asserted.
+
+## Later native checkpoint
+
+The [native inventory and QA routing follow-up](Notebook-Notes-Native-Routing-20261210.md) records the actual 17:48 inventory pass, isolated current-app launch/closure, and the native imported action-identifier rewrite caught before execution. It preserves the earlier outcomes and keeps full import/ACK/replay open.

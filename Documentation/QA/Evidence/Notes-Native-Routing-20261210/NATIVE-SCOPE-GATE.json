@@ -1,0 +1,39 @@
+{
+  "atUTC": "2026-12-10T17:48:48.947848+00:00",
+  "sourceSHA": "65ae7a34a476c65b2a9236d8336ec09dc99ba414",
+  "signedSHA256": "983dccb37e4ee864421c8e68dd93d1b4cf2e4b1d5d3fb05831cf950af64c0aa5",
+  "nativeUUID": "01BF72BF-0B8E-4DEB-9DCF-B62C7764E3AE",
+  "actionCount": 42,
+  "nativePredicate": {
+    "logic": "Any",
+    "operator": "contains",
+    "fullUniqueTitleLiterals": [
+      "NBQ edd324e7 01 English table",
+      "NBQ edd324e7 02 עברית ותמונה",
+      "NBQ edd324e7 03 PDF"
+    ],
+    "equalityQueryNotEstablished": true
+  },
+  "nativePostguards": [
+    "count is not 3 -> refuse",
+    "exact folder mismatch -> refuse",
+    "each exact title is -> set corresponding Seen to1",
+    "Seen0/Seen1/Seen2 is not1 -> refuse"
+  ],
+  "scope": "metadata ID/name/folder only; no body export, Notes writes, or Notebook action",
+  "boundReceipts": {
+    "NATIVE-PREDICATES.json": "8f64e204b0c9fd16d560296652a3ad092de6410b0c837719f8f3ca20c594aaf5",
+    "NATIVE-LEFT-GUARDS-TOP.json": "4456dd6f7f84d9b4387212a40eb38028f50564061512373f0d5e5c70cb92d1fe",
+    "NATIVE-GUARDS-040.json": "674c1de5cedb110d9c8cc51577390944f8612e07eb37450a63cc06576943bfb6",
+    "NATIVE-GUARDS-060.json": "0a1bd357204a639263dd8d3d1ad5c42c75c67b7d55bee8b7365f65a2ec6d2a85",
+    "NATIVE-GUARDS-080.json": "4c94f735f187b376800af08bd78e941e2bd6aebe549cd3e63b6aa2fb4553a4cf",
+    "NATIVE-GUARDS-100.json": "90e64de9a50478b0a323c07bf4d12563a71fd3bf0916f9a75bc0c5830846965e",
+    "INDEPENDENT-PRE-RUN-NOTES.json": "e9ac41b6ed784374cb0bcab091fad0ae0eb268845eef11e7ec10f9620122cc06"
+  },
+  "independentExpectedNotes": {
+    "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p43": "NBQ edd324e7 01 English table",
+    "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p45": "NBQ edd324e7 02 עברית ותמונה",
+    "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p46": "NBQ edd324e7 03 PDF"
+  },
+  "humanModelVisualQualification": true
+}
