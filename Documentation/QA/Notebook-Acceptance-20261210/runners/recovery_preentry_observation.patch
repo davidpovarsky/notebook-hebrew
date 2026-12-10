@@ -1,0 +1,18 @@
+--- c661/mac_recovery_200_trusted.py
++++ observed/mac_recovery_200_trusted_observed.py
+@@ -547,6 +547,15 @@
+         for name, body in self.expected.items():
+             assert (self.library / name).read_text() == body
+         fresh = self.sample()
++        atomic_json(self.attempt / "PRE-ENTRY-RESOURCE.json", dict(
++            at=now(), sourceSHA=SOURCE, runnerSHA256=file_hash(__file__), actual=fresh,
++            thresholds=dict(ownRSSLimitBytes=GIB, ownNewDiskForecastBytes=128*MIB,
++                            peerRAMGrowthBytes=self.plan["peerRAMGrowthBytes"],
++                            peerDiskGrowthBytes=self.plan["peerDiskGrowthBytes"],
++                            osRAMReserveBytes=2*GIB, osDiskReserveBytes=4*GIB,
++                            requiredRAMBytes=GIB+self.plan["peerRAMGrowthBytes"]+2*GIB,
++                            requiredDiskBytes=128*MIB+self.plan["peerDiskGrowthBytes"]+4*GIB),
++            qualification="Exact fresh sample recorded before original unchanged admission assertions; rounded memory estimate"))
+         assert fresh["pressure"] == "1" and fresh.get("ownRSSBytes") is not None
+         percent = int(re.search(r"free percentage: (\d+)%", fresh["memory"]).group(1))
+         available = percent / 100 * 16 * GIB
