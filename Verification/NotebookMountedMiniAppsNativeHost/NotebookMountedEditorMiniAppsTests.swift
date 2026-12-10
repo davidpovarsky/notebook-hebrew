@@ -543,7 +543,7 @@ final class NotebookMountedEditorMiniAppsTests: XCTestCase {
     }
 
     private func presentation(in host: MountedEditor) -> UIViewController? {
-        presentedController(from: host.root) ?? presentedController(from: host.workspace.editor)
+        presentedController(from: host.root)
     }
 
     private func presentedController(from controller: UIViewController) -> UIViewController? {
