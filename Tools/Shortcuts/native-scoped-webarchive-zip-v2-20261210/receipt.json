@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "fb18679f742fc23fb3c6d2c36ba6bba83ac04311",
+  "compilerSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "binarySHA256": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+  "startedAt": "2026-12-10T20:21:38.972935+00:00",
+  "nativeExecution": "NOT_RUN",
+  "commands": [
+    {
+      "label": "compile",
+      "argv": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-zip-v2-20261210/Notebook QA edd324e7 raw WebArchive ZIP v2.cherri",
+        "--skip-sign",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-zip-v2-20261210/artifacts/unsigned/Notebook QA edd324e7 raw WebArchive ZIP v2.shortcut"
+      ],
+      "pid": 523327,
+      "exitCode": 0,
+      "elapsedSeconds": 0.116,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pidAbsentAfterWait": true
+    },
+    {
+      "label": "tests",
+      "argv": [
+        "python3",
+        "-B",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-zip-v2-20261210/test_zip.py"
+      ],
+      "pid": 523334,
+      "exitCode": 0,
+      "elapsedSeconds": 0.719,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e0ec5d1962d21fa5c83d908b4f8b9b4c8766553dca4bb9b7e8946b5799e8390d",
+      "pidAbsentAfterWait": true
+    },
+    {
+      "label": "sign",
+      "argv": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-zip-v2-20261210/Notebook QA edd324e7 raw WebArchive ZIP v2.cherri",
+        "--hubsign",
+        "--share=anyone",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-zip-v2-20261210/artifacts/signed/Notebook QA edd324e7 raw WebArchive ZIP v2.shortcut"
+      ],
+      "pid": 523338,
+      "exitCode": 0,
+      "elapsedSeconds": 3.777,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pidAbsentAfterWait": true
+    }
+  ],
+  "status": "COMPILE_TEST_SIGN_PASS_NATIVE_NOT_RUN",
+  "graphTestsPassed": 3,
+  "actionCount": 55,
+  "artifacts": {
+    "source": {
+      "path": "Tools/Shortcuts/native-scoped-webarchive-zip-v2-20261210/Notebook QA edd324e7 raw WebArchive ZIP v2.cherri",
+      "bytes": 46936,
+      "sha256": "fdf3e5a172448d5599b8f42c6d4694284e3793e2430f6e0663c730d9285a3f42"
+    },
+    "unsigned": {
+      "path": "Tools/Shortcuts/native-scoped-webarchive-zip-v2-20261210/artifacts/unsigned/Notebook QA edd324e7 raw WebArchive ZIP v2.shortcut",
+      "bytes": 42219,
+      "sha256": "b46668715e41758bef90d5391a93b0c46edaabdab6340002c3e77c0febf6d22a"
+    },
+    "signed": {
+      "path": "Tools/Shortcuts/native-scoped-webarchive-zip-v2-20261210/artifacts/signed/Notebook QA edd324e7 raw WebArchive ZIP v2.shortcut",
+      "bytes": 26931,
+      "sha256": "6469f49bf7e8f93305f58cf635692b072d5946da27c6d2a68355959e1eb275e3"
+    }
+  },
+  "endedAt": "2026-12-10T20:21:43.586501+00:00"
+}

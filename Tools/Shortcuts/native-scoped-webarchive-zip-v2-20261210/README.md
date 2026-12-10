@@ -15,3 +15,7 @@ Use one bounded native run only with the existing qualified CLI route and a newl
 Run inspect_archive.py --zip on the explicit preserved file. It reads without extraction or modification, requires exactly the three expected raw WebArchive members, verifies ZIP CRC through decompression, records whole ZIP/member/resource SHA256 and checks native WebArchive plist structure. Any unexpected members or output fail the gate while retaining bytes. A ZIP is only a transport container; raw members must remain unchanged for later acceptance/import.
 
 Independently inspect actual table content/styles and actual PNG resource. The PDF-titled note currently has zero attachments and remains a placeholder; this diagnostic cannot establish PDF export capability. Native observations and byte acceptance remain NOT_RUN until separate actual receipts exist.
+
+## Actual preparation receipt
+
+Source commit fb18679f742fc23fb3c6d2c36ba6bba83ac04311 and source SHA256 fdf3e5a172448d5599b8f42c6d4694284e3793e2430f6e0663c730d9285a3f42 compiled55 actions with approved174bd. Actual job job_164d20afd7c24ef690569add3c29e74d ran20:21:38–20:21:43 UTC: compile, three graph tests and AEA1 signing all exited0; all three recorded GCP child PIDs were absent after wait. Signed26,931B SHA2566469f49bf7e8f93305f58cf635692b072d5946da27c6d2a68355959e1eb275e3; unsigned42,219B SHAb46668715e41758bef90d5391a93b0c46edaabdab6340002c3e77c0febf6d22a. Closed RESULT SHA57fc09ac4e22453a271f703f40e795e77ac3716baff3d9dd448289af43626453. Native import/run and ZIP byte acceptance are NOT_RUN.
