@@ -1,0 +1,17 @@
+{
+  "atUTC": "2026-12-10T21:52:39.224674+00:00",
+  "filenameQualification": "PRE-DEADLINE-OBSERVATION.json was named before dispatch but its actual recorded timestamp is 21:52:07.213899 UTC, AFTER deadline. It was read-only and no destination confirmation was issued.",
+  "resultBound": {
+    "sha256": "44b8f1c133fbf48c51ecd7de8ab57e972914924016ac311098317ed3ab1bc8bb",
+    "exitCode": -15,
+    "terminationReason": "OBSERVER_ERROR_UNCERTAIN",
+    "observerError": "AssertionError({'pid': None, 'exitCode': None, 'notLaunched': 'deadline', 'stdout': '', 'stderr': ''})",
+    "elapsedSeconds": 179.686
+  },
+  "causeQualification": "Current native Open picker was observed. No destination navigation/confirmation was issued before original deadline; context transition/tool latency consumed remaining UI time. This does not establish a WebArchive conversion failure.",
+  "rawTerminal": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-raw-webarchive-v1-attempt02/RAW-TERMINAL-NOTIFICATION.json",
+    "bytes": 1097,
+    "sha256": "e5f8d57172fdaa9ebae6024453c5c59c120d5b8aec50e7b9b83ebeed8b65e334"
+  }
+}

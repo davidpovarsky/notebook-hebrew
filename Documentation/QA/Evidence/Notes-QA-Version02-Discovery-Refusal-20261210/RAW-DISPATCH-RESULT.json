@@ -1,0 +1,24 @@
+{
+  "id": "job_17d14fc6390b",
+  "type": "job_result",
+  "source": "script_run@host_4b47bdb65d00e49d",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_4b47bdb65d00e49d",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1796938476.545933,
+  "started_at": "2026-12-10T21:34:36.598660+00:00",
+  "finished_at": "2026-12-10T21:34:37.287041+00:00",
+  "duration_s": 0.69,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 335,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-version02-discovery-01/RUNNER-03.py\", line 76, in <module>\n    assert before['freeDiskBytes']>=admission['osDiskReserveBytes']+admission['peerFutureNewDiskBytes']+admission['ownMaxNewDiskBytes']\nAssertionError"
+}
