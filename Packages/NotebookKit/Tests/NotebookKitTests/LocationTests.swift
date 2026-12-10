@@ -347,6 +347,8 @@ final class LocationTests: XCTestCase {
         let problem = workspace.unreadable(location)
         XCTAssertEqual(problem.title, "Notebook can’t read “MyData”.")
         XCTAssertEqual(problem.removableLocation, location.id)
+        XCTAssertTrue(problem.message.contains("The selected item is a file"), problem.message)
+        XCTAssertFalse(problem.message.contains("Nextcloud"), "a file alone does not identify its provider's capabilities")
         XCTAssertTrue(problem.message.hasSuffix("Removing it from the sidebar deletes nothing."), problem.message)
         XCTAssertNil(Problem(title: "Something", message: "else").removableLocation, "other alerts have only OK")
 
@@ -581,6 +583,23 @@ final class LocationTests: XCTestCase {
         let targets = workspace.moveTargets(for: plan).first { $0.location.isICloudDrive }?.folders
         XCTAssertEqual(targets?.map(\.name), ["iCloud Drive", "Desktop", "Trip", "Obsidian", "Vault", "Papers"])
         XCTAssertEqual(targets?.map(\.depth), [-1, 0, 1, 0, 1, 0])
+    }
+
+    /// A real note returned by the picker is a document, not evidence that its storage provider lacks folders.
+    func testAChosenMarkdownFileOpensWithoutAddingAFolder() async throws {
+        let workspace = try await makeWorkspace()
+        let file = base.appendingPathComponent("A real note.md")
+        try "The file remains here.".write(to: file, atomically: true, encoding: .utf8)
+
+        let added = await withCheckedContinuation { done in
+            workspace.addChosenFolder(file) { done.resume(returning: $0) }
+        }
+        XCTAssertFalse(added, "it is opened as a file, not added as a location")
+        try await TestRun.wait(while: { workspace.currentURL == nil })
+        XCTAssertEqual(workspace.currentURL?.standardizedFileURL.path, file.standardizedFileURL.path)
+        XCTAssertTrue(workspace.isKept(file))
+        XCTAssertEqual(workspace.locations.map(\.name), ["Library", "iCloud Drive"])
+        XCTAssertEqual(try String(contentsOf: file, encoding: .utf8), "The file remains here.")
     }
 }
 
