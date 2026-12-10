@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/native_quality",
+  "recordedDate": "2026-12-10",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "failedSourceSHA": "1436d4df20bc907c3d87b8435668caf8f374565f",
+  "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "sourceFileCount": 710,
+  "sourceMismatches": [],
+  "toolchain": "Xcode 27.0 / 27A266a",
+  "sourceAdvanceSHA256": "64b3fe94c451d9184083c0c91ea49d7130e82bc786bc4f06f09be9485943da94",
+  "failure": {
+    "classification": "HOST_ADAPTER_MISSING_FENCED_PAUSE_OVERLOAD",
+    "exitCode": 1,
+    "testsExecuted": 0,
+    "logSHA256": "cf07aac7600ceb98b3f7de5406fc77b62e888243b94ee93cf4c429a188428a66",
+    "closureSHA256": "2b8f1e1d9a16e7f3ddc9f9a4e79ddf5ca27bc6bcc9f482eef492a648cc36d8b7",
+    "classificationSHA256": "59e2a12224fbe12f00b617202d1e1cab9a3ff48fc11cc1fb76300272013f9959"
+  },
+  "pass": {
+    "startedAt": "2026-12-10T15:34:34.646739Z",
+    "endedAt": "2026-12-10T15:36:00.993392Z",
+    "exitCode": 0,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "observedPeakGroupRSSBytes": 731381760,
+    "runnerSHA256": "416bb7165767dbcededc25611f373f04f60719ab69f425e7185b10c1b472bb2d",
+    "resultSHA256": "a352f4708bd95635197f16282d4de944c1c05dd895216b6a40f6e751f5d7bbb9",
+    "logSHA256": "c7df9ed63e27dd17404c62be85224e39c1c03a875ac5062e4a511ec695c9acb7",
+    "closureSHA256": "7154cd07d5269bb4ae75577bebb716c7537244d98ffe1172a20b0589f842c205",
+    "closedPIDs": [
+      54334,
+      54339,
+      54605
+    ],
+    "operationLock": "FREE"
+  },
+  "selectedTests": [
+    "LocationTests.testAChosenFolderKeepsTheBookmarkMadeFromThePickersURL",
+    "LocationTests.testAChosenMarkdownFileOpensWithoutAddingAFolder",
+    "LocationTests.testAFolderThatIsAFileIsNotAdded",
+    "LocationTests.testAnUnreadableLocationsAlertRemovesIt",
+    "NextcloudSyncManagerTests.testParentCancellationReachesOwnedWorkAndCannotReleaseItEarly",
+    "NextcloudSyncManagerTests.testPauseRetainsOwnershipUntilCompletionAndResumesExplicitly",
+    "NotesSyncActivityPublicationTests.testNewLeasePublishesImmediatelyWhileHeartbeatRemainsThrottled",
+    "NotesSyncActivityPublicationTests.testOnlyAnUnfinishedWriterHasAStaleDeadline",
+    "NotesSyncLiveControlTests.testFencedHostPausePublishesPendingPauseThenActualCommittedCount",
+    "NotesSyncLiveControlTests.testLiveControlStateUsesRealPhaseAndPublishesPauseImmediately"
+  ],
+  "archive": {
+    "filename": "notebook-native-1436-f0b1de97-d2f85ca0.tar.gz",
+    "bytes": 156292,
+    "sha256": "2dcefb54fff2b814c4cdd387e3fcc62e832f4d7d80dd4cc00b3402127183e91b",
+    "manifestSHA256": "1aa971188fd88d5caa9bbf757f1a15ade839bb3560bf815c18711a0d336ba545",
+    "files": 38,
+    "uncompressedEvidenceBytes": 662199,
+    "macPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/native-evidence-archive/notebook-native-1436-f0b1de97-d2f85ca0.tar.gz",
+    "gcpMirrorPath": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/notebook-native-1436-f0b1de97-d2f85ca0.tar.gz",
+    "gcpMirrorReceiptSHA256": "bc8c21fd8cfc0c56cd644a53ca4b30d1360cf060be399f2a514232e2f6565ed8",
+    "localRestoreReceiptSHA256": "35997a6a57b944068f8205e441e04075e8dc579f1d997a0cdea5fff019ba3b4d",
+    "localExtractionContentSizeModeMtimeMatches": true,
+    "intendedEncryptedRemote": "dev_archive_crypt:evidence/notebook-hebrew/20261210-sync-native-d2f85ca0-f0b1de97/notebook-native-1436-f0b1de97-d2f85ca0.tar.gz",
+    "encryptedUploadStatus": "OPEN_BLOCKED_GOOGLE_DRIVE_API_403_RATE_LIMIT_EXCEEDED",
+    "putAttempts": 2,
+    "backoffSeconds": 97.55555629730225,
+    "freshEncryptedRemoteRestore": "NOT_PERFORMED",
+    "credentialsOrSourceCachesIncluded": false
+  },
+  "scopeExclusions": [
+    "iOS-only pause/cancel AppIntent test bodies",
+    "Full app runtime UI",
+    "Real Apple Notes/Shortcuts execution",
+    "Real provider WebDAV access",
+    "Physical iPad/background/locked acceptance",
+    "2/8/24h full-app soaks",
+    "Distribution signing/archive/validation/TestFlight"
+  ],
+  "nextPhase": {
+    "iosFullAppBFT": "Dispatched separately at2026-12-10T15:46:36.214808Z; result is not credited in this native package receipt",
+    "controllerPID": 59782,
+    "wrapperPGID": 59788,
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "appRunnerSHA256": "b9ec0a0ff7f6107bb87e7399da2eec3bff7a5c19d7184650267edc292054cf14",
+    "evidencePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-ios-bft-01"
+  }
+}
