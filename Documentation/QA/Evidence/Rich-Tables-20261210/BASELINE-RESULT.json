@@ -1,0 +1,48 @@
+{
+  "phase": "baseline",
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/ff17d578de469eb4844211de",
+    "--jobs",
+    "2",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--filter",
+    "NotesRichArchiveTableTests"
+  ],
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAtUnix": 1796915006.186636,
+  "endedAtUnix": 1796915049.8263528,
+  "durationSeconds": 43.6397168636322,
+  "logBytes": 5656,
+  "logSHA256": "dfa37e40d64a31f6a86449118ea79aebf633745f4e616a5ef77ab0e59ff4b127",
+  "sourceSHA": "5634b5921eafffd33cb1c982a55eb44bdc8da029",
+  "methods": {
+    "testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns": "failed",
+    "testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes": "failed",
+    "testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection": "failed",
+    "testMaximumSupportedTableRetainsEveryCellAndSourceArchive": "passed"
+  },
+  "expected": {
+    "testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns": "failed",
+    "testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes": "failed",
+    "testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection": "failed",
+    "testMaximumSupportedTableRetainsEveryCellAndSourceArchive": "passed"
+  },
+  "sourceFilesAfter": 23,
+  "dependencyAfter": {
+    "path": "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54/checkouts/SwiftSoup",
+    "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+    "dirty": "",
+    "matches": true
+  },
+  "reproduced": true
+}

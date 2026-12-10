@@ -1,0 +1,49 @@
+{
+  "phase": "candidate",
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/ff17d578de469eb4844211de",
+    "--jobs",
+    "2",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--filter",
+    "NotesRichArchiveTests|NotesRichArchiveTableTests"
+  ],
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAtUnix": 1796915049.87753,
+  "endedAtUnix": 1796915053.303732,
+  "durationSeconds": 3.4262030124664307,
+  "logBytes": 3925,
+  "logSHA256": "cb7d68f9919ea872fd69dae91dc8000ecc450975d133d4f093eb52320b1eab49",
+  "sourceSHA": "e36ad0599d5a82e9190416a08109fa82a71731fb",
+  "tableMethods": {
+    "testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns": "passed",
+    "testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes": "passed",
+    "testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection": "passed",
+    "testMaximumSupportedTableRetainsEveryCellAndSourceArchive": "passed"
+  },
+  "originalMethods": {
+    "testWholeArchivePreservesRichRunsAndEmbeddedBytes": "passed",
+    "testUnsafeHTMLAndResourceURLsNeverBecomeActive": "passed",
+    "testRejectsCorruptAndConflictingResources": "passed",
+    "testBoundedDataOnlyMarker": "passed",
+    "testAppleMarkdownDirectionWrapperRetainsMarkdownAndLiteralCode": "passed"
+  },
+  "sourceFilesAfter": 23,
+  "dependencyAfter": {
+    "path": "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54/checkouts/SwiftSoup",
+    "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+    "dirty": "",
+    "matches": true
+  },
+  "passed": true
+}
