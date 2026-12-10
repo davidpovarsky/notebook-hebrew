@@ -214,6 +214,17 @@ public final class NotebookWorkspaceTorahHost {
         resolvedLookupSource = nil
     }
 
+    /// Native note/url observations can arrive after a successor has already
+    /// captured the new editor. Retire only an actually stale original binding.
+    func nativeWorkspaceDidChange() {
+        guard !Task.isCancelled, let binding else { return }
+        do { try binding.validate() }
+        catch {
+            guard self.binding === binding else { return }
+            dismiss()
+        }
+    }
+
     private func open(_ result: Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>) {
         dismiss()
         notice = nil
@@ -345,14 +356,51 @@ public final class NotebookWorkspaceTorahHost {
         }
     }
 
-    fileprivate var actions: TorahInspectorHostActions {
-        let insertion: ((TorahSourceTransfer) -> Void)? = runtime?.authorizeInsertion == nil
-            ? nil : { [weak self] source in self?.insert(source) }
-        var actions = TorahInspectorHostActions(onClose: { [weak self] in self?.dismiss() },
-            onInsertSegment: insertion, ai: ai, showsCloseButton: true)
-        if let binding, let runtime, let selection, let registry = runtime.repository.sourceRegistry {
-            let selectionID = selection.id
-            let generation = runtimeGeneration
+    /// Keep the original Kit sheet, while its retained setter and callbacks
+    /// remain bound to the native intention that actually presented it.
+    var inspectorSelection: Binding<TorahInspectorSelection?> {
+        guard let binding, let runtime, let selection else { return .constant(nil) }
+        let generation = runtimeGeneration
+        let selectionID = selection.id
+        return Binding(get: { [weak self, weak binding] in
+            guard let self, let binding,
+                  self.ownsInspector(binding, runtime: runtime, generation: generation,
+                                     selectionID: selectionID, allowsDismissedSelection: true) else { return nil }
+            return self.selection
+        }, set: { [weak self, weak binding] value in
+            guard let self, let binding,
+                  self.ownsInspector(binding, runtime: runtime, generation: generation,
+                                     selectionID: selectionID, allowsDismissedSelection: true) else { return }
+            if value == nil {
+                // The original Sheet closes through this captured setter.
+                // Retire here, before any queued old view observation can see
+                // a successor lookup whose outer selection is also nil.
+                self.dismiss()
+            } else {
+                self.selection = value
+            }
+        })
+    }
+
+    var actions: TorahInspectorHostActions {
+        guard let binding, let runtime, let selection else { return .init() }
+        let generation = runtimeGeneration
+        let selectionID = selection.id
+        let insertion: ((TorahSourceTransfer) -> Void)? = runtime.authorizeInsertion == nil
+            ? nil : { [weak self, weak binding] source in
+                guard let self, let binding,
+                      self.ownsInspector(binding, runtime: runtime, generation: generation,
+                                         selectionID: selectionID) else { return }
+                self.insert(source, binding: binding, runtime: runtime,
+                            generation: generation, selectionID: selectionID)
+            }
+        var actions = TorahInspectorHostActions(onClose: { [weak self, weak binding] in
+            guard let self, let binding,
+                  self.ownsInspector(binding, runtime: runtime, generation: generation,
+                                     selectionID: selectionID, allowsDismissedSelection: true) else { return }
+            self.dismiss()
+        }, onInsertSegment: insertion, ai: runtime.makeAI(binding), showsCloseButton: true)
+        if let registry = runtime.repository.sourceRegistry {
             // Only UI ownership: these are the existing native binding,
             // repository and source intention, never a new document identity.
             let identity = [String(describing: ObjectIdentifier(binding)),
@@ -376,33 +424,66 @@ public final class NotebookWorkspaceTorahHost {
         return actions
     }
 
-    private func insert(_ requested: TorahSourceTransfer) {
-        guard let binding, let runtime, let authorizeInsertion = runtime.authorizeInsertion,
-              pending == nil else { return }
+    private func ownsInspector(_ binding: NotebookWorkspaceEditBinding,
+                               runtime: NotebookWorkspaceTorahRuntime, generation: UInt64,
+                               selectionID: String, allowsDismissedSelection: Bool = false) -> Bool {
+        guard self.binding === binding, runtimeGeneration == generation,
+              self.runtime?.repository === runtime.repository, lookupPresentationID == nil else { return false }
+        return selection?.id == selectionID || (allowsDismissedSelection && selection == nil)
+    }
+
+    private func validateInspector(_ binding: NotebookWorkspaceEditBinding,
+                                   runtime: NotebookWorkspaceTorahRuntime, generation: UInt64,
+                                   selectionID: String) throws {
+        guard ownsInspector(binding, runtime: runtime, generation: generation,
+                            selectionID: selectionID) else { throw NotebookTorahFailure.staleContext }
+        try validate(binding, runtime: runtime, generation: generation)
+        guard ownsInspector(binding, runtime: runtime, generation: generation,
+                            selectionID: selectionID) else { throw NotebookTorahFailure.staleContext }
+    }
+
+    private func insert(_ requested: TorahSourceTransfer, binding: NotebookWorkspaceEditBinding,
+                        runtime: NotebookWorkspaceTorahRuntime, generation: UInt64, selectionID: String) {
+        guard ownsInspector(binding, runtime: runtime, generation: generation, selectionID: selectionID),
+              let authorizeInsertion = runtime.authorizeInsertion, pending == nil else { return }
         let id = UUID()
-        let generation = runtimeGeneration
         actionID = id
         pending = Task { @MainActor [weak self] in
             guard let self else { return }
             defer { if self.actionID == id { self.pending = nil; self.actionID = nil } }
             do {
-                try self.validate(binding, runtime: runtime, generation: generation)
+                try self.validateInspector(binding, runtime: runtime, generation: generation,
+                                           selectionID: selectionID)
                 guard try await authorizeInsertion(binding.selection, requested) else {
                     throw NotebookTorahFailure.denied
                 }
-                try self.validate(binding, runtime: runtime, generation: generation)
+                try self.validateInspector(binding, runtime: runtime, generation: generation,
+                                           selectionID: selectionID)
                 let requested = try await runtime.verifyTransfer?(requested) ?? requested
-                try self.validate(binding, runtime: runtime, generation: generation)
+                try self.validateInspector(binding, runtime: runtime, generation: generation,
+                                           selectionID: selectionID)
                 let verified = try await NotebookTorahQuoteVerifier.verify(requested, repository: runtime.repository)
-                try self.validate(binding, runtime: runtime, generation: generation)
+                try self.validateInspector(binding, runtime: runtime, generation: generation,
+                                           selectionID: selectionID)
                 let range = try binding.replaceSelection(with: NotebookTorahQuoteVerifier.insertionText(verified))
                 // Native delegate has received the draft edit. Only the original
                 // file owner can report a later durable save or source relation.
+                // Release only this completed task before its receipt callback.
+                // A synchronous successor must not cancel the completed task and
+                // inherit that cancellation while capturing its own native binding.
+                if self.actionID == id { self.pending = nil }
                 runtime.onDraftInsertion(binding.selection, verified, range)
+                // The real draft receipt may synchronously open another source.
+                // The completed insertion does not own that replacement's UI.
+                guard self.actionID == id,
+                      self.ownsInspector(binding, runtime: runtime, generation: generation,
+                                         selectionID: selectionID) else { return }
                 self.dismiss()
             } catch is CancellationError {
             } catch {
-                guard self.actionID == id, self.binding === binding, !Task.isCancelled else { return }
+                guard self.actionID == id, !Task.isCancelled,
+                      self.ownsInspector(binding, runtime: runtime, generation: generation,
+                                         selectionID: selectionID) else { return }
                 self.report(error)
             }
         }
@@ -474,12 +555,9 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
                 set: { if !$0 { host.notice = nil } })) {
                     Button(String(localized: "OK", bundle: .module), role: .cancel) { host.notice = nil }
                 } message: { Text(host.notice ?? "") }
-            .onChange(of: workspace.note.map { ObjectIdentifier($0) }) { _, _ in host.dismiss() }
-            .onChange(of: workspace.currentURL) { _, _ in host.dismiss() }
+            .onChange(of: workspace.note.map { ObjectIdentifier($0) }) { _, _ in host.nativeWorkspaceDidChange() }
+            .onChange(of: workspace.currentURL) { _, _ in host.nativeWorkspaceDidChange() }
             .onChange(of: scenePhase) { _, phase in if phase != .active { host.dismiss() } }
-            .onChange(of: host.selection) { old, current in
-                if old != nil, current == nil { host.dismiss() }
-            }
             .onDisappear { host.dismiss() }
     }
 
@@ -547,7 +625,7 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
     @ViewBuilder
     private func inspector(_ content: Content) -> some View {
         if let runtime = host.runtime {
-            content.torahInspectorSheet(selection: $host.selection, repository: runtime.repository,
+            content.torahInspectorSheet(selection: host.inspectorSelection, repository: runtime.repository,
                 selectedTool: $host.selectedTool, selectedDetent: $host.selectedDetent,
                 configuration: runtime.configuration, actions: host.actions)
         } else { content }
