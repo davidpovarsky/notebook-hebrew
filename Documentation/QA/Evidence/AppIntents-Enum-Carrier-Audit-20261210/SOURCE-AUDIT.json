@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-10T20:58:09.950811+00:00",
+  "scope": "Immutable source and already captured artifact inspection only; no new native query/run",
+  "f0Source": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "product0702Source": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+  "sources": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncIntent.swift",
+      "f0SHA256": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5",
+      "baseline0702SHA256": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5",
+      "byteEqual": true
+    },
+    {
+      "path": "Notebook/AppleNotesSyncIntent.swift",
+      "f0SHA256": "3d869d13e4be03ad8bd0ab468ae8c2191ebc532b737571c3bc2994932b2bbd3b",
+      "baseline0702SHA256": "3d869d13e4be03ad8bd0ab468ae8c2191ebc532b737571c3bc2994932b2bbd3b",
+      "byteEqual": true
+    },
+    {
+      "path": "Notebook/NotebookShortcuts.swift",
+      "f0SHA256": "2395a4d9e54754ab655885438415096d0a32b1f4cb7b3991534a676a24b50253",
+      "baseline0702SHA256": "2395a4d9e54754ab655885438415096d0a32b1f4cb7b3991534a676a24b50253",
+      "byteEqual": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/QuickCapture.swift",
+      "f0SHA256": "6092b68ce66a51c136939ef84011e370fe7dfed2b95c34354b08266f0ffa78a0",
+      "baseline0702SHA256": "6092b68ce66a51c136939ef84011e370fe7dfed2b95c34354b08266f0ffa78a0",
+      "byteEqual": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookCapture/NewNoteIntent.swift",
+      "f0SHA256": "bcfab66ea3ebe3347b7713e83c049933e42e0d0a90739a20d24a752d8f52b1f6",
+      "baseline0702SHA256": "bcfab66ea3ebe3347b7713e83c049933e42e0d0a90739a20d24a752d8f52b1f6",
+      "byteEqual": true
+    },
+    {
+      "path": "Config/Shared.xcconfig",
+      "f0SHA256": "15b19743d6fc4e330e8ca676b8d10803b7bbd0699a89772a5e619f2ea1d19bb6",
+      "baseline0702SHA256": "15b19743d6fc4e330e8ca676b8d10803b7bbd0699a89772a5e619f2ea1d19bb6",
+      "byteEqual": true
+    }
+  ],
+  "sourceControls": {
+    "declaration": "public enum AppleNotesSyncAction: String, AppEnum",
+    "cases": [
+      "importFiles",
+      "importFolder",
+      "importManifest",
+      "pendingChanges",
+      "acknowledgeChanges",
+      "prepareSync",
+      "commitSync",
+      "continueSync",
+      "checkpointSync",
+      "syncStatus",
+      "pauseSync",
+      "resumeSync",
+      "heartbeatSync",
+      "finishNotification"
+    ],
+    "customAllCasesOrManualCaseIterable": false,
+    "customEnumExtension": false,
+    "customOptionsProvider": false,
+    "customResolverSpecification": false,
+    "customPersistentIdentifierOrIntentMigrationMapping": false,
+    "parameterDeclaration": "@Parameter(title: \"Action\", default: .importFiles)",
+    "parameterSummaryMetadata": {
+      "actionSummary": {
+        "wrapper": {
+          "otherParameterIdentifiers": [
+            "files",
+            "payload"
+          ],
+          "summaryString": {
+            "formatString": "${action}",
+            "parameterIdentifiers": [
+              "action"
+            ]
+          }
+        }
+      }
+    },
+    "platformGuardsAroundEnumCasesOrDisplayEntries": false,
+    "checkpointSyncRuntime": "AppleNotesSyncBridge -> service.batchCheckpointJSON; no case declaration availability restriction",
+    "finishNotificationRuntime": "Handled by iOS host only; other-platform bridge throws invalidManifest, while case declaration/display remain emitted"
+  },
+  "actualMetadata": {
+    "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-qa-prepared/actual-app-extract.actionsdata",
+    "sha256": "a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80",
+    "bytes": 12072,
+    "enum": {
+      "assistantDefinedSchemas": [],
+      "availabilityAnnotations": {
+        "LNPlatformNameWildcard": {
+          "introducedVersion": "*"
+        }
+      },
+      "cases": [
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Import exported notes"
+            }
+          },
+          "identifier": "importFiles"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Import configured folder"
+            }
+          },
+          "identifier": "importFolder"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Import completed manifest"
+            }
+          },
+          "identifier": "importManifest"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Get changes for Apple Notes"
+            }
+          },
+          "identifier": "pendingChanges"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Confirm completed changes"
+            }
+          },
+          "identifier": "acknowledgeChanges"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Prepare next note batch"
+            }
+          },
+          "identifier": "prepareSync"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Save note batch"
+            }
+          },
+          "identifier": "commitSync"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Continue after saved checkpoint"
+            }
+          },
+          "identifier": "continueSync"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Read saved note sync checkpoint"
+            }
+          },
+          "identifier": "checkpointSync"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Get note sync progress"
+            }
+          },
+          "identifier": "syncStatus"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Pause note sync"
+            }
+          },
+          "identifier": "pauseSync"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Resume note sync"
+            }
+          },
+          "identifier": "resumeSync"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Update note sync progress"
+            }
+          },
+          "identifier": "heartbeatSync"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Confirm Notebook notification"
+            }
+          },
+          "identifier": "finishNotification"
+        }
+      ],
+      "displayTypeName": {
+        "alternatives": [],
+        "key": "Notes Sync Action"
+      },
+      "effectiveBundleIdentifiers": [],
+      "fullyQualifiedTypeName": "NotebookKit.AppleNotesSyncAction",
+      "identifier": "AppleNotesSyncAction",
+      "isSystem": false,
+      "mangledTypeName": "11NotebookKit20AppleNotesSyncActionO",
+      "mangledTypeNameByBundleIdentifier": {},
+      "systemProtocolMetadata": [],
+      "visibilityMetadata": {
+        "assistantOnly": false,
+        "isDiscoverable": true
+      }
+    },
+    "caseFieldAudit": [
+      {
+        "zeroBasedIndex": 0,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "importFiles"
+      },
+      {
+        "zeroBasedIndex": 1,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "importFolder"
+      },
+      {
+        "zeroBasedIndex": 2,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "importManifest"
+      },
+      {
+        "zeroBasedIndex": 3,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "pendingChanges"
+      },
+      {
+        "zeroBasedIndex": 4,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "acknowledgeChanges"
+      },
+      {
+        "zeroBasedIndex": 5,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "prepareSync"
+      },
+      {
+        "zeroBasedIndex": 6,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "commitSync"
+      },
+      {
+        "zeroBasedIndex": 7,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "continueSync"
+      },
+      {
+        "zeroBasedIndex": 8,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "checkpointSync"
+      },
+      {
+        "zeroBasedIndex": 9,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "syncStatus"
+      },
+      {
+        "zeroBasedIndex": 10,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "pauseSync"
+      },
+      {
+        "zeroBasedIndex": 11,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "resumeSync"
+      },
+      {
+        "zeroBasedIndex": 12,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "heartbeatSync"
+      },
+      {
+        "zeroBasedIndex": 13,
+        "keys": [
+          "displayRepresentation",
+          "identifier"
+        ],
+        "identifier": "finishNotification"
+      }
+    ],
+    "actionParameter": {
+      "capabilities": 1,
+      "dynamicOptionsSupport": 0,
+      "inputConnectionBehavior": 0,
+      "isInput": false,
+      "isOptional": false,
+      "name": "action",
+      "resolvableInputTypes": [],
+      "title": {
+        "alternatives": [],
+        "key": "Action"
+      },
+      "typeSpecificMetadata": [
+        "LNValueTypeSpecificMetadataKeyDefaultValue",
+        {
+          "string": {
+            "wrapper": "Import exported notes"
+          }
+        }
+      ],
+      "valueType": {
+        "linkEnumeration": {
+          "wrapper": {
+            "identifier": "AppleNotesSyncAction"
+          }
+        }
+      }
+    },
+    "intentIdentity": {
+      "identifier": "AppleNotesSyncIntent",
+      "fullyQualifiedTypeName": "Notebook.AppleNotesSyncIntent",
+      "mangledTypeName": "8Notebook20AppleNotesSyncIntentV",
+      "mangledTypeNameV2": "8Notebook20AppleNotesSyncIntentV",
+      "effectiveBundleIdentifiers": [],
+      "mangledTypeNameByBundleIdentifier": {},
+      "mangledTypeNameByBundleIdentifierV2": {},
+      "availabilityAnnotations": {
+        "LNPlatformNameWildcard": {
+          "introducedVersion": "*"
+        }
+      },
+      "isDiscoverable": true,
+      "visibilityMetadata": {
+        "assistantOnly": false,
+        "isDiscoverable": true
+      }
+    },
+    "autoShortcutProviderMangledName": "8Notebook0A9ShortcutsV",
+    "autoShortcuts": [
+      {
+        "actionIdentifier": "NewNoteIntent",
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "phraseTemplates": [
+          {
+            "alternatives": [],
+            "key": "New note in ${applicationName}"
+          },
+          {
+            "alternatives": [],
+            "key": "Make a note in ${applicationName}"
+          },
+          {
+            "alternatives": [],
+            "key": "Start a note in ${applicationName}"
+          }
+        ],
+        "shortTitle": {
+          "alternatives": [],
+          "key": "New Note"
+        },
+        "systemImageName": "square.and.pencil"
+      },
+      {
+        "actionIdentifier": "AppleNotesSyncIntent",
+        "availabilityAnnotations": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "phraseTemplates": [
+          {
+            "alternatives": [],
+            "key": "Synchronize notes in ${applicationName}"
+          },
+          {
+            "alternatives": [],
+            "key": "Import notes into ${applicationName}"
+          }
+        ],
+        "shortTitle": {
+          "alternatives": [],
+          "key": "Synchronize Apple Notes"
+        },
+        "systemImageName": "arrow.triangle.2.circlepath"
+      }
+    ],
+    "literalOriginalProductBundlePrefixInMetadata": false
+  },
+  "historicalSources": {
+    "source0606": {
+      "commit": "997af1f0590eb7270d240acdee2674bf586817f5",
+      "enumSHA256": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5",
+      "caseCount": 14,
+      "sameEnumFileAsF0": true
+    },
+    "preCheckpointSource": {
+      "commit": "368710373f4616058a188ae465591cc17f16db91",
+      "enumSHA256": "cee29a61e8ca6a4fb7ad2d0f0de22a42b5f412fef8fb05de47b1c9f5e9e9e493",
+      "caseCount": 12,
+      "cases": [
+        "importFiles",
+        "importFolder",
+        "importManifest",
+        "pendingChanges",
+        "acknowledgeChanges",
+        "prepareSync",
+        "commitSync",
+        "continueSync",
+        "syncStatus",
+        "pauseSync",
+        "resumeSync",
+        "heartbeatSync"
+      ],
+      "doesNotIdentifyCurrentRegisteredApp": true
+    },
+    "checkpointIntroduction": "af4c492682e087b69b5b7a9abed8e29a5c11d0b7",
+    "finishNotificationIntroduction": "62bd20c8fc79ccbc7b09bb46ca760bf1b70ade2a"
+  },
+  "packageChain": [
+    "Notebook.NotebookIntents -> NotebookKit.NotebookKitIntents",
+    "NotebookKit.NotebookKitIntents -> NotebookCapture.NotebookCaptureIntents"
+  ],
+  "providerMapping": "Two auto shortcuts: NewNoteIntent and AppleNotesSyncIntent(action:.importFolder); no original-bundle alias mapping in app source",
+  "localizationSourceChecks": [
+    {
+      "path": "Notebook/en.lproj/Localizable.strings",
+      "f0SHA256": "c67aa066182b318504946882ce31aab3a3fa425263758f5bbbed7920a1866b3d",
+      "baseline0702SHA256": "04158406391271465375824786f4f03ce9e03da93ed22beed65ff39c2aee9ac9",
+      "selectedEntries": [
+        {
+          "line": 5205,
+          "text": "\"Read saved note sync checkpoint\" = \"Read saved note sync checkpoint\";"
+        },
+        {
+          "line": 5946,
+          "text": "\"Confirm Notebook notification\" = \"Confirm Notebook notification\";"
+        }
+      ],
+      "selectedEntriesEqual": true,
+      "wholeFileByteEqual": false
+    },
+    {
+      "path": "Notebook/he.lproj/Localizable.strings",
+      "f0SHA256": "fdaf9e0789a8045119f41013ac14f642a18accedefab87319cc296b969d44280",
+      "baseline0702SHA256": "3d2e505ae5d339dc218b6175c0f3f13735f38b9669adf372ff6a16f2026a4d3e",
+      "selectedEntries": [
+        {
+          "line": 5205,
+          "text": "\"Read saved note sync checkpoint\" = \"קריאת נקודת המשך שמורה לסנכרון פתקים\";"
+        },
+        {
+          "line": 5946,
+          "text": "\"Confirm Notebook notification\" = \"אישור התראת מחברת\";"
+        }
+      ],
+      "selectedEntriesEqual": true,
+      "wholeFileByteEqual": false
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/en.lproj/Localizable.strings",
+      "f0SHA256": "6e00aa4fbb0695a3fe59cc89d5727712d4ead4c328ecd869dd8b0afbacaeb0bd",
+      "baseline0702SHA256": "0f751690f6339e43c2e04e6e5d5a0080b5988e96e3c61c87811f7bb2e39a8b17",
+      "selectedEntries": [
+        {
+          "line": 5205,
+          "text": "\"Read saved note sync checkpoint\" = \"Read saved note sync checkpoint\";"
+        },
+        {
+          "line": 5965,
+          "text": "\"Confirm Notebook notification\" = \"Confirm Notebook notification\";"
+        }
+      ],
+      "selectedEntriesEqual": true,
+      "wholeFileByteEqual": false
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/he.lproj/Localizable.strings",
+      "f0SHA256": "f8290579c21f1af4e871d9f8fd9a637e527724523bc7bb516fb339a005cda599",
+      "baseline0702SHA256": "bca946325fac0d8bac5ae409b9862a4649f75b8e62c7af909e7ff11fe5bbdc20",
+      "selectedEntries": [
+        {
+          "line": 5205,
+          "text": "\"Read saved note sync checkpoint\" = \"קריאת נקודת המשך שמורה לסנכרון פתקים\";"
+        },
+        {
+          "line": 5965,
+          "text": "\"Confirm Notebook notification\" = \"אישור התראת מחברת\";"
+        }
+      ],
+      "selectedEntriesEqual": true,
+      "wholeFileByteEqual": false
+    }
+  ],
+  "carrierComparison": {
+    "compiledPath": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-qa-v2-20261210/artifacts/unsigned/Notebook QA edd324e7 scoped manual v2.shortcut",
+    "compiledSHA256": "e02ab29522da9a658f0c2565c1fcc9fbd8a4b81ebd07236c10edcc2fd364f410",
+    "nativePath": "/mnt/development/projects/evidence/notebook-rich-tables-d2f85ca0/synthetic-notes-edd324e7-2d29-453a-8f02-740d0aff92e7/shortcuts-manual-v2/CHECKPOINT-NATIVE-ACTION.bin",
+    "nativeSHA256": "8038bb0b8f433b79de1958bbc068e1bd615136aca7005da822499c48e18a066d",
+    "compiledIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+    "nativeIdentifier": "com.davidpovarsky.NotebookHebrew.AppleNotesSyncIntent",
+    "actionParametersByteSemanticEqual": true,
+    "parameters": {
+      "AppIntentDescriptor": {
+        "ActionRequiresAppInstallation": true,
+        "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+        "AppIntentIdentifier": "AppleNotesSyncIntent",
+        "Name": "Notebook Synthetic QA d2f85ca0",
+        "TeamIdentifier": "NA6HPWARQ2"
+      },
+      "UUID": "9395A055-C1D9-5DB5-90BE-FD7736A0C064",
+      "OpenWhenRun": false,
+      "action": "checkpointSync"
+    },
+    "onlySemanticDifference": "WFWorkflowActionIdentifier",
+    "allElevenCompiledDescriptorsExactQA": true
+  },
+  "nativeIdentifierCounterexample": {
+    "path": "/mnt/development/projects/evidence/notebook-rich-tables-d2f85ca0/synthetic-notes-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-notes-native-carrier/NATIVE-CREATE-APPEND-ITEM-1.bin",
+    "sha256": "7a4451b7866608c8f0121e82f95cc5e1f536ff0872a5cf6f3b62c79b596dc80f",
+    "identifier": "com.apple.mobilenotes.SharingExtension",
+    "descriptor": {
+      "TeamIdentifier": "0000000000",
+      "BundleIdentifier": "com.apple.Notes",
+      "Name": "Notes",
+      "AppIntentIdentifier": "CreateNoteLinkAction"
+    },
+    "inferenceLimit": "Demonstrates nonmatching outer legacy action ID and descriptor bundle in a native-authored Apple carrier. It does not establish Notebook alias correctness or a dispatched host."
+  },
+  "nativePickerQualification": {
+    "jsonPath": "/mnt/development/projects/evidence/notebook-rich-tables-d2f85ca0/synthetic-notes-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/closed-checkpoint-picker-01/CHECKPOINT-PICKER-LATER.json",
+    "jsonSHA256": "142adb3ab7cc3cdb15175e711019af06c1638ca53f3b0d4b7fe8853bb7d37029",
+    "screenshotPath": "/mnt/development/projects/evidence/notebook-rich-tables-d2f85ca0/synthetic-notes-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/closed-checkpoint-picker-01/CHECKPOINT-PICKER-LATER.png",
+    "screenshotSHA256": "e595e5e458658d06866b407939143f06b7d24024d1dd63062feb9fdbae52d1f8",
+    "closedNativeOwnerStaticImageRead": "12 visible choices below Variables; menu outlines and no visible scroll arrow",
+    "jsonScope": "Windows only; MENUS0/SHEETS0. No menu item enumeration or proven scroll extent.",
+    "provenTotalEnumCardinality": false,
+    "correctStatement": "12 observed visible choices, not a proven12-case enum or global absence of2cases"
+  },
+  "actual0702IPAMetadataInspected": false,
+  "actualNewVersion2026121001MetadataIndependentlyInspectedHere": false,
+  "primaryAppleSources": [
+    "https://developer.apple.com/documentation/appintents/appenum.md",
+    "https://developer.apple.com/documentation/appintents/persistentlyidentifiable.md",
+    "https://developer.apple.com/documentation/appintents/appintentspackage.md",
+    "https://developer.apple.com/documentation/appintentstesting/anyappintent.md",
+    "https://developer.apple.com/documentation/appintents/configuring-the-runtime-behavior-of-your-app-intents.md"
+  ],
+  "conclusion": "No source case-loss, display/localization exclusion, custom options filter or source/static original-prefix mapping was found. Actual f0 metadata has14. Prefix alone is not dispatch proof, and the UI receipt does not prove total12. Version-only experiment can test copy/registration selection with constant definitions; no source fix is justified from these observations alone.",
+  "sourceModified": false,
+  "cacheServiceOrGUIChanges": false,
+  "newNativeTests": false
+}
