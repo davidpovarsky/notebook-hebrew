@@ -57,7 +57,9 @@ The new `EditorSDKAuthorityRetirementTests` class contains eight controls using 
 
 Run those eight plus the 17 original `EditorSDKTests` and six original `EditorSDKDraftLifecycleTests`, which cover the changed session branches. Expected selected count: 31. This is original macOS editor component acceptance; it does not qualify an actual AnyNativeManagedWorkspace mount/drain, UIKit or installed three-app flow.
 
-Native execution is pending; no PASS is claimed in this source delivery.
+The focused original native gate passed all **31/31** selected tests at source `4c71add73b4da76477b59b8d1b276cce346b3e60` on 10 December 2026, 15:09:17 UTC. Xcode 27.0 / Apple Swift 6.4 / arm64 macOS 27, ordinary Aqua user 501; native exit 0, no failures or skipped cases. Build 137.832 s, original discovery 24.129 s, test process 10.320 s; XCTest assertions took 0.689 s. All 433 frozen input hashes/modes remained unchanged. The original four dependency checkouts stayed clean and matched their locked revisions.
+
+[Exact result](Validation/Editor-Authority-20261210/RESULT.json), [31 native test lines](Validation/Editor-Authority-20261210/native.log), [source manifest](Validation/Editor-Authority-20261210/SOURCE.json), and [verified raw evidence](Validation/Editor-Authority-20261210/GCP-INTAKE.json) are committed with the closed raw archive. The native log SHA-256 is `98b2e85866066a9ebda6acbdaeb2c5afcb1368c480456cc2db971b5543853bb6`; raw archive is `7e6083edfa71d1ee8bff614d9ca20be982c439f6fef5d235947ee8f97b6c1135`. The existing original GUI dispatcher was reused unchanged; no TCC, permission, account or simulator settings changed.
 
 ## Reused evidence and remaining host gate
 
