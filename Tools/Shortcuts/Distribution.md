@@ -8,7 +8,7 @@ A catalog change can update either destination without an app rebuild. It does n
 
 ## Current destinations
 
-- Sync: signed Fix3, 37,427 bytes, SHA-256 `8643e19a471b9c4d81c7fa76d33e121ddc48dfd9e609b9c6b030e2d18364c44f`.
+- Sync: signed WebArchive direct handoff from 7 December, 172 actions, 37,370 bytes, SHA-256 `7859dd54fb4df37eef4bc6b4f94a2c6c7f036935d730f9868533f08b1be21794`. Immutable artifact commit: `ccc379d4055c6931dea7be896a813925c62a6654`; catalog minimum app build: `2026120701`. Build 0702 retains these exact bytes.
 - Resume: unchanged signed 1.5.2 artifact, 22,709 bytes, SHA-256 `098b230cedaea915b05b7cf3e4066c098830aa1089fc9e8c085ab0f186bde01d`. The standalone file was extracted byte-for-byte from the previously verified ZIP; no signing or workflow changes.
 - Neither entry currently contains a verified iCloud share URL. Until real URLs are published, the direct links download the signed files individually, without a ZIP or an older main Shortcut. This is a fallback, not evidence of successful native iCloud installation.
 - A long press on either app link exposes its signed-file download even after an iCloud destination is configured.
@@ -27,7 +27,9 @@ The app permits only exact HTTPS iCloud share URLs or commit-pinned signed files
 
 SHA-256 fields bind the distribution review to release evidence. Opening a URL is not proof that the system installed a Shortcut, and the app does not claim to verify downloaded file contents itself. iCloud link availability is covered by release verification and the explicit signed-file fallback.
 
-Fix3 preserves the file-readback/durable-ACK/checkpoint contract. Its plain-text fallback can lose formatting, and the iPad alternative does not export WebArchive/PDF. Physical iPad import, attachments and interrupted/background execution remain separate acceptance gates until observed. See the Fix3 release receipt and Asana follow-up **1221117167899861**.
+The current 172-action Shortcut hands named WebArchives directly to the app. It does not create an intermediate checkpoint/export folder or silently fall back to plain text. The durable ledger and ACK remain authoritative. Its source was compiled with Cherri `174bddee87313445c3ce16e2e27af696bbe118f5`; this is the recorded compiler provenance of the unchanged artifact, not a claim that it is the newest compiler available.
+
+The earlier isolated Mac QA0606 path imported and replayed two synthetic notes, preserving two original WebArchives and the source PNG. That result is separate from execution of the entire current 172-action workflow. The later 132-action Mac manual QA variant removes iOS notification branches and changes only the QA host; its three-note run still required a native permission approval in the last recorded receipt. Physical iPad import, attachments, notification automation, locked/background execution and genuine iCloud installation remain open until observed. See [0701 candidate evidence](../../Documentation/QA/Notebook-Direct-Handoff-2026120701-Candidate.md), [0702 release evidence](../../Documentation/QA/Notebook-Stale-Trigger-2026120702.md), and Asana follow-up **1221117167899861**.
 
 ## Verification
 
