@@ -291,6 +291,55 @@ final class NotebookTorahSessionTests: XCTestCase {
         XCTAssertNil(session.selection, "Revoked current authority can still close its own original presentation")
     }
 
+
+    func testSynchronousAuthorityInvalidationCannotReopenRetiredSession() async throws {
+        let storage = ConsumerStorage()
+        let editor = try await editor(storage)
+        var validations = 0
+        weak var original: NotebookTorahSession?
+        let session = NotebookTorahSession(editor: editor, repository: repository(),
+            validateHost: {
+                validations += 1
+                original?.invalidate()
+            }, authorizeInsertion: { _, _ in
+                XCTFail("Retired authority cannot authorize a quotation")
+                return true
+            })
+        original = session
+        XCTAssertThrowsError(try session.present(resolvedSource: selection)) {
+            XCTAssertEqual($0 as? NotebookTorahFailure, .staleContext)
+        }
+        XCTAssertEqual(validations, 1)
+        XCTAssertNil(session.selection)
+        XCTAssertThrowsError(try session.currentContext()) {
+            XCTAssertEqual($0 as? NotebookTorahFailure, .unavailable)
+        }
+        XCTAssertEqual(editor.source, storage.current.source)
+        XCTAssertFalse(editor.hasUnsavedChanges)
+        XCTAssertEqual(storage.saves, 0)
+    }
+
+    func testSefariaRuntimeRevalidatesAfterAuthorityInvalidatesOriginalOwner() throws {
+        let owner = try NotebookSefariaSourceOwner()
+        var validations = 0
+        var invalidateDuringAuthority = false
+        let runtime = owner.runtime(additionalAuthority: {
+            validations += 1
+            if invalidateDuringAuthority { owner.invalidate() }
+        })
+        XCTAssertNoThrow(try runtime.validateHost(), "A current original authority remains valid")
+        XCTAssertEqual(validations, 1)
+        invalidateDuringAuthority = true
+        XCTAssertThrowsError(try runtime.validateHost()) {
+            XCTAssertEqual($0 as? NotebookTorahFailure, .unavailable)
+        }
+        XCTAssertEqual(validations, 2)
+        XCTAssertThrowsError(try runtime.validateHost()) {
+            XCTAssertEqual($0 as? NotebookTorahFailure, .unavailable)
+        }
+        XCTAssertEqual(validations, 2, "A retired owner cannot invoke its authority callback again")
+    }
+
     private func untilCallback(_ condition: () -> Bool,
                                file: StaticString = #filePath, line: UInt = #line) async throws {
         let deadline = Date().addingTimeInterval(5)

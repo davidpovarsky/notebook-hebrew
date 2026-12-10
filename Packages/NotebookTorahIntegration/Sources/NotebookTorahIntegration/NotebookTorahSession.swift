@@ -255,6 +255,16 @@ public final class NotebookTorahSession {
             throw NotebookTorahFailure.busy
         }
         try validateHost()
+        // A real authority callback can synchronously retire this Session or
+        // its editor. Recheck the same original availability before publishing
+        // a capture or continuing a native operation; never invoke it twice.
+        try Task.checkCancellation()
+        guard !isRetired, !editor.isClosedForRecovery, !editor.hasPendingRecovery else {
+            throw NotebookTorahFailure.staleContext
+        }
+        guard !editor.isBusy, !editor.hasUnacknowledgedSave, !editor.hasUnacknowledgedCreation else {
+            throw NotebookTorahFailure.busy
+        }
     }
 
     private func validate(_ captured: Capture) throws {
