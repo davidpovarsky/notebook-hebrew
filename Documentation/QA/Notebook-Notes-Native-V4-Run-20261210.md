@@ -83,7 +83,7 @@ At 19:37:30 UTC the public native Notes body was:
 
 ```
 
-The original captured UTF-8 body, including its final newlines, is [preserved as a separate file](Evidence/Notes-Native-V4-Run-20261210/INDEPENDENT-P67-NATIVE-BODY.html): 122 bytes, SHA-256 `0c83456dc86a5d3155d22a96fa67f73738f43e8e19509061e6ad64aad7c24515`.
+The original captured AppleScript stdout, including its final transport newline, is [preserved as a separate file](Evidence/Notes-Native-V4-Run-20261210/INDEPENDENT-P67-NATIVE-BODY.html): 122 bytes, SHA-256 `0c83456dc86a5d3155d22a96fa67f73738f43e8e19509061e6ad64aad7c24515`.
 
 The native HTML contains the full CREATE marker once and the APPEND marker zero times. A separate HTML text extraction used only for analysis gives the same occurrence counts. The raw file was not normalized or represented as a WebArchive.
 
@@ -108,3 +108,7 @@ The full mirror is under:
 `/mnt/development/projects/evidence/notebook-rich-tables-d2f85ca0/synthetic-notes-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-createappend-v4`
 
 This record does not claim a new encrypted remote archive upload. Current-app WebArchive import/ACK/replay, actual Append acceptance, notification/Live Activity execution, physical-device acceptance, and release remain open and separate.
+
+## Later representation reconciliation and separate Append result
+
+The later JSON-decoded Notes body is121 bytes, SHA-256 `b19f9214c6085a199ca98bc766f1a20608fd5ece30d68ed820147225e6d99f80`; the original122-byte stdout above equals those bytes plus one osascript output LF. Both raw files remain unchanged. The separate read-only comparison30 and one Append-only67 result are documented in [the later native record](Notebook-Notes-Native-Comparison-Append-20261210.md). They do not change V4's original guard-refusal status.
