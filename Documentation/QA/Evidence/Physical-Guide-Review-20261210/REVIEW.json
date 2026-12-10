@@ -1,0 +1,70 @@
+{
+  "task": {
+    "gid": "1220975988582793",
+    "modifiedAt": "2026-12-10T16:29:46.746Z",
+    "completed": false,
+    "commentsRead": 36,
+    "subtasksRead": 0,
+    "commentLimit": 50
+  },
+  "relevantStoryIDs": [
+    {
+      "gid": "1221201614725809",
+      "at": "2026-12-06T17:14:18.366Z",
+      "text": "06.12.2026 — המשתמש אישר שבדיקת החיבור 0606 הצליחה באייפד פיזי; שער חיבור מתקבל לפי דיווחו. סנכרון תוכן עדיין נכשל בפעולת Apple Get File of Type: Entity export produced no file representation for type com.apple.webarchive. גרף 0606 מבצע Get Item At Index לפני הייצוא; קיצור הניסוי המצליח מ-04.12 קיבל Note ישירות מ-Choose from List. מועמד חדש לענף fix/notebook-native-export-20261206 מייצא ישירות מ-Repeat Item של אותה רשימת Find Notes, ממפה רק אינדקסים שנבחרו בידי מנוע האצווה, משמר prefix/suffix של receiver v3, journal/ACK/continue ללא שינוי ומוסיף last-export-attempt.txt בתיקיית staging המקומית (אינו נשלח ל-commit). מקור 579c4a197eab6b0e1754a25b6a23a5dee2c9a37a; Cherri 174bddee87313445c3ce16e2e27af696bbe118f5, 179 פעולות native exact equality, signed AEA1 38,361 bytes SHA256 f63067173b28783b5f2f81dccaf7562ad24015e0b758af6495745b5a07a9e8ed; קובץ ב-a21642e574b7c1ffcb55bfd6a1b97db2b8732423 אומת HTTP200. בדיקת Mac read-only נפרדת עם שני פתקים סינתטיים (49 פעולות, c53ef8a) נחתמה ויובאה; native run לא החזיר פלט/exit במשך מעל 2 דקות ונעצר רק תהליך ה-QA שבבעלות השיחה. אין הוכחת ביצוע native או תיקון פיזי של export. קטלוג יציב ו-TestFlight 0606 לא שונו. לא לחזור לטקסט בלבד, לא לאפס ledger, לא לסמן פתק כמיובא ללא קובץ. נדרש retry פיזי/זיהוי פתק מה-marker אם שוב נכשל."
+    },
+    {
+      "gid": "1221201915260104",
+      "at": "2026-12-06T18:01:24.026Z",
+      "text": "06.12.2026 — לפי דרישת המשתמש, הופסקה מסירת קיצורים ניסיוניים ונערכה בדיקה במק. מקור מוצר מדויק 997af1f0590eb7270d240acdee2674bf586817f5. Mac1: 44/44 NotebookKit + 38/40 NotesSyncKit (2 דילוגי stress אופציונליים) + 5/5 NotesRichImport = 87 עברו, 0 כשל; 1000 פתקים סינתטיים נשמרו ב-10 אצוות ב-14.454s, 10,000 רשומות metadata עברו. Native control WebArchive count: exit0 4.5s, archive1/images1. הרצת קיצור QA בן 49 פעולות c53ef8a: Unified log PID11008 מוכיח פעמיים gettypeaction (item1), פעמיים setitemname (item1), שתי תוצאות ו-finished 18:53:01.417; CLI timeout124 לאחר 45s, אין bytes/file handoff. ארבעה probes (inventory/direct/index/map) נבנו ונחתמו d3161ac, נפתחו חלונות Add Shortcut אך לא הותקנו בגלל AX harness לא מורשה ו-SentinelX spawn_failed Errno35; SSH מורשה עובד אך AXIsProcessTrusted=false. Mac2 ללא GUI פעיל, 1.3GiB ב-preflight. אפליקציית QA מותקנת במק 1 היא 2026120102, לא 0606. אין הוכחת end-to-end מלאה ואין release חדש. לא נגעו בנתוני המשתמש/תהליכי סוכנים אחרים. דוח https://github.com/davidpovarsky/notebook-hebrew/blob/93162364bb71f57f24ea9a3a0f76a5a4c82039cc/Documentation/QA/Notebook-Mac-Native-Matrix-20261206.md . ראיות ZIP 7989 bytes SHA256 541945becacef7f27f6e5df1206cbb7d29f25bc7b171fde6d68b973d77a1d5fe נשמרו במק 1 וב-GCP /mnt/development/evidence/Notebook/native-matrix-20261206/Notebook-Mac-20261206-native-matrix-evidence.zip (hash verified); encrypted Drive upload rateLimitExceeded. S11 נשאר פתוח."
+    },
+    {
+      "gid": "1221206211062709",
+      "at": "2026-12-07T01:08:33.026Z",
+      "text": "07.12 — צילום פיזי של 0701: Prepare next note batch נכשל ב-NotesSyncBatchError.staleLease (This sync request belongs to an older run). מקור השגיאה אומת ב-SDK: triggerJSON.leaseEpoch != current ledger.leaseEpoch; אין ראיה לשגיאת WebArchive בהרצה זו. נמצא ש-receiveNotification מעביר גם התראה ישנה למלאי, ו-finishConsumedRequests לא ביטל scheduled בעת שינוי epoch ללא שינוי committedCount. תיקון בענף fix/notebook-stale-trigger-20261207 ca4a451394802d5890b027c4e19214f1a5223ddd: ביטול scheduled לפי epoch, receive מסיים exact obsolete receipt ומחזיר ריק (guard קיים בקיצור עוצר), prepare bridge מחזיר wait לקריאה בלבד רק ל-trigger תקין של אותה session עם epoch נמוך; SDK prepare/commit strict fence נשמר. בדיקת Mac NotesSyncBatchTests + Cancellation 27/27 PASS כולל רגרסיה חדשה שמוכיחה ledger bytes unchanged ובקשה חדשה משלימה 3 אצוות. Swift parse ל-host/service/engine PASS. בדיקות NotebookKit bridge job_0a88155fe132 עדיין בתהליך. לא הופצה בנייה נוספת; אין קבלת iPad. נתוני הפתקים לא אופסו. https://github.com/davidpovarsky/notebook-hebrew/commit/ca4a451394802d5890b027c4e19214f1a5223ddd"
+    },
+    {
+      "gid": "1221232947933900",
+      "at": "2026-12-07T12:41:18.942Z",
+      "text": "07.12.2026 14:40 ישראל — Notebook 1.5.2 / 2026120702 זמין בקבוצה הפנימית בדיקה. ASC build 774ac6cb-438f-4932-b331-c7320f935ccb, COMPLETE / VALID / IN_BETA_TESTING, חברות בקבוצה אומתה. מקור 40dd34903ed4021a661a54eb41ef8564e96d286d, stable fast-forward 8cd13b0615b518b6c94afe83f7ff478a07c76187. 34 בדיקות קוד עברו קודם; ארכיון/חתימה/5 bundles/Apple validation/upload exit0. IPA SHA 98fb9f1a9bcc662ff738512e4ebe5558af4682915b06df8a887c3b2b0f3fdfde, IPA ו-xcarchive גובו ואומתו. ZIP ראיות נשמר במק וב-GCP עקב Drive rate limit. קיצור Sync/Resume וקטלוג ללא שינוי; אין צורך להתקינם מחדש. קבלת iPad פיזי עדיין פתוחה, אין לאפס sync ledger. דוח https://github.com/davidpovarsky/notebook-hebrew/blob/8cd13b0615b518b6c94afe83f7ff478a07c76187/Documentation/QA/Notebook-Stale-Trigger-2026120702.md"
+    }
+  ],
+  "sourceScope": "Documentation-only readiness comparison, no physical test or fresh ASC query",
+  "gap": "Historical26-case entry header is0303/167. Current54-case guide and S06 addendum already have precise Hebrew steps; add only current version/start routing, keep existing scenario bodies.",
+  "casesAdded": 0,
+  "physicalCredit": false,
+  "observedAtUTC": "2026-12-10T21:19:40.202511+00:00",
+  "owner": "/root/shortcuts_live",
+  "originalHistoricalSHA256": "f7d5254df4e4d275e42b6c94fc35ec2152bcc0bc922a9c36fe20c0c6201fdfe3",
+  "updatedHistoricalSHA256": "7ee439bc779c6885fcad178f1a92b68361b5cf39c9c2b6ef7ef3b42afe5278b5",
+  "historical26ScenarioBodyUnchanged": true,
+  "startSheetSHA256": "6571343d49687a5d54bf236581f61242913d5178abdf851bfe8265884892ba67",
+  "guides": [
+    {
+      "path": "Documentation/QA/Notebook-Full-App-Physical-Acceptance-20261210.md",
+      "sha256": "ea035871ef7be5055352a0bf95ed4305052d664fc130fac8b15fe7709137163c",
+      "assessment": "Existing precise Hebrew steps and expected outcomes; linked, not duplicated"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Live-Activity-Physical-Addendum-20261210.md",
+      "sha256": "2560543843fb3e49342db05c14d87d688c64193412607691a00f50d042f384c3",
+      "assessment": "Existing precise Hebrew steps and expected outcomes; linked, not duplicated"
+    }
+  ],
+  "versionBinding": {
+    "latestRecordedShipped": {
+      "version": "1.5.2",
+      "build": "2026120702",
+      "signedSource": "40dd34903ed4021a661a54eb41ef8564e96d286d",
+      "product": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+      "ASC": "774ac6cb-438f-4932-b331-c7320f935ccb",
+      "freshASCQuery": false
+    },
+    "pendingCandidate": {
+      "source": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "TestFlightBuild": null,
+      "receipt": null,
+      "status": "AWAIT_ACTUAL_RELEASE_BINDING"
+    }
+  }
+}
