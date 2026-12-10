@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "sourceSHA": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+  "outcome": "PASSED",
+  "phase": "complete",
+  "startedAt": "2026-12-10T15:46:53.634212+00:00",
+  "sourceFileCount": 434,
+  "expectedTests": 7,
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501
+  },
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "capacityBudget": {
+    "coordinatedAtEpoch": 1796917613.5144498,
+    "observedAt": "2026-12-10T15:46:53.514464+00:00",
+    "freeBytes": 11403505664,
+    "pressure": 1,
+    "sourceSHA": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+    "ownIncrementalBytes": 1207959552,
+    "ownTransientBytes": 402653184,
+    "peerRemainingBytes": 3221225472,
+    "operatingSystemMarginBytes": 1073741824,
+    "peers": {
+      "rootOriginal59BFT": {
+        "wrapperPID": 59236,
+        "newGrowthBytes": 2147483648
+      },
+      "PRO02ProspectiveWarmKit": {
+        "remainingBytes": 1073741824
+      },
+      "Torah6": "closed per root"
+    },
+    "rootCoordination": "Native7 authorized; root UIKit59 test start held until AppKit7 terminal; jobs2"
+  },
+  "freeBytesBefore": 11428106240,
+  "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 3072.00M  used = 2072.88M  free = 999.12M  (encrypted)\n",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-presentation-010da439/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/b5cc1cbb24380b6bf7f7b8a6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 135.06626658304594,
+      "sha256": "b5f481c075e0552ea34adfa62a4b84556d3375d648ee645fcf3a592b5c58dd7c"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-presentation-010da439/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/b5cc1cbb24380b6bf7f7b8a6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "seconds": 10.361601833021268,
+      "sha256": "c33947286a0940c2d3f94b4ccbf3d0c230144d259fb366476a27bf70d9f9021a"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-presentation-010da439/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/b5cc1cbb24380b6bf7f7b8a6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "EditorSDKPresentationRetirementTests|EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity|EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "seconds": 18.68845387478359,
+      "sha256": "8b41258f35e5b9f9fe001a1d4533e854bf28a5ef659049c94b2c8530d7f286b0"
+    }
+  ],
+  "selectedTests": [
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testReplacementSessionWithSameLogicalIdentityCannotInheritActivation",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testRetiringOneSessionLeavesTheOtherOriginalInstanceMounted",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testReturningToFormerProjectionRequiresExplicitActivationAgain",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testSynchronousActivationCallbackRetirementNeverMountsContent",
+    "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity"
+  ],
+  "caseResults": {
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testReplacementSessionWithSameLogicalIdentityCannotInheritActivation": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testRetiringOneSessionLeavesTheOtherOriginalInstanceMounted": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testReturningToFormerProjectionRequiresExplicitActivationAgain": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testSynchronousActivationCallbackRetirementNeverMountsContent": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity": [
+      "passed"
+    ]
+  },
+  "missingOrFailed": [],
+  "unexpectedCases": [],
+  "nativeExitCode": 0,
+  "testCountPassed": 7,
+  "summaries": [
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.587 (0.587) seconds",
+    "\t Executed 5 tests, with 0 failures (0 unexpected) in 0.933 (0.933) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.014 (0.014) seconds",
+    "\t Executed 7 tests, with 0 failures (0 unexpected) in 1.534 (1.535) seconds",
+    "\t Executed 7 tests, with 0 failures (0 unexpected) in 1.534 (1.536) seconds"
+  ],
+  "nativeLogSHA256": "8b41258f35e5b9f9fe001a1d4533e854bf28a5ef659049c94b2c8530d7f286b0",
+  "sourceMismatches": [],
+  "endedAt": "2026-12-10T15:49:38.784581+00:00",
+  "freeBytesAfter": 11992748032
+}

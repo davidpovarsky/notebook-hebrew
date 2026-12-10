@@ -1,6 +1,6 @@
 # Original editor: unsaved drafts and retired-owner recovery
 
-> Recovery note — 10 December 2026: Restored from original Notebook `7162a75e0c8d5783959aac69b7e049fea2c61165`. Historical source/acceptance statements below retain their original revisions. For current terminal authority behavior and the accepted native31, read [authority retirement](Notebook-Editor-Authority-Retirement-20261210.md). The subsequent [presentation retirement follow-up](QA/Notebook-Editor-Presentation-Retirement-20261210.md) is source-only, NOT_RUN; actual managed-host and three-app acceptance remain open.
+> Recovery note — 10 December 2026: Restored from original Notebook `7162a75e0c8d5783959aac69b7e049fea2c61165`. Historical source/acceptance statements below retain their original revisions. Current contracts and source-bound results are recorded in [authority retirement](Notebook-Editor-Authority-Retirement-20261210.md) (native31) and [presentation retirement](QA/Notebook-Editor-Presentation-Retirement-20261210.md) (native7). Actual managed-host and three-app acceptance remain open.
 
 This is an additive API in the existing NotebookKit editor. It uses the original controller,
 toolbar, title field, source parser, undo and native SwiftUI host. It creates no document

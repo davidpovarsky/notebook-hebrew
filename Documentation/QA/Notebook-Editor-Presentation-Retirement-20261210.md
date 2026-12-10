@@ -1,12 +1,29 @@
 # Original editor presentation retirement
 
-## Source-only follow-up — 10 December 2026
+## Accepted native presentation gate — 10 December 2026
 
-**Native execution of this presentation follow-up is NOT_RUN.** It changes
-`NotebookEditorView.swift` after the accepted session-only source
-`4c71add73b4da76477b59b8d1b276cce346b3e60`. That source's native31 result and raw
-receipts remain at `9aea6724fd9a0a1255db843fd5e946f06174451b`; they are not a
-qualification of the changed SwiftUI presentation code.
+**All 7/7 selected native tests passed** at source
+`1d7b2d517f8972a8ee4a9afe1b22c785102d840b`, with native exit 0 at 15:49:38 UTC.
+The gate used the original macOS 27 arm64 SwiftUI/AppKit host, Xcode 27.0 and
+Apple Swift 6.4 in ordinary Aqua user 501. Five new lifecycle controls and two
+directly affected original host tests ran exactly once; no failures, skipped
+or unexpected cases were reported. All 434 frozen input hashes/modes remained
+unchanged, and the four original dependency checkouts stayed clean and pinned.
+
+The earlier session-only native31 remains attributed to source
+`4c71add73b4da76477b59b8d1b276cce346b3e60`, with evidence at
+`9aea6724fd9a0a1255db843fd5e946f06174451b`. Its two affected host tests were
+revalidated here; its other 29 controls and the separate Unified Documents
+native21 were reused without rerunning them.
+
+[Exact result](../Validation/Editor-Presentation-20261210/RESULT.json),
+[native test output](../Validation/Editor-Presentation-20261210/native.log),
+[frozen source](../Validation/Editor-Presentation-20261210/SOURCE.json), and
+[verified raw receipt](../Validation/Editor-Presentation-20261210/GCP-INTAKE.json)
+are preserved with the full raw archive. Native log SHA-256:
+`8b41258f35e5b9f9fe001a1d4533e854bf28a5ef659049c94b2c8530d7f286b0`.
+Raw archive SHA-256:
+`1b6d4a9a24429b0ad74988b317f090440fe1abef221dbdf1ec31fd6e3f598e38`.
 
 ## Observed gap and bounded change
 
@@ -36,7 +53,7 @@ cancellation or drain. The original owner still owns those operations and retain
 the recovery state. Do not close or unregister that owner merely because a view
 disappears.
 
-## Focused native gate prepared
+## Focused native gate
 
 The new `EditorSDKPresentationRetirementTests` use the actual original SwiftUI
 host and AppKit-owned windows. They send an actual press/release to the original
@@ -53,12 +70,12 @@ runtime or a replacement renderer.
 | `testReturningToFormerProjectionRequiresExplicitActivationAgain` | Switching away removes the child; switching back does not autoactivate it |
 
 The two existing tests that directly mount these changed views also belong to
-the next gate:
+this gate:
 
 - `EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity`
 - `EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping`
 
-Expected total: **7**. Native31's other session controls and the separate accepted
+Observed total: **7 PASS**. Native31's other session controls and the separate accepted
 Unified Documents native21 remain source-bound reuse, without another full run.
 
 The exact selection for the existing owned original package runner is:
@@ -67,10 +84,17 @@ The exact selection for the existing owned original package runner is:
 EditorSDKPresentationRetirementTests|EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity|EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping
 ```
 
-Before execution, freeze the source, verify actual capacity/ownership, use the
-original compatible dependencies and owned managed cache, and preserve the raw
-result. There is no simulator, full-app, three-app or actual shared-host PASS
-claim in this document. Shared writes remain disabled.
+The original native build completed in 135.066 seconds, discovery in 10.362
+seconds and the test process in 18.688 seconds; XCTest assertions took 1.534
+seconds. The separate new cache occupied 932,724,736 bytes, within its measured
+1.125 GiB persistent forecast. The original compatible package cache was reused;
+no previous accepted source directory was edited. Capacity coordination and
+terminal process evidence are included in the raw receipt.
+
+This is original native presentation acceptance with an explicit supplied
+content boundary. Actual Hanlin cleanup, UIKit, the full application, the native
+managed workspace and three-app acceptance remain separate open gates. Shared
+writes remain disabled.
 
 ## Restored public documentation
 

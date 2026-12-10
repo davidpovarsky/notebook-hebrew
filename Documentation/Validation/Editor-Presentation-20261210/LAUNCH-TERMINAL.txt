@@ -1,0 +1,61 @@
+gui/501/com.notebook.qa.1e6.editor-presentation-010da439-native01 = {
+	active count = 0
+	path = /Users/m1/builds/notebook-editor-presentation-010da439/native01/GUI/editor-presentation-010da439-native01.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /opt/homebrew/opt/python@3.12/libexec/bin/python3
+	arguments = {
+		/opt/homebrew/opt/python@3.12/libexec/bin/python3
+		/Users/m1/builds/notebook-editor-presentation-010da439/native01/runner.py
+	}
+
+	stdout path = /Users/m1/builds/notebook-editor-presentation-010da439/native01/GUI/editor-presentation-010da439-native01.stdout
+	stderr path = /Users/m1/builds/notebook-editor-presentation-010da439/native01/GUI/editor-presentation-010da439-native01.stderr
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.1ZirRcU5Z6/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		XPC_SERVICE_NAME => com.notebook.qa.1e6.editor-presentation-010da439-native01
+	}
+
+	domain = gui/501 [100002]
+	asid = 100002
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	last exit code = 0
+
+	resource coalition = {
+		ID = 506605
+		type = resource
+		state = active
+		active count = 1
+		name = com.notebook.qa.1e6.editor-presentation-010da439-native01
+	}
+
+	jetsam coalition = {
+		ID = 506606
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.notebook.qa.1e6.editor-presentation-010da439-native01
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	sanitizer flags = 0x0
+
+	properties = runatload | inferred program
+}
