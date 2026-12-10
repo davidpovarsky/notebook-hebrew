@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "task": "NOTEBOOK-SYNC-QUALITY-RELEASE-CONTINUOUS-PRO-02",
+  "owner": "/root/native_quality",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "testedBundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+  "testedApp": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app",
+  "testedHost": "Mac2 host_a7a5c99a2800101b",
+  "namespaceUUID": "5f215a58-35aa-476b-b3f3-5e45277adf96",
+  "status": "PASS_NARROW_NATIVE_WINDOW_EDIT_SAVE_REOPEN_SCOPE",
+  "ql04Status": "OPEN",
+  "runtime": {
+    "startedAt": "2026-12-10T18:10:55.186122+00:00",
+    "endedAt": "2026-12-10T18:22:00.888873+00:00",
+    "elapsedSeconds": 665.7026538848877,
+    "peakObservedAppRSSBytes": 217284608,
+    "samples": 306,
+    "processMonitoringGaps": 0,
+    "pressureLevels": [
+      "1"
+    ],
+    "minimumFreeDiskBytes": 26718830592
+  },
+  "physicalClosure": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-window-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/PHYSICAL-CLOSURE.json",
+    "sha256": "95b5cb0c18094e7bee900fdabe30b86c144d31f389898b5334875ffd744df2ea",
+    "exactPIDsAbsentTwice": [
+      42909,
+      42932,
+      45849
+    ],
+    "runtimeLock": "FREE",
+    "noForcedSignal": true
+  },
+  "launchCommand": [
+    "/usr/bin/open",
+    "-n",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app",
+    "--args",
+    "-NotebookLibrary",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/library",
+    "-NotebookDemo",
+    "NO",
+    "-NotebookDemoExport",
+    "NO",
+    "-AppleLanguages",
+    "(en)",
+    "-AppleLocale",
+    "en_US",
+    "-debugCommandFile",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/commands/app.commands"
+  ],
+  "isolation": {
+    "freshPreferenceDomain": true,
+    "typedConfigurationNSData": true,
+    "configurationIdentifier": "5f215a58-35aa-476b-b3f3-5e45277adf96",
+    "direction": "importOnly",
+    "batchSize": 1,
+    "automatically": false,
+    "appGroup": "",
+    "syntheticLibraryOnly": true,
+    "foreignNotebookPID519": "untouched",
+    "notesShortcutOrSyncCalls": 0,
+    "originalAppAndLedger": "untouched",
+    "originalGoldens": "four exact SHA256 checks unchanged"
+  },
+  "windows": {
+    "nativeCountsAccepted": [
+      2,
+      3,
+      4
+    ],
+    "initialOpenfileBehavior": "AppKit grouped three document windows as native tabs; only two OS surfaces. Native Window > Move Tab to New Window created independently observed 3 then 4 OS windows.",
+    "nativeWindowProofMethod": "CoreGraphics ownerPID42932, layer0, on-screen=true, and guarded System Events numeric process index/PID",
+    "distinctWindows": [
+      {
+        "cgWindowID": 62,
+        "file": "en.md",
+        "position": [
+          200,
+          160
+        ],
+        "size": [
+          1160,
+          760
+        ],
+        "marker": "NSQ-SAVED-EN-5f215a58"
+      },
+      {
+        "cgWindowID": 66,
+        "file": "he.md",
+        "position": [
+          850,
+          90
+        ],
+        "size": [
+          740,
+          650
+        ],
+        "marker": "NSQ-SAVED-ROOT-5f215a58"
+      },
+      {
+        "cgWindowID": 69,
+        "file": "sub/he.md",
+        "position": [
+          80,
+          90
+        ],
+        "size": [
+          740,
+          620
+        ],
+        "marker": "NSQ-SAVED-SUB-5f215a58"
+      },
+      {
+        "cgWindowID": 72,
+        "file": "parallel-04.md",
+        "position": [
+          700,
+          340
+        ],
+        "size": [
+          800,
+          600
+        ],
+        "marker": "NSQ-SAVED-PARALLEL-5f215a58"
+      }
+    ],
+    "editingMethod": "Native AXFocused and System Events key events; Command+Down, newline, distinct text, Command+S. Files were read back independently.",
+    "documentCloseMethod": "Native Command+W closed three detached document windows, independently observed 4->3->2->1 OS windows.",
+    "documentReopen": "Each of three documents reloaded its exact saved marker in actual AX text. Normal tab grouping was retained on reopen.",
+    "coldReopen": {
+      "oldPID": 42932,
+      "oldPIDAbsentSamples": 2,
+      "newPID": 45849,
+      "exactSameCommand": true,
+      "documents": [
+        {
+          "file": "en.md",
+          "exactAXMatchesDiskIgnoringTerminalNewlines": true,
+          "sha256": "031f15b328702190e70efd772197a481abbbb68db2789bd46c8fd9aaf21b8ea3"
+        },
+        {
+          "file": "he.md",
+          "exactAXMatchesDiskIgnoringTerminalNewlines": true,
+          "sha256": "8f698b71f732da304bfde5e73563e100cdf6824572f1a3d764a3f58b5fdfd019"
+        },
+        {
+          "file": "sub/he.md",
+          "exactAXMatchesDiskIgnoringTerminalNewlines": true,
+          "sha256": "5741f92063fb808196fbbfe5f412b8ca7e9b29ca74c95acda7f973687fdb17f3"
+        },
+        {
+          "file": "parallel-04.md",
+          "exactAXMatchesDiskIgnoringTerminalNewlines": true,
+          "sha256": "113809d905f08da0e7e0dafe4473217d5845555bbea27f33191f2594841ae246"
+        }
+      ]
+    }
+  },
+  "appearance": {
+    "light": "visually reviewed actual app screenshots",
+    "dark": "visually reviewed actual app screenshots after existing DebugRemote appearance dark command; NSApp appearance instrumentation disclosed",
+    "contentLanguages": [
+      "English",
+      "Hebrew",
+      "mixed-script",
+      "Hebrew niqqud"
+    ],
+    "chromeLocale": "en_US",
+    "fullVisualAcceptance": "OPEN"
+  },
+  "sourceIntegrity": {
+    "deepStrictCodesignAfterRuntime": 0,
+    "metadataSHA256": "a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80"
+  },
+  "appIntentIdentityFinding": {
+    "receiptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-macos-qa-build-01/ACTUAL-APP-IDENTITY-BINDING.json",
+    "receiptSHA256": "28cfddcaa17bdf0f943f2c017f718fbab99c6c5ef965663c859d5b58dbfeffae",
+    "processorBundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "codesignIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "signature": "adhoc",
+    "teamIdentifier": "not set",
+    "manual175DescriptorTeamIdentifier": "NA6HPWARQ2",
+    "mismatchCausality": "NOT_ESTABLISHED",
+    "actionExecution": "NOT_RUN"
+  },
+  "instrumentationFindings": [
+    {
+      "finding": "CGWindowList CFArray needed ObjC.castRefToObject before deepUnwrap",
+      "classification": "initial read-only bridge error preserved; successor real CG observations used"
+    },
+    {
+      "finding": "Close Window menu item absent after tab detachment",
+      "classification": "no close occurred from failed lookup; normal Command+W successor physically closed documents"
+    },
+    {
+      "finding": "JXA a.terminate() called returned boolean as function",
+      "classification": "getter invoked normal AppKit termination, then TypeError; exact old PID absent twice before relaunch and owned final PID absent twice after closure; no forced signal"
+    }
+  ],
+  "closedEvidencePackage": {
+    "at": "2026-12-10T18:26:00.519492+00:00",
+    "archive": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/macqa-archive-01/notebook-macos-qa-evidence-f0b1de97-d2f85ca0.tar.gz",
+    "bytes": 29726126,
+    "sha256": "a1774d54030cbba77af947bf036dd0757db6f9eb9ad05a3229be2eaf9848e19e",
+    "manifestSHA256": "cf7816414afb40699d485d6066150f356b95cc81399cf8470abb78c039314cf3",
+    "sourceEntries": 130,
+    "archiveMembers": 131,
+    "sourceLogicalBytes": 32385189,
+    "remoteVerification": "PASS_PUT_GET_FRESH_METADATA_RESTORE",
+    "logicalRemote": "evidence/notebook-hebrew/20261210-sync-macqa-d2f85ca0-f0b1de97/notebook-macos-qa-evidence-f0b1de97-d2f85ca0.tar.gz",
+    "archivePhysicalClosure": {
+      "at": "2026-12-10T18:29:10.162420+00:00",
+      "status": "PHYSICALLY_CLOSED",
+      "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "samples": [
+        {
+          "at": "2026-12-10T18:29:05.805523+00:00",
+          "ownedProcesses": [],
+          "archiveLock": "FREE",
+          "freeBytes": 28567240704
+        },
+        {
+          "at": "2026-12-10T18:29:08.010581+00:00",
+          "ownedProcesses": [],
+          "archiveLock": "FREE",
+          "freeBytes": 28566945792
+        }
+      ],
+      "peakObservedOwnRSSBytes": 157499392,
+      "resourceSamples": 41,
+      "retainedAllocatedBytes": 92454912,
+      "archiveBytes": 29726126,
+      "archiveSHA256": "a1774d54030cbba77af947bf036dd0757db6f9eb9ad05a3229be2eaf9848e19e",
+      "remote": "evidence/notebook-hebrew/20261210-sync-macqa-d2f85ca0-f0b1de97/notebook-macos-qa-evidence-f0b1de97-d2f85ca0.tar.gz",
+      "putExitCode": 0,
+      "getExitCode": 0,
+      "freshMetadataAndContentVerified": true,
+      "freshEntries": 130,
+      "membersIncludingManifest": 131,
+      "originalsRetained": true,
+      "resultSHA256": "4dcbc4695e3a26bb0c8fd51542522040c1714156092ec8707baa6b4d7536258c",
+      "receiptSHA256": "1edbb6797ddf92e103346fe3eea0e75982ab99b960bf9194aaf6553d3ae7584a",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/macqa-archive-01/PHYSICAL-CLOSURE.json"
+    },
+    "gcpCustody": {
+      "receiptSHA256": "82d775fc0d21f75b33d911aaa9cf1b8ff55b4b7a5a0477b7825e3a35f03ba6aa",
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-qa-closed-20261210/GCP-CUSTODY-VERIFIED.json",
+      "allRegularFileHashesAndBytesMatch": true,
+      "members": 131
+    }
+  },
+  "openGates": [
+    "QL-04 overall",
+    "5000 actual events and hundreds of lifecycle/recovery actions",
+    "2/8/24-hour full-app workloads",
+    "actual screen-readiness performance thresholds",
+    "Hebrew-localized UI",
+    "iPhone/iPad real UI",
+    "Split View",
+    "network-offline/reconnect",
+    "large attachments/PDF app rendering",
+    "window geometry persistence across full app relaunch",
+    "Apple Notes/AppIntent integration",
+    "physical device acceptance",
+    "release-owner transfer/signing/archive/ASC/TestFlight release"
+  ]
+}
