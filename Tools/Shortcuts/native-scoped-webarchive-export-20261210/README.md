@@ -31,3 +31,7 @@ Compilation, signing and graph tests do not establish native execution acceptanc
 7. Independently compare the real table/multiple paragraphs/styles and actual PNG resource against the synthetic source evidence. The title containing PDF is a placeholder: its native attachment count was zero. Do not claim an exported PDF attachment without contrary actual evidence.
 
 Expected exact filenames are the three scoped native titles followed by .rich.webarchive. Native return count or shortcut exit0 alone is insufficient. The original Apple-produced export bytes must be retained before any parser/conversion experiment.
+
+## Actual compile and signing receipt
+
+Source commit a5a36f8539d60fe5223eaa7ba0e16ce24b2a9a71; source SHA256 f87ebc5e7037eba9b13820eaeb784468861be84e720ff1d7abbdd9f6dd9012d0. Approved Cherri174bd compiled61 actions, all3 graph tests passed and the signing command returned an AEA1 file in actual job job_164e956b0a64 at19:30:05–19:30:12 UTC. Signed 27453 bytes, SHA256 5ffbaa301926fa1fa94bb18368b0ec27120843f7f2ce6ecc16e519418fb86a07; unsigned SHA256 bb5928d6fbe5831f3fbe9385d1f62dff8e905c56f3acfa3da5ddae9f17cfe8f2. All recorded GCP child processes are closed. This is compile/test/sign proof only; native import/run and raw-file acceptance remain open.

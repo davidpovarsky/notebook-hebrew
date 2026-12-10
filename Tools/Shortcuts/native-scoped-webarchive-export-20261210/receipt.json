@@ -1,0 +1,136 @@
+{
+  "atUTC": "2026-12-10T19:30:05.414515+00:00",
+  "sourceCommit": "a5a36f8539d60fe5223eaa7ba0e16ce24b2a9a71",
+  "sourceSHA256": "f87ebc5e7037eba9b13820eaeb784468861be84e720ff1d7abbdd9f6dd9012d0",
+  "compilerSourceSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "compilerBinarySHA256": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+  "processes": [
+    {
+      "pid": 498509,
+      "pgid": 498509,
+      "label": "compile"
+    },
+    {
+      "pid": 498519,
+      "pgid": 498519,
+      "label": "tests"
+    },
+    {
+      "pid": 498528,
+      "pgid": 498528,
+      "label": "sign"
+    }
+  ],
+  "phases": [
+    {
+      "label": "compile",
+      "command": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-export-20261210/Notebook QA edd324e7 raw WebArchive export v1.cherri",
+        "--skip-sign",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-export-20261210/artifacts/unsigned/Notebook QA edd324e7 raw WebArchive export v1.shortcut"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.222,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "tests",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_export.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.576,
+      "logSHA256": "fa96374ee4006f9a50c4826e0af9c59565b02392fd5eae4f35cf99f0d98899af"
+    },
+    {
+      "label": "sign",
+      "command": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-export-20261210/Notebook QA edd324e7 raw WebArchive export v1.cherri",
+        "--hubsign",
+        "--share=anyone",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-export-20261210/artifacts/signed/Notebook QA edd324e7 raw WebArchive export v1.shortcut"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 5.246,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "nativeExecution": "NOT_RUN",
+  "unsigned": {
+    "path": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-export-20261210/artifacts/unsigned/Notebook QA edd324e7 raw WebArchive export v1.shortcut",
+    "bytes": 46591,
+    "sha256": "bb5928d6fbe5831f3fbe9385d1f62dff8e905c56f3acfa3da5ddae9f17cfe8f2"
+  },
+  "signed": {
+    "path": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-webarchive-export-20261210/artifacts/signed/Notebook QA edd324e7 raw WebArchive export v1.shortcut",
+    "bytes": 27453,
+    "sha256": "5ffbaa301926fa1fa94bb18368b0ec27120843f7f2ce6ecc16e519418fb86a07"
+  },
+  "status": "PASS_COMPILE_TESTS_SIGN_ONLY",
+  "actions": 61,
+  "testsPassed": 3,
+  "testsFailed": 0,
+  "endedUTC": "2026-12-10T19:30:12.645589+00:00",
+  "elapsedSeconds": 7.045,
+  "schemaVersion": 1,
+  "jobID": "job_164e956b0a64",
+  "nativeImport": "NOT_RUN",
+  "nativeAcceptance": "PENDING_FIELD_SCOPE_DESTINATION_AND_RAW_FILE_READBACK",
+  "initialScopeActions": 41,
+  "original172Modified": false,
+  "resume4Modified": false,
+  "publicCatalogModified": false,
+  "compilerOrSDKModified": false,
+  "sourceAndArtifactsAreQAOnly": true,
+  "processClosure": {
+    "atUTC": "2026-12-10T19:30:48.529891+00:00",
+    "recordedChildren": [
+      {
+        "pid": 498509,
+        "present": false
+      },
+      {
+        "pid": 498519,
+        "present": false
+      },
+      {
+        "pid": 498528,
+        "present": false
+      }
+    ],
+    "allRecordedChildrenAbsent": true,
+    "nativeMacProcessStarted": false
+  },
+  "expectedFilenames": [
+    "NBQ edd324e7 01 English table.rich.webarchive",
+    "NBQ edd324e7 02 עברית ותמונה.rich.webarchive",
+    "NBQ edd324e7 03 PDF.rich.webarchive"
+  ],
+  "nativeActionProvenanceSHA256": "6c84d38793e4c789b1da10fdb327d1d8c90d1b65718268c686ed115683c714ed",
+  "resultFileSHA256": "be539dfc34e630c472fcca07d725123cf95992c6168f003b5f71bf7c9e58b8d4",
+  "testLog": "test_actual_compiled_graph_keeps_file_object_bindings (test_export.ScopedRawExportTests.test_actual_compiled_graph_keeps_file_object_bindings) ... ok\ntest_file_sink_requires_user_destination_and_never_overwrites (test_export.ScopedRawExportTests.test_file_sink_requires_user_destination_and_never_overwrites) ... ok\ntest_original_native_file_chain_follows_all_accepted_scope_guards (test_export.ScopedRawExportTests.test_original_native_file_chain_follows_all_accepted_scope_guards) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 1.172s\n\nOK\n",
+  "initialGeneratorFailure": {
+    "path": "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/scoped-webarchive-export-01/INITIAL-GENERATOR-FAILURE.json",
+    "sha256": "fa7a5abde6b7dd880c44b5faf1d67a8d30c748920018fd4fd1ef289dbb4372d3",
+    "cause": "Original shipping actions include an action without UUID; source lookup now uses get, same original dictionary preserved",
+    "correctedBeforeSourceCommit": true
+  },
+  "priorInventoryNativeEvidence": {
+    "workflowUUID": "01BF72BF-0B8E-4DEB-9DCF-B62C7764E3AE",
+    "actualOutputSHA256": "4f295870101b08f9ba7cd51348c8f45cea7e8059fea960cf48dd096b5a39e051",
+    "resultSHA256": "69af012a9dcc65caa2f1ad80c886f591481e9d7dafcac7c808ef96ca65807873",
+    "scopeGuardActionsUnchanged": true,
+    "newExportNativeAcceptanceInferred": false
+  }
+}
