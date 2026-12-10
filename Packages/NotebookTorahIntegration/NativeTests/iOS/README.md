@@ -32,7 +32,17 @@ xctestrun descriptor, source and dependency manifests. Reconcile all six actual
 xcresult identities and arguments. No signing/foreground/permission overrides
 or substituted assertions are allowed.
 
-Current iOS graph, build, signatures and all six scenarios: NOT_RUN.
+The original iOS build at `a1539322bfd05381e6d0f4455a1159b38b8898cb` ran
+on 9 December 2026 and failed with exit 65 before test execution. The fixture
+attempted to assign Notebook's `EditorController` (an `NSObject`) as the
+window's `UIViewController`. Its exact result and unchanged seven-pin admission
+are retained in `BUILD-FAILURE-20261209.json`.
+
+The 10 December fixture correction uses a real `UIViewController` whose view
+is the SAME `workspace.editor.view`. All six scenario bodies and foreground,
+window, document, first-responder and native-binding assertions are unchanged.
+The correction has not yet completed a native build or test run. Six scenarios,
+signatures and resource admission remain NOT_RUN for the corrected source.
 No live corpus, source service, production Inspector visual, physical-device,
 full app, shared-AI or release acceptance is claimed by this fixture.
 

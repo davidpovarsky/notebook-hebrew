@@ -109,7 +109,9 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         }
         let window = UIWindow(windowScene: scene)
         window.frame = scene.coordinateSpace.bounds
-        window.rootViewController = workspace.editor
+        let controller = UIViewController()
+        controller.view = workspace.editor.view
+        window.rootViewController = controller
         windows.append(window)
         window.makeKeyAndVisible()
         do {
