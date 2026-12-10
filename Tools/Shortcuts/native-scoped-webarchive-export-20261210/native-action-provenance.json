@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "compilerSourceSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "snapshotPath": "docs/apple-runtime/apple-runtime-snapshot.json",
+  "snapshotSHA256": "d56c3ed64aa6e9f10309642bf4c825539be00591f1a2f309ed679ed2ed9b8b9e",
+  "actions": {
+    "is.workflow.actions.gettypeaction": {
+      "encodingEvidence": {
+        "outputName": "File of Type"
+      },
+      "identifier": "is.workflow.actions.gettypeaction",
+      "metadata": {
+        "actionClass": "WFGetTypeAction",
+        "fillingProvider": "WFBundledActionProvider",
+        "toolkit": {
+          "appIntentIdentifier": null,
+          "bundleIdentifier": "com.apple.shortcuts",
+          "classification": "builtin_hidden",
+          "configuration": false,
+          "hidden": true,
+          "name": "Get File of Type",
+          "outputName": "File of Type",
+          "provider": "WFBundledActionProvider",
+          "synthesized": false,
+          "visible": false
+        }
+      },
+      "parameters": [
+        {
+          "class": "WFTextInputParameter",
+          "default": "public.rtf",
+          "key": "WFFileType",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFVariablePickerParameter",
+          "default": null,
+          "key": "WFInput",
+          "singleStateClass": "WFVariableParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ],
+      "sources": [
+        "builtinDefinition",
+        "dyld",
+        "parameterProbe",
+        "toolkit"
+      ],
+      "verification": {
+        "WFVariableParameterState": {
+          "attachment(output)": "roundtrip",
+          "attachment(variable)": "roundtrip",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "rejected",
+          "tokenString": "rejected",
+          "wrappedSubject": "rejected"
+        },
+        "WFVariableStringParameterState": {
+          "attachment(output)": "rejected",
+          "attachment(variable)": "rejected",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "roundtrip",
+          "tokenString": "roundtrip",
+          "wrappedSubject": "rejected"
+        }
+      }
+    },
+    "is.workflow.actions.setitemname": {
+      "encodingEvidence": {
+        "outputName": "Renamed Item"
+      },
+      "identifier": "is.workflow.actions.setitemname",
+      "metadata": {
+        "actionClass": "WFSetItemNameAction",
+        "fillingProvider": "WFBundledActionProvider",
+        "toolkit": {
+          "appIntentIdentifier": null,
+          "bundleIdentifier": "com.apple.shortcuts",
+          "classification": "builtin_visible",
+          "configuration": false,
+          "hidden": false,
+          "name": "Set Name",
+          "outputName": "Renamed Item",
+          "provider": "WFBundledActionProvider",
+          "synthesized": false,
+          "visible": true
+        }
+      },
+      "parameters": [
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFName",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": null,
+          "key": "WFDontIncludeFileExtension",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFVariablePickerParameter",
+          "default": null,
+          "key": "WFInput",
+          "singleStateClass": "WFVariableParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ],
+      "sources": [
+        "builtinDefinition",
+        "dyld",
+        "parameterProbe",
+        "toolkit"
+      ],
+      "verification": {
+        "WFBooleanSubstitutableState": {
+          "attachment(output)": "roundtrip",
+          "attachment(variable)": "roundtrip",
+          "bool": "roundtrip",
+          "number": "roundtrip",
+          "string": "accepted, reserialized as \"\"",
+          "tokenString": "rejected",
+          "wrappedSubject": "rejected"
+        },
+        "WFVariableParameterState": {
+          "attachment(output)": "roundtrip",
+          "attachment(variable)": "roundtrip",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "rejected",
+          "tokenString": "rejected",
+          "wrappedSubject": "rejected"
+        },
+        "WFVariableStringParameterState": {
+          "attachment(output)": "rejected",
+          "attachment(variable)": "rejected",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "roundtrip",
+          "tokenString": "roundtrip",
+          "wrappedSubject": "rejected"
+        }
+      }
+    },
+    "is.workflow.actions.documentpicker.save": {
+      "encodingEvidence": {
+        "outputName": "Saved File"
+      },
+      "identifier": "is.workflow.actions.documentpicker.save",
+      "metadata": {
+        "actionClass": "WFSaveFileAction",
+        "fillingProvider": "WFBundledActionProvider",
+        "toolkit": {
+          "appIntentIdentifier": null,
+          "bundleIdentifier": "com.apple.shortcuts",
+          "classification": "builtin_visible",
+          "configuration": false,
+          "hidden": false,
+          "name": "Save File",
+          "outputName": "Saved File",
+          "provider": "WFBundledActionProvider",
+          "synthesized": false,
+          "visible": true
+        }
+      },
+      "parameters": [
+        {
+          "class": "WFFilePickerParameter",
+          "default": null,
+          "key": "WFInput",
+          "singleStateClass": "WFFileParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFFilePickerParameter",
+          "default": {
+            "displayName": "Shortcuts",
+            "fileLocation": {
+              "WFFileLocationType": "Shortcuts",
+              "relativeSubpath": ""
+            },
+            "filename": "Documents"
+          },
+          "key": "WFFolder",
+          "singleStateClass": "WFFileParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": true,
+          "key": "WFAskWhereToSave",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFFileDestinationPath",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": false,
+          "key": "WFSaveFileOverwrite",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ],
+      "sources": [
+        "builtinDefinition",
+        "dyld",
+        "parameterProbe",
+        "toolkit"
+      ],
+      "verification": {
+        "WFBooleanSubstitutableState": {
+          "attachment(output)": "roundtrip",
+          "attachment(variable)": "roundtrip",
+          "bool": "roundtrip",
+          "number": "roundtrip",
+          "string": "accepted, reserialized as \"\"",
+          "tokenString": "rejected",
+          "wrappedSubject": "rejected"
+        },
+        "WFFileParameterState": {
+          "attachment(output)": "roundtrip",
+          "attachment(variable)": "roundtrip",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "rejected",
+          "tokenString": "rejected",
+          "wrappedSubject": "rejected"
+        },
+        "WFVariableStringParameterState": {
+          "attachment(output)": "rejected",
+          "attachment(variable)": "rejected",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "roundtrip",
+          "tokenString": "roundtrip",
+          "wrappedSubject": "rejected"
+        }
+      }
+    }
+  },
+  "historicalEvidence": [
+    {
+      "path": "Documentation/QA/Notebook-Mac-Native-Matrix-20261206.md",
+      "sha256": "b464c00a0199efb9aa0c109eb656190e89fcd1e671e88e4bfa6d8cd66caedbe0"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Native-Direct-Handoff-20261206-Receipt.json",
+      "sha256": "e366c5edb05a982de3f06c85b4a907e9e2e01b47379655fe5a22e40f56168cfa"
+    },
+    {
+      "path": "Documentation/QA/native-v7-mixed-receipt.json",
+      "sha256": "eeb076787166dbbd49378ab685eaecb4c7f4a1663de5a0133e0800c5949b6d2d"
+    }
+  ],
+  "nativeSinkExecution": "NOT_RUN_FOR_THIS_ADAPTER",
+  "prior49CLIResult": "Native actions returned2items; CLI returned no bytes/exit before45s timeout",
+  "prior74Sink": "Direct isolated app commit; no intermediate file staging"
+}
