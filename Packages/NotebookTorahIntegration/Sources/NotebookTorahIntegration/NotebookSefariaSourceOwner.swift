@@ -33,6 +33,7 @@ public final class NotebookSefariaSourceOwner {
                 guard let self else { throw NotebookTorahFailure.unavailable }
                 try self.validate()
                 try additionalAuthority?()
+                try self.validate()
             }, authorizeInsertion: authorizeInsertion, makeAI: makeAI, onDraftInsertion: onDraftInsertion)
     }
 
