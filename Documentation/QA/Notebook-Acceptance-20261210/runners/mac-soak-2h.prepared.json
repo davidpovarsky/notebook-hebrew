@@ -1,0 +1,125 @@
+{
+  "schema": "NotebookMacSoak2hPreparedPlan.v1",
+  "status": "PREPARED_ONLY_NOT_ADMITTED_NOT_RUN",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "seed": 202612100402,
+  "rootGUIAdmitted": false,
+  "authoritativeSpecification": {
+    "path": "Documentation/QA/Notebook-Acceptance-20261210/ql04-authoritative-specification-snapshot.json",
+    "sha256": "449725c4b4dacedc080ef0fd9a22bdb69da4c546944faa1d7066a51c2aa8b89f",
+    "stressTask": "1221095720528459",
+    "exactEventRequirement": "Run meaningful graduated domain load with checkpoints and exact counts; >=5000 actual Monkey/events where applicable.",
+    "exactDurationRequirement": "Separate2h,8h,24h terminal receipts; resume progress without rerunning equivalent work."
+  },
+  "requirementMapping": {
+    "authoritativeTaskDoesNotAssign5000ToEachDuration": true,
+    "guide": "Documentation/QA/Notebook-Full-App-Physical-Acceptance-20261210.md, SOAK-24 and section6",
+    "guideMapping": "At least5000 meaningful actual events across the cumulative full-app campaign;2h,8h,24h have separate receipts.",
+    "interpretationBoundary": "A successful2h phase with fewer than5000 does not close the stress event-count gate. It grants only the actually observed2h scope.",
+    "plannedCountsAreNotAcceptanceResults": true,
+    "component90048ReusedAsFullAppCredit": false
+  },
+  "proposal": {
+    "sameLongLivedAppPID": true,
+    "observedSecondsRequired": 7200,
+    "wallSeconds": 7440,
+    "startupAllowanceSeconds": 180,
+    "closureReserveSeconds": 60,
+    "ownRSSLimitBytes": 1073741824,
+    "newDiskForecastBytes": 134217728,
+    "burstIntervalSeconds": 300,
+    "plannedBursts": 24,
+    "tentativeMeaningfulActionsPerBurst": 20,
+    "tentativeActionsAt2h": 480
+  },
+  "workload": [
+    {
+      "action": "open/edit/save distinct local documents and rich attachment note",
+      "documentsPerBurst": 4,
+      "actionsPerDocument": 3,
+      "meaningfulActions": 12
+    },
+    {
+      "action": "actual PDF open and page navigation",
+      "meaningfulActions": 2
+    },
+    {
+      "action": "reopen all four saved documents and verify exact bodies/tokens",
+      "meaningfulActions": 4
+    },
+    {
+      "action": "normal AppKit hide then actual foreground restoration",
+      "meaningfulActions": 2
+    }
+  ],
+  "fixtureContract": {
+    "sourceLibrary": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/library",
+    "copyToFreshScopeBeforeFirstLaunch": true,
+    "mutateOriginals": false,
+    "localNotes": 1000,
+    "richNote": "acceptance-02/QA-ATTACHMENTS.md",
+    "distinctPNGs": 24,
+    "pdfPages": [
+      3,
+      16,
+      64
+    ],
+    "perBurstChecks": [
+      "Exact file inventory",
+      "Exact changed-body/token readback",
+      "All immutable assets/PDF hashes",
+      "Same app PID/bundle/executable and same source/binary"
+    ],
+    "noNotesShortcutSyncCalls": true
+  },
+  "counting": {
+    "separate": [
+      "selected",
+      "dispatched",
+      "verified",
+      "failed dispatch",
+      "verification failure",
+      "skipped",
+      "unhittable"
+    ],
+    "notCounted": [
+      "Inventory/hash reads",
+      "AX/CG/readiness probes",
+      "Technical keystrokes",
+      "Sleep/wait",
+      "Historical component operations"
+    ],
+    "uncertainMutationReplay": false
+  },
+  "observability": {
+    "actualScreenReadinessRequired": true,
+    "CLIStartTimeIsReadiness": false,
+    "sampleRSSAndPhysicalFootprintSeparately": true,
+    "cpuAndOperationLatencyRaw": true,
+    "observationGapsExplicitAndExcluded": true,
+    "samePIDRequiredForMemoryTrend": true,
+    "noInventedPerformanceThreshold": true,
+    "missingToolScopesRemainOpen": [
+      "GPU/hitches/allocations/leaks unless actually traced",
+      "Sanitizers unless separately built",
+      "iOS orientation/physicaldevice",
+      "Provider reconnect and sync/ACK boundaries"
+    ]
+  },
+  "phaseBoundary": {
+    "seal2hReceipt": true,
+    "noAutomatic8hOr24hExtension": true,
+    "samePIDFreshOwnerHandoffRequiredForContinuous8h": true,
+    "ifClosedAt2h": "Keep2h receipt valid; do not represent a later cold process as the same continuous memory cohort.",
+    "noUnboundedLiveAppHold": true
+  },
+  "entryGates": [
+    "Recovery200 terminal acceptance on same product, or explicit parent scope reclassification",
+    "Frozen controller and artifact/fixture manifest",
+    "Fresh positive resource join and finite GUI scope",
+    "Original source710 and full app134 member equivalence",
+    "Same isolated importOnly/automatic-off QA defaults",
+    "No competing owner for exact app/library"
+  ],
+  "actualResults": null
+}
