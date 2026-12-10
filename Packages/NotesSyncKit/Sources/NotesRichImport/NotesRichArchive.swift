@@ -417,7 +417,7 @@ public enum NotesRichArchive {
                 let body = try children(e,style:style,depth:depth)
                 return [String(repeating:"#",count:level)+" "+paragraph(body,style:style)]
             }
-            if ["div","section","article","main","body"].contains(tag) {
+            if ["div","section","article","main","body","td","th"].contains(tag) {
                 let isContainer = e.children().array().contains { ["p","div","section","table","ul","ol","h1","h2","h3","h4","h5","h6","blockquote","pre"].contains($0.tagName().lowercased()) }
                 if isContainer {
                     var output = [String](), pending = ""
@@ -432,7 +432,7 @@ public enum NotesRichArchive {
                     return output
                 }
             }
-            if tag == "p" || ["div","section","article","main","body"].contains(tag) {
+            if tag == "p" || ["div","section","article","main","body","td","th"].contains(tag) {
                 return [paragraph(try children(e,style:style,depth:depth),style:style)]
             }
             return [try inline(node,style:inherited,depth:depth+1)]
@@ -473,13 +473,20 @@ public enum NotesRichArchive {
                 for cell in tr.children().array() where ["td","th"].contains(cell.tagName().lowercased()) {
                     if rows.isEmpty && cell.tagName().lowercased() == "th" { hasHeader = true }
                     if cell.hasAttr("colspan") || cell.hasAttr("rowspan") { limitations.insert("mergedTableCells") }
-                    if !(try cell.select("table").array()).isEmpty { limitations.insert("nestedTable") }
-                    let body = try children(cell,style:styled(cell,inherited:style),depth:depth+1)
+                    let hasNestedTable = !(try cell.select("table").array()).isEmpty
+                    if hasNestedTable { limitations.insert("nestedTable") }
+                    // Keep the existing limited nested-table projection; a Markdown table cannot
+                    // contain another pipe table. Ordinary cell paragraphs retain their boundaries.
+                    let body = hasNestedTable
+                        ? try children(cell,style:styled(cell,inherited:style),depth:depth+1)
+                        : try block(cell,inherited:style,depth:depth+1).joined(separator:"\n")
                     cells.append(body.replacingOccurrences(of:"\n",with:"\u{2028}"))
                 }
                 if !cells.isEmpty { rows.append(cells) }
             }
-            guard let columns = rows.map(\.count).max(), columns <= 64 else { return "" }
+            guard let columns = rows.map(\.count).max() else { return "" }
+            // Refuse an unsupported table instead of acknowledging a silently empty projection.
+            guard columns <= 64 else { throw Failure.tooComplex }
             if !hasHeader {
                 var metadata = RichMarkdownStyle(); metadata.tableHeaderless = true
                 rows[0][0] = metadata.wrap("") + rows[0][0]
