@@ -2,6 +2,15 @@
 
 This separate QA revision corrects the authored Find Note predicate carrier. The original v1 source and artifacts remain unchanged and blocked in the sibling directory. Shipping Sync172, Resume4, the public catalog, original SDK and approved compiler are unchanged.
 
+## Current native blockers — do not run manual v2 or probe v3
+
+The full native outcomes are documented in [Notebook-Shortcuts-Native-Boundaries-20261210.md](../../../Documentation/QA/Notebook-Shortcuts-Native-Boundaries-20261210.md), published by documentation-only commit `4cf49fa4a6e3f51e62b66fa64009a04a7de5ca66`.
+
+- **Manual v2/175 is installed but unrun.** A fresh native Copy rewrote its checkpoint action identifier to the original bundle prefix while retaining the QA descriptor. Its actual native picker omits checkpointSync and finishNotification even though the delivered f0 app metadata has fourteen cases. Exact app identity and native field resolution must be accepted before Run. The ongoing genuinely signed-copy experiment has no result in this snapshot.
+- **Create/Append v3/69 is installed but unrun.** Its Create Contents field is empty in native Shortcuts. The Ask Each Time folder is not qualified. Preserve the installed v3 and its source/artifacts; do not attempt it. A separate native-authored action carrier and distinct corrected revision are required.
+
+These failures do not invalidate the already accepted metadata-only inventory below. They also do not establish a shipping172 or shared-compiler defect. `probe-v3-receipt.json` remains the original compile-time receipt; the later installed/native-blocked state is bound by the documentation receipt above.
+
 ## Accepted metadata inventory
 
 The real native inventory42 ran **once** at 17:48:49 UTC and passed. Output independently read back from the native result is: count3, distinctTitles3, exactFoldertrue. The native editor had qualified **Any + Contains over complete fresh title literals**, followed by exact folder/count/distinct-title postvalidation. The native query is not claimed to support equality. [native-inventory-v2-receipt.json](native-inventory-v2-receipt.json) binds source65ae7a34a476c65b2a9236d8336ec09dc99ba414, signed hash983dccb37e4ee864421c8e68dd93d1b4cf2e4b1d5d3fb05831cf950af64c0aa5, workflow UUID, raw hashes and guard screenshots.
