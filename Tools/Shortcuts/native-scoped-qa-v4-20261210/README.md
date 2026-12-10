@@ -36,3 +36,14 @@ This probe contains no Notebook intent, ACK, outbox, ledger, notification, short
 Use only the approved Cherri source `174bddee87313445c3ce16e2e27af696bbe118f5`, verified binary SHA-256 `a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7`, with the original SDK pin `927141c25475f99a0f2a5e1b4e2318005bc99fa1`.
 
 Generate with `python3 -B generate_probe_v4.py`, compile the generated source using `--skip-sign --no-ansi --derive-uuids` into `artifacts/unsigned/`, then run `python3 -B -m unittest -v test_probe_v4.py`. The actual signed and unsigned artifact hashes, tool exit codes and test receipts are recorded only after those operations complete. Signing an artifact does not establish native field acceptance or runtime success.
+
+## Actual build receipt
+
+Source commit `2a3cd7e1742e666c8b3e4972d026b0fcd9a1f9b0` was compiled, checked and signed in actual GCP job `job_29d4c2b2ee95`, exit 0, ending 19:11:05 UTC. All three focused checks passed. No existing accepted v2/v3 suite or native inventory was repeated. The native v4 workflow has not yet been imported or run. See [receipt.json](receipt.json).
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Unsigned70 | 59741 | `dbd55e6409e66b5cf9056d3e256aef6c56717e3bcafada82e991e4758438b039` |
+| Signed70 | 28660 | `e017dfc3892b0767dad06e0983fd1cf96486787c0e39d17d3829f656d3a92323` |
+
+The signed file is an actual signer output. Its signing result does not substitute for the native importer, field, scope, folder-selection or execution gates above.

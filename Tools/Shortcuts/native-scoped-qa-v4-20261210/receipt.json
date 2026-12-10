@@ -1,0 +1,116 @@
+{
+  "atUTC": "2026-12-10T19:10:59.930031+00:00",
+  "sourceCommit": "2a3cd7e1742e666c8b3e4972d026b0fcd9a1f9b0",
+  "sourceSHA256": "73efa64fc82398b20641a16b54e2244c8234d7885e0ab01b0e344d001dd98865",
+  "compilerSourceSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "compilerBinarySHA256": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+  "nativeExecution": "NOT_RUN",
+  "processes": [
+    {
+      "pid": 486990,
+      "pgid": 486990,
+      "label": "compile"
+    },
+    {
+      "pid": 486996,
+      "pgid": 486996,
+      "label": "tests"
+    },
+    {
+      "pid": 487001,
+      "pgid": 487001,
+      "label": "sign"
+    }
+  ],
+  "status": "PASS_COMPILE_TESTS_SIGN_ONLY",
+  "actions": 70,
+  "testsPassed": 3,
+  "testsFailed": 0,
+  "unsigned": {
+    "path": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-qa-v4-20261210/artifacts/unsigned/Notebook QA edd324e7 create append v4.shortcut",
+    "bytes": 59741,
+    "sha256": "dbd55e6409e66b5cf9056d3e256aef6c56717e3bcafada82e991e4758438b039"
+  },
+  "signed": {
+    "path": "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-qa-v4-20261210/artifacts/signed/Notebook QA edd324e7 create append v4.shortcut",
+    "bytes": 28660,
+    "sha256": "e017dfc3892b0767dad06e0983fd1cf96486787c0e39d17d3829f656d3a92323"
+  },
+  "phases": [
+    {
+      "label": "compile",
+      "command": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-qa-v4-20261210/Notebook QA edd324e7 create append v4.cherri",
+        "--skip-sign",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-qa-v4-20261210/artifacts/unsigned/Notebook QA edd324e7 create append v4.shortcut"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.167,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "tests",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_probe_v4.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.326,
+      "logSHA256": "2426a6a019d0cf10a6ef674d8ab3ac9dbd6d177d35c878bfbb700a7136ddcb06"
+    },
+    {
+      "label": "sign",
+      "command": [
+        "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+        "/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-qa-v4-20261210/Notebook QA edd324e7 create append v4.cherri",
+        "--hubsign",
+        "--share=anyone",
+        "--no-ansi",
+        "--derive-uuids",
+        "-o=/mnt/development/projects/notebook-live-controls-d2f85ca0/Tools/Shortcuts/native-scoped-qa-v4-20261210/artifacts/signed/Notebook QA edd324e7 create append v4.shortcut"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 4.187,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "endedUTC": "2026-12-10T19:11:05.813896+00:00",
+  "schemaVersion": 1,
+  "jobID": "job_29d4c2b2ee95",
+  "nativeCarrierReceiptSHA256": "0ddeaced547f05cd155da02dacc752c3692a704a30a7ae775a4e41d3f662a492",
+  "nativeSourceWorkflowUUID": "2562A239-70EA-4E09-95D8-F5CE946582B1",
+  "nativeSourceWorkflowExecuted": false,
+  "nativeToStableUUID": {
+    "83857D13-1C84-4A0E-8A8C-B2984CC4205A": "0A98ADC2-2937-5EE3-98D6-7B012D63D0F1",
+    "1281D941-7667-4BBA-939A-29DA19CBC231": "FC34CAE2-A4C9-5D5B-BFAA-704C47B7DB2B",
+    "FCE28463-A0A3-4E18-970B-A7CCF6656E0F": "66E57CD4-7386-544F-A783-09D301D1599E"
+  },
+  "nativeImport": "NOT_RUN",
+  "nativeAcceptance": "PENDING_ALL_IMPORTED_FIELD_SCOPE_AND_ONE_RUN_GATES",
+  "preservedV3SourceSHA256": "def018614ecdc09af65517ee2361824a1601f55d1696bfa4706cee0f3d99d774",
+  "changeScope": "Add one preceding native Text; replace only two native Notes action payloads; all other authored guards and actions identical to v3",
+  "original172Modified": false,
+  "resume4Modified": false,
+  "publicCatalogModified": false,
+  "compilerOrSDKModified": false,
+  "sourceAndArtifactsAreQAOnly": true,
+  "processClosure": {
+    "atUTC": "2026-12-10T19:13:15.150267+00:00",
+    "recordedChildPIDs": [
+      486990,
+      486996,
+      487001
+    ],
+    "recordedChildrenAbsent": true,
+    "nativeMacProcessStarted": false
+  },
+  "testLog": "test_actual_compiled_graph_keeps_native_carriers_and_guards (test_probe_v4.NativeCarrierProbeTests.test_actual_compiled_graph_keeps_native_carriers_and_guards) ... ok\ntest_append_targets_only_created_note_and_rejects_foreign_carrier_reference (test_probe_v4.NativeCarrierProbeTests.test_append_targets_only_created_note_and_rejects_foreign_carrier_reference) ... ok\ntest_only_native_cards_and_one_preceding_text_change (test_probe_v4.NativeCarrierProbeTests.test_only_native_cards_and_one_preceding_text_change) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 1.056s\n\nOK\n",
+  "resultFileSHA256": "43bbd988d7275d7ca8f83b82f23a5767ec9ae636ba9b25e423cd56c9de89ae80"
+}
