@@ -9,8 +9,8 @@
   "originalProviderSHA": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
   "inspectorSHA": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
   "lockSeedSHA256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189",
-  "nativeStatus": "NOT_RUN_FOR_CORRECTED_FIXTURE",
-  "lockAdmission": "NOT_RUN for iOS Xcode graph; require exact accepted seven pins",
+  "nativeStatus": "BUILD_PASS_NATIVE6_NOT_RUN",
+  "lockAdmission": "PASS at7e17a1bdbe85cb736704b3875643e9d70745d080: original seven literal pins and seven clean checkouts",
   "macNativeResult": {
     "sourceSHA": "847d31a73696479fda32db93e10becb34721da60",
     "status": "FAIL",
@@ -43,7 +43,7 @@
     },
     {
       "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/README.md",
-      "sha256": "f51843660e3409dd8abe8fa5e10e99f3fc50a2fb8ec83c316c858343efa65212"
+      "sha256": "d294fa96d8028ebc45684d01054ade28f30a9c4d6649d3cbc9de03bc78786575"
     },
     {
       "path": "Config/notebookkit-resources.sh",
@@ -74,7 +74,7 @@
     "decodedShellCommand": "\"$SRCROOT/../../../../Config/notebookkit-resources.sh\"\n",
     "decodedCommandMatchesOriginalAfterPathRebase": true,
     "generatedAppIntents": "Required original generated extract.actionsdata/extract.packagedata; never synthesized",
-    "signatureGate": "Strict app + embedded NotebookKit.framework + XCTest; NOT_RUN"
+    "signatureGate": "PASS at7e17a1bdbe85cb736704b3875643e9d70745d080: strict app + embedded NotebookKit.framework + XCTest; deep strict app"
   },
   "fixtureRevisionBase": "f206f7a9747022e76d00fe34d374fc3ef12efb11",
   "fixtureCorrection": "Mount the original EditorController.view in a real UIViewController; retain all six scenario bodies and native authority assertions.",
@@ -86,5 +86,26 @@
     "resultSHA256": "a8829f7b599e6d3c0088f8be45ee12e7a7424afd1a34142c0cea40762bc2844f",
     "logSHA256": "678db1db689af6737e7c3732e88dccca56c82434580a471df979c90bd2f79c78",
     "cause": "EditorController cannot be assigned to UIWindow.rootViewController (expects UIViewController)."
+  },
+  "verifiedIOSBuild": {
+    "sourceSHA": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+    "status": "PASS_BFT_SIGNATURES_RESOURCES",
+    "exitCode": 0,
+    "toolchain": "Xcode27.0/27A266a",
+    "sourceEntriesVerified": 600,
+    "signedAppEntriesUnchangedAfterRuns": 152,
+    "descriptorSHA256": "3796b778a7a63cc0cf1f173d1f45eb880778c105b65ce1654662d50539d448cb",
+    "nativeSixStatus": "NOT_RUN",
+    "nativeSixExecuted": 0,
+    "nativeSixRemaining": 6
+  },
+  "nativeAcceptanceReceipt": {
+    "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NATIVE-ACCEPTANCE-20261210.json",
+    "sha256": "9b3ed01bb6ec02812af76777846cac3586ef4afac2194285b08bd5a751b780ca",
+    "accepted": false
+  },
+  "evidenceReceipt": {
+    "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/EVIDENCE-20261210.json",
+    "sha256": "302091edc15a32011575b93de63801348f1cb217d4ee8a19f33e57b3eaa873b0"
   }
 }
