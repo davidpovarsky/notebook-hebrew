@@ -1,0 +1,50 @@
+{
+  "startedAt": "2026-12-10T21:54:33.110278+00:00",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "seed": 202612100402,
+  "status": "FAILED_PRESERVED_NO_AUTOMATIC_REPLAY",
+  "controllerPID": 40721,
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_c6610380.py\", line 640, in execute\n    self.prepare()\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_c6610380.py\", line 554, in prepare\n    assert fresh[\"freeDiskBytes\"] >= 128 * MIB + self.plan[\"peerDiskGrowthBytes\"] + 4 * GIB\nAssertionError\n",
+  "unresolvedDispatchedAction": null,
+  "physicalScopeClosure": {
+    "startedAt": "2026-12-10T21:54:33.698690+00:00",
+    "launchWasIssued": false,
+    "rediscoveries": [],
+    "normalRequests": [],
+    "physicallyClosed": true,
+    "qualification": "This attempt never issued an app launch"
+  },
+  "normalFinalClosure": true,
+  "endedAt": "2026-12-10T21:54:33.698702+00:00",
+  "elapsedSeconds": 0.5887342919999999,
+  "completedCycles": 0,
+  "counts": {
+    "cyclesVerified": 0,
+    "normalClosures": 0,
+    "forcedPostReadbackClosures": 0,
+    "backgroundVerified": 0,
+    "foregroundVerified": 0,
+    "orientationSkipped": 0,
+    "actionsSelected": 0,
+    "actionsDispatched": 0,
+    "actionsVerified": 0,
+    "actionsSkipped": 0,
+    "actionsUnhittable": 0,
+    "failedDispatches": 0,
+    "verificationFailures": 1,
+    "actionsFailed": 1
+  },
+  "observedAppPIDs": [],
+  "peakObservedCombinedRSSBytes": 0,
+  "currentPID": null,
+  "noLongSoakCredit": true,
+  "noSaveBoundaryOrACKFaultCredit": true,
+  "orientationPlatformGate": "NOT_RUN_IOS",
+  "finalFileHashes": {
+    "recovery-en.md": "2a57191d9975f13e4ca3e5092a39721a76ee3690fe60ca8e9f834bff3ed91f19",
+    "recovery-he.md": "f32b65f54da1830e4a72a80059d63794f2b5a149ffcc503496554bfbbb737705"
+  },
+  "appBinarySHA256After": "9c784ffe3b37a40683cd7f5fd0a231e456d5f0a372cbc6bac6cd85c0b4fc1566",
+  "fullAppMembersExactAfter": true
+}
