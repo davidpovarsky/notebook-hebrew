@@ -51,6 +51,15 @@ def atomic_json(path, value):
     os.replace(temp, path)
 
 
+class ClosedChildTimeout(RuntimeError):
+    """A timed-out owned child whose communicate() confirmed its termination."""
+    def __init__(self, executable, pid, returncode):
+        super().__init__("OWN_CHILD_TIMEOUT " + executable)
+        self.executable = executable
+        self.pid = pid
+        self.returncode = returncode
+
+
 class Recovery:
     def __init__(self, plan, attempt, resume):
         self.plan = plan
@@ -146,7 +155,9 @@ class Recovery:
             except subprocess.TimeoutExpired:
                 os.killpg(p.pid, signal.SIGKILL)
                 out, err = p.communicate(timeout=2)
-            raise RuntimeError("OWN_CHILD_TIMEOUT " + args[0])
+            if p.returncode is None:
+                raise RuntimeError("OWN_CHILD_CLOSURE_UNCERTAIN " + args[0])
+            raise ClosedChildTimeout(args[0], p.pid, p.returncode)
         finally:
             with self.children_lock:
                 self.child_pids.discard(p.pid)
@@ -193,23 +204,41 @@ if unix id of application process ix is not %d then error "PID index changed"
 %s
 end tell''' % (self.pid, self.pid, body)
 
-    def ax_text(self):
+    def ax_text(self, timeout=6):
         code = self.ax_script("return value of text area 1 of scroll area 1 of group 2 of splitter group 1 of group 1 of splitter group 1 of group 1 of window 1 of application process ix")
-        return self.run(["/usr/bin/osascript", "-e", code], check=False)
+        return self.run(["/usr/bin/osascript", "-e", code], timeout=timeout, check=False)
 
     def wait_text(self, expected, label, seconds=20):
         until = min(self.deadline, time.monotonic() + seconds)
         observations = []
         while time.monotonic() < until:
             self.check()
-            r = self.ax_text()
-            equal = r["rc"] == 0 and r["out"].rstrip("\n") == expected.rstrip("\n")
-            observations.append(dict(at=now(), rc=r["rc"], equal=equal,
+            remaining = until - time.monotonic()
+            if remaining <= 0:
+                break
+            child_timeout = min(6, remaining)
+            try:
+                r = self.ax_text(timeout=child_timeout)
+            except ClosedChildTimeout as exc:
+                observation = dict(at=now(), kind="OWN_READ_TIMEOUT_CHILD_CLOSED",
+                                   childPID=exc.pid, childReturncode=exc.returncode,
+                                   childTimeoutSeconds=child_timeout, childClosed=True,
+                                   equal=False, deadlineUnchanged=True)
+                observations.append(observation)
+                self.event(label, "OBSERVATION_TIMEOUT", observation=observation)
+                continue
+            except Exception as exc:
+                self.event(label, "FAILED_OBSERVATION", observations=observations,
+                           fatalReadError=str(exc), replayPermitted=False)
+                raise
+            within_budget = time.monotonic() < until
+            equal = within_budget and r["rc"] == 0 and r["out"].rstrip("\n") == expected.rstrip("\n")
+            observations.append(dict(at=now(), rc=r["rc"], equal=equal, withinBudget=within_budget,
                                      observedSHA=digest(r["out"].rstrip("\n").encode()), error=r["err"][-300:]))
             if equal:
                 self.event(label, "OBSERVED", observations=observations)
                 return
-            time.sleep(.15)
+            time.sleep(min(.15, max(0, until - time.monotonic())))
         self.event(label, "FAILED_OBSERVATION", observations=observations)
         raise RuntimeError("AX_TEXT_MISMATCH_" + label)
 
