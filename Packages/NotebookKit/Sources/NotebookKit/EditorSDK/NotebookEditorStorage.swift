@@ -118,4 +118,5 @@ public enum NotebookEditorError: Error, Equatable {
     case invalidRecoveryHandoff
     case recoveryDraftChanged
     case closedForRecovery
+    case editingAuthorityRevoked
 }
