@@ -6,7 +6,7 @@ This follows [the original synthetic Notes acceptance receipt](Notebook-Notes-Sy
 
 The separately named inventory v2 shortcut passed once in native Shortcuts: exactly three distinct allowed titles in the exact synthetic folder. The current `f0b1de974750e5430bdfc747a3568e60aaba4f57` Mac QA app was built by the native QA lane, transferred with verified metadata and signatures, launched with isolated typed preferences, and physically closed after the bounded 600-second phase.
 
-The 175-action scoped manual workflow was **not run**. Its native imported checkpoint card was rewritten to the original product action identifier, despite the QA identifier in the authored/compiled artifact. The original application received no action from this test. The fresh ledger and managed imported-notes root remained absent. WebArchive export, current-app import, ACK, replay, Shortcuts creation/append, and the PDF capability gate remain open.
+The 175-action scoped manual workflow was **not run**. The native-copied checkpoint card uses the original product action identifier, while the authored/compiled artifact uses the QA identifier. The original application received no action from this test. The fresh ledger and managed imported-notes root remained absent. WebArchive export, current-app import, ACK, replay, Shortcuts creation/append, and the PDF capability gate remain open.
 
 ## Inventory evidence
 
@@ -70,7 +70,7 @@ A count-5 and exact-type guard saved the newly copied 534-byte public action dat
 | action | checkpointSync | Same value |
 | UUID | 9395A055-C1D9-5DB5-90BE-FD7736A0C064 | Same value |
 
-[Native copied action receipt](Evidence/Notes-Native-Routing-20261210/CHECKPOINT-NATIVE-ACTION-RECEIPT.json) and [source/native comparison](Evidence/Notes-Native-Routing-20261210/CHECKPOINT-SOURCE-NATIVE-COMPARISON.json) bind the exact bytes. The import rewrite is directly observed. Its underlying registration/resolution cause remains under investigation; a cache collision is only a hypothesis. No cache reset, original app removal, metadata patch, AppEnum change, or shared SDK alteration has been performed.
+[Native copied action receipt](Evidence/Notes-Native-Routing-20261210/CHECKPOINT-NATIVE-ACTION-RECEIPT.json) and [source/native comparison](Evidence/Notes-Native-Routing-20261210/CHECKPOINT-SOURCE-NATIVE-COMPARISON.json) bind the exact bytes. The difference between the compiled and native-copied action representations is directly observed. The exact transformation stage and its registration/resolution cause remain unproven; a cache collision is only a hypothesis. No cache reset, original app removal, metadata patch, AppEnum change, or shared SDK alteration has been performed.
 
 The scoped manual workflow remains blocked until the actual native action is proven to target the current QA app. The app's Sync Now, Resume, recovery-resume and widget routes are not substitute triggers: original code routes them to the preserved shipping shortcut name.
 
