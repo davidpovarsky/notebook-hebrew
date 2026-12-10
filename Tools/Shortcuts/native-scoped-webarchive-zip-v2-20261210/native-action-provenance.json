@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "compilerSourceSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "snapshotPath": "docs/apple-runtime/apple-runtime-snapshot.json",
+  "snapshotSHA256": "d56c3ed64aa6e9f10309642bf4c825539be00591f1a2f309ed679ed2ed9b8b9e",
+  "actions": {
+    "is.workflow.actions.makezip": {
+      "encodingEvidence": {
+        "outputName": "Archive"
+      },
+      "identifier": "is.workflow.actions.makezip",
+      "metadata": {
+        "actionClass": "WFMakeArchiveAction",
+        "fillingProvider": "WFBundledActionProvider",
+        "toolkit": {
+          "appIntentIdentifier": null,
+          "bundleIdentifier": "com.apple.shortcuts",
+          "classification": "builtin_visible",
+          "configuration": false,
+          "hidden": false,
+          "name": "Make Archive",
+          "outputName": "Archive",
+          "provider": "WFBundledActionProvider",
+          "synthesized": false,
+          "visible": true
+        }
+      },
+      "parameters": [
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFZIPName",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFArchiveFormatParameter",
+          "default": "zip",
+          "key": "WFArchiveFormat",
+          "singleStateClass": "WFArchiveFormatSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFVariablePickerParameter",
+          "default": null,
+          "key": "WFInput",
+          "singleStateClass": "WFVariableParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ],
+      "sources": [
+        "builtinDefinition",
+        "dyld",
+        "parameterProbe",
+        "toolkit"
+      ],
+      "verification": {
+        "WFArchiveFormatSubstitutableState": {
+          "attachment(output)": "roundtrip",
+          "attachment(variable)": "roundtrip",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "roundtrip",
+          "tokenString": "rejected",
+          "wrappedSubject": "rejected"
+        },
+        "WFVariableParameterState": {
+          "attachment(output)": "roundtrip",
+          "attachment(variable)": "roundtrip",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "rejected",
+          "tokenString": "rejected",
+          "wrappedSubject": "rejected"
+        },
+        "WFVariableStringParameterState": {
+          "attachment(output)": "rejected",
+          "attachment(variable)": "rejected",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "roundtrip",
+          "tokenString": "roundtrip",
+          "wrappedSubject": "rejected"
+        }
+      }
+    },
+    "is.workflow.actions.gettypeaction": {
+      "encodingEvidence": {
+        "outputName": "File of Type"
+      },
+      "identifier": "is.workflow.actions.gettypeaction",
+      "metadata": {
+        "actionClass": "WFGetTypeAction",
+        "fillingProvider": "WFBundledActionProvider",
+        "toolkit": {
+          "appIntentIdentifier": null,
+          "bundleIdentifier": "com.apple.shortcuts",
+          "classification": "builtin_hidden",
+          "configuration": false,
+          "hidden": true,
+          "name": "Get File of Type",
+          "outputName": "File of Type",
+          "provider": "WFBundledActionProvider",
+          "synthesized": false,
+          "visible": false
+        }
+      },
+      "parameters": [
+        {
+          "class": "WFTextInputParameter",
+          "default": "public.rtf",
+          "key": "WFFileType",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFVariablePickerParameter",
+          "default": null,
+          "key": "WFInput",
+          "singleStateClass": "WFVariableParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ],
+      "sources": [
+        "builtinDefinition",
+        "dyld",
+        "parameterProbe",
+        "toolkit"
+      ],
+      "verification": {
+        "WFVariableParameterState": {
+          "attachment(output)": "roundtrip",
+          "attachment(variable)": "roundtrip",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "rejected",
+          "tokenString": "rejected",
+          "wrappedSubject": "rejected"
+        },
+        "WFVariableStringParameterState": {
+          "attachment(output)": "rejected",
+          "attachment(variable)": "rejected",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "roundtrip",
+          "tokenString": "roundtrip",
+          "wrappedSubject": "rejected"
+        }
+      }
+    },
+    "is.workflow.actions.setitemname": {
+      "encodingEvidence": {
+        "outputName": "Renamed Item"
+      },
+      "identifier": "is.workflow.actions.setitemname",
+      "metadata": {
+        "actionClass": "WFSetItemNameAction",
+        "fillingProvider": "WFBundledActionProvider",
+        "toolkit": {
+          "appIntentIdentifier": null,
+          "bundleIdentifier": "com.apple.shortcuts",
+          "classification": "builtin_visible",
+          "configuration": false,
+          "hidden": false,
+          "name": "Set Name",
+          "outputName": "Renamed Item",
+          "provider": "WFBundledActionProvider",
+          "synthesized": false,
+          "visible": true
+        }
+      },
+      "parameters": [
+        {
+          "class": "WFTextInputParameter",
+          "default": null,
+          "key": "WFName",
+          "singleStateClass": "WFVariableStringParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFSwitchParameter",
+          "default": null,
+          "key": "WFDontIncludeFileExtension",
+          "singleStateClass": "WFBooleanSubstitutableState",
+          "variableTypes": [
+            "ActionOutput",
+            "Ask",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        },
+        {
+          "class": "WFVariablePickerParameter",
+          "default": null,
+          "key": "WFInput",
+          "singleStateClass": "WFVariableParameterState",
+          "variableTypes": [
+            "ActionOutput",
+            "Clipboard",
+            "CurrentApp",
+            "CurrentDate",
+            "DeviceDetails",
+            "ExtensionInput",
+            "TriggerOutput",
+            "Variable"
+          ]
+        }
+      ],
+      "sources": [
+        "builtinDefinition",
+        "dyld",
+        "parameterProbe",
+        "toolkit"
+      ],
+      "verification": {
+        "WFBooleanSubstitutableState": {
+          "attachment(output)": "roundtrip",
+          "attachment(variable)": "roundtrip",
+          "bool": "roundtrip",
+          "number": "roundtrip",
+          "string": "accepted, reserialized as \"\"",
+          "tokenString": "rejected",
+          "wrappedSubject": "rejected"
+        },
+        "WFVariableParameterState": {
+          "attachment(output)": "roundtrip",
+          "attachment(variable)": "roundtrip",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "rejected",
+          "tokenString": "rejected",
+          "wrappedSubject": "rejected"
+        },
+        "WFVariableStringParameterState": {
+          "attachment(output)": "rejected",
+          "attachment(variable)": "rejected",
+          "bool": "rejected",
+          "number": "rejected",
+          "string": "roundtrip",
+          "tokenString": "roundtrip",
+          "wrappedSubject": "rejected"
+        }
+      }
+    }
+  },
+  "prior61GeneratorSHA256": "4632e9499f92d8270a68ec4126b1bc9f61a2a80fa30c51cc3e7fc79e0ca68b59",
+  "prior61SourceSHA256": "f87ebc5e7037eba9b13820eaeb784468861be84e720ff1d7abbdd9f6dd9012d0",
+  "historical49": {
+    "sourceSHA256": "52e51a59424b46b8b5965d2286e23afd7868924454610d1b74f15dc136afb035",
+    "sourcePath": "Tools/Shortcuts/cherri-webarchive-direct-repeat-20261206/Notebook Mac Direct Entity Export QA 20261206.cherri",
+    "matrixSHA256": "b464c00a0199efb9aa0c109eb656190e89fcd1e671e88e4bfa6d8cd66caedbe0",
+    "finalAction": "getvariable(Batch files)",
+    "outputContentClasses": [
+      "WFFileContentItem"
+    ],
+    "makeArchiveActions": 0,
+    "actualNativeResult": "two File items; CLI timed out after45seconds; no bytes verified"
+  },
+  "nativeExecutionOfNewZip": "NOT_RUN"
+}
