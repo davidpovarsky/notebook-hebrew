@@ -1,0 +1,167 @@
+{
+  "schema": "NotebookSidebarGapIntake.v1",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "status": "OPEN_OBSERVED_NOT_YET_REPRODUCED",
+  "reviewScope": "Original non-sync macOS Sidebar; GCP source and closed evidence only",
+  "reviewedAtUTC": "2026-12-10T19:50:38.609529+00:00",
+  "reviewer": "/root/hanlin_torah",
+  "branch": "review/notebook-sidebar-gap-20261210-010da439",
+  "worktree": "/mnt/development/projects/notebook-sidebar-gap-010da439",
+  "productionChanges": [],
+  "testChanges": [],
+  "nativeLaunches": [],
+  "ownership": {
+    "assignedBy": "/root",
+    "nonOverlappingUILaneConfirmed": true,
+    "liveRuntimeOwner": "Root allocation with PRO02 artifact owner handoff required"
+  },
+  "originalInputs": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+      "blob": "32d8fe99b25b0ee5070ce5a3c28711b34b87ec8b",
+      "sha256": "e5cb1039e022b59b175bfd0fe0f56c57c3a5d761f811df2924f5d299409a7130"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift",
+      "blob": "6706cbea38d5a5522378bf4de436e3cc1facf12b",
+      "sha256": "f5ce23ee419b95e92cc60e68a2c5ff7f9039cc279c1f33015dd79744144558bd"
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/SidebarLayoutTests.swift",
+      "blob": "22338bc5d369fd2336bbcee695311a3cbe62b248",
+      "sha256": "886c3dea4220b5275ef590ec1a5391ff7e4c7971d839f7f1d75ca689a2d8c09a"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/fresh-extraction/runtime/VISUAL-REVIEW.json",
+      "bytes": 3802,
+      "sha256": "eb7f7a1b7b72cddfb96c27f4ef1ffeef9c890244e8dfcaf62e662b4f1d351a4e"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/fresh-extraction/runtime/SCALE-ROWS-QUALIFIED.json",
+      "bytes": 425,
+      "sha256": "a8844e50aa12f5a0167214629a6dcad61ae8c344341336d55cffd5d00abecfcb"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/fresh-extraction/runtime/COLD-RELAUNCH.json",
+      "bytes": 1579,
+      "sha256": "59bdfff0f568570bd5c9ef48e7ea928ababb752db208020d64a28a7ce491475d"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/fresh-extraction/runtime/COLD-VISUAL-PDF-RESOURCE.json",
+      "bytes": 2687,
+      "sha256": "9dba7511bbdec392389d5ece8343f79b5f041a267c542b0acd0b3c47d1bbabef"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/fresh-extraction/runtime/GUARD-RESULT.json",
+      "bytes": 1626,
+      "sha256": "8a155e50e05636e818ab8516dd67818692ad13befd6941f1a07be4622a8825a9"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/fresh-extraction/commands/pdf-scale-02.commands",
+      "bytes": 5551,
+      "sha256": "ef1a73ea885d94d0eea5476f1e079ba030439dd49cb4cb3aa38f0591780f1296"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/fresh-extraction/commands/pdf-scale-02.commands.log",
+      "bytes": 47856,
+      "sha256": "ee8c89fc65c2e2f4912228b5832c19e32cb45d84865dff93263c65c49cf1551c"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/fresh-extraction/runtime/scale1000-row990-cold-qualified.png",
+      "bytes": 241947,
+      "sha256": "961cb42c34a121585156f5f6cc4874aaefd712fc298f2b26bff7e6d7a4a34518"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/fresh-extraction/runtime/scale1000-row990.png",
+      "bytes": 281069,
+      "sha256": "04ab8f86c335f2ecc57d3c5d39a605e93694bb53daed980de95cc2392f242adc"
+    }
+  ],
+  "findings": [
+    {
+      "kind": "observed",
+      "finding": "Visually inspected exact cold-qualified screenshot: row labels 990–995 followed by a large empty vertical interval before 996. Actual source-bound AX record confirms document 990.",
+      "pid": 65254,
+      "cgWindow": 185
+    },
+    {
+      "kind": "excluded",
+      "finding": "Visually inspected earlier misnamed scale1000-row990.png: it shows document 500 and contiguous visible labels 484–500. It does not establish target 990 visibility or prove gap absence near 995."
+    },
+    {
+      "kind": "source",
+      "finding": "The production heightOfRowByItem returns outline.rowHeight for each FileNode. frameOfCell changes file-cell vertical geometry only for the distinct SidebarEntry.openFolder case, not FileNode. The eight-point Open Folder gap cannot directly explain the pictured file interval."
+    },
+    {
+      "kind": "source",
+      "finding": "DebugRemote.sidebarRowPoint(named:) iterates every prior row with view(atColumn:row:makeIfNecessary:true), then scrolls to target and calls layoutSubtreeIfNeeded. This is a real instrumentation confound; causality is not proven."
+    },
+    {
+      "kind": "source",
+      "finding": "The rows inventory uses FileNode.name directly and only falls back to cell construction for non-FileNode entries; do not claim it creates all 1,000 file cells."
+    },
+    {
+      "kind": "source",
+      "finding": "Original views command traverses existing subviews and logs their window-converted frames without requesting offscreen row views or forcing layout. scrollers with no argument reports current sizes/style without changing it."
+    },
+    {
+      "kind": "boundary",
+      "finding": "Existing SidebarLayoutTests cover Recent height versus scrollbar width and horizontal card scrolling, not this1000-row transition. No tests replayed or newly counted."
+    }
+  ],
+  "nextProbe": {
+    "status": "PREPARED_NOT_RUN",
+    "noRebuild": true,
+    "allocation": {
+      "owner": "root",
+      "proposedWallSeconds": 600,
+      "proposedNewDiskBytes": 134217728,
+      "proposedCombinedOwnRSSBytes": 1073741824,
+      "capacityBasis": "Prior closed instrumented app peak RSS 588,890,112 B; conservative 1 GiB foreground app/probe forecast, not current capacity or admission."
+    },
+    "sourceArtifact": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app",
+    "library": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/library",
+    "preconditions": [
+      "Root joins fresh measured shared resource growth and GUI owner.",
+      "PRO02 grants exact original binary/library read/runtime handoff; no old command file mutation.",
+      "Verify exact source/artifact signatures and library manifest; retain original closed evidence.",
+      "Create a new owned command/log/evidence directory; preserve historical PID/window only as provenance, discover current exact app/window."
+    ],
+    "stages": [
+      "Start normal original app using the approved f0 artifact and isolated library. Use existing native Cmd-K and Return to 990; no clickrow/selectrow/rows/hover/rowmenu call before baseline. Verify actual target title and AX body.",
+      "Take two settled native visible-row/frame/screenshot samples at least0.5s apart after target state is observed. Use original views commands and exact-PID AXVisibleRows if the retained helper supports it. Do not enumerate/create every cell to obtain a baseline.",
+      "Apply one ordinary sidebar wheel scroll away/back and capture the same two settled samples; no file editing or drag/reorder.",
+      "Only after baseline custody, return to 500 through native search, dispatch one original clickrow LOCAL-000990, verify actual title/AX and collect the identical frame/screenshot samples.",
+      "Close normally, verify owned controller/app closure independently, compare all original library payload hashes and source/artifact identities; preserve failures."
+    ],
+    "originalReadOnlyCommands": [
+      "usewindow main",
+      "windows",
+      "scrollers",
+      "views SidebarOutlineView",
+      "views NSClipView",
+      "views SidebarRowView",
+      "views SidebarFileCell"
+    ],
+    "requiredGeometry": [
+      "Exact active app PID/window ID and sample timestamps",
+      "AX visible row labels, native screen positions/sizes if supported by retained inspector",
+      "Existing mounted row/cell/outline/clip frames from original views",
+      "Actual target document equality",
+      "Exact screenshot SHA at each settled sample",
+      "Whether any native wheel redraw alters the gap"
+    ],
+    "interpretation": {
+      "persistentNativeBaselineGap": "Reproduced original UI issue; derive minimal source fix from actual row/cell geometry, then run a focused original-layout regression on exact changed source.",
+      "onlyAfterHelper": "Instrumentation association, not yet universal root cause. Retain helper-conditioned reproduction and verify ordinary native path separately before product change.",
+      "noFreshGap": "Not reproduced in this bounded route. Do not close original visual issue or claim historical capture invalid.",
+      "insufficientGeometry": "Record missing diagnostic boundary; do not infer row-height or cache cause from screenshot spacing."
+    }
+  },
+  "prerequisiteMessages": {
+    "rootIntake": "msg-f5d4228573c3468fac7e52713c6c1b6a",
+    "pro02InspectorRequest": "msg-a1d372851fea43588e8f334e07bcbcef"
+  }
+}
