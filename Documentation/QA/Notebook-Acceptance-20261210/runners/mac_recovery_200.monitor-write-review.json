@@ -1,0 +1,14 @@
+{
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "priorUnexecutedRunnerSHA256": "db09b29c2d283541dc1bccf48ad03752be7a7b044eee1d22fc19835373dd4b22",
+  "frozenRunnerSHA256": "2e12b2966b28e464f98e0739a90509e24c0cda381752ea49375b4455da2916c9",
+  "finding": "RESOURCE-SAMPLES.jsonl open/write OSError previously could terminate only the monitor thread while main continued.",
+  "correction": "Record evidenceWriteError in last_sample, set explicit RESOURCE_EVIDENCE_WRITE_FAILED reason and main abort event, then return. No edit/save retry.",
+  "localMockChecksPassed": 8,
+  "localMockReceiptSHA256": "2dd64487cabab715fc96dc0e8baf74b2193ecddfe6fb82260330a79e8e1944cd",
+  "priorReviewAndNativeReadOnlyQualificationPreserved": true,
+  "status": "FROZEN_PREPARED_NOT_ADMITTED_NOT_EXECUTED",
+  "appleAcceptanceCredit": false,
+  "resourceLimitsChanged": false,
+  "resourceJoin": "Parent awaits the next finite peer handback; no native/runtime reservation."
+}

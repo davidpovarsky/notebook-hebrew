@@ -1,0 +1,186 @@
+{
+  "at": "2026-12-10T19:45:53.257577+00:00",
+  "runnerSHA256": "2e12b2966b28e464f98e0739a90509e24c0cda381752ea49375b4455da2916c9",
+  "scope": "Local Python controller branches with mocked process identities; zero Apple/app executions",
+  "checks": [
+    {
+      "case": "discover_launch_before_assigned_pid",
+      "passed": true,
+      "receipt": {
+        "startedAt": "2026-12-10T19:45:53.256202+00:00",
+        "launchWasIssued": true,
+        "rediscoveries": [
+          {
+            "at": "2026-12-10T19:45:53.256223+00:00",
+            "apps": [
+              {
+                "pid": 424242,
+                "ppid": 1,
+                "rssBytes": 1234,
+                "args": "/synthetic/Notebook.app/Contents/MacOS/Notebook -NotebookLibrary /synthetic/recovery/library -NotebookDemo NO"
+              }
+            ]
+          }
+        ],
+        "normalRequests": [
+          {
+            "pid": 424242,
+            "closed": true
+          }
+        ],
+        "physicalChecks": [
+          {
+            "at": "2026-12-10T19:45:53.256233+00:00",
+            "exactScope": [],
+            "knownPIDsStillPresent": [],
+            "priorPIDsNowOutsideOwnedScope": []
+          },
+          {
+            "at": "2026-12-10T19:45:53.256238+00:00",
+            "exactScope": [],
+            "knownPIDsStillPresent": [],
+            "priorPIDsNowOutsideOwnedScope": []
+          }
+        ],
+        "physicallyClosed": true,
+        "endedAt": "2026-12-10T19:45:53.256242+00:00"
+      }
+    },
+    {
+      "case": "normal_failure_retains_incomplete_scope",
+      "passed": true,
+      "receipt": {
+        "startedAt": "2026-12-10T19:45:53.256261+00:00",
+        "launchWasIssued": true,
+        "rediscoveries": [
+          {
+            "at": "2026-12-10T19:45:53.256264+00:00",
+            "apps": [
+              {
+                "pid": 424242,
+                "ppid": 1,
+                "rssBytes": 1234,
+                "args": "/synthetic/Notebook.app/Contents/MacOS/Notebook -NotebookLibrary /synthetic/recovery/library -NotebookDemo NO"
+              }
+            ]
+          }
+        ],
+        "normalRequests": [
+          {
+            "pid": 424242,
+            "closed": false,
+            "error": "MOCK_NORMAL_TERMINATION_REFUSED"
+          }
+        ],
+        "physicalChecks": [
+          {
+            "at": "2026-12-10T19:45:53.256344+00:00",
+            "exactScope": [
+              {
+                "pid": 424242,
+                "ppid": 1,
+                "rssBytes": 1234,
+                "args": "/synthetic/Notebook.app/Contents/MacOS/Notebook -NotebookLibrary /synthetic/recovery/library -NotebookDemo NO"
+              }
+            ],
+            "knownPIDsStillPresent": [
+              424242
+            ],
+            "priorPIDsNowOutsideOwnedScope": []
+          },
+          {
+            "at": "2026-12-10T19:45:53.256351+00:00",
+            "exactScope": [
+              {
+                "pid": 424242,
+                "ppid": 1,
+                "rssBytes": 1234,
+                "args": "/synthetic/Notebook.app/Contents/MacOS/Notebook -NotebookLibrary /synthetic/recovery/library -NotebookDemo NO"
+              }
+            ],
+            "knownPIDsStillPresent": [
+              424242
+            ],
+            "priorPIDsNowOutsideOwnedScope": []
+          }
+        ],
+        "physicallyClosed": false,
+        "endedAt": "2026-12-10T19:45:53.256356+00:00"
+      }
+    },
+    {
+      "case": "never_issued_launch_does_not_claim_an_app",
+      "passed": true
+    },
+    {
+      "case": "reused_pid_outside_exact_scope_is_not_signalled",
+      "passed": true,
+      "receipt": {
+        "startedAt": "2026-12-10T19:45:53.256384+00:00",
+        "launchWasIssued": true,
+        "rediscoveries": [
+          {
+            "at": "2026-12-10T19:45:53.256386+00:00",
+            "apps": []
+          }
+        ],
+        "normalRequests": [],
+        "physicalChecks": [
+          {
+            "at": "2026-12-10T19:45:53.256390+00:00",
+            "exactScope": [],
+            "knownPIDsStillPresent": [],
+            "priorPIDsNowOutsideOwnedScope": [
+              424242
+            ]
+          },
+          {
+            "at": "2026-12-10T19:45:53.256396+00:00",
+            "exactScope": [],
+            "knownPIDsStillPresent": [],
+            "priorPIDsNowOutsideOwnedScope": [
+              424242
+            ]
+          }
+        ],
+        "physicallyClosed": true,
+        "endedAt": "2026-12-10T19:45:53.256398+00:00"
+      }
+    },
+    {
+      "case": "unresolved_ownership_blocks_successor_before_attempt_creation",
+      "passed": true
+    },
+    {
+      "case": "selected_pid_wide_argv_and_malformed_rows_fail_closed",
+      "passed": true
+    },
+    {
+      "case": "single_observation_error_recorded_then_monitor_recovers",
+      "passed": true,
+      "samples": [
+        {
+          "at": "2026-12-10T19:45:53.257194+00:00",
+          "ownRSSBytes": null,
+          "freeDiskBytes": null,
+          "trackedWorkingFileAllocatedBytes": null,
+          "monitorObservationUnavailable": "MOCK_ATOMIC_CHECKPOINT_READ_RACE"
+        },
+        {
+          "at": "mock",
+          "ownRSSBytes": 1234,
+          "freeDiskBytes": 4294967296,
+          "trackedWorkingFileAllocatedBytes": 1024,
+          "pressure": "1"
+        }
+      ]
+    },
+    {
+      "case": "resource_log_write_failure_aborts_main_cohort",
+      "passed": true,
+      "reason": "RESOURCE_EVIDENCE_WRITE_FAILED: MOCK_RESOURCE_LOG_IO_FAILURE"
+    }
+  ],
+  "passedChecks": 8,
+  "appleAcceptanceCredit": false
+}

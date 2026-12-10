@@ -402,8 +402,17 @@ for(var i=0;i<a.count;i++){var x=a.objectAtIndex(i);if(!x.executableURL.isNil() 
                 s = dict(at=now(), ownRSSBytes=None, freeDiskBytes=None,
                          trackedWorkingFileAllocatedBytes=None, monitorObservationUnavailable=str(exc))
             self.last_sample = s
-            with (self.attempt / "RESOURCE-SAMPLES.jsonl").open("a") as out:
-                out.write(json.dumps(s) + "\n")
+            try:
+                with (self.attempt / "RESOURCE-SAMPLES.jsonl").open("a") as out:
+                    out.write(json.dumps(s) + "\n")
+            except OSError as exc:
+                # The cohort must not continue after its evidence writer dies.
+                # Set the main-thread guard before any best-effort reporting;
+                # no edit/save is retried because a logging operation failed.
+                s["evidenceWriteError"] = str(exc)
+                self.reason = "RESOURCE_EVIDENCE_WRITE_FAILED: " + str(exc)
+                self.abort.set()
+                return
             rss = s.get("ownRSSBytes")
             resources_observed = all(isinstance(s.get(key), int) for key in (
                 "ownRSSBytes", "freeDiskBytes", "trackedWorkingFileAllocatedBytes")) and s.get("pressure") in {"1", "2", "4"}
