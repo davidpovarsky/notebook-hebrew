@@ -1,0 +1,86 @@
+{
+  "atUTC": "2026-12-10T19:04:43.455863+00:00",
+  "exitCode": 0,
+  "stdout": "{\"changeCount\":11,\"items\":[{\"index\":0,\"bytes\":320},{\"index\":1,\"bytes\":687},{\"index\":2,\"bytes\":643}]}\n",
+  "stderr": "",
+  "workflowRun": false,
+  "notesMutation": false,
+  "items": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-notes-native-carrier/NATIVE-CREATE-APPEND-ITEM-0.bin",
+      "bytes": 320,
+      "sha256": "92078d2e38de2db988eeb89c11b27040d98b6d9411969d19d5a21962d0ae94ae",
+      "nativeAction": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+        "WFWorkflowActionParameters": {
+          "WFTextActionText": "NBQ edd324e7 04 Outbound text\nNOTEBOOK_SYNTHETIC_edd324e7-2d29-453a-8f02-740d0aff92e7_CREATE_PROBE",
+          "UUID": "83857D13-1C84-4A0E-8A8C-B2984CC4205A"
+        }
+      }
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-notes-native-carrier/NATIVE-CREATE-APPEND-ITEM-1.bin",
+      "bytes": 687,
+      "sha256": "7a4451b7866608c8f0121e82f95cc5e1f536ff0872a5cf6f3b62c79b596dc80f",
+      "nativeAction": {
+        "WFWorkflowActionIdentifier": "com.apple.mobilenotes.SharingExtension",
+        "WFWorkflowActionParameters": {
+          "WFCreateNoteInput": {
+            "Value": {
+              "string": "\ufffc",
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "OutputUUID": "83857D13-1C84-4A0E-8A8C-B2984CC4205A",
+                  "Type": "ActionOutput",
+                  "OutputName": "Text"
+                }
+              }
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "AppIntentDescriptor": {
+            "TeamIdentifier": "0000000000",
+            "BundleIdentifier": "com.apple.Notes",
+            "Name": "Notes",
+            "AppIntentIdentifier": "CreateNoteLinkAction"
+          },
+          "UUID": "1281D941-7667-4BBA-939A-29DA19CBC231",
+          "folder": {
+            "Value": {
+              "Type": "Ask"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-notes-native-carrier/NATIVE-CREATE-APPEND-ITEM-2.bin",
+      "bytes": 643,
+      "sha256": "b62ae8f2204daed3b71a403360ab21d86592de0ff571aa0e098b6d5ced0ca32a",
+      "nativeAction": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.appendnote",
+        "WFWorkflowActionParameters": {
+          "WFNote": {
+            "Value": {
+              "OutputUUID": "1281D941-7667-4BBA-939A-29DA19CBC231",
+              "Type": "ActionOutput",
+              "OutputName": "Create Note"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFInput": "NOTEBOOK_SYNTHETIC_edd324e7-2d29-453a-8f02-740d0aff92e7_APPEND_ONCE",
+          "AppIntentDescriptor": {
+            "TeamIdentifier": "0000000000",
+            "BundleIdentifier": "com.apple.Notes",
+            "Name": "Notes",
+            "AppIntentIdentifier": "AppendToNoteLinkAction"
+          },
+          "UUID": "FCE28463-A0A3-4E18-970B-A7CCF6656E0F"
+        }
+      }
+    }
+  ],
+  "textLiteralExact": true,
+  "askFolderExact": true
+}
