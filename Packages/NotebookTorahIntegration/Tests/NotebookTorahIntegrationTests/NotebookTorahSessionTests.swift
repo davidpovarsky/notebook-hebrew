@@ -202,6 +202,122 @@ final class NotebookTorahSessionTests: XCTestCase {
         catch { XCTAssertEqual(error as? NotebookTorahFailure, .staleContext) }
         XCTAssertEqual(editor.source, storage.current.source)
     }
+    func testRetiredHostCloseAndOriginalSheetBindingCannotDismissNewContext() async throws {
+        let storage = ConsumerStorage()
+        let editor = try await editor(storage)
+        let session = NotebookTorahSession(editor: editor, repository: repository(),
+            validateHost: {}, authorizeInsertion: { _, _ in true })
+        let retired = try session.present(resolvedSource: selection)
+        let retiredActions = session.hostActions()
+        let retiredSelection = session.inspectorSelection
+        let current = try session.present(resolvedSource: selection)
+        let currentActions = session.hostActions()
+        let currentSelection = session.inspectorSelection
+        XCTAssertNotEqual(retired.id, current.id)
+        XCTAssertNotNil(retiredActions.onClose)
+
+        retiredSelection.wrappedValue = nil
+        retiredActions.onClose?()
+        XCTAssertNil(retiredSelection.wrappedValue, "The old Sheet cannot read the replacement")
+        XCTAssertEqual(try session.currentContext().id, current.id)
+        XCTAssertEqual(currentSelection.wrappedValue, selection)
+        XCTAssertEqual(editor.source, storage.current.source)
+
+        // The genuine Kit close writes nil, then invokes its retained onDismiss.
+        currentSelection.wrappedValue = nil
+        currentActions.onClose?()
+        XCTAssertNil(session.selection)
+        XCTAssertThrowsError(try session.currentContext()) {
+            XCTAssertEqual($0 as? NotebookTorahFailure, .unavailable)
+        }
+        XCTAssertEqual(storage.saves, 0)
+    }
+
+    func testRetiredHostInsertCannotBorrowNewContextOrBlockCurrentInsertion() async throws {
+        let storage = ConsumerStorage()
+        let editor = try await editor(storage)
+        let (repository, retiredQuote, currentQuote) = callbackRepository()
+        var authorizations: [(UUID, String)] = []
+        let session = NotebookTorahSession(editor: editor, repository: repository,
+            validateHost: {}, authorizeInsertion: { context, quote in
+                authorizations.append((context.id, quote.canonicalRef))
+                return true
+            })
+        let retired = try session.present(resolvedSource: selection)
+        let retiredActions = session.hostActions()
+        let current = try session.present(resolvedSource: selection)
+        let currentActions = session.hostActions()
+        XCTAssertNotEqual(retired.id, current.id)
+        XCTAssertNotNil(retiredActions.onInsertSegment)
+        XCTAssertNotNil(currentActions.onInsertSegment)
+
+        // Both are valid original-provider quotations. Only the new action
+        // may authorize and enter the actual TextKit replacement.
+        retiredActions.onInsertSegment?(retiredQuote)
+        currentActions.onInsertSegment?(currentQuote)
+        try await untilCallback { session.lastInsertion != nil || session.lastFailure != nil }
+        XCTAssertEqual(authorizations.count, 1)
+        XCTAssertEqual(authorizations.first?.0, current.id)
+        XCTAssertEqual(authorizations.first?.1, "book:1:1")
+        XCTAssertEqual(session.lastInsertion?.context.id, current.id)
+        XCTAssertEqual(session.lastInsertion?.source.canonicalRef, "book:1:1")
+        XCTAssertEqual(Array(editor.source.utf8), Array("שלום 😀 והארץ\n(בראשית א ב) end".utf8))
+        XCTAssertTrue(editor.hasUnsavedChanges)
+        XCTAssertEqual(storage.saves, 0, "The original host action reports a draft, never a manufactured durable save")
+        XCTAssertNil(session.lastFailure)
+    }
+
+    func testCurrentHostActionReportsRevocationAndStillClosesItsOwnContext() async throws {
+        let storage = ConsumerStorage()
+        let editor = try await editor(storage)
+        let authority = HostAuthority()
+        var authorizations = 0
+        let session = NotebookTorahSession(editor: editor, repository: repository(),
+            validateHost: { if authority.isRevoked { throw NotebookTorahFailure.denied } },
+            authorizeInsertion: { _, _ in authorizations += 1; return true })
+        _ = try session.present(resolvedSource: selection)
+        let actions = session.hostActions()
+        XCTAssertNotNil(actions.onInsertSegment)
+        authority.isRevoked = true
+        actions.onInsertSegment?(requested)
+        try await untilCallback { session.lastFailure != nil }
+        XCTAssertEqual(session.lastFailure, .denied)
+        XCTAssertEqual(authorizations, 0, "Original current authority is rechecked before consent or native mutation")
+        XCTAssertNil(session.lastInsertion)
+        XCTAssertEqual(editor.source, storage.current.source)
+        XCTAssertFalse(editor.hasUnsavedChanges)
+        XCTAssertEqual(storage.saves, 0)
+        actions.onClose?()
+        XCTAssertNil(session.selection, "Revoked current authority can still close its own original presentation")
+    }
+
+    private func untilCallback(_ condition: () -> Bool,
+                               file: StaticString = #filePath, line: UInt = #line) async throws {
+        let deadline = Date().addingTimeInterval(5)
+        while !condition() {
+            guard Date() < deadline else {
+                XCTFail("The original Session callback did not reach its expected result", file: file, line: line)
+                throw CallbackFixtureError.timeout
+            }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+    }
+
+    private func callbackRepository() -> (TorahInspectorRepository, TorahSourceTransfer, TorahSourceTransfer) {
+        let first = Self.source.segments[0]
+        let second = TorahTextSegment(canonicalRef: "book:1:1", hebrewRef: "בראשית א ב", text: "והארץ", ordinal: 1)
+        let document = TorahTextDocument(providerID: "otzaria", requestedRef: "book:1:0",
+            canonicalRef: "book:1:0", hebrewRef: "בראשית א א", sectionRef: "book:1:0",
+            segments: [first, second],
+            version: .init(language: "hebrew", versionTitle: "verified-edition", license: "fixture-license"),
+            rawProviderPayload: Self.source.rawProviderPayload)
+        let repository = TorahInspectorRepository(textFetcher: { _, _ in document },
+            linksFetcher: { _, _ in [] }, topicsFetcher: { _, _ in [] })
+        return (repository, .init(segment: first, document: document), .init(segment: second, document: document))
+    }
+
+    private enum CallbackFixtureError: Error { case timeout }
+
 }
 
 /// Only the storage boundary is doubled. Every test uses the original real

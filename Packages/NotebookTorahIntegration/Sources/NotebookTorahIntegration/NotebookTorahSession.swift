@@ -1,6 +1,7 @@
 import Foundation
 import NotebookKit
 import Observation
+import SwiftUI
 import TorahInspectorCore
 import TorahInspectorUI
 
@@ -57,6 +58,7 @@ public final class NotebookTorahSession {
     @ObservationIgnored private let verifyTransfer: VerifyTransfer?
     @ObservationIgnored private var capture: Capture?
     @ObservationIgnored private var insertionTask: Task<Void, Never>?
+    @ObservationIgnored private var insertionActionID: UUID?
     private var isRetired = false
     private var isInserting = false
 
@@ -154,27 +156,77 @@ public final class NotebookTorahSession {
         return result
     }
 
+    /// Bind the unchanged original Kit sheet to the exact captured editor
+    /// intention. Its retained nil setter cannot retire a later presentation.
+    var inspectorSelection: Binding<TorahInspectorSelection?> {
+        guard let contextID = capture?.context.id, let selectionID = selection?.id else { return .constant(nil) }
+        return Binding(get: { [weak self] in
+            guard let self, self.ownsInspector(contextID: contextID, selectionID: selectionID,
+                                               allowsDismissedSelection: true) else { return nil }
+            return self.selection
+        }, set: { [weak self] value in
+            guard let self, self.ownsInspector(contextID: contextID, selectionID: selectionID,
+                                               allowsDismissedSelection: true) else { return }
+            if value == nil {
+                self.dismiss()
+            } else {
+                self.selection = value
+            }
+        })
+    }
+
     public func hostActions(ai: TorahInspectorAICapability? = nil) -> TorahInspectorHostActions {
-        TorahInspectorHostActions(
-            onClose: { [weak self] in self?.dismiss() },
-            onInsertSegment: { [weak self] source in
-                guard let self, let context = try? self.currentContext(), self.insertionTask == nil else { return }
-                self.insertionTask = Task { @MainActor [weak self] in
-                    guard let self else { return }
-                    defer { self.insertionTask = nil }
-                    do {
-                        _ = try await self.insertVerifiedQuote(source, contextID: context.id)
-                        self.lastFailure = nil
-                    } catch is CancellationError {
-                        // Dismissal/revocation never claims an insertion or save occurred.
-                    } catch {
-                        self.lastFailure = error as? NotebookTorahFailure ?? .unavailable
+        guard let contextID = capture?.context.id, let selectionID = selection?.id else {
+            return .init(ai: ai, showsCloseButton: true)
+        }
+        // Project the current authority once for this original presentation.
+        // No later callback substitutes a newly captured editor context.
+        let canInsert = (try? currentContext())?.id == contextID
+        let insertion: ((TorahSourceTransfer) -> Void)? = canInsert ? { [weak self] source in
+            guard let self, self.ownsInspector(contextID: contextID, selectionID: selectionID),
+                  self.insertionTask == nil else { return }
+            let actionID = UUID()
+            self.insertionActionID = actionID
+            self.insertionTask = Task { @MainActor [weak self] in
+                guard let self else { return }
+                defer {
+                    if self.insertionActionID == actionID {
+                        self.insertionTask = nil
+                        self.insertionActionID = nil
                     }
                 }
+                guard !Task.isCancelled,
+                      self.ownsInspector(contextID: contextID, selectionID: selectionID) else { return }
+                do {
+                    _ = try await self.insertVerifiedQuote(source, contextID: contextID)
+                    guard self.insertionActionID == actionID, !Task.isCancelled,
+                          self.capture == nil, self.lastInsertion?.context.id == contextID else { return }
+                    self.lastFailure = nil
+                } catch is CancellationError {
+                    // Dismissal/revocation never claims an insertion or save occurred.
+                } catch {
+                    guard self.insertionActionID == actionID, !Task.isCancelled,
+                          self.ownsInspector(contextID: contextID, selectionID: selectionID) else { return }
+                    self.lastFailure = error as? NotebookTorahFailure ?? .unavailable
+                }
+            }
+        } : nil
+        return TorahInspectorHostActions(
+            onClose: { [weak self] in
+                guard let self, self.ownsInspector(contextID: contextID, selectionID: selectionID,
+                                                   allowsDismissedSelection: true) else { return }
+                self.dismiss()
             },
+            onInsertSegment: insertion,
             ai: ai,
             showsCloseButton: true
         )
+    }
+
+    private func ownsInspector(contextID: UUID, selectionID: String,
+                               allowsDismissedSelection: Bool = false) -> Bool {
+        capture?.context.id == contextID
+            && (selection?.id == selectionID || (allowsDismissedSelection && selection == nil))
     }
 
     private func captureCurrentSelection() throws -> Capture {

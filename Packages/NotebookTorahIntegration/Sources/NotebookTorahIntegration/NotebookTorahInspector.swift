@@ -19,12 +19,9 @@ private struct NotebookTorahInspectorModifier: ViewModifier {
     let ai: TorahInspectorAICapability?
 
     func body(content: Content) -> some View {
-        content.torahInspectorSheet(selection: $session.selection, repository: session.repository,
+        content.torahInspectorSheet(selection: session.inspectorSelection, repository: session.repository,
             selectedTool: $session.selectedTool, selectedDetent: $session.selectedDetent,
             configuration: configuration, actions: session.hostActions(ai: ai))
-            .onChange(of: session.selection) { _, selection in
-                if selection == nil { session.dismiss() }
-            }
             .onDisappear { session.dismiss() }
     }
 }
