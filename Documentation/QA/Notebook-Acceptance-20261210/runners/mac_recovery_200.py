@@ -77,9 +77,15 @@ class Recovery:
         self.resume = resume
         self.cycle = 0
         self.active_action = None
-        self.attempt.mkdir(parents=True, exist_ok=False)
+        self.launch_issued = False
+        self.root.mkdir(parents=True, exist_ok=True)
         self.lease = (self.root / "runtime.lock").open("a+")
         fcntl.flock(self.lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        ownership = self.root / "OWNERSHIP.json"
+        if ownership.exists():
+            prior_owner = json.loads(ownership.read_text())
+            assert prior_owner["state"] == "PHYSICALLY_CLOSED", "Outstanding ownership requires explicit root physical-closure handoff"
+        self.attempt.mkdir(parents=True, exist_ok=False)
         rng = random.Random(SEED)
         self.targets = [rng.choice(["recovery-en.md", "recovery-he.md"]) for _ in range(200)]
         self.forced = set(rng.sample(range(1, 201), 20))
@@ -126,8 +132,8 @@ class Recovery:
         p = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                              text=True, start_new_session=True)
         try:
-            out, err = p.communicate(timeout=min(timeout, max(0.1, self.deadline - time.monotonic()))
-                                     if safety else timeout)
+            until = self.deadline if safety else self.hard_deadline
+            out, err = p.communicate(timeout=min(timeout, max(0.1, until - time.monotonic())))
         except subprocess.TimeoutExpired:
             # Only this newly created, known child group; never a shared app group.
             os.killpg(p.pid, signal.SIGTERM)
@@ -213,8 +219,8 @@ end tell''' % (self.pid, self.pid, body)
                        uncertainPartialWrite=True, replayPermitted=False)
             raise
 
-    def apps(self):
-        r = self.run(["/bin/ps", "-axww", "-o", "pid=,ppid=,rss=,args="], timeout=5)
+    def apps(self, safety=True):
+        r = self.run(["/bin/ps", "-axww", "-o", "pid=,ppid=,rss=,args="], timeout=5, safety=safety)
         found = []
         for line in r["out"].splitlines():
             parts = line.split(None, 3)
@@ -227,6 +233,12 @@ end tell''' % (self.pid, self.pid, body)
         args = ["/usr/bin/open", "-n", str(self.app), "--args", "-NotebookLibrary", str(self.library),
                 "-NotebookDemo", "NO", "-NotebookDemoExport", "NO", "-AppleLanguages", "(he)",
                 "-AppleLocale", "he_IL", "-debugCommandFile", str(self.commands)]
+        # Claim the exact scope BEFORE issuing open. Cleanup must discover it
+        # even if open/LaunchServices fails before a PID can be assigned.
+        self.launch_issued = True
+        atomic_json(self.root / "OWNERSHIP.json", dict(at=now(), state="ACTIVE",
+                    owner="/root/native_quality", controllerPID=os.getpid(), attempt=str(self.attempt),
+                    executable=self.exe, library=str(self.library), budgetsReleased=False))
         self.run(args, timeout=10)
         until = time.monotonic() + 20
         while time.monotonic() < until:
@@ -284,6 +296,37 @@ end tell''' % (self.pid, self.pid, body)
         assert all(not x["present"] for x in checks)
         self.event("process-closure", "OBSERVED", forced=forced, checks=checks)
         self.pid = None
+
+    def final_scope_closure(self):
+        receipt = dict(startedAt=now(), launchWasIssued=self.launch_issued, rediscoveries=[], normalRequests=[])
+        if not self.launch_issued:
+            receipt.update(physicallyClosed=True, qualification="This attempt never issued an app launch")
+            return receipt
+        try:
+            # This is a narrowly qualified scope, not all processes named Notebook.
+            found = self.apps(safety=False)
+            receipt["rediscoveries"].append(dict(at=now(), apps=found))
+            for row in found:
+                self.pid = row["pid"]
+                self.observed_pids.add(self.pid)
+                try:
+                    self.close_app(safety=False)
+                    receipt["normalRequests"].append(dict(pid=row["pid"], closed=True))
+                except Exception as exc:
+                    receipt["normalRequests"].append(dict(pid=row["pid"], closed=False, error=str(exc)))
+            # Two absent observations also include every assigned/discovered PID.
+            checks = []
+            for _ in range(2):
+                found = self.apps(safety=False)
+                alive = sorted(pid for pid in self.observed_pids if self.alive(pid))
+                checks.append(dict(at=now(), exactScope=found, knownPIDsStillPresent=alive))
+                time.sleep(.5)
+            receipt["physicalChecks"] = checks
+            receipt["physicallyClosed"] = all(not x["exactScope"] and not x["knownPIDsStillPresent"] for x in checks)
+        except Exception as exc:
+            receipt.update(physicallyClosed=False, observationError=str(exc))
+        receipt["endedAt"] = now()
+        return receipt
 
     def sample(self):
         s = dict(at=now(), monotonic=time.monotonic())
@@ -378,6 +421,7 @@ end tell''' % (self.pid, self.pid, body)
         assert os.getuid() == 501, "Must execute as the established Aqua account"
         assert self.run(["/bin/launchctl", "managername"])["out"].strip() == "Aqua"
         assert self.plan["sourceSHA"] == SOURCE and self.plan["seed"] == SEED
+        assert file_hash(__file__) == self.plan["runnerSHA256"], "Wrong immutable controller source"
         assert self.plan["rootGUIAdmitted"] is True
         admitted = dt.datetime.fromisoformat(self.plan["rootAdmissionAtUTC"])
         assert 0 <= (dt.datetime.now(dt.timezone.utc) - admitted).total_seconds() <= 300, "Stale root GUI/resource join"
@@ -411,12 +455,16 @@ end tell''' % (self.pid, self.pid, body)
             assert self.forced == set(cp["forcedCycles"])
         else:
             assert not (self.root / "CHECKPOINT.json").exists()
-            assert not list(self.library.iterdir()), "A new cohort requires its own empty synthetic library"
             self.expected = {
                 "recovery-en.md": "# NSQ Recovery English\n\nSynthetic cohort 202612100402.\n",
                 "recovery-he.md": "# בדיקת התאוששות\n\nנתונים סינתטיים בלבד. Seed 202612100402.\n"}
-            for name, body in self.expected.items():
-                (self.library / name).write_text(body)
+            existing = list(self.library.iterdir())
+            if existing:
+                assert {p.name for p in existing} == set(self.expected), "No reset of an existing or uncertain dataset"
+                assert all((self.library / n).read_text() == b for n, b in self.expected.items()), "No replay/reset after an uncertain edit"
+            else:
+                for name, body in self.expected.items():
+                    (self.library / name).write_text(body)
         for name, body in self.expected.items():
             assert (self.library / name).read_text() == body
         fresh = self.sample()
@@ -523,6 +571,7 @@ end tell''' % (self.pid, self.pid, body)
                     break
                 self.cycle_once(number)
             else:
+                self.check()
                 assert self.completed == 200
                 assert self.counts["normalClosures"] == 180 and self.counts["forcedPostReadbackClosures"] == 20
                 assert self.counts["backgroundVerified"] == 200 and self.counts["foregroundVerified"] == 200
@@ -536,15 +585,12 @@ end tell''' % (self.pid, self.pid, body)
         finally:
             # Cleanup never performs a scheduled force-kill. If normal closure is
             # blocked, report it and retain ownership until physical follow-up.
-            try:
-                self.close_app(safety=False)
-                result["normalFinalClosure"] = True
-            except Exception as exc:
-                result["normalFinalClosure"] = False
-                result["cleanupError"] = str(exc)
+            closure = self.final_scope_closure()
+            result["physicalScopeClosure"] = closure
+            result["normalFinalClosure"] = closure["physicallyClosed"]
             self.done.set()
             if monitor:
-                monitor.join(timeout=12)
+                monitor.join(timeout=min(12, max(.1, self.hard_deadline-time.monotonic())))
             result.update(endedAt=now(), elapsedSeconds=time.monotonic()-self.start, completedCycles=self.completed,
                           counts=self.counts, observedAppPIDs=sorted(self.observed_pids), peakObservedCombinedRSSBytes=self.peak_rss,
                           currentPID=self.pid, noLongSoakCredit=True, noSaveBoundaryOrACKFaultCredit=True,
@@ -557,9 +603,20 @@ end tell''' % (self.pid, self.pid, body)
                 result["status"] = "FAILED_FULL_APP_IDENTITY_CHANGED"
             if not result.get("normalFinalClosure"):
                 result["status"] = "OWN_PROCESS_CLOSURE_INCOMPLETE"
+                handoff = dict(at=now(), state="NEEDS_EXPLICIT_ROOT_PHYSICAL_CLOSURE",
+                               owner="/root/native_quality", controllerPID=os.getpid(), attempt=str(self.attempt),
+                               executable=self.exe, library=str(self.library), knownPIDs=sorted(self.observed_pids),
+                               closure=closure, budgetsReleased=False, successorAdmissionForbidden=True,
+                               note="Controller exit may release the OS flock; this durable ownership record remains authoritative. No physical closure or released budget is claimed.")
+                atomic_json(self.root / "OWNERSHIP.json", handoff)
+                atomic_json(self.attempt / "HANDOFF-REQUIRED.json", handoff)
+            else:
+                atomic_json(self.root / "OWNERSHIP.json", dict(at=now(), state="PHYSICALLY_CLOSED",
+                            owner="/root/native_quality", attempt=str(self.attempt), closure=closure, budgetsReleased=True))
             atomic_json(self.attempt / "RESULT.json", result)
-            fcntl.flock(self.lease, fcntl.LOCK_UN)
-            self.lease.close()
+            if result.get("normalFinalClosure"):
+                fcntl.flock(self.lease, fcntl.LOCK_UN)
+                self.lease.close()
             print(json.dumps(result, ensure_ascii=False))
         return 0 if result["status"] in {"VERIFIED_200_MAC_RECOVERY_CYCLES", "CLOSED_AT_VERIFIED_CYCLE_BOUNDARY"} else 1
 
