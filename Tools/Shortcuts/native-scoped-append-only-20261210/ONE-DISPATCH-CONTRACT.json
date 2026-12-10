@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "state": "SOURCE_PREPARED_NATIVE_NOT_DISPATCHED",
+  "scope": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+  "workflowName": "Notebook QA edd324e7 append existing v1",
+  "nativeOwner": "notes_sync",
+  "maximumAuthorizedDispatches": 1,
+  "requiresPriorZIP55PhysicalClosure": true,
+  "requiresDurableOneDispatchJournalBeforeRun": true,
+  "sourceNoteScriptingID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p67",
+  "sourceFolderScriptingID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICFolder/p42",
+  "exactTitle": "NBQ edd324e7 04 Outbound text",
+  "exactFolder": "Notebook Synthetic Probe edd324e7-2d29-453a-8f02-740d0aff92e7",
+  "requiredIndependentPreflightRawHTMLSHA256": "b19f9214c6085a199ca98bc766f1a20608fd5ece30d68ed820147225e6d99f80",
+  "requiredIndependentPreflightRawHTMLBytes": 121,
+  "graphBeforeMarkerCounts": {
+    "CREATE": 1,
+    "APPEND": 0
+  },
+  "appendLiteral": "NOTEBOOK_SYNTHETIC_edd324e7-2d29-453a-8f02-740d0aff92e7_APPEND_ONCE",
+  "graphPostflight": "Fresh native Find then count1/exact title/exact folder/Body CREATE1 APPEND1",
+  "requiredIndependentPostflight": "Direct p67 readback, exact p42 scope count1 and original ID; independently verify markers1/1 and preserve raw HTML",
+  "noAutomaticRetryOrAnotherCreate": true,
+  "uncertainOutcome": "Do not rerun. Preserve output/partial outcome and inspect the exact existing p67 note; no mutation to resolve uncertainty.",
+  "expectedCompiledActionCount": 67,
+  "sourceSHA256": "3645543d41f78a5ba47d91fed50cd767019250585df6db7003e7645c22a91622"
+}
