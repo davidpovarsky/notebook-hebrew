@@ -6,7 +6,7 @@ This is the Notebook consumer recovery for **original Anytype source b849ee4f42d
 
 The eight original consumer files were restored byte-for-byte from Notebook `7162a75e0c8d5783959aac69b7e049fea2c61165` at recovery commit `b1f04d9c068c287d9dabc948a6d8fc87a1467bfc`; those package bytes also equal P2 `022276248f25c4041483f8219d73e379e2ec737a`. The original NotesSync source-ID fix is outside this package and must remain in the assembled product; this recovery does not overwrite it.
 
-**The seven new component methods are NOT_RUN.** No native/compiler, simulator, installed-app or live SDK acceptance is claimed by this delivery. The earlier 14 consumer cases retain their original sources/results; the async/lifetime change requires affected regression acceptance on the assembled current graph before activation.
+**All seven new component methods and all 14 affected original regressions passed in native21 at assembled Notebook 74a7d49.** The initial dd3c308 source-only handoff was NOT_RUN; it is historical, not the current component result. See [the exact native gate](NativeGate-20261209.md). Actual original-workspace mounting, native drain, simulator/installed-app and shared production activation remain separate open gates.
 
 ## Why the public scoped initializer is required
 
@@ -101,7 +101,7 @@ func makeNotebookStorage(
 
 The queue facade uses the already borrowed original journal. It does not open a journal, retain it between callbacks or establish another durable source. The default hostManaged drain policy preserves the original host scheduler. The old drainOwnedQueue policy still means explicitly authorized whole-queue dispatch; it must not be selected merely to make one document save. No second synchronization loop was added.
 
-The host must register revocation before mounting/starting its editor, retain its existing draft/uncertain-save state, and synchronously revoke the original UI when the owner retires. `storage.revoke()` is an irreversible admission/publication fence, not a drain, rollback or save. It intentionally retains pending input and known receipts.
+The host must register revocation before mounting/starting its editor, retain its existing draft/uncertain-save state, and synchronously revoke the original UI when the owner retires. The original session now exposes `revokeEditingAuthority()` for that UI fence; call it alongside `storage.revoke()` in the same original owner callback. This does not replace owner cancellation/drain or permit shared-write activation; see [the session lifecycle contract](../../Documentation/Notebook-Editor-Authority-Retirement-20261210.md). `storage.revoke()` is an irreversible admission/publication fence, not a drain, rollback or save. It intentionally retains pending input and known receipts.
 
 For ordinary child unmount, the host uses its existing dirty/pending navigation policy, cancels and joins its actual caller tasks outside the workspace's registered drain, then unregisters the token. Do not unregister merely on a transient SwiftUI onDisappear. Do not call owner close/suspend from a resolver or registry callback; those callbacks now run inside its own awaited operation slot.
 
