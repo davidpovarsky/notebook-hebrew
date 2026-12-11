@@ -61,3 +61,15 @@ across Undo/Redo, same-value replacement and close. They do not prove mounted
 rich-editor interaction, real NoteDocument durable save, gallery/picker UX,
 whole-app integration, two physical UIWindowScenes, shared writers, external
 AI services or release acceptance. Those retain their own original gates.
+
+## Preserve the current product math dependency
+
+The current product lock 1aa0548b pins canonical SwiftMath 1.7.3
+(fa8244ed). The local NotebookKit manifest permits later compatible versions,
+so the first genuine consumer resolution selected 1.8.0 (cd11ac42). That
+actual natural lock and its clean 23 checkouts remain preserved as an unaccepted
+dependency variant. The original host now declares the existing product's
+SwiftMath version through one standard exact-version package reference, without
+changing package manifests, product linkage, implementation, or any test body.
+The original resolver must still generate and verify the host's own natural
+lock; neither the product lock nor the producer-only lock is copied into it.

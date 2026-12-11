@@ -57,6 +57,8 @@ HOST_SOURCE = "Vendor/Hanlin/Scripts/CI/ComposerValidation/native_host/ComposerN
 TEST_SOURCE = "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineMiniAppsTests.swift"
 HISTORICAL_LOCK_SHA = "819ab3a6376679e1264ed11ad0a462455a6e0889705b99f0b9b1d06685477b0f"
 TEST_SHA = "74b9a706a670759b6aa4eb3dbbe2acf7e0c9e07e33a16bc56a2022c0415cf0e6"
+CURRENT_PRODUCT_LOCK = "Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+CURRENT_PRODUCT_LOCK_SHA = "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108"
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -72,6 +74,20 @@ def generate():
     destination = HERE / PROJECT
     lock = destination / "project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
     assert not lock.exists(), "Do not overwrite an existing natural resolver receipt."
+    # The local package's from:1.7.3 range otherwise admits a new math engine.
+    # Reproduce the already accepted product pin as an ordinary graph constraint;
+    # leave creation of this host's own lock to the original resolver.
+    product_lock = ROOT / CURRENT_PRODUCT_LOCK
+    assert digest(product_lock) == CURRENT_PRODUCT_LOCK_SHA
+    product_pins = json.loads(product_lock.read_text())["pins"]
+    math_pins = [pin for pin in product_pins if pin["identity"] == "swiftmath"]
+    assert len(math_pins) == 1
+    math_pin = math_pins[0]
+    assert math_pin == {
+        "identity": "swiftmath", "kind": "remoteSourceControl",
+        "location": "https://github.com/mgriebling/SwiftMath",
+        "state": {"revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7", "version": "1.7.3"},
+    }
     assert digest(ROOT / TEST_SOURCE) == TEST_SHA
     methods = re.findall(r"^\s*func (test\w+)\(", (ROOT / TEST_SOURCE).read_text(), re.MULTILINE)
     assert len(methods) == 14 and len(set(methods)) == 14
@@ -134,6 +150,12 @@ def generate():
         objects[key] = {"isa": "XCLocalSwiftPackageReference",
                         "relativePath": os.path.relpath(original_path(path), HERE)}
     project["packageReferences"] = list(packages.values())
+    math_reference = identifier("current-product-pin:swiftmath")
+    objects[math_reference] = {
+        "isa": "XCRemoteSwiftPackageReference", "repositoryURL": math_pin["location"],
+        "requirement": {"kind": "exactVersion", "version": math_pin["state"]["version"]},
+    }
+    project["packageReferences"].append(math_reference)
 
     products = {}
     def link(name, package, target):
@@ -229,6 +251,11 @@ def generate():
         "original_hanlin_tree": HANLIN_TREE,
         "original_hanlin_root": str(HANLIN),
         "required_package_environment": required_environment,
+        "current_product_dependency_constraints": {
+            "source_lock_path": CURRENT_PRODUCT_LOCK, "source_lock_sha256": CURRENT_PRODUCT_LOCK_SHA,
+            "pins": [math_pin],
+            "policy": "Declare the existing product SwiftMath version in the graph; never copy or fabricate this host's natural lock.",
+        },
         "original_fixture": os.path.relpath(ORIGINAL, ROOT),
         "original_fixture_sha256": digest(ORIGINAL / "project.pbxproj"),
         "host_route": "Original SwiftUI app source, app target dependency, TEST_HOST/BUNDLE_LOADER and original LLDB TestAction",
@@ -255,6 +282,8 @@ def generate():
     rebuilt = parse_project((destination / "project.pbxproj").read_text())["objects"]
     assert len([v for v in rebuilt.values() if v.get("isa") == "PBXNativeTarget"]) == 2
     assert len([v for v in rebuilt.values() if v.get("isa") == "XCLocalSwiftPackageReference"]) == 3
+    assert rebuilt[math_reference] == objects[math_reference]
+    assert rebuilt[graph["rootObject"]]["packageReferences"] == [*packages.values(), math_reference]
     assert tests["dependencies"] and len(inputs) == 2
     assert embed_file["settings"]["ATTRIBUTES"] == ["CodeSignOnCopy"]
     for target in [app, tests]:
