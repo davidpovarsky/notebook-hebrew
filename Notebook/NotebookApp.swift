@@ -1,4 +1,5 @@
 import AppIntents
+import NotebookHanlinIntegration
 import NotebookKit
 import NotebookMiniAppsHost
 import NotebookTorahIntegration
@@ -25,7 +26,7 @@ struct NotebookApp: App {
                     && selected.lastSavedModification == requested.lastSavedModification
                     && selected.selectedRange == requested.selectedRange
                     && selected.selectedText.utf8.elementsEqual(requested.selectedText.utf8)
-            })
+            }, makeAI: NotebookHanlinWorkspace.makeAI)
         } catch {
             // Preserve the original host's visible error surface if its
             // registered public-source owner cannot be constructed.
@@ -41,6 +42,9 @@ struct NotebookApp: App {
     }
 
     var body: some Scene {
-        NotebookScene(workspaceExtensions: [miniApps.workspaceExtension, torah.workspaceExtension])
+        NotebookScene(workspaceExtensions: [
+            miniApps.workspaceExtension,
+            NotebookHanlinWorkspace.workspaceExtension(torahHost: torah),
+        ])
     }
 }
