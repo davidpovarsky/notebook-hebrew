@@ -207,6 +207,12 @@ extension EditorController: NSTextViewDelegate, NSTextFieldDelegate {
     /// in the order they were made (`Workspace+Undo`), which stay. The text's are also taken from the window it was
     /// last changed in, should the text view be out of that window now.
     func forgetTextUndo() {
+        if let sessionUndoManager {
+            // A different document starts fresh within this SDK owner only, including its title.
+            // Neither another pane nor unrelated window/file actions use this manager.
+            sessionUndoManager.removeAllActions()
+            return
+        }
         for manager in [textView.undoManager, textUndoManager].compactMap({ $0 }) {
             manager.removeAllActions(withTarget: storage)
             manager.removeAllActions(withTarget: textView)

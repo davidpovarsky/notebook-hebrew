@@ -26,6 +26,18 @@ In production, surface errors from open/save/create to the user; the abbreviated
 illustrates ownership. Place the view in the app's normal window, split pane or navigation screen.
 Use separate sessions for simultaneous panes; do not mount one native controller twice.
 
+The SDK keys its original native host by the session object's identity. Replacing a session at the
+same SwiftUI position replaces that native controller even when both sessions refer to the same
+logical document and projection. A retained session can return with its draft, selection and native
+history intact; removing its view is not an instruction to discard or save the session.
+
+On macOS each SDK session owns a Foundation UndoManager, used by the original text and title
+field editors. This keeps simultaneous panes and their retained histories independent of the window's
+unrelated file actions. Loading a different document clears only that session's native history.
+The ordinary Notebook EditorController retains its original window/file undo behavior. UIKit continues
+to use the original editor's own undo stack. No undo records are serialized or transferred to a new
+session: a checkpoint target starts fresh, while the retained source keeps its original history.
+
 NotebookEditorView uses the original toolbar command names, symbols and native editor, including
 Markdown/AsciiDoc styling, tables, images, file cards, math, drawings and paragraph-level Hebrew/English
 direction. The host's system appearance and SwiftUI environment apply as usual. The SDK does not
