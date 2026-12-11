@@ -1,0 +1,874 @@
+{
+  "owner": "/root/asana_quality_storage",
+  "sourceSHA": "65203cfe2a664382a56fc1b03234ad08fc0a60d4",
+  "phase": "callback-bft",
+  "startedAt": "2026-12-11T07:17:20.457938+00:00",
+  "runnerPID": 77214,
+  "outcome": "FAILED",
+  "selectedTests": [
+    "NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+    "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+  ],
+  "runtimeExecuted": false,
+  "admission": {
+    "templateOnly": false,
+    "owner": "/root/asana_quality_storage",
+    "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+    "phase": "callback-bft",
+    "sourceSHA": "65203cfe2a664382a56fc1b03234ad08fc0a60d4",
+    "planSHA256": "72903ae7e3ba56c2f811b6e8494862ac44f7e8272b8d5f8874cc6109439b001d",
+    "preparedPlanSHA256": "c0a9526b357d8527dda5bc570e42d000f5e7ea6b629f942d9f9e8d23a4e1dc2f",
+    "at": "2026-12-11T07:16:18.404642+00:00",
+    "absoluteDeadlineUTC": "2026-12-11T07:46:18.404642+00:00",
+    "rootAllocationConfirmed": true,
+    "rootAdmissionReference": "Root explicit source GO65203 and delegated ONE BFT05 after exactTestRun3-line macOS barrier correction, new710/full identity chain and fresh fit. BFT04 physically closed2b37 with9PID46PGgone2x/workspace and operation locksfree/managed7fecfinished65. Actual sign-exportPASS5df075 and physicale07 all11PID5PGgone2x returned2NEW/.75RAM; Sidebar07 physical8509 returned.25NEW/.5RAM. Retain pendingfiniteApple recovery128MiB/1GiBRAM plusmetadata128MiB/.5GiB. Existing strict trustedSSH fallback authorized during Mac1Sentinel offline; exact host/no restart/no trust changes. Own original3NEW3RAM+OS1/1,1500command1800whole180closure; no automatic device/native successor.",
+    "peerAdditionalBudgetBytes": 268435456,
+    "peerAdditionalRAMBytes": 1610612736,
+    "rootDelegatedAdmission": true,
+    "identityChainSHA256": "9e9286cad684a40fe36c095819a1def4a82c196558e9dcdb4461c55be0f6cfa0",
+    "entryResourcesSHA256": "67c8e62160b3966e08a9f06a75a27cb15c8bd66abcc68dc4b4617169b6d6dc25",
+    "transport": "trustedSSH"
+  },
+  "preparedPlanSHA256": "c0a9526b357d8527dda5bc570e42d000f5e7ea6b629f942d9f9e8d23a4e1dc2f",
+  "memoryEstimateIsHardCap": false,
+  "resourceFit": {
+    "requiredDiskBytes": 4563402752,
+    "requiredRAMBytes": 5905580032,
+    "availableRAMRoundedBytes": 8418135900.16
+  },
+  "cachePlan": {
+    "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit",
+    "workspace_lock_key": "3d6129be62911f9ce7c6aa61.workspace.lock",
+    "project": "NotebookKit",
+    "profile": "ios-livecontrol-callbacks-3ffe18bd",
+    "job_key": "ebe3730369fa6ec5cbe8bbb3",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "derived": "/Users/m1/caches/managed/derived/ebe3730369fa6ec5cbe8bbb3",
+    "sources": "/Users/m1/caches/managed/sources/ebe3730369fa6ec5cbe8bbb3",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+  },
+  "error": "BUILD did not complete normally",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v6-65203cfe-05/callback_recovery.py\", line 394, in <module>\n    build, _ = monitored(\"BUILD\", phase[\"command\"], phase[\"commandLimitSeconds\"])\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v6-65203cfe-05/callback_recovery.py\", line 149, in monitored\n    assert p.poll() == 0 and stop is None, name + \" did not complete normally\"\nAssertionError: BUILD did not complete normally\n",
+  "sourceMismatchesAfter": [],
+  "appProductMismatchesAfter": [],
+  "endedAt": "2026-12-11T07:21:24.239514+00:00",
+  "childClosureSamples": [
+    {
+      "at": "2026-12-11T07:21:19.228557+00:00",
+      "observation": {
+        "at": "2026-12-11T07:21:19.228555+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-11T07:21:19.228427+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77215,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228440+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77216,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228444+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77220,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228447+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77225,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228449+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77226,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228452+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77228,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228460+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77229,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228462+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77230,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228465+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77231,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228467+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77232,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228469+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77233,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228472+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77237,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228474+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77238,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228476+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77241,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228478+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77242,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228481+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77243,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228483+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77244,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228486+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77246,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228488+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77248,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228490+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77249,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228492+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77250,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228495+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77251,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228497+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77252,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228499+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77254,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228501+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77258,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228503+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77270,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228506+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77271,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228508+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77272,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228510+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77275,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228513+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77276,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228515+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77277,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228517+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77278,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228519+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77279,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228522+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77280,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228524+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77281,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228526+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77282,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228528+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77283,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228531+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77284,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228533+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77285,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228535+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77286,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228540+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77287,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228543+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77288,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228546+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77289,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:19.228548+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77292,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T07:21:24.239278+00:00",
+      "observation": {
+        "at": "2026-12-11T07:21:24.239270+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-11T07:21:24.238731+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77215,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238862+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77216,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238874+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77220,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238898+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77225,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238912+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77226,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238924+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77228,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238931+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77229,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238937+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77230,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238943+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77231,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238949+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77232,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238955+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77233,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238960+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77237,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238966+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77238,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238972+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77241,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238989+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77242,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.238995+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77243,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239001+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77244,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239007+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77246,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239013+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77248,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239023+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77249,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239030+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77250,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239035+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77251,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239041+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77252,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239056+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77254,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239080+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77258,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239093+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77270,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239101+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77271,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239108+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77272,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239113+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77275,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239154+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77276,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239163+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77277,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239169+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77278,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239174+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77279,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239179+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77280,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239185+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77281,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239191+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77282,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239196+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77283,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239202+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77284,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239207+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77285,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239213+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77286,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239219+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77287,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239225+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77288,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239239+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77289,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T07:21:24.239246+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 77292,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      }
+    }
+  ],
+  "freeBytesAfter": 10985775104,
+  "controllerClosureRequiresExternalTwoChecks": true,
+  "budgetsReleased": false
+}

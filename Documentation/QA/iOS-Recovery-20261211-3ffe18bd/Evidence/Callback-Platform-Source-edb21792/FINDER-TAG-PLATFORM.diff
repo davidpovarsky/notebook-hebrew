@@ -1,0 +1,37 @@
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/FileAttributeTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/FileAttributeTests.swift
+index 3d961c9..ce832b7 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/FileAttributeTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/FileAttributeTests.swift
+@@ -3,6 +3,7 @@ import XCTest
+ 
+ /// What the Finder and other apps keep on a note's file, its tags and other extended attributes, stays when Notebook
+ /// writes the note: saving what was typed, ticking a to-do in To-dos and changing its links.
++/// Finder tags are checked on macOS; extended attributes are checked on every platform.
+ @MainActor
+ final class FileAttributeTests: XCTestCase {
+     private var library: URL!
+@@ -13,10 +14,12 @@ final class FileAttributeTests: XCTestCase {
+         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-attributes-\(UUID().uuidString)").standardizedFileURL
+         try FileManager.default.createDirectory(at: library, withIntermediateDirectories: true)
+         try "# Note\n\n- [ ] Water the plants\n\nSee [[Plan]].\n".write(to: note, atomically: true, encoding: .utf8)
++        #if os(macOS)
+         var url = note
+         var values = URLResourceValues()
+         values.tagNames = ["Red"]
+         try url.setResourceValues(values)
++        #endif
+         let value = Array("kept".utf8)
+         XCTAssertEqual(setxattr(note.path, attribute, value, value.count, 0, 0), 0)
+     }
+@@ -27,9 +30,11 @@ final class FileAttributeTests: XCTestCase {
+     }
+ 
+     private func assertKept(_ when: String, file: StaticString = #filePath, line: UInt = #line) {
++        #if os(macOS)
+         var url = note
+         url.removeAllCachedResourceValues()
+         XCTAssertEqual(try url.resourceValues(forKeys: [.tagNamesKey]).tagNames, ["Red"], "the tag, after \(when)", file: file, line: line)
++        #endif
+         var value = [UInt8](repeating: 0, count: 16)
+         let length = getxattr(note.path, attribute, &value, value.count, 0, 0)
+         XCTAssertEqual(length > 0 ? String(decoding: value.prefix(length), as: UTF8.self) : nil, "kept", "the attribute, after \(when)", file: file, line: line)
