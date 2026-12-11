@@ -1,0 +1,704 @@
+--- /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/RUNNER.py
++++ /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/RUNNER.py
+@@ -3,7 +3,7 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-s07-saved-copy-continuation-03'
++E=B/'notes-evidence/qa-s07-outbound-claim-recovery-01'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+@@ -52,7 +52,7 @@
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-s07-saved-copy-continuation-03' and admission['authorizedByRoot'] is True
++assert admission['phase']=='qa-s07-outbound-claim-recovery-01' and admission['authorizedByRoot'] is True
+ assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+@@ -69,6 +69,10 @@
+ assert pref['AppleNotesSync.direction.v2']=='both'
+ assert type(pref['AppleNotesSync.batchSize.v2']) is int and pref['AppleNotesSync.batchSize.v2']==1
+ assert not running()
++privacyCode="ObjC.import('CoreGraphics');var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));JSON.stringify(a.filter(function(w){return w.kCGWindowOwnerName==='ShortcutsViewService'&&w.kCGWindowName==='Privacy';}).map(function(w){return {pid:Number(w.kCGWindowOwnerPID),number:Number(w.kCGWindowNumber),name:w.kCGWindowName,bounds:w.kCGWindowBounds};}));"
++preexistingPrivacy=json.loads(checked(pre+['/usr/bin/osascript','-l','JavaScript','-e',privacyCode],3))
++save('FRESH-PRIVACY-BASELINE.json',{'atUTC':now(),'windows':preexistingPrivacy,'readOnlyNoInput':True})
++assert not preexistingPrivacy,'Previous shortcut permission must have ended; never dismiss a stale prompt'
+ plan=json.loads((E/'UI-PLAN.json').read_text())
+ stateSource=E/'S07-STATE-FENCES.py'
+ assert hashlib.sha256(stateSource.read_bytes()).hexdigest()==plan['stateFencesSHA256']
+@@ -86,7 +90,7 @@
+ assert before['estimatedFreeRAMBytes']>=admission['osRAMReserveBytes']+admission['peerFutureRAMBytes']+admission['ownMaxRSSBytes']
+ argv=pre+['/usr/bin/open','-n',str(A),'--args','-NotebookLibrary',str(library),'-NotebookDemo','NO','-NotebookDemoExport','NO']
+ start=time.monotonic();deadline=start+270;wallDeadline=start+300;childDeadline=deadline
+-save('LAUNCH-INTENT.json',{'atUTC':now(),'argv':argv,'maximumLaunches':1,'phaseWallBudgetSeconds':300,'appObservationMaxSeconds':270,'normalClosureBudgetSeconds':30,'configuration':configuration,'sourceSHA':'f0b1de974750e5430bdfc747a3568e60aaba4f57','noShortcutRun':True,'noAppIntentCall':True,'noSyncNowResumeWidget':True})
++save('LAUNCH-INTENT.json',{'atUTC':now(),'argv':argv,'maximumLaunches':1,'phaseWallBudgetSeconds':300,'appObservationMaxSeconds':270,'normalClosureBudgetSeconds':30,'configuration':configuration,'sourceSHA':'f0b1de974750e5430bdfc747a3568e60aaba4f57','noShortcutRun':True,'noAppIntentCall':True,'noIncomingResumeSyncOrSyncNow':True,'onlyOriginalOutgoingClaimRecoveryUI':True})
+ pid=None;reason=None;observations=[];launch=None;closureError=None
+ try:
+  launch=call(argv,8);save('NORMAL-OPEN-RESULT.json',launch)
+@@ -152,5 +156,5 @@
+  try:
+   notesAfter=preserved_notes();save('AFTER-NOTES-PRESERVATION.json',notesAfter)
+  except Exception as ex:notesPreservationError=repr(ex)
+- save('PHASE-RESULT.json',{'atUTC':now(),'reason':reason,'appPID':pid,'closureTargetPID':closePID,'appAbsent':absent,'closureError':closureError,'actualQAApplications':finalApps,'elapsedSeconds':round(time.monotonic()-start,3),'maxMeasuredAppAndControllerRSSBytes':max((x['measuredAppAndControllerRSSBytes'] for x in observations),default=0),'measurementScope':'Only app and controller sampled; transient helpers covered by separate64MiB forecast, not measured aggregate','phaseRSSForecastBytes':1073741824,'maxObservedOwnStateGrowthBytes':max((x['ownStateGrowthBytes'] for x in observations),default=0),'noShortcutRun':True,'noAppIntentCall':True,'noManualRegistryOrCacheMutation':True,'normalOpenMayUpdateOSRegistration':True,'physicalIndependentClosureStillRequired':True,'resourceReleaseClaim':False,'notesPreservationError':notesPreservationError,'notesPreserved':notesAfter is not None,'uiAcceptance':'EXTERNAL: actual same saved note, original File menu and single queue receipt required; direction both already persisted; no Apple Notes native send or ACK claim.', 'permittedStateDelta':'One original UI enqueue only; existing direction both, completed session, all existing receipt maps and8managed files remain exact.'})
++ save('PHASE-RESULT.json',{'atUTC':now(),'reason':reason,'appPID':pid,'closureTargetPID':closePID,'appAbsent':absent,'closureError':closureError,'actualQAApplications':finalApps,'elapsedSeconds':round(time.monotonic()-start,3),'maxMeasuredAppAndControllerRSSBytes':max((x['measuredAppAndControllerRSSBytes'] for x in observations),default=0),'measurementScope':'Only app and controller sampled; transient helpers covered by separate64MiB forecast, not measured aggregate','phaseRSSForecastBytes':1073741824,'maxObservedOwnStateGrowthBytes':max((x['ownStateGrowthBytes'] for x in observations),default=0),'noShortcutRun':True,'noAppIntentCall':True,'noManualRegistryOrCacheMutation':True,'normalOpenMayUpdateOSRegistration':True,'physicalIndependentClosureStillRequired':True,'resourceReleaseClaim':False,'notesPreservationError':notesPreservationError,'notesPreserved':notesAfter is not None,'uiAcceptance':'EXTERNAL: original Settings outgoing recovery confirmation and exact captured claim release; no Notes write, claim, ACK or Shortcut.', 'permittedStateDelta':'Only original outgoing lease IDs and generation become nil/omitted; unclaimed IDs stay empty, sole queued operation, configuration, incoming session and all files remain exact.'})
+ print(json.dumps({'appPID':pid,'appAbsent':absent,'reason':reason,'evidence':str(E)}))
+--- /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/OBSERVE-OWN-UI.py
++++ /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/OBSERVE-OWN-UI.py
+@@ -1,7 +1,7 @@
+ # Existing trusted NativeAX/CG observation recipe, bound to one normal QA UI phase.
+ import pathlib,json,hashlib,datetime,time,os,subprocess,signal
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-saved-copy-continuation-03',)
++assert E.name in ('qa-s07-outbound-claim-recovery-01',)
+ P=json.loads((E/'UI-PLAN.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ ad=json.loads((E/'PHASE-ADMISSION.json').read_text())
+ assert ad['phase']==E.name and ad['exclusiveNativeGUI'] is True and ad['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+--- /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/S07-STATE-FENCES.py
++++ /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/S07-STATE-FENCES.py
+@@ -1,6 +1,6 @@
+-# Read-only original Notes state and private-library qualification for one ordinary UI enqueue.
++# Original read-only locked state predicate, narrowed to one supported outgoing-claim release.
+ def inspect_s07(E, plan, checked, initial=False):
+- import pathlib,json,hashlib,os,fcntl,plistlib,uuid,datetime
++ import pathlib,json,hashlib,os,fcntl,plistlib,datetime
+  ledger=pathlib.Path(plan['ledgerPath']);library=pathlib.Path(plan['privateLibrary']);managed=pathlib.Path(plan['managedRoot'])
+  def sha(b):return hashlib.sha256(b).hexdigest()
+  def existing_file(p):
+@@ -18,76 +18,47 @@
+   p=E/name
+   with p.open('x')as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+   os.chown(p,501,20)
++ prior=plan['priorConsumer'];priorRoot=pathlib.Path(prior['evidenceRoot'])
++ if initial:
++  for name,h in prior['receipts'].items():assert sha(existing_file(priorRoot/name))==h,(name,'Actual terminated consumer custody changed')
++ original=json.loads(existing_file(priorRoot/'LOCKED-OUTBOX-RECONCILIATION.json'))
++ assert original['stableAcrossTwoReads'] and original['actualOutgoingState']=='CLAIMED_NO_ACK'
++ before=original['samples'][0];expected=before['state']
++ claim=plan['recovery']['expectedClaim']
++ assert expected['outboxLeaseIDs']==claim['operationIDs'] and expected['outboxClaimGeneration']==claim['generation']
++ assert expected['unclaimedOutboxIDs']==[] and expected['acknowledged']==[] and expected['outbox']==[plan['queueOperation']]
++ released=dict(expected);released.pop('outboxLeaseIDs');released.pop('outboxClaimGeneration')
+  fd=os.open(str(ledger/'sync.lock'),os.O_RDONLY|os.O_NOFOLLOW)
+  try:
+   fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  session=existing_file(ledger/'session-v2.json')
+-  assert sha(session)==plan['protectedState']['session-v2.json']
++  session=existing_file(ledger/'session-v2.json');assert sha(session)==plan['protectedState']['session-v2.json']==before['sessionSHA256']
+   raw=existing_file(ledger/'state.json');current=json.loads(raw)
++  assert sorted(p.name for p in ledger.iterdir())==['session-v2.json','state.json','sync.lock']
+   assert all(not os.path.lexists(ledger/n)for n in ['pending.json','entry-window.json'])
+-  files=inventory(managed);assert files==plan['managedFiles'],'Existing imported files changed'
+-  local=inventory(library)
+-  if initial:
+-   assert sha(raw)==plan['protectedState']['state.json']
+-   assert current['outbox']==[] and not current.get('outboxLeaseIDs') and not current.get('outboxClaimGeneration')
+-   assert not current.get('unclaimedOutboxIDs')
+-   continuation=plan['continuation'];priorRoot=pathlib.Path(continuation['previousEvidenceRoot'])
+-   for name,h in continuation['requiredPreviousReceipts'].items():
+-    assert sha(existing_file(priorRoot/name))==h,(name,'Previous owned evidence changed')
+-   prior=json.loads(existing_file(priorRoot/'LOCKED-QUEUE-RECONCILIATION.json'))
+-   assert prior['stableAcrossTwoReads'] and not prior['exactOneOriginalUIQueuedCopy']
+-   before=prior['samples'][0]['value'];assert before['queueOperation']is None
+-   assert before['sessionSHA256']==plan['protectedState']['session-v2.json'] and before['stateSHA256']==plan['protectedState']['state.json']
+-   assert local==before['localFiles']==continuation['immutablePrivateFiles'],'Only the already-created exact note may be continued'
+-   originalCreated=continuation['existingUIFile'];assert originalCreated in local
+-   assert existing_file(library/originalCreated['name']).decode('utf-8')==plan['newNote']['markdown']
+-   # Prior creation/typing is historical evidence, never input repeated by this continuation.
+-   for action,number in [('newNote','01'),('typeTitle','03'),('typeBody','04')]:
+-    ip=priorRoot/('UI-INPUT-'+number+'-INTENT.json');rp=priorRoot/('UI-INPUT-'+number+'-RESULT.json')
+-    intent=json.loads(existing_file(ip));receipt=json.loads(existing_file(rp))
+-    assert intent['request']['action']==action and receipt['AXError']==0
+-    assert receipt['intent']['path']==str(ip) and receipt['intent']['sha256']==sha(existing_file(ip))
+-   latest=plan['latestPriorPhase'];latestRoot=pathlib.Path(latest['evidenceRoot'])
+-   for name,h in latest['receipts'].items():assert sha(existing_file(latestRoot/name))==h,(name,'Latest actual continuation evidence changed')
+-   latestReceipt=json.loads(existing_file(latestRoot/'LOCKED-QUEUE-RECONCILIATION.json'))
+-   assert latestReceipt['stableAcrossTwoReads'] and not latestReceipt['exactOneOriginalUIQueuedCopy']
+-   latestBefore=latestReceipt['samples'][0]['value']
+-   assert latestBefore['queueOperation']is None and latestBefore['configuration']==plan['configuration'] and latestBefore['configuration']['direction']=='both'
+-   assert latestBefore['sessionSHA256']==sha(session) and latestBefore['stateSHA256']==sha(raw) and latestBefore['localFiles']==local and latestBefore['managedFiles']==files
+-   directionIntent=latestRoot/'UI-INPUT-06-INTENT.json';directionResult=latestRoot/'UI-INPUT-06-RESULT.json'
+-   di=json.loads(existing_file(directionIntent));dr=json.loads(existing_file(directionResult))
+-   assert di['request']['action']=='chooseBoth' and dr['AXError']==0
+-   assert dr['intent']=={'path':str(directionIntent),'sha256':sha(existing_file(directionIntent))}
+-   put('BEFORE-STATE.json',current);put('BEFORE-LOCAL-LIBRARY.json',local)
++  files=inventory(managed);assert files==plan['managedFiles']==before['managedFiles'],'All eight imported files remain exact'
++  local=inventory(library);assert local==plan['continuation']['immutablePrivateFiles']==before['privateFiles'],'No new file, rename or text input'
++  item=plan['continuation']['existingUIFile'];assert local==[item]
++  p=library/item['name'];assert item['bytes']==97 and sha(existing_file(p))==item['sha256']
++  assert existing_file(p).decode('utf-8')==plan['newNote']['markdown']==plan['queueOperation']['markdown']
++  if current==expected:
++   leaseState='CLAIMED'
++   assert sha(raw)==plan['protectedState']['state.json']==before['stateSHA256']
+   else:
+-   previous=json.loads(existing_file(E/'BEFORE-STATE.json'));baseline=json.loads(existing_file(E/'BEFORE-LOCAL-LIBRARY.json'))
+-   allowed={'outbox','unclaimedOutboxIDs'}
+-   assert {k:v for k,v in current.items()if k not in allowed}=={k:v for k,v in previous.items()if k not in allowed},'Only one queue item and its never-claimed ID may change'
+-   assert set(current)<=set(previous)|allowed
+-   assert local==baseline==plan['continuation']['immutablePrivateFiles'],'No private-library creation, rename or text change in this continuation'
+-  # Keep the helper field name for the one historically UI-created copy; it is not new in this phase.
+-  added=[x for x in local if x['name']==plan['continuation']['existingUIFile']['name']]
+-  assert added==[plan['continuation']['existingUIFile']]
+-  item=added[0];p=library/item['name']
+-  assert p.suffix.lower()=='.md' and item['bytes']==97 and p.is_relative_to(library)
+-  assert existing_file(p).decode('utf-8')==plan['newNote']['markdown'],'Saved UI copy must remain byte-exact'
+-  ops=current['outbox'];assert len(ops)<=1
+-  if ops:
+-   op=ops[0]
+-   assert set(op)=={'id','kind','title','markdown'} and str(uuid.UUID(op['id'])).upper()==op['id'].upper()
+-   assert op['kind']=='create' and op['title']==plan['newNote']['title'] and op['markdown']==plan['newNote']['markdown']
+-   assert current['unclaimedOutboxIDs']==[op['id']] and not current.get('outboxLeaseIDs') and not current.get('outboxClaimGeneration')
+-   assert len(added)==1 and pathlib.PurePosixPath(added[0]['name']).stem==op['title']
+-   assert (library/added[0]['name']).read_text()==op['markdown']
+-   intents=[p for p in E.glob('UI-INPUT-*-INTENT.json')if json.loads(p.read_text())['request']['action']=='queueCopy']
+-   assert len(intents)==1,'A new outbox item requires this phase one actual queue intent'
+-  else:
+-   assert sha(raw)==plan['protectedState']['state.json'],'No queue means the original complete state bytes remain exact'
++   assert current==released,'Only the exact original supported recovery may remove lease IDs and generation'
++   leaseState='RELEASED'
++   assert not initial and 'outboxLeaseIDs'not in current and 'outboxClaimGeneration'not in current
++   intents=[p for p in E.glob('UI-INPUT-*-INTENT.json')if json.loads(p.read_text())['request']['action']=='confirmResumeInterruptedSend']
++   assert len(intents)==1,'A released claim requires the sole current original confirmation intent'
++   assert json.loads(intents[0].read_text())['expectedOutboundClaim']==claim
++  assert current['outbox']==[plan['queueOperation']] and current['unclaimedOutboxIDs']==[] and current['acknowledged']==[]
+   pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+   pref=plistlib.loads(checked(pre+['/usr/bin/defaults','export',plan['bundleID'],'-'],4).encode())
+   config={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}
+-  assert config['configuration']==plan['configuration']['configuration'] and config['batchSize']==1
+-  assert config==plan['configuration'] and config['direction']=='both','Direction was already persisted by the prior actual Picker; no Settings change in this continuation'
+-  if initial:assert config==latestBefore['configuration']
+-  return {'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sessionSHA256':sha(session),'stateSHA256':sha(raw),'state':current,'managedFiles':files,'localFiles':local,'newLocalFiles':added,'configuration':config,'queueOperation':ops[0]if ops else None,'marker':'[notebook-sync:'+ops[0]['id']+']'if ops else None,'existingLockReadOnly':True,'allOriginalReceiptsAndEightManagedFilesPreserved':True}
++  assert config==plan['configuration']==before['configuration'] and config['direction']=='both'
++  if initial:
++   assert leaseState=='CLAIMED'
++   put('BEFORE-STATE.json',current);put('BEFORE-LOCAL-LIBRARY.json',local)
++  else:
++   assert json.loads(existing_file(E/'BEFORE-STATE.json'))==expected and json.loads(existing_file(E/'BEFORE-LOCAL-LIBRARY.json'))==local
++  return {'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sessionSHA256':sha(session),'stateSHA256':sha(raw),'state':current,'managedFiles':files,'localFiles':local,'newLocalFiles':[item],'configuration':config,'queueOperation':plan['queueOperation'],'marker':plan['marker'],'outgoingLeaseState':leaseState,'originalExpectedClaim':claim,'unclaimedIDsRemainEmpty':True,'noAcknowledgement':True,'existingLockReadOnly':True,'allOriginalReceiptsAndEightManagedFilesPreserved':True}
+  finally:os.close(fd)
+--- /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/COMPLETE-UI.py
++++ /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/COMPLETE-UI.py
+@@ -1,6 +1,6 @@
+ # Existing UI-DONE completion pattern, with positive original-outbox qualification.
+ import pathlib,json,hashlib,datetime,os,subprocess,signal,time
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-03')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01')
+ P=json.loads((E/'UI-PLAN.json').read_text());A=json.loads((E/'PHASE-ADMISSION.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ assert hashlib.sha256((E/'UI-PLAN.json').read_bytes()).hexdigest()==A['planSHA256']
+ deadline=datetime.datetime.fromisoformat(R['deadlineUTC'])
+@@ -30,35 +30,34 @@
+  stateSource=E/'S07-STATE-FENCES.py';assert hashlib.sha256(stateSource.read_bytes()).hexdigest()==P['stateFencesSHA256']
+  ns={};exec(compile(stateSource.read_text(),str(stateSource),'exec'),ns,ns)
+  state=ns['inspect_s07'](E,P,checked)
+- assert state['queueOperation']is not None and len(state['state']['outbox'])==1 and len(state['newLocalFiles'])==1
+- assert state['configuration']['direction']=='both' and state['marker']=='[notebook-sync:'+state['queueOperation']['id']+']'
++ assert state['outgoingLeaseState']=='RELEASED' and state['queueOperation']==P['queueOperation']
++ assert state['state']['unclaimedOutboxIDs']==[] and state['state']['acknowledged']==[]
++ assert 'outboxLeaseIDs'not in state['state'] and 'outboxClaimGeneration'not in state['state']
+  intents=[]
+  for p in sorted(E.glob('UI-INPUT-*-INTENT.json')):
+   x=json.loads(p.read_text());r=p.with_name(p.name.replace('-INTENT.json','-RESULT.json'));assert r.is_file()
+   y=json.loads(r.read_text());assert y['AXError']==0 and y['intent']['path']==str(p) and y['intent']['sha256']==hashlib.sha256(p.read_bytes()).hexdigest()
+   intents.append({'action':x['request']['action'],'atUTC':x['atUTC'],'intent':str(p),'intentSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'resultSHA256':hashlib.sha256(r.read_bytes()).hexdigest()})
+  assert len(intents)<=16
+- for name in ['selectExistingNote','fileMenu','appleNotesMenu','queueCopy']:
++ for name in ['settings','resumeInterruptedSend','confirmResumeInterruptedSend']:
+   assert len([x for x in intents if x['action']==name])==1
+- queue=next(x for x in intents if x['action']=='queueCopy')
+- menu=next(x for x in intents if x['action']=='fileMenu')
++ request=next(x for x in intents if x['action']=='resumeInterruptedSend');confirm=next(x for x in intents if x['action']=='confirmResumeInterruptedSend')
++ assert datetime.datetime.fromisoformat(request['atUTC'])<datetime.datetime.fromisoformat(confirm['atUTC'])
+  checkpoint=E/'SAVED-BYTES-CHECKPOINT.json';saved=json.loads(checkpoint.read_text())
+  assert saved['phase']==E.name and saved['appPID']==R['appPID'] and saved['launchProcessSHA256']==hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest()
+  assert saved['samples'][0]==saved['samples'][1]==state['newLocalFiles'][0] and saved['elapsedBetweenReadsSeconds']>=.6
+- assert saved['expectedUTF8']=={'bytes':len(P['newNote']['markdown'].encode('utf-8')),'sha256':hashlib.sha256(P['newNote']['markdown'].encode('utf-8')).hexdigest()}
+- assert datetime.datetime.fromisoformat(saved['atUTC'])<=datetime.datetime.fromisoformat(menu['atUTC'])<datetime.datetime.fromisoformat(queue['atUTC'])
+- assert saved['stateSHA256']==P['protectedState']['state.json'] and saved['sessionSHA256']==P['protectedState']['session-v2.json'] and saved['direction']=='both' and saved['actualOperationID']is None
+- confirmations=[];observations=[]
++ assert saved['stateSHA256']==P['protectedState']['state.json'] and saved['actualOperationID']==P['queueOperation']['id'] and saved['claimGeneration']==P['recovery']['expectedClaim']['generation']
++ after=[];observations=[]
+  for p in sorted(E.glob('UI-OBSERVATION-*.json')):
+   v=json.loads(p.read_text());assert v['phase']==E.name and v['appPID']==R['appPID']
+   observations.append({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+-  if datetime.datetime.fromisoformat(v['atUTC'])>=datetime.datetime.fromisoformat(queue['atUTC']):
+-   for w in v['windows']:
+-    texts=[t for n in w['AX']for k,t in n.items()if k in('title','description','value')and isinstance(t,str)]
+-    if 'Queued for the next sync.'in texts and 'Apple Notes Sync'in texts:
+-     confirmations.append({'observation':str(p),'observationSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'window':w['CG'],'screenshots':v['screenshots']})
+- assert confirmations and len(observations)<=24
+- result={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'SAME_PRIOR_UI_CREATED_NOTE_QUEUED_BY_ORIGINAL_OUTBOX','queueOperation':state['queueOperation'],'marker':state['marker'],'newLocalFile':state['newLocalFiles'][0],'lockedPreservation':state,'savedByteCheckpointSHA256':hashlib.sha256(checkpoint.read_bytes()).hexdigest(),'noCmdSHandlerClaim':True,'noNewNoteOrTextReplay':True,'historicalCreation':P['continuation'],'inputCount':len(intents),'inputs':intents,'observations':observations,'actualQueuedConfirmations':confirmations,'noNativeAppleNotesWrite':True,'noShortcutOrAppIntentInvocation':True,'noOutgoingClaimOrACKYet':True,'noAutomaticSuccessor':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children,'remainingOriginalObservationSeconds':left(),'physicalClosureStillRequired':True}
++  if datetime.datetime.fromisoformat(v['atUTC'])<=datetime.datetime.fromisoformat(confirm['atUTC']):continue
++  for w in v['windows']:
++   labels=[t for n in w['AX']for k,t in n.items()if k in('title','description','value')and isinstance(t,str)]
++   if any(n.get('identifier')=='notesSync.settings'for n in w['AX'])and P['recovery']['buttonLabel']not in labels:
++    after.append({'observation':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'window':w['CG'],'screenshots':v['screenshots']})
++ assert after and len(observations)<=24,'Require actual Settings refresh after the confirmed claim release'
++ result={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'ORIGINAL_SETTINGS_OUTGOING_CLAIM_RELEASED','queueOperation':state['queueOperation'],'marker':state['marker'],'newLocalFile':state['newLocalFiles'][0],'lockedPreservation':state,'savedByteCheckpointSHA256':hashlib.sha256(checkpoint.read_bytes()).hexdigest(),'releasedClaim':P['recovery']['expectedClaim'],'unclaimedIDsRemainEmpty':True,'noNewNoteOrTextReplay':True,'inputCount':len(intents),'inputs':intents,'observations':observations,'actualSettingsRefresh':after,'noNativeAppleNotesWrite':True,'noShortcutOrAppIntentInvocation':True,'noNewOutgoingClaimOrACK':True,'noAutomaticSuccessor':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children,'remainingOriginalObservationSeconds':left(),'physicalClosureStillRequired':True}
+  p=E/'UI-DONE.json'
+  with p.open('x')as f:json.dump(result,f,indent=2,ensure_ascii=False);f.write('\n');f.flush();os.fsync(f.fileno())
+  os.chown(p,501,20)
+--- /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/PHYSICAL-AND-LOCKED-QUEUE.py
++++ /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/PHYSICAL-AND-LOCKED-RECOVERY.py
+@@ -1,5 +1,5 @@
+ import pathlib,json,hashlib,os,subprocess,time,datetime,fcntl,plistlib
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-03')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01')
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def save(n,v):
+  p=E/n;b=(json.dumps(v,indent=2,ensure_ascii=False)+'\n').encode()
+@@ -30,7 +30,7 @@
+ physical={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'PHYSICALLY_CLOSED'if all(not x['remainingRecordedOwnedRows']for x in samples)else'NOT_CLOSED','phaseResultSHA256':sha(E/'PHASE-RESULT.json'),'launchSHA256':sha(E/'LAUNCH-PROCESS.json'),'recordedPIDs':sorted(pids),'recordedPGIDs':sorted(groups),'samples':samples,'custodySources':custody,'signals':0,'normalAppAbsentReported':r['appAbsent'],'noAssumedAppProcessGroup':True,'helperGroupInference':'Only helpers whose reviewed run() or call() used start_new_session=True are treated as PGID=PID. Other processes use explicit recorded PGID.','noNativeOrGUIHoldAfterSuccessfulClosure':all(not x['remainingRecordedOwnedRows']for x in samples),'futureResourceReturn':{'newDiskBytes':134217728,'RAMBytes':1073741824}}
+ pr=save('PHYSICAL-CLOSURE.json',physical);print(json.dumps({'physical':pr,'status':physical['status'],'PIDCount':len(pids),'PGCount':len(groups),'samples':samples}),flush=True)
+ assert physical['status']=='PHYSICALLY_CLOSED'
+-# Positive queue reconciliation uses the same reviewed read-only predicate, after physical return.
++# Exact outgoing recovery reconciliation uses the reviewed read-only predicate after physical return.
+ source=E/'S07-STATE-FENCES.py';assert sha(source)==plan['stateFencesSHA256']
+ ns={};exec(compile(source.read_text(),str(source),'exec'),ns,ns)
+ def checked(argv,timeout):return subprocess.run(argv,capture_output=True,text=True,timeout=timeout,check=True).stdout
+@@ -47,7 +47,7 @@
+  if isinstance(value,list):return [without_time(x)for x in value]
+  return value
+ stable=without_time(samples[0])==without_time(samples[1])
+-positive=stable and all(x['guardError']is None and x['value']['queueOperation']is not None and len(x['value']['state']['outbox'])==1 and x['value']['configuration']['direction']=='both'for x in samples)
++positive=stable and all(x['guardError']is None and x['value']['outgoingLeaseState']=='RELEASED' and x['value']['queueOperation']==plan['queueOperation'] and x['value']['state']['unclaimedOutboxIDs']==[] and x['value']['state']['acknowledged']==[]for x in samples)
+ done=E/'UI-DONE.json'
+-lr=save('LOCKED-QUEUE-RECONCILIATION.json',{'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'physical':pr,'stableAcrossTwoReads':stable,'exactOneOriginalUIQueuedCopy':positive,'samples':samples,'uiDoneSHA256':sha(done)if done.exists()else None,'noNativeAppleNotesWriteOrACKYet':True,'noAutomaticSuccessor':True})
+-print(json.dumps({'locked':lr,'exactOneOriginalUIQueuedCopy':positive,'stable':stable,'phaseResultSHA256':sha(E/'PHASE-RESULT.json'),'physical':pr,'originalSessionSHA256':plan['protectedState']['session-v2.json']}))
++lr=save('LOCKED-OUTGOING-RECOVERY.json',{'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'physical':pr,'stableAcrossTwoReads':stable,'exactOriginalCapturedClaimReleased':positive,'samples':samples,'uiDoneSHA256':sha(done)if done.exists()else None,'noNativeAppleNotesWriteOrACKYet':True,'noAutomaticSuccessor':True})
++print(json.dumps({'locked':lr,'exactOriginalCapturedClaimReleased':positive,'stable':stable,'phaseResultSHA256':sha(E/'PHASE-RESULT.json'),'physical':pr,'originalSessionSHA256':plan['protectedState']['session-v2.json']}))
+--- /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation02-preparation/UI-INPUT.py
++++ /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/UI-INPUT.py
+@@ -2,11 +2,11 @@
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='6a710df775aa70d34de27702abef0daeef49edfb789e752117dfc0e6534e0318'
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='1e86a0d3db0a64ca45ff0b7b52e9c9eaa6ed8feecef15c78db565a80d588f5fb'
+ # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+-ACTIONS=('expandInbox','selectExistingNote','settings','scrollSettings','advanced','directionPicker','chooseBoth','advancedDone','closeSettings','fileMenu','appleNotesMenu','queueCopy','queuedOK')
++ACTIONS=('expandInbox','selectExistingNote','settings','scrollSettings','resumeInterruptedSend','confirmResumeInterruptedSend','closeSettings')
+ assert req['action']in ACTIONS
+ assert not any(json.loads(p.read_text())['request']['action']==req['action']for p in E.glob('UI-INPUT-*-INTENT.json')),'No repeated action in this finite new-note phase'
+ stateSource=E/'S07-STATE-FENCES.py'
+@@ -22,8 +22,8 @@
+ w=next(w for w in own if w['number']==req['windowNumber'])
+ previous=[z for z in seen['windows']if z['CG']['number']==w['number']];assert len(previous)==1
+ assert previous[0]['CG']==w,'Observe the settled current own window before input'
+-scope=req.get('scope','window');assert scope in ('window','fileMenu'),'No focused text-input scope in this continuation'
+-recorded=previous[0]['AX']if scope=='window'else seen['fileMenuAX']
++scope=req.get('scope','window');assert scope=='window','Only the current own document/Settings/confirmation window'
++recorded=previous[0]['AX']
+ reviewed=[z for z in recorded if z.get('path')==req.get('path',[])];assert len(reviewed)==1
+ sequence=len(list(E.glob('UI-INPUT-*-INTENT.json')))+1;assert sequence<=16
+ def save(n,v):
+@@ -37,12 +37,7 @@
+    if ax.geometry(win)==w['bounds']:wins.append(win)
+   except AssertionError:pass
+  assert len(wins)==1 and ax.text(wins[0],'AXRole')=='AXWindow'
+- root=wins[0]
+- if scope=='window':node=root
+- else:
+-  assert req['action']in('fileMenu','appleNotesMenu','queueCopy')
+-  candidates=[n for n in ax.array(ax.copy(app,'AXMenuBar'),'AXChildren')if txt(ax,n,'AXTitle')=='File']
+-  assert len(candidates)==1;node=candidates[0]
++ root=wins[0];node=root
+  ancestry=[(list(),root)]
+  for i in req.get('path',[]):
+   node=ax.array(node,'AXChildren')[i];ancestry.append((ancestry[-1][0]+[i],node))
+@@ -59,82 +54,64 @@
+   if require_front_document:assert w['name']==P['newNote']['title'],'Exact new document window identity'
+   if require_saved:assert p.read_text()==P['newNote']['markdown']
+   return p
++ def current_claimed():
++  assert notes['outgoingLeaseState']=='CLAIMED' and notes['originalExpectedClaim']==P['recovery']['expectedClaim']
++  assert notes['queueOperation']==P['queueOperation'] and notes['configuration']==P['configuration']
++ def exact_label(row,label):return any(row.get(k)==label for k in ('title','description','value'))
+  if req['action']=='expandInbox':
+-  assert scope=='window' and current['role']=='AXRow' and 'Inbox'in textValues
+-  assert boolean(ax,node,'AXDisclosing')is False and notes['queueOperation']is None
+-  assert notes['configuration']['direction']=='importOnly'
++  current_claimed()
++  assert current['role']=='AXRow' and 'Inbox'in textValues and boolean(ax,node,'AXDisclosing')is False
+  elif req['action']=='selectExistingNote':
+-  assert scope=='window' and current['role']=='AXRow' and P['newNote']['title']in textValues
+-  assert notes['newLocalFiles']==[P['continuation']['existingUIFile']] and notes['queueOperation']is None
+-  assert notes['configuration']['direction']=='importOnly' and boolean(ax,node,'AXSelected')is not None
++  current_claimed()
++  assert current['role']=='AXRow' and P['newNote']['title']in textValues
++  assert notes['newLocalFiles']==[P['continuation']['existingUIFile']] and boolean(ax,node,'AXSelected')is not None
+  elif req['action']=='settings':
+-  exact_new_note(True)
+-  assert req.get('path',[])==[] and scope=='window' and current['role']=='AXWindow'
+-  # Read-only persistence witness: original NoteDocument autosave interval, same phase deadline.
+-  assert notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
+-  assert not (E/'SAVED-BYTES-CHECKPOINT.json').exists()
+-  assert axleft()>2 and left()>6
++  current_claimed();exact_new_note(True)
++  assert req.get('path',[])==[] and current['role']=='AXWindow'
++  assert not (E/'SAVED-BYTES-CHECKPOINT.json').exists() and axleft()>2 and left()>6
+   firstTime=datetime.datetime.now(datetime.timezone.utc).isoformat();startSaved=time.monotonic()
+-  first=dict(notes['newLocalFiles'][0]);expected={'bytes':len(P['newNote']['markdown'].encode('utf-8')),'sha256':hashlib.sha256(P['newNote']['markdown'].encode('utf-8')).hexdigest()}
+-  assert all(first[k]==v for k,v in expected.items())
+-  time.sleep(.65)
++  first=dict(notes['newLocalFiles'][0]);time.sleep(.65)
+   again=stateNS['inspect_s07'](E,P,run)
+   assert time.monotonic()-startSaved>=.6 and again['newLocalFiles']==notes['newLocalFiles']
+   assert again['stateSHA256']==notes['stateSHA256']==P['protectedState']['state.json']
+-  assert again['sessionSHA256']==notes['sessionSHA256']==P['protectedState']['session-v2.json']
+-  assert again['configuration']==notes['configuration'] and again['queueOperation']is None
++  assert again['sessionSHA256']==notes['sessionSHA256']==P['protectedState']['session-v2.json'] and again['configuration']==notes['configuration']
+   assert ax.boolean(app,'AXFrontmost')
+   ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+-  assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root),'Settings shortcut remains bound to the same own main window'
+-  save('SAVED-BYTES-CHECKPOINT.json',{'atUTC':now(),'phase':E.name,'appPID':PID,'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'firstReadAtUTC':firstTime,'secondReadAtUTC':again['atUTC'],'elapsedBetweenReadsSeconds':time.monotonic()-startSaved,'minimumOriginalAutosaveIntervalSeconds':.6,'samples':[first,dict(again['newLocalFiles'][0])],'expectedUTF8':expected,'stateSHA256':again['stateSHA256'],'sessionSHA256':again['sessionSHA256'],'direction':again['configuration']['direction'],'actualOperationID':None,'sameExactSavedBytes':True,'readOnlyNoUIInputInCheckpoint':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children})
++  assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root)
++  save('SAVED-BYTES-CHECKPOINT.json',{'atUTC':now(),'phase':E.name,'appPID':PID,'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'firstReadAtUTC':firstTime,'secondReadAtUTC':again['atUTC'],'elapsedBetweenReadsSeconds':time.monotonic()-startSaved,'minimumOriginalAutosaveIntervalSeconds':.6,'samples':[first,dict(again['newLocalFiles'][0])],'stateSHA256':again['stateSHA256'],'sessionSHA256':again['sessionSHA256'],'direction':'both','actualOperationID':P['queueOperation']['id'],'claimGeneration':P['recovery']['expectedClaim']['generation'],'sameExactSavedBytes':True,'readOnlyNoUIInputInCheckpoint':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children})
+  elif req['action']=='scrollSettings':
+-  assert scope=='window' and current['role']=='AXScrollArea' and current['identifier']=='notesSync.settings'
+-  assert w['name']=='Apple Notes Sync' and notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
+-  advanced=[z for z in previous[0]['AX']if z.get('identifier')=='notesSync.advanced']
+-  assert len(advanced)==1 and advanced[0]['role']=='AXButton'
+-  assert advanced[0]['bounds']['Y']>=current['bounds']['Y']+current['bounds']['Height'],'Only the actually observed offscreen Advanced route needs scrolling'
+-  assert req['verticalPixels']==-500,'One finite normal downward scroll in the own Settings view'
+- elif req['action']=='advanced':
+-  assert current['role']=='AXButton' and current['identifier']=='notesSync.advanced' and ax.boolean(node,'AXEnabled')
+- elif req['action']=='directionPicker':
+-  assert current['role']=='AXPopUpButton' and ax.boolean(node,'AXEnabled')
+-  assert len([z for z in previous[0]['AX']if z['role']=='AXPopUpButton'])==1,'Only the source-defined sole direction Picker'
+-  assert any(z.get('value')in('Sync direction','Import only')or z.get('description')in('Sync direction','Import only')for z in previous[0]['AX'])
+-  assert notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
+- elif req['action']=='chooseBoth':
+-  assert current['role']=='AXMenuItem' and current['title']=='Import and send queued changes' and ax.boolean(node,'AXEnabled')
+-  assert notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
+- elif req['action']=='advancedDone':
+-  assert current['role']=='AXButton' and 'Done'in textValues and ax.boolean(node,'AXEnabled')
+-  assert notes['configuration']['direction']=='both' and notes['queueOperation']is None
++  current_claimed()
++  assert current['role']=='AXScrollArea' and current['identifier']=='notesSync.settings' and w['name']=='Apple Notes Sync'
++  buttons=[z for z in previous[0]['AX']if z['role']=='AXButton'and exact_label(z,P['recovery']['buttonLabel'])]
++  assert len(buttons)==1 and buttons[0]['bounds']['Y']>=current['bounds']['Y']+current['bounds']['Height']
++  assert req['verticalPixels']==-500,'Only one finite downward gesture toward the actual offscreen recovery control'
++ elif req['action']=='resumeInterruptedSend':
++  current_claimed()
++  assert w['name']=='Apple Notes Sync' and current['role']=='AXButton' and exact_label(current,P['recovery']['buttonLabel']) and ax.boolean(node,'AXEnabled')
++  assert len([z for z in previous[0]['AX']if z['role']=='AXButton'and exact_label(z,P['recovery']['buttonLabel'])])==1
++  assert any(z.get('identifier')=='notesSync.settings'for z in previous[0]['AX'])
++ elif req['action']=='confirmResumeInterruptedSend':
++  current_claimed()
++  assert current['role']in('AXButton','AXMenuItem') and exact_label(current,P['recovery']['confirmationLabel']) and ax.boolean(node,'AXEnabled')
++  labels=[v for z in previous[0]['AX']for k,v in z.items()if k in('title','description','value')and isinstance(v,str)]
++  assert P['recovery']['buttonLabel']in labels and P['recovery']['confirmationMessage']in labels
++  assert len([z for z in previous[0]['AX']if z['role']in('AXButton','AXMenuItem')and exact_label(z,P['recovery']['confirmationLabel'])])==1
++  previousIntents=[p for p in E.glob('UI-INPUT-*-INTENT.json')if json.loads(p.read_text())['request']['action']=='resumeInterruptedSend']
++  assert len(previousIntents)==1
++  priorResult=json.loads(previousIntents[0].with_name(previousIntents[0].name.replace('-INTENT.json','-RESULT.json')).read_text())
++  assert priorResult['AXError']==0 and priorResult['intent']['sha256']==hashlib.sha256(previousIntents[0].read_bytes()).hexdigest()
+  elif req['action']=='closeSettings':
+-  assert current['role']=='AXButton' and current['subrole']=='AXCloseButton' and ax.boolean(node,'AXEnabled')
+-  assert any(z.get('identifier')=='notesSync.advanced'for z in previous[0]['AX'])
+-  closeButton=ax.copy(root,'AXCloseButton')
++  assert current['role']=='AXButton' and current['subrole']=='AXCloseButton' and ax.boolean(node,'AXEnabled') and notes['outgoingLeaseState']=='RELEASED'
++  assert any(z.get('identifier')=='notesSync.settings'for z in previous[0]['AX'])
+   ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+-  assert ax.f.CFEqual(node,closeButton) and notes['configuration']['direction']=='both'
+- elif req['action']in('fileMenu','appleNotesMenu','queueCopy'):
+-  exact_new_note(True)
+-  assert scope=='fileMenu' and notes['configuration']['direction']=='both' and notes['queueOperation']is None
+-  assert current['title']=={'fileMenu':'File','appleNotesMenu':'Apple Notes','queueCopy':'Create a copy in Apple Notes'}[req['action']]
+-  saved=json.loads((E/'SAVED-BYTES-CHECKPOINT.json').read_text())
+-  assert saved['phase']==E.name and saved['appPID']==PID and saved['samples'][0]==saved['samples'][1]==notes['newLocalFiles'][0] and saved['elapsedBetweenReadsSeconds']>=.6
+-  assert current['role']in('AXMenuBarItem','AXMenuItem') and ax.boolean(node,'AXEnabled')
+-  body=[z for z in previous[0]['AX']if z['role']=='AXTextArea'and z.get('description')=='Note']
+-  assert len(body)==1 and body[0].get('value')==P['newNote']['markdown']
+-  assert w['name']==P['newNote']['title'],'The current front document must be the sole new UI note'
+- elif req['action']=='queuedOK':
+-  exact_new_note(True,require_front_document=False)
+-  assert notes['queueOperation']is not None and current['role']=='AXButton' and 'OK'in textValues and ax.boolean(node,'AXEnabled')
+-  labels=[v for z in previous[0]['AX']for k,v in z.items()if k in('title','description','value')and isinstance(v,str)]
+-  assert 'Queued for the next sync.'in labels and 'Apple Notes Sync'in labels
++  assert ax.f.CFEqual(node,ax.copy(root,'AXCloseButton'))
+  # Check the target against all higher visible windows, including an own Settings window; unrelated disjoint windows remain untouched.
+  target=current.get('bounds',w['bounds'])
+  def intersects(a,b):return a['X']<b['X']+b['Width'] and b['X']<a['X']+a['Width'] and a['Y']<b['Y']+b['Height'] and b['Y']<a['Y']+a['Height']
+- # The observed Advanced modal is an AXSheet descendant with its own CG window.
+- # Only the three source-defined direction-sheet actions may use that exact owner.
++ # A source-defined confirmation may be a current observed AXSheet with its own CG window.
++ # Only the exact recovery confirmation can use that positively bound ancestor.
+  visibleBounds=w['bounds'];owningSheetCG=None;owningSheetPath=None
+- if req['action']in('directionPicker','chooseBoth','advancedDone'):
++ if req['action']=='confirmResumeInterruptedSend':
+   sheetAncestors=[(path,n)for path,n in ancestry if ax.text(n,'AXRole')=='AXSheet']
+   if sheetAncestors:
+    assert scope=='window' and w['name']=='Apple Notes Sync' and len(sheetAncestors)==1
+@@ -153,14 +130,14 @@
+   if owningSheetCG is not None and z==owningSheetCG:continue
+   if intersects(target,z['bounds']):visibleBefore.append(z)
+  assert not visibleBefore,{'targetObscuredBy':visibleBefore}
+- if req['action']not in('fileMenu','appleNotesMenu','queueCopy'):
++ if True:
+   assert target['X']>=visibleBounds['X'] and target['Y']>=visibleBounds['Y'] and target['X']+target['Width']<=visibleBounds['X']+visibleBounds['Width'] and target['Y']+target['Height']<=visibleBounds['Y']+visibleBounds['Height'],'Target must actually be visible inside its proven own window or attached sheet'
+  if req['action']in('expandInbox','selectExistingNote'):
+   attr='AXDisclosing' if req['action']=='expandInbox'else'AXSelected'
+   ax.a.AXUIElementIsAttributeSettable.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_bool)];ax.a.AXUIElementIsAttributeSettable.restype=C.c_int
+   can=C.c_bool();assert ax.a.AXUIElementIsAttributeSettable(node,ax.string(attr),C.byref(can))==0 and can.value
+ 
+- intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'owningAttachedSheetCG':owningSheetCG,'owningAttachedSheetAXPath':owningSheetPath,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'ordinaryS07UIOnly':True,'noDirectModelOrLedgerWrite':True,'noNativeAppleNotesWrite':True,'noAutomaticRetry':True})
++ intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'owningAttachedSheetCG':owningSheetCG,'owningAttachedSheetAXPath':owningSheetPath,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'ordinaryS07UIOnly':True,'expectedOutboundClaim':P['recovery']['expectedClaim'],'noDirectModelOrLedgerWrite':True,'noNativeAppleNotesWrite':True,'noAutomaticRetry':True})
+  if req['action']=='settings':ax.keyboard(43,1048576);code=0
+  elif req['action']in('expandInbox','selectExistingNote'):
+   attr='AXDisclosing' if req['action']=='expandInbox'else'AXSelected'
+--- /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/UI-CALL.py
++++ /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/UI-CALL.py
+@@ -1,11 +1,11 @@
+ # Finite trusted in-process call wrapper; records custody even if observation/input refuses.
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-saved-copy-continuation-03',)
++assert E.name in ('qa-s07-outbound-claim-recovery-01',)
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'3be2105026441493f0a90cac54b95f8f60880795c89f678339e6882f268517f0','UI-INPUT.py':'9bee313e98cd22333f6f491ba20afbb82cd146a048c85c1fe7454c1b1979b97b'}
++expected={'OBSERVE-OWN-UI.py':'1e86a0d3db0a64ca45ff0b7b52e9c9eaa6ed8feecef15c78db565a80d588f5fb','UI-INPUT.py':'7a917f27a47892a7832b6b3eccc97136e2e40497b8666ee08de9a405c140ecc7'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/UI-PLAN.json
++++ /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/UI-PLAN.json
+@@ -22,7 +22,7 @@
+   "perPhaseNormalClosureSeconds": 30,
+   "protectedState": {
+     "session-v2.json": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+-    "state.json": "5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b"
++    "state.json": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b"
+   },
+   "protectedAcceptance": {
+     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual177-hebrew-batch01/ACK-AND-CONTENT-ACCEPTANCE.json",
+@@ -91,43 +91,41 @@
+     "sha256": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0"
+   },
+   "route": [
+-    "One normal QA launch after prior full physical return. No creation, typing, Settings, direction selection, Shortcut or Apple write.",
+-    "Observe exact existing private Inbox/title and select the same97B saved note. Expand the actual Inbox row only if collapsed.",
+-    "Observe original own File menu by the existing observeFileMenu:true option; require exact visible title/body and a fresh two-read saved-byte checkpoint at least0.6s apart before the one normal File menu action.",
+-    "Press original File, then actual Apple Notes submenu, then Create a copy in Apple Notes exactly once, with fresh current public AX observations between those dependent actions.",
+-    "Observe the actual queued confirmation, reconcile one app-generated never-claimed UUID and exact payload; positive completion, normal app closure and independent physical/locked readback. No consumer or automatic successor."
++    "Fresh actual prior physical/claim/lifecycle/zero-candidate receipts, no existing QA app or Shortcuts Privacy window, original resource admission.",
++    "One normal QA launch; optional current Inbox expansion/selection of the same saved97B note. One Settings shortcut from its actually focused own document.",
++    "Observe notesSync.settings and the unique enabled Resume interrupted send control. One downward public area scroll only if this exact control is actually below the visible viewport.",
++    "Press that recovery control once; inspect actual confirmation title/message/role/geometry. Press only The previous shortcut has ended — resume once, bound to the exact current captured generation+operationIDs.",
++    "Observe actual Settings refresh with recovery control gone; qualify exact two-key removal with all queue/content/config/incoming fields preserved. Complete, normally close, independently prove physical return and two locked reads. No consumer successor."
+   ],
+   "limits": [
+-    "Continue only the one previously UI-created and saved file; no new note, rename, title/body input or direct model/file/ledger writes.",
+-    "Session2f26, all prior state fields except outbox/unclaimedOutboxIDs, existing8managed files and old private-library files remain exact.",
+-    "Existing direction both must remain exact, bound to actual continuation02 Picker intent/result and locked configuration. No Settings route, direction action or restoration.",
+-    "Actual operation UUID is generated by app; payload/title/body exact, one never-claimed create and no outgoing claim.",
+-    "Original120/60 outbound consumer is a later separate phase, not created or admitted here.",
+-    "No protected17F/F97, Append67, Sync172/Resume4, imported notes or completed ACK replay.",
+-    "Foreign windows untouched. All input requires actual current own foreground/window/AX target and visible overlap checks.",
+-    "No tests or native dispatch during preparation."
++    "Same97B private file, eight managed files, incoming session2f26 and exact both/batch1 config remain unchanged.",
++    "One supported outgoing recovery confirmation; no direct ledger/model/default changes, no incoming Resume4 or resumeSync, no new operation/claim/ACK.",
++    "Exact originally claimed generation268CA23D/operationDC2C is required at every pre-confirm action; no timeout-based recovery.",
++    "No Shortcuts/native Notes operation, no text/NewNote/queueCopy/direction/SyncNow, no foreign or secure input.",
++    "All original300/270/30 resource/call/input/observation/current foreground/geometry/deadline guards remain.",
++    "No replay or automatic next consumer; released operation remains non-undoable because unclaimedOutboxIDs stays empty."
+   ],
+   "noAutomaticSuccessor": true,
+-  "phase": "qa-s07-saved-copy-continuation-03",
+-  "runnerSHA256": "3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0",
++  "phase": "qa-s07-outbound-claim-recovery-01",
++  "runnerSHA256": "020312b24db87e60f6cf60f71039c09673096c68a6eb54261af15e731482a42a",
+   "runner": {
+-    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/RUNNER.py",
+-    "bytes": 12616,
+-    "sha256": "3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0"
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/RUNNER.py",
++    "sha256": "020312b24db87e60f6cf60f71039c09673096c68a6eb54261af15e731482a42a",
++    "bytes": 13428
+   },
+   "newNote": {
+     "title": "NBQ S07 edd324e7 20261211 copy 01",
+     "markdown": "Notebook S07 outgoing copy.\nשלום ממחברת Notebook.\nQA S07 edd324e7 20261211 UI copy 01.\n",
+     "maximumMarkdownBytes": 4096,
+     "actualURL": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/library/Inbox/NBQ S07 edd324e7 20261211 copy 01.md",
+-    "actualOperationID": null,
+-    "actualMarker": null
++    "actualOperationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
++    "actualMarker": "[notebook-sync:DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5]"
+   },
+   "bundleID": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+   "privateLibrary": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/library",
+   "ledgerPath": "/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7",
+   "managedRoot": "/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes",
+-  "stateFencesSHA256": "05693ca8a04aee007d9afdbb30ed99169d9228bfa0014d5c9c829798d99c3bc4",
++  "stateFencesSHA256": "8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600",
+   "coldPhysicalSHA256": "7ab3f1699febd55e7f149742ac22396515cb817d07eeec931c53cac28016bc94",
+   "coldLockedSHA256": "6517d115314de2716e75200d38470db9f4ca123e58e02b9db8b19acf9c4958c6",
+   "originalS07PlanSHA256": "9c7cb2708e3c26ad6b9ffaf3406fb5f3ffd6d60b63e6e80ce01852e85269dfc3",
+@@ -135,36 +133,20 @@
+   "maximumObservations": 24,
+   "maximumCalls": 48,
+   "maximumNewNote": 0,
+-  "maximumQueueCopy": 1,
++  "maximumQueueCopy": 0,
+   "maximumDirectionBothSelection": 0,
+-  "inputSHA256": "9bee313e98cd22333f6f491ba20afbb82cd146a048c85c1fe7454c1b1979b97b",
+-  "wrapperSHA256": "dee824495964b19f62315e9d64179c05fc52917b8b406e5e9ba39e9b037f32f7",
+-  "observerSHA256": "3be2105026441493f0a90cac54b95f8f60880795c89f678339e6882f268517f0",
++  "inputSHA256": "7a917f27a47892a7832b6b3eccc97136e2e40497b8666ee08de9a405c140ecc7",
++  "wrapperSHA256": "bf2756b5ddcba14d9652b55b7d9c4d54580c7c8ee99b5b54cd0c1f5cd553d73c",
++  "observerSHA256": "1e86a0d3db0a64ca45ff0b7b52e9c9eaa6ed8feecef15c78db565a80d588f5fb",
+   "persistenceRequirement": {
+-    "sourceContract": "Original NoteDocument autosave and enqueueCopy await save(atOrInside:) before readMarkdown/enqueue",
+     "minimumSecondsBetweenSavedFileReads": 0.6,
+     "noDirectFileOrModelWrite": true,
+     "noCmdSHandlerClaim": true,
+-    "sameExactExpectedUTF8BeforeFileMenuAndQueue": true
++    "sameExactExpectedUTF8BeforeSettingsAndRecovery": true
+   },
+   "maximumTextInput": 0,
+-  "maximumNormalScrollGestures": 0,
++  "maximumNormalScrollGestures": 1,
+   "continuation": {
+-    "previousEvidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01",
+-    "requiredPreviousReceipts": {
+-      "PHYSICAL-CLOSURE.json": "6ec020b3e1242c303c5a1e2a4e8b10e3ec2ad45bd0178bd8ee9d18280c20661d",
+-      "PHYSICAL-TITLE-HIT-SUPPLEMENT.json": "22784ffccc91223bd6e345251e09bf449b793b705aedf5a6d2d7c9bebb684583",
+-      "LOCKED-QUEUE-RECONCILIATION.json": "257b4be45a56375adc7c7a1480ea6245694e0de0c9ce28d9b32d9b2b7894a2d9",
+-      "SAVED-BYTES-CHECKPOINT.json": "3efcdd7962db79948148f1a88f989fbf4296b32c18630ba0e2bf88432d512440",
+-      "UI-INPUT-01-INTENT.json": "88408a7d4ff1c16e8879433bf050ce3f93c5c756a7ff171e8ace253988873513",
+-      "UI-INPUT-01-RESULT.json": "1dcbb9cf3ce43a58bfdd9479a2ec80b5e4a2e84548b475dae07c3564dbd844f1",
+-      "UI-INPUT-03-INTENT.json": "922cdc143dc94e1dc85492da58eb8f0a004e1decb15f57888d379342ba662df6",
+-      "UI-INPUT-03-RESULT.json": "eb6b1aa97754f096727f98516f1fe0369217930daecfb58d72e9b0947a8a88d5",
+-      "UI-INPUT-04-INTENT.json": "082a6fbb8b4467c535e2c1fe765db98b62ad488ae1c7654b357c06db170263b1",
+-      "UI-INPUT-04-RESULT.json": "432711de0b77a63f7c4504afd5806e6116a9034ef94ceda0759f5d9b3ab0f740",
+-      "UI-OBSERVATION-07.json": "b7d10e5bc4e46a87cec544366ba5f4bca719d3cb3e32ee4bcd9cf8b468c7b77c",
+-      "UI-OBSERVATION-07-WINDOW-00.png": "8b3b72eb11a746d33f9556c0484b0ed33ff5887823fadbda157893cff78823fc"
+-    },
+     "immutablePrivateFiles": [
+       {
+         "name": "Inbox/NBQ S07 edd324e7 20261211 copy 01.md",
+@@ -177,23 +159,55 @@
+       "bytes": 97,
+       "sha256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2"
+     },
+-    "priorDirectionAndQueue": "Original creation was importOnly/no queue; current initial both/no queue is bound independently to latestPriorPhase.",
+-    "sourceCorrection": "Continue the existing exact97B saved note. Current direction both was actually persisted by continuation02; skip all Settings and direction input."
+-  },
+-  "latestPriorPhase": {
+-    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02",
++    "historicalUIOnly": "The existing97B file was UI-created once and DC2C was UI-enqueued once. Neither operation is repeated."
++  },
++  "queueOperation": {
++    "id": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
++    "kind": "create",
++    "markdown": "Notebook S07 outgoing copy.\nשלום ממחברת Notebook.\nQA S07 edd324e7 20261211 UI copy 01.\n",
++    "title": "NBQ S07 edd324e7 20261211 copy 01"
++  },
++  "marker": "[notebook-sync:DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5]",
++  "maximumOutgoingRecoveryConfirmations": 1,
++  "recovery": {
++    "method": "Original Settings → service.resumeInterruptedSend(expectedClaim:) → core.resumeInterruptedSend",
++    "buttonLabel": "Resume interrupted send",
++    "confirmationLabel": "The previous shortcut has ended — resume",
++    "confirmationMessage": "End the previous Notes shortcut first, including any permission dialog. Resuming while it is still running can send a change twice. Pending changes and their retry markers are retained.",
++    "expectedClaim": {
++      "generation": "268CA23D-A931-48DB-A74F-E21109D13706",
++      "operationIDs": [
++        "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5"
++      ]
++    },
++    "expectedDelta": "Remove outboxLeaseIDs and outboxClaimGeneration only; both are nil/omitted. Preserve unclaimedOutboxIDs=[], acknowledged=[], exact outbox and all remaining fields.",
++    "noSourceUUIDOrNativeIdentityAssumption": true
++  },
++  "priorConsumer": {
++    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01",
+     "receipts": {
+-      "PHYSICAL-CLOSURE.json": "699307b364b9ee3b794397b2ed7e11e3a887ed12f3f68dff9df7204c6b871220",
+-      "PHYSICAL-METADATA-SUPPLEMENT.json": "e43e55ad3e65f364cfe7b5618fe2c2b4eb2304bafe4c5fda093a25c2c5ddb82e",
+-      "LOCKED-QUEUE-RECONCILIATION.json": "e1293e7d64316fb77483042c6336bcdbb1c94f5afe0c233d86463e43b98884fb",
+-      "PHASE-RESULT.json": "ea93fbf2e5d707b44d4f74e7527d024da10f0261fa058934eee6f0af107033f0",
+-      "UI-INPUT-06-INTENT.json": "738f804c171d1d280d22dbd523719d407efa1126e7f48c6c80aa9b95213b4f39",
+-      "UI-INPUT-06-RESULT.json": "e216ff941dc519a4076eaa22b00f9499af71ff95ddde2e009f8f4f1f743ad9c4",
+-      "SAVED-BYTES-CHECKPOINT.json": "ae4b7e066c46c91d36c6a1f439149f56c345a81f95e25eada402157433e394da"
+-    },
+-    "actualResult": "PARTIAL: exact existing note and stable bytes confirmed; original direction Picker persisted both and Settings closed. No File or queue intent; no new note/text or Apple write.",
+-    "sessionStateFilesUnchanged": true,
+-    "configurationDelta": "Only direction importOnly to both, through one observed UI action",
+-    "sourceContinuationOnly": true
+-  }
++      "PHYSICAL-CLOSURE.json": "1dde1ca31cf4a97e20a52e5a585740f017d6457f5a0851b7630b4d3d00591f7d",
++      "LOCKED-OUTBOX-RECONCILIATION.json": "6a2aa7fb934ac2e024a4c5af5b525224237093f318da332e47f8df7fc1c60ef2",
++      "RUN-RESULT.json": "47dcb3e5dbc69d12923d84915f1d2cba231ec450036f66b2e3288ae3e3e55f4a",
++      "SOURCE-SCOPE-AFTER.json": "b455127bd066297d0a85f28819ba5cdea55d4754cf8cfada01f2d4dc1fcb956f",
++      "OWNED-NATIVE-LIFECYCLE-01.json": "3443500626282bd392375f3590df00412bd8ea02507338ae0151b9b1aa36bcfa",
++      "OWNED-NATIVE-LIFECYCLE-01-SELECTION.json": "273e750e233a8a7b137e386e49d05aaf9afa24d72e00bebb7e59456f39a5f22f"
++    },
++    "actualTerminal": "Only pendingChanges completed; Find Notes25 smart prompt cancelled with error, native completion18:19:13.888694UTC; no Create47/ACK53. Original runner postflight zero same-Name-contains candidates18:19:15.726562UTC. Later additional metadata query timed out, not promoted.",
++    "allNewWorkflowAndClaimActionsForbidden": true
++  },
++  "frozenSourceContracts": {
++    "Settings": "c1603db217e7b4df3c4218eb0e2c80fd2d3c8c84cf9ddd1933b0241994ddf3b8",
++    "service": "501d4667d2c0b23e58d67ad808ea350edb0f9761f52c19cbc6f79c2820ac68f6",
++    "core": "352de45ef28ba1add98841fddc96bacd6575caf8baf0a9493324963eed659086",
++    "bridge": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5"
++  },
++  "bindingOnly": false,
++  "sourceChangeScope": "Original S07 UI controller/state/target/completion adaptation to one supported outgoing claim recovery; no product, Shortcut or SDK source change.",
++  "immediateControllerSource": {
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/RUNNER.py",
++    "sha256": "3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0"
++  },
++  "completionSHA256": "39bcb3ccff011b739bd1449024dcb560c49da87e4a57db00382f6eda7d2d4beb",
++  "physicalSHA256": "3c43712c1acdde8a116975c07713523e0d032d71186de57ebac958373bde0529"
+ }
+--- /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/STAGE-MAC1-FILES.py
++++ /mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/STAGE-MAC1-FILES.py
+@@ -1,13 +1,7 @@
+ import pathlib,json,hashlib,base64,subprocess,shlex,os
+-P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation')
++P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation')
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+-spec=[
+-('RUNNER.py', 'RUNNER.py', '3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0'),
+-('UI-PLAN.json', 'UI-PLAN.json', '0d8f914486ae6d56b1e8d04fbd700a269654c0907322e62ff731381987331e24'),
+-('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '3be2105026441493f0a90cac54b95f8f60880795c89f678339e6882f268517f0'),
+-('UI-INPUT.py', 'UI-INPUT.py', '9bee313e98cd22333f6f491ba20afbb82cd146a048c85c1fe7454c1b1979b97b'),
+-('UI-CALL.py', 'UI-CALL.py', 'dee824495964b19f62315e9d64179c05fc52917b8b406e5e9ba39e9b037f32f7'),
+-('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '05693ca8a04aee007d9afdbb30ed99169d9228bfa0014d5c9c829798d99c3bc4')]
++spec=[('RUNNER.py', 'RUNNER.py', '020312b24db87e60f6cf60f71039c09673096c68a6eb54261af15e731482a42a'), ('UI-PLAN.json', 'UI-PLAN.json', '164ffab579b9960b8ff425b74b84db1faffd104a2fb23a00eda6ea479f585bce'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '1e86a0d3db0a64ca45ff0b7b52e9c9eaa6ed8feecef15c78db565a80d588f5fb'), ('UI-INPUT.py', 'UI-INPUT.py', '7a917f27a47892a7832b6b3eccc97136e2e40497b8666ee08de9a405c140ecc7'), ('UI-CALL.py', 'UI-CALL.py', 'bf2756b5ddcba14d9652b55b7d9c4d54580c7c8ee99b5b54cd0c1f5cd553d73c'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
+ files=[]
+ for name,source,h in spec:
+  b=(P/source).read_bytes();assert hashlib.sha256(b).hexdigest()==h
+@@ -28,6 +22,7 @@
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/PHYSICAL-CLOSURE.json', 'sha256': '6ec020b3e1242c303c5a1e2a4e8b10e3ec2ad45bd0178bd8ee9d18280c20661d'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/PHYSICAL-TITLE-HIT-SUPPLEMENT.json', 'sha256': '22784ffccc91223bd6e345251e09bf449b793b705aedf5a6d2d7c9bebb684583'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/LOCKED-QUEUE-RECONCILIATION.json', 'sha256': '257b4be45a56375adc7c7a1480ea6245694e0de0c9ce28d9b32d9b2b7894a2d9'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/SAVED-BYTES-CHECKPOINT.json', 'sha256': '3efcdd7962db79948148f1a88f989fbf4296b32c18630ba0e2bf88432d512440'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-01-INTENT.json', 'sha256': '88408a7d4ff1c16e8879433bf050ce3f93c5c756a7ff171e8ace253988873513'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-01-RESULT.json', 'sha256': '1dcbb9cf3ce43a58bfdd9479a2ec80b5e4a2e84548b475dae07c3564dbd844f1'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-03-INTENT.json', 'sha256': '922cdc143dc94e1dc85492da58eb8f0a004e1decb15f57888d379342ba662df6'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-03-RESULT.json', 'sha256': 'eb6b1aa97754f096727f98516f1fe0369217930daecfb58d72e9b0947a8a88d5'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-04-INTENT.json', 'sha256': '082a6fbb8b4467c535e2c1fe765db98b62ad488ae1c7654b357c06db170263b1'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-04-RESULT.json', 'sha256': '432711de0b77a63f7c4504afd5806e6116a9034ef94ceda0759f5d9b3ab0f740'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-OBSERVATION-07.json', 'sha256': 'b7d10e5bc4e46a87cec544366ba5f4bca719d3cb3e32ee4bcd9cf8b468c7b77c'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-OBSERVATION-07-WINDOW-00.png', 'sha256': '8b3b72eb11a746d33f9556c0484b0ed33ff5887823fadbda157893cff78823fc'}]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHYSICAL-CLOSURE.json', 'sha256': 'bdfed190332643449ed77c6cb554e25c04f9737645252c57cc63d0e0daa90cb5'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHYSICAL-PARTIAL-REASON-SUPPLEMENT.json', 'sha256': '128932eb175979f65edaa835947241961535094c7cd92dda1ec553042fe9bcfd'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/LOCKED-QUEUE-RECONCILIATION.json', 'sha256': 'f3f5b6cf1198073f68dcbc1bc12ecfc68f1de52c6b4e752ba9925e60a89824a4'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHASE-RESULT.json', 'sha256': 'c8fb4c2bbe339929e45a99ac5b8068e0b7f4a2a7592f6694d752d141ed343dcf'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/UI-OBSERVATION-05.json', 'sha256': 'd4e370ad0a21414481bde0261810c452562dd53d9942ec6d5949b937cf523265'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/UI-OBSERVATION-05-WINDOW-00.png', 'sha256': '4c283c42c5dde633cfe1f9d9d5f5dd7342a041124f566329054897beba39dc92'}]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/PHYSICAL-CLOSURE.json', 'sha256': '699307b364b9ee3b794397b2ed7e11e3a887ed12f3f68dff9df7204c6b871220'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/PHYSICAL-METADATA-SUPPLEMENT.json', 'sha256': 'e43e55ad3e65f364cfe7b5618fe2c2b4eb2304bafe4c5fda093a25c2c5ddb82e'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/LOCKED-QUEUE-RECONCILIATION.json', 'sha256': 'e1293e7d64316fb77483042c6336bcdbb1c94f5afe0c233d86463e43b98884fb'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/PHASE-RESULT.json', 'sha256': 'ea93fbf2e5d707b44d4f74e7527d024da10f0261fa058934eee6f0af107033f0'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/UI-INPUT-06-INTENT.json', 'sha256': '738f804c171d1d280d22dbd523719d407efa1126e7f48c6c80aa9b95213b4f39'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/UI-INPUT-06-RESULT.json', 'sha256': 'e216ff941dc519a4076eaa22b00f9499af71ff95ddde2e009f8f4f1f743ad9c4'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/SAVED-BYTES-CHECKPOINT.json', 'sha256': 'ae4b7e066c46c91d36c6a1f439149f56c345a81f95e25eada402157433e394da'}]
++proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/PHYSICAL-CLOSURE.json', 'sha256': '1dde1ca31cf4a97e20a52e5a585740f017d6457f5a0851b7630b4d3d00591f7d'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/LOCKED-OUTBOX-RECONCILIATION.json', 'sha256': '6a2aa7fb934ac2e024a4c5af5b525224237093f318da332e47f8df7fc1c60ef2'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/RUN-RESULT.json', 'sha256': '47dcb3e5dbc69d12923d84915f1d2cba231ec450036f66b2e3288ae3e3e55f4a'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/SOURCE-SCOPE-AFTER.json', 'sha256': 'b455127bd066297d0a85f28819ba5cdea55d4754cf8cfada01f2d4dc1fcb956f'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/OWNED-NATIVE-LIFECYCLE-01.json', 'sha256': '3443500626282bd392375f3590df00412bd8ea02507338ae0151b9b1aa36bcfa'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/OWNED-NATIVE-LIFECYCLE-01-SELECTION.json', 'sha256': '273e750e233a8a7b137e386e49d05aaf9afa24d72e00bebb7e59456f39a5f22f'}]
+ APP='/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app/'
+ proofs += [{'path':APP+n,'sha256':h}for n,h in {
+ 'Contents/MacOS/Notebook':'e57534a6e9a1fd75fcddb80a08e1ea28781008698ece1322451d5148a0a0eb4b',
+@@ -35,7 +30,7 @@
+ 'Contents/Resources/Metadata.appintents/extract.actionsdata':'a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'}.items()]
+ remote=r"""import pathlib,json,hashlib,base64,sys,os,subprocess,re,shutil,time,datetime,fcntl,resource
+ start=time.monotonic();v=json.loads(sys.stdin.buffer.read(2097152))
+-B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-saved-copy-continuation-03'
++B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-outbound-claim-recovery-01'
+ assert not os.path.lexists(E),'Existing namespace: inspect, no overwrite/retry'
+ def read(a):return subprocess.run(a,capture_output=True,text=True,timeout=4,check=True).stdout
+ unknown=[]
+@@ -55,7 +50,7 @@
+ try:
+  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  assert hashlib.sha256((L/'session-v2.json').read_bytes()).hexdigest()=='2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067'
+- assert hashlib.sha256((L/'state.json').read_bytes()).hexdigest()=='5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b'
++ assert hashlib.sha256((L/'state.json').read_bytes()).hexdigest()=='1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b'
+ finally:os.close(fd)
+ E.mkdir();os.chown(E,501,20);out=[]
+ for x in v['files']:

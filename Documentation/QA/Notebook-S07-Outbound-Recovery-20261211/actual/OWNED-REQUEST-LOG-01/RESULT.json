@@ -1,0 +1,57 @@
+{
+  "atUTC": "2026-12-11T18:57:48.272351+00:00",
+  "entry": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/OWNED-REQUEST-LOG-01/ENTRY.json",
+    "sha256": "d94f84c0becb8de9d450c777a20fa4cbcdadb15c5eb3a56ba43680b921f2e157",
+    "bytes": 690
+  },
+  "process": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/OWNED-REQUEST-LOG-01/PROCESS.json",
+    "sha256": "cea245d8945ded3fde12505ea70b86edc3dad89a7af70cb93c0b1e3c4d2561e1",
+    "bytes": 558
+  },
+  "observerPID": 77499,
+  "observerPGID": 77498,
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--style",
+    "json",
+    "--start",
+    "2026-12-11 18:22:45+0000",
+    "--end",
+    "2026-12-11 18:23:05+0000",
+    "--info",
+    "--debug",
+    "--predicate",
+    "(process == \"tccd\" OR process == \"UserNotificationCenter\") AND (eventMessage CONTAINS \"65865\" OR eventMessage CONTAINS \"AppleEvents\" OR eventMessage CONTAINS \"Notes\" OR eventMessage CONTAINS \"sshd-keygen-wrapper\")"
+  ],
+  "exitCode": 0,
+  "reason": "NATURAL_EXIT",
+  "elapsedSeconds": 3.573,
+  "raw": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/OWNED-REQUEST-LOG-01/RAW.json",
+    "sha256": "3de1143d6e9ede0611a5037dad954227ccabb01024b6513bbd2d411ab6c9a0f5",
+    "bytes": 30061
+  },
+  "stderr": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/OWNED-REQUEST-LOG-01/STDERR.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "outputTruncated": false,
+  "parseError": null,
+  "childClosureSamples": [
+    {
+      "atUTC": "2026-12-11T18:57:47.104755+00:00",
+      "remainingChildRows": []
+    },
+    {
+      "atUTC": "2026-12-11T18:57:48.271934+00:00",
+      "remainingChildRows": []
+    }
+  ],
+  "signals": [],
+  "noApplicationNotesOrGUIAction": true,
+  "noTCCDatabaseAccess": true
+}
