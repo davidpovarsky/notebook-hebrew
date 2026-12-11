@@ -22,17 +22,18 @@
     "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac2-route/MAC2-ROUTE.prepared.json",
     "sha256": "d8691449489a7e3b71aa916c4c380fecfe6d15ba751c745d139d80c0aff62c27"
   },
-  "controllerSHA256": "9c38913af428e90e45f874f9e0e1ae1943706ae663cd3f689e403cd08efc96e9",
+  "controllerSHA256": "5bcaa451a0b74cb71789cad488fc7d7143c8e7224f6a63222e96d7f019dc013b",
   "inverseRestores959cByteExactly": true,
   "onlyExecutableChanges": [
-    "Mac root literal mapped to the separate Mac2 candidate-source-03 namespace",
-    "hostRole audit label Mac1 to Mac2"
+    "Mac root literal mapped to candidate-source-03",
+    "hostRole audit label Mac1 to Mac2",
+    "Read source result and physical closure paths from the two existing hash-bound plan fields"
   ],
   "launcherSHA256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
   "launcherByteUnchanged": true,
   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
   "observerByteUnchanged": true,
-  "preparedPlanSHA256": "f14a123c8d0870138b4d63e7cd2b3c46f20aedd5e9a55e6a7c39dd0c4ae8e005",
+  "preparedPlanSHA256": "c36b12449ba8c8a062c3c9933c8afddb5b93df08cd120fecf9a1577260b3ead9",
   "commandOnlyRootPathsChanged": true,
   "retainedAcceptedGET": {
     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-asc-get-source03-02/mac-raw/stdout.json",
@@ -86,5 +87,29 @@
     },
     "transitCommit": "b5953486fe90e2378e6a277eff8cb87926515161"
   },
-  "actualSourceRoot": null
+  "actualSourceRoot": null,
+  "receiptPathBinding": {
+    "baselineControllerSHA256": "9c38913af428e90e45f874f9e0e1ae1943706ae663cd3f689e403cd08efc96e9",
+    "focusedDiffSHA256": "ba22257a840f69379faa4b40201f6575bf60a26840398d6bc64f116598cbeca8",
+    "inverseRestores9c38913aByteExactly": true,
+    "hashEqualityStateAdmissionSourcePinChecksUnchanged": true,
+    "oldFailureFilesAction": "NONE",
+    "fullInverseRestores959cByteExactly": true
+  },
+  "expectedCompletionContract": {
+    "state": "PROPOSED_NOT_COMPLETED_NOT_BOUND",
+    "owner": "/root/asana_quality_storage",
+    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01",
+    "receiptFilenames": [
+      "RESULT.json",
+      "PHYSICAL-CLOSURE.json",
+      "CACHE-SOURCE-COPY.json"
+    ],
+    "managedPlanPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/source-stage-01/MANAGED-PLAN.json",
+    "reportedManagedPlanSHA256": "8ef75a0ab32c3a152f75acf4488ec87960b41ab7eae2a67aefea293f55404173",
+    "actualBindingRequiresReadback": true,
+    "actualResultSHA256": null,
+    "actualPhysicalSHA256": null,
+    "actualCacheCopySHA256": null
+  }
 }
