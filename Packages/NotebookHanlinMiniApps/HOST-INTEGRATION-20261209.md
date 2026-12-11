@@ -17,3 +17,13 @@ This repairs a source-visible modal dead end in the isolated host candidate. Act
 ## Original inline media configuration
 
 The inactive original inline view now supplies the same explicit `.bundledOnly` configuration as the original composer. It uses the reviewed public original SDK initializer and leaves action denial, document/profile/identity checks, staged-input lifecycle and the closed public factory unchanged. This prepares the actual view for native qualification; it is not an activation switch or a UI acceptance receipt. The earlier frozen full-app source9e8c6cf remains separately identified; this single consumer-view delta needs compilation and original mounted-media acceptance before distribution.
+
+## Public inline consumer source candidate — 11 December 2026
+
+The isolated successor of bf17 now returns the existing original presentation from the public factory. Document/profile/identity validation, denied actions by default, generation and revocation barriers, the bundled-only media policy, and original input commits remain in the same adapter. No Boolean activation input, second runtime, storage layer, or save implementation is added. Workspace and NoteDocument remain the local authority and use their existing coordinated atomic persistence. This source has not been integrated or accepted for release.
+
+The prior negative factory-refusal case is superseded behavior, not a positive pass. The source ledger names one new public lifecycle case and a distinct public mounted class for the three unchanged whole UIKit cases. Those cases use real original input, two independent instances/windows, actual NoteDocument disk readback, teardown/reopen and full-screen return. Their factory entry is now public, so previous internal-adapter results cannot satisfy them. The ten unchanged controls retain their exact method-body digests; any reuse requires authenticated matching inputs and actual prior passes.
+
+The frozen bf17/3e5 original14 host, its actual preparation, old439/24-pin/BFT receipts and current strict resolver remain separate. The original prepare is only rebound in this candidate to the new test hashes and explicit positive ledger; it has not run for this source. Original59, Factory10, original mounted14 and the four affected public cases must be accepted before integration. Undo/Redo, attachments, the full catalog/runtime bridge and other requested product scenarios remain separately required.
+
+The producer e5d707 connectedToHanlin factory belongs to a different source vector from b318 media-policy. This consumer does not repin either, export an internal scripting platform, or infer a qualified union SDK. The producer owns the original application-export compatibility request msg-6482c30ffdb642b29843203d01817cb1.

@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-import NotebookKit
+@testable import NotebookKit
 import HanlinPresentationKit
 import HanlinRichUI
 @testable import NotebookInlineMiniApps
@@ -225,13 +225,35 @@ final class NotebookInlineMiniAppsTests: XCTestCase {
         }
     }
 
-    func testFactoryRefusesBeforeMountUntilOriginalLiveMediaPolicyExists() throws {
-        let value = try form()
-        var changed = false
+    func testPublicFactoryCreatesOriginalPresentationsAndFencesOnlyTheRevokedInstance() async throws {
+        let first = try form()
+        let second = try NotebookInlineMiniApps.duplicate(first,
+            documentID: first.reference.documentID)
+        var staged = 0
         let factory = NotebookInlineMiniApps.factory()
-        XCTAssertThrowsError(try factory(value) { _, _ in changed = true }) {
-            XCTAssertEqual($0 as? NotebookInlineMiniAppError, .originalMediaPolicyUnavailable)
+        let firstPresentation = try factory(first) { _, _ in staged += 1 }
+        let secondPresentation = try factory(second) { _, _ in staged += 1 }
+        XCTAssertTrue(firstPresentation !== secondPresentation)
+        XCTAssertFalse(firstPresentation.hasPendingChanges())
+        XCTAssertFalse(secondPresentation.hasPendingChanges())
+        XCTAssertEqual(staged, 0, "Constructing a renderer is not a native edit or a save")
+
+        XCTAssertThrowsError(try firstPresentation.replaceDocument(second.payload)) {
+            XCTAssertEqual($0 as? HanlinRichDocument.ValidationError, .identityMismatch)
         }
-        XCTAssertFalse(changed)
+        firstPresentation.revoke()
+        XCTAssertThrowsError(try firstPresentation.replaceDocument(first.payload)) {
+            XCTAssertEqual($0 as? NotebookInlineMiniAppError, .revoked)
+        }
+        do {
+            try await firstPresentation.commitPendingChanges()
+            XCTFail("The public presentation must retain the original revocation barrier")
+        } catch {
+            XCTAssertEqual(error as? NotebookInlineMiniAppError, .revoked)
+        }
+        try secondPresentation.replaceDocument(second.payload)
+        try await secondPresentation.commitPendingChanges()
+        XCTAssertEqual(staged, 0, "An unmounted input frontier cannot synthesize a native change")
+        secondPresentation.revoke()
     }
 }

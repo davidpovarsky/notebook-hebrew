@@ -1,0 +1,174 @@
+{
+  "createdAt": "2026-12-11T12:41:30.406546+00:00",
+  "status": "SOURCE_CANDIDATE_NOT_NATIVELY_ACCEPTED",
+  "base": "0d3892b1ff5149685481bbb9155431460bf29cf0",
+  "mediaProducer": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "separateFactoryProducer": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c",
+  "producerCompatibility": "No combined SDK/export is claimed. Request msg-6482c30ffdb642b29843203d01817cb1 retains connectedToHanlin and b318 media-policy as separate original contracts.",
+  "productionRoute": "Existing NotebookInlineMiniApps.presentation and original HanlinRichDocumentView/Controller with bundledOnly media; no runtime, storage, save implementation, or permission change.",
+  "unchangedAuthority": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "sha256": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "sha256": "5a0c6005811c7659989d236b1646af7f0420a9af258511ecff7504855a728508"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+      "sha256": "9d0a118a3e33c0b951055888fcd99842ac290276affcbb60c65e279a1c5b3953"
+    }
+  ],
+  "affectedPositiveCases": [
+    {
+      "selector": "NotebookInlineMiniAppsTests/testPublicFactoryCreatesOriginalPresentationsAndFencesOnlyTheRevokedInstance",
+      "reason": "Public construction, exact identity, no synthetic stage, and per-instance revocation lifecycle",
+      "status": "NOT_RUN"
+    },
+    {
+      "selector": "NotebookMountedPublicMiniAppsTests/testTwoOriginalInlineInputsPersistBetweenParagraphsAndReopenWithIndependentState",
+      "originalBodySHA256": "7400a36a5efd874bf4a97466653ce49f06209d779531a7b71d51c8d3da349741",
+      "originalBodyUnchanged": true,
+      "reason": "Same real UIKit input, original NoteDocument persistence/reopen/full-screen assertions; different PUBLIC factory entry",
+      "status": "NOT_RUN"
+    },
+    {
+      "selector": "NotebookMountedPublicMiniAppsTests/testOriginalMountedInputsRemainIsolatedAcrossNativeDocumentsAndWindows",
+      "originalBodySHA256": "9e5c1496e718ea03c598924c63a57a743e7efec0296a0ee59ebb225f7ada7cbd",
+      "originalBodyUnchanged": true,
+      "reason": "Same real UIKit input, original NoteDocument persistence/reopen/full-screen assertions; different PUBLIC factory entry",
+      "status": "NOT_RUN"
+    },
+    {
+      "selector": "NotebookMountedPublicMiniAppsTests/testOriginalFullScreenRouteCommitsInputAndReturnsToTheSamePersistedInstance",
+      "originalBodySHA256": "122164f6151a57259b123fc3bc832229ff56d34ec397c7cb15db5d0710610641",
+      "originalBodyUnchanged": true,
+      "reason": "Same real UIKit input, original NoteDocument persistence/reopen/full-screen assertions; different PUBLIC factory entry",
+      "status": "NOT_RUN"
+    }
+  ],
+  "unchangedControls": [
+    {
+      "selector": "NotebookInlineMiniAppsTests/testDefaultActionsAreDeniedAndSuspendedExplicitActionIsFencedOnRevoke",
+      "bodySHA256": "cd7552f06f12c80651ac2abcc580721366fe7b29a87d3f978bd7687cda8840c4",
+      "sourceBodyUnchanged": true,
+      "evidenceStatus": "UNCHANGED_SOURCE_ONLY; no native pass claimed"
+    },
+    {
+      "selector": "NotebookInlineMiniAppsTests/testForeignNativeDocumentOrInstanceNeverRebindsOriginalPayload",
+      "bodySHA256": "936544dd2558e15fd8c187253dceabb5ebf3916db3c057b1359a0098ca010540",
+      "sourceBodyUnchanged": true,
+      "evidenceStatus": "UNCHANGED_SOURCE_ONLY; no native pass claimed"
+    },
+    {
+      "selector": "NotebookInlineMiniAppsTests/testImportedProfileCannotGrantItselfCapabilitiesOrCatalogs",
+      "bodySHA256": "dca738d135adff22620a4d76491a28ad7b0f6573d0710069b44a419214e1e4ba",
+      "sourceBodyUnchanged": true,
+      "evidenceStatus": "UNCHANGED_SOURCE_ONLY; no native pass claimed"
+    },
+    {
+      "selector": "NotebookInlineMiniAppsTests/testNativeStagingErrorRemainsUntilSuccessfulStageOrAuthoritativeReplacement",
+      "bodySHA256": "d1fcc8a03875a34cd8ef6d6af21deeb3bfbcf20f92080d0a98c4a97bb7285855",
+      "sourceBodyUnchanged": true,
+      "evidenceStatus": "UNCHANGED_SOURCE_ONLY; no native pass claimed"
+    },
+    {
+      "selector": "NotebookInlineMiniAppsTests/testOriginalAuthoringAndIdentityProduceIndependentDocuments",
+      "bodySHA256": "ae290b5143b94c53860f64db2e098ab951f136856998a2cd8656144d08faae1e",
+      "sourceBodyUnchanged": true,
+      "evidenceStatus": "UNCHANGED_SOURCE_ONLY; no native pass claimed"
+    },
+    {
+      "selector": "NotebookInlineMiniAppsTests/testSetOrderIsSemanticButStateArrayOrderAndDuplicateSetMembersArePreserved",
+      "bodySHA256": "a1b4641dabf5be59485bb7b03231b0959ef890a61fa7444e045b444644a5f29d",
+      "sourceBodyUnchanged": true,
+      "evidenceStatus": "UNCHANGED_SOURCE_ONLY; no native pass claimed"
+    },
+    {
+      "selector": "NotebookInlineMiniAppsTests/testSummaryIsBoundedWhileOriginalPlainTextAndStateRemainComplete",
+      "bodySHA256": "74a6c4028185c6edade3926f3df28452f672fda43f24f2e6ff14293a5607d3f3",
+      "sourceBodyUnchanged": true,
+      "evidenceStatus": "UNCHANGED_SOURCE_ONLY; no native pass claimed"
+    },
+    {
+      "selector": "NotebookInlineMiniAppsTests/testSynchronousNativeReplacementCannotBeOverwrittenByRetiredEmission",
+      "bodySHA256": "a1c547797ee024019bd57a9def0c5a36a16af4d4a5880bd6d8185f0562de5cd5",
+      "sourceBodyUnchanged": true,
+      "evidenceStatus": "UNCHANGED_SOURCE_ONLY; no native pass claimed"
+    },
+    {
+      "selector": "NotebookInlineMiniAppsTests/testSynchronousNativeRevocationCannotPublishTheRetiredDocument",
+      "bodySHA256": "ca9ae036e41622dd172b9300dcd76949495067c68527e7bf35d007dff8bc2d5f",
+      "sourceBodyUnchanged": true,
+      "evidenceStatus": "UNCHANGED_SOURCE_ONLY; no native pass claimed"
+    },
+    {
+      "selector": "NotebookInlineMiniAppsTests/testUnknownTopLevelAndNestedOriginalFieldsStayOpaque",
+      "bodySHA256": "0b730bbb83cbc479e9f01466e97c9778e9b7d68b48d0f24af4d6abda0cd2b437",
+      "sourceBodyUnchanged": true,
+      "evidenceStatus": "UNCHANGED_SOURCE_ONLY; no native pass claimed"
+    }
+  ],
+  "retiredNegativeCase": {
+    "selector": "NotebookInlineMiniAppsTests/testFactoryRefusesBeforeMountUntilOriginalLiveMediaPolicyExists",
+    "sourceCommit": "bf17a6822d3dd2967bad902ff174fa8ac744f4ba",
+    "status": "SUPERSEDED_BEHAVIOR_NOT_A_POSITIVE_PASS"
+  },
+  "releaseGates": [
+    "Original59 actual native acceptance",
+    "Factory10 actual original producer acceptance and compatible export",
+    "Current corrected original mounted14 actual acceptance",
+    "All four affected public-consumer cases plus authenticated ten-control evidence",
+    "Remaining product scenarios including Undo/Redo, attachments and complete catalog/runtime integration"
+  ],
+  "execution": {
+    "testsRun": 0,
+    "MacActions": 0,
+    "hostGeneration": false
+  },
+  "files": [
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift",
+      "sha256": "b22efb7339443254d9f00c20f39d1676e997eca393b0048e977aaa23ff1e77c6"
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineMiniAppsTests.swift",
+      "sha256": "4539af98a299e4c1c8926470faa83bca851eb295830afbe60b606558a15e0789"
+    },
+    {
+      "path": "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift",
+      "sha256": "60be4afb0f718ec335ad849a00f6978ac5c6d4c6487c4412f07527094bbf8a53"
+    },
+    {
+      "path": "Verification/NotebookMountedMiniAppsNativeHost/prepare.py",
+      "sha256": "5fbdcfa23b902788dbdaee80fc4057f00f87ef59b555ce851515f784e2c2f07b"
+    }
+  ],
+  "currentProductBase": "5169c4496e867a2b3910012620d0ed1bc9440f77",
+  "originalPublicConsumerSource": "d1302d1f704674cf4981fe35f85d9b70cc75dbb4",
+  "recoveredTransitionEvidence": {
+    "source": "b032809446cb046d011f75062256b1eb9068168a",
+    "evidence": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+    "currentReplay": "5169c4496e867a2b3910012620d0ed1bc9440f77",
+    "actualHistoricalNativeCases": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "reuseReceiptSHA256": "a549f47b7473e5be8d7c0c2469777d3df85c6f869139d5a99053d3d4d9fbb244",
+    "independentReviewSHA256": "487fb74ecc7055449e28b644dec2b3d81bb984ed5df0864a79beb2c240a4152a",
+    "scope": "Original NotebookKit/AppKit transition component with controlled renderer; no mounted UIKit, Hanlin or current combined acceptance is inferred; no rerun."
+  },
+  "historicalOriginal14": {
+    "commit": "bf17a6822d3dd2967bad902ff174fa8ac744f4ba",
+    "preparationResultSHA256": "3f4371ea7c3210be636296dcb705f770c3c8cfd5cec66db213d4c621499b2fc7",
+    "status": "Historical original-source preparation remains valid for its old controller only. Its pending heavy resolver never entered and is superseded for future acceptance."
+  },
+  "currentOriginal14": {
+    "commit": "0d3892b1ff5149685481bbb9155431460bf29cf0",
+    "controllerSHA256": "5a0c6005811c7659989d236b1646af7f0420a9af258511ecff7504855a728508",
+    "original11Plus3BodiesUnchanged": true,
+    "status": "Current corrected original14 host generation/resolution/build/native NOT_RUN; independent source point retains original public refusal control."
+  }
+}
