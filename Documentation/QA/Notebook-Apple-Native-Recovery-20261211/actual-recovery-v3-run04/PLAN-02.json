@@ -1,0 +1,50 @@
+{
+  "phase": "qa-session6d04-recovery-control-run-04",
+  "status": "PREPARED_NOT_RUN",
+  "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "runnerSHA256": "e04730ad012229c94d7f680fe72a9dcbf3148a9f9bf37e7d4fe5d986472947f8",
+  "driverSHA256": "cbe8cd294967076ccf0c86695b0244c0bd3fb742583f1513949df387e7c5b610",
+  "runtimePlanAlias": "PLAN-02.json",
+  "nativeName": "Notebook-QA-edd324e7-recover-session6D04-v3",
+  "nativeUUID": "D7E24EFC-22FC-478B-A28D-DAE0F2238B66",
+  "controlPayload": {
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "leaseEpoch": 5,
+    "confirmedPreviousRunEnded": true
+  },
+  "originalBounds": {
+    "nativeSeconds": 60,
+    "activeSeconds": 80,
+    "closureReserveSeconds": 40,
+    "wholeSeconds": 120,
+    "maxNewDiskBytes": 134217728,
+    "maxRSSBytes": 1073741824,
+    "outputCapBytes": 524288
+  },
+  "controlQualificationSHA256": "a8fff1fd816fc40796571a7bbeec7b55a334c13a8fbb8f84d5c8db8121490f39",
+  "currentNativeGraphSHA256": "676ca871779db27ebcf79d5d5427acaedf9982a1b2e98a5b57c487ae39c528ea",
+  "importPhysicalClosureSHA256": "3da574d9754ea8ca384700a03bd79c30ccef50237f6004dc9b57fd39b1a0122a",
+  "priorActualPhysicalClosureSHA256": "2648828b7519006a3f79d1ae323be035bec5a77ca71718bf3fac3230c64966bf",
+  "priorActualLockedReadbackSHA256": "144361eb227ad816294b4bfcb7307a79f9c6715bde64aba8425d276d49c22edb",
+  "beforeSessionSHA256": "e92725a2df5025d4077bb9bcbb97f9a2b58ab21f6b524e08bfbbc40aa33584ac",
+  "before": "Same6D04/epoch5/exporting/batch3/claim769DF9BE, committed[] receipts{}, original manifest6ed9/configcf70/empty app-owned destination. Physicalclosed2648828/native cancellation and completiona3f07/locked144361.",
+  "expectedAfter": "Same6D04/epoch6/waitingNext/batch3/no claim; manifest/committed/receipts/config/destination unchanged. No import or ACK.",
+  "expectedLeaseEpochAfterRecovery": 6,
+  "expectedBatchNumberAfterRecovery": 3,
+  "expectedManifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+  "permissionHandling": "Unchanged original driver recognizes the two actual standard run-actions forms, Allow Once preferred, never Always Allow. Exact currentUUID/name/3QAgraph/liveapp/Privacybaseline/originaldeadline still bind input; unknown actual scope requires semantic review.",
+  "noAutomaticSuccessor": true,
+  "timeoutProtocol": "No replay. Independently prove ownedphysicalclosure and stable existing-lock session; determine exact epoch/claim/receipt state before any other invocation.",
+  "preservedOriginalSuccessfulRun": "V2run03 applied epoch3→4 once; never replay itsB0EF control.",
+  "bindingOnly": true,
+  "bindingDiff": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/same-session-recovery03-run04-preparation/V3-ACTUAL-NATIVE-AND-EPOCH5-BINDING.diff",
+    "sha256": "3e38bda0aa0ece351986ad76cec4f27788549f582d5eb14025b13427da006cea",
+    "bytes": 9273
+  },
+  "inverseProof": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/same-session-recovery03-run04-preparation/BINDING-INVERSE-CHECK.json",
+    "sha256": "02153582d74bfc1cea84607e235c1c15bf2e25c92671d75c8ac0a9b13308a0b1",
+    "bytes": 4465
+  }
+}

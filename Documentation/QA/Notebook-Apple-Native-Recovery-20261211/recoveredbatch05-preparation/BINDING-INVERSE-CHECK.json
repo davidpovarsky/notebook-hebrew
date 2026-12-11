@@ -1,0 +1,64 @@
+{
+  "atUTC": "2026-12-11T09:48:06.517417+00:00",
+  "runnerOriginSHA256": "be17bb4da479f93744e0018d03638b111f4f3c2b2bea429fa9a697c3bfe662ac",
+  "driverOriginSHA256": "9937bf533cc4864a9028a327b81134863fbeff630a008033224d95cb5acd7bfa",
+  "runnerBindings": [
+    [
+      "qa-manual175-recoveredbatch-04",
+      "qa-manual175-recoveredbatch-05"
+    ],
+    [
+      "qa-session6d04-recovery-control-run-03",
+      "qa-session6d04-recovery-control-run-04"
+    ],
+    [
+      "8abc28b35dfbef6ea69058602f5322d8580f5bda755a1a380507fe356d90637f",
+      "571a15eca29ec0681676388e2ce4e679b47ee44e7f37f022734ad2101f337ff4"
+    ],
+    [
+      "b37669005a91a0f9da6b3aac9e06651f3e02756786b89fd026014a8925e6f857",
+      "03b43ce9dffac7e5098f6437bc82560a4a3ee5f7c27e66045b56baa1e6202de3"
+    ],
+    [
+      "bdb264fbc4decdfbdfa83db7d9afe95b0c5cf264e41c098b6541265254b19711",
+      "fdefcd97655a62610592dbd53c9c56962ed800caebae50d5f524bda1f49447a8"
+    ],
+    [
+      "RECOVERED-EPOCH4-session-v2.json",
+      "RECOVERED-EPOCH6-session-v2.json"
+    ],
+    [
+      "session['leaseEpoch'] == 4",
+      "session['leaseEpoch'] == 6"
+    ],
+    [
+      "session['batchNumber'] == 2",
+      "session['batchNumber'] == 3"
+    ],
+    [
+      "'leaseEpoch':4,'batchNumber':2",
+      "'leaseEpoch':6,'batchNumber':3"
+    ],
+    [
+      "fences epoch4 to5 and batch2 to3",
+      "fences epoch6 to7 and batch3 to4"
+    ]
+  ],
+  "driverBindings": [
+    [
+      "E=B/'notes-evidence/qa-manual175-recoveredbatch-04'",
+      "E=B/'notes-evidence/qa-manual175-recoveredbatch-05'"
+    ],
+    [
+      "admission['phase']=='qa-manual175-recoveredbatch-04'",
+      "admission['phase']=='qa-manual175-recoveredbatch-05'"
+    ],
+    [
+      "baseline['phase']=='qa-manual175-recoveredbatch-04'",
+      "baseline['phase']=='qa-manual175-recoveredbatch-05'"
+    ]
+  ],
+  "inverseExactlyMatchesAcceptedV4": true,
+  "actualPrompt04ProofLiteralUnchanged": true,
+  "newRuntimeLogic": false
+}
