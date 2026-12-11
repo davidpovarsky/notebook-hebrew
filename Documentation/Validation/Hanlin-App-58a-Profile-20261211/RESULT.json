@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "scope": "Original Hanlin SDK 58a union10 installation and --check; no combined app or native acceptance",
+  "appSourceSHA": "4b6eea49297a329ff2370970bc933a17817d7d92",
+  "sdkSourceSHA": "58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa",
+  "originalInstallerSHA": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+  "originalInstallerFileSHA256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+  "status": "PASS_ORIGINAL58A_UNION10_INSTALL_AND_CHECK",
+  "startedAt": "2026-12-11T07:05:21.261470+00:00",
+  "endedAt": "2026-12-11T07:05:36.551050+00:00",
+  "seconds": 15.289656707999999,
+  "originalCommands": [
+    {
+      "log": "import-original-two-base-blobs.log",
+      "exitCode": 0,
+      "seconds": 1.156623584,
+      "sha256": "f5eea31c6f1cbd78c7c23c4db9df359174480e1f5bcb79fb5866c7f0c22b3b71",
+      "peakOwnedRSSBytes": 2539520
+    },
+    {
+      "log": "verify-original-git-bundle.log",
+      "exitCode": 0,
+      "seconds": 1.099841125,
+      "sha256": "a9d4cf75c394ab8ec54ffa57ca72f3235edf4feba2d3fe66980cd21f4c08b9b6",
+      "peakOwnedRSSBytes": 3948544
+    },
+    {
+      "log": "import-original-git-delta.log",
+      "exitCode": 0,
+      "seconds": 1.128594916,
+      "sha256": "dc0657e029f4a59080e5dd8c46a7bfba32c0a1b921d55bfdc8f1c43f465a237f",
+      "peakOwnedRSSBytes": 3571712
+    },
+    {
+      "log": "install-original.log",
+      "exitCode": 0,
+      "seconds": 10.360809625,
+      "sha256": "13dd6a331985c9645e9cb1e066632a0fc20235fd68275959ac76704339056880",
+      "peakOwnedRSSBytes": 177602560
+    },
+    {
+      "log": "check-original.log",
+      "exitCode": 0,
+      "seconds": 1.2365264169999985,
+      "sha256": "13dd6a331985c9645e9cb1e066632a0fc20235fd68275959ac76704339056880",
+      "peakOwnedRSSBytes": 4603904
+    }
+  ],
+  "products": [
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinAgentCore",
+    "HanlinHostContracts",
+    "HanlinPlatformContracts"
+  ],
+  "targetOwners": {
+    "HanlinAgentCore": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore"
+    },
+    "HanlinChatCore": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinPlatform/Sources/HanlinChatCore"
+    },
+    "HanlinChatUI": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI"
+    },
+    "HanlinExactJSONSchema": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema"
+    },
+    "HanlinExternalBridge": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge"
+    },
+    "HanlinExternalBridgeUI": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI"
+    },
+    "HanlinHostContracts": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts"
+    },
+    "HanlinLocalization": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization"
+    },
+    "HanlinMiniAppsBridge": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge"
+    },
+    "HanlinMiniAppsPicker": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker"
+    },
+    "HanlinPlatformContracts": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts"
+    },
+    "HanlinPresentationKit": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit"
+    },
+    "HanlinRichUI": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI"
+    },
+    "JSON": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON"
+    },
+    "JSONRegexRuntime": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime"
+    }
+  },
+  "binaryTargets": [],
+  "managedNativeTargets": [],
+  "filesystemPackages": [],
+  "generatedPackageSHA256": "8e7b2c94dd8d4a32baaba1148bc570f028fffe23a2c866d6eba7fa97b3d6bc52",
+  "installationReceiptSHA256": "13dd6a331985c9645e9cb1e066632a0fc20235fd68275959ac76704339056880",
+  "hostLockSHA256": "6da8674aabb86f2720489bd1b6c9db31320644e0d9ab59342e2adbadd469028f",
+  "resultSHA256": "6882c0154f814a5ad80190788c5af5b7b3f76e7a969e1a1d3803effc08533d33",
+  "physicalClosure": {
+    "status": "PASS_PHYSICAL_CLOSURE_AND_EXACT58A_PROFILE",
+    "at": "2026-12-11T07:06:47.463157+00:00",
+    "sha256": "0ad98869be3bd8be49e79cc6bf2566e0722f62bc3f3296e51f1c33ac00db4020",
+    "knownPIDCount": 33,
+    "knownGroupCount": 15,
+    "absenceSamples": 2,
+    "normalLocksFreeCount": 2,
+    "signalsSent": 0
+  },
+  "baseline26cProfileUnchanged": true,
+  "earlierFailedThinBundleAttempt": {
+    "resultSHA256": "6fec21f39689498c23918e619e21e37205e636b879b82dbf0a3cf35a122a466d",
+    "status": "FAILED",
+    "preserved": true,
+    "repair": "Normal Git import of two exact prerequisite blobs before replaying original installer; no source or gate changes"
+  },
+  "privateRawArchive": {
+    "sha256": "4d70998f898e3eeff964e55a30c02b7c1b969a51f2bac566224869726b0729ac",
+    "bytes": 10240,
+    "restoredFiles": 38,
+    "custodySHA256": "51cf0a1b636116121a62c919ae8511190088c467ee7df3d7bf42e5d73d27daea",
+    "encryptedRemoteStatus": "NOT_UPLOADED"
+  },
+  "laterCurrentState": {
+    "observedAt": "2026-12-11T07:43:00Z",
+    "combinedAppBuild01": "FAILED_PRECOMPILER_SOURCE_CLEANLINESS",
+    "nativeBuildInvoked": false,
+    "nativeCasesExecuted": 0,
+    "cause": "Untracked .apfs_clone_tmp files appeared later in the owned managed cache and installed SDK; exact creator remains unidentified. Historical installation and closed host generation evidence are retained.",
+    "rawAppBuildResultSHA256": "e9e075024d266caba84bebb03e8347ba75feff812a9669518eeeaad6f726fa71",
+    "physicalClosureSHA256": "9f57a232f0923e9677e276927b5571265729c8aec9eddd182f70fd95f47adf85"
+  },
+  "publicationOmissions": [
+    "Global process snapshots, unrelated process arguments and raw filesystem metadata",
+    "Raw operation paths and retained duplicate payloads; private originals retained"
+  ],
+  "nativeCasesExecuted": 0
+}
