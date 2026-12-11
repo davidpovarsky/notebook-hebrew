@@ -74,7 +74,7 @@ These are local mirrors, not encrypted archive claims. The staging scripts are s
 
 ## Controller correction and review
 
-The original whole-machine ps observer could timeout and abort before any UI case completed. The new observer examines only recorded owned groups and uses one local absolute deadline across group/memory probes. Unavailable observations remain null, never zero. ESRCH is explicit absence evidence. Missing observations for30 seconds or sustained current critical memory pressure stop only the owned Popen group.
+The original whole-machine ps observer could timeout and abort before any UI case completed. The new observer examines only recorded owned groups and uses one local absolute deadline across group/memory probes. Unavailable observations remain null, never zero. The aggregate BFT RSS peak also remains null until an actual RSS sample is observed; this final two-line reporting correction is staged in source-v2, with the earlier unadmitted source preserved. ESRCH is explicit absence evidence. Missing observations for30 seconds or sustained current critical memory pressure stop only the owned Popen group.
 
 No command can launch after its usable operation deadline. Preflight launchctl/Xcode probes, command probes, termination waits and device shutdown share capped remaining budgets. UI shutdown keeps17 seconds for two scoped closure samples and their interval. Unknown termination or closure becomes HANDOFF_REQUIRED. Budgets remain unreleased until root independently observes controller termination, source-lock release and the relevant actual device state.
 
@@ -97,11 +97,11 @@ Acceptance requires exactly four passed / zero failed / zero skipped / zero expe
 
 ## Admission and dispatch
 
-Mac1 staged source folder: /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-qa-source.
-STAGED.json SHA91fffab5d6d65ee369ca9a56587053f108deea1cb7f6232778aa250fb51fcc22. No admission or compile was created during staging.
+Mac1 staged source folder: /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-qa-source-v2.
+STAGED.json SHAdb15805c9a11f2bd4ce4e288a2b08c373045672763e341acfb07ad2304b6bae9. No admission or compile was created during staging.
 
-- BFT plan SHA0eb44b6b93dac68198aad94f5f6d0424262316de62e0c6a59f923063dbb83b9a.
-- BFT controller SHA1353586e662e022b3f2ad8fe0174f2802a78ad15da11bd9d51282aadf2d98ce5.
+- BFT plan SHA9b6ea0fec9e1003d3177f159cf0b960092c77e41b22c17769f2cd7739825d17b.
+- BFT controller SHA04da00153cd0f08107f69933e9875902c27926cf86048f1cc2e39ffbf10145da.
 - UI plan SHAf903c0e208a7811cadddab62d90337ed9c4be291e4dfd85549b2cda73282abed.
 - UI controller SHA12c37f84e836d9a1b3308230fed78ba1836ed84e173ae14fb609a0c736119c8a.
 - Finite observer SHA6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0.
