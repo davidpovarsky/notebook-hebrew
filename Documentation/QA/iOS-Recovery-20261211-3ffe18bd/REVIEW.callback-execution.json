@@ -1,16 +1,20 @@
 {
-  "bftPlanSHA256": "501c791dbfafb095323991dcbfedcf836954796d48d1a0c5e8c67c20bb2762b3",
-  "controllerSHA256": "251b1691a7ec1e404226625a82953c391134d6372d6d3a12ede285f310688735",
-  "diffSHA256": "ab5a086bce4143824e345ea7647da5af8d11b6dd2f48f03ea06ac6a37eb5290a",
-  "launcherSHA256": "f2636a9947dbee39ea0a56af0d3160023fc3f927aaf6500a44af3c7206c07425",
-  "macCallsByReview": 0,
-  "nativeAdmissionSeparate": true,
-  "nativePlanSHA256": "7d9e730592b10c4cda8eb672ea588bcd92a035251ca0196dc5fb3af8e442c924",
-  "preparedPlanSHA256": "4e345af9712ccb6da32323fbc3b21e7c90f3a82869dcb71ab3451eba38346550",
-  "reviewer": "/root/apple_notes_sync",
-  "rootAdmissionRequired": true,
-  "schema": "NotebookCallbackCacheReuseSourceReview.v1",
-  "statement": "Independent GO for exact251b1691/4e345af9/501c791d/7d9e7305/f2636a99; reviewed full ab5a086b delta, surrounding deadline/lock/probe/exit context and exact a4aa9ee1/47962c26 raw receipts. Four expected commits/trees, uid501:20/no alternates, finished owner40468 + absent55546/55556, current lease/process/lock requalification are preserved. copy_pins copies only8 OWN checkout/source repos, skips4 shared destinations and checks their unchanged byte/mode trees through staging, retaining different refs/packs. Same original tests/selectors/1500/1800/180 and observer6b57; no concrete guard/timeout/exit/custody regression identified. No Mac/tests/source edits by me. No new ownership or native admission is granted by this review.",
-  "testsRunByReview": 0,
-  "verdict": "GO_AS_PREPARATION_NOT_NATIVE_ADMISSION"
+  "schema": "NotebookCallbackExecutionSourceReview.v1",
+  "recordedAt": "2026-12-11T06:48:04.184432+00:00",
+  "state": "SOURCE_GO_STAGE_ONLY_NOT_BFT_ADMISSION",
+  "sourceSHA": "c220bde4c2043c4e8a34d4f7d34c50f958bbbd9f",
+  "fullSourceDiffSHA256": "fe020dd5cdc7508c96ab2519e6f51bdef8c926455e3e4b53aef4bee7aad656d0",
+  "rootSourceReview": {
+    "reviewer": "/root",
+    "statement": "ROOT FINAL SOURCE GO for c220bde4. Completed A-M read, including FileChange/FileOrder/FileUndo/FolderIcon and corrected AskBeforeDeleting full method boundary; combines native_quality N-Z GO a839235a. Portable mixed cases remain; original1181 names/assertions retained; no product/pin/support/callback-byte change. Source review only, no compile/runtime pass."
+  },
+  "nativeQualityNZReviewSHA256": "15878b0c809d340932bb68a0901a201c915a2d096e88e707f0d782eb555685b1",
+  "previousExecutableControllerSHA256": "251b1691a7ec1e404226625a82953c391134d6372d6d3a12ede285f310688735",
+  "controllerSHA256": "29e838d8321ab3e25a900f313a1e8787ad4125e52491badab5fdd87e1563593a",
+  "controllerChange": "Only the prepared-plan hash literal; no executable command, guard, selector, architecture, deadline, closure or acceptance change. Launcher changes hashes and isolated source/stage paths only.",
+  "bindingDiffSHA256": "a5a5d3e745b4e577ac318d4a9c179ab0f135ed6b23237df0166cd62f9f692a3b",
+  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+  "stageAuthorization": "Root authorized one file-only Mac1 stage of the new 710-input mirror and bound controller/plans, at most64MiB new disk and0.25GiB RAM, plus read-only actual managed-plan identity. Immutable f0/6f trees preserved; no cache copy/compiler/BFT/GUI/app action.",
+  "actualBuildAdmission": false,
+  "runtimeAcceptance": false
 }

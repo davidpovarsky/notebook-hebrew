@@ -3,12 +3,12 @@ import os,json,hashlib,subprocess,datetime,time,socket,sys
 mode="ROOT_FILL_CALLBACK_MODE"
 admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"
 assert mode in ("bft","native")
-stage=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v3-reuse02")
+stage=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v4-platforms03")
 source=stage/"callback_recovery.py"
 plan_path=stage/("PLAN.callback-"+mode+".execution.json")
-expected_plans={"bft":"501c791dbfafb095323991dcbfedcf836954796d48d1a0c5e8c67c20bb2762b3","native":"7d9e730592b10c4cda8eb672ea588bcd92a035251ca0196dc5fb3af8e442c924"}
+expected_plans={"bft":"2efaada64ef5acb7e46674fbc36e56e2321f49603e0fa6fc8c4daff39aaddf9d","native":"96902b04c7f0618d788f096f8ac88a21fd84fab2453ecaf8351ac91ad2dfa0ea"}
 assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
-assert hashlib.sha256(source.read_bytes()).hexdigest()=="251b1691a7ec1e404226625a82953c391134d6372d6d3a12ede285f310688735"
+assert hashlib.sha256(source.read_bytes()).hexdigest()=="29e838d8321ab3e25a900f313a1e8787ad4125e52491badab5fdd87e1563593a"
 assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
 plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
 assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
@@ -27,7 +27,7 @@ def write(name,value):
     p=ev/name
     with p.open("x") as out:json.dump(value,out,indent=2);out.write("\n");out.flush();os.fsync(out.fileno())
     os.chown(p,501,20)
-cwd="/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit"
+cwd="/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-c220bde4/source/Packages/NotebookKit"
 command=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-u","m1","/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer","/usr/bin/python3",str(source),mode]
 identity={"at":now(),"owner":"/root/asana_quality_storage","phase":a["phase"],"sourceSHA":a["sourceSHA"],"admissionSHA256":admission_sha,"controllerSHA256":hashlib.sha256(source.read_bytes()).hexdigest(),"planSHA256":a["planSHA256"],"command":command,"cwd":cwd,"launcherPID":os.getpid(),"launcherPGID":os.getpgrp(),"rootReference":a["rootAdmissionReference"],"oneInvocationOnly":True,"noAutomaticSuccessor":True}
 write("LAUNCH-INTENT.json",identity)
