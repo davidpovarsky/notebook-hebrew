@@ -1,0 +1,208 @@
+--- reviewed-v5-d046-original300s
++++ manual177-original175-public-Copy-binding
+@@ -1,19 +1,19 @@
+ import pathlib,json,hashlib,datetime,time,os,sys,subprocess,signal,socket,resource,ctypes as C,base64,plistlib,fcntl,re
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-P=B/'notes-evidence/qa-session6d04-recovery-control-05-preparation'
+-E=B/'notes-evidence/qa-session6d04-recovery-control-v5-import01'
+-NAME='Notebook-QA-edd324e7-recover-session6D04-v5'
+-PHASE='qa-session6d04-recovery-control-v5-import01'
+-PREVIEW_NAME='Notebook-QA-edd324e7-recover-session6D04-v5'
+-SIGNED='d5e224573b818220cb5c2a0f38fada1e88296b2ca65a9f7c4a617467ace68ccc'
+-UNSIGNED='deb5ed2e73764ed1718fdcce8442069d42a0ff9b5e64178162fdf997afeeba2a'
++P=B/'notes-evidence/qa-manual177-materialized-01-preparation'
++E=B/'notes-evidence/qa-manual177-materialized-import01'
++NAME='Notebook-QA-edd324e7-scoped-materialized-v3'
++PHASE='qa-manual177-materialized-import01'
++PREVIEW_NAME='Notebook-QA-edd324e7-scoped-materialized-v3'
++SIGNED='0f9ebf2524d890b42063906c8ffb9dfe120e6868872ff65561c68b4a8298d789'
++UNSIGNED='98f1c43a17fbea096420e5df1e102800fd7845fe94ce2f1e50fbc7253b16966d'
+ BEFORE_SESSION='3a215e53707865353061631706abb1e9583c6223e0af0cf40ac59925e0bc00e3'
+ LEDGER=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')
+ TYPE='com.apple.shortcuts.action';MAX_BYTES=32*1024*1024;MAX_RSS=256*1024*1024
+ PRE=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+ MODE=sys.argv[1];assert MODE in ('observe','add','copy')
+ if MODE=='copy':NAME=json.loads((E/'NATIVE-IMPORTED-IDENTITY.json').read_text())['nativeShortcut']['name']
+-assert NAME in ('Notebook-QA-edd324e7-recover-session6D04-v5',PREVIEW_NAME)
++assert NAME in ('Notebook-QA-edd324e7-scoped-materialized-v3',PREVIEW_NAME)
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ assert E.is_dir() and not E.is_symlink() and E.stat().st_uid==501
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -31,8 +31,8 @@
+ assert auth['maximumOpen']==1 and auth['reuseExistingPreview'] is False
+ assert sha(B/'notes-evidence/qa-manual175-nextbatch-03/PHYSICAL-CLOSURE.json')=='b100e03f6f2b3cc309214a72988775eb7210b043344727806b4d3d7012944114'
+ assert sha(B/'notes-evidence/qa-manual175-nextbatch-03/LOCKED-DURABLE-RECONCILIATION.json')=='ef50fee38202df6c16359ecb3608c536b11e8447bb7028aa734b447ae8a4fa42'
+-assert sha(P/'Notebook-QA-edd324e7-recover-session6D04-v5.shortcut')==SIGNED
+-assert sha(P/'Notebook-QA-edd324e7-recover-session6D04-v5.unsigned.shortcut')==UNSIGNED
++assert sha(P/'Notebook-QA-edd324e7-scoped-materialized-v3.shortcut')==SIGNED
++assert sha(P/'Notebook-QA-edd324e7-scoped-materialized-v3.unsigned.shortcut')==UNSIGNED
+ if MODE=='observe':
+  assert not (E/'ENTRY.json').exists() and not (E/'OPEN-INTENT.json').exists()
+  age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(auth['atUTC'])).total_seconds();assert 0<=age<=120
+@@ -67,7 +67,7 @@
+ def native(name=NAME):
+  return jxa("var a=Application('Shortcuts Events').shortcuts.whose({name:{_equals:"+json.dumps(name)+"}})();JSON.stringify(a.map(function(s){return {id:s.id(),name:s.name(),actionCount:s.actionCount()};}));",4)
+ def old_shortcuts():
+- return {n:native(n) for n in ['Notebook Notes Sync','Notebook Notes Resume','Notebook QA edd324e7 scoped manual v2']}
++ return {n:native(n) for n in ['Notebook Notes Sync','Notebook Notes Resume','Notebook QA edd324e7 scoped manual v2','Notebook-QA-edd324e7-recover-session6D04-v5']}
+ def exact_session():
+  fd=os.open(str(LEDGER/'sync.lock'),os.O_RDONLY|os.O_NOFOLLOW)
+  try:
+@@ -148,6 +148,7 @@
+  if MODE=='observe':
+   assert sum((native(n) for n in dict.fromkeys((NAME,PREVIEW_NAME))),[])==[],'Either exact artifact name already exists; do not overwrite or import again'
+   preserved=old_shortcuts();assert preserved['Notebook QA edd324e7 scoped manual v2']==[{'id':'F6041994-99B3-4FC9-BFDA-F5500C6CB23A','name':'Notebook QA edd324e7 scoped manual v2','actionCount':175}]
++  assert preserved['Notebook-QA-edd324e7-recover-session6D04-v5']==[{'id':'2DF95A8C-4EE3-4222-A620-746DFB2350FE','name':'Notebook-QA-edd324e7-recover-session6D04-v5','actionCount':3}]
+   state=cg();assert state['qaAppCount']==0
+   pressure=int(call(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level']))
+   disk=int(call(['/bin/df','-k','/System/Volumes/Data']).splitlines()[-1].split()[3])*1024
+@@ -158,8 +159,8 @@
+   assert physical*percent//100>=auth['osRAMReserveBytes']+auth['peerFutureRAMBytes']+MAX_RSS
+   save('PRE-IMPORT.json',{'atUTC':now(),'protectedShortcuts':preserved,'CG':state,'session':exact_session(),'pressure':pressure,'freeDiskBytes':disk,'estimatedFreeRAMBytes':physical*percent//100})
+   oldnums={w['number'] for w in state['windows']}
+-  save('OPEN-INTENT.json',{'atUTC':now(),'signedSHA256':SIGNED,'path':str(P/'Notebook-QA-edd324e7-recover-session6D04-v5.shortcut'),'maximumOpen':1,'nativeRun':False})
+-  call(PRE+['/usr/bin/open','-a','/System/Applications/Shortcuts.app',str(P/'Notebook-QA-edd324e7-recover-session6D04-v5.shortcut')],4)
++  save('OPEN-INTENT.json',{'atUTC':now(),'signedSHA256':SIGNED,'path':str(P/'Notebook-QA-edd324e7-scoped-materialized-v3.shortcut'),'maximumOpen':1,'nativeRun':False})
++  call(PRE+['/usr/bin/open','-a','/System/Applications/Shortcuts.app',str(P/'Notebook-QA-edd324e7-scoped-materialized-v3.shortcut')],4)
+   candidates=[]
+   for _ in range(8):
+    state=cg();candidates=[w for w in state['windows'] if w['owner']=='Shortcuts' and w['onScreen'] and w['number'] not in oldnums and w['layer']==0]
+@@ -190,7 +191,7 @@
+    found=sum((native(n) for n in dict.fromkeys((NAME,PREVIEW_NAME))),[])
+    if found:break
+    time.sleep(min(.15,max(0,left()-2)))
+-  assert len(found)==1 and found[0]['actionCount']==3,found
++  assert len(found)==1 and found[0]['actionCount']==177,found
+   identity=found[0];NAME=identity['name'];save('NATIVE-IMPORTED-IDENTITY.json',{'atUTC':now(),'nativeShortcut':identity,'signedSHA256':SIGNED,'noWorkflowRun':True})
+   save('VIEW-INTENT.json',{'atUTC':now(),'name':NAME,'nativeUUID':identity['id'],'maximumView':1,'noRun':True})
+   call(PRE+['/usr/bin/shortcuts','view',NAME],4)
+@@ -216,14 +217,10 @@
+      save('EDITOR-AX-TRANSITION-%02d.json'%attempt,{'atUTC':now(),'window':candidate,'matchingAXWindows':0,'noInput':True,'remainingSeconds':left()})
+      time.sleep(min(.1,max(0,left()-2)));continue
+     win=matches[0];assert optional(ax,win,'AXTitle')==NAME
+-    rows,nodes=scan(ax,win);choices=[]
+-    for row in rows:
+-     if row['role']=='AXStaticText' and 'Nothing' in [row.get('title'),row.get('description'),row.get('value')] and row.get('bounds'):
+-      b=row['bounds'];point=(b['X']+b['Width']/2,b['Y']+b['Height']/2)
+-      try:roles=safe_point(ax,app,candidate,point);choices.append((point,roles))
+-      except AssertionError:pass
+-    assert choices,{'noSafeNothingCardPoint':rows}
+-    point,roles=choices[0];w=candidate
++    point=(candidate['bounds']['X']+600,candidate['bounds']['Y']+227)
++    roles=safe_point(ax,app,candidate,point)
++    rows=[{'role':'AXWindow','title':NAME,'bounds':candidate['bounds'],'observation':'Original175 public blank-card point; no full177 AX scan'}]
++    w=candidate
+    break
+   assert w is not None,{'settledExactEditor':False,'remainingSeconds':left()}
+   screenshot=shot('BEFORE-COPY.png',w)
+@@ -231,7 +228,7 @@
+  else:
+   obs=json.loads((E/'EDITOR-OBSERVATION.json').read_text());assert sys.argv[2]==obs['screenshot']['sha256']==sha(E/'BEFORE-COPY.png')
+   assert not (E/'COPY-INTENT.json').exists() and left()>=10
+-  identity=obs['nativeShortcut'];assert native(NAME)==[identity] and identity['actionCount']==3
++  identity=obs['nativeShortcut'];assert native(NAME)==[identity] and identity['actionCount']==177
+   w=obs['window'];exact_window(w);point=tuple(obs['proposedCardPoint']);local_end=time.monotonic()+5
+   with NativeAX(axleft) as ax:
+    app,win=target(ax,w);assert safe_point(ax,app,w,point)==obs['pointRoles']
+@@ -250,29 +247,87 @@
+   if meta['changeCount']==before['changeCount']:
+    time.sleep(min(.15,max(0,left()-5)));meta=jxa(prefix+"JSON.stringify({changeCount:c,types:t,itemCount:n});")
+   save('COPY-METADATA.json',meta)
+-  assert meta['changeCount']>before['changeCount'] and meta['types']==[TYPE] and meta['itemCount']==3,meta
+-  code=prefix+"if(c!=="+str(meta['changeCount'])+"||JSON.stringify(t)!=='[\"com.apple.shortcuts.action\"]'||n!==3)throw Error('Fresh owned type/count mismatch');var rows=[],total=0;for(var i=0;i<n;i++){var x=a.objectAtIndex(i);if(JSON.stringify(ObjC.deepUnwrap(x.types))!=='[\"com.apple.shortcuts.action\"]')throw Error('Item type mismatch');var d=x.dataForType('com.apple.shortcuts.action'),s=Number(d.length);total+=s;if(s<1||total>65536)throw Error('Owned three-action cap');rows.push({index:i,bytes:s,base64:ObjC.unwrap(d.base64EncodedStringWithOptions(0))});}if(Number(p.changeCount)!==c)throw Error('Clipboard changed');JSON.stringify({changeCount:c,bytes:total,items:rows});"
++  assert meta['changeCount']>before['changeCount'] and meta['types']==[TYPE] and meta['itemCount']==177,meta
++  code=prefix+"if(c!=="+str(meta['changeCount'])+"||JSON.stringify(t)!=='[\"com.apple.shortcuts.action\"]'||n!==177)throw Error('Fresh owned type/count mismatch');var rows=[],total=0;for(var i=0;i<n;i++){var x=a.objectAtIndex(i);if(JSON.stringify(ObjC.deepUnwrap(x.types))!=='[\"com.apple.shortcuts.action\"]')throw Error('Item type mismatch');var d=x.dataForType('com.apple.shortcuts.action'),s=Number(d.length);total+=s;if(s<1||total>524288)throw Error('Owned177-item512KiB cap');rows.push({index:i,bytes:s,base64:ObjC.unwrap(d.base64EncodedStringWithOptions(0))});}if(Number(p.changeCount)!==c)throw Error('Clipboard changed');JSON.stringify({changeCount:c,bytes:total,items:rows});"
+   data=jxa(code);actions=[];item_rows=[]
+   for i,row in enumerate(data['items']):
+    raw=base64.b64decode(row['base64'],validate=True);assert row['index']==i and len(raw)==row['bytes']
+    p=E/('ACTION-%02d.bin'%i)
+    with p.open('xb') as f:f.write(raw)
+    os.chown(p,501,20);a=plistlib.loads(raw);assert isinstance(a,dict);actions.append(a);item_rows.append({'index':i,'bytes':len(raw),'sha256':sha(p)})
+-  assert len(actions)==3
+-  graph=save('CURRENT-NATIVE-GRAPH.json',{'nativeShortcut':identity,'actionCount':3,'actions':actions,'copyChangeCount':meta['changeCount'],'items':item_rows})
+-  expected=plistlib.loads((P/'Notebook-QA-edd324e7-recover-session6D04-v5.unsigned.shortcut').read_bytes())['WFWorkflowActions']
+-  def normalize(v):
+-   if isinstance(v,list):return [normalize(x) for x in v]
+-   if not isinstance(v,dict):return v
+-   d={k:normalize(x) for k,x in v.items() if not(k=='attachmentsByRange' and x=={}) and not(k=='OutputName' and v.get('Type')=='ActionOutput')}
+-   if d.get('WFSerializationType')=='WFTextTokenString' and isinstance(d.get('Value'),dict) and set(d['Value'])=={'string'}:return d['Value']['string']
+-   return d
+-  comparison=save('CURRENT-GRAPH-COMPARISON.json',{'exactEqual':actions==expected,'knownNativeNormalizationEqual':normalize(actions)==normalize(expected),'expectedUnsignedSHA256':UNSIGNED,'currentGraphSHA256':graph['sha256'],'differences':[{'index':i,'expected':a,'native':n} for i,(a,n) in enumerate(zip(expected,actions)) if a!=n]})
+-  assert normalize(actions)==normalize(expected),'Unexpected current native graph/route/payload difference'
++  assert len(actions)==177
++  graph=save('CURRENT-NATIVE-GRAPH.json',{'nativeShortcut':identity,'actionCount':177,'actions':actions,'copyChangeCount':meta['changeCount'],'items':item_rows})
++  expected=plistlib.loads((P/'Notebook-QA-edd324e7-scoped-materialized-v3.unsigned.shortcut').read_bytes())['WFWorkflowActions']
++  # Retain the exact public per-item Copy classifications accepted for original175.
++  import uuid
++  classified=[];unclassified=[]
++  def record(i,path,a,n,kind):classified.append({'index':i,'path':'.'.join(path),'expected':a,'native':n,'classification':kind})
++  def same(a,n,i,path=()):
++   if a==n:return
++   if isinstance(a,dict) and isinstance(n,str) and set(a)=={'WFSerializationType','Value'} and a['WFSerializationType']=='WFTextTokenString' and isinstance(a['Value'],dict) and set(a['Value']).issubset({'string','attachmentsByRange'}) and isinstance(a['Value'].get('string'),str) and a['Value'].get('attachmentsByRange',{})=={} and a['Value']['string']==n:
++    record(i,path,a,n,'exactLiteralTextTokenUnwrap');return
++   if i in (1,84) and path==('WFWorkflowActionParameters','AppIntentDescriptor','BundleIdentifier') and a=='com.apple.mobilenotes' and n=='com.apple.Notes':
++    record(i,path,a,n,'exactKnownNotesBundlePair');return
++   if isinstance(a,dict) and isinstance(n,dict):
++    for k in sorted(set(a)|set(n)):
++     if k not in a or k not in n:
++      present=a[k] if k in a else n[k]
++      if k=='attachmentsByRange' and k in a and k not in n and present=={}:record(i,path+(k,),a.get(k),n.get(k),'emptyAttachmentMapOmission');continue
++      unclassified.append({'index':i,'path':'.'.join(path+(k,)),'expected':a.get(k),'native':n.get(k),'missingKey':True});continue
++     if a[k]==n[k]:continue
++     if k=='GroupingIdentifier' and path==('WFWorkflowActionParameters',):
++      try:
++       assert isinstance(a[k],str) and isinstance(n[k],str)
++       uuid.UUID(a[k]);uuid.UUID(n[k])
++       record(i,path+(k,),a[k],n[k],'perItemCopyGroupToken');continue
++      except (ValueError,AssertionError):pass
++     if k=='OutputName' and a.get('Type')==n.get('Type')=='ActionOutput' and a.get('OutputUUID')==n.get('OutputUUID') and isinstance(a.get('OutputUUID'),str) and isinstance(a[k],str) and isinstance(n[k],str):
++      record(i,path+(k,),a[k],n[k],'displayNameSameOutputUUIDAndType');continue
++     same(a[k],n[k],i,path+(k,))
++    return
++   if isinstance(a,list) and isinstance(n,list) and len(a)==len(n):
++    for j,(x,y) in enumerate(zip(a,n)):same(x,y,i,path+(str(j),))
++    return
++   unclassified.append({'index':i,'path':'.'.join(path),'expected':a,'native':n})
++  assert len(expected)==len(actions)==177
++  for i,(a,n) in enumerate(zip(expected,actions)):
++   assert a['WFWorkflowActionIdentifier']==n['WFWorkflowActionIdentifier']
++   assert a.get('WFWorkflowActionParameters',{}).get('UUID')==n.get('WFWorkflowActionParameters',{}).get('UUID')
++   assert ('UUID' in a.get('WFWorkflowActionParameters',{}))==('UUID' in n.get('WFWorkflowActionParameters',{}))
++   same(a,n,i)
++  qa=[i for i,a in enumerate(expected) if a['WFWorkflowActionIdentifier'].startswith('com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.')]
++  assert len(qa)==11 and all(actions[i]==expected[i] for i in qa),'All11 QA route dictionaries must remain exact'
++  def frames(acts):
++   stack=[];out=[]
++   for i,a in enumerate(acts):
++    p=a.get('WFWorkflowActionParameters',{})
++    if 'WFControlFlowMode' not in p:continue
++    mode=p['WFControlFlowMode']
++    if mode==0:stack.append({'start':i,'identifier':a['WFWorkflowActionIdentifier'],'branches':[]})
++    elif mode==1:assert stack;stack[-1]['branches'].append(i)
++    elif mode==2:
++     assert stack;f=stack.pop();f['end']=i;out.append(f)
++    else:raise AssertionError({'unknownControlMode':mode,'index':i})
++   assert not stack
++   return out
++  sourceFrames=frames(expected);nativeFrames=frames(actions)
++  assert len(sourceFrames)==33 and sourceFrames==nativeFrames
++  def outputrefs(v):
++   if isinstance(v,dict):
++    own=[(v['Type'],v['OutputUUID'])] if v.get('Type')=='ActionOutput' and 'OutputUUID' in v else []
++    return own+sum((outputrefs(x) for x in v.values()),[])
++   if isinstance(v,list):return sum((outputrefs(x) for x in v),[])
++   return []
++  from collections import Counter
++  refs=outputrefs(actions);assert Counter(refs)==Counter(outputrefs(expected))
++  identifiers={a.get('WFWorkflowActionParameters',{}).get('UUID') for a in actions}
++  assert all(v in identifiers for _,v in refs)
++  comparison=save('CURRENT-GRAPH-COMPARISON.json',{'exactEqual':actions==expected,'knownNativeNormalizationEqual':not unclassified,'expectedUnsignedSHA256':UNSIGNED,'currentGraphSHA256':graph['sha256'],'classifiedDifferences':classified,'unclassifiedDifferences':unclassified,'all177OrderedIdentifiersAndUUIDPresenceExact':True,'all11QADictionariesExact':qa,'ordered33FramesExact':sourceFrames,'allOutputUUIDReferencesExactAndResolved':True,'newEncodeDecodeAndSetNameIndices':[162,163,165],'original175ClassifierSHA256':'9253b5e66b737d008bdde369af292c15e2245b8691e50a7113eb3eed00640ae7','perItemCopyNotRoundTripSerialization':True,'neverPasteOrReimport':True})
++  assert not unclassified,'New difference outside explicitly retained Copy representation classes'
+   assert native(NAME)==[identity]
+   before=json.loads((E/'PRE-IMPORT.json').read_text());assert old_shortcuts()==before['protectedShortcuts']
+   session=exact_session();state=cg();assert state['qaAppCount']==0
+-  finish('IMPORT-QUALIFIED.json',{'nativeShortcut':identity,'signedSHA256':SIGNED,'unsignedSHA256':UNSIGNED,'graph':graph,'comparison':comparison,'sameSessionBytesUnchanged':session,'protectedOriginalShortcutsUnchanged':True,'current3ActionsQualified':True,'recoveryInvocation':'NOT_RUN','noAutomaticSuccessor':True})
++  finish('IMPORT-QUALIFIED.json',{'nativeShortcut':identity,'signedSHA256':SIGNED,'unsignedSHA256':UNSIGNED,'graph':graph,'comparison':comparison,'sameSessionBytesUnchanged':session,'protectedOriginalShortcutsUnchanged':True,'current177ActionsQualified':True,'syncInvocation':'NOT_RUN','noAutomaticSuccessor':True})
+ except BaseException as ex:
+  failure={'atUTC':now(),'mode':MODE,'type':type(ex).__name__,'message':str(ex),'remainingSeconds':left(),'controllerPID':os.getpid(),'controllerPGID':os.getpgrp(),'ownChildrenFinished':children,'openIntentExists':(E/'OPEN-INTENT.json').exists(),'addIntentExists':(E/'ADD-INTENT.json').exists(),'copyIntentExists':(E/'COPY-INTENT.json').exists(),'noWorkflowOrAppIntent':True,'noAutomaticRetry':True}
+  save(MODE.upper()+'-FAILURE.json',failure);print(json.dumps(failure,ensure_ascii=False));raise
