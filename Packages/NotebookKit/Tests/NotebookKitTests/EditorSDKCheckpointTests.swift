@@ -462,6 +462,334 @@ final class EditorSDKCheckpointTests: XCTestCase {
         XCTAssertEqual(store.loads, loads)
         XCTAssertFalse(outgoing.isEditingAuthorityRevoked)
     }
+
+    func testSerializedRichCheckpointRetainsCompleteOriginalBytesAndTargetReceipt() async throws {
+        for syntax in [NoteSyntax.markdown, .asciidoc] {
+            let embeddedID = UUID()
+            let miniApp = try NotebookEmbeddedContent(documentID: embeddedID, appID: "notebook",
+                title: "טופס", fallbackSummary: "e\u{301}", payload: Data([0, 255, 4, 128]))
+            let source = (syntax == .markdown
+                ? "---\nunknown: [one, two]\n---\n|א|B|\n|---|---|\n|שָׁלוֹם|e\u{301}|\n![x](.assets/a.png)\n[PDF](.assets/a.pdf)\n"
+                : "= מקור\n:unknown: e\u{301}\n\n|===\n|א|B\n|שָׁלוֹם|e\u{301}\n|===\nimage::.assets/a.png[]\nlink:.assets/a.pdf[PDF]\n")
+                + NotebookEmbeddedContentFormat.documentMetadata(embeddedID, syntax: syntax) + "\n"
+                + (try NotebookEmbeddedContentFormat.source(miniApp, syntax: syntax)) + "\n"
+            let store = CheckpointStore(source: source, syntax: syntax)
+            let outgoing = try await session(store)
+            try append("חדש 🧑🏽‍💻 e\u{301}", to: outgoing)
+            outgoing.editor(outgoing.controller, commitTitle: "טיוטה e\u{301}")
+            try outgoing.select(NSRange(location: (outgoing.source as NSString).length - 2, length: 2))
+            let checkpoint = try outgoing.prepareDraftCheckpoint()
+            let exported = try outgoing.exportDraftCheckpoint(checkpoint)
+            let decoded = try NotebookEditorDraftExport(bytes: exported.bytes)
+            XCTAssertEqual(decoded, exported)
+            XCTAssertEqual(decoded.checkpointID, checkpoint.checkpointID)
+            XCTAssertEqual(Data(decoded.source.utf8), Data(checkpoint.source.utf8))
+            XCTAssertEqual(Data(decoded.title.utf8), Data(checkpoint.title.utf8))
+            let target = NotebookEditorSession(storage: store)
+            var callbacks = 0
+            target.onEvent = { _ in callbacks += 1 }
+            let receipt = try await target.retainDraftExport(decoded)
+            try target.validateRetainedDraftExport(receipt, matching: exported)
+            try outgoing.validateDraftExport(exported)
+            XCTAssertFalse(outgoing.isEditingAuthorityRevoked)
+            XCTAssertTrue(target.isDraftCheckpointFrozen)
+            XCTAssertFalse(target.canSave)
+            XCTAssertEqual(target.document, store.current)
+            XCTAssertEqual(Data(target.source.utf8), Data(checkpoint.source.utf8))
+            XCTAssertEqual(Data(target.draftTitle.utf8), Data(checkpoint.title.utf8))
+            XCTAssertEqual(target.selectedRange, checkpoint.selection)
+            XCTAssertEqual(target.document?.opaqueState, store.current.opaqueState)
+            XCTAssertEqual(target.document?.assetBaseURL, store.current.assetBaseURL)
+            XCTAssertEqual(NotebookEmbeddedContentFormat.scan(target.source, syntax: syntax).blocks.first?.content, miniApp)
+            XCTAssertFalse(try XCTUnwrap(target.controller.textView.undoManager).canUndo)
+            XCTAssertEqual(callbacks, 0)
+            XCTAssertEqual(store.loads, 2)
+            XCTAssertEqual(store.saves.count, 0)
+            XCTAssertEqual(store.creates.count, 0)
+            // The original host owns the synchronous publication boundary.
+            outgoing.revokeEditingAuthority()
+            try target.activateRetainedDraftExport(receipt)
+            XCTAssertFalse(target.isDraftCheckpointFrozen)
+            XCTAssertFalse(target.controller.isReadOnly)
+            XCTAssertTrue(target.canSave)
+            XCTAssertThrowsError(try target.activateRetainedDraftExport(receipt))
+        }
+    }
+
+    func testModifiedExportCannotAuthenticateSourceOrMatchOriginalTargetReceipt() async throws {
+        let store = CheckpointStore(source: "A")
+        let outgoing = try await session(store)
+        try append("B", to: outgoing)
+        let checkpoint = try outgoing.prepareDraftCheckpoint()
+        let exported = try outgoing.exportDraftCheckpoint(checkpoint)
+        let alteredBytes = try replaceExportBytes(exported, old: "\"source\":\"QUI=\"",
+                                                   new: "\"source\":\"QUM=\"")
+        let altered = try NotebookEditorDraftExport(bytes: alteredBytes)
+        XCTAssertEqual(altered.source, "AC")
+        XCTAssertEqual(altered.checkpointID, exported.checkpointID)
+        XCTAssertThrowsError(try outgoing.validateDraftExport(altered)) {
+            XCTAssertEqual($0 as? NotebookEditorCheckpointError, .invalidCheckpoint)
+        }
+        let target = NotebookEditorSession(storage: store)
+        let receipt = try await target.retainDraftExport(exported)
+        XCTAssertThrowsError(try target.validateRetainedDraftExport(receipt, matching: altered)) {
+            XCTAssertEqual($0 as? NotebookEditorCheckpointError, .invalidRetention)
+        }
+        try target.discardRetainedDraftExport(receipt)
+        try outgoing.validateDraftExport(exported)
+        outgoing.revokeEditingAuthority()
+        XCTAssertThrowsError(try outgoing.validateDraftExport(exported)) {
+            XCTAssertEqual($0 as? NotebookEditorError, .editingAuthorityRevoked)
+        }
+        XCTAssertEqual(outgoing.source, "AB")
+        XCTAssertEqual(Data(exported.source.utf8), Data(outgoing.source.utf8))
+        XCTAssertEqual(store.saves.count, 0)
+        XCTAssertEqual(store.creates.count, 0)
+    }
+
+    func testSerializedReceiptRejectsWrongTargetAndSameTextNativeReload() async throws {
+        let store = CheckpointStore(source: "A")
+        let outgoing = try await session(store)
+        try append("B", to: outgoing)
+        let checkpoint = try outgoing.prepareDraftCheckpoint()
+        let exported = try outgoing.exportDraftCheckpoint(checkpoint)
+        let first = NotebookEditorSession(storage: store)
+        let second = NotebookEditorSession(storage: store)
+        let receipt = try await first.retainDraftExport(exported)
+        let otherReceipt = try await second.retainDraftExport(exported)
+        XCTAssertThrowsError(try second.validateRetainedDraftExport(receipt, matching: exported))
+        XCTAssertThrowsError(try first.activateRetainedDraftExport(otherReceipt))
+        try second.discardRetainedDraftExport(otherReceipt)
+        first.controller.load(text: first.source, folder: store.assets,
+            title: exported.title, meta: "", syntax: exported.syntax)
+        _ = first.controller.selectSourceRange(exported.selection)
+        XCTAssertThrowsError(try first.validateRetainedDraftExport(receipt, matching: exported))
+        XCTAssertThrowsError(try first.discardRetainedDraftExport(receipt),
+                             "A stale receipt cannot discard a changed original target")
+        try outgoing.validateDraftExport(exported)
+        try outgoing.cancelDraftCheckpoint(checkpoint)
+        XCTAssertFalse(outgoing.isEditingAuthorityRevoked)
+        XCTAssertFalse(outgoing.controller.isReadOnly)
+        XCTAssertEqual(outgoing.source, "AB")
+        XCTAssertEqual(store.saves.count, 0)
+    }
+
+    func testSerializedTargetRefusesChangedBaselineAndUnprovenUnsavedOwner() async throws {
+        let store = CheckpointStore()
+        let outgoing = try await session(store)
+        try append("draft", to: outgoing)
+        let checkpoint = try outgoing.prepareDraftCheckpoint()
+        let exported = try outgoing.exportDraftCheckpoint(checkpoint)
+        let changed = [
+            store.copy(documentID: "account/space/logical-\u{e9}"),
+            store.copy(projectionID: "other-block"),
+            store.copy(revision: "new-revision"),
+            store.copy(title: "other title"),
+            store.copy(source: "other source"),
+            store.copy(opaqueState: Data([9, 8, 7])),
+            store.copy(assetBaseURL: URL(fileURLWithPath: "/tmp/other-original-assets")),
+            store.copy(capabilities: .readOnly),
+            store.copy(syntax: .asciidoc)
+        ]
+        for current in changed {
+            let targetStore = CheckpointStore()
+            targetStore.current = current
+            let target = NotebookEditorSession(storage: targetStore)
+            do { _ = try await target.retainDraftExport(exported); XCTFail("Changed original context") }
+            catch { XCTAssertEqual(error as? NotebookEditorCheckpointError, .incompatibleContext) }
+            XCTAssertNil(target.document)
+            XCTAssertNil(target.retainedDraftExport)
+            XCTAssertEqual(targetStore.saves.count, 0)
+            XCTAssertEqual(targetStore.creates.count, 0)
+        }
+        let unsaved = NotebookEditorSession(storage: store)
+        let operation = UUID()
+        try unsaved.beginDraft(.init(documentID: "reserved", projectionID: "reserved-block",
+            operationID: operation, title: "Draft", source: "unsaved",
+            opaqueContext: Data([0, 255, 1])))
+        let unsavedCheckpoint = try unsaved.prepareDraftCheckpoint()
+        let unsavedExport = try unsaved.exportDraftCheckpoint(unsavedCheckpoint)
+        let decoded = try NotebookEditorDraftExport(bytes: unsavedExport.bytes)
+        guard case let .unsaved(original) = decoded.context else { return XCTFail("Unsaved context was lost") }
+        XCTAssertEqual(original.operationID, operation)
+        XCTAssertEqual(original.opaqueContext, Data([0, 255, 1]))
+        let target = NotebookEditorSession(storage: store)
+        let loads = store.loads
+        do { _ = try await target.retainDraftExport(decoded); XCTFail("Bytes cannot identify storage owner") }
+        catch { XCTAssertEqual(error as? NotebookEditorCheckpointError, .incompatibleContext) }
+        XCTAssertEqual(store.loads, loads)
+        XCTAssertEqual(store.creates.count, 0)
+        try outgoing.cancelDraftCheckpoint(checkpoint)
+        try unsaved.cancelDraftCheckpoint(unsavedCheckpoint)
+    }
+
+    func testSerializedPublicationFailurePreservesOriginalUndoAndExactExport() async throws {
+        let store = CheckpointStore(source: "A")
+        let outgoing = try await session(store)
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 360),
+            styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = outgoing.controller.scrollView
+        windows.append(window)
+        window.makeKeyAndOrderFront(nil)
+        window.makeFirstResponder(outgoing.controller.textView)
+        let manager = try XCTUnwrap(outgoing.controller.textView.undoManager)
+        manager.groupsByEvent = false
+        manager.beginUndoGrouping()
+        try append("B", to: outgoing)
+        manager.endUndoGrouping()
+        let checkpoint = try outgoing.prepareDraftCheckpoint()
+        let exported = try outgoing.exportDraftCheckpoint(checkpoint)
+        let retainedBytes = exported.bytes
+        let target = NotebookEditorSession(storage: store)
+        let receipt = try await target.retainDraftExport(NotebookEditorDraftExport(bytes: retainedBytes))
+        try target.validateRetainedDraftExport(receipt, matching: exported)
+        try outgoing.validateDraftExport(exported)
+        // The original host refuses BEFORE publishing the target. Neither source
+        // retirement nor target activation has happened; roll back only this receipt.
+        try target.discardRetainedDraftExport(receipt)
+        try outgoing.cancelDraftCheckpoint(checkpoint)
+        XCTAssertFalse(outgoing.isEditingAuthorityRevoked)
+        XCTAssertFalse(outgoing.controller.isReadOnly)
+        XCTAssertEqual(outgoing.source, "AB")
+        XCTAssertEqual(outgoing.selectedRange, checkpoint.selection)
+        XCTAssertTrue(outgoing.controller.textView.undoManager === manager)
+        XCTAssertEqual(exported.bytes, retainedBytes)
+        XCTAssertNil(target.document)
+        XCTAssertNil(target.retainedDraftExport)
+        manager.undo()
+        XCTAssertEqual(outgoing.source, "A")
+        manager.redo()
+        XCTAssertEqual(outgoing.source, "AB")
+        XCTAssertEqual(store.saves.count, 0)
+        XCTAssertEqual(store.creates.count, 0)
+    }
+
+    func testCancelledAndRetiredSerializedTargetsRemainEmpty() async throws {
+        let store = CheckpointStore(source: "A")
+        let outgoing = try await session(store)
+        let checkpoint = try outgoing.prepareDraftCheckpoint()
+        let exported = try outgoing.exportDraftCheckpoint(checkpoint)
+        store.suspendLoad = true
+        let cancelledTarget = NotebookEditorSession(storage: store)
+        let cancelled = Task { @MainActor in try await cancelledTarget.retainDraftExport(exported) }
+        try await waitForLoad(store)
+        cancelled.cancel()
+        try releaseLoad(store)
+        do { _ = try await cancelled.value; XCTFail("Cancelled import") }
+        catch { XCTAssertTrue(error is CancellationError) }
+        XCTAssertNil(cancelledTarget.document)
+        XCTAssertNil(cancelledTarget.retainedDraftExport)
+        let retiredTarget = NotebookEditorSession(storage: store)
+        let retired = Task { @MainActor in try await retiredTarget.retainDraftExport(exported) }
+        try await waitForLoad(store)
+        retiredTarget.revokeEditingAuthority()
+        try releaseLoad(store)
+        do { _ = try await retired.value; XCTFail("Retired target") }
+        catch { XCTAssertEqual(error as? NotebookEditorError, .editingAuthorityRevoked) }
+        XCTAssertNil(retiredTarget.document)
+        XCTAssertNil(retiredTarget.retainedDraftExport)
+        try outgoing.validateDraftExport(exported)
+        try outgoing.cancelDraftCheckpoint(checkpoint)
+        XCTAssertFalse(outgoing.controller.isReadOnly)
+        XCTAssertEqual(store.saves.count, 0)
+        XCTAssertEqual(store.creates.count, 0)
+    }
+
+    func testSourceRetirementDuringSerializedRestoreRequiresTargetRollback() async throws {
+        let store = CheckpointStore(source: "A")
+        let outgoing = try await session(store)
+        try append("B", to: outgoing)
+        let checkpoint = try outgoing.prepareDraftCheckpoint()
+        let exported = try outgoing.exportDraftCheckpoint(checkpoint)
+        let target = NotebookEditorSession(storage: store)
+        store.suspendLoad = true
+        let opening = Task { @MainActor in try await target.retainDraftExport(exported) }
+        try await waitForLoad(store)
+        outgoing.revokeEditingAuthority()
+        try releaseLoad(store)
+        let receipt = try await opening.value
+        try target.validateRetainedDraftExport(receipt, matching: exported)
+        XCTAssertThrowsError(try outgoing.validateDraftExport(exported)) {
+            XCTAssertEqual($0 as? NotebookEditorError, .editingAuthorityRevoked)
+        }
+        // Retention is not source authority. A failed final source check cannot
+        // publish/activate the target, even though its own import was complete.
+        try target.discardRetainedDraftExport(receipt)
+        XCTAssertNil(target.document)
+        XCTAssertTrue(outgoing.isEditingAuthorityRevoked)
+        XCTAssertEqual(outgoing.source, "AB")
+        XCTAssertEqual(exported.source, "AB")
+        XCTAssertEqual(store.saves.count, 0)
+        XCTAssertEqual(store.creates.count, 0)
+    }
+
+    func testDraftExportDecoderRefusesUnknownEnvelopeVersionAndInvalidSelection() async throws {
+        let outgoing = try await session(CheckpointStore(source: "A"))
+        let checkpoint = try outgoing.prepareDraftCheckpoint()
+        let exported = try outgoing.exportDraftCheckpoint(checkpoint)
+        let version = try replaceExportBytes(exported, old: "\"version\":1", new: "\"version\":2")
+        let selection = try replaceExportBytes(exported, old: "\"selectionLocation\":0",
+                                               new: "\"selectionLocation\":-1")
+        let invalidUTF8 = try replaceExportBytes(exported, old: "\"source\":\"QQ==\"",
+                                                new: "\"source\":\"wA==\"", expectedOccurrences: 2)
+        var unknown = try XCTUnwrap(JSONSerialization.jsonObject(with: exported.bytes) as? [String: Any])
+        unknown["futureCompletePayload"] = ["mustPreserve": "unknown"]
+        let unknownBytes = try JSONSerialization.data(withJSONObject: unknown, options: [.sortedKeys])
+        for bytes in [version, selection, invalidUTF8, unknownBytes] {
+            XCTAssertThrowsError(try NotebookEditorDraftExport(bytes: bytes)) {
+                XCTAssertEqual($0 as? NotebookEditorCheckpointError, .invalidCheckpoint)
+            }
+        }
+        try outgoing.validateDraftExport(exported)
+        try outgoing.cancelDraftCheckpoint(checkpoint)
+        XCTAssertEqual(outgoing.source, "A")
+    }
+
+    func testSerializedAtomicSelectionRefusesUnrepresentableNativeRangeWithoutStrandingTarget() async throws {
+        let store = CheckpointStore(source: "[[Target]]\nbody")
+        let outgoing = try await session(store)
+        let checkpoint = try outgoing.prepareDraftCheckpoint()
+        let exported = try outgoing.exportDraftCheckpoint(checkpoint)
+        // This is a valid UTF-16 bound, but the ORIGINAL AppKit delegate keeps
+        // a wiki link atomic. The Bool means bounds admitted, not exact retention.
+        let requested = NSRange(location: 1, length: 0)
+        let probe = EditorController()
+        probe.load(text: store.current.source, folder: store.assets,
+                   title: store.current.title, meta: "", syntax: .markdown)
+        XCTAssertTrue(probe.selectSourceRange(requested))
+        XCTAssertNotEqual(probe.sourceSelection, requested,
+                          "Exercise actual original native selection adjustment")
+        let bytes = try replaceExportBytes(exported, old: "\"selectionLocation\":0",
+                                            new: "\"selectionLocation\":1")
+        let input = try NotebookEditorDraftExport(bytes: bytes)
+        XCTAssertEqual(input.selection, requested)
+        let target = NotebookEditorSession(storage: store)
+        do { _ = try await target.retainDraftExport(input); XCTFail("Inexact native retention") }
+        catch { XCTAssertEqual(error as? NotebookEditorCheckpointError, .invalidRetention) }
+        XCTAssertNil(target.document)
+        XCTAssertNil(target.draft)
+        XCTAssertNil(target.retainedDraftExport)
+        XCTAssertFalse(target.isDraftCheckpointFrozen)
+        XCTAssertFalse(target.isBusy)
+        XCTAssertEqual(target.source, "")
+        try outgoing.validateDraftExport(exported)
+        try outgoing.cancelDraftCheckpoint(checkpoint)
+        XCTAssertFalse(outgoing.isEditingAuthorityRevoked)
+        XCTAssertFalse(outgoing.controller.isReadOnly)
+        XCTAssertEqual(outgoing.source, store.current.source)
+        XCTAssertEqual(store.saves.count, 0)
+        XCTAssertEqual(store.creates.count, 0)
+    }
+
+    private func replaceExportBytes(_ exported: NotebookEditorDraftExport, old: String,
+                                    new: String, expectedOccurrences: Int = 1) throws -> Data {
+        let text = String(decoding: exported.bytes, as: UTF8.self)
+        XCTAssertEqual(text.components(separatedBy: old).count - 1, expectedOccurrences)
+        guard text.contains(old) else { throw CheckpointBoundaryError.unavailable }
+        return Data(text.replacingOccurrences(of: old, with: new).utf8)
+    }
+
 }
 
 private extension NotebookEditorDraftCheckpoint {
