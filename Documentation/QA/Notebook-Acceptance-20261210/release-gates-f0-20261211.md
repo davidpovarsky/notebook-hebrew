@@ -104,7 +104,7 @@ First discover the generated package scheme with the pinned package cache:
 
 ```bash
 /usr/bin/xcrun xcodebuild -list -json \
-  -clonedSourcePackagesDir "$NOTEBOOK_PACKAGE_CACHE" \
+  -clonedSourcePackagesDirPath "$NOTEBOOK_PACKAGE_CACHE" \
   -disableAutomaticPackageResolution \
   -onlyUsePackageVersionsFromResolvedFile
 ```
@@ -116,7 +116,7 @@ If a separately retained, source-bound iOS NotebookKitTests xctestrun is found d
   -scheme "$NOTEBOOK_OBSERVED_PACKAGE_SCHEME" \
   -destination "platform=iOS Simulator,id=$NOTEBOOK_OWNED_SIMULATOR_UDID" \
   -derivedDataPath "$NOTEBOOK_UNIT_DERIVED" \
-  -clonedSourcePackagesDir "$NOTEBOOK_PACKAGE_CACHE" \
+  -clonedSourcePackagesDirPath "$NOTEBOOK_PACKAGE_CACHE" \
   -disableAutomaticPackageResolution \
   -onlyUsePackageVersionsFromResolvedFile \
   -parallel-testing-enabled NO \
@@ -168,3 +168,16 @@ A qualified internal candidate can enable the physical acceptance described by t
 4. Continue the separate native Notes rich export/import/durable ACK and supported outbox acceptance, plus QL-04 and post-TestFlight S11. Preserve historical failures, original shortcuts, ledger and uncertain operations.
 
 References: [S09](https://app.asana.com/0/1220940805360104/1220994928146599), [S11](https://app.asana.com/0/1220940805360104/1220975988582793), [release coordination](https://app.asana.com/0/1220940805360104/1221057340948111), [shortcut distribution contract](../../../Tools/Shortcuts/Distribution.md). The companion `release-gates-f0-20261211.json` is the machine-readable source/evidence binding and records which observations were direct GCP reads versus peer terminal handoffs.
+
+
+## Later package qualification and command correction
+
+This addendum preserves the original 02:28:03 UTC report snapshot and records later source/evidence qualification only. The direct Xcode cache option in both conditional templates is corrected to `-clonedSourcePackagesDirPath`.
+
+The iOS owner subsequently observed `NotebookCapture`, `NotebookKit` and `NotebookKit-Package` through the existing package workspace. The selected existing scheme is `NotebookKit-Package`. Metadata discovery exited 0 in 11.20 seconds, with no compilation, simulator launch or test execution. The GCP receipt root is `/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ios-package-schemes-03`; ACTUAL-SCHEMES SHA256 is `d5d4dc9d06402af78baab1277bb6bee364236086ba4dd8625d6654636d0dec95`, physical closure is `9527a775d0edc1dae9d19278c30f33e9492baf575933ffea9791f085ec49a1d6`. The later qualification about the previously omitted Niv commitment remains part of the discovery evidence and cannot be reused as a future resource admission.
+
+Peer source plan commit `76e8bb234189f19e9374797c39452445d6df68f5` preserves the exact two existing selectors and the four-pin package lock. `PLAN.callbacks.prepared.json` SHA256 is `bd0f1bd4f21233fc6a72ab79246de83dcf7470d7b7f1287951fb9a93ad63d739`; its report SHA256 is `97ac311442b8bc89b1cb8ef637db0529ba078c146afae21c4dd703414a1fa212`.
+
+The narrow source review accepts that plan as preparation: actual generated NotebookKitTests descriptor/bundle/host/resource binding, serial exact two-case execution, two passes with zero failures/skips/expected failures, and actual physical closure remain required. No existing NotebookKitTests iOS product or passed callback execution is established by scheme discovery.
+
+The native 3 GiB forecast is unmeasured. Process-group RSS does not necessarily include owned CoreSimulator services started through launchd. The execution owner must account for the whole owned simulator scope and current peers, or preserve that observation as unknown. The reviewed plan must not turn a client-group sum into a claim of a measured whole-simulator 3 GiB cap. No helper tests or Mac observations were run for this review.
