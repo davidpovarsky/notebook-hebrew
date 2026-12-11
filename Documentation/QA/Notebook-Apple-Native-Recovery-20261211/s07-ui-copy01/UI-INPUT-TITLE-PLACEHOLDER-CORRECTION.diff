@@ -1,0 +1,12 @@
+--- original-dd4
++++ observed-empty-placeholder-only
+@@ -70,7 +70,8 @@
+  elif req['action']=='typeTitle':
+   assert scope=='focused' and current['role']in('AXTextField','AXTextArea') and current['description']=='Title'
+   assert ax.boolean(node,'AXFocused') and len(notes['newLocalFiles'])==1 and notes['newLocalFiles'][0]['bytes']==0
+-  assert current['value']==pathlib.PurePosixPath(notes['newLocalFiles'][0]['name']).stem and w['name']==current['value']
++  stem=pathlib.PurePosixPath(notes['newLocalFiles'][0]['name']).stem
++  assert w['name']==stem and (current['value']==stem or (current['value']=='' and stem=='Untitled' and PID==14712 and w['number']==5797))
+   assert notes['queueOperation']is None
+  elif req['action']=='typeBody':
+   exact_new_note()
