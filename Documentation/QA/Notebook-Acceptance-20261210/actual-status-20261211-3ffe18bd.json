@@ -8,7 +8,7 @@
   "ownEvidenceBaseSHA": "94de4293fd70aac2ebfe649f9bcc796a63e8e71e",
   "status": "IN_PROGRESS_NOT_COMPLETE",
   "purpose": "Dated actual-status overlay for the unchanged original 54 scenarios; no new acceptance specification or test harness.",
-  "scopeCutoff": "The immutable root evidence snapshot plus the parent/native_quality handoff received for this update. HE177 is imported/staged but NOT_RUN at this cutoff. Later native59 or Hebrew receipts must update the exact original rows; they are not anticipated here.",
+  "scopeCutoff": "The original immutable df508 evidence snapshot plus the exact subsequent Apple8721c3b actual qualification and root75583fe7 current handoff. Manual177 has now run successfully for the remaining Hebrew note. Current native59-03 is RESOURCE_ABORT/zero cases, not a native acceptance. Later app visual/cold-open or build receipts are not anticipated.",
   "originalSpecification": {
     "guide": {
       "path": "Documentation/QA/Notebook-Full-App-Physical-Acceptance-20261210.md",
@@ -66,7 +66,8 @@
       "Two original iOS exact-fence callback cases",
       "One actual English/table batch with returned CLI ACK",
       "Original frozen-f0 four-window, PDF and1000-note Mac subcases",
-      "Historical10000-note/100ACK and90048-operation component cohorts"
+      "Historical10000-note/100ACK and90048-operation component cohorts",
+      "One actual remaining Hebrew/image Manual177 batch with terminal CLI ACK, exact archive/PNG retention and prior-receipt/file preservation"
     ],
     "partialScopesToPreserve": [
       "PDF durable commit/internal ACK, final CLI transport not completed",
@@ -75,17 +76,21 @@
     ],
     "currentSyncStateAtCutoff": {
       "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
-      "epoch": 12,
-      "status": "waitingNext",
-      "batchNumber": 7,
+      "epoch": 13,
+      "status": "completed",
+      "batchNumber": 8,
+      "cursor": 3,
+      "nextAction": "finish",
+      "canResume": false,
       "claimAbsent": true,
-      "committedSources": 2,
-      "receipts": 2,
-      "storedFiles": 5,
-      "sessionSHA256": "ca1d10e0d88058e2565b308d21500815d3bbf43d1230038247cde62163066532",
-      "unfinishedHebrewImport": "NOT_ACCEPTED",
-      "evidenceRef": "RECOVERY_RUN06"
-    }
+      "committedSources": 3,
+      "receipts": 3,
+      "storedFiles": 8,
+      "sessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+      "HebrewImport": "ACCEPTED_NATIVE_DURABLE_AND_CLI_RETURN; APPLICATION_UI_PENDING",
+      "evidenceRef": "HE177_ACK"
+    },
+    "historicalPDFCLITransportGapPreserved": true
   },
   "sourceCohorts": {
     "acceptedFrozenApplicationBehavior": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
@@ -93,7 +98,15 @@
     "productionEquivalence": "TF1101 receipt proves all605 merged production inputs match the signed candidate. The710 full release/test manifests are not falsely equated.",
     "iOSCallbackTestOnlyAdaptation": "907a4210; original callback file4f0350 remains unchanged; actual tests passed with qualified production equivalence.",
     "historicalComponentCohorts": "Preserve each original tested source, duration, timeout, continuation and verified-readback scope.",
-    "currentPRO01Integration": "Source or component acceptance does not imply acceptance of the current combined editor/Hanlin/UIKit/MiniApps/shared-provider composition."
+    "currentPRO01Integration": "Source or component acceptance does not imply acceptance of the current combined editor/Hanlin/UIKit/MiniApps/shared-provider composition.",
+    "MacLifecycleAttachmentFix": {
+      "sourcePrefix": "1ef6",
+      "coordinatorRootSHA": "75583fe7f34c424ae83f39972f6284783dc05694",
+      "status": "SOURCE_ONLY_NATIVE_BUILD_OPEN",
+      "frozenQA1001Unchanged": true,
+      "publishedTF1101Unchanged": true,
+      "qualification": "The separately prepared missing-lifecycle fix is not in the accepted frozen binary; do not use its source existence as app/sidebar/cold-open acceptance."
+    }
   },
   "evidence": {
     "TF1101": {
@@ -298,7 +311,7 @@
       "kind": "actual_native_file_handoff_failure",
       "scopeResult": "FAILED_BEFORE_COMMIT",
       "scope": "Native export/name/append each returned one item, but the original commit's IntentFile decode found the temporary rich.webarchive path missing (ENOENT); no Hebrew commit/ACK occurred.",
-      "limits": "The repeated multiple-value warning also exists in the successful English control and is not accepted as the cause. Later epoch12 recovery does not accept the Hebrew import. The approved177 byte-materialization graph is imported/staged, NOT_RUN at this snapshot.",
+      "limits": "The repeated multiple-value warning also exists in the successful English control and is not accepted as the cause. Epoch12 recovery alone did not accept the Hebrew import. The subsequent separately admitted Manual177 result is accepted in HE177_ACK; this earlier ENOENT-before-commit failure remains unchanged.",
       "source": {
         "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
         "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/actual-next-Hebrew03-failed/HE03-NATIVE-FILE-PARAMETER.json",
@@ -380,15 +393,70 @@
       "source": {
         "type": "parent_task_and_retained_native_quality_handoff",
         "date": "2026-12-11",
-        "rootSnapshot": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "rootSnapshot": "75583fe7f34c424ae83f39972f6284783dc05694",
         "from": [
           "/root",
           "/root/native_quality"
         ],
-        "noNewAsanaOrMacRead": true
+        "noNewAsanaOrMacRead": true,
+        "supplementalAppleReceiptCommit": "8721c3b60b1cd850b3018600c5f636dcb36f5e83"
       },
-      "scope": "At the report cutoff, HE177 is installed/staged but NOT_RUN, imported-note UI/cold-open is open, real outbox/provider/iCloud/physical lanes are open, and current combined PRO-01 native59/mounted14/public4/14 routing/two UIWindowScenes are unaccepted.",
-      "limits": "Older controlled-renderer11 and UIKit3 fixture acceptances retain their original component scope; source GO, compilation and an installed graph are not current combined application acceptance. Later actual receipts must update their exact rows without rewriting the original criterion."
+      "scope": "At this updated cutoff, Manual177 has actual native Hebrew commit/content/terminal-ACK acceptance and the session is completed3/3. Imported-note visible rendering/cold-open, real outbox/provider/iCloud/physical lanes and current combined PRO-01 native59/mounted14/public4/14 routing/two UIWindowScenes remain unaccepted.",
+      "limits": "Native59-03 actually ended RESOURCE_ABORT with zero cases and full physical closure (parent receipt prefix84dcbc); it remains NOT_RUN for case acceptance. Older controlled-renderer11 and UIKit3 fixture acceptances retain their original component scope. The source-only Mac lifecycle attachment fix1ef6/root75583fe7 has no accepted native build; frozen QA1001 and publishedTF1101 are unchanged.",
+      "native59Attempt03": {
+        "outcome": "RESOURCE_ABORT",
+        "casesExecuted": 0,
+        "physicalClosureSHA256Prefix": "84dcbc",
+        "authority": "parent current handoff",
+        "caseAcceptance": "NOT_RUN"
+      }
+    },
+    "HE177_ACK": {
+      "kind": "actual_Apple_Notes_to_Notebook_AppIntent",
+      "scopeResult": "PASS",
+      "scope": "One actual Manual177 invocation imported only the remaining Hebrew/image note, returned the exact1026-byte terminal ACK, and completed the existing three-note session at epoch13/batch8/cursor3.31 exact checks passed; prior two receipt objects and all five prior files were preserved.",
+      "limits": "Not actual Notebook visual rendering, automatic sidebar registration, cold reopening, a shipped production Sync172 successor, or complete54 rich fixtures. No independent pre-AppIntent temporary-file hash was captured. The earlier PDF CLI transport gap and HE03 failure remain unchanged; not all three notes ran through177.",
+      "source": {
+        "gitCommit": "8721c3b60b1cd850b3018600c5f636dcb36f5e83",
+        "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/manual177-hebrew-batch01/ACK-AND-CONTENT-ACCEPTANCE.json",
+        "sha256": "90f54d3023d2116172d949456f446ae0928b84d43d44075f77d89d42d8837e7a"
+      },
+      "report": {
+        "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/MANUAL177-HE-ACTUAL-20261211.md",
+        "sha256": "f577eec8c3bf66b57ff0dce568242d0d62c3001c3faf5c9d48d027ea761e008b"
+      },
+      "receiptID": "503107AE-4D86-4038-9765-520C09EF401A",
+      "CLIACK": {
+        "bytes": 1026,
+        "sha256": "0a4e9c615a22a6ae65ed08ef32327167370a588e10a9303f96c5b0f1be5756e5"
+      },
+      "nativeResultSHA256": "54ef8b0d3930ca1b675778c633c64562cd9eacce32e298f14898a1ddaa8f2286",
+      "physicalClosureSHA256": "bf41ade20440f4382b132bed4936abafdb37435a4691d24105a0299c114a8f4b",
+      "lockedReconciliationSHA256": "45ef86cf2a9a649f70cb2284dad38545e4d56a216ab7b55919b99ada1dd8b918",
+      "completedSessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+      "stateSHA256": "5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b",
+      "Markdown": {
+        "bytes": 4364,
+        "sha256": "374e7dd426bbb6a893d5debd5e5b5a92b8927e930336f30f30e7504d54f788c1"
+      },
+      "actualRetainedWebArchive": {
+        "bytes": 2883,
+        "sha256": "e4bb1b034f65de39de5a2f74ec7498ab9709936441d6202bf423710a75767355"
+      },
+      "PNG": {
+        "bytes": 81,
+        "sha256": "e3a5bdde9625acef6e340e9c288cd4c1d51717d1b14ada32dac765e092bb0f69",
+        "width": 3,
+        "height": 2,
+        "color": "RGB",
+        "sourcePlacements": 2,
+        "storedUniqueAssets": 1
+      },
+      "independentPreAppIntentTemporaryHashCaptured": false,
+      "historicalCarrierArchiveIsNotExpectedWholeFileHashForNewExport": true,
+      "applicationBehaviorSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "QAApp": "1.5.2 /2026121001",
+      "productionShortcutProof": false
     }
   },
   "rows": [
@@ -429,16 +497,17 @@
         "acceptanceCriterion": "**נדרש:** לכל משטח יש selector או דרך גישה שנצפתה ו־check ID יחיד. קוד שקיים אך לא הופעל נשאר NOT_RUN; רכיב חסר/ניסיוני אינו מקבל PASS או מופעל בלי חוזה. **ראיות:** source-to-runtime coverage CSV, screenshot/scene/selector, מקור רכיב, בעלות בדיקה וסטטוס מדויק."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "Observed runtime surfaces are retained for the four iOS UI cases, Mac four-window/PDF/scale runs and real QA AppIntents. These are bounded observed subsets.",
+      "actualEvidence": "Observed runtime surfaces are retained for the four iOS UI cases, Mac four-window/PDF/scale runs and real English plus Hebrew QA AppIntent batches. These are bounded observed subsets.",
       "acceptedSubcaseScopes": [],
       "evidenceRefs": [
         "UI4",
         "MAC_WINDOWS",
         "MAC_PDF_SCALE",
         "EN_ACK",
-        "COORDINATOR_CURRENT"
+        "COORDINATOR_CURRENT",
+        "HE177_ACK"
       ],
-      "remainingOriginalScope": "Complete the original source-to-runtime surface map and obtain current PRO-01 editor/MiniApps/component ownership and native evidence. Current combined native59/mounted14/public4, 14 routing cases and two UIWindowScenes remain unaccepted in this snapshot."
+      "remainingOriginalScope": "Complete the original source-to-runtime surface map and obtain current PRO-01 editor/MiniApps/component ownership and native evidence. Native59-03 ended RESOURCE_ABORT with zero cases and physical closure; current combined native59/mounted14/public4, 14 routing cases and two UIWindowScenes remain unaccepted."
     },
     {
       "check_id": "SET-01",
@@ -454,7 +523,7 @@
         "acceptanceCriterion": "**נדרש:** אין Unknown Action. השמות המקוריים מדויקים. מופע נוסף ששמו מסתיים ב־2 אינו הוכחת חיבור ה־dispatcher. **ראיות:** צילום קטלוג פעולות ושמות, hash של הקיצור שהותקן, קבלת המהדר והחתימה."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "The actual system Shortcuts editor discovered and inserted Synchronize Apple Notes. The isolated manual175 QA graph executed real AppIntents; repaired recovery v5 returned actual JSON. Approved manual177 is imported/staged but not run.",
+      "actualEvidence": "The actual system Shortcuts editor discovered and inserted Synchronize Apple Notes. The isolated manual175 QA graph executed real AppIntents; repaired recovery v5 returned actual JSON. Approved Manual177 then executed once and returned the terminal Hebrew/image ACK.",
       "acceptedSubcaseScopes": [
         "System Shortcuts discovery/insert in the original iPhone simulator case"
       ],
@@ -463,9 +532,10 @@
         "EN_ACK",
         "RECOVERY_RUN06",
         "HE03_FAILURE",
-        "COORDINATOR_CURRENT"
+        "COORDINATOR_CURRENT",
+        "HE177_ACK"
       ],
-      "remainingOriginalScope": "Qualify the currently selected shipping Sync172/Resume4 or explicitly approved replacement graph end to end, including every required action/Receive/Return. Discovery or a differently named imported QA copy is not dispatcher acceptance."
+      "remainingOriginalScope": "Qualify the currently selected shipping Sync172/Resume4 or explicitly approved production replacement graph end to end, including every required action/Receive/Return. The accepted isolated Manual177 run is not proof of a shipped production successor or all dispatcher entry points."
     },
     {
       "check_id": "SET-02",
@@ -481,12 +551,13 @@
         "acceptanceCriterion": "**נדרש:** נוצר יעד אוטומטי בלי דרישת בחירת תיקייה מיותרת. יעד קיים, ledger, checkpoints ו־outbox נשמרים; המסך מציג חיבור, סנכרן עכשיו, התקדמות, מספר פתקים ועדכון אחרון אמיתי. **ראיות:** צילומי מסך בשני המצבים, זיהוי יעד ומצב SDK לפני/אחרי; אין איפוס נתונים."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "The existing QA destination, two committed receipts, source mappings, outbox and five stored files were preserved through actual batches and fenced recovery. English/Hebrew sync settings were exercised using isolated UI-test data.",
+      "actualEvidence": "The existing QA destination, source mappings, checkpoints and outbox were preserved. Manual177 retained both prior receipts and all five prior managed files while adding the remaining Hebrew note, its original archive and PNG: completed3/3, three receipts, eight files. English/Hebrew settings UI used isolated UI-test data.",
       "acceptedSubcaseScopes": [],
       "evidenceRefs": [
         "UI4",
         "EN_ACK",
-        "RECOVERY_RUN06"
+        "RECOVERY_RUN06",
+        "HE177_ACK"
       ],
       "remainingOriginalScope": "Exercise a fresh QA user's automatic destination in the app, then inspect the existing real managed destination and truthful counts/last-update in Notebook. Actual imported-note rendering and cold reopening remain open."
     },
@@ -525,15 +596,17 @@
         "acceptanceCriterion": "**נדרש:** אין crash או סבב ריק שחוזר ללא סוף. גבול המנה מכובד. המלאי הסופי שווה למלאי הצפוי בכל קבוצה, ללא אובדן או כפילות. **ראיות:** inventory צפוי/בפועל, גדלי מנות, session/batch/lease/ACK, תוצאת כל גבול."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "One real PDF import committed durably, and one separate real English/table batch committed and returned its exact CLI ACK. Both used the original batch-size-one QA configuration.",
+      "actualEvidence": "The isolated three-note session is now completed3/3 across separate batch-size-one runs: PDF committed durably but missed CLI output, English/table returned its exact CLI ACK, and Manual177 imported only the remaining Hebrew/image note and returned its exact terminal ACK.",
       "acceptedSubcaseScopes": [
-        "One English/table native batch with returned durable ACK"
+        "One English/table native batch with returned durable ACK",
+        "One remaining Hebrew/image native batch with terminal returned ACK and completed three-note inventory"
       ],
       "evidenceRefs": [
         "PDF_DURABLE",
-        "EN_ACK"
+        "EN_ACK",
+        "HE177_ACK"
       ],
-      "remainingOriginalScope": "Run the original 0/1/99/100/101/201 native cohorts with independently counted inputs, <=100-note batches and preserved state; do not multiply two individual accepted notes into matrix coverage."
+      "remainingOriginalScope": "Run the original 0/1/99/100/101/201 native cohorts with independently counted inputs, <=100-note batches and preserved state. Three individual durable notes and two returned CLI ACKs do not satisfy the entire boundary matrix; do not replay the earlier committed PDF to repair its historical transport result."
     },
     {
       "check_id": "IN-02",
@@ -549,12 +622,13 @@
         "acceptanceCriterion": "**נדרש:** שלוש מנות 100/100/1 כאשר אין סירוב פריט. 201 זהויות קיימות פעם אחת. progress עולה לפי commit עמיד/ACK בלבד, לא לפי prepare או מספר פעולות Shortcuts. **ראיות:** וידאו או צילומי כל סבב, 3 קבלות, metadata checkpointSync, readback של כל marker וספירת הקבצים."
       },
       "fullCriterionStatus": "COMPONENT_ONLY",
-      "actualEvidence": "The historical 10,000-note / 100-ACK writer/readback is retained in its original storage cohort; the two current real native imports do not form 201 notes.",
+      "actualEvidence": "The historical 10,000-note / 100-ACK writer/readback remains in its original storage cohort. The current three-note QA inventory completed through separate batch-size-one runs, with two returned CLI ACKs and the PDF's historical transport gap preserved; this is not201 notes.",
       "acceptedSubcaseScopes": [],
       "evidenceRefs": [
         "HISTORICAL_REUSE",
         "EN_ACK",
-        "PDF_DURABLE"
+        "PDF_DURABLE",
+        "HE177_ACK"
       ],
       "remainingOriginalScope": "Execute the original signed selected shortcut with 201 actual fixture notes in 100/100/1 batches, verify every stored note and ACK-driven application progress."
     },
@@ -639,16 +713,18 @@
         "acceptanceCriterion": "**נדרש:** מקור ה־WebArchive נשמר זהה בבתים. כל רכיב צפוי נבדק חזותית וסמנטית; טקסט מלא/סדר תאים/כיווניות נשמרים. שמירת המקור לבדה אינה PASS לתצוגה עשירה שאבדה. **ראיות:** WebArchive input/stored SHA, screenshots Notes מול Notebook, טקסט/טבלה צפויים מול readback."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "The real English batch stored Markdown and the original WebArchive; its actual output retains the 2x2 table, styled text and link. This is application/AppIntent output, not a standalone parser result.",
+      "actualEvidence": "Actual application outputs retain the English2x2 table/styled text/link and the Hebrew note's exact exported paragraph order, five RTL paragraph tokens, Hebrew bold/mixed Latin text and24-point bold heading. Both successful batches returned exact durable CLI ACKs and retained their actual source archives.",
       "acceptedSubcaseScopes": [
-        "One English/table export, original retention, conversion and exact durable ACK"
+        "One English/table export, original retention, conversion and exact durable ACK",
+        "One Hebrew export, stored text/RTL/style fidelity and exact terminal durable ACK"
       ],
       "evidenceRefs": [
         "EN_ACK",
         "HE03_FAILURE",
-        "HE_SOURCE_EXPECTATIONS"
+        "HE_SOURCE_EXPECTATIONS",
+        "HE177_ACK"
       ],
-      "remainingOriginalScope": "Inspect the imported note in the running Notebook app and cold reopen it; complete the original heading/list/link/3x3 table/RTL set. The 2x2 source is not the original 3x3 fixture, and HE177 has not run."
+      "remainingOriginalScope": "Inspect all imported notes in the running Notebook app and cold reopen them; complete the original heading/list/link/3x3 table/RTL set and required platform cells. The English2x2 source is not the original3x3 fixture. The Mac lifecycle attachment fix is source-only and absent from the accepted frozen QA1001 binary."
     },
     {
       "check_id": "RICH-02",
@@ -664,18 +740,20 @@
         "acceptanceCriterion": "**נדרש:** המשאבים המיוצאים מהמקור נשמרים בבתים ומקושרים למקור הנכון; אין קישורים שבורים או ערבוב בין פתקים. ספירת ACK לבדה אינה מוכיחה מצורפים. **ראיות:** מקור קובץ לפני Notes, resource hash בפלט המקורי, stored resource hash, ספירות וקישורים, צילום עמודי PDF."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "The real PDF batch stored its original PDF attachment and WebArchive, but CLI transport did not complete. Historical Mac native acceptance independently rendered real 3/16/64-page PDFs and preserved 24 PNG attachments. Hebrew/image import remains unaccepted.",
+      "actualEvidence": "The real PDF batch stored its original PDF attachment and WebArchive but missed CLI transport. Manual177 now durably retained the Hebrew native2883-byte archive and exact81-byte PNG subresource; both existing source placements became two Markdown references to one asset. Historical Mac acceptance separately rendered3/16/64-page PDFs and preserved24 PNG attachments.",
       "acceptedSubcaseScopes": [
         "Actual PDF durable file/attachment retention",
-        "Historical local Mac PDF rendering and 24-attachment byte retention"
+        "Historical local Mac PDF rendering and24-attachment byte retention",
+        "Actual Hebrew native archive/PNG retention and two references to one exact asset"
       ],
       "evidenceRefs": [
         "PDF_DURABLE",
         "MAC_PDF_SCALE",
         "HE_SOURCE_EXPECTATIONS",
-        "HE03_FAILURE"
+        "HE03_FAILURE",
+        "HE177_ACK"
       ],
-      "remainingOriginalScope": "Complete actual Notes image/attachment handoff, native app rendering and cold reopening for the original rich fixture. The seeded Hebrew image is 3x2 RGB with two source placements, not F-PNG's 64x64 RGBA fixture. Do not count repeated source references as converter-created duplicates."
+      "remainingOriginalScope": "Complete actual Notebook rendering/cold reopening and the original rich fixture/device scope. The seeded Hebrew PNG is3x2 RGB, not F-PNG64x64 RGBA. No independent pre-AppIntent temporary-file hash was captured; only the retained actual archive/resources/stored-file equality is proved. Preserve source-created duplicate placements and the PDF's historical CLI gap."
     },
     {
       "check_id": "RICH-03",
@@ -774,10 +852,11 @@
         "acceptanceCriterion": "**נדרש:** הקבלה העמידה קיימת; ההמשך מקבל רק ACK תואם. אין תלות ב־checkpoint.json חיצוני ואין ייבוא כפול. **ראיות:** ACK המקורי, checkpointSync, timestamps, קבצים/מזהים לפני ואחרי."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "The English invocation returned the actual durable ACK and completed the original continuation. No controlled ACK-before-continue interruption was inserted.",
+      "actualEvidence": "The English invocation returned its actual durable ACK and completed original continuation; Manual177 returned the Hebrew terminal ACK with nextAction finish/canResume false. No controlled ACK-before-continue interruption was inserted.",
       "acceptedSubcaseScopes": [],
       "evidenceRefs": [
-        "EN_ACK"
+        "EN_ACK",
+        "HE177_ACK"
       ],
       "remainingOriginalScope": "Use the original ACK-before-continue hold/stop point; verify the authoritative checkpoint and exact continuation after interruption without importing external authority."
     },
@@ -885,16 +964,18 @@
         "acceptanceCriterion": "**נדרש:** אין הסתמכות על timeout. רק עבודה שלא הושלמה נבחרת לפי אותו מלאי/חוזה; קבלות ופעולות יוצאות לא ודאיות נשמרות. מלאי שהושלם אינו מיוצא שוב. **ראיות:** הוכחת סיום, session/lease/inventory לפני/אחרי, אישור restart ותוצאות."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "The original fenced recovery actually advanced the current session from epoch11 to epoch12/waitingNext/no claim while preserving both receipts and all five files. Returned 211-byte JSON is retained and qualified.",
+      "actualEvidence": "Original fenced recovery advanced the existing session from epoch11 to epoch12/waitingNext/no claim and returned exact211B JSON. The separately admitted Manual177 then selected only the unfinished Hebrew identity, retained both old receipts/five files and completed at epoch13/batch8/cursor3 with no claim and no outgoing write.",
       "acceptedSubcaseScopes": [
-        "One original fenced recovery with exact returned JSON and durable preservation"
+        "One original fenced recovery with exact returned JSON and durable preservation",
+        "Same-session selection of only the remaining Hebrew note after actual prior-run closure, preserving completed inventory/receipts"
       ],
       "evidenceRefs": [
         "RECOVERY_RUN06",
         "EN_ACK",
-        "PDF_DURABLE"
+        "PDF_DURABLE",
+        "HE177_ACK"
       ],
-      "remainingOriginalScope": "Complete the original uncertain-claim recovery scenario through selection of only the unfinished Hebrew note and its actual import. Do not replay the two committed notes or infer completion from recovery alone."
+      "remainingOriginalScope": "The Mac recovery-to-remaining-item path is accepted only for this isolated session, QA controls and observed source. Complete the original criterion's other applicable platform/entry-point cells; do not generalize this receipt to production outbox or pre-ACK fault boundaries. No committed note needs replay."
     },
     {
       "check_id": "ORCH-01",
@@ -932,11 +1013,12 @@
         "acceptanceCriterion": "**נדרש:** אותו קלט מגיע לבקשה הנכונה והיעד הקבוע בלבד רץ. queued/notification אינם completion. אין להמציא trigger כללי של קבלת התראה שאינו זמין במערכת. **ראיות:** צילום האוטומציה, קלט מקורי, requestID, receipt סבב ו־checkpointSync."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "The scoped manual175 QA workflow executed actual Notebook AppIntents and returned a durable ACK for the English batch; v5 recovery returned JSON.",
+      "actualEvidence": "Scoped manual QA workflows executed actual Notebook AppIntents and returned durable ACKs for English and the remaining Hebrew note; the terminal session is completed3/3. V5 recovery separately returned its exact JSON.",
       "acceptedSubcaseScopes": [],
       "evidenceRefs": [
         "EN_ACK",
-        "RECOVERY_RUN06"
+        "RECOVERY_RUN06",
+        "HE177_ACK"
       ],
       "remainingOriginalScope": "Qualify the original authorized automation/associated-content Receive-Resume-Sync-Return path. Queue admission and a manual wrapper are not the automatic completion contract."
     },
@@ -1583,7 +1665,7 @@
         "acceptanceCriterion": "**נדרש:** אין אוטומציית QA כפולה או כיוון/הרשאת שיתוף שנשארו בטעות. אין איפוס ledger, מחיקת תור, מחיקת נתוני משתמש או סגירת Asana בגלל הכנת מסמך. **ראיות:** טבלת before/after, screenshots, manifest/archives/readback, רשימת שערים פתוחים ותוצאות אמיתיות."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "The completed new native phases have recorded terminal/physical closures; historical proofs retain their original custody limits. Current session/ledger/receipts and uncertain outbox history are preserved; no task is closed by this report.",
+      "actualEvidence": "Completed new native phases retain terminal/physical closures, including Manual177's61PIDs/60PGs absent twice and stable locked readback. Historical proofs keep their original custody limits. The completed session, three receipts/eight files and uncertain outbox history remain preserved; this report closes no task.",
       "acceptedSubcaseScopes": [],
       "evidenceRefs": [
         "TF1101",
@@ -1594,7 +1676,8 @@
         "EN_ACK",
         "PDF_DURABLE",
         "RECOVERY_RUN06",
-        "NOTES_PRIMITIVES"
+        "NOTES_PRIMITIVES",
+        "HE177_ACK"
       ],
       "remainingOriginalScope": "Complete before/after restoration and scoped raw/archive/readback custody for each remaining run; preserve host-private GUI/account content and unresolved output-path disappearance. Campaign-wide closure is not complete while original acceptance gates remain open."
     }
@@ -1607,7 +1690,7 @@
         "IN-01",
         "REC-08"
       ],
-      "gate": "An actual177 Hebrew commit/ACK must bind the same unfinished source, current fence, actual transferred archive/assets, retained source and content/receipt preservation. Then actual Notebook rendering/cold-open remains separate."
+      "gate": "HE177 native commit/ACK is now accepted for the remaining exact source and current fence, with retained actual archive/assets and prior receipt/file preservation. Actual Notebook rendering/cold-open and the wider original batch/rich/platform criteria remain separate."
     },
     {
       "rows": [
@@ -1666,7 +1749,31 @@
     "rowCount": 54,
     "uniqueIDs": 54,
     "originalOrderAndCriterionTextVerified": true,
-    "primaryEvidenceSourceHashesVerified": 16,
-    "validationScope": "Document identity/text/reference checks only; no application or helper acceptance test was run."
-  }
+    "primaryEvidenceSourceHashesVerified": 17,
+    "validationScope": "Document identity/text/reference checks only; no application or helper acceptance test was run.",
+    "focusedFollowup": {
+      "baseCommit": "36a5d94124aae7a0316659a1d78789001c105f0f",
+      "changedRows": [
+        "MAP-01",
+        "SET-01",
+        "SET-02",
+        "IN-01",
+        "IN-02",
+        "RICH-01",
+        "RICH-02",
+        "REC-03",
+        "REC-08",
+        "ORCH-02",
+        "CLOSE-01"
+      ],
+      "originalCriteriaAndFullStatusesUnchanged": true,
+      "newQualificationChecks": 31,
+      "newEvidenceSourceSHA256": "90f54d3023d2116172d949456f446ae0928b84d43d44075f77d89d42d8837e7a",
+      "newReportSHA256": "f577eec8c3bf66b57ff0dce568242d0d62c3001c3faf5c9d48d027ea761e008b",
+      "previous16EvidenceHashesNotRepeated": true,
+      "validationScope": "Focused documentation update and exact new receipt binding only; no test, Asana or Mac operation."
+    }
+  },
+  "updatedAtUTC": "2026-12-11T14:06:48.653635+00:00",
+  "latestCoordinatorRootSHA": "75583fe7f34c424ae83f39972f6284783dc05694"
 }
