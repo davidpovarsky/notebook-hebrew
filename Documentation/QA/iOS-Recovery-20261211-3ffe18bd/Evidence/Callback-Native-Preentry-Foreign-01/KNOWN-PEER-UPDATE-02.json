@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-11T08:21:32.923208+00:00",
+  "owner": "/root/asana_quality_storage",
+  "purpose": "one delegated read-only update; no admission or native dispatch",
+  "knownPIDSet": [
+    54346,
+    54354,
+    55146,
+    55193,
+    56104,
+    57216
+  ],
+  "samples": [
+    {
+      "at": "2026-12-11T08:21:32.914242+00:00",
+      "available": true,
+      "knownOwnerAndDescendants": [
+        {
+          "pid": 54346,
+          "ppid": 54345,
+          "pgid": 54346,
+          "rssKiB": 752,
+          "executable": "zsh"
+        },
+        {
+          "pid": 54354,
+          "ppid": 54346,
+          "pgid": 54346,
+          "rssKiB": 704,
+          "executable": "/bin/bash"
+        },
+        {
+          "pid": 55146,
+          "ppid": 54354,
+          "pgid": 54346,
+          "rssKiB": 29136,
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+        },
+        {
+          "pid": 55193,
+          "ppid": 55146,
+          "pgid": 55193,
+          "rssKiB": 173520,
+          "executable": "/Applications/Xcode_27.2.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/MacOS/SWBBuildService"
+        },
+        {
+          "pid": 63404,
+          "ppid": 55193,
+          "pgid": 63404,
+          "rssKiB": 1062752,
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+        },
+        {
+          "pid": 63409,
+          "ppid": 63404,
+          "pgid": 63404,
+          "rssKiB": 14288,
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server"
+        }
+      ],
+      "actualProducerCensus": [
+        {
+          "pid": 55146,
+          "ppid": 54354,
+          "pgid": 54346,
+          "rssKiB": 29136,
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+        },
+        {
+          "pid": 63404,
+          "ppid": 55193,
+          "pgid": 63404,
+          "rssKiB": 1062752,
+          "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+        }
+      ],
+      "sourcePathTokens": [
+        {
+          "pid": 55146,
+          "sourcePathTokens": [
+            "/Users/m1/builds/otzaria-8a6813be-testflight-20261211/source/build/signed-ios/DerivedData",
+            "/Users/m1/builds/otzaria-8a6813be-testflight-20261211/source/build/unsigned-device-react-projection-0cb91c42/ReactHeaderProjection.xcconfig"
+          ]
+        }
+      ]
+    }
+  ],
+  "memory": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 44%\n",
+    "sysctl": "vm.swapusage: total = 4608.00M  used = 4064.81M  free = 543.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-11T08:21:32.922745+00:00",
+    "available": true,
+    "freePercent": 44,
+    "pressure": 1,
+    "swapUsedMiB": 4064.81,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "availableDiskBytes": 7994441728,
+  "potentialOriginalNativeFitWithOrdinaryMetadataOnly": null,
+  "potentialFitError": null,
+  "foreignLocksObserved": false,
+  "foreignOwnerReleaseClaimed": false,
+  "nativeNamespaceExists": false,
+  "ourNativeDispatchCount": 0
+}

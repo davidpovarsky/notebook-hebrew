@@ -1,0 +1,73 @@
+{
+  "schema": "NotebookReadOnlyPeerWatch.v1",
+  "owner": "/root/asana_quality_storage",
+  "firstObservedAt": "2026-12-11T08:26:50.945822+00:00",
+  "lastObservedAt": "2026-12-11T08:30:43.147077+00:00",
+  "watchClosedAt": "2026-12-11T08:30:44.729Z",
+  "observationSpanSeconds": 232.202,
+  "configuredMaximumSeconds": 300,
+  "observedIntervalsSeconds": [
+    47.397,
+    134.925,
+    49.88
+  ],
+  "minimum45SecondCadenceConfirmed": true,
+  "sampleCount": 4,
+  "samples": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/callback-native01-preentry-foreign-01/WATCH-01/SAMPLE-01.json",
+      "sha256": "aeafa0b7cd26ea27185f42a031206faf174be98ef5fc3acaf78769911cacf2bf",
+      "at": "2026-12-11T08:26:50.945822+00:00"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/callback-native01-preentry-foreign-01/WATCH-01/SAMPLE-02.json",
+      "sha256": "44e2694674f7f02a571db5ac09c54706cca0ff2d712c173bde4a4e7f4f640b2a",
+      "at": "2026-12-11T08:27:38.342307+00:00"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/callback-native01-preentry-foreign-01/WATCH-01/SAMPLE-03.json",
+      "sha256": "e9c07b1b50e06ee9e9fbb860fc27bb9274dea9430e5c0917cf8ad0657148a39a",
+      "at": "2026-12-11T08:29:53.267790+00:00"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/callback-native01-preentry-foreign-01/WATCH-01/SAMPLE-04.json",
+      "sha256": "b6b6c7288b9abd20a292c402093d91702fb8e987eeb93232650304fd0d3140eb",
+      "at": "2026-12-11T08:30:43.147077+00:00"
+    }
+  ],
+  "twoSampleAbsence": {
+    "first": {
+      "at": "2026-12-11T08:29:53.267790+00:00",
+      "sha256": "e9c07b1b50e06ee9e9fbb860fc27bb9274dea9430e5c0917cf8ad0657148a39a"
+    },
+    "second": {
+      "at": "2026-12-11T08:30:43.147077+00:00",
+      "sha256": "b6b6c7288b9abd20a292c402093d91702fb8e987eeb93232650304fd0d3140eb"
+    },
+    "foreignLocksObserved": false,
+    "foreignOwnerReleaseClaimed": false,
+    "potentialNativeFit": {
+      "requiredDiskBytes": 3355443200,
+      "requiredRAMBytes": 4831838208,
+      "availableRAMRoundedBytes": 9792525434.88
+    }
+  },
+  "finalMemory": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 57%\n",
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 4996.88M  free = 635.12M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-11T08:30:43.227151+00:00",
+    "available": true,
+    "freePercent": 57,
+    "pressure": 1,
+    "swapUsedMiB": 4996.88,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "finalAvailableDiskBytes": 5730091008,
+  "finalActualProducers": [],
+  "allTrackedPIDCount": 8,
+  "allTrackedPGCount": 5,
+  "foreignLocksObserved": false,
+  "foreignSourceOrLeaseReleaseClaimed": false,
+  "ourNativeDispatchCount": 0,
+  "noContinuingWatch": true
+}
