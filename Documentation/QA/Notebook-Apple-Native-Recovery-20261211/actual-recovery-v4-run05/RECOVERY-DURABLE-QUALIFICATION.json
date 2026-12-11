@@ -1,0 +1,42 @@
+{
+  "atUTC": "2026-12-11T12:04:18.025999+00:00",
+  "durableRecoveryOutcome": "ORIGINAL_SDK_FENCE_CONFIRMED",
+  "CLITransportOutcome": "EXIT0_EMPTY_OUTPUT_NO_PROGRESS_OUTPUT_CLAIM",
+  "readbackDiagnostic": "The retained diagnostic ended with AssertionError only because it also required nonempty CLI output. All distinct original durable recovery requirements passed. Its original bytes and false combined flag remain preserved.",
+  "lockedReadbackSHA256": "81402fd27babfd744682f578b61f53c163c72dd1ad0149900792489e0d2baa1d",
+  "physicalClosureSHA256": "ea1be0fd20f65004d3f482850f4cab7a965eeaf46b27be6146073852b350cc93",
+  "runResultSHA256": "2263e09ad7a788bbcef4e5bdcbf6820d6d709bb5191ee3842a4293a551c06e1b",
+  "afterSessionSHA256": "d2a348e6f69ebb7164af0bf551fa911b7ee34e904996baeab93c69bead640da3",
+  "originalDurableChecks": {
+    "stableSession": true,
+    "onlyRecoveryFieldsChanged": true,
+    "sameSessionID": true,
+    "expectedEpoch10": true,
+    "waitingNext": true,
+    "batch6": true,
+    "claimAbsent": true,
+    "committedSetPreserved": true,
+    "receiptDictionariesPreserved": true,
+    "manifestAndRevisionPreserved": true,
+    "stateBytesPreserved": true,
+    "fiveFilesPreserved": true,
+    "configurationPreserved": true,
+    "sourceScopePreserved": true,
+    "nativeExit0": true
+  },
+  "expectedTransition": {
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "leaseEpochBefore": 9,
+    "leaseEpochAfter": 10,
+    "batchNumber": 6,
+    "status": "waitingNext",
+    "claimAbsent": true,
+    "twoCommittedReceiptsPreserved": true,
+    "stateBytesPreserved": true,
+    "fiveFilesPreserved": true,
+    "configurationPreserved": true
+  },
+  "noNewImportOrACK": true,
+  "nativeInvocations": 1,
+  "noRetryOrSuccessor": true
+}
