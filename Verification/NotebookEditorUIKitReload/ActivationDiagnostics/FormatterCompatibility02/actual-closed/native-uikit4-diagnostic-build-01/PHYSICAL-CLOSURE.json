@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-11T22:07:03.752639+00:00",
+  "closed": true,
+  "rootAgentID": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "sourceSHA": "b217c10a4acd15872ddae4498ef7e54b213fdf63",
+  "phase": "build",
+  "resultSHA256": "735481ca1bca527c1e6320827d9a4daa10d824ba5a0653fe1b5777172e1b10fd",
+  "actualStatus": "FAILED; original Xcode natural65 on exactly two diagnostic-only NSStringFromCGRect calls",
+  "knownPIDs": [
+    31496,
+    31502,
+    31510,
+    31546,
+    31549
+  ],
+  "knownGroups": [
+    31502,
+    31510,
+    31546
+  ],
+  "absenceSamples": [
+    {
+      "at": "2026-12-11T22:07:01.103908+00:00",
+      "knownPIDs": [
+        31496,
+        31502,
+        31510,
+        31546,
+        31549
+      ],
+      "recordedGroups": [
+        31502,
+        31510,
+        31546
+      ],
+      "remaining": []
+    },
+    {
+      "at": "2026-12-11T22:07:02.461964+00:00",
+      "knownPIDs": [
+        31496,
+        31502,
+        31510,
+        31546,
+        31549
+      ],
+      "recordedGroups": [
+        31502,
+        31510,
+        31546
+      ],
+      "remaining": []
+    }
+  ],
+  "originalOwnedPhases": [
+    {
+      "phase": "build",
+      "exitSHA256": "cae176deb3043427db15afa8bd06c33077b33125b197340e9acedd073d31cd58"
+    },
+    {
+      "phase": "retain-uikit4-products",
+      "exitSHA256": "edab9587d6379580b146c2ca8683e320d27b8b989d60fa3bcb61fe837903165a"
+    }
+  ],
+  "originalLocksFree": [
+    "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/native-operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/f7bdb7b3b59d19a81d4d1cfe.workspace.lock",
+    "/Users/m1/.local/state/mac-storage/locks/40468b72adab42877bc28607.lock",
+    "/Users/m1/.local/state/mac-storage/locks/e4c21eb7ee12213e52f381db.packages.lock"
+  ],
+  "sourceFiles": 436,
+  "sourceMismatches": [],
+  "checkoutsSHA256": "8eec3202e4a1f95e33b34a3316351492e3bf1015f4e9814c793928dd9b980924",
+  "cacheSHA256": "079bc6119ecaa0834db014baeb434348918396a5fd34031e23b95bf786f884fa",
+  "leaseState": "finished",
+  "leaseSHA256": "cbb353ab08d3531204c8d0c7584f6ce93f8addbea907232db754f71446a0f30e",
+  "historicalProductsPreserved": [
+    {
+      "path": "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/historical-uikit3-accepted-49242/Products",
+      "members": 301,
+      "manifestSHA256": "782a4c7338a58a244dd7f962a7a70b91b48583adbfd6558542b5989bcd8d86d4"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/historical-uikit4-8a06-native01/Products",
+      "members": 301,
+      "manifestSHA256": "2ffc4440aea98d80fc0e7c5f8555b508a7067e93862442529779c130678322e1"
+    }
+  ],
+  "currentDerivedProducts": "Retained partial build output; no new BFT/native acceptance claimed.",
+  "originalFourPinsUnchanged": true,
+  "nativeCasesExecuted": 0,
+  "returnedForecast": {
+    "totalOwnNEWBytes": 536870912,
+    "remainingOwnNEWBytes": 289828864,
+    "ownRAMNeedGiB": 3.0
+  },
+  "custodyScope": "Recorded original BFT/retention/entry PIDs and recorded private groups, plus lease Xcode child PID. No invented unrecorded group or global descendant claim.",
+  "noAutomaticSuccessor": true,
+  "freeDiskBytes": 5307559936
+}

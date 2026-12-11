@@ -1,0 +1,27 @@
+{
+  "sourceSHA": "5e87016656bd9c9bd7e0825cd4ed1e0d576c3d1b",
+  "treeSHA": "83628dbf5925db798c65e81a12fc81a89d53c599",
+  "parentSHA": "6b6d92b206a0c8452a92f8d823907b7ceecac8fe",
+  "preimageSHA256": "45de1c6bb382cc0ab5e02a919e92cd370222a35560bc07c95a5df5e1a45e0dcb",
+  "fixtureSHA256": "07220167831c6c3830f573d5ada57de4336f726f6d8fbc86d2c2cb672a985609",
+  "diffSHA256": "a2ca4eecbea9e4a833580935a29711aee502819b78d781c9d84f42d920eae836",
+  "exactReversalToOriginal": true,
+  "changedPaths": [
+    "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift"
+  ],
+  "replacements": [
+    [
+      "NSStringFromCGRect(frame)",
+      "NSCoder.string(for: frame)"
+    ],
+    [
+      "NSStringFromCGRect(window.frame)",
+      "NSCoder.string(for: window.frame)"
+    ]
+  ],
+  "basis": "Actual original Xcode27.0 build65 reports replacement NSCoder.string(for:) at exactly lines163 and216. No test body/action/selector/5s/lifecycle assertion or product source change.",
+  "failedBFTSHA256": "735481ca1bca527c1e6320827d9a4daa10d824ba5a0653fe1b5777172e1b10fd",
+  "failedBFTPhysicalSHA256": "d86f8b36bc1e23ef2e72a9db998aa242c2b6b88c4cd9e9fb1192407ac23ec1e7",
+  "nativeStatus": "NOT_RUN",
+  "workingTreeClean": true
+}

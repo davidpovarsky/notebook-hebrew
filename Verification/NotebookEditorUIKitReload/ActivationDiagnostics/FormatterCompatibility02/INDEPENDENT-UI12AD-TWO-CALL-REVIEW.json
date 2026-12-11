@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-11T22:13:13.273757+00:00",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "status": "SOURCE_CLEAR_TWO_DIAGNOSTIC_FORMATTER_CALLS_ONLY",
+  "commit": "5e87016656bd9c9bd7e0825cd4ed1e0d576c3d1b",
+  "fixturePath": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+  "fixtureSHA256": "07220167831c6c3830f573d5ada57de4336f726f6d8fbc86d2c2cb672a985609",
+  "diffSHA256": "a2ca4eecbea9e4a833580935a29711aee502819b78d781c9d84f42d920eae836",
+  "reverseExactlyMatchesAcceptedDiagnostic45de": true,
+  "changes": [
+    "failure diagnostic identifier-hit frame formatting: NSStringFromCGRect(frame) -> NSCoder.string(for: frame)",
+    "failure diagnostic owned-window frame formatting: NSStringFromCGRect(window.frame) -> NSCoder.string(for: window.frame)"
+  ],
+  "unchanged": [
+    "all test methods and assertions",
+    "original accessibility eligibility/exact-one match",
+    "original accessibilityActivate action",
+    "five-second wait",
+    "owner predicates and bounded diagnostic cap",
+    "product implementation"
+  ],
+  "limitations": [
+    "Source-scope review only; no compiler/native acceptance inferred.",
+    "Earlier actual BFT7354 unavailable formatter failure remains historical evidence."
+  ],
+  "reviewerTests": 0,
+  "reviewerMacActions": 0
+}

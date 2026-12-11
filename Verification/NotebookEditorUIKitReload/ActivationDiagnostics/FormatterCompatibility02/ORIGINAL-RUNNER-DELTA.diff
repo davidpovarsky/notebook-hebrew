@@ -1,0 +1,85 @@
+--- original6fd/run_uikit4.py
++++ format02/run_uikit4.py
+@@ -25,12 +25,14 @@
+ import traceback
+ 
+ ROOT = Path('/Users/m1/builds/notebook-editor-uikit-5d1c1ec6')
+-CONTROL = ROOT / 'native-uikit4-diagnostic'
+-SOURCE_SHA = 'b217c10a4acd15872ddae4498ef7e54b213fdf63'
++CONTROL = ROOT / 'native-uikit4-diagnostic-format02'
++SOURCE_SHA = '5e87016656bd9c9bd7e0825cd4ed1e0d576c3d1b'
++RESOLVER_SOURCE_SHA = 'b217c10a4acd15872ddae4498ef7e54b213fdf63'
++RESOLVER_COMPATIBILITY_SHA = '86330e016d970f09be93fcebec8558389cc4bc1ce58974df0c6c90c4041bf86b'
+ PROVIDER_SHA = None  # This SDK-only target has no external managed-provider dependency.
+-MANIFEST_SHA = '07966858ea5d2c44ccac7c6903e517d822b6ffe6a04cb70048c309d5df70fbf0'
++MANIFEST_SHA = 'c8878d8f40c8812b01d26ee02f9ded76f1f18b80a21724aae9af2be0165639ce'
+ LOCK_SHA = '35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660'
+-EXPECTED_SHA = '5520eb35e00352bf5732ea09cde4989d8ae236f046462b3fa66740819f621d49'
++EXPECTED_SHA = 'ec88eeba9d502c815d03749912350053b4adb754e492d6bd26f509c696530039'
+ ROOT_AGENT = 'agent-be124d18093f4c47ba0bcb1781de807a'
+ PROFILE = 'ios27-Debug-EditorSDKUIKit2-5d1c1ec6'
+ PACKAGE_KEY = 'e4c21eb7ee12213e52f381db'
+@@ -304,7 +306,7 @@
+ 
+ 
+ def verify_source():
+-    assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD4-DIAGNOSTIC.json') == MANIFEST_SHA
++    assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD4-FORMAT02.json') == MANIFEST_SHA
+     value = source_snapshot(ROOT, MANIFEST)
+     assert value['entryCount'] == 436 and not value['mismatches'], value['mismatches']
+     assert sha(BASELINE) == sha(PROJECT_LOCK) == LOCK_SHA
+@@ -349,15 +351,39 @@
+     folder = phase_path(phase, attempt)
+     result_path = folder / 'RESULT.json'
+     result = json.loads(result_path.read_text())
+-    assert result['sourceSHA'] == SOURCE_SHA and result['phase'] == phase
++    expected_source = SOURCE_SHA
++    compatibility = None
++    if phase == 'resolve':
++        compatibility_path = CONTROL / 'RESOLVER-COMPATIBILITY.json'
++        assert sha(compatibility_path) == RESOLVER_COMPATIBILITY_SHA
++        compatibility = json.loads(compatibility_path.read_text())
++        assert compatibility['sourceSHA'] == SOURCE_SHA
++        assert compatibility['resolverSourceSHA'] == RESOLVER_SOURCE_SHA
++        assert attempt == compatibility['resolverAttempt'] == 1
++        assert accepted_status == 'PASS_STRICT_GRAPH'
++        assert sha(result_path) == compatibility['resolverResultSHA256']
++        assert sha(CONTROL / 'STORAGE-PLAN.json') == compatibility['planSHA256']
++        assert compatibility['currentManifestSHA256'] == MANIFEST_SHA
++        for row in compatibility['unchangedGraphInputs']:
++            assert sha(ROOT / row['path']) == row['sha256']
++        expected_source = RESOLVER_SOURCE_SHA
++    assert result['sourceSHA'] == expected_source and result['phase'] == phase
+     assert result['status'] == accepted_status
+     closure_path = folder / 'PHYSICAL-CLOSURE.json'
+     closure = json.loads(closure_path.read_text())
+     assert closure['closed'] is True and closure['rootAgentID'] == ROOT_AGENT
+-    assert closure['sourceSHA'] == SOURCE_SHA and closure['phase'] == phase
++    assert closure['sourceSHA'] == expected_source and closure['phase'] == phase
+     assert closure['resultSHA256'] == sha(result_path)
+-    return result, {'result': str(result_path), 'resultSHA256': sha(result_path),
+-                    'physicalClosure': str(closure_path), 'closureSHA256': sha(closure_path)}
++    if compatibility is not None:
++        assert sha(closure_path) == compatibility['resolverClosureSHA256']
++    receipt = {'result': str(result_path), 'resultSHA256': sha(result_path),
++               'physicalClosure': str(closure_path), 'closureSHA256': sha(closure_path)}
++    if compatibility is not None:
++        receipt['dependencyOnlyCompatibility'] = {'path': str(compatibility_path),
++                                                'sha256': RESOLVER_COMPATIBILITY_SHA,
++                                                'historicalSourceSHA': RESOLVER_SOURCE_SHA,
++                                                'currentSourceSHA': SOURCE_SHA}
++    return result, receipt
+ 
+ 
+ def strict_command(plan, forecast, action):
+@@ -677,8 +703,8 @@
+         assert result['xcode'] == 'Xcode 27.0\nBuild version 27A266a'
+         contract = json.loads((CONTROL / 'CONTRACT.json').read_text())
+         assert contract['runnerSHA256'] == sha(__file__) and contract['sourceSHA'] == SOURCE_SHA
+-        assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD4-DIAGNOSTIC.json') == MANIFEST_SHA
+-        MANIFEST = json.loads((ROOT / 'SOURCE-MANIFEST-RELOAD4-DIAGNOSTIC.json').read_text())
++        assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD4-FORMAT02.json') == MANIFEST_SHA
++        MANIFEST = json.loads((ROOT / 'SOURCE-MANIFEST-RELOAD4-FORMAT02.json').read_text())
+         assert MANIFEST['notebookSHA'] == SOURCE_SHA and MANIFEST['providerSHA'] == PROVIDER_SHA
+         assert len(MANIFEST['files']) == len({entry['path'] for entry in MANIFEST['files']}) == 436
+         save('SOURCE-BEFORE.json', verify_source())
