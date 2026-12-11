@@ -2,7 +2,11 @@
 
 ## Status and purpose
 
-This recovered operational consumer has executed three native observation attempts on Mac2 and one on Mac1. They are physically closed and provide **no Sidebar gap acceptance**: native Cmd-K reached the original palette twice, then focus qualification failed before typing; the third Mac2 attempt and first Mac1 attempt stopped before any input when the preserved joint RAM budget was no longer available. Production code is unchanged. See `RECOVERY-RESULTS.json` for actual per-attempt sources, errors, actions, resource samples and physical closure hashes. The original image shows a gap between 995 and 996; that is evidence to investigate, not a proven source defect.
+The recovered observer has completed three Mac2 attempts and five Mac1 attempts. They remain physically closed and provide **no Sidebar gap acceptance**. The real Mac1 attempt04 qualified the exact original native placeholder, typed the target, read the complete native body and captured screenshots; its first wheel event produced no measured Sidebar movement. Attempt05 executed Cmd-K/query/Return, then correctly rejected a body read spanning the window title transition. It dispatched no mouse-move or wheel event.
+
+The current reviewed title-readiness correction waits for the target title inside the unchanged original 20-second body-observation budget, then retains full before/after authority equality. It is source-qualified and has not yet been staged or executed on Mac. See [native05/README.md](native05/README.md), its exact review and raw-evidence custody. The wheel prelude remains an unqualified native experiment. Production code is unchanged.
+
+Historical recovery records below retain their original attempt-specific observations. Current finite execution uses the original 330-second controller, 0.5 GiB owned RSS ceiling and 0.25 GiB new-disk allowance, joined with freshly observed peer/OS needs; no historical peer reservation remains active after proven physical closure.
 
 The parent source is `f0b1de974750e5430bdfc747a3568e60aaba4f57`. Earlier inspection/reproduction documentation is committed at `7c81f8c1e93c616d0ccfefe66d76d9b4b1809fa1`. The actual cold-990 screenshot SHA256 is `961cb42c34a121585156f5f6cc4874aaefd712fc298f2b26bff7e6d7a4a34518`. Its historical PID/window are not current authority.
 

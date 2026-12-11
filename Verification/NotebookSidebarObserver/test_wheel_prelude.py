@@ -109,5 +109,35 @@ class WheelPreludeTests(unittest.TestCase):
         self.assertNotEqual(result["cursorBefore"], result["cursorAfterWheel"])
 
 
+class WheelDispatchReceiptTests(unittest.TestCase):
+    def test_failed_partial_child_is_recorded_before_failure_and_never_replayed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            value = object.__new__(observer.SidebarObserver)
+            value.pid = 730001
+            value.plan = {"processBirth": {"seconds": 100, "microseconds": 200}}
+            value.attempt = Path(directory)
+            value.state = lambda: None
+            value.check = lambda: None
+            value.actions = []
+            events = []
+            value.event = lambda name, status, **fields: events.append((name, status, fields))
+            partial = json.dumps({"status": "REFUSED_OR_PARTIAL_DISPATCH",
+                                  "returnedPosts": ["mouseMoved"],
+                                  "cursorBefore": {"x": 50, "y": 70},
+                                  "cursorAfterPrelude": {"x": 51, "y": 70}})
+            value.run = Mock(return_value={"rc": 1, "out": partial, "err": "cursor guard"})
+            geometry = {"globalWheelPoint": {"x": 445, "y": 455.5}}
+            with self.assertRaisesRegex(AssertionError, "full dispatch receipt retained"):
+                value.wheel("native-wheel-away", geometry, 8)
+            value.run.assert_called_once()
+            self.assertEqual(value.run.call_args.kwargs, {"timeout": 6, "check": False})
+            self.assertEqual(events[-1][1], "DISPATCH_RETURNED")
+            self.assertEqual(events[-1][2]["result"], {"rc": 1, "out": partial, "err": "cursor guard"})
+            self.assertFalse(events[-1][2]["acceptanceClaim"])
+            with self.assertRaises(AssertionError):
+                value.dispatch_once("native-wheel-away", value.run)
+            self.assertEqual(value.run.call_count, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

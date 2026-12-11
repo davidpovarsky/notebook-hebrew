@@ -1,0 +1,83 @@
+{
+  "schema": "NotebookSidebarObservationResult.v1",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "state": "OBSERVATION_FAILED_NO_PRODUCT_CAUSE_CLAIM",
+  "startedAt": "2026-12-11T04:01:38.694089+00:00",
+  "cyclesPlanned": 1,
+  "nativeAcceptanceClaim": false,
+  "gapCause": "OPEN_OBSERVED_NOT_YET_REPRODUCED",
+  "appLaunchesByController": 0,
+  "documentEditsOrSavesByController": 0,
+  "originalCommandFileWritten": false,
+  "appPhysicalClosure": "ROOT_OWNS_HANDOFF_AND_CLOSURE",
+  "route": "Original Sentinel -> launchctl asuser501 -> sudo m1",
+  "frozenRecoverySHA256": "f2663e2abb31df122a83963c9eecd3dd6edbf735a7a2e7b387390b83f5968890",
+  "qualifiedReadinessRunnerSHA256": "603320c68ead818b5ec83585c268923672d4ce5144354cbc19ef4f9032119eec",
+  "nativeBodySelector": "Original structural window 1/text area path",
+  "directAXWindowIDBindingClaim": false,
+  "error": "AssertionError('Owned window changed during original native read')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/runner/observe_sidebar.py\", line 744, in execute\n    first = self.capture(\"native-baseline-1\")\n  File \"/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/runner/observe_sidebar.py\", line 692, in capture\n    self.confirm_target(label + \"-body-before\")\n  File \"/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/runner/observe_sidebar.py\", line 682, in confirm_target\n    self.wait_text(self.expected, label, seconds=20)\n  File \"/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/runner/original_recovery.py\", line 221, in wait_text\n    r = self.ax_text(timeout=child_timeout)\n  File \"/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/runner/observe_sidebar.py\", line 660, in ax_text\n    require_same_native_authority(before, after)\n  File \"/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/runner/observe_sidebar.py\", line 105, in require_same_native_authority\n    assert before[\"window\"] == after[\"window\"], \"Owned window changed during original native read\"\nAssertionError: Owned window changed during original native read\n",
+  "actionsDispatched": [
+    "native-cmd-k",
+    "native-type-query",
+    "native-return"
+  ],
+  "captures": [],
+  "diagnosticScreenshot": {
+    "path": "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/attempt-05/diagnostic-failure-unqualified.png",
+    "sha256": "113cac8aad5b6ef0403e4ae0ff08f38715e3d31db8ed05ff43f804c97922672d",
+    "nativeBodyOrGapAcceptance": false,
+    "state": {
+      "process": {
+        "pid": 95413,
+        "bundle": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+        "executable": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-from-mac2-01/verified/Notebook.app/Contents/MacOS/Notebook",
+        "hidden": false,
+        "frontmostPID": 95413,
+        "windows": [
+          {
+            "kCGWindowName": "LOCAL-000990",
+            "kCGWindowLayer": 0,
+            "kCGWindowMemoryUsage": 2432,
+            "kCGWindowIsOnscreen": true,
+            "kCGWindowSharingState": 1,
+            "kCGWindowOwnerPID": 95413,
+            "kCGWindowOwnerName": "מחברת",
+            "kCGWindowNumber": 5345,
+            "kCGWindowStoreType": 1,
+            "kCGWindowBounds": {
+              "X": 320,
+              "Height": 820,
+              "Y": 101,
+              "Width": 1280
+            },
+            "kCGWindowAlpha": 1
+          }
+        ]
+      },
+      "identity": {
+        "pid": 95413,
+        "ppid": 1,
+        "pgid": 95413,
+        "birth": [
+          1796961696,
+          77609
+        ]
+      },
+      "window": {
+        "id": 5345,
+        "title": "LOCAL-000990",
+        "bounds": {
+          "x": 320,
+          "y": 101,
+          "width": 1280,
+          "height": 820
+        }
+      }
+    }
+  },
+  "sourcePayloadAndAppUnchangedBeforeRootClosure": true,
+  "ownedChildGroupsAbsent": true,
+  "childReceiptTrackingErrors": [],
+  "endedAt": "2026-12-11T04:01:46.579265+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-11T04:10:21.849419+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "decision": "ACCEPTED_SOURCE_ONLY_CONDITIONAL_NATIVE",
+  "diffSHA256": "1da2408185728a18bce455a7aec1b7fa8fddcdcd2844aa6379c85c2bd6ccc98a",
+  "observerSHA256": "e1e083c6974b3f6615c4eed8c3dd006e99073313f258bfab64f5be426d63a1c2",
+  "originalSHA256": "f2663e2abb31df122a83963c9eecd3dd6edbf735a7a2e7b387390b83f5968890",
+  "reviewed": [
+    "Exact9line diff",
+    "Original wait_text and ax_text",
+    "Current state,run,structural/same-native authority,ax_text,confirm_target",
+    "Three new regression test bodies"
+  ],
+  "reasoning": [
+    "Readiness deferral occurs after original current bundle/executable/PID,birth,foreground,singlewindowID,bounds validation.",
+    "rc1 with empty output and explicit no native body cannot satisfy original wait_text success; no body output or acceptance is fabricated.",
+    "Original min(globaldeadline,20s) outer budget and min(6s,remaining) observation budget are not renewed.",
+    "Original fullbody read and complete before-after native authority equality remain required after title readiness, including fatal in-read title/identity/bounds changes.",
+    "Only readonly readiness observations can repeat; no input replay or synthetic body path added."
+  ],
+  "actionsPerformed": "GCP source reads only; no new tests, Mac calls, GUI input, or production edits for this review.",
+  "qualificationCountNote": "Owner reports17 qualification invocations/12distinct tests (3new+9legacy with5duplicate explicit selections); import-only fixture correction makes future discovery3. Reviewer did not rerun or recalculate this as new acceptance.",
+  "nativeAcceptance": "NOT_RUN_FOR_THIS_PATCH"
+}

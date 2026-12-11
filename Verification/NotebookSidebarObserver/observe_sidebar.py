@@ -653,6 +653,15 @@ class SidebarObserver:
             before = self.state()
             require_single_structural_window(before)
             receipt["before"] = before
+            if before["window"]["title"] != TARGET:
+                # The original 20-second wait_text loop alone may retry this
+                # read-only readiness observation. Never read or accept a body
+                # while the owned Return navigation still has its old title.
+                assert time.monotonic() < self.observation_deadline
+                receipt["bodyReadDeferred"] = "TARGET_WINDOW_TITLE_NOT_READY"
+                receipt["nativeBodyReadExecuted"] = False
+                return {"rc": 1, "out": "", "err": "TARGET_WINDOW_TITLE_NOT_READY",
+                        "nativeBodyReadExecuted": False}
             original = ORIGINAL.Recovery.ax_text(self, timeout=timeout)
             receipt["originalResult"] = original
             after = self.state()
@@ -721,8 +730,10 @@ class SidebarObserver:
                    "point": geometry["globalWheelPoint"], "amount": amount}
         path = self.attempt / (name + "-request.json")
         save_once(path, request)
-        return self.dispatch_once(name, lambda: self.run(
-            ["/usr/bin/python3", str(Path(__file__).resolve()), "--wheel", str(path)], timeout=6))
+        result = self.dispatch_once(name, lambda: self.run(
+            ["/usr/bin/python3", str(Path(__file__).resolve()), "--wheel", str(path)], timeout=6, check=False))
+        assert result["rc"] == 0, "Native wheel child failed; full dispatch receipt retained"
+        return result
 
     def execute(self):
         try:
