@@ -1,0 +1,9 @@
+# Actual source03 canonical-object completion and remaining private cache rebind
+
+The single actual phase ran at18:23:48–18:24:12UTC and transmitted235,218,620 exact bytes. Four canonical pack/index files were received, verified and published once. The unchanged full git fsck --connectivity-only --no-reflogs exited0. Genuine selected57f HEAD, original710/config/pins/donor checks then passed before mac-storage returned its actual plan: joba91c58bffefd76a0164b27c3, package7395facf8adaf75d2e6598e8, workspace lockbba6792006962f1e03fb4d80.workspace.lock.
+
+Overall RESULT8bf4d66f is FAILED because the next original cache rebind attempted to open its first copied readonly0444 alternates file for writing. No GET, build, app or publication followed. Previous source-stage failure9b506 remains unchanged. Original all710/source/Git metadata did not change. The private independent cache copy is preserved for precise continuation, not repeated.
+
+ActualfullMacclosureaaf2f5d9 observed26PIDs/25groups absent twice and both original phase locks free. PairedGCPclosureb68797b6 returned the source-phase scope. No foreign process was signalled. The exact18:30 read1a7de8a9 proves all five target alternates are0444/UID501/nlink1 with501-owned0755 parents, original donor hashes and distinct inodes. The cache data is known; no general permission or ownership changes are needed.
+
+The prepared continuation modifies only the owner-write bit of those five actual private file identities, invokes the original internal path rebind and restores0444 in finally. It preserves failed receipts and every donor/shared-package byte. Actual fsck0 is reused only with fresh exact source/object custody; the original downstream five-pin, clean-status, independent-inode and receipt checks remain mandatory. No runtime success is claimed for this preparation.
