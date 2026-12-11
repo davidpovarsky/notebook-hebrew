@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "fixtureID": "F-RICH",
+  "status": "HTML_INPUT_PREPARED_NATIVE_NOTES_MATERIALIZATION_AND_EXPORT_PENDING",
+  "preparedAtUTC": "2026-12-11T15:59:12.228673+00:00",
+  "preparedBy": "/root/asana_quality_storage",
+  "sourceSpecification": {
+    "repositoryPath": "Documentation/QA/Notebook-Acceptance-20261210/fixture-specification.json",
+    "availableAtCommit": "9e4dec90dca5708c2735d9a0338cfbba1c2fe834",
+    "sha256": "8e1db10d68b2110de45a0a65e3e9598782fe86529ce09fb6e323c35b9fbe9cdc",
+    "recipeVerbatim": "Title עשיר / Rich. Heading1, bold, italic, underline, ordered and unordered list, URL https://example.invalid/qa, and 3×3 table with header עברית|English|מספר and cells א|one|1, ב|two|2. Separate Hebrew/English/niqqud/emoji and mixed 12:34 paragraphs.",
+    "expectedVerbatim": "Exact text and table cell ordering; captured WebArchive remains byte-identical; each style/layout assessed visually.",
+    "namespaceTemplate": "NSQ-20261210-{runId}"
+  },
+  "html": {
+    "path": "rich-mixed-direction.html",
+    "bytes": 966,
+    "sha256": "f9b9ab37f32687d775a47acd4157d3e1eba1feb0ec787bde23383669bcad3866",
+    "encoding": "UTF-8 without BOM",
+    "plannedTitle": "עשיר / Rich"
+  },
+  "fixedRecipeValues": {
+    "tableRowsIncludingHeader": [
+      [
+        "עברית",
+        "English",
+        "מספר"
+      ],
+      [
+        "א",
+        "one",
+        "1"
+      ],
+      [
+        "ב",
+        "two",
+        "2"
+      ]
+    ],
+    "tableShape": "3 rows including header × 3 columns",
+    "URL": "https://example.invalid/qa",
+    "mixedNumericToken": "12:34",
+    "styles": [
+      "Heading1",
+      "bold",
+      "italic",
+      "underline"
+    ],
+    "lists": [
+      "ordered",
+      "unordered"
+    ]
+  },
+  "materializationChoices": {
+    "qualification": "The specification prescribes features and fixed table/link/title values, not a complete byte-level body. These minimal concrete sample strings materialize unspecified text; they do not add acceptance criteria.",
+    "heading1": "The exact prescribed title is the h1 content.",
+    "styleSampleWords": [
+      "bold",
+      "italic",
+      "underline"
+    ],
+    "listItemText": [
+      "item A",
+      "פריט ב"
+    ],
+    "listItemProvenance": "Both strings are copied from sourceSpecification.noteBodyTemplate; both ordered and unordered lists use them.",
+    "separateParagraphs": [
+      {
+        "kind": "Hebrew",
+        "text": "עברית"
+      },
+      {
+        "kind": "English",
+        "text": "English"
+      },
+      {
+        "kind": "niqqud",
+        "text": "נִקּוּד"
+      },
+      {
+        "kind": "emoji",
+        "text": "🙂"
+      },
+      {
+        "kind": "mixed",
+        "text": "עברית / English 12:34"
+      }
+    ],
+    "niqqudAndEmoji": "The original recipe does not prescribe a particular niqqud word or emoji code point; these are fixed input choices for later native readback, not recovered historical Apple Notes content.",
+    "unicode": "Original UTF-8 values are written as shown, with no normalization step."
+  },
+  "sourceNotesCreated": 0,
+  "actualSourceIDs": [],
+  "actualAccountID": null,
+  "actualFolderID": null,
+  "assignedNamespace": null,
+  "actualCapturedWebArchive": null,
+  "actualNativeReadback": null,
+  "nativeSetupOwner": "/root/apple_notes_sync",
+  "nativeAcceptance": "NOT_RUN; no source-fidelity or Apple Notes feature-preservation claim before actual materialization/export/readback.",
+  "originalBinaryReferences": {
+    "manifestPath": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/MANIFEST.json",
+    "manifestSHA256": "129e741303f5a5471f2e0bbe3b014915e493be31540a73f74745ee3b2c8402cd",
+    "fileCount": 26,
+    "totalBytes": 5897,
+    "copiedOrRegenerated": false,
+    "AppleNotesSourceStatus": "Existing local generated inputs only; attachment/source IDs are not assigned by this manifest.",
+    "files": [
+      {
+        "fixture": "F-PNG",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-PNG/four-quadrants.png",
+        "bytes": 162,
+        "sha256": "160fcb9dc5f153090f84d1da8fb7b43a6f720045ea40f59b804b07b46678683a"
+      },
+      {
+        "fixture": "F-PDF3",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-PDF3/three-pages.pdf",
+        "bytes": 1444,
+        "sha256": "489a2ece2b61c1704e21297167e9f079c027b9a410e4b80e05e92fd619cf00db"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A01.png",
+        "bytes": 175,
+        "sha256": "ec5ba3096bffe52f4fc0bd137d274528e41f68588be95c0ed7159fd25d48f413"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A02.png",
+        "bytes": 180,
+        "sha256": "52337214fffb1cfb3c47e0051b0bc3c19337e98b70e4ddc411f99efc8e771d0d"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A03.png",
+        "bytes": 180,
+        "sha256": "6b437de8b8a802ce516835fb79199fe7725dd855efc3f7f78cc226e0b28f266d"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A04.png",
+        "bytes": 181,
+        "sha256": "c1dd39bb5036db840bb061b3e90f0d4fe6c5fdb8514153c461872c66dcb8d1ff"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A05.png",
+        "bytes": 176,
+        "sha256": "79dbe4653bcf8b97644c932098ed8b5e8a74b847d6e180bc70b0dfa30c38c4e3"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A06.png",
+        "bytes": 182,
+        "sha256": "d55d70f07583d5db85033958ff5c3c971ebe5b890a1cc7322ee8276137fb4d5d"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A07.png",
+        "bytes": 179,
+        "sha256": "c6ba81ed8cfdd49b586ae2330761535f1667704e6734bd623007200e281f5c54"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A08.png",
+        "bytes": 182,
+        "sha256": "400c70fa8f38bf04423b5964b0b1c17ddda3d01565073726ec2d522319516bd9"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A09.png",
+        "bytes": 177,
+        "sha256": "d8c7ae6786f5c7d5157249e45f5e0904a31f8d5e2f96c05ef7361a5297666e1c"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A10.png",
+        "bytes": 182,
+        "sha256": "a556f288729fed96feb55513ad97682c33ffa8b5686d189af47f1653c3cb171e"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A11.png",
+        "bytes": 179,
+        "sha256": "95fb6d7073db3f53730ea1294c4ddd2085e05e86c9cd11d9fc265c52791b5af7"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A12.png",
+        "bytes": 181,
+        "sha256": "de9d9abd9ac951de1f365521255225bb2f434bb0dd85c0056aca5f88884a068a"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A13.png",
+        "bytes": 177,
+        "sha256": "daeb2edfaac2569a1fb1b434d9cbf86cffd48b9516c59438ef620a1f83886c44"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A14.png",
+        "bytes": 181,
+        "sha256": "edc33ea9e9c5f39a2c6ea957aa0f1e93df8c18ab071f9f70fb0c7ca139810765"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A15.png",
+        "bytes": 177,
+        "sha256": "7bcfac3f9354f7b5f6efd2ecfa78f58539b9fb0d327a9f2e95bf88426b288e43"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A16.png",
+        "bytes": 177,
+        "sha256": "32efcab4feb51493be4cc99f573dd969be76afed11740396d305a147ebb37dee"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A17.png",
+        "bytes": 177,
+        "sha256": "529df5fe99db0aa23aaf4d0ce4801e0b7e485dc30ee20122ce01b4a76d2f1fa0"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A18.png",
+        "bytes": 177,
+        "sha256": "0ad5aea4ef182e10dde6588287dfe80d3b047ec014143ac87c6b45997e63fdac"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A19.png",
+        "bytes": 179,
+        "sha256": "e1b6c8b2eda9dfec1490c8168238e604b6936c6523ed00494464565b497a0523"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A20.png",
+        "bytes": 178,
+        "sha256": "0d0f62cae6de51c46a9d5ee79777b20fe45ee9f15b3f97116f87b8e4d06d176d"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A21.png",
+        "bytes": 178,
+        "sha256": "4f8e729db6ea0eda9425f645a88aff925fe4c417a6b1dc526eade3ad05e890b4"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A22.png",
+        "bytes": 178,
+        "sha256": "9adcbd13fefc911cb7456cdcda78aef0a4bec0a6b6480d4c4266041b4349b192"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A23.png",
+        "bytes": 179,
+        "sha256": "40372406abd6764aae24cd4446e0e267bfacee90cb04b8756db98feaa3ffa4a0"
+      },
+      {
+        "fixture": "F-ATTACH24",
+        "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/local-fixtures-01/F-ATTACH24/A24.png",
+        "bytes": 179,
+        "sha256": "8f463d41c293647134bbf80491439e465301c486d68db20afe03329c1d26767a"
+      }
+    ]
+  },
+  "preservation": {
+    "originalSpecificationChanged": false,
+    "existingBinaryInputsChanged": false,
+    "completedThreeImportsReplayed": false,
+    "NotesOrLedgerWrites": false,
+    "newTestOrHarness": false,
+    "appOrProductChanges": false
+  }
+}
