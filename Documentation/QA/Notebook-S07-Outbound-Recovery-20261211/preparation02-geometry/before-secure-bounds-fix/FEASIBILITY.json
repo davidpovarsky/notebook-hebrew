@@ -1,0 +1,42 @@
+{
+  "status": "SOURCE_ONLY_CONDITIONAL_FEASIBILITY",
+  "currentEvidence": {
+    "foreignOwnerPID": 80839,
+    "foreignOwner": "coreautha",
+    "window": 5445,
+    "layer": 1000,
+    "bounds": {
+      "X": 830,
+      "Y": 196,
+      "Width": 260,
+      "Height": 301
+    },
+    "frontmostPID": 79088,
+    "AXRole": "AXWindow",
+    "AXSubrole": "AXStandardWindow",
+    "readonlyReceiptSHA256": "3f6968da24d96bc7aa7eebe696dabb5a5e0fb30a4f4dad7107446df50c9eaabb"
+  },
+  "sourceFacts": {
+    "NotebookSceneSHA256": "d83b5252d722be3d03974e556f81641d3bc23cdcbb90a01d49c85bd4187b2afb",
+    "mainDefaultSize": [
+      1280,
+      820
+    ],
+    "SettingsSourceSHA256": "c1603db217e7b4df3c4218eb0e2c80fd2d3c8c84cf9ddd1933b0241994ddf3b8",
+    "nativeSettableMinimumSizeNotAssumed": true,
+    "originalPublicOwnPositionRecipeSHA256": "15a7d366323f7f8fd4f2e5847517f619567afa1841652bb1f8122a177c866017"
+  },
+  "actualAcceptanceStillRequired": [
+    "Normal QA activation and actual global keyboard ownership",
+    "Unobscured title-bar hit for each normal own-window attribute change",
+    "Requested main size actually accepted, then exact main position and original target guards",
+    "Actual Settings position outside every higher visible window",
+    "Original exact one recovery request and confirmation, then two-key removal only"
+  ],
+  "notAuthorizedByThisPacket": [
+    "Any Mac stage/native input",
+    "Foreign dialog action, credential, permission, reset or focus bypass",
+    "Shortcut, Notes write, new claim or consumer"
+  ],
+  "old19_15GrantNotConsumed": true
+}

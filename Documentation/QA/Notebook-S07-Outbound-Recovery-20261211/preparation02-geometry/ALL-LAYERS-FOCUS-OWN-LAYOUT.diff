@@ -1,0 +1,276 @@
+--- reviewed-namespace02/OBSERVE-OWN-UI.py
++++ geometry-candidate/OBSERVE-OWN-UI.py
+@@ -27,9 +27,9 @@
+   raise
+  assert p.returncode==0,(p.returncode,e);return o
+ assert run(['/bin/ps','-p',str(PID),'-o','uid=,comm=']).strip().split(None,1)==['501',str(A/'Contents/MacOS/Notebook')]
+-CG="ObjC.import('CoreGraphics');ObjC.import('AppKit');var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));JSON.stringify({frontmostPID:Number($.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier),windows:a.filter(function(w){return Number(w.kCGWindowLayer)===0;}).map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName,name:Number(w.kCGWindowOwnerPID)==="+str(PID)+"?(w.kCGWindowName||''):'',layer:Number(w.kCGWindowLayer),bounds:w.kCGWindowBounds};})});"
++CG="ObjC.import('CoreGraphics');ObjC.import('AppKit');var d=$.CGDisplayBounds($.CGMainDisplayID());var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));JSON.stringify({frontmostPID:Number($.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier),display:{X:d.origin.x,Y:d.origin.y,Width:d.size.width,Height:d.size.height},windows:a.map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName,name:Number(w.kCGWindowOwnerPID)==="+str(PID)+"?(w.kCGWindowName||''):'',layer:Number(w.kCGWindowLayer),bounds:w.kCGWindowBounds};})});"
+ state=json.loads(run(PRE+['/usr/bin/osascript','-l','JavaScript','-e',CG]))
+-own=[w for w in state['windows']if w['pid']==PID]
++own=[w for w in state['windows']if w['pid']==PID and w['layer']==0]
+ assert own and len(own)<=8,own
+ helper=pathlib.Path(P['nativeHelper']['macPath']);assert hashlib.sha256(helper.read_bytes()).hexdigest()==P['nativeHelper']['sha256']
+ exec(helper.read_text().split('assert socket.gethostname()')[0])
+@@ -88,7 +88,7 @@
+  run(PRE+['/usr/sbin/screencapture','-x','-o','-l',str(item['CG']['number']),str(p)],3)
+  assert p.stat().st_size<=2097152
+  shots.append({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'windowNumber':item['CG']['number']});os.chown(p,501,20)
+-v={'atUTC':now(),'phase':E.name,'sequence':seq,'appPID':PID,'appPath':str(A),'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'frontmostPID':state['frontmostPID'],'windows':out,'focusedAX':focused,'fileMenuAX':fileMenu,'unsettledOwnWindows':observed,'publicOtherWindowGeometry':[w for w in state['windows']if w['pid']!=PID],'screenshots':shots,'observerPID':os.getpid(),'observerPGID':os.getpgrp(),'finishedHelperPIDs':children,'noInput':True,'noContentOrStateChange':True}
++v={'atUTC':now(),'phase':E.name,'sequence':seq,'appPID':PID,'appPath':str(A),'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'frontmostPID':state['frontmostPID'],'windows':out,'focusedAX':focused,'fileMenuAX':fileMenu,'unsettledOwnWindows':observed,'visibleDisplayBounds':state['display'],'publicOtherWindowGeometry':[w for w in state['windows']if w['pid']!=PID],'screenshots':shots,'observerPID':os.getpid(),'observerPGID':os.getpgrp(),'finishedHelperPIDs':children,'noInput':True,'noContentOrStateChange':True}
+ p=E/('UI-OBSERVATION-%02d.json'%seq)
+ with p.open('x')as f:json.dump(v,f,indent=2,ensure_ascii=False);f.write('\n');f.flush();os.fsync(f.fileno())
+ os.chown(p,501,20)
+--- reviewed-namespace02/UI-INPUT.py
++++ geometry-candidate/UI-INPUT.py
+@@ -2,11 +2,12 @@
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='d350123c63c95a07932b589e698a1942e32f06bf45a7f8f6cb47130dd7935199'
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='1eb82330f81acd1dd788fe7ab595804d4f1f32a5c11de4ff29fb377540e03266'
+ # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+-ACTIONS=('expandInbox','selectExistingNote','settings','scrollSettings','resumeInterruptedSend','confirmResumeInterruptedSend','closeSettings')
++LAYOUT_ACTIONS=('resizeMainWindow','positionMainWindow','positionSettingsWindow')
++ACTIONS=('expandInbox','selectExistingNote','settings','scrollSettings','resumeInterruptedSend','confirmResumeInterruptedSend','closeSettings')+LAYOUT_ACTIONS
+ assert req['action']in ACTIONS
+ assert not any(json.loads(p.read_text())['request']['action']==req['action']for p in E.glob('UI-INPUT-*-INTENT.json')),'No repeated action in this finite new-note phase'
+ stateSource=E/'S07-STATE-FENCES.py'
+@@ -37,6 +38,32 @@
+    if ax.geometry(win)==w['bounds']:wins.append(win)
+   except AssertionError:pass
+  assert len(wins)==1 and ax.text(wins[0],'AXRole')=='AXWindow'
++ ax.a.AXUIElementCreateSystemWide.argtypes=[];ax.a.AXUIElementCreateSystemWide.restype=C.c_void_p
++ ax.a.AXUIElementCopyElementAtPosition.argtypes=[C.c_void_p,C.c_float,C.c_float,C.POINTER(C.c_void_p)];ax.a.AXUIElementCopyElementAtPosition.restype=C.c_int
++ ax.a.AXUIElementGetPid.argtypes=[C.c_void_p,C.POINTER(C.c_int)];ax.a.AXUIElementGetPid.restype=C.c_int
++ ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
++ system=ax.hold(ax.a.AXUIElementCreateSystemWide())
++ def element_pid(element):
++  value=C.c_int();ax.limit(element);assert ax.a.AXUIElementGetPid(element,C.byref(value))==0
++  return value.value
++ def exact_keyboard_owner():
++  assert ax.boolean(app,'AXFrontmost')
++  focused_app=ax.copy(system,'AXFocusedApplication');assert element_pid(focused_app)==PID,'No activation bypass of another keyboard owner'
++  focused=ax.copy(focused_app,'AXFocusedUIElement');assert element_pid(focused)==PID and ax.text(focused,'AXRole')!='AXSecureTextField'
++  return {'focusedApplicationPID':PID,'focusedElementPID':PID,'focusedElementRole':ax.text(focused,'AXRole')}
++ def exact_point(point,expected):
++  hit=C.c_void_p();ax.limit(system)
++  assert ax.a.AXUIElementCopyElementAtPosition(system,float(point[0]),float(point[1]),C.byref(hit))==0
++  hit=ax.hold(hit.value);assert element_pid(hit)==PID,'Actual point belongs to a foreign window'
++  assert ax.text(hit,'AXRole')!='AXSecureTextField'
++  chain=[];cursor=hit
++  for depth in range(16):
++   chain.append({'role':ax.text(cursor,'AXRole'),'PID':element_pid(cursor)})
++   assert chain[-1]['PID']==PID
++   if ax.f.CFEqual(cursor,expected):return {'point':list(point),'ancestorChain':chain,'exactTargetAncestor':True}
++   cursor=ax.copy(cursor,'AXParent')
++  raise AssertionError('Point did not resolve to exact current target')
++ exact_keyboard_owner()
+  root=wins[0];node=root
+  ancestry=[(list(),root)]
+  for i in req.get('path',[]):
+@@ -58,6 +85,30 @@
+   assert notes['outgoingLeaseState']=='CLAIMED' and notes['originalExpectedClaim']==P['recovery']['expectedClaim']
+   assert notes['queueOperation']==P['queueOperation'] and notes['configuration']==P['configuration']
+  def exact_label(row,label):return any(row.get(k)==label for k in ('title','description','value'))
++ layout=None
++ if req['action']in LAYOUT_ACTIONS:
++  current_claimed()
++  assert req.get('path',[])==[] and current['role']=='AXWindow'
++  assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root),'Only the normal currently focused own window may be placed'
++  main=P['geometryFocus']['mainTargetBounds']
++  if req['action']in('resizeMainWindow','positionMainWindow'):
++   assert w['name']in('Notebook',P['newNote']['title'])
++   desired=dict(main)
++   if req['action']=='resizeMainWindow':
++    assert (w['bounds']['Width'],w['bounds']['Height'])!=(main['Width'],main['Height'])
++    attr='AXSize';value=[main['Width'],main['Height']]
++   else:
++    assert (w['bounds']['Width'],w['bounds']['Height'])==(main['Width'],main['Height'])
++    attr='AXPosition';value=[main['X'],main['Y']]
++  else:
++   assert w['name']=='Apple Notes Sync'
++   desired={**w['bounds'],**P['geometryFocus']['settingsTargetPosition']}
++   attr='AXPosition';value=[desired['X'],desired['Y']]
++  display=state['display']
++  assert desired['X']>=display['X'] and desired['Y']>=display['Y'] and desired['X']+desired['Width']<=display['X']+display['Width'] and desired['Y']+desired['Height']<=display['Y']+display['Height']
++  ax.a.AXUIElementIsAttributeSettable.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_bool)];ax.a.AXUIElementIsAttributeSettable.restype=C.c_int
++  settable=C.c_bool();ax.limit(root);assert ax.a.AXUIElementIsAttributeSettable(root,ax.string(attr),C.byref(settable))==0 and settable.value
++  layout={'attribute':attr,'value':value,'finalBounds':desired,'display':display,'oneNativeAttributeSet':True}
+  if req['action']=='expandInbox':
+   current_claimed()
+   assert current['role']=='AXRow' and 'Inbox'in textValues and boolean(ax,node,'AXDisclosing')is False
+@@ -124,12 +175,34 @@
+    sheetWindows=[z for z in own if z['number']!=w['number'] and z['pid']==PID and z['bounds']==sheetBounds]
+    assert len(sheetWindows)==1,'Unique live same-PID CG owner of the actual AXSheet ancestor'
+    owningSheetCG=sheetWindows[0];visibleBounds=sheetBounds
+- visibleBefore=[]
++ higher=[]
+  for z in state['windows']:
+   if z['number']==w['number']:break
+   if owningSheetCG is not None and z==owningSheetCG:continue
+-  if intersects(target,z['bounds']):visibleBefore.append(z)
+- assert not visibleBefore,{'targetObscuredBy':visibleBefore}
++  higher.append(z)
++ # All on-screen layers participate, including coreautha layer1000. None is whitelisted.
++ if layout is not None:
++  assert not [z for z in higher if intersects(layout['finalBounds'],z['bounds'])],'Proposed final own bounds intersect a higher visible window'
++  # Window attributes are operated through an actually exposed own title-bar point.
++  # No content action is permitted through the covered portion of the window.
++  candidates=[(w['bounds']['X']+20,w['bounds']['Y']+14),(w['bounds']['X']+w['bounds']['Width']/2,w['bounds']['Y']+14),(w['bounds']['X']+w['bounds']['Width']-20,w['bounds']['Y']+14)]
++  pointProof=None
++  for point in candidates:
++   box={'X':point[0]-1,'Y':point[1]-1,'Width':2,'Height':2}
++   if any(intersects(box,z['bounds'])for z in higher):continue
++   try:pointProof=exact_point(point,root)
++   except AssertionError:continue
++   target=box;break
++  assert pointProof is not None,'No unobscured own title-bar point; no position/focus fallback'
++ else:
++  if req['action']in('expandInbox','selectExistingNote','settings'):
++   assert w['bounds']==P['geometryFocus']['mainTargetBounds'],'Main window must reach its fully unobscured layout first'
++  else:
++   assert all(w['bounds'][k]==v for k,v in P['geometryFocus']['settingsTargetPosition'].items()),'Settings must be normally placed before its controls'
++  visibleBefore=[z for z in higher if intersects(target,z['bounds'])]
++  assert not visibleBefore,{'targetObscuredBy':visibleBefore}
++  point=(target['X']+target['Width']/2,target['Y']+target['Height']/2)
++  pointProof=exact_point(point,node)
+  if True:
+   assert target['X']>=visibleBounds['X'] and target['Y']>=visibleBounds['Y'] and target['X']+target['Width']<=visibleBounds['X']+visibleBounds['Width'] and target['Y']+target['Height']<=visibleBounds['Y']+visibleBounds['Height'],'Target must actually be visible inside its proven own window or attached sheet'
+  if req['action']in('expandInbox','selectExistingNote'):
+@@ -137,8 +210,19 @@
+   ax.a.AXUIElementIsAttributeSettable.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_bool)];ax.a.AXUIElementIsAttributeSettable.restype=C.c_int
+   can=C.c_bool();assert ax.a.AXUIElementIsAttributeSettable(node,ax.string(attr),C.byref(can))==0 and can.value
+ 
+- intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'owningAttachedSheetCG':owningSheetCG,'owningAttachedSheetAXPath':owningSheetPath,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'ordinaryS07UIOnly':True,'expectedOutboundClaim':P['recovery']['expectedClaim'],'noDirectModelOrLedgerWrite':True,'noNativeAppleNotesWrite':True,'noAutomaticRetry':True})
+- if req['action']=='settings':ax.keyboard(43,1048576);code=0
++ intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'owningAttachedSheetCG':owningSheetCG,'owningAttachedSheetAXPath':owningSheetPath,'allVisibleLayerOcclusionChecked':True,'actualPointProof':pointProof,'ownWindowLayout':layout,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'ordinaryS07UIOnly':True,'expectedOutboundClaim':P['recovery']['expectedClaim'],'noDirectModelOrLedgerWrite':True,'noNativeAppleNotesWrite':True,'noAutomaticRetry':True})
++ # Recheck actual keyboard owner and hit after durable intent, immediately before dispatch.
++ assert axleft()>.1
++ keyboardProof=exact_keyboard_owner();dispatchPointProof=exact_point(pointProof['point'],root if layout is not None else node)
++ if layout is not None:
++  class Size(C.Structure):_fields_=[('width',C.c_double),('height',C.c_double)]
++  nativeValue=Size(*layout['value'])if layout['attribute']=='AXSize'else NativeAX.Point(*layout['value'])
++  valueType=2 if layout['attribute']=='AXSize'else 1
++  ax.a.AXValueCreate.argtypes=[C.c_int,C.c_void_p];ax.a.AXValueCreate.restype=C.c_void_p
++  value=ax.hold(ax.a.AXValueCreate(valueType,C.byref(nativeValue)))
++  ax.a.AXUIElementSetAttributeValue.argtypes=[C.c_void_p,C.c_void_p,C.c_void_p];ax.a.AXUIElementSetAttributeValue.restype=C.c_int
++  ax.limit(root);code=ax.a.AXUIElementSetAttributeValue(root,ax.string(layout['attribute']),value)
++ elif req['action']=='settings':ax.keyboard(43,1048576);code=0
+  elif req['action']in('expandInbox','selectExistingNote'):
+   attr='AXDisclosing' if req['action']=='expandInbox'else'AXSelected'
+   ax.limit(node);code=ax.a.AXUIElementSetAttributeValue(node,ax.string(attr),C.c_void_p.in_dll(ax.f,'kCFBooleanTrue'))
+@@ -153,6 +237,6 @@
+  else:
+   ax.limit(node);code=ax.a.AXUIElementPerformAction(node,ax.string('AXPress'))
+ 
+- result=save('UI-INPUT-%02d-RESULT.json'%sequence,{'atUTC':now(),'AXError':code,'intent':intent,'finishedHelperPIDs':children,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'noAutomaticRetry':True,'requiresFreshActualUIObservation':True})
++ result=save('UI-INPUT-%02d-RESULT.json'%sequence,{'atUTC':now(),'AXError':code,'intent':intent,'keyboardOwnerAtDispatch':keyboardProof,'actualPointAtDispatch':dispatchPointProof,'finishedHelperPIDs':children,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'noAutomaticRetry':True,'requiresFreshActualUIObservation':True})
+  assert code==0,result
+  print(json.dumps({'result':result,'action':req['action'],'ordinaryS07UIOnly':True,'noNativeAppleNotesWrite':True}))
+--- reviewed-namespace02/UI-CALL.py
++++ geometry-candidate/UI-CALL.py
+@@ -5,7 +5,7 @@
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'d350123c63c95a07932b589e698a1942e32f06bf45a7f8f6cb47130dd7935199','UI-INPUT.py':'18142ff59eda696742c25ca814bd04c8eacae3f6d2d2c17990f5d3748100e64e'}
++expected={'OBSERVE-OWN-UI.py':'1eb82330f81acd1dd788fe7ab595804d4f1f32a5c11de4ff29fb377540e03266','UI-INPUT.py':'88886ecdc7a2bd0f2aced7bd9d301516ae14a77c79ef11828429ef8bdacfe8e3'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- reviewed-namespace02/UI-PLAN.json
++++ geometry-candidate/UI-PLAN.json
+@@ -1,6 +1,6 @@
+ {
+   "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "status": "SOURCE_PREPARED_NOT_STAGED_NOT_ADMITTED",
++  "status": "SOURCE_CANDIDATE_NOT_STAGED_NOT_ADMITTED; old19:15 grant expired",
+   "appSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+   "appPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app",
+   "normalLaunchArguments": [
+@@ -92,6 +92,7 @@
+   },
+   "route": [
+     "Fresh actual prior physical/claim/lifecycle/zero-candidate receipts, no existing QA app or Shortcuts Privacy window, original resource admission.",
++    "After normal QA activation, require global focused application/element owner=QA and no secure focus. Normally resize/place only its main window to the bounded unobscured left rectangle; after Settings opens, place only that own window left. Each attribute is a separate original input slot; never act on coreautha.",
+     "One normal QA launch; optional current Inbox expansion/selection of the same saved97B note. One Settings shortcut from its actually focused own document.",
+     "Observe notesSync.settings and the unique enabled Resume interrupted send control. One downward public area scroll only if this exact control is actually below the visible viewport.",
+     "Press that recovery control once; inspect actual confirmation title/message/role/geometry. Press only The previous shortcut has ended — resume once, bound to the exact current captured generation+operationIDs.",
+@@ -109,7 +110,7 @@
+   "phase": "qa-s07-outbound-claim-recovery-02",
+   "runnerSHA256": "7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd",
+   "runner": {
+-    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-preparation/RUNNER.py",
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation/RUNNER.py",
+     "sha256": "7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd",
+     "bytes": 13428
+   },
+@@ -135,9 +136,9 @@
+   "maximumNewNote": 0,
+   "maximumQueueCopy": 0,
+   "maximumDirectionBothSelection": 0,
+-  "inputSHA256": "18142ff59eda696742c25ca814bd04c8eacae3f6d2d2c17990f5d3748100e64e",
+-  "wrapperSHA256": "8f28c619ed27193d44ea430657dce3cf015ea3e9b343b0f398030f2fe3597b6e",
+-  "observerSHA256": "d350123c63c95a07932b589e698a1942e32f06bf45a7f8f6cb47130dd7935199",
++  "inputSHA256": "88886ecdc7a2bd0f2aced7bd9d301516ae14a77c79ef11828429ef8bdacfe8e3",
++  "wrapperSHA256": "c75a3af62b87dffb484232319b9c87ddb9487ab28887737a23cbc8e6c3123afb",
++  "observerSHA256": "1eb82330f81acd1dd788fe7ab595804d4f1f32a5c11de4ff29fb377540e03266",
+   "persistenceRequirement": {
+     "minimumSecondsBetweenSavedFileReads": 0.6,
+     "noDirectFileOrModelWrite": true,
+@@ -210,8 +211,8 @@
+     "core": "352de45ef28ba1add98841fddc96bacd6575caf8baf0a9493324963eed659086",
+     "bridge": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5"
+   },
+-  "bindingOnly": true,
+-  "sourceChangeScope": "Namespace/hash bindings and actual prior closure/cancellation receipt prerequisites only. Existing functions, original300/270/30 and16/24/48, target semantics and state transition unchanged.",
++  "bindingOnly": false,
++  "sourceChangeScope": "Focused all-visible-layer occlusion, immediate global keyboard ownership and exact target-point ownership, plus at most one each of normal own-main resize/position and own-Settings position. Original Settings recovery, state predicate, controller300/270/30 and16/24/48 remain unchanged.",
+   "immediateControllerSource": {
+     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/RUNNER.py",
+     "sha256": "3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0"
+@@ -245,6 +246,28 @@
+       "Height": 301
+     },
+     "readonlyReceiptSHA256": "3f6968da24d96bc7aa7eebe696dabb5a5e0fb30a4f4dad7107446df50c9eaabb",
+-    "status": "UNRESOLVED_FOREIGN_AUTHENTICATION; no native entry while obstructing. Fresh root GUI qualification required; no input to this dialog."
++    "status": "Known no-touch layer1000 overlay. No blanket exemption: every actual control and proposed final owned-window bounds must be unobscured. New source review and fresh native admission required."
++  },
++  "geometryFocus": {
++    "mainTargetBounds": {
++      "X": 40,
++      "Y": 100,
++      "Width": 760,
++      "Height": 820
++    },
++    "settingsTargetPosition": {
++      "X": 40,
++      "Y": 100
++    },
++    "maximumOwnResize": 1,
++    "maximumOwnMainPosition": 1,
++    "maximumOwnSettingsPosition": 1,
++    "allNativeAttributeActionsCountWithinOriginal16Inputs": true,
++    "allOnScreenLayersBlockIntersectingTargets": true,
++    "immediateGlobalFocusedApplicationAndElementMustBeQA": true,
++    "exactPointPIDAndAncestorMustBeReviewedTarget": true,
++    "noForeignAuthenticationOrSecureInput": true,
++    "minSizeIsNotAssumed": "Only actual AXIsAttributeSettable and subsequent native geometry can qualify the requested layout. Refusal or clamping stops; no fallback.",
++    "displayBoundsMustBeFresh": true
+   }
+ }
+--- reviewed-namespace02/STAGE-MAC1-FILES.py
++++ geometry-candidate/STAGE-MAC1-FILES.py
+@@ -1,7 +1,7 @@
+ import pathlib,json,hashlib,base64,subprocess,shlex,os
+-P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-preparation')
++P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation')
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+-spec=[('RUNNER.py', 'RUNNER.py', '7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd'), ('UI-PLAN.json', 'UI-PLAN.json', '7059e4b0483795dfc266d991377f7321cf5b747967aee65c4346e9104bf93c58'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', 'd350123c63c95a07932b589e698a1942e32f06bf45a7f8f6cb47130dd7935199'), ('UI-INPUT.py', 'UI-INPUT.py', '18142ff59eda696742c25ca814bd04c8eacae3f6d2d2c17990f5d3748100e64e'), ('UI-CALL.py', 'UI-CALL.py', '8f28c619ed27193d44ea430657dce3cf015ea3e9b343b0f398030f2fe3597b6e'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
++spec=[('RUNNER.py', 'RUNNER.py', '7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd'), ('UI-PLAN.json', 'UI-PLAN.json', '81d872791d0ad0d2ae58828956f0ee32ab4c17df016cfeba3896731153f0153f'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '1eb82330f81acd1dd788fe7ab595804d4f1f32a5c11de4ff29fb377540e03266'), ('UI-INPUT.py', 'UI-INPUT.py', '88886ecdc7a2bd0f2aced7bd9d301516ae14a77c79ef11828429ef8bdacfe8e3'), ('UI-CALL.py', 'UI-CALL.py', 'c75a3af62b87dffb484232319b9c87ddb9487ab28887737a23cbc8e6c3123afb'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
+ files=[]
+ for name,source,h in spec:
+  b=(P/source).read_bytes();assert hashlib.sha256(b).hexdigest()==h
