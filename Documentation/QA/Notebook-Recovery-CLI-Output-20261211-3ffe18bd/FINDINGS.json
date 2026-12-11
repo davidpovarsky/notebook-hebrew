@@ -1,0 +1,29 @@
+{
+  "schema": "notebook-recovery-v4-cli-source-diagnosis-v1",
+  "scope": "GCP_SOURCE_ONLY_NO_RUNTIME",
+  "owner": "/root/asana_quality_storage",
+  "applicationSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "compilerSource": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "finding": "EXACT_NATIVE_OUTPUT_CARRIER_MISMATCH_AGAINST_APPROVED_COMPILER_CONTRACT",
+  "runtimeCause": "UNPROVEN",
+  "actualNativeGraphSHA256": "6cf2c35cf0daeff8ab764e1473cb75f6e9ef2ea59d4292f677ca920afa494646",
+  "actualOutputActionSHA256": "c3e48ca77618ba562e73aef5eec2a8b125722025d0a09cd819de2fccbccb60b9",
+  "producerUUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+  "referenceMatchesProducer": true,
+  "actualCLI": {
+    "exitCode": 0,
+    "outputBytes": 0,
+    "stdoutBytes": 0,
+    "stderrBytes": 0
+  },
+  "durableOutcome": "ORIGINAL_SDK_FENCE_CONFIRMED_EPOCH_9_TO_10_RETAINED_NOT_RERUN",
+  "proposedScope": "ONLY_WFOutput_carrier",
+  "proposalApplied": false,
+  "compilation": false,
+  "nativeExecution": false,
+  "installation": false,
+  "recoveryReplay": false,
+  "shippingResumeChanged": false,
+  "applicationChanged": false,
+  "note": "Read existing source contracts and actual action bytes; no native output success inferred."
+}
