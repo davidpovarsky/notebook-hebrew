@@ -1,0 +1,51 @@
+{
+  "status": "SOURCE_BINDING_ONLY_NOT_NATIVE_ACCEPTANCE",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "files": [
+    {
+      "file": "RUNNER-WARM.py",
+      "originalSHA256": "5c0bc1fa1b04e58b96b89d920d620b6af5e5b080acdead73cd3d19588a743edc",
+      "candidateSHA256": "eca36556a9a9c38029aa6f04114d4448723266782d967618c3499dac85c4ca11",
+      "inverseRestoresOriginalByteExact": true,
+      "delta": "Only accepted literal bindings, actual BOTH direction, and locked97-byte read-only preservation."
+    },
+    {
+      "file": "RUNNER-COLD.py",
+      "originalSHA256": "6c1b991c5afb22335b48fba59aa1836a67a3255fc754740d13066ffedf980fad",
+      "candidateSHA256": "284aa19de51a773a558441ba6426135f48b043d280d09bed366aab7197372505",
+      "inverseRestoresOriginalByteExact": true,
+      "delta": "Only accepted literal bindings, actual BOTH direction, and locked97-byte read-only preservation."
+    },
+    {
+      "file": "OBSERVE-OWN-UI.py",
+      "originalSHA256": "18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0",
+      "candidateSHA256": "8800c77bdef8935790a4e0706e3f0ab02d23fe2fac764ef093beed78d6742ab3",
+      "inverseRestoresOriginalByteExact": true,
+      "delta": "Only phase allowlist and dependent source hashes; original focus/AX/CG/action bounds unchanged."
+    },
+    {
+      "file": "UI-INPUT.py",
+      "originalSHA256": "68413d41e3ec17c7f6df324256425dd3648bb01887c4b04e733253357cd424e2",
+      "candidateSHA256": "4b9e7db1792fe3aea0f239b72712dfee111870fb845b10d118da8e8780f5119c",
+      "inverseRestoresOriginalByteExact": true,
+      "delta": "Only phase allowlist and dependent source hashes; original focus/AX/CG/action bounds unchanged."
+    },
+    {
+      "file": "UI-CALL.py",
+      "originalSHA256": "62ee09ce370e8c7d25a6cd98643fe7a34c322e8eea8a3056a87c0a1b6fcaa625",
+      "candidateSHA256": "b0965e7c5b486db904f473b3b71693cb60b605c943cae70c43947f77ba9ef2f0",
+      "inverseRestoresOriginalByteExact": true,
+      "delta": "Only phase allowlist and dependent source hashes; original focus/AX/CG/action bounds unchanged."
+    }
+  ],
+  "inverseScope": "Every executable body restores to its exact retained original after reversing only the listed literals and the new read-only97-byte preservation block/receipt field. No native tests or Mac calls performed.",
+  "wholeSeconds": 300,
+  "observationSeconds": 270,
+  "normalClosureSeconds": 30,
+  "ownRAMBytes": 1073741824,
+  "ownNewDiskBytes": 134217728,
+  "actionWhitelistUnchanged": true,
+  "newSystemWideFocusQuery": false,
+  "newAppGUIAdmitted": false,
+  "generationRefusalHistory": "Initial in-memory inverse construction reversed the build-version token before the app path, making its own path inversion fail. No candidate files or Mac commands were emitted; corrected inverse restores the whole app path before the version token."
+}
