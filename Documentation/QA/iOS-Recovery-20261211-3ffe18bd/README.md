@@ -1,3 +1,7 @@
+## Actual UI4 acceptance — 11 December 2026
+
+The one admitted UI02 continuation completed all four original cases with 4 passes, zero failures and zero skips. Source/product hashes remained exact and external physical closure passed. See [UI4-RESULT-20261211.md](UI4-RESULT-20261211.md) and actual-ui-four-02/. Earlier preparation/attempt01 documents remain historical records; this does not complete S09, the 54-cell matrix, physical acceptance or the separate two iOS callback cases.
+
 # iOS QA recovery — 11 December 2026, conversation 3ffe18bd
 
 ## Current status and ownership

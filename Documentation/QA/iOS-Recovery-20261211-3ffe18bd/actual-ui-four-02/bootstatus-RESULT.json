@@ -1,0 +1,345 @@
+{
+  "startedAt": "2026-12-11T04:24:48.161233+00:00",
+  "endedAt": "2026-12-11T04:25:15.424604+00:00",
+  "exitCode": 0,
+  "stopReason": null,
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "bootstatus",
+    "43964F76-ABD8-4318-A137-E47DE085AC63",
+    "-b"
+  ],
+  "logBytes": 145,
+  "logSHA256": "5753c07acb367402729bc8f9572615f1802f8da94f2c686073dd2424987696e6",
+  "samples": [
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 40%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3185.56M  free = 1422.44M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "at": "2026-12-11T04:24:49.156204+00:00",
+      "available": true,
+      "freePercent": 40,
+      "pressure": 1,
+      "swapUsedMiB": 3185.56,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23367118848,
+      "ownedGroupRSSBytes": 5406720,
+      "ownedPIDs": [
+        22102,
+        22112,
+        22114
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:24:49.679908+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22102,
+            "ppid": 21972,
+            "pgid": 22102,
+            "rssBytes": 2375680,
+            "elapsed": "00:01",
+            "executable": "/bin/bash"
+          },
+          {
+            "pid": 22112,
+            "ppid": 22102,
+            "pgid": 22102,
+            "rssBytes": 1769472,
+            "elapsed": "00:00",
+            "executable": "/bin/bash"
+          },
+          {
+            "pid": 22114,
+            "ppid": 22112,
+            "pgid": 22102,
+            "rssBytes": 1261568,
+            "elapsed": "00:00",
+            "executable": "/usr/libexec/PlistBuddy"
+          }
+        ],
+        "rssBytes": 5406720,
+        "observations": [
+          {
+            "at": "2026-12-11T04:24:49.679069+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22102,
+                "ppid": 21972,
+                "pgid": 22102,
+                "rssBytes": 2375680,
+                "elapsed": "00:01",
+                "executable": "/bin/bash"
+              },
+              {
+                "pid": 22112,
+                "ppid": 22102,
+                "pgid": 22102,
+                "rssBytes": 1769472,
+                "elapsed": "00:00",
+                "executable": "/bin/bash"
+              },
+              {
+                "pid": 22114,
+                "ppid": 22112,
+                "pgid": 22102,
+                "rssBytes": 1261568,
+                "elapsed": "00:00",
+                "executable": "/usr/libexec/PlistBuddy"
+              }
+            ],
+            "rssBytes": 5406720,
+            "pgid": 22102,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 38%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3185.56M  free = 1422.44M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "at": "2026-12-11T04:24:54.033433+00:00",
+      "available": true,
+      "freePercent": 38,
+      "pressure": 1,
+      "swapUsedMiB": 3185.56,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23354277888,
+      "ownedGroupRSSBytes": 8962048,
+      "ownedPIDs": [
+        22102
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:24:54.651802+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22102,
+            "ppid": 21972,
+            "pgid": 22102,
+            "rssBytes": 8962048,
+            "elapsed": "00:06",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 8962048,
+        "observations": [
+          {
+            "at": "2026-12-11T04:24:54.651735+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22102,
+                "ppid": 21972,
+                "pgid": 22102,
+                "rssBytes": 8962048,
+                "elapsed": "00:06",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 8962048,
+            "pgid": 22102,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 37%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3185.56M  free = 1422.44M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "at": "2026-12-11T04:24:58.749276+00:00",
+      "available": true,
+      "freePercent": 37,
+      "pressure": 1,
+      "swapUsedMiB": 3185.56,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23374241792,
+      "ownedGroupRSSBytes": 8880128,
+      "ownedPIDs": [
+        22102
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:24:59.082439+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22102,
+            "ppid": 21972,
+            "pgid": 22102,
+            "rssBytes": 8880128,
+            "elapsed": "00:11",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 8880128,
+        "observations": [
+          {
+            "at": "2026-12-11T04:24:59.076503+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22102,
+                "ppid": 21972,
+                "pgid": 22102,
+                "rssBytes": 8880128,
+                "elapsed": "00:11",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 8880128,
+            "pgid": 22102,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 30%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:25:03.203960+00:00",
+      "available": true,
+      "freePercent": 30,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23371948032,
+      "ownedGroupRSSBytes": 8814592,
+      "ownedPIDs": [
+        22102
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:25:04.773524+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22102,
+            "ppid": 21972,
+            "pgid": 22102,
+            "rssBytes": 8814592,
+            "elapsed": "00:16",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 8814592,
+        "observations": [
+          {
+            "at": "2026-12-11T04:25:04.773481+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22102,
+                "ppid": 21972,
+                "pgid": 22102,
+                "rssBytes": 8814592,
+                "elapsed": "00:16",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 8814592,
+            "pgid": 22102,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:25:08.402674+00:00",
+      "available": true,
+      "freePercent": 32,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23341654016,
+      "ownedGroupRSSBytes": 13123584,
+      "ownedPIDs": [
+        22102
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:25:08.432287+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22102,
+            "ppid": 21972,
+            "pgid": 22102,
+            "rssBytes": 13123584,
+            "elapsed": "00:20",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 13123584,
+        "observations": [
+          {
+            "at": "2026-12-11T04:25:08.432241+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22102,
+                "ppid": 21972,
+                "pgid": 22102,
+                "rssBytes": 13123584,
+                "elapsed": "00:20",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 13123584,
+            "pgid": 22102,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:25:12.116953+00:00",
+      "available": true,
+      "freePercent": 33,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23328591872,
+      "ownedGroupRSSBytes": 15974400,
+      "ownedPIDs": [
+        22102
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:25:12.362159+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22102,
+            "ppid": 21972,
+            "pgid": 22102,
+            "rssBytes": 15974400,
+            "elapsed": "00:24",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 15974400,
+        "observations": [
+          {
+            "at": "2026-12-11T04:25:12.362108+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22102,
+                "ppid": 21972,
+                "pgid": 22102,
+                "rssBytes": 15974400,
+                "elapsed": "00:24",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 15974400,
+            "pgid": 22102,
+            "attempts": 1
+          }
+        ]
+      }
+    }
+  ]
+}
