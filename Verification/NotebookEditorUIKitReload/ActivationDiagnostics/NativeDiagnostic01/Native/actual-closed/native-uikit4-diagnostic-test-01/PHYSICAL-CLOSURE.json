@@ -1,0 +1,206 @@
+{
+  "at": "2026-12-11T22:42:33.351485+00:00",
+  "closed": true,
+  "rootAgentID": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "sourceSHA": "5e87016656bd9c9bd7e0825cd4ed1e0d576c3d1b",
+  "phase": "test",
+  "resultSHA256": "9b2ba94957656380812dd697d91620dcae93d5468d4b7c8d630089976560ba02",
+  "knownPIDs": [
+    41481,
+    41536,
+    41594,
+    41698,
+    42043,
+    42746,
+    42747,
+    42748
+  ],
+  "knownGroups": [
+    41481,
+    41536,
+    41594,
+    41698,
+    42746,
+    42747,
+    42748
+  ],
+  "absenceSamples": [
+    {
+      "at": "2026-12-11T22:42:30.592785+00:00",
+      "knownPIDs": [
+        41481,
+        41536,
+        41594,
+        41698,
+        42043,
+        42746,
+        42747,
+        42748
+      ],
+      "recordedGroups": [
+        41481,
+        41536,
+        41594,
+        41698,
+        42746,
+        42747,
+        42748
+      ],
+      "remaining": [],
+      "ownedDevice": {
+        "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/2982A12E-3932-4539-AD74-80827F789A42/data",
+        "dataPathSize": 2923565056,
+        "logPath": "/Users/m1/Library/Logs/CoreSimulator/2982A12E-3932-4539-AD74-80827F789A42",
+        "udid": "2982A12E-3932-4539-AD74-80827F789A42",
+        "lastUsedAt": "2026-12-11T22:38:11Z",
+        "isAvailable": true,
+        "logPathSize": 344064,
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-8GB",
+        "state": "Shutdown",
+        "name": "Notebook-EditorSDKUIKit4-5d1c1ec6-01"
+      }
+    },
+    {
+      "at": "2026-12-11T22:42:32.089010+00:00",
+      "knownPIDs": [
+        41481,
+        41536,
+        41594,
+        41698,
+        42043,
+        42746,
+        42747,
+        42748
+      ],
+      "recordedGroups": [
+        41481,
+        41536,
+        41594,
+        41698,
+        42746,
+        42747,
+        42748
+      ],
+      "remaining": [],
+      "ownedDevice": {
+        "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/2982A12E-3932-4539-AD74-80827F789A42/data",
+        "dataPathSize": 2923565056,
+        "logPath": "/Users/m1/Library/Logs/CoreSimulator/2982A12E-3932-4539-AD74-80827F789A42",
+        "udid": "2982A12E-3932-4539-AD74-80827F789A42",
+        "lastUsedAt": "2026-12-11T22:38:11Z",
+        "isAvailable": true,
+        "logPathSize": 344064,
+        "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-8GB",
+        "state": "Shutdown",
+        "name": "Notebook-EditorSDKUIKit4-5d1c1ec6-01"
+      }
+    }
+  ],
+  "originalLocksFree": [
+    "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/native-operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/f7bdb7b3b59d19a81d4d1cfe.workspace.lock",
+    "/Users/m1/.local/state/mac-storage/locks/40468b72adab42877bc28607.lock",
+    "/Users/m1/.local/state/mac-storage/locks/e4c21eb7ee12213e52f381db.packages.lock"
+  ],
+  "sourceFiles": 436,
+  "sourceMismatches": [],
+  "checkoutsSHA256": "8eec3202e4a1f95e33b34a3316351492e3bf1015f4e9814c793928dd9b980924",
+  "cacheSHA256": "079bc6119ecaa0834db014baeb434348918396a5fd34031e23b95bf786f884fa",
+  "nativeUsesManagedLease": false,
+  "existingBFTLeaseState": "finished",
+  "existingBFTLeaseSHA256": "b2d77e270625dfb92e110adb83a3e7bfeec6a895188461efd36318f286bc6581",
+  "appMembersUnchanged": 131,
+  "appManifestSHA256": "7accc99601f439980a90d47c113e9858fcaab32a7b80026bc418d08307b1ecf1",
+  "descriptorSHA256": "511d9646acc26a29f5435ef3eb4fba0db622a6eac839e1b8a7be0de1adac01d5",
+  "historicalProductsPreserved": [
+    {
+      "path": "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/historical-uikit3-accepted-49242/Products",
+      "members": 301,
+      "manifestSHA256": "782a4c7338a58a244dd7f962a7a70b91b48583adbfd6558542b5989bcd8d86d4"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/historical-uikit4-8a06-native01/Products",
+      "members": 301,
+      "manifestSHA256": "2ffc4440aea98d80fc0e7c5f8555b508a7067e93862442529779c130678322e1"
+    }
+  ],
+  "originalFourPinsUnchanged": true,
+  "nativeCasesExecuted": 4,
+  "observedTestRows": [
+    {
+      "method": "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "outcome": "failed",
+      "duration": "5.787 seconds"
+    },
+    {
+      "method": "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+      "outcome": "passed",
+      "duration": "0.064 seconds"
+    },
+    {
+      "method": "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "outcome": "failed",
+      "duration": "5.045 seconds"
+    },
+    {
+      "method": "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+      "outcome": "failed",
+      "duration": "5.129 seconds"
+    }
+  ],
+  "observedPassed": 1,
+  "observedFailed": 3,
+  "nativeAcceptance": false,
+  "originalPhaseClosures": [
+    {
+      "phase": "extract-summary",
+      "sha256": "5ad01d85bd7a35b47d7af2c296e87b6e697255550ddf47f0274b7abb379032c2",
+      "pid": 42746,
+      "childReaped": true,
+      "ownedGroupClosed": true
+    },
+    {
+      "phase": "test",
+      "sha256": "3460969aaaa9c99bb8b0c08aca875f6800fa8d8ac6d2e45b8aa47537b04232f7",
+      "pid": 41698,
+      "childReaped": true,
+      "ownedGroupClosed": true
+    },
+    {
+      "phase": "shutdown",
+      "sha256": "cb5e1d81567331615d58422c1e149334678a17d4e8e022bd25ee4451a8b6ffca",
+      "pid": 42748,
+      "childReaped": true,
+      "ownedGroupClosed": true
+    },
+    {
+      "phase": "boot",
+      "sha256": "0f861e1576d42b402d643c3e94048ce6fb41264fa104fb94f16d905183e637b4",
+      "pid": 41536,
+      "childReaped": true,
+      "ownedGroupClosed": true
+    },
+    {
+      "phase": "extract-tests",
+      "sha256": "9d9d04994983d49a735394dd48c1410dc29449d9539d1a117672c09c48a513ed",
+      "pid": 42747,
+      "childReaped": true,
+      "ownedGroupClosed": true
+    },
+    {
+      "phase": "bootstatus",
+      "sha256": "3b278dbb3c8dfda91e4276c3a2f73108c6f02b980faf77d66ae05478a574f416",
+      "pid": 41594,
+      "childReaped": true,
+      "ownedGroupClosed": true
+    }
+  ],
+  "returnedForecast": {
+    "ownNeedGiB": 0.375,
+    "ownRAMNeedGiB": 3.0
+  },
+  "custodyScope": "Recorded original native/entry PIDs, appPID42043 from the actual current native test log, and only recorded private groups. No new device was created. No invented app group or global descendant claim.",
+  "noAutomaticSuccessor": true,
+  "ownedDevicePreservedShutdown": "2982A12E-3932-4539-AD74-80827F789A42",
+  "freeDiskBytes": 4292018176
+}

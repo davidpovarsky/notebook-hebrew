@@ -1,0 +1,38 @@
+{
+  "atUTC": "2026-12-11T22:34:14.733987+00:00",
+  "scope": "Independent GCP-only source and already measured output read; no admission or native execution",
+  "forecastSHA256": "b80eea33a26070a49b6525ee71445cc55d67952bf00842e74ba5b28dfe43c5d0",
+  "measurementSHA256": "df9f204e27a8e86f03ab8121fe54fe92f194758e2de9014ff1f81eca6607c85f",
+  "draftSHA256": "df44d30d2b3bc2befdde1aa2eb8e33934f9ed20671f3c376d3e74855f4a0096c",
+  "disposition": "SOURCE_CLEAR_FOR_CONDITIONAL_MEASURED_WARM_FORECAST",
+  "measuredAppAllocatedBytes": 78934016,
+  "appCopiesCharged": 2,
+  "entirePriorNativeOutputAllocatedBytes": 62046208,
+  "additionalTransientBytes": 134217728,
+  "chargedBytes": 354131968,
+  "futureNEWBytes": 402653184,
+  "headroomBytes": 48521216,
+  "existingDeviceUUID": "2982A12E-3932-4539-AD74-80827F789A42",
+  "existingDeviceAllocatedBytes": 2186977280,
+  "existingDeviceIsNotFreedOrRecreated": true,
+  "originalGuardsRetained": {
+    "OSdiskGiB": 4,
+    "OSRAMGiB": 2.5,
+    "ordinaryRAMAndDiskGiB": 0.5,
+    "ownRAMGiB": 3,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60,
+    "outerObservation": 900
+  },
+  "limitations": [
+    "This is a source-specific planning forecast from allocated-size measurements, not proof of the future peak.",
+    "Requires same initialized owned2982/device/runtime, exact current source/products, genuine current P2 GUI handback and Inspector FULL plus same-script fit.",
+    "Original test selector/actions/assertions and resource abort gates cannot be relaxed if actual growth exceeds this forecast.",
+    "Changed device/runtime/source/products invalidates this forecast; root owns admission."
+  ],
+  "reviewerMacActions": 0,
+  "testsRun": 0
+}

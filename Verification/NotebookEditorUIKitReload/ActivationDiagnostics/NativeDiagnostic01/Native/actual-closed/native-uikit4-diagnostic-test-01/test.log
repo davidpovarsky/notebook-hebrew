@@ -1,0 +1,51 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/caches/managed/derived/40468b72adab42877bc28607/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun -destination "platform=iOS Simulator,id=2982A12E-3932-4539-AD74-80827F789A42" -destination-timeout 60 -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -resultBundlePath /Users/m1/builds/notebook-editor-uikit-5d1c1ec6/native-uikit4-diagnostic-test-01/Tests.xcresult "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation" "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent" "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSynchronousUIKitActivationReloadNeverMountsRetiredContent" "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping"
+
+Writing result bundle at path:
+	/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/native-uikit4-diagnostic-test-01/Tests.xcresult
+
+Test Suite 'Selected tests' started at 2026-12-11 23:39:39.383.
+Test Suite 'NotebookEditorSDKNativeTests.xctest' started at 2026-12-11 23:39:39.386.
+Test Suite 'EditorSDKUIKitHostIdentityTests' started at 2026-12-11 23:39:39.386.
+Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent]' started.
+2026-12-11 23:39:39.525278+0100 NotebookEditorSDKNativeHost[42043:104459802] [framework] CoreUI: -[CUICatalog initWithName:fromBundle:error:] unable to find a bundle 'NSBundle </Users/m1/Library/Developer/CoreSimulator/Devices/2982A12E-3932-4539-AD74-80827F789A42/data/Containers/Bundle/Application/3E6F7EE0-4A16-42DC-9BE7-1C6D84913AF2/NotebookEditorSDKNativeHost.app> (loaded)' with identifier 'com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6'
+2026-12-11 23:39:39.525495+0100 NotebookEditorSDKNativeHost[42043:104459802] [framework] CoreUI: -[CUICatalog initWithName:fromBundle:error:] unable to find a bundle 'NSBundle </Users/m1/Library/Developer/CoreSimulator/Devices/2982A12E-3932-4539-AD74-80827F789A42/data/Containers/Bundle/Application/3E6F7EE0-4A16-42DC-9BE7-1C6D84913AF2/NotebookEditorSDKNativeHost.app> (loaded)' with identifier 'com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6'
+2026-12-11 23:39:39.954733+0100 NotebookEditorSDKNativeHost[42043:104459802] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift:203: error: -[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent] : failed - The actual original SwiftUI activation button must expose one native element
+/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift:223: error: -[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent] : failed: caught error: "timeout"
+Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent]' failed (5.787 seconds).
+Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping]' started.
+Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping]' passed (0.064 seconds).
+Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation]' started.
+2026-12-11 23:39:45.267867+0100 NotebookEditorSDKNativeHost[42043:104459802] Unbalanced calls to begin/end appearance transitions for <_TtGC7SwiftUI19UIHostingControllerV28NotebookEditorSDKNativeTestsP10$10543850412SDKUIKitRoot_: 0x104e32800>.
+/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift:203: error: -[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation] : failed - The actual original SwiftUI activation button must expose one native element
+/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift:223: error: -[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation] : failed: caught error: "timeout"
+Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation]' failed (5.045 seconds).
+Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSynchronousUIKitActivationReloadNeverMountsRetiredContent]' started.
+/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift:203: error: -[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSynchronousUIKitActivationReloadNeverMountsRetiredContent] : failed - The actual original SwiftUI activation button must expose one native element
+/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift:223: error: -[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSynchronousUIKitActivationReloadNeverMountsRetiredContent] : failed: caught error: "timeout"
+Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSynchronousUIKitActivationReloadNeverMountsRetiredContent]' failed (5.129 seconds).
+Test Suite 'EditorSDKUIKitHostIdentityTests' failed at 2026-12-11 23:39:55.416.
+	 Executed 4 tests, with 6 failures (3 unexpected) in 16.025 (16.030) seconds
+Test Suite 'NotebookEditorSDKNativeTests.xctest' failed at 2026-12-11 23:39:55.416.
+	 Executed 4 tests, with 6 failures (3 unexpected) in 16.025 (16.030) seconds
+Test Suite 'Selected tests' failed at 2026-12-11 23:39:55.416.
+	 Executed 4 tests, with 6 failures (3 unexpected) in 16.025 (16.033) seconds
+2026-12-11 23:41:41.470 xcodebuild[41698:104455442] [MT] IDETestOperationsObserverDebug: 148.233 elapsed -- Testing started completed.
+2026-12-11 23:41:41.470 xcodebuild[41698:104455442] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-11 23:41:41.470 xcodebuild[41698:104455442] [MT] IDETestOperationsObserverDebug: 148.234 sec, +148.234 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/native-uikit4-diagnostic-test-01/Tests.xcresult
+
+Failing tests:
+	EditorSDKUIKitHostIdentityTests.testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent()
+	EditorSDKUIKitHostIdentityTests.testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent()
+	EditorSDKUIKitHostIdentityTests.testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation()
+	EditorSDKUIKitHostIdentityTests.testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation()
+	EditorSDKUIKitHostIdentityTests.testSynchronousUIKitActivationReloadNeverMountsRetiredContent()
+	EditorSDKUIKitHostIdentityTests.testSynchronousUIKitActivationReloadNeverMountsRetiredContent()
+
+** TEST EXECUTE FAILED **
+
+Testing started

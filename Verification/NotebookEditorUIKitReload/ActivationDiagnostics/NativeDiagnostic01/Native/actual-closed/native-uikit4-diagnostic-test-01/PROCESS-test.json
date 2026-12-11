@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-11T22:38:23.178557+00:00",
+  "phase": "test",
+  "identity": {
+    "pid": 41698,
+    "ppid": 41481,
+    "pgid": 41698,
+    "birth": [
+      1797028703,
+      156604
+    ]
+  },
+  "runnerPID": 41481,
+  "command": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "/Users/m1/caches/managed/derived/40468b72adab42877bc28607/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun",
+    "-destination",
+    "platform=iOS Simulator,id=2982A12E-3932-4539-AD74-80827F789A42",
+    "-destination-timeout",
+    "60",
+    "-parallel-testing-enabled",
+    "NO",
+    "-maximum-concurrent-test-simulator-destinations",
+    "1",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/native-uikit4-diagnostic-test-01/Tests.xcresult",
+    "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+    "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+    "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+    "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping"
+  ],
+  "timeoutSeconds": 360
+}
