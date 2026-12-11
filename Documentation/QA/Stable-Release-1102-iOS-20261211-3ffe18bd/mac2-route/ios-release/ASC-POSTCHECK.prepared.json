@@ -1,0 +1,39 @@
+{
+  "actualBuildID": null,
+  "actualObservationPath": null,
+  "actualObservationSHA256": null,
+  "actualUploadID": null,
+  "automaticSuccessor": false,
+  "expected": {
+    "appID": "6840483652",
+    "build": "2026121102",
+    "command": [
+      "/Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Tools/Release/Notebook/observe_release_build.py",
+      "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+    ],
+    "conditionalRelationshipMutation": "Only if necessary and root admitted: attach this exact new build to the existing internal group; no unrelated tester/group edits",
+    "expired": false,
+    "internalBuildState": "IN_BETA_TESTING",
+    "internalGroupID": "87e4847f-6797-4b45-af74-739901d9e8df",
+    "internalGroupName": "\u05d1\u05d3\u05d9\u05e7\u05d4",
+    "membership": "Actual new build appears in betaGroups and original internalGroupBuilds; do not infer from historical automatic-group behavior",
+    "method": "Original GET-only tool, separately bounded; no group query beyond actual new build and original internal group",
+    "processingState": "VALID",
+    "uploadState": "COMPLETE",
+    "version": "1.5.2"
+  },
+  "groupMutationAttempted": false,
+  "guard": "Observe exact1102 COMPLETE/VALID/IN_BETA_TESTING and reciprocal original internal-group membership. Any missing relationship is a separate exact-build/root-owned action, never assumed or automatically retried.",
+  "original1101GroupReceipt": {
+    "gitPath": "Documentation/QA/Notebook-Acceptance-20261210/Publication-Recovery-20261211/publication-01/final-asc/GROUP-ATTACH-01.json",
+    "sha256": "780d4eecde7b15fe082a8e747fba77eda52a5dea6156431e41955bb80e4a657f"
+  },
+  "original1101Outcome": "ALREADY_MEMBER_NO_POST",
+  "originalObserverSHA256": "9a5edd81a651a162706907213a4eab41a48af3b7a7e7cb55550426ddb3bc6a92",
+  "physicalClosureSHA256": null,
+  "rootAllocationConfirmed": false,
+  "rootGroupMutationGranted": false,
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN"
+}
