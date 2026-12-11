@@ -29,9 +29,10 @@ groups=[];child=None;steps=[]
 env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1",GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0")
 def run(argv,cap=15):
  global child
+ allowance=bounded_timeout(active_end,cap)
  child=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,start_new_session=True)
  groups.append({"pid":child.pid,"pgid":child.pid,"argv":argv})
- try:a,b=child.communicate(timeout=bounded_timeout(active_end,cap))
+ try:a,b=child.communicate(timeout=bounded_timeout(active_end,allowance))
  except BaseException:
   terminate_owned(child,child.pid,hard_end);raise
  steps.append({"argv":argv,"exit":child.returncode,"stdout":a[-1500:],"stderr":b[-1000:]})
@@ -54,6 +55,7 @@ assert cache_bytes<=plan["cacheDonorMaxBytes"]
 assert old_git_bytes+2*plan["bundleBytes"]+23068672+cache_bytes+8388608 <= plan["newDiskForecastBytes"]
 for pin in plan["pins"]:
  assert run(["/usr/bin/git","-C",str(cache_donor/"checkouts"/pin["directory"]),"rev-parse","HEAD"])==pin["revision"]
+ assert not run(["/usr/bin/git","-C",str(cache_donor/"checkouts"/pin["directory"]),"status","--porcelain","--untracked-files=all"]), "Pinned checkout is dirty"
 before=shutil.disk_usage(base).free
 assert before>=plan["newDiskForecastBytes"]+4294967296+admission["peerAdditionalBudgetBytes"]
 ev.mkdir(parents=True)
@@ -117,6 +119,7 @@ try:
  assert cache_inventory(cache_donor)==cache_before
  for pin in plan["pins"]:
   assert run(["/usr/bin/git","-C",str(cache_target/"checkouts"/pin["directory"]),"rev-parse","HEAD"])==pin["revision"]
+  assert not run(["/usr/bin/git","-C",str(cache_target/"checkouts"/pin["directory"]),"status","--porcelain","--untracked-files=all"]), "Pinned checkout is dirty"
  for rel in cache_before:
   a=cache_donor/rel;b=cache_target/rel
   if a.is_file() and not a.is_symlink():assert (a.stat().st_dev,a.stat().st_ino)!=(b.stat().st_dev,b.stat().st_ino)

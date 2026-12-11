@@ -29,10 +29,11 @@ ev.mkdir(parents=True);proc=None
 r={"sourceSHA":plan["sourceSHA"],"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"outcome":"FAILED","readOnlyGET":True,"validated":False,"uploaded":False,"noEnvironmentValuesRecorded":True}
 try:
  with (ev/"stdout.json").open("wb") as out,(ev/"stderr.log").open("wb") as err:
+  allowance=bounded_timeout(end,90)
   proc=subprocess.Popen(plan["command"],cwd=src,stdout=out,stderr=err,start_new_session=True)
   r.update(commandPID=proc.pid,commandPGID=proc.pid)
   (ev/"ENTRY.json").write_text(json.dumps(r,indent=2)+"\n")
-  proc.wait(timeout=bounded_timeout(end,90))
+  proc.wait(timeout=bounded_timeout(end,allowance))
  assert proc.returncode==0,{"exit":proc.returncode}
  observation=json.loads((ev/"stdout.json").read_bytes())
  assert observation["sourceSHA"]==plan["sourceSHA"] and observation["appId"]=="6840483652"

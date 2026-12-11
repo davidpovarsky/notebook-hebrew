@@ -18,6 +18,15 @@ def verify():
   p=src/f["path"]
   if not p.is_file() or p.stat().st_size!=f["bytes"] or sha(p)!=f["sha256"] or stat.S_IMODE(p.stat().st_mode)!=(int(f["mode"],8)&0o777):bad.append(f["path"])
  return bad
+def verify_pins():
+ checked=[]
+ for pin in plan["pins"]:
+  checkout=Path(plan["cachePlan"]["sources"])/"checkouts"/pin["directory"]
+  head=subprocess.check_output(["/usr/bin/git","-C",str(checkout),"rev-parse","HEAD"],text=True,env=env,timeout=bounded_timeout(operation_deadline,5)).strip()
+  clean=subprocess.check_output(["/usr/bin/git","-C",str(checkout),"status","--porcelain","--untracked-files=all"],text=True,env=env,timeout=bounded_timeout(operation_deadline,5)).strip()
+  assert head==pin["revision"] and not clean, "Pinned package checkout is not exact and clean: "+pin["directory"]
+  checked.append({"directory":pin["directory"],"revision":head,"trackedAndUntrackedClean":True})
+ return checked
 monitoring_gaps=[]
 def rows(group):
  if group is None:return []
@@ -96,6 +105,7 @@ try:
  operation_deadline=min(operation_deadline,time.monotonic()+remaining-60)
  lock=(root/"notebookkit.operation.lock").open("a+");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
  package_lock=Path(plan["packageWriterLock"]).open("a+");fcntl.flock(package_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ result["dependencyPinsBefore"]=verify_pins()
  gui=subprocess.check_output(["/bin/launchctl","managername"],text=True,timeout=5).strip();assert gui=="Aqua",gui
  toolchain_file=Path("/Applications/Xcode.app/Contents/version.plist")
  assert sha(toolchain_file)==plan["exactToolchainVersionPlistSHA256"],"Toolchain version file changed"
@@ -116,6 +126,7 @@ try:
  write("PREFLIGHT.json",result)
  samples=[];peak=0;attributed_peak=0;stop_reason=None;critical_since=None;started=now();log=ev/"build.log"
  with log.open("wb") as out:
+  bounded_timeout(operation_deadline,1)
   proc=subprocess.Popen(plan["command"],cwd=src,env=env,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
   phase_group=proc.pid
   write("BUILD-RUN.json",{"startedAt":started,"pid":proc.pid,"pgid":proc.pid,"command":plan["command"]})
@@ -151,6 +162,7 @@ try:
  result["build"]={k:v for k,v in phase.items() if k!="samples"}
  assert rc==0 and stop_reason is None,"Full app build command failed"
  assert not verify(),"Frozen source changed during build"
+ result["dependencyPinsAfter"]=verify_pins()
  products=Path(plan["cachePlan"]["derived"])/"Build/Products"
  app=products/"Debug/Notebook.app"
  assert app.is_dir(),"Actual macOS QA app product missing"

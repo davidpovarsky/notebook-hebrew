@@ -1,32 +1,32 @@
 {
-  "atUTC": "2026-12-11T15:59:55.283941+00:00",
+  "atUTC": "2026-12-11T16:09:40.443329+00:00",
   "status": "READY_FOR_ROOT_SOURCE_REVIEW_AND_SEPARATE_FRESH_ADMISSIONS",
   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
   "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
   "plans": {
     "source-stage": {
       "path": "PLAN.source-stage.prepared.json",
-      "sha256": "a923d3c066ce6da5b8a0586ae87ec3a7780d9f9aa54295762c20dbed268e3a89",
+      "sha256": "daaa79832694cd45de2bd9f92bcd44870a624153e28f47d5e2f388133ed1c313",
       "controller": "source_stage_1102.py",
-      "controllerSHA256": "661e4660d02f8b5fd6a68d78a7d5671482aee1d905017f5e6eb14a8dcf168b9e",
+      "controllerSHA256": "bb4c96644051c3ba0d6f9e3e4921291ff2909018ee5ee56014d4175d1b9453a6",
       "launcherSHA256": "6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4",
       "wallSeconds": 120,
       "closureReserveSeconds": 20
     },
     "asc-get": {
       "path": "PLAN.asc-get.prepared.json",
-      "sha256": "b07f5cd91d5e268e67f1ee3c454acffea2d4b7bb4df361b022597be24fa19479",
+      "sha256": "6db2afe78f8ca02de42cda6ddcbcecb33e49b5851443250cbeb4bbe2e9a5f42f",
       "controller": "asc_get_1102.py",
-      "controllerSHA256": "38a24f2d85f5ef620c5c4f566f8b5bc5401646adcbba457706c0122704948fe8",
+      "controllerSHA256": "3f02523c993cad1cef2da06a89666f07cc1e798d3aaddfdc7ec63f425b5e1804",
       "launcherSHA256": "6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4",
       "wallSeconds": 120,
       "closureReserveSeconds": 20
     },
     "mac-qa": {
       "path": "PLAN.mac-qa.prepared.json",
-      "sha256": "3b9da0f08dc912d69ecad270a7fa3cb21e8dd5e7d182f5912e7a7a27d5259c87",
+      "sha256": "6f01e846fb5392c0a7343276695661018fb9d1a213e14b6ffa28d4e1a57e93f8",
       "controller": "mac_qa_build_1102.py",
-      "controllerSHA256": "1afe1b32c23a21bd4c097fbb8965f022bbbb866f3fc7fdcd07630e62dbb3d634",
+      "controllerSHA256": "959c26485473f47b7419112533d383ad5a0d11b1994d0dc8ff45aceda47a8b86",
       "launcherSHA256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
       "wallSeconds": 1560,
       "closureReserveSeconds": 60
@@ -35,7 +35,7 @@
   "syntaxOnly": [
     {
       "path": "asc_get_1102.py",
-      "sha256": "38a24f2d85f5ef620c5c4f566f8b5bc5401646adcbba457706c0122704948fe8",
+      "sha256": "3f02523c993cad1cef2da06a89666f07cc1e798d3aaddfdc7ec63f425b5e1804",
       "parsed": true,
       "executed": false
     },
@@ -47,7 +47,7 @@
     },
     {
       "path": "mac_qa_build_1102.py",
-      "sha256": "1afe1b32c23a21bd4c097fbb8965f022bbbb866f3fc7fdcd07630e62dbb3d634",
+      "sha256": "959c26485473f47b7419112533d383ad5a0d11b1994d0dc8ff45aceda47a8b86",
       "parsed": true,
       "executed": false
     },
@@ -65,7 +65,7 @@
     },
     {
       "path": "source_stage_1102.py",
-      "sha256": "661e4660d02f8b5fd6a68d78a7d5671482aee1d905017f5e6eb14a8dcf168b9e",
+      "sha256": "bb4c96644051c3ba0d6f9e3e4921291ff2909018ee5ee56014d4175d1b9453a6",
       "parsed": true,
       "executed": false
     }
@@ -94,5 +94,18 @@
     "Existing Notes config/ledger/eight managed files",
     "Existing97-byte S07 note3aad06cc",
     "Shipping172/Resume4/livecatalog"
-  ]
+  ],
+  "peerReviewCorrections": {
+    "reviewer": "/root/asana_quality_storage",
+    "sourceOnly": true,
+    "changes": [
+      "Pre-spawn active-budget checks",
+      "Exact pin HEAD plus clean tracked/untracked donor/copy and pre/post-build cache",
+      "Explicit original empty build-evidence directory preparation"
+    ],
+    "testsRun": 0,
+    "MacCalls": 0,
+    "firstHubRequest": "hreq_1a8c692d9a9a4c9d",
+    "firstWriteReconciled": "All baseline hashes unchanged and original named write process absent before this guarded correction."
+  }
 }
