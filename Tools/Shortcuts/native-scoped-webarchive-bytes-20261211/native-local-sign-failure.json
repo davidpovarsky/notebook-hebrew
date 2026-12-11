@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-12-11T01:44:06.273371+00:00",
+  "command": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/shortcuts",
+    "sign",
+    "--mode",
+    "anyone",
+    "--input",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-fixtures/shortcuts-webarchive-bytes-v1/Notebook QA edd324e7 WebArchive bytes v1.unsigned.shortcut",
+    "--output",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-fixtures/shortcuts-webarchive-bytes-v1/Notebook QA edd324e7 WebArchive bytes v1.shortcut"
+  ],
+  "inputSHA256": "f87aff1a8752c914770a940024ebd7f4dc0f0b64ef2b1ca530fa61a6dad78d44",
+  "nativeWorkflowExecution": false,
+  "scope": "unique isolated synthetic diagnostic carrier",
+  "pid": 74048,
+  "pgid": 74048,
+  "timedOut": false,
+  "exit": 1,
+  "seconds": 0.498,
+  "stdout": "",
+  "stderr": "Error: In order to do this, you must be signed into iCloud.\n",
+  "endedAt": "2026-12-11T01:44:06.771300+00:00"
+}
