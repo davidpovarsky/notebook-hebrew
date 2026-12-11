@@ -1,0 +1,530 @@
+{
+  "schema": 1,
+  "scope": "GCP source, task, configuration-name, runtime and mount read only; no server or native execution",
+  "owner": "/root/asana_quality_storage",
+  "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "rootSnapshotSHA": "ab224c2073c46ffb983faa042f499ea92ba2aae6",
+  "rootWorktree": "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+  "sourceOriginal": "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1",
+  "sevenExactBlobs": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncEngine.swift",
+      "blobs": {
+        "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1": "922bda26121b6ff677866fe5319e48343fde2312",
+        "HEAD": "922bda26121b6ff677866fe5319e48343fde2312"
+      },
+      "identical": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncManager.swift",
+      "blobs": {
+        "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1": "dac5f0dabe3b4d4e997eded918acae779edb4705",
+        "HEAD": "dac5f0dabe3b4d4e997eded918acae779edb4705"
+      },
+      "identical": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/WebDAVClient.swift",
+      "blobs": {
+        "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1": "d1b7dc0fdd613edf42625b8d39bd43b9d4789f63",
+        "HEAD": "d1b7dc0fdd613edf42625b8d39bd43b9d4789f63"
+      },
+      "identical": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NextcloudSettingsView.swift",
+      "blobs": {
+        "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1": "5b31991a42db466bb91e8fcc06d8870c317ba1ff",
+        "HEAD": "5b31991a42db466bb91e8fcc06d8870c317ba1ff"
+      },
+      "identical": true
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NextcloudSyncManagerTests.swift",
+      "blobs": {
+        "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1": "d5bb51d4b004f8d9d20fc4464d8a0e2a654e3aaa",
+        "HEAD": "d5bb51d4b004f8d9d20fc4464d8a0e2a654e3aaa"
+      },
+      "identical": true
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NextcloudSyncTests.swift",
+      "blobs": {
+        "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1": "6b9efdabcba5f0c56a68885ca107a2fc88e0cbd2",
+        "HEAD": "6b9efdabcba5f0c56a68885ca107a2fc88e0cbd2"
+      },
+      "identical": true
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/WebDAVClientTests.swift",
+      "blobs": {
+        "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1": "065cb29f0b927334ed2f23f69c8358b899828a2f",
+        "HEAD": "065cb29f0b927334ed2f23f69c8358b899828a2f"
+      },
+      "identical": true
+    }
+  ],
+  "runtimeRead": {
+    "at": "2026-12-11T08:47:46.768400+00:00",
+    "host": "development-server",
+    "uid": 0,
+    "tools": {
+      "docker": null,
+      "podman": null,
+      "php": null,
+      "sqlite3": null,
+      "mariadb": null,
+      "mysql": null,
+      "redis-server": null,
+      "nginx": null,
+      "apache2": null,
+      "caddy": null,
+      "python3": "/usr/bin/python3"
+    },
+    "availableDiskBytes": 1114996736,
+    "memory": {
+      "MemTotal": "16369232 kB",
+      "MemAvailable": "7027000 kB",
+      "SwapTotal": "0 kB",
+      "SwapFree": "0 kB"
+    },
+    "cpuCount": 4
+  },
+  "knownRuntimePathsRead": {
+    "at": "2026-12-11T08:49:49.427875+00:00",
+    "relevantProcessNames": [],
+    "knownToolOrArtifactPaths": [
+      {
+        "path": "/var/run/docker.sock",
+        "exists": false
+      },
+      {
+        "path": "/run/podman/podman.sock",
+        "exists": false
+      },
+      {
+        "path": "/var/lib/docker",
+        "exists": false
+      },
+      {
+        "path": "/var/lib/containers",
+        "exists": false
+      },
+      {
+        "path": "/opt/nextcloud",
+        "exists": false
+      },
+      {
+        "path": "/srv/nextcloud",
+        "exists": false
+      },
+      {
+        "path": "/var/www/nextcloud",
+        "exists": false
+      },
+      {
+        "path": "/usr/local/bin/docker",
+        "exists": false
+      },
+      {
+        "path": "/usr/bin/containerd",
+        "exists": false
+      },
+      {
+        "path": "/usr/local/bin/php",
+        "exists": false
+      }
+    ],
+    "networkRequestsMade": 0,
+    "servicesChanged": false
+  },
+  "mountCapacityRead": {
+    "at": "2026-12-11T08:54:20.446361+00:00",
+    "mountCapacity": [
+      {
+        "path": "/",
+        "device": 2049,
+        "totalBytes": 258906374144,
+        "availableBytes": 1080389632,
+        "freeBytes": 1097166848,
+        "inodeAvailable": 25801798
+      },
+      {
+        "path": "/tmp",
+        "device": 2049,
+        "totalBytes": 258906374144,
+        "availableBytes": 1080389632,
+        "freeBytes": 1097166848,
+        "inodeAvailable": 25801798
+      },
+      {
+        "path": "/mnt/development/projects",
+        "device": 2049,
+        "totalBytes": 258906374144,
+        "availableBytes": 1080389632,
+        "freeBytes": 1097166848,
+        "inodeAvailable": 25801798
+      }
+    ]
+  },
+  "native49CurrentGitIdentity": {
+    "baseline": "3cc84a82fa04c40cb7994dc7e70bfa0c493b6344",
+    "manifestCount": 28,
+    "sameGitBlobsAndIndexModes": 18,
+    "changedBlobs": [
+      {
+        "path": "Packages/NotesSyncKit/Sources/NotesRichImport/NotesRichArchive.swift",
+        "expectedBlob": "dae39590ab330a510361a30bb087bb19c6c2d13d",
+        "currentBlob": "77906deb66609e5544b174ce7a4e110e6abf40a2",
+        "gitMode": "100644",
+        "workingMode": "0o664"
+      },
+      {
+        "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift",
+        "expectedBlob": "c7218fced9d247e309528b8457790af1b8b777a1",
+        "currentBlob": "12510bb3be580ee62874a3cd5e318343bf6f0c36",
+        "gitMode": "100644",
+        "workingMode": "0o664"
+      },
+      {
+        "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncEngine.swift",
+        "expectedBlob": "e32096e2f0b8d73b8f176b2de7265b96ce74efde",
+        "currentBlob": "420b82be32e4417adcd0211063c037fabf583bf4",
+        "gitMode": "100644",
+        "workingMode": "0o664"
+      },
+      {
+        "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncModels.swift",
+        "expectedBlob": "74beab9076c473dc1be9d9d03f911ca438946ef7",
+        "currentBlob": "4fc2cb9bf14440144041823b4a9497dd7b95e351",
+        "gitMode": "100644",
+        "workingMode": "0o664"
+      },
+      {
+        "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncBatchTests.swift",
+        "expectedBlob": "4e9684c1e8acc4f4479be44f0f4ac8366aad0abe",
+        "currentBlob": "876a4f9f9b024431ad0b8e0e369e53e4a21de6ec",
+        "gitMode": "100644",
+        "workingMode": "0o664"
+      }
+    ],
+    "absentFiles": [
+      "Packages/NotesSyncKit/EXTERNAL-RECOVERY-20261209.md",
+      "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncExternalCommit.swift",
+      "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncExternalDestination.swift",
+      "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncExternalCompatibilityTests.swift",
+      "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncExternalDestinationTests.swift"
+    ],
+    "workingTreePermissionDifferences": 23,
+    "modeQualification": "GCP working files0644-equivalent Git entries are0664 on disk; do not describe their native modes as revalidated",
+    "activation": "External native49 remains original isolated candidate; no host/shared provider activation inferred"
+  },
+  "connectionContractSourceLines": [
+    {
+      "file": "Packages/NotebookKit/Sources/NotebookKit/Files/WebDAVClient.swift",
+      "configurationContractLines": [
+        {
+          "line": 16,
+          "text": "              components.scheme?.lowercased() == \"https\", let host = components.host, !host.isEmpty,"
+        },
+        {
+          "line": 23,
+          "text": "        var root = serverURL.appendingPathComponent(\"remote.php/dav/files\", isDirectory: true)"
+        },
+        {
+          "line": 141,
+          "text": "              http.url?.scheme == root.scheme, http.url?.port == root.port else { throw NextcloudError.invalidResponse }"
+        }
+      ]
+    },
+    {
+      "file": "Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncManager.swift",
+      "configurationContractLines": [
+        {
+          "line": 24,
+          "text": "                                       kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]"
+        },
+        {
+          "line": 54,
+          "text": "    private static let settingsKey = \"nextcloudConnection.v1\""
+        },
+        {
+          "line": 84,
+          "text": "    func connect(server: String, account: String, folder: String, password: String, workspace: Workspace) async throws {"
+        }
+      ]
+    }
+  ],
+  "native49InitialByteAndFilesystemModeObservation": {
+    "qualification": "Preserved initial combined byte/mode comparison. Its zero combined matches does not mean zero source-byte matches: 18 Git blobs/index modes match, 5 changed, 5 absent. GCP working files are 0664; Git records100644. No chmod was performed.",
+    "data": {
+      "testedSource": "3cc84a82fa04c40cb7994dc7e70bfa0c493b6344",
+      "expectedTests": 49,
+      "sourceManifestSHA256": "67bc90d801157e0cf288cb297a97263365f57688a28e2cc599de9b70e50a8552",
+      "frozenFiles": 28,
+      "currentMatches": 0,
+      "currentDifferences": [
+        {
+          "path": "AGENTS.md",
+          "expectedSHA256": "317aac7398a2ef77a0a1fb58444ad0fe6c34fd57a689a6a5cdacbff16a096723",
+          "actualSHA256": "317aac7398a2ef77a0a1fb58444ad0fe6c34fd57a689a6a5cdacbff16a096723",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/EXTERNAL-RECOVERY-20261209.md",
+          "expectedSHA256": "082c09c63d829e8c6062dccf9d668bac1e8332048f6a4f6be33c8008bcee8f52",
+          "actualSHA256": null,
+          "actualMode": null
+        },
+        {
+          "path": "Packages/NotesSyncKit/LICENSE",
+          "expectedSHA256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "actualSHA256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/NOTICE",
+          "expectedSHA256": "09ef6347dff4fc657738e2ee08e24543a398ad64b06c1c9e8ef65db1c3bd1506",
+          "actualSHA256": "09ef6347dff4fc657738e2ee08e24543a398ad64b06c1c9e8ef65db1c3bd1506",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Package.resolved",
+          "expectedSHA256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+          "actualSHA256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Package.swift",
+          "expectedSHA256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483",
+          "actualSHA256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/README.md",
+          "expectedSHA256": "254568ebfde59cdc7cc3953819b6733b3421076e207c41f7a21b028d71f11273",
+          "actualSHA256": "254568ebfde59cdc7cc3953819b6733b3421076e207c41f7a21b028d71f11273",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesRichImport/NotesRichArchive.swift",
+          "expectedSHA256": "d775130bde6a427d7bf99e5604328b683431b8d10342e7a12a37e6d3067ec7e8",
+          "actualSHA256": "2a4438d9cec2d03a5d35bc67e4afba5eee3ec260d5ec161cb7babd241e6f22f0",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesRichImport/RichMarkdownStyle.swift",
+          "expectedSHA256": "18b661afa3f924aecb640c55c677004cbec3f922b3b8b0cbbd9f854a2024d114",
+          "actualSHA256": "18b661afa3f924aecb640c55c677004cbec3f922b3b8b0cbbd9f854a2024d114",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift",
+          "expectedSHA256": "b03260503dd55b12ae0123513388caa5b91ff6d226d31f8cce0adc191ec0c663",
+          "actualSHA256": "e537b2979c5bab22dcff069fddb27ccc0f4f13d2c304d2d9a32dd2a74911d970",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncEngine.swift",
+          "expectedSHA256": "715957a1f61097938c9b2beb693df2dcdfa9f7b86db6fac092126936fb0d8d87",
+          "actualSHA256": "352de45ef28ba1add98841fddc96bacd6575caf8baf0a9493324963eed659086",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncExternalCommit.swift",
+          "expectedSHA256": "97e4b5278d4af39f0b4bd33b1fbd6b98a01f7eafd5ff2fb6b29b549b09f58718",
+          "actualSHA256": null,
+          "actualMode": null
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncExternalDestination.swift",
+          "expectedSHA256": "af78d0c62649da11bf6f0bf522680931659df7613dd3ba66ac509577d27a84c4",
+          "actualSHA256": null,
+          "actualMode": null
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncModels.swift",
+          "expectedSHA256": "f0ec035b6d51fd407765727f22ac604c2bc025e547be09a3069f0e5b1964a290",
+          "actualSHA256": "4d3da63ff45374dcd2715b5f6f5bc45d83850d524b451205897868d9a95b18e5",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncStorage.swift",
+          "expectedSHA256": "ad2d741ba9e7e3bd0d70f18071f85e4292cfbc322479c85d1c2c35c0ff05c6fa",
+          "actualSHA256": "ad2d741ba9e7e3bd0d70f18071f85e4292cfbc322479c85d1c2c35c0ff05c6fa",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncTimestamp.swift",
+          "expectedSHA256": "120b0e7ba232bf29deaac45745fbcaaefb10d4271afefb6ab8f03625bc7369d2",
+          "actualSHA256": "120b0e7ba232bf29deaac45745fbcaaefb10d4271afefb6ab8f03625bc7369d2",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncWebArchive.swift",
+          "expectedSHA256": "781d6e6e309f9837beecb426e52a192623ed9e5cf54531436211277b72f6ac5e",
+          "actualSHA256": "781d6e6e309f9837beecb426e52a192623ed9e5cf54531436211277b72f6ac5e",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTests.swift",
+          "expectedSHA256": "e2225235bc3b592d83df722bf20ca59f54d79d7e922254fa0400ca31b0cf4401",
+          "actualSHA256": "e2225235bc3b592d83df722bf20ca59f54d79d7e922254fa0400ca31b0cf4401",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/Fixtures/Captured-Exact-PDF-Note.webarchive",
+          "expectedSHA256": "d850b98167ff06f1fbeeaffb855dc7de8cfa9705a7fdc1c9028a871150480b58",
+          "actualSHA256": "d850b98167ff06f1fbeeaffb855dc7de8cfa9705a7fdc1c9028a871150480b58",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncBatchTests.swift",
+          "expectedSHA256": "1f505f787767e6e56eaa96f29e3967c1ace69d8453a652bfb2664e313a2a8144",
+          "actualSHA256": "ae148a38f072403ed99ba68e8e4b849176835221ef9a3fe6289aebfea0b186f1",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncCancellationTests.swift",
+          "expectedSHA256": "66682c41a69f6c7409b739d8cd084debf975b78b94a795cd24cafbd479f52e15",
+          "actualSHA256": "66682c41a69f6c7409b739d8cd084debf975b78b94a795cd24cafbd479f52e15",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncEntryWindowTests.swift",
+          "expectedSHA256": "cc2d091e7889e867fb4b0686fb101fa9de892163ffa6cb2d49664bbef7990169",
+          "actualSHA256": "cc2d091e7889e867fb4b0686fb101fa9de892163ffa6cb2d49664bbef7990169",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncExternalCompatibilityTests.swift",
+          "expectedSHA256": "1194a67a2009a05c95418ede8fa382df237c5870e8cbcbd684d14c015f9cc734",
+          "actualSHA256": null,
+          "actualMode": null
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncExternalDestinationTests.swift",
+          "expectedSHA256": "23a3388f7001a99250a26d62ffd38df530fd05541fa499644ab25906fdffddc3",
+          "actualSHA256": null,
+          "actualMode": null
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncLargeInventoryTests.swift",
+          "expectedSHA256": "959c2a4ca44d7f0dec129d7657e01dad74806521bf6b55e568185e8df8563036",
+          "actualSHA256": "959c2a4ca44d7f0dec129d7657e01dad74806521bf6b55e568185e8df8563036",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncStressVerificationTests.swift",
+          "expectedSHA256": "e787bc3ebc610f5a861ed0844648af924c0c59cd26a696a6511b4d4f873199e7",
+          "actualSHA256": "e787bc3ebc610f5a861ed0844648af924c0c59cd26a696a6511b4d4f873199e7",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncWebArchiveTests.swift",
+          "expectedSHA256": "63c4728b9216f88affb885428e78905557b7a8355bfa4f26ed70feacd970fef9",
+          "actualSHA256": "63c4728b9216f88affb885428e78905557b7a8355bfa4f26ed70feacd970fef9",
+          "actualMode": "0o664"
+        },
+        {
+          "path": "agent.md",
+          "expectedSHA256": "c8425604de05b8888b2a19653063c20c3594459a545739e776f37add8a516249",
+          "actualSHA256": "c8425604de05b8888b2a19653063c20c3594459a545739e776f37add8a516249",
+          "actualMode": "0o664"
+        }
+      ],
+      "rawLogBytes": 18091,
+      "rawLogSHA256": "1948a4c399a9e496dc490d54f2d15b00bf5c4247608c66dd8d55b410ca7ecfc7"
+    }
+  },
+  "scopedEndpointFinding": {
+    "authorizedQAEndpointFound": false,
+    "searchClaim": "No usable authorized QA endpoint found in checked project documents/configuration names, task and historical Nextcloud worktrees; not a universal absence claim.",
+    "worktrees": [
+      "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+      "/mnt/development/projects/notebook-file-provider-d2f85ca0",
+      "/mnt/development/projects/notebook-recovery-nextcloud-f19b6fc7",
+      "/mnt/development/projects/notebook-nextcloud-20261129"
+    ],
+    "configurationSearchDepth": {
+      "currentWorktrees": 3,
+      "historicalWorktrees": 4
+    },
+    "observedRelevantNames": [
+      "Tools/Localization/nextcloud-he.json",
+      "Tools/readme-images/compose.py",
+      "fastlane/.env.secret.example"
+    ],
+    "qualifications": [
+      "compose.py is readme image composition, not a Docker Compose deployment",
+      "fastlane example values were not read as an endpoint source",
+      "Only placeholder cloud.example.com/attacker.example and public documentation/source hosts were found; no placeholder contacted",
+      "Historical Nextcloud-20261129 directory was present; not claimed as a verified Git checkout"
+    ],
+    "archiveIndexesRead": [
+      "/mnt/development/ARCHIVE_INDEX.md",
+      "/mnt/development/archives/README_OFFLOADED.md",
+      "/mnt/development/mac-offload-20261130/README_OFFLOADED.md"
+    ],
+    "cachedServerRuntimeFound": false,
+    "historicalMacConfigurationObservation": "The existing Dec10 report inspected Nextcloud app/preferences on Dec10 only; no new Mac or Keychain read in this lane. Its pluginkit Connection invalid result is inconclusive."
+  },
+  "reuse": {
+    "acceptedF0ComponentSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "resultSHA256": "a352f4708bd95635197f16282d4de944c1c05dd895216b6a40f6e751f5d7bbb9",
+    "physicalSHA256": "7154cd07d5269bb4ae75577bebb716c7537244d98ffe1172a20b0589f842c205",
+    "capsule": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/notebook-native-1436-f0b1de97-d2f85ca0.tar.gz",
+    "capsuleSHA256": "2dcefb54fff2b814c4cdd387e3fcc62e832f4d7d80dd4cc00b3402127183e91b",
+    "scope": "Location4 + Nextcloud manager2 in accepted native10, and historical NC13/DAV6 component evidence. None is live provider/server acceptance.",
+    "native49": {
+      "evidenceCommit": "2a28dcf3210e95d1dd8c83144305016092f4f0b3",
+      "source": "3cc84a82fa04c40cb7994dc7e70bfa0c493b6344",
+      "distinctPassingTests": 49,
+      "resultSHA256": "82cbdbc7063a97bfa8d90adbe08c58c26f1da58ddd12f0322563e7038877d128",
+      "rawLogSHA256": "1948a4c399a9e496dc490d54f2d15b00bf5c4247608c66dd8d55b410ca7ecfc7",
+      "sourceManifestSHA256": "67bc90d801157e0cf288cb297a97263365f57688a28e2cc599de9b70e50a8552",
+      "sourceManifestFiles": 28,
+      "archiveSHA256": "7e9b88fdc82929ebf30c603571a6ad50c017e70b593081d4c5ac03b336934a79",
+      "archive": "dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/notes-external-3cc84a8-native49/notebook-notes-external-3cc84a8-native49-evidence.tar.gz",
+      "qualification": "Original isolated SDK provider-fixture cohort, not current-root coverage, live shared provider or the unrelated historical 49-action Shortcut."
+    }
+  },
+  "gates": [
+    "FP-01 real provider multiple picker selection/fallback",
+    "FP-02 independent grants and provider save after relaunch/reboot",
+    "FP-03 unavailable provider folder with independent files, preserved drafts and reconnect",
+    "DAV-01 real authorized conditional roundtrip/conflict/offline recovery",
+    "DAV-02 in-flight pause, writer drain, paused relaunch and checkpoint resume"
+  ],
+  "futurePrerequisites": [
+    "Existing approved HTTPS QA base/user ID/dedicated synthetic folder/app-password through approved secure device channel",
+    "Actual reachable trusted-TLS endpoint without redirects or certificate-validation bypass",
+    "Configured real File Provider on target device for FP gates",
+    "Fresh copied F-FILES fixture scope and root-owned finite native allocation",
+    "Separate current PRO-01 native destination contract before any shared activation"
+  ],
+  "execution": {
+    "newNativeRuns": 0,
+    "newComponentTests": 0,
+    "newMacQueries": 0,
+    "endpointRequests": 0,
+    "serviceStarts": 0,
+    "downloads": 0,
+    "installations": 0,
+    "credentialReads": 0,
+    "providerActivations": 0,
+    "productEdits": 0,
+    "cleanupOperations": 0,
+    "activeReservation": false
+  },
+  "officialReferences": [
+    {
+      "url": "https://docs.nextcloud.com/server/stable/admin_manual/installation/system_requirements.html",
+      "usedFor": "PHP/webserver/database runtime dependency; SQLite testing/minimal scope, no image-size forecast"
+    },
+    {
+      "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/basic.html",
+      "usedFor": "Authenticated DAV namespace, not an authorized endpoint discovery"
+    }
+  ]
+}
