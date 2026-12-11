@@ -490,7 +490,7 @@ def parse_public_terminal_kinfo(raw, expected_pid, minimum_birth):
         raise MetadataTransition("census PID is not a complete public terminal identity")
     epoch = seconds + micros / 1000000
     if not 0 < epoch < minimum_birth - 1:
-        raise MetadataTransition("terminal census PID does not predate the owned run")
+        raise MetadataTransition("terminal census PID does not predate the owned run: pid=%s birth=%.6f minimumBirth=%.6f" % (expected_pid, epoch, minimum_birth))
     return dict(pid=pid, ppid=parent, pgid=group, birthEpoch=epoch,
                 birthIdentity="%s:%06d" % (seconds, micros))
 
@@ -639,7 +639,7 @@ def parse_old_zombie_metadata(text, expected_pid, minimum_birth):
         raise MetadataTransition("census PID is not a zero-RSS terminal process")
     epoch = birth.timestamp()
     if not 0 < epoch < minimum_birth - 1:
-        raise MetadataTransition("terminal census PID does not predate the owned run")
+        raise MetadataTransition("terminal census PID does not predate the owned run: pid=%s birth=%.6f minimumBirth=%.6f" % (expected_pid, epoch, minimum_birth))
     return dict(pid=pid, ppid=parent, pgid=group, rssBytes=0, state=state,
                 birthEpoch=epoch, birthIdentity="%s:ps-second" % int(epoch))
 

@@ -104,8 +104,10 @@ class ActualChildCustodyTests(unittest.TestCase):
             [sys.executable, "-c", "import time; time.sleep(0.05)"],
             start_new_session=True)
         requests = []
+        observed_at = []
         app._public_birth_floor = 1000
         def collect(request, deadline):
+            observed_at.append(time.monotonic())
             requests.append(request)
             if len(requests) == 1:
                 self.assertEqual(request["phases"], [dict(pid=child.pid, pgid=child.pid)])
@@ -119,12 +121,69 @@ class ActualChildCustodyTests(unittest.TestCase):
                 _, owned = app._public_owned_rows(child, 10)
             self.assertEqual(owned, {})
             self.assertEqual(len(requests), 2)
+            self.assertGreaterEqual(observed_at[1] - observed_at[0], 1)
+            self.assertLess(observed_at[1] - observed_at[0], 3)
             self.assertEqual(child.returncode, 0)
             self.assertEqual(app.known, {})
         finally:
             if child.poll() is None:
                 child.terminate()
             child.wait(timeout=2)
+
+    def test_persistent_metadata_transition_keeps_three_fresh_attempts_and_fails(self):
+        class LiveChild:
+            pid = 200
+            def poll(self):
+                return None
+        clock = [100.0]
+        sleeps, requests = [], []
+        app.started = 100.0
+        app._public_birth_floor = 1000
+        def pause(seconds):
+            sleeps.append(seconds)
+            clock[0] += seconds
+        def collect(request, deadline):
+            requests.append((request, deadline))
+            raise public.MetadataTransition(
+                "terminal census PID does not predate the owned run: pid=303 birth=1303 minimumBirth=1000")
+        with patch.object(app.time, "monotonic", side_effect=lambda: clock[0]), \
+             patch.object(app.time, "sleep", side_effect=pause), \
+             patch.object(app, "_public_request", side_effect=collect):
+            with self.assertRaisesRegex(public.MetadataTransition, "pid=303"):
+                app._public_owned_rows(LiveChild(), 10)
+        self.assertEqual(len(requests), 3)
+        self.assertEqual(sleeps, [1, 1])
+        self.assertTrue(all(deadline == 110 for _, deadline in requests))
+        self.assertTrue(all(request["phases"] == [dict(pid=200, pgid=200)]
+                            for request, _ in requests))
+        self.assertEqual(len(app.result["snapshotTransitions"]), 3)
+        self.assertEqual(app.known, {})
+        self.assertEqual(app.phase_members, {})
+
+    def test_metadata_retry_refuses_wait_without_full_next_request_budget(self):
+        class LiveChild:
+            pid = 200
+            def poll(self):
+                return None
+        clock = [100.0]
+        requests, sleeps = [], []
+        app.started = 100.0
+        app._public_birth_floor = 1000
+        def collect(request, deadline):
+            requests.append((request, deadline))
+            clock[0] += 1.25  # 3.75s remain inside the original cleanup deadline.
+            raise public.MetadataTransition("persistent exact candidate")
+        with patch.object(app.time, "monotonic", side_effect=lambda: clock[0]), \
+             patch.object(app.time, "sleep", side_effect=sleeps.append), \
+             patch.object(app, "_public_request", side_effect=collect):
+            with self.assertRaisesRegex(public.MetadataTransition, "persistent exact candidate"):
+                app._public_owned_rows(LiveChild(), 5)
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(requests[0][1], 105)
+        self.assertEqual(sleeps, [])
+        self.assertEqual(app.result["snapshotTransitions"][0]["remainingOriginalMetadataSeconds"], 3.75)
+        self.assertEqual(app.known, {})
+        self.assertEqual(app.phase_members, {})
 
     def test_reaped_direct_child_pid_reuse_cannot_seed_owned_scope(self):
         class ReapedChild:

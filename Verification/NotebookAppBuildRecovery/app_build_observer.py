@@ -102,9 +102,18 @@ def _public_owned_rows(child, timeout):
         try:
             value = _public_request(request, deadline)
             break
-        except public_observer.MetadataTransition:
-            if attempt == 2 or deadline - time.monotonic() < 3:
+        except public_observer.MetadataTransition as error:
+            remaining = deadline - time.monotonic()
+            result.setdefault("snapshotTransitions", []).append({
+                "at": utc(), "attempt": attempt + 1, "error": str(error),
+                "remainingOriginalMetadataSeconds": remaining,
+            })
+            # Let an actual parent reap a transient census entry before the next
+            # complete fresh sample. Keep three attempts and the original 10/5s
+            # metadata deadline; reserve the next full three-second request.
+            if attempt == 2 or remaining < 4:
                 raise
+            time.sleep(1)
     rows = value["rows"]
     matching = {
         pid for pid, before in phase_members.items()
