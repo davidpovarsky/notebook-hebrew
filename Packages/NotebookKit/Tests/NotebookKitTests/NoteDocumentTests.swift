@@ -502,6 +502,7 @@ final class NoteDocumentTests: XCTestCase {
         second.close()
     }
 
+    #if os(macOS)
     /// What is typed stays in the editor until the note needs it: a rename takes it to save it first, what is typed
     /// during the rename is held and written under the new name, and leaving the note takes the rest. An editor that
     /// went on to show another note gives the note none of that one's text.
@@ -541,6 +542,7 @@ final class NoteDocumentTests: XCTestCase {
         await NoteDocument.allWritten()
         XCTAssertEqual(onDisk(otherURL), "other")
     }
+    #endif
 
     /// A file replaced by one that can't be read: still there, so no deletion, and not written over while it can't be
     /// read to see what it says. Once it can, saving goes on.

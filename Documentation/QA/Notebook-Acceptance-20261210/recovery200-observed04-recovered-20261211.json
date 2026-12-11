@@ -1,0 +1,58 @@
+{
+  "schema": "NotebookRecovery04RecoveredDisposition.v1",
+  "atUTC": "2026-12-11T01:03:22.834833+00:00",
+  "conversationID": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "workerAgentID": "agent-af45d770115c4c7ab4c437f1f53aaf42",
+  "scope": "Recovery200 observed attempt04 commitment only; no release of foreign app 519 or other work",
+  "commitmentMessage": "msg-a40eadc2746342a198feaf11a25514dd",
+  "commitmentAtUTC": "2026-12-10T22:03:08.291450+00:00",
+  "admissionPath": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/recovery200-observed-admission-2203/PHASE-ADMISSION.json",
+  "admissionSHA256": "cd990464aad604c7c5697aa26f396a3d200604caa2b898a94826179a4c4245af",
+  "stagedRunner": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_observed_cd2fea9b.py",
+    "sha256": "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381",
+    "bytes": 39180
+  },
+  "preparedPlanPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/inputs/RECOVERY200-cd2fea9b.prepared-v7.json",
+  "observed": {
+    "at": "2026-12-11T01:03:22.834833+00:00",
+    "preparedPlanSHA256": "c51650953a9169419fae0b326feb596f033c41ace006a40aa16ef0096dc10ac7",
+    "planScope": {
+      "rootGUIAdmitted": false,
+      "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-recovery-200-06",
+      "libraryPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-recovery-03-5f215a58/library",
+      "attemptNumber": 4,
+      "runnerSHA256": "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381"
+    },
+    "checks": [
+      {
+        "at": "2026-12-11T01:03:22.929073+00:00",
+        "rc": 0,
+        "matchingRows": []
+      },
+      {
+        "at": "2026-12-11T01:03:23.589436+00:00",
+        "rc": 0,
+        "matchingRows": []
+      }
+    ],
+    "evidenceRootExists": false,
+    "priorClosure": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-recovery-200-05/attempt-03/PHYSICAL-CLOSURE.json",
+      "sha256": "d5b40486b7e2fa69de720d3c44114869edc5285d4f4daa2798f7a547a1b9aaad"
+    },
+    "libraryHashes": {
+      "recovery-he.md": "f32b65f54da1830e4a72a80059d63794f2b5a149ffcc503496554bfbbb737705",
+      "recovery-en.md": "2a57191d9975f13e4ca3e5092a39721a76ee3690fe60ca8e9f834bff3ed91f19"
+    }
+  },
+  "classification": "STAGED_SOURCE_COMMITTED_SCOPE_NO_OBSERVED_NATIVE_ENTRY_OR_CURRENT_CONTROLLER",
+  "qualification": [
+    "No exact recovery controller or stage43142 in two fresh process observations",
+    "Prepared plan still rootGUIAdmitted false; admitted04/DISPATCH04 and evidence root06 absent",
+    "The immutable controller creates root/attempt before any native write; no source-based native entry observed",
+    "Synthetic two-file library exactly unchanged; original failure03 physically closed",
+    "No actor, cause of stopped reporting, hidden tool-job success or actual test result is inferred",
+    "Root may explicitly withdraw old unentered commitment using this current physical/source evidence; no expiry-only release or user-data action"
+  ]
+}

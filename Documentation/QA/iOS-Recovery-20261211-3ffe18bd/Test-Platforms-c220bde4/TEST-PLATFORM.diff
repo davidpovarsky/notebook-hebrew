@@ -1,0 +1,1703 @@
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/AppReviewTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/AppReviewTests.swift
+index f4577c1..9e3a06e 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/AppReviewTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/AppReviewTests.swift
+@@ -10,7 +10,9 @@ final class AppReviewTests: XCTestCase {
+     private var library: URL!
+     private var draft: URL { library.appendingPathComponent("Draft.md") }
+     private var groceries: URL { library.appendingPathComponent("Groceries.md") }
++    #if os(macOS)
+     private var window: NSWindow?
++    #endif
+     private let calendar: Calendar = {
+         var calendar = Calendar(identifier: .gregorian)
+         calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
+@@ -27,7 +29,9 @@ final class AppReviewTests: XCTestCase {
+         for key in ["NotebookLibrary", "NotebookLibraryName", "NotebookAsksForReview"] { UserDefaults.standard.removeObject(forKey: key) }
+         AppReview.shared.prompt = { false }
+         AppReview.shared.delay = 1
++        #if os(macOS)
+         window?.close()
++        #endif
+         if let library { try? FileManager.default.removeItem(at: library) }
+     }
+ 
+@@ -128,6 +132,7 @@ final class AppReviewTests: XCTestCase {
+         XCTAssertNil(review.record.askedVersion)
+     }
+ 
++    #if os(macOS)
+     // MARK: - The moments
+ 
+     /// The library read, with the editor in a window, as in NewNoteTests; every moment shows the prompt.
+@@ -215,4 +220,5 @@ final class AppReviewTests: XCTestCase {
+         XCTAssertEqual(prompts, 0)
+         await NoteDocument.allWritten()
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift
+index fe7cbdf..b7c3202 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift
+@@ -11,9 +11,11 @@ final class AppleNotesImportTests: XCTestCase {
+     private var archive: URL { export.appendingPathComponent("Archive") }
+     private var library: URL { base.appendingPathComponent("Library") }
+     private var inbox: URL { library.appendingPathComponent("Inbox") }
++    #if os(macOS)
+     private var window: NSWindow?
+     /// Kept for the test: the workspace holds its sidebar weakly, and finds the window's undo manager through it.
+     private var sidebar: SidebarController?
++    #endif
+ 
+     private let png = Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4])
+     private let jpeg = Data([0xFF, 0xD8, 0xFF, 0xE0, 0, 0x10, 0x4A, 0x46, 5, 6, 7, 8])
+@@ -57,7 +59,9 @@ final class AppleNotesImportTests: XCTestCase {
+         for key in ["NotebookLibrary", "NotebookLibraryName", "expandedFolders", "collapsedSections"] {
+             UserDefaults.standard.removeObject(forKey: key)
+         }
++        #if os(macOS)
+         window?.close()
++        #endif
+         // Folders and files a test made unreadable or unwritable, back as they were, to be deleted.
+         if let enumerator = FileManager.default.enumerator(atPath: base.path) {
+             for case let path as String in enumerator { chmod(base.appendingPathComponent(path).path, 0o755) }
+@@ -433,6 +437,7 @@ final class AppleNotesImportTests: XCTestCase {
+         XCTAssertFalse(exists(inbox.appendingPathComponent("Tree/Attachments")))
+     }
+ 
++    #if os(macOS)
+     // MARK: - In the window
+ 
+     /// The library read, with the sidebar in a window, whose undo manager keeps the changes to files, as in the app.
+@@ -558,4 +563,5 @@ final class AppleNotesImportTests: XCTestCase {
+             try await Task.sleep(for: .milliseconds(20))
+         }
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocEditingTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocEditingTests.swift
+index 156e309..e3e343c 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocEditingTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocEditingTests.swift
+@@ -1,4 +1,6 @@
++#if os(macOS)
+ import AppKit
++#endif
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -67,6 +69,7 @@ final class AsciiDocTypingRulesTests: XCTestCase {
+     }
+ }
+ 
++#if os(macOS)
+ /// An AsciiDoc note in the editor: what shows, what typing does, where links go.
+ @MainActor
+ final class AsciiDocEditorTests: XCTestCase {
+@@ -207,6 +210,7 @@ final class AsciiDocEditorTests: XCTestCase {
+         XCTAssertEqual(NoteMarkup.noteLink(name: "Plan", path: "../Plan.adoc", syntax: .asciidoc), "xref:../Plan.adoc[Plan]")
+     }
+ }
++#endif
+ 
+ /// AsciiDoc notes among the files: what makes one, what keeps its pictures, how its links follow, what search reads.
+ final class AsciiDocFilesTests: XCTestCase {
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/AskBeforeDeletingTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/AskBeforeDeletingTests.swift
+index a4d6ca6..09b1bdb 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/AskBeforeDeletingTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/AskBeforeDeletingTests.swift
+@@ -1,4 +1,6 @@
++#if os(macOS)
+ import AppKit
++#endif
+ import PDFKit
+ import PencilKit
+ import XCTest
+@@ -13,7 +15,9 @@ final class AskBeforeDeletingTests: XCTestCase {
+     private var trip: URL { papers.appendingPathComponent("Trip.md") }
+     private var blank: URL { papers.appendingPathComponent("Blank.md") }
+     private var spaces: URL { papers.appendingPathComponent("Spaces.md") }
++    #if os(macOS)
+     private var window: NSWindow?
++    #endif
+ 
+     override func setUp() async throws {
+         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-ask-\(UUID().uuidString)").standardizedFileURL
+@@ -34,8 +38,10 @@ final class AskBeforeDeletingTests: XCTestCase {
+         }
+         NotebookSettings.shared.asksBeforeDeletingNotes = true
+         NotebookSettings.shared.deletesEmptyNotes = true
++        #if os(macOS)
+         if let window, let sheet = window.attachedSheet { window.endSheet(sheet) }
+         window?.close()
++        #endif
+         // Written while the folder is still there: otherwise what a test typed is kept as an unsaved note, for the tests
+         // after it to find.
+         NoteDocument.documents(atOrInside: library).forEach { $0.close() }
+@@ -43,6 +49,7 @@ final class AskBeforeDeletingTests: XCTestCase {
+         try? FileManager.default.removeItem(at: library)
+     }
+ 
++    #if os(macOS)
+     private func makeWorkspace() async throws -> (Workspace, UndoManager) {
+         let workspace = Workspace()
+         let sidebar = SidebarController(workspace: workspace)
+@@ -57,6 +64,7 @@ final class AskBeforeDeletingTests: XCTestCase {
+         await withCheckedContinuation { done in workspace.readFolders(to: papers, including: true) { done.resume() } }
+         return (workspace, try XCTUnwrap(window.undoManager))
+     }
++    #endif
+ 
+     private func until(_ what: String, seconds: Double = TestRun.patience, _ condition: () -> Bool) async throws {
+         let end = Date().addingTimeInterval(seconds)
+@@ -68,6 +76,7 @@ final class AskBeforeDeletingTests: XCTestCase {
+ 
+     private func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path) }
+ 
++    #if os(macOS)
+     private func views(in view: NSView) -> [NSView] { [view] + view.subviews.flatMap(views) }
+ 
+     private var sheetViews: [NSView] { window?.attachedSheet?.contentView.map(views) ?? [] }
+@@ -86,7 +95,9 @@ final class AskBeforeDeletingTests: XCTestCase {
+     private func waitForNoSheet() async throws {
+         try await until("the sheet went") { window?.attachedSheet == nil }
+     }
++    #endif
+ 
++    #if os(macOS)
+     // MARK: - Asking
+ 
+     func testANoteWithTextStaysUntilYouSaySo() async throws {
+@@ -184,6 +195,7 @@ final class AskBeforeDeletingTests: XCTestCase {
+         try await until("the picture went") { !exists(picture) }
+         XCTAssertNil(window?.attachedSheet)
+     }
++    #endif
+ 
+     // MARK: - What counts as something
+ 
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/CaretPlacedTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/CaretPlacedTests.swift
+index f2d859d..785d8bf 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/CaretPlacedTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/CaretPlacedTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -31,3 +32,4 @@ final class CaretPlacedTests: XCTestCase {
+         XCTAssertFalse(h.editor.caretWasPlaced, "left where the note opened, though Back puts the caret there")
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/CodeBlockTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/CodeBlockTests.swift
+index 93e7072..095ce77 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/CodeBlockTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/CodeBlockTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -140,3 +141,4 @@ final class CodeBlockTests: XCTestCase {
+         XCTAssertNotEqual(h.textView.menu(for: plain)?.items.first?.title, "Copy Code")
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/CopyFileTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/CopyFileTests.swift
+index f583cd0..62c5547 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/CopyFileTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/CopyFileTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import UniformTypeIdentifiers
+ import XCTest
+@@ -413,3 +414,4 @@ final class CopyFileTests: XCTestCase {
+         XCTAssertEqual(workspace.editor.titleText, "", "to type")
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/DragAndDropTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/DragAndDropTests.swift
+index 9ab02f3..49a59d7 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/DragAndDropTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/DragAndDropTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import UniformTypeIdentifiers
+ import XCTest
+@@ -420,3 +421,4 @@ private final class Promiser: NSObject, NSFilePromiseProviderDelegate {
+         completionHandler(CocoaError(.fileWriteUnknown))
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/DrawingTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/DrawingTests.swift
+index 65d326b..fd01843 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/DrawingTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/DrawingTests.swift
+@@ -1,4 +1,6 @@
++#if os(macOS)
+ import AppKit
++#endif
+ import PencilKit
+ import XCTest
+ @testable import NotebookKit
+@@ -13,6 +15,7 @@ final class DrawingTests: XCTestCase {
+         return PKStroke(ink: PKInk(.pen, color: .black), path: PKStrokePath(controlPoints: path, creationDate: Date()))
+     }
+ 
++    #if os(macOS)
+     private func drawings(in h: EditorHarness) -> [URL] {
+         h.editor.drawingObjects().map(\.picture)
+     }
+@@ -58,11 +61,13 @@ final class DrawingTests: XCTestCase {
+         XCTAssertTrue(drawings(in: h).isEmpty)
+         guard case .image = try XCTUnwrap(h.editor.layoutManager.object(at: 0)).kind else { return XCTFail("a picture") }
+     }
++    #endif
+ 
+     func testStrokesGoWhereTheirPictureGoes() {
+         XCTAssertEqual(FileOperations.withDrawingStrokes(["a.png", "b.jpg", "c d.PNG"]), ["a.png", "b.jpg", "c d.PNG", "a.drawing", "c d.drawing"])
+     }
+ 
++    #if os(macOS)
+     // MARK: - A new drawing
+ 
+     func testANewDrawingGoesBelowTheCaretsLineWithoutSplittingIt() throws {
+@@ -475,4 +480,5 @@ final class DrawingTests: XCTestCase {
+         XCTAssertTrue(DrawingFile.isDrawing(copy), "the strokes came along")
+         XCTAssertEqual(DrawingFile.read(picture: copy)?.drawing.strokes.count, 1)
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/EditorBehaviorTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/EditorBehaviorTests.swift
+index f4e031b..907bc94 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/EditorBehaviorTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/EditorBehaviorTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -720,3 +721,4 @@ final class EditorPasteTests: XCTestCase {
+         XCTAssertTrue(FileManager.default.fileExists(atPath: target.folder.appendingPathComponent(".assets/torii.png").path), "the picture was copied")
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/EditorFeatureTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/EditorFeatureTests.swift
+index a2c24e0..8b96c55 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/EditorFeatureTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/EditorFeatureTests.swift
+@@ -1,4 +1,6 @@
++#if os(macOS)
+ import AppKit
++#endif
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -7,6 +9,7 @@ import XCTest
+ final class EditorFeatureTests: XCTestCase {
+     private let note = "Intro line\n## Packing\nSome text with [the site](https://example.com) and ==marked words== here."
+ 
++    #if os(macOS)
+     // MARK: - Headings
+ 
+     func testHeadingMarksShowWithAKeyboardAndTheLevelShowsInTheMargin() throws {
+@@ -166,6 +169,7 @@ final class EditorFeatureTests: XCTestCase {
+         XCTAssertEqual(font?.pointSize, 19)
+         XCTAssertTrue(font?.fontName.lowercased().contains("newyork") == true || font?.familyName?.contains("New York") == true, font?.fontName ?? "")
+     }
++    #endif
+ 
+     func testDisplayMathsGrowsWithTheText() {
+         let settings = NotebookSettings.shared
+@@ -177,6 +181,7 @@ final class EditorFeatureTests: XCTestCase {
+         XCTAssertEqual(EditorStyle.displayMathSize, (24 * 19 / Typography().size).rounded(), "larger with the text, as inline maths is")
+     }
+ 
++    #if os(macOS)
+     func testExportMakesAPDFAndAPicture() async throws {
+         let h = EditorHarness(note)
+         let pdfData = await NoteExporter.data(for: h.editor, title: "Kyoto trip", as: .pdf)
+@@ -187,4 +192,5 @@ final class EditorFeatureTests: XCTestCase {
+         let image = try XCTUnwrap(NSBitmapImageRep(data: png))
+         XCTAssertGreaterThan(image.pixelsHigh, 200)
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift b/Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift
+index ff6f535..2b408f6 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -202,3 +203,4 @@ final class EditorHarness: NSObject, EditorControllerDelegate {
+         }
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/EditorSmoothnessTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/EditorSmoothnessTests.swift
+index f311528..4be3e59 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/EditorSmoothnessTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/EditorSmoothnessTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -215,3 +216,4 @@ final class EditorSmoothnessTests: XCTestCase {
+         XCTAssertGreaterThan(EditorStyle.weight(of: font ?? .systemFont(ofSize: 1)), 0.2, "the new letter is bold like the rest")
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/EditorSnapshotTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/EditorSnapshotTests.swift
+index 9752523..a5eb623 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/EditorSnapshotTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/EditorSnapshotTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -91,3 +92,4 @@ final class EditorSnapshotTests: XCTestCase {
+         XCTAssertFalse(harness.isVisible(cell.location), "the cell's text is drawn by the grid")
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/EmptyNoteTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/EmptyNoteTests.swift
+index cfc4654..a70a9ba 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/EmptyNoteTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/EmptyNoteTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -282,3 +283,4 @@ private final class Gate {
+         waiting = []
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift
+index 289fac0..bd2fca4 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift
+@@ -13,7 +13,9 @@ final class FileChangeTests: XCTestCase {
+     private var draft: URL { papers.appendingPathComponent("Draft.md") }
+     private var other: URL { papers.appendingPathComponent("Other.md") }
+     private var chart: URL { papers.appendingPathComponent(".assets/chart.png") }
++    #if os(macOS)
+     private var windows: [NSWindow] = []
++    #endif
+     private var readsBefore = 0
+     private var writesBefore = 0
+ 
+@@ -35,13 +37,16 @@ final class FileChangeTests: XCTestCase {
+             UserDefaults.standard.removeObject(forKey: key)
+         }
+         FileLoading.debugDelay = nil
++        #if os(macOS)
+         for window in windows {
+             if let sheet = window.attachedSheet { window.endSheet(sheet) }
+             window.close()
+         }
++        #endif
+         try? FileManager.default.removeItem(at: library)
+     }
+ 
++    #if os(macOS)
+     /// The library, read, in a sidebar in a window, with Papers and Archive open.
+     private func makeSidebar() async throws -> (Workspace, SidebarController) {
+         let workspace = Workspace()
+@@ -69,6 +74,7 @@ final class FileChangeTests: XCTestCase {
+         window.contentView = workspace.editor.view
+         return window
+     }
++    #endif
+ 
+     private func slow(writes: Double = 0, folders: Double = 0) {
+         UserDefaults.standard.set(writes, forKey: "NotebookSlowWrites")
+@@ -85,6 +91,7 @@ final class FileChangeTests: XCTestCase {
+ 
+     private func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path) }
+ 
++    #if os(macOS)
+     /// The row of a file by its file name, wherever it is in the sidebar.
+     private func row(_ fileName: String, under folder: URL? = nil, in sidebar: SidebarController) -> Int? {
+         (0..<sidebar.outline.numberOfRows).first {
+@@ -113,6 +120,7 @@ final class FileChangeTests: XCTestCase {
+         field.insertText(name, replacementRange: field.selectedRange())
+         field.doCommand(by: #selector(NSResponder.insertNewline(_:)))
+     }
++    #endif
+ 
+     private func assertNothingOnTheMainThread(file: StaticString = #filePath, line: UInt = #line) {
+         XCTAssertEqual(FileNode.mainThreadReads.withLock { $0 }, readsBefore, "folders read on the main thread", file: file, line: line)
+@@ -121,6 +129,7 @@ final class FileChangeTests: XCTestCase {
+ 
+     // MARK: - Renaming
+ 
++    #if os(macOS)
+     /// While iCloud takes its time, the row keeps the name typed, whatever reloads the sidebar meanwhile; once the file
+     /// is renamed it shows under its new name before Papers has been read again, and never under the old one.
+     func testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten() async throws {
+@@ -331,6 +340,7 @@ final class FileChangeTests: XCTestCase {
+         XCTAssertFalse(workspace.isLeaving(writing.appendingPathComponent("Plan.md")))
+         XCTAssertTrue(workspace.leaving.isEmpty)
+     }
++    #endif
+ 
+     /// "Delete immediately?" asks about one file at a time, in the order they couldn't go to the Trash, and the next
+     /// question waits until the alert answered has gone. One that fails while it is going away waits its turn too,
+@@ -360,6 +370,7 @@ final class FileChangeTests: XCTestCase {
+         XCTAssertEqual(questions.asking, a, "with no alert going away, at once")
+     }
+ 
++    #if os(macOS)
+     /// Search finds a note thrown away until it has read its folder again: it is left out of the results meanwhile,
+     /// and so is what was in a folder thrown away. Put back from the Trash, it is there again.
+     func testSearchLeavesOutWhatWasThrownAway() async throws {
+@@ -504,4 +515,5 @@ final class FileChangeTests: XCTestCase {
+         XCTAssertNotNil(row("Old", in: sidebar))
+         assertNothingOnTheMainThread()
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/FileOrderTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/FileOrderTests.swift
+index 318b57f..17aad73 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/FileOrderTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/FileOrderTests.swift
+@@ -8,7 +8,9 @@ import XCTest
+ final class FileOrderTests: XCTestCase {
+     private var base: URL!
+     private var notes: URL { base.appendingPathComponent("Notes") }
++    #if os(macOS)
+     private var window: NSWindow!
++    #endif
+     private var orders: FileOrders { NotebookSettings.shared.fileOrders }
+ 
+     override func setUp() async throws {
+@@ -26,7 +28,9 @@ final class FileOrderTests: XCTestCase {
+         for key in ["NotebookLibrary", "NotebookLibraryName", "NotebookICloudDrive", "expandedFolders", "collapsedSections", "fileOrder"] {
+             UserDefaults.standard.removeObject(forKey: key)
+         }
++        #if os(macOS)
+         window?.close()
++        #endif
+         try? FileManager.default.removeItem(at: base)
+     }
+ 
+@@ -136,6 +140,7 @@ final class FileOrderTests: XCTestCase {
+         XCTAssertNil(RowChanges(from: Array(0..<10), to: Array((0..<10).reversed()), limit: 5), "too many to animate")
+     }
+ 
++    #if os(macOS)
+     // MARK: - The sidebar
+ 
+     private func makeSidebar(height: CGFloat = 600) async throws -> (Workspace, SidebarController) {
+@@ -152,6 +157,7 @@ final class FileOrderTests: XCTestCase {
+         window.layoutIfNeeded()
+         return (workspace, sidebar)
+     }
++    #endif
+ 
+     private func until(_ what: String, seconds: Double = TestRun.patience, _ condition: () -> Bool) async throws {
+         let end = Date().addingTimeInterval(seconds)
+@@ -174,6 +180,7 @@ final class FileOrderTests: XCTestCase {
+         }
+     }
+ 
++    #if os(macOS)
+     private func names(_ sidebar: SidebarController) -> [String] {
+         (0..<sidebar.outline.numberOfRows).compactMap { (sidebar.outline.item(atRow: $0) as? FileNode)?.name }
+     }
+@@ -304,6 +311,7 @@ final class FileOrderTests: XCTestCase {
+         XCTAssertEqual(names(sidebar).last, "Archive")
+     }
+ 
++    #endif
+     /// The same for a folder iCloud Drive links in (Desktop): its date is in the location's top.
+     func testALinkedFoldersDateFollowsToo() async throws {
+         let desktop = base.appendingPathComponent("Desktop")
+@@ -328,6 +336,7 @@ final class FileOrderTests: XCTestCase {
+         try await write(into: desktop, until: "Desktop's new date read") { (node.modified?.timeIntervalSinceNow ?? -100) > -60 }
+     }
+ 
++    #if os(macOS)
+     /// Choosing another order sorts the open folders again, keeping the same rows and the selection.
+     func testChoosingAnotherOrderSortsTheOpenFolders() async throws {
+         try note("Banana", edited: 10, made: 300)
+@@ -343,4 +352,5 @@ final class FileOrderTests: XCTestCase {
+         XCTAssertEqual(names(sidebar), ["Notes", "Apple", "Cherry", "Banana"])
+         XCTAssertEqual(selectedName(sidebar), "Cherry")
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/FileUndoTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/FileUndoTests.swift
+index bfc331d..5eef929 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/FileUndoTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/FileUndoTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -365,3 +366,4 @@ final class FileUndoTests: XCTestCase {
+         XCTAssertEqual(workspace.editor.text, "# Third\n")
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/FolderIconTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/FolderIconTests.swift
+index 5918a92..333969e 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/FolderIconTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/FolderIconTests.swift
+@@ -11,7 +11,9 @@ final class FolderIconTests: XCTestCase {
+     private var library: URL!
+     private var recipes: URL { library.appendingPathComponent("Recipes") }
+     private var travel: URL { library.appendingPathComponent("Travel") }
++    #if os(macOS)
+     private var windows: [NSWindow] = []
++    #endif
+ 
+     override func setUp() async throws {
+         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-icons-\(UUID().uuidString)").standardizedFileURL
+@@ -25,7 +27,9 @@ final class FolderIconTests: XCTestCase {
+ 
+     override func tearDown() async throws {
+         for key in ["NotebookLibrary", "NotebookLibraryName", "expandedFolders", "collapsedSections"] { UserDefaults.standard.removeObject(forKey: key) }
++        #if os(macOS)
+         windows.forEach { $0.close() }
++        #endif
+         try? FileManager.default.removeItem(at: library)
+     }
+ 
+@@ -55,6 +59,7 @@ final class FolderIconTests: XCTestCase {
+         return try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any]).mapValues { "\($0)" }
+     }
+ 
++    #if os(macOS)
+     /// The library, read, in a sidebar in a window.
+     private func makeSidebar() async throws -> (Workspace, SidebarController) {
+         let workspace = Workspace()
+@@ -75,6 +80,7 @@ final class FolderIconTests: XCTestCase {
+         XCTAssertGreaterThanOrEqual(row, 0)
+         return try XCTUnwrap(sidebar.outline.view(atColumn: 0, row: row, makeIfNecessary: true) as? SidebarFileCell)
+     }
++    #endif
+ 
+     // MARK: - Where the Finder keeps them
+ 
+@@ -163,6 +169,7 @@ final class FolderIconTests: XCTestCase {
+         XCTAssertTrue(try XCTUnwrap(top.loadedChildren().first { $0.url.lastPathComponent == "Recipes" }) === node)
+     }
+ 
++    #if os(macOS)
+     func testCustomizingShowsAtOnceAndUndoTakesItBack() async throws {
+         let (workspace, sidebar) = try await makeSidebar()
+         XCTAssertTrue(workspace.canCustomize(recipes))
+@@ -192,11 +199,16 @@ final class FolderIconTests: XCTestCase {
+         try await until("the sidebar shows the new look") { workspace.folderIcon(for: self.travel) == FolderIcon(emoji: "✈️", color: .blue) }
+         try await until("the row shows the emoji") { (try? self.cell(self.travel, in: sidebar).icon.image?.isTemplate) == false }
+     }
++    #endif
+ 
+     // MARK: - What Customize Folder offers
+ 
+     func testEverySymbolIsThere() {
++        #if os(macOS)
+         let missing = FolderIconCatalog.everySymbol.filter { NSImage(systemSymbolName: $0, accessibilityDescription: nil) == nil }
++        #else
++        let missing = FolderIconCatalog.everySymbol.filter { NSImage(systemName: $0) == nil }
++        #endif
+         XCTAssertEqual(missing, [])
+         // The README promises over 300.
+         XCTAssertGreaterThan(Set(FolderIconCatalog.symbolGroups.flatMap(\.items)).count, 300)
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/HandwrittenNoteTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/HandwrittenNoteTests.swift
+index 62ec91b..ea11c17 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/HandwrittenNoteTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/HandwrittenNoteTests.swift
+@@ -1,4 +1,9 @@
++#if os(macOS)
+ import AppKit
++#else
++import UIKit
++#endif
++import CoreText
+ import PDFKit
+ import PencilKit
+ import XCTest
+@@ -31,6 +36,7 @@ final class HandwrittenNoteTests: XCTestCase {
+ 
+     /// A photo: noisy enough that a JPEG of it is much smaller than its pixels.
+     private func photo(width: Int = 900, height: Int = 600, transparent: Bool = false) -> Data {
++        #if os(macOS)
+         let image = NSImage(size: NSSize(width: width, height: height), flipped: false) { rect in
+             if transparent {
+                 NSColor.systemOrange.setFill()
+@@ -46,6 +52,26 @@ final class HandwrittenNoteTests: XCTestCase {
+         }
+         let representation = NSBitmapImageRep(cgImage: image.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
+         return transparent ? representation.representation(using: .png, properties: [:])! : representation.representation(using: .jpeg, properties: [.compressionFactor: 0.8])!
++        #else
++        let format = UIGraphicsImageRendererFormat()
++        format.scale = 1
++        format.preferredRange = .standard
++        let size = CGSize(width: width, height: height)
++        let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in
++            let rect = CGRect(origin: .zero, size: size)
++            if transparent {
++                UIColor.systemOrange.setFill()
++                UIBezierPath(ovalIn: rect.insetBy(dx: rect.width / 6, dy: rect.height / 6)).fill()
++            } else {
++                var generator = SystemRandomNumberGenerator()
++                for _ in 0..<1500 {
++                    UIColor(hue: .random(in: 0...1, using: &generator), saturation: 0.6, brightness: .random(in: 0.4...1, using: &generator), alpha: 1).setFill()
++                    CGRect(x: .random(in: 0...rect.width), y: .random(in: 0...rect.height), width: .random(in: 4...50), height: .random(in: 4...50)).fill()
++                }
++            }
++        }
++        return transparent ? image.pngData()! : image.jpegData(compressionQuality: 0.8)!
++        #endif
+     }
+ 
+     private func notebook(_ paper: PaperStyle = .lined, pages: Int = 1) throws -> Data {
+@@ -83,7 +109,11 @@ final class HandwrittenNoteTests: XCTestCase {
+         for paper in PaperStyle.allCases {
+             let page = try XCTUnwrap(PDFDocument(data: try notebook(paper))?.page(at: 0))
+             let image = page.thumbnail(of: NSSize(width: 1190, height: 1684), for: .cropBox)
++            #if os(macOS)
+             looks.append(try XCTUnwrap(image.tiffRepresentation))
++            #else
++            looks.append(try XCTUnwrap(image.pngData()))
++            #endif
+         }
+         XCTAssertEqual(Set(looks).count, PaperStyle.allCases.count)
+     }
+@@ -754,6 +784,7 @@ final class HandwrittenNoteTests: XCTestCase {
+         XCTAssertEqual(markup.bounds, stamp.bounds)
+     }
+ 
++    #if os(macOS)
+     func testWhatWasDrawnOnAMacStaysAsItWas() throws {
+         // As the Mac writes a PDF: a stroke drawn with Preview's Markup (an ink annotation, the Mac's own entry next to
+         // it) and a highlight on the first page, strokes drawn with Notebook on the Mac on the second (#254).
+@@ -792,6 +823,7 @@ final class HandwrittenNoteTests: XCTestCase {
+         XCTAssertEqual(pages.map { $0.annotations.filter { $0.type == "Highlight" }.count }, [1, 1, 0, 0])
+         XCTAssertEqual(pages.map(strokeCount), [2, 0, 1, 0])
+     }
++    #endif
+ 
+     func testAPDFWithAnOutlineOrAFormIsntWrittenAnew() throws {
+         // What lives outside the pages would be lost: such a PDF is written as PDFKit writes it.
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/HebrewEditorTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/HebrewEditorTests.swift
+index 35585ef..6ccdc13 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/HebrewEditorTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/HebrewEditorTests.swift
+@@ -1,15 +1,19 @@
++#if os(macOS)
+ import AppKit
++#endif
+ import XCTest
+ @testable import NotebookKit
+ 
+ /// Hebrew must remain ordinary Markdown/AsciiDoc, including during editing, grid interaction and export layout.
+ @MainActor
+ final class HebrewEditorTests: XCTestCase {
++    #if os(macOS)
+     private func paragraph(_ h: EditorHarness, containing text: String) throws -> NSParagraphStyle {
+         let range = h.range(of: text)
+         XCTAssertNotEqual(range.location, NSNotFound)
+         return try XCTUnwrap(h.editor.storage.attribute(.paragraphStyle, at: range.location, effectiveRange: nil) as? NSParagraphStyle)
+     }
++    #endif
+ 
+     func testFirstStrongDirectionIgnoresNumbersPunctuationEmojiAndVowelMarks() {
+         XCTAssertEqual(NoteTextDirection.firstStrong(in: "123 — 👋 שָׁלוֹם"), .rightToLeft)
+@@ -18,6 +22,7 @@ final class HebrewEditorTests: XCTestCase {
+         XCTAssertEqual(NoteTextDirection.firstStrong(in: "العربية 123"), .rightToLeft)
+     }
+ 
++    #if os(macOS)
+     func testParagraphsFollowVisibleProseAndLeaveMarkdownUnchanged() throws {
+         let source = "# שלום עולם\n\n- [x] משימה שהושלמה\n  - [ ] משימה מקוננת\n1. רשימה ממוספרת\n\n> ציטוט בעברית\n\nEnglish text with עברית and [קישור](https://example.com/inline).\n\n[קישור בעברית](https://example.com/path) ועוד טקסט\n\n> [!note] הערה בעברית\n> תוכן ההערה\n"
+         let h = EditorHarness(source)
+@@ -125,4 +130,5 @@ final class HebrewEditorTests: XCTestCase {
+         h.textView.undoManager?.undo()
+         XCTAssertEqual(h.text, source)
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/HiddenFolderTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/HiddenFolderTests.swift
+index ab28499..d7a4557 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/HiddenFolderTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/HiddenFolderTests.swift
+@@ -41,6 +41,7 @@ final class HiddenFolderTests: XCTestCase {
+         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+     }
+ 
++    #if os(macOS)
+     /// A library folder for this run only, so nothing is kept, and iCloud Drive opened as File › Open does.
+     private func makeWorkspace() async throws -> (Workspace, SidebarController, Location) {
+         let library = base.appendingPathComponent("Library")
+@@ -58,6 +59,7 @@ final class HiddenFolderTests: XCTestCase {
+     private func shown(_ sidebar: SidebarController, _ workspace: Workspace, _ location: Location) throws -> [String] {
+         try sidebar.visibleChildren(of: XCTUnwrap(workspace.root(for: location))).map(\.name)
+     }
++    #endif
+ 
+     func testFoldersAreNamedByTheirPlaceInICloud() {
+         let links = Location.iCloudDriveLinks(in: drive)
+@@ -109,6 +111,7 @@ final class HiddenFolderTests: XCTestCase {
+         XCTAssertNotEqual(HiddenFolders.cloudKey("com~apple~CloudDocs/Archive"), HiddenFolders.cloudKey("com~apple~CloudDocs/Archived"))
+     }
+ 
++    #if os(macOS)
+     func testHiddenFoldersLeaveTheSidebarSearchAndMoveTo() async throws {
+         let (workspace, sidebar, location) = try await makeWorkspace()
+         XCTAssertEqual(try shown(sidebar, workspace, location), ["Archive", "Desktop", "Obsidian", "Papers"])
+@@ -174,4 +177,5 @@ final class HiddenFolderTests: XCTestCase {
+         await workspace.readAgain(drive)
+         XCTAssertEqual(try shown(sidebar, workspace, location), ["Desktop", "Obsidian", "Old", "Papers"])
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/IncrementalParsingTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/IncrementalParsingTests.swift
+index 3f24647..a196fa1 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/IncrementalParsingTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/IncrementalParsingTests.swift
+@@ -1,4 +1,6 @@
++#if os(macOS)
+ import AppKit
++#endif
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -272,6 +274,7 @@ final class IncrementalParsingTests: XCTestCase {
+         }
+     }
+ 
++    #if os(macOS)
+     /// The editor keeps its document and the lines' signatures as reading the whole note would make them, while
+     /// typing in paragraphs, into a table that opens for it, and blocks that open and close; and an AsciiDoc note
+     /// opened after a Markdown one is read as AsciiDoc.
+@@ -308,6 +311,7 @@ final class IncrementalParsingTests: XCTestCase {
+         h.type("x")
+         check("typing in a listing")
+     }
++    #endif
+ 
+     // MARK: - Editing
+ 
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/LinkFollowingTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/LinkFollowingTests.swift
+index ca2bb8d..04b3b0b 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/LinkFollowingTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/LinkFollowingTests.swift
+@@ -14,8 +14,10 @@ final class LinkFollowingTests: XCTestCase {
+     private var draft: URL { papers.appendingPathComponent("Draft.md") }
+     private var plan: URL { papers.appendingPathComponent("Plan.md") }
+     private var index: URL { library.appendingPathComponent("Index.md") }
++    #if os(macOS)
+     private var window: NSWindow?
+     private var fileWindows: [NSWindow] = []
++    #endif
+ 
+     private let draftText = "# Draft\n\n![Chart](.assets/chart.png)\n\nSee [[Plan]].\n"
+     private let indexText = "[[Papers/Plan|the plan]] and [[Draft]]\n"
+@@ -41,13 +43,16 @@ final class LinkFollowingTests: XCTestCase {
+         for key in ["NotebookLibrary", "NotebookLibraryName", "NotebookSlowWrites", "expandedFolders", "collapsedSections"] {
+             UserDefaults.standard.removeObject(forKey: key)
+         }
++        #if os(macOS)
+         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }
+         window?.close()
+         for window in fileWindows { window.close() }
++        #endif
+         try? FileManager.default.removeItem(at: library)
+         try? FileManager.default.removeItem(at: outside)
+     }
+ 
++    #if os(macOS)
+     /// The library read and its index built, with the sidebar and the note in one window, as in the app.
+     private func makeWindow() async throws -> (Workspace, UndoManager) {
+         let workspace = Workspace()
+@@ -66,6 +71,7 @@ final class LinkFollowingTests: XCTestCase {
+         try await until("the index was built") { workspace.index.hasBuilt && !workspace.index.isBuilding }
+         return (workspace, try XCTUnwrap(window.undoManager))
+     }
++    #endif
+ 
+     private func until(_ what: String, seconds: Double = TestRun.patience, _ condition: () -> Bool) async throws {
+         let end = Date().addingTimeInterval(seconds)
+@@ -98,6 +104,7 @@ final class LinkFollowingTests: XCTestCase {
+     private func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path) }
+     private var mainThreadWrites: Int { FileOperations.mainThreadWrites.withLock { $0 } }
+ 
++    #if os(macOS)
+     // MARK: - Moving
+ 
+     /// Moved where another note of its name comes first, a note keeps its links: they say which it is now. Undo puts
+@@ -163,6 +170,7 @@ final class LinkFollowingTests: XCTestCase {
+         XCTAssertEqual(text(index), indexText)
+     }
+ 
++    #endif
+     /// A note the index has no text of, as one still in iCloud: read once it has come down, and written when a link in
+     /// it changes. Stopped before it began, nothing is.
+     func testANoteTheIndexHasntReadIsReadWhenItComes() async throws {
+@@ -187,6 +195,7 @@ final class LinkFollowingTests: XCTestCase {
+         XCTAssertEqual(Set(following.edits.map(\.note.lastPathComponent)), ["Unread.md", "Draft.md", "Index.md"])
+     }
+ 
++    #if os(macOS)
+     // MARK: - Folders
+ 
+     /// A renamed folder takes the links into it along, as short as they can be, and gives them back with Undo.
+@@ -384,4 +393,5 @@ final class LinkFollowingTests: XCTestCase {
+         XCTAssertEqual(text(outside.appendingPathComponent("Third.md")), "[[Plan.md]]\n")
+         XCTAssertEqual(text(outside.appendingPathComponent("Plan.md")), "# Draft\n\n[[Other]]\n")
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/LocationTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/LocationTests.swift
+index ee7f273..2644556 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/LocationTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/LocationTests.swift
+@@ -368,6 +368,7 @@ final class LocationTests: XCTestCase {
+         XCTAssertEqual(workspace.locations.map(\.name), ["Library", "iCloud Drive"], "a second answer changes nothing")
+     }
+ 
++    #if os(macOS)
+     func testSidebarAddsAFolderDroppedBetweenItsSections() async throws {
+         let workspace = try await makeWorkspace()
+         let sidebar = SidebarController(workspace: workspace)
+@@ -409,6 +410,7 @@ final class LocationTests: XCTestCase {
+         XCTAssertTrue((0..<outline.numberOfRows).contains { (outline.item(atRow: $0) as? SidebarEntry)?.sectionKey == workspace.locations.last?.id.uuidString })
+         try await settle(workspace)
+     }
++    #endif
+ 
+     // MARK: - Never waiting for the disk
+ 
+@@ -434,6 +436,7 @@ final class LocationTests: XCTestCase {
+         XCTAssertNotNil(workspace.locations.last?.bookmark, "the bookmark is made off the main thread")
+     }
+ 
++    #if os(macOS)
+     /// The sidebar shows a new location's files once, with its linked folders among them: it doesn't read the top
+     /// itself before they are known, which would slide Desktop and the app folders in a moment later.
+     func testTheSidebarShowsANewLocationOnceWithItsLinkedFolders() async throws {
+@@ -451,6 +454,7 @@ final class LocationTests: XCTestCase {
+         let rows = (0..<sidebar.outline.numberOfRows).compactMap { (sidebar.outline.item(atRow: $0) as? FileNode)?.name }
+         XCTAssertEqual(rows, ["Desktop", "Obsidian", "Papers", "Shortcut"])
+     }
++    #endif
+ 
+     /// At launch the locations show by name straight away, and their files with the folders open last time come
+     /// together a moment later, so the sidebar fills in once and doesn't grow folder by folder.
+@@ -603,6 +607,7 @@ final class LocationTests: XCTestCase {
+     }
+ }
+ 
++#if os(macOS)
+ /// A drag of files from the Finder, held over the sidebar at a point in the window.
+ @MainActor
+ private final class FakeDrag: NSObject, @preconcurrency NSDraggingInfo {
+@@ -631,3 +636,4 @@ private final class FakeDrag: NSObject, @preconcurrency NSDraggingInfo {
+                                 using block: (NSDraggingItem, Int, UnsafeMutablePointer<ObjCBool>) -> Void) {}
+     func resetSpringLoading() {}
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/MarkupInkTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/MarkupInkTests.swift
+index 312d47d..64e0318 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/MarkupInkTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/MarkupInkTests.swift
+@@ -400,8 +400,13 @@ final class MarkupInkTests: XCTestCase {
+         }
+         let wave = (0..<120).map { CGPoint(x: 60 + CGFloat($0) * 1.5, y: 300 + 20 * sin(CGFloat($0) / 10)) }
+         let line = (0..<80).map { CGPoint(x: 70 + CGFloat($0) * 2, y: 420 + CGFloat($0) * 0.5) }
++        #if os(macOS)
+         let blue = NSColor(srgbRed: 0.1, green: 0.4, blue: 0.9, alpha: 1)
+         let yellow = NSColor(srgbRed: 1, green: 0.85, blue: 0.1, alpha: 1)
++        #else
++        let blue = NSColor(red: 0.1, green: 0.4, blue: 0.9, alpha: 1)
++        let yellow = NSColor(red: 1, green: 0.85, blue: 0.1, alpha: 1)
++        #endif
+         return PKDrawing(strokes: [
+             PKStroke(ink: PKInk(.pen, color: .black), path: path(wave) { 2 + CGFloat($0) / 40 }),
+             PKStroke(ink: PKInk(.pen, color: blue), path: path(line) { _ in 2.8 }),
+@@ -433,8 +438,14 @@ final class MarkupInkTests: XCTestCase {
+     }
+ 
+     private func rgba(_ color: NSColor) -> [CGFloat] {
++        #if os(macOS)
+         guard let srgb = color.usingColorSpace(.sRGB) else { return [] }
+         return [srgb.redComponent, srgb.greenComponent, srgb.blueComponent, srgb.alphaComponent]
++        #else
++        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
++        guard color.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return [] }
++        return [red, green, blue, alpha]
++        #endif
+     }
+ 
+     private func assertClose(_ first: [CGFloat], _ second: [CGFloat], accuracy: CGFloat, _ message: String, file: StaticString = #filePath, line: UInt = #line) {
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/NewFolderTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/NewFolderTests.swift
+index 8cd13c1..ba69f53 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/NewFolderTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/NewFolderTests.swift
+@@ -11,10 +11,12 @@ final class NewFolderTests: XCTestCase {
+     private var desktop: URL { base.appendingPathComponent("Desktop") }
+     private var papers: URL { drive.appendingPathComponent("Papers") }
+     private var vault: URL { base.appendingPathComponent("Mobile Documents/iCloud~md~obsidian/Documents") }
++    #if os(macOS)
+     private var window: NSWindow!
+     /// Kept as long as the test is: a new folder's row is still sliding in as a test ends on a busy Mac, and its name
+     /// field then asks the sidebar for its row.
+     private var sidebar: SidebarController?
++    #endif
+ 
+     override func setUp() async throws {
+         base = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-newfolder-\(UUID().uuidString)").standardizedFileURL
+@@ -37,7 +39,9 @@ final class NewFolderTests: XCTestCase {
+         for key in ["NotebookICloudDrive", "NotebookLibrary", "NotebookLibraryName", "NotebookSlowFolders", "expandedFolders", "collapsedSections"] {
+             UserDefaults.standard.removeObject(forKey: key)
+         }
++        #if os(macOS)
+         window?.close()
++        #endif
+         try? FileManager.default.removeItem(at: base)
+     }
+ 
+@@ -45,6 +49,7 @@ final class NewFolderTests: XCTestCase {
+         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+     }
+ 
++    #if os(macOS)
+     /// iCloud Drive as the only location, read, in a sidebar in a window.
+     private func makeSidebar() async throws -> (Workspace, SidebarController) {
+         let workspace = Workspace()
+@@ -293,6 +298,7 @@ final class NewFolderTests: XCTestCase {
+         try XCTUnwrap(nameField(at: row, in: sidebar) as? NSTextView).doCommand(by: #selector(NSResponder.insertNewline(_:)))
+         XCTAssertEqual(names(sidebar), ["Arrived", "Desktop", "Obsidian", "Papers"])
+     }
++    #endif
+ 
+     func testAFolderMadeHereGoesInInTheSidebarsOrder() throws {
+         let root = FileNode(url: drive, kind: .folder, parent: nil)
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/NewNoteIntentTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/NewNoteIntentTests.swift
+index 7dc27bf..f652f05 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/NewNoteIntentTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/NewNoteIntentTests.swift
+@@ -10,7 +10,9 @@ final class NewNoteIntentTests: XCTestCase {
+     private var papers: URL { library.appendingPathComponent("Papers") }
+     private var inbox: URL { library.appendingPathComponent("Inbox") }
+     private var draft: URL { papers.appendingPathComponent("Draft.md") }
++    #if os(macOS)
+     private var window: NSWindow?
++    #endif
+ 
+     override func setUp() async throws {
+         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-intent-\(UUID().uuidString)").standardizedFileURL
+@@ -26,7 +28,9 @@ final class NewNoteIntentTests: XCTestCase {
+         for key in ["NotebookLibrary", "NotebookLibraryName", "NotebookWelcome", "NotebookSlowFolders", "expandedFolders", "collapsedSections"] {
+             UserDefaults.standard.removeObject(forKey: key)
+         }
++        #if os(macOS)
+         window?.close()
++        #endif
+         try? FileManager.default.removeItem(at: library)
+     }
+ 
+@@ -34,9 +38,11 @@ final class NewNoteIntentTests: XCTestCase {
+     /// starts the app.
+     private func makeWorkspace() -> Workspace {
+         let workspace = Workspace()
++        #if os(macOS)
+         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
+         self.window = window
+         window.contentView = workspace.editor.view
++        #endif
+         return workspace
+     }
+ 
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/NewNoteTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/NewNoteTests.swift
+index f301e1a..b98ab69 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/NewNoteTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/NewNoteTests.swift
+@@ -9,7 +9,9 @@ final class NewNoteTests: XCTestCase {
+     private var papers: URL { library.appendingPathComponent("Papers") }
+     private var draft: URL { papers.appendingPathComponent("Draft.md") }
+     private var untitled: URL { papers.appendingPathComponent("Untitled.md") }
++    #if os(macOS)
+     private var window: NSWindow?
++    #endif
+ 
+     override func setUp() async throws {
+         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-new-\(UUID().uuidString)").standardizedFileURL
+@@ -26,7 +28,9 @@ final class NewNoteTests: XCTestCase {
+             UserDefaults.standard.removeObject(forKey: key)
+         }
+         NotebookSettings.shared.deletesEmptyNotes = true
++        #if os(macOS)
+         window?.close()
++        #endif
+         try? FileManager.default.removeItem(at: library)
+     }
+ 
+@@ -34,9 +38,11 @@ final class NewNoteTests: XCTestCase {
+     private func makeWorkspace() async throws -> Workspace {
+         let workspace = Workspace()
+         workspace.start()
++        #if os(macOS)
+         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
+         self.window = window
+         window.contentView = workspace.editor.view
++        #endif
+         try await until("the library was read") { workspace.hasReadLocations && workspace.reader.isIdle }
+         await withCheckedContinuation { done in workspace.readFolders(to: papers, including: true) { done.resume() } }
+         return workspace
+@@ -62,6 +68,7 @@ final class NewNoteTests: XCTestCase {
+         ((try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []).filter { $0.hasSuffix(".md") }.sorted()
+     }
+ 
++    #if os(macOS)
+     /// Types in the title, as the keyboard does, without leaving it.
+     private func typeTitle(_ name: String, in workspace: Workspace) throws {
+         let fieldEditor = try XCTUnwrap(workspace.editor.textView.titleField.currentEditor() as? NSTextView, "the title isn't being typed")
+@@ -83,6 +90,7 @@ final class NewNoteTests: XCTestCase {
+         XCTAssertTrue(workspace.editor.isEditingTitle)
+         XCTAssertEqual(workspace.editor.titleText, "", "the placeholder shows, not a name to type over")
+     }
++    #endif
+ 
+     func testANewNoteLeftAsItCameGoesToTheTrash() async throws {
+         let workspace = try await makeWorkspace()
+@@ -95,6 +103,7 @@ final class NewNoteTests: XCTestCase {
+     }
+ 
+     /// Empty is how it is left, not whether anything was ever typed in it.
++    #if os(macOS)
+     func testANewNoteEmptiedAgainGoesToTheTrash() async throws {
+         let workspace = try await makeWorkspace()
+         _ = await workspace.newNote(in: papers).value
+@@ -159,6 +168,7 @@ final class NewNoteTests: XCTestCase {
+         XCTAssertEqual(workspace.editor.titleText, "Draft")
+         XCTAssertFalse(workspace.editor.isEditingTitle, "the next note's title isn't being typed")
+     }
++    #endif
+ 
+     func testSettingsCanKeepNewNotesLeftEmpty() async throws {
+         NotebookSettings.shared.deletesEmptyNotes = false
+@@ -178,6 +188,7 @@ final class NewNoteTests: XCTestCase {
+         XCTAssertFalse(exists(untitled))
+     }
+ 
++    #if os(macOS)
+     /// Without text a name doesn't keep it, as when it is left.
+     func testQuittingThrowsAwayANewNoteWithOnlyANameBeingTyped() async throws {
+         let workspace = try await makeWorkspace()
+@@ -186,6 +197,7 @@ final class NewNoteTests: XCTestCase {
+         workspace.saveAll(quitting: true)
+         XCTAssertFalse(exists(untitled))
+     }
++    #endif
+ 
+     /// Not only a new note: one open as Notebook quits, with only spaces in it.
+     func testQuittingThrowsAwayANoteLeftEmpty() async throws {
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/NoteDocumentTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/NoteDocumentTests.swift
+index 632b589..c88b891 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/NoteDocumentTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/NoteDocumentTests.swift
+@@ -502,6 +502,7 @@ final class NoteDocumentTests: XCTestCase {
+         second.close()
+     }
+ 
++    #if os(macOS)
+     /// What is typed stays in the editor until the note needs it: a rename takes it to save it first, what is typed
+     /// during the rename is held and written under the new name, and leaving the note takes the rest. An editor that
+     /// went on to show another note gives the note none of that one's text.
+@@ -541,6 +542,7 @@ final class NoteDocumentTests: XCTestCase {
+         await NoteDocument.allWritten()
+         XCTAssertEqual(onDisk(otherURL), "other")
+     }
++    #endif
+ 
+     /// A file replaced by one that can't be read: still there, so no deletion, and not written over while it can't be
+     /// read to see what it says. Once it can, saving goes on.
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/NoteLoadingTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/NoteLoadingTests.swift
+index c1ccdd4..484282c 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/NoteLoadingTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/NoteLoadingTests.swift
+@@ -1,4 +1,6 @@
++#if os(macOS)
+ import AppKit
++#endif
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -110,6 +112,7 @@ final class NoteLoadingTests: XCTestCase {
+ 
+     // MARK: - The editor and Back and Forward
+ 
++    #if os(macOS)
+     /// A workspace on the folder (for this run only), its editor in a window as on screen.
+     private func makeWorkspace() -> (Workspace, NSWindow) {
+         _ = NSApplication.shared
+@@ -195,4 +198,5 @@ final class NoteLoadingTests: XCTestCase {
+         XCTAssertEqual(editor.selection, place)
+         XCTAssertGreaterThan(editor.scrollTop, 1000)
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/NotebookIconTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/NotebookIconTests.swift
+index b7ffeba..057a9ae 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/NotebookIconTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/NotebookIconTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -90,3 +91,4 @@ final class NotebookIconTests: XCTestCase {
+         }
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/PDFMarkupTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/PDFMarkupTests.swift
+index cb5c3dd..cb3f3df 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/PDFMarkupTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/PDFMarkupTests.swift
+@@ -1,4 +1,9 @@
++#if os(macOS)
+ import AppKit
++#else
++import UIKit
++#endif
++import CoreText
+ import PDFKit
+ import PencilKit
+ import XCTest
+@@ -11,7 +16,9 @@ final class PDFMarkupTests: XCTestCase {
+ 
+     override func setUp() {
+         super.setUp()
++        #if os(macOS)
+         _ = NSApplication.shared
++        #endif
+         folder = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-pdf-\(UUID().uuidString)", isDirectory: true)
+         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+     }
+@@ -80,7 +87,9 @@ final class PDFMarkupTests: XCTestCase {
+         XCTAssertEqual(saved.first?.quadrilaterals.count, 4)
+         XCTAssertEqual(try XCTUnwrap(saved.first?.bounds.midY), selection.bounds(for: page).midY, accuracy: 0.5, "on the line selected")
+         let data = try Data(contentsOf: url)
++        #if os(macOS)
+         XCTAssertNil(data.range(of: Data(NSFullUserName().utf8)), "not signed with the Mac's owner's name")
++        #endif
+ 
+         // Another colour, then gone.
+         let read = try XCTUnwrap(saved.first)
+@@ -90,6 +99,7 @@ final class PDFMarkupTests: XCTestCase {
+         XCTAssertTrue(highlights(in: url).isEmpty)
+     }
+ 
++    #if os(macOS)
+     func testHighlightingSelectedTextShowsAtOnceAndUndoTakesItBack() throws {
+         let url = makePDF()
+         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 700, height: 900), styleMask: [.titled], backing: .buffered, defer: false)
+@@ -180,6 +190,7 @@ final class PDFMarkupTests: XCTestCase {
+         waitForWrites()
+         XCTAssertTrue(highlights(in: url).isEmpty)
+     }
++    #endif
+ 
+     // MARK: - Drawing
+ 
+@@ -196,9 +207,12 @@ final class PDFMarkupTests: XCTestCase {
+         XCTAssertEqual(try XCTUnwrap(found.first?.drawing.bounds.midX), drawing.bounds.midX, accuracy: 0.5)
+         let data = try Data(contentsOf: url)
+         XCTAssertNil(data.range(of: Data("/Fm1".utf8)), "drawn without a transparency layer, which other apps show empty")
++        #if os(macOS)
+         XCTAssertNil(data.range(of: Data(NSFullUserName().utf8)))
++        #endif
+     }
+ 
++    #if os(macOS)
+     func testShiftDrawsAStraightLine() {
+         let points = [CGPoint(x: 10, y: 50), CGPoint(x: 60, y: 58), CGPoint(x: 120, y: 47), CGPoint(x: 200, y: 52)].map {
+             PKStrokePoint(location: $0, timeOffset: 0, size: CGSize(width: 3, height: 3), opacity: 1, force: 1, azimuth: 0, altitude: .pi / 2)
+@@ -306,4 +320,5 @@ final class PDFMarkupTests: XCTestCase {
+         RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+         XCTAssertTrue(view.canvases.isEmpty)
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/PastedNoteTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/PastedNoteTests.swift
+index 95af1cf..a22caa1 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/PastedNoteTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/PastedNoteTests.swift
+@@ -1,4 +1,6 @@
++#if os(macOS)
+ import AppKit
++#endif
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -6,6 +8,7 @@ import XCTest
+ /// note, and the rest its text. Pasted in the title, more than a line goes on into the note.
+ @MainActor
+ final class PastedNoteTests: XCTestCase {
++    #if os(macOS)
+     override func setUp() {
+         // Pasting in the tests goes through a pasteboard of their own, never the clipboard of whoever runs them.
+         UserDefaults.standard.set("notebook-paste-test-\(UUID().uuidString)", forKey: "NotebookPasteboard")
+@@ -28,6 +31,7 @@ final class PastedNoteTests: XCTestCase {
+         h.settle()
+         return h
+     }
++    #endif
+ 
+     // MARK: - Reading a document
+ 
+@@ -62,6 +66,7 @@ final class PastedNoteTests: XCTestCase {
+         XCTAssertEqual(PastedNote(forTitle: "\n\n"), PastedNote(title: "", text: ""))
+     }
+ 
++    #if os(macOS)
+     // MARK: - In the text
+ 
+     func testADocumentPastedInANewNoteNamesIt() {
+@@ -177,4 +182,5 @@ final class PastedNoteTests: XCTestCase {
+         field.undoManager?.undo()
+         XCTAssertEqual(h.editor.titleText, "", "Undo takes it back")
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift
+index 6345248..19e34b5 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift
+@@ -1,4 +1,8 @@
++#if os(macOS)
+ import AppKit
++#else
++import UIKit
++#endif
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -53,6 +57,7 @@ final class QuickLookTests: XCTestCase {
+ 
+     /// The preview is the app's editor, read only: a note comes out in it with the same text, fonts, colours and
+     /// spacing as in the app, and nothing styles it for Quick Look alone.
++    #if os(macOS)
+     func testThePreviewSetsANoteAsTheAppDoes() async throws {
+         let url = folder.appendingPathComponent("Kyoto trip.md")
+         try note.write(to: url, atomically: true, encoding: .utf8)
+@@ -93,6 +98,7 @@ final class QuickLookTests: XCTestCase {
+ 
+     /// Where Quick Look can't read the note's folder, as on the Mac, iPhone and iPad, a `[[link]]` shows as a link: what
+     /// it names may well be there. Once the folder could be read, a link to nothing in it shows as a note still to be
++    #endif
+     /// made, as in the app.
+     func testLinksShowAsLinksWhileTheFolderIsOutOfReach() async throws {
+         let url = folder.appendingPathComponent("Kyoto trip.md")
+@@ -197,6 +203,7 @@ final class QuickLookTests: XCTestCase {
+ 
+     // MARK: - Thumbnails
+ 
++    #if os(macOS)
+     /// A note's thumbnail is the top of it set by the app's editor: the same text, fonts, colours and spacing as in the
+     /// app, under its title, on a page about the shape of a sheet of paper.
+     func testTheThumbnailSetsANoteAsTheAppDoes() async throws {
+@@ -306,6 +313,7 @@ final class QuickLookTests: XCTestCase {
+         let (finder, _) = try await NoteThumbnail.page(of: url, size: size, scale: 2)
+         XCTAssertNotEqual(try bitmap(card).tiffRepresentation, try bitmap(finder).tiffRepresentation)
+     }
++    #endif
+ 
+     /// A long note isn't laid out to its end for its thumbnail: only what is more than enough for its top.
+     func testTheThumbnailReadsTheTopOfALongNote() async throws {
+@@ -318,6 +326,7 @@ final class QuickLookTests: XCTestCase {
+         XCTAssertTrue(editor.text.hasSuffix("\n"), "cut at the end of a line")
+     }
+ 
++    #if os(macOS)
+     private func bitmap(_ image: CGImage) throws -> NSBitmapImageRep {
+         NSBitmapImageRep(cgImage: image)
+     }
+@@ -354,4 +363,5 @@ final class QuickLookTests: XCTestCase {
+         guard let kind = Mirror(reflecting: value).children.first(where: { $0.label == "kind" })?.value else { return "\(value)" }
+         return "\(type(of: value))(\(kind))"
+     }
++    #endif
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/ReadingTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/ReadingTests.swift
+index c649981..ea053a7 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/ReadingTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/ReadingTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -318,3 +319,4 @@ private final class StorageEdits: NSObject {
+         if let token { NotificationCenter.default.removeObserver(token) }
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/RichNotesImportTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/RichNotesImportTests.swift
+index 2aba7f2..eddba3e 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/RichNotesImportTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/RichNotesImportTests.swift
+@@ -1,6 +1,10 @@
+ import Foundation
+ import XCTest
++#if os(macOS)
+ import AppKit
++#else
++import UIKit
++#endif
+ import NotesSyncKit
+ import NotesRichImport
+ @testable import NotebookKit
+@@ -17,10 +21,18 @@ final class RichNotesImportTests: XCTestCase {
+     @MainActor func testNativeInlineRendering() throws {
+         var style=RichMarkdownStyle(); style.fontSize=31; style.foreground="ff0000"; style.direction="rtl"; style.background="d9264826"
+         let raw=style.wrap("שלום")
++        #if os(macOS)
+         let shown=InlineRenderer.render(raw,font:.systemFont(ofSize:17),color:.labelColor)
++        #else
++        let shown=InlineRenderer.render(raw,font:.systemFont(ofSize:17),color:.label)
++        #endif
+         XCTAssertEqual(shown.string,"שלום")
+         XCTAssertEqual((shown.attribute(.font,at:0,effectiveRange:nil) as? NSFont)?.pointSize,31)
++        #if os(macOS)
+         XCTAssertEqual((shown.attribute(.foregroundColor,at:0,effectiveRange:nil) as? NSColor)?.usingColorSpace(.deviceRGB)?.redComponent,1)
++        #else
++        XCTAssertEqual((shown.attribute(.foregroundColor,at:0,effectiveRange:nil) as? NSColor)?.rgba.red,1)
++        #endif
+         XCTAssertNotNil(shown.attribute(.backgroundColor,at:0,effectiveRange:nil))
+         XCTAssertEqual((shown.attribute(.paragraphStyle,at:0,effectiveRange:nil) as? NSParagraphStyle)?.baseWritingDirection,.rightToLeft)
+     }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/SearchTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/SearchTests.swift
+index 6e9feb7..ae6e4b5 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/SearchTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/SearchTests.swift
+@@ -1,4 +1,6 @@
++#if os(macOS)
+ import AppKit
++#endif
+ import Synchronization
+ import XCTest
+ @testable import NotebookKit
+@@ -334,6 +336,7 @@ final class SearchTests: XCTestCase {
+         XCTAssertLessThanOrEqual(shown.count, 2, "the searches before were dropped: \(shown)")
+     }
+ 
++    #if os(macOS)
+     func testANoteOpensAtTheWordsAndHeadingsSearchFound() async throws {
+         let lines = (1...80).map { "Line \($0) of the note." }.joined(separator: "\n")
+         let url = try write("Long.md", "\(lines)\n## Return flight\nSeat 32A, window.\n\(lines)\n")
+@@ -354,6 +357,7 @@ final class SearchTests: XCTestCase {
+         let heading = text.range(of: "## Return flight")
+         XCTAssertEqual(workspace.editor.textView.selectedRange(), NSRange(location: heading.upperBound, length: 0))
+     }
++    #endif
+ 
+     /// ⌘K's commands are found by a few letters, or by other words for them.
+     func testCommandsAreFoundLoosely() {
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/SharedNotesTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/SharedNotesTests.swift
+index 2f9dcb1..b215638 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/SharedNotesTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/SharedNotesTests.swift
+@@ -12,7 +12,9 @@ final class SharedNotesTests: XCTestCase {
+     private var papers: URL { library.appendingPathComponent("Papers") }
+     private var inbox: URL { library.appendingPathComponent("Inbox") }
+     private var draft: URL { papers.appendingPathComponent("Draft.md") }
++    #if os(macOS)
+     private var window: NSWindow?
++    #endif
+ 
+     override func setUp() async throws {
+         let root = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-shared-\(UUID().uuidString)").standardizedFileURL
+@@ -34,7 +36,9 @@ final class SharedNotesTests: XCTestCase {
+         for key in ["NotebookLibrary", "NotebookLibraryName", "NotebookWelcome", "expandedFolders"] {
+             UserDefaults.standard.removeObject(forKey: key)
+         }
++        #if os(macOS)
+         window?.close()
++        #endif
+         SharedNotes.defaults = nil
+         SharedNotes.folder = nil
+         try? FileManager.default.removeItem(at: library.deletingLastPathComponent())
+@@ -42,9 +46,11 @@ final class SharedNotesTests: XCTestCase {
+ 
+     private func makeWorkspace() -> Workspace {
+         let workspace = Workspace()
++        #if os(macOS)
+         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
+         self.window = window
+         window.contentView = workspace.editor.view
++        #endif
+         return workspace
+     }
+ 
+@@ -205,6 +211,7 @@ final class SharedNotesTests: XCTestCase {
+ 
+     /// When the first file is the one missing, the Inbox made for the note and its `.assets` go again, and the note
+     /// waits. It is told about once, not every time it is tried again.
++    #if os(macOS)
+     func testANoteThatCantBeWrittenLeavesNothingAndIsToldAboutOnce() async throws {
+         let note = try share(text: "A thought.", files: ["Torii.jpg", "Tickets.pdf"])
+         try FileManager.default.removeItem(at: outbox.appendingPathComponent(note.id.uuidString).appendingPathComponent("Torii.jpg"))
+@@ -227,6 +234,7 @@ final class SharedNotesTests: XCTestCase {
+         XCTAssertNil(window?.attachedSheet, "told about twice")
+         XCTAssertEqual(SharedNotes.waiting().map(\.note.id), [note.id])
+     }
++    #endif
+ 
+     /// A note of the same name that arrives while the shared one is written, from iCloud say, isn't written over:
+     /// the shared one takes another name.
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/ShownTextTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/ShownTextTests.swift
+index 0736e76..0359be5 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/ShownTextTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/ShownTextTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -75,3 +76,4 @@ final class ShownTextTests: XCTestCase {
+         for markdown in ["**", ".assets", "https", "]("] { XCTAssertFalse(spoken.contains(markdown), "\(markdown) in \(spoken)") }
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/SpellingSettingsTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/SpellingSettingsTests.swift
+index 39ec32f..cfc03e8 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/SpellingSettingsTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/SpellingSettingsTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -31,3 +32,4 @@ final class SpellingSettingsTests: XCTestCase {
+         XCTAssertFalse(EditorHarness("Later").textView.isAutomaticSpellingCorrectionEnabled)
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/TableDeletingTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/TableDeletingTests.swift
+index 5efdbd9..fa0f766 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/TableDeletingTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/TableDeletingTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -207,3 +208,4 @@ final class TableDeletingTests: XCTestCase {
+         XCTAssertEqual(h.editor.tableDeletion?.part, .column(1))
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/TableGridTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/TableGridTests.swift
+index 4728abb..62ad2a2 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/TableGridTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/TableGridTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -238,3 +239,4 @@ final class TableGridTests: XCTestCase {
+         XCTAssertEqual(h.editor.activeGrid?.rows.count, 3)
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/TitleAndMarksTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/TitleAndMarksTests.swift
+index 91be2ee..c4bce0a 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/TitleAndMarksTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/TitleAndMarksTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -179,3 +180,4 @@ final class TitleAndMarksTests: XCTestCase {
+         XCTAssertEqual(h.visibleText(in: NSRange(location: 0, length: (h.text as NSString).length)), "Some bold and")
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/TodoEditorTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/TodoEditorTests.swift
+index 4154a4d..b403d26 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/TodoEditorTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/TodoEditorTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -163,3 +164,4 @@ final class TodoEditorTests: XCTestCase {
+         XCTAssertEqual(h.todoReminders, [0])
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/TypingRulesTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/TypingRulesTests.swift
+index 297043c..ee1c747 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/TypingRulesTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/TypingRulesTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import CoreText
+ import XCTest
+@@ -203,3 +204,4 @@ final class TypingRulesTests: XCTestCase {
+         XCTAssertEqual(h.text, "| a | b |\n| - | - |\n| **one** | two |")
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/TypingScrollTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/TypingScrollTests.swift
+index 4184a70..212892b 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/TypingScrollTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/TypingScrollTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import AppKit
+ import XCTest
+ @testable import NotebookKit
+@@ -138,3 +139,4 @@ private extension EditorHarness {
+         settle()
+     }
+ }
++#endif
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/TypographicSignsTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/TypographicSignsTests.swift
+index a6313cd..da2b429 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/TypographicSignsTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/TypographicSignsTests.swift
+@@ -1,4 +1,8 @@
++#if os(macOS)
+ import AppKit
++#else
++import UIKit
++#endif
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -43,6 +47,7 @@ final class TypographicSignsTests: XCTestCase {
+         XCTAssertEqual(MarkdownParser.parse("---").lines[0].kind, .thematicBreak, "three dashes alone are still a rule")
+     }
+ 
++    #if os(macOS)
+     func testTheNoteDrawsTheArrowAndTheFileKeepsWhatIsWritten() {
+         let h = EditorHarness("")
+         h.type("Kyoto -> Nara")
+@@ -65,6 +70,7 @@ final class TypographicSignsTests: XCTestCase {
+         XCTAssertEqual(h.text, "-> Nara\n--> Kyoto\n- item", "a dash typed there still makes a bullet")
+         XCTAssertEqual(signs(h.text), ["→", "⟶"])
+     }
++    #endif
+ 
+     func testArrowsNoTypefaceHasAreMadeFromItsOwn() {
+         for face in Typography.Face.allCases {
+@@ -87,14 +93,26 @@ final class TypographicSignsTests: XCTestCase {
+ 
+     func testTableCellsShowTheSign() {
+         let font = NSFont.systemFont(ofSize: 15)
++        #if os(macOS)
+         let rendered = InlineRenderer.renderMapped("Kyoto -> Nara", font: font, color: .textColor)
++        #else
++        let rendered = InlineRenderer.renderMapped("Kyoto -> Nara", font: font, color: .label)
++        #endif
+         XCTAssertEqual(rendered.shown.string, "Kyoto → Nara")
+         XCTAssertEqual(rendered.map.count, 14)
+         XCTAssertEqual(rendered.map[6], 6, "the arrow's place")
+         XCTAssertEqual(rendered.map[8], 7, "after it")
+         XCTAssertEqual(rendered.map[13], 12)
++        #if os(macOS)
+         let revealed = InlineRenderer.renderMapped("Kyoto -> Nara", font: font, color: .textColor, revealing: [NSRange(location: 6, length: 2)])
++        #else
++        let revealed = InlineRenderer.renderMapped("Kyoto -> Nara", font: font, color: .label, revealing: [NSRange(location: 6, length: 2)])
++        #endif
+         XCTAssertEqual(revealed.shown.string, "Kyoto -> Nara", "next to the caret what is written shows")
++        #if os(macOS)
+         XCTAssertEqual(InlineRenderer.render("Kyoto -- Nara...", font: font, color: .textColor).string, "Kyoto – Nara…")
++        #else
++        XCTAssertEqual(InlineRenderer.render("Kyoto -- Nara...", font: font, color: .label).string, "Kyoto – Nara…")
++        #endif
+     }
+ }
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/VersionHistoryTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/VersionHistoryTests.swift
+index 2472d23..b82c5a4 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/VersionHistoryTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/VersionHistoryTests.swift
+@@ -1,6 +1,7 @@
+ import SwiftUI
+ import XCTest
+ @testable import NotebookKit
++#if os(macOS)
+ 
+ /// Version history in the app: a note's earlier versions go where Notebook renames or moves it, and back with Undo, and
+ /// stay where they are when it goes to the Trash, for Undo and Put Back to find.
+@@ -395,6 +396,7 @@ final class VersionHistoryTests: XCTestCase {
+         XCTAssertEqual(own.count, 1)
+     }
+ }
++#endif
+ 
+ /// When a note's text is kept as a version (#119): as it was when you start changing it, now and then while you
+ /// write, when you stop, and both texts before a change from elsewhere is merged in or a conflict is settled.
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift
+index bcaa1f3..5f750d1 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift
+@@ -10,7 +10,9 @@ final class WidgetDataTests: XCTestCase {
+     private var library: URL!
+     private var errands: URL { library.appendingPathComponent("Errands.md") }
+     private var trip: URL { library.appendingPathComponent("Travel/Kyoto trip.md") }
++    #if os(macOS)
+     private var window: NSWindow?
++    #endif
+     private var workspaces: [Workspace] = []
+ 
+     override func setUp() async throws {
+@@ -50,7 +52,9 @@ final class WidgetDataTests: XCTestCase {
+ 
+     override func tearDown() async throws {
+         for key in ["NotebookLibrary", "NotebookLibraryName", "expandedFolders"] { UserDefaults.standard.removeObject(forKey: key) }
++        #if os(macOS)
+         window?.close()
++        #endif
+         // What they still write for the widgets is written before the folder changes under it.
+         for workspace in workspaces {
+             workspace.widgets.refresh?.cancel()
+@@ -63,9 +67,11 @@ final class WidgetDataTests: XCTestCase {
+     private func makeWorkspace() -> Workspace {
+         let workspace = Workspace()
+         workspaces.append(workspace)
++        #if os(macOS)
+         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
+         self.window = window
+         window.contentView = workspace.editor.view
++        #endif
+         return workspace
+     }
+ 
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/WindowInFrontTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/WindowInFrontTests.swift
+index b38245a..0b2f1d4 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/WindowInFrontTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/WindowInFrontTests.swift
+@@ -1,3 +1,4 @@
++#if os(macOS)
+ import XCTest
+ @testable import NotebookKit
+ 
+@@ -127,3 +128,4 @@ final class WindowInFrontTests: XCTestCase {
+         XCTAssertNil(Workspace.shared.keyFileWindow, "closed")
+     }
+ }
++#endif

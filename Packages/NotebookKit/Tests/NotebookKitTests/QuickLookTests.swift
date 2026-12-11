@@ -1,4 +1,8 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import XCTest
 @testable import NotebookKit
 
@@ -53,6 +57,7 @@ final class QuickLookTests: XCTestCase {
 
     /// The preview is the app's editor, read only: a note comes out in it with the same text, fonts, colours and
     /// spacing as in the app, and nothing styles it for Quick Look alone.
+    #if os(macOS)
     func testThePreviewSetsANoteAsTheAppDoes() async throws {
         let url = folder.appendingPathComponent("Kyoto trip.md")
         try note.write(to: url, atomically: true, encoding: .utf8)
@@ -93,6 +98,7 @@ final class QuickLookTests: XCTestCase {
 
     /// Where Quick Look can't read the note's folder, as on the Mac, iPhone and iPad, a `[[link]]` shows as a link: what
     /// it names may well be there. Once the folder could be read, a link to nothing in it shows as a note still to be
+    #endif
     /// made, as in the app.
     func testLinksShowAsLinksWhileTheFolderIsOutOfReach() async throws {
         let url = folder.appendingPathComponent("Kyoto trip.md")
@@ -197,6 +203,7 @@ final class QuickLookTests: XCTestCase {
 
     // MARK: - Thumbnails
 
+    #if os(macOS)
     /// A note's thumbnail is the top of it set by the app's editor: the same text, fonts, colours and spacing as in the
     /// app, under its title, on a page about the shape of a sheet of paper.
     func testTheThumbnailSetsANoteAsTheAppDoes() async throws {
@@ -306,6 +313,7 @@ final class QuickLookTests: XCTestCase {
         let (finder, _) = try await NoteThumbnail.page(of: url, size: size, scale: 2)
         XCTAssertNotEqual(try bitmap(card).tiffRepresentation, try bitmap(finder).tiffRepresentation)
     }
+    #endif
 
     /// A long note isn't laid out to its end for its thumbnail: only what is more than enough for its top.
     func testTheThumbnailReadsTheTopOfALongNote() async throws {
@@ -318,6 +326,7 @@ final class QuickLookTests: XCTestCase {
         XCTAssertTrue(editor.text.hasSuffix("\n"), "cut at the end of a line")
     }
 
+    #if os(macOS)
     private func bitmap(_ image: CGImage) throws -> NSBitmapImageRep {
         NSBitmapImageRep(cgImage: image)
     }
@@ -354,4 +363,5 @@ final class QuickLookTests: XCTestCase {
         guard let kind = Mirror(reflecting: value).children.first(where: { $0.label == "kind" })?.value else { return "\(value)" }
         return "\(type(of: value))(\(kind))"
     }
+    #endif
 }

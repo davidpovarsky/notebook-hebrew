@@ -12,7 +12,9 @@ final class SharedNotesTests: XCTestCase {
     private var papers: URL { library.appendingPathComponent("Papers") }
     private var inbox: URL { library.appendingPathComponent("Inbox") }
     private var draft: URL { papers.appendingPathComponent("Draft.md") }
+    #if os(macOS)
     private var window: NSWindow?
+    #endif
 
     override func setUp() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-shared-\(UUID().uuidString)").standardizedFileURL
@@ -34,7 +36,9 @@ final class SharedNotesTests: XCTestCase {
         for key in ["NotebookLibrary", "NotebookLibraryName", "NotebookWelcome", "expandedFolders"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
+        #if os(macOS)
         window?.close()
+        #endif
         SharedNotes.defaults = nil
         SharedNotes.folder = nil
         try? FileManager.default.removeItem(at: library.deletingLastPathComponent())
@@ -42,9 +46,11 @@ final class SharedNotesTests: XCTestCase {
 
     private func makeWorkspace() -> Workspace {
         let workspace = Workspace()
+        #if os(macOS)
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
         self.window = window
         window.contentView = workspace.editor.view
+        #endif
         return workspace
     }
 
@@ -205,6 +211,7 @@ final class SharedNotesTests: XCTestCase {
 
     /// When the first file is the one missing, the Inbox made for the note and its `.assets` go again, and the note
     /// waits. It is told about once, not every time it is tried again.
+    #if os(macOS)
     func testANoteThatCantBeWrittenLeavesNothingAndIsToldAboutOnce() async throws {
         let note = try share(text: "A thought.", files: ["Torii.jpg", "Tickets.pdf"])
         try FileManager.default.removeItem(at: outbox.appendingPathComponent(note.id.uuidString).appendingPathComponent("Torii.jpg"))
@@ -227,6 +234,7 @@ final class SharedNotesTests: XCTestCase {
         XCTAssertNil(window?.attachedSheet, "told about twice")
         XCTAssertEqual(SharedNotes.waiting().map(\.note.id), [note.id])
     }
+    #endif
 
     /// A note of the same name that arrives while the shared one is written, from iCloud say, isn't written over:
     /// the shared one takes another name.

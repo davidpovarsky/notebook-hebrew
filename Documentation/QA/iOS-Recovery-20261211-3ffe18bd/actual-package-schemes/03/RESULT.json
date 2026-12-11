@@ -1,0 +1,764 @@
+{
+  "schema": "NotebookPackageSchemeObservation.v1",
+  "owner": "/root/asana_quality_storage",
+  "phase": "package-scheme-discovery",
+  "startedAt": "2026-12-11T02:41:54.120502+00:00",
+  "controllerPID": 29679,
+  "controllerPGID": 29677,
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "uid": 501,
+  "outcome": "PASS",
+  "command": [
+    "/usr/bin/xcrun",
+    "xcodebuild",
+    "-list",
+    "-json",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile"
+  ],
+  "cwd": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit",
+  "wholePhaseSeconds": 60,
+  "commandLimitSeconds": 30,
+  "closureReserveSeconds": 20,
+  "ownNewDiskForecastBytes": 67108864,
+  "ownRAMForecastBytes": 536870912,
+  "rootObserverDiskBytes": 67108864,
+  "rootObserverRAMBytes": 268435456,
+  "peerDiskBytes": 536870912,
+  "peerRAMBytes": 2147483648,
+  "operatingDiskMarginBytes": 1073741824,
+  "operatingRAMMarginBytes": 1073741824,
+  "admission": "Root explicit metadata03 admission: only cache option spelling corrected using actual Xcode help; metadata02 physical5b47 handback; critical-pressure/RAM/disk rules unchanged, no product/native test gate changed",
+  "buildOrTestAction": false,
+  "simulatorRequested": false,
+  "automaticPackageResolutionDisabled": true,
+  "budgetsReleased": false,
+  "sourceMismatchesBefore": [],
+  "memoryBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 43%\n",
+    "sysctl": "vm.swapusage: total = 4608.00M  used = 3273.56M  free = 1334.44M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-11T02:41:54.401509+00:00",
+    "available": true,
+    "freePercent": 43,
+    "pressure": 1,
+    "swapUsedMiB": 3273.56,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "freeBytesBefore": 10207367168,
+  "requiredDiskBytes": 1744830464,
+  "requiredRAMBytes": 4026531840,
+  "commandPID": 29685,
+  "commandPGID": 29685,
+  "commandStartedAt": "2026-12-11T02:41:54.405304+00:00",
+  "exitCode": 0,
+  "stopReason": null,
+  "commandEndedAt": "2026-12-11T02:42:05.601373+00:00",
+  "processSamples": [
+    {
+      "at": "2026-12-11T02:41:54.443945+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 4276224,
+          "elapsed": "00:00",
+          "executable": "/usr/bin/xcrun"
+        }
+      ],
+      "rssBytes": 4276224,
+      "observations": [
+        {
+          "at": "2026-12-11T02:41:54.443868+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 4276224,
+              "elapsed": "00:00",
+              "executable": "/usr/bin/xcrun"
+            }
+          ],
+          "rssBytes": 4276224,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:41:55.060161+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 8962048,
+          "elapsed": "00:01",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 8962048,
+      "observations": [
+        {
+          "at": "2026-12-11T02:41:55.058476+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 8962048,
+              "elapsed": "00:01",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 8962048,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:41:55.709407+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 79544320,
+          "elapsed": "00:01",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 79544320,
+      "observations": [
+        {
+          "at": "2026-12-11T02:41:55.709358+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 79544320,
+              "elapsed": "00:01",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 79544320,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:41:56.365840+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 96583680,
+          "elapsed": "00:02",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 96583680,
+      "observations": [
+        {
+          "at": "2026-12-11T02:41:56.365437+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 96583680,
+              "elapsed": "00:02",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 96583680,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:41:56.927368+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 118784000,
+          "elapsed": "00:02",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 118784000,
+      "observations": [
+        {
+          "at": "2026-12-11T02:41:56.927329+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 118784000,
+              "elapsed": "00:02",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 118784000,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:41:57.505526+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 149192704,
+          "elapsed": "00:03",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 149192704,
+      "observations": [
+        {
+          "at": "2026-12-11T02:41:57.505476+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 149192704,
+              "elapsed": "00:03",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 149192704,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:41:58.032931+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 157270016,
+          "elapsed": "00:04",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 157270016,
+      "observations": [
+        {
+          "at": "2026-12-11T02:41:58.032761+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 157270016,
+              "elapsed": "00:04",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 157270016,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:41:58.641068+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 157286400,
+          "elapsed": "00:04",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 157286400,
+      "observations": [
+        {
+          "at": "2026-12-11T02:41:58.641025+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 157286400,
+              "elapsed": "00:04",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 157286400,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:41:59.164380+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 157286400,
+          "elapsed": "00:05",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 157286400,
+      "observations": [
+        {
+          "at": "2026-12-11T02:41:59.164295+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 157286400,
+              "elapsed": "00:05",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 157286400,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:41:59.765828+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 157286400,
+          "elapsed": "00:05",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 157286400,
+      "observations": [
+        {
+          "at": "2026-12-11T02:41:59.765709+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 157286400,
+              "elapsed": "00:05",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 157286400,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:42:00.418828+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 121929728,
+          "elapsed": "00:06",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 121929728,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:00.418757+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 121929728,
+              "elapsed": "00:06",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 121929728,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:42:00.933376+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 123535360,
+          "elapsed": "00:06",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 123535360,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:00.933304+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 123535360,
+              "elapsed": "00:06",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 123535360,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:42:01.594666+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 126107648,
+          "elapsed": "00:07",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 126107648,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:01.594409+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 126107648,
+              "elapsed": "00:07",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 126107648,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:42:02.126956+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 126074880,
+          "elapsed": "00:08",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 126074880,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:02.126918+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 126074880,
+              "elapsed": "00:08",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 126074880,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:42:02.672601+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 126009344,
+          "elapsed": "00:08",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 126009344,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:02.672559+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 126009344,
+              "elapsed": "00:08",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 126009344,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:42:03.284682+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 126107648,
+          "elapsed": "00:09",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 126107648,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:03.284633+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 126107648,
+              "elapsed": "00:09",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 126107648,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:42:03.845578+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 126173184,
+          "elapsed": "00:09",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 126173184,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:03.845487+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 126173184,
+              "elapsed": "00:09",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 126173184,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:42:04.358245+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 126140416,
+          "elapsed": "00:10",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 126140416,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:04.358194+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 126140416,
+              "elapsed": "00:10",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 126140416,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:42:05.014337+00:00",
+      "available": true,
+      "rows": [
+        {
+          "pid": 29685,
+          "ppid": 29679,
+          "pgid": 29685,
+          "rssBytes": 132808704,
+          "elapsed": "00:11",
+          "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "rssBytes": 132808704,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:05.014236+00:00",
+          "available": true,
+          "rows": [
+            {
+              "pid": 29685,
+              "ppid": 29679,
+              "pgid": 29685,
+              "rssBytes": 132808704,
+              "elapsed": "00:11",
+              "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+            }
+          ],
+          "rssBytes": 132808704,
+          "pgid": 29685,
+          "attempts": 1
+        }
+      ]
+    }
+  ],
+  "stdoutBytes": 152,
+  "stdoutSHA256": "c3a4aa9302536fe1318843b573ec6baef99e10f2882bbfef37e404c506c232b5",
+  "stderrBytes": 146,
+  "stderrSHA256": "0cf31995dac7d53b5e8d6d78e949d82684a2fec8892ab29acc23d99df54ea251",
+  "actualMetadata": {
+    "workspace": {
+      "name": "NotebookKit",
+      "schemes": [
+        "NotebookCapture",
+        "NotebookKit",
+        "NotebookKit-Package"
+      ]
+    }
+  },
+  "sourceMismatchesAfter": [],
+  "packageLockSHA256After": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+  "appLockSHA256After": "b72ff2f3099c6b4b8ace60565deaa68753fa6a30a8449c8c474a549f9ca56732",
+  "childClosureSamples": [
+    {
+      "at": "2026-12-11T02:42:05.824496+00:00",
+      "available": true,
+      "rows": [],
+      "rssBytes": 0,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:05.824481+00:00",
+          "available": true,
+          "rows": [],
+          "rssBytes": 0,
+          "pgid": 29685,
+          "absenceEvidence": "killpg(signal=0): ESRCH",
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:42:10.860450+00:00",
+      "available": true,
+      "rows": [],
+      "rssBytes": 0,
+      "observations": [
+        {
+          "at": "2026-12-11T02:42:10.860429+00:00",
+          "available": true,
+          "rows": [],
+          "rssBytes": 0,
+          "pgid": 29685,
+          "absenceEvidence": "killpg(signal=0): ESRCH",
+          "attempts": 1
+        }
+      ]
+    }
+  ],
+  "locksReleased": true,
+  "endedAt": "2026-12-11T02:42:10.860522+00:00",
+  "elapsedSeconds": 16.746934333000002,
+  "freeBytesAfter": 10206240768,
+  "externalControllerClosureRequired": true
+}

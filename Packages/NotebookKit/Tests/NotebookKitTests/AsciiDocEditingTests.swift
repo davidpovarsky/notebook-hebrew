@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import XCTest
 @testable import NotebookKit
 
@@ -67,6 +69,7 @@ final class AsciiDocTypingRulesTests: XCTestCase {
     }
 }
 
+#if os(macOS)
 /// An AsciiDoc note in the editor: what shows, what typing does, where links go.
 @MainActor
 final class AsciiDocEditorTests: XCTestCase {
@@ -207,6 +210,7 @@ final class AsciiDocEditorTests: XCTestCase {
         XCTAssertEqual(NoteMarkup.noteLink(name: "Plan", path: "../Plan.adoc", syntax: .asciidoc), "xref:../Plan.adoc[Plan]")
     }
 }
+#endif
 
 /// AsciiDoc notes among the files: what makes one, what keeps its pictures, how its links follow, what search reads.
 final class AsciiDocFilesTests: XCTestCase {

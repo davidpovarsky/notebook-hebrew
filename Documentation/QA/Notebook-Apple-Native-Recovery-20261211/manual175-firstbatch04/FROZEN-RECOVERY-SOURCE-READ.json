@@ -1,0 +1,575 @@
+{
+  "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift:520": "520:     /// Session-bound controls never apply to a replacement destination or a newer lease.\n521:     public func pauseBatchSync(sessionID: String, leaseEpoch: Int) async throws -> NotesSyncProgress {\n522:         let captured = try connection(configuration); defer { captured.access.stop() }\n523:         let progress = try await captured.engine.pauseBatch(sessionID: sessionID, leaseEpoch: leaseEpoch)\n524:         await publish(progress, connection: captured)\n525:         return progress\n526:     }\n527: \n528:     public func resumeBatchSync(sessionID: String, leaseEpoch: Int) async throws -> NotesSyncProgress {\n529:         let captured = try connection(configuration); defer { captured.access.stop() }\n530:         let progress = try await captured.engine.resumeBatch(sessionID: sessionID, leaseEpoch: leaseEpoch)\n531:         await publish(progress, connection: captured)\n532:         return progress\n533:     }\n534: \n535:     /// A user-initiated resume can run without the notification dispatcher. Bind\n536:     /// the shortcut input to the newly fenced session so an older request cannot take the batch.\n537:     func manualResumeURL(sessionID: String, leaseEpoch: Int) async throws -> URL {\n538:         let destination = destinationIdentifier\n539:         guard isSyncEnabled, leaseEpoch < Int.max else { throw NotesSyncBatchError.unknownSession }\n540:         let progress = try await resumeBatchSync(sessionID: sessionID, leaseEpoch: leaseEpoch)\n541:         guard destinationIdentifier == destination, progress.canResume else { throw NotesSyncBatchError.unknownSession }\n542:         let trigger = NotesSyncTrigger(purpose: \"resume\", sessionID: progress.sessionID,\n543:                                        leaseEpoch: progress.leaseEpoch, requestID: UUID().uuidString)\n544:         var url = URLComponents()\n545:         url.scheme = \"shortcuts\"\n546:         url.host = \"run-shortcut\"\n547:         url.queryItems = [\n548:             URLQueryItem(name: \"name\", value: \"Notebook Notes Sync\"),\n549:             URLQueryItem(name: \"input\", value: \"text\"),\n550:             URLQueryItem(name: \"text\", value: try Self.encodeBridge(trigger))\n551:         ]\n552:         guard let shortcutURL = url.url else { throw NotesSyncBatchError.invalidManifest }\n553:         return shortcutURL\n554:     }\n555: \n556:     public func recoverInterruptedBatch(sessionID: String, leaseEpoch: Int, confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {\n557:         let captured = try connection(configuration); defer { captured.access.stop() }\n558:         let progress = try await captured.engine.recoverInterruptedBatch(sessionID: sessionID, leaseEpoch: leaseEpoch,\n559:                                                                         confirmedPreviousRunEnded: confirmedPreviousRunEnded)\n560:         await publish(progress, connection: captured)\n561:         return progress\n562:     }\n563: \n564:     public func requestBatchCancellation(sessionID: String, leaseEpoch: Int) async throws -> NotesSyncProgress {\n565:         let captured = try connection(configuration); defer { captured.access.stop() }\n566:         let progress = try await captured.engine.requestCancellation(sessionID: sessionID, leaseEpoch: leaseEpoch)\n567:         await publish(progress, connection: captured)\n568:         return progress\n569:     }\n570: \n571:     public func confirmBatchCancellation(sessionID: String, leaseEpoch: Int,\n572:                                           confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {\n573:         let captured = try connection(configuration); defer { captured.access.stop() }",
+  "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift:665": "665:     func heartbeatBatchSync(payload: String) async throws -> String {\n666:         let prepared = try Self.decodeBridge(NotesSyncBatchEnvelope.self, payload: payload, limit: 512 * 1024)\n667:         let captured = try connection(configuration); defer { captured.access.stop() }\n668:         let progress = try await captured.engine.heartbeatBatch(prepared)\n669:         await publish(progress, connection: captured)\n670:         return try Self.encodeBridge(progress)\n671:     }\n672: \n673:     /// Metadata-only read from the same durable SDK session that produced the ACK.\n674:     /// Absence is empty only when this destination has no session; corruption is an error.\n675:     /// Shortcuts export files are staging and may be retired by the system.\n676:     func batchCheckpointJSON() async throws -> String {\n677:         guard !invalidConfiguration else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text(\"The saved sync configuration could not be read.\")) }\n678:         guard hasDestination else { return \"\" }\n679:         let captured = try connection(configuration); defer { captured.access.stop() }\n680:         guard let checkpoint = try await captured.engine.currentCheckpoint() else { return \"\" }\n681:         return try checkpoint.canonicalJSON()\n682:     }\n683: \n684:     func batchStatusJSON() async throws -> String {\n685:         let progress = try await refreshBatchProgress()\n686:         return try Self.encodeBridge(progress)\n687:     }\n688: \n689:     func resumeBatchSyncJSON(payload: String) async throws -> String {\n690:         struct Control: Decodable { var sessionID: String; var leaseEpoch: Int; var confirmedPreviousRunEnded: Bool? }\n691:         let control = try Self.decodeBridge(Control.self, payload: payload, limit: 64 * 1024)\n692:         let progress: NotesSyncProgress\n693:         if control.confirmedPreviousRunEnded == true {\n694:             progress = try await recoverInterruptedBatch(sessionID: control.sessionID, leaseEpoch: control.leaseEpoch,\n695:                                                         confirmedPreviousRunEnded: true)\n696:         } else { progress = try await resumeBatchSync(sessionID: control.sessionID, leaseEpoch: control.leaseEpoch) }\n697:         return try Self.encodeBridge(progress)\n698:     }\n699: \n700:     private func summary(_ receipt: AppleNotesSyncEngine.Receipt) -> String {\n701:         let counts = [\n702:             (ANSyncText.text(\"New\"), receipt.created), (ANSyncText.text(\"Updated\"), receipt.updated),\n703:             (ANSyncText.text(\"Renamed\"), receipt.renamed), (ANSyncText.text(\"Unchanged\"), receipt.unchanged),\n704:             (ANSyncText.text(\"Conflicts kept\"), receipt.conflicts), (ANSyncText.text(\"Missing locally\"), receipt.missingLocally),\n705:             (ANSyncText.text(\"Missing from export\"), receipt.missingFromSource)\n706:         ]\n707:         return counts.filter { $0.1 > 0 }.map { \"\\($0.0): \\($0.1)\" }.joined(separator: \" · \")\n708:     }\n709: }\n710: \n711: extension Notification.Name {\n712:     static let appleNotesSyncDidChange = Notification.Name(\"NotebookAppleNotesSyncDidChange\")\n713: }\n714: \n715: /// The existing importer owns rich Markdown conversion, attachments and internal links. The sync layer adds\n716: /// identity/checkpoints after normalizing an export in a temporary staging folder, never by writing into the source.\n717: enum AppleNotesSyncExports {\n718:     private static func fingerprint(_ folder: URL) throws -> [String: String] {\n719:         guard let enumerator = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey, .contentModificationDateKey], options: []) else {\n720:             throw CocoaError(.fileReadUnknown)\n721:         }\n722:         var result: [String: String] = [:]\n723:         var size = 0\n724:         for case let file as URL in enumerator {\n725:             let values = try file.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey, .contentModificationDateKey])",
+  "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncIntent.swift:70": "70:         let service = AppleNotesSyncService.shared\n71:         let value: String\n72:         switch action {\n73:         case .importFiles:\n74:             value = try await service.synchronize(AppleNotesSyncEngine.snapshot(files: exported(files)))\n75:         case .importFolder:\n76:             try await service.synchronizeExports()\n77:             value = service.status\n78:         case .importManifest:\n79:             guard let payload, let data = payload.data(using: .utf8), data.count <= 128 * 1024 * 1024 else {\n80:                 throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text(\"Pass a completed JSON manifest to this action.\"))\n81:             }\n82:             value = try await service.synchronize(JSONDecoder().decode(AppleNotesSyncEngine.Snapshot.self, from: data))\n83:         case .pendingChanges:\n84:             let changes = service.syncDirection == \"importOnly\" ? [] : try await service.claimPending()\n85:             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]\n86:             let envelope = changes.map { change in\n87:                 [\"id\": change.id, \"kind\": change.kind.rawValue, \"sourceNoteID\": change.sourceNoteID ?? \"\",\n88:                  \"title\": change.title, \"markdown\": change.markdown, \"marker\": change.marker]\n89:             }\n90:             value = String(decoding: try encoder.encode(envelope), as: UTF8.self)\n91:         case .acknowledgeChanges:\n92:             guard let payload, let data = payload.data(using: .utf8), data.count <= 64 * 1024 else {\n93:                 throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text(\"Pass a JSON array of completed change IDs.\"))\n94:             }\n95:             let ids = try JSONDecoder().decode([String].self, from: data)\n96:             guard ids.count <= 100 else { throw NotesSyncBatchError.invalidBatch }\n97:             try await service.acknowledge(ids)\n98:             value = \"{\\\"acknowledged\\\":\\(ids.count)}\"\n99:         case .prepareSync:\n100:             guard let payload else { throw NotesSyncBatchError.invalidManifest }\n101:             value = try await service.prepareBatchSync(payload: payload)\n102:         case .commitSync:\n103:             guard let payload else { throw NotesSyncBatchError.invalidBatch }\n104:             value = try await service.commitBatchSync(payload: payload, files: exported(files))\n105:         case .continueSync:\n106:             guard let payload else { throw NotesSyncBatchError.invalidCheckpoint }\n107:             value = try await service.continueBatchSync(payload: payload)\n108:         case .checkpointSync:\n109:             value = try await service.batchCheckpointJSON()\n110:         case .syncStatus:\n111:             value = try await service.batchStatusJSON()\n112:         case .pauseSync:\n113:             try await service.pauseBatchSync()\n114:             value = try await service.batchStatusJSON()\n115:         case .resumeSync:\n116:             guard let payload else { throw NotesSyncBatchError.unknownSession }\n117:             value = try await service.resumeBatchSyncJSON(payload: payload)\n118:         case .finishNotification:\n119:             // Only the iOS host owns the notification ledger and may complete a request.\n120:             throw NotesSyncBatchError.invalidManifest\n121:         case .heartbeatSync:\n122:             guard let payload else { throw NotesSyncBatchError.invalidBatch }\n123:             value = try await service.heartbeatBatchSync(payload: payload)\n124:         }\n125:         return value\n126:     }\n127: }",
+  "controlDefinitions": "f0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Debug/DebugNotesSyncFixture.swift:49:                                                          confirmedPreviousRunEnded: true)\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncEngine.swift:62:    func recoverInterruptedBatch(sessionID: String, leaseEpoch: Int, confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncEngine.swift:63:        try await core.recoverInterruptedBatch(sessionID: sessionID, leaseEpoch: leaseEpoch, confirmedPreviousRunEnded: confirmedPreviousRunEnded)\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncEngine.swift:69:                                          confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncEngine.swift:71:                                                       confirmedPreviousRunEnded: confirmedPreviousRunEnded)\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift:556:    public func recoverInterruptedBatch(sessionID: String, leaseEpoch: Int, confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift:559:                                                                        confirmedPreviousRunEnded: confirmedPreviousRunEnded)\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift:572:                                          confirmedPreviousRunEnded: Bool) async throws -> NotesSyncProgress {\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift:575:                                                                                 confirmedPreviousRunEnded: confirmedPreviousRunEnded)\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift:690:        struct Control: Decodable { var sessionID: String; var leaseEpoch: Int; var confirmedPreviousRunEnded: Bool? }\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift:693:        if control.confirmedPreviousRunEnded == true {\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift:695:                                                        confirmedPreviousRunEnded: true)\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift:38:    private struct BatchControl {\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift:610:                leaseEpoch: control.progress.leaseEpoch, confirmedPreviousRunEnded: true)\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift:622:                    leaseEpoch: control.progress.leaseEpoch, confirmedPreviousRunEnded: true)\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift:371:    public func recoverInterruptedBatch(sessionID: String, leaseEpoch: Int, confirmedPreviousRunEnded: Bool,\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift:373:        guard confirmedPreviousRunEnded else { throw NotesSyncBatchError.confirmationRequired }\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift:411:                                                 confirmedPreviousRunEnded: Bool,\nf0b1de974750e5430bdfc747a3568e60aaba4f57:Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift:413:        guard confirmedPreviousRunEnded else { throw NotesSyncBatchError.confirmationRequired }\n",
+  "resumeFiles": [
+    "Tools/Shortcuts/Releases/1.5.2/Notebook Notes Resume.shortcut",
+    "Tools/Shortcuts/Releases/1.5.2/resume-direct-receipt.json",
+    "Tools/Shortcuts/batched-1.5.0/Notebook Notes Resume.unsigned.shortcut",
+    "Tools/Shortcuts/batched-1.5.0/Notebook-Notes-Resume.signing.json"
+  ],
+  "criticalActions": [
+    {
+      "index": 0,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.comment",
+        "WFWorkflowActionParameters": {
+          "WFCommentActionText": "Synthetic QA only. Scope edd324e7-2d29-453a-8f02-740d0aff92e7. Native title allowlist, exact folder and exactly one of each title are required before any Notebook call. No notification transport; no outbox writes.",
+          "UUID": "1EC40DBD-7FAF-5896-8BED-47001C7B164B"
+        }
+      }
+    },
+    {
+      "index": 1,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.filter.notes",
+        "WFWorkflowActionParameters": {
+          "WFContentItemLimitEnabled": false,
+          "AppIntentDescriptor": {
+            "TeamIdentifier": "0000000000",
+            "BundleIdentifier": "com.apple.Notes",
+            "Name": "Notes",
+            "AppIntentIdentifier": "NoteEntity",
+            "ActionRequiresAppInstallation": true
+          },
+          "UUID": "25DCC958-DC51-53EB-B427-14981AF84EE6",
+          "WFContentItemFilter": {
+            "WFSerializationType": "WFContentPredicateTableTemplate",
+            "Value": {
+              "WFActionParameterFilterPrefix": 0,
+              "WFActionParameterFilterTemplates": [
+                {
+                  "Values": {
+                    "Unit": 4,
+                    "String": "NBQ edd324e7 01 English table"
+                  },
+                  "Operator": 99,
+                  "Removable": true,
+                  "Property": "Name"
+                },
+                {
+                  "Removable": true,
+                  "Values": {
+                    "Unit": 4,
+                    "String": "NBQ edd324e7 02 עברית ותמונה"
+                  },
+                  "Property": "Name",
+                  "Operator": 99
+                },
+                {
+                  "Removable": true,
+                  "Property": "Name",
+                  "Operator": 99,
+                  "Values": {
+                    "String": "NBQ edd324e7 03 PDF",
+                    "Unit": 4
+                  }
+                }
+              ],
+              "WFContentPredicateBoundedDate": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.count",
+        "WFWorkflowActionParameters": {
+          "Input": {
+            "Value": {
+              "OutputUUID": "25DCC958-DC51-53EB-B427-14981AF84EE6",
+              "Type": "ActionOutput",
+              "OutputName": "Note"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFCountType": "Items",
+          "UUID": "C1E5E5C4-DE38-5957-8B99-F5EB1C7FC482"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+        "WFWorkflowActionParameters": {
+          "UUID": "1F05744A-F738-5979-88D6-C8246FF6BD22",
+          "WFTextActionText": {
+            "Value": {
+              "string": "￼",
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "OutputUUID": "C1E5E5C4-DE38-5957-8B99-F5EB1C7FC482",
+                  "Type": "ActionOutput",
+                  "OutputName": "Scoped inventory count"
+                }
+              }
+            },
+            "WFSerializationType": "WFTextTokenString"
+          }
+        }
+      }
+    },
+    {
+      "index": 4,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "GroupingIdentifier": "24995AEB-DE55-4C96-8804-13D3C0D33940",
+          "WFInput": {
+            "Type": "Variable",
+            "Variable": {
+              "Value": {
+                "OutputUUID": "1F05744A-F738-5979-88D6-C8246FF6BD22",
+                "Type": "ActionOutput",
+                "OutputName": "Scoped count text"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            }
+          },
+          "WFCondition": 5,
+          "UUID": "6C631E4D-2DDB-5DA5-8B36-A390D6992840",
+          "WFConditionalActionString": "3",
+          "WFConditionalLegacyComparisonBehavior": true,
+          "WFControlFlowMode": 0
+        }
+      }
+    },
+    {
+      "index": 5,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+        "WFWorkflowActionParameters": {
+          "WFOutput": "QA_SCOPE_REJECTED: Inventory must contain exactly three notes",
+          "UUID": "6179EEBA-16F7-5830-98F3-A5D1D5B2D69C"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "GroupingIdentifier": "A41A16CE-79E4-4B6D-A9A9-98E92410980E",
+          "WFControlFlowMode": 2,
+          "UUID": "21AE8721-417D-57A9-B106-2B70CFA8484F"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+        "WFWorkflowActionParameters": {
+          "UUID": "A7D4830B-852D-5DF9-A8F3-0819CCCF2FC0",
+          "WFTextActionText": "0"
+        }
+      }
+    },
+    {
+      "index": 50,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.dictionary",
+        "WFWorkflowActionParameters": {
+          "WFItems": {
+            "Value": {
+              "WFDictionaryFieldValueItems": [
+                {
+                  "WFKey": {
+                    "Value": {
+                      "string": "schemaVersion"
+                    },
+                    "WFSerializationType": "WFTextTokenString"
+                  },
+                  "WFItemType": 3,
+                  "WFValue": {
+                    "Value": {
+                      "string": "2"
+                    },
+                    "WFSerializationType": "WFTextTokenString"
+                  }
+                },
+                {
+                  "WFKey": {
+                    "Value": {
+                      "string": "manifestJSON"
+                    },
+                    "WFSerializationType": "WFTextTokenString"
+                  },
+                  "WFItemType": 0,
+                  "WFValue": {
+                    "Value": {
+                      "string": "￼",
+                      "attachmentsByRange": {
+                        "{0, 1}": {
+                          "OutputUUID": "28B797A2-39EF-5D4A-BF94-56402603D345",
+                          "Type": "ActionOutput",
+                          "OutputName": "Manifest JSON array"
+                        }
+                      }
+                    },
+                    "WFSerializationType": "WFTextTokenString"
+                  }
+                },
+                {
+                  "WFKey": {
+                    "Value": {
+                      "string": "checkpointJSON"
+                    },
+                    "WFSerializationType": "WFTextTokenString"
+                  },
+                  "WFItemType": 0,
+                  "WFValue": {
+                    "Value": {
+                      "string": "￼",
+                      "attachmentsByRange": {
+                        "{0, 1}": {
+                          "OutputUUID": "9395A055-C1D9-5DB5-90BE-FD7736A0C064",
+                          "Type": "ActionOutput",
+                          "OutputName": "Read acknowledged checkpoint"
+                        }
+                      }
+                    },
+                    "WFSerializationType": "WFTextTokenString"
+                  }
+                },
+                {
+                  "WFKey": {
+                    "Value": {
+                      "string": "triggerJSON"
+                    },
+                    "WFSerializationType": "WFTextTokenString"
+                  },
+                  "WFItemType": 0,
+                  "WFValue": {
+                    "Value": {
+                      "string": "￼",
+                      "attachmentsByRange": {
+                        "{0, 1}": {
+                          "VariableName": "Notebook sync request JSON",
+                          "Type": "Variable"
+                        }
+                      }
+                    },
+                    "WFSerializationType": "WFTextTokenString"
+                  }
+                },
+                {
+                  "WFKey": {
+                    "Value": {
+                      "string": "captureFormat"
+                    },
+                    "WFSerializationType": "WFTextTokenString"
+                  },
+                  "WFItemType": 0,
+                  "WFValue": {
+                    "Value": {
+                      "string": "webarchive-v1"
+                    },
+                    "WFSerializationType": "WFTextTokenString"
+                  }
+                }
+              ]
+            },
+            "WFSerializationType": "WFDictionaryFieldValue"
+          },
+          "UUID": "6CADE90C-FF08-5A5A-8684-500A160C433A"
+        }
+      }
+    },
+    {
+      "index": 51,
+      "action": {
+        "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+        "WFWorkflowActionParameters": {
+          "payload": {
+            "Value": {
+              "string": "￼",
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "OutputUUID": "6CADE90C-FF08-5A5A-8684-500A160C433A",
+                  "Type": "ActionOutput",
+                  "OutputName": "Prepare transport"
+                }
+              }
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "AppIntentDescriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "UUID": "8E84A50E-FBF5-55F6-B5E7-C6E78D23A591",
+          "OpenWhenRun": false,
+          "action": "prepareSync"
+        }
+      }
+    },
+    {
+      "index": 52,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.setvariable",
+        "WFWorkflowActionParameters": {
+          "WFInput": {
+            "Value": {
+              "OutputUUID": "8E84A50E-FBF5-55F6-B5E7-C6E78D23A591",
+              "Type": "ActionOutput",
+              "OutputName": "Prepare next batch"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "WFVariableName": "Sync result",
+          "UUID": "91D1B7C2-2E7B-57A8-9D27-112305D0B802"
+        }
+      }
+    },
+    {
+      "index": 53,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.detect.dictionary",
+        "WFWorkflowActionParameters": {
+          "WFInput": {
+            "Value": {
+              "OutputUUID": "8E84A50E-FBF5-55F6-B5E7-C6E78D23A591",
+              "Type": "ActionOutput",
+              "OutputName": "Prepare next batch"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "UUID": "BCC3DF27-2E46-5288-9DFA-CD2392480148"
+        }
+      }
+    },
+    {
+      "index": 54,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.getvalueforkey",
+        "WFWorkflowActionParameters": {
+          "WFInput": {
+            "Value": {
+              "OutputUUID": "BCC3DF27-2E46-5288-9DFA-CD2392480148",
+              "Type": "ActionOutput",
+              "OutputName": "Prepared batch"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          },
+          "UUID": "2B135A9A-F002-5E24-85AF-CB6D53B6095C",
+          "WFGetDictionaryValueType": "Value",
+          "WFDictionaryKey": "nextAction"
+        }
+      }
+    },
+    {
+      "index": 55,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+        "WFWorkflowActionParameters": {
+          "UUID": "2749C0F9-E52A-4E08-A7AD-B355AD84ABEC",
+          "CustomOutputName": "nextActionText",
+          "WFTextActionText": {
+            "Value": {
+              "string": "￼",
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "OutputUUID": "2B135A9A-F002-5E24-85AF-CB6D53B6095C",
+                  "Type": "ActionOutput",
+                  "OutputName": "Next action"
+                }
+              }
+            },
+            "WFSerializationType": "WFTextTokenString"
+          }
+        }
+      }
+    },
+    {
+      "index": 56,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "WFConditionalLegacyComparisonBehavior": true,
+          "UUID": "1B6F22DE-E81F-5AD9-A184-257DB66847D9",
+          "WFInput": {
+            "Type": "Variable",
+            "Variable": {
+              "Value": {
+                "OutputUUID": "2749C0F9-E52A-4E08-A7AD-B355AD84ABEC",
+                "Type": "ActionOutput",
+                "OutputName": "nextActionText"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            }
+          },
+          "WFControlFlowMode": 0,
+          "WFCondition": 4,
+          "WFConditionalActionString": "wait",
+          "GroupingIdentifier": "B993950F-8B4E-4256-8F2D-45E54D3617BE"
+        }
+      }
+    },
+    {
+      "index": 57,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+        "WFWorkflowActionParameters": {
+          "WFOutput": "Notebook is waiting for an existing sync or recovery. Stop any older run and use Resume / confirm interrupted-run recovery in Notebook.",
+          "UUID": "0D949E9E-9195-5C58-83E9-CD4DB04F538A"
+        }
+      }
+    },
+    {
+      "index": 58,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "GroupingIdentifier": "ACFA4F4A-416F-45B5-96D4-B1616B4066AB",
+          "UUID": "14544DB1-4597-5EAD-A6FA-1107F93AEAF4",
+          "WFControlFlowMode": 2
+        }
+      }
+    },
+    {
+      "index": 59,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "WFConditionalActionString": "wait",
+          "WFCondition": 5,
+          "WFConditionalLegacyComparisonBehavior": true,
+          "UUID": "66ED0B95-5D34-58FC-9190-A3D10BDB40D0",
+          "WFControlFlowMode": 0,
+          "WFInput": {
+            "Type": "Variable",
+            "Variable": {
+              "Value": {
+                "OutputUUID": "2749C0F9-E52A-4E08-A7AD-B355AD84ABEC",
+                "Type": "ActionOutput",
+                "OutputName": "nextActionText"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            }
+          },
+          "GroupingIdentifier": "2B0668D4-6B79-42E2-8004-79364FA93C82"
+        }
+      }
+    },
+    {
+      "index": 60,
+      "action": {
+        "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+        "WFWorkflowActionParameters": {
+          "AppIntentDescriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "UUID": "24D03225-412A-53A1-8081-3FB9A2544159",
+          "OpenWhenRun": false,
+          "action": "pendingChanges"
+        }
+      }
+    },
+    {
+      "index": 61,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+        "WFWorkflowActionParameters": {
+          "UUID": "0DA7CE89-51CC-4FF0-943F-B927798385B8",
+          "CustomOutputName": "outgoingText",
+          "WFTextActionText": {
+            "Value": {
+              "string": "￼",
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "OutputUUID": "24D03225-412A-53A1-8081-3FB9A2544159",
+                  "Type": "ActionOutput",
+                  "OutputName": "Claim outgoing changes"
+                }
+              }
+            },
+            "WFSerializationType": "WFTextTokenString"
+          }
+        }
+      }
+    },
+    {
+      "index": 62,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "GroupingIdentifier": "D32F6D3B-D2D7-432A-BD08-40B7ABA064C4",
+          "WFCondition": 5,
+          "UUID": "17270AE8-14AD-5F51-806B-C22AAF41C574",
+          "WFConditionalActionString": "[]",
+          "WFControlFlowMode": 0,
+          "WFConditionalLegacyComparisonBehavior": true,
+          "WFInput": {
+            "Type": "Variable",
+            "Variable": {
+              "Value": {
+                "OutputUUID": "0DA7CE89-51CC-4FF0-943F-B927798385B8",
+                "Type": "ActionOutput",
+                "OutputName": "outgoingText"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 63,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+        "WFWorkflowActionParameters": {
+          "WFOutput": "QA_SCOPE_REJECTED: Inbound QA requires empty outbox",
+          "UUID": "98B57997-44D1-5AE2-B952-7F737E18BB55"
+        }
+      }
+    },
+    {
+      "index": 64,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "WFControlFlowMode": 2,
+          "GroupingIdentifier": "FFB6099B-9511-49F6-939B-4B0E4FFB387B",
+          "UUID": "9BA53799-B810-5562-A70C-0181FAF19AEF"
+        }
+      }
+    },
+    {
+      "index": 65,
+      "action": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "WFConditionalActionString": "[]",
+          "WFCondition": 5,
+          "WFControlFlowMode": 0,
+          "WFConditionalLegacyComparisonBehavior": true,
+          "GroupingIdentifier": "2ECCD6E2-9237-42AE-9B4C-716758C89962",
+          "UUID": "98502309-BE33-5F6B-98E7-A73DD7D21E73",
+          "WFInput": {
+            "Type": "Variable",
+            "Variable": {
+              "Value": {
+                "OutputUUID": "0DA7CE89-51CC-4FF0-943F-B927798385B8",
+                "Type": "ActionOutput",
+                "OutputName": "outgoingText"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

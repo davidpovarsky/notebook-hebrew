@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import XCTest
 @testable import NotebookKit
 
@@ -272,6 +274,7 @@ final class IncrementalParsingTests: XCTestCase {
         }
     }
 
+    #if os(macOS)
     /// The editor keeps its document and the lines' signatures as reading the whole note would make them, while
     /// typing in paragraphs, into a table that opens for it, and blocks that open and close; and an AsciiDoc note
     /// opened after a Markdown one is read as AsciiDoc.
@@ -308,6 +311,7 @@ final class IncrementalParsingTests: XCTestCase {
         h.type("x")
         check("typing in a listing")
     }
+    #endif
 
     // MARK: - Editing
 

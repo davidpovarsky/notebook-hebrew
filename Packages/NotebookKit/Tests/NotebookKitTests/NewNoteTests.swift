@@ -9,7 +9,9 @@ final class NewNoteTests: XCTestCase {
     private var papers: URL { library.appendingPathComponent("Papers") }
     private var draft: URL { papers.appendingPathComponent("Draft.md") }
     private var untitled: URL { papers.appendingPathComponent("Untitled.md") }
+    #if os(macOS)
     private var window: NSWindow?
+    #endif
 
     override func setUp() async throws {
         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-new-\(UUID().uuidString)").standardizedFileURL
@@ -26,7 +28,9 @@ final class NewNoteTests: XCTestCase {
             UserDefaults.standard.removeObject(forKey: key)
         }
         NotebookSettings.shared.deletesEmptyNotes = true
+        #if os(macOS)
         window?.close()
+        #endif
         try? FileManager.default.removeItem(at: library)
     }
 
@@ -34,9 +38,11 @@ final class NewNoteTests: XCTestCase {
     private func makeWorkspace() async throws -> Workspace {
         let workspace = Workspace()
         workspace.start()
+        #if os(macOS)
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
         self.window = window
         window.contentView = workspace.editor.view
+        #endif
         try await until("the library was read") { workspace.hasReadLocations && workspace.reader.isIdle }
         await withCheckedContinuation { done in workspace.readFolders(to: papers, including: true) { done.resume() } }
         return workspace
@@ -62,6 +68,7 @@ final class NewNoteTests: XCTestCase {
         ((try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []).filter { $0.hasSuffix(".md") }.sorted()
     }
 
+    #if os(macOS)
     /// Types in the title, as the keyboard does, without leaving it.
     private func typeTitle(_ name: String, in workspace: Workspace) throws {
         let fieldEditor = try XCTUnwrap(workspace.editor.textView.titleField.currentEditor() as? NSTextView, "the title isn't being typed")
@@ -83,6 +90,7 @@ final class NewNoteTests: XCTestCase {
         XCTAssertTrue(workspace.editor.isEditingTitle)
         XCTAssertEqual(workspace.editor.titleText, "", "the placeholder shows, not a name to type over")
     }
+    #endif
 
     func testANewNoteLeftAsItCameGoesToTheTrash() async throws {
         let workspace = try await makeWorkspace()
@@ -95,6 +103,7 @@ final class NewNoteTests: XCTestCase {
     }
 
     /// Empty is how it is left, not whether anything was ever typed in it.
+    #if os(macOS)
     func testANewNoteEmptiedAgainGoesToTheTrash() async throws {
         let workspace = try await makeWorkspace()
         _ = await workspace.newNote(in: papers).value
@@ -159,6 +168,7 @@ final class NewNoteTests: XCTestCase {
         XCTAssertEqual(workspace.editor.titleText, "Draft")
         XCTAssertFalse(workspace.editor.isEditingTitle, "the next note's title isn't being typed")
     }
+    #endif
 
     func testSettingsCanKeepNewNotesLeftEmpty() async throws {
         NotebookSettings.shared.deletesEmptyNotes = false
@@ -178,6 +188,7 @@ final class NewNoteTests: XCTestCase {
         XCTAssertFalse(exists(untitled))
     }
 
+    #if os(macOS)
     /// Without text a name doesn't keep it, as when it is left.
     func testQuittingThrowsAwayANewNoteWithOnlyANameBeingTyped() async throws {
         let workspace = try await makeWorkspace()
@@ -186,6 +197,7 @@ final class NewNoteTests: XCTestCase {
         workspace.saveAll(quitting: true)
         XCTAssertFalse(exists(untitled))
     }
+    #endif
 
     /// Not only a new note: one open as Notebook quits, with only spaces in it.
     func testQuittingThrowsAwayANoteLeftEmpty() async throws {

@@ -1,0 +1,147 @@
+{
+  "schema": "NotebookCallbackExternalClosure.v1",
+  "at": "2026-12-11T06:57:58.857906+00:00",
+  "owner": "/root/asana_quality_storage",
+  "phase": "callback-bft-03-admission-refusal",
+  "providerJob": "job_2291b204c03d",
+  "sourceSHA": "c220bde4c2043c4e8a34d4f7d34c50f958bbbd9f",
+  "knownPIDs": [
+    44920,
+    44921
+  ],
+  "knownPGIDs": [
+    44918,
+    44921
+  ],
+  "controllerPID": "Not recorded before require_admission assertion; no PID inferred",
+  "controllerGroupBoundByWrapper": 44921,
+  "samples": [
+    {
+      "at": "2026-12-11T06:57:53.542794+00:00",
+      "knownPIDs": [
+        {
+          "pid": 44920,
+          "absent": true,
+          "evidence": "kill(signal=0): ESRCH"
+        },
+        {
+          "pid": 44921,
+          "absent": true,
+          "evidence": "kill(signal=0): ESRCH"
+        }
+      ],
+      "groups": {
+        "at": "2026-12-11T06:57:53.542792+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-11T06:57:53.542554+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 44918,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T06:57:53.542787+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 44921,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      },
+      "allAbsent": true
+    },
+    {
+      "at": "2026-12-11T06:57:58.639601+00:00",
+      "knownPIDs": [
+        {
+          "pid": 44920,
+          "absent": true,
+          "evidence": "kill(signal=0): ESRCH"
+        },
+        {
+          "pid": 44921,
+          "absent": true,
+          "evidence": "kill(signal=0): ESRCH"
+        }
+      ],
+      "groups": {
+        "at": "2026-12-11T06:57:58.639597+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-11T06:57:58.638364+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 44918,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T06:57:58.639589+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 44921,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      },
+      "allAbsent": true
+    }
+  ],
+  "separationSeconds": 5.315129292,
+  "locks": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+      "exists": true,
+      "acquiredByFailedController": false,
+      "free": true
+    },
+    {
+      "path": "/Users/m1/.local/state/mac-storage/locks/99074a1e7ec1b0aa0ee751ef.workspace.lock",
+      "exists": false,
+      "acquiredByFailedController": false,
+      "free": true
+    }
+  ],
+  "naturalWrapperExit": {
+    "state": "WRAPPER_TERMINAL",
+    "exitCode": 1,
+    "wrapperPID": 44921,
+    "wrapperPGID": 44921,
+    "endedAt": "2026-12-11T06:55:08.943218+00:00",
+    "elapsedSeconds": 0.125698333,
+    "budgetsReleased": false,
+    "requiresExternalPhysicalClosure": true
+  },
+  "physicalClosureConfirmed": true,
+  "compilerDispatched": false,
+  "testsDispatched": 0,
+  "noCacheCopyOrPreflight": true,
+  "signalActions": [],
+  "memory": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 49%\n",
+    "sysctl": "vm.swapusage: total = 4608.00M  used = 3805.56M  free = 802.44M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-11T06:57:58.857859+00:00",
+    "available": true,
+    "freePercent": 49,
+    "pressure": 1,
+    "swapUsedMiB": 3805.56,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "availableDiskBytes": 13790474240,
+  "rootHandbackRequired": true,
+  "retainedSourceAndReceipts": true
+}

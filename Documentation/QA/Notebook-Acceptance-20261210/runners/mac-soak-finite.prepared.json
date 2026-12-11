@@ -1,0 +1,64 @@
+{
+  "schema": "NotebookMacSoakFiniteObserverPlan.v1",
+  "campaignID": "notebook-mac-soak-2h-3ffe18bd",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "seed": 202612100402,
+  "phase": "2h",
+  "agentID": "agent-af45d770115c4c7ab4c437f1f53aaf42",
+  "conversationID": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "rootGUIAdmitted": false,
+  "rootAdmissionAtUTC": null,
+  "rootAdmissionReference": null,
+  "peerRAMGrowthBytes": null,
+  "peerDiskGrowthBytes": null,
+  "observedSecondsRequired": 7200,
+  "campaignWallSeconds": 7440,
+  "observerWallSeconds": 3600,
+  "closureReserveSeconds": 60,
+  "handoffOfferAfterSeconds": 3300,
+  "burstIntervalSeconds": 300,
+  "plannedBursts": 24,
+  "meaningfulActionsPerBurst": 20,
+  "ownRSSLimitBytes": 1073741824,
+  "newDiskForecastBytes": 134217728,
+  "osRAMReserveBytes": 2147483648,
+  "osDiskReserveBytes": 4294967296,
+  "sampleIntervalSeconds": 2,
+  "maximumObservationGapSeconds": 10,
+  "runnerSHA256": "fe5a8a34e16898a365be7ff91a48d84f0d577fc8f717f04071099f9e6e346b27",
+  "protocolSHA256": "e20624fa38cdd90cc89999e09950e3c9aa757cd686bf14f643e42fbd182a610e",
+  "nativeHelperPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_observed_cd2fea9b.py",
+  "nativeHelperSHA256": "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381",
+  "nativeBasePlanPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/inputs/RECOVERY200-cd2fea9b.prepared-v7.json",
+  "recoveryAcceptancePath": null,
+  "recoveryAcceptanceSHA256": null,
+  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-soak-2h-3ffe18bd",
+  "originalFixtureLibraryPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/library",
+  "libraryPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-soak-2h-3ffe18bd/library",
+  "fixtureManifestPath": null,
+  "fixtureManifestSHA256": null,
+  "fixtureIsolationReceiptPath": null,
+  "fixtureIsolationReceiptSHA256": null,
+  "documents": [
+    "acceptance-02/QA-ATTACHMENTS.md",
+    "acceptance-02/F-LOCAL1000/LOCAL-000001.md",
+    "acceptance-02/F-LOCAL1000/LOCAL-000500.md",
+    "acceptance-02/F-LOCAL1000/LOCAL-001000.md"
+  ],
+  "pdfs": [
+    {
+      "path": "acceptance-02/F-PDF3/three-pages.pdf",
+      "pages": 3
+    },
+    {
+      "path": "acceptance-02/F-PDF8/sixteen-pages.pdf",
+      "pages": 16
+    },
+    {
+      "path": "acceptance-02/F-PDF24/sixty-four-pages.pdf",
+      "pages": 64
+    }
+  ],
+  "policy": "PREPARED SOURCE ONLY. No Mac scope allocated. Missing actual Recovery200/fixture receipts and fresh root GUI-resource admission block execution. No automatic successor or 8h/24h extension.",
+  "monotonicClockDomain": "POSIX_CLOCK_MONOTONIC_BOOT_EPOCH_NANOSECONDS_V1"
+}

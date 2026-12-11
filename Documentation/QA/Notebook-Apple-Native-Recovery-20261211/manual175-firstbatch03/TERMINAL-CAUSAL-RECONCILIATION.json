@@ -1,0 +1,139 @@
+{
+  "atUTC": "2026-12-11T05:35:46.123795+00:00",
+  "classification": "QA_CHECKPOINT_RETURNED_WITHOUT_ERROR_THEN_PREPARE_ACTION_CANCELLED_WITH_NO_DURABLE_SYNC_STATE",
+  "nativeWorkflowInvocations": 1,
+  "ordinaryPermissionResponses": 1,
+  "nativeExitCode": -15,
+  "providerExitCode": 0,
+  "originalFailureReasonPreserved": "OBSERVER_OR_ENTRY_ERROR_UNCERTAIN",
+  "runResultSHA256": "ebccb0e2923a589b8dc73dc009d6e35ed8dcb019ba5c4b19c79adc3c94e27ddd",
+  "physicalSHA256": "d9b6b7271a80849efc8147f01f2ff4bdd418fe96fc4c38e2e200496cd56b42e9",
+  "durableAbsenceSHA256": "c5ff3d92ef137e93536234e96be88e48eca3f3aa586f915ae9cd6ba23b97f900",
+  "sourceLogSHA256": "7d5571f6612939866225fc8878bfc990ee1e090fe4807e2d9ecad9d551622940",
+  "sourceLogBytes": 635892,
+  "ownedBGR_PID": 39203,
+  "checkpointActionObject": "0x75ad82c500",
+  "checkpointFinishedWithoutErrorAtUTC": "2026-12-11T05:18:33.749045+00:00",
+  "checkpointOutputContentNotIndependentlyDecoded": "Native log output is private; this is successful action completion, not an ACK.",
+  "nextPrepareActionObject": "0x75ad82c780",
+  "prepareStartedAtUTC": "2026-12-11T05:18:33.798234+00:00",
+  "prepareCancelledAtUTC": "2026-12-11T05:19:04.179911+00:00",
+  "workflowCompletionAtUTC": "2026-12-11T05:19:04.183543+00:00",
+  "noPrepareDurableStateOrImportACK": true,
+  "configurationExactlyUnchanged": true,
+  "sampleCount": 84,
+  "allSamplesOwnedRootsAbsent": true,
+  "ordinaryAllowResultSHA256": "0eac991c8b8abdb1c97d591d075de99280e7795d8495256441bfb71d28a2af72",
+  "actualBeforePromptSHA256": "d1b682e30ac0eb4d365a881126137bf3076f16219402ebbd9b5390f50ee8d9dc",
+  "afterCGSHA256": "f70b8e7821d9f5ade061de580c07e3f3aef4c833d8a303bbef9abb157da1ae32",
+  "afterQualification": "Privacy window5391/PID49292 remained with changed geometry402x99. Full-dictionary inequality does not establish disappearance. After image was editor5320; next prompt text not captured and not invented.",
+  "ordinaryPermissionMayPersist": "No permission reset or duplicate blind response. A successor requires fresh admission and observes actual current prompts.",
+  "rootReportedResourceQualification": "PRO01 native59 COMMIT at05:17:18 reached root inbox05:20. Sealed03 forecast omitted its2GiBRAM/3GiBNEW disk; actual overlapping execution must not be represented as fully joined. This record does not infer its physical closure.",
+  "currentGraphSHA256": "3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044",
+  "firstTwoCurrentQAActions": [
+    {
+      "zeroBasedIndex": 43,
+      "oneBasedOrdinal": 44,
+      "action": {
+        "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+        "WFWorkflowActionParameters": {
+          "AppIntentDescriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "UUID": "9395A055-C1D9-5DB5-90BE-FD7736A0C064",
+          "OpenWhenRun": false,
+          "action": "checkpointSync"
+        }
+      }
+    },
+    {
+      "zeroBasedIndex": 51,
+      "oneBasedOrdinal": 52,
+      "action": {
+        "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+        "WFWorkflowActionParameters": {
+          "payload": {
+            "Value": {
+              "string": "￼",
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "OutputUUID": "6CADE90C-FF08-5A5A-8684-500A160C433A",
+                  "Type": "ActionOutput",
+                  "OutputName": "Prepare transport"
+                }
+              }
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "AppIntentDescriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "UUID": "8E84A50E-FBF5-55F6-B5E7-C6E78D23A591",
+          "OpenWhenRun": false,
+          "action": "prepareSync"
+        }
+      }
+    }
+  ],
+  "selectedRawEvents": [
+    {
+      "rawIndex": 318,
+      "timestamp": "2026-12-11 06:18:06.230560+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x75ad82c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 323,
+      "timestamp": "2026-12-11 06:18:33.672477+0100",
+      "processID": 39203,
+      "category": "Dialog",
+      "eventMessage": "-[WFUIPresenter showDialogRequest:runningContext:completionHandler:]_block_invoke Received dialog response: <private>"
+    },
+    {
+      "rawIndex": 325,
+      "timestamp": "2026-12-11 06:18:33.749045+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x75ad82c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 401,
+      "timestamp": "2026-12-11 06:18:33.798234+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x75ad82c780, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 409,
+      "timestamp": "2026-12-11 06:19:04.179911+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x75ad82c780, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: true, output: <private>."
+    },
+    {
+      "rawIndex": 410,
+      "timestamp": "2026-12-11 06:19:04.182721+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Shortcut <private> was cancelled."
+    },
+    {
+      "rawIndex": 411,
+      "timestamp": "2026-12-11 06:19:04.183543+0100",
+      "processID": 39203,
+      "category": "XPCRunner",
+      "eventMessage": "-[WFBackgroundShortcutRunner callWorkflowRunningCompletionBlockWithResult:] Workflow Did Finish: Calling Completion Block"
+    }
+  ],
+  "noShipping172Resume4Append67OrProductionOutboxInvocation": true,
+  "noAutomaticSuccessor": true
+}

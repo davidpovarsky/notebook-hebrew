@@ -1,0 +1,95 @@
+--- executed04-driver-0f7a8b.py
++++ same-session-continuation-driver.py
+@@ -1,6 +1,6 @@
+-import pathlib,json,hashlib,datetime,time,subprocess,os,signal,plistlib
++import pathlib,json,hashlib,datetime,time,subprocess,os,signal,plistlib,collections
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-manual175-firstbatch-04'
++E=B/'notes-evidence/qa-manual175-recoveredbatch-01'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ NAME='Notebook QA edd324e7 scoped manual v2'
+ UUID='F6041994-99B3-4FC9-BFDA-F5500C6CB23A'
+@@ -19,7 +19,7 @@
+ fresh=json.loads((E/'FRESH-ADMISSION-SCOPE.json').read_text())
+ assert fresh['nativeShortcut']==[{'id':UUID,'name':NAME,'actionCount':175}]
+ admission=fresh['admission']
+-assert admission['phase']=='qa-manual175-firstbatch-04' and admission['exclusiveNativeRunCustody'] is True
++assert admission['phase']=='qa-manual175-recoveredbatch-01' and admission['exclusiveNativeRunCustody'] is True
+ assert admission['appSourceSHA']=='f0b1de974750e5430bdfc747a3568e60aaba4f57'
+ graph=B/'notes-evidence/qa-manual175-copy-items01/CURRENT-NATIVE-GRAPH.json'
+ assert hashlib.sha256(graph.read_bytes()).hexdigest()=='3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044'
+@@ -48,7 +48,7 @@
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+ assert info['CFBundleIdentifier']=='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0' and info['CFBundleVersion']=='2026121001'
+ baseline=json.loads((E/'PRE-NATIVE-PRIVACY-BASELINE.json').read_text())
+-assert baseline['phase']=='qa-manual175-firstbatch-04' and baseline['nativeUUID']==UUID
++assert baseline['phase']=='qa-manual175-recoveredbatch-01' and baseline['nativeUUID']==UUID
+ assert baseline['controllerPID']==r['controllerPID'] and baseline['controllerPGID']==r['controllerPGID']
+ assert baseline['admissionSHA256']==hashlib.sha256((E/'PHASE-ADMISSION.json').read_bytes()).hexdigest()
+ assert baseline['privacyWindows']==[] and baseline['noPreexistingPrivacy'] is True
+@@ -98,14 +98,18 @@
+  receipt=save('CONSENT-DRIVER-RESULT-%02d.json'%custody['invocations'],{'atUTC':now(),'status':status,'detail':detail,'remainingNativeSeconds':left(),'nativeRunProcess':r,'allowCount':custody['allowCount'],'observerPID':os.getpid(),'observerPGID':os.getpgrp(),'finishedHelperPIDs':children,'noWorkflowInvocationByObserver':True})
+  print(json.dumps({'receipt':receipt,'status':status,'detail':detail,'remainingNativeSeconds':left(),'allowCount':custody['allowCount']},ensure_ascii=False))
+ def tree_for(ax,w):
+- app=ax.application(w['pid']);wins=[]
++ app=ax.application(w['pid']);wins=[];observed=[]
+  for win in ax.array(app,'AXWindows'):
++  row={'role':text_if(ax,win,'AXRole'),'title':text_if(ax,win,'AXTitle')}
+   try:
+-   if ax.geometry(win)==w['bounds']:wins.append(win)
+-  except AssertionError:pass
+- assert len(wins)==1,{'window':w,'matchingAXWindows':len(wins)}
++   row['bounds']=ax.geometry(win)
++   if row['bounds']==w['bounds']:wins.append(win)
++  except AssertionError:row['bounds']=None
++  observed.append(row)
++ assert len(wins)<=1 and sum(x['title']=='Privacy' for x in observed)<=1,{'window':w,'matchingAXWindows':len(wins),'observed':observed}
++ if not wins:return None,observed
+  assert ax.text(wins[0],'AXRole')=='AXWindow' and text_if(ax,wins[0],'AXTitle')=='Privacy'
+- return wins[0]
++ return wins[0],observed
+ def identity_for(w):
+  ident=run(['/bin/ps','-p',str(w['pid']),'-o','uid=,comm=']).strip().split(None,1)
+  assert ident==['501','/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/ShortcutsViewService.xpc/Contents/MacOS/ShortcutsViewService'],ident
+@@ -145,6 +149,14 @@
+  custody['allowCount']+=1;custody['lastActionResult']=result;custody['uncertainAction']=False;custody['pending']=None;checkpoint()
+  assert error==0,{'AXError':error,'receipt':result}
+ known='Allow “'+NAME+'” to run actions from “Notebook”?'
++share_proof=B/'notes-evidence/qa-manual175-firstbatch-04/CONSENT-PROMPT-01.json'
++assert hashlib.sha256(share_proof.read_bytes()).hexdigest()=='8cff6dddb03417cbf459e226d0961d3172af780d75201b819b8a7e64fb53ebab'
++known_share=json.loads(share_proof.read_text())
++assert known_share['screenshot']['sha256']=='ba3178d17a60025e1ac7b9671295f3c12eef3515dfb28a922b9f87967436aea7'
++assert known_share['nativeRunProcess']['argv'][9]==NAME
++assert 'Allow “'+NAME+'” to share 3 note and 1 text item with “Notebook”?' in known_share['text']
++expected_titles=['NBQ edd324e7 03 PDF','⁨NBQ edd324e7 02 עברית ותמונה⁩','NBQ edd324e7 01 English table']
++assert all(known_share['text'].count(x)==2 for x in expected_titles)
+ checkpoint()
+ try:
+  while left()>2:
+@@ -159,7 +171,13 @@
+    custody['lastPresent']=False;custody['lastCG']=state;checkpoint();time.sleep(min(.2,max(0,left()-2)));continue
+   w=current[0];ident=identity_for(w);local_end=time.monotonic()+8
+   with NativeAX(axleft) as ax:
+-   root=tree_for(ax,w);rows=scan(ax,root)
++   root,ax_windows=tree_for(ax,w)
++   if root is None:
++    custody['transientAXObservations']=custody.get('transientAXObservations',0)+1
++    assert custody['transientAXObservations']<=12,'Transient geometry observation budget exhausted'
++    save('CONSENT-AX-TRANSITION-%02d.json'%custody['transientAXObservations'],{'atUTC':now(),'CG':w,'actualAXWindows':ax_windows,'remainingNativeSeconds':left(),'nativeRunSHA256':run_sha,'noInputOrPromptDisappearanceInferred':True})
++    checkpoint();time.sleep(min(.15,max(0,left()-2)));continue
++   rows=scan(ax,root)
+    texts=[row[k] for row in rows for k in ('title','description','value') if row.get(k)]
+    fingerprint=hashlib.sha256(json.dumps({'pid':w['pid'],'windowNumber':w['number'],'text':texts},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    key=str(custody['clearEpoch'])+':'+fingerprint
+@@ -172,6 +190,11 @@
+    if known in texts:
+     assert all(x in ('Privacy',known,'Don’t Allow','Allow') for x in texts)
+     act(ax,root,w,texts,pending,'Allow','Exact previously observed standard run-actions prompt + current F604/175 +11 QA routes + live signedQA app identity')
++    continue
++   if collections.Counter(texts)==collections.Counter(known_share['text']):
++    assert fresh['sourceScope']['wholeFolderCount']==3
++    assert set(x['title'] for x in fresh['sourceScope']['notes'])=={'NBQ edd324e7 03 PDF','NBQ edd324e7 02 עברית ותמונה','NBQ edd324e7 01 English table'}
++    act(ax,root,w,texts,pending,'Allow Once','Exact actual04 3-fixture-Notes +1text grammar and full preview title multiset; fresh same F604/175 synthetic scope; current full AX and screenshot captured')
+     continue
+    review_path=E/('CONSENT-REVIEW-%02d.json'%pending['sequence'])
+    if not review_path.exists():

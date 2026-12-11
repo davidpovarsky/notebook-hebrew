@@ -1,0 +1,262 @@
+{
+  "atUTC": "2026-12-11T01:24:14.829030+00:00",
+  "sourceSHA256": "cd03abe9d585a05739b5417a50c34f0704544a0efc62a546f839d3a589365bd2",
+  "sourceRows": 195,
+  "processes": [
+    "1:launchd",
+    "49292:ShortcutsViewService",
+    "49311:com.apple.appkit.xpc.openAndSavePanelService",
+    "49431:shortcuts",
+    "79088:Shortcuts"
+  ],
+  "relevantRows": [
+    {
+      "timestamp": "2026-12-11 02:22:10.454348+0100",
+      "processID": 49311,
+      "subsystem": "com.apple.DesktopServices",
+      "category": "FPProvider",
+      "messageType": "Error",
+      "eventMessage": "realpath error: /Users/<private>/b{4}s/n{10}s: [2: No such file or directory]"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:10.456034+0100",
+      "processID": 49311,
+      "subsystem": "com.apple.DesktopServices",
+      "category": "FPProvider",
+      "messageType": "Error",
+      "eventMessage": "realpath error: /Users/<private>/b{4}s/n{10}s: [2: No such file or directory]"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:10.457267+0100",
+      "processID": 49311,
+      "subsystem": "com.apple.DesktopServices",
+      "category": "FPProvider",
+      "messageType": "Error",
+      "eventMessage": "realpath error: /Users/<private>/b{4}s/n{10}s: [2: No such file or directory]"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.771794+0100",
+      "processID": 49292,
+      "subsystem": "com.apple.shortcuts",
+      "category": "VoiceShortcutClient",
+      "messageType": "Error",
+      "eventMessage": "-[WFSingleConnectionXPCListener listener:shouldAcceptNewConnection:]_block_invoke Connection to dialog was invalidated."
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.771929+0100",
+      "processID": 49431,
+      "subsystem": "com.apple.xpc",
+      "category": "connection",
+      "messageType": "Default",
+      "eventMessage": "[0x103118970] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.772098+0100",
+      "processID": 1,
+      "subsystem": "pid/49431/com.apple.WorkflowKit.BackgroundShortcutRunner.DB954788-2A45-403C-B3F3-47FAB81CEFD7 [49434]",
+      "category": "",
+      "messageType": "Default",
+      "eventMessage": "exited due to SIGABRT | sent by BackgroundShortcutRunner[49434], ran for 149905ms"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.772102+0100",
+      "processID": 1,
+      "subsystem": "pid/49431/com.apple.WorkflowKit.BackgroundShortcutRunner.DB954788-2A45-403C-B3F3-47FAB81CEFD7 [49434]",
+      "category": "",
+      "messageType": "Default",
+      "eventMessage": "process exited in a dirty state"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.772107+0100",
+      "processID": 1,
+      "subsystem": "pid/49431/com.apple.WorkflowKit.BackgroundShortcutRunner.DB954788-2A45-403C-B3F3-47FAB81CEFD7 [49434]",
+      "category": "",
+      "messageType": "Default",
+      "eventMessage": "service has crashed 1 times in a row (last was dirty)"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.772110+0100",
+      "processID": 1,
+      "subsystem": "pid/49431/com.apple.WorkflowKit.BackgroundShortcutRunner.DB954788-2A45-403C-B3F3-47FAB81CEFD7 [49434]",
+      "category": "",
+      "messageType": "Default",
+      "eventMessage": "service state: exited"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.772121+0100",
+      "processID": 1,
+      "subsystem": "pid/49431/com.apple.WorkflowKit.BackgroundShortcutRunner.DB954788-2A45-403C-B3F3-47FAB81CEFD7 [49434]",
+      "category": "",
+      "messageType": "Default",
+      "eventMessage": "internal event: EXITED, code = 0"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.772125+0100",
+      "processID": 1,
+      "subsystem": "pid/49431/com.apple.WorkflowKit.BackgroundShortcutRunner.DB954788-2A45-403C-B3F3-47FAB81CEFD7 [49434]",
+      "category": "",
+      "messageType": "Default",
+      "eventMessage": "job state = exited"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.772189+0100",
+      "processID": 1,
+      "subsystem": "pid/49431/com.apple.WorkflowKit.BackgroundShortcutRunner.DB954788-2A45-403C-B3F3-47FAB81CEFD7 [49434]",
+      "category": "",
+      "messageType": "Default",
+      "eventMessage": "internal event: PETRIFIED, code = 0"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.772191+0100",
+      "processID": 1,
+      "subsystem": "pid/49431/com.apple.WorkflowKit.BackgroundShortcutRunner.DB954788-2A45-403C-B3F3-47FAB81CEFD7 [49434]",
+      "category": "",
+      "messageType": "Default",
+      "eventMessage": "job state = removed"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.772203+0100",
+      "processID": 1,
+      "subsystem": "pid/49431/com.apple.WorkflowKit.BackgroundShortcutRunner.DB954788-2A45-403C-B3F3-47FAB81CEFD7 [49434]",
+      "category": "",
+      "messageType": "Default",
+      "eventMessage": "service state: not running"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.772659+0100",
+      "processID": 49292,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RuntimeUI",
+      "messageType": "Error",
+      "eventMessage": "[RuntimeUIPresenter] tearDown: client did not call completePersistentMode."
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.776759+0100",
+      "processID": 49431,
+      "subsystem": "com.apple.xpc",
+      "category": "connection",
+      "messageType": "Default",
+      "eventMessage": "[0x103124470] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.776861+0100",
+      "processID": 49431,
+      "subsystem": "com.apple.xpc",
+      "category": "connection",
+      "messageType": "Default",
+      "eventMessage": "[0x1031245b0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.agent"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.781731+0100",
+      "processID": 49431,
+      "subsystem": "com.apple.shortcuts",
+      "category": "VoiceShortcutClient",
+      "messageType": "Default",
+      "eventMessage": "-[WFStateMachine transitionToState:withReason:] Transitioning from <private> to <private>, reason: XPC connection interrupted"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.782994+0100",
+      "processID": 49431,
+      "subsystem": "com.apple.shortcuts",
+      "category": "VoiceShortcutClient",
+      "messageType": "Default",
+      "eventMessage": "-[WFOutOfProcessWorkflowController controllerStateMachine:shouldNotifyDelegateWithResult:currentDialogAttribution:] Reporting finish with result (<private>) to the delegate (<private>)"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.783088+0100",
+      "processID": 49431,
+      "subsystem": "com.apple.shortcuts",
+      "category": "VoiceShortcutClient",
+      "messageType": "Default",
+      "eventMessage": "-[WFStateMachine transitionToState:withReason:] Transitioning from <private> to <private>, reason: finished processing result, and notifying the delegate if applicable, done"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.783117+0100",
+      "processID": 49431,
+      "subsystem": "com.apple.shortcuts",
+      "category": "VoiceShortcutClient",
+      "messageType": "Default",
+      "eventMessage": "-[WFOutOfProcessWorkflowControllerStateMachine notifyDelegateWithReason:result:currentDialogAttribution:]_block_invoke Notifying delegate with result: <private>"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.783401+0100",
+      "processID": 49431,
+      "subsystem": "com.apple.xpc",
+      "category": "connection",
+      "messageType": "Default",
+      "eventMessage": "[0x103118970] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.783540+0100",
+      "processID": 49431,
+      "subsystem": "com.apple.shortcuts",
+      "category": "VoiceShortcutClient",
+      "messageType": "Default",
+      "eventMessage": "-[WFStateMachine transitionToState:withReason:] Transitioning from <private> to <private>, reason: runner is torn down"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:13.791501+0100",
+      "processID": 1,
+      "subsystem": "pid/49431/com.apple.WorkflowKit.BackgroundShortcutRunner",
+      "category": "",
+      "messageType": "Default",
+      "eventMessage": "internal event: PETRIFIED, code = 0"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:14.249745+0100",
+      "processID": 49292,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RuntimeUI",
+      "messageType": "Info",
+      "eventMessage": "[ShortcutsRunningStateObserver] Unpublishing progress for running context identifier <private>"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:14.249747+0100",
+      "processID": 49292,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RuntimeUI",
+      "messageType": "Info",
+      "eventMessage": "[ShortcutsRunningStateObserver] Removing running state for running context identifier <private>"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:14.249757+0100",
+      "processID": 49292,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RuntimeUI",
+      "messageType": "Info",
+      "eventMessage": "[ShortcutRunningState] Setting progress for shortcut with context identifier <private>; newValue: <private>"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:14.250102+0100",
+      "processID": 49292,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RuntimeUI",
+      "messageType": "Info",
+      "eventMessage": "[ShortcutRunningState] Stopping progress observation for shortcut with context identifier <private>"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:14.250392+0100",
+      "processID": 49292,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RuntimeUI",
+      "messageType": "Info",
+      "eventMessage": "[LiveActivityManager] Updating running state for context identifier: [<private>]"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:14.263897+0100",
+      "processID": 49292,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RuntimeUI",
+      "messageType": "Info",
+      "eventMessage": "[ActivityWrapper] updating activity <private>"
+    },
+    {
+      "timestamp": "2026-12-11 02:22:14.263910+0100",
+      "processID": 49292,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RuntimeUI",
+      "messageType": "Info",
+      "eventMessage": "[ShortcutRunningState] Set new progress for shortcut with context identifier <private>; newValue: <private>"
+    }
+  ]
+}

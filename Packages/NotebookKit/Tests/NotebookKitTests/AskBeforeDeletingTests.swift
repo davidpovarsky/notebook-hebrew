@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import PDFKit
 import PencilKit
 import XCTest
@@ -13,7 +15,9 @@ final class AskBeforeDeletingTests: XCTestCase {
     private var trip: URL { papers.appendingPathComponent("Trip.md") }
     private var blank: URL { papers.appendingPathComponent("Blank.md") }
     private var spaces: URL { papers.appendingPathComponent("Spaces.md") }
+    #if os(macOS)
     private var window: NSWindow?
+    #endif
 
     override func setUp() async throws {
         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-ask-\(UUID().uuidString)").standardizedFileURL
@@ -34,8 +38,10 @@ final class AskBeforeDeletingTests: XCTestCase {
         }
         NotebookSettings.shared.asksBeforeDeletingNotes = true
         NotebookSettings.shared.deletesEmptyNotes = true
+        #if os(macOS)
         if let window, let sheet = window.attachedSheet { window.endSheet(sheet) }
         window?.close()
+        #endif
         // Written while the folder is still there: otherwise what a test typed is kept as an unsaved note, for the tests
         // after it to find.
         NoteDocument.documents(atOrInside: library).forEach { $0.close() }
@@ -43,6 +49,7 @@ final class AskBeforeDeletingTests: XCTestCase {
         try? FileManager.default.removeItem(at: library)
     }
 
+    #if os(macOS)
     private func makeWorkspace() async throws -> (Workspace, UndoManager) {
         let workspace = Workspace()
         let sidebar = SidebarController(workspace: workspace)
@@ -57,6 +64,7 @@ final class AskBeforeDeletingTests: XCTestCase {
         await withCheckedContinuation { done in workspace.readFolders(to: papers, including: true) { done.resume() } }
         return (workspace, try XCTUnwrap(window.undoManager))
     }
+    #endif
 
     private func until(_ what: String, seconds: Double = TestRun.patience, _ condition: () -> Bool) async throws {
         let end = Date().addingTimeInterval(seconds)
@@ -68,6 +76,7 @@ final class AskBeforeDeletingTests: XCTestCase {
 
     private func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path) }
 
+    #if os(macOS)
     private func views(in view: NSView) -> [NSView] { [view] + view.subviews.flatMap(views) }
 
     private var sheetViews: [NSView] { window?.attachedSheet?.contentView.map(views) ?? [] }
@@ -86,7 +95,9 @@ final class AskBeforeDeletingTests: XCTestCase {
     private func waitForNoSheet() async throws {
         try await until("the sheet went") { window?.attachedSheet == nil }
     }
+    #endif
 
+    #if os(macOS)
     // MARK: - Asking
 
     func testANoteWithTextStaysUntilYouSaySo() async throws {
@@ -184,6 +195,7 @@ final class AskBeforeDeletingTests: XCTestCase {
         try await until("the picture went") { !exists(picture) }
         XCTAssertNil(window?.attachedSheet)
     }
+    #endif
 
     // MARK: - What counts as something
 

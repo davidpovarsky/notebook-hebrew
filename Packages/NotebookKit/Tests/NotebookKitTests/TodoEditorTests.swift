@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -163,3 +164,4 @@ final class TodoEditorTests: XCTestCase {
         XCTAssertEqual(h.todoReminders, [0])
     }
 }
+#endif

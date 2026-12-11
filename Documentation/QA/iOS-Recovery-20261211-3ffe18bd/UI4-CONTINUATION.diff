@@ -1,0 +1,101 @@
+--- ui_recovery.py (unchanged 12c37f84)
++++ ui4_continuation.py (continuation02)
+@@ -1,9 +1,9 @@
+ from pathlib import Path
+-import os,json,hashlib,stat,subprocess,time,datetime,signal,fcntl,traceback,contextlib,re,socket
++import os,json,hashlib,stat,subprocess,time,datetime,signal,fcntl,traceback,contextlib,re,socket,plistlib
+ from finite_observer import observe_groups,memory_observation,require_admission,require_resource_fit,bounded_timeout,terminate_owned
+ root=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0");src=root/"source"
+-ev=root/"recovery-3ffe18bd/ios-ui-four-01";built=root/"recovery-3ffe18bd/ios-bft-01"
+-PLAN_PATH=Path(__file__).parent/"PLAN.ui.prepared.json"
++ev=root/"recovery-3ffe18bd/ios-ui-four-02";built=root/"recovery-3ffe18bd/ios-bft-01"
++PLAN_PATH=Path(__file__).parent/"PLAN.ui.continuation02.prepared.json"
+ plan=json.loads(PLAN_PATH.read_text())
+ source_manifest=root/"inputs/SOURCE-f0b1de97.json";manifest=json.loads(source_manifest.read_text())
+ app_plan=json.loads((Path(__file__).parent/"PLAN.bft.prepared.json").read_text())
+@@ -41,6 +41,34 @@
+  xctestrun=Path(checks["xctestrun"]["path"])
+  if sha(xctestrun)!=checks["xctestrun"]["sha256"]:bad.append(str(xctestrun))
+  return bad
++def device_context(stage):
++ base=Path("/Users/m1/Library/Developer/CoreSimulator/Devices")/plan["reuseDeviceUDID"]
++ assert base.is_dir() and not base.is_symlink(),"Owned device root unavailable"
++ config=plistlib.loads((base/"device.plist").read_bytes())
++ assert config["UDID"]==plan["reuseDeviceUDID"] and config["name"]==device_name
++ assert config["runtime"]==plan["runtime"] and config["deviceType"]==plan["deviceType"],"Owned device runtime/type differs from plan"
++ preferences=base/"data/Library/Preferences/.GlobalPreferences.plist"
++ preferences_bytes=preferences.read_bytes()
++ values=plistlib.loads(preferences_bytes);languages=values.get("AppleLanguages")
++ assert isinstance(languages,list) and languages and isinstance(languages[0],str),"Global preferred language unobserved"
++ assert languages[0].replace("_","-").split("-")[0].lower()=="en","System Shortcuts requires an observed English language family"
++ containers=[];bundles=[];inspected=0
++ for relative in ["data/Containers/Data/Application","data/Containers/Shared/AppGroup"]:
++  for meta in (base/relative).glob("*/.com.apple.mobile_container_manager.metadata.plist"):
++   bounded_timeout(deadline,1,reserve=60)
++   value=plistlib.loads(meta.read_bytes());identifier=value.get("MCMMetadataIdentifier");inspected+=1
++   assert isinstance(identifier,str) and identifier,"Container identifier unavailable"
++   if any(marker in identifier.lower() for marker in ["notebookhebrew","notebookuitests"]):containers.append(identifier)
++ for info in (base/"data/Containers/Bundle/Application").glob("*/*.app/Info.plist"):
++  bounded_timeout(deadline,1,reserve=60)
++  value=plistlib.loads(info.read_bytes());identifier=value.get("CFBundleIdentifier")
++  assert isinstance(identifier,str) and identifier,"Installed bundle identifier unavailable"
++  if any(marker in identifier.lower() for marker in ["notebookhebrew","notebookuitests"]):bundles.append(identifier)
++ assert not containers and not bundles,"Reused device already has Notebook installation/data"
++ observation={"at":now(),"stage":stage,"udid":plan["reuseDeviceUDID"],"globalPreferencesSHA256":hashlib.sha256(preferences_bytes).hexdigest(),"observedAppleLanguages":languages,"observedAppleLocale":values.get("AppleLocale"),"englishFamilyObserved":True,"containerMetadataChecked":inspected,"notebookContainers":containers,"notebookBundles":bundles,"setupWriteProvenance":"No pre-write snapshot; prior timed-out defaults write effect remains unproven","xctestConfiguration":{"testLanguage":"en","testRegion":"US"},"externalApplicationLocaleGuaranteedByFlags":False}
++ write("DEVICE-CONTEXT-"+stage+".json",observation)
++ return observation
++
+ def memory(sample_deadline=None):
+  v=memory_observation(deadline=sample_deadline);v["freeBytes"]=free();return v
+ assert not (ev/"PREFLIGHT.json").exists() and not (ev/"ui-RUN.json").exists(), "Prior dispatch must be reconciled, never replayed"
+@@ -113,25 +141,40 @@
+  assert free()>required_bytes,"Insufficient current capacity"
+  write("PREFLIGHT.json",result)
+  devices=json.loads(required("device-inventory",["/usr/bin/xcrun","simctl","list","devices","--json"],30))
+- assert admission["createFreshDevice"] is True
+- assert not [d for items in devices["devices"].values() for d in items if d["name"]==device_name],"Owned name already exists; reconcile instead of creating again"
++ assert admission["reuseOwnedUntestedDevice"] is True and admission["createFreshDevice"] is False
++ prior=Path(plan["priorAttempt"]["evidenceRoot"])
++ for name,expected_hash in plan["priorAttempt"]["receiptSHA256"].items():
++  assert sha(prior/name)==expected_hash,"Prior attempt receipt changed: "+name
++ assert admission["priorResultSHA256"]==plan["priorAttempt"]["receiptSHA256"]["RESULT.json"]
++ assert admission["priorPhysicalClosureSHA256"]==plan["priorAttempt"]["receiptSHA256"]["PHYSICAL-CLOSURE.json"]
++ assert admission["reuseDeviceUDID"]==plan["reuseDeviceUDID"]
++ previous=json.loads((prior/"RESULT.json").read_text());previous_owner=json.loads((prior/"DEVICE-OWNERSHIP.json").read_text())
++ previous_closure=json.loads((prior/"PHYSICAL-CLOSURE.json").read_text())
++ assert previous["outcome"]=="FAILED" and previous["sourceSHA"]==manifest["sourceSHA"]
++ assert previous["newDeviceCreated"] is True and previous["deviceUDID"]==plan["reuseDeviceUDID"]
++ assert previous_owner["owner"]=="/root/asana_quality_storage" and previous_owner["udid"]==plan["reuseDeviceUDID"]
++ assert previous_owner["newDeviceCreated"] is True and previous_owner["dataErased"] is False
++ assert previous_closure["physicallyClosed"] is True and previous_closure["actualProductTestCount"]==0 and previous_closure["uiCommandDispatched"] is False
++ assert not (prior/"ui-RUN.json").exists() and not previous["sourceMismatchesAfter"] and not previous["productMismatchesAfter"]
++ actual_device=[d for items in devices["devices"].values() for d in items if d["udid"]==plan["reuseDeviceUDID"]]
++ assert len(actual_device)==1 and actual_device[0]["name"]==device_name and actual_device[0]["state"]=="Shutdown"
++ assert actual_device[0]["deviceTypeIdentifier"]==device_type and actual_device[0]["isAvailable"]
+  runtime_list=json.loads(required("runtime-inventory",["/usr/bin/xcrun","simctl","list","runtimes","--json"],30))
+  matches=[r for r in runtime_list["runtimes"] if r["identifier"]==runtime and r["isAvailable"]]
+  assert len(matches)==1 and "arm64" in matches[0]["supportedArchitectures"]
+  assert any(t["identifier"]==device_type for t in matches[0]["supportedDeviceTypes"])
+- write("DEVICE-CREATE-DISPATCH.json",{"at":now(),"owner":"/root/asana_quality_storage","name":device_name,"runtime":runtime,"type":device_type,"uncertainCreationMustNotReplay":True})
+- device=required("device-create",["/usr/bin/xcrun","simctl","create",device_name,device_type,runtime],30).strip()
+- assert re.fullmatch(r"[A-Fa-f0-9-]{36}",device),"Created device ID is not qualified"
+- result["deviceUDID"]=device;result["newDeviceCreated"]=True
+- write("DEVICE-OWNERSHIP.json",{"owner":"/root/asana_quality_storage","createdAt":now(),"udid":device,"name":device_name,"deviceType":device_type,"runtime":runtime,"sourceSHA":manifest["sourceSHA"],"newDeviceCreated":True,"dataErased":False,"testData":"Fresh owned synthetic-only device; original four tests and signing unchanged; no Apple Notes execution or credential action"})
++ before_boot=device_context("before-boot")
++ write("REUSE-QUALIFICATION.json",{"at":now(),"priorAttempt":plan["priorAttempt"],"deviceObservation":actual_device[0],"context":before_boot,"neverTested":True,"neverBooted":False,"newDeviceCreated":False,"dataErased":False})
++ device=plan["reuseDeviceUDID"]
++ result["deviceUDID"]=device;result["newDeviceCreated"]=False;result["reusedOwnedNeverTestedDevice"]=True
++ write("DEVICE-OWNERSHIP.json",{"owner":"/root/asana_quality_storage","qualifiedAt":now(),"originalCreatedAt":previous_owner["createdAt"],"udid":device,"name":device_name,"deviceType":device_type,"runtime":runtime,"sourceSHA":manifest["sourceSHA"],"newDeviceCreated":False,"reusedFrom":str(prior/"DEVICE-OWNERSHIP.json"),"dataErased":False,"testData":"Same owned previously booted, never-Notebook-installed and never-tested synthetic device; fresh UUID app fixtures remain in the original tests"})
+  required("boot",["/usr/bin/xcrun","simctl","boot",device],30)
+  required("bootstatus",["/usr/bin/xcrun","simctl","bootstatus",device,"-b"],240,True)
+- required("system-language",["/usr/bin/xcrun","simctl","spawn",device,"defaults","write","-g","AppleLanguages","-array","en"],30)
+- required("system-locale",["/usr/bin/xcrun","simctl","spawn",device,"defaults","write","-g","AppleLocale","en_US"],30)
++ result["deviceContextAfterBoot"]=device_context("after-boot")
+  required("appearance-set",["/usr/bin/xcrun","simctl","ui",device,"appearance","light"],30)
+  appearance=required("appearance-read",["/usr/bin/xcrun","simctl","ui",device,"appearance"],30).strip()
+  assert appearance=="light",appearance
+- args=["/Users/m1/.local/bin/mac-storage","build","--workspace",str(src),"--project","Notebook","--profile","ios-simulator-sync-quality-3ffe18bd","--dependency-file",str(src/"Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"),"--need-gib","2","--margin-gib","1","--","-xctestrun",checks["xctestrun"]["path"],"-destination","platform=iOS Simulator,id="+device,"-parallel-testing-enabled","NO","-maximum-concurrent-test-simulator-destinations","1","-test-timeouts-enabled","YES","-default-test-execution-time-allowance","240","-maximum-test-execution-time-allowance","300","-resultBundlePath",str(ev/"result.xcresult"),*["-only-testing:"+s for s in selectors],"test-without-building"]
++ args=["/Users/m1/.local/bin/mac-storage","build","--workspace",str(src),"--project","Notebook","--profile","ios-simulator-sync-quality-3ffe18bd","--dependency-file",str(src/"Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"),"--need-gib","2","--margin-gib","1","--","-xctestrun",checks["xctestrun"]["path"],"-destination","platform=iOS Simulator,id="+device,"-testLanguage","en","-testRegion","US","-parallel-testing-enabled","NO","-maximum-concurrent-test-simulator-destinations","1","-test-timeouts-enabled","YES","-default-test-execution-time-allowance","240","-maximum-test-execution-time-allowance","300","-resultBundlePath",str(ev/"result.xcresult"),*["-only-testing:"+s for s in selectors],"test-without-building"]
+  test,raw=command("ui",args,1080,True)
+  result["uiCommand"]={k:v for k,v in test.items() if k!="samples"}
+  if (ev/"result.xcresult").exists():

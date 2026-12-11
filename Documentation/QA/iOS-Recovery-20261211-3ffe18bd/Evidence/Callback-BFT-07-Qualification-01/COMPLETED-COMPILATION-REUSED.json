@@ -1,0 +1,43 @@
+{
+  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-07",
+  "receiptSHA256": {
+    "RESULT.json": "3cb15df5a245e503660224925c8dc42996032c19bfc77b01582f6c5002950e55",
+    "BUILD-RESULT.json": "072766ab577bd17fc647600b969e9e16b4ed3fd49b457278cfeaf282127be296",
+    "PHYSICAL-CLOSURE.json": "819e4a8b69986ec66a59b8d5d781c3427f01e4f22f2fa406e669c7d07e096aae",
+    "BUILD.log": "54335e4a6c7c93c388d0e5783aba32bec5e83dbec3dd2299cc90f674ef888107"
+  },
+  "sourceSHA": "907a4210b528395c3333ba3d0189d045d87182a0",
+  "buildCommand": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-907a4210/source/Packages/NotebookKit",
+    "--project",
+    "NotebookKit",
+    "--profile",
+    "ios-livecontrol-callbacks-3ffe18bd",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-907a4210/source/Packages/NotebookKit/Package.resolved",
+    "--need-gib",
+    "3",
+    "--margin-gib",
+    "1",
+    "--",
+    "-scheme",
+    "NotebookKit-Package",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-07/result.xcresult",
+    "-showBuildTimingSummary",
+    "build-for-testing"
+  ],
+  "qualification": "Original compiler exit0 is reused only after exact failed artifact RESULT, actual physical closure, source/pin/cache and log bindings; no compilation/cache copy/device action in this continuation."
+}

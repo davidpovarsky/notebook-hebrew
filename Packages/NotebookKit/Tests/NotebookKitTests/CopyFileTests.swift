@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import UniformTypeIdentifiers
 import XCTest
@@ -413,3 +414,4 @@ final class CopyFileTests: XCTestCase {
         XCTAssertEqual(workspace.editor.titleText, "", "to type")
     }
 }
+#endif

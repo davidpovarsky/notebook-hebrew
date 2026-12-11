@@ -1,0 +1,253 @@
+--- bft05/finite_observer.py
++++ bft06/finite_observer.py
+@@ -9,7 +9,7 @@
+ import subprocess
+ import time
+ 
+-SOURCE = "65203cfe2a664382a56fc1b03234ad08fc0a60d4"
++SOURCE = "edb2179257b477514e4be40f0aa945084aa71105"
+ OWNER = "/root/asana_quality_storage"
+ GIB = 1024 ** 3
+ 
+--- bft05/callback_recovery.py
++++ bft06/callback_recovery.py
+@@ -7,7 +7,7 @@
+ mode = sys.argv[1]
+ stage = Path(__file__).parent
+ prepared_path = stage / "PLAN.callbacks.prepared.json"
+-prepared_sha = "c0a9526b357d8527dda5bc570e42d000f5e7ea6b629f942d9f9e8d23a4e1dc2f"
++prepared_sha = "e83c86024125f4db27043890a7fddfebeb7079a14e04594288076f137256363b"
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert sha(prepared_path) == prepared_sha
+ prepared = json.loads(prepared_path.read_text())
+--- bft05/PLAN.callbacks.prepared.json
++++ bft06/PLAN.callbacks.prepared.json
+@@ -7,12 +7,12 @@
+   "normalUser": "m1",
+   "uid": 501,
+   "bootstrap": "Aqua",
+-  "sourceSHA": "65203cfe2a664382a56fc1b03234ad08fc0a60d4",
+-  "sourceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source",
+-  "sourceManifest": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/inputs/SOURCE-65203cfe.json",
+-  "sourceManifestSHA256": "864e053d6c6b23b65b563c8afbc9818ecf70996058732a474fd148157ceb8077",
++  "sourceSHA": "edb2179257b477514e4be40f0aa945084aa71105",
++  "sourceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source",
++  "sourceManifest": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/inputs/SOURCE-edb21792.json",
++  "sourceManifestSHA256": "0dfd6554ec49fcb6369f438e80452361f8e3ebf3164e4295230df917a83781a2",
+   "sourceInputCount": 710,
+-  "packageRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit",
++  "packageRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit",
+   "packageManifestSHA256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+   "packageLockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+   "appLockSHA256": "b72ff2f3099c6b4b8ace60565deaa68753fa6a30a8449c8c474a549f9ca56732",
+@@ -31,7 +31,7 @@
+     "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+   ],
+   "sourceTestTarget": "NotebookKitTests",
+-  "observerSHA256": "b56e4b593bf3cc8fdca7891be81a81a2600132cdfe8c1e362b0798413f7331df",
++  "observerSHA256": "8bfd4ad6eaa0f3618b0945491a4945046383f8de3f9ba4ffe1428690855366ca",
+   "managedToolSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+   "managedLauncherSHA256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+   "pins": [
+@@ -55,19 +55,19 @@
+   "cache": {
+     "project": "NotebookKit",
+     "profile": "ios-livecontrol-callbacks-3ffe18bd",
+-    "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit",
+-    "dependencyFile": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit/Package.resolved",
++    "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit",
++    "dependencyFile": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Package.resolved",
+     "planCommand": [
+       "/Users/m1/.local/bin/mac-storage",
+       "plan",
+       "--workspace",
+-      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit",
+       "--project",
+       "NotebookKit",
+       "--profile",
+       "ios-livecontrol-callbacks-3ffe18bd",
+       "--dependency-file",
+-      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit/Package.resolved"
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Package.resolved"
+     ],
+     "newKeyValues": "Observed in failed pre-compiler BFT01: job4a082d080bd6d2bcca4bf647 / packagee4c21eb7ee12213e52f381db / workspacea48226a101d7d956aff26ab7; obtain actual plan again at entry.",
+     "originalOwnedSources": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf",
+@@ -95,7 +95,7 @@
+   },
+   "bft": {
+     "phase": "callback-bft",
+-    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-05",
++    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-06",
+     "newDiskForecastBytes": 3221225472,
+     "additionalRAMForecastBytes": 3221225472,
+     "diskOperatingMarginBytes": 1073741824,
+@@ -107,13 +107,13 @@
+       "/Users/m1/.local/bin/mac-storage",
+       "build",
+       "--workspace",
+-      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit",
+       "--project",
+       "NotebookKit",
+       "--profile",
+       "ios-livecontrol-callbacks-3ffe18bd",
+       "--dependency-file",
+-      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit/Package.resolved",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Package.resolved",
+       "--need-gib",
+       "3",
+       "--margin-gib",
+@@ -131,7 +131,7 @@
+       "-jobs",
+       "2",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-05/result.xcresult",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-06/result.xcresult",
+       "-showBuildTimingSummary",
+       "build-for-testing"
+     ],
+@@ -164,13 +164,13 @@
+       "/Users/m1/.local/bin/mac-storage",
+       "build",
+       "--workspace",
+-      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit",
+       "--project",
+       "NotebookKit",
+       "--profile",
+       "ios-livecontrol-callbacks-3ffe18bd",
+       "--dependency-file",
+-      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit/Package.resolved",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Package.resolved",
+       "--need-gib",
+       "2",
+       "--margin-gib",
+@@ -243,17 +243,17 @@
+   "selectedTestChanges": false,
+   "testPlatformAdaptation": {
+     "baselineSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+-    "candidateSourceSHA": "65203cfe2a664382a56fc1b03234ad08fc0a60d4",
+-    "candidateTree": "8fd11b6d998e0606903265304c35511a4821d456",
+-    "changedTestInputCount": 52,
+-    "unchangedInputCount": 658,
++    "candidateSourceSHA": "edb2179257b477514e4be40f0aa945084aa71105",
++    "candidateTree": "9f85a7b32f6a4cf2d79532ea7d323fa430d0cf5f",
++    "changedTestInputCount": 53,
++    "unchangedInputCount": 657,
+     "unchangedOutsideNotebookKitTestsInputCount": 605,
+     "originalInputCount": 710,
+     "originalManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+-    "equivalenceReceipt": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/inputs/PRODUCTION-EQUIVALENCE-65203cfe.json",
+-    "equivalenceReceiptSHA256": "8c3fce9ae5c04a68bd866b977d29d0759920009edb7ab195b3b6892dfa78a723",
+-    "qualification": "Test-only platform adaptation plus3 added lines scoping TestRun.watching callback body to macOS, whose FSEvents starts asynchronously; iOS registers presenters synchronously. Original callbacks, all assertions, package targets, architectures, pins and all605 inputs outside NotebookKit Tests are unchanged. This is a new710-input manifest, not an unchanged-f0 full-manifest claim.",
+-    "previousTestSourceSHA": "c220bde4c2043c4e8a34d4f7d34c50f958bbbd9f",
+-    "incrementalSourceDiffSHA256": "2c895f84b0fa039de27dec66a56c70e5178080e705b36e774d0ab398d9d8d827"
++    "equivalenceReceipt": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/inputs/PRODUCTION-EQUIVALENCE-edb21792.json",
++    "equivalenceReceiptSHA256": "b48668f72a2b1800da45496389c7a9aa78531408ab67adbb11cd73bf6d05f9f1",
++    "qualification": "Test-only applicability: macOS AppKit regions and FileWatcher barrier, plus Finder-tag setup/assertion on macOS. Portable xattr/save/todo/link cases and original2callbacks remain. Production605 inputs/target/architectures/pins/assertions unchanged; new full710 manifest.",
++    "previousTestSourceSHA": "65203cfe2a664382a56fc1b03234ad08fc0a60d4",
++    "incrementalSourceDiffSHA256": "e6107f3f567bae679a1da0cb4bc93e60605f4070fc4b2f227850076fcede5c5f"
+   }
+ }
+--- bft05/PLAN.callback-bft.execution.json
++++ bft06/PLAN.callback-bft.execution.json
+@@ -2,17 +2,17 @@
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "owner": "/root/asana_quality_storage",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "sourceSHA": "65203cfe2a664382a56fc1b03234ad08fc0a60d4",
++  "sourceSHA": "edb2179257b477514e4be40f0aa945084aa71105",
+   "phase": "callback-bft",
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "ba3044eadb7bcfce4c3ad2cc47c16f70ecc9fea73e0ae33e0f505314b43f5692",
+-  "observerSHA256": "b56e4b593bf3cc8fdca7891be81a81a2600132cdfe8c1e362b0798413f7331df",
+-  "preparedPlanSHA256": "c0a9526b357d8527dda5bc570e42d000f5e7ea6b629f942d9f9e8d23a4e1dc2f",
++  "controllerSHA256": "9ca7fd2201ca6549f8716c93a5dab42de4d92e4bfe8e92c696da48247d3868cf",
++  "observerSHA256": "8bfd4ad6eaa0f3618b0945491a4945046383f8de3f9ba4ffe1428690855366ca",
++  "preparedPlanSHA256": "e83c86024125f4db27043890a7fddfebeb7079a14e04594288076f137256363b",
+   "wallSeconds": 1800,
+   "closureReserveSeconds": 180,
+   "newDiskEstimateBytes": 3221225472,
+   "ownRAMForecastBytes": 3221225472,
+   "operatingMarginBytes": 1073741824,
+-  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-05",
++  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-06",
+   "state": "PREPARED_NOT_ADMITTED_NOT_RUN"
+ }
+--- bft05/PLAN.callback-native.execution.json
++++ bft06/PLAN.callback-native.execution.json
+@@ -2,12 +2,12 @@
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "owner": "/root/asana_quality_storage",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "sourceSHA": "65203cfe2a664382a56fc1b03234ad08fc0a60d4",
++  "sourceSHA": "edb2179257b477514e4be40f0aa945084aa71105",
+   "phase": "callback-native",
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "ba3044eadb7bcfce4c3ad2cc47c16f70ecc9fea73e0ae33e0f505314b43f5692",
+-  "observerSHA256": "b56e4b593bf3cc8fdca7891be81a81a2600132cdfe8c1e362b0798413f7331df",
+-  "preparedPlanSHA256": "c0a9526b357d8527dda5bc570e42d000f5e7ea6b629f942d9f9e8d23a4e1dc2f",
++  "controllerSHA256": "9ca7fd2201ca6549f8716c93a5dab42de4d92e4bfe8e92c696da48247d3868cf",
++  "observerSHA256": "8bfd4ad6eaa0f3618b0945491a4945046383f8de3f9ba4ffe1428690855366ca",
++  "preparedPlanSHA256": "e83c86024125f4db27043890a7fddfebeb7079a14e04594288076f137256363b",
+   "wallSeconds": 1500,
+   "closureReserveSeconds": 60,
+   "newDiskEstimateBytes": 2147483648,
+--- bft05/ADMISSION.callback-bft.example.json
++++ bft06/ADMISSION.callback-bft.example.json
+@@ -3,9 +3,9 @@
+   "owner": "/root/asana_quality_storage",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "phase": "callback-bft",
+-  "sourceSHA": "65203cfe2a664382a56fc1b03234ad08fc0a60d4",
+-  "planSHA256": "72903ae7e3ba56c2f811b6e8494862ac44f7e8272b8d5f8874cc6109439b001d",
+-  "preparedPlanSHA256": "c0a9526b357d8527dda5bc570e42d000f5e7ea6b629f942d9f9e8d23a4e1dc2f",
++  "sourceSHA": "edb2179257b477514e4be40f0aa945084aa71105",
++  "planSHA256": "51bdc155a335164cc88c00880a8316068682aeb63fb3ccb848e88b297e736bbd",
++  "preparedPlanSHA256": "e83c86024125f4db27043890a7fddfebeb7079a14e04594288076f137256363b",
+   "at": "ROOT_FILL_FRESH_UTC",
+   "absoluteDeadlineUTC": "ROOT_FILL_AT_PLUS_AT_MOST_1800_SECONDS",
+   "rootAllocationConfirmed": false,
+--- bft05/ADMISSION.callback-native.example.json
++++ bft06/ADMISSION.callback-native.example.json
+@@ -3,9 +3,9 @@
+   "owner": "/root/asana_quality_storage",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "phase": "callback-native",
+-  "sourceSHA": "65203cfe2a664382a56fc1b03234ad08fc0a60d4",
+-  "planSHA256": "f72aabf05663bd937d72650c5ed29769e30f39d616d432094a715b00fa70505d",
+-  "preparedPlanSHA256": "c0a9526b357d8527dda5bc570e42d000f5e7ea6b629f942d9f9e8d23a4e1dc2f",
++  "sourceSHA": "edb2179257b477514e4be40f0aa945084aa71105",
++  "planSHA256": "7fad43d0a26efafd2773e137cf7dcbb7352586a71fdba829ec38166e3beafeef",
++  "preparedPlanSHA256": "e83c86024125f4db27043890a7fddfebeb7079a14e04594288076f137256363b",
+   "at": "ROOT_FILL_FRESH_UTC",
+   "absoluteDeadlineUTC": "ROOT_FILL_AT_PLUS_AT_MOST_1500_SECONDS",
+   "rootAllocationConfirmed": false,
+--- bft05/callback_launcher.prepared.py
++++ bft06/callback_launcher.prepared.py
+@@ -3,12 +3,12 @@
+ mode="ROOT_FILL_CALLBACK_MODE"
+ admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"
+ assert mode in ("bft","native")
+-stage=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v6-65203cfe-05")
++stage=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v7-edb21792-06")
+ source=stage/"callback_recovery.py"
+ plan_path=stage/("PLAN.callback-"+mode+".execution.json")
+-expected_plans={"bft":"72903ae7e3ba56c2f811b6e8494862ac44f7e8272b8d5f8874cc6109439b001d","native":"f72aabf05663bd937d72650c5ed29769e30f39d616d432094a715b00fa70505d"}
++expected_plans={"bft":"51bdc155a335164cc88c00880a8316068682aeb63fb3ccb848e88b297e736bbd","native":"7fad43d0a26efafd2773e137cf7dcbb7352586a71fdba829ec38166e3beafeef"}
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-assert hashlib.sha256(source.read_bytes()).hexdigest()=="ba3044eadb7bcfce4c3ad2cc47c16f70ecc9fea73e0ae33e0f505314b43f5692"
++assert hashlib.sha256(source.read_bytes()).hexdigest()=="9ca7fd2201ca6549f8716c93a5dab42de4d92e4bfe8e92c696da48247d3868cf"
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
+ plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
+ assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
+@@ -27,7 +27,7 @@
+     p=ev/name
+     with p.open("x") as out:json.dump(value,out,indent=2);out.write("\n");out.flush();os.fsync(out.fileno())
+     os.chown(p,501,20)
+-cwd="/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit"
++cwd="/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit"
+ command=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-u","m1","/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer","/usr/bin/python3",str(source),mode]
+ identity={"at":now(),"owner":"/root/asana_quality_storage","phase":a["phase"],"sourceSHA":a["sourceSHA"],"admissionSHA256":admission_sha,"controllerSHA256":hashlib.sha256(source.read_bytes()).hexdigest(),"planSHA256":a["planSHA256"],"command":command,"cwd":cwd,"launcherPID":os.getpid(),"launcherPGID":os.getpgrp(),"rootReference":a["rootAdmissionReference"],"oneInvocationOnly":True,"noAutomaticSuccessor":True}
+ write("LAUNCH-INTENT.json",identity)

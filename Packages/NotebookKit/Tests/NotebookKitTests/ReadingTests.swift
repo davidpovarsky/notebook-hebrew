@@ -1,3 +1,4 @@
+#if os(macOS)
 import XCTest
 @testable import NotebookKit
 
@@ -318,3 +319,4 @@ private final class StorageEdits: NSObject {
         if let token { NotificationCenter.default.removeObserver(token) }
     }
 }
+#endif

@@ -1,0 +1,7 @@
+# Trusted Recovery200 attempt03 — pre-entry refusal
+
+Frozen c661 executed once through original Sentinel sudo background at 21:54:33 UTC. Existing AX trust was observed true. The source, full app and unchanged two-file synthetic library qualified. The original disk assertion refused entry before any app launch, cycle or meaningful action. This is an environment admission refusal, not an application acceptance result.
+
+The admitted plan requires 16,240,345,088 bytes: 128 MiB own incremental work + 11 GiB peers + 4 GiB OS. sample() uses integer statvfs available bytes from /System/Volumes/Data. Its actual failing sample was not persisted, because ADMISSION.json is written after the guards. A later paired sample of that mount and the build path shows the same device and 18,646,196,224 available bytes; it cannot reconstruct the previous instantaneous value. No unit/path discrepancy was found in source. No cause beyond the observed disk-gate refusal is asserted.
+
+The original controller 40721/process group40720 and source-stage40583/group40582 were absent in two independent observations, runtime.lock was free, and the untouched library hashes matched. Raw refusal, signed source references and metadata-preserving GCP custody are retained. There was no retry, source change, gate relaxation, app reset, or long-soak credit. The pre-entry peak RSS is unknown; the result's zero samples is not a measured zero resource use.

@@ -1,0 +1,395 @@
+{
+  "owner": "/root/asana_quality_storage",
+  "sourceSHA": "907a4210b528395c3333ba3d0189d045d87182a0",
+  "phase": "callback-bft",
+  "startedAt": "2026-12-11T08:05:21.394482+00:00",
+  "runnerPID": 53659,
+  "outcome": "PASS",
+  "selectedTests": [
+    "NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+    "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+  ],
+  "runtimeExecuted": false,
+  "admission": {
+    "templateOnly": false,
+    "owner": "/root/asana_quality_storage",
+    "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+    "phase": "callback-bft",
+    "sourceSHA": "907a4210b528395c3333ba3d0189d045d87182a0",
+    "planSHA256": "124e4ae4bc9388b3f1ec5fe98e175afb63ba1c681631e2e7419a3cd8e04ef3f4",
+    "preparedPlanSHA256": "9e0fd5bcaccbf1ec42eddd65344d845f47f42ae4072d84dbe5f146aee7c2364a",
+    "at": "2026-12-11T08:05:21.237215+00:00",
+    "absoluteDeadlineUTC": "2026-12-11T08:09:21.237215+00:00",
+    "rootAllocationConfirmed": true,
+    "rootAdmissionReference": "Root approved exactc4d47a35/6f374938 continuation over BFT07 compilerPASS products with originaldescriptor600606 and shippingdynamic declaration unchanged. One1GiBNEW/.5GiBRAM/240whole45closure qualification only, OS1/1; no compiler/cachecopy/GUI/simulator/native. Count archive128MiBNEW/.5GiBRAM plus conservativeApple32MiBNEW/.25GiBRAM even though Appleowner reported physical2edb at08:02:44; no AppleOS4 reservation remains. Native_quality sourceGO. Current products582578443logicalB. OldfailedRESULT3cb15/physical819e retained; existingtrustedSSH route.",
+    "peerAdditionalBudgetBytes": 167772160,
+    "peerAdditionalRAMBytes": 805306368,
+    "rootDelegatedAdmission": true,
+    "identityChainSHA256": "25fa06f06d90b70dba8536297491430a22421881958d7c7fb0579aef9fd634b6",
+    "transport": "trustedSSH",
+    "entryResourcesSHA256": "609b69c94c659c798defb3fb95c9b8a73cb76635d23e5b034c2b3c94fb637432"
+  },
+  "preparedPlanSHA256": "9e0fd5bcaccbf1ec42eddd65344d845f47f42ae4072d84dbe5f146aee7c2364a",
+  "memoryEstimateIsHardCap": false,
+  "resourceFit": {
+    "requiredDiskBytes": 2315255808,
+    "requiredRAMBytes": 2415919104,
+    "availableRAMRoundedBytes": 8074538516.48
+  },
+  "cachePlan": {
+    "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-907a4210/source/Packages/NotebookKit",
+    "workspace_lock_key": "9aa15dc172618ae274839644.workspace.lock",
+    "project": "NotebookKit",
+    "profile": "ios-livecontrol-callbacks-3ffe18bd",
+    "job_key": "ef97e46173f1b841d8f5e040",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "derived": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040",
+    "sources": "/Users/m1/caches/managed/sources/ef97e46173f1b841d8f5e040",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+  },
+  "compilationReusedFrom": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-07",
+  "compilerRanThisPhase": false,
+  "priorBuildResultSHA256": "072766ab577bd17fc647600b969e9e16b4ed3fd49b457278cfeaf282127be296",
+  "build": {
+    "startedAt": "2026-12-11T07:46:15.555370+00:00",
+    "endedAt": "2026-12-11T07:51:15.404818+00:00",
+    "exitCode": 0,
+    "stopReason": null,
+    "command": [
+      "/Users/m1/.local/bin/mac-storage",
+      "build",
+      "--workspace",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-907a4210/source/Packages/NotebookKit",
+      "--project",
+      "NotebookKit",
+      "--profile",
+      "ios-livecontrol-callbacks-3ffe18bd",
+      "--dependency-file",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-907a4210/source/Packages/NotebookKit/Package.resolved",
+      "--need-gib",
+      "3",
+      "--margin-gib",
+      "1",
+      "--",
+      "-scheme",
+      "NotebookKit-Package",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-disableAutomaticPackageResolution",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-skipPackageUpdates",
+      "-jobs",
+      "2",
+      "-resultBundlePath",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-07/result.xcresult",
+      "-showBuildTimingSummary",
+      "build-for-testing"
+    ],
+    "logSHA256": "54335e4a6c7c93c388d0e5783aba32bec5e83dbec3dd2299cc90f674ef888107",
+    "logBytes": 2153259
+  },
+  "artifactChecksSHA256": "303800dbd4928218b11866fb6dff2112f6aac2ef4b8404c767e10ef486d79404",
+  "productFilesSHA256": "81907ef7a4880e934d04c041c5849e27190ef09bdfd4cc93c4783caea71915bf",
+  "sourceMismatchesAfter": [],
+  "appProductMismatchesAfter": [],
+  "endedAt": "2026-12-11T08:05:30.179708+00:00",
+  "childClosureSamples": [
+    {
+      "at": "2026-12-11T08:05:25.175105+00:00",
+      "observation": {
+        "at": "2026-12-11T08:05:25.175102+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-11T08:05:25.175048+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53665,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175062+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53666,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175066+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53669,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175069+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53675,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175071+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53676,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175074+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53677,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175076+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53678,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175079+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53679,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175082+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53680,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175085+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53681,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175087+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53682,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175090+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53683,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175092+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53684,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175095+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53685,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:25.175097+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53692,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T08:05:30.179566+00:00",
+      "observation": {
+        "at": "2026-12-11T08:05:30.179545+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-11T08:05:30.179349+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53665,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179418+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53666,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179428+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53669,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179435+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53675,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179441+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53676,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179448+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53677,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179454+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53678,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179460+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53679,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179466+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53680,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179472+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53681,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179478+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53682,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179485+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53683,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179497+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53684,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179503+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53685,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T08:05:30.179509+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 53692,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      }
+    }
+  ],
+  "freeBytesAfter": 8250769408,
+  "controllerClosureRequiresExternalTwoChecks": true,
+  "budgetsReleased": false
+}

@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -138,3 +139,4 @@ private extension EditorHarness {
         settle()
     }
 }
+#endif

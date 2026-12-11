@@ -114,4 +114,40 @@ The approved read-only comparison30 of p67 is also separate. Its purpose is to o
 
 ## Subsequent distinct experiment
 
-The separately named [ZIP55 experiment](Notebook-Notes-Native-ZIP55-20261210.md) also timed out without retained bytes and was physically closed. Export61 was not replayed. The separate [comparison30 and Append67 results](Notebook-Notes-Native-Comparison-Append-20261210.md) concern only the Probe note and do not qualify WebArchive export.
+The separately named [ZIP55 experiment](Notebook-Notes-Native-ZIP55-20261210.md) also timed out without retained bytes and was physically closed. At that checkpoint, export61 had not been run again. A later separately authorized attempt02 is recorded below. The separate [comparison30 and Append67 results](Notebook-Notes-Native-Comparison-Append-20261210.md) concern only the Probe note and do not qualify WebArchive export.
+
+## Separately authorized attempt02: picker reached, no destination confirmation
+
+A new attempt used the **same immutable 61-action shortcut** and a new empty directory. It was not an automatic retry: the parent reviewed the frozen runner and fresh native converter/Save gate, issued a new resource admission, and authorized one dispatch. The first attempt's directory and evidence were unchanged.
+
+| Boundary | Actual attempt02 result |
+| --- | --- |
+| Native job | job_e3f21c53cebc, 21:49:04–21:52:04 UTC |
+| Controller / CLI | PID 37752, group 37751 / PID and group 37765 |
+| Bound | 180 seconds; original deadline 21:52:04.898 UTC |
+| Native picker | New front Open window 5190, exact Apple ShortcutsViewService PID 49292 |
+| Destination | New empty notes-fixtures/raw-webarchive-export-v1-output-attempt02 |
+| Native destination actions | No Go To Folder, path entry, Return, or Open confirmation dispatched |
+| Raw result | CLI **-15**, OBSERVER_ERROR_UNCERTAIN, elapsed 179.686 seconds |
+| Final observer error | A final helper refused to launch because its remaining-deadline budget was exhausted |
+| Files / returned text | None; original output directory remains empty |
+| Independent closure | Own PIDs/groups and desktop runner absent twice at 21:52:38/39; picker 5190 absent |
+| Notes / app / ledger | No mutation, App Intent, ACK or ledger action; fresh ledger and managed root absent |
+
+[Original attempt02 result](Evidence/Notes-Native-Export61-Attempt02-20261210/RUN-RESULT.json), SHA-256 **44b8f1c133fbf48c51ecd7de8ab57e972914924016ac311098317ed3ab1bc8bb**, retains the exact error classification. The Sentinel wrapper completed with exit 0 because it recorded the embedded native failure; that wrapper status is not a successful export.
+
+[Fresh native gate](Evidence/Notes-Native-Export61-Attempt02-20261210/NATIVE-GATE.json), SHA-256 **6ffbe176b64499fc693b62dd6e415a22749116a37932af371eb0f31fc62634bd**, requalified the original converter, count3 and Save inputs, Ask Where To Save and disabled overwrite. The unchanged source scope still contained only p43, p45 and p46.
+
+![Actual attempt02 native destination picker](Evidence/Notes-Native-Export61-Attempt02-20261210/RUN-NEW-OPEN-01.png)
+
+The current picker was distinguished from four surviving historical Open windows by its fresh window ID and exact public process identity. Context transition and tool latency consumed the available UI interval before destination navigation. No late action was submitted. This is an execution/observation failure at the picker boundary; it does not establish a WebArchive conversion defect or a content-fidelity result.
+
+The file named PRE-DEADLINE-OBSERVATION.json was named before its dispatch, but its embedded timestamp is **21:52:07.213899 UTC, after the original deadline**. It performed only read-only observation. This naming/timing distinction is preserved in the separate [qualification receipt](Evidence/Notes-Native-Export61-Attempt02-20261210/OBSERVATION-QUALIFICATION.json), rather than rewriting the original file.
+
+[Physical closure](Evidence/Notes-Native-Export61-Attempt02-20261210/PHYSICAL-CLOSURE.json), SHA-256 **9ee37e29edaeca63b3b759639657ef41ba16166c9b5e3c4e79a39ea39e6a25da**, independently records absent original PIDs/groups twice, no desktop background runner, no current picker, and no output files. [Output custody](Evidence/Notes-Native-Export61-Attempt02-20261210/OUTPUT-CUSTODY.json) explicitly records that there were no returned bytes to retain.
+
+All 26 closed Mac files, 886,642 bytes, were restored into the existing GCP evidence tree with byte/hash/mode verification. [Transfer receipt](Evidence/Notes-Native-Export61-Attempt02-20261210/NATIVE-SAVE61-ATTEMPT02-TRANSFER-11.json), SHA-256 **4d794005a17d895e9c37995b5e55336a61554c37d9949f90e05abda28840274f**. The complete mirror remains at:
+
+/mnt/development/projects/evidence/notebook-rich-tables-d2f85ca0/synthetic-notes-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-raw-webarchive-v1-attempt02
+
+A source-only successor prepares the original public CG observation, native Go To Folder, exact full-path readback, and a single reviewed Open confirmation **before** any future run. That preparation is not execution evidence or authorization to replay this attempt. Current-app import, ACK, replay and rich WebArchive fidelity remain open.

@@ -1,0 +1,66 @@
+--- unadmitted/RUNNER.py
++++ reviewed/RUNNER.py
+@@ -223,6 +223,12 @@
+     native = json.loads(checked(PRE+['/usr/bin/osascript','-l','JavaScript','-e',
+         "var a=Application('Shortcuts Events').shortcuts.whose({name:{_equals:"+json.dumps(NAME)+"}})();JSON.stringify(a.map(function(s){return {id:s.id(),name:s.name(),actionCount:s.actionCount()};}));"],4))
+     assert native==[{'id':UUID,'name':NAME,'actionCount':175}],native
++    privacy=json.loads(checked(PRE+['/usr/bin/osascript','-l','JavaScript','-e',
++        "ObjC.import('CoreGraphics');var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));JSON.stringify(a.filter(function(w){return String(w.kCGWindowOwnerName||'').indexOf('Shortcut')>=0&&String(w.kCGWindowName||'')==='Privacy';}).map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),name:w.kCGWindowName,bounds:w.kCGWindowBounds};}));"],3))
++    save('PRE-NATIVE-PRIVACY-BASELINE.json',{'atUTC':now(),'phase':PHASE,'nativeUUID':UUID,
++        'controllerPID':os.getpid(),'controllerPGID':os.getpgrp(),'admissionSHA256':digest(EVIDENCE/'PHASE-ADMISSION.json'),
++        'privacyWindows':privacy,'noPreexistingPrivacy':not privacy})
++    assert not privacy,'Native0: pre-existing Privacy dialog must not receive input'
+     baseline=processes();assert not [row for row in baseline if native_run(row)]
+     before_scope=scope()
+     pressure=int(checked(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level']))
+--- unadmitted/PLAN-02.json
++++ reviewed/PLAN-02.json
+@@ -160,7 +160,7 @@
+   "revision": 1,
+   "supersedesUnadmittedDraftSHA256": "033616ebce086fe042b6667bec53e468ebae5b3dabb04bb7c653c45c25c20e2a",
+   "runnerName": "RUNNER.py",
+-  "runnerSHA256": "774d67b7d9eb92f7c9c6ba504989080a6cb3575388d98044eeafe7a07bb98097",
++  "runnerSHA256": "d76bda0b61c066f8acb780e191be18eb8b7741386a741042c151fa94256b9146",
+   "supersedesUnadmittedPlanSHA256": "1126a12b3aab1cbcbf4c7d9da809439cbc246c1275d24ef0a8feb8d26782eeff",
+   "reviewCorrections": [
+     "Full60s allowance rechecked immediately at native dispatch after all config/fsync/file-open work; no silent shortening",
+@@ -208,7 +208,7 @@
+     "resourceQualification": "A PRO01 native59 COMMIT at05:17:18 arrived root inbox05:20 after sealed03 join. Original forecast omitted its2GiB RAM/3GiB NEW disk; record actual overlap, not retroactive coverage."
+   },
+   "scopedOrdinaryPermissionHandling": {
+-    "driverSHA256": "ea01de7cc1569a784ea4a301b9ba4979210920568346c6e188234152a7948ba3",
++    "driverSHA256": "0f7a8b867ebf363948a9a04ab31d8460136dfe7e4a29bedab1f1240fb2ee4f73",
+     "maximumResponses": 11,
+     "maximumObservedPromptImages": 32,
+     "singleNativeWorkflow": true,
+@@ -222,6 +222,7 @@
+     "afterEachResponse": "Immediately observe next actual prompt or native completion; capture changed prompt text even when not allowed.",
+     "resumption": "Only observer driver may continue after reviewed unknown prompt, against SAME live nativeRunSHA/deadline. It never invokes or restarts the shortcut.",
+     "resourceScope": "Original native128MiB/1GiB retained; existing small publicAX helper forecast must remain joined by root.",
+-    "buttonScope": "Only enabled Allow or Allow Once may be selected. Merely seeing an unselected Always Allow option does not broaden the grant or invalidate a separately reviewed one-time button."
++    "buttonScope": "Only enabled Allow or Allow Once may be selected. Merely seeing an unselected Always Allow option does not broaden the grant or invalidate a separately reviewed one-time button.",
++    "freshNoStalePromptGuard": "Inside unchanged original preflight, one bounded3-second public CG read saves PRE-NATIVE-PRIVACY-BASELINE and requires no pre-existing Privacy window before app/CLI dispatch. Driver binds that receipt to current controllerPID/PGID, nativeUUID, admissionSHA and timestamp before native entry. No new phase/time or prompt input."
+   }
+ }
+--- unadmitted/CONSENT-DRIVER.py
++++ reviewed/CONSENT-DRIVER.py
+@@ -47,12 +47,15 @@
+ assert pinfo==['501',str(A/'Contents/MacOS/Notebook')],pinfo
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+ assert info['CFBundleIdentifier']=='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0' and info['CFBundleVersion']=='2026121001'
+-old=B/'notes-evidence/qa-manual175-firstbatch-01/POSTRUN-PUBLIC-WINDOW-STATE.json'
+-assert hashlib.sha256(old.read_bytes()).hexdigest()=='b1f958931991d1d835ef5003b499484db1a35726ea22ac22e05fd6405e44ee6b'
+-oldids={w['number'] for w in json.loads(old.read_text())['state']['windows']}
++baseline=json.loads((E/'PRE-NATIVE-PRIVACY-BASELINE.json').read_text())
++assert baseline['phase']=='qa-manual175-firstbatch-04' and baseline['nativeUUID']==UUID
++assert baseline['controllerPID']==r['controllerPID'] and baseline['controllerPGID']==r['controllerPGID']
++assert baseline['admissionSHA256']==hashlib.sha256((E/'PHASE-ADMISSION.json').read_bytes()).hexdigest()
++assert baseline['privacyWindows']==[] and baseline['noPreexistingPrivacy'] is True
++assert datetime.datetime.fromisoformat(baseline['atUTC'])<=datetime.datetime.fromisoformat(r['atUTC'])
+ CG="ObjC.import('CoreGraphics');ObjC.import('AppKit');var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));JSON.stringify({frontmostPID:Number($.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier),windows:a.filter(function(w){return String(w.kCGWindowOwnerName||'').indexOf('Shortcut')>=0||Number(w.kCGWindowOwnerPID)==="+str(r['appPID'])+";}).map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName,name:w.kCGWindowName||'',layer:Number(w.kCGWindowLayer),bounds:w.kCGWindowBounds};})});"
+ state=json.loads(run(PRE+['/usr/bin/osascript','-l','JavaScript','-e',CG]))
+-candidates=[w for w in state['windows'] if 'Shortcut' in w['owner'] and w['name']=='Privacy' and w['number'] not in oldids]
++candidates=[w for w in state['windows'] if 'Shortcut' in w['owner'] and w['name']=='Privacy']
+ assert len(candidates)<=1,candidates
+ helper=B/'notes-evidence/shortcuts-raw-webarchive-v1-attempt03/PICKER-HELPER-03.py'
+ assert hashlib.sha256(helper.read_bytes()).hexdigest()=='8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0'

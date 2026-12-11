@@ -1,0 +1,73 @@
+{
+  "checkedAt": "2026-12-11T04:19:18.881505+00:00",
+  "operation": "GET-only original observer plus bounded latest-build GET using its existing API function",
+  "scope": "Existing release readback; no new build, signing, archive, upload, or distribution claim",
+  "acceptedBuild": [
+    {
+      "id": "774ac6cb-438f-4932-b331-c7320f935ccb",
+      "version": "1.5.2",
+      "build": "2026120702",
+      "processing_state": "VALID",
+      "expired": false,
+      "internal_state": "IN_BETA_TESTING",
+      "internal_group_names": [
+        "בדיקה"
+      ],
+      "member_of_expected_group": true,
+      "reciprocal_group_membership": true
+    }
+  ],
+  "acceptedUpload": [
+    {
+      "id": "774ac6cb-438f-4932-b331-c7320f935ccb",
+      "version": "1.5.2",
+      "build": "2026120702",
+      "state": {
+        "errors": [],
+        "warnings": [],
+        "infos": [],
+        "state": "COMPLETE"
+      },
+      "uploaded": "2026-12-07T04:37:16-08:00"
+    }
+  ],
+  "newerBuildsThan0702": [],
+  "allBuildCount": 16,
+  "allUploadCount": 18,
+  "nonterminalUploadRecord": [
+    {
+      "id": "1efc37e0-4144-4def-8772-17aae4449e64",
+      "build": "2026120302",
+      "version": "1.5.2",
+      "state": {
+        "errors": [],
+        "warnings": [],
+        "infos": [],
+        "state": "AWAITING_UPLOAD"
+      },
+      "uploaded": null
+    }
+  ],
+  "qualification": "Old2026120302 AWAITING_UPLOAD record is not evidence of an active uploader and was not cancelled. Bounded04:00:42/46 process observations found no matching Notebook publisher; no complete historical process-closure claim. Explicit current PRO01 handoff3a02 plus user direction establishes Notebook-only current release coordination; preserve any genuinely active legacy publisher. Existing real acceptance gates remain open.",
+  "exactCurrentHandoffReceipt": "PRO01-NOTEBOOK-RELEASE-HANDOFF-msg3a02.json",
+  "mirror": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/asc-readonly-0419-reconciliation",
+  "mirrorManifestSHA256": "5bf26be05155638ba56acf8dc99629ed73ff95337e06fb3d72f320905a6659cc",
+  "sourceObserverSHA256": "9a5edd81a651a162706907213a4eab41a48af3b7a7e7cb55550426ddb3bc6a92",
+  "summarySHA256": "32dbaff3bb86b529ba19c0860084fa237910fc4b063059637711a1e317da551f",
+  "fullReceipt": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/asc-readonly-20261211T0420Z/ASC-READONLY-REFRESH.json",
+    "sha256": "076c74eb2c023bd4d00bbfaed2c40fdda5c278ef23ae74c2f7363a2b85fa8fa3"
+  },
+  "priorEnvironmentFailuresPreserved": [
+    {
+      "relative": "asc-readonly-20261211T0407Z/INVOCATION.json",
+      "bytes": 1344,
+      "sha256": "f5a88bf270aefff76a6829e301563f9ae901d72b32db71438523d5dc732f2836"
+    },
+    {
+      "relative": "asc-readonly-20261211T0418Z/INVOCATION.json",
+      "bytes": 1372,
+      "sha256": "d0163d431119b7e2a2b2961d1fb4127f4f33a48f1d73c4f9a4011f1f3265e317"
+    }
+  ]
+}

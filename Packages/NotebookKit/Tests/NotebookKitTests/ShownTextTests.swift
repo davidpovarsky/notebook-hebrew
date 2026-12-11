@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -75,3 +76,4 @@ final class ShownTextTests: XCTestCase {
         for markdown in ["**", ".assets", "https", "]("] { XCTAssertFalse(spoken.contains(markdown), "\(markdown) in \(spoken)") }
     }
 }
+#endif

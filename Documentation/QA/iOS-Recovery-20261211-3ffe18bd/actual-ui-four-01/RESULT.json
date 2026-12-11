@@ -1,0 +1,217 @@
+{
+  "owner": "/root/asana_quality_storage",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "startedAt": "2026-12-11T03:14:02.455248+00:00",
+  "runnerPID": 42300,
+  "outcome": "FAILED",
+  "selectedTests": [
+    "NotebookUITests/NotesSyncWave3UITests/testEnglishSettingsAndCommittedProgress",
+    "NotebookUITests/NotesSyncWave3UITests/testHebrewSettingsAndRecoveryControls",
+    "NotebookUITests/HebrewLocalizationUITests/testMixedHebrewEnglishNoteSurvivesEditingAndReopening",
+    "NotebookUITests/ShortcutsDiscoveryUITests/testSyncActionIsDiscoverableInSystemEditor"
+  ],
+  "appearance": "light",
+  "deviceName": "Notebook-PRO02-Sync-iPhone-3ffe18bd-01",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+  "operationBoundSeconds": 1500,
+  "estimatedNewDiskBytes": 2147483648,
+  "estimatedAdditionalMemoryBytes": 3221225472,
+  "memoryEstimateIsHardCap": false,
+  "scope": "Actual original app EN/HE sync settings, mixed-language edit/save/reopen, actual Shortcuts discovery/insertion on one isolated simulator; no Apple Notes shortcut execution, physical device or release acceptance",
+  "admission": {
+    "templateOnly": false,
+    "owner": "/root/asana_quality_storage",
+    "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+    "phase": "ui",
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "planSHA256": "f903c0e208a7811cadddab62d90337ed9c4be291e4dfd85549b2cda73282abed",
+    "at": "2026-12-11T03:13:17.288224+00:00",
+    "absoluteDeadlineUTC": "2026-12-11T03:38:17.288224+00:00",
+    "rootAllocationConfirmed": true,
+    "rootNativeGranted": true,
+    "rootAdmissionReference": "Actual PRO01 native59 owner handback msg-f51fd04801874c11af623d9ba84cb5d8; external a5da28d249e00ad03b12891d8396b640e6e1431112cd101d68a81dd9d398cb67 at03:07:49/50 and own44398911Shutdown004edf; priorDiscovery528dee/Sidebar77fd closed; Nivallnativeupload026bclosed; CherriMac1none. ONE UI4 thenphysicalhandoff, noautochain.",
+    "peerAdditionalBudgetBytes": 1073741824,
+    "peerAdditionalRAMBytes": 2147483648,
+    "bftResultSHA256": "eaaec5ebdb10d5b72abb47fd84568fd2453286df378057e9b3556cfb06e03519",
+    "bftPhysicalClosureSHA256": "1c50deae080435c6e37580983b1699c70311b8235cfe835c730d28ced88dc391",
+    "createFreshDevice": true,
+    "ownNewDiskForecastBytes": 2147483648,
+    "ownRAMForecastBytes": 3221225472,
+    "operatingMarginBytes": 1073741824,
+    "ramQualification": "Original3GiB remains forecast/client process-group RSS scope, not a measured whole-simulator aggregate cap. launchd/CoreSimulator service attribution remains qualified. Current peer/global free-memory/pressure guards retained. No concurrentMacGUIphase byPRO02.",
+    "wholeSeconds": 1500,
+    "rootAgent": "agent-e6f2288e8ca740e481a2369c4de28709",
+    "observed": {
+      "atUTC": "2026-12-11T03:13:17.288224+00:00",
+      "freeDiskBytes": 8892157952,
+      "memoryAvailablePercent": 44,
+      "physicalRAMBytes": 17179869184,
+      "pressure": 1
+    }
+  },
+  "freeBytesBefore": 8895623168,
+  "requiredAdmissionBytes": 4294967296,
+  "memoryBefore": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 44%\n",
+    "sysctl": "vm.swapusage: total = 4608.00M  used = 3273.56M  free = 1334.44M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-11T03:14:03.045005+00:00",
+    "available": true,
+    "freePercent": 44,
+    "pressure": 1,
+    "swapUsedMiB": 3273.56,
+    "memoryCapacityIsRoundedEstimate": true,
+    "freeBytes": 8895623168
+  },
+  "resourceFit": {
+    "requiredDiskBytes": 4294967296,
+    "requiredRAMBytes": 6442450944,
+    "availableRAMRoundedBytes": 7559142440.96
+  },
+  "deviceUDID": "43964F76-ABD8-4318-A137-E47DE085AC63",
+  "newDeviceCreated": true,
+  "error": "('system-language', 143, 'Child process terminated with signal 15: Terminated\\n')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-qa-source-v2/ui_recovery.py\", line 129, in <module>\n    required(\"system-language\",[\"/usr/bin/xcrun\",\"simctl\",\"spawn\",device,\"defaults\",\"write\",\"-g\",\"AppleLanguages\",\"-array\",\"en\"],30)\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-qa-source-v2/ui_recovery.py\", line 89, in required\n    v,raw=command(name,args,limit,monitor);assert v[\"exitCode\"]==0 and v[\"stopReason\"] is None,(name,v[\"exitCode\"],raw[-2500:])\nAssertionError: ('system-language', 143, 'Child process terminated with signal 15: Terminated\\n')\n",
+  "sourceMismatchesAfter": [],
+  "productMismatchesAfter": [],
+  "childClosureSamples": [
+    {
+      "at": "2026-12-11T03:15:54.575817+00:00",
+      "observationAvailable": true,
+      "remainingCommandGroups": [],
+      "observation": {
+        "at": "2026-12-11T03:15:54.575814+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:54.575769+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42307,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T03:15:54.575795+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42328,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T03:15:54.575800+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42350,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T03:15:54.575802+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42368,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T03:15:54.575805+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42498,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T03:15:54.575808+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42918,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T03:15:59.696488+00:00",
+      "observationAvailable": true,
+      "remainingCommandGroups": [],
+      "observation": {
+        "at": "2026-12-11T03:15:59.696459+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:59.696321+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42307,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T03:15:59.696354+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42328,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T03:15:59.696363+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42350,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T03:15:59.696394+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42368,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T03:15:59.696406+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42498,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-11T03:15:59.696412+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42918,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      }
+    }
+  ],
+  "endedAt": "2026-12-11T03:15:59.697495+00:00",
+  "freeBytesAfter": 7555645440,
+  "controllerClosureRequiresExternalTwoChecks": true,
+  "budgetsReleased": false
+}

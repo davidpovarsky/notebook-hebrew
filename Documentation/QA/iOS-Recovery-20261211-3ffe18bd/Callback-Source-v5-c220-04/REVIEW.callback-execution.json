@@ -1,0 +1,15 @@
+{
+  "schema": "NotebookCallbackSourceBindingCorrection.v1",
+  "authorizedBy": "/root",
+  "reason": "Actual BFT03 require_admission rejected c220 because the isolated callback observer still bound f0. No preflight/cache/compiler/native dispatch occurred.",
+  "sourceSHA": "c220bde4c2043c4e8a34d4f7d34c50f958bbbd9f",
+  "oldObserverSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+  "newObserverSHA256": "39aafd54f10bd939a0aae2c065ec9f61123609e6c32643d8c16a0841a369973a",
+  "change": "Exactly one SOURCE literal f0-to-c220. The equality guard and all other observer logic/bounds remain byte-identical. Other executable changes are consequent prepared/phase/controller hashes and new stage/BFT04 namespaces.",
+  "equalityGuard": "assert plan[\"sourceSHA\"] == admission[\"sourceSHA\"] == SOURCE",
+  "previousAttemptPhysicalClosureSHA256": "e4edc45be568a83d4b105eebe8d7bdfb2fedacde87ac0d75e620ec0deea7b7ca",
+  "previousAttemptRefusalSHA256": "a84bed76b5c3ab16fca30a324c9175972d0952030ab83cc79566e937a1edba8a",
+  "rootAuthorization": "One corrected BFT04 under original3NEW/3RAM/1500/1800/180 after actual fresh fit and complete identity-chain check. Root authorizes owner to create this fresh admission on its behalf, retaining forthcoming sign/export2NEW/.75RAM plusmetadata.125/.5 and pending Apple GUI. Native tests require separate admission.",
+  "newHelperTests": false,
+  "sourceProductOrTestChanges": false
+}

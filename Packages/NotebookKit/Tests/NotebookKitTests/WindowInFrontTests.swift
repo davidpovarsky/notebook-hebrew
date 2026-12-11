@@ -1,3 +1,4 @@
+#if os(macOS)
 import XCTest
 @testable import NotebookKit
 
@@ -127,3 +128,4 @@ final class WindowInFrontTests: XCTestCase {
         XCTAssertNil(Workspace.shared.keyFileWindow, "closed")
     }
 }
+#endif

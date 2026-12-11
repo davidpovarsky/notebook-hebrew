@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796972922.607703,
+    "duration_s": 25.41,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-11T07:09:08.074587+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_fc65b365e738",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"at\": \"2026-12-11T07:08:42.880963+00:00\", \"launcherPID\": 56046, \"childPID\": 56053, \"childPGID\": 56053, \"argv\": [\"/bin/launchctl\", \"asuser\", \"501\", \"/usr/bin/sudo\", \"-n\", \"-H\", \"-u\", \"m1\", \"/usr/bin/env\", \"PYTHONDONTWRITEBYTECODE=1\", \"DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer\", \"/usr/bin/python3\", \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/sign-export-source-01/post_archive_execution.py\", \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/sign-export-source-01/PLAN.sign-export.execution.json\", \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/sign-export-source-01/ADMISSION.sign-export.actual.json\"]}\n{\"enteredAt\": \"2026-12-11T07:08:43.372225+00:00\", \"controllerPID\": 56056, \"controllerPGID\": 56053, \"evidence\": \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/sign-export-01\", \"admissionSHA256\": \"0d445be1385bd6d5e79a3b82c4914a676907bfa6ab3223d786331595a8c2ed89\"}\n{\"outcome\": \"PASS_SIGNED_EXPORTED_IPA_AUDITS\", \"error\": null, \"endedAt\": \"2026-12-11T07:09:07.951866+00:00\", \"signed\": true, \"exported\": true, \"validatedByApple\": false, \"uploaded\": false, \"ipaPath\": \"/Users/m1/builds/notebook-hebrew-release-20261127/export/6f7646b1b3cd/Notebook.ipa\", \"ipaSHA256\": \"e5bbf058427080f2a2d3dc261e082b36f22ebf879ca79169381c779c96a3d616\"}\n{\"endedAt\": \"2026-12-11T07:09:08.062494+00:00\", \"childExitCode\": 0, \"outerDeadlineExceeded\": false, \"externalPhysicalClosureRequired\": true, \"budgetsReleased\": false}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-11T07:08:42.666954+00:00",
+    "status": "succeeded",
+    "timeout_s": 1230,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

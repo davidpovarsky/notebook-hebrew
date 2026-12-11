@@ -1,0 +1,49 @@
+    def sample(self):
+        s = dict(at=now(), monotonic=time.monotonic())
+        try:
+            applications = self.apps(safety=False)
+            with self.children_lock:
+                children = set(self.child_pids)
+            owned = {os.getpid()} | children | {x["pid"] for x in applications}
+            observed = self.pid_rows(owned, safety=False)
+            rows = [{key: row[key] for key in ["pid", "ppid", "rssBytes"]} for row in observed
+                    if row["pid"] == os.getpid() or row["pid"] in children or self.scope_matches(row)]
+            s.update(ownedProcesses=rows, ownRSSBytes=sum(x["rssBytes"] for x in rows))
+            s["scopeMethod"] = "Public AppKit exact executable + bounded selected-PID argv/RSS; direct children tracked at creation"
+        except Exception as exc:
+            s.update(ownRSSBytes=None, processObservationUnavailable=str(exc))
+        disk = os.statvfs("/System/Volumes/Data")
+        s["freeDiskBytes"] = disk.f_bavail * disk.f_frsize
+        try:
+            # Atomic checkpoint replacement can remove a .new file between its
+            # directory listing and stat. Record that read gap, never lose the
+            # monitoring thread or infer zero bytes.
+            paths = [p for root in [self.root, self.library] for p in root.rglob("*") if p.is_file()]
+            s["trackedWorkingFileAllocatedBytes"] = sum(p.stat().st_blocks * 512 for p in paths)
+        except OSError as exc:
+            s["trackedWorkingFileAllocatedBytes"] = None
+            s["workingFilesObservationUnavailable"] = str(exc)
+        for key, args in [("pressure", ["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"]),
+                          ("memory", ["/usr/bin/memory_pressure", "-Q"]),
+                          ("swap", ["/usr/sbin/sysctl", "vm.swapusage"])]:
+            try:
+                q = subprocess.run(args, capture_output=True, text=True, timeout=3, check=True)
+                s[key] = q.stdout.strip()
+            except Exception as exc:
+                s[key] = None
+                s[key + "Unavailable"] = str(exc)
+        return s
+
+
+        fresh = self.sample()
+        assert fresh["pressure"] == "1" and fresh.get("ownRSSBytes") is not None
+        percent = int(re.search(r"free percentage: (\d+)%", fresh["memory"]).group(1))
+        available = percent / 100 * 16 * GIB
+        assert available >= GIB + self.plan["peerRAMGrowthBytes"] + 2 * GIB
+        assert fresh["freeDiskBytes"] >= 128 * MIB + self.plan["peerDiskGrowthBytes"] + 4 * GIB
+        atomic_json(self.attempt / "ADMISSION.json", dict(at=now(), controllerPID=os.getpid(), sourceSHA=SOURCE,
+                    plan=self.plan, actual=fresh, memoryCapacityIsRoundedEstimate=True))
+        atomic_json(self.attempt / "RUN.json", dict(at=now(), controllerPID=os.getpid(), sourceSHA=SOURCE,
+                    runnerSHA256=file_hash(__file__), seed=SEED, plannedCycles=200, priorVerifiedCycles=self.completed,
+                    plannedTargets=self.targets, plannedForcedPostReadbackCycles=sorted(self.forced)))
+

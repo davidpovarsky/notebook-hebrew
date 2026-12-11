@@ -400,8 +400,13 @@ final class MarkupInkTests: XCTestCase {
         }
         let wave = (0..<120).map { CGPoint(x: 60 + CGFloat($0) * 1.5, y: 300 + 20 * sin(CGFloat($0) / 10)) }
         let line = (0..<80).map { CGPoint(x: 70 + CGFloat($0) * 2, y: 420 + CGFloat($0) * 0.5) }
+        #if os(macOS)
         let blue = NSColor(srgbRed: 0.1, green: 0.4, blue: 0.9, alpha: 1)
         let yellow = NSColor(srgbRed: 1, green: 0.85, blue: 0.1, alpha: 1)
+        #else
+        let blue = NSColor(red: 0.1, green: 0.4, blue: 0.9, alpha: 1)
+        let yellow = NSColor(red: 1, green: 0.85, blue: 0.1, alpha: 1)
+        #endif
         return PKDrawing(strokes: [
             PKStroke(ink: PKInk(.pen, color: .black), path: path(wave) { 2 + CGFloat($0) / 40 }),
             PKStroke(ink: PKInk(.pen, color: blue), path: path(line) { _ in 2.8 }),
@@ -433,8 +438,14 @@ final class MarkupInkTests: XCTestCase {
     }
 
     private func rgba(_ color: NSColor) -> [CGFloat] {
+        #if os(macOS)
         guard let srgb = color.usingColorSpace(.sRGB) else { return [] }
         return [srgb.redComponent, srgb.greenComponent, srgb.blueComponent, srgb.alphaComponent]
+        #else
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        guard color.getRed(&red, green: &green, blue: &blue, alpha: &alpha) else { return [] }
+        return [red, green, blue, alpha]
+        #endif
     }
 
     private func assertClose(_ first: [CGFloat], _ second: [CGFloat], accuracy: CGFloat, _ message: String, file: StaticString = #filePath, line: UInt = #line) {

@@ -1,0 +1,125 @@
+--- actual-firstbatch04-d76b.py
++++ same-session-recoveredbatch01.py
+@@ -12,9 +12,11 @@
+ import plistlib
+ import subprocess
+ import time
++import fcntl
++import traceback
+ 
+ BASE = pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-PREP = BASE / 'notes-evidence/qa-manual175-firstbatch-04'
++PREP = BASE / 'notes-evidence/qa-manual175-recoveredbatch-01'
+ EVIDENCE = PREP
+ NAME = 'Notebook QA edd324e7 scoped manual v2'
+ UUID = 'F6041994-99B3-4FC9-BFDA-F5500C6CB23A'
+@@ -22,7 +24,7 @@
+ SOURCE_SHA = '9f9095cc1aa9782b7d6be5f233be1013969030b1d53a938f500382673aa2c829'
+ COMPILER_SOURCE = '174bddee87313445c3ce16e2e27af696bbe118f5'
+ COMPILER_BINARY = 'a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7'
+-PHASE = 'qa-manual175-firstbatch-04'
++PHASE = 'qa-manual175-recoveredbatch-01'
+ SECONDS = 60
+ ENVELOPE_SECONDS = 120
+ ACTIVE_SECONDS = 80
+@@ -119,6 +121,8 @@
+ MANAGED = pathlib.Path('/Users/m1/Library/Application Support') / BID / 'Imported Notes'
+ DISCOVERY = BASE / 'notes-evidence/qa-version02-discovery-04'
+ PRODUCT = 'f0b1de974750e5430bdfc747a3568e60aaba4f57'
++RECOVERY = BASE / 'notes-evidence/qa-session6d04-recovery-control-run-01'
++ORIGINAL04 = BASE / 'notes-evidence/qa-manual175-firstbatch-04'
+ 
+ def running():
+     code = "ObjC.import('AppKit');var xs=$.NSRunningApplication.runningApplicationsWithBundleIdentifier($("+json.dumps(BID)+"));var a=[];for(var i=0;i<Number(xs.count);i++){var x=xs.objectAtIndex(i);a.push({pid:Number(x.processIdentifier),bundle:ObjC.unwrap(x.bundleIdentifier),path:ObjC.unwrap(x.bundleURL.path)});}JSON.stringify(a);"
+@@ -151,11 +155,29 @@
+         out[key] = {'bytes':total,'files':count,'exists':root.exists()}
+     return out
+ 
+-def require_fresh_owned_roots():
+-    for root in [LEDGER,MANAGED]:
+-        assert not os.path.lexists(root),{'ownedRootAlreadyExistsLexically':str(root)}
++def require_recovered_owned_state():
++    for root in [LEDGER, MANAGED, MANAGED/'Apple Notes']:
++        assert root.is_dir() and not root.is_symlink() and root.stat().st_uid == 501
+         for ancestor in root.parents:
+-            assert not ancestor.is_symlink(),{'redirectedOwnedRootAncestor':str(ancestor)}
++            assert not ancestor.is_symlink(), {'redirectedOwnedRootAncestor':str(ancestor)}
++    descriptor = os.open(str(LEDGER/'sync.lock'), os.O_RDONLY | os.O_NOFOLLOW)
++    try:
++        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        raw = (LEDGER/'session-v2.json').read_bytes()
++        assert hashlib.sha256(raw).hexdigest() == '48e0ea435ade1e8ad0ee26af4066c2039773b32201686bd0607e379ab8400cea'
++        session = json.loads(raw)
++        assert session['sessionID'] == '6D04AF39-6A25-4729-A2F5-E22210403E3D'
++        assert session['leaseEpoch'] == 2 and session['status'] == 'waitingNext' and session['batchNumber'] == 1
++        assert session.get('claim') is None and session['committed'] == [] and session['receipts'] == {}
++        with os.scandir(LEDGER) as entries: assert sorted(x.name for x in entries) == ['session-v2.json','sync.lock']
++        with os.scandir(MANAGED) as entries: assert sorted(x.name for x in entries) == ['Apple Notes']
++        with os.scandir(MANAGED/'Apple Notes') as entries: assert list(entries) == []
++        inode = os.fstat(descriptor)
++        return {'sha256':hashlib.sha256(raw).hexdigest(),'sessionID':session['sessionID'],
++                'leaseEpoch':2,'batchNumber':1,'claimAbsent':True,'existingLockDevInode':[inode.st_dev,inode.st_ino],
++                'managedDestinationEmpty':True,'noCreateOrProductWriteByPreflight':True}
++    finally:
++        os.close(descriptor)
+ 
+ 
+ def snapshot_owned_state():
+@@ -194,6 +216,13 @@
+     assert admission['appSourceSHA']==PRODUCT
+     assert digest(pathlib.Path(__file__))==admission['runnerSHA256']
+     assert digest(EVIDENCE/'PLAN-02.json')==admission['planSHA256']
++    assert digest(EVIDENCE/'CONSENT-DRIVER.py')==admission['promptDriverSHA256']
++    assert admission['maximumStandardAllowActions']==11
++    assert digest(RECOVERY/'PHYSICAL-CLOSURE.json')==admission['recoveryPhysicalClosureSHA256']=='1d8481702bfa227225adc9ff90fcf21f3b5ddd10441eee23f4e4f38fad1c00f3'
++    assert digest(RECOVERY/'LOCKED-RECOVERY-RECONCILIATION.json')==admission['recoveryReconciliationSHA256']=='d857c3e8221121952c1dd9adce9431ba89f17fa9b7fe706ad99e5c9b2a53a60c'
++    assert digest(RECOVERY/'RECOVERED-EPOCH2-session-v2.json')==admission['recoveredSessionSHA256']=='48e0ea435ade1e8ad0ee26af4066c2039773b32201686bd0607e379ab8400cea'
++    assert digest(BASE/'notes-evidence/qa-manual175-copy-items01/CURRENT-NATIVE-GRAPH.json')==admission['currentNativeGraphSHA256']=='3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044'
++
+     age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()
+     assert 0<=age<=120,age
+     for name in ['APP-LAUNCH-INTENT.json','ONE-RUN-INTENT.json','RUN-PROCESS.json','RUN-RESULT.json',
+@@ -216,9 +245,11 @@
+     signature=call(['/usr/bin/codesign','-dvv',str(APP)],3)
+     assert signature['exitCode']==0 and 'TeamIdentifier=NA6HPWARQ2' in signature['stderr']
+     before_config=config();cfg=before_config['configuration']
+-    assert cfg.get('destinationBookmark') is None and cfg.get('managedDestinationName') is None
++    assert cfg.get('destinationBookmark') is None and cfg.get('managedDestinationName') == 'Apple Notes'
++    assert digest(ORIGINAL04/'POST-PARTIAL-CONFIGURATION.json')=='cf70a872c79f2b192c3f6c7063c5307c386af8b9a350f32cca728d553dd5f67e'
++    assert before_config==json.loads((ORIGINAL04/'POST-PARTIAL-CONFIGURATION.json').read_text())
+     assert cfg.get('enabled') is not False
+-    require_fresh_owned_roots()
++    require_recovered_owned_state()
+     assert not running()
+     native = json.loads(checked(PRE+['/usr/bin/osascript','-l','JavaScript','-e',
+         "var a=Application('Shortcuts Events').shortcuts.whose({name:{_equals:"+json.dumps(NAME)+"}})();JSON.stringify(a.map(function(s){return {id:s.id(),name:s.name(),actionCount:s.actionCount()};}));"],4))
+@@ -238,7 +269,7 @@
+     physical=int(checked(['/usr/sbin/sysctl','-n','hw.memsize']))
+     save('FRESH-ADMISSION-SCOPE.json',{'atUTC':now(),'configuration':before_config,'sourceScope':before_scope,
+         'nativeShortcut':native,'pressure':pressure,'freeDiskBytes':disk,'estimatedFreeRAMBytes':physical*percent//100,
+-        'ledgerAbsent':True,'managedRootAbsent':True,'admission':admission})
++        'recoveredState':require_recovered_owned_state(),'recoveryReconciliationSHA256':admission['recoveryReconciliationSHA256'],'admission':admission})
+     assert pressure==1
+     assert disk>=admission['osDiskReserveBytes']+admission['peerFutureNewDiskBytes']+DISK_CAP
+     assert physical*percent//100>=admission['osRAMReserveBytes']+admission['peerFutureRAMBytes']+RSS_CAP
+@@ -260,10 +291,10 @@
+         assert active_end-time.monotonic()>=SECONDS,'App entry did not leave original native60 window'
+         # Recheck the in-process app's preference domain after its normal launch.
+         assert config()==before_config
+-        require_fresh_owned_roots()
++        require_recovered_owned_state()
+         save('ONE-RUN-INTENT.json',{'atUTC':now(),'argv':argv,'nativeUUID':UUID,'maximumInvocations':1,
+             'maximumBatches':1,'nativeSeconds':SECONDS,'activeWorkSeconds':ACTIVE_SECONDS,'wholeSeconds':ENVELOPE_SECONDS,
+-            'sourceScope':before_scope,'appPID':app_pid,'expectedWrites':'Fresh QA managed destination and edd ledger only',
++            'sourceScope':before_scope,'appPID':app_pid,'expectedWrites':'One batch in exact recovered session6D04; original SDK prepare fences epoch2 to3 and batch1 to2, then at most one durable import/ACK. Existing managed destination/configuration retained.',
+             'noNotesWrite':True,'noProductionWorkflowOrOutbox':True,'noAutomaticRetry':True})
+         with (EVIDENCE/'RUN-STDOUT.txt').open('xb') as stdout,(EVIDENCE/'RUN-STDERR.txt').open('xb') as stderr:
+             native_started=time.monotonic()
+@@ -290,6 +321,7 @@
+                 time.sleep(min(.5,max(0,native_deadline-time.monotonic())))
+     except Exception as ex:
+         error=repr(ex);reason='OBSERVER_OR_ENTRY_ERROR_UNCERTAIN' if dispatched else 'PRE_NATIVE_ENTRY_FAILED'
++        save('CONTROLLER-ERROR-TRACEBACK.json',{'atUTC':now(),'error':repr(ex),'traceback':traceback.format_exc(),'dispatched':dispatched,'noErrorSuppressionOrRetry':True})
+     finally:
+         # Native control stops at its original deadline; this is the original closure reserve.
+         native_deadline=None

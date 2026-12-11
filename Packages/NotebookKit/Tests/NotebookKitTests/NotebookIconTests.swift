@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -90,3 +91,4 @@ final class NotebookIconTests: XCTestCase {
         }
     }
 }
+#endif

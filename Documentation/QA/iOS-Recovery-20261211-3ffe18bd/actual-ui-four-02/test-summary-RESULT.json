@@ -1,0 +1,61 @@
+{
+  "startedAt": "2026-12-11T04:30:22.818979+00:00",
+  "endedAt": "2026-12-11T04:30:25.960434+00:00",
+  "exitCode": 0,
+  "stopReason": null,
+  "command": [
+    "/usr/bin/xcrun",
+    "xcresulttool",
+    "get",
+    "test-results",
+    "summary",
+    "--path",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-ui-four-02/result.xcresult"
+  ],
+  "logBytes": 1036,
+  "logSHA256": "7a0f5cfdd6362fb4bec660a2cd4b879d6ec08be0ab087b2061cfd90f72bc6d2f",
+  "samples": [
+    {
+      "at": "2026-12-11T04:30:22.821516+00:00",
+      "freeBytes": 21778415616,
+      "ownedGroupRSSBytes": 1212416,
+      "ownedPIDs": [
+        24460
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:30:22.824561+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 24460,
+            "ppid": 21972,
+            "pgid": 24460,
+            "rssBytes": 1212416,
+            "elapsed": "00:00",
+            "executable": "/usr/bin/xcrun"
+          }
+        ],
+        "rssBytes": 1212416,
+        "observations": [
+          {
+            "at": "2026-12-11T04:30:22.824527+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 24460,
+                "ppid": 21972,
+                "pgid": 24460,
+                "rssBytes": 1212416,
+                "elapsed": "00:00",
+                "executable": "/usr/bin/xcrun"
+              }
+            ],
+            "rssBytes": 1212416,
+            "pgid": 24460,
+            "attempts": 1
+          }
+        ]
+      }
+    }
+  ]
+}

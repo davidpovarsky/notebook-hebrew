@@ -1,4 +1,9 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
+import CoreText
 import PDFKit
 import PencilKit
 import XCTest
@@ -31,6 +36,7 @@ final class HandwrittenNoteTests: XCTestCase {
 
     /// A photo: noisy enough that a JPEG of it is much smaller than its pixels.
     private func photo(width: Int = 900, height: Int = 600, transparent: Bool = false) -> Data {
+        #if os(macOS)
         let image = NSImage(size: NSSize(width: width, height: height), flipped: false) { rect in
             if transparent {
                 NSColor.systemOrange.setFill()
@@ -46,6 +52,26 @@ final class HandwrittenNoteTests: XCTestCase {
         }
         let representation = NSBitmapImageRep(cgImage: image.cgImage(forProposedRect: nil, context: nil, hints: nil)!)
         return transparent ? representation.representation(using: .png, properties: [:])! : representation.representation(using: .jpeg, properties: [.compressionFactor: 0.8])!
+        #else
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.preferredRange = .standard
+        let size = CGSize(width: width, height: height)
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            let rect = CGRect(origin: .zero, size: size)
+            if transparent {
+                UIColor.systemOrange.setFill()
+                UIBezierPath(ovalIn: rect.insetBy(dx: rect.width / 6, dy: rect.height / 6)).fill()
+            } else {
+                var generator = SystemRandomNumberGenerator()
+                for _ in 0..<1500 {
+                    UIColor(hue: .random(in: 0...1, using: &generator), saturation: 0.6, brightness: .random(in: 0.4...1, using: &generator), alpha: 1).setFill()
+                    CGRect(x: .random(in: 0...rect.width), y: .random(in: 0...rect.height), width: .random(in: 4...50), height: .random(in: 4...50)).fill()
+                }
+            }
+        }
+        return transparent ? image.pngData()! : image.jpegData(compressionQuality: 0.8)!
+        #endif
     }
 
     private func notebook(_ paper: PaperStyle = .lined, pages: Int = 1) throws -> Data {
@@ -83,7 +109,11 @@ final class HandwrittenNoteTests: XCTestCase {
         for paper in PaperStyle.allCases {
             let page = try XCTUnwrap(PDFDocument(data: try notebook(paper))?.page(at: 0))
             let image = page.thumbnail(of: NSSize(width: 1190, height: 1684), for: .cropBox)
+            #if os(macOS)
             looks.append(try XCTUnwrap(image.tiffRepresentation))
+            #else
+            looks.append(try XCTUnwrap(image.pngData()))
+            #endif
         }
         XCTAssertEqual(Set(looks).count, PaperStyle.allCases.count)
     }
@@ -754,6 +784,7 @@ final class HandwrittenNoteTests: XCTestCase {
         XCTAssertEqual(markup.bounds, stamp.bounds)
     }
 
+    #if os(macOS)
     func testWhatWasDrawnOnAMacStaysAsItWas() throws {
         // As the Mac writes a PDF: a stroke drawn with Preview's Markup (an ink annotation, the Mac's own entry next to
         // it) and a highlight on the first page, strokes drawn with Notebook on the Mac on the second (#254).
@@ -792,6 +823,7 @@ final class HandwrittenNoteTests: XCTestCase {
         XCTAssertEqual(pages.map { $0.annotations.filter { $0.type == "Highlight" }.count }, [1, 1, 0, 0])
         XCTAssertEqual(pages.map(strokeCount), [2, 0, 1, 0])
     }
+    #endif
 
     func testAPDFWithAnOutlineOrAFormIsntWrittenAnew() throws {
         // What lives outside the pages would be lost: such a PDF is written as PDFKit writes it.

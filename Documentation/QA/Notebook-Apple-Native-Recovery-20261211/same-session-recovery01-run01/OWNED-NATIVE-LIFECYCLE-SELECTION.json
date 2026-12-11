@@ -1,0 +1,76 @@
+{
+  "sourceSHA256": "fedf160492fe6e8c8c80fee025d9cc8a0b98b6d7365fbeb0d7b628f1b4baadb0",
+  "events": [
+    {
+      "rawIndex": 1,
+      "timestamp": "2026-12-11 08:15:40.260113+0100",
+      "processID": 75929,
+      "category": "RunningLifecycle",
+      "eventMessage": "Starting shortcut run: <WFWorkflow: 0x7be74cc2a0, name: Notebook-QA-edd324e7-recover-session6D04-v1, actions: 3>, request: <WFWorkflowRunRequest: 0x7be6e514a0, runSource: commandline, input: yes, presentationMode: Persistent, output behavior: Implicit (Return the output of the last action run), automationType: (null), allowsHandoff: no, allowsDialogNotifications: yes>"
+    },
+    {
+      "rawIndex": 2,
+      "timestamp": "2026-12-11 08:15:40.305092+0100",
+      "processID": 75929,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFNothingAction: 0x7be6a08300, identifier: is.workflow.actions.nothing>"
+    },
+    {
+      "rawIndex": 3,
+      "timestamp": "2026-12-11 08:15:40.380500+0100",
+      "processID": 75929,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFNothingAction: 0x7be6a08300, identifier: is.workflow.actions.nothing>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 4,
+      "timestamp": "2026-12-11 08:15:40.383912+0100",
+      "processID": 75929,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x100e06880, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 7,
+      "timestamp": "2026-12-11 08:16:05.873838+0100",
+      "processID": 75929,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x100e06880, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 8,
+      "timestamp": "2026-12-11 08:16:05.873951+0100",
+      "processID": 75929,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFOutputAction: 0x7be6a08480, identifier: is.workflow.actions.output>"
+    },
+    {
+      "rawIndex": 9,
+      "timestamp": "2026-12-11 08:16:05.906094+0100",
+      "processID": 75929,
+      "category": "RunningLifecycle",
+      "eventMessage": "<WFOutputAction: 0x7be6a08480, identifier: is.workflow.actions.output> requested shortcut exit."
+    },
+    {
+      "rawIndex": 10,
+      "timestamp": "2026-12-11 08:16:05.906178+0100",
+      "processID": 75929,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFOutputAction: 0x7be6a08480, identifier: is.workflow.actions.output>, error: true, output: <private>."
+    },
+    {
+      "rawIndex": 11,
+      "timestamp": "2026-12-11 08:16:05.906751+0100",
+      "processID": 75929,
+      "category": "RunningLifecycle",
+      "eventMessage": "Shortcut <private> has finished running with output: <private>."
+    },
+    {
+      "rawIndex": 12,
+      "timestamp": "2026-12-11 08:16:05.907176+0100",
+      "processID": 75929,
+      "category": "XPCRunner",
+      "eventMessage": "-[WFBackgroundShortcutRunner callWorkflowRunningCompletionBlockWithResult:] Workflow Did Finish: Calling Completion Block"
+    }
+  ],
+  "count": 15
+}

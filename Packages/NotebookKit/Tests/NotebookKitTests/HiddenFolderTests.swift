@@ -41,6 +41,7 @@ final class HiddenFolderTests: XCTestCase {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     }
 
+    #if os(macOS)
     /// A library folder for this run only, so nothing is kept, and iCloud Drive opened as File › Open does.
     private func makeWorkspace() async throws -> (Workspace, SidebarController, Location) {
         let library = base.appendingPathComponent("Library")
@@ -58,6 +59,7 @@ final class HiddenFolderTests: XCTestCase {
     private func shown(_ sidebar: SidebarController, _ workspace: Workspace, _ location: Location) throws -> [String] {
         try sidebar.visibleChildren(of: XCTUnwrap(workspace.root(for: location))).map(\.name)
     }
+    #endif
 
     func testFoldersAreNamedByTheirPlaceInICloud() {
         let links = Location.iCloudDriveLinks(in: drive)
@@ -109,6 +111,7 @@ final class HiddenFolderTests: XCTestCase {
         XCTAssertNotEqual(HiddenFolders.cloudKey("com~apple~CloudDocs/Archive"), HiddenFolders.cloudKey("com~apple~CloudDocs/Archived"))
     }
 
+    #if os(macOS)
     func testHiddenFoldersLeaveTheSidebarSearchAndMoveTo() async throws {
         let (workspace, sidebar, location) = try await makeWorkspace()
         XCTAssertEqual(try shown(sidebar, workspace, location), ["Archive", "Desktop", "Obsidian", "Papers"])
@@ -174,4 +177,5 @@ final class HiddenFolderTests: XCTestCase {
         await workspace.readAgain(drive)
         XCTAssertEqual(try shown(sidebar, workspace, location), ["Desktop", "Obsidian", "Old", "Papers"])
     }
+    #endif
 }

@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "kind": "frozen_source_release_gate_reconciliation",
+  "worker": {
+    "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+    "agent": "agent-af45d770115c4c7ab4c437f1f53aaf42",
+    "heartbeatRun": "chat-017df27090ab409ba115bc4afca9bf67"
+  },
+  "reportBaseCommit": "1a3b47931ac46b72197cb65e53b9702a8851d4be",
+  "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "productBaseline": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+  "sourceInputCount": 710,
+  "sourceComparison": {
+    "observedAtUTC": "2026-12-11T02:06:53Z",
+    "mode": "prior direct GCP Git inspection; retained checkpoint; not rerun",
+    "exclude": "Documentation/",
+    "files": 36,
+    "insertions": 680,
+    "deletions": 53
+  },
+  "executionsByThisReconciliation": {
+    "tests": 0,
+    "macWorkloads": 0,
+    "notesWrites": 0,
+    "sourceChanges": 0
+  },
+  "authority": {
+    "repositoryInstructions": "AGENTS.md",
+    "mandatoryPreReleaseCategories": [
+      "actual App Intent discovery",
+      "focused durability/concurrency/boundary tests",
+      "signed archive validation"
+    ],
+    "postUploadChecks": [
+      "upload COMPLETE",
+      "processing VALID",
+      "IN_BETA_TESTING",
+      "existing internal group בדיקה"
+    ],
+    "S09Task": "1220994928146599",
+    "S09Comment": "1221057690127902",
+    "S11Task": "1220975988582793",
+    "originalS09VerbatimTextRetained": false,
+    "retainedClassification": "S09 automated/simulator/system Shortcuts/signing before release; S11 physical after qualified TestFlight candidate",
+    "noUniversalBlockEstablishedFor": [
+      "all 54 guide cells",
+      "all 2/8/24-hour full-app soak runs",
+      "genuine iCloud share URLs"
+    ],
+    "limit": "No per-cell pre/post release map can be reconstructed from missing verbatim S09 text. Feature and QL obligations remain open."
+  },
+  "sourceFiles": [
+    {
+      "kind": "source",
+      "path": "Packages/NotebookKit/Package.swift",
+      "sha256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+      "gitBlob": "c663e6ecdeb953977a0f785400b19a6a674d61e1"
+    },
+    {
+      "kind": "source",
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotesSyncLiveControlTests.swift",
+      "sha256": "4f0350c9e15055f92d35a1c5ff5b8902af7e3fd6dc01eecc87dc2c195a3a3c13",
+      "gitBlob": "b1b9601045f0f0417469fa5657b5da443fe4f560"
+    },
+    {
+      "kind": "source",
+      "path": "Notebook.xcodeproj/xcshareddata/xcschemes/NotebookUITests.xcscheme",
+      "sha256": "0b5e5c8be54296616f35c4a6708b6e66de4600d660b192db18e0e583cdee5e6c",
+      "gitBlob": "f7747ab558b64e05a343e74af592df221f5f63b5"
+    },
+    {
+      "kind": "source",
+      "path": "Notebook.xcodeproj/xcshareddata/xcschemes/Notebook.xcscheme",
+      "sha256": "3fbbc90d2ad1c083f05d7fac0e295f9aa033ab313ca6ce007be941deb58aa876",
+      "gitBlob": "fdb51fcb062ad0698510e35fc7015e72b2b74153"
+    },
+    {
+      "kind": "source",
+      "path": "Packages/NotebookKit/Package.resolved",
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "gitBlob": "6654dd6f0833ac4973586af0843e9b899c9b305f"
+    }
+  ],
+  "repositoryReferences": {
+    "tree": "75d53b978bc31c3c2b37c5fdee41199215f6b5d6",
+    "records": [
+      {
+        "kind": "reference",
+        "path": "AGENTS.md",
+        "sha256": "317aac7398a2ef77a0a1fb58444ad0fe6c34fd57a689a6a5cdacbff16a096723"
+      },
+      {
+        "kind": "reference",
+        "path": "Documentation/QA/Notebook-Full-App-Physical-Acceptance-20261210.md",
+        "sha256": "ea035871ef7be5055352a0bf95ed4305052d664fc130fac8b15fe7709137163c"
+      },
+      {
+        "kind": "reference",
+        "path": "Documentation/Notes-Sync-1.5.0-Release.md",
+        "sha256": "fe8271611887e2e889d96c1a3ee4efa1820631354eb22417f6e8667f6f57fb11"
+      },
+      {
+        "kind": "reference",
+        "path": "Tools/Shortcuts/Distribution.md",
+        "sha256": "2ee37e9c93183ae619ef90bce99606336a3629decb8be06a420f01d91f29eaa1"
+      },
+      {
+        "path": "Documentation/QA/Notebook-Live-Controls-20261210.md",
+        "sha256": "34dcc53f564a405e20d6480bf816f28e5444cfd2976cd826b467ad76207d1ed6"
+      },
+      {
+        "path": "Documentation/QA/Notebook-Native-Sync-Quality-20261210.md",
+        "sha256": "b4cdc2a9b3d17e5bc74728bb83ace668f438bfa92fe9676cb005cd587a400e2f"
+      },
+      {
+        "path": "Documentation/QA/Notebook-Rich-Tables-20261210.md",
+        "sha256": "01ef466c1fb26145f98e5347f1a12d93ae5faf63306bc059cd5c9ccc0eccd24d"
+      },
+      {
+        "path": "Documentation/QA/Notebook-Storage-Acceptance-Recovery-20261210.md",
+        "sha256": "1e5dfb29a5397d8b27659daff0d03a33893209e370c3e4d40a8114b6b588a2af"
+      },
+      {
+        "path": "Documentation/QA/Notebook-QA-Reuse-And-Native-Gates-20261210.md",
+        "sha256": "c1437612829014232a57c7b9b60758d2c131e9fcc6f0a83ba6d0fa752264ee7a"
+      },
+      {
+        "path": "Documentation/QA/Notebook-Full-App-BFT-20261210-Receipt.json",
+        "sha256": "a7da57c99b7a498e889f5fbfa04a27608ee7ffdde507343343c1622156c6203e"
+      },
+      {
+        "path": "Documentation/Notes-Sync-1.5.1-Release.md",
+        "sha256": "633e8dd227063ad2563ff3a2007231a7db0f8b4423ae502a9ed31af551e65687"
+      }
+    ]
+  },
+  "sourceBlobEqualities": {
+    "observedAtUTC": "2026-12-11T02:06:53Z",
+    "method": "prior direct git rev-parse comparisons, retained checkpoint",
+    "records": [
+      {
+        "acceptedSource": "e36ad0599d5a82e9190416a08109fa82a71731fb",
+        "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+        "path": "Packages/NotesSyncKit/Sources/NotesRichImport/NotesRichArchive.swift",
+        "acceptedGitBlob": "77906deb66609e5544b174ce7a4e110e6abf40a2",
+        "frozenGitBlob": "77906deb66609e5544b174ce7a4e110e6abf40a2",
+        "equal": true
+      },
+      {
+        "acceptedSource": "e36ad0599d5a82e9190416a08109fa82a71731fb",
+        "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+        "path": "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift",
+        "acceptedGitBlob": "aa4a5f0f3ba87f8102eaad25513ad23ae96ff7b5",
+        "frozenGitBlob": "aa4a5f0f3ba87f8102eaad25513ad23ae96ff7b5",
+        "equal": true
+      },
+      {
+        "acceptedSource": "4a4ac82fa4177f6df64256035cff1f815b4dfd34",
+        "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+        "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift",
+        "acceptedGitBlob": "12510bb3be580ee62874a3cd5e318343bf6f0c36",
+        "frozenGitBlob": "12510bb3be580ee62874a3cd5e318343bf6f0c36",
+        "equal": true
+      },
+      {
+        "acceptedSource": "4a4ac82fa4177f6df64256035cff1f815b4dfd34",
+        "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+        "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncModels.swift",
+        "acceptedGitBlob": "4fc2cb9bf14440144041823b4a9497dd7b95e351",
+        "frozenGitBlob": "4fc2cb9bf14440144041823b4a9497dd7b95e351",
+        "equal": true
+      },
+      {
+        "acceptedSource": "4a4ac82fa4177f6df64256035cff1f815b4dfd34",
+        "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+        "path": "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncControlTests.swift",
+        "acceptedGitBlob": "99a26ece147ba1caea3e23b985a4cf05736dbdc0",
+        "frozenGitBlob": "99a26ece147ba1caea3e23b985a4cf05736dbdc0",
+        "equal": true
+      },
+      {
+        "acceptedSource": "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1",
+        "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncManager.swift",
+        "acceptedGitBlob": "dac5f0dabe3b4d4e997eded918acae779edb4705",
+        "frozenGitBlob": "dac5f0dabe3b4d4e997eded918acae779edb4705",
+        "equal": true
+      },
+      {
+        "acceptedSource": "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1",
+        "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NextcloudSettingsView.swift",
+        "acceptedGitBlob": "5b31991a42db466bb91e8fcc06d8870c317ba1ff",
+        "frozenGitBlob": "5b31991a42db466bb91e8fcc06d8870c317ba1ff",
+        "equal": true
+      },
+      {
+        "acceptedSource": "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1",
+        "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NextcloudSyncManagerTests.swift",
+        "acceptedGitBlob": "d5bb51d4b004f8d9d20fc4464d8a0e2a654e3aaa",
+        "frozenGitBlob": "d5bb51d4b004f8d9d20fc4464d8a0e2a654e3aaa",
+        "equal": true
+      },
+      {
+        "acceptedSource": "54516abc460df9fd648e22d966d6072d1accdd30",
+        "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+        "acceptedGitBlob": "7d87da4de494f3ae73aabf7efbb3343972f2ef3d",
+        "frozenGitBlob": "7d87da4de494f3ae73aabf7efbb3343972f2ef3d",
+        "equal": true
+      },
+      {
+        "acceptedSource": "54516abc460df9fd648e22d966d6072d1accdd30",
+        "frozenSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/LocationTests.swift",
+        "acceptedGitBlob": "ee7f273dd6a36e12f886aa98cdd6f839f614b810",
+        "frozenGitBlob": "ee7f273dd6a36e12f886aa98cdd6f839f614b810",
+        "equal": true
+      }
+    ]
+  },
+  "acceptedComponents": [
+    {
+      "scope": "NotesSyncKit fenced controls",
+      "casesPassed": 10,
+      "acceptedSource": "4a4ac82fa4177f6df64256035cff1f815b4dfd34",
+      "rawLogSHA256": "699dc3f11c228071b66cc7acf229a25a546fbf8aa5406eeccde7c6b133af246f",
+      "systemShortcutAcceptance": false
+    },
+    {
+      "scope": "f0 macOS host 2 live controls + 2 publication + 2 Nextcloud + 4 Location",
+      "casesPassed": 10,
+      "skipped": 0,
+      "failed": 0,
+      "acceptedSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "resultSHA256": "a352f4708bd95635197f16282d4de944c1c05dd895216b6a40f6e751f5d7bbb9",
+      "logSHA256": "c7df9ed63e27dd17404c62be85224e39c1c03a875ac5062e4a511ec695c9acb7",
+      "closureSHA256": "7154cd07d5269bb4ae75577bebb716c7537244d98ffe1172a20b0589f842c205",
+      "iOSCallbackBodiesCompiled": false
+    },
+    {
+      "scope": "rich table parser fixtures",
+      "casesPassed": 9,
+      "acceptedSource": "e36ad0599d5a82e9190416a08109fa82a71731fb",
+      "resultSHA256": "e5055031c3468275e7e46b3334bea57fd73a7530097a0dcd4fd48a4c5d2e2e25",
+      "realNotesExportAcceptance": false
+    }
+  ],
+  "currentBFT": {
+    "provenance": "terminal peer owner /root/asana_quality_storage; no Mac read by this reconciliation",
+    "status": "PASS",
+    "testsDispatched": 0,
+    "physicalClosure": true,
+    "root": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01",
+    "receipts": [
+      {
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/RESULT.json",
+        "sha256": "eaaec5ebdb10d5b72abb47fd84568fd2453286df378057e9b3556cfb06e03519"
+      },
+      {
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/ARTIFACT-CHECKS.json",
+        "sha256": "3235fbd2e63b46f7d0012646a37683173d5d7fe7b6ce42ab7b5e5659ba9983ec"
+      },
+      {
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/PHYSICAL-CLOSURE.json",
+        "sha256": "1c50deae080435c6e37580983b1699c70311b8235cfe835c730d28ced88dc391"
+      },
+      {
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/ACTUAL-TEST-TARGETS.json",
+        "sha256": "5f00cb98503e011c30c342748d6535f557fdf2628822e36b9c6ba2788e69dd68"
+      }
+    ],
+    "xctestrun": {
+      "sha256": "4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137",
+      "bytes": 5704,
+      "configurations": 1,
+      "blueprintName": "NotebookUITests",
+      "isUITestBundle": true,
+      "testBundlePath": "__TESTHOST__/PlugIns/NotebookUITests.xctest",
+      "testHostPath": "__TESTROOT__/Debug-iphonesimulator/NotebookUITests-Runner.app",
+      "appPath": "__TESTROOT__/Debug-iphonesimulator/Notebook.app",
+      "NotebookKitTestsIncluded": false
+    },
+    "UIAcceptance": "NOT_RUN at report cutoff",
+    "job": "04bddbdaf885"
+  },
+  "iOSCallbackGap": {
+    "status": "NOT_RUN",
+    "sourceDeclaredTarget": "NotebookKitTests",
+    "schemeNameObserved": null,
+    "actualIOSTestProductEstablished": false,
+    "existingSelectors": [
+      "NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+      "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+    ],
+    "platform": "iOS 27",
+    "execution": "serial",
+    "fixture": "existing NotebookTestSupport private defaults/temp; no real Notes/outbox/iCloud/user ledger",
+    "packageLockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+    "packagePins": [
+      {
+        "identity": "beautiful-mermaid-swift",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+        "state": {
+          "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+          "version": "1.0.4"
+        }
+      },
+      {
+        "identity": "elk-swift",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/lukilabs/elk-swift",
+        "state": {
+          "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+          "version": "1.0.2"
+        }
+      },
+      {
+        "identity": "swiftmath",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/mgriebling/SwiftMath",
+        "state": {
+          "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+          "version": "1.7.3"
+        }
+      },
+      {
+        "identity": "swiftsoup",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/scinfu/SwiftSoup.git",
+        "state": {
+          "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+          "version": "2.14.4"
+        }
+      }
+    ],
+    "NotesSyncKitLockSHA256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+    "commandRecipeStatus": "PREPARED CONDITIONAL; not executed; actual generated package scheme must be observed within new owner admission",
+    "acceptance": {
+      "actualExecutedCases": 2,
+      "failures": 0,
+      "skips": 0,
+      "physicalClosureRequired": true,
+      "physicalLiveActivityTapAcceptance": false
+    }
+  },
+  "appleNotesCurrent": {
+    "source": "peer handoff plus prior direct GCP mirror reads",
+    "discovery02": {
+      "status": "app launch verified; system traversal hung; discovery/dispatch NOT_ACCEPTED",
+      "nativeCalls": 0,
+      "mirrorPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/discovery02/MIRROR.json",
+      "mirrorSHA256": "c5abad2b77dda8431b10936151c3f4487494e598dd5f34d899dd9fca2be844e1",
+      "resultPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/discovery02/qa-version02-discovery-02/PHASE-RESULT.json",
+      "resultSHA256": "ad4992eb4e6c7a5173229888f5ff624a0f2bd9c7ce87f13869a4e748d3efac7e",
+      "closurePath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/discovery02/recovery-pro02-3ffe18bd-20261211/DISCOVERY02-PHYSICAL-CLOSURE.json",
+      "closureSHA256": "d1badcf9f734e02bd7a7980d113978d2b7b5239bdbfacde18bd75eb19139d370"
+    },
+    "save61Attempt03": {
+      "status": "FAIL",
+      "exitCode": 1,
+      "seconds": 150.939,
+      "outputFiles": 0,
+      "pickerConfirmations": 1,
+      "mirrorPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/save61-attempt03/MIRROR.json",
+      "mirrorSHA256": "e0f0403d51bc4f81e4052052701f7ea3842b084238a3f3f4de04a66887800559",
+      "runResultSHA256": "66472f228e46b7531bc3f4b5ffaaf4658da43d58feacdfc211189cd4b1f66a11",
+      "crashSHA256": "f2de294b7cef250233d2bbe620a798acf98a7e576bb68753276fb7493907d151",
+      "closuresSHA256": [
+        "493021d78fa756f2b052c023a3a915917a9e0e1690fcd7c9becde521ba94311a",
+        "b93847125855482dd6b18767a2d4daa42628177f90b2ec04bc21eef1170eb317"
+      ]
+    },
+    "diagnostic67": "NOT_RUN at latest owner handoff",
+    "manual175": "NOT_RUN",
+    "currentIncomingDurableACK": "NOT_ACCEPTED",
+    "originalOutbox17F": "UNCERTAIN_UNTOUCHED",
+    "standaloneAppend67": "existing exactly-once PASS retained; not rerun"
+  },
+  "openSeparateObligations": [
+    "Recovery200 actual cycles",
+    "full-app continuous 2h/8h/24h",
+    "remaining QL-04 and 54 coverage",
+    "real configured provider/WebDAV and picker",
+    "real rich Notes export/import/ACK",
+    "supported real outgoing outbox",
+    "genuine iCloud installation/update",
+    "physical S11 and Live Activity"
+  ],
+  "releaseDecision": "Not a release approval or a rejection based on invented universal gates. Root must close actual mandatory current-source regression/discovery/signing/delivery evidence and state internal candidate scope.",
+  "reportSnapshotUTC": "2026-12-11T02:28:03Z",
+  "laterPackageQualification": {
+    "qualificationKind": "LATER_METADATA_AND_PEER_SOURCE_REVIEW_ONLY",
+    "originalSnapshotPreserved": true,
+    "schemeNamesObserved": [
+      "NotebookCapture",
+      "NotebookKit",
+      "NotebookKit-Package"
+    ],
+    "selectedExistingScheme": "NotebookKit-Package",
+    "evidenceRoot": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ios-package-schemes-03",
+    "actualSchemesSHA256": "d5d4dc9d06402af78baab1277bb6bee364236086ba4dd8625d6654636d0dec95",
+    "physicalClosureSHA256": "9527a775d0edc1dae9d19278c30f33e9492baf575933ffea9791f085ec49a1d6",
+    "peerPlanCommit": "76e8bb234189f19e9374797c39452445d6df68f5",
+    "peerPlanSHA256": "bd0f1bd4f21233fc6a72ab79246de83dcf7470d7b7f1287951fb9a93ad63d739",
+    "peerReportSHA256": "97ac311442b8bc89b1cb8ef637db0529ba078c146afae21c4dd703414a1fa212",
+    "reviewVerdict": "PASS_AS_PREPARATION_ONLY",
+    "commandCorrection": "-clonedSourcePackagesDirPath",
+    "callbackExecutionEstablished": false,
+    "existingNotebookKitTestsIOSProductEstablished": false,
+    "materialExecutionRisk": "Whole owned simulator services may be outside the client process group; 3 GiB is an unmeasured forecast, not a proved whole-simulator cap."
+  }
+}

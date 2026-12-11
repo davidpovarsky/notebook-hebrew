@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_7a908d3d5fef4b83bb02a2399a83009a/script.py"
+  ],
+  "output": "{\"receipt\": {\"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-firstbatch-04/CONSENT-DRIVER-RESULT-02.json\", \"sha256\": \"12db904a330ca60bf023d1f09e5000df6ebd1858a77153243268c3ae757dd6aa\", \"bytes\": 1417}, \"status\": \"OBSERVER_STOPPED_WITHOUT_RETRY\", \"detail\": {\"exception\": \"AssertionError({'window': {'number': 5404, 'pid': 49292, 'owner': 'Shortcuts', 'name': 'Privacy', 'layer': 8, 'bounds': {'X': 759, 'Height': 453, 'Y': 160, 'Width': 402}}, 'matchingAXWindows': 0})\", \"pending\": null, \"uncertainAction\": false}, \"remainingNativeSeconds\": 17.2801, \"allowCount\": 1}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_7a908d3d5fef4b83bb02a2399a83009a/script.py\", line 9, in <module>\n    runpy.run_path(str(p),run_name='__main__')\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-firstbatch-04/CONSENT-DRIVER.py\", line 162, in <module>\n    root=tree_for(ax,w);rows=scan(ax,root)\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-firstbatch-04/CONSENT-DRIVER.py\", line 106, in tree_for\n    assert len(wins)==1,{'window':w,'matchingAXWindows':len(wins)}\nAssertionError: {'window': {'number': 5404, 'pid': 49292, 'owner': 'Shortcuts', 'name': 'Privacy', 'layer': 8, 'bounds': {'X': 759, 'Height': 453, 'Y': 160, 'Width': 402}}, 'matchingAXWindows': 0}",
+  "duration": 1.41,
+  "returncode": 1,
+  "hub_request_id": "hreq_db6fb31bb0ff4981"
+}

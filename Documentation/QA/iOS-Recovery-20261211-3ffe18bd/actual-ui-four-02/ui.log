@@ -1,0 +1,484 @@
+{"managed_build": {"workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source", "workspace_lock_key": "0a88dbf37cccf3e4ac500c5a.workspace.lock", "project": "Notebook", "profile": "ios-simulator-sync-quality-3ffe18bd", "job_key": "8e53126f8ff60a0ba4da64cf", "package_key": "7395facf8adaf75d2e6598e8", "derived": "/Users/m1/caches/managed/derived/8e53126f8ff60a0ba4da64cf", "sources": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf", "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8"}, "available_bytes": 23160459264}
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/caches/managed/derived/8e53126f8ff60a0ba4da64cf/Build/Products/NotebookUITests_iphonesimulator27.0-arm64-x86_64.xctestrun -destination "platform=iOS Simulator,id=43964F76-ABD8-4318-A137-E47DE085AC63" -testLanguage en -testRegion US -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 300 -resultBundlePath /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-ui-four-02/result.xcresult "-only-testing:NotebookUITests/NotesSyncWave3UITests/testEnglishSettingsAndCommittedProgress" "-only-testing:NotebookUITests/NotesSyncWave3UITests/testHebrewSettingsAndRecoveryControls" "-only-testing:NotebookUITests/HebrewLocalizationUITests/testMixedHebrewEnglishNoteSurvivesEditingAndReopening" "-only-testing:NotebookUITests/ShortcutsDiscoveryUITests/testSyncActionIsDiscoverableInSystemEditor" test-without-building -derivedDataPath /Users/m1/caches/managed/derived/8e53126f8ff60a0ba4da64cf -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf -packageCachePath /Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8
+
+Writing result bundle at path:
+	/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-ui-four-02/result.xcresult
+
+2026-12-11 05:26:14.440479+0100 NotebookUITests-Runner[22730:99556312] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-11 05:26:44.328.
+Test Suite 'NotebookUITests.xctest' started at 2026-12-11 05:26:44.333.
+Test Suite 'HebrewLocalizationUITests' started at 2026-12-11 05:26:44.334.
+Test Case '-[NotebookUITests.HebrewLocalizationUITests testMixedHebrewEnglishNoteSurvivesEditingAndReopening]' started.
+    t =     0.11s Start Test at 2026-12-11 05:26:44.449
+    t =     0.85s Set Up
+    t =     0.85s     Setting device orientation to Portrait
+    t =     0.92s         Device orientation changed to Portrait
+    t =     1.02s         Wait for com.apple.springboard to idle
+    t =     1.48s Open com.davidpovarsky.NotebookHebrew
+    t =     1.49s     Launch com.davidpovarsky.NotebookHebrew
+2026-12-11 05:26:50.150 xcodebuild[22507:99554085] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 05:26:50.151 xcodebuild[22507:99554085] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[22730]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106748398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10970c310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =    18.13s         Setting up automation session
+    t =    25.75s         Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    29.34s Waiting 45.0s for Any (First Match) to exist
+    t =    30.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.42s         Checking existence of `Any (First Match)`
+    t =    35.29s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    35.77s Added attachment named 'hebrew-mixed-editor'
+    t =    39.39s Tear Down
+    t =    39.39s     Terminate com.davidpovarsky.NotebookHebrew:23067
+Test Case '-[NotebookUITests.HebrewLocalizationUITests testMixedHebrewEnglishNoteSurvivesEditingAndReopening]' passed (52.456 seconds).
+Test Suite 'HebrewLocalizationUITests' passed at 2026-12-11 05:27:36.906.
+	 Executed 1 test, with 0 failures (0 unexpected) in 52.456 (52.572) seconds
+Test Suite 'NotesSyncWave3UITests' started at 2026-12-11 05:27:36.906.
+Test Case '-[NotebookUITests.NotesSyncWave3UITests testEnglishSettingsAndCommittedProgress]' started.
+    t =     0.00s Start Test at 2026-12-11 05:27:36.907
+    t =     0.06s Set Up
+    t =     0.06s     Setting device orientation to Portrait
+    t =     0.09s         Wait for com.apple.springboard to idle
+    t =     0.09s Terminate com.davidpovarsky.NotebookHebrew:0
+    t =     0.09s Open com.davidpovarsky.NotebookHebrew
+    t =     0.10s     Launch com.davidpovarsky.NotebookHebrew
+2026-12-11 05:27:37.006 xcodebuild[22507:99554085] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 05:27:37.006 xcodebuild[22507:99554085] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.35s         Setting up automation session
+    t =     3.09s         Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =     9.86s Waiting 15.0s for NavigationBar (First Match) to exist
+    t =    10.93s     Checking `Expect predicate `existsNoRetry == 1` for object NavigationBar (First Match)`
+    t =    10.93s         Checking existence of `NavigationBar (First Match)`
+    t =    11.06s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    11.24s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    11.44s Find the CollectionView (Element at index 1)
+    t =    11.53s Find the CollectionView at {{0.0, 62.0}, {402.0, 812.0}}
+    t =    11.67s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    11.91s Find the NavigationBar (Element at index 0)
+    t =    12.23s Find the NavigationBar (Element at index 1)
+    t =    12.51s Checking existence of `Any (First Match)`
+    t =    13.70s Press Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 548.0) for 0.1 seconds, then drag to Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 388.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    13.70s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    13.70s     Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    13.78s     Check for interrupting elements affecting "Notebook Hebrew" Application
+    t =    13.89s     Synthesize event
+    t =    13.89s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    13.95s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    14.02s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    14.09s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    14.39s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    15.29s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    16.97s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    17.22s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    17.47s Find the CollectionView (Element at index 1)
+    t =    17.58s Find the CollectionView at {{0.0, 62.0}, {402.0, 812.0}}
+    t =    17.66s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    17.75s Find the NavigationBar (Element at index 0)
+    t =    17.83s Find the NavigationBar (Element at index 1)
+    t =    17.92s Checking existence of `Any (First Match)`
+    t =    18.23s Find the Any (First Match)
+    t =    18.44s Find the "Apple Notes Sync" Button
+    t =    18.66s Tap "Apple Notes Sync" Button
+    t =    18.66s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    18.66s     Find the "Apple Notes Sync" Button
+    t =    18.86s     Check for interrupting elements affecting "Apple Notes Sync" Button
+    t =    18.97s     Synthesize event
+    t =    19.27s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    19.80s Waiting 15.0s for "notesSync.settings" Any to exist
+    t =    20.85s     Checking `Expect predicate `existsNoRetry == 1` for object "notesSync.settings" Any`
+    t =    20.85s         Checking existence of `"notesSync.settings" Any`
+    t =    21.04s Waiting 10.0s for "notesSync.resume" Button to exist
+    t =    22.12s     Checking `Expect predicate `existsNoRetry == 1` for object "notesSync.resume" Button`
+    t =    22.12s         Checking existence of `"notesSync.resume" Button`
+    t =    22.52s Checking existence of `"notesSync.start" Button`
+    t =    22.87s Checking existence of `"notesSync.enabled" Switch`
+    t =    23.23s Checking existence of `"Import destination" StaticText`
+    t =    24.51s Checking existence of `"Notes per batch" StaticText`
+    t =    25.18s Checking existence of `"Your notes in both apps" StaticText`
+    t =    25.35s Checking existence of `"Keep your Notebook and Apple Notes in sync." StaticText`
+    t =    25.54s Checking existence of `"notesSync.progress" Any`
+    t =    26.07s Added attachment named 'notes-sync-en-paused'
+    t =    28.16s Waiting 10.0s for "notesSync.pause" Button to exist
+    t =    29.24s     Checking `Expect predicate `existsNoRetry == 1` for object "notesSync.pause" Button`
+    t =    29.24s         Checking existence of `"notesSync.pause" Button`
+    t =    29.35s Checking existence of `"notesSync.resume" Button`
+    t =    29.54s Added attachment named 'notes-sync-en-running'
+    t =    30.61s Waiting 10.0s for "notesSync.start" Button to exist
+    t =    31.62s     Checking `Expect predicate `existsNoRetry == 1` for object "notesSync.start" Button`
+    t =    31.62s         Checking existence of `"notesSync.start" Button`
+    t =    31.82s Added attachment named 'notes-sync-en-completed'
+    t =    31.82s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    31.92s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    32.26s Find the CollectionView (Element at index 1)
+    t =    32.47s Find the "notesSync.settings" CollectionView
+    t =    32.56s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    32.67s Find the NavigationBar (Element at index 0)
+    t =    32.77s Find the NavigationBar (Element at index 1)
+    t =    32.96s Checking existence of `"notesSync.installSyncShortcut" Any`
+    t =    33.37s Press Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 548.0) for 0.1 seconds, then drag to Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 388.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    33.37s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    33.37s     Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    33.42s     Check for interrupting elements affecting "Notebook Hebrew" Application
+    t =    33.46s         Wait for com.apple.springboard to idle
+    t =    33.68s     Found 1 interrupting element:
+    t =    33.68s         Find the "“Notebook Hebrew” Would Like to Send You Notifications" Alert
+    t =    33.71s "“Notebook Hebrew” Would Like to Send You Notifications" Alert from Application 'com.apple.springboard'
+    t =    33.71s     Invoking UI interruption monitors for "“Notebook Hebrew” Would Like to Send You Notifications" Alert from Application 'com.apple.springboard'
+    t =    33.71s         Find the "“Notebook Hebrew” Would Like to Send You Notifications" Alert
+    t =    33.73s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    33.76s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    33.80s         Checking existence of `"Allow" Button`
+    t =    33.82s Default interruption handler attempting to dismiss alert by tapping "Allow" Button.
+    t =    33.82s         Tap "Allow" Button
+    t =    33.82s             Wait for com.apple.springboard to idle
+    t =    33.82s             Find the "Allow" Button
+    t =    33.85s             Check for interrupting elements affecting "Allow" Button
+    t =    33.89s             Synthesize event
+    t =    34.20s             Wait for com.apple.springboard to idle
+    t =    34.52s         Waiting 1.0s for Alert to not exist
+    t =    35.53s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    35.53s                 Checking existence of `Alert`
+    t =    35.57s             Checking existence of `Alert`
+    t =    35.59s         Verifying handling...
+    t =    35.76s Confirmed successful handling of interrupting element
+    t =    35.76s     Synthesize event
+    t =    35.76s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    35.82s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    35.90s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    36.06s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    36.12s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    36.86s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    38.44s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    38.51s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    38.58s Find the CollectionView (Element at index 1)
+    t =    38.66s Find the "notesSync.settings" CollectionView
+    t =    38.75s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    38.83s Find the NavigationBar (Element at index 0)
+    t =    38.90s Find the NavigationBar (Element at index 1)
+    t =    38.98s Checking existence of `"notesSync.installSyncShortcut" Any`
+    t =    39.36s Find the "notesSync.installSyncShortcut" Any
+    t =    39.72s Find the "notesSync.installSyncShortcut" Link
+    t =    40.09s Find the "notesSync.installSyncShortcut" Link
+    t =    40.45s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    40.50s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    40.56s Find the CollectionView (Element at index 1)
+    t =    40.63s Find the "notesSync.settings" CollectionView
+    t =    40.71s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    40.79s Find the NavigationBar (Element at index 0)
+    t =    40.85s Find the NavigationBar (Element at index 1)
+    t =    40.93s Checking existence of `"notesSync.installResumeShortcut" Any`
+    t =    41.42s Find the "notesSync.installResumeShortcut" Any
+    t =    41.88s Find the "notesSync.installResumeShortcut" Link
+    t =    42.28s Find the "notesSync.installResumeShortcut" Link
+    t =    42.83s Added attachment named 'notes-sync-en-shortcut-installs'
+    t =    42.83s Tear Down
+    t =    42.83s     Terminate com.davidpovarsky.NotebookHebrew:23279
+Test Case '-[NotebookUITests.NotesSyncWave3UITests testEnglishSettingsAndCommittedProgress]' passed (55.332 seconds).
+Test Case '-[NotebookUITests.NotesSyncWave3UITests testHebrewSettingsAndRecoveryControls]' started.
+    t =     0.00s Start Test at 2026-12-11 05:28:32.241
+    t =     0.06s Set Up
+    t =     0.06s     Setting device orientation to Portrait
+    t =     0.06s         Wait for com.apple.springboard to idle
+    t =     0.07s Terminate com.davidpovarsky.NotebookHebrew:0
+    t =     0.07s Open com.davidpovarsky.NotebookHebrew
+    t =     0.07s     Launch com.davidpovarsky.NotebookHebrew
+2026-12-11 05:28:32.333 xcodebuild[22507:99554085] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 05:28:32.333 xcodebuild[22507:99554085] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.32s         Setting up automation session
+    t =     3.23s         Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =     8.02s Waiting 15.0s for NavigationBar (First Match) to exist
+    t =     9.04s     Checking `Expect predicate `existsNoRetry == 1` for object NavigationBar (First Match)`
+    t =     9.04s         Checking existence of `NavigationBar (First Match)`
+    t =     9.20s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =     9.35s Get all elements bound by index for: Descendants matching type CollectionView
+    t =     9.44s Find the CollectionView (Element at index 1)
+    t =     9.58s Find the CollectionView at {{0.0, 62.0}, {402.0, 812.0}}
+    t =     9.70s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =     9.81s Find the NavigationBar (Element at index 0)
+    t =     9.95s Find the NavigationBar (Element at index 1)
+    t =    10.07s Checking existence of `Any (First Match)`
+    t =    10.30s Press Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 548.0) for 0.1 seconds, then drag to Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 388.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    10.30s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    10.31s     Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    10.36s     Check for interrupting elements affecting "מחברת" Application
+    t =    10.43s     Synthesize event
+    t =    10.43s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    10.48s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    10.55s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    10.64s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    10.73s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    11.44s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    13.06s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    13.14s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    13.22s Find the CollectionView (Element at index 1)
+    t =    13.37s Find the CollectionView at {{0.0, 62.0}, {402.0, 812.0}}
+    t =    13.47s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    13.57s Find the NavigationBar (Element at index 0)
+    t =    13.69s Find the NavigationBar (Element at index 1)
+    t =    13.79s Checking existence of `Any (First Match)`
+    t =    13.97s Find the Any (First Match)
+    t =    14.15s Find the "סנכרון עם Apple Notes" Button
+    t =    14.34s Tap "סנכרון עם Apple Notes" Button
+    t =    14.34s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    14.39s     Find the "סנכרון עם Apple Notes" Button
+    t =    14.57s     Check for interrupting elements affecting "סנכרון עם Apple Notes" Button
+    t =    14.67s     Synthesize event
+    t =    14.97s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    15.47s Waiting 15.0s for "notesSync.settings" Any to exist
+    t =    16.50s     Checking `Expect predicate `existsNoRetry == 1` for object "notesSync.settings" Any`
+    t =    16.50s         Checking existence of `"notesSync.settings" Any`
+    t =    16.60s Waiting 10.0s for "notesSync.resume" Button to exist
+    t =    17.66s     Checking `Expect predicate `existsNoRetry == 1` for object "notesSync.resume" Button`
+    t =    17.66s         Checking existence of `"notesSync.resume" Button`
+    t =    17.79s Checking existence of `"Sync status" StaticText`
+    t =    18.11s Checking existence of `"הפתקים שלך, בשתי האפליקציות" StaticText`
+    t =    18.20s Checking existence of `"סנכרון הפתקים בין מחברת ל־Apple Notes." StaticText`
+    t =    18.45s Added attachment named 'notes-sync-he-paused'
+    t =    18.45s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    18.52s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    18.68s Find the CollectionView (Element at index 1)
+    t =    18.79s Find the "notesSync.settings" CollectionView
+    t =    18.88s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    18.97s Find the NavigationBar (Element at index 0)
+    t =    19.07s Find the NavigationBar (Element at index 1)
+    t =    19.16s Checking existence of `"notesSync.installSyncShortcut" Any`
+    t =    19.55s Press Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 548.0) for 0.1 seconds, then drag to Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 388.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    19.55s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    19.56s     Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    19.63s     Check for interrupting elements affecting "מחברת" Application
+    t =    19.71s     Synthesize event
+    t =    19.71s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    19.76s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    19.83s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    19.90s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    19.98s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    20.71s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    22.29s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    22.38s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    22.52s Find the CollectionView (Element at index 1)
+    t =    22.62s Find the "notesSync.settings" CollectionView
+    t =    22.69s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    22.76s Find the NavigationBar (Element at index 0)
+    t =    22.82s Find the NavigationBar (Element at index 1)
+    t =    22.89s Checking existence of `"notesSync.installSyncShortcut" Any`
+    t =    23.40s Find the "notesSync.installSyncShortcut" Any
+    t =    23.75s Find the "notesSync.installSyncShortcut" Link
+    t =    24.10s Find the "notesSync.installSyncShortcut" Link
+    t =    24.54s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    24.59s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    24.66s Find the CollectionView (Element at index 1)
+    t =    24.73s Find the "notesSync.settings" CollectionView
+    t =    24.80s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    24.87s Find the NavigationBar (Element at index 0)
+    t =    24.94s Find the NavigationBar (Element at index 1)
+    t =    25.02s Checking existence of `"notesSync.installResumeShortcut" Any`
+    t =    25.44s Find the "notesSync.installResumeShortcut" Any
+    t =    25.83s Find the "notesSync.installResumeShortcut" Link
+    t =    26.24s Find the "notesSync.installResumeShortcut" Link
+    t =    26.81s Added attachment named 'notes-sync-he-shortcut-installs'
+    t =    26.81s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    26.87s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    26.93s Find the CollectionView (Element at index 1)
+    t =    27.01s Find the "notesSync.settings" CollectionView
+    t =    27.09s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    27.16s Find the NavigationBar (Element at index 0)
+    t =    27.23s Find the NavigationBar (Element at index 1)
+    t =    27.30s Checking existence of `"notesSync.advanced" Any`
+    t =    27.71s Press Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 548.0) for 0.1 seconds, then drag to Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 388.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    27.71s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    27.72s     Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    27.80s     Check for interrupting elements affecting "מחברת" Application
+    t =    28.50s     Synthesize event
+    t =    28.53s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    29.02s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    29.13s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    29.20s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    29.30s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    30.07s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    30.08s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    30.18s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    30.29s Find the CollectionView (Element at index 1)
+    t =    30.40s Find the "notesSync.settings" CollectionView
+    t =    30.60s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    30.69s Find the NavigationBar (Element at index 0)
+    t =    30.82s Find the NavigationBar (Element at index 1)
+    t =    30.99s Checking existence of `"notesSync.advanced" Any`
+    t =    31.73s Press Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 548.0) for 0.1 seconds, then drag to Target Application 'com.davidpovarsky.NotebookHebrew'[0.00, 0.00] -> (201.0, 388.0) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    31.73s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    31.73s     Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    31.79s     Check for interrupting elements affecting "מחברת" Application
+    t =    31.93s     Synthesize event
+    t =    31.93s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    31.99s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    32.05s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    32.12s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    32.18s         Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    32.87s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    33.33s Find the Target Application 'com.davidpovarsky.NotebookHebrew'
+    t =    33.40s Get all elements bound by index for: Descendants matching type CollectionView
+    t =    33.47s Find the CollectionView (Element at index 1)
+    t =    33.56s Find the "notesSync.settings" CollectionView
+    t =    33.64s Get all elements bound by index for: Descendants matching type NavigationBar
+    t =    33.71s Find the NavigationBar (Element at index 0)
+    t =    33.78s Find the NavigationBar (Element at index 1)
+    t =    33.85s Checking existence of `"notesSync.advanced" Any`
+    t =    34.19s Find the "notesSync.advanced" Any
+    t =    34.55s Find the "notesSync.advanced" Button
+    t =    34.90s Tap "notesSync.advanced" Button
+    t =    34.90s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    34.90s     Find the "notesSync.advanced" Button
+    t =    35.22s     Check for interrupting elements affecting "notesSync.advanced" Button
+    t =    35.32s     Synthesize event
+    t =    35.62s     Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =    35.90s Waiting 8.0s for "notesSync.destinationInfo" Any to exist
+    t =    36.97s     Checking `Expect predicate `existsNoRetry == 1` for object "notesSync.destinationInfo" Any`
+    t =    36.97s         Checking existence of `"notesSync.destinationInfo" Any`
+    t =    37.61s Added attachment named 'notes-sync-he-advanced'
+    t =    37.61s Tear Down
+    t =    37.61s     Terminate com.davidpovarsky.NotebookHebrew:23702
+Test Case '-[NotebookUITests.NotesSyncWave3UITests testHebrewSettingsAndRecoveryControls]' passed (50.935 seconds).
+Test Suite 'NotesSyncWave3UITests' passed at 2026-12-11 05:29:23.176.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 106.267 (106.269) seconds
+Test Suite 'ShortcutsDiscoveryUITests' started at 2026-12-11 05:29:23.179.
+Test Case '-[NotebookUITests.ShortcutsDiscoveryUITests testSyncActionIsDiscoverableInSystemEditor]' started.
+    t =     0.00s Start Test at 2026-12-11 05:29:23.180
+    t =     0.03s Set Up
+    t =     0.03s Open com.davidpovarsky.NotebookHebrew
+    t =     0.03s     Launch com.davidpovarsky.NotebookHebrew
+2026-12-11 05:29:23.295 xcodebuild[22507:99554085] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-11 05:29:23.295 xcodebuild[22507:99554085] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.34s         Setting up automation session
+    t =     3.01s         Wait for com.davidpovarsky.NotebookHebrew to idle
+    t =     5.43s Open com.apple.shortcuts
+    t =     5.44s     Launch com.apple.shortcuts
+    t =     5.52s         Setting up automation session
+    t =     9.94s         Wait for com.apple.shortcuts to idle
+    t =    12.87s Waiting 5.0s for "Continue" Button to exist
+    t =    13.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Continue" Button`
+    t =    13.93s         Checking existence of `"Continue" Button`
+    t =    14.01s Find the "Continue" Button
+    t =    14.05s Tap "Continue" Button
+    t =    14.05s     Wait for com.apple.shortcuts to idle
+    t =    14.05s     Find the "Continue" Button
+    t =    14.08s     Check for interrupting elements affecting "Continue" Button
+    t =    14.11s     Synthesize event
+    t =    14.40s     Wait for com.apple.shortcuts to idle
+    t =    14.86s Added attachment named 'shortcuts-discovery-library'
+    t =    14.87s Checking existence of `"Add Shortcut" Button`
+    t =    14.88s Checking existence of `"All Shortcuts" NavigationBar`
+    t =    14.90s Waiting 15.0s for Button (First Match) to exist
+    t =    15.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.97s         Checking existence of `Button (First Match)`
+    t =    15.99s Find the Button (First Match)
+    t =    16.02s Tap "main.button.newshortcut" Button
+    t =    16.02s     Wait for com.apple.shortcuts to idle
+    t =    16.02s     Find the "main.button.newshortcut" Button
+    t =    16.05s     Check for interrupting elements affecting "main.button.newshortcut" Button
+    t =    16.07s     Synthesize event
+    t =    16.36s     Wait for com.apple.shortcuts to idle
+    t =    18.96s Checking existence of `"New Shortcut" Button`
+    t =    19.09s Waiting 10.0s for "Edit" Button to exist
+    t =    20.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    20.15s         Checking existence of `"Edit" Button`
+    t =    20.19s         Capturing element debug description
+    t =    21.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    21.15s         Checking existence of `"Edit" Button`
+    t =    21.19s         Capturing element debug description
+    t =    22.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    22.16s         Checking existence of `"Edit" Button`
+    t =    22.19s         Capturing element debug description
+    t =    23.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    23.16s         Checking existence of `"Edit" Button`
+    t =    23.20s         Capturing element debug description
+    t =    24.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    24.15s         Checking existence of `"Edit" Button`
+    t =    24.20s         Capturing element debug description
+    t =    25.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    25.13s         Checking existence of `"Edit" Button`
+    t =    25.18s         Capturing element debug description
+    t =    26.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    26.15s         Checking existence of `"Edit" Button`
+    t =    26.19s         Capturing element debug description
+    t =    27.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    27.16s         Checking existence of `"Edit" Button`
+    t =    27.21s         Capturing element debug description
+    t =    28.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    28.15s         Checking existence of `"Edit" Button`
+    t =    28.20s         Capturing element debug description
+    t =    29.10s     Checking `Expect predicate `existsNoRetry == 1` for object "Edit" Button`
+    t =    29.10s         Checking existence of `"Edit" Button`
+    t =    29.13s         Capturing element debug description
+    t =    29.13s     Checking existence of `"Edit" Button`
+    t =    29.16s Collecting debug information to assist test failure triage
+    t =    29.16s     Requesting snapshot of accessibility hierarchy for app with pid 24096
+    t =    29.25s Checking existence of `"Preparing support for Describe a Shortcut" StaticText`
+    t =    29.28s Checking existence of `"New Shortcut" NavigationBar`
+    t =    29.31s Tap Application 'com.apple.shortcuts'[0.89, 0.10]
+    t =    29.31s     Wait for com.apple.shortcuts to idle
+    t =    29.31s     Find the Application 'com.apple.shortcuts'
+    t =    29.33s     Check for interrupting elements affecting "Shortcuts" Application
+    t =    29.36s     Synthesize event
+    t =    29.37s         Find the Application 'com.apple.shortcuts'
+    t =    29.39s         Find the Application 'com.apple.shortcuts'
+    t =    29.41s         Find the Application 'com.apple.shortcuts'
+    t =    29.72s     Wait for com.apple.shortcuts to idle
+    t =    32.84s Checking existence of `"Preparing support for Describe a Shortcut" StaticText`
+    t =    33.15s Added attachment named 'shortcuts-discovery-editor-entry'
+    t =    33.16s Checking existence of `SearchField (First Match)`
+    t =    33.18s Waiting 20.0s for SearchField (First Match) to exist
+    t =    34.23s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    34.23s         Checking existence of `SearchField (First Match)`
+    t =    34.26s Find the SearchField (First Match)
+    t =    34.29s Tap "Search" SearchField
+    t =    34.29s     Wait for com.apple.shortcuts to idle
+    t =    34.29s     Find the "Search" SearchField
+    t =    34.32s     Check for interrupting elements affecting "Search" SearchField
+    t =    34.37s     Synthesize event
+    t =    34.67s     Wait for com.apple.shortcuts to idle
+    t =    35.77s Checking existence of `"Clear text" Button`
+    t =    35.96s Find the "Search" SearchField
+    t =    36.07s Type 'Synchronize' into "Search" SearchField
+    t =    36.07s     Wait for com.apple.shortcuts to idle
+    t =    36.08s     Find the "Search" SearchField
+    t =    36.15s     Check for interrupting elements affecting "Search" SearchField
+    t =    36.24s     Synthesize event
+    t =    36.64s     Wait for com.apple.shortcuts to idle
+    t =    39.61s Find the "Search" SearchField
+    t =    39.70s Get all elements bound by index for: Elements matching predicate 'label == "Synchronize Apple Notes" OR label == "Import Apple Notes" OR label == "סנכרון פתקים מ־Apple Notes"'
+    t =    40.02s Find the Any (Element at index 0)
+    t =    40.13s Find the "Synchronize Apple Notes" Cell
+    t =    40.18s Find the "Synchronize Apple Notes" Cell
+    t =    40.39s Added attachment named 'shortcuts-discovery-search'
+    t =    40.39s Get all elements bound by index for: Elements matching predicate 'label == "Synchronize Apple Notes" OR label == "Import Apple Notes" OR label == "סנכרון פתקים מ־Apple Notes"'
+    t =    40.44s Find the Any (Element at index 0)
+    t =    40.48s Find the "Synchronize Apple Notes" Cell
+    t =    40.54s Find the "Synchronize Apple Notes" Cell
+    t =    40.60s Tap "Synchronize Apple Notes" Cell
+    t =    40.60s     Wait for com.apple.shortcuts to idle
+    t =    40.61s     Find the "Synchronize Apple Notes" Cell
+    t =    40.65s     Check for interrupting elements affecting "Synchronize Apple Notes" Cell
+    t =    40.75s     Synthesize event
+    t =    41.04s     Wait for com.apple.shortcuts to idle
+    t =    42.27s Added attachment named 'shortcuts-discovery-inserted'
+    t =    42.27s Checking existence of `StaticText (First Match)`
+    t =    42.30s Waiting 10.0s for Any (First Match) to exist
+    t =    43.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.38s         Checking existence of `Any (First Match)`
+    t =    43.41s Tear Down
+Test Case '-[NotebookUITests.ShortcutsDiscoveryUITests testSyncActionIsDiscoverableInSystemEditor]' passed (50.576 seconds).
+Test Suite 'ShortcutsDiscoveryUITests' passed at 2026-12-11 05:30:13.756.
+	 Executed 1 test, with 0 failures (0 unexpected) in 50.576 (50.577) seconds
+Test Suite 'NotebookUITests.xctest' passed at 2026-12-11 05:30:13.757.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 209.299 (209.424) seconds
+Test Suite 'Selected tests' passed at 2026-12-11 05:30:13.758.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 209.299 (209.430) seconds
+2026-12-11 05:30:14.364 xcodebuild[22507:99554085] [MT] IDETestOperationsObserverDebug: 259.688 elapsed -- Testing started completed.
+2026-12-11 05:30:14.364 xcodebuild[22507:99554085] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-11 05:30:14.364 xcodebuild[22507:99554085] [MT] IDETestOperationsObserverDebug: 259.688 sec, +259.688 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-ui-four-02/result.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

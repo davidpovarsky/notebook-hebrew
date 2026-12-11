@@ -1,0 +1,61 @@
+{
+  "atUTC": "2026-12-11T02:34:23.361345+00:00",
+  "classification": "PRE_DISPATCH_SCOPE_OBSERVER_TIMEOUT_PHYSICALLY_CLOSED",
+  "entryFailureSHA256": "29e1592dcd52c1dfcb02a27cbc69af6261e6ee4868d91a047b5c65c05363e8f0",
+  "firstClosureObserverFailure": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-webarchive-bytes-v1/native-run01/ENTRY-CLOSURE-OBSERVER-FAILURE.json",
+    "sha256": "8650b312ba3289d1ede507fccfa331a2b441fb2b8f15cf3b4430029120733393",
+    "bytes": 1662
+  },
+  "providerJob": "job_9cfe7d18f134",
+  "providerTerminalExitCode": 1,
+  "controllerIdentityBasis": "provider terminal result plus exact uploaded script command absent twice; PID not recorded before preflight failure",
+  "snapshots": [
+    {
+      "atUTC": "2026-12-11T02:34:22.609878+00:00",
+      "processCount": 1523,
+      "ownHelperOrPG": [],
+      "ownControllerExactScriptMatches": [],
+      "candidateCommandCount": 6,
+      "nativeCLIOrBackgroundRunner": [],
+      "standingNotes": [
+        {
+          "pid": 80400,
+          "ppid": 1,
+          "pgid": 80400,
+          "stat": "R",
+          "comm": "/System/Applications/Notes.app/Contents/MacOS/Notes"
+        }
+      ]
+    },
+    {
+      "atUTC": "2026-12-11T02:34:23.361155+00:00",
+      "processCount": 1524,
+      "ownHelperOrPG": [],
+      "ownControllerExactScriptMatches": [],
+      "candidateCommandCount": 6,
+      "nativeCLIOrBackgroundRunner": [],
+      "standingNotes": [
+        {
+          "pid": 80400,
+          "ppid": 1,
+          "pgid": 80400,
+          "stat": "R",
+          "comm": "/System/Applications/Notes.app/Contents/MacOS/Notes"
+        }
+      ]
+    }
+  ],
+  "absentRunArtifacts": [
+    "ONE-RUN-INTENT.json",
+    "RUN-PROCESS.json",
+    "RUN-RESULT.json",
+    "CLI-OUTPUT.txt",
+    "CLI-STDOUT.txt",
+    "CLI-STDERR.txt"
+  ],
+  "nativeWorkflowDispatchCount": 0,
+  "signalsDuringExternalClosure": [],
+  "notesTerminationOrRestart": false,
+  "automaticRetry": false
+}
