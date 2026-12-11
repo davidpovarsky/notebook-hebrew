@@ -1,0 +1,40 @@
+--- stage63c-warm
++++ stage-cold
+@@ -2,8 +2,8 @@
+ P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation')
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+ spec=[
+-('RUNNER.py','RUNNER-WARM.py','5c0bc1fa1b04e58b96b89d920d620b6af5e5b080acdead73cd3d19588a743edc'),
+-('UI-PLAN.json','UI-PLAN-WARM.json','cea5464b888c2e5f3b108fb97234e602c6997a4caeaf0296afd04419cc879d38'),
++('RUNNER.py','RUNNER-COLD.py','6c1b991c5afb22335b48fba59aa1836a67a3255fc754740d13066ffedf980fad'),
++('UI-PLAN.json','UI-PLAN-COLD.json','09a4a5adb074c02394478ea9b169466f26526a1da22fa28a3dd958536208bf7c'),
+ ('OBSERVE-OWN-UI.py','OBSERVE-OWN-UI.py','18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0'),
+ ('UI-INPUT.py','UI-INPUT.py','68413d41e3ec17c7f6df324256425dd3648bb01887c4b04e733253357cd424e2'),
+ ('UI-CALL.py','UI-CALL.py','62ee09ce370e8c7d25a6cd98643fe7a34c322e8eea8a3056a87c0a1b6fcaa625')]
+@@ -13,6 +13,9 @@
+  files.append({'name':name,'sha256':h,'bytes':len(b),'base64':base64.b64encode(b).decode()})
+ MB='/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/'
+ proofs=[{'path':MB+n,'sha256':h}for n,h in {
++'qa-managed-notes-ui-warm-01/PHYSICAL-CLOSURE.json':'4061e48f952522527d02d6b9d5ac0c57845e542510bffb0f0036874c0475a995',
++'qa-managed-notes-ui-warm-01/LOCKED-NOTES-PRESERVATION.json':'3a0d9f73fec83f114900f1d5eac1cd6305c5177860bc5ec7626d3a3ef2458d3d',
++'qa-managed-notes-ui-warm-01/UI-DONE.json':'7a0431b66b32967916da82f65307a501275a84e7f5d6842832b9fbe6203a1e6a',
+ 'qa-manual177-hebrew-batch-01/PHYSICAL-CLOSURE.json':'bf41ade20440f4382b132bed4936abafdb37435a4691d24105a0299c114a8f4b',
+ 'qa-manual177-hebrew-batch-01/LOCKED-DURABLE-RECONCILIATION.json':'45ef86cf2a9a649f70cb2284dad38545e4d56a216ab7b55919b99ada1dd8b918',
+ 'qa-manual177-hebrew-batch-01/POST-BATCH-session-v2.json':'2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067',
+@@ -25,7 +28,7 @@
+ 'Contents/Resources/Metadata.appintents/extract.actionsdata':'a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'}.items()]
+ remote=r"""import pathlib,json,hashlib,base64,sys,os,subprocess,re,shutil,time,datetime,fcntl,resource
+ start=time.monotonic();v=json.loads(sys.stdin.buffer.read(2097152))
+-B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-managed-notes-ui-warm-01'
++B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-managed-notes-ui-cold-01'
+ assert not os.path.lexists(E),'Existing namespace: inspect, no overwrite/retry'
+ def read(a):return subprocess.run(a,capture_output=True,text=True,timeout=4,check=True).stdout
+ unknown=[]
+@@ -62,6 +65,6 @@
+ """
+ r=subprocess.run(['sudo','-n','-u','ubuntu','ssh','-o','BatchMode=yes','-o','ConnectTimeout=5','-o','StrictHostKeyChecking=yes','scaleway-mac','sudo -n python3 -c '+shlex.quote(remote)],input=json.dumps({'files':files,'proofs':proofs}).encode(),capture_output=True,timeout=120)
+ assert r.returncode==0,r.stderr.decode(errors='replace')[:2500]
+-x=json.loads(r.stdout);p=P/'STAGED-COMPLETE-INPUTS.json'
++x=json.loads(r.stdout);p=P/'STAGED-COLD-COMPLETE-INPUTS.json'
+ with p.open('x')as f:json.dump(x,f,indent=2);f.write('\n')
+ os.chown(p,999,999);print(json.dumps(x))
