@@ -30,3 +30,11 @@ This packet does not accept live providers/entitled corpora, the shared Hanlin r
 ## Public evidence review
 
 The public proof contains exact original JSON results, case identities, source/pin hashes, signature/resource/descriptor receipts and independent physical closure. Full native logs, opaque xcresult stores and the sealed archive are deliberately omitted from public Git. `RAW-EVIDENCE-INDEX.json` preserves their original sizes and hashes. No unrelated global process argument inventory or credentials are published. The22 case lines are explicitly derived from the original native result; the original full test log retains SHA256 `75558c6f70e0374810cefdd651bbce249784dd796c9096e1a9da24ea2999bf50`.
+
+## Retention after accepted archival
+
+On 11 December 2026 at 02:39:20Z, the lane retired six exact closed disposable subtrees of its own Workspace11 cache: build intermediates, module/explicit-module/compilation caches, index data and SDK stat caches. Their allocated size totalled 780,890,112 bytes. All 381 preserved Product files kept their exact path, inode, size and timestamps; the original descriptor and raw archive hashes remained unchanged. The earlier 45-second cleanup invocation timed out before deletion and is recorded in the final receipt.
+
+At 02:40:46Z, normal simctl deletion retired only the fresh owned Workspace11 device after verifying its original ownership, Shutdown state, unchanged last-use time, absence of handles/process references and the sole original synthetic test-host app. The device disappeared from both the native device inventory and its physical data path. At 02:42:27Z, both cleanup controllers and the delete child had absent PIDs/process groups in two observations, and all four relevant locks were normally free. The real observed free-space changes are retained in the receipts and are not equated with allocated sizes because other host activity and APFS sharing can affect them.
+
+The original signed Products, sources, seven dependency checkouts, descriptors, raw proof and verified archive remain preserved. No acceptance test was rerun. The historical successful shutdown witness above is preserved; this later exact-device retirement is recorded under `proof/lifecycle/`.
