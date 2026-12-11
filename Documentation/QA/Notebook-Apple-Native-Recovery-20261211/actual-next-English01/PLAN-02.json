@@ -1,0 +1,134 @@
+{
+  "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "nativeName": "Notebook QA edd324e7 scoped manual v2",
+  "nativeUUID": "F6041994-99B3-4FC9-BFDA-F5500C6CB23A",
+  "signedSHA256": "af39dc9862bd8d23f14a705233934890a05c5e5370a1437f9f21e37e61ca97e3",
+  "appSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "currentNativeGraphSHA256": "3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044",
+  "originalBounds": {
+    "nativeSeconds": 60,
+    "activeSeconds": 80,
+    "closureReserveSeconds": 40,
+    "wholeSeconds": 120,
+    "maxNewDiskBytes": 134217728,
+    "maxRSSBytes": 1073741824,
+    "outputCapBytes": 524288
+  },
+  "maximumInvocations": 1,
+  "maximumBatches": 1,
+  "maximumStandardAllowActions": 11,
+  "acceptance": [
+    "Independent physical closure of exact current controller/CLI/QA/owned background runner before stable existing-lock readback",
+    "CLI output must be nonempty schema2 webarchive-v1 ACK; no parser-only or empty-output acceptance",
+    "Same current batchID in CLI ACK, checkpoint.receiptID, session.lastReceiptID/receipt key, completedRuns/completedReceipts",
+    "Receipt items and selection bind the actual one source: legacy SHA256(canonicalcreatedAt+NUL+folder+NUL+title), and original exportBasename; do not substitute Apple UUID",
+    "CLI ACK selectedEntries/selectedIndices are intentionally empty after commit; stored receipt.envelope must equal CLI ACK",
+    "Durable stored note hashes and retained rich-assets/source.webarchive must match actual current imported bytes; compare actual PDF/PNG source resources, never invent expected Markdown",
+    "No pending.json/entry-window.json; no residual claim/entry-window or uncertain outbox",
+    "No automatic next batch, resume, recovery, retry or ledger reset; reconcile actual state on any timeout"
+  ],
+  "guardedOutgoing": "Current native175 condition62-stop63 makes original outgoing Create/Append branches unreachable; importOnly bridge returns[] without claiming. Shipping172/Resume4/Append67/production outbox17F remain untouched.",
+  "resourceAdmission": "Root fresh≤120s, originalOS margins plus all concrete current peers, exclusive finite native GUI/custody; normal pressure and full original60 dispatch allowance rechecked.",
+  "runtimeInputs": {
+    "MANUAL-175.cherri": "9f9095cc1aa9782b7d6be5f233be1013969030b1d53a938f500382673aa2c829",
+    "MANUAL-175.signed.shortcut": "af39dc9862bd8d23f14a705233934890a05c5e5370a1437f9f21e37e61ca97e3",
+    "MANUAL-175.unsigned.shortcut": "e02ab29522da9a658f0c2565c1fcc9fbd8a4b81ebd07236c10edcc2fd364f410"
+  },
+  "phase": "qa-manual175-nextbatch-01",
+  "status": "PREPARED_NOT_RUN",
+  "runnerSHA256": "766118470565ed10f0703a4ef37f12d375b97ed677edd3979b4cd7343720dec0",
+  "promptDriverSHA256": "f775823989e4d86ab021560f8be92d8e286a841fbf36dfc3ac1b89aa0aaf398e",
+  "sourceChange": "Next known uncommitted English entry only. Exact prior committed receipt/files/state preserved; original current checkpoint includes4271. Original native175/product unchanged. Newly observed3-note/3-text ACK sharing and final one-text ACK output validated against current stored receipt with original Date encoding; max11/per-window/deadlines retained.",
+  "priorPhysicalClosureSHA256": "e073b0f758ef34c89c7b6c0244c83ae0a96516c3a380ab43810529a65907cf3f",
+  "priorReconciliationSHA256": "403ce56bd308acb3f3d1cd1ff5d5c86d49c7b59aca8d24e741a39debd59c2157",
+  "priorSessionSHA256": "5d8507c8f9673bb1896cacddb0e11bac2e8fc010978227fa7d9241dc4e9d2949",
+  "priorStateSHA256": "cbd2f82526a27090aedba945c361db945c0d6bb75fe22718736b54cdd48084f3",
+  "before": {
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "leaseEpoch": 7,
+    "batchNumber": 4,
+    "status": "waitingNext",
+    "claim": null,
+    "committed": [
+      "legacy:2a90802aa38dcc27bb50ed8d6ca584aa60795ec7c9568d1f088ccfa5f4870724"
+    ],
+    "receiptIDs": [
+      "4271B593-FE94-446A-9F10-0C3A02F7FBEC"
+    ],
+    "lastReceiptID": "4271B593-FE94-446A-9F10-0C3A02F7FBEC",
+    "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+    "preservedFiles": [
+      {
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 03 PDF.md",
+        "bytes": 1343,
+        "sha256": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa"
+      },
+      {
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/6c8295e2c6b3d9b7-0001-fixture.pdf",
+        "bytes": 677,
+        "sha256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad"
+      },
+      {
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/a524cbae9f6d8d00-source.webarchive",
+        "bytes": 2900,
+        "sha256": "a524cbae9f6d8d00a3344f3c0534648afab7e1b4e262910f25772f4c2a3d8787"
+      }
+    ],
+    "configuration": {
+      "configuration": {
+        "sourceName": "",
+        "managedDestinationName": "Apple Notes",
+        "lastSync": 818675568.301109,
+        "destinationIdentifiers": {
+          "/users/m1/library/application support/com.davidpovarsky.notebookhebrew.qa.d2f85ca0/imported notes/apple notes": "edd324e7-2d29-453a-8f02-740d0aff92e7"
+        },
+        "automatically": false,
+        "enabled": true,
+        "identifier": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+        "destinationName": "Apple Notes"
+      },
+      "direction": "importOnly",
+      "batchSize": 1
+    }
+  },
+  "nextItem": {
+    "createdAt": "2026-12-10T16:29:09Z",
+    "folder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "modifiedAt": "2026-12-10T16:29:09Z",
+    "title": "NBQ edd324e7 01 English table"
+  },
+  "nextSourceID": "legacy:7f41b7610ba9b868ba8989460d863174bbe3464da2cba07341e851698da18d49",
+  "nextExportBasename": "nsync-090b50ba9726a8869a42a7c415b197de7d1386d6328413422719ec526e9c3a17",
+  "selectionIndex": "Use actual original SDK claim.selection integer within the three-element request array; do not equate this ordinal to canonical manifest position. Original175 uses the same Find Notes array for metadata and native archive selection.",
+  "expectedAfter": {
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "leaseEpoch": 8,
+    "batchNumber": 5,
+    "status": "waitingNext",
+    "claim": null,
+    "committedCount": 2,
+    "oldReceiptUnchanged": "4271B593-FE94-446A-9F10-0C3A02F7FBEC",
+    "newReceiptCreated": 1,
+    "outgoingChanges": 0,
+    "normalNativeCLIExit": 0,
+    "nonemptyExactACKOutput": true
+  },
+  "knownPermissionScope": "Exact actual run-actions variants;3notes+checkpoint;3notes+prepare+checkpoint;3notes+prepare+checkpoint+currentstoredACK; one currentACK to this owned CLI output. NoAlwaysAllow, no new data/app/recipient.",
+  "diff": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-nextbatch01-preparation/NEXT-ENGLISH-CONTINUATION.diff",
+    "sha256": "aaa600a25ed95b076f441dd02b664f5824ab71ebf5806137d8cde2eceae06ce5",
+    "bytes": 29985
+  },
+  "retainedPayloadVerification": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-nextbatch01-preparation/RETAINED-ACTUAL-PAYLOAD-VERIFICATION.json",
+    "sha256": "9cad4ddcc6ef175a18c13c5dfe9cf48ba91f8b24b7c953598afa7b08477d20df",
+    "bytes": 1627
+  },
+  "unchangedBoundaries": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-nextbatch01-preparation/UNCHANGED-BOUNDARY-CHECK.json",
+    "sha256": "ca1b274951c55681f2f283059e4e9ed3b4990fa62d34155a2ca5302903de0c44",
+    "bytes": 702
+  },
+  "noAutomaticSuccessor": true,
+  "noRecoveryOrCommittedPDFReplay": true
+}
