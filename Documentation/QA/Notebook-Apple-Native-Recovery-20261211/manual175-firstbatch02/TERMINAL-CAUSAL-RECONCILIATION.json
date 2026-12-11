@@ -1,0 +1,107 @@
+{
+  "atUTC": "2026-12-11T05:05:17.206717+00:00",
+  "classification": "CANCELLED_AT_FIRST_QA_CHECKPOINT_BEFORE_PREPARE_NO_SYNC_STATE",
+  "nativeInvocations": 1,
+  "nativeExitCode": -15,
+  "providerExitCode": 0,
+  "originalResultReason": "OBSERVER_OR_ENTRY_ERROR_UNCERTAIN",
+  "runResultSHA256": "7945e7454e0a44d6201501a7765a8523d7cae122f9e1ff128234f63dbfffbe11",
+  "controllerErrorPrefix": "AssertionError({'pid': 33231, 'exitCode': -15, 'timedOut': True, 'stdout': ' ",
+  "physicalSHA256": "905aec3ff04c42518198eca25f3ede5b3dffe0c3e9149cebbec34faa5f652a9a",
+  "durableAbsenceSHA256": "ddfa98e87863ccf88dd9e7e695545a2603d183fa140ec7704dd2822b32a2053d",
+  "rawLogSHA256": "4f758f844c91800f4c05608d499d90f2accbba6dfe9d5db1d84cf873df897804",
+  "rawLogBytes": 2147474,
+  "diagnosticOriginal2MiBGuard": "FAILED; raw was retained unchanged, only existing file inspected, no repeated log query",
+  "actualQAActionStarts": 1,
+  "firstQAActionObject": "0x79d184c500",
+  "firstQAActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+  "firstQAActionPositionByIndependentCurrent175Review": 43,
+  "firstQAAction": "checkpointSync",
+  "laterPrepareCommitOrNotesWriteActionRunsObserved": false,
+  "workflowCancellationAtUTC": "2026-12-11T04:58:57.910823+00:00",
+  "workflowCompletionAtUTC": "2026-12-11T04:58:57.911136+00:00",
+  "permissionResponses": 0,
+  "actualPromptText": "Allow “Notebook QA edd324e7 scoped manual v2” to run actions from “Notebook”?",
+  "promptObservationSHA256": "7828458159d1cd76a071b2bfabb35165ed49a2fc8fcb261822541ad7e3864042",
+  "promptImageSHA256": "791e36764df53009abf2143df87fb9e7c15d1c3b1b4485553057d8cda1d458fc",
+  "helperAssumptionFailed": "Visible QA suffix was an operator precondition; actual generic Notebook display failed it. This is not a user requirement or proof of production routing.",
+  "rootNarrowIdentityDecision": "Current F604 all11 QA outer+descriptor bindings, exact live signedQA app PID/path/source and actual runtime QA action are stronger target evidence than localized display. Peer source-only review requested before any separate next admission.",
+  "sampleCount": 84,
+  "allSamplesOwnedRootsAbsent": true,
+  "configurationExactlyUnchanged": true,
+  "noACKClaim": true,
+  "noReplayResetOrAutomaticSuccessor": true,
+  "selectedRawEvents": [
+    {
+      "rawIndex": 441,
+      "timestamp": "2026-12-11 05:57:59.843086+0100",
+      "processID": 32731,
+      "category": "RunningLifecycle",
+      "eventMessage": "Starting shortcut run: <WFWorkflow: 0x79d146d880, name: Notebook QA edd324e7 scoped manual v2, actions: 175>, request: <WFWorkflowRunRequest: 0x79d0e614a0, runSource: commandline, input: yes, presentationMode: Persistent, output behavior: Implicit (Return the output of the last action run), automationType: (null), allowsHandoff: no, allowsDialogNotifications: yes>"
+    },
+    {
+      "rawIndex": 1221,
+      "timestamp": "2026-12-11 05:58:00.572034+0100",
+      "processID": 32731,
+      "category": "WorkflowExecution",
+      "eventMessage": "-[WFWorkflowController prepareToRunAction:withInput:completionHandler:] Preparing to run action: <WFLinkAction: 0x79d184c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, with input: (null)"
+    },
+    {
+      "rawIndex": 1222,
+      "timestamp": "2026-12-11 05:58:00.572079+0100",
+      "processID": 32731,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x79d184c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 1223,
+      "timestamp": "2026-12-11 05:58:00.572298+0100",
+      "processID": 32731,
+      "category": "WorkflowExecution",
+      "eventMessage": "-[WFAction runWithInput:userInterface:runningDelegate:variableSource:workQueue:completionHandler:] Action <WFLinkAction: 0x79d184c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent> started running"
+    },
+    {
+      "rawIndex": 1226,
+      "timestamp": "2026-12-11 05:58:00.572390+0100",
+      "processID": 32731,
+      "category": "WorkflowExecution",
+      "eventMessage": "-[WFAction processParameterStates:withInput:skippingHiddenParameters:askForValuesIfNecessary:workQueue:completionHandler:] Action <WFLinkAction: 0x79d184c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent> started processing parameter states: <private>, input: (null)"
+    },
+    {
+      "rawIndex": 1227,
+      "timestamp": "2026-12-11 05:58:00.572454+0100",
+      "processID": 32731,
+      "category": "WorkflowExecution",
+      "eventMessage": "-[WFAction processParameterStates:withInput:skippingHiddenParameters:askForValuesIfNecessary:workQueue:completionHandler:]_block_invoke Action <WFLinkAction: 0x79d184c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent> finished processing parameter states. Values: <private>"
+    },
+    {
+      "rawIndex": 1417,
+      "timestamp": "2026-12-11 05:58:57.909357+0100",
+      "processID": 32731,
+      "category": "WorkflowExecution",
+      "eventMessage": "-[WFAction runWithInput:userInterface:runningDelegate:variableSource:workQueue:completionHandler:]_block_invoke Action <WFLinkAction: 0x79d184c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent> finished with error {domain: NSCocoaErrorDomain, code: 3072}. Error Domain=NSCocoaErrorDomain Code=3072"
+    },
+    {
+      "rawIndex": 1418,
+      "timestamp": "2026-12-11 05:58:57.910646+0100",
+      "processID": 32731,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x79d184c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: true, output: <private>."
+    },
+    {
+      "rawIndex": 1419,
+      "timestamp": "2026-12-11 05:58:57.910823+0100",
+      "processID": 32731,
+      "category": "RunningLifecycle",
+      "eventMessage": "Shortcut <private> was cancelled."
+    },
+    {
+      "rawIndex": 1421,
+      "timestamp": "2026-12-11 05:58:57.911136+0100",
+      "processID": 32731,
+      "category": "XPCRunner",
+      "eventMessage": "-[WFBackgroundShortcutRunner callWorkflowRunningCompletionBlockWithResult:] Workflow Did Finish: Calling Completion Block"
+    }
+  ],
+  "fullRawRetention": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-firstbatch02"
+}
