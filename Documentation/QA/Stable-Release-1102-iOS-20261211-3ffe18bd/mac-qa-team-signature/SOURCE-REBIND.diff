@@ -1,0 +1,34 @@
+--- original811cb/sign-qa-copy.py
++++ 1102/sign-qa-copy.prepared.py
+@@ -1,11 +1,11 @@
+ import os, pathlib, json, plistlib, subprocess, hashlib, datetime, time, signal, stat, re, resource
+-ROOT=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0')
+-SRC=ROOT/'mac-qa-artifact-from-mac2-01/verified/Notebook.app'
+-OUT=ROOT/'qa-team-signature-01'
++ROOT=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd')
++SRC=None  # Bind only the actual qualified1102 build app path before sealing this source.
++OUT=ROOT/'mac-qa-team-signature-01'
+ APP=OUT/'Notebook.app'
+ BUNDLE='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ TEAM='NA6HPWARQ2'
+-SOURCE='f0b1de974750e5430bdfc747a3568e60aaba4f57'
++SOURCE='57f8ff693807700e6dc9f177a845c5f1ebc38a91'
+ KEYCHAIN='/Users/m1/Library/Keychains/apple-signing.keychain-db'
+ def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(p):
+@@ -39,13 +39,13 @@
+ assert free>=8*1024**3+192*1024**2 and pressure<4 and pct>=28,(free,pressure,pct)
+ assert SRC.is_dir() and not APP.exists() and not (OUT/'RESULT.json').exists()
+ info=plistlib.loads((SRC/'Contents/Info.plist').read_bytes())
+-assert info['CFBundleIdentifier']==BUNDLE and str(info['CFBundleVersion'])=='2026120702'
++assert info['CFBundleIdentifier']==BUNDLE and str(info['CFBundleVersion'])=='2026121102'
+ valid,_=call(['/usr/bin/security','find-identity','-v','-p','codesigning',KEYCHAIN])
+ assert identity.lower() in valid.lower() and TEAM in valid and 'Apple Distribution' in valid
+ call(['/usr/bin/codesign','--verify','--deep','--strict','--verbose=2',str(SRC)])
+ before=inventory(SRC)
+ OUT.mkdir(exist_ok=True)
+-record={'schema':1,'startedAt':now(),'controllerPID':os.getpid(),'sourceSHA':SOURCE,'sourceApp':str(SRC),'outputApp':str(APP),'bundleIdentifier':BUNDLE,'version':'1.5.2/2026120702','expectedTeamIdentifier':TEAM,'signingIdentityKind':'existing authorized Apple Distribution','keychainChanged':False,'profilesChanged':False,'productOrSDKSourceChanged':False,'appLaunched':False,'admission':{'freeBytes':free,'pressure':pressure,'freeMemoryPercent':pct,'newDiskForecast':201326592,'rssForecast':268435456},'sourceInventoryBefore':before,'commands':[]}
++record={'schema':1,'startedAt':now(),'controllerPID':os.getpid(),'sourceSHA':SOURCE,'sourceApp':str(SRC),'outputApp':str(APP),'bundleIdentifier':BUNDLE,'version':'1.5.2/2026121102','expectedTeamIdentifier':TEAM,'signingIdentityKind':'existing authorized Apple Distribution','keychainChanged':False,'profilesChanged':False,'productOrSDKSourceChanged':False,'appLaunched':False,'admission':{'freeBytes':free,'pressure':pressure,'freeMemoryPercent':pct,'newDiskForecast':201326592,'rssForecast':268435456},'sourceInventoryBefore':before,'commands':[]}
+ (OUT/'START.json').write_text(json.dumps(record,indent=2)+'\n')
+ started=time.monotonic()
+ try:
