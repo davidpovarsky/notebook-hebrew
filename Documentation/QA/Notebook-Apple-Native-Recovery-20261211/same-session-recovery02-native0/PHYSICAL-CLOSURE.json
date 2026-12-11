@@ -1,0 +1,45 @@
+{
+  "atUTC": "2026-12-11T08:10:14.419953+00:00",
+  "closed": true,
+  "providerController": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-run-02/PROVIDER-CONTROLLER-TERMINAL.json",
+    "sha256": "4653abe2658f31cf09c63d2941e82c8fbb5fbbff2abe6644fe0b5ff1c655cac9"
+  },
+  "providerObserver": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-run-02/PROVIDER-OBSERVER-TERMINAL.json",
+    "sha256": "926bf8a43ba978869d9fa0b658d6dab7f5a24a08fcfef7a5f71a9abefdbb818b"
+  },
+  "providerTerminationConfirmed": true,
+  "controllerStoppedBeforeAnyRecordedNativePID": true,
+  "observerStoppedBeforeItsNativeObserverEntryAndWithoutChildLaunch": true,
+  "exactControllerScript": "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f57aaf7b038646e3855c4e6796311d8b/script.py",
+  "observations": [
+    {
+      "atUTC": "2026-12-11T08:10:12.263629+00:00",
+      "exactControllerScriptMatches": []
+    },
+    {
+      "atUTC": "2026-12-11T08:10:13.977419+00:00",
+      "exactControllerScriptMatches": []
+    }
+  ],
+  "absentPaths": {
+    "APP-LAUNCH-INTENT.json": true,
+    "APP-LAUNCH-RESULT.json": true,
+    "APP-PROCESS.json": true,
+    "ONE-RUN-INTENT.json": true,
+    "RUN-PROCESS.json": true,
+    "RUN-RESULT.json": true,
+    "CLI-OUTPUT.txt": true,
+    "CONSENT-STATE.json": true
+  },
+  "durableReadback": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-run-02/NATIVE-ZERO-DURABLE-READBACK.json",
+    "sha256": "4534313f36509cfaa302b6b52891522c1542927791e611c81a435f736139a056",
+    "bytes": 1631
+  },
+  "firstExternalObserverFailure": "Read-only global ps command timed out under original3s; provider returned1 and no product action. Corrected observation uses bounded exact-path pgrep without signal or timeout increase.",
+  "noSignalsSent": true,
+  "returnedNativeGUI": true,
+  "noAutomaticRetry": true
+}
