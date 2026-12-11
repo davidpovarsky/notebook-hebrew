@@ -1,0 +1,37 @@
+{
+  "schema": "NotebookIOSQA.SourceReview.v1",
+  "recordedAt": "2026-12-11T03:34:53.935725+00:00",
+  "reviewer": "/root/native_quality",
+  "owner": "/root/asana_quality_storage",
+  "verdict": "PASS_AS_PREPARATION",
+  "reviewedFilesSHA256": {
+    "ui4_continuation.py": "b5b7bc5ca65b0b634f5134a7bcc6ad31b18c8961e8ffa1af0d7156ebe7aa2299",
+    "PLAN.ui.continuation02.prepared.json": "179d92a3ea9afbfe17c6c4d9eafd29c9286ac6216952b0784a45e19da83ae035",
+    "UI4-CONTINUATION.diff": "e5415d6bd125b3c7592e8106c7f2be9fe286cf749cf1920186ffe303722834fd"
+  },
+  "baselineControllerSHA256": "12c37f84e836d9a1b3308230fed78ba1836ed84e173ae14fb609a0c736119c8a",
+  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+  "resolvedFindings": [
+    "Bind the reused device.plist runtime and deviceType to the plan.",
+    "Parse and SHA256 the same captured preference bytes."
+  ],
+  "reviewerEvidence": "Direct GCP read; inverse substitution restored the previously reviewed e4b1744a controller and 8f00f154 plan exactly. No unrelated source delta.",
+  "preserved": [
+    "Four original selectors, bodies and assertions",
+    "1500-second whole phase, 1080-second UI command, 240-second boot and 240/300-second per-test bounds",
+    "Original observer, frozen source and product identity",
+    "Actual English language-family observation before and after boot; external-app locale is not guaranteed by XCTest flags",
+    "Receipt-bound reuse of the same owned, previously booted, never-Notebook-installed and never-tested device",
+    "Unknown effect of the prior timed-out defaults write"
+  ],
+  "reviewWasSourceOnly": true,
+  "testsExecutedByReview": 0,
+  "macCommandsByReview": 0,
+  "nativeAdmitted": false,
+  "nativeRun": false,
+  "remaining": [
+    "Fresh root resource/peer admission",
+    "Actual four-case result and external physical closure",
+    "Unknown whole-simulator memory attribution remains qualified"
+  ]
+}
