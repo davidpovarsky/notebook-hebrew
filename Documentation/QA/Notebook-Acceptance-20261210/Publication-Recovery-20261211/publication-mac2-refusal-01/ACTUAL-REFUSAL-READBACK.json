@@ -1,0 +1,15 @@
+{
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f9ad5ce0396d46f1999c843389116bf3/notebook-publication-refusal-receipt.py"
+  ],
+  "cwd": null,
+  "duration": 0.08,
+  "interpreter": "python3",
+  "ok": true,
+  "output": "{\"at\": \"2026-12-11T09:11:20.008492+00:00\", \"refusalPath\": \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/publication-source-01/REFUSAL-79de283c8c6a.json\", \"refusalSHA256\": \"f1fc6e6151752aac9f5b1aa3daa5efa8ac9d7ed1d58e82b557dcd1a7c751e587\", \"refusal\": {\"automaticRetry\": false, \"budgetsReleased\": false, \"commandGroupClosure\": [{\"at\": \"2026-12-11T09:08:08.634171+00:00\", \"available\": true, \"observations\": [], \"rows\": [], \"rssBytes\": 0}, {\"at\": \"2026-12-11T09:08:13.692035+00:00\", \"available\": true, \"observations\": [], \"rows\": [], \"rssBytes\": 0}], \"commandGroups\": [], \"controllerPGID\": 42147, \"controllerPID\": 42168, \"diskObservationScope\": \"Owned publication evidence, staged envelope and newly written original logs; global free-space reserve monitored separately\", \"endedAt\": \"2026-12-11T09:08:13.692090+00:00\", \"error\": \"TimeoutExpired: Command '['/usr/bin/sudo', '-n', '-H', '-u', 'm1', '/usr/bin/env', 'GIT_OPTIONAL_LOCKS=0', 'GIT_TERMINAL_PROMPT=0', '/usr/bin/git', '-C', '/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source', 'rev-parse', 'HEAD']' timed out after 5 seconds\", \"externalControllerClosureRequired\": true, \"observedPIDs\": [42168], \"outcome\": \"REFUSED_BEFORE_PUBLICATION\", \"peakObservedOwnedRSSBytes\": 0, \"publicationAttempted\": false, \"rssScope\": \"Owned command groups and controller peak; no attribution of shared services\", \"schema\": \"NotebookOriginalPublicationResult.v1\", \"sourceSHA\": \"6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9\", \"startedAt\": \"2026-12-11T09:07:53.946503+00:00\", \"testFlightVerified\": false, \"uploadState\": \"NOT_INVOKED\"}, \"publicationEvidenceExists\": false, \"newOriginalFiles\": [{\"path\": \"/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/altool-validate-r1.log\", \"lexists\": false}, {\"path\": \"/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/altool-upload-r1.log\", \"lexists\": false}, {\"path\": \"/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/export-ipa-r2-bundle-localization.json\", \"lexists\": false}]}",
+  "returncode": 0,
+  "sudo": true
+}

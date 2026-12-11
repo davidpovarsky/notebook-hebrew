@@ -1,0 +1,92 @@
+{
+  "automaticRetry": false,
+  "budgetsReleased": false,
+  "commandGroupClosure": [
+    {
+      "at": "2026-12-11T09:17:45.436330+00:00",
+      "available": true,
+      "observations": [
+        {
+          "absenceEvidence": "killpg(signal=0): ESRCH",
+          "at": "2026-12-11T09:17:45.436301+00:00",
+          "attempts": 1,
+          "available": true,
+          "pgid": 1643,
+          "rows": [],
+          "rssBytes": 0
+        }
+      ],
+      "rows": [],
+      "rssBytes": 0
+    },
+    {
+      "at": "2026-12-11T09:17:50.446626+00:00",
+      "available": true,
+      "observations": [
+        {
+          "absenceEvidence": "killpg(signal=0): ESRCH",
+          "at": "2026-12-11T09:17:50.446563+00:00",
+          "attempts": 1,
+          "available": true,
+          "pgid": 1643,
+          "rows": [],
+          "rssBytes": 0
+        }
+      ],
+      "rows": [],
+      "rssBytes": 0
+    }
+  ],
+  "commandGroups": [
+    1643
+  ],
+  "commandPGID": 1643,
+  "commandPID": 1643,
+  "controllerPGID": 1617,
+  "controllerPID": 1626,
+  "diskObservationScope": "Owned publication evidence, staged envelope and newly written original logs; global free-space reserve monitored separately",
+  "endedAt": "2026-12-11T09:17:50.446643+00:00",
+  "externalControllerClosureRequired": true,
+  "finalOwnedNewFilesAllocatedBytes": 495616,
+  "ipaBytes": 38558004,
+  "ipaSHA256": "e5bbf058427080f2a2d3dc261e082b36f22ebf879ca79169381c779c96a3d616",
+  "observedPIDs": [
+    1626,
+    1643,
+    1649,
+    1676,
+    1680,
+    1686,
+    1699,
+    2506
+  ],
+  "originalCommandExitCode": 0,
+  "originalLogs": [
+    {
+      "bytes": 666,
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/altool-validate-r1.log",
+      "sha256": "1213e55b6e1f92686f4de018139a6070a77e0bdecd3107101f6190859a1f75ef"
+    },
+    {
+      "bytes": 920,
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/altool-upload-r1.log",
+      "sha256": "62e5b34d56864731783e11c54b52f222442e83b8d5fa277c5db93da0479aa192"
+    },
+    {
+      "bytes": 12313,
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/export-ipa-r2-bundle-localization.json",
+      "sha256": "539ac2657a3ad97b4b86286154d5e77e69a8775b77f8abbcf51ab21d70921bb6"
+    }
+  ],
+  "outcome": "PASS_ORIGINAL_VALIDATION_UPLOAD_COMMAND",
+  "peakObservedOwnedRSSBytes": 153518080,
+  "publicationAttempted": true,
+  "resourceSamplesSHA256": "27f2167cb5e1a38c6bf3fb4bfb82955fda3306260e4b559df02d7b6093dde143",
+  "rssScope": "Owned command groups and controller peak; no attribution of shared services",
+  "schema": "NotebookOriginalPublicationResult.v1",
+  "sourceSHA": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9",
+  "sourceUnchanged": true,
+  "startedAt": "2026-12-11T09:14:00.817906+00:00",
+  "testFlightVerified": false,
+  "uploadState": "UPLOAD_TOOL_SUCCEEDED_PENDING_ASC_POSTCHECK"
+}
