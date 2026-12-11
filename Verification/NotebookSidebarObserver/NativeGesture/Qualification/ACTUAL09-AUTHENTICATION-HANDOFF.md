@@ -12,4 +12,4 @@ No credential field value was read. No password search, input, authorization-dat
 
 The installed system is macOS 27.0 build 26A428. Apple’s [Xcode 13 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-13-release-notes.md) describe normal authenticated automation with an eight-hour authorization cache; that historical duration has not been independently verified on this installed OS. Apple’s [macOS 27.3 release notes](https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes.md) describe a newer change to the separate persistent command, not a reason to bypass this prompt.
 
-The exact machine-readable handoff, immutable failed result, physical closure, and all 24 restored raw files are adjacent to this page.
+The sanitized machine-readable handoff and fresh-restore proof are alongside this page. The private immutable failed result, physical closure, and all 24 restored raw files are retained at `/mnt/development/projects/evidence/notebook-sidebar-recovery-5d1c1ec6/mac1-observation-09/restored`; raw diagnostic logs are not published to GitHub.
