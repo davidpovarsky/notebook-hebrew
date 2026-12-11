@@ -1,0 +1,106 @@
+{
+  "controllerPid": 85385,
+  "at": "2026-12-11T03:25:41.113602+00:00",
+  "source": "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz",
+  "bytes": 1451827,
+  "sha256": "804e9915212aef76dde497306d168679c83cc43a5fc1b00947b9364a9f53fec9",
+  "ownMaxBytes": 268435456,
+  "nativeActions": 0,
+  "originalsDeleted": false,
+  "steps": [
+    {
+      "name": "put",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/Sidebar-Mac1-Observations-02-04",
+        "--source",
+        "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz"
+      ],
+      "startedAt": "2026-12-11T03:25:41.155324+00:00",
+      "pid": 85406,
+      "pgid": 85406,
+      "peakRssBytes": 98140160,
+      "exitCode": 0,
+      "endedAt": "2026-12-11T03:25:51.457805+00:00",
+      "stdout": "{\"schema\": 1, \"at\": \"2026-12-11T03:25:50.917831+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz\", \"remote\": \"dev_archive_crypt:evidence/Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/Sidebar-Mac1-Observations-02-04/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz\", \"bytes\": 1451827, \"sha256\": \"804e9915212aef76dde497306d168679c83cc43a5fc1b00947b9364a9f53fec9\", \"local_deleted\": false}\n",
+      "stderr": "2026/12/11 04:25:41 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/11 04:25:46 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+    },
+    {
+      "name": "get",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "get",
+        "--remote",
+        "dev_archive_crypt:evidence/Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/Sidebar-Mac1-Observations-02-04/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz",
+        "--sha256",
+        "804e9915212aef76dde497306d168679c83cc43a5fc1b00947b9364a9f53fec9",
+        "--dest",
+        "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/archive-restore-02-04-41a80b3/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz"
+      ],
+      "startedAt": "2026-12-11T03:25:51.470869+00:00",
+      "pid": 85754,
+      "pgid": 85754,
+      "peakRssBytes": 93487104,
+      "exitCode": 0,
+      "endedAt": "2026-12-11T03:25:55.315578+00:00",
+      "stdout": "{\"schema\": 1, \"at\": \"2026-12-11T03:25:55.292178+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/Sidebar-Mac1-Observations-02-04/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz\", \"destination\": \"/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/archive-restore-02-04-41a80b3/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz\", \"bytes\": 1451827, \"sha256\": \"804e9915212aef76dde497306d168679c83cc43a5fc1b00947b9364a9f53fec9\"}\n",
+      "stderr": "2026/12/11 04:25:51 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+    }
+  ],
+  "contract": "own metadata 0.25 GiB; preserve foreign compiler 3 GiB, other peers 2 GiB, OS 1 GiB; no GUI",
+  "entry": {
+    "at": "2026-12-11T03:25:41.135668+00:00",
+    "freeDiskBytes": 18646228992,
+    "availableRamBytes": 9792525434,
+    "pressure": 1
+  },
+  "put": {
+    "schema": 1,
+    "at": "2026-12-11T03:25:50.917831+00:00",
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz",
+    "remote": "dev_archive_crypt:evidence/Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/Sidebar-Mac1-Observations-02-04/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz",
+    "bytes": 1451827,
+    "sha256": "804e9915212aef76dde497306d168679c83cc43a5fc1b00947b9364a9f53fec9",
+    "local_deleted": false
+  },
+  "get": {
+    "schema": 1,
+    "at": "2026-12-11T03:25:55.292178+00:00",
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "status": "VERIFIED_RESTORE_OK",
+    "remote": "dev_archive_crypt:evidence/Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/Sidebar-Mac1-Observations-02-04/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz",
+    "destination": "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/archive-restore-02-04-41a80b3/SIDEBAR-MAC1-OBSERVATIONS-02-04-41a80b3.tar.gz",
+    "bytes": 1451827,
+    "sha256": "804e9915212aef76dde497306d168679c83cc43a5fc1b00947b9364a9f53fec9"
+  },
+  "status": "VERIFIED_PUT_AND_INDEPENDENT_RESTORE",
+  "closure": [
+    {
+      "at": "2026-12-11T03:25:55.349132+00:00",
+      "ownedPidsAndGroups": [
+        85406,
+        85754
+      ],
+      "remaining": []
+    },
+    {
+      "at": "2026-12-11T03:25:56.433905+00:00",
+      "ownedPidsAndGroups": [
+        85406,
+        85754
+      ],
+      "remaining": []
+    }
+  ],
+  "physicallyClosed": true,
+  "originalStillExact": true,
+  "endedAt": "2026-12-11T03:25:56.434844+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-11T03:28:19.142192+00:00",
+  "status": "SOURCE_CANDIDATE_NOT_NATIVE_QUALIFIED",
+  "priorCommonSHA256": "cf88b59cd7268376537b6a853b33c922b7524bb284e03b1f848a7116ed703846",
+  "candidateCommonSHA256": "8254245a6c2a5d3de15fa6d0e7c0359ebac3b0a8e1dc6586f4aeb8a29be18460",
+  "diffSHA256": "d900c00e8e0cc035ae6157acef9f98ea79aaba2c664a16e99851f69a19cb1d8f",
+  "basis": "native04 exact body and focus succeeded; original one wheel returned but geometry and image did not move; native posting permission already true",
+  "scope": "only wheel_child: one public PID-bound MouseMoved prelude before the same one original wheel; no GUI dispatched during source work",
+  "unchanged": [
+    "source f0b1de9 and frozen app",
+    "original test sequence and actual movement assertion",
+    "amounts +8/-8 and line unit1",
+    "exact point derived from native window/clip geometry",
+    "PID birth checks (additional check before wheel)",
+    "one-shot dispatch/no replay",
+    "6s child and330s whole deadline",
+    "native body/window guards",
+    "original locks and resource caps"
+  ],
+  "extraGuards": [
+    "readonly posting preflight, no permission request",
+    "allocate both native inputs before posting either",
+    "read real global cursor before/after each post and refuse if changed",
+    "release own event allocations on all paths"
+  ],
+  "limits": [
+    "MouseMoved routing benefit is a bounded experiment, not proved by public API declaration",
+    "Returned void post is not evidence of delivery",
+    "Immediate cursor equality is only sampled evidence, not guarantee of no transient/global effect",
+    "No native acceptance unless original actual movement and remaining sequence pass"
+  ],
+  "forbidden": [
+    "global CGEventPost",
+    "cursor warp",
+    "private APIs",
+    "window-number override",
+    "direct clip scrolling",
+    "repeat uncertain input"
+  ],
+  "primarySources": [
+    "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/EventOverview/EventArchitecture/EventArchitecture.html",
+    "https://developer.apple.com/documentation/coregraphics/cgevent/posttopid(_:).md"
+  ]
+}
