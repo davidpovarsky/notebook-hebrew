@@ -1,0 +1,386 @@
+--- accepted-warm/RUNNER.py
++++ qa-s07-new-ui-copy-01/RUNNER.py
+@@ -3,7 +3,7 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-managed-notes-ui-warm-01'
++E=B/'notes-evidence/qa-s07-new-ui-copy-01'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+@@ -52,7 +52,7 @@
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-managed-notes-ui-warm-01' and admission['authorizedByRoot'] is True
++assert admission['phase']=='qa-s07-new-ui-copy-01' and admission['authorizedByRoot'] is True
+ assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+@@ -70,30 +70,14 @@
+ assert type(pref['AppleNotesSync.batchSize.v2']) is int and pref['AppleNotesSync.batchSize.v2']==1
+ assert not running()
+ plan=json.loads((E/'UI-PLAN.json').read_text())
+-def preserved_notes():
+- fd=os.open(str(ledger/'sync.lock'),os.O_RDONLY|os.O_NOFOLLOW)
+- try:
+-  import fcntl
+-  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-  actual={}
+-  for n,h in plan['protectedState'].items():
+-   p=ledger/n;assert not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==h,n
+-   actual[n]=h
+-  current=[]
+-  for p in sorted((managed/'Apple Notes').rglob('*')):
+-   assert not p.is_symlink(),str(p)
+-   if p.is_file():current.append({'name':str(p.relative_to(managed/'Apple Notes')),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+-  assert current==plan['managedFiles'],'Managed content changed'
+-  assert all(not os.path.lexists(ledger/n)for n in ['pending.json','entry-window.json'])
+-  pref=plistlib.loads(checked(pre+['/usr/bin/defaults','export',BID,'-'],4).encode())
+-  configuration={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}
+-  assert configuration==plan['configuration'],'Sync configuration changed'
+-  return {'atUTC':now(),'sessionState':actual,'managedFiles':current,'configuration':configuration,'existingLockReadOnly':True}
+- finally:os.close(fd)
++stateSource=E/'S07-STATE-FENCES.py'
++assert hashlib.sha256(stateSource.read_bytes()).hexdigest()==plan['stateFencesSHA256']
++stateNS={};exec(compile(stateSource.read_text(),str(stateSource),'exec'),stateNS,stateNS)
++def preserved_notes(initial=False):return stateNS['inspect_s07'](E,plan,checked,initial)
+ assert hashlib.sha256((E/'UI-PLAN.json').read_bytes()).hexdigest()==admission['planSHA256']
+ assert hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()==admission['runnerSHA256']
+ assert admission['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a' and admission['exclusiveNativeGUI'] is True
+-beforeNotes=preserved_notes()
++beforeNotes=preserved_notes(initial=True)
+ save('BEFORE-NOTES-PRESERVATION.json',beforeNotes)
+ baseline=state_bytes();before=capacity()
+ save('FRESH-ADMISSION-OBSERVATION.json',{'atUTC':now(),'capacity':before,'join':admission,'stateBytes':baseline})
+@@ -168,5 +152,5 @@
+  try:
+   notesAfter=preserved_notes();save('AFTER-NOTES-PRESERVATION.json',notesAfter)
+  except Exception as ex:notesPreservationError=repr(ex)
+- save('PHASE-RESULT.json',{'atUTC':now(),'reason':reason,'appPID':pid,'closureTargetPID':closePID,'appAbsent':absent,'closureError':closureError,'actualQAApplications':finalApps,'elapsedSeconds':round(time.monotonic()-start,3),'maxMeasuredAppAndControllerRSSBytes':max((x['measuredAppAndControllerRSSBytes'] for x in observations),default=0),'measurementScope':'Only app and controller sampled; transient helpers covered by separate64MiB forecast, not measured aggregate','phaseRSSForecastBytes':1073741824,'maxObservedOwnStateGrowthBytes':max((x['ownStateGrowthBytes'] for x in observations),default=0),'noShortcutRun':True,'noAppIntentCall':True,'noManualRegistryOrCacheMutation':True,'normalOpenMayUpdateOSRegistration':True,'physicalIndependentClosureStillRequired':True,'resourceReleaseClaim':False,'notesPreservationError':notesPreservationError,'notesPreserved':notesAfter is not None,'uiAcceptance':'EXTERNAL: actual screenshots and native UI observations required; no success inferred from launch.'})
++ save('PHASE-RESULT.json',{'atUTC':now(),'reason':reason,'appPID':pid,'closureTargetPID':closePID,'appAbsent':absent,'closureError':closureError,'actualQAApplications':finalApps,'elapsedSeconds':round(time.monotonic()-start,3),'maxMeasuredAppAndControllerRSSBytes':max((x['measuredAppAndControllerRSSBytes'] for x in observations),default=0),'measurementScope':'Only app and controller sampled; transient helpers covered by separate64MiB forecast, not measured aggregate','phaseRSSForecastBytes':1073741824,'maxObservedOwnStateGrowthBytes':max((x['ownStateGrowthBytes'] for x in observations),default=0),'noShortcutRun':True,'noAppIntentCall':True,'noManualRegistryOrCacheMutation':True,'normalOpenMayUpdateOSRegistration':True,'physicalIndependentClosureStillRequired':True,'resourceReleaseClaim':False,'notesPreservationError':notesPreservationError,'notesPreserved':notesAfter is not None,'uiAcceptance':'EXTERNAL: actual normal UI new-note creation, direction selection and single queue receipt required; no Apple Notes native send or ACK claim.', 'permittedStateDelta':'One original UI enqueue plus direction both; completed session, all existing receipt maps and8managed files remain exact.'})
+ print(json.dumps({'appPID':pid,'appAbsent':absent,'reason':reason,'evidence':str(E)}))
+--- accepted-warm/OBSERVE-OWN-UI.py
++++ qa-s07-new-ui-copy-01/OBSERVE-OWN-UI.py
+@@ -1,7 +1,7 @@
+ # Existing trusted NativeAX/CG observation recipe, bound to one normal QA UI phase.
+ import pathlib,json,hashlib,datetime,time,os,subprocess,signal
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-managed-notes-ui-warm-01','qa-managed-notes-ui-cold-01')
++assert E.name in ('qa-s07-new-ui-copy-01',)
+ P=json.loads((E/'UI-PLAN.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ ad=json.loads((E/'PHASE-ADMISSION.json').read_text())
+ assert ad['phase']==E.name and ad['exclusiveNativeGUI'] is True and ad['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+@@ -49,7 +49,7 @@
+  if role!='AXSecureTextField':
+   if role in ('AXStaticText','AXTextField','AXTextArea','AXButton','AXRow'):row['value']=txt(ax,node,'AXValue')
+   row['document']=txt(ax,node,'AXDocument')
+- for k in ['AXEnabled','AXSelected','AXExpanded','AXDisclosing']:row[k]=boolean(ax,node,k)
++ for k in ['AXEnabled','AXSelected','AXExpanded','AXDisclosing','AXFocused']:row[k]=boolean(ax,node,k)
+  try:row['bounds']=ax.geometry(node)
+  except AssertionError:pass
+  rows.append(row)
+@@ -59,9 +59,16 @@
+   except AssertionError as ex:row['childrenObservationError']=str(ex);xs=[]
+   for i,x in enumerate(xs):scan(ax,x,path+(i,),rows)
+  return rows
+-out=[];observed=[]
++out=[];observed=[];focused=[];fileMenu=[]
+ with NativeAX(axleft)as ax:
+  app=ax.application(PID)
++ try:focused=scan(ax,ax.copy(app,'AXFocusedUIElement'))
++ except AssertionError as ex:focused=[{'observationError':str(ex)}]
++ if globals().get('UI_REQUEST',{}).get('observeFileMenu',False):
++  menu=ax.copy(app,'AXMenuBar')
++  matches=[n for n in ax.array(menu,'AXChildren')if txt(ax,n,'AXTitle')=='File']
++  assert len(matches)==1,'Only the actual own File menu is observed'
++  fileMenu=scan(ax,matches[0])
+  wins=ax.array(app,'AXWindows')
+  for w in own:
+   matches=[]
+@@ -81,7 +88,7 @@
+  run(PRE+['/usr/sbin/screencapture','-x','-o','-l',str(item['CG']['number']),str(p)],3)
+  assert p.stat().st_size<=2097152
+  shots.append({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'windowNumber':item['CG']['number']});os.chown(p,501,20)
+-v={'atUTC':now(),'phase':E.name,'sequence':seq,'appPID':PID,'appPath':str(A),'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'frontmostPID':state['frontmostPID'],'windows':out,'unsettledOwnWindows':observed,'publicOtherWindowGeometry':[w for w in state['windows']if w['pid']!=PID],'screenshots':shots,'observerPID':os.getpid(),'observerPGID':os.getpgrp(),'finishedHelperPIDs':children,'noInput':True,'noContentOrStateChange':True}
++v={'atUTC':now(),'phase':E.name,'sequence':seq,'appPID':PID,'appPath':str(A),'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'frontmostPID':state['frontmostPID'],'windows':out,'focusedAX':focused,'fileMenuAX':fileMenu,'unsettledOwnWindows':observed,'publicOtherWindowGeometry':[w for w in state['windows']if w['pid']!=PID],'screenshots':shots,'observerPID':os.getpid(),'observerPGID':os.getpgrp(),'finishedHelperPIDs':children,'noInput':True,'noContentOrStateChange':True}
+ p=E/('UI-OBSERVATION-%02d.json'%seq)
+ with p.open('x')as f:json.dump(v,f,indent=2,ensure_ascii=False);f.write('\n');f.flush();os.fsync(f.fileno())
+ os.chown(p,501,20)
+@@ -94,4 +101,4 @@
+    if isinstance(z.get('value'),str)and len(z['value'])>1000:z['value']=z['value'][:1000];z['valuePreviewOnly']=True
+    controls.append(z)
+  brief.append({'CG':w['CG'],'AXNodeCount':len(w['AX']),'controls':controls})
+-print(json.dumps({'observation':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sequence':seq,'frontmostPID':state['frontmostPID'],'appPID':PID,'windows':brief,'unsettled':observed,'screenshots':shots,'fullRawAXRetained':True},ensure_ascii=False))
++print(json.dumps({'observation':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sequence':seq,'frontmostPID':state['frontmostPID'],'appPID':PID,'windows':brief,'focusedAX':focused,'fileMenuAX':fileMenu,'unsettled':observed,'screenshots':shots,'fullRawAXRetained':True},ensure_ascii=False))
+--- accepted-warm/UI-INPUT.py
++++ qa-s07-new-ui-copy-01/UI-INPUT.py
+@@ -2,11 +2,18 @@
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0'
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942'
+ # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+-assert req['action'] in ('settings','tabSync','showImported','closeSettings','expandFolder','selectNote')
++ACTIONS=('newNote','typeTitle','typeBody','saveNote','settings','scrollSettings','advanced','directionPicker','chooseBoth','advancedDone','closeSettings','fileMenu','appleNotesMenu','queueCopy','queuedOK')
++assert req['action']in ACTIONS
++assert not any(json.loads(p.read_text())['request']['action']==req['action']for p in E.glob('UI-INPUT-*-INTENT.json')),'No repeated action in this finite new-note phase'
++stateSource=E/'S07-STATE-FENCES.py'
++assert hashlib.sha256(stateSource.read_bytes()).hexdigest()==P['stateFencesSHA256']
++stateNS={};exec(compile(stateSource.read_text(),str(stateSource),'exec'),stateNS,stateNS)
++notes=stateNS['inspect_s07'](E,P,run)
++
+ proof=E/req['observationName'];assert proof.parent==E and proof.name.startswith('UI-OBSERVATION-') and proof.suffix=='.json'
+ assert hashlib.sha256(proof.read_bytes()).hexdigest()==req['observationSHA256']
+ seen=json.loads(proof.read_text());assert seen['phase']==E.name and seen['appPID']==PID and seen['launchProcessSHA256']==hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest()
+@@ -15,7 +22,9 @@
+ w=next(w for w in own if w['number']==req['windowNumber'])
+ previous=[z for z in seen['windows']if z['CG']['number']==w['number']];assert len(previous)==1
+ assert previous[0]['CG']==w,'Observe the settled current own window before input'
+-reviewed=[z for z in previous[0]['AX']if z['path']==req.get('path',[])];assert len(reviewed)==1
++scope=req.get('scope','window');assert scope in ('window','focused','fileMenu')
++recorded=previous[0]['AX']if scope=='window'else seen['focusedAX']if scope=='focused'else seen['fileMenuAX']
++reviewed=[z for z in recorded if z.get('path')==req.get('path',[])];assert len(reviewed)==1
+ sequence=len(list(E.glob('UI-INPUT-*-INTENT.json')))+1;assert sequence<=16
+ def save(n,v):
+  p=E/n
+@@ -28,42 +37,82 @@
+    if ax.geometry(win)==w['bounds']:wins.append(win)
+   except AssertionError:pass
+  assert len(wins)==1 and ax.text(wins[0],'AXRole')=='AXWindow'
+- root=wins[0];node=root
++ root=wins[0]
++ if scope=='window':node=root
++ elif scope=='focused':node=ax.copy(app,'AXFocusedUIElement')
++ else:
++  assert req['action']in('fileMenu','appleNotesMenu','queueCopy')
++  candidates=[n for n in ax.array(ax.copy(app,'AXMenuBar'),'AXChildren')if txt(ax,n,'AXTitle')=='File']
++  assert len(candidates)==1;node=candidates[0]
+  for i in req.get('path',[]):node=ax.array(node,'AXChildren')[i]
+  current=scan(ax,node)[0]
+  for key in ['role','subrole','title','description','identifier','value','bounds']:
+   assert current.get(key)==reviewed[0].get(key),(key,current,reviewed[0])
+  targets=scan(ax,node)
+  textValues=[v for x in targets for k,v in x.items()if k in ('title','description','value')and isinstance(v,str)]
+- if req['action']=='settings':
+-  assert req.get('path',[])==[] and current['role']=='AXWindow'
+- elif req['action']=='tabSync':
+-  assert current['role']in('AXButton','AXRadioButton') and any(v in ('Apple Notes Sync','סנכרון עם Apple Notes')for v in textValues)
+- elif req['action']=='showImported':
+-  assert current['role']=='AXButton' and current['identifier']=='notesSync.showImported' and ax.boolean(node,'AXEnabled')
++ # Every content action is tied to the sole newly created private note, never an imported row.
++ def exact_new_note(require_saved=False):
++  assert len(notes['newLocalFiles'])==1
++  item=notes['newLocalFiles'][0];p=pathlib.Path(P['privateLibrary'])/item['name']
++  assert p.stem==P['newNote']['title']
++  if require_saved:assert p.read_text()==P['newNote']['markdown']
++  return p
++ if req['action']=='newNote':
++  assert scope=='window' and current['role']=='AXButton' and current['description']=='New Note' and ax.boolean(node,'AXEnabled')
++  assert notes['newLocalFiles']==[] and notes['queueOperation']is None and notes['configuration']['direction']=='importOnly'
++  labels=[z.get('value')for z in previous[0]['AX']if z['role']=='AXStaticText']
++  assert 'No Note Open'in labels and 'Notebook Synthetic QA edd324e7'in labels and 'Apple Notes'not in labels
++ elif req['action']=='typeTitle':
++  assert scope=='focused' and current['role']in('AXTextField','AXTextArea') and current['description']=='Title'
++  assert ax.boolean(node,'AXFocused') and len(notes['newLocalFiles'])==1 and notes['newLocalFiles'][0]['bytes']==0
++  assert current['value']==pathlib.PurePosixPath(notes['newLocalFiles'][0]['name']).stem
++  assert notes['queueOperation']is None
++ elif req['action']=='typeBody':
++  exact_new_note()
++  assert scope=='focused' and current['role']=='AXTextArea' and current['description']=='Note' and current['value']==''
++  assert ax.boolean(node,'AXFocused') and notes['queueOperation']is None
++ elif req['action']=='saveNote':
++  exact_new_note()
++  assert current['role']=='AXTextArea' and current['description']=='Note' and current['value']==P['newNote']['markdown']
++  assert ax.boolean(node,'AXFocused') and notes['queueOperation']is None
++ elif req['action']=='settings':
++  exact_new_note(True)
++  assert req.get('path',[])==[] and scope=='window' and current['role']=='AXWindow'
++ elif req['action']=='scrollSettings':
++  assert scope=='window' and current['role']=='AXScrollBar' and txt(ax,node,'AXOrientation')=='AXVerticalOrientation'
++  assert any(z.get('identifier')=='notesSync.advanced'for z in previous[0]['AX'])
++  assert notes['configuration']['direction']=='importOnly'
++ elif req['action']=='advanced':
++  assert current['role']=='AXButton' and current['identifier']=='notesSync.advanced' and ax.boolean(node,'AXEnabled')
++ elif req['action']=='directionPicker':
++  assert current['role']=='AXPopUpButton' and ax.boolean(node,'AXEnabled')
++  assert any(z.get('value')in('Sync direction','Import only')or z.get('description')in('Sync direction','Import only')for z in previous[0]['AX'])
++  assert notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
++ elif req['action']=='chooseBoth':
++  assert current['role']=='AXMenuItem' and current['title']=='Import and send queued changes' and ax.boolean(node,'AXEnabled')
++  assert notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
++ elif req['action']=='advancedDone':
++  assert current['role']=='AXButton' and 'Done'in textValues and ax.boolean(node,'AXEnabled')
++  assert notes['configuration']['direction']=='both' and notes['queueOperation']is None
+  elif req['action']=='closeSettings':
+   assert current['role']=='AXButton' and current['subrole']=='AXCloseButton' and ax.boolean(node,'AXEnabled')
++  assert any(z.get('identifier')=='notesSync.advanced'for z in previous[0]['AX'])
+   closeButton=ax.copy(root,'AXCloseButton')
+   ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+-  assert ax.f.CFEqual(node,closeButton),'Only the actual close button of this own Settings window'
+-  completed=[]
+-  for priorPath in E.glob('UI-INPUT-*-INTENT.json'):
+-   prior=json.loads(priorPath.read_text());priorRequest=prior['request']
+-   if priorRequest['action']=='showImported' and priorRequest['windowNumber']==w['number'] and prior['appPID']==PID:
+-    receiptPath=priorPath.with_name(priorPath.name.replace('-INTENT.json','-RESULT.json'))
+-    if receiptPath.is_file():
+-     receipt=json.loads(receiptPath.read_text())
+-     assert receipt['AXError']==0 and receipt['intent']['path']==str(priorPath) and receipt['intent']['sha256']==hashlib.sha256(priorPath.read_bytes()).hexdigest()
+-     completed.append(str(priorPath))
+-  assert len(completed)==1,'Close only the same Settings window after its single proven Show imported notes action'
+- elif req['action']=='selectNote':
+-  permitted=[pathlib.PurePosixPath(x['name']).stem for x in P['managedFiles']if x['name'].endswith('.md')]
+-  assert current['role']=='AXRow' and req['noteTitle']in permitted and req['noteTitle']in textValues
+-  assert boolean(ax,node,'AXSelected')is not None
+- elif req['action']=='expandFolder':
+-  permitted=['Apple Notes','Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7']
+-  assert current['role']=='AXRow' and req['folderTitle']in permitted and req['folderTitle']in textValues
+-  assert req['attribute']in('AXExpanded','AXDisclosing') and boolean(ax,node,req['attribute'])is False
++  assert ax.f.CFEqual(node,closeButton) and notes['configuration']['direction']=='both'
++ elif req['action']in('fileMenu','appleNotesMenu','queueCopy'):
++  exact_new_note(True)
++  assert scope=='fileMenu' and notes['configuration']['direction']=='both' and notes['queueOperation']is None
++  assert current['title']=={'fileMenu':'File','appleNotesMenu':'Apple Notes','queueCopy':'Create a copy in Apple Notes'}[req['action']]
++  assert current['role']in('AXMenuBarItem','AXMenuItem') and ax.boolean(node,'AXEnabled')
++  body=[z for z in previous[0]['AX']if z['role']=='AXTextArea'and z.get('description')=='Note']
++  assert len(body)==1 and body[0].get('value')==P['newNote']['markdown']
++  assert w['name']==P['newNote']['title'],'The current front document must be the sole new UI note'
++ elif req['action']=='queuedOK':
++  exact_new_note(True)
++  assert notes['queueOperation']is not None and current['role']=='AXButton' and 'OK'in textValues and ax.boolean(node,'AXEnabled')
++  labels=[v for z in previous[0]['AX']for k,v in z.items()if k in('title','description','value')and isinstance(v,str)]
++  assert 'Queued for the next sync.'in labels and 'Apple Notes Sync'in labels
+  # Check the target against all higher visible windows, including an own Settings window; unrelated disjoint windows remain untouched.
+  target=current.get('bounds',w['bounds'])
+  def intersects(a,b):return a['X']<b['X']+b['Width'] and b['X']<a['X']+a['Width'] and a['Y']<b['Y']+b['Height'] and b['Y']<a['Y']+a['Height']
+@@ -72,18 +121,25 @@
+   if z['number']==w['number']:break
+   if intersects(target,z['bounds']):visibleBefore.append(z)
+  assert not visibleBefore,{'targetObscuredBy':visibleBefore}
+- if req['action']in('selectNote','expandFolder'):
+-  attr='AXSelected' if req['action']=='selectNote' else req['attribute']
++ if req['action']not in('fileMenu','appleNotesMenu','queueCopy'):
++  assert target['X']>=w['bounds']['X'] and target['Y']>=w['bounds']['Y'] and target['X']+target['Width']<=w['bounds']['X']+w['bounds']['Width'] and target['Y']+target['Height']<=w['bounds']['Y']+w['bounds']['Height'],'Target must actually be visible inside the own window'
++ if req['action']=='scrollSettings':
+   ax.a.AXUIElementIsAttributeSettable.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_bool)];ax.a.AXUIElementIsAttributeSettable.restype=C.c_int
+-  settable=C.c_bool();assert ax.a.AXUIElementIsAttributeSettable(node,ax.string(attr),C.byref(settable))==0 and settable.value
+- intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'noContentEditOrSDKAction':True,'noAutomaticRetry':True})
+- if req['action']=='settings':
+-  ax.keyboard(43,1048576);code=0
+- elif req['action']in('tabSync','showImported','closeSettings'):
++  can=C.c_bool();assert ax.a.AXUIElementIsAttributeSettable(node,ax.string('AXValue'),C.byref(can))==0 and can.value
++
++ intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'ordinaryS07UIOnly':True,'noDirectModelOrLedgerWrite':True,'noNativeAppleNotesWrite':True,'noAutomaticRetry':True})
++ if req['action']=='settings':ax.keyboard(43,1048576);code=0
++ elif req['action']=='typeTitle':
++  ax.keyboard(0,1048576);ax.keyboard(0,text=P['newNote']['title']);ax.keyboard(36);code=0
++ elif req['action']=='typeBody':ax.keyboard(0,text=P['newNote']['markdown']);code=0
++ elif req['action']=='saveNote':ax.keyboard(1,1048576);code=0
++ elif req['action']=='scrollSettings':
++  ax.f.CFNumberCreate.argtypes=[C.c_void_p,C.c_int,C.c_void_p];ax.f.CFNumberCreate.restype=C.c_void_p
++  value=C.c_double(1.0);ref=ax.hold(ax.f.CFNumberCreate(None,13,C.byref(value)))
++  ax.limit(node);code=ax.a.AXUIElementSetAttributeValue(node,ax.string('AXValue'),ref)
++ else:
+   ax.limit(node);code=ax.a.AXUIElementPerformAction(node,ax.string('AXPress'))
+- else:
+-  attr='AXSelected' if req['action']=='selectNote' else req['attribute']
+-  ax.limit(node);code=ax.a.AXUIElementSetAttributeValue(node,ax.string(attr),C.c_void_p.in_dll(ax.f,'kCFBooleanTrue'))
++
+  result=save('UI-INPUT-%02d-RESULT.json'%sequence,{'atUTC':now(),'AXError':code,'intent':intent,'finishedHelperPIDs':children,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'noAutomaticRetry':True,'requiresFreshActualUIObservation':True})
+  assert code==0,result
+- print(json.dumps({'result':result,'action':req['action'],'noNativeOrContentWrite':True}))
++ print(json.dumps({'result':result,'action':req['action'],'ordinaryS07UIOnly':True,'noNativeAppleNotesWrite':True}))
+--- accepted-warm/UI-CALL.py
++++ qa-s07-new-ui-copy-01/UI-CALL.py
+@@ -1,11 +1,11 @@
+ # Finite trusted in-process call wrapper; records custody even if observation/input refuses.
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-managed-notes-ui-warm-01','qa-managed-notes-ui-cold-01')
++assert E.name in ('qa-s07-new-ui-copy-01',)
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0','UI-INPUT.py':'68413d41e3ec17c7f6df324256425dd3648bb01887c4b04e733253357cd424e2'}
++expected={'OBSERVE-OWN-UI.py':'149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942','UI-INPUT.py':'1ed913ebc93f4e7d9128c07eb2b5ed72cee4ed20ba711fd9780520c27503ed43'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- /dev/null
++++ qa-s07-new-ui-copy-01/S07-STATE-FENCES.py
+@@ -0,0 +1,71 @@
++# Read-only original Notes state and private-library qualification for one ordinary UI enqueue.
++def inspect_s07(E, plan, checked, initial=False):
++ import pathlib,json,hashlib,os,fcntl,plistlib,uuid,datetime
++ ledger=pathlib.Path(plan['ledgerPath']);library=pathlib.Path(plan['privateLibrary']);managed=pathlib.Path(plan['managedRoot'])
++ def sha(b):return hashlib.sha256(b).hexdigest()
++ def existing_file(p):
++  assert not p.is_symlink() and p.is_file(),str(p)
++  return p.read_bytes()
++ def inventory(root):
++  xs=sorted(root.rglob('*'));assert len(xs)<=1024 and all(not p.is_symlink()for p in xs)
++  out=[];total=0
++  for p in xs:
++   if p.is_file():
++    b=p.read_bytes();total+=len(b);assert total<=8388608
++    out.append({'name':str(p.relative_to(root)),'bytes':len(b),'sha256':sha(b)})
++  return out
++ def put(name,value):
++  p=E/name
++  with p.open('x')as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
++  os.chown(p,501,20)
++ fd=os.open(str(ledger/'sync.lock'),os.O_RDONLY|os.O_NOFOLLOW)
++ try:
++  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++  session=existing_file(ledger/'session-v2.json')
++  assert sha(session)==plan['protectedState']['session-v2.json']
++  raw=existing_file(ledger/'state.json');current=json.loads(raw)
++  assert all(not os.path.lexists(ledger/n)for n in ['pending.json','entry-window.json'])
++  files=inventory(managed);assert files==plan['managedFiles'],'Existing imported files changed'
++  local=inventory(library)
++  if initial:
++   assert sha(raw)==plan['protectedState']['state.json']
++   assert current['outbox']==[] and not current.get('outboxLeaseIDs') and not current.get('outboxClaimGeneration')
++   assert not current.get('unclaimedOutboxIDs')
++   assert not any(pathlib.PurePosixPath(x['name']).stem==plan['newNote']['title']for x in local)
++   put('BEFORE-STATE.json',current);put('BEFORE-LOCAL-LIBRARY.json',local)
++  else:
++   previous=json.loads(existing_file(E/'BEFORE-STATE.json'));baseline=json.loads(existing_file(E/'BEFORE-LOCAL-LIBRARY.json'))
++   allowed={'outbox','unclaimedOutboxIDs'}
++   assert {k:v for k,v in current.items()if k not in allowed}=={k:v for k,v in previous.items()if k not in allowed},'Only one queue item and its never-claimed ID may change'
++   assert set(current)<=set(previous)|allowed
++   by={x['name']:x for x in local};assert all(by.get(x['name'])==x for x in baseline),'Existing private-library file changed'
++  baseline=local if initial else baseline
++  added=[x for x in local if x['name']not in {z['name']for z in baseline}]
++  assert len(added)<=1
++  if added:
++   item=added[0];p=library/item['name']
++   assert p.suffix.lower()=='.md' and item['bytes']<=4096 and p.is_relative_to(library)
++   text=existing_file(p).decode('utf-8');assert text in ('',plan['newNote']['markdown']),'New note text differs from the exact UI payload'
++  ops=current['outbox'];assert len(ops)<=1
++  if ops:
++   op=ops[0]
++   assert set(op)=={'id','kind','title','markdown'} and str(uuid.UUID(op['id'])).upper()==op['id'].upper()
++   assert op['kind']=='create' and op['title']==plan['newNote']['title'] and op['markdown']==plan['newNote']['markdown']
++   assert current['unclaimedOutboxIDs']==[op['id']] and not current.get('outboxLeaseIDs') and not current.get('outboxClaimGeneration')
++   assert len(added)==1 and pathlib.PurePosixPath(added[0]['name']).stem==op['title']
++   assert (library/added[0]['name']).read_text()==op['markdown']
++   intents=[p for p in E.glob('UI-INPUT-*-INTENT.json')if json.loads(p.read_text())['request']['action']=='queueCopy']
++   assert len(intents)==1,'A new outbox item requires this phase one actual queue intent'
++  else:
++   assert sha(raw)==plan['protectedState']['state.json'],'No queue means the original complete state bytes remain exact'
++  pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
++  pref=plistlib.loads(checked(pre+['/usr/bin/defaults','export',plan['bundleID'],'-'],4).encode())
++  config={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}
++  assert config['configuration']==plan['configuration']['configuration'] and config['batchSize']==1
++  assert config['direction']in('importOnly','both')
++  if initial:assert config==plan['configuration']
++  elif config['direction']=='both':
++   intents=[p for p in E.glob('UI-INPUT-*-INTENT.json')if json.loads(p.read_text())['request']['action']=='chooseBoth']
++   assert len(intents)==1,'Direction changes only through this phase ordinary Picker'
++  return {'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sessionSHA256':sha(session),'stateSHA256':sha(raw),'state':current,'managedFiles':files,'localFiles':local,'newLocalFiles':added,'configuration':config,'queueOperation':ops[0]if ops else None,'marker':'[notebook-sync:'+ops[0]['id']+']'if ops else None,'existingLockReadOnly':True,'allOriginalReceiptsAndEightManagedFilesPreserved':True}
++ finally:os.close(fd)
