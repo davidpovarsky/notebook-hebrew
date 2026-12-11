@@ -1,0 +1,828 @@
+--- originals/source_stage_1102.py
++++ source_transit.py
+@@ -1,137 +1,369 @@
+-# Exact-source staging adapter: original verified Git/sparse-source/receipt procedure.
+-# No native build, dependency resolver, app launch, authentication, or publication.
+-from pathlib import Path
+-import os,sys,json,hashlib,stat,socket,subprocess,time,datetime,shutil
++"""One source-only Mac1->Mac2 transit; derived from original verified stage and e076 importer."""
++from pathlib import Path, PurePosixPath
++import os,sys,json,hashlib,stat,socket,subprocess,time,datetime,shutil,fcntl,tarfile,select,io,resource
+ from finite_observer import bounded_timeout, terminate_owned, memory_observation
+-plan_path, admission_path=map(Path,sys.argv[1:3])
+-plan=json.loads(plan_path.read_bytes());admission=json.loads(admission_path.read_bytes())
+-def sha(p):
++P,A=map(Path,sys.argv[1:3]);plan=json.loads(P.read_bytes());ad=json.loads(A.read_bytes())
++now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
++role=ad["role"];cfg=plan["hosts"][role]
++start=time.monotonic()
++remaining=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()-time.time()
++assert 20<remaining<=120
++hard_end=start+remaining;active_end=hard_end-20
++base=Path(cfg["root"]);ev=base/"evidence/source-stage-01"
++groups=[];commands=[];held=[];child=None;result=None;cache_end=None
++env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1",GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0",GIT_NO_LAZY_FETCH="1")
++def left(cap=5):
++ end=min(active_end,cache_end) if cache_end else active_end
++ return bounded_timeout(end,cap)
++def digest(p):
+  h=hashlib.sha256()
+  with Path(p).open("rb") as f:
+-  for block in iter(lambda:f.read(1024*1024),b""):h.update(block)
++  while True:
++   left();b=f.read(1048576)
++   if not b:break
++   h.update(b)
+  return h.hexdigest()
+-assert sha(plan_path)==admission["planSHA256"] and sha(__file__)==plan["controllerSHA256"]
+-assert os.getuid()==501 and socket.gethostname()==plan["hostname"]
+-assert admission["rootAllocationConfirmed"] is True and admission["rootAdmissionReference"]
+-assert plan["sourceSHA"]==admission["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+-now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+-remaining=datetime.datetime.fromisoformat(admission["absoluteDeadlineUTC"]).timestamp()-time.time()
+-assert 20<remaining<=120
+-hard_end=time.monotonic()+remaining;active_end=hard_end-20
+-base=Path(plan["stageRoot"]);src=base/"source";ev=base/"evidence/source-stage-01"
+-donor=Path(plan["donorSourcePath"]);bundle=base/"inputs/objects-57f8ff69-after-6f7646b1.bundle";manifest_path=base/"inputs/SOURCE-57f8ff69.json"
+-assert sha(bundle)==plan["bundleSHA256"] and sha(manifest_path)==plan["sourceManifestSHA256"]
+-manifest=json.loads(manifest_path.read_bytes());assert len(manifest["files"])==710 and manifest["sourceSHA"]==plan["sourceSHA"]
+-assert not os.path.lexists(src) and not os.path.lexists(ev)
+-assert base.is_dir() and not base.is_symlink() and base.stat().st_uid==501
+-assert donor.is_dir() and not donor.is_symlink() and (donor/".git").is_dir() and not (donor/".git").is_symlink()
+-groups=[];child=None;steps=[]
+-env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1",GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0")
+-def run(argv,cap=15):
++def put(n,j):
++ b=(json.dumps(j,indent=2,ensure_ascii=False)+"\n").encode()
++ p=ev/n
++ with p.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
++ return hashlib.sha256(b).hexdigest()
++def command(argv,cap=5,allowed=(0,)):
+  global child
+- allowance=bounded_timeout(active_end,cap)
+- child=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,start_new_session=True)
++ allowance=left(cap)
++ child=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,start_new_session=True)
+  groups.append({"pid":child.pid,"pgid":child.pid,"argv":argv})
+- try:a,b=child.communicate(timeout=bounded_timeout(active_end,allowance))
++ if ev.exists():
++  with (ev/"COMMAND-IDENTITIES.jsonl").open("a") as log:log.write(json.dumps(groups[-1])+"\n");log.flush();os.fsync(log.fileno())
++ try:a,b=child.communicate(timeout=left(allowance))
+  except BaseException:
+   terminate_owned(child,child.pid,hard_end);raise
+- steps.append({"argv":argv,"exit":child.returncode,"stdout":a[-1500:],"stderr":b[-1000:]})
+- assert child.returncode==0,steps[-1]
+- return a.strip()
+-assert run(["/usr/bin/git","-C",str(donor),"rev-parse","HEAD"])==plan["donorSHA"]
+-assert not run(["/usr/bin/git","-C",str(donor),"status","--porcelain","--untracked-files=no"])
+-assert not os.path.lexists(donor/".git/objects/info/alternates")
+-old_git_bytes=int(run(["/usr/bin/du","-sk",str(donor/".git")],10).split()[0])*1024
+-assert old_git_bytes<=plan["donorGitMaxBytes"],"Retained Git copy exceeds the reviewed stage forecast"
+-memory=memory_observation(time.monotonic()+6)
+-capacity=int(run(["/usr/sbin/sysctl","-n","hw.memsize"],3))
+-assert memory["available"] and memory["pressure"]<4
+-assert capacity*memory["freePercent"]/100 >= plan["ownRAMForecastBytes"]+2147483648+admission["peerAdditionalRAMBytes"]
+-cache_donor=Path(plan["cacheDonorSourcePath"])
+-assert admission["ownedFivePinCacheReadOnlyConfirmed"] is True and admission["ownedFivePinCacheReceiptReference"]
+-assert cache_donor.is_dir() and not cache_donor.is_symlink() and cache_donor.stat().st_uid==501
+-cache_bytes=int(run(["/usr/bin/du","-sk",str(cache_donor)],10).split()[0])*1024
+-assert cache_bytes<=plan["cacheDonorMaxBytes"]
+-assert old_git_bytes+2*plan["bundleBytes"]+23068672+cache_bytes+8388608 <= plan["newDiskForecastBytes"]
+-for pin in plan["pins"]:
+- assert run(["/usr/bin/git","-C",str(cache_donor/"checkouts"/pin["directory"]),"rev-parse","HEAD"])==pin["revision"]
+- assert not run(["/usr/bin/git","-C",str(cache_donor/"checkouts"/pin["directory"]),"status","--porcelain","--untracked-files=all"]), "Pinned checkout is dirty"
+-before=shutil.disk_usage(base).free
+-assert before>=plan["newDiskForecastBytes"]+4294967296+admission["peerAdditionalBudgetBytes"]
+-ev.mkdir(parents=True)
+-result={"at":now(),"sourceSHA":plan["sourceSHA"],"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"outcome":"FAILED","freeBytesBefore":before,"memoryAdmission":memory,"commands":steps,"groups":groups,"buildInvoked":False,"appLaunched":False,"GETInvoked":False,"publicationInvoked":False,"budgetsReleased":False}
+-(ev/"ENTRY.json").write_text(json.dumps(result,indent=2)+"\n")
++ row={"argv":argv,"pid":child.pid,"pgid":child.pid,"exit":child.returncode,"stdout":a.decode(errors="replace")[-2000:],"stderr":b.decode(errors="replace")[-1000:]}
++ commands.append(row)
++ assert child.returncode in allowed,row
++ return a
++def ancestors(p):
++ p=Path(p)
++ for q in [p,*p.parents]:
++  if os.path.lexists(q):assert not q.is_symlink(),("Symlink ancestor",str(q))
++def owned(p,kind=None):
++ ancestors(p);s=Path(p).lstat()
++ assert s.st_uid==501 and s.st_gid==20,(str(p),s.st_uid,s.st_gid)
++ if kind=="file":assert stat.S_ISREG(s.st_mode) and s.st_nlink==1,str(p)
++ if kind=="directory":assert stat.S_ISDIR(s.st_mode),str(p)
++ return s
++def lock(p,shared=False,create=False):
++ ancestors(p)
++ if create and not os.path.lexists(p):
++  f=Path(p).open("xb");f.close()
++ owned(p,"file")
++ f=Path(p).open("rb");fcntl.flock(f,fcntl.LOCK_SH|fcntl.LOCK_NB if shared else fcntl.LOCK_EX|fcntl.LOCK_NB)
++ held.append((str(p),f));return f
++def current_fit():
++ mem=memory_observation(min(active_end,time.monotonic()+6))
++ total=int(command(["/usr/sbin/sysctl","-n","hw.memsize"],3))
++ free=shutil.disk_usage(base).free
++ needdisk=cfg["newDiskForecastBytes"]+plan["operatingDiskMarginBytes"]+ad["peerAdditionalBudgetBytes"]
++ needram=cfg["RAMForecastBytes"]+plan["operatingRAMMarginBytes"]+ad["peerAdditionalRAMBytes"]
++ assert mem["available"] and mem["pressure"]<4,mem
++ assert free>=needdisk and total*mem["freePercent"]/100>=needram,(free,needdisk,mem,needram)
++ assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss<=cfg["RAMForecastBytes"]
++ live={}
++ for name in ["xcodebuild","swift-frontend","clang","xctest"]:
++  raw=command(["/usr/bin/pgrep","-x",name],3,(0,1)).decode().split()
++  if raw:live[name]=[int(x) for x in raw]
++ assert all(pid in ad["joinedProducerPIDs"] for ids in live.values() for pid in ids),("Unjoined producer",live)
++ return {"at":now(),"freeDiskBytes":free,"memory":mem,"physicalRAMBytes":total,"requiredDiskBytes":needdisk,"requiredRAMBytes":needram,"joinedProducerCensus":live}
++def validate_leases(paths):
++ wanted=set(map(str,paths));out=[]
++ for p in Path("/Users/m1/.local/state/mac-storage/leases").glob("*.json"):
++  left();assert p.stat().st_size<1048576
++  j=json.loads(p.read_bytes())
++  if any(j.get(k) in wanted for k in ["workspace","sources","derived","packages"]):
++   out.append({"path":str(p),"state":j.get("state"),"finished":j.get("finished"),"pid":j.get("pid")})
++   assert j.get("state")=="finished" and j.get("finished"),("Current cache writer",out[-1])
++ return out
++def verify_source(src,manifest):
++ assert manifest["sourceSHA"]==plan["sourceSHA"] and len(manifest["files"])==710
++ for f in manifest["files"]:
++  left();p=src/f["path"];s=owned(p,"file")
++  assert s.st_size==f["bytes"] and stat.S_IMODE(s.st_mode)==(int(f["mode"],8)&0o777) and digest(p)==f["sha256"],f["path"]
++ assert command(["/usr/bin/git","-C",str(src),"rev-parse","HEAD"]).decode().strip()==plan["sourceSHA"]
++ assert not command(["/usr/bin/git","-C",str(src),"status","--porcelain","--untracked-files=no"]).strip()
++ for n in ["objects/info/alternates","index.lock","config.lock","packed-refs.lock","shallow.lock"]:
++  assert not os.path.lexists(src/".git"/n),n
++ assert digest(src/"Config/Shared.xcconfig")==plan["sharedConfigSHA256"]
++ assert digest(src/plan["dependencyLockRelativePath"])==plan["dependencyLockSHA256"]
++def row_for(p,rel):
++ s=owned(p,"directory" if Path(p).is_dir() else "file")
++ row={"path":rel,"kind":"directory" if stat.S_ISDIR(s.st_mode) else "file","mode":stat.S_IMODE(s.st_mode)}
++ if row["kind"]=="file":row.update(bytes=s.st_size,sha256=digest(p))
++ return row
++def file_signature(p):
++ s=Path(p).lstat();return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,stat.S_IMODE(s.st_mode))
++class Wire:
++ def __init__(self,fd,writing=False):
++  self.fd=fd;self.writing=writing;self.total=0;self.h=hashlib.sha256();os.set_blocking(fd,False)
++ def write(self,b):
++  view=memoryview(b);n=0
++  while n<len(view):
++   remain=left(1);_,w,_=select.select([],[self.fd],[],remain)
++   if not w:continue
++   try:k=os.write(self.fd,view[n:n+1048576])
++   except BlockingIOError:continue
++   assert k>0;n+=k;self.total+=k;self.h.update(view[n-k:n])
++   assert self.total<=plan["wireCapBytes"]
++  return n
++ def read(self,n=-1):
++  if n<0:n=65536
++  while True:
++   remain=left(1);r,_,_=select.select([self.fd],[],[],remain)
++   if not r:continue
++   try:b=os.read(self.fd,min(n,1048576))
++   except BlockingIOError:continue
++   self.total+=len(b);self.h.update(b);assert self.total<=plan["wireCapBytes"]
++   return b
++ def flush(self):pass
++class CheckedFile:
++ def __init__(self,p,row):self.p=p;self.row=row;self.f=p.open("rb");self.h=hashlib.sha256();self.n=0;self.before=file_signature(p)
++ def read(self,n=-1):
++  left();b=self.f.read(n);self.h.update(b);self.n+=len(b);return b
++ def close(self):
++  self.f.close()
++  assert self.n==self.row["bytes"] and self.h.hexdigest()==self.row["sha256"] and file_signature(self.p)==self.before,self.row["path"]
++def export():
++ donor=Path(plan["donorSource"]);donorbase=donor.parent
++ owned(donor,"directory");owned(donor/".git","directory")
++ lock(Path(plan["donorWorkspaceLock"]),shared=True)
++ result["leases"]=validate_leases([donor,Path(plan["donorCachePath"])])
++ for p in [donorbase/"evidence/private-cache-completion-01/operation.lock",donorbase/"transport-private-cache-completion-01/operation.lock"]:
++  lock(p,shared=True)
++ proofs=plan["proofs"]
++ for row in proofs:
++  assert digest(Path(row["sourcePath"]))==row["sha256"],row["path"]
++ accepted=json.loads(Path(proofs[1]["sourcePath"]).read_bytes())
++ full=json.loads(Path(proofs[2]["sourcePath"]).read_bytes())
++ assert accepted["outcome"]=="PASS" and accepted["sourceSHA"]==plan["sourceSHA"] and accepted["genuineGitHEAD"]==plan["sourceSHA"]
++ assert full["outcome"]=="FULL_PHYSICAL_RETURN" and full["resultSHA256"]==proofs[1]["sha256"]
++ manifest=json.loads(Path(proofs[0]["sourcePath"]).read_bytes());verify_source(donor,manifest)
++ packet=Path(plan["packetSourcePath"]);owned(packet,"file")
++ assert packet.stat().st_size==plan["packetBytes"] and digest(packet)==plan["packetSHA256"]
++ entries=[];sources={}
++ def add(p,rel):
++  assert rel not in sources
++  sources[rel]=p;entries.append(row_for(p,rel))
++ add(donor/".git","source/.git")
++ for p in sorted((donor/".git").rglob("*")):add(p,"source/.git/"+str(p.relative_to(donor/".git")))
++ assert sum(x["kind"]=="file" for x in entries)==59 and sum(x["kind"]=="directory" for x in entries)==21
++ parents={str(Path(f["path"]).parent) for f in manifest["files"]}
++ parents={str(p) for f in manifest["files"] for p in Path(f["path"]).parents if str(p)!="."}
++ assert len(parents)==116
++ for rel in sorted(parents,key=lambda x:(len(Path(x).parts),x)):
++  add(donor/rel,"source/"+rel)
++ for f in manifest["files"]:add(donor/f["path"],"source/"+f["path"])
++ for row in proofs:add(Path(row["sourcePath"]),row["path"])
++ add(packet,"inputs/five-pins15.tar.gz")
++ entries.sort(key=lambda x:(x["kind"]!="directory",len(PurePosixPath(x["path"]).parts),x["path"]))
++ index={"schema":"NotebookExactSourceTransit.v1","sourceSHA":plan["sourceSHA"],"sourceManifestSHA256":plan["sourceManifestSHA256"],"entries":entries,"packetSHA256":plan["packetSHA256"],"noCredentialsRequested":True}
++ raw=(json.dumps(index,sort_keys=True,separators=(",",":"))+"\n").encode()
++ assert len(raw)<1048576
++ put("TRANSIT-MANIFEST.json",index)
++ wire=Wire(1,True)
++ with tarfile.open(fileobj=wire,mode="w|",format=tarfile.PAX_FORMAT) as tar:
++  info=tarfile.TarInfo("TRANSIT-MANIFEST.json");info.size=len(raw);info.mode=0o644
++  tar.addfile(info,io.BytesIO(raw))
++  for row in entries:
++   left();info=tarfile.TarInfo(row["path"]);info.mode=row["mode"];info.uid=501;info.gid=20
++   if row["kind"]=="directory":info.type=tarfile.DIRTYPE;tar.addfile(info)
++   else:
++    info.size=row["bytes"];reader=CheckedFile(sources[row["path"]],row)
++    try:tar.addfile(info,reader)
++    finally:reader.close()
++ verify_source(donor,manifest)
++ for row in entries:
++  p=sources[row["path"]]
++  assert row_for(p,row["path"])==row,"Donor changed during transfer"
++ result.update(outcome="PASS",sourceManifestSHA256=plan["sourceManifestSHA256"],genuineGitHEAD=plan["sourceSHA"],inputCount=710,wireBytes=wire.total,wireSHA256=wire.h.hexdigest(),donorBytesAndModesUnchanged=True,noResidentSourceArchive=True)
++def cache_restore(packet,managed):
++ global cache_end
++ assert active_end-time.monotonic()>0,"No active budget remains for the original cache operation"
++ cache_end=min(active_end,time.monotonic()+54)
++ B=Path("/Users/m1/caches/managed");S=Path(managed["sources"]);PK=Path(managed["packages"])
++ assert S.parent==B/"sources" and S.name==managed["job_key"] and PK==B/"packages/7395facf8adaf75d2e6598e8"
++ assert not os.path.lexists(S) and not os.path.lexists(PK) and not os.path.lexists(managed["derived"])
++ ancestors(S);ancestors(PK)
++ result["cacheLeases"]=validate_leases([S,PK,Path(managed["derived"]),Path(managed["workspace"])])
++ oldsource="sources/8e53126f8ff60a0ba4da64cf"
++ def target(name):
++  if name.startswith(oldsource+"/"):p=S/name[len(oldsource)+1:]
++  elif name.startswith("packages/7395facf8adaf75d2e6598e8/"):p=B/name
++  else:raise AssertionError(name)
++  ancestors(p);return p
++ assert digest(packet)==plan["packetSHA256"] and packet.stat().st_size==plan["packetBytes"]
++ restored=[];alternates=[]
++ with tarfile.open(packet,"r:gz") as tar:
++  members=tar.getmembers();by_name={m.name:m for m in members};assert len(by_name)==len(members)
++  info=tar.extractfile(by_name["CACHE-TRANSFER-MANIFEST.json"]).read()
++  assert hashlib.sha256(info).hexdigest()==plan["cacheManifestSHA256"]
++  manifest=json.loads(info);expected={x["path"]:x for x in manifest["entries"]}
++  assert len(expected)==1743 and len(manifest["selectedDirectories"])==15 and len(manifest["pins"])==5
++  assert set(by_name)==set(expected)|{"CACHE-TRANSFER-MANIFEST.json"}
++  for name,item in expected.items():
++   pure=PurePosixPath(name);member=by_name[name]
++   assert not pure.is_absolute() and ".." not in pure.parts and item["kind"] in ("directory","file")
++   assert member.mode==int(item["mode"],8) and (member.isdir() if item["kind"]=="directory" else member.isfile())
++   if item["kind"]=="file":assert member.size==item["bytes"]
++   target(name)
++  put("CACHE-TRANSFER-MANIFEST.json",manifest)
++  for name,item in expected.items():
++   left();p=target(name)
++   if item["kind"]=="directory":p.mkdir(parents=True,exist_ok=True)
++   else:
++    p.parent.mkdir(parents=True,exist_ok=True);h=hashlib.sha256();count=0
++    with tar.extractfile(by_name[name]) as incoming,p.open("xb") as out:
++     while True:
++      left();b=incoming.read(1048576)
++      if not b:break
++      out.write(b);h.update(b);count+=len(b)
++     out.flush();os.fsync(out.fileno())
++    assert count==item["bytes"] and h.hexdigest()==item["sha256"],name
++    p.chmod(int(item["mode"],8))
++   restored.append({"originalPath":name,"path":str(p),"kind":item["kind"]})
++  for name,item in sorted(expected.items(),key=lambda x:len(x[0]),reverse=True):
++   if item["kind"]=="directory":target(name).chmod(int(item["mode"],8))
++ # Preserve every imported byte first; only the five owned absolute alternate paths change.
++ for pin in manifest["pins"]:
++  p=S/"checkouts"/pin["checkout"]/".git/objects/info/alternates";s=owned(p,"file")
++  old=p.read_bytes();want=(str(S/"repositories"/pin["repository"]/"objects")+"\n").encode()
++  assert old==(pin["alternate"]+"\n").encode() and stat.S_IMODE(s.st_mode)==0o444
++  p.chmod(0o644)
++  try:
++   with p.open("r+b") as f:f.write(want);f.truncate();f.flush();os.fsync(f.fileno())
++  finally:p.chmod(0o444)
++  assert p.read_bytes()==want and p.lstat().st_ino==s.st_ino
++  alternates.append({"path":str(p),"originalSHA256":hashlib.sha256(old).hexdigest(),"sha256":digest(p),"mode":0o444})
++ altered={x["path"]:x for x in alternates};inodes=set()
++ for name,item in expected.items():
++  left();p=target(name);s=owned(p,item["kind"])
++  assert stat.S_IMODE(s.st_mode)==int(item["mode"],8),name
++  if item["kind"]=="file":
++   assert (s.st_dev,s.st_ino) not in inodes;inodes.add((s.st_dev,s.st_ino))
++   assert digest(p)==(altered[str(p)]["sha256"] if str(p) in altered else item["sha256"]),name
++ for pin in manifest["pins"]:
++  checkout=S/"checkouts"/pin["checkout"]
++  assert command(["/usr/bin/git","-C",str(checkout),"rev-parse","HEAD"]).decode().strip()==pin["revision"]
++  assert not command(["/usr/bin/git","-C",str(checkout),"status","--porcelain","--untracked-files=all"]).strip()
++  for root in [S,PK]:
++   bare=root/"repositories"/pin["repository"]
++   assert not os.path.lexists(bare/"objects/info/alternates")
++   command(["/usr/bin/git","--git-dir",str(bare),"cat-file","-e",pin["revision"]+"^{commit}"])
++   command(["/usr/bin/git","--git-dir",str(bare),"fsck","--no-reflogs","--connectivity-only"])
++ assert sorted((p["checkout"],p["revision"]) for p in manifest["pins"])==sorted((p["directory"],p["revision"]) for p in plan["pins"])
++ assert not os.path.lexists(S/"workspace-state.json")
++ allocated=sum(target(n).lstat().st_blocks*512 for n in expected)
++ assert allocated+packet.stat().st_size+8388608<134217728
++ cache_end=None
++ copy={"outcome":"PASS","sourcePacketSHA256":plan["packetSHA256"],"manifestSHA256":plan["cacheManifestSHA256"],"target":str(S),"packages":str(PK),"restoredEntryCount":1743,"selectedDirectoryCount":15,"internalAlternatesOnly":alternates,"pins":plan["pins"],"independentInodes":len(inodes),"allocatedCacheBytes":allocated,"compiledProductsCopied":False,"workspaceStateCopied":False,"noPeerObjectDependency":True,"allOtherBytesAndModesExact":True}
++ result["cacheSourceCopySHA256"]=put("CACHE-SOURCE-COPY.json",copy);result["cacheSourceCopyPath"]=str(ev/"CACHE-SOURCE-COPY.json")
++ return S,PK
++def receive():
++ root=base;src=root/"source";assert not os.path.lexists(src)
++ package=Path("/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8")
++ lock(Path(plan["packageWriterLock"]),create=True)
++ assert not os.path.lexists(package),"Package key is already present; no destructive overwrite or unqualified merge"
++ result["cacheLeases"]=validate_leases([package])
++ print(json.dumps({"phase":"FRESH_FIT_READY_FOR_SOURCE_STREAM","at":now(),"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"],"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"wireCapBytes":plan["wireCapBytes"]}),flush=True)
++ wire=Wire(0);seen=set();filepaths=[];directory_modes={}
++ with tarfile.open(fileobj=wire,mode="r|") as tar:
++  members=iter(tar);first=next(members)
++  assert first.name=="TRANSIT-MANIFEST.json" and first.isfile() and first.size<1048576
++  raw=tar.extractfile(first).read();index=json.loads(raw)
++  assert index["schema"]=="NotebookExactSourceTransit.v1" and index["sourceSHA"]==plan["sourceSHA"] and index["sourceManifestSHA256"]==plan["sourceManifestSHA256"]
++  entries=index["entries"];expected={x["path"]:x for x in entries};assert len(expected)==len(entries) and len(entries)<1024
++  special={r["path"]:r for r in plan["proofs"]}|{"inputs/five-pins15.tar.gz":{"sha256":plan["packetSHA256"],"bytes":plan["packetBytes"]}}
++  for name,row in expected.items():
++   pure=PurePosixPath(name)
++   assert str(pure)==name and not pure.is_absolute() and ".." not in pure.parts and row["kind"] in ("file","directory")
++   assert name.startswith("source/") or name in special
++   assert row["mode"]&~0o777==0 and not(row["mode"]&0o022),"Unexpected group/world-writable source"
++   if name in special:assert row["kind"]=="file" and row["sha256"]==special[name]["sha256"]
++  assert sum(x["kind"]=="file" and x["path"].startswith("source/.git/") for x in entries)==59
++  assert sum(x["kind"]=="file" and x["path"].startswith("source/") and not x["path"].startswith("source/.git/") for x in entries)==710
++  roundbytes=sum(((x["bytes"]+4095)//4096)*4096 for x in entries if x["kind"]=="file")
++  directory_allowance=(sum(x["kind"]=="directory" for x in entries)+320+20)*4096
++  assert roundbytes+67784704+directory_allowance+16777216<=cfg["newDiskForecastBytes"]
++  put("TRANSIT-MANIFEST.json",index)
++  for member in members:
++   left();name=member.name;assert name in expected and name not in seen;seen.add(name);row=expected[name]
++   assert member.mode==row["mode"] and not member.issym() and not member.islnk()
++   p=root/name;ancestors(p);assert not os.path.lexists(p),("No overwrite",name)
++   if row["kind"]=="directory":
++    assert member.isdir();p.mkdir(parents=True);directory_modes[p]=row["mode"]
++   else:
++    assert member.isfile() and member.size==row["bytes"]
++    p.parent.mkdir(parents=True,exist_ok=True);h=hashlib.sha256();count=0
++    with tar.extractfile(member) as incoming,p.open("xb") as out:
++     while True:
++      left();b=incoming.read(1048576)
++      if not b:break
++      out.write(b);h.update(b);count+=len(b)
++     out.flush();os.fsync(out.fileno())
++    assert count==row["bytes"] and h.hexdigest()==row["sha256"],name
++    p.chmod(row["mode"]);filepaths.append(p);owned(p,"file")
++  assert seen==set(expected)
++ while wire.read(65536):pass
++ for p,mode in sorted(directory_modes.items(),key=lambda x:len(str(x[0])),reverse=True):p.chmod(mode)
++ ids=[(p.stat().st_dev,p.stat().st_ino) for p in filepaths];assert len(set(ids))==len(ids)
++ manifest_path=root/"inputs/SOURCE-57f8ff69.json"
++ assert digest(manifest_path)==plan["sourceManifestSHA256"];manifest=json.loads(manifest_path.read_bytes())
++ wanted={"source/"+r["path"] for r in manifest["files"]}
++ assert {x["path"] for x in entries if x["kind"]=="file" and x["path"].startswith("source/") and not x["path"].startswith("source/.git/")}==wanted
++ donor=json.loads((root/"inputs/DONOR-PASS.json").read_bytes());closure=json.loads((root/"inputs/DONOR-FULL.json").read_bytes())
++ assert donor["outcome"]=="PASS" and donor["sourceSHA"]==plan["sourceSHA"]
++ assert closure["outcome"]=="FULL_PHYSICAL_RETURN" and closure["resultSHA256"]==plan["donorResultSHA256"]
++ verify_source(src,manifest)
++ command(["/usr/bin/git","-C",str(src),"fsck","--connectivity-only","--no-reflogs"],20)
++ assert digest(Path(plan["managedToolPath"]))==plan["managedToolSHA256"] and digest(Path(plan["managedToolImplementation"]))==plan["managedToolImplementationSHA256"]
++ managed=json.loads(command([plan["managedToolPath"],"plan","--workspace",str(src),"--project","Notebook","--profile",plan["profile"],"--dependency-file",str(src/plan["dependencyLockRelativePath"])],10))
++ assert managed["workspace"]==str(src) and managed["project"]=="Notebook" and managed["profile"]==plan["profile"] and managed["package_key"]=="7395facf8adaf75d2e6598e8"
++ lock(Path("/Users/m1/.local/state/mac-storage/locks")/managed["workspace_lock_key"],create=True)
++ result["managedPlanSHA256"]=put("MANAGED-PLAN.json",managed);result["managedPlanPath"]=str(ev/"MANAGED-PLAN.json")
++ S,PK=cache_restore(root/"inputs/five-pins15.tar.gz",managed)
++ verify_source(src,manifest)
++ for row in entries:
++  p=root/row["path"]
++  assert row_for(p,row["path"])==row,("Transported byte/mode custody changed",row["path"])
++ total=0
++ for p in [root,*root.rglob("*"),S,*S.rglob("*"),PK,*PK.rglob("*")]:
++  left();assert not p.is_symlink();total+=p.lstat().st_blocks*512
++ assert total<=cfg["newDiskForecastBytes"],total
++ result.update(outcome="PASS",genuineGitHEAD=plan["sourceSHA"],trackedClean=True,inputCount=710,sourceManifestSHA256=plan["sourceManifestSHA256"],wireBytes=wire.total,wireSHA256=wire.h.hexdigest(),allocatedOwnedBytes=total,noResidentSourceArchive=True,noDependencyDownload=True,originalConnectivityFsckPassed=True)
+ try:
+- run(["/usr/bin/git","clone","--local","--no-hardlinks","--no-checkout",str(donor),str(src)],30)
+- assert not os.path.lexists(src/".git/objects/info/alternates")
+- run(["/usr/bin/git","-C",str(src),"bundle","verify",str(bundle)])
+- run(["/usr/bin/git","-C",str(src),"fetch","--no-tags",str(bundle),plan["bundleRef"]],25)
+- run(["/usr/bin/git","-C",str(src),"config","core.sparseCheckout","true"])
+- run(["/usr/bin/git","-C",str(src),"config","core.sparseCheckoutCone","false"])
+- (src/".git/info/sparse-checkout").write_text("".join("/"+f["path"]+"\n" for f in manifest["files"]))
+- run(["/usr/bin/git","-C",str(src),"checkout","--detach",plan["sourceSHA"]],25)
+- assert run(["/usr/bin/git","-C",str(src),"rev-parse","HEAD"])==plan["sourceSHA"]
+- run(["/usr/bin/git","-C",str(src),"fsck","--connectivity-only","--no-reflogs"],20)
+- assert not run(["/usr/bin/git","-C",str(src),"status","--porcelain","--untracked-files=no"])
+- bad=[]
+- for f in manifest["files"]:
+-  bounded_timeout(active_end,1);p=src/f["path"]
+-  if not p.is_file() or p.is_symlink() or p.stat().st_size!=f["bytes"] or sha(p)!=f["sha256"] or stat.S_IMODE(p.stat().st_mode)!=(int(f["mode"],8)&0o777):bad.append(f["path"])
+- assert not bad,bad
+- assert sha(src/"Config/Shared.xcconfig")==plan["sharedConfigSHA256"]
+- assert sha(src/plan["dependencyLockRelativePath"])==plan["dependencyLockSHA256"]
+- assert run(["/usr/bin/git","-C",str(donor),"rev-parse","HEAD"])==plan["donorSHA"]
+- assert not run(["/usr/bin/git","-C",str(donor),"status","--porcelain","--untracked-files=no"])
+- # Plan only: no resolver or build is launched, and no new cache key is guessed.
+- assert sha(plan["managedToolPath"])==plan["managedToolSHA256"]
+- assert sha(plan["managedToolImplementation"])==plan["managedToolImplementationSHA256"]
+- actual_plan=json.loads(run(plan["managedPlanCommand"],10))
+- assert actual_plan["workspace"]==str(src) and actual_plan["project"]=="Notebook"
+- assert actual_plan["profile"]=="macos-stable-qa-2026121102-57f8ff69"
+- assert actual_plan["package_key"]=="7395facf8adaf75d2e6598e8"
+- cache_target=Path(actual_plan["sources"])
+- assert cache_target.parent==Path("/Users/m1/caches/managed/sources") and cache_target.name==actual_plan["job_key"]
+- assert not os.path.lexists(cache_target) and not os.path.lexists(actual_plan["derived"])
+- def cache_inventory(root):
+-  result={}
+-  for f in sorted(root.rglob("*")):
+-   bounded_timeout(active_end,1)
+-   rel=str(f.relative_to(root))
+-   if f.is_symlink():result[rel]={"symlink":os.readlink(f)}
+-   elif f.is_file():result[rel]={"sha256":sha(f),"bytes":f.stat().st_size,"mode":stat.S_IMODE(f.stat().st_mode)}
+-  return result
+- cache_before=cache_inventory(cache_donor)
+- (ev/"CACHE-COPY-INTENT.json").write_text(json.dumps({"source":str(cache_donor),"target":str(cache_target),"originalFileMap":cache_before,"newDiskCapBytes":plan["newDiskForecastBytes"],"allowSharedPackageWrites":False},indent=2)+"\n")
+- result["cacheTargetPath"]=str(cache_target)
+- shutil.copytree(cache_donor,cache_target,copy_function=shutil.copy2,symlinks=True)
+- assert cache_inventory(cache_target)==cache_before
+- alternate_changes=[]
+- for f in sorted(cache_target.rglob("alternates")):
+-  bounded_timeout(active_end,1)
+-  rel=str(f.relative_to(cache_target))
+-  assert rel.endswith(".git/objects/info/alternates") and f.is_file() and not f.is_symlink()
+-  old=f.read_text();new=old.replace(str(cache_donor)+"/",str(cache_target)+"/")
+-  assert old!=new and all(line.startswith(str(cache_target)+"/repositories/") for line in new.splitlines())
+-  f.write_text(new);alternate_changes.append(rel)
+- assert len(alternate_changes)==5,alternate_changes
+- after=cache_inventory(cache_target)
+- assert {k:v for k,v in after.items() if k not in alternate_changes}=={k:v for k,v in cache_before.items() if k not in alternate_changes}
+- assert cache_inventory(cache_donor)==cache_before
+- for pin in plan["pins"]:
+-  assert run(["/usr/bin/git","-C",str(cache_target/"checkouts"/pin["directory"]),"rev-parse","HEAD"])==pin["revision"]
+-  assert not run(["/usr/bin/git","-C",str(cache_target/"checkouts"/pin["directory"]),"status","--porcelain","--untracked-files=all"]), "Pinned checkout is dirty"
+- for rel in cache_before:
+-  a=cache_donor/rel;b=cache_target/rel
+-  if a.is_file() and not a.is_symlink():assert (a.stat().st_dev,a.stat().st_ino)!=(b.stat().st_dev,b.stat().st_ino)
+- (ev/"CACHE-SOURCE-COPY.json").write_text(json.dumps({"source":str(cache_donor),"target":str(cache_target),"before":cache_before,"after":after,"internalAlternatesOnly":alternate_changes,"pins":plan["pins"],"sharedPackageWritten":False},indent=2)+"\n")
+- (ev/"MANAGED-PLAN.json").write_text(json.dumps(actual_plan,indent=2)+"\n")
+- allocated=(int(run(["/usr/bin/du","-sk",str(base)],10).split()[0])+int(run(["/usr/bin/du","-sk",str(cache_target)],10).split()[0]))*1024
+- assert allocated<=plan["newDiskForecastBytes"]
+- result.update(outcome="PASS",genuineGitHEAD=plan["sourceSHA"],trackedClean=True,inputCount=710,sourceManifestSHA256=sha(manifest_path),allocatedOwnedBytes=allocated,managedPlanPath=str(ev/"MANAGED-PLAN.json"),managedPlanSHA256=sha(ev/"MANAGED-PLAN.json"),noDependencyDownload=True,cacheSourceCopyPath=str(ev/"CACHE-SOURCE-COPY.json"),cacheSourceCopySHA256=sha(ev/"CACHE-SOURCE-COPY.json"))
++ assert role in ["export","import"] and os.getuid()==501 and os.getgid()==20 and socket.gethostname()==cfg["hostname"]
++ assert ad["rootAllocationConfirmed"] is True and ad["sourceSHA"]==plan["sourceSHA"] and ad["owner"]=="/root/asana_quality_storage"
++ assert digest(P)==ad["planSHA256"] and digest(Path(__file__))==plan["controllerSHA256"]
++ assert digest(P.parent/"finite_observer.py")==plan["observerSHA256"]
++ assert ad["rootAdmissionReference"] and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"])
++ owned(base,"directory");assert not os.path.lexists(ev);ev.mkdir(parents=True)
++ result={"outcome":"FAILED","role":role,"sourceSHA":plan["sourceSHA"],"startedAt":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"groups":groups,"commands":commands,"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"],"noBuildOrAppOrResolve":True,"automaticRetry":False,"physicalClosureRequired":True,"budgetsReleased":False}
++ lock(ev/"operation.lock",create=True)
++ assert command(["/bin/launchctl","managername"]).decode().strip()=="Aqua"
++ assert digest(Path("/Applications/Xcode.app/Contents/version.plist"))==plan["exactToolchainVersionPlistSHA256"]
++ result["entryResources"]=current_fit();put("ENTRY.json",result)
++ if role=="export":export()
++ else:receive()
+ except BaseException as exc:
+- result["error"]=type(exc).__name__+": "+str(exc)
++ if result is None:result={"outcome":"FAILED","role":role,"sourceSHA":plan["sourceSHA"],"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"physicalClosureRequired":True,"budgetsReleased":False}
++ result["error"]=type(exc).__name__+": "+str(exc);result["partialMustBeReconciledBeforeAnyNewAttempt"]=True
++ if child and child.poll() is None:terminate_owned(child,child.pid,hard_end)
+ finally:
+- result.update(endedAt=now(),commands=steps,groups=groups,freeBytesAfter=shutil.disk_usage(base).free,physicalClosureRequired=True)
+- (ev/"RESULT.json").write_text(json.dumps(result,indent=2)+"\n")
+- print(json.dumps({"outcome":result["outcome"],"resultPath":str(ev/"RESULT.json"),"resultSHA256":sha(ev/"RESULT.json"),"physicalClosureRequired":True}),flush=True)
++ for name,f in reversed(held):fcntl.flock(f,fcntl.LOCK_UN);f.close()
++ result.update(endedAt=now(),elapsedSeconds=time.monotonic()-start,groups=groups,commands=commands,lockPaths=[n for n,f in held],selfPeakRSSBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,freeBytesAfter=shutil.disk_usage(base).free)
++ if ev.exists():
++  # Terminal receipt does not require remaining active budget.
++  b=(json.dumps(result,indent=2,ensure_ascii=False)+"\n").encode();q=ev/"RESULT.json"
++  with q.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
++  brief={"phase":"TRANSIT_TERMINAL","role":role,"outcome":result["outcome"],"path":str(q),"sha256":hashlib.sha256(b).hexdigest(),"physicalClosureRequired":True,"wireBytes":result.get("wireBytes"),"wireSHA256":result.get("wireSHA256")}
++ else:brief={"phase":"TRANSIT_TERMINAL","role":role,**result}
++ print(json.dumps(brief),file=sys.stderr,flush=True)
+ sys.exit(0 if result["outcome"]=="PASS" else 1)
+--- originals/small_phase_launcher.py
++++ transit_launcher.py
+@@ -1,46 +1,29 @@
+-"""Root supervisor; launches only the hash-bound source stage or GET-only controller in normal m1 Aqua."""
++"""Original finite 6c01 Aqua outer; diagnostics go to stderr to preserve the source stream."""
+ from pathlib import Path
+-import datetime as dt
+-import hashlib
+-import json
+-import os
+-import signal
+-import subprocess
+-import sys
+-import time
+-
+-p,a=map(Path,sys.argv[1:3])
+-assert os.getuid()==0
+-plan=json.loads(p.read_text()); admission=json.loads(a.read_text())
++import datetime as dt,hashlib,json,os,signal,subprocess,sys,time
++p,a=map(Path,sys.argv[1:3]);assert os.getuid()==0
++plan=json.loads(p.read_text());ad=json.loads(a.read_text())
+ sha=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+-assert admission["rootAllocationConfirmed"] is True
+-assert admission["planSHA256"]==sha(p)
++assert ad["rootAllocationConfirmed"] is True and ad["planSHA256"]==sha(p)
+ controller=p.parent/plan["controllerFile"]
+-assert sha(controller)==plan["controllerSHA256"]
+-assert sha(p.parent/"finite_observer.py")==plan["observerSHA256"]
+-end=dt.datetime.fromisoformat(admission["absoluteDeadlineUTC"])
+-remaining=(end-dt.datetime.now(dt.timezone.utc)).total_seconds()
+-assert 20<remaining<=120
+-argv=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-H","-u","m1","/usr/bin/env",
+-      "PYTHONDONTWRITEBYTECODE=1","DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+-      "/usr/bin/python3",str(controller),str(p),str(a)]
++assert sha(controller)==plan["controllerSHA256"] and sha(p.parent/"finite_observer.py")==plan["observerSHA256"]
++end=dt.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
++remaining=end-time.time();assert 20<remaining<=120
++argv=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-H","-u","m1","/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer","/usr/bin/python3",str(controller),str(p),str(a)]
++assert end-time.time()>20
+ proc=subprocess.Popen(argv,start_new_session=True)
+-print(json.dumps({"at":dt.datetime.now(dt.timezone.utc).isoformat(),"launcherPID":os.getpid(),
+-                  "childPID":proc.pid,"childPGID":proc.pid,"argv":argv}),flush=True)
++print(json.dumps({"phase":"REMOTE_LAUNCHER","at":dt.datetime.now(dt.timezone.utc).isoformat(),"launcherPID":os.getpid(),"launcherPGID":os.getpgrp(),"childPID":proc.pid,"childPGID":proc.pid,"role":ad["role"]}),file=sys.stderr,flush=True)
+ timeout=False
+-try:
+-    proc.wait(timeout=max(0,remaining-15))
++try:proc.wait(timeout=max(.01,end-time.time()-15))
+ except subprocess.TimeoutExpired:
+-    timeout=True
+-    for sig,wait in [(signal.SIGTERM,5),(signal.SIGKILL,5)]:
+-        if proc.poll() is not None:break
+-        try:os.killpg(proc.pid,sig)
+-        except ProcessLookupError:pass
+-        try:proc.wait(timeout=wait)
+-        except subprocess.TimeoutExpired:pass
+-print(json.dumps({"endedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"childExitCode":proc.poll(),
+-                  "outerDeadlineExceeded":timeout,"externalPhysicalClosureRequired":True,
+-                  "budgetsReleased":False}),flush=True)
++ timeout=True
++ for sig,cap in [(signal.SIGTERM,5),(signal.SIGKILL,5)]:
++  if proc.poll() is not None:break
++  try:os.killpg(proc.pid,sig)
++  except ProcessLookupError:pass
++  try:proc.wait(timeout=max(.01,min(cap,end-time.time())))
++  except subprocess.TimeoutExpired:pass
++print(json.dumps({"phase":"REMOTE_LAUNCHER_TERMINAL","endedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"childExitCode":proc.poll(),"outerDeadlineExceeded":timeout,"externalPhysicalClosureRequired":True,"budgetsReleased":False}),file=sys.stderr,flush=True)
+ if timeout:sys.exit(124)
+ code=proc.returncode
+ sys.exit(code if code>=0 else 128-code)
+--- originals/STREAM-CONTINUATION.prepared.py
++++ STREAM-SOURCE.prepared.py
+@@ -1,99 +1,169 @@
+-"""One bounded GCP-to-Mac binary continuation; actual admission is supplied separately."""
++"""Finite GCP relay of authenticated Mac1 tar stdout to Mac2 stdin; no resident source archive."""
+ from pathlib import Path
+-import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil
+-q=Path(__file__).resolve().parent
+-admission_path,evidence_path=map(Path,sys.argv[1:3])
+-ad=json.loads(admission_path.read_bytes());plan_path=q/"PLAN.source-completion.prepared.json"
+-plan=json.loads(plan_path.read_bytes())
+-def sha(path):
+- h=hashlib.sha256()
+- with Path(path).open("rb") as f:
+-  for block in iter(lambda:f.read(1024*1024),b""):h.update(block)
+- return h.hexdigest()
+-assert ad["rootAllocationConfirmed"] is True and sha(plan_path)==ad["planSHA256"]
+-start=time.monotonic();deadline=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+-assert 20<deadline-time.time()<=120
+-assert not evidence_path.exists()
+-assert shutil.disk_usage(evidence_path.parent).free>=96*1024**2+2*1024**2
+-for row in plan["objectFiles"]:
+- p=Path(row["gcpPath"]);assert p.is_file() and not p.is_symlink() and p.stat().st_size==row["bytes"]
+- assert sha(p)==row["sha256"]
++import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil,concurrent.futures
++Q=Path(__file__).resolve().parent;ap,ev=map(Path,sys.argv[1:3])
++planpath=Q/"PLAN.source-transit.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
++sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
++now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
++assert ad["rootAllocationConfirmed"] is True and ad["planSHA256"]==sha(planpath) and ad["owner"]=="/root/asana_quality_storage"
++assert ad["sourceSHA"]==plan["sourceSHA"] and ad["rootAdmissionReference"]
++end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
++assert 20<end-time.time()<=120
++active=end-20;start=time.monotonic();procs={};handles=[];entries={};terminal={};closures={}
++assert not os.path.lexists(ev) and ev.parent.is_dir()
++assert isinstance(ad["peerAdditionalGCPBudgetBytes"],int) and ad["peerAdditionalGCPBudgetBytes"]>=0
++assert ad["GCPPeerScopeReference"]
++assert shutil.disk_usage(ev.parent).free>=112*1024**2+ad["peerAdditionalGCPBudgetBytes"]
++for name,digest in plan["transportFiles"].items():assert sha(Q/name)==digest
+ small={}
+-for name in [plan["controllerFile"],plan["launcherFile"],"finite_observer.py","PLAN.source-completion.prepared.json",plan["priorPhysicalReceiptFile"]]:
+- b=(q/name).read_bytes();small[name]={"bytes":len(b),"base64":base64.b64encode(b).decode()}
+-remote=(q/"REMOTE-ENVELOPE.prepared.py").read_text().replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(ad)).replace("FILES=ROOT_FILL_SMALL_CONTROL_FILES","FILES="+repr(small))
+-assert "ROOT_FILL_" not in remote
+-assert deadline-time.time()>35
+-evidence_path.mkdir()
+-(evidence_path/"ADMISSION.actual.json").write_bytes(admission_path.read_bytes())
+-(evidence_path/"REMOTE-ENVELOPE.actual.py").write_text(remote)
+-argv=["sudo","-n","-u","ubuntu","ssh","-oBatchMode=yes","-oStrictHostKeyChecking=yes","-oConnectTimeout=8","scaleway-mac","sudo -n /usr/bin/python3 -c "+shlex.quote(remote)]
+-err=(evidence_path/"SSH-STDERR.log").open("wb");out=(evidence_path/"SSH-STDOUT.log").open("wb")
+-proc=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=err,start_new_session=True)
+-entry={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"senderPID":os.getpid(),"senderPGID":os.getpgrp(),"sshPID":proc.pid,"sshPGID":proc.pid,"deadlineUTC":ad["absoluteDeadlineUTC"],"exactBinaryBytes":plan["objectTransferBytes"],"planSHA256":sha(plan_path)}
+-(evidence_path/"ENTRY.json").write_text(json.dumps(entry,indent=2)+"\n");print(json.dumps(entry),flush=True)
+-sent=0;ready=False;result={**entry,"outcome":"FAILED","automaticRetry":False,"physicalClosureRequired":True}
++for name in [plan["controllerFile"],"transit_launcher.py","finite_observer.py",planpath.name]:
++ b=(Q/name).read_bytes();small[name]={"bytes":len(b),"base64":base64.b64encode(b).decode()}
++assert sum(x["bytes"] for x in small.values())<131072
++ev.mkdir();(ev/"ADMISSION.actual.json").write_bytes(ap.read_bytes())
++def persist(name,j):
++ b=(json.dumps(j,indent=2,ensure_ascii=False)+"\n").encode()
++ with (ev/name).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
++ return hashlib.sha256(b).hexdigest()
++def sshargv(role,remote):
++ return ["sudo","-n","-u","ubuntu","ssh","-oBatchMode=yes","-oStrictHostKeyChecking=yes","-oConnectTimeout=8",plan["hosts"][role]["sshAlias"],"sudo -n /usr/bin/python3 -c "+shlex.quote(remote)]
++def spawn(role):
++ assert active-time.time()>0
++ actual={k:v for k,v in ad.items() if k!="hosts"}
++ actual.update(ad["hosts"][role]);actual["role"]=role
++ remote=(Q/"REMOTE-ENVELOPE.prepared.py").read_text().replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(actual)).replace("FILES=ROOT_FILL_SMALL_FILES","FILES="+repr(small))
++ assert "ROOT_FILL_" not in remote
++ (ev/(role+"-REMOTE.actual.py")).write_text(remote)
++ err=(ev/(role+"-STDERR.log")).open("wb",buffering=0);handles.append(err)
++ assert active-time.time()>0
++ p=subprocess.Popen(sshargv(role,remote),stdin=subprocess.PIPE if role=="import" else subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=err,start_new_session=True)
++ os.set_blocking(p.stdout.fileno(),False)
++ if role=="import":os.set_blocking(p.stdin.fileno(),False)
++ procs[role]=p;entries[role]={"sshPID":p.pid,"sshPGID":p.pid,"role":role,"at":now()}
++ persist(role+"-SSH-ENTRY.json",entries[role])
++ print(json.dumps(entries[role]),flush=True)
++ return p
++def allowance():
++ r=active-time.time();assert r>0,"Original 100-second active source window expired";return min(1,r)
++def disk_guard():
++ assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())<=16*1024**2,"GCP metadata cap"
++ assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]
++def jsonlines(p):
++ found=[]
++ for b in p.read_bytes().splitlines():
++  try:found.append(json.loads(b))
++  except (UnicodeDecodeError,json.JSONDecodeError):pass
++ return found
++out=(ev/"import-STDOUT.log").open("wb",buffering=0);handles.append(out)
++result={"outcome":"FAILED","at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"automaticRetry":False,"noResidentSourceArchive":True,"physicalClosureRequired":True}
++sent=0;readbytes=0;wirehash=hashlib.sha256();ready=False;buf=bytearray();eof=False;closed_stdin=False
+ try:
+- pending=b""
++ receiver=spawn("import");pending=b""
+  while not ready:
+-  remaining=deadline-time.time()-20;assert remaining>0
+-  rd,_,_=select.select([proc.stdout.fileno()],[],[],min(1,remaining))
+-  if not rd:
+-   assert proc.poll() is None,"SSH ended before fresh admission";continue
+-  block=os.read(proc.stdout.fileno(),65536);assert block,"No fresh-fit receipt"
+-  out.write(block);out.flush();pending+=block
++  rd,_,_=select.select([receiver.stdout.fileno()],[],[],allowance())
++  if not rd:assert receiver.poll() is None,"Receiver exited before fresh admission";continue
++  b=os.read(receiver.stdout.fileno(),65536);assert b,"Receiver ended before fresh admission"
++  out.write(b);pending+=b;assert len(pending)<1048576
+   while b"\n" in pending:
+    line,pending=pending.split(b"\n",1)
+-   try:msg=json.loads(line)
+-   except (json.JSONDecodeError,UnicodeDecodeError):continue
+-   if msg.get("phase")=="FRESH_FIT_READY_FOR_EXACT_BINARY_TRANSFER":
+-    assert msg["exactBinaryBytes"]==plan["objectTransferBytes"] and msg["absoluteDeadlineUTC"]==ad["absoluteDeadlineUTC"]
+-    ready=True;result["freshAdmission"]=msg
+- os.set_blocking(proc.stdin.fileno(),False)
+- for row in plan["objectFiles"]:
+-  with Path(row["gcpPath"]).open("rb") as f:
+-   while True:
+-    block=f.read(1024*1024)
+-    if not block:break
+-    offset=0
+-    while offset<len(block):
+-     remaining=deadline-time.time()-20;assert remaining>0
+-     assert shutil.disk_usage(evidence_path.parent).free>=96*1024**2
+-     _,wr,_=select.select([],[proc.stdin.fileno()],[],min(1,remaining))
+-     if wr:
+-      n=os.write(proc.stdin.fileno(),block[offset:]);offset+=n;sent+=n
+-  assert proc.poll() is None or proc.returncode==0
+- assert sent==plan["objectTransferBytes"]
+- proc.stdin.close()
+- while proc.poll() is None:
+-  remaining=deadline-time.time()-15;assert remaining>0
+-  rd,_,_=select.select([proc.stdout.fileno()],[],[],min(1,remaining))
+-  if rd:
+-   block=os.read(proc.stdout.fileno(),65536)
+-   if block:out.write(block);out.flush()
+- # Even an exited SSH process does not prove that every inherited pipe writer closed.
+- while True:
+-  remaining=deadline-time.time()-15
+-  assert remaining>0,"Terminal output drain exceeded the original finite allowance"
+-  rd,_,_=select.select([proc.stdout.fileno()],[],[],min(1,remaining))
+-  if not rd:continue
+-  block=os.read(proc.stdout.fileno(),65536)
+-  if not block:break
+-  out.write(block);out.flush()
+- result.update(outcome="TRANSPORT_AND_REMOTE_EXIT_ZERO" if proc.returncode==0 else "REMOTE_NONZERO_RECONCILE",sshExit=proc.returncode,sentBytes=sent)
++   try:row=json.loads(line)
++   except (UnicodeDecodeError,json.JSONDecodeError):continue
++   if row.get("phase")=="FRESH_FIT_READY_FOR_SOURCE_STREAM":
++    assert row["absoluteDeadlineUTC"]==ad["absoluteDeadlineUTC"] and row["wireCapBytes"]==plan["wireCapBytes"]
++    ready=True;result["receiverFreshFit"]=row
++ donor=spawn("export")
++ donorfd=donor.stdout.fileno();receiverout=receiver.stdout.fileno();receiverin=receiver.stdin.fileno()
++ receiver_eof=False;lastdisk=0
++ while not(eof and not buf and receiver_eof and donor.poll() is not None and receiver.poll() is not None):
++  seconds=allowance()
++  if time.monotonic()-lastdisk>1:disk_guard();lastdisk=time.monotonic()
++  if donor.poll() not in (None,0):raise RuntimeError("Source exporter failed; preserve partial target")
++  if receiver.poll() not in (None,0):raise RuntimeError("Source receiver failed; preserve partial target")
++  reads=[]
++  if not eof and len(buf)<1048576:reads.append(donorfd)
++  if not receiver_eof:reads.append(receiverout)
++  writes=[receiverin] if buf and not closed_stdin else []
++  rd,wr,_=select.select(reads,writes,[],seconds)
++  if donorfd in rd:
++   b=os.read(donorfd,min(65536,1048576-len(buf)))
++   if b:buf.extend(b);readbytes+=len(b);wirehash.update(b);assert readbytes<=plan["wireCapBytes"]
++   else:eof=True
++  if receiverout in rd:
++   b=os.read(receiverout,65536)
++   if b:out.write(b)
++   else:receiver_eof=True
++  if receiverin in wr:
++   try:n=os.write(receiverin,buf[:65536])
++   except BlockingIOError:n=0
++   if n:del buf[:n];sent+=n
++  if eof and not buf and not closed_stdin:
++   receiver.stdin.close();closed_stdin=True
++ assert sent==readbytes and sent>0
++ for role,p in procs.items():
++  assert p.returncode==0,(role,p.returncode)
++  rows=jsonlines(ev/(role+"-STDERR.log"))
++  ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL"];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
++  assert len(ts)==len(ls)==1 and ts[0]["outcome"]=="PASS"
++  assert ts[0]["wireBytes"]==sent and ts[0]["wireSHA256"]==wirehash.hexdigest()
++  terminal[role]=ts[0];entries[role].update(ls[0])
++ result.update(outcome="TRANSFER_AND_BOTH_QUALIFICATIONS_PASS",sentBytes=sent,wireSHA256=wirehash.hexdigest(),remoteTerminal=terminal)
+ except BaseException as exc:
+- result.update(error=type(exc).__name__+": "+str(exc),sentBytes=sent,remoteOutcomeUnknown=ready)
+- if proc.poll() is None:
+-  for sig,wait in [(signal.SIGTERM,5),(signal.SIGKILL,5)]:
+-   if proc.poll() is not None:break
+-   try:os.killpg(proc.pid,sig)
++ result.update(error=type(exc).__name__+": "+str(exc),sentBytes=sent,readBytes=readbytes,remoteMutationUnknown=ready)
++finally:
++ for role,p in procs.items():
++  if p.poll() is None:
++   for sig,seconds in [(signal.SIGTERM,3),(signal.SIGKILL,2)]:
++    if p.poll() is not None:break
++    try:os.killpg(p.pid,sig)
++    except ProcessLookupError:pass
++    try:p.wait(timeout=max(.01,min(seconds,end-time.time())))
++    except subprocess.TimeoutExpired:pass
++ for f in handles:f.close()
++ result.update(transportEndedAt=now(),elapsedSeconds=time.monotonic()-start,sshExit={k:p.poll() for k,p in procs.items()})
++ persist("TRANSPORT-RESULT.json",result)
++# Physical read is separate from the exited mutation process and uses only recorded IDs.
++def close_role(role):
++ p=procs[role];rows=jsonlines(ev/(role+"-STDERR.log"))
++ ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL" and r.get("sha256")];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
++ assert p.poll() is not None and len(ts)==len(ls)==1
++ request={"root":plan["hosts"][role]["root"],"hostname":plan["hosts"][role]["hostname"],"deadlineEpoch":end-3,"resultSHA256":ts[0]["sha256"],**{k:ls[0][k] for k in ["launcherPID","launcherPGID","childPID","childPGID"]}}
++ remote=(Q/"PHYSICAL.prepared.py").read_text().replace("REQUEST=ROOT_FILL_PHYSICAL_REQUEST","REQUEST="+repr(request))
++ remaining=end-time.time()-3;assert remaining>3
++ cp=subprocess.Popen(sshargv(role,remote),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
++ try:a,b=cp.communicate(timeout=max(.01,end-time.time()-3))
++ except BaseException:
++  for sig in [signal.SIGTERM,signal.SIGKILL]:
++   if cp.poll() is not None:break
++   try:os.killpg(cp.pid,sig)
+    except ProcessLookupError:pass
+-   try:proc.wait(timeout=min(wait,max(.1,deadline-time.time())))
++   try:cp.wait(timeout=max(.01,min(1,end-time.time())))
+    except subprocess.TimeoutExpired:pass
+- result["sshExit"]=proc.poll()
+-finally:
+- result.update(endedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),elapsedSeconds=time.monotonic()-start,freeGCPBytes=shutil.disk_usage(evidence_path.parent).free)
+- out.close();err.close()
+- (evidence_path/"TRANSPORT-RESULT.json").write_text(json.dumps(result,indent=2)+"\n")
+- print(json.dumps({"outcome":result["outcome"],"sentBytes":sent,"sshExit":proc.poll(),"resultPath":str(evidence_path/"TRANSPORT-RESULT.json"),"resultSHA256":sha(evidence_path/"TRANSPORT-RESULT.json"),"externalPairedPhysicalClosureRequired":True}),flush=True)
+-sys.exit(0 if result["outcome"]=="TRANSPORT_AND_REMOTE_EXIT_ZERO" and sent==plan["objectTransferBytes"] else 1)
++  raise
++ (ev/(role+"-PHYSICAL-STDOUT.log")).write_bytes(a);(ev/(role+"-PHYSICAL-STDERR.log")).write_bytes(b)
++ assert cp.returncode==0,(role,cp.returncode,b[-300:])
++ j=json.loads(a);assert j["phase"]=="PHYSICAL_TERMINAL" and j["outcome"]=="FULL_PHYSICAL_RETURN"
++ return {"role":role,"externalReadPID":cp.pid,"externalReadPGID":cp.pid,"externalReadNaturalExit":cp.returncode,"receipt":j}
++futures={}
++with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
++ for role in procs:futures[role]=pool.submit(close_role,role)
++ for role,f in futures.items():
++  try:closures[role]=f.result(timeout=max(.01,end-time.time()))
++  except BaseException as exc:closures[role]={"role":role,"outcome":"HANDOFF_REQUIRED","error":type(exc).__name__+": "+str(exc)}
++# The relay cannot claim its own PID disappeared. This is returned by the GCP provider afterward.
++known={p.pid for p in procs.values()};known|={x["externalReadPID"] for x in closures.values() if "externalReadPID" in x}
++local=[]
++for iteration in range(2):
++ remaining=end-time.time();assert remaining>0
++ q=subprocess.run(["ps","-eo","pid=,ppid=,pgid=,comm="],text=True,capture_output=True,timeout=min(1,remaining))
++ ownedrows=[]
++ if q.returncode==0:
++  for line in q.stdout.splitlines():
++   f=line.split(None,3)
++   if len(f)==4 and (int(f[0]) in known or int(f[2]) in known):ownedrows.append(line.strip())
++ local.append({"at":now(),"available":q.returncode==0,"remainingRecordedOwnedRows":ownedrows})
++ if iteration==0:
++  assert end-time.time()>1;time.sleep(.5)
++full=all(x.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" for x in closures.values()) and len(closures)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local)
++physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","remote":closures,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True}
++persist("PHYSICAL-CLOSURE.json",physical)
++print(json.dumps({"outcome":result["outcome"],"physical":physical["outcome"],"transportResultSHA256":sha(ev/"TRANSPORT-RESULT.json"),"physicalSHA256":sha(ev/"PHYSICAL-CLOSURE.json"),"evidence":str(ev)}),flush=True)
++sys.exit(0 if result["outcome"]=="TRANSFER_AND_BOTH_QUALIFICATIONS_PASS" and full else 1)
