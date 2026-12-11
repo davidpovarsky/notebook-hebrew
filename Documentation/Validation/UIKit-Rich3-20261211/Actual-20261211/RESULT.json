@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "sourceSHA": "49242d1e686dcbbac8c66f11ff94db9f5a34ece6",
+  "providerSHA": null,
+  "phase": "test",
+  "attempt": 1,
+  "startedAt": "2026-12-11T12:24:57.511478+00:00",
+  "status": "NATIVE3_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE",
+  "oldSixAcceptanceClaim": false,
+  "globalPhysicalClosure": "NOT_CLAIMED; root postflight required",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "runnerIdentity": {
+    "pid": 85266,
+    "ppid": 1,
+    "pgid": 85266,
+    "birth": [
+      1796991897,
+      418461
+    ]
+  },
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "plan": {
+    "workspace": "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source",
+    "workspace_lock_key": "f7bdb7b3b59d19a81d4d1cfe.workspace.lock",
+    "project": "NotebookEditorSDK",
+    "profile": "ios27-Debug-EditorSDKUIKit2-5d1c1ec6",
+    "job_key": "40468b72adab42877bc28607",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "derived": "/Users/m1/caches/managed/derived/40468b72adab42877bc28607",
+    "sources": "/Users/m1/caches/managed/sources/40468b72adab42877bc28607",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+  },
+  "executedCases": 3,
+  "simulator": "25408F68-7CD7-4BD2-A6BE-7B099471A1DA",
+  "exitCode": 0,
+  "ownTestPhaseClosure": {
+    "at": "2026-12-11T12:26:15.377330+00:00",
+    "phase": "test",
+    "identity": {
+      "pid": 85521,
+      "ppid": 85266,
+      "pgid": 85521,
+      "birth": [
+        1796991908,
+        648909
+      ]
+    },
+    "pid": 85521,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 66.72994700000001,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "f47daae59d1fb3a3a3e6e4ead5ba4b4b9ceedd4a6d14cc8e0b535398ad7fba95"
+  },
+  "extract-summary-exit": 0,
+  "extract-tests-exit": 0,
+  "qualification": {
+    "exactCaseCount": 3,
+    "cases": [
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft()",
+        "method": "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+        "result": "Passed"
+      },
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo()",
+        "method": "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+        "result": "Passed"
+      },
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo()",
+        "method": "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+        "result": "Passed"
+      }
+    ],
+    "startedExactlyOnce": true,
+    "passedExactlyOnce": true,
+    "skipped": 0,
+    "unexpectedCases": [],
+    "testCaseLines": [
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft]' passed (1.360 seconds).",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo]' passed (0.512 seconds).",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo]' passed (2.391 seconds)."
+    ]
+  },
+  "testLogSHA256": "f47daae59d1fb3a3a3e6e4ead5ba4b4b9ceedd4a6d14cc8e0b535398ad7fba95",
+  "shutdownExitCode": 0,
+  "shutdownPhaseClosure": {
+    "at": "2026-12-11T12:26:21.063430+00:00",
+    "phase": "shutdown",
+    "identity": {
+      "pid": 85937,
+      "ppid": 85266,
+      "pgid": 85937,
+      "birth": [
+        1796991975,
+        968482
+      ]
+    },
+    "pid": 85937,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 5.095403500000003,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "inputsUnchanged": true,
+  "endedAt": "2026-12-11T12:26:21.947823+00:00"
+}

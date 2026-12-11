@@ -1,0 +1,29 @@
+{
+  "sourceSHA": "49242d1e686dcbbac8c66f11ff94db9f5a34ece6",
+  "command": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "/Users/m1/caches/managed/derived/40468b72adab42877bc28607/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun",
+    "-destination",
+    "platform=iOS Simulator,id=25408F68-7CD7-4BD2-A6BE-7B099471A1DA",
+    "-destination-timeout",
+    "60",
+    "-parallel-testing-enabled",
+    "NO",
+    "-maximum-concurrent-test-simulator-destinations",
+    "1",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/native-uikit3-test-01/Tests.xcresult",
+    "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+  ],
+  "exactInvocations": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+  ],
+  "expectedTests": 3,
+  "actualSceneGate": "Original unchanged UIKit fixture assertions"
+}
