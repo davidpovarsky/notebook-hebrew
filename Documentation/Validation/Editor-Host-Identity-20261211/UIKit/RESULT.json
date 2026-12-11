@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "kind": "UIKit compilation only",
+  "nativeTestsExecuted": 0,
+  "sourceSHA": "e268a938424ad64960ef159407f1ddba854a2a58",
+  "outcome": "PASSED",
+  "phase": "complete",
+  "startedAt": "2026-12-11T04:16:30.514494+00:00",
+  "sourceFileCount": 436,
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501
+  },
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "capacityBudget": {
+    "schema": 1,
+    "coordinatedAtEpoch": 1796962590.194154,
+    "at": "2026-12-11T04:16:30.193702+00:00",
+    "ownerAgentID": "agent-be124d18093f4c47ba0bcb1781de807a",
+    "conversationID": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+    "sourceSHA": "e268a938424ad64960ef159407f1ddba854a2a58",
+    "ownIncrementalBytes": 858993459,
+    "ownTransientBytes": 214748365,
+    "peerRemainingBytes": 2684354560,
+    "operatingSystemMarginBytes": 4294967296,
+    "estimatedOwnRAMBytes": 3221225472,
+    "peerRemainingRAMBytes": 1342177280,
+    "operatingSystemMarginRAMBytes": 2147483648,
+    "parallelism": 2,
+    "freeBytesAtAdmission": 23635980288,
+    "availableBytesAtAdmission": 7730941132,
+    "availablePercentAtAdmission": 45,
+    "memoryPressureAtAdmission": 1,
+    "maximumWholeSeconds": 1080,
+    "wholeDeadline": "2026-12-11T04:34:29.779684+00:00",
+    "startBy": "2026-12-11T04:17:29.779684+00:00",
+    "rootBoundary": "msg3d728 UI02 start-by04:15:30 then readyUIKit if no actual entered conflict",
+    "rootNative59ClosureSHA256": "a399b3e72c175148c6a4a458640c69dfcc7c2e0ddf08625dc532e4e19e92eb9d",
+    "sidebarClosureSHA256": "78db33d4888e62e836d300fae572fb3f5b5c2caefc58f25108d11edff2340752",
+    "peerJoin": "Prior conservative2.5GiBdisk/1.25GiBRAM retained including existing metadata/tiny128MiB topology qualification; no owner resource releases invented. No actual unfinished lease or xcode/swift/xctest producer at final boundary.",
+    "scope": "Original warm UIKit NotebookKit product compile only, exact e268, no simulator/native tests/desktop input; original900s compiler with180s coordinated closure."
+  },
+  "freeBytesBefore": 23635898368,
+  "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 4608.00M  used = 3201.56M  free = 1406.44M  (encrypted)\n",
+  "memoryAvailability": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 45%\n",
+  "estimatedFreeRAMBytes": 7730941132,
+  "warmCache": {
+    "derived": "/Users/m1/caches/managed/derived/e1228f50be6d954d5616df41",
+    "priorSourceSHA": "aaedca7efa0bf908dd0b9de62a10316e9d863ba5",
+    "priorArchiveSHA256": "a0baf460d19fa7be916748c4a9ae7ec87631daebbb20affdc6e0ec8c0f31338c",
+    "dependencies": [
+      {
+        "name": "SwiftMath",
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "status": ""
+      },
+      {
+        "name": "SwiftSoup",
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "status": ""
+      },
+      {
+        "name": "beautiful-mermaid-swift",
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "status": ""
+      },
+      {
+        "name": "elk-swift",
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "status": ""
+      }
+    ],
+    "sourceSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+    "newSeedPerformed": false
+  },
+  "command": {
+    "args": [
+      "/usr/bin/swift",
+      "build",
+      "--product",
+      "NotebookKit",
+      "--jobs",
+      "2",
+      "--package-path",
+      "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/e1228f50be6d954d5616df41",
+      "--cache-path",
+      "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+      "--disable-automatic-resolution",
+      "--skip-update",
+      "--triple",
+      "arm64-apple-ios27.0-simulator",
+      "--sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+      "--verbose"
+    ],
+    "exitCode": 0,
+    "seconds": 36.28522462490946,
+    "logSHA256": "1f5e89c2d7fced8c303688aa1b1361ebd2dbe9e6d056293dd99ce29d64668045"
+  },
+  "products": [
+    {
+      "path": "/Users/m1/caches/managed/derived/e1228f50be6d954d5616df41/out/Products/Debug-iphonesimulator/libNotebookKit.dylib",
+      "bytes": 56525680,
+      "sha256": "0a7acd6de2b2ec36f6e8499ff05c20d9c8037317b4916d922f8a498dfc317108",
+      "architectures": "arm64",
+      "buildVersion": "/Users/m1/caches/managed/derived/e1228f50be6d954d5616df41/out/Products/Debug-iphonesimulator/libNotebookKit.dylib:\nLoad command 10\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform IOSSIMULATOR\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n"
+    }
+  ],
+  "compiledChangedSources": {
+    "NotebookEditorView.swift": true
+  },
+  "sourceMismatches": [],
+  "endedAt": "2026-12-11T04:17:08.487951+00:00",
+  "freeBytesAfter": 23606452224
+}

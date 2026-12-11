@@ -161,8 +161,9 @@ title, body, focus, lifecycle and Undo behavior. It does not establish a live
 managed shared provider, three installed application transitions or Hanlin
 runtime acceptance.
 
-The original UIKit product compilation for the changed session `.id` body is
-a separate pending gate for e268. The earlier accepted UIKit compile for aaed
+The original UIKit product compilation for the changed session `.id` body
+passed at e268 in 36.285 seconds. See [the exact UIKit evidence and resource
+qualification](UIKit/README.md). The earlier accepted UIKit compile for aaed
 is preserved at its original source. UIKit runtime and physical-device
 acceptance remain distinct.
 
