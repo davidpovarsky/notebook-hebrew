@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-11T05:20:57.723930+00:00",
+  "originalBFTSHA256": "a4a9f730a38c78d3f889a5a760091a246d37c61b5c9953bae4503d653415ebfb",
+  "candidateBFTSHA256": "dd5a54d3dc2b7fd8aee96d42b8c760a1173674acd80565398566ce5b3c817c59",
+  "originalCommonUnchanged": true,
+  "onlyChanges": "Fresh evidence-bft-02 identity plus corrected generic-destination architecture expectation; exact ARCHS arm64 retained and explicit undefined_arch/iPhoneSimulator guards added.",
+  "allOtherBFTBytesRestoredByReverseReplacement": true,
+  "actualSettingsLogSHA256": "2dae84e358935199e74c80181b862271ed39fc93aa6fa49968e659e9feead061",
+  "authoritativeAppleReference": "https://developer.apple.com/documentation/xcode/build-settings-reference",
+  "setting": "ONLY_ACTIVE_ARCH",
+  "primaryFinding": "Apple states this setting is ignored for a generic destination without a specific active architecture. NO builds exactly the architectures in ARCHS. Both original observed targets have exact ARCHS arm64, ONLY_ACTIVE_ARCH NO, CURRENT_ARCH undefined_arch and PLATFORM_NAME iphonesimulator.",
+  "originalCommandsSourcePinsSigningResourcesTimeoutsAndNative14AssertionsUnchanged": true,
+  "originalFinalLipoArm64ChecksPreserved": true,
+  "controls": [
+    {
+      "kind": "original_observed_target",
+      "target": "NotebookMountedMiniAppsNativeHost",
+      "oldExpectedYESRejected": true,
+      "correctedExactGenericArm64Accepted": true
+    },
+    {
+      "kind": "original_observed_target",
+      "target": "NotebookMountedMiniAppsNativeTests",
+      "oldExpectedYESRejected": true,
+      "correctedExactGenericArm64Accepted": true
+    },
+    {
+      "kind": "negative",
+      "field": "ARCHS",
+      "value": "x86_64",
+      "refused": true
+    },
+    {
+      "kind": "negative",
+      "field": "ARCHS",
+      "value": "arm64 x86_64",
+      "refused": true
+    },
+    {
+      "kind": "negative",
+      "field": "ONLY_ACTIVE_ARCH",
+      "value": "YES",
+      "refused": true
+    },
+    {
+      "kind": "negative",
+      "field": "CURRENT_ARCH",
+      "value": "arm64",
+      "refused": true
+    },
+    {
+      "kind": "negative",
+      "field": "PLATFORM_NAME",
+      "value": "iphoneos",
+      "refused": true
+    },
+    {
+      "kind": "negative",
+      "field": "PLATFORM_NAME",
+      "value": "macosx",
+      "refused": true
+    }
+  ],
+  "nativeTestsExecuted": 0,
+  "state": "SOURCE_REVIEW_PENDING"
+}

@@ -1,0 +1,37 @@
+{
+  "actualObservedExactSettings": {
+    "ARCHS": "arm64",
+    "CURRENT_ARCH": "undefined_arch",
+    "ONLY_ACTIVE_ARCH": "NO",
+    "PLATFORM_NAME": "iphonesimulator"
+  },
+  "actualObservedTargets": [
+    "NotebookMountedMiniAppsNativeHost",
+    "NotebookMountedMiniAppsNativeTests"
+  ],
+  "actualSettingsLogSHA256": "2dae84e358935199e74c80181b862271ed39fc93aa6fa49968e659e9feead061",
+  "allOtherBytesIndependentlyRestoredByReverseReplacement": true,
+  "applePrimarySection": "Build Active Architecture Only / ONLY_ACTIVE_ARCH",
+  "applePrimarySource": "https://developer.apple.com/documentation/xcode/build-settings-reference.md",
+  "at": "2026-12-11T05:22:58.997389+00:00",
+  "candidateSHA256": "dd5a54d3dc2b7fd8aee96d42b8c760a1173674acd80565398566ce5b3c817c59",
+  "commonSHA256": "5e8ab6f37cde4301baaa25c0a423a52c47f567fec4c3ff070546e5b9efacae29",
+  "decision": "ACCEPT_SOURCE_CONDITIONAL_ON_ACTUAL_ORIGINAL_BFT",
+  "diffSHA256": "561d6a260288eb78d293ac90bda9df507db655cca0aaf04bfe82ea2ced30ac17",
+  "findings": [
+    "Both original observed targets were rejected solely by the incorrect YES expectation; actual command and generic destination remain unchanged.",
+    "Exact ARCHS arm64 remains mandatory, with additional generic CURRENT_ARCH and simulator platform guards.",
+    "All original postbuild app/framework/test executable lipo exact arm64 checks, strict/deep signatures, resource and generated descriptor checks are byte-identical.",
+    "Only fresh evidence-bft-02 path and the narrow architecture predicate differ; source inputs, pins, original14 methods, original compiler command/deadlines and common ownership guards are unchanged.",
+    "Producer proof4915a0 with two observed targets and six negative refusals was reviewed, not rerun."
+  ],
+  "macActionsByReviewer": 0,
+  "nativeTestsExecutedByReviewer": 0,
+  "originalFailureRead": true,
+  "originalSHA256": "a4a9f730a38c78d3f889a5a760091a246d37c61b5c9953bae4503d653415ebfb",
+  "primaryFinding": "Apple documents that ONLY_ACTIVE_ARCH is ignored for a destination with no specific architecture. The candidate expectation is additionally bound to the exact two observed generic simulator settings; NO is not asserted as a universal rule for every destination.",
+  "qualification": "Actual original BFT/signature/resource acceptance is still required; source review does not accept mounted14 or bypass original native59 prerequisites.",
+  "reviewerAgentID": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "scope": "Independent GCP source/read-only evidence review; no Mac, compiler, native, guard-test execution or producer edits",
+  "testsExecutedByReviewer": 0
+}
