@@ -32,6 +32,23 @@ HELPER_SHA = "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381"
 BASE_PLAN_SHA = "c51650953a9169419fae0b326feb596f033c41ace006a40aa16ef0096dc10ac7"
 BUNDLE = "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0"
 GIB, MIB = 1024 ** 3, 1024 ** 2
+CLOCK_DOMAIN = "POSIX_CLOCK_MONOTONIC_BOOT_EPOCH_NANOSECONDS_V1"
+
+
+def observer_clock_ns():
+    """A shared boot clock, including on the original Darwin Python 3.9.
+
+    That toolchain's time.monotonic_ns() has a process-local origin. Keep
+    time.monotonic() for the unchanged helper's local operation deadlines,
+    but never persist or compare that origin across finite observers.
+    """
+    try:
+        value = time.clock_gettime_ns(time.CLOCK_MONOTONIC)
+    except (AttributeError, OSError) as exc:
+        raise RuntimeError("SHARED_POSIX_MONOTONIC_CLOCK_REQUIRED_NO_LOCAL_FALLBACK") from exc
+    if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+        raise RuntimeError("INVALID_SHARED_MONOTONIC_NANOSECONDS")
+    return value
 
 
 def file_hash(path):
@@ -92,7 +109,8 @@ def validate_plan(plan):
              "plannedBursts": 24, "meaningfulActionsPerBurst": 20,
              "ownRSSLimitBytes": GIB, "newDiskForecastBytes": 128 * MIB,
              "osRAMReserveBytes": 2 * GIB, "osDiskReserveBytes": 4 * GIB,
-             "sampleIntervalSeconds": 2, "maximumObservationGapSeconds": 10}
+             "sampleIntervalSeconds": 2, "maximumObservationGapSeconds": 10,
+             "monotonicClockDomain": CLOCK_DOMAIN}
     if any(plan.get(key) != value for key, value in exact.items()):
         raise ValueError("ORIGINAL_SOAK_SCOPE_OR_RESOURCE_GUARD_CHANGED")
     if len(plan["documents"]) != 4 or len(set(plan["documents"])) != 4 or len(plan["pdfs"]) != 3:
@@ -157,7 +175,7 @@ class Observer:
         self.commands = self.root / "commands.txt"
         self.command_log = Path(str(self.commands) + ".log")
         self.start = time.monotonic()
-        self.start_ns = time.monotonic_ns()
+        self.start_ns = observer_clock_ns()
         self.campaign_start_wall = dt.datetime.now(dt.timezone.utc)
         self.hard_deadline = self.start + 3600
         self.deadline = self.hard_deadline - 60
@@ -184,7 +202,8 @@ class Observer:
     def event(self, action, status, **facts):
         # Technical observations never inflate meaningful action counts.
         with self.events_lock, (self.attempt / "NATIVE-EVENTS.jsonl").open("a") as out:
-            out.write(json.dumps({"at": now(), "monotonicNanoseconds": time.monotonic_ns(),
+            out.write(json.dumps({"at": now(), "monotonicNanoseconds": observer_clock_ns(),
+                                  "monotonicClockDomain": CLOCK_DOMAIN,
                                   "action": action, "status": status, **facts}, ensure_ascii=False) + "\n")
             out.flush()
             os.fsync(out.fileno())
@@ -304,6 +323,7 @@ class Observer:
         started = self.campaign_start_wall
         state = fresh_state(self.contract_sha, self.identity, self.expected, started.isoformat(),
                             (started + dt.timedelta(seconds=7440)).isoformat(), started_ns=self.start_ns)
+        state["monotonicClockDomain"] = CLOCK_DOMAIN
         state["observerChain"].append({"observerID": self.observer_id, "parentReceiptSHA256": None,
                                        "acceptedAtUTC": now()})
         self.journal = Journal(self.root, state, self.observer_id)
@@ -325,17 +345,20 @@ class Observer:
         if offer_path.parent.parent != self.root or offer_path.name != "HANDOFF-OFFER.json":
             raise RuntimeError("HANDOFF_MUST_BELONG_TO_THIS_CAMPAIGN")
         offer = checked_json(offer_path, self.args.offer_sha256)
+        if offer.get("monotonicClockDomain") != CLOCK_DOMAIN:
+            raise RuntimeError("HANDOFF_CLOCK_DOMAIN_MISMATCH")
         self.pid = offer["identity"]["pid"]
         self.identity, _ = self.current_identity()
         ready = {"at": now(), "observerID": self.observer_id, "controllerPID": os.getpid(),
                  "contractSHA256": self.contract_sha, "identity": self.identity,
+                 "monotonicClockDomain": CLOCK_DOMAIN,
                  "offerSHA256": digest_json(offer), "admissionSHA256": file_hash(self.attempt / "ADMISSION.json")}
         validate_handoff(offer, ready, current_contract=self.contract_sha,
-                         current_identity=self.identity, now_ns=time.monotonic_ns())
+                         current_identity=self.identity, now_ns=observer_clock_ns())
         ready_path = self.attempt / "HANDOFF-READY.json"
         atomic_json(ready_path, ready, exclusive=True)
         transfer_path = offer_path.parent / "HANDOFF-TRANSFER.json"
-        while time.monotonic_ns() < offer["handoffDeadlineMonotonicNanoseconds"]:
+        while observer_clock_ns() < offer["handoffDeadlineMonotonicNanoseconds"]:
             self.check()
             if transfer_path.exists():
                 try:
@@ -354,6 +377,8 @@ class Observer:
             raise RuntimeError("PREDECESSOR_NO_LONGER_OWNS_TRANSFER")
         parent_path = offer_path.parent / "SEGMENT.json"
         parent = checked_json(parent_path, transfer["parentReceiptSHA256"])
+        if parent["state"].get("monotonicClockDomain") != CLOCK_DOMAIN:
+            raise RuntimeError("PARENT_CLOCK_DOMAIN_MISMATCH")
         self.current_identity()
         self.expected = dict(parent["state"]["expectedBodies"])
         self.verify_library()
@@ -376,10 +401,10 @@ class Observer:
         action = self.journal.begin_action(kind, **facts)
         self.active_action = kind
         self.pending_action_id = action
-        start = time.monotonic_ns()
+        start = observer_clock_ns()
         proof = function()
         self.current_identity()
-        self.journal.finish_action(action, elapsedNanoseconds=time.monotonic_ns()-start, **proof)
+        self.journal.finish_action(action, elapsedNanoseconds=observer_clock_ns()-start, **proof)
         self.active_action = None
         self.pending_action_id = None
 
@@ -515,14 +540,14 @@ class Observer:
                 valid = all(isinstance(resource.get(k), int) for k in
                             ["ownRSSBytes", "freeDiskBytes", "trackedWorkingFileAllocatedBytes"])
                 valid = valid and resource.get("pressure") in {"1", "2", "4"}
-                sample = {"at": now(), "monotonicNanoseconds": time.monotonic_ns(), "valid": valid,
+                sample = {"at": now(), "monotonicNanoseconds": observer_clock_ns(), "valid": valid,
                           "identity": identity, "resource": resource}
             except ValueError as exc:
                 self.reason = str(exc)
                 self.abort.set()
                 return
             except Exception as exc:
-                sample = {"at": now(), "monotonicNanoseconds": time.monotonic_ns(), "valid": False,
+                sample = {"at": now(), "monotonicNanoseconds": observer_clock_ns(), "valid": False,
                           "observationUnavailable": str(exc)}
                 resource = {}
             try:
@@ -573,15 +598,18 @@ class Observer:
             return False  # No root-started successor: normal close, partial receipt.
         offer = {"at": now(), "observerID": self.observer_id, "successorObserverID": identifier(successor),
                  "contractSHA256": self.contract_sha, "identity": self.identity, "unresolvedAction": None, "pendingEdits": {},
-                 "handoffDeadlineMonotonicNanoseconds": int((self.hard_deadline-60) * NS)}
+                 "monotonicClockDomain": CLOCK_DOMAIN,
+                 "handoffDeadlineMonotonicNanoseconds": self.start_ns + 3540 * NS}
         atomic_json(self.attempt / "HANDOFF-OFFER.json", offer, exclusive=True)
         ready_path = self.root / successor / "HANDOFF-READY.json"
         while time.monotonic() < self.hard_deadline-90:
             self.check()
             if ready_path.exists():
                 ready = read_json(ready_path)
+                if ready.get("monotonicClockDomain") != CLOCK_DOMAIN:
+                    raise RuntimeError("SUCCESSOR_CLOCK_DOMAIN_MISMATCH")
                 validate_handoff(offer, ready, current_contract=self.contract_sha,
-                                 current_identity=self.current_identity()[0], now_ns=time.monotonic_ns())
+                                 current_identity=self.current_identity()[0], now_ns=observer_clock_ns())
                 break
             time.sleep(.25)
         else:
@@ -647,7 +675,7 @@ class Observer:
             while True:
                 self.check()
                 state = self.journal.snapshot()
-                if time.monotonic_ns() >= state["campaignDeadlineMonotonicNanoseconds"]:
+                if observer_clock_ns() >= state["campaignDeadlineMonotonicNanoseconds"]:
                     result["status"] = "PARTIAL_CAMPAIGN_WALL_BOUND"
                     break
                 q = qualification(state)
@@ -698,6 +726,7 @@ class Observer:
                 full_app_unchanged = False
                 result["finalAppIdentityObservationError"] = str(exc)
             result.update(endedAtUTC=now(), elapsedSeconds=time.monotonic()-self.start,
+                          monotonicClockDomain=CLOCK_DOMAIN,
                           state=state, physicalClosure=closure, handedOff=self.handed_off,
                           transferUncertain=self.transfer_uncertain, peakCombinedRSSBytes=self.peak_rss,
                           actualRunnerSHA256=file_hash(__file__), protocolSHA256=self.plan["protocolSHA256"],

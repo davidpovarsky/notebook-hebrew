@@ -1,0 +1,109 @@
+{
+  "schema": "NotebookMacNativeAPISelfQualificationReceipt.v1",
+  "sourceCommit": "60e5c05f5ad65681bbe07514443eb08fc987e96c",
+  "sourceSHA256": {
+    "mac_soak_observer.py": "6e42cae18d5b8b9a624d25ad39f6c12fd155f80bae180a59a50385a59cb09700",
+    "soak_protocol.py": "e20624fa38cdd90cc89999e09950e3c9aa757cd686bf14f643e42fbd182a610e"
+  },
+  "SDKHeaderSHA256": "1067178025c5fd88c9a1b8206a07c2695ef94dd471fe2783f06c512995382961",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "createdAtUTC": "2026-12-11T01:25:03.036596+00:00",
+  "privateDirectory": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-soak-api-selfcheck-3ffe18bd-01",
+  "controllerPID": 22856,
+  "qualificationPID": 22859,
+  "rootPermission": "Ordinary metadata allowance 64MiB disk / 0.25GiB RAM; bounded <=20s; no GUI, Notebook, Recovery200, or compiler",
+  "returncode": 0,
+  "stderr": "",
+  "childResult": {
+    "schema": "NotebookMacNativeAPISelfQualification.v1",
+    "status": "PASS_METADATA_API_ONLY",
+    "pid": 22859,
+    "parentPID": 22856,
+    "uid": 0,
+    "pythonExecutable": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "pythonRealpath": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+    "rusageStructureBytes": 96,
+    "samples": [
+      {
+        "atMonotonicNanoseconds": 44844291,
+        "pid": 22859,
+        "usage": {
+          "processStartAbsoluteTicks": 788731845900,
+          "physicalFootprintBytes": 14680424,
+          "appResidentBytes": 18759680,
+          "userCPUTimeRaw": 812068,
+          "systemCPUTimeRaw": 347794,
+          "cpuMeasurement": "Public rusage_info_v0 raw counters; no CPU percentage inferred"
+        }
+      },
+      {
+        "atMonotonicNanoseconds": 160049375,
+        "pid": 22859,
+        "usage": {
+          "processStartAbsoluteTicks": 788731845900,
+          "physicalFootprintBytes": 14680424,
+          "appResidentBytes": 18759680,
+          "userCPUTimeRaw": 813922,
+          "systemCPUTimeRaw": 349374,
+          "cpuMeasurement": "Public rusage_info_v0 raw counters; no CPU percentage inferred"
+        }
+      }
+    ],
+    "actualFSyncCalls": [
+      {
+        "kind": "file",
+        "result": "RETURNED_SUCCESS"
+      },
+      {
+        "kind": "directory",
+        "result": "RETURNED_SUCCESS"
+      },
+      {
+        "kind": "file",
+        "result": "RETURNED_SUCCESS"
+      },
+      {
+        "kind": "directory",
+        "result": "RETURNED_SUCCESS"
+      },
+      {
+        "kind": "file",
+        "result": "RETURNED_SUCCESS"
+      },
+      {
+        "kind": "directory",
+        "result": "RETURNED_SUCCESS"
+      },
+      {
+        "kind": "file",
+        "result": "RETURNED_SUCCESS"
+      }
+    ],
+    "atomicReplacementReadback": true,
+    "immutableOverwriteRefused": true,
+    "immutableOriginalPreserved": true,
+    "temporaryFilesRemain": false,
+    "nativeApplicationExecuted": false,
+    "guiActions": 0,
+    "notebookAcceptance": "NOT_RUN",
+    "files": {
+      "atomic-replace.json": "312e6ca0507bf97bf6a461b1e55b615f62dfb773172e74bbf07d15b6d1362f49",
+      "immutable.json": "6f78ad4f2ca775b9a74cc91cde0e3f8ea9cc8bd55e2b6c7bcdc06526d87b2875"
+    }
+  },
+  "qualificationProcessClosure": [
+    {
+      "atUTC": "2026-12-11T01:25:03.215649+00:00",
+      "exactPID": 22859,
+      "absent": true
+    },
+    {
+      "atUTC": "2026-12-11T01:25:03.351604+00:00",
+      "exactPID": 22859,
+      "absent": true
+    }
+  ],
+  "elapsedSeconds": 0.318935959,
+  "status": "PASS_METADATA_API_ONLY"
+}

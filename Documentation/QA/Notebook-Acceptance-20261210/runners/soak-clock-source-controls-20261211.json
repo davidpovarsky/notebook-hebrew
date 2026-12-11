@@ -1,0 +1,40 @@
+{
+  "schema": "NotebookMacSoakSharedClockSourceControls.v1",
+  "atUTC": "2026-12-11T01:30:52.986267+00:00",
+  "sourceParent": "60e5c05f5ad65681bbe07514443eb08fc987e96c",
+  "sourceFiles": {
+    "runners/mac_soak_observer.py": "fe5a8a34e16898a365be7ff91a48d84f0d577fc8f717f04071099f9e6e346b27",
+    "runners/test_soak_clock.py": "ef6da4779f1858128d6dfa6b1dc73d084ca157a1cd061d2c27d5361c43ae094c",
+    "runners/mac-soak-finite.prepared.json": "070fb1f821b17b7892f2adde957487e28bbc8714cf50a3babcf9a9435567ace6",
+    "mac-soak-finite-observer-20261211.md": "589e33d6fcf12bcfc9dad82a9d1907cfcbbb2e7431e33defddf1d93fba7b6b8b",
+    "mac-soak-native-api-qualification-20261211.json": "78751e653e1ded683ac5de1390b75b8512ddfc94b29e81d7b69482428a6f6324",
+    "mac-soak-native-clock-qualification-20261211.json": "00f4fc6dfc260445a42bb3d433a407930d4f36454ee54db4a7b096c20989d979",
+    "mac-soak-native-api-closure-20261211.json": "0b98b0cc318de86a5ee7e1b75aab435272e43337ed2906b61ab6ecbd170949be"
+  },
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_soak_clock",
+    "test_soak_protocol.AdapterClosureControls"
+  ],
+  "returncode": 0,
+  "testOutput": "test_invalid_clock_values_are_never_persisted (test_soak_clock.SharedClockControls.test_invalid_clock_values_are_never_persisted) ... ok\ntest_legacy_process_local_offer_refused_before_native_lookup (test_soak_clock.SharedClockControls.test_legacy_process_local_offer_refused_before_native_lookup) ... ok\ntest_missing_or_failing_shared_api_refuses_instead_of_local_fallback (test_soak_clock.SharedClockControls.test_missing_or_failing_shared_api_refuses_instead_of_local_fallback) ... ok\ntest_new_process_origin_cannot_add_handoff_gap_to_observed_duration (test_soak_clock.SharedClockControls.test_new_process_origin_cannot_add_handoff_gap_to_observed_duration) ... ok\ntest_read_uses_posix_boot_clock_without_process_local_fallback (test_soak_clock.SharedClockControls.test_read_uses_posix_boot_clock_without_process_local_fallback) ... ok\ntest_real_offer_deadline_uses_shared_start_and_preserves_closure_reserve (test_soak_clock.SharedClockControls.test_real_offer_deadline_uses_shared_start_and_preserves_closure_reserve) ... ok\ntest_missing_successor_normally_closes_app_and_never_credits_two_hours (test_soak_protocol.AdapterClosureControls.test_missing_successor_normally_closes_app_and_never_credits_two_hours) ... ok\ntest_uncertain_handoff_never_closes_successors_app_without_its_lock (test_soak_protocol.AdapterClosureControls.test_uncertain_handoff_never_closes_successors_app_without_its_lock) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.132s\n\nOK\n",
+  "tests": 8,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "originalProtocolSHA256Unchanged": "e20624fa38cdd90cc89999e09950e3c9aa757cd686bf14f643e42fbd182a610e",
+  "originalRecovery200SHA256Unchanged": "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381",
+  "nativeRUsageFunctionsASTUnchanged": true,
+  "prior24ControlReceiptRetained": true,
+  "preparedPlanActualCLIRefusal": {
+    "exit": 1,
+    "reason": "ROOT_HAS_NOT_ADMITTED_THIS_FINITE_OBSERVER"
+  },
+  "notebookAppExecution": "NOT_RUN",
+  "twoHourAcceptance": "NOT_RUN",
+  "nativeMetadataReceiptsOnly": true
+}
