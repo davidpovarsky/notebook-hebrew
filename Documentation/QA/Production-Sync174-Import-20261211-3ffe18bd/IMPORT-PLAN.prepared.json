@@ -1,15 +1,91 @@
 {
+  "allowedModes": [
+    "observe",
+    "observe-existing",
+    "close-preview"
+  ],
   "catalogChanged": false,
-  "deltaSHA256": "6855e51f5fb4aa421d8a164d7fb715d96febf34589da6e48dc68a773b00e84be",
+  "closureDeltaSHA256": "8c095f14721cfdf3dc028eedea672aca95968944b2576f8ddd4f532c942bba2e",
+  "deltaSHA256": "5de67e22f4ff3331229d7b98d8880675e4f7ad4faff7c05471cf4f0a396d697c",
   "evidencePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/production-sync174-import-preview-01",
   "expectedGraphSHA256": "9ad6f467480d1ccb8d4aa411272ac6fc51c201748c2339a3531484842f59b2d7",
+  "latestColdBaseline": {
+    "configuration": {
+      "batchSize": 1,
+      "configuration": {
+        "automatically": false,
+        "destinationIdentifiers": {
+          "/users/m1/library/application support/com.davidpovarsky.notebookhebrew.qa.d2f85ca0/imported notes/apple notes": "edd324e7-2d29-453a-8f02-740d0aff92e7"
+        },
+        "destinationName": "Apple Notes",
+        "enabled": true,
+        "identifier": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+        "lastSync": 818689856.360385,
+        "managedDestinationName": "Apple Notes",
+        "sourceName": ""
+      },
+      "direction": "importOnly"
+    },
+    "lockedSHA256": "6517d115314de2716e75200d38470db9f4ca123e58e02b9db8b19acf9c4958c6",
+    "managedFiles": [
+      {
+        "bytes": 677,
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/6c8295e2c6b3d9b7-0001-fixture.pdf",
+        "sha256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad"
+      },
+      {
+        "bytes": 1894,
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/91591cfa16b12d91-source.webarchive",
+        "sha256": "91591cfa16b12d915eda383b9f6fef0ad52eddf3a2446544acee011699faee20"
+      },
+      {
+        "bytes": 2900,
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/a524cbae9f6d8d00-source.webarchive",
+        "sha256": "a524cbae9f6d8d00a3344f3c0534648afab7e1b4e262910f25772f4c2a3d8787"
+      },
+      {
+        "bytes": 81,
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/e3a5bdde9625acef-0001-fixture.png",
+        "sha256": "e3a5bdde9625acef6e340e9c288cd4c1d51717d1b14ada32dac765e092bb0f69"
+      },
+      {
+        "bytes": 2883,
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/e4bb1b034f65de39-source.webarchive",
+        "sha256": "e4bb1b034f65de39de5a2f74ec7498ab9709936441d6202bf423710a75767355"
+      },
+      {
+        "bytes": 3432,
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 01 English table.md",
+        "sha256": "9c84709fd485049aa126fe57e13c2c381e62a644b814253603b94993a34fd1d8"
+      },
+      {
+        "bytes": 4364,
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 02 עברית ותמונה.md",
+        "sha256": "374e7dd426bbb6a893d5debd5e5b5a92b8927e930336f30f30e7504d54f788c1"
+      },
+      {
+        "bytes": 1343,
+        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 03 PDF.md",
+        "sha256": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa"
+      }
+    ],
+    "physicalPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-cold-01/PHYSICAL-CLOSURE.json",
+    "physicalSHA256": "7ab3f1699febd55e7f149742ac22396515cb817d07eeec931c53cac28016bc94",
+    "protectedState": {
+      "session-v2.json": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+      "state.json": "5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b"
+    },
+    "sourcePlanSHA256": "09a4a5adb074c02394478ea9b169466f26526a1da22fa28a3dd958536208bf7c"
+  },
   "manifestSHA256": "4f9e3db68635e575ff1bf4f898a099d02a14dd75a76f9f4af67d96274984298d",
   "maxEnvelopeSeconds": 300,
-  "maximumAddShortcut": 1,
-  "maximumCopy": 1,
+  "maximumAddShortcut": 0,
+  "maximumClosePreview": 1,
+  "maximumCopy": 0,
   "maximumObserveExisting": 1,
   "maximumOpen": 1,
-  "maximumView": 1,
+  "maximumView": 0,
+  "minimumRemainingSecondsBeforeClose": 120,
   "name": "Notebook Notes Sync",
   "nativeGraphRequirements": {
     "actions": 174,
@@ -47,7 +123,7 @@
   "noWorkflowOrAppIntentOrQAAppLaunch": true,
   "nonReplacingAddProof": null,
   "operator": "PRODUCTION174-IMPORT.py",
-  "operatorSHA256": "0a478458d3fc84d47975b86afa9f0fd98c9486584314639def694b51bba39c35",
+  "operatorSHA256": "b1e9bdd6e64002d807a7ccae0fcc901686b9c46782d15b7009953001a1cff2a7",
   "original177ImportQualifiedSHA256": "e424ac8c4d51c492339613f47c76dfd5b5fdd8803596499219cc2a4f722d7736",
   "original177PhysicalClosureSHA256": "f6527d259fbd34049730f587ad05348d18d4b811d4787196414c7f7cdf4bcaff",
   "originalControllerSHA256": "5f5758d92a44a050feded95abef9df6f72f8efa8c32bdcb225c9db91758cd3a7",
@@ -57,6 +133,7 @@
   "ownMaxRSSBytes": 268435456,
   "pasteboardMaximumBytes": 524288,
   "phase": "production-sync174-import-preview-01",
+  "previousOperatorSHA256": "0a478458d3fc84d47975b86afa9f0fd98c9486584314639def694b51bba39c35",
   "protectedOriginals": [
     {
       "actionCount": 172,
@@ -75,13 +152,55 @@
     "current notesSessionSHA256",
     "current protectedNotesFiles absolute path/SHA map including session/state/eight files",
     "actual screenshot/AX for any Add proof",
-    "actual new UUID and unique name before View/Copy"
+    "actual new UUID and unique name before View/Copy",
+    "current parsed configuration dictionary equal to accepted cold baseline; existing read-only defaults export"
   ],
   "reuseExistingPreview": false,
   "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
   "signedSHA256": "13b085dce94b9f28dfe61ab432ea03b33fe6126b9049a40f95a232221e35bc1c",
   "sourcePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/production-sync174-import-preview-source01",
   "sourceSHA256": "5f44ca8274feeeafa1626c044bbc18d27d31b03c57dcbad0938d5e40d36ffdff",
+  "stageFixedPayloadBytesExcludingPlan": 499927,
+  "stageInputs": [
+    {
+      "bytes": 33926,
+      "name": "PRODUCTION174-IMPORT.py",
+      "sha256": "b1e9bdd6e64002d807a7ccae0fcc901686b9c46782d15b7009953001a1cff2a7",
+      "source": "/mnt/development/projects/notebook-native-soak-3ffe18bd/Documentation/QA/Production-Sync174-Import-20261211-3ffe18bd/PRODUCTION174-IMPORT.py"
+    },
+    {
+      "bytes": 37611,
+      "name": "Notebook Notes Sync.shortcut",
+      "sha256": "13b085dce94b9f28dfe61ab432ea03b33fe6126b9049a40f95a232221e35bc1c",
+      "source": "/mnt/development/projects/notebook-native-soak-3ffe18bd/Tools/Shortcuts/cherri-webarchive-materialized-20261211/Notebook Notes Sync.shortcut"
+    },
+    {
+      "bytes": 152725,
+      "name": "Notebook Notes Sync.unsigned.shortcut",
+      "sha256": "b7e5eef5b83c0c0e417e520994cd321aecf37a4bbfabca77a6a04b023a9f8db6",
+      "source": "/mnt/development/projects/notebook-native-soak-3ffe18bd/Tools/Shortcuts/cherri-webarchive-materialized-20261211/Notebook Notes Sync.unsigned.shortcut"
+    },
+    {
+      "bytes": 169154,
+      "name": "Notebook Notes Sync.cherri",
+      "sha256": "5f44ca8274feeeafa1626c044bbc18d27d31b03c57dcbad0938d5e40d36ffdff",
+      "source": "/mnt/development/projects/notebook-native-soak-3ffe18bd/Tools/Shortcuts/cherri-webarchive-materialized-20261211/Notebook Notes Sync.cherri"
+    },
+    {
+      "bytes": 105717,
+      "name": "EXPECTED-GRAPH.json",
+      "sha256": "9ad6f467480d1ccb8d4aa411272ac6fc51c201748c2339a3531484842f59b2d7",
+      "source": "/mnt/development/projects/notebook-native-soak-3ffe18bd/Tools/Shortcuts/cherri-webarchive-materialized-20261211/EXPECTED-GRAPH.json"
+    },
+    {
+      "bytes": 794,
+      "name": "SIGNING-MANIFEST-CANONICAL.json",
+      "sha256": "4f9e3db68635e575ff1bf4f898a099d02a14dd75a76f9f4af67d96274984298d",
+      "source": "/mnt/development/projects/notebook-native-soak-3ffe18bd/Tools/Shortcuts/cherri-webarchive-materialized-20261211/SIGNING-MANIFEST-CANONICAL.json"
+    }
+  ],
+  "stageInputsNote": "Also stage this immutable plan; copy it byte-exact as E/IMPORT-PLAN.json only at admitted entry. Retained helper8014333 is read in place, not copied.",
+  "stagePlanTargetName": "IMPORT-PLAN.json",
   "status": "PREPARED_NOT_ADMITTED",
   "unsignedSHA256": "b7e5eef5b83c0c0e417e520994cd321aecf37a4bbfabca77a6a04b023a9f8db6"
 }

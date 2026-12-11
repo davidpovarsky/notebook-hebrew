@@ -28,7 +28,7 @@
 -MODE=sys.argv[1];assert MODE in ('observe','add','copy')
 -if MODE=='copy':NAME=json.loads((E/'NATIVE-IMPORTED-IDENTITY.json').read_text())['nativeShortcut']['name']
 -assert NAME in ('Notebook-QA-edd324e7-scoped-materialized-v3',PREVIEW_NAME)
-+MODE=sys.argv[1];assert MODE in ('observe','observe-existing','add','copy')
++MODE=sys.argv[1];assert MODE in ('observe','observe-existing','close-preview','add','copy')
 +if MODE=='copy':
 + identity=json.loads((E/'NATIVE-IMPORTED-IDENTITY.json').read_text())['nativeShortcut']
 + assert identity['id'] not in (SYNC172['id'],RESUME4['id']) and identity['actionCount']==174
@@ -36,14 +36,18 @@
  assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
  assert E.is_dir() and not E.is_symlink() and E.stat().st_uid==501
  def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
-@@ -26,19 +31,31 @@
+@@ -25,20 +30,34 @@
+ auth=json.loads((E/'PHASE-ADMISSION.json').read_text())
  assert auth['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a' and auth['authorizedByRoot'] is True
  assert auth['phase']==PHASE and auth['exclusiveNativeGUI'] is True
++assert set(auth['allowedModes'])<= {'observe','observe-existing','close-preview'}
++assert MODE in auth['allowedModes'] and auth['maximumClosePreview']==1
  assert auth['maxEnvelopeSeconds']==300 and auth['ownMaxNewDiskBytes']==MAX_BYTES and auth['ownMaxRSSBytes']==MAX_RSS
 +assert auth['osDiskReserveBytes']==4*1024**3 and auth['osRAMReserveBytes']==2*1024**3
 +assert auth['maximumObserveExisting']==1
  assert auth['operatorSHA256']==sha(pathlib.Path(__file__)) and auth['planSHA256']==sha(E/'IMPORT-PLAN.json')
- assert auth['signedSHA256']==SIGNED and auth['maximumAddShortcut']==1 and auth['maximumCopy']==1
+-assert auth['signedSHA256']==SIGNED and auth['maximumAddShortcut']==1 and auth['maximumCopy']==1
++assert auth['signedSHA256']==SIGNED and auth['maximumAddShortcut']==0 and auth['maximumCopy']==0
  assert auth['maximumOpen']==1 and auth['reuseExistingPreview'] is False
 -assert sha(B/'notes-evidence/qa-manual175-nextbatch-03/PHYSICAL-CLOSURE.json')=='b100e03f6f2b3cc309214a72988775eb7210b043344727806b4d3d7012944114'
 -assert sha(B/'notes-evidence/qa-manual175-nextbatch-03/LOCKED-DURABLE-RECONCILIATION.json')=='ef50fee38202df6c16359ecb3608c536b11e8447bb7028aa734b447ae8a4fa42'
@@ -72,7 +76,7 @@
  def left():return (deadline-datetime.datetime.now(datetime.timezone.utc)).total_seconds()
  def budget():
   size=sum(p.stat().st_size for p in E.rglob('*') if p.is_file() and not p.is_symlink())
-@@ -67,13 +84,22 @@
+@@ -67,13 +86,25 @@
  def native(name=NAME):
   return jxa("var a=Application('Shortcuts Events').shortcuts.whose({name:{_equals:"+json.dumps(name)+"}})();JSON.stringify(a.map(function(s){return {id:s.id(),name:s.name(),actionCount:s.actionCount()};}));",4)
  def old_shortcuts():
@@ -93,11 +97,14 @@
 +   assert p.resolve()==p,'Protected file has a symlink ancestor'
 +   total+=p.stat().st_size;assert total<=16*1024*1024
 +   actual[name]=sha(p);assert actual[name]==expected,{'changedProtectedFile':name}
-+  return {'sha256':value,'protectedNotesFiles':actual,'existingLockDevInode':[os.fstat(fd).st_dev,os.fstat(fd).st_ino],'noCreateOrProductWrite':True}
++  pref=plistlib.loads(call(PRE+['/usr/bin/defaults','export','com.davidpovarsky.NotebookHebrew.QA.d2f85ca0','-'],4).encode())
++  configuration={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}
++  assert configuration==auth['configuration'],'Existing parsed Notes configuration changed'
++  return {'sha256':value,'protectedNotesFiles':actual,'configuration':configuration,'existingLockDevInode':[os.fstat(fd).st_dev,os.fstat(fd).st_ino],'noCreateOrProductWrite':True}
   finally:os.close(fd)
  CG="ObjC.import('AppKit');ObjC.import('CoreGraphics');var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionAll,$.kCGNullWindowID)));var qa=$.NSRunningApplication.runningApplicationsWithBundleIdentifier('com.davidpovarsky.NotebookHebrew.QA.d2f85ca0');JSON.stringify({frontmostPID:Number($.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier),qaAppCount:Number(qa.count),windows:a.filter(function(w){return String(w.kCGWindowOwnerName||'').indexOf('Shortcut')>=0||w.kCGWindowName==='Force Quit Applications'||String(w.kCGWindowOwnerName||'').indexOf('LocalAuthentication')>=0;}).map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName||'',name:w.kCGWindowName||'',layer:Number(w.kCGWindowLayer),bounds:w.kCGWindowBounds,onScreen:Boolean(w.kCGWindowIsOnscreen)};})});"
  def cg():return jxa(CG)
-@@ -142,57 +168,82 @@
+@@ -142,57 +173,115 @@
   assert not blockers,{'actualTargetOverlap':blockers}
   return state
  def finish(name,data):
@@ -162,6 +169,39 @@
    screenshot=shot('BEFORE-ADD.png',w)
 -  finish('IMPORT-OBSERVATION.json',{'window':w,'AX':rows,'text':ts,'screenshot':screenshot,'nativeNameCountBefore':0,'signedSHA256':SIGNED,'maximumAddShortcut':1})
 +  finish('IMPORT-OBSERVATION.json',{'window':w,'AX':rows,'text':ts,'screenshot':screenshot,'nativeNameCountBefore':1,'protectedSync172':SYNC172,'signedSHA256':SIGNED,'observedButtons':buttons,'maximumAddShortcut':1,'addDisposition':'NOT_AUTHORIZED_BY_GENERIC_ADD_LABEL','nonReplacingAddProof':'Requires independent hash-bound root review of actual public non-replacing separate-identity evidence; no proof is prepared or inferred','noNewImportYet':True})
++ elif MODE=='close-preview':
++  obs=json.loads((E/'IMPORT-OBSERVATION.json').read_text())
++  assert sys.argv[2]==obs['screenshot']['sha256']==sha(E/'BEFORE-ADD.png')
++  assert obs['signedSHA256']==SIGNED and not (E/'ADD-INTENT.json').exists()
++  assert not (E/'CLOSE-PREVIEW-INTENT.json').exists() and left()>=120
++  assert native(PREVIEW_NAME)==[SYNC172]
++  assert old_shortcuts()==json.loads((E/'PRE-IMPORT.json').read_text())['protectedShortcuts']
++  exact_session()
++  w=obs['window'];process_identity(w['pid']);exact_window(w);local_end=time.monotonic()+8
++  with NativeAX(axleft) as ax:
++   app,win=target(ax,w);rows,nodes=scan(ax,win);ts=texts(rows)
++   assert ts==obs['text'] and PREVIEW_NAME in ts,'Preview changed; no closing input'
++   cancels=[node for row,node in zip(rows,nodes) if row['role']=='AXButton' and 'Cancel' in [row.get('title'),row.get('description'),row.get('value')]]
++   assert len(cancels)<=1,'Ambiguous owned Cancel buttons'
++   if cancels:
++    button=cancels[0];method='observed owned Cancel'
++   else:
++    button=ax.copy(win,'AXCloseButton')
++    assert ax.text(button,'AXRole')=='AXButton' and optional(ax,button,'AXSubrole')=='AXCloseButton'
++    method='owned window AXCloseButton'
++   save('CLOSE-PREVIEW-INTENT.json',{'atUTC':now(),'window':w,'reviewedImageSHA256':sys.argv[2],'observationSHA256':sha(E/'IMPORT-OBSERVATION.json'),'signedSHA256':SIGNED,'method':method,'maximumInputs':1,'noGlobalKeyboardOrAppTermination':True})
++   err=press(ax,button)
++   save('CLOSE-PREVIEW-ACTION.json',{'atUTC':now(),'AXError':err,'method':method,'noRetry':True})
++  samples=[]
++  for _ in range(8):
++   state=cg();present=[v for v in state['windows'] if v['number']==w['number'] and v['pid']==w['pid']]
++   samples.append({'atUTC':now(),'ownedPreviewWindows':present,'qaAppCount':state['qaAppCount']})
++   assert state['qaAppCount']==0
++   if len(samples)>=2 and not samples[-1]['ownedPreviewWindows'] and not samples[-2]['ownedPreviewWindows']:break
++   time.sleep(min(.2,max(0,left()-2)))
++  closed=len(samples)>=2 and not samples[-1]['ownedPreviewWindows'] and not samples[-2]['ownedPreviewWindows']
++  finish('CLOSE-PREVIEW-RESULT.json',{'window':w,'method':method,'AXError':err,'ownedPreviewAbsentTwice':closed,'samples':samples,'outcome':'OWNED_PREVIEW_CLOSED' if closed else 'CLOSE_OUTCOME_UNRESOLVED','noNewShortcutImported':native(PREVIEW_NAME)==[SYNC172],'noGlobalCmdWOrTermination':True,'noAutomaticRetry':True})
++  assert closed,'Exact owned preview closure not established; preserve and reconcile, do not repeat input'
   elif MODE=='add':
    obs=json.loads((E/'IMPORT-OBSERVATION.json').read_text());assert sys.argv[2]==obs['screenshot']['sha256']==sha(E/'BEFORE-ADD.png')
 -  assert not (E/'ADD-INTENT.json').exists() and sum((native(n) for n in dict.fromkeys((NAME,PREVIEW_NAME))),[])==[] and left()>=18
@@ -208,7 +248,7 @@
    save('VIEW-INTENT.json',{'atUTC':now(),'name':NAME,'nativeUUID':identity['id'],'maximumView':1,'noRun':True})
    call(PRE+['/usr/bin/shortcuts','view',NAME],4)
    w=None;previous_window=None
-@@ -219,7 +270,7 @@
+@@ -219,7 +308,7 @@
      win=matches[0];assert optional(ax,win,'AXTitle')==NAME
      point=(candidate['bounds']['X']+600,candidate['bounds']['Y']+227)
      roles=safe_point(ax,app,candidate,point)
@@ -217,7 +257,7 @@
      w=candidate
     break
    assert w is not None,{'settledExactEditor':False,'remainingSeconds':left()}
-@@ -228,7 +279,7 @@
+@@ -228,7 +317,7 @@
   else:
    obs=json.loads((E/'EDITOR-OBSERVATION.json').read_text());assert sys.argv[2]==obs['screenshot']['sha256']==sha(E/'BEFORE-COPY.png')
    assert not (E/'COPY-INTENT.json').exists() and left()>=10
@@ -226,7 +266,7 @@
    w=obs['window'];exact_window(w);point=tuple(obs['proposedCardPoint']);local_end=time.monotonic()+5
    with NativeAX(axleft) as ax:
     app,win=target(ax,w);assert safe_point(ax,app,w,point)==obs['pointRoles']
-@@ -247,17 +298,17 @@
+@@ -247,17 +336,17 @@
    if meta['changeCount']==before['changeCount']:
     time.sleep(min(.15,max(0,left()-5)));meta=jxa(prefix+"JSON.stringify({changeCount:c,types:t,itemCount:n});")
    save('COPY-METADATA.json',meta)
@@ -249,7 +289,7 @@
    # Retain the exact public per-item Copy classifications accepted for original175.
    import uuid
    classified=[];unclassified=[]
-@@ -266,7 +317,7 @@
+@@ -266,7 +355,7 @@
     if a==n:return
     if isinstance(a,dict) and isinstance(n,str) and set(a)=={'WFSerializationType','Value'} and a['WFSerializationType']=='WFTextTokenString' and isinstance(a['Value'],dict) and set(a['Value']).issubset({'string','attachmentsByRange'}) and isinstance(a['Value'].get('string'),str) and a['Value'].get('attachmentsByRange',{})=={} and a['Value']['string']==n:
      record(i,path,a,n,'exactLiteralTextTokenUnwrap');return
@@ -258,7 +298,7 @@
      record(i,path,a,n,'exactKnownNotesBundlePair');return
     if isinstance(a,dict) and isinstance(n,dict):
      for k in sorted(set(a)|set(n)):
-@@ -289,14 +340,16 @@
+@@ -289,14 +378,16 @@
      for j,(x,y) in enumerate(zip(a,n)):same(x,y,i,path+(str(j),))
      return
     unclassified.append({'index':i,'path':'.'.join(path),'expected':a,'native':n})
@@ -278,7 +318,7 @@
    def frames(acts):
     stack=[];out=[]
     for i,a in enumerate(acts):
-@@ -311,7 +364,7 @@
+@@ -311,7 +402,7 @@
     assert not stack
     return out
    sourceFrames=frames(expected);nativeFrames=frames(actions)
@@ -287,7 +327,7 @@
    def outputrefs(v):
     if isinstance(v,dict):
      own=[(v['Type'],v['OutputUUID'])] if v.get('Type')=='ActionOutput' and 'OutputUUID' in v else []
-@@ -322,12 +375,14 @@
+@@ -322,12 +413,14 @@
    refs=outputrefs(actions);assert Counter(refs)==Counter(outputrefs(expected))
    identifiers={a.get('WFWorkflowActionParameters',{}).get('UUID') for a in actions}
    assert all(v in identifiers for _,v in refs)
