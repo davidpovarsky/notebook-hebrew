@@ -1,0 +1,75 @@
+--- original-manual175-recovered02-9a869
++++ actual-epoch4-onebatch-binding
+@@ -16,7 +16,7 @@
+ import traceback
+ 
+ BASE = pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-PREP = BASE / 'notes-evidence/qa-manual175-recoveredbatch-02'
++PREP = BASE / 'notes-evidence/qa-manual175-recoveredbatch-03'
+ EVIDENCE = PREP
+ NAME = 'Notebook QA edd324e7 scoped manual v2'
+ UUID = 'F6041994-99B3-4FC9-BFDA-F5500C6CB23A'
+@@ -24,7 +24,7 @@
+ SOURCE_SHA = '9f9095cc1aa9782b7d6be5f233be1013969030b1d53a938f500382673aa2c829'
+ COMPILER_SOURCE = '174bddee87313445c3ce16e2e27af696bbe118f5'
+ COMPILER_BINARY = 'a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7'
+-PHASE = 'qa-manual175-recoveredbatch-02'
++PHASE = 'qa-manual175-recoveredbatch-03'
+ SECONDS = 60
+ ENVELOPE_SECONDS = 120
+ ACTIVE_SECONDS = 80
+@@ -121,7 +121,7 @@
+ MANAGED = pathlib.Path('/Users/m1/Library/Application Support') / BID / 'Imported Notes'
+ DISCOVERY = BASE / 'notes-evidence/qa-version02-discovery-04'
+ PRODUCT = 'f0b1de974750e5430bdfc747a3568e60aaba4f57'
+-RECOVERY = BASE / 'notes-evidence/qa-session6d04-recovery-control-run-01'
++RECOVERY = BASE / 'notes-evidence/qa-session6d04-recovery-control-run-03'
+ ORIGINAL04 = BASE / 'notes-evidence/qa-manual175-firstbatch-04'
+ 
+ def running():
+@@ -164,18 +164,19 @@
+     try:
+         fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+         raw = (LEDGER/'session-v2.json').read_bytes()
+-        assert hashlib.sha256(raw).hexdigest() == '48e0ea435ade1e8ad0ee26af4066c2039773b32201686bd0607e379ab8400cea'
++        assert hashlib.sha256(raw).hexdigest() == '8abc28b35dfbef6ea69058602f5322d8580f5bda755a1a380507fe356d90637f'
+         session = json.loads(raw)
+         assert session['sessionID'] == '6D04AF39-6A25-4729-A2F5-E22210403E3D'
+-        assert session['leaseEpoch'] == 2 and session['status'] == 'waitingNext' and session['batchNumber'] == 1
++        assert session['leaseEpoch'] == 4 and session['status'] == 'waitingNext' and session['batchNumber'] == 2
+         assert session.get('claim') is None and session['committed'] == [] and session['receipts'] == {}
+         with os.scandir(LEDGER) as entries: assert sorted(x.name for x in entries) == ['session-v2.json','sync.lock']
+         with os.scandir(MANAGED) as entries: assert sorted(x.name for x in entries) == ['Apple Notes']
+         with os.scandir(MANAGED/'Apple Notes') as entries: assert list(entries) == []
+         inode = os.fstat(descriptor)
+         return {'sha256':hashlib.sha256(raw).hexdigest(),'sessionID':session['sessionID'],
+-                'leaseEpoch':2,'batchNumber':1,'claimAbsent':True,'existingLockDevInode':[inode.st_dev,inode.st_ino],
+-                'managedDestinationEmpty':True,'noCreateOrProductWriteByPreflight':True}
++                'leaseEpoch':4,'batchNumber':2,'claimAbsent':True,'existingLockDevInode':[inode.st_dev,inode.st_ino],
++                'managedDestinationEmpty':True,'noCreateOrProductWriteByPreflight':True,
++                'checkpoint':{'schemaVersion':session['schemaVersion'],'sessionID':session['sessionID'],'leaseEpoch':session['leaseEpoch'],'manifestRevision':session['manifestRevision'],'cursor':len(session['committed'])}}
+     finally:
+         os.close(descriptor)
+ 
+@@ -218,9 +219,9 @@
+     assert digest(EVIDENCE/'PLAN-02.json')==admission['planSHA256']
+     assert digest(EVIDENCE/'CONSENT-DRIVER.py')==admission['promptDriverSHA256']
+     assert admission['maximumStandardAllowActions']==11
+-    assert digest(RECOVERY/'PHYSICAL-CLOSURE.json')==admission['recoveryPhysicalClosureSHA256']=='1d8481702bfa227225adc9ff90fcf21f3b5ddd10441eee23f4e4f38fad1c00f3'
+-    assert digest(RECOVERY/'LOCKED-RECOVERY-RECONCILIATION.json')==admission['recoveryReconciliationSHA256']=='d857c3e8221121952c1dd9adce9431ba89f17fa9b7fe706ad99e5c9b2a53a60c'
+-    assert digest(RECOVERY/'RECOVERED-EPOCH2-session-v2.json')==admission['recoveredSessionSHA256']=='48e0ea435ade1e8ad0ee26af4066c2039773b32201686bd0607e379ab8400cea'
++    assert digest(RECOVERY/'PHYSICAL-CLOSURE.json')==admission['recoveryPhysicalClosureSHA256']=='b37669005a91a0f9da6b3aac9e06651f3e02756786b89fd026014a8925e6f857'
++    assert digest(RECOVERY/'LOCKED-RECOVERY-RECONCILIATION.json')==admission['recoveryReconciliationSHA256']=='bdb264fbc4decdfbdfa83db7d9afe95b0c5cf264e41c098b6541265254b19711'
++    assert digest(RECOVERY/'RECOVERED-EPOCH4-session-v2.json')==admission['recoveredSessionSHA256']=='8abc28b35dfbef6ea69058602f5322d8580f5bda755a1a380507fe356d90637f'
+     assert digest(BASE/'notes-evidence/qa-manual175-copy-items01/CURRENT-NATIVE-GRAPH.json')==admission['currentNativeGraphSHA256']=='3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044'
+ 
+     age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()
+@@ -294,7 +295,7 @@
+         require_recovered_owned_state()
+         save('ONE-RUN-INTENT.json',{'atUTC':now(),'argv':argv,'nativeUUID':UUID,'maximumInvocations':1,
+             'maximumBatches':1,'nativeSeconds':SECONDS,'activeWorkSeconds':ACTIVE_SECONDS,'wholeSeconds':ENVELOPE_SECONDS,
+-            'sourceScope':before_scope,'appPID':app_pid,'expectedWrites':'One batch in exact recovered session6D04; original SDK prepare fences epoch2 to3 and batch1 to2, then at most one durable import/ACK. Existing managed destination/configuration retained.',
++            'sourceScope':before_scope,'appPID':app_pid,'expectedWrites':'One batch in exact recovered session6D04; original SDK prepare fences epoch4 to5 and batch2 to3, then at most one durable import/ACK. Existing managed destination/configuration retained.',
+             'noNotesWrite':True,'noProductionWorkflowOrOutbox':True,'noAutomaticRetry':True})
+         with (EVIDENCE/'RUN-STDOUT.txt').open('xb') as stdout,(EVIDENCE/'RUN-STDERR.txt').open('xb') as stderr:
+             native_started=time.monotonic()

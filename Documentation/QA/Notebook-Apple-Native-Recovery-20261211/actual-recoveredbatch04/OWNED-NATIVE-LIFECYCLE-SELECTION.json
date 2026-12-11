@@ -1,0 +1,1728 @@
+{
+  "sourceSHA256": "90edad5d7666bab7fd714dbfee08b586a4051314fb10046ab7c7e6af570ffcc3",
+  "events": [
+    {
+      "rawIndex": 3,
+      "timestamp": "2026-12-11 10:22:23.725029+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Starting shortcut run: <WFWorkflow: 0x74f7489880, name: Notebook QA edd324e7 scoped manual v2, actions: 175>, request: <WFWorkflowRunRequest: 0x74f6df54a0, runSource: commandline, input: yes, presentationMode: Persistent, output behavior: Implicit (Return the output of the last action run), automationType: (null), allowsHandoff: no, allowsDialogNotifications: yes>"
+    },
+    {
+      "rawIndex": 4,
+      "timestamp": "2026-12-11 10:22:23.749058+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFCommentAction: 0x74f6a9c300, identifier: is.workflow.actions.comment>"
+    },
+    {
+      "rawIndex": 5,
+      "timestamp": "2026-12-11 10:22:23.784854+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFCommentAction: 0x74f6a9c300, identifier: is.workflow.actions.comment>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 6,
+      "timestamp": "2026-12-11 10:22:23.786690+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkNotesFindAction: 0x74f7645f80, identifier: is.workflow.actions.filter.notes, contentItemClass: WFLinkEntityContentItem_com.apple.Notes_NoteEntity>"
+    },
+    {
+      "rawIndex": 7,
+      "timestamp": "2026-12-11 10:22:23.903541+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkNotesFindAction: 0x74f7645f80, identifier: is.workflow.actions.filter.notes, contentItemClass: WFLinkEntityContentItem_com.apple.Notes_NoteEntity>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 8,
+      "timestamp": "2026-12-11 10:22:23.903784+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFCountAction: 0x74f6a9c480, identifier: is.workflow.actions.count>"
+    },
+    {
+      "rawIndex": 9,
+      "timestamp": "2026-12-11 10:22:23.904703+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFCountAction: 0x74f6a9c480, identifier: is.workflow.actions.count>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 10,
+      "timestamp": "2026-12-11 10:22:23.904853+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9c600, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 11,
+      "timestamp": "2026-12-11 10:22:23.906354+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9c600, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 12,
+      "timestamp": "2026-12-11 10:22:23.906526+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003ef560, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 13,
+      "timestamp": "2026-12-11 10:22:23.909489+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003ef560, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 14,
+      "timestamp": "2026-12-11 10:22:23.909736+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003dda40, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 15,
+      "timestamp": "2026-12-11 10:22:23.910526+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003dda40, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 16,
+      "timestamp": "2026-12-11 10:22:23.910847+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9c900, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 17,
+      "timestamp": "2026-12-11 10:22:23.912085+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9c900, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 18,
+      "timestamp": "2026-12-11 10:22:23.912246+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f6a9ca80, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 19,
+      "timestamp": "2026-12-11 10:22:23.912976+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f6a9ca80, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 20,
+      "timestamp": "2026-12-11 10:22:23.913081+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9cc00, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 21,
+      "timestamp": "2026-12-11 10:22:23.913564+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9cc00, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 22,
+      "timestamp": "2026-12-11 10:22:23.913848+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f6a9cd80, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 23,
+      "timestamp": "2026-12-11 10:22:23.914289+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f6a9cd80, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 24,
+      "timestamp": "2026-12-11 10:22:23.914399+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9cf00, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 25,
+      "timestamp": "2026-12-11 10:22:23.914936+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9cf00, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 26,
+      "timestamp": "2026-12-11 10:22:23.915035+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f6a9d080, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 27,
+      "timestamp": "2026-12-11 10:22:23.915768+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f6a9d080, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 28,
+      "timestamp": "2026-12-11 10:22:23.915873+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9d200, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 29,
+      "timestamp": "2026-12-11 10:22:23.916614+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9d200, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 30,
+      "timestamp": "2026-12-11 10:22:23.916886+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9d380, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 31,
+      "timestamp": "2026-12-11 10:22:23.959475+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9d380, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 32,
+      "timestamp": "2026-12-11 10:22:23.959801+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9d500, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 33,
+      "timestamp": "2026-12-11 10:22:23.962671+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9d500, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 34,
+      "timestamp": "2026-12-11 10:22:23.962858+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003ef720, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 35,
+      "timestamp": "2026-12-11 10:22:23.964257+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003ef720, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 36,
+      "timestamp": "2026-12-11 10:22:23.964308+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003efc20, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 37,
+      "timestamp": "2026-12-11 10:22:23.965241+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003efc20, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 38,
+      "timestamp": "2026-12-11 10:22:23.965387+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003efde0, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 39,
+      "timestamp": "2026-12-11 10:22:23.967602+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003efde0, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 40,
+      "timestamp": "2026-12-11 10:22:23.967727+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640000, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 41,
+      "timestamp": "2026-12-11 10:22:23.968482+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640000, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 42,
+      "timestamp": "2026-12-11 10:22:23.968855+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f76401c0, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 43,
+      "timestamp": "2026-12-11 10:22:23.970043+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f76401c0, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 44,
+      "timestamp": "2026-12-11 10:22:23.970110+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640380, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 45,
+      "timestamp": "2026-12-11 10:22:23.970697+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640380, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 46,
+      "timestamp": "2026-12-11 10:22:23.970836+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640540, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 47,
+      "timestamp": "2026-12-11 10:22:23.972421+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640540, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 48,
+      "timestamp": "2026-12-11 10:22:23.972562+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9de00, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 49,
+      "timestamp": "2026-12-11 10:22:23.973149+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9de00, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 50,
+      "timestamp": "2026-12-11 10:22:23.973303+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f6a9df80, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 51,
+      "timestamp": "2026-12-11 10:22:23.973935+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f6a9df80, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 52,
+      "timestamp": "2026-12-11 10:22:23.974058+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640700, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 53,
+      "timestamp": "2026-12-11 10:22:23.974584+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640700, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 54,
+      "timestamp": "2026-12-11 10:22:23.974725+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9e100, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 55,
+      "timestamp": "2026-12-11 10:22:23.975278+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9e100, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 56,
+      "timestamp": "2026-12-11 10:22:23.975368+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9d200, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 57,
+      "timestamp": "2026-12-11 10:22:23.975990+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9d200, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 58,
+      "timestamp": "2026-12-11 10:22:23.976080+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9d380, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 59,
+      "timestamp": "2026-12-11 10:22:23.978982+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9d380, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 60,
+      "timestamp": "2026-12-11 10:22:23.979119+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9d500, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 61,
+      "timestamp": "2026-12-11 10:22:23.980419+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9d500, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 62,
+      "timestamp": "2026-12-11 10:22:23.980597+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003ef720, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 63,
+      "timestamp": "2026-12-11 10:22:23.981519+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003ef720, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 64,
+      "timestamp": "2026-12-11 10:22:23.981570+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003efc20, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 65,
+      "timestamp": "2026-12-11 10:22:23.982184+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003efc20, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 66,
+      "timestamp": "2026-12-11 10:22:23.982323+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003efde0, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 67,
+      "timestamp": "2026-12-11 10:22:23.983343+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003efde0, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 68,
+      "timestamp": "2026-12-11 10:22:23.983397+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640000, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 69,
+      "timestamp": "2026-12-11 10:22:23.983851+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640000, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 70,
+      "timestamp": "2026-12-11 10:22:23.983958+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f76401c0, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 71,
+      "timestamp": "2026-12-11 10:22:23.985074+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f76401c0, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 72,
+      "timestamp": "2026-12-11 10:22:23.985496+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9db00, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 73,
+      "timestamp": "2026-12-11 10:22:23.987756+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9db00, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 74,
+      "timestamp": "2026-12-11 10:22:23.987900+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f6a9dc80, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 75,
+      "timestamp": "2026-12-11 10:22:23.988752+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f6a9dc80, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 76,
+      "timestamp": "2026-12-11 10:22:23.988831+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640380, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 77,
+      "timestamp": "2026-12-11 10:22:23.992472+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640380, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 78,
+      "timestamp": "2026-12-11 10:22:23.992928+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640540, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 79,
+      "timestamp": "2026-12-11 10:22:23.994908+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640540, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 80,
+      "timestamp": "2026-12-11 10:22:23.994978+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640700, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 81,
+      "timestamp": "2026-12-11 10:22:23.995511+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640700, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 82,
+      "timestamp": "2026-12-11 10:22:23.995743+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9e100, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 83,
+      "timestamp": "2026-12-11 10:22:23.996551+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9e100, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 84,
+      "timestamp": "2026-12-11 10:22:23.996800+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9d200, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 85,
+      "timestamp": "2026-12-11 10:22:23.998185+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9d200, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 86,
+      "timestamp": "2026-12-11 10:22:23.998303+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9d380, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 87,
+      "timestamp": "2026-12-11 10:22:24.001521+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9d380, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 88,
+      "timestamp": "2026-12-11 10:22:24.001670+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9d500, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 89,
+      "timestamp": "2026-12-11 10:22:24.002891+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9d500, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 90,
+      "timestamp": "2026-12-11 10:22:24.003030+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003ef720, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 91,
+      "timestamp": "2026-12-11 10:22:24.003905+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003ef720, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 92,
+      "timestamp": "2026-12-11 10:22:24.003946+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003efc20, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 93,
+      "timestamp": "2026-12-11 10:22:24.004385+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003efc20, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 94,
+      "timestamp": "2026-12-11 10:22:24.004505+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x1003efde0, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 95,
+      "timestamp": "2026-12-11 10:22:24.005529+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x1003efde0, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 96,
+      "timestamp": "2026-12-11 10:22:24.005592+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9d800, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 97,
+      "timestamp": "2026-12-11 10:22:24.006099+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9d800, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 98,
+      "timestamp": "2026-12-11 10:22:24.006220+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f6a9d980, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 99,
+      "timestamp": "2026-12-11 10:22:24.006678+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f6a9d980, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 100,
+      "timestamp": "2026-12-11 10:22:24.006759+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640000, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 101,
+      "timestamp": "2026-12-11 10:22:24.058517+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640000, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 102,
+      "timestamp": "2026-12-11 10:22:24.059600+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f76401c0, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 103,
+      "timestamp": "2026-12-11 10:22:24.066811+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f76401c0, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 104,
+      "timestamp": "2026-12-11 10:22:24.068933+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640380, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 105,
+      "timestamp": "2026-12-11 10:22:24.070328+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640380, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 106,
+      "timestamp": "2026-12-11 10:22:24.071076+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640540, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 107,
+      "timestamp": "2026-12-11 10:22:24.073485+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640540, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 108,
+      "timestamp": "2026-12-11 10:22:24.073577+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640700, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 109,
+      "timestamp": "2026-12-11 10:22:24.073956+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640700, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 110,
+      "timestamp": "2026-12-11 10:22:24.074094+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9e100, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 111,
+      "timestamp": "2026-12-11 10:22:24.074701+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9e100, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 112,
+      "timestamp": "2026-12-11 10:22:24.075295+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f76408c0, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 113,
+      "timestamp": "2026-12-11 10:22:24.078578+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f76408c0, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 114,
+      "timestamp": "2026-12-11 10:22:24.078730+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640a80, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 115,
+      "timestamp": "2026-12-11 10:22:24.079346+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640a80, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 116,
+      "timestamp": "2026-12-11 10:22:24.079541+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640c40, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 117,
+      "timestamp": "2026-12-11 10:22:24.081491+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640c40, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 118,
+      "timestamp": "2026-12-11 10:22:24.082258+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640e00, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 119,
+      "timestamp": "2026-12-11 10:22:24.083379+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640e00, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 120,
+      "timestamp": "2026-12-11 10:22:24.084245+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7640fc0, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 121,
+      "timestamp": "2026-12-11 10:22:24.086819+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7640fc0, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 122,
+      "timestamp": "2026-12-11 10:22:24.087041+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7641180, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 123,
+      "timestamp": "2026-12-11 10:22:24.088583+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7641180, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 124,
+      "timestamp": "2026-12-11 10:22:24.088886+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9e700, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 125,
+      "timestamp": "2026-12-11 10:22:24.089947+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9e700, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 126,
+      "timestamp": "2026-12-11 10:22:24.090123+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f6a9e880, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 127,
+      "timestamp": "2026-12-11 10:22:24.091952+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f6a9e880, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 128,
+      "timestamp": "2026-12-11 10:22:24.092510+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x74f7758500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 131,
+      "timestamp": "2026-12-11 10:22:25.430010+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x74f7758500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 132,
+      "timestamp": "2026-12-11 10:22:25.430083+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9ea00, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 133,
+      "timestamp": "2026-12-11 10:22:25.430939+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9ea00, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 134,
+      "timestamp": "2026-12-11 10:22:25.431273+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFDictionaryAction: 0x74f6a9eb80, identifier: is.workflow.actions.dictionary>"
+    },
+    {
+      "rawIndex": 135,
+      "timestamp": "2026-12-11 10:22:25.439125+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFDictionaryAction: 0x74f6a9eb80, identifier: is.workflow.actions.dictionary>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 136,
+      "timestamp": "2026-12-11 10:22:25.439428+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9ed00, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 137,
+      "timestamp": "2026-12-11 10:22:25.440772+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9ed00, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 138,
+      "timestamp": "2026-12-11 10:22:25.440973+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9ee80, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 139,
+      "timestamp": "2026-12-11 10:22:25.441314+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9ee80, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 140,
+      "timestamp": "2026-12-11 10:22:25.441420+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9ea00, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 141,
+      "timestamp": "2026-12-11 10:22:25.441911+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9ea00, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 142,
+      "timestamp": "2026-12-11 10:22:25.441977+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFDictionaryAction: 0x74f6a9eb80, identifier: is.workflow.actions.dictionary>"
+    },
+    {
+      "rawIndex": 143,
+      "timestamp": "2026-12-11 10:22:25.446858+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFDictionaryAction: 0x74f6a9eb80, identifier: is.workflow.actions.dictionary>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 144,
+      "timestamp": "2026-12-11 10:22:25.447281+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9ed00, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 145,
+      "timestamp": "2026-12-11 10:22:25.448799+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9ed00, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 146,
+      "timestamp": "2026-12-11 10:22:25.448914+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9ee80, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 147,
+      "timestamp": "2026-12-11 10:22:25.449315+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9ee80, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 148,
+      "timestamp": "2026-12-11 10:22:25.449454+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9ea00, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 149,
+      "timestamp": "2026-12-11 10:22:25.449924+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9ea00, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 150,
+      "timestamp": "2026-12-11 10:22:25.449963+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFDictionaryAction: 0x74f6a9eb80, identifier: is.workflow.actions.dictionary>"
+    },
+    {
+      "rawIndex": 151,
+      "timestamp": "2026-12-11 10:22:25.454562+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFDictionaryAction: 0x74f6a9eb80, identifier: is.workflow.actions.dictionary>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 152,
+      "timestamp": "2026-12-11 10:22:25.454666+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9ed00, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 153,
+      "timestamp": "2026-12-11 10:22:25.455351+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9ed00, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 154,
+      "timestamp": "2026-12-11 10:22:25.455469+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f6a9ee80, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 155,
+      "timestamp": "2026-12-11 10:22:25.455817+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f6a9ee80, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 156,
+      "timestamp": "2026-12-11 10:22:25.456179+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextComponentsAction: 0x1003effa0, identifier: is.workflow.actions.text.combine>"
+    },
+    {
+      "rawIndex": 157,
+      "timestamp": "2026-12-11 10:22:25.492032+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextComponentsAction: 0x1003effa0, identifier: is.workflow.actions.text.combine>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 158,
+      "timestamp": "2026-12-11 10:22:25.492216+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9f180, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 159,
+      "timestamp": "2026-12-11 10:22:25.492921+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9f180, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 160,
+      "timestamp": "2026-12-11 10:22:25.493038+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFDictionaryAction: 0x74f6a9f000, identifier: is.workflow.actions.dictionary>"
+    },
+    {
+      "rawIndex": 161,
+      "timestamp": "2026-12-11 10:22:25.494425+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFDictionaryAction: 0x74f6a9f000, identifier: is.workflow.actions.dictionary>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 162,
+      "timestamp": "2026-12-11 10:22:25.494783+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x74f7758780, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 165,
+      "timestamp": "2026-12-11 10:22:26.615063+0100",
+      "processID": 5234,
+      "category": "Security",
+      "eventMessage": "-[WFAction presentSmartPromptAuthorizationWithConfiguration:userInterface:databaseApprovalResult:contentDestination:completionHandler:]_block_invoke User selected Allow Once at smart prompt"
+    },
+    {
+      "rawIndex": 166,
+      "timestamp": "2026-12-11 10:22:26.634282+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x74f7758780, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 167,
+      "timestamp": "2026-12-11 10:22:26.634348+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f6a9f300, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 168,
+      "timestamp": "2026-12-11 10:22:26.635645+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f6a9f300, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 169,
+      "timestamp": "2026-12-11 10:22:26.635833+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFCoercionAction: 0x74f6a9f480, identifier: is.workflow.actions.detect.dictionary>"
+    },
+    {
+      "rawIndex": 170,
+      "timestamp": "2026-12-11 10:22:26.644228+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFCoercionAction: 0x74f6a9f480, identifier: is.workflow.actions.detect.dictionary>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 171,
+      "timestamp": "2026-12-11 10:22:26.644509+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFGetDictionaryValueAction: 0x74f6a9f600, identifier: is.workflow.actions.getvalueforkey>"
+    },
+    {
+      "rawIndex": 172,
+      "timestamp": "2026-12-11 10:22:26.645778+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFGetDictionaryValueAction: 0x74f6a9f600, identifier: is.workflow.actions.getvalueforkey>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 173,
+      "timestamp": "2026-12-11 10:22:26.645920+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9f780, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 174,
+      "timestamp": "2026-12-11 10:22:26.647300+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9f780, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 175,
+      "timestamp": "2026-12-11 10:22:26.647740+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7641340, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 176,
+      "timestamp": "2026-12-11 10:22:26.649825+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7641340, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 177,
+      "timestamp": "2026-12-11 10:22:26.649890+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7641500, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 178,
+      "timestamp": "2026-12-11 10:22:26.651372+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7641500, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 179,
+      "timestamp": "2026-12-11 10:22:26.651547+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f76416c0, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 180,
+      "timestamp": "2026-12-11 10:22:26.653387+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f76416c0, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 181,
+      "timestamp": "2026-12-11 10:22:26.653499+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x74f7758a00, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 184,
+      "timestamp": "2026-12-11 10:22:27.998266+0100",
+      "processID": 5234,
+      "category": "Security",
+      "eventMessage": "-[WFAction presentSmartPromptAuthorizationWithConfiguration:userInterface:databaseApprovalResult:contentDestination:completionHandler:]_block_invoke User selected Allow Once at smart prompt"
+    },
+    {
+      "rawIndex": 185,
+      "timestamp": "2026-12-11 10:22:28.012222+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x74f7758a00, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 186,
+      "timestamp": "2026-12-11 10:22:28.012323+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f6a9fa80, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 187,
+      "timestamp": "2026-12-11 10:22:28.013641+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f6a9fa80, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 188,
+      "timestamp": "2026-12-11 10:22:28.013840+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7641880, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 189,
+      "timestamp": "2026-12-11 10:22:28.016871+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7641880, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 190,
+      "timestamp": "2026-12-11 10:22:28.016984+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7641a40, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 191,
+      "timestamp": "2026-12-11 10:22:28.017909+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7641a40, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 192,
+      "timestamp": "2026-12-11 10:22:28.018167+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7641c00, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 193,
+      "timestamp": "2026-12-11 10:22:28.019648+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7641c00, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 194,
+      "timestamp": "2026-12-11 10:22:28.019725+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7645340, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 195,
+      "timestamp": "2026-12-11 10:22:28.020523+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7645340, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 196,
+      "timestamp": "2026-12-11 10:22:28.020641+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f7645500, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 197,
+      "timestamp": "2026-12-11 10:22:28.022882+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f7645500, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 198,
+      "timestamp": "2026-12-11 10:22:28.023192+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFGetDictionaryValueAction: 0x74f621b600, identifier: is.workflow.actions.getvalueforkey>"
+    },
+    {
+      "rawIndex": 199,
+      "timestamp": "2026-12-11 10:22:28.024773+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFGetDictionaryValueAction: 0x74f621b600, identifier: is.workflow.actions.getvalueforkey>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 200,
+      "timestamp": "2026-12-11 10:22:28.024935+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFNothingAction: 0x74f621b780, identifier: is.workflow.actions.nothing>"
+    },
+    {
+      "rawIndex": 201,
+      "timestamp": "2026-12-11 10:22:28.025545+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFNothingAction: 0x74f621b780, identifier: is.workflow.actions.nothing>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 202,
+      "timestamp": "2026-12-11 10:22:28.025681+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f621b900, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 203,
+      "timestamp": "2026-12-11 10:22:28.026480+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f621b900, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 204,
+      "timestamp": "2026-12-11 10:22:28.026594+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x74f7759400, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 208,
+      "timestamp": "2026-12-11 10:22:43.525346+0100",
+      "processID": 5409,
+      "category": "RunningLifecycle",
+      "eventMessage": "Starting shortcut run: <WFWorkflow: 0x763d390000, name: (null), actions: 0>, request: <WFSageWorkflowRunRequest: 0x763ce40f00, runSource: spotlight-tool, input: no, presentationMode: Transient, output behavior: Ignore, automationType: (null), allowsHandoff: no, allowsDialogNotifications: yes>"
+    },
+    {
+      "rawIndex": 209,
+      "timestamp": "2026-12-11 10:22:43.585867+0100",
+      "processID": 5409,
+      "category": "XPCRunner",
+      "eventMessage": "-[WFBackgroundShortcutRunner stopWithError:] Requested stopping workflow run: <private>"
+    },
+    {
+      "rawIndex": 210,
+      "timestamp": "2026-12-11 10:22:43.586500+0100",
+      "processID": 5409,
+      "category": "RunningLifecycle",
+      "eventMessage": "Shortcut <private> was cancelled."
+    },
+    {
+      "rawIndex": 211,
+      "timestamp": "2026-12-11 10:22:43.589333+0100",
+      "processID": 5409,
+      "category": "XPCRunner",
+      "eventMessage": "-[WFBackgroundShortcutRunner callWorkflowRunningCompletionBlockWithResult:] Workflow Did Finish: Calling Completion Block"
+    },
+    {
+      "rawIndex": 214,
+      "timestamp": "2026-12-11 10:23:09.941803+0100",
+      "processID": 5234,
+      "category": "Security",
+      "eventMessage": "-[WFAction presentSmartPromptAuthorizationWithConfiguration:userInterface:databaseApprovalResult:contentDestination:completionHandler:]_block_invoke User selected Allow Once at smart prompt"
+    },
+    {
+      "rawIndex": 215,
+      "timestamp": "2026-12-11 10:23:09.963634+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x74f7759400, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 216,
+      "timestamp": "2026-12-11 10:23:09.963801+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFDictionaryAction: 0x74f621ba80, identifier: is.workflow.actions.dictionary>"
+    },
+    {
+      "rawIndex": 217,
+      "timestamp": "2026-12-11 10:23:09.966082+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFDictionaryAction: 0x74f621ba80, identifier: is.workflow.actions.dictionary>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 218,
+      "timestamp": "2026-12-11 10:23:09.966271+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f621bc00, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 219,
+      "timestamp": "2026-12-11 10:23:09.967403+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f621bc00, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 220,
+      "timestamp": "2026-12-11 10:23:09.967538+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f621bd80, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 221,
+      "timestamp": "2026-12-11 10:23:09.969268+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f621bd80, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 222,
+      "timestamp": "2026-12-11 10:23:09.969394+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFGetDictionaryValueAction: 0x74f621c000, identifier: is.workflow.actions.getvalueforkey>"
+    },
+    {
+      "rawIndex": 223,
+      "timestamp": "2026-12-11 10:23:09.970380+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFGetDictionaryValueAction: 0x74f621c000, identifier: is.workflow.actions.getvalueforkey>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 224,
+      "timestamp": "2026-12-11 10:23:09.970500+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFGetDictionaryValueAction: 0x74f621c180, identifier: is.workflow.actions.getvalueforkey>"
+    },
+    {
+      "rawIndex": 225,
+      "timestamp": "2026-12-11 10:23:09.971631+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFGetDictionaryValueAction: 0x74f621c180, identifier: is.workflow.actions.getvalueforkey>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 226,
+      "timestamp": "2026-12-11 10:23:09.971794+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f621c300, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 227,
+      "timestamp": "2026-12-11 10:23:09.973236+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f621c300, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 228,
+      "timestamp": "2026-12-11 10:23:09.973387+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetDictionaryValueAction: 0x74f621c480, identifier: is.workflow.actions.setvalueforkey>"
+    },
+    {
+      "rawIndex": 229,
+      "timestamp": "2026-12-11 10:23:09.975758+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetDictionaryValueAction: 0x74f621c480, identifier: is.workflow.actions.setvalueforkey>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 230,
+      "timestamp": "2026-12-11 10:23:09.975929+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetVariableAction: 0x74f621c600, identifier: is.workflow.actions.setvariable>"
+    },
+    {
+      "rawIndex": 231,
+      "timestamp": "2026-12-11 10:23:09.976873+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetVariableAction: 0x74f621c600, identifier: is.workflow.actions.setvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 232,
+      "timestamp": "2026-12-11 10:23:09.976973+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f621c780, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 233,
+      "timestamp": "2026-12-11 10:23:09.977830+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f621c780, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 234,
+      "timestamp": "2026-12-11 10:23:09.977990+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFGetDictionaryValueAction: 0x74f621c900, identifier: is.workflow.actions.getvalueforkey>"
+    },
+    {
+      "rawIndex": 235,
+      "timestamp": "2026-12-11 10:23:09.979838+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFGetDictionaryValueAction: 0x74f621c900, identifier: is.workflow.actions.getvalueforkey>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 236,
+      "timestamp": "2026-12-11 10:23:09.980229+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextComponentsAction: 0x74f617c000, identifier: is.workflow.actions.text.combine>"
+    },
+    {
+      "rawIndex": 237,
+      "timestamp": "2026-12-11 10:23:09.993453+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextComponentsAction: 0x74f617c000, identifier: is.workflow.actions.text.combine>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 238,
+      "timestamp": "2026-12-11 10:23:09.993577+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f621ca80, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 239,
+      "timestamp": "2026-12-11 10:23:09.995153+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f621ca80, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 240,
+      "timestamp": "2026-12-11 10:23:09.995589+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFForEachRepeatAction: 0x74f621cc00, identifier: is.workflow.actions.repeat.each>"
+    },
+    {
+      "rawIndex": 241,
+      "timestamp": "2026-12-11 10:23:09.997178+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFForEachRepeatAction: 0x74f621cc00, identifier: is.workflow.actions.repeat.each>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 242,
+      "timestamp": "2026-12-11 10:23:09.997464+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f621cd80, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 243,
+      "timestamp": "2026-12-11 10:23:09.999230+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f621cd80, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 244,
+      "timestamp": "2026-12-11 10:23:09.999552+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFConditionalAction: 0x74f76456c0, identifier: is.workflow.actions.conditional>"
+    },
+    {
+      "rawIndex": 245,
+      "timestamp": "2026-12-11 10:23:10.001561+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFConditionalAction: 0x74f76456c0, identifier: is.workflow.actions.conditional>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 246,
+      "timestamp": "2026-12-11 10:23:10.001682+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFGetDictionaryValueAction: 0x74f621cf00, identifier: is.workflow.actions.getvalueforkey>"
+    },
+    {
+      "rawIndex": 247,
+      "timestamp": "2026-12-11 10:23:10.002773+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFGetDictionaryValueAction: 0x74f621cf00, identifier: is.workflow.actions.getvalueforkey>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 248,
+      "timestamp": "2026-12-11 10:23:10.002930+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFGetTypeAction: 0x74f621d080, identifier: is.workflow.actions.gettypeaction>"
+    },
+    {
+      "rawIndex": 249,
+      "timestamp": "2026-12-11 10:23:10.071052+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFGetTypeAction: 0x74f621d080, identifier: is.workflow.actions.gettypeaction>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 250,
+      "timestamp": "2026-12-11 10:23:10.071328+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFTextAction: 0x74f621d200, identifier: is.workflow.actions.gettext>"
+    },
+    {
+      "rawIndex": 251,
+      "timestamp": "2026-12-11 10:23:10.072412+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFTextAction: 0x74f621d200, identifier: is.workflow.actions.gettext>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 252,
+      "timestamp": "2026-12-11 10:23:10.072586+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFSetItemNameAction: 0x74f621d380, identifier: is.workflow.actions.setitemname>"
+    },
+    {
+      "rawIndex": 253,
+      "timestamp": "2026-12-11 10:23:10.077944+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFSetItemNameAction: 0x74f621d380, identifier: is.workflow.actions.setitemname>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 254,
+      "timestamp": "2026-12-11 10:23:10.078515+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFAppendVariableAction: 0x74f621d500, identifier: is.workflow.actions.appendvariable>"
+    },
+    {
+      "rawIndex": 255,
+      "timestamp": "2026-12-11 10:23:10.079691+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFAppendVariableAction: 0x74f621d500, identifier: is.workflow.actions.appendvariable>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 256,
+      "timestamp": "2026-12-11 10:23:10.079871+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x74f7759680, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 259,
+      "timestamp": "2026-12-11 10:23:22.458640+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x74f7759680, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: true, output: <private>."
+    },
+    {
+      "rawIndex": 260,
+      "timestamp": "2026-12-11 10:23:22.458910+0100",
+      "processID": 5234,
+      "category": "RunningLifecycle",
+      "eventMessage": "Shortcut <private> was cancelled."
+    },
+    {
+      "rawIndex": 261,
+      "timestamp": "2026-12-11 10:23:22.461134+0100",
+      "processID": 5234,
+      "category": "XPCRunner",
+      "eventMessage": "-[WFBackgroundShortcutRunner callWorkflowRunningCompletionBlockWithResult:] Workflow Did Finish: Calling Completion Block"
+    }
+  ],
+  "count": 262
+}
