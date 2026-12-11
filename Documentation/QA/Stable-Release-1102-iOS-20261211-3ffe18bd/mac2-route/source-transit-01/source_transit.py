@@ -154,7 +154,7 @@ def export():
   sources[rel]=p;entries.append(row_for(p,rel))
  add(donor/".git","source/.git")
  for p in sorted((donor/".git").rglob("*")):add(p,"source/.git/"+str(p.relative_to(donor/".git")))
- assert sum(x["kind"]=="file" for x in entries)==59 and sum(x["kind"]=="directory" for x in entries)==21
+ assert sum(x["kind"]=="file" for x in entries)==59 and sum(x["kind"]=="directory" for x in entries)==20
  parents={str(Path(f["path"]).parent) for f in manifest["files"]}
  parents={str(p) for f in manifest["files"] for p in Path(f["path"]).parents if str(p)!="."}
  assert len(parents)==116

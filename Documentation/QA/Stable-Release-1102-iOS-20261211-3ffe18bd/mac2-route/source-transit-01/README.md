@@ -22,7 +22,7 @@ The exact original53,221,539-byte five-pin packet remains resident on Mac2, then
 
 Only the five owned absolute checkout alternates are rebound to the new source repository paths. Their0444 modes are restored in finally. All other bytes/modes remain exact; bare source/package repositories have no external alternates. All input files have distinct current inodes and no hardlinks/symlinks.
 
-The streamed manifest permits only59 Git files/21 Git directories,710 source files/116 parent directories, three exact proof files and the retained packet. No extractall, traversal, symlink or hardlink is used. Payload is created with xb. Every file is checked at both ends; all710 input hashes/modes, original config/lock, genuine HEAD/tracked-clean and original connectivity fsck are verified again. Authenticated current donor Git metadata is copied byte-for-byte, not reconstructed.
+The streamed manifest permits only59 Git files/20 Git directories,710 source files/116 parent directories, three exact proof files and the retained packet. No extractall, traversal, symlink or hardlink is used. Payload is created with xb. Every file is checked at both ends; all710 input hashes/modes, original config/lock, genuine HEAD/tracked-clean and original connectivity fsck are verified again. Authenticated current donor Git metadata is copied byte-for-byte, not reconstructed.
 
 ## Full disk calculation
 
@@ -33,7 +33,7 @@ ALLOCATION.json includes:
 | Git+710 source file allocation |394,608,640|
 | Resident original packet |53,223,424|
 | All15 restored cache file allocations |67,784,704|
-|116 source parents+21 Git+320 cache+20 extra directories at4096 |1,953,792|
+|116 source parents+20 Git+320 cache+21 extra directories at4096 |1,953,792|
 | Known proof files, rounded |266,240|
 | Additional control/manifest/evidence allowance |16,777,216|
 | **Peak bound** |**534,614,016**|
@@ -49,3 +49,5 @@ Each actual command PID/private group is journaled immediately. GCP records both
 The fresh target PASS plus genuine full closure must precede a separate build grant. Original MacQA bounds remain3.3125GiB NEW/1.5GiB RSS/1500+60seconds. Original no-version-rewrite signer keeps8,791,261,184B free-floor and180/210/250seconds. Actual managed keys, produced app and signature fields remain unset until execution. The18:57:53 empty ASC1102 GET is an observation, not a reservation. Historical iOS preserved app/runner availability is separate from unqualified current byte/signature custody.
 
 TRANSIT-ADAPTATION.diff honestly shows this new finite adapter against original bb4 stage, cffd sender and6c01 outer; originals/e076 is also preserved. Neutral6b57 is byte-exact. Narrow review corrections consume the first tar manifest once, retain the original connectivity fsck and bind actual GCP peer disk. No helper test campaign or additional Mac audit was performed.
+
+The pre-dispatch directory-count binding correction preserves the retained measurement semantics: measure() starts with the Git root itself, so20 includes that root. The exact exporter assertion is20; the conservative total477-directory allocation is unchanged by retaining21 extra-parent allowances. No Mac transfer had run when this source-only correction was made.
