@@ -1,0 +1,47 @@
+--- original/d066715d/mac_storage_picker.py
++++ mac1/mac_storage_picker.py
+@@ -22,9 +22,9 @@
+ 
+ BASE_SHA = "f2663e2abb31df122a83963c9eecd3dd6edbf735a7a2e7b387390b83f5968890"
+ SOURCE = "f0b1de974750e5430bdfc747a3568e60aaba4f57"
+-HOST = "b9c3396a-d75c-4700-870e-9cb7387c97ae"
++HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+ PREFIX = ["/bin/launchctl", "asuser", "501", "/usr/bin/sudo", "-n", "-u", "m1"]
+-NAMESPACE = Path("/Users/m1/builds/notebook-storage-picker-d2f85ca0-01")
++NAMESPACE = Path("/Users/m1/builds/notebook-storage-picker-3ffe18bd-mac1-01")
+ NAMES = ["en.md", "he.md", "mixed.adoc"]
+ FIXTURES = {
+     "en.md": (92, "ffb7cc42967d0627b783946eb9557e8f4dee86619c6eef837492cf85564c27e5"),
+@@ -55,11 +55,11 @@
+     expected = {
+         "evidenceRoot": NAMESPACE / "runtime",
+         "libraryPath": NAMESPACE / "runtime/library",
+-        "selectionPath": NAMESPACE / "runtime/selection-d2f85ca0-01",
++        "selectionPath": NAMESPACE / "runtime/selection-3ffe18bd-mac1-01",
+         "frozenHelperPath": NAMESPACE / "source/mac_recovery_200_f2663e2a.py",
+         "pickerAXHelperPath": NAMESPACE / "source/native_picker_ax.js",
+-        "goldenRoot": Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/fixture-custody-mac2-01/fresh-extraction/local-fixtures-01"),
+-        "appPath": Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app"),
++        "goldenRoot": Path("/Users/m1/builds/notebook-storage-picker-3ffe18bd-mac1-01/golden"),
++        "appPath": Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app"),
+         "sourceRoot": Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/source"),
+         "sourceManifestPath": Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/inputs/SOURCE-f0b1de97.json"),
+     }
+@@ -126,7 +126,7 @@
+             assert self.apps() == [], "No duplicate scoped launch"
+             self.launch_issued = True
+             m.atomic_json(self.root / "OWNERSHIP.json", dict(at=m.now(), state="ACTIVE",
+-                          owner="/root/shortcuts_live", controllerPID=os.getpid(),
++                          owner="/root/native_quality", controllerPID=os.getpid(),
+                           attempt=str(self.attempt), executable=self.exe,
+                           library=str(self.library), budgetsReleased=False))
+             argv = ["/usr/bin/open", "-n", str(self.app), "--args", "-NotebookLibrary", str(self.library),
+@@ -291,7 +291,7 @@
+                       providerAcceptance=False, bookmarkAuthorizationAcceptance=False)
+         m.atomic_json(r.attempt / "RESULT.json", result)
+         m.atomic_json(r.root / "OWNERSHIP.json", dict(at=m.now(), state="PHYSICALLY_CLOSED" if complete else "HANDOFF_REQUIRED",
+-                      owner="/root/shortcuts_live", controllerPID=os.getpid(), appScopeClosed=complete,
++                      owner="/root/native_quality", controllerPID=os.getpid(), appScopeClosed=complete,
+                       externalControllerClosureRequired=True, budgetsReleased=False))
+         if not complete:
+             m.atomic_json(r.root / "HANDOFF-REQUIRED.json", result)
