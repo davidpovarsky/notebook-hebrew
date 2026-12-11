@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "outcome": "PASS",
+  "startedAt": "2026-12-11T20:54:35.596860+00:00",
+  "controllerPID": 11671,
+  "controllerPGID": 11670,
+  "scope": "Read-only current qualification of two preserved historical iOS products",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "new1102Acceptance": false,
+  "productWrites": false,
+  "sourceWrites": false,
+  "signingOrAppExecution": false,
+  "absoluteDeadlineUTC": "2026-12-11T20:55:35.531769+00:00",
+  "physicalClosureRequired": true,
+  "resourceFit": {
+    "requiredDiskBytes": 1627389952,
+    "requiredRAMBytes": 1879048192,
+    "availableRAMRoundedBytes": 7730941132.8
+  },
+  "locks": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sharedNonblockingReadOnly": true
+    },
+    {
+      "path": "/Users/m1/.local/state/mac-storage/locks/0a88dbf37cccf3e4ac500c5a.workspace.lock",
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sharedNonblockingReadOnly": true
+    }
+  ],
+  "qualifiedProducts": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/preserved-products/Debug-iphonesimulator/Notebook.app",
+      "uid": 501,
+      "gid": 20,
+      "device": 16777232,
+      "inode": 145863863,
+      "files": 172,
+      "signatureExitCode": 0
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/preserved-products/Debug-iphonesimulator/NotebookUITests-Runner.app",
+      "uid": 501,
+      "gid": 20,
+      "device": 16777232,
+      "inode": 145863745,
+      "files": 8,
+      "signatureExitCode": 0
+    }
+  ],
+  "originalManifestBytesUnchanged": true,
+  "onlyManifestPathRebound": true,
+  "originalPreservedXctestrunPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/preserved-products/NotebookUITests_iphonesimulator27.0-arm64-x86_64.xctestrun",
+  "xctestrunSHA256": "4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137",
+  "productFilesRead": 180,
+  "productLogicalBytes": 148766108,
+  "signaturesVerified": 2,
+  "newTestResults": 0,
+  "endedAt": "2026-12-11T20:54:36.077914+00:00",
+  "groups": [
+    {
+      "pid": 11672,
+      "pgid": 11672,
+      "label": "AQUA",
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ]
+    },
+    {
+      "pid": 11675,
+      "pgid": 11675,
+      "label": "PRODUCER-METADATA",
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,uid=,comm="
+      ]
+    },
+    {
+      "pid": 11676,
+      "pgid": 11676,
+      "label": "CODESIGN-Notebook.app",
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/preserved-products/Debug-iphonesimulator/Notebook.app"
+      ]
+    },
+    {
+      "pid": 11678,
+      "pgid": 11678,
+      "label": "CODESIGN-NotebookUITests-Runner.app",
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/preserved-products/Debug-iphonesimulator/NotebookUITests-Runner.app"
+      ]
+    }
+  ],
+  "selfPeakRSSBytes": 21348352,
+  "physicalReturnNotClaimedByChild": true
+}
