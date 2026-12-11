@@ -1,0 +1,1140 @@
+{
+  "schema": "NotebookManual175IndependentCurrentNativeReview.v1",
+  "status": "GO_FOR_ONE_ORIGINAL_FIRST_BATCH_ATTEMPT_AFTER_FRESH_ROOT_ADMISSION",
+  "reviewer": {
+    "task": "/root/native_quality",
+    "agentId": "agent-af45d770115c4c7ab4c437f1f53aaf42",
+    "conversationId": "conv-3ffe18bd91cf4ed6903e9176b701739a"
+  },
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "evidence": [
+    {
+      "role": "current-native-graph",
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-copy-items01/CURRENT-NATIVE-GRAPH.json",
+      "sha256": "3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044",
+      "bytes": 104072
+    },
+    {
+      "role": "authored-unsigned-workflow",
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-firstbatch01-preparation/MANUAL-175.unsigned.shortcut",
+      "sha256": "e02ab29522da9a658f0c2565c1fcc9fbd8a4b81ebd07236c10edcc2fd364f410",
+      "bytes": 155447
+    },
+    {
+      "role": "native-copy-mirror",
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-copy-items01/MIRROR.json",
+      "sha256": "951e29a795a0ab471ac3210e4b528a2190856bfa154c733341e1957bbe824e65",
+      "bytes": 30816
+    },
+    {
+      "role": "native-copy-item-manifest",
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-copy-items01/ITEM-MANIFEST.json",
+      "sha256": "f3e43c9d75f8a1bc31804b9dede0300d9049f61c807af36d2c69c4fcc1b09023",
+      "bytes": 29304
+    },
+    {
+      "role": "native-copy-result",
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-copy-items01/RESULT.json",
+      "sha256": "657b1dae8610c31d97555b6572c565f86dc363975fe8061038c2a12ecc653888",
+      "bytes": 6595
+    },
+    {
+      "role": "native-copy-physical-closure",
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-copy-items01/PHYSICAL-CLOSURE.json",
+      "sha256": "e896876fe7464f42ca58929033a474415ccd078644a11de449a73c7de5618376",
+      "bytes": 806
+    },
+    {
+      "role": "reviewed-first-batch-runner",
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-firstbatch01-preparation/RUNNER-REVIEWED.py",
+      "sha256": "3c13808350eebf433cf005546a1cf561447a8ea28b5926126642f728ee34bacb",
+      "bytes": 21976
+    },
+    {
+      "role": "reviewed-first-batch-plan",
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-firstbatch01-preparation/PLAN-REVIEWED.json",
+      "sha256": "bfc9ac518b7ac23df8b1a27a488fede7475d95a62ca6a53d8af86b05046d74cc",
+      "bytes": 9953
+    }
+  ],
+  "currentCapture": {
+    "nativeUUID": "F6041994-99B3-4FC9-BFDA-F5500C6CB23A",
+    "originalOneCopyChangeCount": 12,
+    "publicPasteboardItems": 175,
+    "totalItemBytes": 80128,
+    "firstItemBytes": 438,
+    "firstItemSHA256": "5047fbd6eaa9b0a909be0ec0b48970112f3a5d4f81d43a9cea007d8e787cd648",
+    "newCopyCount": 0,
+    "qualification": "This capture reads all public pasteboardItems from the same original one Copy; the earlier aggregate dataForType read contained only action0. Type, changeCount and original first-item identity are bound before and after the corrected read."
+  },
+  "method": "Independent GCP-only parse of the hash-bound current native graph and authored unsigned workflow; recursive comparison of all 175 action dictionaries, identifiers/UUIDs, output references, ordered action-type/control-flow-mode stack and critical file/payload/return bindings. This receipt records the already-completed review; publication performs only linked-file hash checks, not a new test campaign.",
+  "independentResults": [
+    {
+      "authoredCount": 175,
+      "nativeCount": 175,
+      "actionIdentifiersEqual": true,
+      "actionUUIDsEqual": true,
+      "differentActions": 89,
+      "leafDifferences": 102,
+      "leafKeyCounts": {
+        "BundleIdentifier": 2,
+        "OutputName": 5,
+        "GroupingIdentifier": 70,
+        "WFOutput": 7,
+        "WFTextActionText": 7,
+        "attachmentsByRange": 11
+      },
+      "nonGroupDifferences": [
+        {
+          "path": [
+            1,
+            "WFWorkflowActionParameters",
+            "AppIntentDescriptor",
+            "BundleIdentifier"
+          ],
+          "authored": "com.apple.mobilenotes",
+          "native": "com.apple.Notes"
+        },
+        {
+          "path": [
+            2,
+            "WFWorkflowActionParameters",
+            "Input",
+            "Value",
+            "OutputName"
+          ],
+          "authored": "Scoped Find Notes",
+          "native": "Note"
+        },
+        {
+          "path": [
+            5,
+            "WFWorkflowActionParameters",
+            "WFOutput"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "QA_SCOPE_REJECTED: Inventory must contain exactly three notes"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "QA_SCOPE_REJECTED: Inventory must contain exactly three notes"
+        },
+        {
+          "path": [
+            7,
+            "WFWorkflowActionParameters",
+            "WFTextActionText"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "0"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "0"
+        },
+        {
+          "path": [
+            9,
+            "WFWorkflowActionParameters",
+            "WFTextActionText"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "0"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "0"
+        },
+        {
+          "path": [
+            11,
+            "WFWorkflowActionParameters",
+            "WFTextActionText"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "0"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "0"
+        },
+        {
+          "path": [
+            13,
+            "WFWorkflowActionParameters",
+            "WFInput",
+            "Value",
+            "OutputName"
+          ],
+          "authored": "Scoped Find Notes",
+          "native": "Note"
+        },
+        {
+          "path": [
+            17,
+            "WFWorkflowActionParameters",
+            "WFOutput"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "QA_SCOPE_REJECTED: Native note folder must match"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "QA_SCOPE_REJECTED: Native note folder must match"
+        },
+        {
+          "path": [
+            20,
+            "WFWorkflowActionParameters",
+            "WFTextActionText"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "1"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "1"
+        },
+        {
+          "path": [
+            24,
+            "WFWorkflowActionParameters",
+            "WFTextActionText"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "1"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "1"
+        },
+        {
+          "path": [
+            28,
+            "WFWorkflowActionParameters",
+            "WFTextActionText"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "1"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "1"
+        },
+        {
+          "path": [
+            33,
+            "WFWorkflowActionParameters",
+            "WFOutput"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "QA_SCOPE_REJECTED: Allowed title 0 must occur once"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "QA_SCOPE_REJECTED: Allowed title 0 must occur once"
+        },
+        {
+          "path": [
+            36,
+            "WFWorkflowActionParameters",
+            "WFOutput"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "QA_SCOPE_REJECTED: Allowed title 1 must occur once"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "QA_SCOPE_REJECTED: Allowed title 1 must occur once"
+        },
+        {
+          "path": [
+            39,
+            "WFWorkflowActionParameters",
+            "WFOutput"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "QA_SCOPE_REJECTED: Allowed title 2 must occur once"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "QA_SCOPE_REJECTED: Allowed title 2 must occur once"
+        },
+        {
+          "path": [
+            41,
+            "WFWorkflowActionParameters",
+            "WFTextActionText"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": ""
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": ""
+        },
+        {
+          "path": [
+            44,
+            "WFWorkflowActionParameters",
+            "WFInput",
+            "Value",
+            "OutputName"
+          ],
+          "authored": "Current Notes references",
+          "native": "Note"
+        },
+        {
+          "path": [
+            45,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            0,
+            "WFKey",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            45,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            1,
+            "WFKey",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            45,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            2,
+            "WFKey",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            45,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            3,
+            "WFKey",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            50,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            0,
+            "WFKey",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            50,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            0,
+            "WFValue",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            50,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            1,
+            "WFKey",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            50,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            2,
+            "WFKey",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            50,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            3,
+            "WFKey",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            50,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            4,
+            "WFKey",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            50,
+            "WFWorkflowActionParameters",
+            "WFItems",
+            "Value",
+            "WFDictionaryFieldValueItems",
+            4,
+            "WFValue",
+            "Value",
+            "attachmentsByRange"
+          ],
+          "authored": {},
+          "native": "<MISSING>"
+        },
+        {
+          "path": [
+            57,
+            "WFWorkflowActionParameters",
+            "WFOutput"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "Notebook is waiting for an existing sync or recovery. Stop any older run and use Resume / confirm interrupted-run recovery in Notebook."
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "Notebook is waiting for an existing sync or recovery. Stop any older run and use Resume / confirm interrupted-run recovery in Notebook."
+        },
+        {
+          "path": [
+            63,
+            "WFWorkflowActionParameters",
+            "WFOutput"
+          ],
+          "authored": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "QA_SCOPE_REJECTED: Inbound QA requires empty outbox"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "native": "QA_SCOPE_REJECTED: Inbound QA requires empty outbox"
+        },
+        {
+          "path": [
+            84,
+            "WFWorkflowActionParameters",
+            "AppIntentDescriptor",
+            "BundleIdentifier"
+          ],
+          "authored": "com.apple.mobilenotes",
+          "native": "com.apple.Notes"
+        },
+        {
+          "path": [
+            85,
+            "WFWorkflowActionParameters",
+            "WFInput",
+            "Value",
+            "OutputName"
+          ],
+          "authored": "Notes for retry check",
+          "native": "Note"
+        },
+        {
+          "path": [
+            157,
+            "WFWorkflowActionParameters",
+            "WFInput",
+            "Value",
+            "OutputName"
+          ],
+          "authored": "Current Notes references",
+          "native": "Note"
+        }
+      ]
+    },
+    {
+      "orderedControlFramesEqual": true,
+      "frames": 33,
+      "errors": [],
+      "unclosed": [],
+      "criticalParents": {
+        "43": [],
+        "51": [],
+        "60": [
+          59
+        ],
+        "62": [
+          59
+        ],
+        "63": [
+          59,
+          62
+        ],
+        "65": [
+          59
+        ],
+        "106": [
+          59,
+          65,
+          67,
+          98,
+          102,
+          104
+        ],
+        "122": [
+          59,
+          65,
+          67,
+          98,
+          102,
+          104,
+          118,
+          120
+        ],
+        "139": [
+          59,
+          65
+        ],
+        "140": [
+          59
+        ],
+        "161": [
+          59,
+          140,
+          157,
+          159
+        ],
+        "163": [
+          59,
+          140,
+          157,
+          159
+        ],
+        "169": [
+          59,
+          140
+        ],
+        "171": [
+          59,
+          140
+        ],
+        "174": []
+      },
+      "criticalNativeFrames": [
+        {
+          "start": 62,
+          "end": 64,
+          "type": "is.workflow.actions.conditional",
+          "typeMatches": true,
+          "openGrouping": "D32F6D3B-D2D7-432A-BD08-40B7ABA064C4",
+          "closeGrouping": "FFB6099B-9511-49F6-939B-4B0E4FFB387B"
+        },
+        {
+          "start": 67,
+          "end": 138,
+          "type": "is.workflow.actions.repeat.each",
+          "typeMatches": true,
+          "openGrouping": "E4711D89-FA48-4647-9DB2-869226111846",
+          "closeGrouping": "B0D1FEBF-D609-49A8-ABC7-A31BF3141A8C"
+        },
+        {
+          "start": 65,
+          "end": 139,
+          "type": "is.workflow.actions.conditional",
+          "typeMatches": true,
+          "openGrouping": "2ECCD6E2-9237-42AE-9B4C-716758C89962",
+          "closeGrouping": "E0DF36C4-5891-4CC7-8E06-2CC4D33FC805"
+        },
+        {
+          "start": 140,
+          "end": 172,
+          "type": "is.workflow.actions.conditional",
+          "typeMatches": true,
+          "openGrouping": "02B2210B-BADD-47C7-B2DF-542E66975971",
+          "closeGrouping": "BC45C71A-EA41-4CB8-8D61-8B77987BEB3F"
+        },
+        {
+          "start": 59,
+          "end": 173,
+          "type": "is.workflow.actions.conditional",
+          "typeMatches": true,
+          "openGrouping": "2B0668D4-6B79-42E2-8004-79364FA93C82",
+          "closeGrouping": "A813D551-BAF6-47A8-B82C-32E034678BE6"
+        }
+      ]
+    },
+    {
+      "outputReferenceCount": 99,
+      "unresolvedOutputUUIDs": [],
+      "notebookRoutes": [
+        {
+          "index": 43,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "checkpointSync",
+          "exactAuthoredDictionary": true
+        },
+        {
+          "index": 51,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "prepareSync",
+          "exactAuthoredDictionary": true
+        },
+        {
+          "index": 60,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "pendingChanges",
+          "exactAuthoredDictionary": true
+        },
+        {
+          "index": 100,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "acknowledgeChanges",
+          "exactAuthoredDictionary": true
+        },
+        {
+          "index": 111,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "acknowledgeChanges",
+          "exactAuthoredDictionary": true
+        },
+        {
+          "index": 127,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "acknowledgeChanges",
+          "exactAuthoredDictionary": true
+        },
+        {
+          "index": 144,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "heartbeatSync",
+          "exactAuthoredDictionary": true
+        },
+        {
+          "index": 165,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "heartbeatSync",
+          "exactAuthoredDictionary": true
+        },
+        {
+          "index": 168,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "heartbeatSync",
+          "exactAuthoredDictionary": true
+        },
+        {
+          "index": 169,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "commitSync",
+          "exactAuthoredDictionary": true
+        },
+        {
+          "index": 171,
+          "identifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "descriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "action": "continueSync",
+          "exactAuthoredDictionary": true
+        }
+      ]
+    },
+    {
+      "criticalNativeActions": [
+        {
+          "index": 43,
+          "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "WFWorkflowActionParameters": {
+            "AppIntentDescriptor": {
+              "ActionRequiresAppInstallation": true,
+              "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+              "AppIntentIdentifier": "AppleNotesSyncIntent",
+              "Name": "Notebook Synthetic QA d2f85ca0",
+              "TeamIdentifier": "NA6HPWARQ2"
+            },
+            "UUID": "9395A055-C1D9-5DB5-90BE-FD7736A0C064",
+            "OpenWhenRun": false,
+            "action": "checkpointSync"
+          }
+        },
+        {
+          "index": 51,
+          "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "WFWorkflowActionParameters": {
+            "payload": {
+              "Value": {
+                "string": "￼",
+                "attachmentsByRange": {
+                  "{0, 1}": {
+                    "OutputUUID": "6CADE90C-FF08-5A5A-8684-500A160C433A",
+                    "Type": "ActionOutput",
+                    "OutputName": "Prepare transport"
+                  }
+                }
+              },
+              "WFSerializationType": "WFTextTokenString"
+            },
+            "AppIntentDescriptor": {
+              "ActionRequiresAppInstallation": true,
+              "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+              "AppIntentIdentifier": "AppleNotesSyncIntent",
+              "Name": "Notebook Synthetic QA d2f85ca0",
+              "TeamIdentifier": "NA6HPWARQ2"
+            },
+            "UUID": "8E84A50E-FBF5-55F6-B5E7-C6E78D23A591",
+            "OpenWhenRun": false,
+            "action": "prepareSync"
+          }
+        },
+        {
+          "index": 60,
+          "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "WFWorkflowActionParameters": {
+            "AppIntentDescriptor": {
+              "ActionRequiresAppInstallation": true,
+              "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+              "AppIntentIdentifier": "AppleNotesSyncIntent",
+              "Name": "Notebook Synthetic QA d2f85ca0",
+              "TeamIdentifier": "NA6HPWARQ2"
+            },
+            "UUID": "24D03225-412A-53A1-8081-3FB9A2544159",
+            "OpenWhenRun": false,
+            "action": "pendingChanges"
+          }
+        },
+        {
+          "index": 62,
+          "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+          "WFWorkflowActionParameters": {
+            "GroupingIdentifier": "D32F6D3B-D2D7-432A-BD08-40B7ABA064C4",
+            "WFCondition": 5,
+            "UUID": "17270AE8-14AD-5F51-806B-C22AAF41C574",
+            "WFConditionalActionString": "[]",
+            "WFControlFlowMode": 0,
+            "WFConditionalLegacyComparisonBehavior": true,
+            "WFInput": {
+              "Type": "Variable",
+              "Variable": {
+                "Value": {
+                  "OutputUUID": "0DA7CE89-51CC-4FF0-943F-B927798385B8",
+                  "Type": "ActionOutput",
+                  "OutputName": "outgoingText"
+                },
+                "WFSerializationType": "WFTextTokenAttachment"
+              }
+            }
+          }
+        },
+        {
+          "index": 63,
+          "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+          "WFWorkflowActionParameters": {
+            "WFOutput": "QA_SCOPE_REJECTED: Inbound QA requires empty outbox",
+            "UUID": "98B57997-44D1-5AE2-B952-7F737E18BB55"
+          }
+        },
+        {
+          "index": 65,
+          "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+          "WFWorkflowActionParameters": {
+            "WFConditionalActionString": "[]",
+            "WFCondition": 5,
+            "WFControlFlowMode": 0,
+            "WFConditionalLegacyComparisonBehavior": true,
+            "GroupingIdentifier": "2ECCD6E2-9237-42AE-9B4C-716758C89962",
+            "UUID": "98502309-BE33-5F6B-98E7-A73DD7D21E73",
+            "WFInput": {
+              "Type": "Variable",
+              "Variable": {
+                "Value": {
+                  "OutputUUID": "0DA7CE89-51CC-4FF0-943F-B927798385B8",
+                  "Type": "ActionOutput",
+                  "OutputName": "outgoingText"
+                },
+                "WFSerializationType": "WFTextTokenAttachment"
+              }
+            }
+          }
+        },
+        {
+          "index": 161,
+          "WFWorkflowActionIdentifier": "is.workflow.actions.gettypeaction",
+          "WFWorkflowActionParameters": {
+            "WFInput": {
+              "Value": {
+                "VariableName": "Repeat Item",
+                "Type": "Variable"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            },
+            "WFFileType": "com.apple.webarchive",
+            "UUID": "9A0E5762-597E-5C80-A032-D7E490A1FC6B"
+          }
+        },
+        {
+          "index": 163,
+          "WFWorkflowActionIdentifier": "is.workflow.actions.setitemname",
+          "WFWorkflowActionParameters": {
+            "WFName": {
+              "Value": {
+                "string": "￼",
+                "attachmentsByRange": {
+                  "{0, 1}": {
+                    "OutputUUID": "34031291-34FB-557C-A595-40B213E0B49F",
+                    "Type": "ActionOutput",
+                    "OutputName": "Rich archive filename"
+                  }
+                }
+              },
+              "WFSerializationType": "WFTextTokenString"
+            },
+            "WFInput": {
+              "Value": {
+                "OutputUUID": "9A0E5762-597E-5C80-A032-D7E490A1FC6B",
+                "Type": "ActionOutput",
+                "OutputName": "Export whole note archive"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            },
+            "UUID": "125EB4B2-106F-552B-8B05-7A269EE1604A"
+          }
+        },
+        {
+          "index": 169,
+          "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "WFWorkflowActionParameters": {
+            "payload": {
+              "Value": {
+                "string": "￼",
+                "attachmentsByRange": {
+                  "{0, 1}": {
+                    "OutputUUID": "8E84A50E-FBF5-55F6-B5E7-C6E78D23A591",
+                    "Type": "ActionOutput",
+                    "OutputName": "Prepare next batch"
+                  }
+                }
+              },
+              "WFSerializationType": "WFTextTokenString"
+            },
+            "AppIntentDescriptor": {
+              "ActionRequiresAppInstallation": true,
+              "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+              "AppIntentIdentifier": "AppleNotesSyncIntent",
+              "Name": "Notebook Synthetic QA d2f85ca0",
+              "TeamIdentifier": "NA6HPWARQ2"
+            },
+            "files": {
+              "Value": {
+                "VariableName": "Batch files",
+                "Type": "Variable"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            },
+            "UUID": "5BFECD20-9D09-550B-96F8-3FE11184C97C",
+            "OpenWhenRun": false,
+            "action": "commitSync"
+          }
+        },
+        {
+          "index": 171,
+          "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+          "WFWorkflowActionParameters": {
+            "payload": {
+              "Value": {
+                "string": "￼",
+                "attachmentsByRange": {
+                  "{0, 1}": {
+                    "OutputUUID": "5BFECD20-9D09-550B-96F8-3FE11184C97C",
+                    "Type": "ActionOutput",
+                    "OutputName": "Commit selected batch"
+                  }
+                }
+              },
+              "WFSerializationType": "WFTextTokenString"
+            },
+            "AppIntentDescriptor": {
+              "ActionRequiresAppInstallation": true,
+              "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+              "AppIntentIdentifier": "AppleNotesSyncIntent",
+              "Name": "Notebook Synthetic QA d2f85ca0",
+              "TeamIdentifier": "NA6HPWARQ2"
+            },
+            "UUID": "88AA76BF-99B6-5716-92F4-AD0CDCEBA2EA",
+            "OpenWhenRun": false,
+            "action": "continueSync"
+          }
+        },
+        {
+          "index": 174,
+          "WFWorkflowActionIdentifier": "is.workflow.actions.getvariable",
+          "WFWorkflowActionParameters": {
+            "WFVariable": {
+              "Value": {
+                "VariableName": "Sync result",
+                "Type": "Variable"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            },
+            "UUID": "412A7B8F-0A00-517A-91B1-1A8DA1C75893"
+          }
+        }
+      ]
+    }
+  ],
+  "differenceClassification": {
+    "changedActions": 89,
+    "leafDifferences": 102,
+    "perItemGroupingTokens": 70,
+    "identicalLiteralStringUnwraps": 14,
+    "omittedEmptyAttachmentMaps": 11,
+    "displayOutputNameChangesWithStableOutputUUID": 5,
+    "appleNotesBundleCanonicalizations": 2,
+    "otherDifferences": 0
+  },
+  "groupingQualification": {
+    "sourceLogicalGroups": 33,
+    "copiedIndividualTokens": 70,
+    "orderedFramesEqual": true,
+    "roundTripWorkflowExport": false,
+    "rationale": "Per-action Copy regenerated grouping tokens independently, including opening and closing cards. Action order, control-flow modes/types, all 33 ordered nested frames, branch predicates, action UUIDs and dataflow remain the authored structure. This clears a bounded attempt of the existing installed workflow. It does not establish that a reconstructed clipboard graph can be reimported; no token rewrite, paste or reimport is authorized."
+  },
+  "criticalFindings": [
+    {
+      "scope": "QA host routing",
+      "finding": "All11 Notebook actions are exact full authored dictionaries; outer action identifier and AppIntentDescriptor.BundleIdentifier both target com.davidpovarsky.NotebookHebrew.QA.d2f85ca0, TeamNA6HPWARQ2. This includes checkpoint43, prepare51, pending60, commit169 and continue171."
+    },
+    {
+      "scope": "Outbound stop",
+      "finding": "Condition62 uses the unchanged outgoingText UUID0DA7CE89-51CC-4FF0-943F-B927798385B8, WFCondition5 and literal[]; action63 is the identical stop-output literal QA_SCOPE_REJECTED: Inbound QA requires empty outbox. Condition65 through139 uses that same predicate and contains unchanged native Create106/Append122. A nonempty pending result stops before the outbound branch; an empty result does not enter that branch."
+    },
+    {
+      "scope": "Rich file binding",
+      "finding": "Action161 requests com.apple.webarchive from the current Repeat Item;163 names that output with action162's reserved .rich.webarchive name;164 appends it to Batch files. Commit169 receives Batch files and exact prepare51 output. Native conversion/import success is still a runtime acceptance requirement."
+    },
+    {
+      "scope": "ACK transport",
+      "finding": "Commit169 output UUID5BFECD20-9D09-550B-96F8-3FE11184C97C is assigned to Sync result at170 and supplied to continue171; final174 returns Sync result. Commit169, continue171 and return174 are exact authored dictionaries."
+    },
+    {
+      "scope": "Synthetic scope",
+      "finding": "The original count3, folder and exactly-once title guards through action40 are preserved. Actual native Apple note IDs remain independently qualified by the existing runner; ledger source identities remain the source-defined legacy hash and must not be substituted with Apple UUIDs."
+    }
+  ],
+  "permittedAttempt": {
+    "runnerSHA256": "3c13808350eebf433cf005546a1cf561447a8ea28b5926126642f728ee34bacb",
+    "planSHA256": "bfc9ac518b7ac23df8b1a27a488fede7475d95a62ca6a53d8af86b05046d74cc",
+    "wholeSeconds": 120,
+    "activeSeconds": 80,
+    "closureReserveSeconds": 40,
+    "nativeCLIFullWindowSeconds": 60,
+    "newDiskBytes": 134217728,
+    "ownedRSSBytes": 1073741824,
+    "freshRootAdmissionRequired": true,
+    "firstInvocationOnly": true,
+    "automaticRetry": false,
+    "automaticNextBatch": false,
+    "scope": {
+      "configurationID": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+      "direction": "importOnly",
+      "automatically": false,
+      "batchSize": 1,
+      "syntheticNotes": 3
+    },
+    "entryConditions": [
+      "Exact QA1001 app identity and existing configured synthetic scope.",
+      "Independently verified exact three native source IDs/folder.",
+      "Fresh owned ledger/destination lexical absence with no symlink ancestors; optional destination genuinely absent or null.",
+      "Full original60-second CLI window available immediately before one Popen.",
+      "Original pendingChanges empty hard stop retained.",
+      "Current root finite foreground/resource admission and independent physical-closure responsibility."
+    ]
+  },
+  "postRunAcceptance": {
+    "automaticPass": false,
+    "requirements": [
+      "Independent physical closure, then stable locked output/receipt/files reconciliation.",
+      "Select the committed source from session.receipts[batchID].items and .selection, not final ACK.selectedEntries/selectedIndices, which are intentionally empty.",
+      "Exact final ACK envelope equals durable receipt; batchID agrees with checkpoint.receiptID, session.lastReceiptID, completedRuns/completedReceipts.",
+      "Initial lease1/batch1/committed1/total3; claim nil; waitingNext/nextBatch; receipt created1/replayedfalse.",
+      "Markdown hash equals importedHash; original rich archive and resources retained; pending.json and entry-window.json absent only after completion.",
+      "Uncertain timeout/write requires read-only reconciliation after closure; no reset or replay."
+    ]
+  },
+  "preservation": [
+    "Existing Sync172, Resume4, original outbox17F and successful Append67 are untouched.",
+    "No ledger reset, app/defaults mutation, native dispatch, new shortcut, paste/reimport, build or product change by this review.",
+    "Actual unsupported macOS finishNotification guard remains unchanged."
+  ],
+  "limitations": [
+    "GO is source/custody clearance for one admitted original attempt, not successful runtime import, rich conversion, durable ACK or outgoing acceptance.",
+    "No device physical acceptance, continuous soak, full sync, ACK fault-injection or release acceptance follows from this review."
+  ],
+  "reviewerActions": {
+    "macCalls": 0,
+    "appIntentCalls": 0,
+    "shortcutRuns": 0,
+    "sourceEdits": 0,
+    "helperTests": 0
+  },
+  "recordedAtUTC": "2026-12-11T04:34:46.423288+00:00",
+  "publicationBaseCommit": "ec4588c849207b97994d44f2a7ec40e101e449bd",
+  "publicationHashVerification": "Linked retained artifacts rehashed on GCP only; no native action or new acceptance test."
+}
