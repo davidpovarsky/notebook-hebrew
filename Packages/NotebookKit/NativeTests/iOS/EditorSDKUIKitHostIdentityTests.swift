@@ -98,6 +98,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
 
 
     private let contentIdentifier = "notebook-sdk-original-reload-content"
+    private var lastActivationLookup: [String: Any] = [:]
 
     private func mountContent(_ session: NotebookEditorSession,
                               reference: NotebookEditorEmbeddedContentReference,
@@ -136,6 +137,9 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         var pending: [NSObject] = [window]
         var visited = Set<ObjectIdentifier>()
         var matches: [NSObject] = []
+        var identifierHitCount = 0
+        var identifierHits: [[String: Any]] = []
+        var containerPrefix: [[String: Any]] = []
         while let object = pending.popLast(), visited.count < 1024 {
             guard visited.insert(ObjectIdentifier(object)).inserted else { continue }
             if (object as? UIAccessibilityIdentification)?.accessibilityIdentifier == contentIdentifier,
@@ -143,6 +147,28 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                !object.accessibilityTraits.contains(.notEnabled),
                !object.accessibilityFrame.isEmpty, !object.accessibilityFrame.isInfinite {
                 matches.append(object)
+            }
+            // Observe only this owned window's existing public traversal. The exact
+            // eligibility predicate above and the native action below are unchanged.
+            if (object as? UIAccessibilityIdentification)?.accessibilityIdentifier == contentIdentifier {
+                identifierHitCount += 1
+                if identifierHits.count < 64 {
+                    let frame = object.accessibilityFrame
+                    identifierHits.append([
+                        "class": String(reflecting: type(of: object)),
+                        "isAccessibilityElement": object.isAccessibilityElement,
+                        "isButton": object.accessibilityTraits.contains(.button),
+                        "isEnabled": !object.accessibilityTraits.contains(.notEnabled),
+                        "frameIsEmpty": frame.isEmpty, "frameIsInfinite": frame.isInfinite,
+                        "frame": NSStringFromCGRect(frame)
+                    ])
+                }
+            }
+            if containerPrefix.count < 20 {
+                containerPrefix.append([
+                    "class": String(reflecting: type(of: object)),
+                    "identifier": (object as? UIAccessibilityIdentification)?.accessibilityIdentifier ?? "<nil>"
+                ])
             }
             if let view = object as? UIView { pending.append(contentsOf: view.subviews) }
             if let elements = object.accessibilityElements {
@@ -157,6 +183,14 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 }
             }
         }
+        lastActivationLookup = [
+            "expectedIdentifier": contentIdentifier, "visitedCount": visited.count,
+            "pendingCount": pending.count, "traversalLimit": 1024,
+            "traversalMayBeIncomplete": visited.count >= 1024 || !pending.isEmpty,
+            "identifierHitCount": identifierHitCount, "eligibleCount": matches.count,
+            "identifierHits": identifierHits, "retainedIdentifierHitLimit": 64,
+            "containerPrefix": containerPrefix, "retainedContainerLimit": 20
+        ]
         return matches
     }
 
@@ -164,10 +198,29 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                                  session: NotebookEditorSession) async throws {
         assertForeground(window, session: session)
         var candidate: NSObject?
-        try await until("The actual original SwiftUI activation button must expose one native element") {
-            let matches = self.activationElements(in: window)
-            candidate = matches.count == 1 ? matches[0] : nil
-            return candidate != nil
+        lastActivationLookup = [:]
+        do {
+            try await until("The actual original SwiftUI activation button must expose one native element") {
+                let matches = self.activationElements(in: window)
+                candidate = matches.count == 1 ? matches[0] : nil
+                return candidate != nil
+            }
+        } catch {
+            var facts = lastActivationLookup
+            facts["applicationActive"] = UIApplication.shared.applicationState == .active
+            facts["sceneForegroundActive"] = window.windowScene?.activationState == .foregroundActive
+            facts["keyWindow"] = window.isKeyWindow
+            facts["windowHidden"] = window.isHidden
+            facts["editorAttachedToOwnedWindow"] = session.controller.textView.window === window
+            facts["editorDescendsFromOwnedWindow"] = session.controller.view.isDescendant(of: window)
+            facts["windowFrame"] = NSStringFromCGRect(window.frame)
+            if let data = try? JSONSerialization.data(withJSONObject: facts, options: [.sortedKeys]) {
+                let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+                attachment.name = "original-owned-window-activation-lookup"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+            throw error
         }
         let element = try XCTUnwrap(candidate)
         // The wait above can suspend; the exact owned native window must still be authoritative.

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "task": "/root/ui_upstream_recovery",
+  "scope": "Independent source-only review of bounded UIKit activation lookup diagnostics; no Mac or test work.",
+  "base": "7094a54cb6481b48a7ec9cb35a4e9b9431817f04",
+  "testedOriginal": "8a06f60f4661a7a7842da5087b113ccfc517e667",
+  "file": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+  "fileSHA256": "45de1c6bb382cc0ab5e02a919e92cd370222a35560bc07c95a5df5e1a45e0dcb",
+  "diffSHA256": "6b5f33d12ab6123e61bf162f9712e2c494907f0a6d93e1532af939c07c95305a",
+  "actualEvidence": {
+    "RESULT.json": "24be27408fca7b3ff17067ea33b7a3d85585e4ffba2f6971b651a5a3162058e3",
+    "XCRESULT-summary.json": "0cdf0d342150feb209dcc8f7208e965df0d14bcce28fa69c42a5588bc40ef4f1",
+    "XCRESULT-tests.json": "5bb13988d2874e926fa0821a204ad3075dcdc0654a2c6d2de7d849143ec551cf",
+    "test.log": "bbdebab516065b2a7d87cb317304434b4f37a458a42fe5815b22b0743a833277"
+  },
+  "findings": [
+    "Actual original four cases executed: mapping passed; three initial exact-one activation waits failed before the native action or lifecycle assertions. Existing raw lacks actual candidate counts/traits/frame/tree facts; cause is unproven.",
+    "Candidate preserves exact eligibility predicate, exact-one count, original five-second wait, owned foreground revalidation, accessibilityActivate and lifecycle test bodies. No callback substitute or selector relaxation.",
+    "Diagnostics observe only original public traversal of the owned window, bounded1024 unique nodes,64 identifier hit records and20 container records. Reset occurs per activation. JSON attachment is emitted only when the existing wait fails, then original error is rethrown.",
+    "Facts distinguish zero/multiple/filter/truncation possibilities without claiming identifier propagation or product lifecycle cause. AppKit native-click acceptance does not validate this different UIKit accessibility traversal.",
+    "No product source changes or acceptance claims are introduced."
+  ],
+  "execution": "NOT_RUN_BY_REVIEWER",
+  "findingsOpen": [],
+  "at": "2026-12-11T20:43:25.772361+00:00"
+}
