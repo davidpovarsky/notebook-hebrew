@@ -1,0 +1,257 @@
+{
+  "atUTC": "2026-12-11T03:15:47.051882+00:00",
+  "sourceMetadataSHA256": "a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80",
+  "parameterNames": [
+    "action",
+    "files",
+    "payload"
+  ],
+  "enumIdentifier": "AppleNotesSyncAction",
+  "metadataDefaultEncoding": [
+    "LNValueTypeSpecificMetadataKeyDefaultValue",
+    {
+      "string": {
+        "wrapper": "Import exported notes"
+      }
+    }
+  ],
+  "metadataParameters": [
+    {
+      "capabilities": 1,
+      "dynamicOptionsSupport": 0,
+      "inputConnectionBehavior": 0,
+      "isInput": false,
+      "isOptional": false,
+      "name": "action",
+      "resolvableInputTypes": [],
+      "title": {
+        "alternatives": [],
+        "key": "Action"
+      },
+      "typeSpecificMetadata": [
+        "LNValueTypeSpecificMetadataKeyDefaultValue",
+        {
+          "string": {
+            "wrapper": "Import exported notes"
+          }
+        }
+      ],
+      "valueType": {
+        "linkEnumeration": {
+          "wrapper": {
+            "identifier": "AppleNotesSyncAction"
+          }
+        }
+      }
+    },
+    {
+      "capabilities": 0,
+      "dynamicOptionsSupport": 0,
+      "inputConnectionBehavior": 0,
+      "isInput": false,
+      "isOptional": true,
+      "name": "files",
+      "resolvableInputTypes": [],
+      "title": {
+        "alternatives": [],
+        "key": "Exported Files"
+      },
+      "typeSpecificMetadata": [],
+      "valueType": {
+        "array": {
+          "wrapper": {
+            "capabilities": 3,
+            "memberValueType": {
+              "intents": {
+                "wrapper": {
+                  "typeIdentifier": 12
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "capabilities": 0,
+      "dynamicOptionsSupport": 0,
+      "inputConnectionBehavior": 0,
+      "isInput": false,
+      "isOptional": true,
+      "name": "payload",
+      "resolvableInputTypes": [
+        {
+          "kindValue": 0,
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        },
+        {
+          "kindValue": 0,
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 2
+              }
+            }
+          }
+        },
+        {
+          "kindValue": 0,
+          "valueType": {
+            "array": {
+              "wrapper": {
+                "capabilities": 3,
+                "memberValueType": {
+                  "primitive": {
+                    "wrapper": {
+                      "typeIdentifier": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": {
+        "alternatives": [],
+        "key": "Manifest or Acknowledgements"
+      },
+      "typeSpecificMetadata": [
+        "LNValueTypeMetadataKeyStringMultiline",
+        {
+          "int": {
+            "wrapper": 1
+          }
+        }
+      ],
+      "valueType": {
+        "primitive": {
+          "wrapper": {
+            "typeIdentifier": 0
+          }
+        }
+      }
+    }
+  ],
+  "workflowCalls": [
+    {
+      "index": 43,
+      "actionIdentifier": "checkpointSync",
+      "displayLabel": "Read saved note sync checkpoint",
+      "suppliedParameterNames": [
+        "action"
+      ],
+      "unknownParameterNames": []
+    },
+    {
+      "index": 51,
+      "actionIdentifier": "prepareSync",
+      "displayLabel": "Prepare next note batch",
+      "suppliedParameterNames": [
+        "action",
+        "payload"
+      ],
+      "unknownParameterNames": []
+    },
+    {
+      "index": 60,
+      "actionIdentifier": "pendingChanges",
+      "displayLabel": "Get changes for Apple Notes",
+      "suppliedParameterNames": [
+        "action"
+      ],
+      "unknownParameterNames": []
+    },
+    {
+      "index": 100,
+      "actionIdentifier": "acknowledgeChanges",
+      "displayLabel": "Confirm completed changes",
+      "suppliedParameterNames": [
+        "action",
+        "payload"
+      ],
+      "unknownParameterNames": []
+    },
+    {
+      "index": 111,
+      "actionIdentifier": "acknowledgeChanges",
+      "displayLabel": "Confirm completed changes",
+      "suppliedParameterNames": [
+        "action",
+        "payload"
+      ],
+      "unknownParameterNames": []
+    },
+    {
+      "index": 127,
+      "actionIdentifier": "acknowledgeChanges",
+      "displayLabel": "Confirm completed changes",
+      "suppliedParameterNames": [
+        "action",
+        "payload"
+      ],
+      "unknownParameterNames": []
+    },
+    {
+      "index": 144,
+      "actionIdentifier": "heartbeatSync",
+      "displayLabel": "Update note sync progress",
+      "suppliedParameterNames": [
+        "action",
+        "payload"
+      ],
+      "unknownParameterNames": []
+    },
+    {
+      "index": 165,
+      "actionIdentifier": "heartbeatSync",
+      "displayLabel": "Update note sync progress",
+      "suppliedParameterNames": [
+        "action",
+        "payload"
+      ],
+      "unknownParameterNames": []
+    },
+    {
+      "index": 168,
+      "actionIdentifier": "heartbeatSync",
+      "displayLabel": "Update note sync progress",
+      "suppliedParameterNames": [
+        "action",
+        "payload"
+      ],
+      "unknownParameterNames": []
+    },
+    {
+      "index": 169,
+      "actionIdentifier": "commitSync",
+      "displayLabel": "Save note batch",
+      "suppliedParameterNames": [
+        "action",
+        "files",
+        "payload"
+      ],
+      "unknownParameterNames": []
+    },
+    {
+      "index": 171,
+      "actionIdentifier": "continueSync",
+      "displayLabel": "Continue after saved checkpoint",
+      "suppliedParameterNames": [
+        "action",
+        "payload"
+      ],
+      "unknownParameterNames": []
+    }
+  ],
+  "all11ParameterNamesAndRawCaseIdentifiersMatchStaticMetadata": true,
+  "noNativeSerializationAcceptanceInferred": true,
+  "observation": "Metadata default wrapper is a localized display string; this alone does not establish what native workflow state encoding must be",
+  "nextNeeded": "Fresh native editor field binding and, only if separately authorized, a native-authored control action; no guessed serialization change"
+}
