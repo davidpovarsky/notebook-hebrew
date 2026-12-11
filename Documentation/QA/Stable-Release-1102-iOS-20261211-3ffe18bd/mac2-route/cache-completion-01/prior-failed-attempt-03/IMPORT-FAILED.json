@@ -1,0 +1,294 @@
+{
+  "outcome": "FAILED",
+  "role": "import",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "startedAt": "2026-12-11T20:02:43.051957+00:00",
+  "controllerPID": 28766,
+  "controllerPGID": 28765,
+  "groups": [
+    {
+      "pid": 28767,
+      "pgid": 28767,
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ]
+    },
+    {
+      "pid": 28770,
+      "pgid": 28770,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ]
+    },
+    {
+      "pid": 28771,
+      "pgid": 28771,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ]
+    },
+    {
+      "pid": 28772,
+      "pgid": 28772,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ]
+    },
+    {
+      "pid": 28773,
+      "pgid": 28773,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ]
+    },
+    {
+      "pid": 28774,
+      "pgid": 28774,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ]
+    },
+    {
+      "pid": 29004,
+      "pgid": 29004,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "pid": 29005,
+      "pgid": 29005,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ]
+    },
+    {
+      "pid": 29009,
+      "pgid": 29009,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "fsck",
+        "--connectivity-only",
+        "--no-reflogs"
+      ]
+    },
+    {
+      "pid": 29013,
+      "pgid": 29013,
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "--project",
+        "Notebook",
+        "--profile",
+        "macos-stable-qa-2026121102-57f8ff69",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "pid": 28767,
+      "pgid": 28767,
+      "exit": 0,
+      "stdout": "Aqua\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pid": 28770,
+      "pgid": 28770,
+      "exit": 0,
+      "stdout": "17179869184\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ],
+      "pid": 28771,
+      "pgid": 28771,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ],
+      "pid": 28772,
+      "pgid": 28772,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ],
+      "pid": 28773,
+      "pgid": 28773,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ],
+      "pid": 28774,
+      "pgid": 28774,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pid": 29004,
+      "pgid": 29004,
+      "exit": 0,
+      "stdout": "57f8ff693807700e6dc9f177a845c5f1ebc38a91\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "pid": 29005,
+      "pgid": 29005,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "fsck",
+        "--connectivity-only",
+        "--no-reflogs"
+      ],
+      "pid": 29009,
+      "pgid": 29009,
+      "exit": 0,
+      "stdout": "dangling commit 800e9b356ab2ce56c5ef81910b66b2a0ef85e5ec\ndangling commit 3196fa8f954d63761436d5233af3726ef6123e29\ndangling tag 499d5a724f574f17212582dbc690dc8bc05361e3\ndangling tag d1c2eee85189957efd50ba629ab66a9828ba2382\ndangling commit 68c49aca99d52691843bde10a622011aaaf48738\ndangling commit 4fc9beb853a22aeebccd972474aa4d4ba32b0f8b\ndangling tag b1ccad459c98bb8528a4a150d9427186f400e2aa\ndangling commit 7a4f721882fc5237ac98514ca01fb727cc7649d3\ndangling commit 78da515f921673bc23048e56337f7c749171d1b2\ndangling tag f2e256b0b35c142375d8faac918b96f1eabd1034\ndangling commit 9ee9e3274ca9785a65a4ad5bea52889a9a69a58d\ndangling commit 3475a6c656a3f0dad284bc1bff3b13d38d436cbc\ndangling commit 3bfa7482adc7ca0c5ee4ead2aaca72254bf08dc2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "--project",
+        "Notebook",
+        "--profile",
+        "macos-stable-qa-2026121102-57f8ff69",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+      ],
+      "pid": 29013,
+      "pgid": 29013,
+      "exit": 0,
+      "stdout": "{\n  \"workspace\": \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source\",\n  \"workspace_lock_key\": \"89cc359ad5c3bda068dc0182.workspace.lock\",\n  \"project\": \"Notebook\",\n  \"profile\": \"macos-stable-qa-2026121102-57f8ff69\",\n  \"job_key\": \"1c27976098a9f84a2c9d9f4a\",\n  \"package_key\": \"7395facf8adaf75d2e6598e8\",\n  \"derived\": \"/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a\",\n  \"sources\": \"/Users/m1/caches/managed/sources/1c27976098a9f84a2c9d9f4a\",\n  \"packages\": \"/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "absoluteDeadlineUTC": "2026-12-11T20:04:41.233043+00:00",
+  "noBuildOrAppOrResolve": true,
+  "automaticRetry": false,
+  "physicalClosureRequired": true,
+  "budgetsReleased": false,
+  "entryResources": {
+    "at": "2026-12-11T20:02:43.226056+00:00",
+    "freeDiskBytes": 10869161984,
+    "memory": {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 61%\n",
+      "sysctl": "vm.swapusage: total = 2048.00M  used = 1228.19M  free = 819.81M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "at": "2026-12-11T20:02:43.064676+00:00",
+      "available": true,
+      "freePercent": 61,
+      "pressure": 1,
+      "swapUsedMiB": 1228.19,
+      "memoryCapacityIsRoundedEstimate": true
+    },
+    "physicalRAMBytes": 17179869184,
+    "requiredDiskBytes": 7549747200,
+    "requiredRAMBytes": 4026531840,
+    "joinedProducerCensus": {}
+  },
+  "cacheLeases": [
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/411a88806ba1be976c3f73aa.json",
+      "state": "finished",
+      "finished": "2026-12-10T17:39:38.649164+00:00",
+      "pid": 31541
+    }
+  ],
+  "managedPlanSHA256": "8ef75a0ab32c3a152f75acf4488ec87960b41ab7eae2a67aefea293f55404173",
+  "managedPlanPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/source-stage-01/MANAGED-PLAN.json",
+  "error": "TimeoutError: No positive remaining operation budget",
+  "partialMustBeReconciledBeforeAnyNewAttempt": true,
+  "endedAt": "2026-12-11T20:04:21.236780+00:00",
+  "elapsedSeconds": 98.185699833,
+  "lockPaths": [
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/source-stage-01/operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock",
+    "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock"
+  ],
+  "selfPeakRSSBytes": 40042496,
+  "freeBytesAfter": 10355810304
+}
