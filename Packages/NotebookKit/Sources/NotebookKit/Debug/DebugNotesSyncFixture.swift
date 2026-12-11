@@ -21,6 +21,9 @@ enum DebugNotesSyncFixture {
                     "phase": state.phase, "committedCount": state.committedCount,
                     "totalCount": state.totalCount as Any? ?? NSNull(), "batchNumber": state.batchNumber,
                     "leaseEpoch": state.leaseEpoch, "canResume": state.canResume,
+                    "canPause": state.canPause, "canCancel": state.canCancel,
+                    "pauseRequested": state.pauseRequested as Any? ?? NSNull(),
+                    "cancelRequested": state.cancelRequested as Any? ?? NSNull(),
                     "updatedAt": formatter.string(from: state.updatedAt),
                     "staleDate": content.staleDate.map { formatter.string(from: $0) } as Any? ?? NSNull()]
         }

@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "scope": "Notebook Mac1 bounded storage recovery",
+  "conversation_id": "conv-d2f85ca0a5224cbe89f6598b3ced21cc",
+  "agent_id": "agent-4aa9f86c146648ce871fbcc2694606e7",
+  "source_branch": "fix/notebook-file-provider-regression-20261210-d2f85ca0",
+  "source_base": "7f9b77b063fe4a657bb325d438535387f35e40ca",
+  "observedUTC": "2026-12-10T15:36:21Z",
+  "host": {
+    "label": "scaleway-mac",
+    "host_id": "host_4b47bdb65d00e49d",
+    "uid": 501
+  },
+  "retirement": {
+    "receipt": "mac1-duplicate-retirement-20261210.json",
+    "receiptBytes": 7664,
+    "receiptSHA256": "fae54f1acda56b347d555f7845657f0e8f387216f29e55d30a59968c46ade8cf",
+    "status": "THREE_VERIFIED_DUPLICATE_RESTORES_RETIRED_SURVIVORS_UNCHANGED",
+    "allocatedBytesEstimate": 357912576,
+    "volumeFreeBeforeBytes": 3950665728,
+    "volumeFreeAfterBytes": 3959304192,
+    "observedFreeDeltaBytes": 8638464,
+    "physicalReclamationUncertain": true,
+    "targets": [
+      {
+        "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh",
+        "removed": true,
+        "at": "2026-12-10T15:36:21Z"
+      },
+      {
+        "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/fresh-restored.tar.gz",
+        "removed": true,
+        "at": "2026-12-10T15:36:21Z"
+      },
+      {
+        "path": "/Users/m1/builds/notebook-native-preview-evidence-20261203/restore-verification",
+        "removed": true,
+        "at": "2026-12-10T15:36:21Z"
+      }
+    ]
+  },
+  "activeProtectedCache": {
+    "path": "/Users/m1/caches/managed/derived/11324556d294bf733e995f67",
+    "allocatedBytes": 326623232,
+    "leaseState": "finished",
+    "finished": "2026-12-06T20:40:36.173536+00:00",
+    "currentProcesses": [
+      {
+        "pid": 10627,
+        "name": "Notebook"
+      },
+      {
+        "pid": 16969,
+        "name": "NotebookThumbnail"
+      }
+    ],
+    "loadedFramework": "Build/Products/Debug/PackageFrameworks/NotebookKit.framework/Versions/A/NotebookKit",
+    "decision": "RETAIN_LIVE_PROCESS_MAPPING_OVERRIDES_FINISHED_LEASE"
+  },
+  "oldSwiftCache": {
+    "path": "/Users/m1/builds/notebook-connection-icloud-20261206/swift/out",
+    "allocatedBytes": 927387648,
+    "productsRetainedBytes": 225021952,
+    "generatedOnlyCandidateBytes": 702365696,
+    "sourceRetained": "/Users/m1/builds/notebook-connection-icloud-20261206/source-stale-trigger-1207",
+    "sourceSHA": "40dd34903ed4021a661a54eb41ef8564e96d286d",
+    "cacheTagSHA256": "61833598201b8d9bb6a18003b6be9fd00ae014cfbd583253c1f23b746bf035d1",
+    "workspaceStateSHA256": "f5224b1cfedada58617e5419a21c14d3151ba52d4fbd5bc3e31f5c581e02c757",
+    "terminalEvidence": {
+      "bridgeLog": "/Users/m1/builds/notebook-connection-icloud-20261206/stale-trigger-1207-qa/bridge.log",
+      "bridgeExit": "0",
+      "bridgeTests": 7,
+      "bridgeFailures": 0,
+      "sdkTests": 27,
+      "sdkFailures": 0,
+      "receiptModifiedUTC": "2026-12-07T01:09:12.257815+00:00"
+    },
+    "plannedUseCheck": "Root confirms current PRO-02 uses new source + scratch8db only; PRO-01 exact-path response pending.",
+    "retirementStatus": "NOT_AUTHORIZED_NOT_DELETED",
+    "candidateChildren": [
+      {
+        "name": "Intermediates.noindex",
+        "allocatedBytes": 381755392
+      },
+      {
+        "name": "SDKExplicitPrecompiledModules",
+        "allocatedBytes": 138801152
+      },
+      {
+        "name": "ModuleCache.noindex",
+        "allocatedBytes": 93900800
+      },
+      {
+        "name": "v5",
+        "allocatedBytes": 72585216
+      },
+      {
+        "name": "SDKStatCaches.noindex",
+        "allocatedBytes": 15294464
+      },
+      {
+        "name": "CompilationCache.noindex",
+        "allocatedBytes": 28672
+      }
+    ]
+  },
+  "protected": {
+    "source": true,
+    "releaseIPAAndArchives": true,
+    "uniqueEvidence": true,
+    "currentRootSourceAndScratch8db": true,
+    "preserved806": {
+      "encryptedArchiveStatus": "NOT_YET_CREATED_OR_UPLOADED_FOR_806",
+      "decision": "RETAIN"
+    },
+    "directExportNativePreflight": "Retain; NativeQA0606 app is running from this tree."
+  },
+  "observations": {
+    "leaseSnapshot": {
+      "at": "2026-12-10T15:28:02Z",
+      "freeBytes": 3760664576,
+      "matchingLeaseCount": 28,
+      "compilerProcesses": []
+    },
+    "archiveReceipts": [
+      {
+        "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-732-01/RESULT.json",
+        "status": "ENCRYPTED_ARCHIVE_AND_FRESH_RESTORE_VERIFIED",
+        "remote": "dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/fullapp-7328a6bb/notebook-7328a6bb-signed-simulator-build-only.tar.gz",
+        "sha256": "d80c7eb1ee893fd8e6380cc2511968006b5d0a322cd79f112aa5f3fabe89b684",
+        "bytes": 80496805
+      },
+      {
+        "path": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/archive-retry-01/RESULT.json",
+        "status": "ENCRYPTED_ARCHIVE_AND_FRESH_RESTORE_VERIFIED",
+        "remote": "dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/fullapp-401b4711/notebook-401b4711-simulator-build-only.tar.gz",
+        "sha256": "4da4d2955cf736d905c2005c880fb67180a19ae9b1b0370a8d88798182277bc8",
+        "bytes": 77766700
+      },
+      {
+        "path": "/Users/m1/builds/notebook-native-preview-evidence-20261203/archive-retry-1-receipt.json",
+        "status": "VERIFIED_NATIVE_EVIDENCE_ARCHIVE_AND_RESTORE",
+        "remote": "dev_archive_crypt:evidence/Notebook/native-preview-signed97-closed-runs-20261203/native-preview-signed97-94ae923-5c55b85-9279357-3f163b1.zip",
+        "sha256": "d9110ec5fa9729386b20d767e3a0d2a35c03ee9f8aec583cfb05841d5a7af852",
+        "bytes": 149229450
+      }
+    ],
+    "loadCommandChecks": {
+      "kind": "retainedAppLoadCommands",
+      "checks": [
+        {
+          "app": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/preserved-products/Notebook-80630aa1.app",
+          "executable": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/preserved-products/Notebook-80630aa1.app/Notebook",
+          "rc": 0,
+          "oldCacheReferences": [],
+          "rpaths": [
+            "path @loader_path (offset 12)",
+            "path /Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05/Build/Products/Debug-iphonesimulator/PackageFrameworks (offset 12)",
+            "path @executable_path/Frameworks (offset 12)"
+          ]
+        },
+        {
+          "app": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/preserved-products/Notebook-401b4711.app",
+          "executable": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/preserved-products/Notebook-401b4711.app/Notebook",
+          "rc": 0,
+          "oldCacheReferences": [],
+          "rpaths": [
+            "path @loader_path (offset 12)",
+            "path /Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05/Build/Products/Debug-iphonesimulator/PackageFrameworks (offset 12)",
+            "path @executable_path/Frameworks (offset 12)"
+          ]
+        },
+        {
+          "app": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/preserved-products/Notebook-7328a6bb.app",
+          "executable": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/preserved-products/Notebook-7328a6bb.app/Notebook",
+          "rc": 0,
+          "oldCacheReferences": [],
+          "rpaths": [
+            "path @loader_path (offset 12)",
+            "path /Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05/Build/Products/Debug-iphonesimulator/PackageFrameworks (offset 12)",
+            "path @executable_path/Frameworks (offset 12)"
+          ]
+        },
+        {
+          "app": "/Users/m1/builds/notebook-connection-icloud-20261206/direct-export-native-preflight/native-matrix-20261206/isolated-app-0606/Notebook Native QA 0606.app",
+          "executable": "/Users/m1/builds/notebook-connection-icloud-20261206/direct-export-native-preflight/native-matrix-20261206/isolated-app-0606/Notebook Native QA 0606.app/Contents/MacOS/Notebook",
+          "rc": 0,
+          "oldCacheReferences": [],
+          "rpaths": [
+            "path @loader_path (offset 12)",
+            "path /Users/m1/caches/managed/derived/11324556d294bf733e995f67/Build/Products/Debug/PackageFrameworks (offset 12)",
+            "path @executable_path/Frameworks (offset 12)",
+            "path @executable_path/../Frameworks (offset 12)"
+          ]
+        }
+      ]
+    },
+    "retainedSourceAndTerminalRows": [
+      {
+        "kind": "latestRunFile",
+        "path": "/Users/m1/builds/notebook-connection-icloud-20261206/stale-trigger-1207-qa/bridge.exit",
+        "modifiedUTC": "2026-12-07T01:09:12.257815+00:00",
+        "hits": [],
+        "tail": [
+          "0"
+        ]
+      },
+      {
+        "kind": "latestRunFile",
+        "path": "/Users/m1/builds/notebook-connection-icloud-20261206/stale-trigger-1207-qa/bridge.log",
+        "modifiedUTC": "2026-12-07T01:09:12.246637+00:00",
+        "hits": [
+          {
+            "line": 381,
+            "text": "Test Suite 'AppleNotesSyncCheckpointBridgeTests' started at 2026-12-07 02:09:11.319."
+          },
+          {
+            "line": 388,
+            "text": "Test Suite 'AppleNotesSyncCheckpointBridgeTests' passed at 2026-12-07 02:09:11.378."
+          },
+          {
+            "line": 389,
+            "text": "\t Executed 3 tests, with 0 failures (0 unexpected) in 0.058 (0.059) seconds"
+          },
+          {
+            "line": 390,
+            "text": "Test Suite 'NotesSyncTransportReceiptTests' started at 2026-12-07 02:09:11.378."
+          },
+          {
+            "line": 397,
+            "text": "Test Suite 'NotesSyncTransportReceiptTests' passed at 2026-12-07 02:09:11.379."
+          },
+          {
+            "line": 398,
+            "text": "\t Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds"
+          },
+          {
+            "line": 399,
+            "text": "Test Suite 'NotebookKitTests.xctest' passed at 2026-12-07 02:09:11.379."
+          },
+          {
+            "line": 400,
+            "text": "\t Executed 7 tests, with 0 failures (0 unexpected) in 0.109 (0.109) seconds"
+          },
+          {
+            "line": 401,
+            "text": "Test Suite 'Selected tests' passed at 2026-12-07 02:09:11.379."
+          },
+          {
+            "line": 402,
+            "text": "\t Executed 7 tests, with 0 failures (0 unexpected) in 0.109 (0.110) seconds"
+          }
+        ],
+        "tail": [
+          "Test Suite 'NotebookKitTests.xctest' passed at 2026-12-07 02:09:11.379.",
+          "\t Executed 7 tests, with 0 failures (0 unexpected) in 0.109 (0.109) seconds",
+          "Test Suite 'Selected tests' passed at 2026-12-07 02:09:11.379.",
+          "\t Executed 7 tests, with 0 failures (0 unexpected) in 0.109 (0.110) seconds"
+        ]
+      },
+      {
+        "kind": "latestRunFile",
+        "path": "/Users/m1/builds/notebook-connection-icloud-20261206/stale-trigger-1207-qa/sdk.log",
+        "modifiedUTC": "2026-12-07T01:07:05.994130+00:00",
+        "hits": [
+          {
+            "line": 96,
+            "text": "Test Suite 'NotesSyncKitTests.xctest' passed at 2026-12-07 02:07:05.790."
+          },
+          {
+            "line": 97,
+            "text": "\t Executed 27 tests, with 0 failures (0 unexpected) in 11.013 (11.014) seconds"
+          },
+          {
+            "line": 98,
+            "text": "Test Suite 'Selected tests' passed at 2026-12-07 02:07:05.790."
+          },
+          {
+            "line": 99,
+            "text": "\t Executed 27 tests, with 0 failures (0 unexpected) in 11.013 (11.015) seconds"
+          },
+          {
+            "line": 100,
+            "text": "Test Suite 'Selected tests' started at 2026-12-07 02:07:05.878."
+          },
+          {
+            "line": 101,
+            "text": "Test Suite 'NotesRichImportTests.xctest' started at 2026-12-07 02:07:05.878."
+          },
+          {
+            "line": 102,
+            "text": "Test Suite 'NotesRichImportTests.xctest' passed at 2026-12-07 02:07:05.878."
+          },
+          {
+            "line": 103,
+            "text": "\t Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds"
+          },
+          {
+            "line": 104,
+            "text": "Test Suite 'Selected tests' passed at 2026-12-07 02:07:05.879."
+          },
+          {
+            "line": 105,
+            "text": "\t Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds"
+          }
+        ],
+        "tail": [
+          "Test Suite 'NotesRichImportTests.xctest' passed at 2026-12-07 02:07:05.878.",
+          "\t Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds",
+          "Test Suite 'Selected tests' passed at 2026-12-07 02:07:05.879.",
+          "\t Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds"
+        ]
+      },
+      {
+        "kind": "retainedSourceHEAD",
+        "path": "/Users/m1/builds/notebook-connection-icloud-20261206/source-stale-trigger-1207",
+        "rc": 0,
+        "head": "40dd34903ed4021a661a54eb41ef8564e96d286d",
+        "stderr": ""
+      },
+      {
+        "kind": "oldLockPID",
+        "rc": 1,
+        "output": "  PID ELAPSED COMM\n"
+      }
+    ]
+  },
+  "limitations": [
+    "A first final lsof retry timed out at 6 seconds with no mutation; the later immediate preflight passed for all three authorized targets at 15:36 UTC.",
+    "Remaining restored trees were partial before retirement: 7 indexed 732 payloads and 495 preview manifest entries were already absent; all remaining entries matched and had no additions.",
+    "No new archive upload/download, native test, process termination, settings change or source/cache deletion performed by this retirement.",
+    "Allocated du/st_blocks sizes are not guaranteed reclaimable bytes on APFS; observed shared-volume delta can include concurrent job activity."
+  ],
+  "laterUpdates": [
+    {
+      "at": "2026-12-10T15:45:06Z",
+      "scope": "Exact six generated children, Products retained",
+      "status": "EXACT_SIX_GENERATED_CHILDREN_RETIRED_SURVIVORS_UNCHANGED",
+      "coordinatorAuthorizationAfterPRO01ACK": "msg-8a4074ee676e4051aa105dccda5e7075",
+      "receipt": "mac1-six-generated-cache-retirement-20261210.json",
+      "receiptSHA256": "434809e128b41f16ba2c24920dfabd82cbb18e29df279e8128e1273fd45aa01e",
+      "allocatedBytesEstimate": 702365696,
+      "volumeFreeBeforeBytes": 7810375680,
+      "volumeFreeAfterBytes": 8493035520,
+      "observedVolumeFreeDeltaBytes": 682659840
+    }
+  ]
+}

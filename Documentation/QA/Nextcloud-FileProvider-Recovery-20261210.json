@@ -1,0 +1,91 @@
+{
+  "observedAt": "2026-12-10T14:58:54.545428+00:00",
+  "conversation": "conv-d2f85ca0a5224cbe89f6598b3ced21cc",
+  "agent": "agent-4aa9f86c146648ce871fbcc2694606e7",
+  "task": "1220973374452024",
+  "base": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+  "source": "54516abc460df9fd648e22d966d6072d1accdd30",
+  "donor": "f1e20685caff9c4880f9b9852316e86bb81dc1b2",
+  "scope": [
+    "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/LocationTests.swift"
+  ],
+  "sourceFindings": [
+    "Product and recovery dropped the supported-file fallback previously present in f1e20685.",
+    "The restored path preserves the newer original-URL scope, folder bookmark and renewal logic.",
+    "Existing English/Hebrew neutral message resources are reused."
+  ],
+  "focusedNativeStatus": "NOT_RUN",
+  "sourceWhitespaceCheck": "PASSED",
+  "restoredOriginalMethodSHA256": "5a9c5a1d009a7aa8507f6ad2c9467c3a0d6a94f118cfab2057c1cc161f0dcba7",
+  "focusedMethods": [
+    "LocationTests/testAChosenMarkdownFileOpensWithoutAddingAFolder",
+    "LocationTests/testAFolderThatIsAFileIsNotAdded",
+    "LocationTests/testAChosenFolderKeepsTheBookmarkMadeFromThePickersURL",
+    "LocationTests/testAnUnreadableLocationsAlertRemovesIt"
+  ],
+  "nextcloudPriorEvidence": {
+    "testedSource": "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1",
+    "recoverySource": "f206f7a9747022e76d00fe34d374fc3ef12efb11",
+    "recoveryPick": "b7300d5",
+    "status": "REUSED_FOCUSED_LIFECYCLE_ONLY",
+    "actualPreviousTests": 2,
+    "actualPreviousFailures": 0,
+    "rawLogBytes": 40084,
+    "rawLogSHA256": "930b8425bacda975b20b4f0483bd1a7fbc2dc375d07ece1fc4ba392e0920e174",
+    "blobMatches": [
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncEngine.swift",
+        "expectedBlob": "922bda26121b6ff677866fe5319e48343fde2312",
+        "observedBlob": "922bda26121b6ff677866fe5319e48343fde2312",
+        "equal": true
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncManager.swift",
+        "expectedBlob": "dac5f0dabe3b4d4e997eded918acae779edb4705",
+        "observedBlob": "dac5f0dabe3b4d4e997eded918acae779edb4705",
+        "equal": true
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/WebDAVClient.swift",
+        "expectedBlob": "d1b7dc0fdd613edf42625b8d39bd43b9d4789f63",
+        "observedBlob": "d1b7dc0fdd613edf42625b8d39bd43b9d4789f63",
+        "equal": true
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NextcloudSettingsView.swift",
+        "expectedBlob": "5b31991a42db466bb91e8fcc06d8870c317ba1ff",
+        "observedBlob": "5b31991a42db466bb91e8fcc06d8870c317ba1ff",
+        "equal": true
+      },
+      {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NextcloudSyncManagerTests.swift",
+        "expectedBlob": "d5bb51d4b004f8d9d20fc4464d8a0e2a654e3aaa",
+        "observedBlob": "d5bb51d4b004f8d9d20fc4464d8a0e2a654e3aaa",
+        "equal": true
+      },
+      {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NextcloudSyncTests.swift",
+        "expectedBlob": "6b9efdabcba5f0c56a68885ca107a2fc88e0cbd2",
+        "observedBlob": "6b9efdabcba5f0c56a68885ca107a2fc88e0cbd2",
+        "equal": true
+      },
+      {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/WebDAVClientTests.swift",
+        "expectedBlob": "065cb29f0b927334ed2f23f69c8358b899828a2f",
+        "observedBlob": "065cb29f0b927334ed2f23f69c8358b899828a2f",
+        "equal": true
+      }
+    ],
+    "encryptedEvidence": "dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/nextcloud-d72940a/notebook-nextcloud-d72940a-native-evidence.tar.gz",
+    "encryptedEvidenceSHA256": "b6a5d08d691d98e44fddb706fa0571743fd9c3ff41495a9dad7ad4e5e507ba46",
+    "archiveStatus": "PRIOR_VERIFIED_RESTORE_REUSED_NOT_RETRANSFERRED"
+  },
+  "notClaimed": [
+    "Native execution of the new source",
+    "Real Nextcloud account or File Provider acceptance",
+    "Multiple real document picker choices and bookmark relaunch",
+    "Physical-device acceptance",
+    "Complete app release or TestFlight"
+  ]
+}

@@ -675,6 +675,11 @@ public final class Workspace: NSObject {
             let (found, bookmark) = await Task.detached(priority: .userInitiated) { () -> (Location.Found, Data?) in
                 let accessing = LocationStore.keepAccess(through: url)
                 let found = Location.found(at: url)
+                if found == .file, FileKind(url: url, isDirectory: false) != .other {
+                    // Some providers return a document from the folder picker. Keep the original URL's
+                    // grant while openChosen records the file and its bookmark, as for Open File.
+                    return (found, nil)
+                }
                 guard found == .folder else {
                     if accessing { url.stopAccessingSecurityScopedResource() }
                     return (found, nil)
@@ -683,6 +688,8 @@ public final class Workspace: NSObject {
             }.value
             if found == .nothing {
                 reportUnavailable(url.lastPathComponent)
+            } else if found == .file, FileKind(url: url, isDirectory: false) != .other {
+                openChosen([url])
             } else if found != .folder {
                 reportNoFolder(url.lastPathComponent)
             } else if let shown = locations.first(where: { $0.path == url.standardizedFileURL.path }) {
@@ -748,8 +755,7 @@ public final class Workspace: NSObject {
                 + Self.singleFilesHint, removableLocation: location.id)
     }
 
-    private static let noFolderReason = String(localized: "The app it comes from gives other apps only single files, not folders, so Notebook can’t ", bundle: .module)
-        + String(localized: "see what’s in it. Nextcloud is one of these apps.", bundle: .module)
+    private static let noFolderReason = String(localized: "The selected item is a file, so Notebook can’t show it as a folder.", bundle: .module)
 
     /// What such an app does give: its files, which Open File keeps on their own (`Workspace+KeptFiles`).
     #if os(iOS)

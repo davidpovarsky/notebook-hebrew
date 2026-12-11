@@ -1,0 +1,72 @@
+{
+  "schema": "NotebookRecoveryScopedObservationReview.v1",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "priorRunnerSHA256": "b0dabe076a5b1d75f3865b6827875f32937217da2b3aeaeb3b24cb0dcb936590",
+  "successorRunnerSHA256": "db09b29c2d283541dc1bccf48ad03752be7a7b044eee1d22fc19835373dd4b22",
+  "status": "PREPARED_NOT_ADMITTED_NOT_EXECUTED",
+  "changes": [
+    "Replace global process scans with public NSRunningApplication exact bundle/executable discovery and bounded selected-PID wide argv/RSS.",
+    "Track controller child PIDs at creation. Persist only owned process RSS and exact owned app argv; do not signal foreign or reused PIDs.",
+    "Record malformed/failed selected-PID observations as unavailable, never as absent.",
+    "Preserve temporary working-file/monitor read errors as explicit null observations; stop the owned phase after 30 seconds of unavailable required resource observations.",
+    "Retain prior durable ownership and cleanup rediscovery fixes, exact save-before-force semantics, and original source/signature/assertion/resource gates."
+  ],
+  "localMockPreflight": {
+    "receiptSHA256": "c18729361a733bdc23aee5eb439e5e7e24b2ce729601d182276b77930cc3b750",
+    "passedChecks": 7,
+    "scope": "Local mocked controller branches only; zero app execution credit"
+  },
+  "nativeReadOnlyPreflight": {
+    "at": "2026-12-10T19:38:55.615210+00:00",
+    "scope": "Read-only native public application discovery and selected-PID ps qualification; no app launch or GUI action",
+    "nativePublicDiscovery": {
+      "rc": 0,
+      "out": "[]",
+      "err": ""
+    },
+    "selectedPIDQualification": {
+      "rc": 0,
+      "out": {
+        "rc": 0,
+        "pid": 7660,
+        "markerExact": true,
+        "row": "7660  7657  10336 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python -c import subprocess,os,sys,json; q=subprocess.run([\"/bin/ps\",\"-ww\",\"-p\",str(os.getpid()),\"-o\",\"pid=,ppid=,rss=,args=\"],capture_output=True,text=True,timeout=5); print(json.dumps({\"rc\":q.returncode,\"pid\":os.getpid(),\"markerExact\":sys.argv[1] in q.stdout,\"row\":q.stdout.strip(),\"err\":q.stderr.strip()})) selected-pid-native-marker-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-END",
+        "err": ""
+      },
+      "err": ""
+    },
+    "freeDiskBytes": 19184713728,
+    "memory": {
+      "rc": 0,
+      "out": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 65%",
+      "err": ""
+    },
+    "pressure": {
+      "rc": 0,
+      "out": "1",
+      "err": ""
+    },
+    "swap": {
+      "rc": 0,
+      "out": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+      "err": ""
+    },
+    "appleAcceptanceCredit": false
+  },
+  "unchangedLimits": {
+    "wallSeconds": 3600,
+    "activeWorkSeconds": 3540,
+    "ownRSSLimitBytes": 1073741824,
+    "newDiskForecastBytes": 134217728,
+    "normalClosures": 180,
+    "forcedAfterReadbackClosures": 20
+  },
+  "remainingRisks": [
+    "Live app startup, AX text shape and public discovery while the app is starting still require the actual cohort.",
+    "RSS is an observed selected-process measurement, not an operating-system-enforced memory guarantee.",
+    "A successful finite allocation does not imply physical closure. Unresolved owned apps retain ownership and budgets through the durable handoff record.",
+    "No kill-during-save, pre-ACK, iOS orientation, sanitizer or 2/8/24-hour soak acceptance is claimed."
+  ],
+  "rootGUIAdmitted": false,
+  "appleAcceptanceCredit": false
+}

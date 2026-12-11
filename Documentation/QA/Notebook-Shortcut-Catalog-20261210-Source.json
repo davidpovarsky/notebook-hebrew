@@ -1,0 +1,29 @@
+{
+  "sourceSHA": "17f465d8c915a048148ba4a9de8406d4800bcdae",
+  "combinedTestedSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "sources": [
+    {
+      "path": "Notebook/HostBindings.swift",
+      "sha256": "b92b21e502db5c55da57d8a4b661d507c19113ff3688f82ad7b8bc9133d72b58",
+      "identicalToCombinedTestedSource": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift",
+      "sha256": "c1603db217e7b4df3c4218eb0e2c80fd2d3c8c84cf9ddd1933b0241994ddf3b8",
+      "identicalToCombinedTestedSource": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NotebookShortcutDistribution.swift",
+      "sha256": "f9a2ff2427f23dddcc2abd7d1b9eff08fcd4e7b416592c17ca8f41ea02039147",
+      "identicalToCombinedTestedSource": true
+    }
+  ],
+  "settingsRefreshLine": 199,
+  "refreshExpression": ".task { await shortcuts.refresh() }",
+  "installLinksAtLines": [
+    144,
+    163
+  ],
+  "runtimeDiscovery": "A compatible catalog changes destinations in the existing binary at settings refresh. User confirmation still required for native installation. No actual changed-catalog device installation was performed.",
+  "platformBoundary": "Original HostBindings.swift wraps iTorahBridgeIntent in #if os(iOS); the two Resume Receive/Complete actions are Unknown Action on macOS."
+}

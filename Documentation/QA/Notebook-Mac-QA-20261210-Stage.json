@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_STAGED_MAC_BUILD_NOT_STARTED",
+  "owner": "/root/native_quality",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "hostRole": "Mac2",
+  "hostID": "host_a7a5c99a2800101b",
+  "sourcePackage": {
+    "at": "2026-12-10T16:57:29.359578+00:00",
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+    "manifestBytes": 202239,
+    "sourceFiles": 710,
+    "sourceLogicalBytes": 21022246,
+    "tarBytes": 21626880,
+    "archivePath": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac2-source-f0b1de97-d2f85ca0.tar.gz",
+    "archiveBytes": 7616600,
+    "archiveSHA256": "6e268188e4d04bccd135eee2526a61d0161a27cd3a83bd691044a86bfb589c02",
+    "verification": {
+      "missing": [],
+      "mismatches": []
+    },
+    "initialReadOnlyDefaultTarCheck": {
+      "modeMismatchCount": 710,
+      "otherMismatchCount": 0,
+      "missing": [],
+      "examples": [
+        {
+          "path": "AGENTS.md",
+          "reason": "mode",
+          "actual": "0o664",
+          "expected": "100644"
+        },
+        {
+          "path": "Config/AppGroup-macOS.entitlements",
+          "reason": "mode",
+          "actual": "0o664",
+          "expected": "100644"
+        }
+      ]
+    },
+    "canonicalModes": "Per-command git -c tar.umask=0022 preserves manifest644/755 without repository config or source changes",
+    "Mac2SourceStageAuthorizedByRoot": true,
+    "Mac2StagingPerformed": false,
+    "newStageLimitBytes": 67108864,
+    "fixturesExcluded": true
+  },
+  "sourceStage": {
+    "result": {
+      "owner": "/root/native_quality",
+      "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "startedAt": "2026-12-10T17:02:37.319473+00:00",
+      "stagePID": 20097,
+      "stagePGID": 20097,
+      "outcome": "PASS",
+      "compilerStarted": false,
+      "fixturesIncluded": false,
+      "sourceFilesVerified": 710,
+      "sourceLogicalBytes": 21022246,
+      "sourceAllocatedBytes": 22618112,
+      "ownedRootFileAllocatedBytes": 30449664,
+      "ownedRootFileCount": 715,
+      "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+      "sourceArchiveSHA256": "6e268188e4d04bccd135eee2526a61d0161a27cd3a83bd691044a86bfb589c02",
+      "sourcePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+      "mismatches": [],
+      "elapsedSinceAdmissionSeconds": 100.953825,
+      "observedSelfPeakRSSBytes": 19283968,
+      "rssScope": "This validation process only; upload agent and shared services excluded",
+      "beforeUnpackFreeBytes": 36313378816,
+      "nativeToolchainRequired": "Xcode27.0/27A266a,macOSSDK27.0,Aqua501",
+      "sourceOnly": true,
+      "endedAt": "2026-12-10T17:02:37.580840+00:00",
+      "freeBytesAfter": 36290445312
+    },
+    "resultSHA256": "6b1591c4d265438edd2557e00a1d7c67858952d889bb1e3167a3bcc5f5f9dc22"
+  },
+  "physicalClosure": {
+    "closure": {
+      "at": "2026-12-10T17:03:35.568876+00:00",
+      "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "owner": "/root/native_quality",
+      "samples": [
+        {
+          "at": "2026-12-10T17:03:30.549362+00:00",
+          "stagePIDPresent": false,
+          "stagePGIDPresent": false
+        },
+        {
+          "at": "2026-12-10T17:03:35.566183+00:00",
+          "stagePIDPresent": false,
+          "stagePGIDPresent": false
+        }
+      ],
+      "sourceOperationLock": "FREE",
+      "compilerStarted": false,
+      "outcome": "CLOSED"
+    },
+    "closureSHA256": "797bdae05f2ff5762e03640f50cd38832994def7c59c7cd4f1e8b9e37aa0b606"
+  },
+  "preparedBuild": {
+    "at": "2026-12-10T17:08:54.830729+00:00",
+    "hostRole": "Mac2",
+    "status": "PREPARED_NOT_DISPATCHED",
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "runnerSHA256": "1dd443e63f0dca8ea9a62b5d54d0e1bafc4e2b993561045d20b9cb400183b74e",
+    "planSHA256": "ee84d538a2e65318449df5e1a63047fd12775004f6eab5f129e2741a514d9d58",
+    "finalization": "Compiler loop uses the same1500s operation deadline as preflight/artifact probes; bounded cleanup can follow. No build/runtime/source change.",
+    "priorPreparedRunnerPreserved": true,
+    "compilerStarted": false,
+    "freshJoinedRootAllocationStillRequired": true
+  },
+  "preparedBuildPlan": {
+    "status": "PREPARED_NOT_DISPATCHED",
+    "hostRole": "Mac2",
+    "owner": "/root/native_quality",
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "sourceManifest": "inputs/SOURCE-f0b1de97.json",
+    "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+    "sourceStageReceiptSHA256": "6b1591c4d265438edd2557e00a1d7c67858952d889bb1e3167a3bcc5f5f9dc22",
+    "sourceStageClosureSHA256": "797bdae05f2ff5762e03640f50cd38832994def7c59c7cd4f1e8b9e37aa0b606",
+    "newDiskEstimateBytes": 3556769792,
+    "newDiskBreakdownBytes": {
+      "derived": 3221225472,
+      "packagesAndCloneOverhead": 268435456,
+      "evidence": 67108864
+    },
+    "stageAlreadySpentBytes": 30449664,
+    "operatingMarginBytes": 4294967296,
+    "additionalRAMPlanningBytes": 2147483648,
+    "memoryEstimateIsHardCap": false,
+    "exactToolchainVersionPlistSHA256": "99aa0f4ffa738d03c9d86b273745d4a3945c7cdc7462221033fb807463d895e9",
+    "command": [
+      "/Users/m1/.local/bin/mac-storage",
+      "build",
+      "--workspace",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+      "--project",
+      "Notebook",
+      "--profile",
+      "macos-qa-bundle-d2f85ca0",
+      "--dependency-file",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "--need-gib",
+      "3.3125",
+      "--margin-gib",
+      "4",
+      "--",
+      "-project",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj",
+      "-scheme",
+      "Notebook",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "platform=macOS",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-skipPackageUpdates",
+      "-jobs",
+      "2",
+      "-resultBundlePath",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-macos-qa-build-01/result.xcresult",
+      "-showBuildTimingSummary",
+      "NOTEBOOK_BUNDLE_IDENTIFIER=com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+      "build"
+    ],
+    "cachePlan": {
+      "derived": "/Users/m1/caches/managed/derived/411a88806ba1be976c3f73aa",
+      "sources": "/Users/m1/caches/managed/sources/411a88806ba1be976c3f73aa",
+      "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
+      "workspace_lock_key": "0a88dbf37cccf3e4ac500c5a.workspace.lock"
+    },
+    "qaBundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "scope": "Cold full original macOS QA app plus four extensions, exact27.0 toolchain/Aqua501; no runtime launch",
+    "noMac1DeletionOrResourceHold": true
+  },
+  "peerCoordination": "Source-only stage explicitly allocated by root. Compiler requires fresh joined admission; source stage holds no host-exclusive reservation. Existing GSD/PRO01/Hanlin phases must be reconciled before launch.",
+  "Mac1DeletionPerformed": false,
+  "Mac1SourceOrProductsModified": false,
+  "originalIOSUIAcceptance": "OPEN; no additional iPhone retry",
+  "notesRuntimeContract": {
+    "qaBundle": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "configurationUUID": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "Mac1FixtureRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "runtimeAppNotYetBuiltOrLaunched": true,
+    "notesGUIOwner": "/root/notes_sync",
+    "noProductionCustomURLRouting": true
+  },
+  "runtimeAcceptance": "NOT_RUN",
+  "distributionAcceptance": "NOT_RUN"
+}

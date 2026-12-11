@@ -1,0 +1,45 @@
+{
+  "observedAt": "2026-12-10T16:45:03.702264+00:00",
+  "scope": "Receipt and source/evidence verification only; product integration and shared writes remain unaccepted.",
+  "productBase": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+  "stableCandidateCodeFreeze": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "components": [
+    {
+      "name": "Editor session authority retirement",
+      "sourceSHA": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+      "evidenceSHA": "9aea6724fd9a0a1255db843fd5e946f06174451b",
+      "nativeCasesPassed": 31,
+      "frozenFiles": 433,
+      "nativeLogSHA256": "98b2e85866066a9ebda6acbdaeb2c5afcb1368c480456cc2db971b5543853bb6",
+      "nativeLogReadbackMatched": true
+    },
+    {
+      "name": "Editor presentation retirement",
+      "sourceSHA": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+      "evidenceSHA": "cfd8f388230753ca4a1244f2bc161f4bd97146af",
+      "dependsOn": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+      "nativeCasesPassed": 7,
+      "frozenFiles": 434,
+      "nativeLogSHA256": "8b41258f35e5b9f9fe001a1d4533e854bf28a5ef659049c94b2c8530d7f286b0",
+      "nativeLogReadbackMatched": true,
+      "scopeOfCases": "5 new original SwiftUI/AppKit lifecycle cases plus 2 affected original host cases; 29 unaffected prior cases reused, not rerun."
+    }
+  ],
+  "openGates": [
+    "Exact product dependency assembly",
+    "Native managed-host mount and drain",
+    "Hanlin cleanup",
+    "UIKit full product and three-app acceptance",
+    "Shared destination contract",
+    "Explicit Notebook release ownership transfer"
+  ],
+  "miniAppsTransport": {
+    "requestedAppGroup": "group.com.itorah.shared",
+    "currentSourceAppGroup": "group.com.davidpovarsky.NotebookHebrew",
+    "installedProfilesWithRequestedGroup": 0,
+    "inspectedInstalledProfiles": 5,
+    "profileReceiptSHA256": "7789565a6eff9ccfcdd8c28d2227c3009266a03f71e94fb6d2c44c07c18e2328",
+    "status": "Transport entitlement/provisioning contract required before activation; no source authority or container redirection."
+  },
+  "prohibitedInference": "Component receipt is not a product merge, native full-app acceptance, shared-write activation or release ownership transfer."
+}

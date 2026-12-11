@@ -78,7 +78,8 @@ extension NotesSyncEngine {
             leaseEpoch: ledger.leaseEpoch, status: phase, committedCount: ledger.committed.count,
             totalCount: ledger.manifest.count, batchNumber: ledger.batchNumber, updatedAt: ledger.updatedAt,
             canResume: ledger.claim == nil && ledger.cancelRequested != true && [.paused, .waitingNext, .retryableFailure].contains(ledger.status),
-            errorCode: ledger.errorCode, deferredCount: ledger.deferred.count, cancelRequested: ledger.cancelRequested)
+            errorCode: ledger.errorCode, deferredCount: ledger.deferred.count, cancelRequested: ledger.cancelRequested,
+            pauseRequested: ledger.pauseRequested ? true : nil)
     }
 
     private func envelope(_ ledger: SessionLedger, nextAction: String, selection: [NotesSyncSelectedEntry] = [],
@@ -324,15 +325,30 @@ extension NotesSyncEngine {
 
     public func pauseBatch(now: Date = Date()) throws -> NotesSyncProgress? {
         try locked {
-            guard var ledger = try loadSession() else { return nil }
-            // Legacy pause actions must not turn a cancelled session back into a resumable one.
-            if ledger.status == .cancelled || ledger.cancelRequested == true { return progress(ledger, now: now) }
-            if ledger.claim != nil { ledger.pauseRequested = true }
-            else if ledger.status != .completed { ledger.status = .paused }
-            ledger.updatedAt = now
-            try storeSession(ledger)
-            return progress(ledger, now: now)
+            guard let ledger = try loadSession() else { return nil }
+            return try pause(ledger, now: now)
         }
+    }
+
+    /// A Live Activity can outlive its session or lease. Validate and pause under
+    /// the same durable lock so an old control cannot pause another writer.
+    public func pauseBatch(sessionID: String, leaseEpoch: Int, now: Date = Date()) throws -> NotesSyncProgress {
+        try locked {
+            guard let ledger = try loadSession(), ledger.sessionID == sessionID else { throw NotesSyncBatchError.unknownSession }
+            guard ledger.leaseEpoch == leaseEpoch else { throw NotesSyncBatchError.staleLease }
+            return try pause(ledger, now: now)
+        }
+    }
+
+    private func pause(_ saved: SessionLedger, now: Date) throws -> NotesSyncProgress {
+        var ledger = saved
+        // Legacy and fenced pause actions share the same cooperative behavior.
+        if ledger.status == .cancelled || ledger.cancelRequested == true { return progress(ledger, now: now) }
+        if ledger.claim != nil { ledger.pauseRequested = true }
+        else if ledger.status != .completed { ledger.status = .paused }
+        ledger.updatedAt = now
+        try storeSession(ledger)
+        return progress(ledger, now: now)
     }
 
     public func resumeBatch(sessionID: String, leaseEpoch: Int, now: Date = Date()) throws -> NotesSyncProgress {

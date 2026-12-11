@@ -1,0 +1,296 @@
+{
+  "recordedAtUTC": "2026-12-10T19:22:09.247705+00:00",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "sourceInputs": 710,
+  "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "runtime": {
+    "startedAt": "2026-12-10T18:43:54.311524+00:00",
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "scopeUUID": "5f215a58-35aa-476b-b3f3-5e45277adf96",
+    "controllerPID": 61141,
+    "owner": "/root/native_quality",
+    "scope": "Actual Mac2 PDF/attachments/1000-document qualification; no Notes/Shortcut call",
+    "status": "CLOSED",
+    "launches": [
+      {
+        "at": "2026-12-10T18:43:54.417446+00:00",
+        "command": [
+          "/usr/bin/open",
+          "-n",
+          "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app",
+          "--args",
+          "-NotebookLibrary",
+          "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/library",
+          "-NotebookDemo",
+          "NO",
+          "-NotebookDemoExport",
+          "NO",
+          "-AppleLanguages",
+          "(he)",
+          "-AppleLocale",
+          "he_IL",
+          "-debugCommandFile",
+          "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/commands/pdf-scale-02.commands"
+        ],
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "stopReason": "EXPLICIT_PHASE_COMPLETION",
+    "normalTermination": [
+      {
+        "pid": 65254,
+        "normalTerminateExitCode": 0,
+        "stderr": "",
+        "stdout": "{\"pid\":65254,\"normalTerminateAccepted\":true}\n"
+      }
+    ],
+    "remainingAfterNormalTermination": [],
+    "endedAt": "2026-12-10T18:59:29.304509+00:00",
+    "observedAppPIDs": [
+      61154,
+      65254
+    ],
+    "peakObservedAppRSSBytes": 588890112,
+    "elapsedSeconds": 934.9928641319275
+  },
+  "metrics": {
+    "samples": 428,
+    "monitoringGapEntries": 1,
+    "gaps": [
+      {
+        "at": "2026-12-10T18:49:05.022929+00:00",
+        "processObservationUnavailable": "Command '['/bin/ps', '-axww', '-o', 'pid=,ppid=,rss=,args=']' timed out after 3 seconds",
+        "ownedApps": null,
+        "ownAppRSSBytes": null,
+        "freeBytes": 31901978624,
+        "kernelPressure": "1",
+        "swap": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 70%",
+        "remainingSeconds": 884.905186917
+      }
+    ],
+    "peakOwnAppRSSBytes": 588890112,
+    "minimumFreeDiskBytes": 29878067200,
+    "kernelPressureValues": [
+      "1"
+    ],
+    "swapValues": [
+      "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)"
+    ],
+    "note": "RSS and footprint are distinct; rows instrumentation materialized sidebar cells. No performance threshold or leak-stability pass inferred."
+  },
+  "visualReview": {
+    "schema": "NotebookNativeVisualReview.v1",
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "scope": "mac2-pdf-scale-02",
+    "reviewedBy": "/root/native_quality",
+    "reviewedAtUTC": "2026-12-10T19:04:40Z",
+    "pdf": {
+      "reviewedScreenshots": [
+        "pdf3-first.png",
+        "pdf3-page-2.png",
+        "pdf3-page-3.png",
+        "pdf16-page-1.png",
+        "pdf16-page-8.png",
+        "pdf16-page-16.png",
+        "pdf64-page-1.png",
+        "pdf64-page-32.png",
+        "pdf64-page-64.png",
+        "external-import-pdf64-cold-dark.png"
+      ],
+      "finding": "Correct requested first/middle/last page markers are visible. PDF16/PDF64 raster payload renders. Imported external PDF shows the same page-64 marker, 64 pages and 25.2 MB in the native app inspector.",
+      "boundary": "Mac viewer only; iPad ink, Pencil, physical device and global visual acceptance remain open."
+    },
+    "attachments": {
+      "reviewedScreenshots": [
+        "attachment24-rendered.png",
+        "attachments-cold-dark.png",
+        "attachments-dark-y900.png",
+        "attachments-dark-y1600.png"
+      ],
+      "finding": "Colored synthetic PNG content renders through the note, including middle/end scrolls; bottom shows external PDF attachment card with 25.2 MB. Resource receipt independently resolves all 24 PNG links to 24 distinct exact hashes; cold AX body equals saved Markdown.",
+      "boundary": "Local application import, not Apple Notes rich-export acceptance."
+    },
+    "scale": {
+      "reviewedScreenshots": [
+        "scale1000-native-search.png",
+        "scale1000-row990-cold-qualified.png"
+      ],
+      "finding": "Native Hebrew Cmd-K displays entered query and exact file as first result. Cold qualified row-990 capture and AX show requested document. Exact original raw sidebar inventory has all 1000 distinct local labels.",
+      "excludedScreenshot": "scale1000-row990.png captured prior document 500 before transition finished; retained but not credited as 990 visibility."
+    },
+    "openObservations": [
+      {
+        "id": "VIS-SIDEBAR-GAP-01",
+        "status": "OPEN_OBSERVED_NOT_YET_REPRODUCED",
+        "screenshot": "scale1000-row990-cold-qualified.png",
+        "screenshotSHA": "961cb42c34a121585156f5f6cc4874aaefd712fc298f2b26bff7e6d7a4a34518",
+        "pid": 65254,
+        "cgWindow": 185,
+        "condition": "Hebrew dark mode, normal cold reopen, 1000-file folder expanded, original DebugRemote clickrow LOCAL-000990, native AX text equals exact target. Large blank vertical gap visible between labels 995 and 996.",
+        "reproduction": [
+          "Use same isolated source/binary/library without modifying documents.",
+          "After separate fresh runtime admission, navigate once with native sidebar/search and wait for observed stable title/AX text.",
+          "Capture exact row frames, visible range, content bounds and CG screenshot at two settled times; compare native wheel scroll to existing helper route.",
+          "If reproducible, send source-bound minimal evidence to PRO-01, who owns non-sync product UI. No automatic product change."
+        ]
+      }
+    ],
+    "harnessDiagnostics": [
+      "General View menu zoom did not change PDF scale; actual PDFKit native context menu subsequently verified all three scale changes.",
+      "Original DebugRemote rightclick implementation uses left mouse events. It was not credited; actual normal CG right mouse events and guarded native AX selection were used.",
+      "Early parser expected .md in sidebar labels; corrected interpretation of unchanged raw output qualified 1000 labels. Original zero diagnostic preserved.",
+      "Early save assertion before async completion failed; later unique token/readback succeeded without replaying the write.",
+      "One live process observation timeout is retained; source/signature/physical closure were independently verified."
+    ]
+  },
+  "coldContent": {
+    "at": "2026-12-10T18:58:21.925123+00:00",
+    "newPID": 65254,
+    "window": 185,
+    "coldReadbacks": [
+      {
+        "path": "acceptance-02/F-LOCAL1000/LOCAL-000500.md",
+        "dispatch": "window \"LOCAL-000500\" id=main\n",
+        "attempts": [
+          {
+            "at": "2026-12-10T18:58:19.730268+00:00",
+            "rc": 0,
+            "equalsSaved": true,
+            "observedSHA": "2908b0b757f298954e56fab7e1f7558cea51660286256d2e897df75e16f28f3e",
+            "err": ""
+          }
+        ],
+        "actualEqualsSaved": true,
+        "savedSHA": "3a51b9c2d97f891e8955d2de58e20cb6e98f9cf59df7a8ec389fd150048f4d39"
+      },
+      {
+        "path": "acceptance-02/QA-ATTACHMENTS.md",
+        "dispatch": "window \"QA-ATTACHMENTS\" id=main\n",
+        "attempts": [
+          {
+            "at": "2026-12-10T18:58:21.031926+00:00",
+            "rc": 0,
+            "equalsSaved": true,
+            "observedSHA": "eb0604cad1acd85b96225aefb67d7106da8fdcb180df62698a4d6814196f7b66",
+            "err": ""
+          }
+        ],
+        "actualEqualsSaved": true,
+        "savedSHA": "eb0604cad1acd85b96225aefb67d7106da8fdcb180df62698a4d6814196f7b66"
+      }
+    ],
+    "libraryCount": 1043,
+    "changedSinceNormalQuit": [],
+    "extrasSinceNormalQuit": [],
+    "appearanceMethod": "Original DebugRemote NSApp appearance override; no global setting",
+    "screenshot": {
+      "rc": 0,
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-pdf-scale-02/attachments-cold-dark.png",
+      "sha256": "04650e8d72a50ae7e4c258b3814e415cde06b4843319dbaa4a10a0309c779dee"
+    }
+  },
+  "preservation": {
+    "at": "2026-12-10T19:06:05.780676+00:00",
+    "goldenPayloadFiles": 1033,
+    "goldenManifestSHA": "129e741303f5a5471f2e0bbe3b014915e493be31540a73f74745ee3b2c8402cd",
+    "mismatch": [],
+    "previousAcceptedFourDocuments": {
+      "en.md": "031f15b328702190e70efd772197a481abbbb68db2789bd46c8fd9aaf21b8ea3",
+      "he.md": "8f698b71f732da304bfde5e73563e100cdf6824572f1a3d764a3f58b5fdfd019",
+      "sub/he.md": "5741f92063fb808196fbbfe5f412b8ca7e9b29ca74c95acda7f973687fdb17f3",
+      "parallel-04.md": "113809d905f08da0e7e0dafe4473217d5845555bbea27f33191f2594841ae246"
+    },
+    "previousAcceptedFourDocumentsUnchanged": true
+  },
+  "receipts": [
+    {
+      "file": "FIXTURE-STAGING.json",
+      "sha256": "a96378c297d36feb6cc487f967270d4b1a37c812b6fea5388baf90459c9fc48b"
+    },
+    {
+      "file": "PDF-NATIVE-PREVIEW-PREFLIGHT.json",
+      "sha256": "31f6c846a2b3a89681feefedc517e1ffed3a0cf667ae13d8d19d164bd5b50af0"
+    },
+    {
+      "file": "PDF-APP-PAGES.json",
+      "sha256": "95131fdb7395ff93f2468709fbc21367788190922bbdb84cf04953a677b89af2"
+    },
+    {
+      "file": "PDF-NATIVE-ZOOM-VERIFIED.json",
+      "sha256": "6136d51933d3d9170bae9d1188b53705e55aa7d86fe9d4dbb2ee1cd9b1cd94ee"
+    },
+    {
+      "file": "ATTACHMENTS-RESOURCE-VERIFICATION.json",
+      "sha256": "258743f78d4b471d6b569c0c4f304f7b05364a3662c595a0d0f8018f8fc3cd85"
+    },
+    {
+      "file": "SCALE-ROWS-QUALIFIED.json",
+      "sha256": "a8844e50aa12f5a0167214629a6dcad61ae8c344341336d55cffd5d00abecfcb"
+    },
+    {
+      "file": "SCALE-NATIVE-SEARCH.json",
+      "sha256": "4883a474dab261071bb7e06424e6bb0e21438f8dbdad3051ebb1ceb8be398501"
+    },
+    {
+      "file": "SCALE-ATTACH-WARM-VERIFIED.json",
+      "sha256": "fc15862264b380f57553800e16cedb28a35f5cc9ca3df77d8817387452c12815"
+    },
+    {
+      "file": "COLD-RELAUNCH.json",
+      "sha256": "59bdfff0f568570bd5c9ef48e7ea928ababb752db208020d64a28a7ce491475d"
+    },
+    {
+      "file": "COLD-CONTENT-VERIFIED.json",
+      "sha256": "d2b86829634986086bcb3a8ab1cfc73af1848c019a9f68ce426debebcf106fb5"
+    },
+    {
+      "file": "COLD-VISUAL-PDF-RESOURCE.json",
+      "sha256": "9dba7511bbdec392389d5ece8343f79b5f041a267c542b0acd0b3c47d1bbabef"
+    },
+    {
+      "file": "PRESERVATION-VERIFIED.json",
+      "sha256": "63d232667f376e7773f54fa059be8cbf258d7ccaf8556417923ba29ce9ce16e7"
+    },
+    {
+      "file": "VISUAL-REVIEW.json",
+      "sha256": "eb7f7a1b7b72cddfb96c27f4ef1ffeef9c890244e8dfcaf62e662b4f1d351a4e"
+    },
+    {
+      "file": "PHYSICAL-CLOSURE.json",
+      "sha256": "3289cb34212144cd50766ea6b8560da3e18c91ecc83b2b16c1595d910ab79bc4"
+    }
+  ],
+  "custody": {
+    "archiveBytes": 15119709,
+    "archiveSHA256": "c874084234a31f7f408ad3b0f5629f8ac9a25725e0238c4833f4687108a1f7ac",
+    "manifestSHA256": "5db24c8a4ea4c2107c3cc627d76f6d3d2efda5e1c0a3631c71ff31f4b662e31b",
+    "payloads": 64,
+    "members": 65,
+    "macFreshMetadataRestore": "VERIFIED",
+    "gcpFreshContentRestore": "VERIFIED",
+    "gcpReceiptSHA256": "d7cd57c7b8a3c93ad841dbe78a044ea768885e799516dfd577e4eecaade13e51",
+    "gcpPath": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210",
+    "encryptedRemote": "FAILED_403_REQUESTS_PER_MINUTE_QUOTA_NO_GET",
+    "failedRemotePhaseClosureSHA256": "3f5a25bdd5bb478f698a46fdbd4f9d3a1d4ccade650df2497bbae615a4e6e6d9",
+    "failedPUTStderrSHA256": "8c210bd08e68b2fedd882390c8e4fc7dd587a734663a3f8e0c5e805ae2e4aed2",
+    "originalsRetained": true
+  },
+  "recoveryController": {
+    "state": "PREPARED_NOT_RUN",
+    "runnerSHA256": "b0dabe076a5b1d75f3865b6827875f32937217da2b3aeaeb3b24cb0dcb936590",
+    "plannedCycles": 200,
+    "plannedNormalClosures": 180,
+    "plannedPostReadbackForcedClosures": 20,
+    "wallSeconds": 3600,
+    "activeSeconds": 3540,
+    "ownRSSLimitBytes": 1073741824,
+    "newDiskForecastBytes": 134217728,
+    "freshRootGUIJoinRequired": true,
+    "priorUnexecutedRunnerSHA256": "c179b0ed706eb9baaa8b22c23921c912a0cb6ea9db05e29e3ba960e3c1c2f457",
+    "closureReview": "Documentation/QA/Notebook-Acceptance-20261210/runners/mac_recovery_200.closure-review.json"
+  },
+  "broadTaskAndReleaseState": "OPEN"
+}

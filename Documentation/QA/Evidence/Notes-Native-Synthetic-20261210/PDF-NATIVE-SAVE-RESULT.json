@@ -1,0 +1,26 @@
+{
+  "atUTC": "2026-12-10T16:40:44.618495+00:00",
+  "command": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/osascript",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-fixtures/native-file-probe.applescript",
+    "save-existing",
+    "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICAccount/p6",
+    "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICFolder/p41",
+    "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p46",
+    "NBQ edd324e7 03 PDF",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/native-readback-pdf-from-notes.pdf"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-fixtures/native-file-probe.applescript:625:645: execution error: Notes got an error: AppleEvent timed out. (-1712)\n",
+  "notesMutation": false,
+  "outputExists": false
+}

@@ -1,0 +1,125 @@
+{
+  "scope": "Synthetic NotesRichImport component regression only; no Notes, Shortcut, UI, shared provider or release acceptance",
+  "baselineSHA": "5634b5921eafffd33cb1c982a55eb44bdc8da029",
+  "candidateSHA": "e36ad0599d5a82e9190416a08109fa82a71731fb",
+  "runnerPID": 37072,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "startedAtUnix": 1796915002.7975109,
+  "freeBytesBefore": 12923555840,
+  "incrementalBudgetBytes": 2147483648,
+  "osMarginBytes": 1073741824,
+  "baselineSourceFilesBefore": 23,
+  "toolchain": {
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+  },
+  "dependency": {
+    "path": "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54/checkouts/SwiftSoup",
+    "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+    "dirty": "",
+    "matches": true
+  },
+  "baselineSourceFilesResolved": 23,
+  "candidateSourceFilesBefore": 23,
+  "status": "PASS",
+  "baselineReproduced": {
+    "phase": "baseline",
+    "command": [
+      "xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+      "--cache-path",
+      "/Users/m1/caches/managed/packages/ff17d578de469eb4844211de",
+      "--jobs",
+      "2",
+      "--disable-automatic-resolution",
+      "--skip-update",
+      "--filter",
+      "NotesRichArchiveTests|NotesRichArchiveTableTests"
+    ],
+    "exitCode": 1,
+    "timedOut": false,
+    "startedAtUnix": 1796915006.186636,
+    "endedAtUnix": 1796915049.8263528,
+    "durationSeconds": 43.6397168636322,
+    "logBytes": 5656,
+    "logSHA256": "dfa37e40d64a31f6a86449118ea79aebf633745f4e616a5ef77ab0e59ff4b127",
+    "sourceSHA": "5634b5921eafffd33cb1c982a55eb44bdc8da029",
+    "methods": {
+      "testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns": "failed",
+      "testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes": "failed",
+      "testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection": "failed",
+      "testMaximumSupportedTableRetainsEveryCellAndSourceArchive": "passed"
+    },
+    "expected": {
+      "testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns": "failed",
+      "testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes": "failed",
+      "testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection": "failed",
+      "testMaximumSupportedTableRetainsEveryCellAndSourceArchive": "passed"
+    },
+    "sourceFilesAfter": 23,
+    "dependencyAfter": {
+      "path": "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54/checkouts/SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "dirty": "",
+      "matches": true
+    },
+    "reproduced": true
+  },
+  "candidate": {
+    "phase": "candidate",
+    "command": [
+      "xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/notebook-rich-tables-d2f85ca0/source/Packages/NotesSyncKit",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+      "--cache-path",
+      "/Users/m1/caches/managed/packages/ff17d578de469eb4844211de",
+      "--jobs",
+      "2",
+      "--disable-automatic-resolution",
+      "--skip-update",
+      "--filter",
+      "NotesRichArchiveTests|NotesRichArchiveTableTests"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "startedAtUnix": 1796915049.87753,
+    "endedAtUnix": 1796915053.303732,
+    "durationSeconds": 3.4262030124664307,
+    "logBytes": 3925,
+    "logSHA256": "cb7d68f9919ea872fd69dae91dc8000ecc450975d133d4f093eb52320b1eab49",
+    "sourceSHA": "e36ad0599d5a82e9190416a08109fa82a71731fb",
+    "tableMethods": {
+      "testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns": "passed",
+      "testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes": "passed",
+      "testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection": "passed",
+      "testMaximumSupportedTableRetainsEveryCellAndSourceArchive": "passed"
+    },
+    "originalMethods": {
+      "testWholeArchivePreservesRichRunsAndEmbeddedBytes": "passed",
+      "testUnsafeHTMLAndResourceURLsNeverBecomeActive": "passed",
+      "testRejectsCorruptAndConflictingResources": "passed",
+      "testBoundedDataOnlyMarker": "passed",
+      "testAppleMarkdownDirectionWrapperRetainsMarkdownAndLiteralCode": "passed"
+    },
+    "sourceFilesAfter": 23,
+    "dependencyAfter": {
+      "path": "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54/checkouts/SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "dirty": "",
+      "matches": true
+    },
+    "passed": true
+  },
+  "endedAtUnix": 1796915053.355169,
+  "durationSeconds": 50.557658195495605,
+  "freeBytesAfter": 12544573440
+}

@@ -53,6 +53,9 @@ actor AppleNotesSyncEngine {
     func batchProgress() async throws -> NotesSyncProgress? { try await core.batchProgress() }
     func currentCheckpoint() async throws -> NotesSyncCheckpoint? { try await core.currentCheckpoint() }
     func pauseBatch() async throws -> NotesSyncProgress? { try await core.pauseBatch() }
+    func pauseBatch(sessionID: String, leaseEpoch: Int) async throws -> NotesSyncProgress {
+        try await core.pauseBatch(sessionID: sessionID, leaseEpoch: leaseEpoch)
+    }
     func resumeBatch(sessionID: String, leaseEpoch: Int) async throws -> NotesSyncProgress {
         try await core.resumeBatch(sessionID: sessionID, leaseEpoch: leaseEpoch)
     }

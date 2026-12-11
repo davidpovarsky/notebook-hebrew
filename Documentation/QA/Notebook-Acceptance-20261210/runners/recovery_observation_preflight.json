@@ -1,0 +1,106 @@
+{
+  "at": "2026-12-10T20:20:01.142488+00:00",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "priorRunnerSHA256": "2e12b2966b28e464f98e0739a90509e24c0cda381752ea49375b4455da2916c9",
+  "runnerSHA256": "f2663e2abb31df122a83963c9eecd3dd6edbf735a7a2e7b387390b83f5968890",
+  "scope": "Two focused mocked subprocess branches only; no Apple runtime",
+  "checks": [
+    {
+      "case": "closed_child_timeout_then_exact_body_within_original_20s",
+      "passed": true,
+      "elapsedMockSeconds": 6.299999999999997,
+      "readOnlyDispatches": 2,
+      "openEditSaveDispatches": 0,
+      "childWaits": [
+        [
+          6,
+          2
+        ],
+        [
+          6
+        ]
+      ],
+      "signals": [
+        {
+          "pid": 500001,
+          "signal": 15
+        }
+      ],
+      "events": [
+        {
+          "action": "open-readback",
+          "status": "OBSERVATION_TIMEOUT",
+          "observation": {
+            "at": "2026-12-10T20:20:01.142332+00:00",
+            "kind": "OWN_READ_TIMEOUT_CHILD_CLOSED",
+            "childPID": 500001,
+            "childReturncode": -15,
+            "childTimeoutSeconds": 6,
+            "childClosed": true,
+            "equal": false,
+            "deadlineUnchanged": true
+          }
+        },
+        {
+          "action": "open-readback",
+          "status": "OBSERVED",
+          "observations": [
+            {
+              "at": "2026-12-10T20:20:01.142332+00:00",
+              "kind": "OWN_READ_TIMEOUT_CHILD_CLOSED",
+              "childPID": 500001,
+              "childReturncode": -15,
+              "childTimeoutSeconds": 6,
+              "childClosed": true,
+              "equal": false,
+              "deadlineUnchanged": true
+            },
+            {
+              "at": "2026-12-10T20:20:01.142371+00:00",
+              "rc": 0,
+              "equal": true,
+              "withinBudget": true,
+              "observedSHA": "e724491462c785ca7d8f7ee67f495e579d9c575471cf4e82ca326a64c6ad2f90",
+              "error": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "uncertain_child_closure_remains_fatal_without_retry",
+      "passed": true,
+      "elapsedMockSeconds": 10.0,
+      "readOnlyDispatches": 1,
+      "openEditSaveDispatches": 0,
+      "childWaits": [
+        [
+          6,
+          2,
+          2
+        ]
+      ],
+      "signals": [
+        {
+          "pid": 500001,
+          "signal": 15
+        },
+        {
+          "pid": 500001,
+          "signal": 9
+        }
+      ],
+      "events": [
+        {
+          "action": "open-readback",
+          "status": "FAILED_OBSERVATION",
+          "observations": [],
+          "fatalReadError": "Command '['/usr/bin/osascript', '-e', 'tell application \"System Events\"\\nset ids to unix id of every application process\\nset ix to 0\\nrepeat with k from 1 to count of ids\\nif item k of ids is 424242 then set ix to k\\nend repeat\\nif ix is 0 then error \"QA app absent\"\\nif unix id of application process ix is not 424242 then error \"PID index changed\"\\nreturn value of text area 1 of scroll area 1 of group 2 of splitter group 1 of group 1 of splitter group 1 of group 1 of window 1 of application process ix\\nend tell']' timed out after 2 seconds",
+          "replayPermitted": false
+        }
+      ]
+    }
+  ],
+  "passedChecks": 2,
+  "appleAcceptanceCredit": false
+}

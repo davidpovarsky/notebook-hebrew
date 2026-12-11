@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "owner": "/root/native_quality",
+  "scope": "Original full app iOS build-for-testing evidence, preserved after physical closure. This receipt grants no runtime UI, physical-device, distribution signing or TestFlight acceptance.",
+  "localArchive": {
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "at": "2026-12-10T16:32:07.386490+00:00",
+    "archive": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/app-evidence-archive/notebook-ios-bft-f0b1de97-d2f85ca0.tar.gz",
+    "archiveBytes": 539391,
+    "archiveSHA256": "bab24038681fd934f2721efd60dd39d29510f0e781ec05ffdc96f37738b924bb",
+    "manifestSHA256": "6c7c9c32856c100fdb249682631cd0c832ceb40ad6d8da059dfc5223f92c50a3",
+    "fileCount": 39,
+    "logicalBytes": 3091808,
+    "restorePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/app-evidence-archive/local-restore-verification",
+    "verifiedFields": [
+      "bytes",
+      "SHA256",
+      "mode",
+      "mtimeNs",
+      "symlinkTarget"
+    ],
+    "mismatches": [],
+    "outcome": "PASS",
+    "encryptedRemoteArchiveGate": "OPEN_QUOTA_BLOCKED_NO_NEW_REQUEST",
+    "remoteUploadOrRestoreClaimed": false
+  },
+  "gcpMirror": {
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "at": "2026-12-10T16:35:08.663455+00:00",
+    "originHost": "Mac1",
+    "originPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/app-evidence-archive/notebook-ios-bft-f0b1de97-d2f85ca0.tar.gz",
+    "transfer": "SentinelX one-file upload; documented curl upload-file client",
+    "mirrorPath": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/notebook-ios-bft-f0b1de97-d2f85ca0.tar.gz",
+    "bytes": 539391,
+    "sha256": "bab24038681fd934f2721efd60dd39d29510f0e781ec05ffdc96f37738b924bb",
+    "fileCountInVerifiedArchive": 39,
+    "localMacFreshRestore": "PASS bytes/SHA256/mode/mtimeNs/symlinkTarget",
+    "gcpReadback": "PASS",
+    "encryptedArchiveStatus": "OPEN_QUOTA_BLOCKED",
+    "remoteEncryptedRestoreClaimed": false,
+    "receiptSHA256": "5ddc9db65f58df055577bbc7a412c945c3e34831899ffbd90741d9929dff2cbb"
+  },
+  "encryptedArchive": {
+    "status": "OPEN",
+    "reason": "Existing dev_archive_crypt archive service returned Google Drive RATE_LIMIT_EXCEEDED on two native-evidence put attempts. No alternate account, quota bypass or encrypted remote restore is claimed.",
+    "nextStep": "Restore normal archive service capacity, upload the source-bound immutable evidence bundle, then perform a fresh remote restore verification."
+  },
+  "relatedReceipts": [
+    "Notebook-Full-App-BFT-20261210-Receipt.json",
+    "Notebook-Native-Sync-Quality-20261210-Receipt.json"
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "status": "MACOS_BUILD_AND_ARTIFACT_INTAKE_PASSED_RUNTIME_NOT_RUN",
+  "frozenSourceFiles": 710,
+  "build": {
+    "startedAt": "2026-12-10T17:36:22.416169+00:00",
+    "endedAt": "2026-12-10T17:39:39.883817+00:00",
+    "elapsedSeconds": 197.467648,
+    "toolchain": "Xcode 27.0\nBuild version 27A266a",
+    "destination": "macOS arm64",
+    "configuration": "Debug",
+    "qaBundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "marketingVersion": "1.5.2",
+    "buildVersion": "2026120702",
+    "distributedBinary": false,
+    "outerJobs": 1,
+    "sourceMismatches": [],
+    "exitCode": 0,
+    "appAndExtensions": 5,
+    "signatureChecks": "codesign --verify --deep --strict, app plus Widgets/Share/QuickLook/Thumbnail",
+    "resources": [
+      "NotebookKit_NotebookKit.bundle",
+      "SwiftMath_SwiftMath.bundle"
+    ],
+    "localizations": [
+      "NotebookKit_NotebookKit.bundle/Contents/Resources/he.lproj",
+      "NotebookKit_NotebookKit.bundle/Contents/Resources/en.lproj"
+    ],
+    "generatedFrameworkAppIntents": "Embedded bytes match generated inputs",
+    "resultSHA256": "2ced13b5a0422bab56031389acd8b88bcb4e020eea04a8bf834a61f98c123c72",
+    "logSHA256": "4f7bd0be753fb1f6c2cc35dff5afbe98d08cd5b71112a3e819cec77bd40696cc",
+    "artifactChecksSHA256": "26850bfe65578c75c6572674984f1051b4bf091d9e822f4156bff7cd8094769c",
+    "appFilesSHA256": "d7e3389b9216659582501990ac5bc15b3728dec894f9a9d5693508668a613210",
+    "command": [
+      "/Users/m1/.local/bin/mac-storage",
+      "build",
+      "--workspace",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+      "--project",
+      "Notebook",
+      "--profile",
+      "macos-qa-bundle-d2f85ca0",
+      "--dependency-file",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "--need-gib",
+      "3.3125",
+      "--margin-gib",
+      "4",
+      "--",
+      "-project",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj",
+      "-scheme",
+      "Notebook",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "platform=macOS",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-skipPackageUpdates",
+      "-jobs",
+      "1",
+      "-resultBundlePath",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-macos-qa-build-01/result.xcresult",
+      "-showBuildTimingSummary",
+      "NOTEBOOK_BUNDLE_IDENTIFIER=com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+      "build"
+    ]
+  },
+  "resources": {
+    "sampleCount": 62,
+    "peakAttributedRSSBytes": 910704640,
+    "peakOwnedProcessGroupRSSBytes": 219856896,
+    "monitoringGaps": 0,
+    "observedKernelPressureLevel": 1,
+    "observedSwapUsedBytes": 0,
+    "monitoredOwnRSSLimitBytes": 1610612736,
+    "limitation": "Observed own process group plus runner and unique source/cache compiler paths; excludes unidentifiable shared-service RSS. This is a sampled stop policy, not an OS allocation guarantee. Outer jobs1 does not override every inner Swift driver's concurrency.",
+    "ownNewDiskForecastBytes": 3556769792,
+    "wallBoundSeconds": 1500
+  },
+  "closure": {
+    "receiptSHA256": "83683cac6f7b37d9d230b4bcaf9dd94c0a213f39f587dc3e4b46d03237e75647",
+    "at": "2026-12-10T17:41:53.045794+00:00",
+    "observedOwnedPIDs": 45,
+    "pairedSamplesSeconds": 5,
+    "allObservedOwnedOrSourceAttributedProcessesAbsent": true,
+    "locks": [
+      "source operation",
+      "managed workspace",
+      "package7395"
+    ],
+    "allLocksFree": true,
+    "managedLeaseFinishedExitCode": 0
+  },
+  "appPackage": {
+    "archiveFilename": "notebook-macos-qa-f0b1de97-d2f85ca0.tar.gz",
+    "archiveBytes": 28610428,
+    "archiveSHA256": "108a9f1835443fbdb9c5050ad7d92a6c28052d17499ef9e0dc167d2392763b5b",
+    "manifestSHA256": "3058804e74bfa872b7579bd2d96bec4249f47a82f70a0d99b8d5b41f2fa141a8",
+    "appFiles": 131,
+    "appSymlinks": 3,
+    "appLogicalBytes": 79074942,
+    "payloadLogicalBytes": 79333809,
+    "payloadEntries": 226,
+    "fullSourceOrCacheIncluded": false,
+    "mac2FreshRestoreReceiptSHA256": "cdde4cac369c3597e29e2ea4340cee68fa7bde24f14102f479e45b9ebd5bdd04",
+    "mac1IntakeReceiptSHA256": "709bb776fab3942d4be8079417e16742f44221f76ec0264e58ab17198f477b31",
+    "metadataComparisons": [
+      "SHA256",
+      "size",
+      "mode",
+      "mtimeNs",
+      "uid",
+      "gid",
+      "symlinkTarget",
+      "xattrs",
+      "PAXHeaderMetadata"
+    ],
+    "deepStrictCodesignAfterBothRestores": true,
+    "Mac1AppPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-from-mac2-01/verified/Notebook.app"
+  },
+  "appIntents": {
+    "actualBundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "metadataSHA256": "a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80",
+    "receiptSHA256": "f0bd5f39651f47c373dbb3fc6ff0101b70af29e75b6b9f9dda179a298cc9c9c3",
+    "identifier": "AppleNotesSyncIntent",
+    "fullyQualifiedTypeName": "Notebook.AppleNotesSyncIntent",
+    "parameters": [
+      "action (required)",
+      "files (optional)",
+      "payload (optional)"
+    ],
+    "runtimeDiscovery": "NOT_RUN"
+  },
+  "configuration": {
+    "receiptSHA256": "bdc9c89e85062c7473101d4740087dc82cc5f1bf9c389b06db1add1810c52564",
+    "executionReceiptSHA256": "d3933c73001b10364c1658b1a7d15ba2970b9858a3b5eac9c2e83b11cf0974df",
+    "at": "2026-12-10T17:50:12.915182+00:00",
+    "configurationUUID": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "typedConfiguration": "NSData containing JSON",
+    "automatically": false,
+    "direction": "importOnly",
+    "batchSize": 1,
+    "library": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/library",
+    "ledger": "/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "managedDestination": "/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes",
+    "initialQADomainLibraryLedgerAbsent": true,
+    "originalProductPreferencesTouched": false,
+    "appLaunched": false,
+    "shortcutExecuted": false,
+    "setupHelperSHA256": "88e7b635bcf217389b3bd7e1409e3608ccbe6c58c2aff462b1419a951b43f703"
+  },
+  "preservedPreparationFailures": [
+    {
+      "scope": "Artifact packaging attempt01",
+      "outcome": "FAILED before archive creation",
+      "cause": "This native Python os module lacks listxattr; preserved receipt, then used standard /usr/bin/xattr -s/-p/-x. Product bytes unchanged."
+    },
+    {
+      "scope": "Typed defaults setup attempt01",
+      "outcome": "Safely stopped before any preference/library/ledger mutation",
+      "cause": "defaults export of an absent domain returned0 with an empty dictionary. Corrected helper requires empty export plus independent defaults read exit1 for that exact missing domain, and absent data paths; preserved original packaged helper and failure."
+    }
+  ],
+  "limits": [
+    "No actual Mac GUI, multiwindow or multidocument acceptance credited by this receipt.",
+    "No Notes synchronization, Shortcut run, iCloud share, physical-device or TestFlight result credited.",
+    "Mac1 initial app launch remains with notes_sync after its resource gate and exact scoped workflow guard.",
+    "Never invoke app Sync Now/Resume/recovery-resume during this QA: source routes a fixed shipping shortcut name.",
+    "All existing native01 failure/native02 PASS10/iOS BFT/UI01-03 receipts remain authoritative; no accepted component soak evidence rerun."
+  ],
+  "paths": {
+    "mac2Evidence": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/app-macos-qa-build-01",
+    "mac2Package": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01",
+    "mac1Intake": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-from-mac2-01"
+  },
+  "encryptedArchive": "PENDING new Mac QA evidence archive (earlier native/iOS/UI archives are separate, already restored by root)",
+  "dependencies": {
+    "receiptSHA256": "57651de8e0759413758c5b5d7f6aa066cb2bc1eb4cec043fafcbd0c285ae4eaa",
+    "resolvedFileSHA256": "b72ff2f3099c6b4b8ace60565deaa68753fa6a30a8449c8c474a549f9ca56732",
+    "actualCheckouts": [
+      {
+        "checkout": "SwiftMath",
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7"
+      },
+      {
+        "checkout": "SwiftSoup",
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015"
+      },
+      {
+        "checkout": "beautiful-mermaid-swift",
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec"
+      },
+      {
+        "checkout": "elk-swift",
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0"
+      },
+      {
+        "checkout": "iTorahShortcutsKit",
+        "revision": "927141c25475f99a0f2a5e1b4e2318005bc99fa1"
+      }
+    ],
+    "allFiveExact": true
+  },
+  "transferPhysicalClosure": {
+    "mac1": {
+      "receiptSHA256": "112fea8ecea21f9f1fa6be5b1f189ba7d8f5be889a5edb1594cd4a758b5dd0bb",
+      "at": "2026-12-10T17:56:31.306753+00:00",
+      "owner": "/root/native_quality",
+      "phase": "App-only packaging/transfer/intake/typed-config setup, no GUI",
+      "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "status": "PHYSICALLY_CLOSED",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "samples": [
+        {
+          "at": "2026-12-10T17:56:26.056745+00:00",
+          "matchingOwnedTransferPackOrSetupProcesses": [],
+          "archiveStatusReadersObserved": []
+        },
+        {
+          "at": "2026-12-10T17:56:31.298302+00:00",
+          "matchingOwnedTransferPackOrSetupProcesses": [],
+          "archiveStatusReadersObserved": []
+        }
+      ],
+      "ownedPhaseNoRemainingProcessReferences": true,
+      "phaseHeldNoPersistentFileLock": true,
+      "footprintLogicalRegularBytes": 108118143,
+      "footprintAllocatedAllEntryBytes": 108511232,
+      "originalNewDiskForecastBytes": 225258748,
+      "withinOwnDiskForecast": true,
+      "freeBytesAfter": 14288949248,
+      "GUIOwner": "/root/notes_sync on Mac1; /root/shortcuts_live finite slice on Mac2",
+      "appRuntimeOwnershipNotMine": true,
+      "noOwnerWideIdleClaim": true,
+      "existingPayloadsRetained": true
+    },
+    "mac2": {
+      "receiptSHA256": "b3886904654ca2e62ff629e790f3c6f0ea20a24272630da11bfa10b48c4d5975",
+      "at": "2026-12-10T17:56:23.273589+00:00",
+      "owner": "/root/native_quality",
+      "phase": "App-only packaging/transfer/intake/typed-config setup, no GUI",
+      "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "status": "PHYSICALLY_CLOSED",
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "samples": [
+        {
+          "at": "2026-12-10T17:56:18.024245+00:00",
+          "matchingOwnedTransferPackOrSetupProcesses": [],
+          "archiveStatusReadersObserved": []
+        },
+        {
+          "at": "2026-12-10T17:56:23.260194+00:00",
+          "matchingOwnedTransferPackOrSetupProcesses": [],
+          "archiveStatusReadersObserved": []
+        }
+      ],
+      "ownedPhaseNoRemainingProcessReferences": true,
+      "phaseHeldNoPersistentFileLock": true,
+      "footprintLogicalRegularBytes": 108369552,
+      "footprintAllocatedAllEntryBytes": 108781568,
+      "originalNewDiskForecastBytes": 225258748,
+      "withinOwnDiskForecast": true,
+      "freeBytesAfter": 33808601088,
+      "GUIOwner": "/root/notes_sync on Mac1; /root/shortcuts_live finite slice on Mac2",
+      "appRuntimeOwnershipNotMine": true,
+      "noOwnerWideIdleClaim": true,
+      "existingPayloadsRetained": true
+    }
+  }
+}

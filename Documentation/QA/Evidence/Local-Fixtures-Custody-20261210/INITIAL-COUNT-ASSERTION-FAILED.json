@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-10T17:58:38.444884+00:00",
+  "controllerPID": 36603,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "source": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/fixture-custody-mac2-01/notebook-local-fixtures-d2f85ca0-01.tar.gz",
+  "sourceSHA256": "d99af0d39b0d373430a5e6921d597906fb9a7e32d0d7afc8b76608ef7ec10810",
+  "sourceBytes": 35152530,
+  "scope": {
+    "newBytes": 134217728,
+    "rssForecastBytes": 268435456,
+    "maximumSeconds": 570
+  },
+  "remote": "evidence/notebook-hebrew/local-fixtures-d2f85ca0-01/notebook-local-fixtures-d2f85ca0-01.tar.gz",
+  "phases": [
+    {
+      "label": "put",
+      "gate": {
+        "at": "2026-12-10T17:58:38.467675+00:00",
+        "freeBytes": 33486196736,
+        "pressure": 1
+      },
+      "startedAt": "2026-12-10T17:58:38.467693+00:00",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "notebook-hebrew/local-fixtures-d2f85ca0-01",
+        "--source",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/fixture-custody-mac2-01/notebook-local-fixtures-d2f85ca0-01.tar.gz"
+      ],
+      "pid": 36606,
+      "pgid": 36606,
+      "endedAt": "2026-12-10T17:58:51.016753+00:00",
+      "returncode": 0,
+      "peakObservedOwnRSSBytes": 150929408,
+      "observationTimeouts": 0,
+      "stdoutSHA256": "626904c61ed876bf8cec6856645da01e6b27bc96c0c752fff62770ba6f22c297",
+      "stderrSHA256": "5628cd0dff997b07adf914a2a3c1fe48305f0c43327f5817533a0d43f9829227",
+      "groupClosedTwice": [
+        {
+          "at": "2026-12-10T17:58:51.051788+00:00",
+          "rows": []
+        },
+        {
+          "at": "2026-12-10T17:58:52.237963+00:00",
+          "rows": []
+        }
+      ]
+    },
+    {
+      "label": "get",
+      "gate": {
+        "at": "2026-12-10T17:58:53.411264+00:00",
+        "freeBytes": 33495420928,
+        "pressure": 1
+      },
+      "startedAt": "2026-12-10T17:58:53.411360+00:00",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "get",
+        "--remote",
+        "evidence/notebook-hebrew/local-fixtures-d2f85ca0-01/notebook-local-fixtures-d2f85ca0-01.tar.gz",
+        "--sha256",
+        "d99af0d39b0d373430a5e6921d597906fb9a7e32d0d7afc8b76608ef7ec10810",
+        "--dest",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/fixture-custody-mac2-01/fresh-download/notebook-local-fixtures-d2f85ca0-01.tar.gz"
+      ],
+      "pid": 36677,
+      "pgid": 36677,
+      "endedAt": "2026-12-10T17:58:59.207311+00:00",
+      "returncode": 0,
+      "peakObservedOwnRSSBytes": 111165440,
+      "observationTimeouts": 0,
+      "stdoutSHA256": "a443a5858459d3b5a23815352880f68aadcc008bbfdb79ac97014ed2697360e5",
+      "stderrSHA256": "80c7a9653176aaff6d983882de0b6fd71347c02d32ca80ba87d670239ea93261",
+      "groupClosedTwice": [
+        {
+          "at": "2026-12-10T17:58:59.258248+00:00",
+          "rows": []
+        },
+        {
+          "at": "2026-12-10T17:59:00.462368+00:00",
+          "rows": []
+        }
+      ]
+    }
+  ],
+  "acceptance": "archive custody only; Notebook/PDFKit runtime NOT_RUN",
+  "status": "FAILED",
+  "error": "AssertionError: ",
+  "endedAt": "2026-12-10T17:59:01.996926+00:00",
+  "elapsedSeconds": 23.552,
+  "helperGroups": [
+    36606,
+    36677
+  ]
+}

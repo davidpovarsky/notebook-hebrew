@@ -16,14 +16,17 @@ public struct NotesSyncViewState: Codable, Hashable, Sendable {
     public var errorCode: String?
     /// Optional so installed activities and cached progress from older builds still decode.
     public var cancelRequested: Bool?
+    /// Optional for activities created before cooperative pause was displayed.
+    public var pauseRequested: Bool?
 
     public init(sessionID: String, batchID: String?, leaseEpoch: Int, phase: String, committedCount: Int,
                 totalCount: Int?, batchNumber: Int, updatedAt: Date, canResume: Bool, errorCode: String?,
-                cancelRequested: Bool? = nil) {
+                cancelRequested: Bool? = nil, pauseRequested: Bool? = nil) {
         self.sessionID = sessionID; self.batchID = batchID; self.leaseEpoch = leaseEpoch; self.phase = phase
         self.committedCount = max(0, committedCount); self.totalCount = totalCount.map { max(0, $0) }
         self.batchNumber = max(0, batchNumber); self.updatedAt = updatedAt
         self.canResume = canResume; self.errorCode = errorCode; self.cancelRequested = cancelRequested
+        self.pauseRequested = pauseRequested
     }
 
     /// Control identity and displayed values must bypass heartbeat throttling.
@@ -38,6 +41,14 @@ public struct NotesSyncViewState: Codable, Hashable, Sendable {
 
     public var isWriting: Bool { cancelRequested == true || ["discovering", "exporting", "committing", "stale"].contains(phase) }
     public var isTerminal: Bool { ["completed", "cancelled"].contains(phase) }
+    public var canPause: Bool {
+        cancelRequested != true && pauseRequested != true
+            && ["discovering", "exporting", "committing", "acknowledged", "waitingNext", "stale"].contains(phase)
+    }
+    public var canCancel: Bool {
+        cancelRequested != true
+            && ["discovering", "exporting", "committing", "acknowledged", "waitingNext", "paused", "stale", "blocked", "retryableFailure"].contains(phase)
+    }
     public var staleDeadline: Date? { isWriting && !isTerminal ? updatedAt.addingTimeInterval(90) : nil }
     public var isStale: Bool { phase == "stale" || staleDeadline.map { Date() >= $0 } == true }
     public var fraction: Double? {
@@ -46,6 +57,7 @@ public struct NotesSyncViewState: Codable, Hashable, Sendable {
     }
     public var statusTitle: String {
         if cancelRequested == true { return Self.text("Cancellation requested") }
+        if pauseRequested == true && phase != "paused" && !isTerminal { return Self.text("Pause requested") }
         switch phase {
         case "discovering": return Self.text("Finding notes…")
         case "exporting": return Self.text("Exporting this batch…")
@@ -99,6 +111,44 @@ public struct ResumeNotesSyncIntent: LiveActivityIntent {
     @MainActor public func perform() async throws -> some IntentResult {
         guard let resume = Self.resume else { throw NotesSyncResumeError.openNotebook }
         try await resume(sessionID, leaseEpoch)
+        return .result()
+    }
+}
+
+/// Pause is cooperative: the current export/commit retains its claim until ACK.
+public struct PauseNotesSyncIntent: LiveActivityIntent {
+    public static let title: LocalizedStringResource = "Pause note sync"
+    public static let supportedModes: IntentModes = .background
+    public static let isDiscoverable = false
+
+    @Parameter(title: "Sync session") public var sessionID: String
+    @Parameter(title: "Sync generation") public var leaseEpoch: Int
+    @MainActor public static var pause: (@MainActor @Sendable (String, Int) async throws -> Void)?
+
+    public init() {}
+    public init(sessionID: String, leaseEpoch: Int) { self.sessionID = sessionID; self.leaseEpoch = leaseEpoch }
+    @MainActor public func perform() async throws -> some IntentResult {
+        guard let pause = Self.pause else { throw NotesSyncResumeError.openNotebook }
+        try await pause(sessionID, leaseEpoch)
+        return .result()
+    }
+}
+
+/// This requests cancellation; it never asserts that an uncertain external run ended.
+public struct CancelNotesSyncIntent: LiveActivityIntent {
+    public static let title: LocalizedStringResource = "Cancel sync"
+    public static let supportedModes: IntentModes = .background
+    public static let isDiscoverable = false
+
+    @Parameter(title: "Sync session") public var sessionID: String
+    @Parameter(title: "Sync generation") public var leaseEpoch: Int
+    @MainActor public static var cancel: (@MainActor @Sendable (String, Int) async throws -> Void)?
+
+    public init() {}
+    public init(sessionID: String, leaseEpoch: Int) { self.sessionID = sessionID; self.leaseEpoch = leaseEpoch }
+    @MainActor public func perform() async throws -> some IntentResult {
+        guard let cancel = Self.cancel else { throw NotesSyncResumeError.openNotebook }
+        try await cancel(sessionID, leaseEpoch)
         return .result()
     }
 }
