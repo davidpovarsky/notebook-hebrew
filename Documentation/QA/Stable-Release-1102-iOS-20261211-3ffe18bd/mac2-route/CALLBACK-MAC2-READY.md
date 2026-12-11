@@ -29,3 +29,7 @@ Conditional qualification retains original v9 no-build route only after NEW comp
 CALLBACK-MAC2-REBIND.diff contains the full delta. Host/path/donor and receipt bindings change. The Mac1 shared-cache exception is removed in favor of original fresh12-tree copying. verify_owned_inputs adds only actual Mac2 source/historical-transfer receipt binding. Inverse checks prove the original copy body and validator; all other listed observer/build/artifact/native methods remain byte-exact.
 
 Fresh admission must bind product import PASS/FULL,export FULL,GCP natural terminal and both accepted manifest hashes. Source57/test hashes remain immutable. Actual transfer/current managed keys/BFT/native results are not inferred. Sample grants remain false. Stage/build/native each awaits its own finite allocation.
+
+## Current anticipated historical-product destination
+
+The current build, conditional qualification and native plans now point to inputs/preserved-ios-products-03/accepted-products and its matching result/physical paths. CALLBACK-DESTINATION03-REBIND.json is the latest dependent-hash map; the earlier host rebind proof remains historical. This is an anticipated destination only. Transfer03 PASS, both host physical returns and GCP natural terminal must actually exist before the admission binds them. The two callbacks still compile source57f8 and preserve their original selectors, assertions, bounds and fresh-device policy; historical f0 products do not confer1102 UI acceptance.
