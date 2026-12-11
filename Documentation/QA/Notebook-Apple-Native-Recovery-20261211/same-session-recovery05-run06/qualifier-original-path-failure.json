@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_18d6d68fff5c4773b5411baaf10b2638/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_18d6d68fff5c4773b5411baaf10b2638/script.py\\\", line 48, in <module>\\n    run=json.loads((E/'RUN-RESULT.json').read_text());cli=(E/'CLI-OUTPUT.txt').read_bytes();returned=json.loads(cli)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\\\", line 1249, in read_bytes\\n    with self.open(mode='rb') as f:\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\\\", line 1242, in open\\n    return io.open(self, mode, buffering, encoding, errors, newline,\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\\\", line 1110, in _opener\\n    return self._accessor.open(self, flags, mode)\\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-run-06/CLI-OUTPUT.txt'\",\"duration\":10.8,\"returncode\":1,\"hub_request_id\":\"hreq_d77338f09a344916\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_18d6d68fff5c4773b5411baaf10b2638/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_18d6d68fff5c4773b5411baaf10b2638/script.py\", line 48, in <module>\n    run=json.loads((E/'RUN-RESULT.json').read_text());cli=(E/'CLI-OUTPUT.txt').read_bytes();returned=json.loads(cli)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1249, in read_bytes\n    with self.open(mode='rb') as f:\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1242, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1110, in _opener\n    return self._accessor.open(self, flags, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-run-06/CLI-OUTPUT.txt'",
+    "duration": 10.8,
+    "returncode": 1,
+    "hub_request_id": "hreq_d77338f09a344916"
+  },
+  "isError": false
+}
