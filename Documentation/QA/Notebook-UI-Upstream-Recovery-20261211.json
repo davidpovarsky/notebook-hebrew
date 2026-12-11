@@ -1,0 +1,116 @@
+{
+  "schema": "NotebookUpstreamRecoveryAudit.v1",
+  "recoveredOn": "2026-12-11",
+  "conversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+  "workerAgent": "agent-b9056924491c4923bd4bce8bb5423d1d",
+  "asanaTask": "1221127777563746",
+  "upstreamMain": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+  "forkMirror": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+  "product": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+  "productContainsUpstreamMain": {
+    "command": "git merge-base --is-ancestor 705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81 8cd13b0615b518b6c94afe83f7ff478a07c76187",
+    "returnCode": 0
+  },
+  "branches": [
+    {
+      "name": "backup/bug-fixes-with-78",
+      "sha": "7a4f721882fc5237ac98514ca01fb727cc7649d3",
+      "status": "diverged",
+      "ahead_by": 6,
+      "behind_by": 131,
+      "merge_base_commit": {
+        "sha": "faa4aae32197201ef45b79f3109eacf908ff31c4",
+        "url": "https://api.github.com/repos/lukaskaibel/notebook/commits/faa4aae32197201ef45b79f3109eacf908ff31c4",
+        "html_url": "https://github.com/lukaskaibel/notebook/commit/faa4aae32197201ef45b79f3109eacf908ff31c4"
+      }
+    },
+    {
+      "name": "claude/app-store-1-0-blockers-524680",
+      "sha": "800e9b356ab2ce56c5ef81910b66b2a0ef85e5ec",
+      "status": "diverged",
+      "ahead_by": 16,
+      "behind_by": 127,
+      "merge_base_commit": {
+        "sha": "cb2499f66e521a66c07d87d1cdc37ca7148c6ad2",
+        "url": "https://api.github.com/repos/lukaskaibel/notebook/commits/cb2499f66e521a66c07d87d1cdc37ca7148c6ad2",
+        "html_url": "https://github.com/lukaskaibel/notebook/commit/cb2499f66e521a66c07d87d1cdc37ca7148c6ad2"
+      }
+    },
+    {
+      "name": "claude/quick-look-bookmarks-prototype",
+      "sha": "78da515f921673bc23048e56337f7c749171d1b2",
+      "status": "diverged",
+      "ahead_by": 1,
+      "behind_by": 48,
+      "merge_base_commit": {
+        "sha": "753d95a34d6ddd06e486e4f89addea743251cced",
+        "url": "https://api.github.com/repos/lukaskaibel/notebook/commits/753d95a34d6ddd06e486e4f89addea743251cced",
+        "html_url": "https://github.com/lukaskaibel/notebook/commit/753d95a34d6ddd06e486e4f89addea743251cced"
+      }
+    },
+    {
+      "name": "claude/widget-and-controls",
+      "sha": "3475a6c656a3f0dad284bc1bff3b13d38d436cbc",
+      "status": "diverged",
+      "ahead_by": 2,
+      "behind_by": 122,
+      "merge_base_commit": {
+        "sha": "5cd2354bfa5c3d58b4c409e6dbef868c94bb961a",
+        "url": "https://api.github.com/repos/lukaskaibel/notebook/commits/5cd2354bfa5c3d58b4c409e6dbef868c94bb961a",
+        "html_url": "https://github.com/lukaskaibel/notebook/commit/5cd2354bfa5c3d58b4c409e6dbef868c94bb961a"
+      }
+    },
+    {
+      "name": "main",
+      "sha": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+      "status": "current_main"
+    }
+  ],
+  "acceptedChanges": [
+    {
+      "pr": 139,
+      "sha": "cb2499f66e521a66c07d87d1cdc37ca7148c6ad2",
+      "decision": "Accepted fixes present; backup #78 save path explicitly removed by maintainer due to quit hangs/data loss/resurrected files; preserve rejected branch only as history."
+    },
+    {
+      "pr": 141,
+      "sha": "2784ddf2618a4ded2ed3cf9ad0cee5405f483181",
+      "decision": "Store/privacy/folder-access implementation merged and present."
+    },
+    {
+      "pr": 154,
+      "sha": "ede1a238f543a90849ac74b9b01b5737e9c093eb",
+      "decision": "Widgets/control implementation merged and present."
+    },
+    {
+      "pr": 327,
+      "sha": "a591f1c83b8966900c5994f8ea31264a9ac6a26a",
+      "decision": "Production QuickLook access supersedes prototype; preserve approved bookmark access."
+    }
+  ],
+  "openContribution": {
+    "pr": 425,
+    "head": "c9d4d4f3c534e844fb8fc74be780e39aeb685042",
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": false,
+    "commentReviewEntries": 0,
+    "nativeEvidence": "REUSE_ACCEPTED_3_CONSECUTIVE_REMINDER_CASES"
+  },
+  "maintainerGates": {
+    "issue417": "WAIT_FOR_LUKAS_REPLY_BEFORE_PR",
+    "issues418_420": "SMALL_SEQUENTIAL_SEPARATELY_AGREED",
+    "issue421": "UPSTREAM_IPHONE_SHORTCUT_DISCOVERY_PRO02",
+    "issue170": "AGREEMENT_BEFORE_IMPORT_PROGRESS_CANCEL_CONTRIBUTION",
+    "issue153": "BACKLOG",
+    "forkOnly": [
+      "complete localization",
+      "two-way Apple Notes synchronization"
+    ]
+  },
+  "nativeProductAcceptance": "NOT_CLAIMED_BY_THIS_UPSTREAM_AUDIT",
+  "newUpstreamMessagesSent": 0,
+  "finalProductMerges": 0,
+  "testFlightUploads": 0
+}
