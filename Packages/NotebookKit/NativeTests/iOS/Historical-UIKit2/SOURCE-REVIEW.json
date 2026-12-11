@@ -1,0 +1,47 @@
+{
+  "schema": "notebook-editor-uikit-independent-source-review/1",
+  "at": "2026-12-11T04:43:09.020175+00:00",
+  "reviewer": "agent-b9056924491c4923bd4bce8bb5423d1d",
+  "reviewTask": "/root/ui_upstream",
+  "authorTask": "/root/editor_ud_recovery",
+  "worktree": "/mnt/development/projects/notebook-editor-uikit-5d1c1ec6",
+  "base": "0b072137adeb8a84086be6bdcc3a9746985e40a6",
+  "decision": "ACCEPTED_SOURCE_ONLY_CONDITIONAL_NATIVE",
+  "filesSHA256": {
+    "NotebookEditorSDKNativeHost.swift": "efad1f35e7760a8712eb36582f50d3326930c4a56f5dd89631853702cdea83b5",
+    "README.md": "7e638898cee4cf7219e482eae3adb7a66311934c5c81ec4cce0c9695656db01b",
+    "INPUTS.json": "01e37bbc044d78d6b5b14c85c0f5aefb3b82c41a3690092c81e8dc5381fd5d10",
+    "EditorSDKUIKitHostIdentityTests.swift": "f4cc80af54a15d2fae35765385ba97a6231d9cd24eb92f1bf260e4ccfc9fe308",
+    "NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj": "196edabc6957c5da33d6ecf391838e1dde7fd947947a8372cd4de051a566ee2b",
+    "NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKNativeHost.xcscheme": "675da2977a2527db7675e73b964089f40e2a51e34b734eae34870321d0ef9cc3",
+    "NotebookEditorSDKNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
+  },
+  "unchangedProductSource": true,
+  "matchingExistingFourPinLocks": [
+    {
+      "path": "Packages/NotebookKit/Package.resolved",
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
+    }
+  ],
+  "findings": [
+    "Observed holder replacement at one SwiftUI position exercises original NotebookEditorView.id(ObjectIdentifier(session)); caller adds no id/root replacement/native insertion workaround.",
+    "Original NoteEditorHost/EditorContainer.claim moves retained controller views; tests require both new-window membership and prior view detachment plus exact retained UIView/loadCount/draft/selection.",
+    "UIKit MarkdownTextView.undoManager returns each controller's stored undoStack. Distinct manager assertions and cross-session undo/redo expectations are supported by original source, not assumed window-manager separation.",
+    "Original UTF16 source selection and UITextView.insertText/delegate path are used. The throwing in-memory storage boundary counts create/save attempts; this is not NoteDocument/CAS or physical-device acceptance.",
+    "Host owns an actual foreground UIWindowScene/key window; original native first responder required before edits. Teardown closes only test windows and restores the prior same-scene key window.",
+    "PBX local package ../.. resolves NotebookKit; host and test link its original dynamic product, host embeds it, test has exact TEST_HOST/BUNDLE_LOADER and target dependency; shared scheme binds those IDs with no skipped tests or parallel test execution.",
+    "Original resources script and four pinned dependencies are retained; original host resource-phase sandbox setting is copied unchanged. No runtime, provider or source implementation changed."
+  ],
+  "execution": {
+    "testsRun": 0,
+    "macActions": 0,
+    "swiftOrXcodeCompiled": false,
+    "nativeCasesAccepted": 0,
+    "authorWorktreeMutated": false
+  },
+  "remaining": [
+    "Actual Xcode27 compile of new target and XCTest actor/API declarations",
+    "Actual two foreground UIKit cases on owned simulator with original native/resource guards",
+    "No claim for physical-device, persistence/CAS, broader UI or prior macOS rerun"
+  ]
+}
