@@ -1,0 +1,7 @@
+{
+  "atUTC": "2026-12-11T07:40:10.260370+00:00",
+  "error": "AssertionError({'pid': None, 'exitCode': None, 'timedOut': False, 'notLaunched': 'remaining deadline budget', 'stdout': '', 'stderr': ''})",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-recoveredbatch-02/RUNNER.py\", line 310, in main\n    rows=processes()\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-recoveredbatch-02/RUNNER.py\", line 97, in processes\n    text = checked(['/bin/ps', '-axo', 'pid=,ppid=,pgid=,rss=,lstart=,args='])\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-recoveredbatch-02/RUNNER.py\", line 92, in checked\n    assert result['exitCode'] == 0 and not result['timedOut'], result\nAssertionError: {'pid': None, 'exitCode': None, 'timedOut': False, 'notLaunched': 'remaining deadline budget', 'stdout': '', 'stderr': ''}\n",
+  "dispatched": true,
+  "noErrorSuppressionOrRetry": true
+}
