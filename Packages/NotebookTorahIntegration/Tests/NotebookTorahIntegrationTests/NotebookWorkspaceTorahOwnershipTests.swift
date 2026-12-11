@@ -580,7 +580,11 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
                     XCTFail("The mounted native root must capture its own editor")
                     return
                 }
-                XCTAssertNoThrow(try binding.validate())
+                do {
+                    try binding.validate()
+                } catch {
+                    XCTFail("The mounted native root binding must validate: \(error)")
+                }
                 capturedWorkspace = owner
                 capturedScope = origin
                 binding.invalidate()
