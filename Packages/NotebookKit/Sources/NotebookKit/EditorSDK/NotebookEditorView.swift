@@ -14,7 +14,7 @@ public struct NotebookEditorView: View {
     public var body: some View {
         nativeEditor
             .allowsHitTesting(!session.hasPendingRecovery && !session.isClosedForRecovery
-                              && !session.isEditingAuthorityRevoked)
+                              && !session.isEditingAuthorityRevoked && !session.isDraftCheckpointFrozen)
             .toolbar {
                 if showsToolbar {
                     ToolbarItemGroup(placement: .automatic) {
@@ -129,7 +129,7 @@ public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
         .onChange(of: reference) { _, _ in activation = nil }
     }
     private var matchesDocument: Bool {
-        guard !session.isEditingAuthorityRevoked, !session.hasPendingRecovery,
+        guard !session.isEditingAuthorityRevoked, !session.hasPendingRecovery, !session.isDraftCheckpointFrozen,
               !session.isClosedForRecovery, let document = session.document else { return false }
         return NotebookEditorSession.exactText(document.documentID, reference.documentID)
             && NotebookEditorSession.exactText(document.projectionID, reference.projectionID)
