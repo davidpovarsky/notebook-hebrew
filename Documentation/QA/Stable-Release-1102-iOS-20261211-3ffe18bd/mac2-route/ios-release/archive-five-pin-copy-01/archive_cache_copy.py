@@ -196,7 +196,7 @@ try:
     hw=int(probe("physical-memory",["/usr/sbin/sysctl","-n","hw.memsize"],3))
     needdisk=plan["newDiskForecastBytes"]+ad["operatingDiskMarginBytes"]+ad["peerAdditionalBudgetBytes"]
     needram=plan["ownRAMForecastBytes"]+ad["operatingRAMMarginBytes"]+ad["peerAdditionalRAMBytes"]
-    assert fresh["available"] and fresh["pressure"]!=4
+    assert fresh["available"] and fresh["pressure"]<4
     assert shutil.disk_usage(src).free>needdisk and hw*fresh["freePercent"]/100>=needram
     census=probe("producer-census",["/bin/ps","-axo","pid=,comm="],3).decode().splitlines()
     producer_names={"xcodebuild","swift-frontend","swiftc","clang","xctest"}
