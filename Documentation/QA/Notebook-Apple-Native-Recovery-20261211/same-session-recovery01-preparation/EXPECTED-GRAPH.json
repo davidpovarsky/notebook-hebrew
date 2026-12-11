@@ -1,0 +1,64 @@
+{
+  "WFQuickActionSurfaces": [],
+  "WFWorkflowClientVersion": "5114.0.8.3",
+  "WFWorkflowHasOutputFallback": false,
+  "WFWorkflowHasShortcutInputVariables": false,
+  "WFWorkflowIcon": {
+    "WFWorkflowIconGlyphNumber": 61440,
+    "WFWorkflowIconStartColor": 4282601983
+  },
+  "WFWorkflowImportQuestions": [],
+  "WFWorkflowInputContentItemClasses": [],
+  "WFWorkflowMinimumClientVersion": 1113,
+  "WFWorkflowMinimumClientVersionString": "1113",
+  "WFWorkflowName": "Notebook QA edd324e7 recover session6D04 v1",
+  "WFWorkflowOutputContentItemClasses": [
+    "WFStringContentItem"
+  ],
+  "WFWorkflowTriggers": [],
+  "WFWorkflowTypes": [],
+  "WFWorkflowActions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.nothing",
+      "WFWorkflowActionParameters": {
+        "UUID": "43868A60-15C0-551C-BD8B-24D86F95680B"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+      "WFWorkflowActionParameters": {
+        "AppIntentDescriptor": {
+          "ActionRequiresAppInstallation": true,
+          "AppIntentIdentifier": "AppleNotesSyncIntent",
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+          "Name": "Notebook Synthetic QA d2f85ca0",
+          "TeamIdentifier": "NA6HPWARQ2"
+        },
+        "OpenWhenRun": false,
+        "UUID": "EC7647E0-E160-520F-94A2-4E29579E27CB",
+        "action": "resumeSync",
+        "payload": {
+          "Value": {
+            "string": "{\"confirmedPreviousRunEnded\":true,\"leaseEpoch\":1,\"sessionID\":\"6D04AF39-6A25-4729-A2F5-E22210403E3D\"}",
+            "attachmentsByRange": {}
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+      "WFWorkflowActionParameters": {
+        "UUID": "E7E38D73-A4BC-5B99-87D6-81472C81C1B7",
+        "WFOutput": {
+          "Value": {
+            "Type": "ActionOutput",
+            "OutputUUID": "EC7647E0-E160-520F-94A2-4E29579E27CB",
+            "OutputName": "Recovered original QA session"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    }
+  ]
+}
