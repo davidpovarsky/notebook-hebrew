@@ -64,7 +64,7 @@ with NativeAX(axleft)as ax:
  app=ax.application(PID)
  try:focused=scan(ax,ax.copy(app,'AXFocusedUIElement'))
  except AssertionError as ex:focused=[{'observationError':str(ex)}]
- if globals().get('UI_REQUEST',{}).get('observeFileMenu',False):
+ if (globals().get('UI_REQUEST') or {}).get('observeFileMenu',False):
   menu=ax.copy(app,'AXMenuBar')
   matches=[n for n in ax.array(menu,'AXChildren')if txt(ax,n,'AXTitle')=='File']
   assert len(matches)==1,'Only the actual own File menu is observed'

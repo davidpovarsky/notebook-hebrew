@@ -2,7 +2,7 @@
 import pathlib,json,hashlib,datetime,os
 E=pathlib.Path(UI_EVIDENCE)
 observer=E/'OBSERVE-OWN-UI.py'
-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942'
+assert hashlib.sha256(observer.read_bytes()).hexdigest()=='bb02e73036a4be7b63b95b2fd85dc3aaeddb008c3e4dd8eea620a74f6268e00e'
 # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
 exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
 req=UI_REQUEST
