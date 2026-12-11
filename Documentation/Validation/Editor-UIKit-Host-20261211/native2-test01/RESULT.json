@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "sourceSHA": "154bdf102ab878ee8d76ac4b405a958143fb06df",
+  "providerSHA": null,
+  "phase": "test",
+  "attempt": 1,
+  "startedAt": "2026-12-11T05:49:57.968474+00:00",
+  "status": "NATIVE2_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE",
+  "oldSixAcceptanceClaim": false,
+  "globalPhysicalClosure": "NOT_CLAIMED; root postflight required",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "runnerIdentity": {
+    "pid": 82132,
+    "ppid": 1,
+    "pgid": 82132,
+    "birth": [
+      1796968197,
+      878676
+    ]
+  },
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "plan": {
+    "workspace": "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source",
+    "workspace_lock_key": "f7bdb7b3b59d19a81d4d1cfe.workspace.lock",
+    "project": "NotebookEditorSDK",
+    "profile": "ios27-Debug-EditorSDKUIKit2-5d1c1ec6",
+    "job_key": "40468b72adab42877bc28607",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "derived": "/Users/m1/caches/managed/derived/40468b72adab42877bc28607",
+    "sources": "/Users/m1/caches/managed/sources/40468b72adab42877bc28607",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+  },
+  "executedCases": 2,
+  "simulator": "25408F68-7CD7-4BD2-A6BE-7B099471A1DA",
+  "exitCode": 0,
+  "ownTestPhaseClosure": {
+    "at": "2026-12-11T05:52:22.900757+00:00",
+    "phase": "test",
+    "identity": {
+      "pid": 82637,
+      "ppid": 82132,
+      "pgid": 82637,
+      "birth": [
+        1796968247,
+        878921
+      ]
+    },
+    "pid": 82637,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 95.025960166,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "048df157e7ad3871761fc593dd63841e8ce70fbd3453d6e3f2ad3cd270d372b1"
+  },
+  "extract-summary-exit": 0,
+  "extract-tests-exit": 0,
+  "qualification": {
+    "exactCaseCount": 2,
+    "cases": [
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo()",
+        "method": "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+        "result": "Passed"
+      },
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testSamePositionReplacementMountsNewOriginalUIKitEditor()",
+        "method": "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+        "result": "Passed"
+      }
+    ],
+    "startedExactlyOnce": true,
+    "passedExactlyOnce": true,
+    "skipped": 0,
+    "unexpectedCases": [],
+    "testCaseLines": [
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo]' passed (3.752 seconds).",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSamePositionReplacementMountsNewOriginalUIKitEditor]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSamePositionReplacementMountsNewOriginalUIKitEditor]' passed (0.475 seconds)."
+    ]
+  },
+  "testLogSHA256": "048df157e7ad3871761fc593dd63841e8ce70fbd3453d6e3f2ad3cd270d372b1",
+  "shutdownExitCode": 0,
+  "shutdownPhaseClosure": {
+    "at": "2026-12-11T05:53:06.073676+00:00",
+    "phase": "shutdown",
+    "identity": {
+      "pid": 83478,
+      "ppid": 82132,
+      "pgid": 83478,
+      "birth": [
+        1796968355,
+        143186
+      ]
+    },
+    "pid": 83478,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 30.930949542000008,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "inputsUnchanged": true,
+  "endedAt": "2026-12-11T05:53:10.271735+00:00"
+}

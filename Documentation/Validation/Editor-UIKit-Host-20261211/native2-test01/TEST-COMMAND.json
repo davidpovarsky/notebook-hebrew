@@ -1,0 +1,27 @@
+{
+  "sourceSHA": "154bdf102ab878ee8d76ac4b405a958143fb06df",
+  "command": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "/Users/m1/caches/managed/derived/40468b72adab42877bc28607/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun",
+    "-destination",
+    "platform=iOS Simulator,id=25408F68-7CD7-4BD2-A6BE-7B099471A1DA",
+    "-destination-timeout",
+    "60",
+    "-parallel-testing-enabled",
+    "NO",
+    "-maximum-concurrent-test-simulator-destinations",
+    "1",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/native-uikit2-test-01/Tests.xcresult",
+    "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSamePositionReplacementMountsNewOriginalUIKitEditor",
+    "-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo"
+  ],
+  "exactInvocations": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSamePositionReplacementMountsNewOriginalUIKitEditor",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo"
+  ],
+  "expectedTests": 2,
+  "actualSceneGate": "Original unchanged UIKit fixture assertions"
+}
