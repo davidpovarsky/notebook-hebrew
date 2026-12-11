@@ -1,0 +1,21 @@
+--- UI-INPUT.py@8f8c6bb7
++++ UI-INPUT.global-focused-element.py
+@@ -52,10 +52,15 @@
+   return {'role':role,'subrole':subrole}
+  def exact_keyboard_owner():
+   assert ax.boolean(app,'AXFrontmost')
+-  focused_app=ax.copy(system,'AXFocusedApplication');assert element_pid(focused_app)==PID,'No activation bypass of another keyboard owner'
+-  focused=ax.copy(focused_app,'AXFocusedUIElement');assert element_pid(focused)==PID
++  # Global focus is mandatory even when a foreign panel does not activate its app.
++  # An error, unsupported attribute, nil element or foreign PID stops; no fallback.
++  focused=ax.copy(system,'AXFocusedUIElement')
++  assert element_pid(focused)==PID,'Global keyboard focus belongs to another application'
+   focusRole=exact_nonsecure_role(focused)
+-  return {'focusedApplicationPID':PID,'focusedElementPID':PID,'focusedElementRole':focusRole['role'],'focusedElementSubrole':focusRole['subrole']}
++  own_focused=ax.copy(app,'AXFocusedUIElement')
++  assert element_pid(own_focused)==PID and ax.f.CFEqual(focused,own_focused),'Global and own-app keyboard focus must name the same element'
++  assert exact_nonsecure_role(own_focused)==focusRole,'Focused role or subrole changed during qualification'
++  return {'focusedApplicationPID':PID,'focusedApplicationPIDSource':'AXUIElementGetPid(SystemWide.AXFocusedUIElement)','focusedElementPID':PID,'focusedElementRole':focusRole['role'],'focusedElementSubrole':focusRole['subrole'],'ownFocusedElementMatchesGlobal':True}
+  def exact_point(point,expected):
+   hit=C.c_void_p();ax.limit(system)
+   assert ax.a.AXUIElementCopyElementAtPosition(system,float(point[0]),float(point[1]),C.byref(hit))==0
