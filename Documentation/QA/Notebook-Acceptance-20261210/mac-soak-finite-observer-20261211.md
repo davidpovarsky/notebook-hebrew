@@ -1,9 +1,10 @@
 # Native two-hour soak: finite observer implementation
 
-Status: source implementation and focused Linux control tests only. No Mac
-observer, application launch, synthetic-library copy, resource reservation,
-two-hour campaign or eight/twenty-four-hour extension was executed by this
-delivery. This is QL-04-STRESS work, not an additional pre-release gate.
+Status: source implementation, focused Linux controls, and bounded actual Mac
+metadata API qualification. No Notebook observer, application launch,
+synthetic-library copy, two-hour campaign or eight/twenty-four-hour extension
+was executed by this delivery. This is QL-04-STRESS work, not an additional
+pre-release gate.
 
 ## Existing work retained
 
@@ -28,7 +29,10 @@ scenario are not edited or relabeled as a soak.
 including a 60-second closure reserve. The two-hour campaign requires 7,200
 observed seconds in a 7,440-second campaign envelope, with the original
 180-second initial startup allowance. Both UTC and monotonic boundaries are
-recorded; a wall-clock correction cannot extend the monotonic envelope.
+recorded; a wall-clock correction cannot extend the monotonic envelope. All
+persisted timestamps and cross-observer deadlines use the common boot epoch
+from POSIX `clock_gettime_ns(CLOCK_MONOTONIC)`. The unchanged helper's local
+operation deadlines continue to use its original local `time.monotonic()`.
 
 Every five observed minutes, a burst performs twenty meaningful native actions:
 open/edit/save four actual documents, open and navigate one PDF, reopen and
@@ -46,8 +50,42 @@ and raw CPU counters are distinct measurements. The ctypes structure follows
 the actual Mac2 Xcode SDK `sys/resource.h` `rusage_info_v0` and `libproc.h`
 declaration read on 11 December 2026. Header SHA256:
 `1067178025c5fd88c9a1b8206a07c2695ef94dd471fe2783f06c512995382961`.
-Actual execution of this new measurement adapter remains unqualified until
-the admitted Mac run; no result is inferred from the header or Linux controls.
+The actual original Xcode Python 3.9.6 toolchain executed this exact measurement
+function on an owned self PID at 01:25 UTC on 11 December 2026. The result
+confirmed the 96-byte layout, stable birth identity, positive RSS/footprint,
+real file and directory fsync, atomic replacement and immutable-write refusal.
+This qualifies those metadata operations only; Notebook execution remains open.
+
+## Actual clock defect and qualified correction
+
+That metadata run exposed a real platform difference: this Python 3.9.6
+`time.monotonic_ns()` starts from each process's own origin. Such values cannot
+be persisted as common timestamps across successive finite observers. The
+adapter now requires the public POSIX shared boot clock, records an explicit
+clock domain in the plan/state/handoff, rejects a legacy offer, and derives
+the handoff deadline from its shared start plus 3,540 seconds. There is no
+fallback to a local clock. Original resource guards and Recovery200 are unchanged.
+
+The correction was exercised by two overlapping owned Python processes on
+Mac2 at 01:29:13–14 UTC. Both observed the same live synthetic Python subject
+and exact start ticks. All four shared-clock samples fell inside the parent
+process's before/after brackets. The old local values actually jumped backward
+from 300,781,208 to 39,027,083 ns when the successor started. The unchanged
+accounting accepted 466,744,000 ns of observations and excluded the complete
+311,197,000 ns handoff gap. This experiment has zero Notebook or two-hour credit.
+
+Retained exact receipts:
+
+- `mac-soak-native-api-qualification-20261211.json`, SHA256
+  `78751e653e1ded683ac5de1390b75b8512ddfc94b29e81d7b69482428a6f6324`.
+- `mac-soak-native-clock-qualification-20261211.json`, SHA256
+  `00f4fc6dfc260445a42bb3d433a407930d4f36454ee54db4a7b096c20989d979`.
+- `mac-soak-native-api-closure-20261211.json`, SHA256
+  `0b98b0cc318de86a5ee7e1b75aab435272e43337ed2906b61ab6ecbd170949be`.
+
+Both metadata controllers and all three owned child PIDs were absent in two
+later external signal-zero checks. Source and evidence were copied byte-exactly;
+the original failed/qualified receipts were not rewritten.
 
 The two-second sample cadence and explicit ten-second observation-gap bound
 are accounting rules, not application speed thresholds. Every unavailable or
@@ -138,13 +176,20 @@ offer. Both values are explicit, different representations; neither is guessed.
 
 ## Focused source verification
 
-`python3 -m unittest -v test_soak_protocol.py` covers 24 source controls:
+The original `python3 -m unittest -v test_soak_protocol.py` run passed 24 source controls:
 actual OS cross-process lock exclusion, exact handoff/parent receipt binding,
 PID reuse, wrong library, observation gaps, duplicate/backward samples,
 unacknowledged or uncertain actions, unsaved edits, failed-parent refusal,
 pre-dispatch evidence failure, immutable receipts, absent successor closure and
 protection of successor data/app after an uncertain handoff. Native callbacks
 in the final two adapter control tests are spies; they are not native app tests.
+
+The additive clock correction runs six focused `test_soak_clock` controls:
+shared-clock selection, refusal without a usable shared API, invalid values,
+actual handoff deadline construction, legacy-domain refusal before native lookup,
+and exclusion of a handoff gap despite a new process origin. The two existing
+adapter closure controls are rerun because their execution loop now reads the
+shared clock. The unchanged pure protocol controls retain their original receipt.
 
 A two-hour result requires both actual time/action reconciliation and physical
 closure. Even a real pass provides no eight/twenty-four-hour, 5,000-event,
