@@ -12,11 +12,29 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import observe_sidebar as original
 from xcui_gesture import configuration, read_file
+from input_custody import DriverInputCustody
 
 MAC1_BASE_SHA = "08331180ff0e4a63162596cc44bbd75529d8d613ace92fc719bd1bf204cc4db8"
 
 
 class XCTestSidebarObserver(original.SidebarObserver):
+    def bind_root_runtime(self, custody, started_monotonic, started_epoch):
+        assert isinstance(custody, DriverInputCustody)
+        assert started_epoch == self.plan["nativeBudgetStartedAtEpoch"]
+        assert 0 <= time.monotonic() - started_monotonic < 300
+        self.start = started_monotonic
+        self.deadline = started_monotonic + 300
+        self.hard_deadline = started_monotonic + 330
+        self.input_custody = custody
+        assert custody.abort is self.abort
+        assert custody.work_deadline == self.deadline
+        assert custody.hard_deadline == self.hard_deadline
+
+    def run(self, args, timeout=6, check=True, safety=True):
+        if hasattr(self, "input_custody"):
+            self.input_custody.assert_native_child_allowed()
+        return super().run(args, timeout=timeout, check=check, safety=safety)
+
     def prepare(self):
         # This is the already qualified host-bound observer, unchanged.
         assert original.digest(original.__file__) == MAC1_BASE_SHA
@@ -24,6 +42,8 @@ class XCTestSidebarObserver(original.SidebarObserver):
         entry = self.plan["xcuiDriver"]
         assert original.digest(__file__) == entry["adapterSHA256"]
         assert original.digest(HERE / "xcui_gesture.py") == entry["transportSHA256"]
+        assert hasattr(self, "input_custody"), "Root must own actual native driver cancellation"
+        assert original.digest(HERE / "input_custody.py") == entry["custodySHA256"]
         self.driver_path = Path(entry["configurationPath"])
         assert self.driver_path.parent == self.root / ("xcui-%02d" % self.plan["attempt"])
         self.driver_hash = entry["configurationSHA256"]
@@ -42,10 +62,11 @@ class XCTestSidebarObserver(original.SidebarObserver):
     def wheel(self, name, geometry, amount):
         current = self.state()
         assert (name, amount) in (("native-wheel-away", 8), ("native-wheel-return", -8))
+        started_monotonic = time.monotonic()
         issued = time.time()
-        expiry = min(issued + 5.5, self.driver["workDeadlineEpoch"],
-                     issued + self.deadline - time.monotonic())
-        assert issued < expiry
+        assert self.deadline - started_monotonic >= DriverInputCustody.HARD_SECONDS
+        expiry = issued + DriverInputCustody.INPUT_SECONDS
+        assert expiry < self.driver["workDeadlineEpoch"]
         request = {
             "schema": "NotebookSidebarXCTestRequest.v1", "nonce": self.driver["nonce"],
             "sequence": 1 if name == "native-wheel-away" else 2, "action": name,
@@ -53,14 +74,31 @@ class XCTestSidebarObserver(original.SidebarObserver):
             "window": current["window"], "point": geometry["globalWheelPoint"],
             "lineAmount": amount, "pixelsPerLine": 32,
             "issuedAtEpoch": issued, "expiresAtEpoch": expiry,
+            "inputHardDeadlineEpoch": issued + DriverInputCustody.HARD_SECONDS,
         }
         path = self.attempt / (name + "-request.json")
         original.save_once(path, request)
-        result = self.dispatch_once(name, lambda: self.run(
-            ["/usr/bin/python3", str(HERE / "xcui_gesture.py"), "--config", str(self.driver_path),
-             "--config-sha256", self.driver_hash, "--send", str(path)], timeout=6, check=False))
-        assert result["rc"] == 0, "Native XCTest input failed; full partial receipt retained"
-        return result
+        try:
+            self.input_custody.arm(request, path, started_monotonic)
+            def original_bounded_transport():
+                remaining = started_monotonic + 6 - time.monotonic()
+                assert remaining > 0, "Original native request already expired before transport"
+                return self.run(
+                    ["/usr/bin/python3", str(HERE / "xcui_gesture.py"), "--config", str(self.driver_path),
+                     "--config-sha256", self.driver_hash, "--send", str(path)],
+                    timeout=remaining, check=False)
+            result = self.dispatch_once(name, original_bounded_transport)
+            assert result["rc"] == 0, "Native XCTest input failed; full partial receipt retained"
+            response = json.loads(result["out"])
+            self.input_custody.finish_success(request, response)
+            return result
+        except BaseException as error:
+            # This blocks later original actions/diagnostic captures until the
+            # separately executing driver is physically closed, or records a
+            # strict enclosure failure. No late movement can turn it into PASS.
+            if self.input_custody.has_pending_request():
+                self.input_custody.fail_and_wait(repr(error))
+            raise
 
 
 def main():
@@ -69,20 +107,7 @@ def main():
     args = parser.parse_args()
     assert sys.platform == "darwin" and os.getuid() == 0
     assert HERE == original.ROOT / "runner/NativeGesture"
-    observer = XCTestSidebarObserver(args.plan)
-    try:
-        return observer.execute()
-    finally:
-        # Cancellation is an instruction only to our finite driver. No PID is
-        # signalled here; the original root controller owns physical cleanup.
-        entry = observer.plan.get("xcuiDriver", {})
-        path = Path(entry.get("configurationPath", "/invalid"))
-        if path.parent == original.ROOT / ("xcui-%02d" % observer.plan["attempt"]):
-            stop = path.parent / "STOP.json"
-            if not stop.exists():
-                original.save_once(stop, {"schema": "NotebookSidebarXCTestStop.v1",
-                    "configurationSHA256": entry["configurationSHA256"],
-                    "originalObserverFinished": True, "at": original.now()})
+    raise RuntimeError("Use the original root dispatcher with exact driver custody; standalone native entry refused")
 
 
 if __name__ == "__main__":

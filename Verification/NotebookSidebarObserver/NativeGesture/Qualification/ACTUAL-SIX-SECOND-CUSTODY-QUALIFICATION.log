@@ -1,0 +1,14 @@
+test_blocking_owned_driver_is_reaped_before_six_seconds_and_foreign_survives (__main__.SixSecondCustodyTest.test_blocking_owned_driver_is_reaped_before_six_seconds_and_foreign_survives) ... FAIL
+
+======================================================================
+FAIL: test_blocking_owned_driver_is_reaped_before_six_seconds_and_foreign_survives (__main__.SixSecondCustodyTest.test_blocking_owned_driver_is_reaped_before_six_seconds_and_foreign_survives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/notebook-ui-recovery-5d1c1ec6/Verification/NotebookSidebarObserver/NativeGesture/test_input_custody.py", line 86, in test_blocking_owned_driver_is_reaped_before_six_seconds_and_foreign_survives
+    self.assertTrue(custody.physical_closed)
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 4.514s
+
+FAILED (failures=1)

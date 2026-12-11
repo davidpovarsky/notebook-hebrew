@@ -1,0 +1,8 @@
+{"actualCancellation": {"closedInsideOriginalSixSeconds": true, "driverBirth": {"microseconds": 0, "seconds": 91038661}, "driverPID": 1024833, "expiresAtEpoch": 1796970904.3543663, "finishedMonotonic": 910391.172440263, "hardDeadlineMonotonic": 910392.617143489, "inputDeadlineMonotonic": 910391.117143489, "issuedAtEpoch": 1796970899.8543663, "nativeAcceptanceClaim": false, "physicalChecks": [{"atMonotonic": 910391.122052174, "driverAbsent": false}, {"atMonotonic": 910391.1472799, "driverAbsent": true}, {"atMonotonic": 910391.172433563, "driverAbsent": true}], "reason": "Native input cutoff expired", "requestSHA256": "4483bcb47658aeba5281ced5b612b2415d53c676cadffa60476ad1f30b878ff1", "sequence": 1, "sharedProcessGroupsSignalled": [], "signals": [{"atMonotonic": 910391.121920369, "pid": 1024833, "signal": "SIGKILL"}], "startedMonotonic": 910386.617143489, "status": "FAILED_UNCERTAIN_NO_REPLAY"}}
+{"platform": "GCP Linux", "elapsedSeconds": 4.558267243090086, "originalInputDeadlineSeconds": 6, "stricterInputCutoffSeconds": 4.5, "actualOwnedPID": 1024833, "actualForeignPID": 1024834, "ownedExitCode": -9, "foreignSurvived": true, "replacementBirthRefusedBeforeArm": true, "actualSignalPIDs": [1024833], "sharedGroupsSignalled": [], "actualAbsentChecks": [{"atMonotonic": 910391.1472799, "driverAbsent": true}, {"atMonotonic": 910391.172433563, "driverAbsent": true}], "lateSuccessOrReplayAccepted": false, "nativeUIAcceptanceClaim": false}
+test_blocking_owned_driver_is_reaped_before_six_seconds_and_foreign_survives (__main__.SixSecondCustodyTest.test_blocking_owned_driver_is_reaped_before_six_seconds_and_foreign_survives) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.565s
+
+OK
