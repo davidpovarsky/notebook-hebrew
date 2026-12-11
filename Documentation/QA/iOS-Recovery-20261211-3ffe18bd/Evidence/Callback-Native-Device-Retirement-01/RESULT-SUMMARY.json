@@ -1,0 +1,181 @@
+{
+  "outcome": "RETIRED",
+  "at": "2026-12-11T09:08:52.574088+00:00",
+  "owner": "/root/asana_quality_storage",
+  "udid": "DE7F2C71-770B-4613-AA0F-FE0D7F49B190",
+  "deleteDispatched": true,
+  "deleteExitCode": 0,
+  "deviceAbsent": true,
+  "deviceDirectoryAbsent": true,
+  "before": {
+    "at": "2026-12-11T09:08:52.235881+00:00",
+    "availableDiskBytes": 5374291968,
+    "memoryTotalBytes": 17179869184,
+    "freePercent": 52,
+    "estimatedAvailableRAMBytes": 8933531975,
+    "pressure": 1,
+    "RAMPercentageRounded": true
+  },
+  "after": {
+    "at": "2026-12-11T09:08:52.565592+00:00",
+    "availableDiskBytes": 5407014912,
+    "memoryTotalBytes": 17179869184,
+    "freePercent": 52,
+    "estimatedAvailableRAMBytes": 8933531975,
+    "pressure": 1,
+    "RAMPercentageRounded": true
+  },
+  "observedDiskDeltaBytes": 32722944,
+  "diskDeltaAttribution": "Shared-volume before/after difference; not exclusive deleted-byte attribution",
+  "retainedEvidence": {
+    "files": 167,
+    "bytes": 817688,
+    "mismatches": []
+  },
+  "controllerPID": 99638,
+  "controllerPGID": 99636,
+  "elapsedSeconds": 2.174912625,
+  "requiresExternalPhysicalClosure": true,
+  "originalResultSHA256": "ebaf9b7e99d1a5ffa320f5236124f403b8f9fe3ccd77138bd9d95c075252a951",
+  "ownCommands": [
+    {
+      "label": "bootstrap",
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "pid": 99639,
+      "pgid": 99639,
+      "at": "2026-12-11T09:08:50.400772+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-11T09:08:50.403778+00:00"
+    },
+    {
+      "label": "before-devices",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "devices",
+        "--json"
+      ],
+      "pid": 99640,
+      "pgid": 99640,
+      "at": "2026-12-11T09:08:50.440937+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-11T09:08:50.979608+00:00"
+    },
+    {
+      "label": "process-census",
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,rss=,args="
+      ],
+      "pid": 99651,
+      "pgid": 99651,
+      "at": "2026-12-11T09:08:50.981750+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-11T09:08:51.058790+00:00"
+    },
+    {
+      "label": "exact-device-handles",
+      "argv": [
+        "/usr/sbin/lsof",
+        "-n",
+        "-P",
+        "-F",
+        "pn",
+        "+D",
+        "/Users/m1/Library/Developer/CoreSimulator/Devices/DE7F2C71-770B-4613-AA0F-FE0D7F49B190"
+      ],
+      "pid": 99653,
+      "pgid": 99653,
+      "at": "2026-12-11T09:08:51.063583+00:00",
+      "exitCode": 1,
+      "endedAt": "2026-12-11T09:08:52.228210+00:00"
+    },
+    {
+      "label": "entry-memory",
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "pid": 99658,
+      "pgid": 99658,
+      "at": "2026-12-11T09:08:52.231587+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-11T09:08:52.232892+00:00"
+    },
+    {
+      "label": "entry-sysctl",
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "pid": 99659,
+      "pgid": 99659,
+      "at": "2026-12-11T09:08:52.234400+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-11T09:08:52.235522+00:00"
+    },
+    {
+      "label": "delete-exact-device",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "delete",
+        "DE7F2C71-770B-4613-AA0F-FE0D7F49B190"
+      ],
+      "pid": 99660,
+      "pgid": 99660,
+      "at": "2026-12-11T09:08:52.239786+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-11T09:08:52.388789+00:00"
+    },
+    {
+      "label": "after-devices",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "devices",
+        "--json"
+      ],
+      "pid": 99669,
+      "pgid": 99669,
+      "at": "2026-12-11T09:08:52.390946+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-11T09:08:52.559678+00:00"
+    },
+    {
+      "label": "after-memory",
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "pid": 99678,
+      "pgid": 99678,
+      "at": "2026-12-11T09:08:52.561636+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-11T09:08:52.562894+00:00"
+    },
+    {
+      "label": "after-sysctl",
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "pid": 99679,
+      "pgid": 99679,
+      "at": "2026-12-11T09:08:52.564244+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-11T09:08:52.565352+00:00"
+    }
+  ],
+  "rawCommandOutputRetention": "Original exact scoped receipts retained on Mac; process census raw output not included in this public summary"
+}
