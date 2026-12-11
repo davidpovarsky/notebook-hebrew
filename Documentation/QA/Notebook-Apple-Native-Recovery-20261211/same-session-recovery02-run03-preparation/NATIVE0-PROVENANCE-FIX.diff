@@ -1,0 +1,57 @@
+--- retained-native0-run02-469084
++++ run03-correct-actual-reconciliation-name
+@@ -16,7 +16,7 @@
+ import traceback
+ 
+ BASE = pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-PREP = BASE / 'notes-evidence/qa-session6d04-recovery-control-run-02'
++PREP = BASE / 'notes-evidence/qa-session6d04-recovery-control-run-03'
+ EVIDENCE = PREP
+ CONTROL = BASE / 'notes-evidence/qa-session6d04-recovery-control-02-preparation'
+ IMPORT_GATE = BASE / 'notes-evidence/qa-session6d04-recovery-control-v2-completion01'
+@@ -28,7 +28,7 @@
+ SOURCE_SHA = '7bd3fe42bb3d5160d6ae18d5af52513ca87715b6c37e3a65a595502ba02be186'
+ COMPILER_SOURCE = '174bddee87313445c3ce16e2e27af696bbe118f5'
+ COMPILER_BINARY = 'a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7'
+-PHASE = 'qa-session6d04-recovery-control-run-02'
++PHASE = 'qa-session6d04-recovery-control-run-03'
+ SECONDS = 60
+ ENVELOPE_SECONDS = 120
+ ACTIVE_SECONDS = 80
+@@ -220,7 +220,7 @@
+     assert imported['graph']['sha256']==admission['currentNativeGraphSHA256']
+     assert digest(EVIDENCE/'CONSENT-DRIVER.py')==admission['driverSHA256']
+     assert digest(CURRENT_PARTIAL/'PHYSICAL-CLOSURE.json')=='2070e8b12618f5ca67f58fd14ff39dbf2a9c9a27b829bb253f2afdc5917debfe'
+-    assert digest(CURRENT_PARTIAL/'LOCKED-DURABLE-READBACK.json')=='700c9faf2dbdcb9daf278f7e7ad32bbf32d8ec156f36c34a77c170822029aa9d'
++    assert digest(CURRENT_PARTIAL/'LOCKED-DURABLE-RECONCILIATION.json')=='700c9faf2dbdcb9daf278f7e7ad32bbf32d8ec156f36c34a77c170822029aa9d'
+     assert admission['phase']==PHASE and admission['authorizedByRoot'] is True
+     assert admission['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+     assert admission['maxSeconds']==SECONDS and admission['maxActiveSeconds']==ACTIVE_SECONDS
+--- run02-driver8ce126
++++ run03-namespace-only-driver
+@@ -1,6 +1,6 @@
+ import pathlib,json,hashlib,datetime,time,subprocess,os,signal,plistlib,collections
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-session6d04-recovery-control-run-02'
++E=B/'notes-evidence/qa-session6d04-recovery-control-run-03'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ NAME='Notebook-QA-edd324e7-recover-session6D04-v2'
+ IMPORT_GATE=B/'notes-evidence/qa-session6d04-recovery-control-v2-completion01'
+@@ -20,7 +20,7 @@
+ fresh=json.loads((E/'FRESH-ADMISSION-SCOPE.json').read_text())
+ assert fresh['nativeShortcut']==[{'id':UUID,'name':NAME,'actionCount':3}]
+ admission=fresh['admission']
+-assert admission['phase']=='qa-session6d04-recovery-control-run-02' and admission['exclusiveNativeRunCustody'] is True
++assert admission['phase']=='qa-session6d04-recovery-control-run-03' and admission['exclusiveNativeRunCustody'] is True
+ assert admission['appSourceSHA']=='f0b1de974750e5430bdfc747a3568e60aaba4f57'
+ graph=IMPORT_GATE/'CURRENT-NATIVE-GRAPH.json'
+ assert hashlib.sha256(graph.read_bytes()).hexdigest()==admission['currentNativeGraphSHA256']
+@@ -52,7 +52,7 @@
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+ assert info['CFBundleIdentifier']=='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0' and info['CFBundleVersion']=='2026121001'
+ baseline=json.loads((E/'PRE-NATIVE-PRIVACY-BASELINE.json').read_text())
+-assert baseline['phase']=='qa-session6d04-recovery-control-run-02' and baseline['nativeUUID']==UUID
++assert baseline['phase']=='qa-session6d04-recovery-control-run-03' and baseline['nativeUUID']==UUID
+ assert baseline['controllerPID']==r['controllerPID'] and baseline['controllerPGID']==r['controllerPGID']
+ assert baseline['admissionSHA256']==hashlib.sha256((E/'PHASE-ADMISSION.json').read_bytes()).hexdigest()
+ assert baseline['privacyWindows']==[] and baseline['noPreexistingPrivacy'] is True
