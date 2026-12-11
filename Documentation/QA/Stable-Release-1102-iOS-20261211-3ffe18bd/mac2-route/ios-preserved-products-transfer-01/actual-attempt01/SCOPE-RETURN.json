@@ -1,0 +1,52 @@
+{
+  "schema": "NotebookHistoricalProductTransferScopeReconciliation.v1",
+  "atUTC": "2026-12-11T22:16:48.845889+00:00",
+  "classification": "PRE_PAYLOAD_CAPACITY_REFUSAL_FULL_ACTUAL_SCOPE_RETURN",
+  "acceptedProductTransfer": false,
+  "new1102Acceptance": false,
+  "rootGrantConsumed": true,
+  "noAutomaticRetry": true,
+  "noSuccessor": true,
+  "admissionSHA256": "1c740dbb65753a93f18e6ae65d8b219b721669166378f27172b881406344ff2f",
+  "nativeResultSHA256": "8e8c1314ec905b1f5e340f33123387f9a58cf078e8361432d55179e4b5133a64",
+  "nativePhysicalSHA256": "7638a67da2d1aac122452331be0075ae0888b1207e6970517ba69d7740e8b9c9",
+  "transportResultSHA256": "4fdd8e3b1024e112a389d94ca79a51ed11fd7a2c02c465132649128ae6b3990e",
+  "originalGenericPhysicalSHA256": "18e20eb6a3389967f5c4d71940a34cc5ca0fcdf4f9c029d107c02c86cb2b65f2",
+  "originalGenericPhysicalOutcomePreserved": "HANDOFF_REQUIRED",
+  "reasonGenericRequiresBothHosts": "Receiver refused before READY. Only import exists; generic relay requires len(closures)==2 and therefore cannot classify a zero-export attempt as FULL. The actual sole entered host nevertheless has independent FULL.",
+  "Mac2": {
+    "controllerPID": 56925,
+    "controllerPGID": 56924,
+    "outcome": "FULL_PHYSICAL_RETURN",
+    "freeAtRefusalBytes": 7140560896,
+    "requiredBytes": 7180648448,
+    "deficitBytes": 40087552,
+    "pressure": 1,
+    "availableRAMRoundedPercent": 58,
+    "sentBytes": 0,
+    "productsProofsAcceptedProductsAllAbsent": true,
+    "ownFutureBytesReturned": 201326592,
+    "ownFutureRAMReturned": 536870912
+  },
+  "Mac1": {
+    "entered": false,
+    "exportSSHEntryExists": false,
+    "sourceDonorAccessed": false,
+    "ownFutureAllocationHeld": false
+  },
+  "GCP": {
+    "providerJob": "job_2bc0f97949ac",
+    "controllerPID": 1462288,
+    "controllerPGID": 1462287,
+    "naturalProviderExit": 1,
+    "providerFinishedAt": "2026-12-11T22:14:37.501307+00:00",
+    "providerDurationSeconds": 6.52,
+    "recordedChildrenAbsentTwice": true,
+    "providerReceiptSHA256": "dbeef3d903d64250c7115a8539b53dc6a64c67a4abe6a22308e6ed983e9fedb5",
+    "ownFutureBytesReturned": 16777216,
+    "ownFutureRAMReturned": 268435456
+  },
+  "retainedBytesNotFreed": true,
+  "noForeignProcessOrResourceReleaseClaim": true,
+  "allActualP2TransferScopeReturned": true
+}
