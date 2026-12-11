@@ -46,8 +46,8 @@ test_disappearance_is_a_transition_and_does_not_create_terminal_metadata (test_p
 test_incomplete_and_denied_reads_never_fall_back_to_ps_or_zero_usage (test_public_terminal_libproc.TerminalAdapterTests.test_incomplete_and_denied_reads_never_fall_back_to_ps_or_zero_usage) ... ok
 test_live_task_is_refused_even_if_its_resident_field_would_be_zero (test_public_terminal_libproc.TerminalAdapterTests.test_live_task_is_refused_even_if_its_resident_field_would_be_zero) ... ok
 test_microsecond_reuse_or_parent_group_change_is_rejected (test_public_terminal_libproc.TerminalAdapterTests.test_microsecond_reuse_or_parent_group_change_is_rejected) ... ok
-test_real_traced_adapter_uses_public_terminal_path_without_scalar_child (test_public_terminal_libproc.TerminalAdapterTests.test_real_traced_adapter_uses_public_terminal_path_without_scalar_child) ... NOTEBOOK_NATIVE59_API_TRACE {"api": "libproc_init", "monotonic": 921616.724585653, "stage": "begin"}
-NOTEBOOK_NATIVE59_API_TRACE {"api": "libproc_init", "monotonic": 921616.725514326, "stage": "end"}
+test_real_traced_adapter_uses_public_terminal_path_without_scalar_child (test_public_terminal_libproc.TerminalAdapterTests.test_real_traced_adapter_uses_public_terminal_path_without_scalar_child) ... NOTEBOOK_NATIVE59_API_TRACE {"api": "libproc_init", "monotonic": 922353.286930917, "stage": "begin"}
+NOTEBOOK_NATIVE59_API_TRACE {"api": "libproc_init", "monotonic": 922353.287982754, "stage": "end"}
 ok
 test_two_fresh_terminal_reads_surround_original_live_esrch (test_public_terminal_libproc.TerminalAdapterTests.test_two_fresh_terminal_reads_surround_original_live_esrch) ... ok
 test_unqualified_architecture_and_buffer_size_fail_closed (test_public_terminal_libproc.TerminalAdapterTests.test_unqualified_architecture_and_buffer_size_fail_closed) ... ok
@@ -56,6 +56,7 @@ test_actual_three_second_timeout_reaps_only_owned_child_before_retry (test_warm_
 test_observer_routes_real_fresh_worker_values_and_types_only_actual_snapshot_timeout (test_warm_snapshot_worker.WarmSnapshotTests.test_observer_routes_real_fresh_worker_values_and_types_only_actual_snapshot_timeout) ... ok
 test_same_real_worker_recollects_changed_graph_and_owned_memory (test_warm_snapshot_worker.WarmSnapshotTests.test_same_real_worker_recollects_changed_graph_and_owned_memory) ... ok
 test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts (test_warm_snapshot_worker.WarmSnapshotTests.test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts) ... ok
+test_actual_natural_exit_refreshes_direct_custody_on_transient_retry (test_application_scope.ActualChildCustodyTests.test_actual_natural_exit_refreshes_direct_custody_on_transient_retry) ... ok
 test_cleanup_exception_cannot_erase_failure_or_create_unbounded_wait (test_application_scope.ActualChildCustodyTests.test_cleanup_exception_cannot_erase_failure_or_create_unbounded_wait) ... ok
 test_monitor_and_metadata_failure_reap_exact_child_preserve_foreign_and_ledger (test_application_scope.ActualChildCustodyTests.test_monitor_and_metadata_failure_reap_exact_child_preserve_foreign_and_ledger) ... ok
 test_normal_original_command_records_reaped_exit_and_exact_log (test_application_scope.ActualChildCustodyTests.test_normal_original_command_records_reaped_exit_and_exact_log) ... ok
@@ -68,6 +69,6 @@ test_process_scope_has_complete_graph_without_device_arguments (test_application
 test_reused_remembered_pid_never_acquires_owned_resource_authority (test_application_scope.ApplicationCollectorTests.test_reused_remembered_pid_never_acquires_owned_resource_authority) ... ok
 
 ----------------------------------------------------------------------
-Ran 66 tests in 5.505s
+Ran 67 tests in 5.925s
 
 OK

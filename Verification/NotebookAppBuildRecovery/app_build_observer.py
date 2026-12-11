@@ -85,18 +85,20 @@ def _public_owned_rows(child, timeout):
     if _public_birth_floor is None:
         value = _public_request({"mode": "births", "pids": [os.getpid()]}, deadline)
         _public_birth_floor = value["births"][os.getpid()]
-    live_direct = child.poll() is None
-    phases = [{"pid": child.pid, "pgid": child.pid}] if live_direct else []
-    remembered = {str(pid): row["birthIdentity"] for pid, row in phase_members.items()}
-    request = {
-        "mode": "application", "ownerPID": os.getpid(),
-        "minimumBirth": _public_birth_floor,
-        "rememberedPIDs": sorted(phase_members),
-        "rememberedBirths": remembered, "phases": phases,
-    }
     # Only the original collector's qualified transient state is retryable.
     # Every attempt is a complete fresh graph; no previous RSS is substituted.
     for attempt in range(3):
+        # A naturally exited direct child can be reaped between census attempts.
+        # Refresh exact Popen custody instead of carrying a stale protected PID.
+        live_direct = child.poll() is None
+        phases = [{"pid": child.pid, "pgid": child.pid}] if live_direct else []
+        remembered = {str(pid): row["birthIdentity"] for pid, row in phase_members.items()}
+        request = {
+            "mode": "application", "ownerPID": os.getpid(),
+            "minimumBirth": _public_birth_floor,
+            "rememberedPIDs": sorted(phase_members),
+            "rememberedBirths": remembered, "phases": phases,
+        }
         try:
             value = _public_request(request, deadline)
             break

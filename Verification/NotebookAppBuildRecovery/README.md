@@ -32,13 +32,19 @@ byte-identical and their hashes are in SOURCE-PROVENANCE.json.
 ## Actual controls
 
 Run the six unittest modules named in CONTROL-RESULT.json from this directory.
-The unchanged original controls and ten focused application controls passed:
-66 tests, zero failures and zero skips, on GCP in 5.505 seconds. The application
+The unchanged original controls and eleven focused application controls passed:
+67 tests, zero failures and zero skips, on GCP in 5.925 seconds. The application
 controls include real harmless child processes and a separate unrelated process,
 failed monitoring plus failed cleanup metadata, failure-ledger retention, resource
 refusal, exact normal exit, remembered birth reuse and a reaped direct PID reuse.
 The first control attempt exposed a missing root configuration and remains a
 failed record; it is not counted as success.
+
+Independent review of the preceding 66-control candidate found that a direct
+child's live phase was captured once before all census retries. Each retry now
+refreshes the exact Popen poll and live scope. A real child exiting naturally
+during the first transient census verifies that the next complete census follows
+actual reaping; no previous RSS or fabricated absence is substituted.
 
 These are process-monitor controls. They do not accept a native app, any of the
 original59 cases, product compilation, GUI integration or a new SDK installation.

@@ -99,6 +99,33 @@ class ActualChildCustodyTests(unittest.TestCase):
         app.close_public_worker()
         self.temp.cleanup()
 
+    def test_actual_natural_exit_refreshes_direct_custody_on_transient_retry(self):
+        child = subprocess.Popen(
+            [sys.executable, "-c", "import time; time.sleep(0.05)"],
+            start_new_session=True)
+        requests = []
+        app._public_birth_floor = 1000
+        def collect(request, deadline):
+            requests.append(request)
+            if len(requests) == 1:
+                self.assertEqual(request["phases"], [dict(pid=child.pid, pgid=child.pid)])
+                time.sleep(0.15)  # The original child exits naturally before retry.
+                raise public.MetadataTransition("exact child exited during census")
+            self.assertEqual(child.returncode, 0, "Only actual Popen reaping closes custody")
+            self.assertEqual(request["phases"], [])
+            return dict(rows={}, globalProcessCount=1, reusedRememberedPIDs=[])
+        try:
+            with patch.object(app, "_public_request", side_effect=collect):
+                _, owned = app._public_owned_rows(child, 10)
+            self.assertEqual(owned, {})
+            self.assertEqual(len(requests), 2)
+            self.assertEqual(child.returncode, 0)
+            self.assertEqual(app.known, {})
+        finally:
+            if child.poll() is None:
+                child.terminate()
+            child.wait(timeout=2)
+
     def test_reaped_direct_child_pid_reuse_cannot_seed_owned_scope(self):
         class ReapedChild:
             pid = 200
