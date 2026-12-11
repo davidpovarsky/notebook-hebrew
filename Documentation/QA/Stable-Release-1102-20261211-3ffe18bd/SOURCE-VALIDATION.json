@@ -1,0 +1,98 @@
+{
+  "atUTC": "2026-12-11T15:59:55.283941+00:00",
+  "status": "READY_FOR_ROOT_SOURCE_REVIEW_AND_SEPARATE_FRESH_ADMISSIONS",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "plans": {
+    "source-stage": {
+      "path": "PLAN.source-stage.prepared.json",
+      "sha256": "a923d3c066ce6da5b8a0586ae87ec3a7780d9f9aa54295762c20dbed268e3a89",
+      "controller": "source_stage_1102.py",
+      "controllerSHA256": "661e4660d02f8b5fd6a68d78a7d5671482aee1d905017f5e6eb14a8dcf168b9e",
+      "launcherSHA256": "6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4",
+      "wallSeconds": 120,
+      "closureReserveSeconds": 20
+    },
+    "asc-get": {
+      "path": "PLAN.asc-get.prepared.json",
+      "sha256": "b07f5cd91d5e268e67f1ee3c454acffea2d4b7bb4df361b022597be24fa19479",
+      "controller": "asc_get_1102.py",
+      "controllerSHA256": "38a24f2d85f5ef620c5c4f566f8b5bc5401646adcbba457706c0122704948fe8",
+      "launcherSHA256": "6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4",
+      "wallSeconds": 120,
+      "closureReserveSeconds": 20
+    },
+    "mac-qa": {
+      "path": "PLAN.mac-qa.prepared.json",
+      "sha256": "3b9da0f08dc912d69ecad270a7fa3cb21e8dd5e7d182f5912e7a7a27d5259c87",
+      "controller": "mac_qa_build_1102.py",
+      "controllerSHA256": "1afe1b32c23a21bd4c097fbb8965f022bbbb866f3fc7fdcd07630e62dbb3d634",
+      "launcherSHA256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
+      "wallSeconds": 1560,
+      "closureReserveSeconds": 60
+    }
+  },
+  "syntaxOnly": [
+    {
+      "path": "asc_get_1102.py",
+      "sha256": "38a24f2d85f5ef620c5c4f566f8b5bc5401646adcbba457706c0122704948fe8",
+      "parsed": true,
+      "executed": false
+    },
+    {
+      "path": "finite_observer.py",
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+      "parsed": true,
+      "executed": false
+    },
+    {
+      "path": "mac_qa_build_1102.py",
+      "sha256": "1afe1b32c23a21bd4c097fbb8965f022bbbb866f3fc7fdcd07630e62dbb3d634",
+      "parsed": true,
+      "executed": false
+    },
+    {
+      "path": "mac_qa_launcher.py",
+      "sha256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
+      "parsed": true,
+      "executed": false
+    },
+    {
+      "path": "small_phase_launcher.py",
+      "sha256": "6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4",
+      "parsed": true,
+      "executed": false
+    },
+    {
+      "path": "source_stage_1102.py",
+      "sha256": "661e4660d02f8b5fd6a68d78a7d5671482aee1d905017f5e6eb14a8dcf168b9e",
+      "parsed": true,
+      "executed": false
+    }
+  ],
+  "sourceOriginals": {
+    "macProducer": "c3d2cafae60494f9e66c41dae44ef50271b2c236c2ccf4ffd956973e5abcfa1d",
+    "finiteOuter": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04",
+    "observer": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+  },
+  "nativeCalls": 0,
+  "testsExecuted": 0,
+  "builds": 0,
+  "appLaunches": 0,
+  "ASCInvocations": 0,
+  "activeMacReservations": 0,
+  "buildNumber1102Availability": "NOT_CHECKED",
+  "unresolvedBeforeBuild": [
+    "Actual independent source and five-pin clone result+external physical closure",
+    "Original GET-only1102 builds/uploads empty result+external physical closure",
+    "Actual mac-storage plan keys, copy receipt, five-pin objects and writer ownership",
+    "Fresh root peer/capacity allocation; all example admissions false"
+  ],
+  "preserved": [
+    "Root product/worktree and source57f8",
+    "Old f0/6f manifests and all original products",
+    "Existing Notes config/ledger/eight managed files",
+    "Existing97-byte S07 note3aad06cc",
+    "Shipping172/Resume4/livecatalog"
+  ]
+}
