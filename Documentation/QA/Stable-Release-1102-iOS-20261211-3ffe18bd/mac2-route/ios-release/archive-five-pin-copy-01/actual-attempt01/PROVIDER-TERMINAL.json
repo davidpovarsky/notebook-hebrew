@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_d9e450a847ab",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797032999.8063,
+    "started_at": "2026-12-11T23:49:59.831428+00:00",
+    "finished_at": "2026-12-11T23:50:06.339304+00:00",
+    "duration_s": 6.51,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"GCP_ARCHIVE_COPY_ENTRY\", \"pid\": 1486954, \"pgid\": 1486953, \"at\": \"2026-12-11T23:49:59.932085+00:00\", \"deadline\": \"2026-12-11T23:51:59.932085+00:00\", \"admissionSHA256\": \"c1933500666e25f09dc51ca373faf93af73d26c9371888a2400429199799c113\", \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-archive-cache-copy-01\", \"newReviewedAdapter\": true}\n{\"sshPID\": 1486967, \"sshPGID\": 1486967, \"role\": \"import\", \"at\": \"2026-12-11T23:50:00.022492+00:00\"}\n{\"outcome\": \"FAILED\", \"physical\": \"FULL_RECORDED_CHILD_RETURN\", \"transportResultSHA256\": \"8a6fdfe90582e9e494693f73446ec920dae4371b6c4c9d9cfc86f43abc39c233\", \"physicalSHA256\": \"b7a04934142f2cea68a74a9f3efd88f3918bca8b36cef2de507770c1c8ed3bd6\", \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-archive-cache-copy-01\"}"
+  }
+}
