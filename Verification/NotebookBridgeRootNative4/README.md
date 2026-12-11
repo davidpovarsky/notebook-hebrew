@@ -17,3 +17,9 @@ Timeout cleanup checks current process birth identity and current phase ownershi
 ## Status
 
 The runner has been syntax checked on GCP. **Native4 has not run.** Original SDK profile and read-only installation check evidence is in `Documentation/Validation/Hanlin-Bridge4-Profile-20261211`. The parent controls the next native window; preparing this observer creates no standing Apple reservation.
+
+## Process-observer failure cleanup
+
+The first Mac2 original resolution entered normally but its process census timed out after 10 seconds. The observer had released its locks while its owned SwiftPM child continued. The exact owned tree was closed under reacquired locks, with two empty process/group observations and normal lock reacquisition (private closure SHA256 `5558fe74a643934aa20ebf8b7852b1b85c2c5a296f0cf1bd656adf0532624c69`). This attempt is failed, with zero native tests.
+
+The observer now closes its owned live child before releasing the phase locks when census monitoring raises. The original resource checks, source/pin checks, 180-second resolver bound and 900/60/300-second native bounds are unchanged. A regression injected the same census timeout with a live child and a grandchild in a separate process group: both closed, the failure was recorded, and an unrelated sibling process remained alive. The result is in `OBSERVER-CLEANUP-REGRESSION.json`; it is controller verification, not native4 acceptance.

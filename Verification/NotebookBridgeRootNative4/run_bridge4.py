@@ -143,6 +143,14 @@ def stop_owned(child):
     # Historical PIDs from a completed phase never grant shutdown authority.
     for sig, wait in [(signal.SIGTERM, 8), (signal.SIGKILL, 5)]:
         groups = set()
+        # A live unreaped Popen child cannot have had its PID reused. Retain
+        # direct group ownership even if the first census itself failed.
+        if child.poll() is None:
+            try:
+                if os.getpgid(child.pid) == child.pid:
+                    groups.add(child.pid)
+            except ProcessLookupError:
+                pass
         for line in subprocess.check_output(["ps", "-axo", "pid=,pgid=,lstart=,comm="], env=env, text=True, timeout=5).splitlines():
             fields = line.strip().split(None, 7)
             if len(fields) != 8:
@@ -176,22 +184,30 @@ def run(command, name, seconds):
              "pgid": child.pid, "command": command, "limitSeconds": seconds})
         peak = 0
         reason = None
-        while child.poll() is None:
-            peak = max(peak, snapshot(child))
-            if peak > forecast["ownRAMNeedGiB"] * 1024 ** 3:
-                reason = "OWN_RSS_BUDGET_EXCEEDED"
-            elif initial_free - available_disk() > (forecast["ownNeedGiB"] + forecast["foreignMarginGiB"]) * 1024 ** 3:
-                reason = "AGGREGATE_DECLARED_NEW_DISK_BUDGET_EXCEEDED"
-            elif available_disk() < forecast["osMarginGiB"] * 1024 ** 3:
-                reason = "OS_DISK_MARGIN_REACHED"
-            elif time.monotonic() - phase_start > seconds:
-                reason = "ORIGINAL_PHASE_TIMEOUT"
-            elif time.monotonic() - started > overall - 15:
-                reason = "FINITE_OPERATION_TIMEOUT"
-            if reason:
+        try:
+            while child.poll() is None:
+                peak = max(peak, snapshot(child))
+                if peak > forecast["ownRAMNeedGiB"] * 1024 ** 3:
+                    reason = "OWN_RSS_BUDGET_EXCEEDED"
+                elif initial_free - available_disk() > (forecast["ownNeedGiB"] + forecast["foreignMarginGiB"]) * 1024 ** 3:
+                    reason = "AGGREGATE_DECLARED_NEW_DISK_BUDGET_EXCEEDED"
+                elif available_disk() < forecast["osMarginGiB"] * 1024 ** 3:
+                    reason = "OS_DISK_MARGIN_REACHED"
+                elif time.monotonic() - phase_start > seconds:
+                    reason = "ORIGINAL_PHASE_TIMEOUT"
+                elif time.monotonic() - started > overall - 15:
+                    reason = "FINITE_OPERATION_TIMEOUT"
+                if reason:
+                    stop_owned(child)
+                    break
+                time.sleep(1)
+        except BaseException as error:
+            reason = "OBSERVER_MONITOR_FAILURE: " + type(error).__name__ + ": " + str(error)
+            # Keep locks and record a failed phase. A census exception is never
+            # permission to leave the original child running without its owner.
+            if child.poll() is None:
                 stop_owned(child)
-                break
-            time.sleep(1)
+
         child.wait()
     entry = {"command": command, "log": log.name, "exitCode": child.returncode,
              "seconds": time.monotonic() - phase_start, "sha256": digest(log),
