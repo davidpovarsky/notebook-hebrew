@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_012fdde6f8284614a97f8bd488cb3ab6/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_012fdde6f8284614a97f8bd488cb3ab6/script.py\", line 10, in <module>\n    r=subprocess.run(['/bin/ps','-axo','pid=,ppid=,pgid=,stat=,lstart=,args='],capture_output=True,text=True,timeout=3);assert r.returncode==0,r.stderr;rows=[]\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 507, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/bin/ps', '-axo', 'pid=,ppid=,pgid=,stat=,lstart=,args=']' timed out after 3 seconds",
+  "duration": 10.78,
+  "returncode": 1,
+  "hub_request_id": "hreq_98ecad029c2b4e89"
+}

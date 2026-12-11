@@ -1,0 +1,50 @@
+{
+  "atUTC": "2026-12-11T02:31:00.910797+00:00",
+  "phase": "webarchive-bytes-v1-native-run01",
+  "classification": "PRE_DISPATCH_SCOPE_OBSERVER_TIMEOUT",
+  "nativeWorkflowDispatchCount": 0,
+  "basis": "Traceback before scope returned at line162; immutable runner creates durable intent and launches Shortcuts only later; all run intent/output/process/result paths absent",
+  "absentPaths": [
+    "ONE-RUN-INTENT.json",
+    "RUN-PROCESS.json",
+    "RUN-RESULT.json",
+    "CLI-OUTPUT.txt",
+    "CLI-OUTPUT-RETAINED.txt",
+    "RUN-STDOUT.txt",
+    "RUN-STDERR.txt"
+  ],
+  "scopeHelperPID": 16153,
+  "scopeHelperPGID": 16153,
+  "scopeHelperTimeoutSeconds": 8,
+  "helperExitCode": -15,
+  "notesWritesRequested": 0,
+  "notebookCallsRequested": 0,
+  "noAutomaticRetry": true,
+  "providerOriginal": {
+    "ok": true,
+    "job": {
+      "id": "job_9cfe7d18f134",
+      "type": "job_result",
+      "source": "script_run@host_4b47bdb65d00e49d",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_4b47bdb65d00e49d",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1796956118.4734066,
+      "started_at": "2026-12-11T02:28:38.583767+00:00",
+      "finished_at": "2026-12-11T02:28:49.739975+00:00",
+      "duration_s": 11.16,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 120,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_744d289cc0cf4f77880dcaf718b7e395/notebook-webarchive-bytes-run01.py\", line 5, in <module>\n    runpy.run_path(str(P/'RUNNER.py'),run_name='__main__')\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-webarchive-bytes-v1/RUNNER.py\", line 308, in <module>\n    main()\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-webarchive-bytes-v1/RUNNER.py\", line 162, in main\n    before = scope()\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-webarchive-bytes-v1/RUNNER.py\", line 110, in scope\n    return json.loads(checked(PRE + ['/usr/bin/osascript', '-l', 'JavaScript', '-e', SCOPE_JXA], 8))\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-webarchive-bytes-v1/RUNNER.py\", line 88, in checked\n    assert result['exitCode'] == 0 and not result['timedOut'], result\nAssertionError: {'pid': 16153, 'exitCode': -15, 'timedOut': True, 'stdout': '', 'stderr': ''}"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "atUTC": "2026-12-11T01:26:56.853892+00:00",
+  "phase": "save61-attempt03",
+  "nativeUUID": "35B80766-432A-4690-96C7-419AD7A90280",
+  "originalSignedArtifactUnchanged": true,
+  "result": "FAIL_NATIVE_SAVE_FILE_REPRESENTATION_ASSERTION_NO_OUTPUT",
+  "actualCLIExit": 1,
+  "elapsedSeconds": 150.939,
+  "original180secondDeadlinePreserved": true,
+  "resultSHA256": "66472f228e46b7531bc3f4b5ffaaf4658da43d58feacdfc211189cd4b1f66a11",
+  "physicalClosureSHA256": "493021d78fa756f2b052c023a3a915917a9e0e1690fcd7c9becde521ba94311a",
+  "nativeChildClosure": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/shortcuts-raw-webarchive-v1-attempt03/NATIVE-CHILD-PHYSICAL-CLOSURE.json",
+    "sha256": "b93847125855482dd6b18767a2d4daa42628177f90b2ec04bc21eef1170eb317"
+  },
+  "rawFileCount": 0,
+  "NotesOrNotebookWrites": 0,
+  "attemptDispatchCount": 1,
+  "CmdShiftGDispatchCount": 1,
+  "OpenConfirmationDispatchCount": 1,
+  "actualSaveConfirmationAtUTC": "2026-12-11T01:22:13.694167+00:00",
+  "actualNativeCrashAtUTC": "2026-12-11T01:22:13.772102+00:00",
+  "peakMonitoredCLIWrapperRSSKiB": 10192,
+  "peakPressure": 1,
+  "monitoredRSSQualification": "Original controller samples CLI wrapper only; not aggregate native process peak",
+  "failureEvidence": {
+    "nativeLogSHA256": "f5e0f3b65e7adcd02b769709efff5dd8d00af36b3d84d59ad57e4c8ed63778bc",
+    "crashReportSHA256": "f2de294b7cef250233d2bbe620a798acf98a7e576bb68753276fb7493907d151",
+    "sequence": [
+      "WFFileRepresentation fails starting security-scoped access",
+      "Cannot represent file URL, returning nil",
+      "WFContentItem.m:162 assertion",
+      "NSInternalInconsistencyException: object must be a WFFileRepresentation, use itemWithObject: for objects",
+      "WFDefaultFileStorageService.saveFiles / WFSaveFileAction crashes SIGABRT; CLI reports XPC interrupted"
+    ]
+  },
+  "unsupportedAttribution": "The private failing URL is redacted; exact input-versus-destination URL and specific sandbox cause remain unproven. No permission/TCC/cache changes attempted.",
+  "helperHistory": {
+    "original07ccPreserved": true,
+    "helper03": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0",
+    "observedHelper03Failure": "After one CmdShiftG, AXFocusedWindow becomes AXSheet; AXTitle unsupported. Initial chat inference of no key was explicitly corrected from actual intent/readiness.",
+    "helper04": "b58fbd831ba82b30a13bb8df311e15766bf82e9ed6cf26fccefe7d27f7818d22",
+    "helper04Delta": "Resolve actual focused AXSheet via supported public AXWindow, then retain exact Open title/geometry and original CG window identity. One read-only current GOTO receipt; no CmdShiftG replay."
+  },
+  "acceptanceClaim": "No WebArchive export, rich fidelity, Notebook import/ACK, outbox or full app pass claimed",
+  "nextAction": "Root-reviewed isolated native transport diagnostic or supported foreground route; preserve original61,172,Resume4 and existing Notes/ledger"
+}
