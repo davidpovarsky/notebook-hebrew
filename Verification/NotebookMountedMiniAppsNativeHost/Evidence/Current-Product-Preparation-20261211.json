@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "status": "ORIGINAL_CURRENT_PREPARE_COMPLETE_NATIVE_NOT_RUN",
+  "sourceCommit": "0d3892b1ff5149685481bbb9155431460bf29cf0",
+  "currentProductBase": "5169c4496e867a2b3910012620d0ed1bc9440f77",
+  "separatePublicConsumer": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+  "mediaProducer": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "originalSourceReview": "ca4d5e66020dbf9a10f43b5002db4fd424e2677f114bf5a1ae69f63c0a6963b8",
+  "sourceManifest": {
+    "files": 466,
+    "logicalBytes": 8987964,
+    "sha256": "5012ed25e82ae7f96e983c136d590b880cd9c38deb992ed7fceefdf9321220f6"
+  },
+  "actualOriginalPrepare": {
+    "exitCode": 0,
+    "seconds": 0.1491472500000004,
+    "pid": 5529,
+    "wholeSeconds": 7.518034333,
+    "deadlineSeconds": 60,
+    "command": [
+      "/opt/homebrew/bin/python3.12",
+      "-B",
+      "/Users/m1/builds/notebook-current-mounted-miniapps-5d1c1ec6/source/Verification/NotebookMountedMiniAppsNativeHost/prepare.py",
+      "--sdk-root",
+      "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/Vendor/HanlinSDK",
+      "--sdk-lock",
+      "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/HanlinSDK.lock.json",
+      "--hanlin-source",
+      "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/source",
+      "--resolved-lock",
+      "/Users/m1/builds/notebook-current-mounted-miniapps-5d1c1ec6/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "--output",
+      "/Users/m1/builds/notebook-current-mounted-miniapps-5d1c1ec6/source/Verification/NotebookCurrentMountedMiniAppsB318"
+    ],
+    "rawParentResultSHA256": "623dbd7635073009f1db9e8d46907f098c6850e54ed5e673285b53eb2737f362",
+    "rawParentStatus": "FAILED_ORIGINAL_CURRENT_PREPARE",
+    "rawParentFailure": "Original preparation exited0. The parent Sentinel Python3.9 postread failed importing the original Python3.10+ parser; the raw FAILED result is retained unchanged."
+  },
+  "separatePostread": {
+    "sha256": "e2a0b0746642bfc518cbb9639142b3faf110a83f065c9682d69f973299a5a64b",
+    "result": {
+      "startedAtUTC": "2026-12-11T12:51:33.736250+00:00",
+      "pid": 5825,
+      "pgid": 5825,
+      "runtime": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+      "originalResultSHA256": "623dbd7635073009f1db9e8d46907f098c6850e54ed5e673285b53eb2737f362",
+      "originalPrepareExit": 0,
+      "originalPrepareRepeated": false,
+      "nativeCases": 0,
+      "state": "PASS_ORIGINAL_GENERATED_GRAPH_AND_INPUT_POSTREAD",
+      "reason": "Only parent postread moved to original parser-compatible existing Python3.12; raw FAILED623dbd unchanged, original prepare was not repeated.",
+      "sourceCommit": "0d3892b1ff5149685481bbb9155431460bf29cf0",
+      "source466Unchanged": true,
+      "SDKAndOriginalHelpersUnchanged": true,
+      "generatedPackageOwners": {
+        "NotebookKit": "/Users/m1/builds/notebook-current-mounted-miniapps-5d1c1ec6/source/Packages/NotebookKit",
+        "NotebookInlineMiniApps": "/Users/m1/builds/notebook-current-mounted-miniapps-5d1c1ec6/source/Packages/NotebookHanlinMiniApps",
+        "HanlinPresentationKit": "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/Vendor/HanlinSDK",
+        "HanlinRichUI": "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/Vendor/HanlinSDK"
+      },
+      "selectors": [
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testOriginalAuthoringAndIdentityProduceIndependentDocuments",
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testForeignNativeDocumentOrInstanceNeverRebindsOriginalPayload",
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testUnknownTopLevelAndNestedOriginalFieldsStayOpaque",
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testSetOrderIsSemanticButStateArrayOrderAndDuplicateSetMembersArePreserved",
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testImportedProfileCannotGrantItselfCapabilitiesOrCatalogs",
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testSummaryIsBoundedWhileOriginalPlainTextAndStateRemainComplete",
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testNativeStagingErrorRemainsUntilSuccessfulStageOrAuthoritativeReplacement",
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testSynchronousNativeReplacementCannotBeOverwrittenByRetiredEmission",
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testSynchronousNativeRevocationCannotPublishTheRetiredDocument",
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testDefaultActionsAreDeniedAndSuspendedExplicitActionIsFencedOnRevoke",
+        "NotebookMountedMiniAppsNativeTests/NotebookInlineMiniAppsTests/testFactoryRefusesBeforeMountUntilOriginalLiveMediaPolicyExists",
+        "NotebookMountedMiniAppsNativeTests/NotebookMountedEditorMiniAppsTests/testTwoOriginalInlineInputsPersistBetweenParagraphsAndReopenWithIndependentState",
+        "NotebookMountedMiniAppsNativeTests/NotebookMountedEditorMiniAppsTests/testOriginalMountedInputsRemainIsolatedAcrossNativeDocumentsAndWindows",
+        "NotebookMountedMiniAppsNativeTests/NotebookMountedEditorMiniAppsTests/testOriginalFullScreenRouteCommitsInputAndReturnsToTheSamePersistedInstance"
+      ],
+      "inputSHA256": "4ab2900aa2be4e7e9dc4b15e22527274a312f03e7612311d55612bdd556e9fc1",
+      "expectedSHA256": "c05a256253b91885467869fd64e838303f244b25ad3b5d73d3eeb7a4136141af",
+      "graphSHA256": "75389dcea065b77a163cdb5d75d8652736e82bc3c048362d562857abe7f857a4",
+      "schemeSHA256": "95e585df1d5d2b190afa54d206c4d8c3c1838fa0f5554c3abd9887e5dbea146d",
+      "seedOnlyLockSHA256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+      "actualResolver": "NOT_RUN",
+      "actualBFT": "NOT_RUN",
+      "actualNative14": "NOT_RUN",
+      "ownSDKReaderFDClosed": true,
+      "elapsedSeconds": 0.11542841698974371,
+      "maxRSSBytes": 21741568,
+      "finishedAtUTC": "2026-12-11T12:51:33.851673+00:00"
+    },
+    "scope": "Only original generated graph and unchanged source/SDK/helper readback under already-installed Python3.12; no repeated generation, compiler, SDK installer or native test."
+  },
+  "physicalClosure": {
+    "sha256": "02c67f0b21875e07696bfdbc9e02d826cfb0b875b0006613fcc52d2f9092bf9c",
+    "result": {
+      "state": "PHYSICALLY_CLOSED_ORIGINAL_CURRENT_PREPARE",
+      "at": "2026-12-11T12:52:02.852039+00:00",
+      "checks": [
+        {
+          "at": "2026-12-11T12:52:01.649754+00:00",
+          "knownPIDAndGroupRows": []
+        },
+        {
+          "at": "2026-12-11T12:52:02.770189+00:00",
+          "knownPIDAndGroupRows": []
+        }
+      ],
+      "knownPIDs": [
+        5457,
+        5529,
+        5824,
+        5825
+      ],
+      "knownGroups": [
+        5457,
+        5529,
+        5824,
+        5825
+      ],
+      "originalResultSHA256": "623dbd7635073009f1db9e8d46907f098c6850e54ed5e673285b53eb2737f362",
+      "postreadResultSHA256": "e2a0b0746642bfc518cbb9639142b3faf110a83f065c9682d69f973299a5a64b",
+      "originalPrepareExit": 0,
+      "originalPrepareRepeated": false,
+      "source466Unchanged": true,
+      "ownSDKReaderFDsClosed": true,
+      "GUIOrDeviceStarted": false,
+      "nativeCases": 0,
+      "returnedOwnRAMGiB": 0.25,
+      "returnedOwnNewDiskGiB": 0.25,
+      "freeBytes": 9014833152
+    }
+  },
+  "historicalSources": {
+    "oldControllerPrepare": "3f4371ea7c3210be636296dcb705f770c3c8cfd5cec66db213d4c621499b2fc7",
+    "oldPendingHeavyResolver": "NEVER_ENTERED_SUPERSEDED",
+    "oldGenerated439GraphAnd24Pin": "Retained byte-identically in the original source point; not relabelled.",
+    "originalNative11Evidence": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+    "scope": "Original NotebookKit controlled-renderer native11 evidence remains valid in its original scope; no mounted integration acceptance inferred."
+  },
+  "nextGates": {
+    "strictResolver": "NOT_RUN_CURRENT_GRAPH",
+    "originalBFT": "NOT_RUN_CURRENT_GRAPH",
+    "originalNative14": "NOT_RUN",
+    "publicAffected4": "NOT_RUN_SEPARATE_SOURCE",
+    "originalNative59": "External owned run; no inherited pass",
+    "producerFactory10AndCompatibleExport": "Still separate original producer gate"
+  }
+}
