@@ -1,0 +1,46 @@
+{
+  "atUTC": "2026-12-11T03:11:14.988244+00:00",
+  "sourceFixtureManifestPath": "/mnt/development/projects/notebook-sync-release-d2f85ca0/Documentation/QA/Evidence/Notes-Native-Synthetic-20261210/SOURCE-MANIFEST.json",
+  "sourceFixtureManifestSHA256": "54ac7037981815422f8980f5db1afd7624da6e085440c35648dc607ae7f05923",
+  "nativeInspectionSHA256": "2083c7ad6892a13fe5da35e58c711155b43580c617bd62c997f963bdbb7ce4c4",
+  "nativeWorkflowDispatchCount": 1,
+  "comparisons": [
+    {
+      "originalSourceID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p45",
+      "nativeResourcePath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/webarchive-bytes-v1/raw-inspection02/p45/native-resource-000.bin",
+      "mimeType": "image/png",
+      "sourceFixtureManifestEntry": {
+        "path": "notes-fixtures/fixture.png",
+        "bytes": 81,
+        "sha256": "e3a5bdde9625acef6e340e9c288cd4c1d51717d1b14ada32dac765e092bb0f69",
+        "mode": 420
+      },
+      "nativeBytes": 81,
+      "nativeSHA256": "e3a5bdde9625acef6e340e9c288cd4c1d51717d1b14ada32dac765e092bb0f69",
+      "bytePreservationProven": true
+    },
+    {
+      "originalSourceID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p46",
+      "nativeResourcePath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/webarchive-bytes-v1/raw-inspection02/p46/native-resource-000.bin",
+      "mimeType": "application/pdf",
+      "sourceFixtureManifestEntry": {
+        "path": "notes-fixtures/fixture.pdf",
+        "bytes": 677,
+        "sha256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad",
+        "mode": 420
+      },
+      "nativeBytes": 677,
+      "nativeSHA256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad",
+      "bytePreservationProven": true
+    }
+  ],
+  "nativeArchiveCount": 3,
+  "totalDecodedArchiveBytes": 7677,
+  "scope": "Actual native WebArchive resource byte preservation for these synthetic fixtures",
+  "limitations": [
+    "Earlier Notes scripting attachment count0 for p46 remains unchanged historical evidence; the native WebArchive contains the actual PDF bytes",
+    "This does not establish the earlier attachment API/save operation succeeded or that every attachment mechanism is supported",
+    "No Notebook converter/import/durable ACK or original outbox acceptance is inferred",
+    "Static HTML/table/style/RTL observations require actual converter and UI acceptance"
+  ]
+}
