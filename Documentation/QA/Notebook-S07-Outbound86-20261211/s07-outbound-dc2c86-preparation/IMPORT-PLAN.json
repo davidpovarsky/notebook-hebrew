@@ -1,0 +1,56 @@
+{
+  "phase": "qa-s07-outbound-dc2c86-import01",
+  "status": "PREPARED_NOT_ADMITTED",
+  "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "operatorSHA256": "fe81e95d532cb20cb92e8d96c33f108642bbdde37c409e2690b5cb16ee19bfc1",
+  "signedSHA256": "28544fd8480b318b0b154de29c58075663fae223f5606e0bac59eeff078d14e6",
+  "unsignedSHA256": "2647e4d1f045dfbcc5a9243f313d397a0355f07947f1f9be7ce4975cb6da9069",
+  "name": "Notebook-QA-edd324e7-S07-DC2C-outbound-v1",
+  "nativeUUID": "Bind actual assigned identity; no guess",
+  "maxEnvelopeSeconds": 300,
+  "ownMaxNewDiskBytes": 33554432,
+  "ownMaxRSSBytes": 268435456,
+  "maximumOpen": 1,
+  "maximumAddShortcut": 1,
+  "maximumView": 1,
+  "maximumCopy": 1,
+  "reuseExistingPreview": false,
+  "beforeSessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+  "sourceProductUnchanged": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "protectedNativeControls": [
+    "Sync172",
+    "Resume4",
+    "F604/manual175",
+    "2DF95A8C/v5",
+    "8C8FACEA/manual177"
+  ],
+  "operation": "Original300s signed preview -> actual image/AX -> one Add/view -> same public blank-card point/image/AX -> one Copy ->86 public pasteboardItems <=512KiB -> explicit semantic graph check",
+  "nativeGraphRequirements": [
+    "86 exact ordered identifiers and actionUUID presence/value",
+    "4 QA AppIntent dictionaries raw-exact",
+    "18 ordered control frames and all OutputUUID references exact",
+    "Claim2/Find25/Create47/actualBody49/fullMarker50/full97B51/ACK53 retain exact parameters/references",
+    "Only previously accepted representation classes; the same known Notes bundle pair at Find25 descriptor.BundleIdentifier (com.apple.mobilenotes -> com.apple.Notes). No new Create/Append normalization preallowed.",
+    "All new/unclassified differences refuse SDK clearance; never paste/reimport copied graph"
+  ],
+  "originalCopyClassifierSHA256": "9253b5e66b737d008bdde369af292c15e2245b8691e50a7113eb3eed00640ae7",
+  "optionalOwnedEditorPosition": {
+    "name": "OWNED-EDITOR-POSITION.py",
+    "sha256": "345e1693835dfd3b053c7377a647d1addff3d6dbbf5b54e18f1c35039032a95c",
+    "bytes": 4693
+  },
+  "delta": {
+    "name": "IMPORT86-ADAPTATION.diff",
+    "sha256": "d61c5009adb3d0b7fa4a4e5e6cbf696f58cf97570449e6427e9a9d86ac5be092",
+    "bytes": 22230
+  },
+  "noWorkflowOrSDKOrQAAppLaunch": true,
+  "noAutomaticSuccessor": true,
+  "nativeMaterializationSuccess": "NOT_APPLICABLE; native outgoing Create/body/ACK NOT_RUN",
+  "refusal": "Name collision/Replace, unknown graph difference, actual target obstruction, stale admission or insufficient capacity => stop without another Add/Copy",
+  "beforeStateSHA256": "e9a7b5276efdaa8f57b5c6b3c27df5c74584368b73247ff86634313dd06ef302",
+  "postQueueBaselineSHA256": "22b9ec7ac6cc1d078c20f8404b9213636dc0963911dc227d50099a2fa37b00c8",
+  "postQueuePhysicalSHA256": "811406f11b031f18228879f0fe01ecb32080399d223e3a5b8e82dc9b481459ee",
+  "currentQueuePreservation": "Import performs no AppIntent/QA app/Notes action. Same exact session,state,BOTH config,eight managed files,entire private inventory/97B and unclaimedDC2C must hold before/after.",
+  "runtimeConsumerSourcePlanSHA256": "365f57a4f8ac7d5ee0178f3079bcfe4981e8260b5ad9e1b5eeb7eb72eacd79fd"
+}
