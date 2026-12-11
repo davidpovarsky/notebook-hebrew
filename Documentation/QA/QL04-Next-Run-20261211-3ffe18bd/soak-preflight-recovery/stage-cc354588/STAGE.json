@@ -1,0 +1,135 @@
+{
+  "schema": "NotebookMacSoakSourceStage.v1",
+  "atUTC": "2026-12-11T10:33:46.654472+00:00",
+  "sourceCommit": "cc354588a22d13961635fd7c506d054751ba56f7",
+  "stagePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-source-cc354588",
+  "controllerPID": 23447,
+  "processGroupID": 23447,
+  "operator": "/root/asana_quality_storage",
+  "files": [
+    {
+      "name": "mac_soak_observer.py",
+      "sha256": "f84dc426f4d0fbfbf84d76f8bd811eb5d02c03c9720c4cd1e4a394fc356553a9",
+      "bytes": 51292,
+      "mode": "0600",
+      "uid": 501,
+      "gid": 20
+    },
+    {
+      "name": "soak_protocol.py",
+      "sha256": "c7325f78dc8cd7a3ba77e70e53997f4f9b0aef6735a2beb0f8e5826c127e3919",
+      "bytes": 19842,
+      "mode": "0600",
+      "uid": 501,
+      "gid": 20
+    },
+    {
+      "name": "mac-soak-finite.prepared.json",
+      "sha256": "12a6b47c93aea4ce537d8b03b5b6b18193af51211a70dd83222c9c8d334db191",
+      "bytes": 3552,
+      "mode": "0600",
+      "uid": 501,
+      "gid": 20
+    },
+    {
+      "name": "mac-soak-finite-8h.prepared.json",
+      "sha256": "5d107e69c5885ebf008ee0ec7f026cd4ad1795bf70e4cea244a07f432358a9d3",
+      "bytes": 3554,
+      "mode": "0600",
+      "uid": 501,
+      "gid": 20
+    },
+    {
+      "name": "mac-soak-finite-24h.prepared.json",
+      "sha256": "a68ea84b9497dc373b09dcd04340293f25f5a77fea77084cc84bcf3ba507a1b2",
+      "bytes": 3556,
+      "mode": "0600",
+      "uid": 501,
+      "gid": 20
+    },
+    {
+      "name": "Notebook-Mac-Soak-Continuation-20261211.md",
+      "sha256": "e36f521036f14312cc79dd5f5af0c53b6dcb11b4bade48f30a0a7d76549a5350",
+      "bytes": 4655,
+      "mode": "0600",
+      "uid": 501,
+      "gid": 20
+    },
+    {
+      "name": "mac-soak-finite.operator.prepared.json",
+      "sha256": "a8db1a96a7bc8621ff0b68752d93425afafb049af0b7c5fa7a42b7fc51046d90",
+      "bytes": 3541,
+      "mode": "0600",
+      "uid": 501,
+      "gid": 20
+    },
+    {
+      "name": "mac-soak-finite-8h.operator.prepared.json",
+      "sha256": "4b867709cb49b2bf38de881cab9342bdddd636163cae5032c44ef990c0c80b89",
+      "bytes": 3543,
+      "mode": "0600",
+      "uid": 501,
+      "gid": 20
+    },
+    {
+      "name": "mac-soak-finite-24h.operator.prepared.json",
+      "sha256": "1157d6095ccee167359098487f6ba652b16993f5df2e014510f7465cc5f150e0",
+      "bytes": 3545,
+      "mode": "0600",
+      "uid": 501,
+      "gid": 20
+    }
+  ],
+  "phaseContracts": [
+    {
+      "phase": "2h",
+      "plan": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-source-cc354588/mac-soak-finite.operator.prepared.json",
+      "planSHA256": "a8db1a96a7bc8621ff0b68752d93425afafb049af0b7c5fa7a42b7fc51046d90",
+      "previousPreparedAgentID": "agent-af45d770115c4c7ab4c437f1f53aaf42",
+      "operator": "/root/asana_quality_storage",
+      "campaignContractSHA256": "e9fbf13d3c4b53ee90d5c7ac0ea9c716175fd1dad366d78abcf8e6fd96a88470"
+    },
+    {
+      "phase": "8h",
+      "plan": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-source-cc354588/mac-soak-finite-8h.operator.prepared.json",
+      "planSHA256": "4b867709cb49b2bf38de881cab9342bdddd636163cae5032c44ef990c0c80b89",
+      "previousPreparedAgentID": "agent-af45d770115c4c7ab4c437f1f53aaf42",
+      "operator": "/root/asana_quality_storage",
+      "campaignContractSHA256": "e9fbf13d3c4b53ee90d5c7ac0ea9c716175fd1dad366d78abcf8e6fd96a88470"
+    },
+    {
+      "phase": "24h",
+      "plan": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-source-cc354588/mac-soak-finite-24h.operator.prepared.json",
+      "planSHA256": "1157d6095ccee167359098487f6ba652b16993f5df2e014510f7465cc5f150e0",
+      "previousPreparedAgentID": "agent-af45d770115c4c7ab4c437f1f53aaf42",
+      "operator": "/root/asana_quality_storage",
+      "campaignContractSHA256": "e9fbf13d3c4b53ee90d5c7ac0ea9c716175fd1dad366d78abcf8e6fd96a88470"
+    }
+  ],
+  "existingProofsVerified": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-recovery-200-06/attempt-04/RESULT.json",
+      "sha256": "757596b8b316e494404c24f2c90defe0af73164cad5a4f9b54ba0652505bdd58"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/recovery200-mac2-04/PHYSICAL-CLOSURE.json",
+      "sha256": "8adb3094d9d8c85f9a7a40cc917c893869b47974d09fbd93aaa9b46025e47aa1"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-1043-02/FIXTURE-MANIFEST.json",
+      "sha256": "1a5f839ceb528f26b89cf9a6bddf2b9c37b7ad55e0ff3ede945ed4f65bdc40ec"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-1043-02/FIXTURE-ISOLATION.json",
+      "sha256": "ab7c7e9f77b1ef1b729c369be0eeab636556d53ab0dce732d4aedf3e0ea7fc7f"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-1043-02/PHYSICAL-CLOSURE.json",
+      "sha256": "412b6f8cdb6d5988cc6e97c34897671c7ce90f4225ad8573a0626637a75a746b"
+    }
+  ],
+  "noAppOrGUIOrNotesAction": true,
+  "noFixtureCopyOrMutation": true,
+  "noNativeAdmission": true,
+  "elapsedSeconds": 0.008693708000000001
+}
