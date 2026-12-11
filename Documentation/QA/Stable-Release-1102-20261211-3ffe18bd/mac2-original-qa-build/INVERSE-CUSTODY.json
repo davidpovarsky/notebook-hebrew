@@ -22,17 +22,17 @@
     "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac2-route/MAC2-ROUTE.prepared.json",
     "sha256": "d8691449489a7e3b71aa916c4c380fecfe6d15ba751c745d139d80c0aff62c27"
   },
-  "controllerSHA256": "cce84b0d64d85350899f7795bc9144291ebe42f7bb4a93162be47ef9e4135f18",
+  "controllerSHA256": "9c38913af428e90e45f874f9e0e1ae1943706ae663cd3f689e403cd08efc96e9",
   "inverseRestores959cByteExactly": true,
   "onlyExecutableChanges": [
-    "Mac root literal mapped to the separate Mac2 candidate-source-02 namespace",
+    "Mac root literal mapped to the separate Mac2 candidate-source-03 namespace",
     "hostRole audit label Mac1 to Mac2"
   ],
   "launcherSHA256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
   "launcherByteUnchanged": true,
   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
   "observerByteUnchanged": true,
-  "preparedPlanSHA256": "33559b4f535177fe80e7d8eddf16f4a51466e3a08d0986b84fd38cc153c16e89",
+  "preparedPlanSHA256": "f14a123c8d0870138b4d63e7cd2b3c46f20aedd5e9a55e6a7c39dd0c4ae8e005",
   "commandOnlyRootPathsChanged": true,
   "retainedAcceptedGET": {
     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-asc-get-source03-02/mac-raw/stdout.json",
@@ -73,17 +73,18 @@
   "productionChanges": false,
   "MacCallsPerformed": false,
   "testsRun": false,
-  "failedTransitNotPromoted": "Actual transit01 reported zero payload and receiver FULL65bfb55e; source/managed receipts stay null. No automatic retry is part of this packet.",
+  "failedTransitNotPromoted": "Failed transit01/02 and their original physical receipts are preserved. No payload or source/cache success is inferred; actual bindings remain null.",
   "proposedTransitNamespace": {
-    "planPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac2-route/source-transit-02/PLAN.source-transit.prepared.json",
-    "planSHA256": "47d6905cddcb0c681a9ac4ade0f30f63282b2e529d74a7ea2f1491fc3c7492b7",
-    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-02",
+    "planPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac2-route/source-transit-03/PLAN.source-transit.prepared.json",
+    "planSHA256": "23e3c6da71765075a7a8da0c10df5d579a1d6af9fbb676c6399b84fed75bfa2f",
+    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03",
     "state": "PREPARED_TARGET_ONLY_NO_SUCCESS_RECEIPT",
     "priorReceiver": {
-      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2",
-      "resultSHA256": "7c887186c9973cf60018c51fce1481acf45cb79ae3db939c27f13a08bcabbdfd",
-      "physicalSHA256": "65bfb55ef4353637721c65633f29e30067848bb61c6a5e2c63219277434e035d"
-    }
+      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-02",
+      "resultSHA256": "cf4db5ff150285e6242cc39f168e82013ebb52e4d5c05c61ca2a1d046f8cf799",
+      "physicalSHA256": "4b67c1179e97cf43f17e0d10195bb651c269f064f46c2a9d61e5ca7712484b1c"
+    },
+    "transitCommit": "b5953486fe90e2378e6a277eff8cb87926515161"
   },
   "actualSourceRoot": null
 }

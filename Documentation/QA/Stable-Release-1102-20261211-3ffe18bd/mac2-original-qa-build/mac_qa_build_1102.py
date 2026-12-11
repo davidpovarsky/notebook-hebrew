@@ -1,7 +1,7 @@
 from pathlib import Path
 import os,json,hashlib,stat,subprocess,time,datetime,signal,fcntl,traceback,contextlib,plistlib,sys
 from finite_observer import memory_observation, bounded_timeout
-root=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-02")
+root=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03")
 src=root/"source";ev=root/"evidence/app-macos-qa-build-01"
 plan_path=Path(sys.argv[1]); admission_path=Path(sys.argv[2])
 plan=json.loads(plan_path.read_text())

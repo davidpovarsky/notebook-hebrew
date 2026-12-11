@@ -4,7 +4,7 @@ Owner: /root/native_quality. Chosen product source remains 57f8ff693807700e6dc9f
 
 ## Original producer and bounds
 
-The controller is reviewed 959c with two changes: the prepared Mac2 candidate-source-02 root path and the Mac2 audit label. The complete inverse restores 959c byte for byte. NAMESPACE-FROM-F10FE.diff separately shows the sole root-path adjustment from the already reviewed f10fe proposal. Original c3d2/1462 provenance is in INVERSE-CUSTODY.json. The bcbb launcher and 6b57 observer remain byte-identical.
+The controller is reviewed 959c with two changes: the prepared Mac2 candidate-source-03 root path and the Mac2 audit label. The complete inverse restores 959c byte for byte. NAMESPACE-FROM-F10FE.diff separately shows the sole root-path adjustment from the already reviewed f10fe proposal. Original c3d2/1462 provenance is in INVERSE-CUSTODY.json. The bcbb launcher and 6b57 observer remain byte-identical.
 
 The producer retains 1500 seconds of active work, 60 seconds for closure, and 1560 seconds whole. Its forecast remains 3,556,769,792 bytes NEW (3.3125 GiB), 1,610,612,736 bytes attributed own RSS (1.5 GiB), and jobs=1. The outer reserves 15 seconds for its existing owned TERM/KILL waits. External physical closure is still required. The sampled RSS stop is not an OS allocation guarantee.
 
@@ -14,7 +14,7 @@ The original 4 GiB disk and 2 GiB RAM base reserves remain. To satisfy root's cu
 
 No Mac build has been admitted or run. The first transit refusal had zero payload; it is not source acceptance. The prepared controller points at the corrective transit's proposed target:
 
- /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-02
+ /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03
 
 All actual source-result, closure, cache-plan, cache-copy and ASC-path/hash fields remain null. After real transit PASS and both-host/GCP physical return, create a separate actual plan and bind:
 
