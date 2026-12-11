@@ -63,6 +63,12 @@ The observer performs GETs and writes local validation receipts. It never calls 
 
 ## Original full-app Mac producer
 
+**Original evidence-directory prerequisite:** after the fresh build grant and before its launcher call, require that this entire new directory is lexically absent, then create that one owned directory as uid501:
+ /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/evidence/app-macos-qa-build-01
+Do not reuse an existing or partial namespace. This is the original c3d2 staging step; its plan used to live in this directory, while the new control packet lives separately. Source-stage and GET create their own evidence directories.
+
+Peer-review corrections check remaining active time immediately before each source-stage/GET child and the Mac build spawn, with unchanged limits. Donor/copied caches require exact pin HEADs and clean tracked/untracked status; the Mac producer repeats that before and after compilation. Dirty content causes refusal, never reset/clean/resolve.
+
 MAC-PRODUCER-REBIND.diff records the changes from c3d2: chosen SHA/path/version/manifest, actual stage/ASC/cache bindings, genuine Git/current host/RAM checks, honest terminal status and finite waits using the unchanged source-neutral observer helpers. Original jobs1,1500-second producer,3.3125GiB disk,1.5GiB sampled RSS, original five-product signatures/resources and metadata checks remain.
 
 The helper's historicalf0 constant remains byte-identical and unused for this source identity. Each actual entry binds57f8 explicitly. This build invokes no app launch, defaults setup, Shortcut/AppIntent, signing experiment, export or publication.
