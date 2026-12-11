@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-11T10:57:47.070722+00:00",
+  "plan": {
+    "schema": "NotebookMacSoakFiniteObserverPlan.v2",
+    "campaignID": "notebook-mac-soak-2h-3ffe18bd",
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "seed": 202612100402,
+    "phase": "2h",
+    "agentID": "/root/asana_quality_storage",
+    "conversationID": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+    "rootGUIAdmitted": true,
+    "rootAdmissionAtUTC": "2026-12-11T10:57:46.354570+00:00",
+    "rootAdmissionReference": "msg-f1decad6fd724605b5ad4dea12d72428",
+    "peerRAMGrowthBytes": 3758096384,
+    "peerDiskGrowthBytes": 6979321856,
+    "observedSecondsRequired": 7200,
+    "campaignWallSeconds": 7440,
+    "observerWallSeconds": 3600,
+    "closureReserveSeconds": 60,
+    "handoffOfferAfterSeconds": 3300,
+    "burstIntervalSeconds": 300,
+    "plannedBursts": 24,
+    "meaningfulActionsPerBurst": 20,
+    "ownRSSLimitBytes": 1073741824,
+    "newDiskForecastBytes": 134217728,
+    "osRAMReserveBytes": 2147483648,
+    "osDiskReserveBytes": 4294967296,
+    "sampleIntervalSeconds": 2,
+    "maximumObservationGapSeconds": 10,
+    "runnerSHA256": "b04aa30d7b58f4431e79a641dee4f5e9b5b3bfb55edd6db71f4128486c69eda1",
+    "protocolSHA256": "c7325f78dc8cd7a3ba77e70e53997f4f9b0aef6735a2beb0f8e5826c127e3919",
+    "nativeHelperPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_observed_cd2fea9b.py",
+    "nativeHelperSHA256": "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381",
+    "nativeBasePlanPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/inputs/RECOVERY200-cd2fea9b.prepared-v7.json",
+    "recoveryAcceptancePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-recovery-200-06/attempt-04/RESULT.json",
+    "recoveryAcceptanceSHA256": "757596b8b316e494404c24f2c90defe0af73164cad5a4f9b54ba0652505bdd58",
+    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-soak-2h-3ffe18bd-02",
+    "originalFixtureLibraryPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/library",
+    "libraryPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-soak-2h-3ffe18bd/library",
+    "fixtureManifestPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-1043-02/FIXTURE-MANIFEST.json",
+    "fixtureManifestSHA256": "1a5f839ceb528f26b89cf9a6bddf2b9c37b7ad55e0ff3ede945ed4f65bdc40ec",
+    "fixtureIsolationReceiptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-1043-02/FIXTURE-ISOLATION.json",
+    "fixtureIsolationReceiptSHA256": "ab7c7e9f77b1ef1b729c369be0eeab636556d53ab0dce732d4aedf3e0ea7fc7f",
+    "documents": [
+      "acceptance-02/QA-ATTACHMENTS.md",
+      "acceptance-02/F-LOCAL1000/LOCAL-000001.md",
+      "acceptance-02/F-LOCAL1000/LOCAL-000500.md",
+      "acceptance-02/F-LOCAL1000/LOCAL-001000.md"
+    ],
+    "pdfs": [
+      {
+        "path": "acceptance-02/F-PDF3/three-pages.pdf",
+        "pages": 3
+      },
+      {
+        "path": "acceptance-02/F-PDF8/sixteen-pages.pdf",
+        "pages": 16
+      },
+      {
+        "path": "acceptance-02/F-PDF24/sixty-four-pages.pdf",
+        "pages": 64
+      }
+    ],
+    "policy": "PREPARED SOURCE ONLY. No Mac scope allocated. Exact fixture receipts and fresh root GUI-resource admission block execution. All 2h/8h/24h continuations use the same live app PID/start and immutable contract. Every successor is independently admitted and externally started; no automatic extension or indefinite app hold. Later phase plans require the actual sealed parent phase path and SHA256.",
+    "monotonicClockDomain": "POSIX_CLOCK_MONOTONIC_BOOT_EPOCH_NANOSECONDS_V1",
+    "phaseParentReceiptPath": null,
+    "phaseParentReceiptSHA256": null
+  },
+  "actual": {
+    "at": "2026-12-11T10:57:46.926756+00:00",
+    "monotonic": 0.55654075,
+    "ownedProcesses": [
+      {
+        "pid": 40196,
+        "ppid": 40194,
+        "rssBytes": 81575936
+      }
+    ],
+    "ownRSSBytes": 81575936,
+    "scopeMethod": "Public AppKit exact executable + bounded selected-PID argv/RSS; direct children tracked at creation",
+    "freeDiskBytes": 26011279360,
+    "trackedWorkingFileAllocatedBytes": 64757760,
+    "pressure": "1",
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 60%",
+    "swap": "vm.swapusage: total = 2048.00M  used = 1002.06M  free = 1045.94M  (encrypted)"
+  },
+  "contractSHA256": "9436ab31fd9c3d3b2ca91578cc37883e5d305848128eb2bfce3df0f377de569e",
+  "roundedMemoryCapacityEstimate": true
+}
