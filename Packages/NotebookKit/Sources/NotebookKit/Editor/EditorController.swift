@@ -24,6 +24,8 @@ public struct LinkSuggestion: Equatable, Sendable {
 /// What the editor needs from the app: where links go and what to do when you follow one.
 @MainActor
 public protocol EditorControllerDelegate: AnyObject {
+    /// The original native load is fully installed. This is not a storage acknowledgement.
+    func editorDocumentDidLoad(_ editor: EditorController)
     func editorTextDidChange(_ editor: EditorController)
     func editorSelectionDidChange(_ editor: EditorController)
     func editorTitleDidChange(_ editor: EditorController)
@@ -68,6 +70,7 @@ public enum TodoPart: Sendable {
 }
 
 public extension EditorControllerDelegate {
+    func editorDocumentDidLoad(_ editor: EditorController) {}
     func editorSelectionDidChange(_ editor: EditorController) {}
     func editorTitleDidChange(_ editor: EditorController) {}
     func editorOutlineDidChange(_ editor: EditorController) {}
@@ -382,6 +385,8 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         if focusTitle, !waiting {
             self.focusTitle()
         }
+        // A delegate may re-enter loading; do not mutate the completed load after this callback.
+        delegate?.editorDocumentDidLoad(self)
     }
 
     /// Takes in a new version of the text from disk (changed elsewhere, or merged with it). Only the part that
@@ -1064,7 +1069,10 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         guard isInWindow, storage.length > 0 else { return load(text: text, folder: folder, title: title, meta: meta, syntax: syntax) }
         let index = firstVisibleCharacter()
         let offset = yPosition(of: index) - visibleRect.minY
+        let expectedLoadCount = loadCount + 1
         load(text: text, folder: folder, title: title, meta: meta, syntax: syntax)
+        // The completion delegate may already have loaded another note.
+        guard loadCount == expectedLoadCount else { return }
         let mapped = min(max(0, map(index)), storage.length)
         layoutManager.ensureLayout(forCharacterRange: NSRange(location: 0, length: min(storage.length, mapped + 1)))
         setScrollTop(max(-topInset, yPosition(of: mapped) - offset))

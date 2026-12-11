@@ -91,6 +91,7 @@ public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
     private struct Activation {
         weak var owner: NotebookEditorSession?
         let reference: NotebookEditorEmbeddedContentReference
+        let loadCount: Int
     }
     @State private var activation: Activation?
 
@@ -103,14 +104,16 @@ public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
     public var body: some View {
         Group {
             if matchesDocument, activation?.owner === session,
-               activation?.reference == reference {
+               activation?.reference == reference,
+               activation?.loadCount == session.embeddedContentLoadCount {
                 content(reference)
             } else {
                 Button {
-                    // The original host callback may retire this authority synchronously.
+                    // The original host callback may retire or reload this authority synchronously.
+                    let loadCount = session.embeddedContentLoadCount
                     guard matchesDocument, session.activateEmbeddedContent(reference),
-                          matchesDocument else { return }
-                    activation = Activation(owner: session, reference: reference)
+                          matchesDocument, session.embeddedContentLoadCount == loadCount else { return }
+                    activation = Activation(owner: session, reference: reference, loadCount: loadCount)
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         Label(reference.title, systemImage: "play.rectangle")
@@ -129,6 +132,7 @@ public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
             if !matches { activation = nil }
         }
         .onChange(of: ObjectIdentifier(session)) { _, _ in activation = nil }
+        .onChange(of: session.embeddedContentLoadCount) { _, _ in activation = nil }
         .onChange(of: reference) { _, _ in activation = nil }
     }
     private var matchesDocument: Bool {

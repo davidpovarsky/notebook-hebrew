@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-11T16:43:05.145737+00:00",
+  "state": "SOURCE_REVIEWED_NATIVE_NOT_RUN",
+  "base": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+  "sourceSHA256": {
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift": "e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift": "81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift": "867ece2cb2b708fda47ef8aeac848c886c4760b5da61f99042fb1d2985bb2351",
+    "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift": "9dce8f918f4a3784ea8d300e77ca4ca80d00fd96eaa6fcd7d815f70e5a9f8a69"
+  },
+  "originalPreimageBlobs": {
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift": "d602992e82bd5b8e59aaff08147bd59419631ec0",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift": "a254387984b1123b527ee089aa96dfb2a30ddc47",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift": "8e484770d8799ada22065adfe648e4e197a0a1c2",
+    "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift": "8bc5cffc6e89d781067ee8d335a5ae37c3908aef"
+  },
+  "fullDiffSHA256": "9418a52e0f17c5f68670d59265d14250b143fa8e303e21a7a0d4143a7b4555e6",
+  "independentSourceReviewSHA256": "a09719397fec674118266a3c1b1ef8e0c97ea7e558fbdf640518e2f2b579aa5b",
+  "fiveExistingNativeBodiesUnchanged": true,
+  "newNativeSelectors": [
+    "testSameDocumentReloadDismantlesPriorContentAndRequiresNewActivation",
+    "testSynchronousActivationCallbackSameDocumentReloadNeverMountsOldContent",
+    "testFailedSameDocumentReloadKeepsCurrentContentActivation",
+    "testDirectNativeSameByteReloadDismantlesContentWithoutSessionEditEvent",
+    "testReentrantNativeLoadCompletionCannotRestorePreviousScrollMapping"
+  ],
+  "newNativeCaseCount": 5,
+  "newNativeStatus": "NOT_RUN",
+  "verification": "git diff --check only; no Swift/AppKit execution on GCP",
+  "sharedWriterActivation": false,
+  "storageAndAtomicCASContractChanged": false
+}

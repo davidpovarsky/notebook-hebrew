@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-11T16:33:48.640956+00:00",
+  "reviewer": "agent-b9056924491c4923bd4bce8bb5423d1d",
+  "status": "ACCEPTED_SOURCE_ONLY_CONDITIONAL_ORIGINAL_NATIVE",
+  "base": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+  "diffSHA256": "9418a52e0f17c5f68670d59265d14250b143fa8e303e21a7a0d4143a7b4555e6",
+  "incremental02to03SHA256": "a6f368fcd050da5962ed1545369840d2250dd025f8e97a8be4f6b64f637d57d4",
+  "sources": {
+    "EditorController.swift": "e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d",
+    "NotebookEditorSession.swift": "81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419",
+    "NotebookEditorView.swift": "867ece2cb2b708fda47ef8aeac848c886c4760b5da61f99042fb1d2985bb2351",
+    "EditorSDKPresentationRetirementTests.swift": "9dce8f918f4a3784ea8d300e77ca4ca80d00fd96eaa6fcd7d815f70e5a9f8a69"
+  },
+  "findings": [
+    "Original native load counter remains authoritative. Session mirrors actual loadCount initialized from its actual original controller and only exact-controller didLoad updates it.",
+    "Default no-op original delegate addition preserves existing conformers. New callback is the last action of public load, after focus/outline/layout state, with no subsequent same-load mutation.",
+    "keepingPlace computes the expected original loadCount and refuses old mapping/layout after a synchronous didLoad replacement.",
+    "Activation checks exact session, exact reference and load epoch before and after the host callback and on body rendering; explicit activation is needed after a new load.",
+    "Native provider failure leaves original activation and load intact. Unmount does not clear original external-renderer checkpoint refusal or infer drain.",
+    "Five original native test method bodies mechanically byte-identical. Five added native methods meaningfully cover supported reload, synchronous callback reload, raw same-byte load, reentrant mapping, and failed provider load.",
+    "Read legacy test delegate against full protocol/default implementations; required methods conform in source. Actual Apple compilation/runtime remains required."
+  ],
+  "mechanical": {
+    "originalMethods": 5,
+    "byteIdenticalOriginalMethods": 5,
+    "newMethods": 5,
+    "reviewerTests": 0,
+    "reviewerEdits": 0,
+    "reviewerMacActions": 0
+  },
+  "supersedesForSource": "Candidate01 conditional/incomplete receipt5780c7da; old receipt remains immutable.",
+  "scopeLimits": [
+    "No AppKit/UIKit execution by reviewer.",
+    "No native59 observer, MiniApps renderer, original transition controller, provider/storage or runtime-drain changes.",
+    "Current product composition and native host binding remain explicit downstream steps."
+  ]
+}
