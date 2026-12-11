@@ -8,7 +8,7 @@
   "ownEvidenceBaseSHA": "94de4293fd70aac2ebfe649f9bcc796a63e8e71e",
   "status": "IN_PROGRESS_NOT_COMPLETE",
   "purpose": "Dated actual-status overlay for the unchanged original 54 scenarios; no new acceptance specification or test harness.",
-  "scopeCutoff": "The original df508 evidence snapshot and subsequent Hebrew177 qualification are extended only by actual frozen-QA warm UI90faefef, cold UIbaa2ba66, owner-qualified native AppKit file-chip4 evidence dfcbde1f and root53426b33 source coordination. The completed session/eight files were unchanged in both UI runs. Root53426 includes Mac lifecycle and PDF-chip source fixes but its combined application is not built or natively accepted. S07 UI/outbox preparation or admission is not execution/queue/ACK acceptance at this cutoff. Later S07 UI evidence52dc is now included strictly as partial same-note navigation/saved-content evidence with no queued operation; chosen current product source57f8 still lacks new-binary acceptance.",
+  "scopeCutoff": "The original df508 evidence snapshot and subsequent Hebrew177 qualification are extended only by actual frozen-QA warm UI90faefef, cold UIbaa2ba66, owner-qualified native AppKit file-chip4 evidence dfcbde1f and root53426b33 source coordination. The completed session/eight files were unchanged in both UI runs. Root53426 includes Mac lifecycle and PDF-chip source fixes but its combined application is not built or natively accepted. S07 UI/outbox preparation or admission is not execution/queue/ACK acceptance at this cutoff. Later S07 UI evidence52dc is now included strictly as partial same-note navigation/saved-content evidence with no queued operation; chosen current product source57f8 still lacks new-binary acceptance. The later actual continuation02 persisted direction both; continuation03 c44e19ff now proves one native original-UI enqueue and full closed custody. No current outbound Notes write/readback/ACK or full main-shortcut acceptance is inferred.",
   "originalSpecification": {
     "guide": {
       "path": "Documentation/QA/Notebook-Full-App-Physical-Acceptance-20261210.md",
@@ -77,7 +77,7 @@
       "Actual fenced recovery epoch12 with retained211B JSON; not third-note import",
       "Frozen-QA warm/cold runs require explicit Show imported notes and show overlapping PDF attachment labels; source fixes in root53426 have no current combined-app acceptance",
       "Hebrew right-aligned/mixed-text readability is observed; complete bidi/font/two tiny PNG visual fidelity and the original rich/platform fixture set remain open",
-      "Actual S07 UI created/saved one protected97-byte private note and later reached Advanced; no direction change, outbox enqueue, Apple Notes consumer or outbound ACK was observed. Source-corrected continuation02 remains unentered."
+      "Actual S07 original UI now saved the same97-byte private note, persisted direction both and queued exactly one unclaimed DC2C Create; no current native Apple Notes consumer/readback or outbound ACK. Full main-shortcut acceptance remains open."
     ],
     "currentSyncStateAtCutoff": {
       "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
@@ -97,12 +97,15 @@
       "laterPreservationEvidenceRefs": [
         "MANAGED_UI_WARM",
         "MANAGED_UI_COLD",
-        "S07_UI_PARTIAL"
+        "S07_UI_PARTIAL",
+        "S07_UI_QUEUE_NATIVE"
       ],
-      "stateObservationCutoff": "Two locked reads at16:06:10.800847 and16:06:15.906837UTC after actualS07 continuation01 preserved the completed session and eight managed files. The separately saved private97-byte note was exact; directionimportOnly/outboxempty. Later staged continuation02 has no native entry.",
-      "stateSHA256": "5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b",
-      "outboxOperationCount": 0,
-      "separatePrivateQANoteCount": 1
+      "stateObservationCutoff": "Actual continuation03 closed17:11:24UTC, followed by two locked stable reads finalized17:11:29UTC. Completed incoming session and eight managed files unchanged; direction both, exact97-byte note and one original UI-created unclaimed DC2C outgoing Create. No outgoing consumer/ACK.",
+      "stateSHA256": "e9a7b5276efdaa8f57b5c6b3c27df5c74584368b73247ff86634313dd06ef302",
+      "outboxOperationCount": 1,
+      "separatePrivateQANoteCount": 1,
+      "outboxOperationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+      "outgoingLeaseAbsent": true
     },
     "historicalPDFCLITransportGapPreserved": true
   },
@@ -664,6 +667,39 @@
         "mustNotRecreateOrRetype": true
       },
       "limits": "Provider exit0 is controller completion at PHASE_DEADLINE only. Full physical closure and two locked reads preserve session2f26/state5abc/eight managed files/importOnly/outbox[]. The attached-sheet predicate correction is source-reviewed and staged but its native continuation02 has not entered. Existing uncertain operations and Append67 are not replayed."
+    },
+    "S07_UI_QUEUE_NATIVE": {
+      "kind": "actual_original_Notebook_UI_one_outbox_enqueue",
+      "scopeResult": "ONE_UNCLAIMED_CREATE_QUEUED_NO_APPLE_WRITE_OR_ACK",
+      "scope": "Actual native UI selected the same protected97-byte note, File, Apple Notes and Create a copy once. Original queued confirmation appeared; exact one app-generated unclaimed Create operation contains the complete title/Markdown. Direction both is persisted. Full physical closure and two locked stable reads preserve completed session,97-byte file and eight managed files.",
+      "source": {
+        "gitCommit": "c44e19ff5315783c0c7317beb8f6027ca550db26",
+        "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/s07-saved-copy-continuation03/UI-DONE.json",
+        "sha256": "5b35d1f42cc8da8318790d1c4a93383172486ac90ecdc01e8494facc2d15265f"
+      },
+      "receipts": [
+        {
+          "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/s07-saved-copy-continuation03/PHASE-RESULT.json",
+          "sha256": "b0ee8428b9d71fa085d15c90c32d40c1e87307f7eb9cc659b2b43844abaf6325"
+        },
+        {
+          "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/s07-saved-copy-continuation03/PHYSICAL-CLOSURE.json",
+          "sha256": "811406f11b031f18228879f0fe01ecb32080399d223e3a5b8e82dc9b481459ee"
+        },
+        {
+          "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/s07-saved-copy-continuation03/LOCKED-QUEUE-RECONCILIATION.json",
+          "sha256": "22b9ec7ac6cc1d078c20f8404b9213636dc0963911dc227d50099a2fa37b00c8"
+        }
+      ],
+      "operationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+      "stateSHA256": "e9a7b5276efdaa8f57b5c6b3c27df5c74584368b73247ff86634313dd06ef302",
+      "protectedPrivateNote": {
+        "relativePath": "Inbox/NBQ S07 edd324e7 20261211 copy 01.md",
+        "bytes": 97,
+        "sha256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2",
+        "mustNotRecreateOrRetype": true
+      },
+      "limits": "No pendingChanges call, native Apple Notes write/readback or ACK occurred. Original V7 marker-only ACK guard requires the recorded full-body source correction before a new consumer attempt. No replay of Append67 or uncertain historical operations. This four-input UI proof does not qualify the full main shortcut or whole OUT-01 criterion."
     }
   },
   "rows": [
@@ -1341,13 +1377,16 @@
         "acceptanceCriterion": "**נדרש:** ב־Notes נוצר פתק אחד עם כותרת, גוף עברי/אנגלי מלא ו־operation marker אחד. ACK עמיד רק אחרי readback אמיתי; כותרת בלבד היא FAIL. **ראיות:** פעולת UI, operationID, source Note ID, גוף/marker ומצב outbox."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "Creation of a real Apple Note was proved separately, including one Create marker. It did not originate from the Notebook UI's original outbox. Separately, actual Notebook UI saved one exact 97-byte private QA note. The later same-note continuation reached Advanced and ended at its original deadline; direction stayed importOnly and no outgoing operation existed in either locked read. This is partial UI progress, not Apple Notes or outbound ACK acceptance.",
-      "acceptedSubcaseScopes": [],
+      "actualEvidence": "Original Notebook UI has now durably saved the private97-byte QA note, persisted direction both and enqueued exactly one Create through File > Apple Notes > Create a copy. Native queued confirmation, actual operation DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5, full title/Markdown, physical closure and two stable locked reads are verified. The outgoing operation is unclaimed; no current Apple Notes consumer/write/readback or ACK has run. Earlier standalone Notes Create/Append proofs remain separate.",
+      "acceptedSubcaseScopes": [
+        "Original Notebook UI enqueues exactly one copy of the existing saved97-byte private note; full native confirmation and durable outbox preservation proved."
+      ],
       "evidenceRefs": [
         "NOTES_PRIMITIVES",
-        "S07_UI_PARTIAL"
+        "S07_UI_PARTIAL",
+        "S07_UI_QUEUE_NATIVE"
       ],
-      "remainingOriginalScope": "From the existing protected 97-byte note, enqueue exactly one copy through the original Notebook UI/outbox, then run the original consumer and prove full body, one marker, source Note ID and durable outbox ACK after real readback. Do not recreate the note or replay existing uncertain operations."
+      "remainingOriginalScope": "Consume only the new unclaimed DC2C Create once using the original supported Notes route with full-body plus marker validation before ACK; prove source Note ID, one marker and durable ACK after actual native readback. The full main shortcut and wider original criterion remain open. Do not recreate/retype the note or replay old uncertain operations."
     },
     {
       "check_id": "OUT-02",
@@ -1972,6 +2011,12 @@
         "SOAK-24"
       ],
       "gate": "A separately admitted new original workload campaign with complete observed-time and same-PID continuation receipts; no old partial-time credit."
+    },
+    {
+      "rows": [
+        "OUT-01"
+      ],
+      "gate": "New DC2C operation only: original supported Create, complete native body and one marker, source Note ID, then durable ACK. Preserve current queued state on any uncertain write; no main-shortcut/full-criterion promotion from the smaller QA consumer."
     }
   ],
   "publicationEffects": {
@@ -2052,8 +2097,19 @@
       "newEvidenceHashBindingsVerified": 5,
       "priorEvidenceHashesNotRepeated": true,
       "validationScope": "Focused documentation and exact new receipt binding only. No app, helper test, Mac, fixture or user-data operation."
+    },
+    "S07OriginalUIQueueFollowup": {
+      "baseMatrixSHA256": "d2fe1ffdbdf9002787a3326c804c60da18c13623ce0c29678430bb76bd47cc64",
+      "coordinatorRootSHA": "af121b81110831ea7723577f5ff0a1cbdcd18c34",
+      "changedRows": [
+        "OUT-01"
+      ],
+      "original54IDsOrderCriteriaAndFullStatusesUnchanged": true,
+      "newEvidenceHashBindingsVerified": 4,
+      "evidenceCommit": "c44e19ff5315783c0c7317beb8f6027ca550db26",
+      "validationScope": "Focused document identity/criterion/reference/hash qualification only; no new Mac, native, Shortcut, fixture or ledger action."
     }
   },
-  "updatedAtUTC": "2026-12-11T16:31:19.916506+00:00",
-  "latestCoordinatorRootSHA": "a89c5b26f4d1974beb75626c7174b21107fa99f0"
+  "updatedAtUTC": "2026-12-11T17:30:43.342168+00:00",
+  "latestCoordinatorRootSHA": "af121b81110831ea7723577f5ff0a1cbdcd18c34"
 }
