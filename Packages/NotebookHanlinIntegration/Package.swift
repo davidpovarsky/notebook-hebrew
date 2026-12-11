@@ -2,13 +2,16 @@
 import Foundation
 import PackageDescription
 
-// The original SDK is shared with the existing document/app composition. This
-// optional consumer product never vendors a renderer, host or transport copy.
-let suppliedRoot = ProcessInfo.processInfo.environment["NOTEBOOK_HANLIN_SDK_ROOT"]
-    ?? ProcessInfo.processInfo.environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"].map { $0 + "/Dependencies/Hanlin" }
-guard let hanlinRoot = suppliedRoot, hanlinRoot.hasPrefix("/"),
+// Use the application’s pinned original SDK unless the host supplies an override.
+let vendoredHanlin = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+    .appendingPathComponent("../../Vendor/Hanlin").standardizedFileURL.path
+let environment = ProcessInfo.processInfo.environment
+let hanlinRoot = environment["NOTEBOOK_HANLIN_SDK_ROOT"]
+    ?? environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"].map { $0 + "/Dependencies/Hanlin" }
+    ?? vendoredHanlin
+guard hanlinRoot.hasPrefix("/"),
       FileManager.default.fileExists(atPath: hanlinRoot + "/Package.swift") else {
-    fatalError("Set NOTEBOOK_HANLIN_SDK_ROOT to the verified coherent original HanlinSDK checkout.")
+    fatalError("Initialize the pinned Vendor/Hanlin submodule or set NOTEBOOK_HANLIN_SDK_ROOT to the verified original HanlinSDK checkout.")
 }
 let inspector: Package.Dependency
 if let root = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"] {

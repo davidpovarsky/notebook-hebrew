@@ -15,10 +15,10 @@ is lazy and runs only from explicit Connect.
 
 ## Coherent original SDK
 
-Set `NOTEBOOK_HANLIN_SDK_ROOT` to the verified combined original HanlinSDK root.
-When omitted, the package uses the original anytype checkout's
-`Dependencies/Hanlin` under `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT`. The latter remains
-required by NotebookTorahIntegration's original document/provider package.
+Initialize the application's pinned `Vendor/Hanlin` submodule to build with
+the default SDK. A host can set `NOTEBOOK_HANLIN_SDK_ROOT` to a verified original
+checkout. When only `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` is supplied, the existing
+`Dependencies/Hanlin` override is used.
 `TORAH_INSPECTOR_KIT_ROOT` and `OTZARIA_SHARED_CORPUS_ROOT` retain their existing
 exact-checkout overrides; no nested copy of HanlinAgentSDK is added.
 
