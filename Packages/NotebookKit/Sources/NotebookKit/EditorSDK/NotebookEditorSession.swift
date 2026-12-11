@@ -79,7 +79,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     public private(set) var draftTitle = ""
     public private(set) var selectedRange = NSRange(location: 0, length: 0)
     public var configuration: NotebookEditorConfiguration {
-        didSet { applyConfiguration() }
+        didSet { checkpointConfigurationGeneration &+= 1; applyConfiguration() }
     }
     @ObservationIgnored public var onEvent: ((NotebookEditorEvent) -> Void)?
     @ObservationIgnored public var resolveLink: ((String) -> URL?)?
@@ -99,6 +99,18 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     }
     @ObservationIgnored private var pendingCreation: PendingCreation?
     @ObservationIgnored private var recoveryControllerTitle: String?
+    public private(set) var preparedDraftCheckpoint: NotebookEditorDraftCheckpoint?
+    public private(set) var retainedDraftCheckpoint: NotebookEditorDraftRetentionReceipt?
+    public var isDraftCheckpointFrozen: Bool {
+        checkpointPreparationInProgress || preparedDraftCheckpoint != nil || retainedDraftCheckpoint != nil
+    }
+    private var checkpointPreparationInProgress = false
+    private var checkpointConfigurationGeneration: UInt64 = 0
+    @ObservationIgnored private let checkpointSessionID = UUID()
+    @ObservationIgnored private var checkpointTargetSessionID: UUID?
+    @ObservationIgnored private var checkpointReceiptID: UUID?
+    @ObservationIgnored private weak var checkpointSourceSession: NotebookEditorSession?
+    @ObservationIgnored private var checkpointExternalRendererActivated = false
 
     public init(storage: any NotebookEditorStorage,
                 configuration: NotebookEditorConfiguration = .init(),
@@ -124,7 +136,8 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         return hasUnacknowledgedSave || !Self.exactText(controller.text, document.source) || !Self.exactText(currentTitle, document.title)
     }
     private var permitsHostCallbacks: Bool {
-        hasEditingContext && !hasPendingRecovery && !isClosedForRecovery && !isEditingAuthorityRevoked
+        hasEditingContext && !hasPendingRecovery && !isClosedForRecovery
+            && !isEditingAuthorityRevoked && !isDraftCheckpointFrozen
     }
     private var editingCapabilities: NotebookEditorCapabilities {
         document?.capabilities ?? draft?.capabilities ?? .readOnly
@@ -139,6 +152,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     }
     public var canSave: Bool {
         hasEditingContext && !isBusy && !configuration.isReadOnly && !hasPendingRecovery && !isEditingAuthorityRevoked
+            && !isDraftCheckpointFrozen
             && !isClosedForRecovery && (pendingCreation == nil || pendingCreation?.draft != nil)
             && hasUnsavedChanges
     }
@@ -154,6 +168,277 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     public var pendingCreateRequest: NotebookEditorCreateRequest? {
         _ = hasUnacknowledgedCreation
         return pendingCreation?.request
+    }
+
+    /// Freezes this original editor without Save/create/CAS or retirement. Native input must be
+    /// quiescent: marked text, drawing, a live original MiniApps binding, or an externally activated
+    /// renderer must finish through its owning lifecycle first. No drain is inferred from read-only.
+    public func prepareDraftCheckpoint() throws -> NotebookEditorDraftCheckpoint {
+        try requireActiveAuthority()
+        try requireCheckpointQuiescence()
+        guard pendingSave == nil else { throw NotebookEditorError.unresolvedSave }
+        guard pendingCreation == nil else { throw NotebookEditorError.unresolvedCreation }
+        let context: NotebookEditorCheckpointContext
+        let syntax: NoteSyntax
+        if let document {
+            context = .saved(document)
+            syntax = document.syntax
+        } else if let draft {
+            context = .unsaved(draft)
+            syntax = draft.syntax
+        } else {
+            throw NotebookEditorError.noDocument
+        }
+        guard controller.syntax == syntax else { throw NotebookEditorCheckpointError.incompatibleContext }
+        let title = currentTitle
+        let source = controller.text
+        let selection = controller.sourceSelection
+        guard Self.validCheckpointSelection(selection, source: source) else {
+            throw NotebookEditorError.invalidSelection
+        }
+        checkpointPreparationInProgress = true
+        applyConfiguration()
+        let checkpoint = NotebookEditorDraftCheckpoint(checkpointID: UUID(), context: context,
+            title: title, source: source, syntax: syntax, selection: selection,
+            sourceSessionID: checkpointSessionID, stamp: checkpointStamp)
+        preparedDraftCheckpoint = checkpoint
+        checkpointPreparationInProgress = false
+        return checkpoint
+    }
+
+    /// Read-only freshness validation. A reload, selection change (including change-and-return),
+    /// edit, configuration change or owner retirement invalidates the capture.
+    public func validateDraftCheckpoint(_ checkpoint: NotebookEditorDraftCheckpoint) throws {
+        try requireCheckpointAuthority()
+        guard let prepared = preparedDraftCheckpoint,
+              prepared.checkpointID == checkpoint.checkpointID,
+              checkpoint.sourceSessionID == checkpointSessionID else {
+            throw NotebookEditorCheckpointError.invalidCheckpoint
+        }
+        try requireCheckpointQuiescence()
+        guard prepared.stamp == checkpointStamp,
+              checkpoint.stamp == prepared.stamp,
+              Self.exactText(controller.text, checkpoint.source),
+              Self.exactText(currentTitle, checkpoint.title),
+              controller.syntax == checkpoint.syntax,
+              controller.sourceSelection == checkpoint.selection,
+              checkpointContextMatches(checkpoint.context) else {
+            throw NotebookEditorCheckpointError.staleCheckpoint
+        }
+    }
+
+    /// Cancels only the temporary input freeze. The original controller, draft, selection and
+    /// Undo manager are retained. This cannot undo a native owner revocation.
+    public func cancelDraftCheckpoint(_ checkpoint: NotebookEditorDraftCheckpoint) throws {
+        guard preparedDraftCheckpoint?.checkpointID == checkpoint.checkpointID,
+              checkpoint.sourceSessionID == checkpointSessionID else {
+            throw NotebookEditorCheckpointError.invalidCheckpoint
+        }
+        preparedDraftCheckpoint = nil
+        checkpointTargetSessionID = nil
+        checkpointReceiptID = nil
+        applyConfiguration()
+    }
+
+    /// Retains a checkpoint in an EMPTY original target session. Saved content is independently
+    /// loaded through this target's ORIGINAL storage and must match the complete historical
+    /// provider snapshot byte-for-byte. Draft reservations may move only within the same original
+    /// storage object. Target asset permissions/callbacks are never copied from the source.
+    ///
+    /// Loading is read-only. A failed/cancelled/stale load leaves both source and empty target
+    /// unchanged; no original editor is retired. The target stays frozen until explicit completion.
+    public func retainDraftCheckpoint(_ checkpoint: NotebookEditorDraftCheckpoint,
+                                      from sourceSession: NotebookEditorSession) async throws -> NotebookEditorDraftRetentionReceipt {
+        try requireActiveAuthority()
+        try requireCheckpointQuiescence()
+        guard self !== sourceSession, !hasEditingContext, pendingSave == nil, pendingCreation == nil else {
+            throw NotebookEditorCheckpointError.incompatibleContext
+        }
+        guard !configuration.isReadOnly else { throw NotebookEditorError.readOnly }
+        try sourceSession.validateDraftCheckpoint(checkpoint)
+        guard sourceSession.checkpointTargetSessionID == nil else { throw NotebookEditorCheckpointError.inProgress }
+        let configurationAtAdmission = checkpointConfigurationGeneration
+        sourceSession.checkpointTargetSessionID = checkpointSessionID
+        var retained = false
+        isBusy = true
+        isLoadingDocument = true
+        applyConfiguration()
+        defer {
+            isBusy = false
+            isLoadingDocument = false
+            applyConfiguration()
+            if !retained { sourceSession.releaseCheckpointTarget(checkpoint, target: checkpointSessionID) }
+        }
+
+        let context: NotebookEditorCheckpointContext
+        switch checkpoint.context {
+        case let .saved(original):
+            let loaded = try await storage.load(documentID: original.documentID)
+            try Task.checkCancellation()
+            try requireCheckpointAuthority()
+            guard Self.sameCheckpointDocument(loaded, original) else {
+                throw NotebookEditorCheckpointError.incompatibleContext
+            }
+            context = .saved(loaded)
+        case let .unsaved(original):
+            try Task.checkCancellation()
+            guard storage === sourceSession.storage else { throw NotebookEditorCheckpointError.incompatibleContext }
+            context = .unsaved(original)
+        }
+        try requireCheckpointAuthority()
+        try sourceSession.validateDraftCheckpoint(checkpoint)
+        guard sourceSession.checkpointTargetSessionID == checkpointSessionID,
+              checkpointConfigurationGeneration == configurationAtAdmission,
+              !configuration.isReadOnly, !hasEditingContext,
+              Self.validCheckpointSelection(checkpoint.selection, source: checkpoint.source) else {
+            throw NotebookEditorCheckpointError.staleCheckpoint
+        }
+
+        // No suspension or user callback between final validation and complete retention.
+        checkpointPreparationInProgress = true
+        applyingDocument = true
+        switch context {
+        case let .saved(value):
+            document = value
+            draft = nil
+        case let .unsaved(value):
+            document = nil
+            draft = value
+        }
+        draftTitle = checkpoint.title
+        controller.load(text: checkpoint.source, folder: document?.assetBaseURL,
+                        title: checkpoint.title, meta: "", syntax: checkpoint.syntax)
+        _ = controller.selectSourceRange(checkpoint.selection)
+        selectedRange = controller.sourceSelection
+        editGeneration += 1
+        applyingDocument = false
+        let receipt = NotebookEditorDraftRetentionReceipt(receiptID: UUID(), checkpoint: checkpoint,
+            targetSessionID: checkpointSessionID, stamp: checkpointStamp)
+        retainedDraftCheckpoint = receipt
+        checkpointPreparationInProgress = false
+        checkpointSourceSession = sourceSession
+        sourceSession.checkpointReceiptID = receipt.receiptID
+        retained = true
+        return receipt
+    }
+
+    /// Validates both ORIGINAL instances and the complete retained draft, then retires ONLY the
+    /// outgoing editor session and activates the prepared target in the same main-actor turn.
+    /// The owning native workspace still owns its own cancellation/drain; no provider is closed.
+    public func completeDraftCheckpointTransfer(_ checkpoint: NotebookEditorDraftCheckpoint,
+                                               retainedBy targetSession: NotebookEditorSession,
+                                               receipt: NotebookEditorDraftRetentionReceipt) throws {
+        try validateDraftCheckpoint(checkpoint)
+        guard checkpointTargetSessionID == targetSession.checkpointSessionID,
+              checkpointReceiptID == receipt.receiptID else { throw NotebookEditorCheckpointError.invalidRetention }
+        try targetSession.validateRetainedDraftCheckpoint(receipt, from: self)
+        // Both editors were quiescent and no external code is called in this transition.
+        revokeEditingAuthority()
+        preparedDraftCheckpoint = nil
+        checkpointTargetSessionID = nil
+        checkpointReceiptID = nil
+        targetSession.retainedDraftCheckpoint = nil
+        targetSession.checkpointSourceSession = nil
+        targetSession.applyConfiguration()
+    }
+
+    /// Releases a prepared target without acknowledging a document write. Used after cancellation
+    /// or rejection by the host. Source validation/cancellation is separate and preserves its Undo.
+    public func discardRetainedDraftCheckpoint(_ receipt: NotebookEditorDraftRetentionReceipt) throws {
+        guard retainedDraftCheckpoint?.receiptID == receipt.receiptID,
+              receipt.targetSessionID == checkpointSessionID,
+              receipt.stamp == checkpointStamp,
+              Self.exactText(controller.text, receipt.checkpoint.source),
+              Self.exactText(currentTitle, receipt.checkpoint.title),
+              controller.sourceSelection == receipt.checkpoint.selection,
+              checkpointContextMatches(receipt.checkpoint.context) else {
+            throw NotebookEditorCheckpointError.invalidRetention
+        }
+        checkpointSourceSession?.releaseCheckpointTarget(receipt.checkpoint, target: checkpointSessionID)
+        retainedDraftCheckpoint = nil
+        checkpointSourceSession = nil
+        clearDraft()
+    }
+
+    private var checkpointStamp: NotebookEditorCheckpointStamp {
+        .init(editGeneration: editGeneration, loadCount: controller.loadCount,
+              nativeGeneration: controller.inspectionGeneration,
+              configurationGeneration: checkpointConfigurationGeneration)
+    }
+
+    private func requireCheckpointAuthority() throws {
+        guard !applyingDocument else { throw NotebookEditorError.busy }
+        guard !isClosedForRecovery else { throw NotebookEditorError.closedForRecovery }
+        guard !isEditingAuthorityRevoked else { throw NotebookEditorError.editingAuthorityRevoked }
+        guard !hasPendingRecovery else { throw NotebookEditorError.recoveryRequired }
+    }
+
+    private func requireCheckpointQuiescence() throws {
+        guard !isBusy, !isLoadingDocument, !controller.isLoading, !controller.isWaitingForText,
+              !controller.isPerformingEdit, !controller.hasMarkedText, !controller.isEditingTitle,
+              !controller.isDrawing, !controller.isTracking,
+              controller.embeddedContentBinding == nil, !checkpointExternalRendererActivated else {
+            throw NotebookEditorCheckpointError.unavailable
+        }
+    }
+
+    private func releaseCheckpointTarget(_ checkpoint: NotebookEditorDraftCheckpoint, target: UUID) {
+        guard preparedDraftCheckpoint?.checkpointID == checkpoint.checkpointID,
+              checkpointTargetSessionID == target else { return }
+        checkpointTargetSessionID = nil
+        checkpointReceiptID = nil
+    }
+
+    private func validateRetainedDraftCheckpoint(_ receipt: NotebookEditorDraftRetentionReceipt,
+                                                from sourceSession: NotebookEditorSession) throws {
+        try requireCheckpointAuthority()
+        try requireCheckpointQuiescence()
+        guard let retained = retainedDraftCheckpoint,
+              retained.receiptID == receipt.receiptID,
+              receipt.targetSessionID == checkpointSessionID,
+              receipt.checkpoint.checkpointID == sourceSession.preparedDraftCheckpoint?.checkpointID,
+              receipt.checkpoint.sourceSessionID == sourceSession.checkpointSessionID,
+              checkpointSourceSession === sourceSession,
+              receipt.stamp == checkpointStamp,
+              Self.exactText(controller.text, receipt.checkpoint.source),
+              Self.exactText(currentTitle, receipt.checkpoint.title),
+              controller.syntax == receipt.checkpoint.syntax,
+              controller.sourceSelection == receipt.checkpoint.selection,
+              checkpointContextMatches(receipt.checkpoint.context) else {
+            throw NotebookEditorCheckpointError.invalidRetention
+        }
+    }
+
+    private func checkpointContextMatches(_ context: NotebookEditorCheckpointContext) -> Bool {
+        switch context {
+        case let .saved(original):
+            guard draft == nil, let document else { return false }
+            return Self.sameCheckpointDocument(document, original)
+        case let .unsaved(original):
+            guard document == nil, let draft else { return false }
+            return Self.sameCheckpointDraft(draft, original)
+        }
+    }
+
+    private static func validCheckpointSelection(_ range: NSRange, source: String) -> Bool {
+        let length = (source as NSString).length
+        return range.location != NSNotFound && range.location >= 0 && range.length >= 0
+            && range.location <= length && range.length <= length - range.location
+    }
+
+    private static func sameCheckpointDocument(_ a: NotebookEditorDocument, _ b: NotebookEditorDocument) -> Bool {
+        exactText(a.documentID, b.documentID) && exactText(a.projectionID, b.projectionID)
+            && exactText(a.revision, b.revision) && exactText(a.title, b.title)
+            && exactText(a.source, b.source) && a.syntax == b.syntax
+            && a.assetBaseURL == b.assetBaseURL && a.opaqueState == b.opaqueState
+            && a.capabilities == b.capabilities
+    }
+
+    private static func sameCheckpointDraft(_ a: NotebookEditorDraft, _ b: NotebookEditorDraft) -> Bool {
+        exactText(a.documentID, b.documentID) && exactText(a.projectionID, b.projectionID)
+            && a.operationID == b.operationID && exactText(a.title, b.title)
+            && exactText(a.source, b.source) && a.syntax == b.syntax
+            && a.opaqueContext == b.opaqueContext && a.capabilities == b.capabilities
     }
 
     /// Called synchronously by the ORIGINAL owner's revoke callback before its native drain.
@@ -645,7 +930,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     public func perform(_ command: FormatCommand) {
         guard !applyingDocument, hasEditingContext, editingCapabilities.contains(.editSource),
               !controller.isReadOnly, !configuration.isReadOnly, !isLoadingDocument,
-              !hasPendingRecovery, !isClosedForRecovery, !isEditingAuthorityRevoked,
+              !hasPendingRecovery, !isClosedForRecovery, !isEditingAuthorityRevoked, !isDraftCheckpointFrozen,
               configuration.supportedCommands.contains(command) else { return }
         controller.beginEditing(then: command)
     }
@@ -669,10 +954,11 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     /// belonging to this exact document projection and keeps its original instance identity.
     @discardableResult
     public func activateEmbeddedContent(_ reference: NotebookEditorEmbeddedContentReference) -> Bool {
-        guard !hasPendingRecovery, !isClosedForRecovery, !isEditingAuthorityRevoked,
+        guard !hasPendingRecovery, !isClosedForRecovery, !isEditingAuthorityRevoked, !isDraftCheckpointFrozen,
               let document, Self.exactText(document.documentID, reference.documentID),
               Self.exactText(document.projectionID, reference.projectionID),
               !reference.instanceID.isEmpty else { return false }
+        checkpointExternalRendererActivated = true
         onEvent?(.embeddedContentRequested(reference))
         return true
     }
@@ -689,6 +975,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         guard !isClosedForRecovery else { throw NotebookEditorError.closedForRecovery }
         guard !isEditingAuthorityRevoked else { throw NotebookEditorError.editingAuthorityRevoked }
         guard !hasPendingRecovery else { throw NotebookEditorError.recoveryRequired }
+        guard !isDraftCheckpointFrozen else { throw NotebookEditorCheckpointError.inProgress }
     }
 
     private func requirePublicationAuthority(acknowledged: NotebookEditorDocument? = nil) throws {
@@ -748,7 +1035,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     }
 
     private func applyConfiguration() {
-        let frozen = isLoadingDocument || hasPendingRecovery || isClosedForRecovery || isEditingAuthorityRevoked
+        let frozen = isLoadingDocument || hasPendingRecovery || isClosedForRecovery || isEditingAuthorityRevoked || isDraftCheckpointFrozen
             || (pendingCreation?.uncertain == true && pendingCreation?.draft == nil)
         controller.isReadOnly = configuration.isReadOnly || frozen || !hasEditingContext
             || !editingCapabilities.contains(.editSource)
@@ -819,7 +1106,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         if permitsHostCallbacks { onEvent?(.showTodoReminder(line: line, part: part)) }
     }
     public func editor(_ editor: EditorController, mayWriteIn folder: URL) -> Bool {
-        guard !configuration.isReadOnly, !hasPendingRecovery, !isClosedForRecovery, !isEditingAuthorityRevoked,
+        guard !configuration.isReadOnly, !hasPendingRecovery, !isClosedForRecovery, !isEditingAuthorityRevoked, !isDraftCheckpointFrozen,
               document?.capabilities.contains([.editSource, .importAttachments]) == true,
               document?.assetBaseURL?.standardizedFileURL == folder.standardizedFileURL else { return false }
         return mayWriteAssets?(folder) == true
