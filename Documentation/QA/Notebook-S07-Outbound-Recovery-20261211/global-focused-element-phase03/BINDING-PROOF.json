@@ -1,0 +1,487 @@
+{
+  "status": "SOURCE_ONLY_NOT_STAGED_NOT_ADMITTED",
+  "acceptedSourceCommit": "4972601360a07a0804f93f6e6260ca6fb61d8262",
+  "acceptedHelperSHA256": "f16a4a2f29e6b6128ddd0f779010d896ee4bb486fe6bcc34bef7dc17aaca60a1",
+  "originalHelper8f8Preserved": true,
+  "original02SourcesPreserved": true,
+  "CFEqualBinding": {
+    "acceptedCandidate": {
+      "sha256": "f16a4a2f29e6b6128ddd0f779010d896ee4bb486fe6bcc34bef7dc17aaca60a1",
+      "CFEqualBindingLine": 44,
+      "argtypes": [
+        "ctypes.c_void_p",
+        "ctypes.c_void_p"
+      ],
+      "restype": "ctypes.c_bool",
+      "functionDefinitionLine": 53,
+      "guardCallLines": [
+        76,
+        235
+      ],
+      "sameNativeAXWithBlock": true,
+      "bindingPrecedesFirstCall": true,
+      "bindingChangeRequired": false
+    },
+    "phase03BoundInput": {
+      "sha256": "45cacf6799a47997ca1866ab170dad7844fcf902c7be9bb48bcd3e514129cfae",
+      "CFEqualBindingLine": 44,
+      "argtypes": [
+        "ctypes.c_void_p",
+        "ctypes.c_void_p"
+      ],
+      "restype": "ctypes.c_bool",
+      "functionDefinitionLine": 53,
+      "guardCallLines": [
+        76,
+        235
+      ],
+      "sameNativeAXWithBlock": true,
+      "bindingPrecedesFirstCall": true,
+      "bindingChangeRequired": false
+    }
+  },
+  "changes": [
+    {
+      "file": "RUNNER.py",
+      "beforeSHA256": "7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd",
+      "afterSHA256": "773b175bcb52986ef3e35d9195a1a889b52a1c2fda563ae25051dc05b1570259",
+      "replacements": [
+        {
+          "old": "qa-s07-outbound-claim-recovery-02",
+          "new": "qa-s07-outbound-claim-recovery-03",
+          "count": 2
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "file": "OBSERVE-OWN-UI.py",
+      "beforeSHA256": "ca4909d5047adad02aeeb58b36c119c4b3654b1d9f3d7c96ac9d2c811c4d4e39",
+      "afterSHA256": "15dbee70c6e95c8bae2c216f23fd32c26afe6689bc64bac157e67a2cbd716939",
+      "replacements": [
+        {
+          "old": "qa-s07-outbound-claim-recovery-02",
+          "new": "qa-s07-outbound-claim-recovery-03",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "file": "COMPLETE-UI.py",
+      "beforeSHA256": "aaf0eab2795c806ed40ea116c9438ac91adb354cf21c5ed687941acaa0bdffde",
+      "afterSHA256": "ca7413b4a84d3ab06a8a5056441cee56b927b15676409680caf845e90cc64fe2",
+      "replacements": [
+        {
+          "old": "qa-s07-outbound-claim-recovery-02",
+          "new": "qa-s07-outbound-claim-recovery-03",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "file": "PHYSICAL-AND-LOCKED-RECOVERY.py",
+      "beforeSHA256": "a24c00f779cf174331566387e7cb3ab30a2d06a3aa7e25868187202d1f13774f",
+      "afterSHA256": "f9e0afc8a4d156ea44cba7f9522912bbd67e66da873aac16ab1fc2f0981cc52c",
+      "replacements": [
+        {
+          "old": "qa-s07-outbound-claim-recovery-02",
+          "new": "qa-s07-outbound-claim-recovery-03",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "file": "UI-INPUT.py",
+      "beforeSHA256": "f16a4a2f29e6b6128ddd0f779010d896ee4bb486fe6bcc34bef7dc17aaca60a1",
+      "afterSHA256": "45cacf6799a47997ca1866ab170dad7844fcf902c7be9bb48bcd3e514129cfae",
+      "replacements": [
+        {
+          "old": "ca4909d5047adad02aeeb58b36c119c4b3654b1d9f3d7c96ac9d2c811c4d4e39",
+          "new": "15dbee70c6e95c8bae2c216f23fd32c26afe6689bc64bac157e67a2cbd716939",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "file": "UI-CALL.py",
+      "beforeSHA256": "12f48897fa856430a9460da18dc1b896ac78d3a6ca3ba8c294efb489bd749c02",
+      "afterSHA256": "920d33749180ad9e2b19a149a0055168eda323eb398519210474bdc353bf1fb2",
+      "replacements": [
+        {
+          "old": "qa-s07-outbound-claim-recovery-02",
+          "new": "qa-s07-outbound-claim-recovery-03",
+          "count": 1
+        },
+        {
+          "old": "ca4909d5047adad02aeeb58b36c119c4b3654b1d9f3d7c96ac9d2c811c4d4e39",
+          "new": "15dbee70c6e95c8bae2c216f23fd32c26afe6689bc64bac157e67a2cbd716939",
+          "count": 1
+        },
+        {
+          "old": "8f8c6bb762981b5c391efe5fb00c94e68ae3870c7d3a4a89a34279466b69616b",
+          "new": "45cacf6799a47997ca1866ab170dad7844fcf902c7be9bb48bcd3e514129cfae",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "file": "UI-PLAN.json",
+      "beforeSHA256": "5fd0efd0646acb2f1a9aaf14e7ccec57338a95fca3d1e2616a15862df962256e",
+      "afterSHA256": "72068c16b40bdd8e5e4acc45f1b4bb20e8e9f9438c638e05fef6b8efd35e795c",
+      "JSONChanges": [
+        {
+          "path": [
+            "completionSHA256"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "aaf0eab2795c806ed40ea116c9438ac91adb354cf21c5ed687941acaa0bdffde",
+          "after": "ca7413b4a84d3ab06a8a5056441cee56b927b15676409680caf845e90cc64fe2"
+        },
+        {
+          "path": [
+            "geometryFocus",
+            "keyboardOwnerImplementation"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "acceptedCandidateSHA256": "f16a4a2f29e6b6128ddd0f779010d896ee4bb486fe6bcc34bef7dc17aaca60a1",
+            "mandatoryGlobalAttribute": "AXFocusedUIElement",
+            "globalOwnerMustEqualQA": true,
+            "ownAppFocusedElementMustEqualGlobalByCFEqual": true,
+            "globalQueryErrorAlwaysStops": true,
+            "noNSWorkspaceOrAppLocalFallback": true,
+            "CFEqualConfiguredBeforeFirstCall": true,
+            "runtimeAvailability": "NOT_OBSERVED"
+          }
+        },
+        {
+          "path": [
+            "inputSHA256"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "8f8c6bb762981b5c391efe5fb00c94e68ae3870c7d3a4a89a34279466b69616b",
+          "after": "45cacf6799a47997ca1866ab170dad7844fcf902c7be9bb48bcd3e514129cfae"
+        },
+        {
+          "path": [
+            "observerSHA256"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "ca4909d5047adad02aeeb58b36c119c4b3654b1d9f3d7c96ac9d2c811c4d4e39",
+          "after": "15dbee70c6e95c8bae2c216f23fd32c26afe6689bc64bac157e67a2cbd716939"
+        },
+        {
+          "path": [
+            "phase"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "qa-s07-outbound-claim-recovery-02",
+          "after": "qa-s07-outbound-claim-recovery-03"
+        },
+        {
+          "path": [
+            "physicalSHA256"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "a24c00f779cf174331566387e7cb3ab30a2d06a3aa7e25868187202d1f13774f",
+          "after": "f9e0afc8a4d156ea44cba7f9522912bbd67e66da873aac16ab1fc2f0981cc52c"
+        },
+        {
+          "path": [
+            "previousAttempt",
+            "earlierAttempt"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "phase": "qa-s07-outbound-claim-recovery-01",
+            "status": "PHASE_DEADLINE_BLOCKED_BEFORE_SETTINGS",
+            "requestCount": 0,
+            "confirmationCount": 0,
+            "capturedClaimUnchanged": true
+          }
+        },
+        {
+          "path": [
+            "previousAttempt",
+            "fullSupplementSHA256"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": "53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c"
+        },
+        {
+          "path": [
+            "previousAttempt",
+            "inputIntents"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": 0
+        },
+        {
+          "path": [
+            "previousAttempt",
+            "lockedSHA256"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": "1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851"
+        },
+        {
+          "path": [
+            "previousAttempt",
+            "normalAppLaunches"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": 1
+        },
+        {
+          "path": [
+            "previousAttempt",
+            "phase"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "qa-s07-outbound-claim-recovery-01",
+          "after": "qa-s07-outbound-claim-recovery-02"
+        },
+        {
+          "path": [
+            "previousAttempt",
+            "phaseResultSHA256"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": "6efe998c515302f60c28c0b399857572e3f398582caa514a2815b98dc752389b"
+        },
+        {
+          "path": [
+            "previousAttempt",
+            "physicalSHA256"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": "3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194"
+        },
+        {
+          "path": [
+            "previousAttempt",
+            "status"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "PHASE_DEADLINE_BLOCKED_BEFORE_SETTINGS",
+          "after": "BLOCKED_BEFORE_ANY_UI_INPUT"
+        },
+        {
+          "path": [
+            "priorConsumer",
+            "receipts",
+            "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/LOCKED-OUTGOING-RECOVERY.json"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": "1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851"
+        },
+        {
+          "path": [
+            "priorConsumer",
+            "receipts",
+            "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHASE-RESULT.json"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": "6efe998c515302f60c28c0b399857572e3f398582caa514a2815b98dc752389b"
+        },
+        {
+          "path": [
+            "priorConsumer",
+            "receipts",
+            "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHYSICAL-CLOSURE.json"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": "3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194"
+        },
+        {
+          "path": [
+            "priorConsumer",
+            "receipts",
+            "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHYSICAL-EXTERNAL-SUPPLEMENT.json"
+          ],
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": "53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c"
+        },
+        {
+          "path": [
+            "route"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": [
+            "Fresh actual prior physical/claim/lifecycle/zero-candidate receipts, no existing QA app or Shortcuts Privacy window, original resource admission.",
+            "After normal QA activation, require global focused application/element owner=QA and no secure focus. Normally resize/place only its main window to the bounded unobscured left rectangle; after Settings opens, place only that own window left. Each attribute is a separate original input slot; never act on coreautha.",
+            "One normal QA launch; optional current Inbox expansion/selection of the same saved97B note. One Settings shortcut from its actually focused own document.",
+            "Observe notesSync.settings and the unique enabled Resume interrupted send control. One downward public area scroll only if this exact control is actually below the visible viewport.",
+            "Press that recovery control once; inspect actual confirmation title/message/role/geometry. Press only The previous shortcut has ended — resume once, bound to the exact current captured generation+operationIDs.",
+            "Observe actual Settings refresh with recovery control gone; qualify exact two-key removal with all queue/content/config/incoming fields preserved. Complete, normally close, independently prove physical return and two locked reads. No consumer successor."
+          ],
+          "after": [
+            "Fresh actual prior physical/claim/lifecycle/zero-candidate receipts, no existing QA app or Shortcuts Privacy window, original resource admission.",
+            "After normal QA activation, require SystemWide AXFocusedUIElement owner=QA, no secure role/subrole, and equality with the own-app focused element; retain AXFrontmost and the original NSWorkspace identity. Normally resize/place only its main window to the bounded unobscured left rectangle; after Settings opens, place only that own window left. Each attribute is a separate original input slot; never act on coreautha.",
+            "One normal QA launch; optional current Inbox expansion/selection of the same saved97B note. One Settings shortcut from its actually focused own document.",
+            "Observe notesSync.settings and the unique enabled Resume interrupted send control. One downward public area scroll only if this exact control is actually below the visible viewport.",
+            "Press that recovery control once; inspect actual confirmation title/message/role/geometry. Press only The previous shortcut has ended — resume once, bound to the exact current captured generation+operationIDs.",
+            "Observe actual Settings refresh with recovery control gone; qualify exact two-key removal with all queue/content/config/incoming fields preserved. Complete, normally close, independently prove physical return and two locked reads. No consumer successor."
+          ]
+        },
+        {
+          "path": [
+            "runner",
+            "path"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation/RUNNER.py",
+          "after": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery03-global-focus-preparation/RUNNER.py"
+        },
+        {
+          "path": [
+            "runner",
+            "sha256"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd",
+          "after": "773b175bcb52986ef3e35d9195a1a889b52a1c2fda563ae25051dc05b1570259"
+        },
+        {
+          "path": [
+            "runnerSHA256"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd",
+          "after": "773b175bcb52986ef3e35d9195a1a889b52a1c2fda563ae25051dc05b1570259"
+        },
+        {
+          "path": [
+            "sourceChangeScope"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "Focused all-visible-layer occlusion, immediate global keyboard ownership and exact target-point ownership, plus at most one each of normal own-main resize/position and own-Settings position. Original Settings recovery, state predicate, controller300/270/30 and16/24/48 remain unchanged. Root-requested correction rejects secure subroles before reading values, records truthful per-attribute expected bounds separately from eventual bounds, and explicitly enforces final whole-container occlusion.",
+          "after": "Accepted separately-versioned f16 global-focused-element predicate plus namespace03, exact dependent hashes and actual closed02 receipt bindings only. No CFEqual binding repair was needed. All original Settings actions, protected claim/state/data,300/270/30 deadlines,16/24/48 counts, geometry, topmost hit and no-retry guards remain."
+        },
+        {
+          "path": [
+            "status"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "SOURCE_CANDIDATE_NOT_STAGED_NOT_ADMITTED; old19:15 grant expired",
+          "after": "SOURCE_READY_NOT_STAGED_NOT_ADMITTED"
+        },
+        {
+          "path": [
+            "wrapperSHA256"
+          ],
+          "beforePresent": true,
+          "afterPresent": true,
+          "before": "12f48897fa856430a9460da18dc1b896ac78d3a6ca3ba8c294efb489bd749c02",
+          "after": "920d33749180ad9e2b19a149a0055168eda323eb398519210474bdc353bf1fb2"
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "file": "STAGE-MAC1-FILES.py",
+      "beforeSHA256": "1b8b9f652b5dc454e2188d13c56f44e962cb4517999b7560d75edfd127536ff8",
+      "afterSHA256": "b51333b5533bff41b7f60e00f04bd1cec47f175b593ccac7a44617a832965fdd",
+      "replacements": [
+        {
+          "old": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation",
+          "new": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery03-global-focus-preparation",
+          "count": 1
+        },
+        {
+          "old": "qa-s07-outbound-claim-recovery-02",
+          "new": "qa-s07-outbound-claim-recovery-03",
+          "count": 1
+        },
+        {
+          "old": "7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd",
+          "new": "773b175bcb52986ef3e35d9195a1a889b52a1c2fda563ae25051dc05b1570259",
+          "count": 1
+        },
+        {
+          "old": "5fd0efd0646acb2f1a9aaf14e7ccec57338a95fca3d1e2616a15862df962256e",
+          "new": "72068c16b40bdd8e5e4acc45f1b4bb20e8e9f9438c638e05fef6b8efd35e795c",
+          "count": 1
+        },
+        {
+          "old": "ca4909d5047adad02aeeb58b36c119c4b3654b1d9f3d7c96ac9d2c811c4d4e39",
+          "new": "15dbee70c6e95c8bae2c216f23fd32c26afe6689bc64bac157e67a2cbd716939",
+          "count": 1
+        },
+        {
+          "old": "8f8c6bb762981b5c391efe5fb00c94e68ae3870c7d3a4a89a34279466b69616b",
+          "new": "45cacf6799a47997ca1866ab170dad7844fcf902c7be9bb48bcd3e514129cfae",
+          "count": 1
+        },
+        {
+          "old": "12f48897fa856430a9460da18dc1b896ac78d3a6ca3ba8c294efb489bd749c02",
+          "new": "920d33749180ad9e2b19a149a0055168eda323eb398519210474bdc353bf1fb2",
+          "count": 1
+        },
+        {
+          "old": "APP='/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app/'",
+          "new": "proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHASE-RESULT.json', 'sha256': '6efe998c515302f60c28c0b399857572e3f398582caa514a2815b98dc752389b'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHYSICAL-CLOSURE.json', 'sha256': '3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHYSICAL-EXTERNAL-SUPPLEMENT.json', 'sha256': '53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/LOCKED-OUTGOING-RECOVERY.json', 'sha256': '1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851'}]\nAPP='/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app/'",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    }
+  ],
+  "statePredicateByteExact": true,
+  "actual02Receipts": [
+    {
+      "macPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHASE-RESULT.json",
+      "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation/actual-native/PHASE-RESULT.json",
+      "sha256": "6efe998c515302f60c28c0b399857572e3f398582caa514a2815b98dc752389b"
+    },
+    {
+      "macPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHYSICAL-CLOSURE.json",
+      "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation/actual-native/PHYSICAL-CLOSURE.json",
+      "sha256": "3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194"
+    },
+    {
+      "macPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHYSICAL-EXTERNAL-SUPPLEMENT.json",
+      "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation/actual-native/PHYSICAL-EXTERNAL-SUPPLEMENT.json",
+      "sha256": "53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c"
+    },
+    {
+      "macPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/LOCKED-OUTGOING-RECOVERY.json",
+      "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation/actual-native/LOCKED-OUTGOING-RECOVERY.json",
+      "sha256": "1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851"
+    }
+  ],
+  "retainedMirrorManifestSHA256": "e2afaf37d25a2a664fe1584b2c81a8670f9ba30c0dca9db326e23e48d9c92725",
+  "allInverseChecksPassed": true,
+  "helperExecutions": 0,
+  "MacCalls": 0
+}
