@@ -1,0 +1,138 @@
+{
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "manifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "runnerPID": 83042,
+  "owner": "/root/asana_quality_storage",
+  "startedAt": "2026-12-11T02:03:14.378574+00:00",
+  "outcome": "PASS",
+  "scope": "Actual original Notebook app, four extensions and UI-test binary for arm64 iOS Simulator; not runtime UI or distribution signing",
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+    "--project",
+    "Notebook",
+    "--profile",
+    "ios-simulator-sync-quality-3ffe18bd",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "--need-gib",
+    "3",
+    "--margin-gib",
+    "1",
+    "--",
+    "-project",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj",
+    "-scheme",
+    "NotebookUITests",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/result.xcresult",
+    "-showBuildTimingSummary",
+    "build-for-testing"
+  ],
+  "bootstrap": "Aqua",
+  "toolchain": "Xcode 27.0\nBuild version 27A266a",
+  "admission": {
+    "phase": "bft",
+    "owner": "/root/asana_quality_storage",
+    "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "planSHA256": "9b6ea0fec9e1003d3177f159cf0b960092c77e41b22c17769f2cd7739825d17b",
+    "rootAllocationConfirmed": true,
+    "rootAdmissionReference": "msg-f67ed7ef94f7498abbd54428efba641c; PRO01 actual UIKit closure900c6c3f and owner handback msg-b07d1f7e2515431ab8fe9ecb249deeef; Sidebar GUI handback msg-2be7fc664c57486780cb6e59a5fb7b46",
+    "at": "2026-12-11T02:01:54.711630+00:00",
+    "absoluteDeadlineUTC": "2026-12-11T02:31:54.711630+00:00",
+    "peerAdditionalBudgetBytes": 2415919104,
+    "peerAdditionalRAMBytes": 2684354560,
+    "peerBasis": "Preserved other peers2GiB disk/2GiB RAM; concurrent Sidebar0.25GiB/0.5GiB, counted once. Phase adds own3/3 plus original1/1 operating margins. Current entry/runtime controller guards remain mandatory.",
+    "maxDispatches": 1,
+    "automaticRetry": false,
+    "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a"
+  },
+  "freeBytesBefore": 9551396864,
+  "estimatedIncrementalBytes": 3221225472,
+  "operatingMarginBytes": 1073741824,
+  "requiredAdmissionBytes": 6710886400,
+  "estimateIsEnforcedAllocation": false,
+  "rssScope": "Observed owned process group; observation gaps remain null; excludes unattached shared Xcode services",
+  "runtimeEmergencyDiskFloorBytes": 805306368,
+  "resourceFit": {
+    "requiredDiskBytes": 6710886400,
+    "requiredRAMBytes": 6979321856,
+    "availableRAMRoundedBytes": 7559142440.96
+  },
+  "build": {
+    "startedAt": "2026-12-11T02:03:16.915547+00:00",
+    "endedAt": "2026-12-11T02:12:01.606872+00:00",
+    "exitCode": 0,
+    "stopReason": null,
+    "peakObservedGroupRSSBytes": 224854016,
+    "logBytes": 2440077,
+    "logSHA256": "8007b2ee6d97ccdba1a52987ae3705d179559c1202889ea56d7a7fe559924938"
+  },
+  "appPath": "/Users/m1/caches/managed/derived/8e53126f8ff60a0ba4da64cf/Build/Products/Debug-iphonesimulator/Notebook.app",
+  "xctestrun": "/Users/m1/caches/managed/derived/8e53126f8ff60a0ba4da64cf/Build/Products/NotebookUITests_iphonesimulator27.0-arm64-x86_64.xctestrun",
+  "runtimeExecuted": false,
+  "artifactChecksSHA256": "3235fbd2e63b46f7d0012646a37683173d5d7fe7b6ce42ab7b5e5659ba9983ec",
+  "appFilesSHA256": "d7d9d7f940d58a9d8d29dc60689c5d2b354dd4c4378b83bf73f7dc36ff81d5fd",
+  "uiRunnerFilesSHA256": "cbeb78b9c80acf30039242c89c3f2b641782f0570af583b4ca44ec0588e62733",
+  "sourceMismatchesAfter": [],
+  "childClosureSamples": [
+    {
+      "at": "2026-12-11T02:12:04.614173+00:00",
+      "observationAvailable": true,
+      "remainingOwnGroup": [],
+      "observation": {
+        "at": "2026-12-11T02:12:04.614169+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-11T02:12:04.614142+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 83071,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T02:12:09.717132+00:00",
+      "observationAvailable": true,
+      "remainingOwnGroup": [],
+      "observation": {
+        "at": "2026-12-11T02:12:09.717122+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-11T02:12:09.717060+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 83071,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      }
+    }
+  ],
+  "endedAt": "2026-12-11T02:12:09.717200+00:00",
+  "freeBytesAfter": 6968598528,
+  "controllerClosureRequiresExternalTwoChecks": true,
+  "budgetsReleased": false
+}

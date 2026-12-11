@@ -2,7 +2,7 @@
 
 ## Current status and ownership
 
-The exact original application inputs and five dependency pins are prepared on **Mac1**. The BFT and four UI controllers have **not run** in this recovery. Root must reconcile current peers and create a fresh phase admission before dispatch. This directory changes only QA controllers, plans and recovery evidence. It does not change the product, UI assertions, version, dependency pins or release ownership.
+The one admitted **Mac1 BFT passed** and its external physical closure was accepted by root. All 710 frozen application inputs remained unchanged. The original four UI cases have **not run** in this recovery and require a separate fresh phase admission. See BFT-RESULT-20261211.md and actual-bft/ for the actual result and its limits. This directory changes only QA controllers, plans and recovery evidence. It does not change the product, UI assertions, version, dependency pins or release ownership.
 
 Owner: /root/asana_quality_storage. Root conversation: conv-3ffe18bd91cf4ed6903e9176b701739a. Source worktree: /mnt/development/projects/notebook-ios-qa-recovery-3ffe18bd, base c48fd78464e1082478427314e2ba163d0aef81f2. Root's release worktree was not edited.
 
