@@ -1,0 +1,98 @@
+{
+  "atUTC": "2026-12-11T06:08:20.620992+00:00",
+  "phase": "qa-manual175-firstbatch-04",
+  "allRecordedOwnedPIDsAndGroupsAbsentTwice": true,
+  "observations": [
+    {
+      "atUTC": "2026-12-11T06:08:20.210698+00:00",
+      "pids": {
+        "97421": false,
+        "97465": false,
+        "97471": false,
+        "97473": false,
+        "97474": false,
+        "97781": false
+      },
+      "pgids": {
+        "97420": false,
+        "97465": false,
+        "97471": false,
+        "97474": false,
+        "97781": false
+      }
+    },
+    {
+      "atUTC": "2026-12-11T06:08:20.620885+00:00",
+      "pids": {
+        "97421": false,
+        "97465": false,
+        "97471": false,
+        "97473": false,
+        "97474": false,
+        "97781": false
+      },
+      "pgids": {
+        "97420": false,
+        "97465": false,
+        "97471": false,
+        "97474": false,
+        "97781": false
+      }
+    }
+  ],
+  "runResultSHA256": "39b59b7db415262e21fd40995e2f991ee73330a045b693afe3b3f7770b8f9376",
+  "observedProcessIdentities": [
+    {
+      "pid": 97421,
+      "ppid": 97420,
+      "pgid": 97420,
+      "rssKiB": 21488,
+      "started": "Fri Dec 11 07:06:32 2026",
+      "args": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_318e78fa9c4343a3afb66368b0638787/script.py"
+    },
+    {
+      "pid": 97465,
+      "ppid": 1,
+      "pgid": 97465,
+      "rssKiB": 133360,
+      "started": "Fri Dec 11 07:06:37 2026",
+      "args": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app/Contents/MacOS/Notebook -NotebookLibrary /Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/library -NotebookDemo NO -NotebookDemoExport NO"
+    },
+    {
+      "pid": 97471,
+      "ppid": 97421,
+      "pgid": 97471,
+      "rssKiB": 8736,
+      "started": "Fri Dec 11 07:06:38 2026",
+      "args": "/usr/bin/sudo -n -u m1 /usr/bin/shortcuts run Notebook QA edd324e7 scoped manual v2 --output-path /Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-firstbatch-04/CLI-OUTPUT.txt --output-type public.plain-text"
+    },
+    {
+      "pid": 97473,
+      "ppid": 97471,
+      "pgid": 97471,
+      "rssKiB": 20864,
+      "started": "Fri Dec 11 07:06:38 2026",
+      "args": "/usr/bin/shortcuts run Notebook QA edd324e7 scoped manual v2 --output-path /Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-firstbatch-04/CLI-OUTPUT.txt --output-type public.plain-text"
+    },
+    {
+      "pid": 97474,
+      "ppid": 1,
+      "pgid": 97474,
+      "rssKiB": 48944,
+      "started": "Fri Dec 11 07:06:38 2026",
+      "args": "/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner"
+    },
+    {
+      "pid": 97781,
+      "ppid": 1,
+      "pgid": 97781,
+      "rssKiB": 14016,
+      "started": "Fri Dec 11 07:07:03 2026",
+      "args": "/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner"
+    }
+  ],
+  "signalsSent": false,
+  "nativeInvocations": 1,
+  "noRetryResetResumeOrSuccessor": true,
+  "nativeOutcome": "UNCERTAIN_REQUIRES_LOCKED_DURABLE_READBACK"
+}

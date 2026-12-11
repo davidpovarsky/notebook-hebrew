@@ -1,0 +1,78 @@
+{
+  "phase": "qa-session6d04-recovery-control-01",
+  "status": "SOURCE_COMPILED_SIGNED_NOT_IMPORTED_NOT_RUN",
+  "name": "Notebook QA edd324e7 recover session6D04 v1",
+  "nativeUUID": null,
+  "actionCount": 3,
+  "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "appSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "qaBundleID": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+  "configurationID": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+  "controlPayload": {
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "leaseEpoch": 1,
+    "confirmedPreviousRunEnded": true
+  },
+  "sourceSHA256": "c4e90b8179992e24a557e018dced01d8882c4b27924f4894b7d18bc6faa991ab",
+  "unsignedSHA256": "4632fb490d2fbf78888fbd00323b280438c90293d93b653add960937a68717c3",
+  "signedSHA256": "555ab33e44ca2508c6517c2f0bd6b6cc1fd90b4c261e7c294eb15b3067208dab",
+  "signatureManifestSHA256": "2ffa1ce5c4345779d32f8f2d49a9247cce9b05778ad0594dbabdf1149a8a4cdb",
+  "before": {
+    "sessionFileSHA256": "8c0bc78d56b3a621e9d054f6d8f410c7b38fec7025cecb332ee300c811a26611",
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "claimBatchID": "56B3DCB6-3CFF-4013-867F-AAB653987E9D",
+    "leaseEpoch": 1,
+    "batchNumber": 1,
+    "status": "exporting",
+    "committed": [],
+    "receipts": {},
+    "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+    "managedDestinationName": "Apple Notes",
+    "direction": "importOnly",
+    "batchSize": 1,
+    "automatically": false
+  },
+  "requiredBeforeInvocation": [
+    "Fresh root resource and foreground admission",
+    "Current signed QA app source and current native3-action name/UUID/critical route+payload binding",
+    "Prior workflow native completion, physical closure and no live old writer",
+    "Existing-lock stable exact pre-recovery session bytes and empty managed destination",
+    "Original app config still same managed destination/importOnly/batch1/automaticfalse",
+    "No previous invocation intent/output/result for this recovery namespace"
+  ],
+  "expectedAfter": {
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "leaseEpoch": 2,
+    "status": "waitingNext",
+    "claimAbsent": true,
+    "batchNumber": 1,
+    "committed": [],
+    "receipts": {},
+    "manifestAndRevisionExactlyUnchanged": true,
+    "destinationConfigurationExactlyUnchanged": true,
+    "managedDestinationStillEmpty": true,
+    "noImportedFilesAndNoACKExpected": true,
+    "returnedProgressCanResume": true
+  },
+  "originalSDKRoute": "AppleNotesSyncBridge.perform(.resumeSync) -> AppleNotesSyncService.resumeBatchSyncJSON -> recoverInterruptedBatch -> NotesSyncEngine.recoverInterruptedBatch under original existing lock",
+  "controlIsFencedRecoveryNotImport": true,
+  "proposedBounds": {
+    "nativeSeconds": 60,
+    "activeSeconds": 80,
+    "closureReserveSeconds": 40,
+    "wholeSeconds": 120,
+    "maxNewDiskBytes": 134217728,
+    "maxRSSBytes": 1073741824,
+    "maxOutputBytes": 524288
+  },
+  "onTimeout": "Never replay. Physically close and read existing locked session. Epoch2/claim absent can prove applied recovery even if output lost; epoch1/originalclaim proves unapplied. Any other state needs diagnosis. No manual ledger write.",
+  "afterReconciliation": "Only a separately admitted one manual175 batch may create the next fenced claim within this same session. No automatic successor.",
+  "immutableArtifacts": [
+    "shipping Sync172",
+    "shipping Resume4",
+    "manual175 installed F604",
+    "Append67 successful source note",
+    "uncertain production outbox17F"
+  ],
+  "notes": "Original Resume4 is the production iTorah notification dispatcher; it is not invoked for this QA control."
+}

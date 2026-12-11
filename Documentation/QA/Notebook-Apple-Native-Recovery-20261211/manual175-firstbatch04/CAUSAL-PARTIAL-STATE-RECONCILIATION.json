@@ -1,0 +1,130 @@
+{
+  "atUTC": "2026-12-11T06:24:25.808063+00:00",
+  "classification": "REAL_PREPARE_CREATED_SAME_SESSION_CLAIM_NO_IMPORT_ACK",
+  "actualDispatchCount": 1,
+  "providerExitCode": 0,
+  "nativeExitCode": -15,
+  "nativeResultSHA256": "39b59b7db415262e21fd40995e2f991ee73330a045b693afe3b3f7770b8f9376",
+  "physicalClosureSHA256": "94480a8b59e911e6028c5c1d1da7c9752d77f991c1400a24338e0c1a993c7e80",
+  "lockedReadbackSHA256": "33d36ffbc0d0a8983aa73912ec645f0df5893284ccd8b005e6486d777234bc05",
+  "strictManagedReadCompletenessSHA256": "aea1a8554e31abfbd82c27af21748a052a06a9478c16d1c811868e179bb9b66a",
+  "postConfigurationSHA256": "cf70a872c79f2b192c3f6c7063c5307c386af8b9a350f32cca728d553dd5f67e",
+  "exactSessionFileSHA256": "8c0bc78d56b3a621e9d054f6d8f410c7b38fec7025cecb332ee300c811a26611",
+  "rawLifecycleSHA256": "60ea2114ce429c3b91ab939279b10fa410e172a03f8fbf1328c0b9f178fe571b",
+  "lifecycleSelectionSHA256": "26591aac26829552cf095b73f15c2e7c3aaca843da200ed1b618b8ad12d41abd",
+  "nativeDeadlineUTC": "2026-12-11T06:07:38.105754Z",
+  "nativeTimelineUTC": [
+    {
+      "at": "06:06:38.882314",
+      "event": "Original175 commandline workflow begins",
+      "pid": 97474
+    },
+    {
+      "at": "06:06:39.567269",
+      "event": "QA checkpoint43 completed without error",
+      "object": "0x78cb758500"
+    },
+    {
+      "at": "06:06:39.684727",
+      "event": "QA prepare51 begins",
+      "object": "0x78cb758780"
+    },
+    {
+      "at": "06:06:42.496196",
+      "event": "Actual prompt3 synthetic Notes+1text captured; ordinary Allow Once not yet pressed"
+    },
+    {
+      "at": "06:07:20.235493",
+      "event": "Native log confirms one Allow Once"
+    },
+    {
+      "at": "06:07:20.264134",
+      "event": "QA prepare51 completed without error; actual persisted claim/session"
+    },
+    {
+      "at": "06:07:20.303834",
+      "event": "QA pendingChanges60 begins",
+      "object": "0x78cb758a00"
+    },
+    {
+      "at": "06:07:20.821633",
+      "event": "Consent observer stops on CG5404 resize / exact AX match0; no second prompt text/image captured"
+    },
+    {
+      "at": "06:07:36.864257",
+      "event": "Owned XPC connection invalidated"
+    },
+    {
+      "at": "06:07:36.867827",
+      "event": "PendingChanges60 ends with error flag, workflow cancelled"
+    },
+    {
+      "at": "06:07:36.868110",
+      "event": "Owned workflow completion called"
+    },
+    {
+      "at": "06:07:38.175679",
+      "event": "QA app normal closure observed"
+    },
+    {
+      "at": "06:08:20.210698",
+      "event": "First independent all recorded PID/PG absence"
+    },
+    {
+      "at": "06:08:20.620885",
+      "event": "Second independent absence"
+    }
+  ],
+  "permission": {
+    "allowCount": 1,
+    "button": "Allow Once",
+    "intentSHA256": "2cee21aa9b5396b0cc5cff04f088ffc6df635ea71f1e7499e1a0ccf9e7696ae2",
+    "resultSHA256": "2c04fb969e29aa2382ea09705cb5cc98b2201b3a2f2fa6b52199a1d207d98db2",
+    "promptSHA256": "8cff6dddb03417cbf459e226d0961d3172af780d75201b819b8a7e64fb53ebab",
+    "imageSHA256": "ba3178d17a60025e1ac7b9671295f3c12eef3515dfb28a922b9f87967436aea7",
+    "secondPromptCaptured": false,
+    "noAlwaysAllowOrTCCOrSettingsChange": true
+  },
+  "runnerError": {
+    "literal": "PermissionError(1, 'Operation not permitted')",
+    "classification": "Controller monitoring/entry catch; not an AppIntent exception string",
+    "exactFailingPythonOperation": "UNKNOWN: original result retained repr without traceback",
+    "originalResultNotRelabelled": true,
+    "nativeCancelledBeforeDeadline": true,
+    "noUnsupportedAttributionToProduct": true
+  },
+  "otherBackgroundRunner": {
+    "pid": 97781,
+    "runSource": "spotlight-tool",
+    "actions": 0,
+    "terminal": "cancelled and completed",
+    "isSecondManual175Invocation": false
+  },
+  "durableState": {
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "claimBatchID": "56B3DCB6-3CFF-4013-867F-AAB653987E9D",
+    "leaseEpoch": 1,
+    "batchNumber": 1,
+    "status": "exporting",
+    "committed": [],
+    "receipts": {},
+    "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+    "selectedTitle": "NBQ edd324e7 03 PDF",
+    "selectionIndex": 1,
+    "selectionMeaning": "One-based ordinal into the actual request inventory, not stored manifest cursor",
+    "exportBasename": "nsync-dbb4e1bc4f78c829797ae0f77a3ab7a49fde00657d48f17fc363544e2f3f69d7",
+    "autoDestinationPersisted": true,
+    "managedDestinationName": "Apple Notes",
+    "managedDestinationEmptyViaDirectScandir": true
+  },
+  "acceptance": {
+    "realAppCheckpoint": true,
+    "realAppPrepare": true,
+    "realSDKClaim": true,
+    "nativeRichFileExportInThisRun": false,
+    "realNotebookImportedNote": false,
+    "durableACK": false,
+    "fullSync": false
+  },
+  "nextAction": "Original QA resumeSync explicit confirmedPreviousRunEnded with exact session/epoch, subject fresh root admission; preserve all evidence and use original SDK fence. No manual ledger edits or fresh-session retry."
+}
