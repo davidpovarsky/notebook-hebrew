@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Durable accounting for the finite observers of ONE real two-hour app run.
+"""Durable accounting for admitted 2h, 8h and 24h phases of ONE real app run.
 
 This module never starts an application or credits simulated native work. The
 Mac adapter supplies actual PID/start identity, observations and action proofs.
@@ -18,6 +18,41 @@ NS = 1_000_000_000
 TARGET_SECONDS = 7200
 TARGET_BURSTS = 24
 ACTIONS_PER_BURST = 20
+# Cumulative targets; continuation adds six then sixteen ACTUALLY observed hours.
+# The 240-second campaign allowance never resets at an observer/phase boundary.
+PHASES = {
+    "2h": {"observedSeconds": 7200, "additionalSeconds": 7200,
+           "bursts": 24, "wallSeconds": 7440, "previous": None, "next": "8h"},
+    "8h": {"observedSeconds": 28800, "additionalSeconds": 21600,
+           "bursts": 96, "wallSeconds": 29040, "previous": "2h", "next": "24h"},
+    "24h": {"observedSeconds": 86400, "additionalSeconds": 57600,
+            "bursts": 288, "wallSeconds": 86640, "previous": "8h", "next": None},
+}
+PHASE_STATUS = {"2h": "VERIFIED_TWO_HOUR_MAC_APP_SOAK",
+                "8h": "VERIFIED_EIGHT_HOUR_MAC_APP_SOAK",
+                "24h": "VERIFIED_TWENTY_FOUR_HOUR_MAC_APP_SOAK"}
+
+
+def phase_spec(phase):
+    if phase not in PHASES:
+        raise ValueError("UNKNOWN_OR_SKIPPED_SOAK_PHASE")
+    return PHASES[phase]
+
+
+def phase_baseline(state):
+    return {"observedNanoseconds": state["observedNanoseconds"],
+            "burstsCompleted": state["burstsCompleted"],
+            "activeActionNanoseconds": state["activeActionNanoseconds"],
+            "counts": copy.deepcopy(state["counts"]), "gapCount": len(state["gaps"])}
+
+
+def phase_reference(phase, path, sha256):
+    phase_spec(phase)
+    if not isinstance(sha256, str) or not re.fullmatch(r"[a-f0-9]{64}", sha256):
+        raise ValueError("EXACT_PARENT_PHASE_RECEIPT_SHA_REQUIRED")
+    if not isinstance(path, str) or not path:
+        raise ValueError("EXACT_PARENT_PHASE_RECEIPT_PATH_REQUIRED")
+    return {"phase": phase, "path": path, "sha256": sha256}
 
 
 def now():
@@ -92,8 +127,8 @@ def check_identity(expected, actual):
 
 def fresh_state(contract_sha, identity, bodies, started_at, deadline_at, *, started_ns=0):
     check_identity(identity, identity)
-    return {
-        "schema": "NotebookMacSoakState.v1", "contractSHA256": contract_sha,
+    value = {
+        "schema": "NotebookMacSoakState.v2", "contractSHA256": contract_sha,
         "identity": identity, "campaignStartedAtUTC": started_at,
         "campaignDeadlineAtUTC": deadline_at, "observedNanoseconds": 0,
         "campaignStartedMonotonicNanoseconds": started_ns,
@@ -106,11 +141,25 @@ def fresh_state(contract_sha, identity, bodies, started_at, deadline_at, *, star
                    "failedDispatches", "verificationFailures", "actionsFailed", "actionsSkipped",
                    "actionsUnhittable"]},
         "observerChain": [], "lastUpdatedAtUTC": now(),
+        "phase": "2h", "phaseParentReceipt": None, "phaseReceipts": [],
+        "phaseStartedAtUTC": started_at, "phaseStartedMonotonicNanoseconds": started_ns,
+        "phaseRequiredObservedNanoseconds": TARGET_SECONDS * NS,
+        "activeActionNanoseconds": 0,
     }
+    value["phaseBaseline"] = phase_baseline(value)
+    return value
 
 
-def continue_state(parent, contract_sha, identity, *, parent_receipt_sha, observer_id):
-    """Only a sealed clean action boundary may be attached. Never replay a write."""
+def continue_state(parent, contract_sha, identity, *, parent_receipt_sha, observer_id,
+                   phase=None, parent_phase_reference=None, parent_phase_receipt=None,
+                   accepted_ns=None):
+    """Attach a sealed clean boundary; a new phase also needs its exact receipt.
+
+    Receipt bytes are checked by the adapter before passing the decoded value.
+    No launch, synthetic time credit, reset, replay or automatic successor occurs.
+    """
+    if parent.get("schema") != "NotebookMacSoakState.v2":
+        raise ValueError("CURRENT_PHASE_ACCOUNTING_SCHEMA_REQUIRED")
     if parent["contractSHA256"] != contract_sha:
         raise ValueError("CAMPAIGN_CONTRACT_CHANGED")
     check_identity(parent["identity"], identity)
@@ -118,15 +167,57 @@ def continue_state(parent, contract_sha, identity, *, parent_receipt_sha, observ
         raise ValueError("UNCERTAIN_ACTION_REQUIRES_EXPLICIT_RECONCILIATION")
     if any(parent["counts"][k] for k in ["failedDispatches", "verificationFailures", "actionsFailed"]):
         raise ValueError("FAILED_OBSERVER_CANNOT_CONTINUE_AS_ACCEPTED")
+    phase = parent["phase"] if phase is None else phase
+    spec = phase_spec(phase)
     value = copy.deepcopy(parent)
     if any(row["observerID"] == observer_id for row in value["observerChain"]):
         raise ValueError("OBSERVER_ALREADY_CONSUMED")
+    if phase == parent["phase"]:
+        if parent_phase_reference != parent["phaseParentReceipt"]:
+            raise ValueError("SAME_PHASE_PARENT_RECEIPT_CHANGED")
+        if any(row["phase"] == phase for row in parent["phaseReceipts"]):
+            raise ValueError("SEALED_PHASE_REQUIRES_NEXT_PHASE_OR_NORMAL_CLOSURE")
+    else:
+        if spec["previous"] != parent["phase"]:
+            raise ValueError("UNKNOWN_OR_SKIPPED_SOAK_PHASE")
+        if not parent_phase_reference or not parent_phase_receipt:
+            raise ValueError("EXACT_PARENT_PHASE_RECEIPT_REQUIRED")
+        reference = phase_reference(**parent_phase_reference)
+        if (reference["phase"] != parent["phase"]
+                or not parent["phaseReceipts"] or parent["phaseReceipts"][-1] != reference):
+            raise ValueError("PARENT_PHASE_REFERENCE_DOES_NOT_MATCH_SEALED_STATE")
+        receipt = parent_phase_receipt
+        if (receipt.get("schema") != "NotebookMacSoakPhaseReceipt.v1"
+                or receipt.get("status") != "OBSERVED_PHASE_COMPLETE_PENDING_OWNERSHIP_DISPOSITION"
+                or receipt.get("phase") != parent["phase"]
+                or receipt.get("contractSHA256") != contract_sha):
+            raise ValueError("PARENT_PHASE_RECEIPT_NOT_QUALIFIED")
+        check_identity(identity, receipt["identity"])
+        sealed_state = receipt["state"]
+        expected_parent = copy.deepcopy(sealed_state)
+        expected_parent["phaseReceipts"].append(reference)
+        # The exclusive receipt is sealed before recording its own hash in STATE.
+        # persist() only changes lastUpdatedAtUTC after that operation.
+        expected_parent["lastUpdatedAtUTC"] = parent["lastUpdatedAtUTC"]
+        if expected_parent != parent or not qualification(sealed_state)["currentPhaseComplete"]:
+            raise ValueError("PARENT_PHASE_STATE_CHANGED_OR_INCOMPLETE")
+        if not isinstance(accepted_ns, int) or isinstance(accepted_ns, bool) or accepted_ns < max(parent["campaignStartedMonotonicNanoseconds"], parent["lastSampleNanoseconds"] or 0):
+            raise ValueError("ACTUAL_PHASE_ATTACH_CLOCK_REQUIRED")
+        value["phase"] = phase
+        value["phaseParentReceipt"] = reference
+        value["phaseBaseline"] = phase_baseline(parent)
+        value["phaseRequiredObservedNanoseconds"] = parent["observedNanoseconds"] + spec["additionalSeconds"] * NS
+        value["phaseStartedAtUTC"] = now()
+        value["phaseStartedMonotonicNanoseconds"] = accepted_ns
+        value["campaignDeadlineMonotonicNanoseconds"] = parent["campaignStartedMonotonicNanoseconds"] + spec["wallSeconds"] * NS
+        started = dt.datetime.fromisoformat(parent["campaignStartedAtUTC"])
+        value["campaignDeadlineAtUTC"] = (started + dt.timedelta(seconds=spec["wallSeconds"])).isoformat()
     if value["lastValidSample"] is not None:
         value["gapStartNanoseconds"] = value["lastValidSample"]["monotonicNanoseconds"]
         value["gapReason"] = "EXPLICIT_FINITE_OBSERVER_HANDOFF"
     value["observerChain"].append({"observerID": identifier(observer_id),
                                    "parentReceiptSHA256": parent_receipt_sha,
-                                   "acceptedAtUTC": now()})
+                                   "phase": phase, "acceptedAtUTC": now()})
     return value
 
 
@@ -164,19 +255,53 @@ def accrue_observation(state, sample, maximum_gap_ns):
 
 
 def qualification(state):
+    phase = state["phase"]
+    spec = phase_spec(phase)
     counts = state["counts"]
     failures = counts["failedDispatches"] + counts["verificationFailures"] + counts["actionsFailed"]
     clean = state["unresolvedAction"] is None and not state["pendingEdits"] and failures == 0
-    complete = (clean and state["observedNanoseconds"] >= TARGET_SECONDS * NS
-                and state["burstsCompleted"] >= TARGET_BURSTS
-                and counts["actionsVerified"] >= TARGET_BURSTS * ACTIONS_PER_BURST
+    baseline = state["phaseBaseline"]
+    required_ns = baseline["observedNanoseconds"] + spec["additionalSeconds"] * NS
+    if state["phaseRequiredObservedNanoseconds"] != required_ns:
+        raise ValueError("PHASE_OBSERVED_TARGET_CHANGED")
+    complete = (clean and state["observedNanoseconds"] >= required_ns
+                and state["observedNanoseconds"] >= spec["observedSeconds"] * NS
+                and state["burstsCompleted"] >= spec["bursts"]
+                and counts["actionsVerified"] >= spec["bursts"] * ACTIONS_PER_BURST
                 and counts["actionsSelected"] == counts["actionsDispatched"] == counts["actionsVerified"])
-    return {"twoHourPhaseComplete": complete, "observedSeconds": state["observedNanoseconds"] / NS,
+    event_gate = counts["actionsVerified"] >= 5000 and clean
+    if phase == "24h":
+        complete = complete and event_gate
+    # Earlier immutable phase receipts remain evidence even if a later phase fails.
+    # Native acceptance additionally requires the adapter's actual ownership result.
+    sealed = {row["phase"] for row in state["phaseReceipts"]}
+    return {"phase": phase, "currentPhaseComplete": complete,
+            "twoHourPhaseComplete": "2h" in sealed or (phase == "2h" and complete),
+            "eightHourPhaseComplete": "8h" in sealed or (phase == "8h" and complete),
+            "twentyFourHourPhaseComplete": "24h" in sealed or (phase == "24h" and complete),
+            "observedSeconds": state["observedNanoseconds"] / NS,
+            "phaseObservedSeconds": (state["observedNanoseconds"]-baseline["observedNanoseconds"]) / NS,
+            "phaseObservedSecondsRequired": spec["additionalSeconds"],
+            "activeActionSeconds": state["activeActionNanoseconds"] / NS,
+            "phaseActiveActionSeconds": (state["activeActionNanoseconds"]-baseline["activeActionNanoseconds"]) / NS,
             "verifiedMeaningfulActions": counts["actionsVerified"],
-            "burstsCompleted": state["burstsCompleted"], "cleanActionBoundary": clean,
-            "campaign5000EventGateComplete": counts["actionsVerified"] >= 5000 and clean,
-            "eightHourPhaseComplete": False, "twentyFourHourPhaseComplete": False,
-            "nativeAcceptance": "REQUIRES_NATIVE_RECEIPT_AND_PHYSICAL_CLOSURE"}
+            "phaseCounts": {key: value-baseline["counts"][key] for key, value in counts.items()},
+            "burstsCompleted": state["burstsCompleted"],
+            "phaseBurstsCompleted": state["burstsCompleted"]-baseline["burstsCompleted"],
+            "cleanActionBoundary": clean, "campaign5000EventGateComplete": event_gate,
+            "nativeAcceptance": "REQUIRES_NATIVE_PHASE_RECEIPT_AND_CLOSED_OR_EXACTLY_TRANSFERRED_OWNERSHIP"}
+
+
+def validate_phase_transfer_result(result, reference, identity, successor_id):
+    """The old owner must actually finish its live transfer, not merely offer it."""
+    if (result.get("status") != PHASE_STATUS[reference["phase"]]
+            or result.get("phaseReceipt") != reference
+            or result.get("handedOff") is not True or result.get("transferUncertain") is not False
+            or result.get("originalAppMembersExactAfter") is not True
+            or result.get("observerJoinError") is not None
+            or result.get("phaseSuccessorObserverID") != successor_id):
+        raise ValueError("PREVIOUS_PHASE_TRANSFER_NOT_CONFIRMED")
+    check_identity(identity, result["state"]["identity"])
 
 
 def validate_handoff(offer, ready, *, current_contract, current_identity, now_ns):
@@ -184,6 +309,17 @@ def validate_handoff(offer, ready, *, current_contract, current_identity, now_ns
         raise ValueError("HANDOFF_CONTRACT_MISMATCH")
     check_identity(offer["identity"], current_identity)
     check_identity(current_identity, ready["identity"])
+    phase_spec(offer["phase"])
+    phase_spec(offer["successorPhase"])
+    if offer["successorPhase"] not in {offer["phase"], PHASES[offer["phase"]]["next"]}:
+        raise ValueError("HANDOFF_CANNOT_SKIP_PHASE")
+    if (ready["phase"] != offer["successorPhase"]
+            or ready.get("phaseParentReceipt") != offer.get("phaseParentReceipt")):
+        raise ValueError("HANDOFF_PHASE_OR_PARENT_RECEIPT_MISMATCH")
+    if offer["successorPhase"] != offer["phase"]:
+        reference = phase_reference(**offer["phaseParentReceipt"])
+        if reference["phase"] != offer["phase"]:
+            raise ValueError("HANDOFF_PREVIOUS_PHASE_RECEIPT_REQUIRED")
     if offer["successorObserverID"] != ready["observerID"]:
         raise ValueError("WRONG_SUCCESSOR_OBSERVER")
     if ready["offerSHA256"] != digest_json(offer):
@@ -243,7 +379,11 @@ class Journal:
             pending = self.state["unresolvedAction"]
             if not pending or pending["id"] != action_id or pending["stage"] != "DISPATCHED" or not proof:
                 raise ValueError("ACTION_PROOF_DOES_NOT_MATCH_DISPATCH")
+            elapsed = proof.get("elapsedNanoseconds")
+            if not isinstance(elapsed, int) or isinstance(elapsed, bool) or elapsed < 0:
+                raise ValueError("ACTUAL_ACTION_ELAPSED_TIME_REQUIRED")
             self.append("ACTION_VERIFIED", actionID=action_id, proof=proof)
+            self.state["activeActionNanoseconds"] += elapsed
             self.state["counts"]["actionsVerified"] += 1
             self.state["unresolvedAction"] = None
             self.persist()
