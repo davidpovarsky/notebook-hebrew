@@ -56,7 +56,7 @@ try:
  assert result["freeBytesBefore"]>requirement,"Measured capacity does not fit current app estimate plus peer growth plus operating margin"
  assert not Path(plan["command"][plan["command"].index("-resultBundlePath")+1]).exists(),"Result bundle already exists"
  write("PREFLIGHT.json",result)
- samples=[];peak=0;stop_reason=None;started=now();log=ev/"build.log";missing_since=None;critical_since=None
+ samples=[];peak=None;stop_reason=None;started=now();log=ev/"build.log";missing_since=None;critical_since=None
  with log.open("wb") as out:
   bounded_timeout(hard_deadline,1500,reserve=plan["closureReserveSeconds"])
   proc=subprocess.Popen(plan["command"],cwd=src,env=env,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
@@ -66,7 +66,7 @@ try:
   while proc.poll() is None:
    sample_deadline=min(deadline,time.monotonic()+6)
    observed=observe_groups([phase_group],deadline=sample_deadline);rss=observed["rssBytes"];mem=memory_observation(deadline=sample_deadline)
-   if rss is not None:peak=max(peak,rss)
+   if rss is not None:peak=rss if peak is None else max(peak,rss)
    samples.append({"at":now(),"rssBytes":rss,"processes":observed["rows"],"processObservation":observed,"memory":mem,"freeBytes":free()})
    missing_since=(missing_since or time.monotonic()) if not (observed["available"] and mem["available"]) else None
    critical_since=(critical_since or time.monotonic()) if mem.get("pressure")==4 else None
