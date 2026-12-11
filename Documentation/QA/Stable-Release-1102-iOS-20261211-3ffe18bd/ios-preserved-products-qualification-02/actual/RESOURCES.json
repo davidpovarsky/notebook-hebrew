@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-11T20:54:35.609681+00:00",
+  "memory": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 45%\n",
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 4573.81M  free = 1058.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-11T20:54:35.609635+00:00",
+    "available": true,
+    "freePercent": 45,
+    "pressure": 1,
+    "swapUsedMiB": 4573.81,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "freeBytes": 4137123840,
+  "plan": {
+    "ownRAMForecastBytes": 268435456,
+    "newDiskEstimateBytes": 16777216,
+    "operatingMarginBytes": 1073741824
+  },
+  "admissionPeers": {
+    "peerAdditionalRAMBytes": 536870912,
+    "peerAdditionalBudgetBytes": 536870912,
+    "scope": "Current ordinary .5GiB RAM/.5GiB future disk; Inspector actual FULL847a returned. The unchanged neutral helper retains its1GiB RAM allowance, and this bounded read uses a conservative1GiB operating disk allowance. No build forecast is charged."
+  }
+}
