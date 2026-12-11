@@ -1,0 +1,166 @@
+{
+  "at": "2026-12-11T07:40:39.329445+00:00",
+  "sourceSHA": "edb2179257b477514e4be40f0aa945084aa71105",
+  "buildExitCode": 65,
+  "resultSHA256": "b6832bbed5e48c1ceb2d23e9c3b70760d3e6afb3185a2d7571828fda7d417a5e",
+  "buildLogSHA256": "6590213710eadb9683822414e93815dc72384a4d9104965ee56bbee212ede2e5",
+  "errorLines": [
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:224:19: error: value of type 'Workspace' has no member 'showReportsWaiting'",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:225:40: error: cannot find 'window' in scope",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:226:24: error: cannot find 'window' in scope",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:226:48: error: cannot find 'window' in scope",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:237:19: error: value of type 'Workspace' has no member 'showReportsWaiting'",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:238:40: error: cannot find 'window' in scope",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:239:24: error: cannot find 'window' in scope",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:239:48: error: cannot find 'window' in scope",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:320:22: error: cannot find 'window' in scope"
+  ],
+  "contexts": [
+    {
+      "error": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:224:19: error: value of type 'Workspace' has no member 'showReportsWaiting'",
+      "context": [
+        "",
+        "SwiftCompile normal x86_64 Compiling\\ TodoTests.swift,\\ TypingRulesTests.swift,\\ TypingScrollTests.swift,\\ TypographicSignsTests.swift,\\ VersionChangesTests.swift,\\ VersionHistoryTests.swift,\\ WebDAVClientTests.swift,\\ WidgetDataTests.swift,\\ WindowInFrontTests.swift,\\ WritingBarTests.swift /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/TodoTests.swift /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/TypingRulesTests.swift /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/TypingScrollTests.swift /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/TypographicSignsTests.swift /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/VersionChangesTests.swift /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/VersionHistoryTests.swift /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WebDAVClientTests.swift /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WindowInFrontTests.swift /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WritingBarTests.swift (in target 'NotebookKitTests-product' from project 'NotebookKit')",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:224:19: error: value of type 'Workspace' has no member 'showReportsWaiting'",
+        "222 |         XCTAssertEqual(try read(errands), changed)",
+        "223 |         XCTAssertTrue(WidgetData.ticks.isEmpty)",
+        "224 |         workspace.showReportsWaiting()",
+        "    |                   `- error: value of type 'Workspace' has no member 'showReportsWaiting'",
+        "225 |         try await until(\"the alert\") { window?.attachedSheet != nil }",
+        "226 |         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:225:40: error: cannot find 'window' in scope"
+      ]
+    },
+    {
+      "error": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:225:40: error: cannot find 'window' in scope",
+      "context": [
+        "226 |         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:225:40: error: cannot find 'window' in scope",
+        "223 |         XCTAssertTrue(WidgetData.ticks.isEmpty)",
+        "224 |         workspace.showReportsWaiting()",
+        "225 |         try await until(\"the alert\") { window?.attachedSheet != nil }",
+        "    |                                        `- error: cannot find 'window' in scope",
+        "226 |         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }",
+        "227 |     }",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:226:24: error: cannot find 'window' in scope"
+      ]
+    },
+    {
+      "error": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:226:24: error: cannot find 'window' in scope",
+      "context": [
+        "227 |     }",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:226:24: error: cannot find 'window' in scope",
+        "224 |         workspace.showReportsWaiting()",
+        "225 |         try await until(\"the alert\") { window?.attachedSheet != nil }",
+        "226 |         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }",
+        "    |                        `- error: cannot find 'window' in scope",
+        "227 |     }",
+        "228 | ",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:226:48: error: cannot find 'window' in scope"
+      ]
+    },
+    {
+      "error": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:226:48: error: cannot find 'window' in scope",
+      "context": [
+        "228 | ",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:226:48: error: cannot find 'window' in scope",
+        "224 |         workspace.showReportsWaiting()",
+        "225 |         try await until(\"the alert\") { window?.attachedSheet != nil }",
+        "226 |         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }",
+        "    |                                                `- error: cannot find 'window' in scope",
+        "227 |     }",
+        "228 | ",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:237:19: error: value of type 'Workspace' has no member 'showReportsWaiting'"
+      ]
+    },
+    {
+      "error": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:237:19: error: value of type 'Workspace' has no member 'showReportsWaiting'",
+      "context": [
+        "228 | ",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:237:19: error: value of type 'Workspace' has no member 'showReportsWaiting'",
+        "235 |         await workspace.takeWidgetTicks()",
+        "236 |         XCTAssertTrue(WidgetData.ticks.isEmpty, \"it waits for a note that's gone\")",
+        "237 |         workspace.showReportsWaiting()",
+        "    |                   `- error: value of type 'Workspace' has no member 'showReportsWaiting'",
+        "238 |         try await until(\"the alert\") { window?.attachedSheet != nil }",
+        "239 |         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:238:40: error: cannot find 'window' in scope"
+      ]
+    },
+    {
+      "error": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:238:40: error: cannot find 'window' in scope",
+      "context": [
+        "239 |         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:238:40: error: cannot find 'window' in scope",
+        "236 |         XCTAssertTrue(WidgetData.ticks.isEmpty, \"it waits for a note that's gone\")",
+        "237 |         workspace.showReportsWaiting()",
+        "238 |         try await until(\"the alert\") { window?.attachedSheet != nil }",
+        "    |                                        `- error: cannot find 'window' in scope",
+        "239 |         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }",
+        "240 |     }",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:239:24: error: cannot find 'window' in scope"
+      ]
+    },
+    {
+      "error": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:239:24: error: cannot find 'window' in scope",
+      "context": [
+        "240 |     }",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:239:24: error: cannot find 'window' in scope",
+        "237 |         workspace.showReportsWaiting()",
+        "238 |         try await until(\"the alert\") { window?.attachedSheet != nil }",
+        "239 |         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }",
+        "    |                        `- error: cannot find 'window' in scope",
+        "240 |     }",
+        "241 | ",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:239:48: error: cannot find 'window' in scope"
+      ]
+    },
+    {
+      "error": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:239:48: error: cannot find 'window' in scope",
+      "context": [
+        "241 | ",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:239:48: error: cannot find 'window' in scope",
+        "237 |         workspace.showReportsWaiting()",
+        "238 |         try await until(\"the alert\") { window?.attachedSheet != nil }",
+        "239 |         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }",
+        "    |                                                `- error: cannot find 'window' in scope",
+        "240 |     }",
+        "241 | ",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:320:22: error: cannot find 'window' in scope"
+      ]
+    },
+    {
+      "error": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:320:22: error: cannot find 'window' in scope",
+      "context": [
+        "241 | ",
+        "",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift:320:22: error: cannot find 'window' in scope",
+        "318 |         XCTAssertTrue(WidgetData.ticks.isEmpty)",
+        "319 |         try await Task.sleep(for: .milliseconds(200))",
+        "320 |         XCTAssertNil(window?.attachedSheet, \"told about a to-do that was done\")",
+        "    |                      `- error: cannot find 'window' in scope",
+        "321 |     }",
+        "322 | ",
+        "Failed frontend command:",
+        ""
+      ]
+    }
+  ],
+  "runtimeCases": 0,
+  "rootCauseNotInferredBeyondCompiler": true
+}
