@@ -53,6 +53,37 @@ final class NotebookEmbeddedContentBinding {
     }
 }
 
+@MainActor
+fileprivate struct NotebookEmbeddedContentPresentationRequest {
+    let editor: EditorController
+    let binding: NotebookEmbeddedContentBinding
+    let note: NoteDocument
+    let instanceID: UUID
+    let presentation: NotebookEmbeddedContentPresentation
+    let rendererGeneration: UUID
+
+    func ownsPresentation(_ session: NotebookEmbeddedContentSession) -> Bool {
+        ownsInstance(session) && session.active && session.presentation === presentation
+            && session.rendererGeneration == rendererGeneration
+    }
+
+    func ownsClosedPresentation(_ session: NotebookEmbeddedContentSession, generation: UUID) -> Bool {
+        ownsInstance(session) && !session.active && session.presentation == nil
+            && session.rendererGeneration == generation
+    }
+
+    func ownsActivePresentation(_ session: NotebookEmbeddedContentSession, generation: UUID) -> Bool {
+        ownsInstance(session) && session.active && session.presentation != nil
+            && session.rendererGeneration == generation
+    }
+
+    private func ownsInstance(_ session: NotebookEmbeddedContentSession) -> Bool {
+        editor.embeddedContentBinding === binding && editor.loadCount == binding.generation
+            && binding.document === note && session.editor === editor
+            && binding.mounts[instanceID]?.session === session
+    }
+}
+
 @MainActor @Observable
 final class NotebookEmbeddedContentSession {
     var content: NotebookEmbeddedContent
@@ -81,42 +112,81 @@ final class NotebookEmbeddedContentSession {
     }
 
     func expand() {
-        guard !busy else { return }
+        transition(toFullScreen: true)
+    }
+
+    func returnToNote() {
+        transition(toFullScreen: false)
+    }
+
+    private func transition(toFullScreen requestedFullScreen: Bool) {
+        guard !busy, let editor,
+              let request = editor.captureEmbeddedContentPresentation(self) else { return }
         busy = true
         Task { @MainActor in
             defer { busy = false }
+            let activationGeneration = UUID()
+            var closedGeneration: UUID?
             do {
-                guard let editor else { throw NotebookEmbeddedContentError.closed }
+                guard request.ownsPresentation(self), request.note.isEmbeddedContentWritable,
+                      !editor.isReadOnly else { throw NotebookEmbeddedContentError.closed }
                 try await editor.flushEmbeddedContent()
-                // One mounted renderer for this instance. Move only after its original input ACK
-                // and native persistence receipt, then recreate from that authoritative snapshot.
-                presentation?.revoke()
-                presentation = nil
-                active = false
-                try editor.activateEmbeddedContent(self)
-                fullScreen = true
+                guard request.ownsPresentation(self), request.note.isEmbeddedContentWritable,
+                      !editor.isReadOnly else { throw NotebookEmbeddedContentError.closed }
+
+                // Revoke the old callback before producer cleanup can synchronously
+                // replace or reopen the presentation that this command captured.
+                let retiredGeneration = UUID()
+                closedGeneration = retiredGeneration
+                self.rendererGeneration = retiredGeneration
+                self.presentation = nil
+                self.active = false
+                request.presentation.revoke()
+                guard request.ownsClosedPresentation(self, generation: retiredGeneration) else {
+                    throw NotebookEmbeddedContentError.closed
+                }
+
+                // A failed recreation remains in the original inline fallback.
+                // Cleanup that installed a new owner keeps its own route and status.
+                self.fullScreen = false
+                guard request.ownsClosedPresentation(self, generation: retiredGeneration) else {
+                    throw NotebookEmbeddedContentError.closed
+                }
+                try editor.activateEmbeddedContent(self, rendererGeneration: activationGeneration)
+                guard request.ownsActivePresentation(self, generation: activationGeneration) else {
+                    throw NotebookEmbeddedContentError.closed
+                }
+                self.fullScreen = requestedFullScreen
+                if request.ownsActivePresentation(self, generation: activationGeneration) {
+                    self.error = nil
+                }
             } catch {
-                self.error = String(localized: "Your changes could not be saved. Keep this mini app open and try again.", bundle: .module)
+                let ownsClosed = closedGeneration.map {
+                    request.ownsClosedPresentation(self, generation: $0)
+                } ?? false
+                if request.ownsPresentation(self) || ownsClosed
+                    || request.ownsClosedPresentation(self, generation: activationGeneration) {
+                    self.error = String(localized: "Your changes could not be saved. Keep this mini app open and try again.", bundle: .module)
+                }
             }
         }
     }
 
-    func returnToNote() {
-        guard !busy else { return }
+    func close() {
+        guard !busy, let editor,
+              let request = editor.captureEmbeddedContentPresentation(self) else { return }
         busy = true
         Task { @MainActor in
             defer { busy = false }
             do {
-                guard let editor else { throw NotebookEmbeddedContentError.closed }
-                try await editor.flushEmbeddedContent()
-                presentation?.revoke()
-                presentation = nil
-                active = false
-                fullScreen = false
-                try editor.activateEmbeddedContent(self)
-                error = nil
+                let generation = try await editor.closeEmbeddedContent(self, request: request)
+                if request.ownsClosedPresentation(self, generation: generation) { self.error = nil }
             } catch {
-                self.error = String(localized: "Your changes could not be saved. Keep this mini app open and try again.", bundle: .module)
+                // A failed input or native write belongs to this renderer. A newer
+                // renderer owns its own status, even when it has the same UUID.
+                if request.ownsPresentation(self) {
+                    self.error = String(localized: "Your changes could not be saved. Keep this mini app open and try again.", bundle: .module)
+                }
             }
         }
     }
@@ -145,6 +215,13 @@ private struct NotebookInlineContentView: View {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
                     }
                     .accessibilityLabel(String(localized: "Open mini app full screen", bundle: .module))
+                    .disabled(session.busy)
+                    Button(action: session.close) {
+                        Image(systemName: "xmark")
+                    }
+                    .accessibilityLabel(String(localized: "Close", bundle: .module))
+                    .accessibilityValue(session.content.reference.title)
+                    .accessibilityIdentifier("notebook-miniapp-close-\(session.content.reference.instanceID.uuidString.lowercased())")
                     .disabled(session.busy)
                 }
             }
@@ -393,6 +470,56 @@ extension EditorController {
         }
     }
 
+    /// Capture the actual user's command before scheduling its asynchronous work.
+    fileprivate func captureEmbeddedContentPresentation(_ session: NotebookEmbeddedContentSession) -> NotebookEmbeddedContentPresentationRequest? {
+        let instanceID = session.content.reference.instanceID
+        guard let binding = embeddedContentBinding, binding.generation == loadCount,
+              let note = binding.document, session.editor === self,
+              binding.mounts[instanceID]?.session === session,
+              session.active, let presentation = session.presentation else { return nil }
+        return .init(editor: self, binding: binding, note: note, instanceID: instanceID,
+                     presentation: presentation, rendererGeneration: session.rendererGeneration)
+    }
+
+    /// Closes one live presentation after the existing original-input and native-write
+    /// receipts. The saved instance stays in the note and can be reopened unchanged.
+    func closeEmbeddedContent(_ session: NotebookEmbeddedContentSession) async throws {
+        guard let request = captureEmbeddedContentPresentation(session) else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        _ = try await closeEmbeddedContent(session, request: request)
+    }
+
+    fileprivate func closeEmbeddedContent(_ session: NotebookEmbeddedContentSession,
+                                          request: NotebookEmbeddedContentPresentationRequest) async throws -> UUID {
+        guard request.editor === self, request.ownsPresentation(session),
+              request.note.isEmbeddedContentWritable, !isReadOnly else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        try await flushEmbeddedContent()
+        // A durable write does not authorize closing a renderer installed while
+        // its predecessor's input frontier was suspended.
+        guard request.ownsPresentation(session), request.note.isEmbeddedContentWritable, !isReadOnly else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        // Revoke the old callback before invoking producer cleanup. Cleanup may
+        // synchronously replace or reopen this instance and owns that new state.
+        let closedGeneration = UUID()
+        session.rendererGeneration = closedGeneration
+        session.presentation = nil
+        session.active = false
+        session.fullScreen = false
+        request.presentation.revoke()
+        guard request.ownsClosedPresentation(session, generation: closedGeneration) else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        if let block = embeddedContentScan.blocks.first(where: { $0.content.reference.instanceID == request.instanceID }) {
+            objectNeedsLayout(block.range)
+        }
+        updateEmbeddedContentViews()
+        return closedGeneration
+    }
+
     public func closeEmbeddedContent() async throws {
         try await flushEmbeddedContent()
         retireEmbeddedContent()
@@ -409,6 +536,10 @@ extension EditorController {
     }
 
     func activateEmbeddedContent(_ session: NotebookEmbeddedContentSession) throws {
+        try activateEmbeddedContent(session, rendererGeneration: UUID())
+    }
+
+    fileprivate func activateEmbeddedContent(_ session: NotebookEmbeddedContentSession, rendererGeneration: UUID) throws {
         guard let binding = embeddedContentBinding, binding.generation == loadCount,
               binding.document?.isEmbeddedContentWritable == true, !isReadOnly,
               binding.allowedAppIDs.contains(session.content.reference.appID),
@@ -419,7 +550,6 @@ extension EditorController {
             throw NotebookEmbeddedContentError.rendererUnavailable
         }
         let generation = loadCount
-        let rendererGeneration = UUID()
         session.rendererGeneration = rendererGeneration
         let presentation = try binding.factory(session.content) { [weak self, weak session, weak binding] payload, summary in
             guard let self, let session, let binding, self.embeddedContentBinding === binding,
