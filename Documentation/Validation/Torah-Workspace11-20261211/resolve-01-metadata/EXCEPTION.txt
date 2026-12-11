@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/notebook-torah-final-010da439/native-workspace11/run_workspace11.py", line 694, in main
+    save('CHECKOUTS-BEFORE.json', checkout_snapshot(plan, pins, env, PHASE != 'resolve'))
+  File "/Users/m1/builds/notebook-torah-final-010da439/native-workspace11/run_workspace11.py", line 142, in checkout_snapshot
+    status = metadata(prefix + ['status', '--porcelain', '--untracked-files=normal'], env)
+  File "/Users/m1/builds/notebook-torah-final-010da439/native-workspace11/run_workspace11.py", line 65, in metadata
+    completed = subprocess.run(command, env=env, capture_output=True, text=True, timeout=20)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1980, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1178, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/usr/bin/git', '--no-optional-locks', '-C', '/Users/m1/caches/managed/sources/fddd7ec0c358609bbf733708/checkouts/Maktabah', 'status', '--porcelain', '--untracked-files=normal']' timed out after 20 seconds

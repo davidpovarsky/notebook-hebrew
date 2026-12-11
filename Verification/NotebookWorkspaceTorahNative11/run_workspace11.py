@@ -61,8 +61,8 @@ def save(name, value):
 
 # The next functions are copied from the reviewed Session15 resolver1259.
 # Only checkout source-root and phase log/receipt bindings are adapted below.
-def metadata(command, env):
-    completed = subprocess.run(command, env=env, capture_output=True, text=True, timeout=20)
+def metadata(command, env, timeout=20):
+    completed = subprocess.run(command, env=env, capture_output=True, text=True, timeout=timeout)
     if completed.returncode:
         raise RuntimeError('Read-only metadata command failed: ' + json.dumps({
             'command': command, 'exitCode': completed.returncode,
@@ -139,7 +139,8 @@ def checkout_snapshot(plan, pins, env, require_complete):
             assert identity in pins and identity not in found, ('Unexpected/duplicate checkout', identity)
             prefix = ['/usr/bin/git', '--no-optional-locks', '-C', str(checkout)]
             head = metadata(prefix + ['rev-parse', 'HEAD'], env)
-            status = metadata(prefix + ['status', '--porcelain', '--untracked-files=normal'], env)
+            status = metadata(prefix + ['status', '--porcelain', '--untracked-files=normal'], env,
+                              timeout=60 if identity == 'maktabah' else 20)
             found[identity] = {'path': str(checkout), 'head': head, 'status': status}
             assert head == pins[identity]['state']['revision'] and not status, found[identity]
     if require_complete:
