@@ -1,0 +1,66 @@
+--- candidate01
++++ candidate02
+@@ -144,6 +144,7 @@
+         var automationArrayDropCount = 0
+         var indexedElementDropCount = 0
+         var skippedIndexedContainerCount = 0
++        var unknownIndexedCountContainerCount = 0
+         while let object = pending.popLast(), visited.count < 1024 {
+             guard visited.insert(ObjectIdentifier(object)).inserted else { continue }
+             if (object as? UIAccessibilityIdentification)?.accessibilityIdentifier == contentIdentifier,
+@@ -184,9 +185,15 @@
+             pending.append(contentsOf: automationNodes)
+ 
+             let count = object.accessibilityElementCount()
+-            let skipsIndexedElements = count > 1024
++            let indexedCountIsNotFound = count == NSNotFound
++            let indexedCountIsNegative = count < 0
++            let hasUnknownIndexedCount = indexedCountIsNotFound || indexedCountIsNegative
++            let skipsIndexedElements = !hasUnknownIndexedCount && count > 1024
+             var indexedDrops = 0
+-            if count > 0 && count <= 1024 {
++            if hasUnknownIndexedCount {
++                // A non-count value is not proof that this path has no children.
++                unknownIndexedCountContainerCount += 1
++            } else if count > 0 && count <= 1024 {
+                 for index in 0..<count {
+                     if let element = object.accessibilityElement(at: index) as? NSObject {
+                         pending.append(element)
+@@ -207,26 +214,33 @@
+                     "automationArrayValueCount": automationValues.count,
+                     "automationArrayNonNSObjectCount": automationDrops,
+                     "indexedReportedCount": count,
++                    "indexedCountIsNotFound": indexedCountIsNotFound,
++                    "indexedCountIsNegative": indexedCountIsNegative,
+                     "indexedSkippedForLimit": skipsIndexedElements,
+                     "indexedMissingOrNonNSObjectCount": indexedDrops
+                 ])
+             }
+         }
++        let traversalMayBeIncomplete = visited.count >= 1024 || !pending.isEmpty ||
++            accessibilityArrayDropCount > 0 || automationArrayDropCount > 0 ||
++            indexedElementDropCount > 0 || skippedIndexedContainerCount > 0 ||
++            unknownIndexedCountContainerCount > 0
+         lastActivationLookup = [
+             "expectedIdentifier": contentIdentifier, "visitedCount": visited.count,
+             "pendingCount": pending.count, "traversalLimit": 1024,
+-            "traversalMayBeIncomplete": visited.count >= 1024 || !pending.isEmpty ||
+-                accessibilityArrayDropCount > 0 || automationArrayDropCount > 0 ||
+-                indexedElementDropCount > 0 || skippedIndexedContainerCount > 0,
++            "traversalMayBeIncomplete": traversalMayBeIncomplete,
++            "matchesRejectedForIncompleteTraversal": traversalMayBeIncomplete && !matches.isEmpty,
+             "accessibilityArrayNonNSObjectCount": accessibilityArrayDropCount,
+             "automationArrayNonNSObjectCount": automationArrayDropCount,
+             "indexedMissingOrNonNSObjectCount": indexedElementDropCount,
+             "indexedSkippedContainerCount": skippedIndexedContainerCount,
++            "unknownIndexedCountContainerCount": unknownIndexedCountContainerCount,
+             "identifierHitCount": identifierHitCount, "eligibleCount": matches.count,
+             "identifierHits": identifierHits, "retainedIdentifierHitLimit": 64,
+             "containerPrefix": containerPrefix, "retainedContainerLimit": 20
+         ]
+-        return matches
++        // A known loss or unknown indexed count cannot establish a unique native match.
++        return traversalMayBeIncomplete ? [] : matches
+     }
+ 
+     private func activateContent(in window: UIWindow,

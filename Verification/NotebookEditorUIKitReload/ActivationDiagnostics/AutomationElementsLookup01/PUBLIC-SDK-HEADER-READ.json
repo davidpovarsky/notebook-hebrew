@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T23:04:00.498194+00:00",
+  "kind": "read-only installed original SDK header",
+  "path": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIAccessibilityContainer.h",
+  "realPath": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIAccessibilityContainer.h",
+  "sha256": "44e624817f843f48cf3f23ef5e766bf92f7b212f07455b11b3eaa641daa11cc8",
+  "bytes": 4324,
+  "pid": 49580,
+  "returncode": 0,
+  "duration": 0.06,
+  "subprocesses": 0,
+  "macAllocationAfter": 0,
+  "findings": {
+    "count": "Declared as a container element count; no sentinel/default exemption is documented in this header.",
+    "notFound": "The NSNotFound default is documented for indexOfAccessibilityElement, not accessibilityElementCount.",
+    "automationElements": "Public NSObject UIAccessibilityContainer property, iOS17/tvOS17+, MainActor; existing defaults can use accessibilityElements or identified subviews, otherwise an empty array.",
+    "policy": "Read only; no setter, proxy, system accessibility change, or runtime acceptance."
+  }
+}

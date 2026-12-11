@@ -1,0 +1,35 @@
+{
+  "time": "2026-12-11T22:57:34.369641+00:00",
+  "base": "21e1e8e30f5526c1e7c7a4405f3f8edad71fc5f5",
+  "sourceBase": "5e87016656bd9c9bd7e0825cd4ed1e0d576c3d1b",
+  "file": "/mnt/development/projects/notebook-editor-uikit-activation-diagnostics-5d1c1ec6/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+  "oldSha256": "07220167831c6c3830f573d5ada57de4336f726f6d8fbc86d2c2cb672a985609",
+  "sha256": "67622e711aefeb7ad1d232480849590906c8f752c7c89d6f205a1469c8033414",
+  "diffSha256": "ef6d46e7e1b7aef4b8db54e73596220f981ccba607949e1771bf9a5165c8835b",
+  "scope": "Only activationElements helper; existing automationElements getter plus truthful omission counters",
+  "allBytesOutsideHelperExact": true,
+  "allNineMethodNames": [
+    "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+    "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+    "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+    "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+    "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+    "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+    "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+  ],
+  "predicateAndUntilAndActivateAndLifecycleBodies": "byte-identical",
+  "productionChange": false,
+  "newMethods": false,
+  "nativeStatus": "NOT_RUN",
+  "priorNativeResult": "1 PASS / 3 FAIL / 0 SKIP",
+  "priorFull": "b3ace790a913ca480e6750dac0f57b555c8f1e9072508239eaa8c110cbc4ec56",
+  "device2982RetiredFull": "21d969e2ea0ac4f3cd67c7e98bc0b15cbe3d752ce9590911582e4f1b7aa6b94f",
+  "hypothesis": "Existing public automationElements may expose the exact original button; runtime not proven",
+  "primaryContracts": [
+    "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automationelements",
+    "https://developer.apple.com/documentation/uikit/uiaccessibilitycontainer",
+    "https://developer.apple.com/videos/play/wwdc2023/10035/"
+  ]
+}

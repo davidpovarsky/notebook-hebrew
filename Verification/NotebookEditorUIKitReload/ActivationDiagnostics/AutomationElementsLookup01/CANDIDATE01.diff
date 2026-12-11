@@ -1,0 +1,86 @@
+diff --git a/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift b/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift
+index e4621ac..7b982d5 100644
+--- a/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift
++++ b/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift
+@@ -140,6 +140,10 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
+         var identifierHitCount = 0
+         var identifierHits: [[String: Any]] = []
+         var containerPrefix: [[String: Any]] = []
++        var accessibilityArrayDropCount = 0
++        var automationArrayDropCount = 0
++        var indexedElementDropCount = 0
++        var skippedIndexedContainerCount = 0
+         while let object = pending.popLast(), visited.count < 1024 {
+             guard visited.insert(ObjectIdentifier(object)).inserted else { continue }
+             if (object as? UIAccessibilityIdentification)?.accessibilityIdentifier == contentIdentifier,
+@@ -164,29 +168,60 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
+                     ])
+                 }
+             }
+-            if containerPrefix.count < 20 {
+-                containerPrefix.append([
+-                    "class": String(reflecting: type(of: object)),
+-                    "identifier": (object as? UIAccessibilityIdentification)?.accessibilityIdentifier ?? "<nil>"
+-                ])
+-            }
+             if let view = object as? UIView { pending.append(contentsOf: view.subviews) }
+-            if let elements = object.accessibilityElements {
+-                pending.append(contentsOf: elements.compactMap { $0 as? NSObject })
+-            }
++            let accessibilityValues = object.accessibilityElements ?? []
++            let accessibilityNodes = accessibilityValues.compactMap { $0 as? NSObject }
++            let accessibilityDrops = accessibilityValues.count - accessibilityNodes.count
++            accessibilityArrayDropCount += accessibilityDrops
++            pending.append(contentsOf: accessibilityNodes)
++
++            // SwiftUI can expose existing test elements separately from accessibilityElements.
++            // Read that public path without setting it or creating an activation proxy.
++            let automationValues = object.automationElements ?? []
++            let automationNodes = automationValues.compactMap { $0 as? NSObject }
++            let automationDrops = automationValues.count - automationNodes.count
++            automationArrayDropCount += automationDrops
++            pending.append(contentsOf: automationNodes)
++
+             let count = object.accessibilityElementCount()
++            let skipsIndexedElements = count > 1024
++            var indexedDrops = 0
+             if count > 0 && count <= 1024 {
+                 for index in 0..<count {
+                     if let element = object.accessibilityElement(at: index) as? NSObject {
+                         pending.append(element)
++                    } else {
++                        indexedDrops += 1
+                     }
+                 }
++            } else if skipsIndexedElements {
++                skippedIndexedContainerCount += 1
++            }
++            indexedElementDropCount += indexedDrops
++            if containerPrefix.count < 20 {
++                containerPrefix.append([
++                    "class": String(reflecting: type(of: object)),
++                    "identifier": (object as? UIAccessibilityIdentification)?.accessibilityIdentifier ?? "<nil>",
++                    "accessibilityArrayValueCount": accessibilityValues.count,
++                    "accessibilityArrayNonNSObjectCount": accessibilityDrops,
++                    "automationArrayValueCount": automationValues.count,
++                    "automationArrayNonNSObjectCount": automationDrops,
++                    "indexedReportedCount": count,
++                    "indexedSkippedForLimit": skipsIndexedElements,
++                    "indexedMissingOrNonNSObjectCount": indexedDrops
++                ])
+             }
+         }
+         lastActivationLookup = [
+             "expectedIdentifier": contentIdentifier, "visitedCount": visited.count,
+             "pendingCount": pending.count, "traversalLimit": 1024,
+-            "traversalMayBeIncomplete": visited.count >= 1024 || !pending.isEmpty,
++            "traversalMayBeIncomplete": visited.count >= 1024 || !pending.isEmpty ||
++                accessibilityArrayDropCount > 0 || automationArrayDropCount > 0 ||
++                indexedElementDropCount > 0 || skippedIndexedContainerCount > 0,
++            "accessibilityArrayNonNSObjectCount": accessibilityArrayDropCount,
++            "automationArrayNonNSObjectCount": automationArrayDropCount,
++            "indexedMissingOrNonNSObjectCount": indexedElementDropCount,
++            "indexedSkippedContainerCount": skippedIndexedContainerCount,
+             "identifierHitCount": identifierHitCount, "eligibleCount": matches.count,
+             "identifierHits": identifierHits, "retainedIdentifierHitLimit": 64,
+             "containerPrefix": containerPrefix, "retainedContainerLimit": 20

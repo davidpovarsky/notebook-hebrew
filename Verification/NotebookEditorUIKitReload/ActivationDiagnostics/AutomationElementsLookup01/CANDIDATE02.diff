@@ -1,0 +1,107 @@
+diff --git a/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift b/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift
+index e4621ac..e277eae 100644
+--- a/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift
++++ b/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift
+@@ -140,6 +140,11 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
+         var identifierHitCount = 0
+         var identifierHits: [[String: Any]] = []
+         var containerPrefix: [[String: Any]] = []
++        var accessibilityArrayDropCount = 0
++        var automationArrayDropCount = 0
++        var indexedElementDropCount = 0
++        var skippedIndexedContainerCount = 0
++        var unknownIndexedCountContainerCount = 0
+         while let object = pending.popLast(), visited.count < 1024 {
+             guard visited.insert(ObjectIdentifier(object)).inserted else { continue }
+             if (object as? UIAccessibilityIdentification)?.accessibilityIdentifier == contentIdentifier,
+@@ -164,34 +169,78 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
+                     ])
+                 }
+             }
+-            if containerPrefix.count < 20 {
+-                containerPrefix.append([
+-                    "class": String(reflecting: type(of: object)),
+-                    "identifier": (object as? UIAccessibilityIdentification)?.accessibilityIdentifier ?? "<nil>"
+-                ])
+-            }
+             if let view = object as? UIView { pending.append(contentsOf: view.subviews) }
+-            if let elements = object.accessibilityElements {
+-                pending.append(contentsOf: elements.compactMap { $0 as? NSObject })
+-            }
++            let accessibilityValues = object.accessibilityElements ?? []
++            let accessibilityNodes = accessibilityValues.compactMap { $0 as? NSObject }
++            let accessibilityDrops = accessibilityValues.count - accessibilityNodes.count
++            accessibilityArrayDropCount += accessibilityDrops
++            pending.append(contentsOf: accessibilityNodes)
++
++            // SwiftUI can expose existing test elements separately from accessibilityElements.
++            // Read that public path without setting it or creating an activation proxy.
++            let automationValues = object.automationElements ?? []
++            let automationNodes = automationValues.compactMap { $0 as? NSObject }
++            let automationDrops = automationValues.count - automationNodes.count
++            automationArrayDropCount += automationDrops
++            pending.append(contentsOf: automationNodes)
++
+             let count = object.accessibilityElementCount()
+-            if count > 0 && count <= 1024 {
++            let indexedCountIsNotFound = count == NSNotFound
++            let indexedCountIsNegative = count < 0
++            let hasUnknownIndexedCount = indexedCountIsNotFound || indexedCountIsNegative
++            let skipsIndexedElements = !hasUnknownIndexedCount && count > 1024
++            var indexedDrops = 0
++            if hasUnknownIndexedCount {
++                // A non-count value is not proof that this path has no children.
++                unknownIndexedCountContainerCount += 1
++            } else if count > 0 && count <= 1024 {
+                 for index in 0..<count {
+                     if let element = object.accessibilityElement(at: index) as? NSObject {
+                         pending.append(element)
++                    } else {
++                        indexedDrops += 1
+                     }
+                 }
++            } else if skipsIndexedElements {
++                skippedIndexedContainerCount += 1
++            }
++            indexedElementDropCount += indexedDrops
++            if containerPrefix.count < 20 {
++                containerPrefix.append([
++                    "class": String(reflecting: type(of: object)),
++                    "identifier": (object as? UIAccessibilityIdentification)?.accessibilityIdentifier ?? "<nil>",
++                    "accessibilityArrayValueCount": accessibilityValues.count,
++                    "accessibilityArrayNonNSObjectCount": accessibilityDrops,
++                    "automationArrayValueCount": automationValues.count,
++                    "automationArrayNonNSObjectCount": automationDrops,
++                    "indexedReportedCount": count,
++                    "indexedCountIsNotFound": indexedCountIsNotFound,
++                    "indexedCountIsNegative": indexedCountIsNegative,
++                    "indexedSkippedForLimit": skipsIndexedElements,
++                    "indexedMissingOrNonNSObjectCount": indexedDrops
++                ])
+             }
+         }
++        let traversalMayBeIncomplete = visited.count >= 1024 || !pending.isEmpty ||
++            accessibilityArrayDropCount > 0 || automationArrayDropCount > 0 ||
++            indexedElementDropCount > 0 || skippedIndexedContainerCount > 0 ||
++            unknownIndexedCountContainerCount > 0
+         lastActivationLookup = [
+             "expectedIdentifier": contentIdentifier, "visitedCount": visited.count,
+             "pendingCount": pending.count, "traversalLimit": 1024,
+-            "traversalMayBeIncomplete": visited.count >= 1024 || !pending.isEmpty,
++            "traversalMayBeIncomplete": traversalMayBeIncomplete,
++            "matchesRejectedForIncompleteTraversal": traversalMayBeIncomplete && !matches.isEmpty,
++            "accessibilityArrayNonNSObjectCount": accessibilityArrayDropCount,
++            "automationArrayNonNSObjectCount": automationArrayDropCount,
++            "indexedMissingOrNonNSObjectCount": indexedElementDropCount,
++            "indexedSkippedContainerCount": skippedIndexedContainerCount,
++            "unknownIndexedCountContainerCount": unknownIndexedCountContainerCount,
+             "identifierHitCount": identifierHitCount, "eligibleCount": matches.count,
+             "identifierHits": identifierHits, "retainedIdentifierHitLimit": 64,
+             "containerPrefix": containerPrefix, "retainedContainerLimit": 20
+         ]
+-        return matches
++        // A known loss or unknown indexed count cannot establish a unique native match.
++        return traversalMayBeIncomplete ? [] : matches
+     }
+ 
+     private func activateContent(in window: UIWindow,
