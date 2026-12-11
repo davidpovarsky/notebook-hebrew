@@ -1,0 +1,62 @@
+{
+  "GUIHelperSHA256": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca",
+  "base": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+  "decision": "ACCEPTED_SOURCE_ONLY_CONDITIONAL_ACTUAL_NATIVE",
+  "diffSHA256": "bd15111cff61567dea965962c9dc90a61b6ecc6a41b7d3ee8d6b96c11506946b",
+  "findings": [
+    "The entire actual d43-to-99e diff exactly matches the frozen2473-byte binding diff; changes are fresh evidence path, exact source/count and five-case count.",
+    "All420 manifest entries independently match the immutable source tree's Git blob, mode, byte length and SHA256; all four compiled source/test roots are complete.",
+    "Exactly eight replacements and one removed PDF4-only fixture reconcile the closed b56 preimage; four original package/lock graph inputs remain exact.",
+    "The original fixture contains ten methods. The actual filter and both declared lists select precisely the five new reload methods, excluding all five earlier methods and PDF4.",
+    "Original build900/discovery60/test300, jobs2, no automatic resolution/update, AquaUID501, lock, source/pin/cleanliness, single-pass case accounting and failure/unexpected-case gates remain unchanged.",
+    "Actual native entry still requires current capacity, source staging physical return and current four clean pins; no warmth or native pass follows from this source review.",
+    "The isolated2a3 acceptance does not qualify a later combined current product or imply preserved PDF/routing code in this test source."
+  ],
+  "mechanicalReview": {
+    "actualFilterMatches": [
+      "testSameDocumentReloadDismantlesPriorContentAndRequiresNewActivation",
+      "testSynchronousActivationCallbackSameDocumentReloadNeverMountsOldContent",
+      "testDirectNativeSameByteReloadDismantlesContentWithoutSessionEditEvent",
+      "testReentrantNativeLoadCompletionCannotRestorePreviousScrollMapping",
+      "testFailedSameDocumentReloadKeepsCurrentContentActivation"
+    ],
+    "added": [],
+    "changed": [
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Pasteboard.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Reading.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookWorkspaceExtension.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift"
+    ],
+    "compiledMissing": [],
+    "compiledRootsExact": true,
+    "compiledUnexpected": [],
+    "declaredDeltaExact": true,
+    "filterExactlyFiveNewNames": true,
+    "fixtureTotalMethodCount": 10,
+    "gitTreeModeBlobErrors": [],
+    "graphRowsExact": true,
+    "manifestCount": 420,
+    "removed": [
+      "Packages/NotebookKit/Tests/NotebookKitTests/InlineFileAttachmentLayoutTests.swift"
+    ],
+    "runtimeExecuted": false,
+    "sourceHashErrors": [],
+    "sourceSHA": "2a3ad789e022124a1b7ff75d588f42dbda95638d"
+  },
+  "originalRunnerSHA256": "d43ddd51c9cded178231abc95ca3d154422848d30370261c69345bed39f4bf22",
+  "planSHA256": "3e43c2a7a0f30ee204c458e658528213fb420bee5aca48651922e23b852c181b",
+  "previousFullPhysicalSHA256": "d24cdc17169a540e75f7b13276a0d3d29eba1b956b4cc7ae905b4fef1d97ab33",
+  "reviewedAtUTC": "2026-12-11T17:47:56.064251+00:00",
+  "reviewer": "agent-b9056924491c4923bd4bce8bb5423d1d",
+  "reviewerExecutedTests": 0,
+  "reviewerMacActions": 0,
+  "reviewerSourceEdits": 0,
+  "runnerSHA256": "99e7bab4efe31bdc2f1ee928a2778b1f16551a0ed68214d193b4d5d04d5a982f",
+  "schema": "NotebookAppKitReload5OriginalBindingIndependentReview.v1",
+  "source": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+  "sourceManifestSHA256": "c533b1c523cf8e2ec1e927dd20012e2936bc7bdb6042016a3f05c3847822d297"
+}
