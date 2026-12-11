@@ -1,0 +1,1460 @@
+{
+  "WFQuickActionSurfaces": [],
+  "WFWorkflowClientVersion": "5114.0.8.3",
+  "WFWorkflowHasOutputFallback": false,
+  "WFWorkflowHasShortcutInputVariables": true,
+  "WFWorkflowIcon": {
+    "WFWorkflowIconGlyphNumber": 61440,
+    "WFWorkflowIconStartColor": 4282601983
+  },
+  "WFWorkflowImportQuestions": [],
+  "WFWorkflowInputContentItemClasses": [],
+  "WFWorkflowMinimumClientVersion": 1113,
+  "WFWorkflowMinimumClientVersionString": "1113",
+  "WFWorkflowName": "Notebook-QA-edd324e7-S07-DC2C-outbound-v1",
+  "WFWorkflowOutputContentItemClasses": [],
+  "WFWorkflowTypes": [],
+  "WFWorkflowActions": [
+    {
+      "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+      "WFWorkflowActionParameters": {
+        "AppIntentDescriptor": {
+          "ActionRequiresAppInstallation": true,
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+          "AppIntentIdentifier": "AppleNotesSyncIntent",
+          "Name": "Notebook Synthetic QA d2f85ca0",
+          "TeamIdentifier": "NA6HPWARQ2"
+        },
+        "OpenWhenRun": false,
+        "UUID": "24D03225-412A-53A1-8081-3FB9A2544159",
+        "action": "pendingChanges"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "CustomOutputName": "outgoingText",
+        "UUID": "0DA7CE89-51CC-4FF0-943F-B927798385B8",
+        "WFTextActionText": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Claim outgoing changes",
+                "OutputUUID": "24D03225-412A-53A1-8081-3FB9A2544159",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "535A080A-7449-52CB-8F9A-2C962C6E4C74",
+        "UUID": "FAAC24CC-774C-5096-867D-FE52F6A6C3D8",
+        "WFCondition": 5,
+        "WFConditionalActionString": "[{\"id\":\"DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5\",\"kind\":\"create\",\"markdown\":\"Notebook S07 outgoing copy.\\nשלום ממחברת Notebook.\\nQA S07 edd324e7 20261211 UI copy 01.\\n\",\"marker\":\"[notebook-sync:DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5]\",\"sourceNoteID\":\"\",\"title\":\"NBQ S07 edd324e7 20261211 copy 01\"}]",
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "outgoingText",
+              "OutputUUID": "0DA7CE89-51CC-4FF0-943F-B927798385B8",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "20C6216A-25C1-571D-BC20-3FBA8736570E",
+        "WFTextActionText": "Notebook QA: The claimed outgoing data did not exactly match the single approved DC2C Create operation. No Apple Notes write or ACK was attempted. Preserve the claim and inspect the returned data before any recovery."
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+      "WFWorkflowActionParameters": {
+        "WFOutput": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Claim scope mismatch",
+                "OutputUUID": "20C6216A-25C1-571D-BC20-3FBA8736570E",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "UUID": "0A70926C-2488-5D9C-8483-7441A9D42CD8"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "535A080A-7449-52CB-8F9A-2C962C6E4C74",
+        "UUID": "49E91CF5-2F0C-5123-ABC1-B5909AD72142",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "3CF09851-4302-5E14-94A5-002A7C5E90CD",
+        "UUID": "98502309-BE33-5F6B-98E7-A73DD7D21E73",
+        "WFCondition": 5,
+        "WFConditionalActionString": "[]",
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "outgoingText",
+              "OutputUUID": "0DA7CE89-51CC-4FF0-943F-B927798385B8",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.detect.dictionary",
+      "WFWorkflowActionParameters": {
+        "UUID": "1010910D-AC07-55E0-816F-154AE0593DD4",
+        "WFInput": {
+          "Value": {
+            "OutputName": "Claim outgoing changes",
+            "OutputUUID": "24D03225-412A-53A1-8081-3FB9A2544159",
+            "Type": "ActionOutput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.repeat.each",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "F09FAAE2-B398-58D8-9BD3-3ACFE8DD87E6",
+        "UUID": "3B64749A-2B83-561E-A658-DA95BB81688E",
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Value": {
+            "OutputName": "Outgoing dictionaries",
+            "OutputUUID": "1010910D-AC07-55E0-816F-154AE0593DD4",
+            "Type": "ActionOutput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getvalueforkey",
+      "WFWorkflowActionParameters": {
+        "UUID": "9992B0F8-D22D-5D38-BF66-DA96FE951D81",
+        "WFDictionaryKey": "id",
+        "WFGetDictionaryValueType": "Value",
+        "WFInput": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Repeat Item"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getvalueforkey",
+      "WFWorkflowActionParameters": {
+        "UUID": "ED3C0004-5088-54E9-8E9B-9A4E7CBB1B65",
+        "WFDictionaryKey": "kind",
+        "WFGetDictionaryValueType": "Value",
+        "WFInput": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Repeat Item"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getvalueforkey",
+      "WFWorkflowActionParameters": {
+        "UUID": "950D981E-2D7D-5B83-B7EF-D490837AFED7",
+        "WFDictionaryKey": "sourceNoteID",
+        "WFGetDictionaryValueType": "Value",
+        "WFInput": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Repeat Item"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getvalueforkey",
+      "WFWorkflowActionParameters": {
+        "UUID": "D551267B-0370-5624-B16F-C0058E66A632",
+        "WFDictionaryKey": "title",
+        "WFGetDictionaryValueType": "Value",
+        "WFInput": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Repeat Item"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getvalueforkey",
+      "WFWorkflowActionParameters": {
+        "UUID": "9D935EAE-A39B-5B1C-909E-CF2A68E198A7",
+        "WFDictionaryKey": "markdown",
+        "WFGetDictionaryValueType": "Value",
+        "WFInput": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Repeat Item"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getvalueforkey",
+      "WFWorkflowActionParameters": {
+        "UUID": "4D6CDF87-ED83-56FA-B442-C74FE4B90796",
+        "WFDictionaryKey": "marker",
+        "WFGetDictionaryValueType": "Value",
+        "WFInput": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Repeat Item"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.nothing",
+      "WFWorkflowActionParameters": {
+        "UUID": "08A1527E-EEA8-5F98-B01D-80BC0C7EFAA0"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.setvariable",
+      "WFWorkflowActionParameters": {
+        "UUID": "0D8F5D67-1A0C-53D0-A8FA-D062C165C11E",
+        "WFInput": {
+          "Value": {
+            "OutputName": "Empty matching results",
+            "OutputUUID": "08A1527E-EEA8-5F98-B01D-80BC0C7EFAA0",
+            "Type": "ActionOutput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFVariableName": "Already applied"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.setvariable",
+      "WFWorkflowActionParameters": {
+        "UUID": "7C795710-8046-5B4D-996C-DAC4DE1BD1DE",
+        "WFInput": {
+          "Value": {
+            "OutputName": "Empty matching results",
+            "OutputUUID": "08A1527E-EEA8-5F98-B01D-80BC0C7EFAA0",
+            "Type": "ActionOutput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFVariableName": "Matching notes"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "CustomOutputName": "changeKindText",
+        "UUID": "E21F597F-9915-497C-89F9-8601D2D3A2C1",
+        "WFTextActionText": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Get kind",
+                "OutputUUID": "ED3C0004-5088-54E9-8E9B-9A4E7CBB1B65",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "58FFDE4A-A450-5B5D-8079-B6408E68BFDB",
+        "UUID": "63D1B741-017F-5B76-A83D-76F30FFFC20C",
+        "WFCondition": 4,
+        "WFConditionalActionString": "append",
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "changeKindText",
+              "OutputUUID": "E21F597F-9915-497C-89F9-8601D2D3A2C1",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.text.replace",
+      "WFWorkflowActionParameters": {
+        "UUID": "2FF3285E-89A2-5D32-9AE3-396F87DF5382",
+        "WFInput": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Get sourceNoteID",
+                "OutputUUID": "950D981E-2D7D-5B83-B7EF-D490837AFED7",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFReplaceTextFind": "^created:",
+        "WFReplaceTextRegularExpression": true,
+        "WFReplaceTextReplace": ""
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.detect.date",
+      "WFWorkflowActionParameters": {
+        "UUID": "A9A17455-F952-51A2-AD89-F132A5866590",
+        "WFInput": {
+          "Value": {
+            "OutputName": "Source creation timestamp",
+            "OutputUUID": "2FF3285E-89A2-5D32-9AE3-396F87DF5382",
+            "Type": "ActionOutput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "98355BCE-FBCE-5C0E-A470-491239CAD3CC",
+        "WFTextActionText": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Aggrandizements": [
+                  {
+                    "Type": "WFDateFormatVariableAggrandizement",
+                    "WFDateFormatStyle": "ISO 8601",
+                    "WFISO8601IncludeTime": true
+                  }
+                ],
+                "OutputName": "Parsed source creation date",
+                "OutputUUID": "A9A17455-F952-51A2-AD89-F132A5866590",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.setvariable",
+      "WFWorkflowActionParameters": {
+        "UUID": "9AF972CC-ADC7-5705-BD07-46DFC05AFAA4",
+        "WFInput": {
+          "Value": {
+            "OutputName": "Source date in current timezone",
+            "OutputUUID": "98355BCE-FBCE-5C0E-A470-491239CAD3CC",
+            "Type": "ActionOutput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFVariableName": "Expected creation date"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "58FFDE4A-A450-5B5D-8079-B6408E68BFDB",
+        "UUID": "9D74EA83-2EC8-5BB1-A3AC-9586ED9FB31B",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.filter.notes",
+      "WFWorkflowActionParameters": {
+        "AppIntentDescriptor": {
+          "ActionRequiresAppInstallation": true,
+          "AppIntentIdentifier": "NoteEntity",
+          "BundleIdentifier": "com.apple.mobilenotes",
+          "Name": "Notes",
+          "TeamIdentifier": "0000000000"
+        },
+        "UUID": "8C455735-9732-5D5F-87DF-B8CECC5340D5",
+        "WFContentItemLimitEnabled": false,
+        "WFContentItemFilter": {
+          "Value": {
+            "WFContentPredicateBoundedDate": false,
+            "WFActionParameterFilterPrefix": 0,
+            "WFActionParameterFilterTemplates": [
+              {
+                "Values": {
+                  "Unit": 4,
+                  "String": "NBQ S07 edd324e7 20261211 copy 01"
+                },
+                "Property": "Name",
+                "Operator": 99,
+                "Removable": true
+              }
+            ]
+          },
+          "WFSerializationType": "WFContentPredicateTableTemplate"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.repeat.each",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "72613D1E-3933-58A4-860B-945CF5C2C43D",
+        "UUID": "6E4F3D51-E4F9-53FC-B6B8-6A7685E1C847",
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Value": {
+            "OutputName": "Notes for retry check",
+            "OutputUUID": "8C455735-9732-5D5F-87DF-B8CECC5340D5",
+            "Type": "ActionOutput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getmarkdownfromrichtext",
+      "WFWorkflowActionParameters": {
+        "UUID": "1402AA3D-B105-55D1-BE46-520B9789BC44",
+        "WFInput": {
+          "Value": {
+            "Aggrandizements": [
+              {
+                "PropertyName": "Body",
+                "PropertyUserInfo": "body",
+                "Type": "WFPropertyVariableAggrandizement"
+              }
+            ],
+            "Type": "Variable",
+            "VariableName": "Repeat Item 2"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "FA5FB6A0-A285-58AC-82F0-DD1FDF12DF96",
+        "UUID": "22F99DFF-92FF-56AA-8A02-11AE49551092",
+        "WFCondition": 99,
+        "WFConditionalActionString": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Get id",
+                "OutputUUID": "9992B0F8-D22D-5D38-BF66-DA96FE951D81",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "Existing note text",
+              "OutputUUID": "1402AA3D-B105-55D1-BE46-520B9789BC44",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.appendvariable",
+      "WFWorkflowActionParameters": {
+        "UUID": "7E12AD4A-DD4F-521D-92C9-D1613C52CB81",
+        "WFInput": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Repeat Item 2"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFVariableName": "Already applied"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "FA5FB6A0-A285-58AC-82F0-DD1FDF12DF96",
+        "UUID": "36593B44-10D4-56EA-B1D2-1584FF938DB1",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "C5F66C8A-7FF0-5094-B3B6-E4A4C62A7777",
+        "UUID": "97E6C62F-6E43-5E2E-A2D6-7A16FF9BFBFE",
+        "WFCondition": 4,
+        "WFConditionalActionString": "append",
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "changeKindText",
+              "OutputUUID": "E21F597F-9915-497C-89F9-8601D2D3A2C1",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "69AB198D-7462-50FF-A69B-13821234EA81",
+        "WFTextActionText": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Aggrandizements": [
+                  {
+                    "PropertyName": "Creation Date",
+                    "PropertyUserInfo": "creationDate",
+                    "Type": "WFPropertyVariableAggrandizement"
+                  },
+                  {
+                    "Type": "WFDateFormatVariableAggrandizement",
+                    "WFDateFormatStyle": "ISO 8601",
+                    "WFISO8601IncludeTime": true
+                  }
+                ],
+                "Type": "Variable",
+                "VariableName": "Repeat Item 2"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "7174CF23-F374-5312-8664-11A924783B45",
+        "UUID": "9FEE0CA8-ED28-5CDE-ABA1-63D5BFD9AAE7",
+        "WFCondition": 4,
+        "WFConditionalActionString": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "Variable",
+                "VariableName": "Expected creation date"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "Candidate creation date",
+              "OutputUUID": "69AB198D-7462-50FF-A69B-13821234EA81",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.appendvariable",
+      "WFWorkflowActionParameters": {
+        "UUID": "F6B50A59-18F9-54F6-B3EC-062AAA679FCC",
+        "WFInput": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Repeat Item 2"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFVariableName": "Matching notes"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "7174CF23-F374-5312-8664-11A924783B45",
+        "UUID": "1FAE9219-FD94-5FAB-801E-98740D235BB4",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "C5F66C8A-7FF0-5094-B3B6-E4A4C62A7777",
+        "UUID": "339C6E02-7F97-5CCC-8E15-572D0779D230",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.repeat.each",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "72613D1E-3933-58A4-860B-945CF5C2C43D",
+        "UUID": "2CCADCD1-2C2A-527A-9DAD-E517D488B727",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.count",
+      "WFWorkflowActionParameters": {
+        "Input": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Already applied"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "UUID": "75E1E988-83F8-57B4-B9D7-4110C616B2DE",
+        "WFCountType": "Items"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "81C7796B-4EDB-5CF4-81A8-002D453A0C39",
+        "UUID": "37E59BD6-FC2D-5D93-A4AA-81EE6F1D21FD",
+        "WFCondition": 4,
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "Saved marker count",
+              "OutputUUID": "75E1E988-83F8-57B4-B9D7-4110C616B2DE",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "WFNumberValue": 1.0
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "D8728B17-26FD-54C4-846F-4BCD2C5AE2FC",
+        "WFTextActionText": {
+          "Value": {
+            "attachmentsByRange": {
+              "{2, 1}": {
+                "OutputName": "Get id",
+                "OutputUUID": "9992B0F8-D22D-5D38-BF66-DA96FE951D81",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "[\"￼\"]"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+      "WFWorkflowActionParameters": {
+        "AppIntentDescriptor": {
+          "ActionRequiresAppInstallation": true,
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+          "AppIntentIdentifier": "AppleNotesSyncIntent",
+          "Name": "Notebook Synthetic QA d2f85ca0",
+          "TeamIdentifier": "NA6HPWARQ2"
+        },
+        "OpenWhenRun": false,
+        "UUID": "3A899640-646A-5880-8966-BF3BAF2A8155",
+        "action": "acknowledgeChanges",
+        "payload": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Existing marker acknowledgement",
+                "OutputUUID": "D8728B17-26FD-54C4-846F-4BCD2C5AE2FC",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "81C7796B-4EDB-5CF4-81A8-002D453A0C39",
+        "UUID": "9FBACC5C-6A64-59DF-843B-4EA5B32F0183",
+        "WFControlFlowMode": 1
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "BB738E6A-34E9-5097-84C3-0DA84B397916",
+        "UUID": "382D45DE-E2DC-59AD-8F74-D17643BCDC79",
+        "WFCondition": 4,
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "Saved marker count",
+              "OutputUUID": "75E1E988-83F8-57B4-B9D7-4110C616B2DE",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "WFNumberValue": 0.0
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "FCD7051F-0C20-551E-AD32-2F1E294EFF56",
+        "WFTextActionText": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Get markdown",
+                "OutputUUID": "9D935EAE-A39B-5B1C-909E-CF2A68E198A7",
+                "Type": "ActionOutput"
+              },
+              "{3, 1}": {
+                "OutputName": "Get marker",
+                "OutputUUID": "4D6CDF87-ED83-56FA-B442-C74FE4B90796",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼\n\n￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "86D0BF60-21D3-5B9E-8183-10F4345E52EF",
+        "UUID": "359A0A74-17A6-51E4-B930-EB6FDAF6C499",
+        "WFCondition": 4,
+        "WFConditionalActionString": "create",
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "changeKindText",
+              "OutputUUID": "E21F597F-9915-497C-89F9-8601D2D3A2C1",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "B0D075B0-41BC-5F52-BDE1-38FA34CE37B2",
+        "WFTextActionText": {
+          "Value": {
+            "string": "￼\n\n￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Get title",
+                "OutputUUID": "D551267B-0370-5624-B16F-C0058E66A632",
+                "Type": "ActionOutput"
+              },
+              "{3, 1}": {
+                "OutputName": "Outgoing body with retry marker",
+                "OutputUUID": "FCD7051F-0C20-551E-AD32-2F1E294EFF56",
+                "Type": "ActionOutput"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "com.apple.mobilenotes.SharingExtension",
+      "WFWorkflowActionParameters": {
+        "UUID": "EE001803-1BB8-5AE8-A447-4CED6E12F697",
+        "AppIntentDescriptor": {
+          "AppIntentIdentifier": "CreateNoteLinkAction",
+          "BundleIdentifier": "com.apple.mobilenotes",
+          "Name": "Notes",
+          "TeamIdentifier": "0000000000"
+        },
+        "ShowWhenRun": false,
+        "WFCreateNoteInput": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ActionOutput",
+                "OutputUUID": "B0D075B0-41BC-5F52-BDE1-38FA34CE37B2",
+                "OutputName": "Text"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "interpretAsMarkdown": true
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "AF658A3A-B17D-58F3-8474-B7FA10C067A3",
+        "UUID": "B9A51125-4EA6-5D1B-9EFC-80E895666087",
+        "WFCondition": 100,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "Create queued note",
+              "OutputUUID": "EE001803-1BB8-5AE8-A447-4CED6E12F697",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getmarkdownfromrichtext",
+      "WFWorkflowActionParameters": {
+        "UUID": "28ADEC2A-B2BE-5F42-81EB-B58224A8EAFE",
+        "WFInput": {
+          "Value": {
+            "Aggrandizements": [
+              {
+                "PropertyName": "Body",
+                "PropertyUserInfo": "body",
+                "Type": "WFPropertyVariableAggrandizement"
+              }
+            ],
+            "OutputName": "Written note",
+            "OutputUUID": "EE001803-1BB8-5AE8-A447-4CED6E12F697",
+            "Type": "ActionOutput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "9E3C14BC-E9AA-5048-A620-5F82469AF567",
+        "UUID": "F5056CAC-602D-5A11-ACC0-02F7D1FDD745",
+        "WFCondition": 99,
+        "WFConditionalActionString": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Get marker",
+                "OutputUUID": "4D6CDF87-ED83-56FA-B442-C74FE4B90796",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "Written note body",
+              "OutputUUID": "28ADEC2A-B2BE-5F42-81EB-B58224A8EAFE",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "13F73F63-17A3-50EE-82ED-CFECE9CBCE3C",
+        "UUID": "16345313-FDB8-51DA-B766-5518A3A68862",
+        "WFCondition": 99,
+        "WFConditionalActionString": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Get markdown",
+                "OutputUUID": "9D935EAE-A39B-5B1C-909E-CF2A68E198A7",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "Written note body",
+              "OutputUUID": "28ADEC2A-B2BE-5F42-81EB-B58224A8EAFE",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "32C7076A-9330-5688-8573-0B873A3A7290",
+        "WFTextActionText": {
+          "Value": {
+            "attachmentsByRange": {
+              "{2, 1}": {
+                "OutputName": "Get id",
+                "OutputUUID": "9992B0F8-D22D-5D38-BF66-DA96FE951D81",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "[\"￼\"]"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+      "WFWorkflowActionParameters": {
+        "AppIntentDescriptor": {
+          "ActionRequiresAppInstallation": true,
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+          "AppIntentIdentifier": "AppleNotesSyncIntent",
+          "Name": "Notebook Synthetic QA d2f85ca0",
+          "TeamIdentifier": "NA6HPWARQ2"
+        },
+        "OpenWhenRun": false,
+        "UUID": "ACCCBC6A-EA3D-58D7-986B-A69F2366532B",
+        "action": "acknowledgeChanges",
+        "payload": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "New note acknowledgement",
+                "OutputUUID": "32C7076A-9330-5688-8573-0B873A3A7290",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "13F73F63-17A3-50EE-82ED-CFECE9CBCE3C",
+        "UUID": "C0DCEF2E-4484-5B3B-9FA0-270E07427AA9",
+        "WFControlFlowMode": 1
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "64D9719B-0626-56BE-9167-6043722CDFCF",
+        "WFTextActionText": "Notebook: Notes write was not verified. The request was not acknowledged. Inspect the note before resuming the interrupted send."
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+      "WFWorkflowActionParameters": {
+        "WFOutput": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Verification failure",
+                "OutputUUID": "64D9719B-0626-56BE-9167-6043722CDFCF",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "UUID": "069FA21C-C53C-575F-A8C0-F5B88F94371E"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "13F73F63-17A3-50EE-82ED-CFECE9CBCE3C",
+        "UUID": "9A970B9A-DDE1-5C9B-8241-49A3D31D712F",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "9E3C14BC-E9AA-5048-A620-5F82469AF567",
+        "UUID": "1A0FD54A-B9E4-5D00-B97C-682D5062EA99",
+        "WFControlFlowMode": 1
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "3000A1F1-CF5B-57AD-9A96-A2E3E7FDE957",
+        "WFTextActionText": "Notebook: Notes write was not verified. The request was not acknowledged. Inspect the note before resuming the interrupted send."
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+      "WFWorkflowActionParameters": {
+        "WFOutput": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Verification failure",
+                "OutputUUID": "3000A1F1-CF5B-57AD-9A96-A2E3E7FDE957",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "9E3C14BC-E9AA-5048-A620-5F82469AF567",
+        "UUID": "2CCC41F7-A083-5BE2-98F6-F67DE90CC690",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "AF658A3A-B17D-58F3-8474-B7FA10C067A3",
+        "UUID": "585F62E9-1D04-5C6A-8BE8-DC63FA5B0484",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "86D0BF60-21D3-5B9E-8183-10F4345E52EF",
+        "UUID": "587802E1-FD90-5EBE-B5E3-51BB3524C678",
+        "WFControlFlowMode": 1
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "5DD18E93-7E94-530D-AEC7-F704449A0B0B",
+        "UUID": "AFBA364B-DD4B-539D-BD8D-C66B6A83C2A9",
+        "WFCondition": 4,
+        "WFConditionalActionString": "append",
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "changeKindText",
+              "OutputUUID": "E21F597F-9915-497C-89F9-8601D2D3A2C1",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.count",
+      "WFWorkflowActionParameters": {
+        "Input": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Matching notes"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "UUID": "43112A09-D2D4-5FCF-8C80-92E7FB354B77",
+        "WFCountType": "Items"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "0909693E-D1C7-592C-9F52-D9A3ECF6E14C",
+        "UUID": "14049974-AF05-570A-85FD-C2352F6B0858",
+        "WFCondition": 4,
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "Source match count",
+              "OutputUUID": "43112A09-D2D4-5FCF-8C80-92E7FB354B77",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "WFNumberValue": 1.0
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getitemfromlist",
+      "WFWorkflowActionParameters": {
+        "UUID": "9407B7CD-769F-59AF-AF07-448C8D05FDA5",
+        "WFInput": {
+          "Value": {
+            "Type": "Variable",
+            "VariableName": "Matching notes"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFItemSpecifier": "First Item"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.appendnote",
+      "WFWorkflowActionParameters": {
+        "UUID": "99A05D78-712A-538C-BF85-5CB256B30DC0",
+        "AppIntentDescriptor": {
+          "AppIntentIdentifier": "AppendToNoteLinkAction",
+          "BundleIdentifier": "com.apple.mobilenotes",
+          "Name": "Notes",
+          "TeamIdentifier": "0000000000"
+        },
+        "WFInput": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Outgoing body with retry marker",
+                "OutputUUID": "FCD7051F-0C20-551E-AD32-2F1E294EFF56",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFNote": {
+          "Value": {
+            "OutputName": "Matched source note",
+            "OutputUUID": "9407B7CD-769F-59AF-AF07-448C8D05FDA5",
+            "Type": "ActionOutput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "interpretAsMarkdown": true
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "82C994D0-1A08-5BED-8365-D1BF37180C6E",
+        "UUID": "C9340860-9A71-5873-9722-1572E1253565",
+        "WFCondition": 100,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "Append queued text",
+              "OutputUUID": "99A05D78-712A-538C-BF85-5CB256B30DC0",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getmarkdownfromrichtext",
+      "WFWorkflowActionParameters": {
+        "UUID": "7B4AA389-4150-5106-BE41-026AC9118D86",
+        "WFInput": {
+          "Value": {
+            "Aggrandizements": [
+              {
+                "PropertyName": "Body",
+                "PropertyUserInfo": "body",
+                "Type": "WFPropertyVariableAggrandizement"
+              }
+            ],
+            "OutputName": "Written note",
+            "OutputUUID": "99A05D78-712A-538C-BF85-5CB256B30DC0",
+            "Type": "ActionOutput"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "D8AA084E-D602-56D5-B0CD-C58CFA48E493",
+        "UUID": "BCC6BC20-1B0B-5975-A292-25F9CE543627",
+        "WFCondition": 99,
+        "WFConditionalActionString": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Get id",
+                "OutputUUID": "9992B0F8-D22D-5D38-BF66-DA96FE951D81",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFConditionalLegacyComparisonBehavior": true,
+        "WFControlFlowMode": 0,
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputName": "Written note body",
+              "OutputUUID": "7B4AA389-4150-5106-BE41-026AC9118D86",
+              "Type": "ActionOutput"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "9202EBEE-8825-5189-9D2B-C322BBD38981",
+        "WFTextActionText": {
+          "Value": {
+            "attachmentsByRange": {
+              "{2, 1}": {
+                "OutputName": "Get id",
+                "OutputUUID": "9992B0F8-D22D-5D38-BF66-DA96FE951D81",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "[\"￼\"]"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+      "WFWorkflowActionParameters": {
+        "AppIntentDescriptor": {
+          "ActionRequiresAppInstallation": true,
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+          "AppIntentIdentifier": "AppleNotesSyncIntent",
+          "Name": "Notebook Synthetic QA d2f85ca0",
+          "TeamIdentifier": "NA6HPWARQ2"
+        },
+        "OpenWhenRun": false,
+        "UUID": "ABDB7E53-9486-5D5C-98CC-72A76C77ADC5",
+        "action": "acknowledgeChanges",
+        "payload": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Appended note acknowledgement",
+                "OutputUUID": "9202EBEE-8825-5189-9D2B-C322BBD38981",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "D8AA084E-D602-56D5-B0CD-C58CFA48E493",
+        "UUID": "FDCD85B4-C628-5510-8470-DE18921692D8",
+        "WFControlFlowMode": 1
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "FDEF6ACC-0323-5A78-BCC0-7C4B2D8D3B22",
+        "WFTextActionText": "Notebook: Notes write was not verified. The request was not acknowledged. Inspect the note before resuming the interrupted send."
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+      "WFWorkflowActionParameters": {
+        "WFOutput": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Verification failure",
+                "OutputUUID": "FDEF6ACC-0323-5A78-BCC0-7C4B2D8D3B22",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "D8AA084E-D602-56D5-B0CD-C58CFA48E493",
+        "UUID": "3779F4C2-0D31-5CA7-8822-279FB1990021",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "82C994D0-1A08-5BED-8365-D1BF37180C6E",
+        "UUID": "6F9AA891-0975-5A9D-B6A4-F21886346CA3",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "0909693E-D1C7-592C-9F52-D9A3ECF6E14C",
+        "UUID": "3D5E94D9-774C-5ADA-8D6C-B9064B23E5FA",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "5DD18E93-7E94-530D-AEC7-F704449A0B0B",
+        "UUID": "E30A7F25-2B29-50AE-A5A7-0119DC6B05AA",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "86D0BF60-21D3-5B9E-8183-10F4345E52EF",
+        "UUID": "1BA21961-F161-51E0-AC38-40E7168CBEBC",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "BB738E6A-34E9-5097-84C3-0DA84B397916",
+        "UUID": "AA7D3839-41A5-5921-81A2-6B3D3703E216",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "81C7796B-4EDB-5CF4-81A8-002D453A0C39",
+        "UUID": "37AB0D13-AB24-5A8E-84E5-E8F3A6F47815",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.repeat.each",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "F09FAAE2-B398-58D8-9BD3-3ACFE8DD87E6",
+        "UUID": "D7822200-2DBE-5FAE-AAFE-A7BC49726D92",
+        "WFControlFlowMode": 2
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "3CF09851-4302-5E14-94A5-002A7C5E90CD",
+        "UUID": "F8BD0B62-BC6F-5749-8B87-C2F711AFABB4",
+        "WFControlFlowMode": 2
+      }
+    }
+  ]
+}

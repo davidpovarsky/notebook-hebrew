@@ -1,0 +1,36 @@
+--- reviewed-import/remote
++++ outbound-run01/remote
+@@ -1,7 +1,7 @@
+ import pathlib,json,hashlib,base64,sys,os,subprocess,re,shutil,time,datetime,fcntl,resource,plistlib
+ start=time.monotonic();v=json.loads(sys.stdin.buffer.read(2097152))
+-B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-outbound-dc2c86-import01';P=B/'qa-s07-outbound-dc2c86-preparation'
+-assert not os.path.lexists(E) and not os.path.lexists(P),'Existing namespace: inspect, no overwrite/retry'
++B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-outbound-dc2c86-run01';P=B/'qa-s07-outbound-dc2c86-preparation'
++assert not os.path.lexists(E) and P.is_dir() and not P.is_symlink(),'Existing run namespace or missing immutable artifact root: inspect, no overwrite/retry'
+ def read(a):return subprocess.run(a,capture_output=True,text=True,timeout=4,check=True).stdout
+ unknown=[]
+ for line in read(['/bin/ps','-axo','pid=,ppid=,pgid=,comm=']).splitlines():
+@@ -22,8 +22,8 @@
+  assert hashlib.sha256((L/'session-v2.json').read_bytes()).hexdigest()=='2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067'
+  assert hashlib.sha256((L/'state.json').read_bytes()).hexdigest()=='e9a7b5276efdaa8f57b5c6b3c27df5c74584368b73247ff86634313dd06ef302'
+  assert all(not os.path.lexists(L/n)for n in ['pending.json','entry-window.json'])
+- baselineRows=[x for x in v['files']if x['target']=='prep'and x['name']=='POST-QUEUE-BASELINE.json'];assert len(baselineRows)==1
+- bb=base64.b64decode(baselineRows[0]['base64'],validate=True);assert hashlib.sha256(bb).hexdigest()=='22b9ec7ac6cc1d078c20f8404b9213636dc0963911dc227d50099a2fa37b00c8'
++ bp=P/'POST-QUEUE-BASELINE.json';assert bp.is_file()and not bp.is_symlink()
++ bb=bp.read_bytes();assert hashlib.sha256(bb).hexdigest()=='22b9ec7ac6cc1d078c20f8404b9213636dc0963911dc227d50099a2fa37b00c8'
+  proof=json.loads(bb);assert proof['exactOneOriginalUIQueuedCopy']and proof['stableAcrossTwoReads']
+  baseline=proof['samples'][0]['value'];current=json.loads((L/'state.json').read_text());assert current==baseline['state']
+  assert current['outbox']==[baseline['queueOperation']]and current['unclaimedOutboxIDs']==['DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5']
+@@ -45,10 +45,10 @@
+  config={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}
+  assert config==baseline['configuration']and config['direction']=='both'and config['batchSize']==1
+ finally:os.close(fd)
+-E.mkdir();os.chown(E,501,20);P.mkdir();os.chown(P,501,20);out=[]
++E.mkdir();os.chown(E,501,20);out=[]
+ for x in v['files']:
+  assert pathlib.PurePath(x['name']).name==x['name'];b=base64.b64decode(x['base64'],validate=True)
+- assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256'];assert x['target']in('prep','evidence');p=(P if x['target']=='prep'else E)/x['name']
++ assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256'];assert x['target']=='evidence';p=E/x['name']
+  with p.open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())
+  os.chown(p,501,20);assert hashlib.sha256(p.read_bytes()).hexdigest()==x['sha256']
+  out.append({'path':str(p),'bytes':len(b),'sha256':x['sha256'],'uid':p.stat().st_uid,'gid':p.stat().st_gid})
