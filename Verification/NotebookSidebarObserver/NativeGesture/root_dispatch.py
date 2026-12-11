@@ -301,7 +301,7 @@ def close_test_runtime():
 try:
     runtime_expected={
         'input_custody.py':'40c85c09463a4df26c55d8e27b7c4e8e9a4e51066cb086f2de4d2886e11f5a27',
-        'xcui_observe.py':'b9a6317a54a62f5b6b1c5cbd370bd9e18677f0c28a748d00c4425f72ab1e38f8',
+        'xcui_observe.py':'f442a83527316e6dc4a429bdf80f403bfb859d42ccb0f1a9703322c0bcf30d9c',
         'xcui_gesture.py':'0eaa93d124a03b772dc8f77bed9a09e682084d339afb7967cf8b919b7ed3674f'}
     assert all(o.digest(root/'runner/NativeGesture'/p)==sha for p,sha in runtime_expected.items())
     receipt['runtimeSourceSHA256']=runtime_expected
@@ -423,7 +423,7 @@ try:
     config={
         'schema':'NotebookSidebarXCTestConfiguration.v1','nonce':str(uuid.uuid4()),
         'sourceSHA':o.SOURCE,'appPath':str(o.APP),'appBinarySHA256':o.APP_SHA,'bundleIdentifier':o.BUNDLE,
-        'appPID':launched,'appBirth':{'seconds':launched_birth[0],'microseconds':launched_birth[1]},
+        'appPID':launched,'appBirth':dict(launched_birth),
         'controllerPID':os.getpid(),'controllerBirth':{'seconds':controller_identity['birth'][0],'microseconds':controller_identity['birth'][1]},
         'windowID':window['id'],'directory':str(control),'startedAtEpoch':budget_started_epoch,
         'workDeadlineEpoch':budget_started_epoch+300,'hardDeadlineEpoch':budget_started_epoch+330}

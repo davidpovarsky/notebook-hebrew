@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-11T07:16:03.397047+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "state": "ACCEPTED_NARROW_SOURCE_CORRECTION_NATIVE_PENDING",
+  "baseReviewSHA256": "14b1aa97b022f4f49540ff108327250d53b6ca5f94ae8b9173d3eb325cd41e58",
+  "files": {
+    "root_dispatch.py": "6f9826ab4c6290ad3b071333f090862201d4f99451acd3adfe8938b7ef32bdbe",
+    "xcui_observe.py": "f442a83527316e6dc4a429bdf80f403bfb859d42ccb0f1a9703322c0bcf30d9c",
+    "xcui_gesture.py": "0eaa93d124a03b772dc8f77bed9a09e682084d339afb7967cf8b919b7ed3674f",
+    "input_custody.py": "40c85c09463a4df26c55d8e27b7c4e8e9a4e51066cb086f2de4d2886e11f5a27"
+  },
+  "completeDiffSHA256": "7da11f32f33a654e93ac7ef92f2c3183dd76f29b9113de0e91231a3fcb7a2d56",
+  "findings": [
+    "Original observe_sidebar.birth returns a seconds/microseconds dictionary, and original plan/state/prepare retain that dictionary",
+    "Controller config now copies the original launched_birth dictionary instead of invalid numeric indexing",
+    "Adapter compares appBirth and plan.processBirth as exact dictionaries; no authority field is omitted",
+    "Original raw process_identity birth remains a two-integer list; controllerBirth construction and READY/exact-driver/custody conversions remain type-correct",
+    "Only these two semantic mappings and the required adapter hash literal change; original6/300/330, one-shot commands, frozen BFT, signatures and body/movement assertions unchanged"
+  ],
+  "qualification": "Source-only inspection, no tests/BFT/native action by reviewer; actual07 failure is retained by owner and is not counted as a test attempt",
+  "reviewCorrection": "This data-shape mismatch was missed in the earlier full source review; the actual07 failure isolated the path and this addendum records the narrower corrected conclusion"
+}

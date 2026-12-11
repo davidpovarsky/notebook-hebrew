@@ -49,7 +49,7 @@ class XCTestSidebarObserver(original.SidebarObserver):
         self.driver_hash = entry["configurationSHA256"]
         self.driver = configuration(self.driver_path, self.driver_hash)
         assert self.driver["appPID"] == self.pid
-        assert [self.driver["appBirth"]["seconds"], self.driver["appBirth"]["microseconds"]] == self.plan["processBirth"]
+        assert self.driver["appBirth"] == self.plan["processBirth"]
         assert self.driver["windowID"] == self.plan["window"]["id"]
         assert self.driver["startedAtEpoch"] == self.plan["nativeBudgetStartedAtEpoch"]
         result = self.run(["/usr/bin/python3", str(HERE / "xcui_gesture.py"),
