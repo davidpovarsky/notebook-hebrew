@@ -238,5 +238,56 @@ class NativePaletteFocusTests(unittest.TestCase):
                          "UI element 2 of UI element 3 of UI element 1 of window 1 of application process ix")
 
 
+class NativePalettePlaceholderTests(unittest.TestCase):
+    make_observer = NativePaletteFocusTests.make_observer
+
+    def test_empty_native_labels_require_exact_source_placeholder_before_input(self):
+        for bad in [None, "", "Find a folder", "חיפוש", observer.PALETTE_PLACEHOLDER + " "]:
+            with self.subTest(placeholder=bad), tempfile.TemporaryDirectory() as directory:
+                value = self.make_observer(directory)
+                value.discovery["focused"].update(description="", title="", placeholder=bad)
+                with patch.object(observer.ORIGINAL.Recovery, "run") as child:
+                    with self.assertRaisesRegex(AssertionError, "source identity mismatch"):
+                        value.key("native-type-query", 'keystroke "LOCAL-000990"', expected_palette_value="")
+                    child.assert_not_called()
+                self.assertEqual(value.actions, ["native-cmd-k"])
+
+    def test_conflicting_nonempty_native_label_cannot_use_placeholder_fallback(self):
+        for key in ["description", "title"]:
+            with self.subTest(label=key), tempfile.TemporaryDirectory() as directory:
+                value = self.make_observer(directory)
+                value.discovery["focused"].update(description="", title="", placeholder=observer.PALETTE_PLACEHOLDER)
+                value.discovery["focused"][key] = "Another field"
+                with patch.object(observer.ORIGINAL.Recovery, "run") as child:
+                    with self.assertRaisesRegex(AssertionError, "source identity mismatch"):
+                        value.key("native-type-query", 'keystroke "LOCAL-000990"', expected_palette_value="")
+                    child.assert_not_called()
+                self.assertEqual(value.actions, ["native-cmd-k"])
+
+    def test_exact_placeholder_still_requires_native_recheck_before_one_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            value = self.make_observer(directory)
+            value.discovery["focused"].update(description="", title="", placeholder=observer.PALETTE_PLACEHOLDER)
+            calls = []
+            def native_child(owner, args, timeout=6, check=True, safety=True):
+                calls.append(args)
+                self.assertIn('value of attribute "AXPlaceholderValue" of UI element 2 of UI element 1 of window 1 of application process ix', args[-1])
+                self.assertIn(observer.PALETTE_PLACEHOLDER, args[-1])
+                self.assertIn('focusedDescription is not "" or focusedTitle is not ""', args[-1])
+                if len(calls) == 1:
+                    self.assertNotIn('keystroke "LOCAL-000990"', args[-1])
+                    return {"rc": 0, "out": "ORIGINAL_PALETTE_FOCUS_VERIFIED\n", "err": ""}
+                self.assertEqual(len(calls), 2)
+                self.assertLess(args[-1].index('AXPlaceholderValue'), args[-1].index('keystroke "LOCAL-000990"'))
+                return {"rc": 0, "out": "", "err": ""}
+            with patch.object(observer.ORIGINAL.Recovery, "run", new=native_child):
+                value.key("native-type-query", 'keystroke "LOCAL-000990"', expected_palette_value="")
+            self.assertEqual(value.actions, ["native-cmd-k", "native-type-query"])
+            self.assertEqual(len(calls), 2)
+            receipt = json.loads((Path(directory)/"PALETTE-FOCUS-01.json").read_text())
+            self.assertTrue(receipt["sameOwnerNativeFocusVerified"])
+            self.assertEqual(receipt["nativeStructuralFocusDiscovery"]["focused"]["placeholder"], observer.PALETTE_PLACEHOLDER)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

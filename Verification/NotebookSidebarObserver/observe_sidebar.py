@@ -42,6 +42,8 @@ ROUTE = "Original Sentinel -> launchctl asuser501 -> sudo m1"
 PREFIX = ["/bin/launchctl", "asuser", "501", "/usr/bin/sudo", "-n", "-u", "m1"]
 TARGET = "LOCAL-000990"
 PALETTE_LABEL = "חיפוש או הפעלת פקודה"
+# f0b1de9 CommandPalette.swift:73,140 and he Localizable.strings:5297.
+PALETTE_PLACEHOLDER = "חיפוש בפתקים ובקבצים, או הקלדת פקודה"
 GIB = 1024 ** 3
 HERE = Path(__file__).resolve().parent
 
@@ -166,6 +168,7 @@ def palette_focus_path_native(pid, window, seconds_left):
                 "focused": ax.boolean(focused, "AXFocused"),
                 "description": optional_text(focused, "AXDescription"),
                 "title": optional_text(focused, "AXTitle"),
+                "placeholder": optional_text(focused, "AXPlaceholderValue"),
                 "value": ax.text(focused, "AXValue")}
         assert data["role"] == "AXTextField" and data["focused"] is True
         reverse_path, node = [], focused
@@ -210,19 +213,25 @@ if focusedRole is not "AXTextField" then error "Original palette text field not 
 if (value of attribute "AXFocused" of %s) is not true then error "Original palette focus absent"
 set focusedDescription to ""
 set focusedTitle to ""
+set focusedPlaceholder to ""
 try
 set focusedDescription to value of attribute "AXDescription" of %s
 end try
 try
 set focusedTitle to value of attribute "AXTitle" of %s
 end try
-if focusedDescription is not %s and focusedTitle is not %s then error "Original palette source label mismatch"
+try
+set focusedPlaceholder to value of attribute "AXPlaceholderValue" of %s
+end try
+if focusedDescription is not %s and focusedTitle is not %s then
+if focusedDescription is not "" or focusedTitle is not "" or focusedPlaceholder is not %s then error "Original palette source label/placeholder mismatch"
+end if
 set focusedValue to value of attribute "AXValue" of %s
 if focusedValue is not %s then error "Original palette query value mismatch"
 if (name of window 1 of application process ix) is not %s then error "Original palette window title mismatch"
 if (position of window 1 of application process ix) is not %s then error "Original palette window position mismatch"
 if (size of window 1 of application process ix) is not %s then error "Original palette window size mismatch"
-''' % (selector, selector, selector, selector, q(PALETTE_LABEL), q(PALETTE_LABEL),
+''' % (selector, selector, selector, selector, selector, q(PALETTE_LABEL), q(PALETTE_LABEL), q(PALETTE_PLACEHOLDER),
        selector, q(expected_value), q(title), position, size)
 
 
@@ -587,7 +596,7 @@ class SidebarObserver:
         self.focus_number += 1
         self.observation_deadline = time.monotonic() + 6
         receipt = {"at": now(), "pid": self.pid, "processBirth": self.plan["processBirth"],
-                   "route": ROUTE, "sourceLabel": PALETTE_LABEL,
+                   "route": ROUTE, "sourceLabel": PALETTE_LABEL, "sourcePlaceholder": PALETTE_PLACEHOLDER,
                    "expectedNativeValue": expected_value, "inputDispatchedByProbe": False}
         try:
             before = self.state()
@@ -597,10 +606,12 @@ class SidebarObserver:
             assert discovery["pid"] == self.pid and discovery["windowIndex"] == 1
             focused = discovery["focused"]
             assert focused["role"] == "AXTextField" and focused["focused"] is True
-            assert PALETTE_LABEL in (focused["description"], focused["title"])
+            assert (PALETTE_LABEL in (focused["description"], focused["title"]) or
+                    (focused["description"] == focused["title"] == "" and
+                     focused.get("placeholder", "") == PALETTE_PLACEHOLDER)), "Original palette source identity mismatch"
             assert focused["value"] == expected_value
             guard = palette_focus_guard_script(before["window"], expected_value, focused["path"])
-            code = self.ax_script(guard + 'return "ORIGINAL_PALETTE_FOCUS_VERIFIED" & linefeed & focusedRole & linefeed & focusedDescription & linefeed & focusedTitle & linefeed & focusedValue')
+            code = self.ax_script(guard + 'return "ORIGINAL_PALETTE_FOCUS_VERIFIED" & linefeed & focusedRole & linefeed & focusedDescription & linefeed & focusedTitle & linefeed & focusedPlaceholder & linefeed & focusedValue')
             receipt["before"] = before
             receipt["nativeGuardScriptSHA256"] = digest_bytes(code.encode())
             result = self.run(["/usr/bin/osascript", "-e", code], timeout=6)

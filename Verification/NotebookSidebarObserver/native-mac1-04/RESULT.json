@@ -1,0 +1,217 @@
+{
+  "schema": "NotebookSidebarObservationResult.v1",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "state": "OBSERVATION_FAILED_NO_PRODUCT_CAUSE_CLAIM",
+  "startedAt": "2026-12-11T03:02:09.855653+00:00",
+  "cyclesPlanned": 1,
+  "nativeAcceptanceClaim": false,
+  "gapCause": "OPEN_OBSERVED_NOT_YET_REPRODUCED",
+  "appLaunchesByController": 0,
+  "documentEditsOrSavesByController": 0,
+  "originalCommandFileWritten": false,
+  "appPhysicalClosure": "ROOT_OWNS_HANDOFF_AND_CLOSURE",
+  "route": "Original Sentinel -> launchctl asuser501 -> sudo m1",
+  "frozenRecoverySHA256": "f2663e2abb31df122a83963c9eecd3dd6edbf735a7a2e7b387390b83f5968890",
+  "qualifiedReadinessRunnerSHA256": "603320c68ead818b5ec83585c268923672d4ce5144354cbc19ef4f9032119eec",
+  "nativeBodySelector": "Original structural window 1/text area path",
+  "directAXWindowIDBindingClaim": false,
+  "error": "AssertionError('Native wheel dispatch did not establish actual Sidebar movement')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/runner/observe_sidebar.py\", line 749, in execute\n    assert moved, \"Native wheel dispatch did not establish actual Sidebar movement\"\nAssertionError: Native wheel dispatch did not establish actual Sidebar movement\n",
+  "actionsDispatched": [
+    "native-cmd-k",
+    "native-type-query",
+    "native-return",
+    "native-wheel-away"
+  ],
+  "captures": [
+    {
+      "at": "2026-12-11T03:02:17.572738+00:00",
+      "label": "native-baseline-1",
+      "window": {
+        "id": 5300,
+        "title": "LOCAL-000990",
+        "bounds": {
+          "x": 320,
+          "y": 101,
+          "width": 1280,
+          "height": 820
+        }
+      },
+      "geometry": {
+        "outline": {
+          "className": "SidebarOutlineView",
+          "x": 0.0,
+          "y": -646.6186046511575,
+          "width": 250.0,
+          "height": 33546.61860465116,
+          "subviews": 20,
+          "rawFrame": "(0.0, -646.6186046511575, 250.0, 33546.61860465116)"
+        },
+        "clip": {
+          "className": "NSClipView",
+          "x": 0.0,
+          "y": 163.0,
+          "width": 250.0,
+          "height": 605.0,
+          "subviews": 1,
+          "rawFrame": "(0.0, 163.0, 250.0, 605.0)"
+        },
+        "globalWheelPoint": {
+          "x": 445.0,
+          "y": 455.5
+        },
+        "source": "Original mounted NSView geometry, never sidebar row enumeration"
+      },
+      "geometryError": null,
+      "screenshot": "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/attempt-04/native-baseline-1.png",
+      "screenshotSHA256": "113cac8aad5b6ef0403e4ae0ff08f38715e3d31db8ed05ff43f804c97922672d",
+      "actualBodySHA256": "0abeff5fbb3b2a8cb43c47e239e7331ea0f541148a74750bac0c24d394f2ebdb",
+      "gapVisualConclusion": "ROOT_MUST_INSPECT_ACTUAL_IMAGE"
+    },
+    {
+      "at": "2026-12-11T03:02:19.523666+00:00",
+      "label": "native-baseline-2",
+      "window": {
+        "id": 5300,
+        "title": "LOCAL-000990",
+        "bounds": {
+          "x": 320,
+          "y": 101,
+          "width": 1280,
+          "height": 820
+        }
+      },
+      "geometry": {
+        "outline": {
+          "className": "SidebarOutlineView",
+          "x": 0.0,
+          "y": -646.6186046511575,
+          "width": 250.0,
+          "height": 33546.61860465116,
+          "subviews": 20,
+          "rawFrame": "(0.0, -646.6186046511575, 250.0, 33546.61860465116)"
+        },
+        "clip": {
+          "className": "NSClipView",
+          "x": 0.0,
+          "y": 163.0,
+          "width": 250.0,
+          "height": 605.0,
+          "subviews": 1,
+          "rawFrame": "(0.0, 163.0, 250.0, 605.0)"
+        },
+        "globalWheelPoint": {
+          "x": 445.0,
+          "y": 455.5
+        },
+        "source": "Original mounted NSView geometry, never sidebar row enumeration"
+      },
+      "geometryError": null,
+      "screenshot": "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/attempt-04/native-baseline-2.png",
+      "screenshotSHA256": "9c21e640ad33a09419ff154ec70f71e42b2790ab28a0f0ffdc4fd94afa849b18",
+      "actualBodySHA256": "0abeff5fbb3b2a8cb43c47e239e7331ea0f541148a74750bac0c24d394f2ebdb",
+      "gapVisualConclusion": "ROOT_MUST_INSPECT_ACTUAL_IMAGE"
+    },
+    {
+      "at": "2026-12-11T03:02:22.304916+00:00",
+      "label": "native-wheel-away",
+      "window": {
+        "id": 5300,
+        "title": "LOCAL-000990",
+        "bounds": {
+          "x": 320,
+          "y": 101,
+          "width": 1280,
+          "height": 820
+        }
+      },
+      "geometry": {
+        "outline": {
+          "className": "SidebarOutlineView",
+          "x": 0.0,
+          "y": -646.6186046511575,
+          "width": 250.0,
+          "height": 33546.61860465116,
+          "subviews": 20,
+          "rawFrame": "(0.0, -646.6186046511575, 250.0, 33546.61860465116)"
+        },
+        "clip": {
+          "className": "NSClipView",
+          "x": 0.0,
+          "y": 163.0,
+          "width": 250.0,
+          "height": 605.0,
+          "subviews": 1,
+          "rawFrame": "(0.0, 163.0, 250.0, 605.0)"
+        },
+        "globalWheelPoint": {
+          "x": 445.0,
+          "y": 455.5
+        },
+        "source": "Original mounted NSView geometry, never sidebar row enumeration"
+      },
+      "geometryError": null,
+      "screenshot": "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/attempt-04/native-wheel-away.png",
+      "screenshotSHA256": "9c21e640ad33a09419ff154ec70f71e42b2790ab28a0f0ffdc4fd94afa849b18",
+      "actualBodySHA256": "0abeff5fbb3b2a8cb43c47e239e7331ea0f541148a74750bac0c24d394f2ebdb",
+      "gapVisualConclusion": "ROOT_MUST_INSPECT_ACTUAL_IMAGE"
+    }
+  ],
+  "diagnosticScreenshot": {
+    "path": "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/attempt-04/diagnostic-failure-unqualified.png",
+    "sha256": "9c21e640ad33a09419ff154ec70f71e42b2790ab28a0f0ffdc4fd94afa849b18",
+    "nativeBodyOrGapAcceptance": false,
+    "state": {
+      "process": {
+        "pid": 37886,
+        "bundle": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+        "executable": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-from-mac2-01/verified/Notebook.app/Contents/MacOS/Notebook",
+        "hidden": false,
+        "frontmostPID": 37886,
+        "windows": [
+          {
+            "kCGWindowName": "LOCAL-000990",
+            "kCGWindowLayer": 0,
+            "kCGWindowMemoryUsage": 2432,
+            "kCGWindowIsOnscreen": true,
+            "kCGWindowSharingState": 1,
+            "kCGWindowOwnerPID": 37886,
+            "kCGWindowOwnerName": "מחברת",
+            "kCGWindowNumber": 5300,
+            "kCGWindowStoreType": 1,
+            "kCGWindowBounds": {
+              "X": 320,
+              "Height": 820,
+              "Y": 101,
+              "Width": 1280
+            },
+            "kCGWindowAlpha": 1
+          }
+        ]
+      },
+      "identity": {
+        "pid": 37886,
+        "ppid": 1,
+        "pgid": 37886,
+        "birth": [
+          1796958127,
+          972143
+        ]
+      },
+      "window": {
+        "id": 5300,
+        "title": "LOCAL-000990",
+        "bounds": {
+          "x": 320,
+          "y": 101,
+          "width": 1280,
+          "height": 820
+        }
+      }
+    }
+  },
+  "sourcePayloadAndAppUnchangedBeforeRootClosure": true,
+  "ownedChildGroupsAbsent": true,
+  "childReceiptTrackingErrors": [],
+  "endedAt": "2026-12-11T03:02:22.930384+00:00"
+}
