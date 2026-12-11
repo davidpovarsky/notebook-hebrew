@@ -114,6 +114,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     public let scrollView = NSScrollView()
     /// The undo manager the text was last changed in: the window's, which keeps the changes to files too.
     weak var textUndoManager: UndoManager?
+    /// SDK sessions retain their own native history across host replacement and reattachment.
+    /// Ordinary Notebook controllers leave this nil and keep the original window/file history.
+    var sessionUndoManager: UndoManager?
     /// The picture being dragged with the mouse, until the drag is over.
     var objectDrag: ObjectDrag?
     #endif

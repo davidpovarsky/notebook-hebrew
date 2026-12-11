@@ -120,6 +120,9 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         self.onEvent = onEvent
         controller = EditorController()
         super.init()
+        #if os(macOS)
+        controller.sessionUndoManager = UndoManager()
+        #endif
         controller.delegate = self
         applyConfiguration()
     }

@@ -13,6 +13,9 @@ public struct NotebookEditorView: View {
 
     public var body: some View {
         nativeEditor
+            // The native representables retain their original controller for their lifetime.
+            // Replacing an authority at the same SwiftUI position must replace that host too.
+            .id(ObjectIdentifier(session))
             .allowsHitTesting(!session.hasPendingRecovery && !session.isClosedForRecovery
                               && !session.isEditingAuthorityRevoked && !session.isDraftCheckpointFrozen)
             .toolbar {

@@ -7,6 +7,8 @@ import AppKit
 final class MarkdownTextView: NSTextView {
     weak var controller: EditorController?
 
+    override var undoManager: UndoManager? { controller?.sessionUndoManager ?? super.undoManager }
+
     /// Admit native Undo before AppKit opens the replay group. Its original manager and registrations stay intact.
     @objc func undo(_ sender: Any?) {
         guard let manager = undoManager else { return }
@@ -473,6 +475,8 @@ private final class TitleFieldCell: NSTextFieldCell {
 /// (`EditorController.pasteInTitle`).
 final class TitleFieldEditor: NSTextView {
     private var controller: EditorController? { ((delegate as? NSView)?.superview as? MarkdownTextView)?.controller }
+
+    override var undoManager: UndoManager? { controller?.sessionUndoManager ?? super.undoManager }
 
     override func paste(_ sender: Any?) {
         if !pasteInTitle() { super.paste(sender) }
