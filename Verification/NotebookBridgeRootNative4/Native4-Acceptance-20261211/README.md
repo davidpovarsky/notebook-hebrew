@@ -62,9 +62,13 @@ the Aqua job stopped with last exit 0. All native disk/RAM allocations returned.
 original size and SHA-256 checked. The entire raw packet stays private because
 it includes global process observations and peer coordination. The public proof
 contains only reviewed scope, commands owned by this phase, hashes and outcomes.
-No raw evidence was redacted or overwritten. Encrypted remote archival is
-pending the shared Drive quota; the received native acceptance is independent
-of that service delay.
+No raw evidence was redacted or overwritten. Encrypted remote archival completed
+on the first own bounded attempt at 04:45:56 UTC, using the original helper.
+The fresh downloaded packet and all 165 file hashes matched; controller and both
+helper process groups were absent twice at independent closure 04:48:53 UTC.
+`ARCHIVE-VERIFICATION.json` records the exact remote locator and original receipt
+hashes. The earlier shared-service quota failure belongs to a separate peer
+operation and was preserved. No native test was rerun for archival.
 
 Previously accepted Session15 and Workspace11 remain valid and were not rerun.
 Their cohorts and the four declaration fixtures are not added to native4 as a

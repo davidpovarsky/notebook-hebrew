@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-11T04:48:53.599925+00:00",
+  "status": "ARCHIVE_PHYSICALLY_CLOSED",
+  "resultSHA256": "67dd91502a34ad74b3ec0b103c81ab067f5da11c4d829398bd68bb998b18ef96",
+  "packetSHA256": "6d24540a4ee7dad821175670276b888b7300c59f573b1d6325b519f6596e85cb",
+  "packetBytes": 257428,
+  "remote": "dev_archive_crypt:evidence/Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/bridge4-native4-1e1239b/bridge4-native4-1e1239b.tar.gz",
+  "freshRestoredFilesVerified": 165,
+  "originalsUnchanged": true,
+  "futureMetadataDiskGiB": 0,
+  "futureMetadataRAMGiB": 0,
+  "nativeRerun": false,
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "physicalClosureSHA256": "7e038731cb3a26dc707bb5f051d8b00ad6a227c07576280717b5b1902cd43fea",
+  "sourceSHA": "1e1239b2533c5a8882702e1669ce77bb7e7a163c",
+  "steps": [
+    {
+      "operation": "put",
+      "status": "VERIFIED_OFFLOAD_OK",
+      "startedAt": "2026-12-11T04:45:43.608690+00:00",
+      "endedAt": "2026-12-11T04:45:52.609544+00:00",
+      "exitCode": 0
+    },
+    {
+      "operation": "get",
+      "status": "VERIFIED_RESTORE_OK",
+      "startedAt": "2026-12-11T04:45:52.611667+00:00",
+      "endedAt": "2026-12-11T04:45:56.617602+00:00",
+      "exitCode": 0
+    }
+  ],
+  "independentOwnedAbsenceSamples": [
+    {
+      "at": "2026-12-11T04:48:52.388869+00:00",
+      "matches": []
+    },
+    {
+      "at": "2026-12-11T04:48:53.575377+00:00",
+      "matches": []
+    }
+  ],
+  "ownedPIDCount": 3,
+  "ownedGroupCount": 3,
+  "privateReceiptDirectory": "/mnt/development/projects/evidence/notebook-bridge4-native-5d1c1ec6/archive-01",
+  "attemptPolicy": "One original put plus one independent fresh get, no retry, no credential/configuration change."
+}
