@@ -1,0 +1,31 @@
+{
+  "command": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_owned_rss_observer",
+    "test_public_census_exit",
+    "test_public_old_zombie",
+    "test_public_terminal_libproc",
+    "test_warm_snapshot_worker",
+    "test_application_scope"
+  ],
+  "exitCode": 0,
+  "seconds": 5.782803077017888,
+  "logSHA256": "99042bff49bead3f86eb5b198329dfa0d5db831f0dbdad27a4f353d3a58e3e8f",
+  "testsAreObserverControlOnly": true,
+  "appleNativeAcceptance": false,
+  "sourceHashes": {
+    "app_build_observer.py": "bacd5408f33a99230840579c5647ea33f12236115b504e4c960d35873f0bb133",
+    "owned_rss_observer.py": "cc0020f477547fc4957c293ac8f75f028488226b88bb7dddc9b38af3a1c52d68",
+    "warm_snapshot_worker.py": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833",
+    "test_application_scope.py": "acc2e6833d4dcd99ac9111e7435b27a4beae2ed9c0a768192700973627575971"
+  },
+  "unitTestCount": 66,
+  "failed": 0,
+  "skipped": 0,
+  "originalFailureRetained": "app-observer-repair-tests-01:65 tests,one missing configure(root) error, logb1b7c163d07dacb16e3aee921e264392ef3509bcf533fb9339519b9dfd96682a"
+}
