@@ -1,0 +1,23 @@
+{
+  "sourceSHA": "a648f8ecbeb5cdd9b28bbc73d38b0bc742e95e60",
+  "remote": "a648f8ecbeb5cdd9b28bbc73d38b0bc742e95e60\trefs/heads/feature/notebook-editor-rich-export-20261211-5d1c1ec6",
+  "files": {
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraftExport.swift": "fe85695faa70c597113df2bb5852ca1e0f5c892d238c3373f9efc9ef09478ade",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift": "63ec84b49e68ad2afe9ab2911d65f40f80f9fa8e2301238d8862c6accd5bbcd9",
+    "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKCheckpointTests.swift": "5169c403a32a2ece9a5974ea8bc7552461edbadf5ba473bdd186f819ddde0b7f",
+    "Documentation/Notebook-Editor-Rich-Draft-Export-20261211.md": "561804b83f9b2c85812035a24b197c7eab1095556f88d7dbb6afecf76168bef8"
+  },
+  "newTests": [
+    "testCancelledAndRetiredSerializedTargetsRemainEmpty",
+    "testDraftExportDecoderRefusesUnknownEnvelopeVersionAndInvalidSelection",
+    "testModifiedExportCannotAuthenticateSourceOrMatchOriginalTargetReceipt",
+    "testSerializedAtomicSelectionRefusesUnrepresentableNativeRangeWithoutStrandingTarget",
+    "testSerializedPublicationFailurePreservesOriginalUndoAndExactExport",
+    "testSerializedReceiptRejectsWrongTargetAndSameTextNativeReload",
+    "testSerializedRichCheckpointRetainsCompleteOriginalBytesAndTargetReceipt",
+    "testSerializedTargetRefusesChangedBaselineAndUnprovenUnsavedOwner",
+    "testSourceRetirementDuringSerializedRestoreRequiresTargetRollback"
+  ],
+  "native": "NOT_RUN",
+  "status": ""
+}

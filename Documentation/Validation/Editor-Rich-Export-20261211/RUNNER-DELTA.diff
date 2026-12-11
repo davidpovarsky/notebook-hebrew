@@ -1,0 +1,39 @@
+--- original-host10-fda957/runner.py
++++ original-rich-export11/runner.py
+@@ -1,10 +1,10 @@
+ from pathlib import Path
+ import os,sys,subprocess,json,hashlib,time,datetime,re,signal,traceback,fcntl
+ root=Path("/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6")
+-ev=root/"host10-01";source=root/"source"
++ev=root/"rich-export11-01";source=root/"source"
+ manifest=json.loads((ev/"SOURCE.json").read_text())
+ plan=json.loads((ev/"storage-plan.json").read_text())
+-result={"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":10}
++result={"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":11}
+ assert not (ev/"RESULT.json").exists(), "Closed result exists; use a new attempt directory"
+ lock=(ev/".run.lock").open("a")
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+@@ -29,8 +29,8 @@
+  result.setdefault("commands",[]).append({"command":cmd,"log":name,"exitCode":rc,"pid":child.pid,"processGroup":child.pid,"seconds":time.monotonic()-start,"sha256":digest(log)})
+  return rc,log.read_text(errors="replace")
+ try:
+- assert manifest["sourceSHA"]=="e268a938424ad64960ef159407f1ddba854a2a58"
+- assert manifest["expectedTests"]==10 and len(manifest["files"])==436
++ assert manifest["sourceSHA"]=="a648f8ecbeb5cdd9b28bbc73d38b0bc742e95e60"
++ assert manifest["expectedTests"]==11 and len(manifest["files"])==437
+  assert plan["package_key"]=="6ecdd3232e7b0b8a1185380d"
+  assert plan["workspace"]==str(source)
+  assert not verify(),"Frozen source mismatch"
+@@ -56,9 +56,9 @@
+  rc,listed=run(["/usr/bin/swift","test",*common,"list","--skip-build"],"test-list.log",60)
+  if rc:raise RuntimeError("Original test discovery failed")
+  discovered=re.findall(r"^(NotebookKitTests\.(\w+)/(test[^\s]+))$",listed,re.M)
+- selected=sorted({full for full,cls,method in discovered if cls == manifest["newTestClass"] or full in manifest["testNames"]})
+- assert len(selected)==10,(len(selected),selected)
+- assert len([name for name in selected if ".EditorSDKHostIdentityTests/" in name])==6
++ selected=sorted({full for full,cls,method in discovered if full in manifest["testNames"]})
++ assert len(selected)==11,(len(selected),selected)
++ assert len(manifest["newTestNames"])==9 and set(manifest["newTestNames"]).issubset(selected)
+  assert set(manifest["testNames"]).issubset(selected)
+  result["selectedTests"]=selected
+  (ev/"SELECTED-TESTS.json").write_text(json.dumps(selected,indent=2)+"\n")
