@@ -1,0 +1,19 @@
+--- original-bb4/cache-rebind-and-downstream
++++ private-mode-preserving-continuation
+@@ -5,7 +5,15 @@
+   assert rel.endswith(".git/objects/info/alternates") and f.is_file() and not f.is_symlink()
+   old=f.read_text();new=old.replace(str(cache_donor)+"/",str(cache_target)+"/")
+   assert old!=new and all(line.startswith(str(cache_target)+"/repositories/") for line in new.splitlines())
+-  f.write_text(new);alternate_changes.append(rel)
++  old_mode=stat.S_IMODE(f.stat().st_mode)
++  assert old_mode==0o444 and f.stat().st_uid==501 and f.stat().st_nlink==1
++  original_identity=(f.stat().st_dev,f.stat().st_ino)
++  os.chmod(f,old_mode|stat.S_IWUSR,follow_symlinks=False)
++  try:f.write_text(new)
++  finally:os.chmod(f,old_mode,follow_symlinks=False)
++  assert (f.stat().st_dev,f.stat().st_ino)==original_identity and stat.S_IMODE(f.stat().st_mode)==old_mode
++  alternate_changes.append(rel)
++  (ev/"PRIVATE-REBIND-PROGRESS.json").write_text(json.dumps({"completed":alternate_changes,"current":rel,"modeRestored":True,"automaticRetry":False},indent=2)+"\n")
+  assert len(alternate_changes)==5,alternate_changes
+  after=cache_inventory(cache_target)
+  assert {k:v for k,v in after.items() if k not in alternate_changes}=={k:v for k,v in cache_before.items() if k not in alternate_changes}
