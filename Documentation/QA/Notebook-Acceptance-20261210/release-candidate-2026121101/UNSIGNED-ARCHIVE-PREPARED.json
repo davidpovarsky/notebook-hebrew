@@ -1,0 +1,251 @@
+{
+  "schema": "NotebookUnsignedArchivePreparation.v1",
+  "state": "PREPARED_NOT_ADMITTED_NOT_RUN",
+  "sourceSHA": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9",
+  "sourceManifestSHA256": "767ffeb40fd8e19f0f7faa5dcb60d22b0bbe80c92bb36ba99ebd6c7493a14f56",
+  "version": "1.5.2",
+  "build": "2026121101",
+  "dispatcher": "agent-e6f2288e8ca740e481a2369c4de28709",
+  "candidateHost": "Mac2",
+  "candidateHostID": "host_a7a5c99a2800101b",
+  "sourcePath": "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+  "sourceCustody": {
+    "mac2": "Exact independently copied710-file mirror; no Git repository/HEAD claim.",
+    "mac2ReceiptSHA256": "2866eb34c44694c511530697128b013f1ea718c14daf30a58c16848c982d404b",
+    "mac1": "Genuine clean6f Git checkout, complete current2192-object tree, used for original release tooling.",
+    "mac1ReceiptSHA256": "ec9302c6dfb3e5555c17cbfe8ef82f8d17790914e154c6e5063b3fe29a99b072",
+    "mac1SourcePath": "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source"
+  },
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "toolchain": "Xcode 27.0\nBuild version 27A266a",
+  "sdk": "iphoneos27.0",
+  "managedTool": {
+    "path": "/Users/m1/.local/bin/mac-storage",
+    "sha256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+    "implementation": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+    "implementationSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"
+  },
+  "actualManagedPlan": {
+    "workspace": "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+    "workspace_lock_key": "c05534401214b76763da100d.workspace.lock",
+    "project": "Notebook",
+    "profile": "ios-appstore-release-2026121101-3ffe18bd",
+    "job_key": "a58e053cfadfac774c95822b",
+    "package_key": "7395facf8adaf75d2e6598e8",
+    "derived": "/Users/m1/caches/managed/derived/a58e053cfadfac774c95822b",
+    "sources": "/Users/m1/caches/managed/sources/a58e053cfadfac774c95822b",
+    "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8"
+  },
+  "actualManagedPlanSHA256": "fe7e21013093bfaed4624c88a1e6196ba6af79dc2fe970321789703f487448c4",
+  "actualPlanObservedOnBothHosts": true,
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+    "--project",
+    "Notebook",
+    "--profile",
+    "ios-appstore-release-2026121101-3ffe18bd",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "--need-gib",
+    "5",
+    "--margin-gib",
+    "1",
+    "--",
+    "-quiet",
+    "-hideShellScriptEnvironment",
+    "-project",
+    "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Notebook.xcodeproj",
+    "-scheme",
+    "Notebook",
+    "-configuration",
+    "AppStore",
+    "-destination",
+    "generic/platform=iOS",
+    "-archivePath",
+    "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archives/6f7646b1b3cd/NotebookUnsigned.xcarchive",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/unsigned-archive-01/result.xcresult",
+    "-showBuildTimingSummary",
+    "CODE_SIGNING_ALLOWED=NO",
+    "CODE_SIGNING_REQUIRED=NO",
+    "CODE_SIGN_IDENTITY=",
+    "DEVELOPMENT_TEAM=NA6HPWARQ2",
+    "archive"
+  ],
+  "effectiveXcodeArgv": [
+    "/usr/bin/xcodebuild",
+    "-quiet",
+    "-hideShellScriptEnvironment",
+    "-project",
+    "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Notebook.xcodeproj",
+    "-scheme",
+    "Notebook",
+    "-configuration",
+    "AppStore",
+    "-destination",
+    "generic/platform=iOS",
+    "-archivePath",
+    "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archives/6f7646b1b3cd/NotebookUnsigned.xcarchive",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/unsigned-archive-01/result.xcresult",
+    "-showBuildTimingSummary",
+    "CODE_SIGNING_ALLOWED=NO",
+    "CODE_SIGNING_REQUIRED=NO",
+    "CODE_SIGN_IDENTITY=",
+    "DEVELOPMENT_TEAM=NA6HPWARQ2",
+    "archive",
+    "-derivedDataPath",
+    "/Users/m1/caches/managed/derived/a58e053cfadfac774c95822b",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/caches/managed/sources/a58e053cfadfac774c95822b",
+    "-packageCachePath",
+    "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8"
+  ],
+  "commandAlreadyExecuted": false,
+  "recipeBasis": {
+    "historicalRaw0702ArchiveArgvRecovered": false,
+    "scope": "Prepared unsigned Archive invocation derived from retained original generic-iOS AppStore release contract and current exact scheme/dependency graph; no historical command execution is claimed.",
+    "originalReleaseREADME_SHA256": "6a5c2484be3392199fed12738350e91fbecebc1d5bcf3da6e54e5b1a561b5f41",
+    "schemeSHA256": "3fbbc90d2ad1c083f05d7fac0e295f9aa033ab313ca6ce007be941deb58aa876",
+    "projectSHA256": "cabde830d0585c2ee4491caaae31f6838d474baa98b085e915ac8ccbebcbd06b",
+    "targetAndBuildGraphReceiptSHA256": "9fa7ac82e77a261688a5df1528b8d76a2dca1c7c0f0618429846172552836f18",
+    "resourceBuildScript": "Config/notebookkit-resources.sh",
+    "resourceBuildScriptSHA256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971",
+    "explicitBuildPhaseGitInvocations": 0,
+    "note": "All three PBX shell phases call this resource script. It has no Git invocation, and retains verbatim generated AppIntents metadata for Archive. Original release audit/sign/export scripts require the genuine Mac1 Git checkout."
+  },
+  "shippingProducts": [
+    {
+      "target": "Notebook",
+      "bundleID": "com.davidpovarsky.NotebookHebrew",
+      "path": "Products/Applications/Notebook.app"
+    },
+    {
+      "target": "NotebookWidgets",
+      "bundleID": "com.davidpovarsky.NotebookHebrew.Widgets",
+      "path": "Products/Applications/Notebook.app/PlugIns/NotebookWidgets.appex"
+    },
+    {
+      "target": "NotebookShare",
+      "bundleID": "com.davidpovarsky.NotebookHebrew.Share",
+      "path": "Products/Applications/Notebook.app/PlugIns/NotebookShare.appex"
+    },
+    {
+      "target": "NotebookQuickLook",
+      "bundleID": "com.davidpovarsky.NotebookHebrew.QuickLook",
+      "path": "Products/Applications/Notebook.app/PlugIns/NotebookQuickLook.appex"
+    },
+    {
+      "target": "NotebookThumbnail",
+      "bundleID": "com.davidpovarsky.NotebookHebrew.Thumbnail",
+      "path": "Products/Applications/Notebook.app/PlugIns/NotebookThumbnail.appex"
+    }
+  ],
+  "dependencyReuse": {
+    "readinessReceiptSHA256": "6bd1f9d5f2a2df707e5ae73f76d1f4fa5ab0608f4277dbfa18c01512d060fb94",
+    "appLockSHA256": "b72ff2f3099c6b4b8ace60565deaa68753fa6a30a8449c8c474a549f9ca56732",
+    "pins": [
+      {
+        "identity": "beautiful-mermaid-swift",
+        "path": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/beautiful-mermaid-swift",
+        "HEAD": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec"
+      },
+      {
+        "identity": "elk-swift",
+        "path": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/elk-swift",
+        "HEAD": "32f8042e3509a4819f00ff9cd46e829ec2b26da0"
+      },
+      {
+        "identity": "itorahshortcutskit",
+        "path": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/iTorahShortcutsKit",
+        "HEAD": "927141c25475f99a0f2a5e1b4e2318005bc99fa1"
+      },
+      {
+        "identity": "swiftmath",
+        "path": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/SwiftMath",
+        "HEAD": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7"
+      },
+      {
+        "identity": "swiftsoup",
+        "path": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/SwiftSoup",
+        "HEAD": "8397a860c6955924b584c50c5265c6aac0970015"
+      }
+    ],
+    "source": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf",
+    "destination": "/Users/m1/caches/managed/sources/a58e053cfadfac774c95822b",
+    "independentCopyBeforeArchive": [
+      "checkouts",
+      "repositories"
+    ],
+    "allocatedSourceCopyBytes": 45993984,
+    "existingPackageCache": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
+    "existingPackageRepositoriesBytes": 21790720,
+    "copyPerformed": false,
+    "exclude": [
+      "workspace-state.json",
+      "old DerivedData",
+      "compiled simulator products",
+      "foreign links or alternates"
+    ],
+    "compiledCacheHitClaim": false,
+    "sourceReadyReceipt": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-cache-stage-01/CACHE-READY-02.json",
+    "sourceReadySHA256": "d8da26c0fada3b00517a9a13cdc7a0f4d3a00dbe330bc981d75568c256770f1f"
+  },
+  "resourceProposal": {
+    "newDiskForecastBytes": 5368709120,
+    "ownRAMForecastBytes": 3221225472,
+    "jobs": 2,
+    "commandLimitSeconds": 3000,
+    "closureReserveSeconds": 180,
+    "phaseLimitSeconds": 3180,
+    "estimateIsEnforcedAllocation": false,
+    "basis": "Conservative proposal for new device/AppStore derived products, unsigned archive, exact45.99MB dependency-source copy, result/log evidence and output growth. Prior simulator derived1,944,592KiB is only a sizing reference; no compatible compiled cache reuse is claimed.",
+    "peerAdmissionRequired": true,
+    "currentPeerReference": "Root actual PRO01 mounted14 BFT02 commitbe4ac05:27:25:6GiB NEW/3GiB RAM; Inspector metadata .25GiB/.75GiB may remain. No previous Otz forecast is promoted to a live job.",
+    "rootOwnsActualCapacityJoin": true
+  },
+  "entryRequirements": [
+    "Root admits one exact Archive and resolves current peer allocation; no stale Heartbeat inference.",
+    "Source710 remains exact to767ff manifest; Mac2 stays an explicitly source-bound mirror.",
+    "Prepare only the two independent source-cache directories from current exact5pins; retain the shared7395 cache and source8e531.",
+    "New archive/result/intent paths are absent; capture one invocation intent and hold exact managed workspace lock.",
+    "Run through an approved finite observer; unchanged mac-storage itself uses unbounded child.wait and is not the whole-phase timeout authority.",
+    "Do not source signing credentials for this unsigned build, request provisioning updates, run signing/export/upload, or overwrite existing archives."
+  ],
+  "afterArchive": [
+    "Require real successful exit and actual unsigned archive; bind all5 product IDs/version1.5.2/build2026121101, files and hashes.",
+    "Preserve source manifest/pins and actual compiler/toolchain/command logs, result bundle and physical process closure.",
+    "Transfer the exact unsigned archive to /Users/m1/builds/notebook-hebrew-release-20261127/archives/6f7646b1b3cd/NotebookUnsigned.xcarchive on Mac1 only after source/destination custody checks; preserve the Mac2 original.",
+    "Run original Git-dependent audit_registered_actions.py from real clean6f Mac1 source; then root separately admits original signing/export/validation/upload.",
+    "Reuse the actual Mac1 signing preflight773c355c; retain its Aqua501 context. Visibility there does not establish headless identity visibility."
+  ],
+  "actualSigningPreflight": {
+    "status": "PASS",
+    "host": "Mac1",
+    "atUTC": "2026-12-11T05:25:06.794280+00:00",
+    "receiptSHA256": "773c355c1638bb6cbacf4e1b570c6c010d7b4e3d08e3757a5ce5c6c5fee33af6",
+    "wrapperSHA256": "1ba5b3860d84fb937e984114e957b08926719929558c793f50b75ab4c32ced1a",
+    "context": "UID501/Aqua501",
+    "profilesMatched": 5,
+    "unlockPerformed": false
+  },
+  "testsOrArchiveDispatchesByPreparation": 0
+}
