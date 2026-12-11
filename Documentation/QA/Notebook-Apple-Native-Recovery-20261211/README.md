@@ -32,3 +32,7 @@ The local iCloud signing failure is preserved separately from the subsequent exa
 - Physical device, live sync, UI, rich-fidelity, original-outbox and release gates remain open.
 
 All execution times in receipts are UTC. Asana S12 comment1221400360027110 was created at02:37:44Z (04:37:44 Israel); its04:40 header was an inaccurate rounded label. The underlying event times are unchanged.
+
+## Subsequent actual native evidence
+
+The preserved preparation snapshot above is followed by [actual native results](ACTUAL-NATIVE-RESULTS.md): one real WebArchive export with exact PNG/PDF resource preservation, and the actual native checkpoint-menu mismatch. Earlier failed entry and all immutable artifacts remain unchanged.
