@@ -62,10 +62,11 @@ public enum NotebookInlineMiniApps {
     /// No host action is enabled by default. A supplied handler is an explicit, per-instance grant
     /// boundary and must itself authorize each action before performing any privileged effect.
     public static func factory(perform: NotebookInlineMiniAppActionHandler? = nil,
-                               onStagingError: (@MainActor (any Error) -> Void)? = nil) -> NotebookEmbeddedContentFactory {
+                               onStagingError: (@MainActor (any Error) -> Void)? = nil,
+                               invalidateActions: (@MainActor () -> Void)? = nil) -> NotebookEmbeddedContentFactory {
         { content, changed in
             try presentation(content: content, changed: changed, perform: perform,
-                             onStagingError: onStagingError)
+                             onStagingError: onStagingError, invalidateActions: invalidateActions)
         }
     }
 
@@ -74,14 +75,15 @@ public enum NotebookInlineMiniApps {
     static func presentation(content: NotebookEmbeddedContent,
                              changed: @escaping NotebookEmbeddedContentChangeHandler,
                              perform: NotebookInlineMiniAppActionHandler?,
-                             onStagingError: (@MainActor (any Error) -> Void)?) throws -> NotebookEmbeddedContentPresentation {
+                             onStagingError: (@MainActor (any Error) -> Void)?,
+                             invalidateActions: (@MainActor () -> Void)? = nil) throws -> NotebookEmbeddedContentPresentation {
         let session = try NotebookInlineMiniAppSession(content: content, changed: changed,
                                                        handler: perform, onStagingError: onStagingError)
         return NotebookEmbeddedContentPresentation(
             view: AnyView(NotebookOriginalInlineMiniAppView(session: session)),
             commitPendingChanges: { try await session.commitPendingChanges() },
-            replaceDocument: { try session.replaceDocument($0) },
-            revoke: { session.revoke() },
+            replaceDocument: { invalidateActions?(); try session.replaceDocument($0) },
+            revoke: { invalidateActions?(); session.revoke() },
             hasPendingChanges: { session.controller.hasPendingChanges || session.stagingError != nil })
     }
 

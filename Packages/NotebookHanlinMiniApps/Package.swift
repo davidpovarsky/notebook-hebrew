@@ -91,6 +91,7 @@ let package = Package(
         ]),
         .testTarget(name: "NotebookInlineMiniAppsTests", dependencies: [
             "NotebookInlineMiniApps",
+            "NotebookMiniAppsHost",
             .product(name: "NotebookKit", package: "NotebookKit"),
             .product(name: "HanlinPresentationKit", package: presentationProductPackage),
             .product(name: "HanlinRichUI", package: presentationProductPackage),

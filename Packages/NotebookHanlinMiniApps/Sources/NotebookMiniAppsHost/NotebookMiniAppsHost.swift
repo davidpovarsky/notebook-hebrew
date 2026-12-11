@@ -17,7 +17,83 @@ public final class NotebookMiniAppsHost {
     fileprivate var openErrorID: UUID?
     fileprivate var openErrorScope: NotebookWorkspacePresentationScope?
 
-    public init() {}
+    /// The original service owner authorizes each action and invokes this
+    /// native-context validator at its own precommit boundary, with no async gap
+    /// before its effect. The validator grants neither provider permission nor a
+    /// native edit capability and does not expose the selected note text.
+    ///
+    /// This seam supports services that leave the captured native context valid.
+    /// Native text replacement consumes the original binding; accepting such an
+    /// edit requires the original producer's completion receipt, which this seam
+    /// does not manufacture. Post-await validation cannot undo provider effects.
+    /// No service, runtime, account or permissions are created by the host.
+    public typealias ActionHandlerFactory = @MainActor (
+        @escaping @MainActor () throws -> Void
+    ) throws -> NotebookInlineMiniAppActionHandler
+
+    @ObservationIgnored var actionHandlerFactory: ActionHandlerFactory?
+    @ObservationIgnored private(set) var actionConfiguration = UUID()
+    @ObservationIgnored private var actionRoots: [ObjectIdentifier: NotebookMiniAppActionRoot] = [:]
+    @ObservationIgnored private var actionRoutes: [UUID: NotebookMiniAppWeakActionRoute] = [:]
+
+    public init(makeActionHandler: ActionHandlerFactory? = nil) {
+        actionHandlerFactory = makeActionHandler
+    }
+
+    public func installActionHandler(_ factory: ActionHandlerFactory?) {
+        actionConfiguration = UUID()
+        actionHandlerFactory = factory
+        actionRoutes = actionRoutes.filter { $0.value.value != nil }
+        for route in actionRoutes.values { route.value?.invalidate() }
+    }
+
+    func retainActionRoute(_ route: NotebookMiniAppActionRoute) {
+        actionRoutes = actionRoutes.filter { $0.value.value != nil }
+        actionRoutes[route.id] = NotebookMiniAppWeakActionRoute(route)
+    }
+
+    func actionMount(in scope: NotebookWorkspacePresentationScope, for workspace: Workspace) -> UUID? {
+        let root = actionRoots[ObjectIdentifier(scope)]
+        guard root?.scope === scope, root?.workspace === workspace else { return nil }
+        return root?.mount
+    }
+
+    func isActionRootAttached(_ scope: NotebookWorkspacePresentationScope,
+                              to workspace: Workspace, mount: UUID) -> Bool {
+        actionMount(in: scope, for: workspace) == mount
+    }
+
+    func actionScope(for workspace: Workspace) -> NotebookWorkspacePresentationScope? {
+        let roots = actionRoots.values.compactMap { root -> NotebookWorkspacePresentationScope? in
+            guard root.workspace === workspace else { return nil }
+            return root.scope
+        }
+        let mounted = roots.filter { $0.containsEditor(in: workspace) }
+        if mounted.count == 1 { return mounted[0] }
+        // onAppear may precede the native reader's window attachment. The sole
+        // known root can be retained now; actual invocation still requires its
+        // original window/capture checks. Ambiguous roots never borrow a peer.
+        return mounted.isEmpty && roots.count == 1 ? roots[0] : nil
+    }
+
+    func detach(_ workspace: Workspace, in scope: NotebookWorkspacePresentationScope, mount: UUID) {
+        guard isActionRootAttached(scope, to: workspace, mount: mount) else { return }
+        actionRoots[ObjectIdentifier(scope)] = nil
+        for route in actionRoutes.values where route.value?.belongs(to: scope, mount: mount) == true {
+            route.value?.invalidate()
+        }
+    }
+
+    private func presentation(_ content: NotebookEmbeddedContent,
+                              changed: @escaping NotebookEmbeddedContentChangeHandler,
+                              in workspace: Workspace) throws -> NotebookEmbeddedContentPresentation {
+        let identity = PresentationMessageIdentity(appID: content.reference.appID,
+            conversationID: content.reference.documentID, messageID: content.reference.instanceID)
+        let route = NotebookMiniAppActionRoute(host: self, workspace: workspace,
+            identity: identity, scope: actionScope(for: workspace))
+        return try NotebookInlineMiniApps.factory(perform: route.perform,
+            invalidateActions: route.invalidate)(content, changed)
+    }
 
     public var workspaceExtension: NotebookWorkspaceExtension {
         NotebookWorkspaceExtension(
@@ -33,12 +109,22 @@ public final class NotebookMiniAppsHost {
         }
     }
 
-    fileprivate func attach(_ workspace: Workspace) {
+    func attach(_ workspace: Workspace, in scope: NotebookWorkspacePresentationScope, mount: UUID) {
+        if let previous = actionRoots[ObjectIdentifier(scope)],
+           previous.mount != mount || previous.workspace !== workspace {
+            for route in actionRoutes.values where route.value?.belongs(to: scope, mount: previous.mount) == true {
+                route.value?.invalidate()
+            }
+        }
+        actionRoots[ObjectIdentifier(scope)] = NotebookMiniAppActionRoot(workspace: workspace, scope: scope, mount: mount)
         guard attachedWorkspace !== workspace else { return }
         attachedWorkspace = workspace
         workspace.installEmbeddedContent(
             allowedAppIDs: [NotebookInlineMiniApps.appID],
-            factory: NotebookInlineMiniApps.factory(),
+            factory: { [weak self, weak workspace] content, changed in
+                guard let self, let workspace else { throw NotebookInlineMiniAppError.revoked }
+                return try self.presentation(content, changed: changed, in: workspace)
+            },
             remapDuplicate: { source, syntax in
                 try NotebookEmbeddedContentFormat.duplicating(source, syntax: syntax) { content, documentID, instanceID in
                     try NotebookInlineMiniApps.duplicate(content, documentID: documentID, instanceID: instanceID).payload
@@ -48,6 +134,7 @@ public final class NotebookMiniAppsHost {
 
     fileprivate func close(_ composer: NotebookMiniAppComposer, in scope: NotebookWorkspacePresentationScope) {
         guard composerScope === scope, self.composer === composer else { return }
+        composer.retire()
         self.composer = nil
         composerScope = nil
     }
@@ -84,7 +171,7 @@ public final class NotebookMiniAppsHost {
             guard composer == nil else { throw NotebookWorkspaceEditError.noActiveNote }
             let binding = try result.get()
             try binding.validate()
-            let composer = try NotebookMiniAppComposer(workspace: workspace, binding: binding)
+            let composer = try NotebookMiniAppComposer(workspace: workspace, binding: binding, host: self, scope: scope)
             composerScope = scope
             self.composer = composer
         } catch {
@@ -101,10 +188,12 @@ private struct NotebookMiniAppsRoot: View {
     let workspace: Workspace
     @Bindable var host: NotebookMiniAppsHost
     let scope: NotebookWorkspacePresentationScope
+    @State private var mount = UUID()
 
     var body: some View {
         content
-            .onAppear { host.attach(workspace) }
+            .onAppear { host.attach(workspace, in: scope, mount: mount) }
+            .onDisappear { host.detach(workspace, in: scope, mount: mount) }
             .sheet(item: host.composerBinding(in: scope)) { composer in
                 NotebookMiniAppComposerView(composer: composer) {
                     host.close(composer, in: scope)
@@ -126,8 +215,11 @@ private struct NotebookMiniAppsRoot: View {
 fileprivate final class NotebookMiniAppComposer: Identifiable {
     let id = UUID()
     var title = String(localized: "Mini App", bundle: .module)
-    var document: HanlinRichDocument
+    var document: HanlinRichDocument {
+        didSet { actions.invalidate() }
+    }
     let controller = HanlinRichDocumentController()
+    let actions: NotebookMiniAppActionRoute
     var isSaving = false
     private(set) var inserted = false
     var showsSaveError = false
@@ -135,7 +227,8 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
     @ObservationIgnored private weak var note: NoteDocument?
     @ObservationIgnored private let binding: NotebookWorkspaceEditBinding
 
-    init(workspace: Workspace, binding: NotebookWorkspaceEditBinding) throws {
+    init(workspace: Workspace, binding: NotebookWorkspaceEditBinding,
+         host: NotebookMiniAppsHost, scope: NotebookWorkspacePresentationScope) throws {
         guard let note = workspace.note else { throw NotebookWorkspaceEditError.noActiveNote }
         self.workspace = workspace
         self.note = note
@@ -143,7 +236,29 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
         let content = try NotebookInlineMiniApps.makeContent(
             documentID: workspace.editor.embeddedDocumentID ?? UUID(),
             title: String(localized: "Mini App", bundle: .module))
-        document = try NotebookInlineMiniApps.validatedDocument(content)
+        let document = try NotebookInlineMiniApps.validatedDocument(content)
+        self.document = document
+        actions = NotebookMiniAppActionRoute(host: host, workspace: workspace,
+            identity: document.identity, scope: scope)
+    }
+
+    func retire() {
+        actions.retire()
+        binding.invalidate()
+    }
+
+    func perform(_ action: PresentationAction) async throws -> PresentationValue {
+        try binding.validate()
+        guard !inserted, !isSaving else { throw NotebookInlineMiniAppError.revoked }
+        guard document.parts.contains(where: { part in
+            guard part.id == action.partID else { return false }
+            if case .openUI = part.payload { return true }
+            return false
+        }) else { throw NotebookInlineMiniAppError.invalidActionTarget }
+        let result = try await actions.perform(document.identity, action)
+        try binding.validate()
+        guard !inserted, !isSaving else { throw NotebookInlineMiniAppError.revoked }
+        return result
     }
 
     var hasDraft: Bool { !document.parts.isEmpty || controller.hasPendingChanges }
@@ -152,6 +267,7 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
     func save() async -> Bool {
         guard !isSaving else { return false }
         isSaving = true
+        actions.invalidate()
         defer { isSaving = false }
         do {
             guard let workspace, let note, workspace.note === note else {
@@ -166,6 +282,7 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
                     title: name.isEmpty ? String(localized: "Mini App", bundle: .module) : name)
                 _ = try workspace.editor.insertEmbeddedContent(content)
                 inserted = true
+                actions.invalidate()
                 binding.invalidate()
             }
             // This awaits the original renderer frontier and native coordinated
@@ -190,6 +307,7 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
         // Once inserted, the existing native note owns the draft and recovery.
         // There is no second delete/rollback path in this consumer.
         guard !inserted, !isSaving else { return false }
+        actions.invalidate()
         binding.invalidate()
         return true
     }
@@ -212,7 +330,7 @@ private struct NotebookMiniAppComposerView: View {
                         document: $composer.document,
                         controller: composer.controller,
                         configuration: .init(mediaPolicy: .bundledOnly),
-                        perform: { _ in throw NotebookInlineMiniAppError.actionNotAuthorized })
+                        perform: composer.perform)
                 }
                 .padding()
                 .disabled(composer.isSaving || composer.inserted)

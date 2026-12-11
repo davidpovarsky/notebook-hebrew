@@ -16,9 +16,16 @@ public final class NotebookWorkspacePresentationScope {
 
     public init() {}
 
-    func containsEditor(in workspace: Workspace) -> Bool {
+    public func containsEditor(in workspace: Workspace) -> Bool {
         guard let nativeWindow, let editorWindow = workspace.editor.textView.window else { return false }
         return nativeWindow === editorWindow
+    }
+
+    /// Captures the same original native capability only in this root's actual
+    /// window. The routing witness itself supplies no document or tool grant.
+    public func captureNativeSelection(in workspace: Workspace) throws -> NotebookWorkspaceEditBinding {
+        guard containsEditor(in: workspace) else { throw NotebookWorkspaceEditError.unavailableWindow }
+        return try workspace.captureNativeSelection()
     }
 
     fileprivate func record(window: AnyObject?, from reader: AnyObject) {
