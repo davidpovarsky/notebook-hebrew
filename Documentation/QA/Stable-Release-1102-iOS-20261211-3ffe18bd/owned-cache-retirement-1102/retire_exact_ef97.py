@@ -361,7 +361,24 @@ try:
         result["currentSource710"] = source_check(
             Path(A["currentQualifiedSourceRoot"]), source_manifest,
             {(f["device"], f["inode"]) for f in files})
-        assert sha_file(Path(A["currentSourceStageResultPath"])) == A["currentSourceStageResultSHA256"]
+        stage_bytes = Path(A["currentSourceStageResultPath"]).read_bytes()
+        assert sha_bytes(stage_bytes) == A["currentSourceStageResultSHA256"]
+        stage = json.loads(stage_bytes)
+        assert stage["outcome"] == "PASS" and stage["sourceSHA"] == stage["genuineGitHEAD"] == SOURCE
+        assert stage["trackedClean"] is True and stage["inputCount"] == 710
+        assert stage["sourceManifestSHA256"] == SOURCE_MANIFEST_SHA
+        full_bytes = Path(A["currentSourceFullPhysicalPath"]).read_bytes()
+        assert sha_bytes(full_bytes) == A["currentSourceFullPhysicalSHA256"]
+        full = json.loads(full_bytes)
+        assert full["sourceSHA"] == SOURCE and full["resultSHA256"] == A["currentSourceStageResultSHA256"]
+        assert (full.get("physicalClosureConfirmed") is True
+                or full.get("outcome") == "FULL_PHYSICAL_RETURN"
+                or (full.get("outcome") == "PASS"
+                    and full.get("phase") == "SOURCE_STAGE03_FULL_PHYSICAL_RETURN")), "Source physical closure is not FULL"
+        result["sourcePassAndFullPhysical"] = {
+            "resultSHA256": A["currentSourceStageResultSHA256"],
+            "physicalSHA256": A["currentSourceFullPhysicalSHA256"],
+            "sourceSHA": SOURCE, "genuine710SourcePassAndFullBound": True}
         result["preservationBefore"] = write_json("PRESERVATION-BEFORE.json", protected_before)
         # Recheck every selected stat and the stopped ownership immediately before the first unlink.
         assert sha_file(LEASE) == LEASE_SHA

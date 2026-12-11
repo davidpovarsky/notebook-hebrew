@@ -29,3 +29,5 @@ The only permitted current source root is candidate-source-03/source; the origin
 The exact transport payload is referenced in INPUT-REFERENCES.json, not duplicated in Git. An external bounded observer must prove every recorded own PID/PG terminal and both locks available twice before returning the allocation. Helper RESULT never releases budgets itself.
 
 All code is prepared only. No test or deletion acceptance is claimed.
+
+Root requested explicit fresh source acceptance binding: the helper now parses the actual source RESULT, requiring PASS, genuine57f8 HEAD, tracked-clean710 and exact731 manifest. Its separately hash-bound FULL physical receipt must name that exact result and source. The historical9b506 failed source result is rejected even if its own physical closure passed. Actual fields remain null until those real receipts exist.
