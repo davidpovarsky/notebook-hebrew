@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-11T04:20:50.413937+00:00",
+  "pid": 20562,
+  "pgid": 20562,
+  "argv": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "-e",
+    "ObjC.import('AppKit');var p=$.NSPasteboard.generalPasteboard;var count=Number(p.changeCount);var types=ObjC.deepUnwrap(p.types);if(count!==12||JSON.stringify(types)!==\"[\\\"com.apple.shortcuts.action\\\"]\")throw Error('Fresh type/count mismatch');var d=p.dataForType(\"com.apple.shortcuts.action\");var n=Number(d.length);if(n<1||n>524288)throw Error('Owned action bytes exceed cap');var b=ObjC.unwrap(d.base64EncodedStringWithOptions(0));if(Number(p.changeCount)!==count)throw Error('Pasteboard changed during read');JSON.stringify({changeCount:count,type:\"com.apple.shortcuts.action\",bytes:n,base64:b});"
+  ],
+  "timeout": 3
+}

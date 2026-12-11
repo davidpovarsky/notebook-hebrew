@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6cf5eb7f0c2f4a9fb4a075fee6d856d8/script.py"
+  ],
+  "output": "{\"atUTC\": \"2026-12-11T04:20:50.530910+00:00\", \"mode\": \"copy\", \"controllerPID\": 20543, \"controllerPGID\": 20542, \"type\": \"AssertionError\", \"message\": \"{'copiedActionCount': 1, 'rawSHA256': '5047fbd6eaa9b0a909be0ec0b48970112f3a5d4f81d43a9cea007d8e787cd648'}\", \"remainingSeconds\": 46.381484, \"copyIntentExists\": true, \"nativeActionsFileExists\": true, \"noAutomaticRetry\": true, \"noWorkflowOrAppIntent\": true}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6cf5eb7f0c2f4a9fb4a075fee6d856d8/script.py\", line 3, in <module>\n    sys.argv=[p,'copy','a313fb3e951d2108256eb4a4ae0068aa6e3e687462edc8218b83d57708752d38'];runpy.run_path(p,run_name='__main__')\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-copy-gate01/NATIVE-COPY-GATE.py\", line 177, in <module>\n    assert len(actions)==175,{'copiedActionCount':len(actions),'rawSHA256':sha(path)}\nAssertionError: {'copiedActionCount': 1, 'rawSHA256': '5047fbd6eaa9b0a909be0ec0b48970112f3a5d4f81d43a9cea007d8e787cd648'}",
+  "duration": 1.33,
+  "returncode": 1,
+  "hub_request_id": "hreq_c035af8f079f494e"
+}
