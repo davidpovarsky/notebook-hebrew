@@ -5,7 +5,7 @@ assert E.name in ('qa-s07-new-ui-copy-01',)
 mode=UI_MODE;assert mode in ('observe','input')
 name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
 source=E/name
-expected={'OBSERVE-OWN-UI.py':'149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942','UI-INPUT.py':'0dda27428cb70f109a8b6805c352c5e4a0fb8dd0d58f89958ca423ed0540f459'}
+expected={'OBSERVE-OWN-UI.py':'149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942','UI-INPUT.py':'5fa32f154fd28a3f21b3e6fbaff68ad5a639a333d14cf7777215b022ac7f48ae'}
 assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
 seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
 def mark(suffix,v):

@@ -93,7 +93,7 @@
   "route": [
     "Normal original QA launch with private NotebookLibrary; capture initial no-note-open baseline.",
     "One actual New Note toolbar press; discover sole new file within private library, with all previous private/managed files unchanged.",
-    "Type the exact chosen title into the actual focused Title control; Return commits through native editor. Observe, then type exact small HE/EN body into the empty focused Note. Normal Cmd+S only on this new note.",
+    "Type the exact chosen title into the actual focused Title control; Return commits through native editor. Observe, then type the exact small HE/EN body into the empty focused Note. Before Settings, positively bind the actual saved private file bytes across two locked read-only observations separated by at least the original0.6s autosave interval, within the same300s deadline. No unsupported Cmd+S action or Save-handler claim.",
     "Normal Settings; if needed scroll the actual settings scrollbar to expose Advanced. Select Advanced then ordinary direction Picker Import and send queued changes. No defaults writes.",
     "Press actual Done and close only exact Settings window; main front document must be the exact newly saved private note.",
     "Observe own File menu, Apple Notes submenu, then Create a copy in Apple Notes exactly once. No shortcut or Apple Notes native write in this phase.",
@@ -140,7 +140,14 @@
   "maximumNewNote": 1,
   "maximumQueueCopy": 1,
   "maximumDirectionBothSelection": 1,
-  "inputSHA256": "0dda27428cb70f109a8b6805c352c5e4a0fb8dd0d58f89958ca423ed0540f459",
-  "wrapperSHA256": "b49cfbc9cdfebfc67cb2dbae7df4c52b3fdbb72da42a4dd8bbb5e40803c78465",
-  "observerSHA256": "149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942"
+  "inputSHA256": "5fa32f154fd28a3f21b3e6fbaff68ad5a639a333d14cf7777215b022ac7f48ae",
+  "wrapperSHA256": "86b073adc6c55b2eb1f1c193b9d46da739472de296b610d50956528a7d8df75e",
+  "observerSHA256": "149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942",
+  "persistenceRequirement": {
+    "sourceContract": "Original NoteDocument autosave and enqueueCopy await save(atOrInside:) before readMarkdown/enqueue",
+    "minimumSecondsBetweenSavedFileReads": 0.6,
+    "sameExactExpectedUTF8BeforeSettingsAndQueue": true,
+    "noDirectFileOrModelWrite": true,
+    "noCmdSHandlerClaim": true
+  }
 }
