@@ -8,7 +8,7 @@
   "ownEvidenceBaseSHA": "94de4293fd70aac2ebfe649f9bcc796a63e8e71e",
   "status": "IN_PROGRESS_NOT_COMPLETE",
   "purpose": "Dated actual-status overlay for the unchanged original 54 scenarios; no new acceptance specification or test harness.",
-  "scopeCutoff": "The original df508 evidence snapshot and subsequent Hebrew177 qualification are extended only by actual frozen-QA warm UI90faefef, cold UIbaa2ba66, owner-qualified native AppKit file-chip4 evidence dfcbde1f and root53426b33 source coordination. The completed session/eight files were unchanged in both UI runs. Root53426 includes Mac lifecycle and PDF-chip source fixes but its combined application is not built or natively accepted. S07 UI/outbox preparation or admission is not execution/queue/ACK acceptance at this cutoff. Later S07 UI evidence52dc is now included strictly as partial same-note navigation/saved-content evidence with no queued operation; chosen current product source57f8 still lacks new-binary acceptance. The later actual continuation02 persisted direction both; continuation03 c44e19ff now proves one native original-UI enqueue and full closed custody. No current outbound Notes write/readback/ACK or full main-shortcut acceptance is inferred.",
+  "scopeCutoff": "The original df508 evidence snapshot and subsequent Hebrew177 qualification are extended only by actual frozen-QA warm UI90faefef, cold UIbaa2ba66, owner-qualified native AppKit file-chip4 evidence dfcbde1f and root53426b33 source coordination. The completed session/eight files were unchanged in both UI runs. Root53426 includes Mac lifecycle and PDF-chip source fixes but its combined application is not built or natively accepted. S07 UI/outbox preparation or admission is not execution/queue/ACK acceptance at this cutoff. Later S07 UI evidence52dc is now included strictly as partial same-note navigation/saved-content evidence with no queued operation; chosen current product source57f8 still lacks new-binary acceptance. The later actual continuation02 persisted direction both; continuation03 c44e19ff now proves one native original-UI enqueue and full closed custody. No current outbound Notes write/readback/ACK or full main-shortcut acceptance is inferred. Current overlay additionally preserves actualQA86 claim/permission-stop, blockedoriginalSettings recovery, ownedSSH prompt cancellation and source57f/unused1102 GET. No full scenario status is promoted. Snapshot ends with locked4b90119:06:56UTC; later proposed phases are not acceptance.",
   "originalSpecification": {
     "guide": {
       "path": "Documentation/QA/Notebook-Full-App-Physical-Acceptance-20261210.md",
@@ -77,7 +77,7 @@
       "Actual fenced recovery epoch12 with retained211B JSON; not third-note import",
       "Frozen-QA warm/cold runs require explicit Show imported notes and show overlapping PDF attachment labels; source fixes in root53426 have no current combined-app acceptance",
       "Hebrew right-aligned/mixed-text readability is observed; complete bidi/font/two tiny PNG visual fidelity and the original rich/platform fixture set remain open",
-      "Actual S07 original UI now saved the same97-byte private note, persisted direction both and queued exactly one unclaimed DC2C Create; no current native Apple Notes consumer/readback or outbound ACK. Full main-shortcut acceptance remains open."
+      "Actual original UI saved the same97-byte note, persisted BOTH and queued one DC2C Create. NativeQA86 claimed it then stopped on Notes access before Create/ACK. Original Settings recovery was blocked; later own staleSSH prompt cancellation preserved the claim. Full main-shortcut/readback/outboundACK and UI recovery remain open."
     ],
     "currentSyncStateAtCutoff": {
       "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
@@ -98,16 +98,33 @@
         "MANAGED_UI_WARM",
         "MANAGED_UI_COLD",
         "S07_UI_PARTIAL",
-        "S07_UI_QUEUE_NATIVE"
+        "S07_UI_QUEUE_NATIVE",
+        "S07_OUTBOUND86_PERMISSION_STOP",
+        "S07_UI_RECOVERY_BLOCKED",
+        "S07_OWNED_SSH_DIALOG_CANCEL"
       ],
-      "stateObservationCutoff": "Actual continuation03 closed17:11:24UTC, followed by two locked stable reads finalized17:11:29UTC. Completed incoming session and eight managed files unchanged; direction both, exact97-byte note and one original UI-created unclaimed DC2C outgoing Create. No outgoing consumer/ACK.",
-      "stateSHA256": "e9a7b5276efdaa8f57b5c6b3c27df5c74584368b73247ff86634313dd06ef302",
+      "stateObservationCutoff": "Original outgoing consumer run01 stopped before Create/ACK; Settings recovery01 blocked without release. Locked-after-cancellation4b901 at19:06:56UTC preserves current incoming state/eightfiles/BOTH/private97B and exact outgoing generation268CA.",
+      "stateSHA256": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b",
       "outboxOperationCount": 1,
       "separatePrivateQANoteCount": 1,
       "outboxOperationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
-      "outgoingLeaseAbsent": true
+      "outgoingLeaseAbsent": false,
+      "claimAbsentMeaning": "incoming claim only; the outgoing claim below is present",
+      "outgoingClaimGeneration": "268CA23D-A931-48DB-A74F-E21109D13706",
+      "outgoingLeaseIDs": [
+        "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5"
+      ],
+      "outgoingUnclaimedIDs": [],
+      "outgoingAcknowledgedIDs": [],
+      "protectedPrivateNoteSHA256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2"
     },
-    "historicalPDFCLITransportGapPreserved": true
+    "historicalPDFCLITransportGapPreserved": true,
+    "priorOutgoingQueueObservation": {
+      "stateObservationCutoff": "Actual continuation03 closed17:11:24UTC, followed by two locked stable reads finalized17:11:29UTC. Completed incoming session and eight managed files unchanged; direction both, exact97-byte note and one original UI-created unclaimed DC2C outgoing Create. No outgoing consumer/ACK.",
+      "stateSHA256": "e9a7b5276efdaa8f57b5c6b3c27df5c74584368b73247ff86634313dd06ef302",
+      "outboxOperationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+      "outgoingLeaseAbsent": true
+    }
   },
   "sourceCohorts": {
     "acceptedFrozenApplicationBehavior": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
@@ -700,6 +717,104 @@
         "mustNotRecreateOrRetype": true
       },
       "limits": "No pendingChanges call, native Apple Notes write/readback or ACK occurred. Original V7 marker-only ACK guard requires the recorded full-body source correction before a new consumer attempt. No replay of Append67 or uncertain historical operations. This four-input UI proof does not qualify the full main shortcut or whole OUT-01 criterion."
+    },
+    "S07_OUTBOUND86_PERMISSION_STOP": {
+      "kind": "actual_original_native_shortcut_claim_and_permission_cancellation",
+      "scopeResult": "CLAIM_RETAINED_FIND_NOTES_CANCELLED_NO_CREATE_OR_ACK",
+      "source": {
+        "gitCommit": "6bbdf10ba521679ea72b6c5687a2f72164a61f05",
+        "path": "Documentation/QA/Notebook-S07-Outbound86-20261211/s07-outbound-dc2c86-run01/RUN-RESULT.json",
+        "sha256": "47dcb3e5dbc69d12923d84915f1d2cba231ec450036f66b2e3288ae3e3e55f4a"
+      },
+      "receipts": [
+        {
+          "path": "Documentation/QA/Notebook-S07-Outbound86-20261211/s07-outbound-dc2c86-run01/PHYSICAL-CLOSURE.json",
+          "sha256": "1dde1ca31cf4a97e20a52e5a585740f017d6457f5a0851b7630b4d3d00591f7d"
+        }
+      ],
+      "scope": "The imported86-action QA consumer dispatched once. Pending changes claimed the sole original-UI-created DC2C operation. Find Notes then waited for ordinary Notes access and was cancelled by the unchanged60-second native deadline. The actual workflow lifecycle reports no Create47 or ACK53 dispatch. Original74/77-action provenance and all failed/late consent observations remain preserved.",
+      "operationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+      "claimGeneration": "268CA23D-A931-48DB-A74F-E21109D13706",
+      "stateSHA256": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b",
+      "limits": "No Notes creation, body readback or outbound ACK acceptance. No automatic retry, claim reset, note recreation or promotion to complete Sync172 acceptance. This unexpected pre-write stop is separate from the original deliberate two-boundary OUT-03 fault scenario."
+    },
+    "S07_UI_RECOVERY_BLOCKED": {
+      "kind": "actual_original_Notebook_Settings_recovery_blocked",
+      "scopeResult": "PHASE_DEADLINE_NO_RECOVERY_CLICK_CLAIM_UNCHANGED",
+      "source": {
+        "gitCommit": "a7135a6f0949fb2fcd94285ee669e2d41b48d0c3",
+        "path": "Documentation/QA/Notebook-S07-Outbound-Recovery-20261211/ACTUAL-RECOVERY01.json",
+        "sha256": "e4d3a0a139f95db9b8ee5f994b759b71d577850bc5859dc0a0d173a6039c34b3"
+      },
+      "receipts": [
+        {
+          "path": "Documentation/QA/Notebook-S07-Outbound-Recovery-20261211/actual/PHASE-RESULT.json",
+          "sha256": "df6f64acf5a993db59dc297aaae8d00c48b58be05da169968be51e6c95aa80e1"
+        },
+        {
+          "path": "Documentation/QA/Notebook-S07-Outbound-Recovery-20261211/actual/PHYSICAL-CLOSURE.json",
+          "sha256": "656ac558d919c0626f91e4553d9c12ad5619645932275ddd6b41dcc9ad6e7249"
+        },
+        {
+          "path": "Documentation/QA/Notebook-S07-Outbound-Recovery-20261211/actual/LOCKED-OUTGOING-RECOVERY.json",
+          "sha256": "a11c9c079a8550fd75f419589bab3f67027c87fad3bebca72c15749e8c970c64"
+        }
+      ],
+      "scope": "The original300/270/30-second Settings phase entered once at18:44:49.897UTC. A stale ownSSH Notes Automation prompt blocked the foreground. Normal own focus was attempted; no recovery confirmation or claim release occurred. Physical closure and locked custody preserve the exact queue/claim/incoming session/configuration/files.",
+      "limits": "Provider completion at PHASE_DEADLINE is not native recovery success. Claim generation268CA and the soleDC2C operation remain fenced. No Settings retry may assume release."
+    },
+    "S07_OWNED_SSH_DIALOG_CANCEL": {
+      "kind": "actual_owned_stale_read_request_cancellation",
+      "scopeResult": "ONE_DONT_ALLOW_ORIGINAL_DIALOG_GONE_NOTEBOOK_STATE_UNCHANGED",
+      "source": {
+        "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-ssh-notes-request-cancel01/RESULT.json",
+        "sha256": "0938b7e8bb77b3ad96915460052943cd8f34f4a9e0ed5376b896b2e6b1246a54"
+      },
+      "receipts": [
+        {
+          "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-ssh-notes-request-cancel01/PHYSICAL-CLOSURE.json",
+          "sha256": "f664d2fa40e8175f991d964a99d6b23ec9f5e773c6a966df5264fa0df34a246f"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-ssh-notes-request-cancel01/LOCKED-AFTER-PHYSICAL.json",
+          "sha256": "4b9016561008254ad15cba230831119004c21e06d32ebf7e420e420e5fc04a5d"
+        }
+      ],
+      "scope": "At19:05:46.697UTC one normal AXPress denied only the exact stale ownSSH-to-Notes request, after bound requester65865/responsible65823 log provenance and unchanged window5933. The original dialog disappeared, all11 ownedPIDs/PGs closed, and locked custody retained the claim and all Notebook data.",
+      "limits": "No global Allow, direct TCC change, Notes call, Settings action or consumer successor. A separate underlying foreign XCTest authentication overlay remains unresolved; cancellation does not prove that all GUI obstructions are clear. Absolute evidence paths identify preserved host receipts, not files newly copied into this commit."
+    },
+    "STABLE_1102_SOURCE_GET": {
+      "kind": "actual_source_custody_and_original_readonly_ASC_check",
+      "scopeResult": "SOURCE_PASS_AND_BUILD_UNUSED_AT_OBSERVATION_NOT_BUILT",
+      "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "build": "2026121102",
+      "sourceReceipts": [
+        {
+          "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/asc-get-source03/actual-source-and-capacity/source-RESULT.json",
+          "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+        },
+        {
+          "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/asc-get-source03/actual-source-and-capacity/source-PHYSICAL-CLOSURE.json",
+          "sha256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628"
+        }
+      ],
+      "getReceipts": [
+        {
+          "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/asc-get-source03/actual-get-20261211/mac-stdout.json",
+          "sha256": "d3679fab8ce1dbf843b847a45919777046e1547594edaff4fd927c59ae19a213"
+        },
+        {
+          "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/asc-get-source03/actual-get-20261211/mac-RESULT.json",
+          "sha256": "da4a9dc4fdf9bce8c1fa4d568160c0bfad86945a23c405929e72378fab444611"
+        },
+        {
+          "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/asc-get-source03/actual-get-20261211/mac-PHYSICAL-CLOSURE.json",
+          "sha256": "f4eb6ec342772cbb2cd5eeb13d895126afec62671af2ddc722755bdced92c1b7"
+        }
+      ],
+      "checkedAtUTC": "2026-12-11T18:57:53.791763+00:00",
+      "scope": "The genuine selected source passed fullGit/source710/config/five-pin/private-cache custody. The unchanged originalASC GET returned builds[] and uploads[] for the selected1102 check, then physically closed.",
+      "limits": "No new app build, sign, native launch or upload; unused-at-check is not a permanent number reservation. New-app warm/cold source plans75719cad still have NULL actual app/member/signature/controller bindings. Real post-ACK lifecycle and PDF opening remain separate NOT_RUN gates."
     }
   },
   "rows": [
@@ -809,7 +924,7 @@
         "MANAGED_UI_WARM",
         "MANAGED_UI_COLD"
       ],
-      "remainingOriginalScope": "Exercise the fresh-user automatic destination and the complete truthful status/last-update UI. Frozen QA1001 lacked the imported location before the explicit button on both runs; its private NotebookLibrary route is not production LocationStore persistence. The Mac lifecycle fix in root53426 still needs a current-source build and native automatic-registration/refresh acceptance."
+      "remainingOriginalScope": "Exercise the fresh-user automatic destination and the complete truthful status/last-update UI. Frozen QA1001 lacked the imported location before the explicit button on both runs; its private NotebookLibrary route is not production LocationStore persistence. The selected57f8 Mac lifecycle fix still needs a current-source build and native automatic-registration/refresh acceptance."
     },
     {
       "check_id": "CAT-01",
@@ -1377,16 +1492,19 @@
         "acceptanceCriterion": "**נדרש:** ב־Notes נוצר פתק אחד עם כותרת, גוף עברי/אנגלי מלא ו־operation marker אחד. ACK עמיד רק אחרי readback אמיתי; כותרת בלבד היא FAIL. **ראיות:** פעולת UI, operationID, source Note ID, גוף/marker ומצב outbox."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "Original Notebook UI has now durably saved the private97-byte QA note, persisted direction both and enqueued exactly one Create through File > Apple Notes > Create a copy. Native queued confirmation, actual operation DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5, full title/Markdown, physical closure and two stable locked reads are verified. The outgoing operation is unclaimed; no current Apple Notes consumer/write/readback or ACK has run. Earlier standalone Notes Create/Append proofs remain separate.",
+      "actualEvidence": "Original Notebook UI durably saved the existing97-byte note, persisted BOTH and queued one exact DC2C Create. The importedQA86 consumer then dispatched once and claimed it; Find Notes was cancelled on access permission before Create47/ACK53. Native Settings recovery01 made no release click. Subsequent single cancellation of the exact stale ownSSH prompt preserved the same claim, operation,97-byte note and incoming session/eightfiles. No outgoing Notes write/readback/ACK is accepted.",
       "acceptedSubcaseScopes": [
         "Original Notebook UI enqueues exactly one copy of the existing saved97-byte private note; full native confirmation and durable outbox preservation proved."
       ],
       "evidenceRefs": [
         "NOTES_PRIMITIVES",
         "S07_UI_PARTIAL",
-        "S07_UI_QUEUE_NATIVE"
+        "S07_UI_QUEUE_NATIVE",
+        "S07_OUTBOUND86_PERMISSION_STOP",
+        "S07_UI_RECOVERY_BLOCKED",
+        "S07_OWNED_SSH_DIALOG_CANCEL"
       ],
-      "remainingOriginalScope": "Consume only the new unclaimed DC2C Create once using the original supported Notes route with full-body plus marker validation before ACK; prove source Note ID, one marker and durable ACK after actual native readback. The full main shortcut and wider original criterion remain open. Do not recreate/retype the note or replay old uncertain operations."
+      "remainingOriginalScope": "First complete the original Settings claim recovery only after oldworkflow closure, exact current268CA/DC2C custody and unobstructed ownedUI. Require removal of leaseIDs and generation only, while preserving unclaimed[] and the same operation. Then separately admit the supported native consumer with actual Notes access, fullbody+one marker+sourceNoteID and durableACK after readback. Never restore historicale9a7, queue another operation, recreate/retype the97-byte note or retry an uncertain write. Full main-shortcut acceptance remains open."
     },
     {
       "check_id": "OUT-02",
@@ -1425,10 +1543,12 @@
         "acceptanceCriterion": "**נדרש:** אין retry עיוור, פתק כפול או append חוזר. תוצאה לא ודאית שומרת claim/outbox לבירור; inbound ACK אינו אישור outbound. **ראיות:** מיקום העצירה, operation/marker/lease, Notes readback, outbox ותגובת חידוש."
       },
       "fullCriterionStatus": "NOT_RUN",
-      "actualEvidence": "The original uncertain outbox operation remains preserved; preserving it is not execution of both fault boundaries.",
+      "actualEvidence": "The historical uncertain operation remains preserved. Separately, currentQA86 suffered an actual pre-write permission cancellation with a durable claim and noCreate/ACK dispatch; Settings recovery01 was blocked without release. This is relevant preservation evidence, but the original deliberate before-write plus after-Notes-write/pre-ACK fault scenario has not been executed.",
       "acceptedSubcaseScopes": [],
       "evidenceRefs": [
-        "NOTES_PRIMITIVES"
+        "NOTES_PRIMITIVES",
+        "S07_OUTBOUND86_PERMISSION_STOP",
+        "S07_UI_RECOVERY_BLOCKED"
       ],
       "remainingOriginalScope": "Use only fresh explicitly owned fixtures for the original before-write and after-Notes-write/pre-outbox-ACK faults; leave uncertain writes fenced and never automatically retry."
     },
@@ -1942,7 +2062,7 @@
         "acceptanceCriterion": "**נדרש:** אין אוטומציית QA כפולה או כיוון/הרשאת שיתוף שנשארו בטעות. אין איפוס ledger, מחיקת תור, מחיקת נתוני משתמש או סגירת Asana בגלל הכנת מסמך. **ראיות:** טבלת before/after, screenshots, manifest/archives/readback, רשימת שערים פתוחים ותוצאות אמיתיות."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "Completed native phases retain independent terminal/physical closure and locked preservation. New warm/cold runs have66/65 and59/58 PID/PG identities absent twice with no signals, completed session2f26/state5abc/eight files unchanged and all owned GUI/resource scope returned. File-chip4 separately closed all4 recorded PIDs/PGs twice with3 locks free and unchanged source/dependencies. Prior Manual177 and uncertain-outbox history remain preserved; this overlay closes no task.",
+      "actualEvidence": "Completed native phases retain independent terminal/physical closure and locked preservation. New warm/cold runs have66/65 and59/58 PID/PG identities absent twice with no signals, completed session2f26/state5abc/eight files unchanged and all owned GUI/resource scope returned. File-chip4 separately closed all4 recorded PIDs/PGs twice with3 locks free and unchanged source/dependencies. Prior Manual177 and uncertain-outbox history remain preserved; this overlay closes no task. Later outgoingQA86, blockedSettings recovery01 and its read-only observers have independent physical returns; the single ownedSSH prompt cancellation also has FULLf664 and locked4b901 preserving currentclaim/state/files. The foreignXCTest authentication overlay is untouched and all campaign gates remain open.",
       "acceptedSubcaseScopes": [],
       "evidenceRefs": [
         "TF1101",
@@ -1957,9 +2077,12 @@
         "HE177_ACK",
         "MANAGED_UI_WARM",
         "MANAGED_UI_COLD",
-        "INLINE_FILE4"
+        "INLINE_FILE4",
+        "S07_OUTBOUND86_PERMISSION_STOP",
+        "S07_UI_RECOVERY_BLOCKED",
+        "S07_OWNED_SSH_DIALOG_CANCEL"
       ],
-      "remainingOriginalScope": "Complete before/after restoration and scoped raw/archive/readback custody for each remaining run. Preserve host-private GUI/account content and historical output-path disappearance. S07 has no accepted queued operation at this cutoff, and campaign-wide closure remains incomplete while original gates are open."
+      "remainingOriginalScope": "Complete before/after restoration and scoped custody for remaining runs. Preserve foreign authentication windows and private account content. The sole actual UI-created DC2C operation is now claimed, not unclaimed; preserve it until original supported recovery and actual outbound readback/ACK. Campaign closure remains incomplete; do not reset or discard it."
     }
   ],
   "nextReceiptPlacement": [
@@ -2016,7 +2139,7 @@
       "rows": [
         "OUT-01"
       ],
-      "gate": "New DC2C operation only: original supported Create, complete native body and one marker, source Note ID, then durable ACK. Preserve current queued state on any uncertain write; no main-shortcut/full-criterion promotion from the smaller QA consumer."
+      "gate": "First complete the original Settings claim recovery only after oldworkflow closure, exact current268CA/DC2C custody and unobstructed ownedUI. Require removal of leaseIDs and generation only, while preserving unclaimed[] and the same operation. Then separately admit the supported native consumer with actual Notes access, fullbody+one marker+sourceNoteID and durableACK after readback. Never restore historicale9a7, queue another operation, recreate/retype the97-byte note or retry an uncertain write. Full main-shortcut acceptance remains open."
     }
   ],
   "publicationEffects": {
@@ -2108,8 +2231,79 @@
       "newEvidenceHashBindingsVerified": 4,
       "evidenceCommit": "c44e19ff5315783c0c7317beb8f6027ca550db26",
       "validationScope": "Focused document identity/criterion/reference/hash qualification only; no new Mac, native, Shortcut, fixture or ledger action."
+    },
+    "OutgoingClaimAndSourceGetFollowup": {
+      "baseMatrixSHA256": "5629fa4653ff4a23e5a3887e12c02a3982039a4a6664f45845c1929fdef5ce99",
+      "coordinatorRootSHA": "aac320efc623a7b4e07ad42818832c231e4d0ad4",
+      "changedRows": [
+        "SET-02",
+        "OUT-01",
+        "OUT-03",
+        "CLOSE-01"
+      ],
+      "original54IDsOrderCriteriaAndFullStatusesUnchanged": true,
+      "verifiedReceiptCount": 14,
+      "verifiedReceipts": [
+        {
+          "path": "Documentation/QA/Notebook-S07-Outbound86-20261211/s07-outbound-dc2c86-run01/RUN-RESULT.json",
+          "sha256": "47dcb3e5dbc69d12923d84915f1d2cba231ec450036f66b2e3288ae3e3e55f4a"
+        },
+        {
+          "path": "Documentation/QA/Notebook-S07-Outbound86-20261211/s07-outbound-dc2c86-run01/PHYSICAL-CLOSURE.json",
+          "sha256": "1dde1ca31cf4a97e20a52e5a585740f017d6457f5a0851b7630b4d3d00591f7d"
+        },
+        {
+          "path": "Documentation/QA/Notebook-S07-Outbound-Recovery-20261211/ACTUAL-RECOVERY01.json",
+          "sha256": "e4d3a0a139f95db9b8ee5f994b759b71d577850bc5859dc0a0d173a6039c34b3"
+        },
+        {
+          "path": "Documentation/QA/Notebook-S07-Outbound-Recovery-20261211/actual/PHASE-RESULT.json",
+          "sha256": "df6f64acf5a993db59dc297aaae8d00c48b58be05da169968be51e6c95aa80e1"
+        },
+        {
+          "path": "Documentation/QA/Notebook-S07-Outbound-Recovery-20261211/actual/PHYSICAL-CLOSURE.json",
+          "sha256": "656ac558d919c0626f91e4553d9c12ad5619645932275ddd6b41dcc9ad6e7249"
+        },
+        {
+          "path": "Documentation/QA/Notebook-S07-Outbound-Recovery-20261211/actual/LOCKED-OUTGOING-RECOVERY.json",
+          "sha256": "a11c9c079a8550fd75f419589bab3f67027c87fad3bebca72c15749e8c970c64"
+        },
+        {
+          "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/asc-get-source03/actual-get-20261211/mac-stdout.json",
+          "sha256": "d3679fab8ce1dbf843b847a45919777046e1547594edaff4fd927c59ae19a213"
+        },
+        {
+          "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/asc-get-source03/actual-get-20261211/mac-RESULT.json",
+          "sha256": "da4a9dc4fdf9bce8c1fa4d568160c0bfad86945a23c405929e72378fab444611"
+        },
+        {
+          "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/asc-get-source03/actual-get-20261211/mac-PHYSICAL-CLOSURE.json",
+          "sha256": "f4eb6ec342772cbb2cd5eeb13d895126afec62671af2ddc722755bdced92c1b7"
+        },
+        {
+          "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/asc-get-source03/actual-source-and-capacity/source-RESULT.json",
+          "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+        },
+        {
+          "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/asc-get-source03/actual-source-and-capacity/source-PHYSICAL-CLOSURE.json",
+          "sha256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-ssh-notes-request-cancel01/RESULT.json",
+          "sha256": "0938b7e8bb77b3ad96915460052943cd8f34f4a9e0ed5376b896b2e6b1246a54"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-ssh-notes-request-cancel01/PHYSICAL-CLOSURE.json",
+          "sha256": "f664d2fa40e8175f991d964a99d6b23ec9f5e773c6a966df5264fa0df34a246f"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-ssh-notes-request-cancel01/LOCKED-AFTER-PHYSICAL.json",
+          "sha256": "4b9016561008254ad15cba230831119004c21e06d32ebf7e420e420e5fc04a5d"
+        }
+      ],
+      "validationScope": "Focused document identity/criterion/reference/hash qualification only; no runtime, fixture, ledger or acceptance-specification mutation."
     }
   },
-  "updatedAtUTC": "2026-12-11T17:30:43.342168+00:00",
-  "latestCoordinatorRootSHA": "af121b81110831ea7723577f5ff0a1cbdcd18c34"
+  "updatedAtUTC": "2026-12-11T19:19:52.053929+00:00",
+  "latestCoordinatorRootSHA": "aac320efc623a7b4e07ad42818832c231e4d0ad4"
 }
