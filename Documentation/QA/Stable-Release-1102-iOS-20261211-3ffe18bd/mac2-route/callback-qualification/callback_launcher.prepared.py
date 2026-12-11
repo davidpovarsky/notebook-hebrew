@@ -6,9 +6,9 @@ assert mode in ("bft","native")
 stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-01/callback-qualification")
 source=stage/"callback_recovery.py"
 plan_path=stage/("PLAN.callback-"+mode+".execution.json")
-expected_plans={"bft":"5ddff59f45fbee313c4de684ab5ad67a0d172fb3df3691c443985e538920e7bc","native":"f219c4f8f40195ddcd2bd1c9e37c362228979040573c148054d17b0d885160a2"}
+expected_plans={"bft":"58ea8a8855144c653d8215093efd9d094dad3b1fa591e4d9ac2c738adcdb9ea4","native":"79b8a21acefe5520c1e7306f9eaa0622fb3b5481c895d2a1aef1c10030b400e5"}
 assert socket.gethostname()=="b9c3396a-d75c-4700-870e-9cb7387c97ae"
-assert hashlib.sha256(source.read_bytes()).hexdigest()=="84810f95589ab7ec32642c9958586f0395340eaab4246f5c29728d96d9455b40"
+assert hashlib.sha256(source.read_bytes()).hexdigest()=="0235de627043bffe26058141ec7dace16969a3c165655c9b1bb8436ab29fdcb8"
 assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
 plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
 assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
