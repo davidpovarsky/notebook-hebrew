@@ -1,0 +1,48 @@
+--- original-uikit4-9cd49237.py
++++ uikit4-diagnostic02.py
+@@ -25,12 +25,12 @@
+ import traceback
+ 
+ ROOT = Path('/Users/m1/builds/notebook-editor-uikit-5d1c1ec6')
+-CONTROL = ROOT / 'native-uikit4'
+-SOURCE_SHA = '8a06f60f4661a7a7842da5087b113ccfc517e667'
++CONTROL = ROOT / 'native-uikit4-diagnostic'
++SOURCE_SHA = 'b217c10a4acd15872ddae4498ef7e54b213fdf63'
+ PROVIDER_SHA = None  # This SDK-only target has no external managed-provider dependency.
+-MANIFEST_SHA = '0915c09009a348cdf3025997e756ebe922458529e0d5e19d8b80d26a713c12e8'
++MANIFEST_SHA = '07966858ea5d2c44ccac7c6903e517d822b6ffe6a04cb70048c309d5df70fbf0'
+ LOCK_SHA = '35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660'
+-EXPECTED_SHA = '1202a30d2123fc35861d71acff10fcae6666fe3188d569656da0fe897fa7d27a'
++EXPECTED_SHA = '5520eb35e00352bf5732ea09cde4989d8ae236f046462b3fa66740819f621d49'
+ ROOT_AGENT = 'agent-be124d18093f4c47ba0bcb1781de807a'
+ PROFILE = 'ios27-Debug-EditorSDKUIKit2-5d1c1ec6'
+ PACKAGE_KEY = 'e4c21eb7ee12213e52f381db'
+@@ -290,7 +290,7 @@
+ 
+ def phase_path(phase, attempt):
+     assert phase in {'resolve', 'build', 'test'} and 1 <= attempt <= 99
+-    return ROOT / ('native-uikit4-%s-%02d' % (phase, attempt))
++    return ROOT / ('native-uikit4-diagnostic-%s-%02d' % (phase, attempt))
+ 
+ 
+ def original_environment():
+@@ -304,7 +304,7 @@
+ 
+ 
+ def verify_source():
+-    assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD4.json') == MANIFEST_SHA
++    assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD4-DIAGNOSTIC.json') == MANIFEST_SHA
+     value = source_snapshot(ROOT, MANIFEST)
+     assert value['entryCount'] == 436 and not value['mismatches'], value['mismatches']
+     assert sha(BASELINE) == sha(PROJECT_LOCK) == LOCK_SHA
+@@ -677,8 +677,8 @@
+         assert result['xcode'] == 'Xcode 27.0\nBuild version 27A266a'
+         contract = json.loads((CONTROL / 'CONTRACT.json').read_text())
+         assert contract['runnerSHA256'] == sha(__file__) and contract['sourceSHA'] == SOURCE_SHA
+-        assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD4.json') == MANIFEST_SHA
+-        MANIFEST = json.loads((ROOT / 'SOURCE-MANIFEST-RELOAD4.json').read_text())
++        assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD4-DIAGNOSTIC.json') == MANIFEST_SHA
++        MANIFEST = json.loads((ROOT / 'SOURCE-MANIFEST-RELOAD4-DIAGNOSTIC.json').read_text())
+         assert MANIFEST['notebookSHA'] == SOURCE_SHA and MANIFEST['providerSHA'] == PROVIDER_SHA
+         assert len(MANIFEST['files']) == len({entry['path'] for entry in MANIFEST['files']}) == 436
+         save('SOURCE-BEFORE.json', verify_source())
