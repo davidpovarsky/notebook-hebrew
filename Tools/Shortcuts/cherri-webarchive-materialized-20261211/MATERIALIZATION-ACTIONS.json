@@ -1,0 +1,34 @@
+[
+  {
+    "WFWorkflowActionIdentifier": "is.workflow.actions.base64encode",
+    "WFWorkflowActionParameters": {
+      "UUID": "7FB1DC84-C10B-5580-83DC-5DC14A80B71E",
+      "WFBase64LineBreakMode": "None",
+      "WFEncodeMode": "Encode",
+      "WFInput": {
+        "Value": {
+          "OutputName": "Export whole note archive",
+          "OutputUUID": "9A0E5762-597E-5C80-A032-D7E490A1FC6B",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      },
+      "input": "Encode"
+    }
+  },
+  {
+    "WFWorkflowActionIdentifier": "is.workflow.actions.base64encode",
+    "WFWorkflowActionParameters": {
+      "UUID": "45ACCA91-2F99-5946-BD03-C6B498469AE9",
+      "WFEncodeMode": "Decode",
+      "WFInput": {
+        "Value": {
+          "OutputName": "Encoded original rich archive",
+          "OutputUUID": "7FB1DC84-C10B-5580-83DC-5DC14A80B71E",
+          "Type": "ActionOutput"
+        },
+        "WFSerializationType": "WFTextTokenAttachment"
+      }
+    }
+  }
+]
