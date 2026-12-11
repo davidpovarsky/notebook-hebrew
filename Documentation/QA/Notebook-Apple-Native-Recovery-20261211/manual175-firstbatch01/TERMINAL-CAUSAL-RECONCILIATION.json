@@ -1,0 +1,129 @@
+{
+  "atUTC": "2026-12-11T04:44:53.669358+00:00",
+  "classification": "OWNED_NATIVE_WORKFLOW_CANCELLED_AT_FIRST_QA_CHECKPOINT_BEFORE_PREPARE_WITH_NO_SYNC_STATE",
+  "sourceLogSHA256": "6c17033b82d7f44f2576453bbaa39abf2a1a75f693f70d52101d48efe007722d",
+  "sourceLogBytes": 2094116,
+  "nativeManual175Invocations": 1,
+  "ownedBackgroundRunnerPID": 25320,
+  "firstQAActionObserved": "AppleNotesSyncIntent at first ordered position43 checkpointSync",
+  "firstQAActionAtUTC": "2026-12-11T04:33:28.527221+00:00",
+  "qaNativeActionStarts": 1,
+  "terminalNativeError": "NSCocoaErrorDomain3072 cancellation at04:34:26.593229UTC",
+  "workflowCancellationAndCompletionLogged": true,
+  "noLaterPrepareCommitOrNotesWriteActionRunObserved": true,
+  "smartPromptResponseAtCancellation": "Received dialog response; User selected Deny at smart prompt at04:34:26.600015UTC",
+  "humanDenyNotInferred": "No operator GUI input occurred. Cancellation-time log wording is not a human refusal. Exact prior visible prompt text was not captured.",
+  "physicalClosureSHA256": "b80ab7d270680c00172212d819ad605b267cbd2a77afc05b3a60a234157d8d3b",
+  "durableAbsenceSHA256": "9a73f443574be48c2134e463cdb82ce9067ed245422900013990e98c2a938746",
+  "configurationUnchanged": true,
+  "existingLedgerAndManagedRootAbsent": true,
+  "noReadbackLockCreatedBecauseLedgerAbsent": true,
+  "secondaryObservedBGR25449": "Separate on-the-fly Spotlight request, name null/actions0, cancelled04:33:46.991795UTC; not an additional manual175 invocation or an operator-dispatched workflow.",
+  "selectedRawEvents": [
+    {
+      "rawIndex": 347,
+      "timestamp": "2026-12-11 05:33:28.033276+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "Security",
+      "eventMessage": "-[WFActionContentPermissionRequestor initWithAction:] Creating a WFActionContentPermissionRequestor without userInterface. We won't be able to present any prompts, and requests will be denied."
+    },
+    {
+      "rawIndex": 371,
+      "timestamp": "2026-12-11 05:33:28.035225+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "Security",
+      "eventMessage": "-[WFActionContentPermissionRequestor initWithAction:] Creating a WFActionContentPermissionRequestor without userInterface. We won't be able to present any prompts, and requests will be denied."
+    },
+    {
+      "rawIndex": 409,
+      "timestamp": "2026-12-11 05:33:28.041842+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RunningLifecycle",
+      "eventMessage": "Starting shortcut run: <WFWorkflow: 0x7a57449880, name: Notebook QA edd324e7 scoped manual v2, actions: 175>, request: <WFWorkflowRunRequest: 0x7a56dd54a0, runSource: commandline, input: yes, presentationMode: Persistent, output behavior: Implicit (Return the output of the last action run), automationType: (null), allowsHandoff: no, allowsDialogNotifications: yes>"
+    },
+    {
+      "rawIndex": 451,
+      "timestamp": "2026-12-11 05:33:28.073843+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "Dialog",
+      "eventMessage": "-[WFUIPresenter dismissPresentedContentForRunningContext:completionHandler:] Not reaching out to UI for dismissal, this shortcut hasn't presented any UI"
+    },
+    {
+      "rawIndex": 1188,
+      "timestamp": "2026-12-11 05:33:28.527221+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x7a57740500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 1189,
+      "timestamp": "2026-12-11 05:33:28.527338+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "WorkflowExecution",
+      "eventMessage": "-[WFAction runWithInput:userInterface:runningDelegate:variableSource:workQueue:completionHandler:] Action <WFLinkAction: 0x7a57740500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent> started running"
+    },
+    {
+      "rawIndex": 1192,
+      "timestamp": "2026-12-11 05:33:28.527447+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "WorkflowExecution",
+      "eventMessage": "-[WFAction processParameterStates:withInput:skippingHiddenParameters:askForValuesIfNecessary:workQueue:completionHandler:]_block_invoke Action <WFLinkAction: 0x7a57740500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent> finished processing parameter states. Values: <private>"
+    },
+    {
+      "rawIndex": 1388,
+      "timestamp": "2026-12-11 05:34:26.593229+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "WorkflowExecution",
+      "eventMessage": "-[WFAction runWithInput:userInterface:runningDelegate:variableSource:workQueue:completionHandler:]_block_invoke Action <WFLinkAction: 0x7a57740500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent> finished with error {domain: NSCocoaErrorDomain, code: 3072}. Error Domain=NSCocoaErrorDomain Code=3072"
+    },
+    {
+      "rawIndex": 1389,
+      "timestamp": "2026-12-11 05:34:26.594183+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x7a57740500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: true, output: <private>."
+    },
+    {
+      "rawIndex": 1390,
+      "timestamp": "2026-12-11 05:34:26.595076+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "RunningLifecycle",
+      "eventMessage": "Shortcut <private> was cancelled."
+    },
+    {
+      "rawIndex": 1392,
+      "timestamp": "2026-12-11 05:34:26.595634+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "XPCRunner",
+      "eventMessage": "-[WFBackgroundShortcutRunner callWorkflowRunningCompletionBlockWithResult:] Workflow Did Finish: Calling Completion Block"
+    },
+    {
+      "rawIndex": 1394,
+      "timestamp": "2026-12-11 05:34:26.599893+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "Dialog",
+      "eventMessage": "-[WFUIPresenter showDialogRequest:runningContext:completionHandler:]_block_invoke Received dialog response: <private>"
+    },
+    {
+      "rawIndex": 1395,
+      "timestamp": "2026-12-11 05:34:26.600015+0100",
+      "processID": 25320,
+      "subsystem": "com.apple.shortcuts",
+      "category": "Security",
+      "eventMessage": "-[WFAction presentSmartPromptAuthorizationWithConfiguration:userInterface:databaseApprovalResult:contentDestination:completionHandler:]_block_invoke User selected Deny at smart prompt"
+    }
+  ],
+  "rootDecision": "Previous uncertain native attempt now reconciled as terminal cancellation before prepare; keep original failure and do not relabel PASS."
+}
