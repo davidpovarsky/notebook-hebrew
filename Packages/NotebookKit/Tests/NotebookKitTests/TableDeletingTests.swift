@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -207,3 +208,4 @@ final class TableDeletingTests: XCTestCase {
         XCTAssertEqual(h.editor.tableDeletion?.part, .column(1))
     }
 }
+#endif

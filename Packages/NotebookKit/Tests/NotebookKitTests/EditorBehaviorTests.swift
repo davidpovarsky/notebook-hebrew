@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -720,3 +721,4 @@ final class EditorPasteTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: target.folder.appendingPathComponent(".assets/torii.png").path), "the picture was copied")
     }
 }
+#endif

@@ -368,6 +368,7 @@ final class LocationTests: XCTestCase {
         XCTAssertEqual(workspace.locations.map(\.name), ["Library", "iCloud Drive"], "a second answer changes nothing")
     }
 
+    #if os(macOS)
     func testSidebarAddsAFolderDroppedBetweenItsSections() async throws {
         let workspace = try await makeWorkspace()
         let sidebar = SidebarController(workspace: workspace)
@@ -409,6 +410,7 @@ final class LocationTests: XCTestCase {
         XCTAssertTrue((0..<outline.numberOfRows).contains { (outline.item(atRow: $0) as? SidebarEntry)?.sectionKey == workspace.locations.last?.id.uuidString })
         try await settle(workspace)
     }
+    #endif
 
     // MARK: - Never waiting for the disk
 
@@ -434,6 +436,7 @@ final class LocationTests: XCTestCase {
         XCTAssertNotNil(workspace.locations.last?.bookmark, "the bookmark is made off the main thread")
     }
 
+    #if os(macOS)
     /// The sidebar shows a new location's files once, with its linked folders among them: it doesn't read the top
     /// itself before they are known, which would slide Desktop and the app folders in a moment later.
     func testTheSidebarShowsANewLocationOnceWithItsLinkedFolders() async throws {
@@ -451,6 +454,7 @@ final class LocationTests: XCTestCase {
         let rows = (0..<sidebar.outline.numberOfRows).compactMap { (sidebar.outline.item(atRow: $0) as? FileNode)?.name }
         XCTAssertEqual(rows, ["Desktop", "Obsidian", "Papers", "Shortcut"])
     }
+    #endif
 
     /// At launch the locations show by name straight away, and their files with the folders open last time come
     /// together a moment later, so the sidebar fills in once and doesn't grow folder by folder.
@@ -603,6 +607,7 @@ final class LocationTests: XCTestCase {
     }
 }
 
+#if os(macOS)
 /// A drag of files from the Finder, held over the sidebar at a point in the window.
 @MainActor
 private final class FakeDrag: NSObject, @preconcurrency NSDraggingInfo {
@@ -631,3 +636,4 @@ private final class FakeDrag: NSObject, @preconcurrency NSDraggingInfo {
                                 using block: (NSDraggingItem, Int, UnsafeMutablePointer<ObjCBool>) -> Void) {}
     func resetSpringLoading() {}
 }
+#endif

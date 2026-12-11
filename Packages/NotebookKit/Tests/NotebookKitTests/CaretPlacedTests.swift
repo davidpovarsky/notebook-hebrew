@@ -1,3 +1,4 @@
+#if os(macOS)
 import XCTest
 @testable import NotebookKit
 
@@ -31,3 +32,4 @@ final class CaretPlacedTests: XCTestCase {
         XCTAssertFalse(h.editor.caretWasPlaced, "left where the note opened, though Back puts the caret there")
     }
 }
+#endif

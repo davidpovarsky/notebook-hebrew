@@ -10,7 +10,9 @@ final class AppReviewTests: XCTestCase {
     private var library: URL!
     private var draft: URL { library.appendingPathComponent("Draft.md") }
     private var groceries: URL { library.appendingPathComponent("Groceries.md") }
+    #if os(macOS)
     private var window: NSWindow?
+    #endif
     private let calendar: Calendar = {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
@@ -27,7 +29,9 @@ final class AppReviewTests: XCTestCase {
         for key in ["NotebookLibrary", "NotebookLibraryName", "NotebookAsksForReview"] { UserDefaults.standard.removeObject(forKey: key) }
         AppReview.shared.prompt = { false }
         AppReview.shared.delay = 1
+        #if os(macOS)
         window?.close()
+        #endif
         if let library { try? FileManager.default.removeItem(at: library) }
     }
 
@@ -128,6 +132,7 @@ final class AppReviewTests: XCTestCase {
         XCTAssertNil(review.record.askedVersion)
     }
 
+    #if os(macOS)
     // MARK: - The moments
 
     /// The library read, with the editor in a window, as in NewNoteTests; every moment shows the prompt.
@@ -215,4 +220,5 @@ final class AppReviewTests: XCTestCase {
         XCTAssertEqual(prompts, 0)
         await NoteDocument.allWritten()
     }
+    #endif
 }

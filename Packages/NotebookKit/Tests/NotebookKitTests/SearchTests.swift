@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import Synchronization
 import XCTest
 @testable import NotebookKit
@@ -334,6 +336,7 @@ final class SearchTests: XCTestCase {
         XCTAssertLessThanOrEqual(shown.count, 2, "the searches before were dropped: \(shown)")
     }
 
+    #if os(macOS)
     func testANoteOpensAtTheWordsAndHeadingsSearchFound() async throws {
         let lines = (1...80).map { "Line \($0) of the note." }.joined(separator: "\n")
         let url = try write("Long.md", "\(lines)\n## Return flight\nSeat 32A, window.\n\(lines)\n")
@@ -354,6 +357,7 @@ final class SearchTests: XCTestCase {
         let heading = text.range(of: "## Return flight")
         XCTAssertEqual(workspace.editor.textView.selectedRange(), NSRange(location: heading.upperBound, length: 0))
     }
+    #endif
 
     /// ⌘K's commands are found by a few letters, or by other words for them.
     func testCommandsAreFoundLoosely() {

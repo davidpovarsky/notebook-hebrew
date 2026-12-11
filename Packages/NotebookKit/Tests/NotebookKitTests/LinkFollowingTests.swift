@@ -14,8 +14,10 @@ final class LinkFollowingTests: XCTestCase {
     private var draft: URL { papers.appendingPathComponent("Draft.md") }
     private var plan: URL { papers.appendingPathComponent("Plan.md") }
     private var index: URL { library.appendingPathComponent("Index.md") }
+    #if os(macOS)
     private var window: NSWindow?
     private var fileWindows: [NSWindow] = []
+    #endif
 
     private let draftText = "# Draft\n\n![Chart](.assets/chart.png)\n\nSee [[Plan]].\n"
     private let indexText = "[[Papers/Plan|the plan]] and [[Draft]]\n"
@@ -41,13 +43,16 @@ final class LinkFollowingTests: XCTestCase {
         for key in ["NotebookLibrary", "NotebookLibraryName", "NotebookSlowWrites", "expandedFolders", "collapsedSections"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
+        #if os(macOS)
         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }
         window?.close()
         for window in fileWindows { window.close() }
+        #endif
         try? FileManager.default.removeItem(at: library)
         try? FileManager.default.removeItem(at: outside)
     }
 
+    #if os(macOS)
     /// The library read and its index built, with the sidebar and the note in one window, as in the app.
     private func makeWindow() async throws -> (Workspace, UndoManager) {
         let workspace = Workspace()
@@ -66,6 +71,7 @@ final class LinkFollowingTests: XCTestCase {
         try await until("the index was built") { workspace.index.hasBuilt && !workspace.index.isBuilding }
         return (workspace, try XCTUnwrap(window.undoManager))
     }
+    #endif
 
     private func until(_ what: String, seconds: Double = TestRun.patience, _ condition: () -> Bool) async throws {
         let end = Date().addingTimeInterval(seconds)
@@ -98,6 +104,7 @@ final class LinkFollowingTests: XCTestCase {
     private func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path) }
     private var mainThreadWrites: Int { FileOperations.mainThreadWrites.withLock { $0 } }
 
+    #if os(macOS)
     // MARK: - Moving
 
     /// Moved where another note of its name comes first, a note keeps its links: they say which it is now. Undo puts
@@ -163,6 +170,7 @@ final class LinkFollowingTests: XCTestCase {
         XCTAssertEqual(text(index), indexText)
     }
 
+    #endif
     /// A note the index has no text of, as one still in iCloud: read once it has come down, and written when a link in
     /// it changes. Stopped before it began, nothing is.
     func testANoteTheIndexHasntReadIsReadWhenItComes() async throws {
@@ -187,6 +195,7 @@ final class LinkFollowingTests: XCTestCase {
         XCTAssertEqual(Set(following.edits.map(\.note.lastPathComponent)), ["Unread.md", "Draft.md", "Index.md"])
     }
 
+    #if os(macOS)
     // MARK: - Folders
 
     /// A renamed folder takes the links into it along, as short as they can be, and gives them back with Undo.
@@ -384,4 +393,5 @@ final class LinkFollowingTests: XCTestCase {
         XCTAssertEqual(text(outside.appendingPathComponent("Third.md")), "[[Plan.md]]\n")
         XCTAssertEqual(text(outside.appendingPathComponent("Plan.md")), "# Draft\n\n[[Other]]\n")
     }
+    #endif
 }

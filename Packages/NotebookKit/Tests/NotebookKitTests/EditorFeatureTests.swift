@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import XCTest
 @testable import NotebookKit
 
@@ -7,6 +9,7 @@ import XCTest
 final class EditorFeatureTests: XCTestCase {
     private let note = "Intro line\n## Packing\nSome text with [the site](https://example.com) and ==marked words== here."
 
+    #if os(macOS)
     // MARK: - Headings
 
     func testHeadingMarksShowWithAKeyboardAndTheLevelShowsInTheMargin() throws {
@@ -166,6 +169,7 @@ final class EditorFeatureTests: XCTestCase {
         XCTAssertEqual(font?.pointSize, 19)
         XCTAssertTrue(font?.fontName.lowercased().contains("newyork") == true || font?.familyName?.contains("New York") == true, font?.fontName ?? "")
     }
+    #endif
 
     func testDisplayMathsGrowsWithTheText() {
         let settings = NotebookSettings.shared
@@ -177,6 +181,7 @@ final class EditorFeatureTests: XCTestCase {
         XCTAssertEqual(EditorStyle.displayMathSize, (24 * 19 / Typography().size).rounded(), "larger with the text, as inline maths is")
     }
 
+    #if os(macOS)
     func testExportMakesAPDFAndAPicture() async throws {
         let h = EditorHarness(note)
         let pdfData = await NoteExporter.data(for: h.editor, title: "Kyoto trip", as: .pdf)
@@ -187,4 +192,5 @@ final class EditorFeatureTests: XCTestCase {
         let image = try XCTUnwrap(NSBitmapImageRep(data: png))
         XCTAssertGreaterThan(image.pixelsHigh, 200)
     }
+    #endif
 }

@@ -10,7 +10,9 @@ final class NewNoteIntentTests: XCTestCase {
     private var papers: URL { library.appendingPathComponent("Papers") }
     private var inbox: URL { library.appendingPathComponent("Inbox") }
     private var draft: URL { papers.appendingPathComponent("Draft.md") }
+    #if os(macOS)
     private var window: NSWindow?
+    #endif
 
     override func setUp() async throws {
         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-intent-\(UUID().uuidString)").standardizedFileURL
@@ -26,7 +28,9 @@ final class NewNoteIntentTests: XCTestCase {
         for key in ["NotebookLibrary", "NotebookLibraryName", "NotebookWelcome", "NotebookSlowFolders", "expandedFolders", "collapsedSections"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
+        #if os(macOS)
         window?.close()
+        #endif
         try? FileManager.default.removeItem(at: library)
     }
 
@@ -34,9 +38,11 @@ final class NewNoteIntentTests: XCTestCase {
     /// starts the app.
     private func makeWorkspace() -> Workspace {
         let workspace = Workspace()
+        #if os(macOS)
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
         self.window = window
         window.contentView = workspace.editor.view
+        #endif
         return workspace
     }
 

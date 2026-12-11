@@ -1,6 +1,10 @@
 import Foundation
 import XCTest
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import NotesSyncKit
 import NotesRichImport
 @testable import NotebookKit
@@ -17,10 +21,18 @@ final class RichNotesImportTests: XCTestCase {
     @MainActor func testNativeInlineRendering() throws {
         var style=RichMarkdownStyle(); style.fontSize=31; style.foreground="ff0000"; style.direction="rtl"; style.background="d9264826"
         let raw=style.wrap("שלום")
+        #if os(macOS)
         let shown=InlineRenderer.render(raw,font:.systemFont(ofSize:17),color:.labelColor)
+        #else
+        let shown=InlineRenderer.render(raw,font:.systemFont(ofSize:17),color:.label)
+        #endif
         XCTAssertEqual(shown.string,"שלום")
         XCTAssertEqual((shown.attribute(.font,at:0,effectiveRange:nil) as? NSFont)?.pointSize,31)
+        #if os(macOS)
         XCTAssertEqual((shown.attribute(.foregroundColor,at:0,effectiveRange:nil) as? NSColor)?.usingColorSpace(.deviceRGB)?.redComponent,1)
+        #else
+        XCTAssertEqual((shown.attribute(.foregroundColor,at:0,effectiveRange:nil) as? NSColor)?.rgba.red,1)
+        #endif
         XCTAssertNotNil(shown.attribute(.backgroundColor,at:0,effectiveRange:nil))
         XCTAssertEqual((shown.attribute(.paragraphStyle,at:0,effectiveRange:nil) as? NSParagraphStyle)?.baseWritingDirection,.rightToLeft)
     }

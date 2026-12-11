@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import XCTest
 @testable import NotebookKit
 
@@ -6,6 +8,7 @@ import XCTest
 /// note, and the rest its text. Pasted in the title, more than a line goes on into the note.
 @MainActor
 final class PastedNoteTests: XCTestCase {
+    #if os(macOS)
     override func setUp() {
         // Pasting in the tests goes through a pasteboard of their own, never the clipboard of whoever runs them.
         UserDefaults.standard.set("notebook-paste-test-\(UUID().uuidString)", forKey: "NotebookPasteboard")
@@ -28,6 +31,7 @@ final class PastedNoteTests: XCTestCase {
         h.settle()
         return h
     }
+    #endif
 
     // MARK: - Reading a document
 
@@ -62,6 +66,7 @@ final class PastedNoteTests: XCTestCase {
         XCTAssertEqual(PastedNote(forTitle: "\n\n"), PastedNote(title: "", text: ""))
     }
 
+    #if os(macOS)
     // MARK: - In the text
 
     func testADocumentPastedInANewNoteNamesIt() {
@@ -177,4 +182,5 @@ final class PastedNoteTests: XCTestCase {
         field.undoManager?.undo()
         XCTAssertEqual(h.editor.titleText, "", "Undo takes it back")
     }
+    #endif
 }

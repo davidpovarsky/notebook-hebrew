@@ -8,7 +8,9 @@ import XCTest
 final class FileOrderTests: XCTestCase {
     private var base: URL!
     private var notes: URL { base.appendingPathComponent("Notes") }
+    #if os(macOS)
     private var window: NSWindow!
+    #endif
     private var orders: FileOrders { NotebookSettings.shared.fileOrders }
 
     override func setUp() async throws {
@@ -26,7 +28,9 @@ final class FileOrderTests: XCTestCase {
         for key in ["NotebookLibrary", "NotebookLibraryName", "NotebookICloudDrive", "expandedFolders", "collapsedSections", "fileOrder"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
+        #if os(macOS)
         window?.close()
+        #endif
         try? FileManager.default.removeItem(at: base)
     }
 
@@ -136,6 +140,7 @@ final class FileOrderTests: XCTestCase {
         XCTAssertNil(RowChanges(from: Array(0..<10), to: Array((0..<10).reversed()), limit: 5), "too many to animate")
     }
 
+    #if os(macOS)
     // MARK: - The sidebar
 
     private func makeSidebar(height: CGFloat = 600) async throws -> (Workspace, SidebarController) {
@@ -152,6 +157,7 @@ final class FileOrderTests: XCTestCase {
         window.layoutIfNeeded()
         return (workspace, sidebar)
     }
+    #endif
 
     private func until(_ what: String, seconds: Double = TestRun.patience, _ condition: () -> Bool) async throws {
         let end = Date().addingTimeInterval(seconds)
@@ -174,6 +180,7 @@ final class FileOrderTests: XCTestCase {
         }
     }
 
+    #if os(macOS)
     private func names(_ sidebar: SidebarController) -> [String] {
         (0..<sidebar.outline.numberOfRows).compactMap { (sidebar.outline.item(atRow: $0) as? FileNode)?.name }
     }
@@ -304,6 +311,7 @@ final class FileOrderTests: XCTestCase {
         XCTAssertEqual(names(sidebar).last, "Archive")
     }
 
+    #endif
     /// The same for a folder iCloud Drive links in (Desktop): its date is in the location's top.
     func testALinkedFoldersDateFollowsToo() async throws {
         let desktop = base.appendingPathComponent("Desktop")
@@ -328,6 +336,7 @@ final class FileOrderTests: XCTestCase {
         try await write(into: desktop, until: "Desktop's new date read") { (node.modified?.timeIntervalSinceNow ?? -100) > -60 }
     }
 
+    #if os(macOS)
     /// Choosing another order sorts the open folders again, keeping the same rows and the selection.
     func testChoosingAnotherOrderSortsTheOpenFolders() async throws {
         try note("Banana", edited: 10, made: 300)
@@ -343,4 +352,5 @@ final class FileOrderTests: XCTestCase {
         XCTAssertEqual(names(sidebar), ["Notes", "Apple", "Cherry", "Banana"])
         XCTAssertEqual(selectedName(sidebar), "Cherry")
     }
+    #endif
 }

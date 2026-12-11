@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import PencilKit
 import XCTest
 @testable import NotebookKit
@@ -13,6 +15,7 @@ final class DrawingTests: XCTestCase {
         return PKStroke(ink: PKInk(.pen, color: .black), path: PKStrokePath(controlPoints: path, creationDate: Date()))
     }
 
+    #if os(macOS)
     private func drawings(in h: EditorHarness) -> [URL] {
         h.editor.drawingObjects().map(\.picture)
     }
@@ -58,11 +61,13 @@ final class DrawingTests: XCTestCase {
         XCTAssertTrue(drawings(in: h).isEmpty)
         guard case .image = try XCTUnwrap(h.editor.layoutManager.object(at: 0)).kind else { return XCTFail("a picture") }
     }
+    #endif
 
     func testStrokesGoWhereTheirPictureGoes() {
         XCTAssertEqual(FileOperations.withDrawingStrokes(["a.png", "b.jpg", "c d.PNG"]), ["a.png", "b.jpg", "c d.PNG", "a.drawing", "c d.drawing"])
     }
 
+    #if os(macOS)
     // MARK: - A new drawing
 
     func testANewDrawingGoesBelowTheCaretsLineWithoutSplittingIt() throws {
@@ -475,4 +480,5 @@ final class DrawingTests: XCTestCase {
         XCTAssertTrue(DrawingFile.isDrawing(copy), "the strokes came along")
         XCTAssertEqual(DrawingFile.read(picture: copy)?.drawing.strokes.count, 1)
     }
+    #endif
 }

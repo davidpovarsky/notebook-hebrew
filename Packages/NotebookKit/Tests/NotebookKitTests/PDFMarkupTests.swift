@@ -1,4 +1,9 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
+import CoreText
 import PDFKit
 import PencilKit
 import XCTest
@@ -11,7 +16,9 @@ final class PDFMarkupTests: XCTestCase {
 
     override func setUp() {
         super.setUp()
+        #if os(macOS)
         _ = NSApplication.shared
+        #endif
         folder = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-pdf-\(UUID().uuidString)", isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     }
@@ -80,7 +87,9 @@ final class PDFMarkupTests: XCTestCase {
         XCTAssertEqual(saved.first?.quadrilaterals.count, 4)
         XCTAssertEqual(try XCTUnwrap(saved.first?.bounds.midY), selection.bounds(for: page).midY, accuracy: 0.5, "on the line selected")
         let data = try Data(contentsOf: url)
+        #if os(macOS)
         XCTAssertNil(data.range(of: Data(NSFullUserName().utf8)), "not signed with the Mac's owner's name")
+        #endif
 
         // Another colour, then gone.
         let read = try XCTUnwrap(saved.first)
@@ -90,6 +99,7 @@ final class PDFMarkupTests: XCTestCase {
         XCTAssertTrue(highlights(in: url).isEmpty)
     }
 
+    #if os(macOS)
     func testHighlightingSelectedTextShowsAtOnceAndUndoTakesItBack() throws {
         let url = makePDF()
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 700, height: 900), styleMask: [.titled], backing: .buffered, defer: false)
@@ -180,6 +190,7 @@ final class PDFMarkupTests: XCTestCase {
         waitForWrites()
         XCTAssertTrue(highlights(in: url).isEmpty)
     }
+    #endif
 
     // MARK: - Drawing
 
@@ -196,9 +207,12 @@ final class PDFMarkupTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(found.first?.drawing.bounds.midX), drawing.bounds.midX, accuracy: 0.5)
         let data = try Data(contentsOf: url)
         XCTAssertNil(data.range(of: Data("/Fm1".utf8)), "drawn without a transparency layer, which other apps show empty")
+        #if os(macOS)
         XCTAssertNil(data.range(of: Data(NSFullUserName().utf8)))
+        #endif
     }
 
+    #if os(macOS)
     func testShiftDrawsAStraightLine() {
         let points = [CGPoint(x: 10, y: 50), CGPoint(x: 60, y: 58), CGPoint(x: 120, y: 47), CGPoint(x: 200, y: 52)].map {
             PKStrokePoint(location: $0, timeOffset: 0, size: CGSize(width: 3, height: 3), opacity: 1, force: 1, azimuth: 0, altitude: .pi / 2)
@@ -306,4 +320,5 @@ final class PDFMarkupTests: XCTestCase {
         RunLoop.main.run(until: Date().addingTimeInterval(0.2))
         XCTAssertTrue(view.canvases.isEmpty)
     }
+    #endif
 }

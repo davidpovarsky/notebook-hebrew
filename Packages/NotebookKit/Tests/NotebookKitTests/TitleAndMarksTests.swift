@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -179,3 +180,4 @@ final class TitleAndMarksTests: XCTestCase {
         XCTAssertEqual(h.visibleText(in: NSRange(location: 0, length: (h.text as NSString).length)), "Some bold and")
     }
 }
+#endif

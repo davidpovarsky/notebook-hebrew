@@ -1,6 +1,7 @@
 import SwiftUI
 import XCTest
 @testable import NotebookKit
+#if os(macOS)
 
 /// Version history in the app: a note's earlier versions go where Notebook renames or moves it, and back with Undo, and
 /// stay where they are when it goes to the Trash, for Undo and Put Back to find.
@@ -395,6 +396,7 @@ final class VersionHistoryTests: XCTestCase {
         XCTAssertEqual(own.count, 1)
     }
 }
+#endif
 
 /// When a note's text is kept as a version (#119): as it was when you start changing it, now and then while you
 /// write, when you stop, and both texts before a change from elsewhere is merged in or a conflict is settled.
