@@ -1,5 +1,9 @@
 # Actual native results and remaining route failure
 
+## Latest native discovery update — 2026-12-11 03:40 UTC
+
+Discovery04 recreated the existing manual175 editor normally and observed the correctly bound checkpoint field plus all 14 live native enum choices. No workflow or AppIntent was run. See [the complete result and retained failure history](DISCOVERY04-RESULT.md). The earlier Discovery03 observations below remain preserved as history.
+
 ## Native WebArchive export
 
 The first actual execution of `Notebook QA edd324e7 WebArchive bytes v1` completed on Mac1 at 2026-12-11 02:52:09–02:52:11 UTC. Root dispatched job `job_c63a730412a2` once. The approved namespace-only runner14f09f01 recorded one native dispatch, exit0, 1.321 seconds of native execution and a3.439-second whole envelope. This follows the separately preserved native-run01 pre-dispatch timeout, which had zero dispatches.
