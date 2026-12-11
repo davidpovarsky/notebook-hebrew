@@ -1,0 +1,156 @@
+{
+  "schema": "NotebookIOSQAPhasePlan.v1",
+  "state": "PREPARED_NOT_ADMITTED_NOT_RUN",
+  "owner": "/root/asana_quality_storage",
+  "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "sourceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+  "sourceManifest": "inputs/SOURCE-f0b1de97.json",
+  "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "sourceInputCount": 710,
+  "sourceMismatchCountAtPreparation": 0,
+  "appLockSHA256": "b72ff2f3099c6b4b8ace60565deaa68753fa6a30a8449c8c474a549f9ca56732",
+  "toolchain": "Xcode 27.0\nBuild version 27A266a",
+  "sdk": "iphonesimulator27.0",
+  "cachePlan": {
+    "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+    "workspace_lock_key": "0a88dbf37cccf3e4ac500c5a.workspace.lock",
+    "project": "Notebook",
+    "profile": "ios-simulator-sync-quality-3ffe18bd",
+    "job_key": "8e53126f8ff60a0ba4da64cf",
+    "package_key": "7395facf8adaf75d2e6598e8",
+    "derived": "/Users/m1/caches/managed/derived/8e53126f8ff60a0ba4da64cf",
+    "sources": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf",
+    "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8"
+  },
+  "pins": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+      "state": {
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "version": "1.0.4"
+      }
+    },
+    {
+      "identity": "elk-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/elk-swift",
+      "state": {
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "version": "1.0.2"
+      }
+    },
+    {
+      "identity": "itorahshortcutskit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+      "state": {
+        "revision": "927141c25475f99a0f2a5e1b4e2318005bc99fa1"
+      }
+    },
+    {
+      "identity": "swiftmath",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/mgriebling/SwiftMath",
+      "state": {
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "version": "1.7.3"
+      }
+    },
+    {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup.git",
+      "state": {
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "version": "2.14.4"
+      }
+    }
+  ],
+  "ownRAMForecastBytes": 3221225472,
+  "operatingMarginBytes": 1073741824,
+  "rootAllocationConfirmed": false,
+  "originalAcceptanceAssertionsRetained": true,
+  "productOrVersionChanges": false,
+  "normalSimulatorSigning": true,
+  "distributionSigning": false,
+  "upload": false,
+  "phase": "bft",
+  "controllerFile": "bft_recovery.py",
+  "wallSeconds": 1800,
+  "closureReserveSeconds": 180,
+  "buildCommandLimitSeconds": 1500,
+  "newDiskEstimateBytes": 3221225472,
+  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01",
+  "originalControllerSHA256": "b9ec0a0ff7f6107bb87e7399da2eec3bff7a5c19d7184650267edc292054cf14",
+  "dependencyReuse": {
+    "scope": "Only five pinned clean Git checkouts and their ten self-contained bare repositories; 15 directories, 67,784,704 allocated bytes. All 1743 byte/mode entries imported and connected. No foreign object dependency, peer workspace state or compiled artifacts.",
+    "stagingNotPerformed": false,
+    "requiresOwnerReconciliation": false,
+    "sourcePacketSHA256": "a43ec6ec3db11c1319426292cdd47c072fc1e9802953b4a11f183815b5da2ce3",
+    "cacheReadyReceipt": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-cache-import-01/IMPORT-RESULT.json",
+    "cacheReadySHA256": "37b3e4f7458d6973d431847936728ca9e83dc81255ef5fe9b6d54f1a59b228c3",
+    "stagePhysicalClosureReceipt": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-cache-import-01/STAGE-PHYSICAL-CLOSURE.json",
+    "stagePhysicalClosureSHA256": "802e56410bac0d156c00a0b4c234642d616b64c1f3a60cf0ba2907a896e56200",
+    "retainedAllocatedBlockAccountingBytes": 121503744
+  },
+  "diskBasis": {
+    "historicalDerivedKiB": 1944592,
+    "historicalProductsKiB": 459844,
+    "selectedDependencyDirectoryCount": 15,
+    "selectedDependencyAllocatedBytes": 67784704,
+    "estimateIncludes": "Original derived footprint, only exact five dependency pins (15 directories), independent local product preservation, receipts and growth allowance. Same-volume APFS clone where verified; 3 GiB forecast is not an enforced allocation."
+  },
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+    "--project",
+    "Notebook",
+    "--profile",
+    "ios-simulator-sync-quality-3ffe18bd",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "--need-gib",
+    "3",
+    "--margin-gib",
+    "1",
+    "--",
+    "-project",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj",
+    "-scheme",
+    "NotebookUITests",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/result.xcresult",
+    "-showBuildTimingSummary",
+    "build-for-testing"
+  ],
+  "hostID": "host_4b47bdb65d00e49d",
+  "hostLabel": "Mac1",
+  "managedToolFiles": [
+    {
+      "path": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "bytes": 33379
+    },
+    {
+      "path": "/Users/m1/.local/bin/mac-storage",
+      "sha256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+      "bytes": 120
+    }
+  ],
+  "controllerSHA256": "1353586e662e022b3f2ad8fe0174f2802a78ad15da11bd9d51282aadf2d98ce5",
+  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+}
