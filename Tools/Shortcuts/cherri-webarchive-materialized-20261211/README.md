@@ -1,6 +1,6 @@
 # Sync174 production-source candidate — 2026-12-11
 
-Status: source prepared for review. Compilation, signing, native import, native execution, iCloud sharing and catalog selection have not run for this candidate.
+Status: the reviewed source compiled once with full graph equality and signed once successfully. The signed artifact is NOT_ELIGIBLE_FOR_CATALOG_PENDING_NAME_BINDING: the prepared .signed output basename was also sent to the original signing service as the shortcut name. The compiled workflow name remains Notebook Notes Sync; the signed artifact has only AEA1-header verification and its native import name is unobserved. See SIGNING-QUALIFICATION.json. No repeat signing, native import/execution, iCloud sharing or catalog selection has occurred.
 
 ## Purpose and exact change
 
