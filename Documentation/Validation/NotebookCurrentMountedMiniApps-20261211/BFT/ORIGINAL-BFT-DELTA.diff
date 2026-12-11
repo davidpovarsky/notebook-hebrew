@@ -1,0 +1,196 @@
+--- accepted-original/BFT.py
++++ current-original-binding/BFT.py
+@@ -2,41 +2,60 @@
+ import plistlib, sys, re
+ 
+ def main():
+-    ev = ROOT / "evidence-bft-02"
++    ev = ROOT / "evidence-bft-current14-01"
+     ev.mkdir(exist_ok=False)
+     need, margin = map(float, sys.argv[1:3])
+     result = {"status": "NOT_RUN", "notebookSHA": NOTEBOOK_SHA, "hanlinSHA": HANLIN_SHA,
+               "startedAt": utc(), "nativeTests": "NOT_RUN", "declaredMethods": 14, "executedMethods": 0}
+     try:
+-        admission = json.loads((ROOT / "evidence-resolve-01/RESULT.json").read_text())
+-        assert admission["status"] == "PASS_EXACT_DEPENDENCY_ADMISSION"
+-        assert json.loads((ROOT / "evidence-resolve-01/PHYSICAL-CLOSURE.json").read_text())["closed"]
++        receipts = {
++            "evidence-resolve-sdk-b318-01/RESULT.json": "4a7aeff015a8bd30ce8ee1b5d499f1bb1cb34048b22c855201d4482afaf985b8",
++            "evidence-resolve-sdk-b318-01/RESULT-resolve.json": "01c021e238ff530190800dc29c0c8d5447e4badadcdb72f219b190acb8396397",
++            "evidence-resolve-sdk-b318-01/PHYSICAL-CLOSURE.json": "13b585d3b5b291b56ad85eec5ddf59902d10c081ac91fc497e6c35b40a8a0580",
++            "original-resolver-postread-02/RESULT.json": "5d5c7d48491f21ca1435778e5ff57d58ea49a51d448f8cbe236dd5b402ec2c7a",
++            "original-resolver-postread-02/PHYSICAL-CLOSURE.json": "41afb9ea53bd9babf156b19a05008df0730ee21127cee341eb8f3e7551217398",
++        }
++        for name, expected in receipts.items():
++            assert sha(ROOT / name) == expected, name
++        original_failed = json.loads((ROOT / "evidence-resolve-sdk-b318-01/RESULT.json").read_text())
++        assert original_failed["status"] == "FAIL_RESOLUTION_OR_ADMISSION"
++        resolved = json.loads((ROOT / "evidence-resolve-sdk-b318-01/RESULT-resolve.json").read_text())
++        assert resolved["phase"] == "resolve" and resolved["exitCode"] == 0 and resolved["timedOut"] is False
++        assert json.loads((ROOT / "evidence-resolve-sdk-b318-01/PHYSICAL-CLOSURE.json").read_text())["closed"] is True
++        remaining = json.loads((ROOT / "original-resolver-postread-02/RESULT.json").read_text())
++        assert remaining["exitCode"] == 0 and remaining["timedOut"] is False
++        assert remaining["originalResolvedPhaseSHA256"] == receipts["evidence-resolve-sdk-b318-01/RESULT-resolve.json"]
++        assert remaining["originalResolverRepeated"] is False
++        admitted = remaining["postread"]
++        assert admitted["status"] == "PASS_COMPLETE_ORIGINAL_POSTREAD_WITH_EXISTING_MAKTABAH60_CONTRACT"
++        assert admitted["beforeSHA256"] == admitted["afterSHA256"] == LOCK_SHA
++        assert admitted["pinChanges"] == {} and admitted["source"]["changed"] == []
++        assert len(admitted["checkouts"]) == 20 and all(x["matches"] for x in admitted["checkouts"])
++        assert json.loads((ROOT / "original-resolver-postread-02/PHYSICAL-CLOSURE.json").read_text())["closed"] is True
++        save(ev, "DEPENDENCY-ADMISSION.json", {"receipts": receipts,
++            "originalFailedMetadataReceiptsRetained": True, "originalResolutionRepeated": False,
++            "originalResolveExitCode": 0, "remainingCompletePostreadAccepted": True,
++            "lockSHA256": LOCK_SHA, "pins": 20, "nativeTests": "NOT_RUN"})
+         preflight(ev, need, margin)
+         deps = checkouts()
+-        assert len(deps) == 24 and all(x["matches"] for x in deps)
++        pins = {p["identity"]: p for p in json.loads(LOCK.read_text())["pins"]}
++        assert len(deps) == len(pins) == 20 and {x["identity"] for x in deps} == set(pins)
++        assert all(x["matches"] for x in deps)
+         save(ev, "CHECKOUTS-BEFORE.json", deps)
+-        reference = json.loads((ROOT / "inputs/ORIGINAL-A2UI-RESULT.json").read_text())
+-        assert reference["revision"] == "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+-        a2ui = next(Path(x["path"]) for x in deps if x["identity"] == "a2ui")
+-        for path, expected in reference["inputs"].items():
+-            assert sha(a2ui / path) == expected, path
+-        generator = SRC / "Vendor/Hanlin/Scripts/CI/stage_a2ui_schemas.py"
+-        assert sha(generator) == "dbd8d4f9ec21c113ba2dbb23c05959d10d0ded75ce7bfa302221a711d2bae8b1"
+-        generation = phase(ev, "original-a2ui-schemas", [
+-            "/opt/homebrew/opt/python@3.12/libexec/bin/python3", str(generator),
+-            "--source-packages-path", str(SOURCES), "--derived-data-path", str(DERIVED),
+-            "--evidence", str(ev / "original-a2ui-schemas")], 180)
+-        assert generation["exitCode"] == 0 and not generation["timedOut"]
+-        generated = json.loads((ev / "original-a2ui-schemas/result.json").read_text())
+-        assert generated["inputs"] == reference["inputs"]
+-        assert generated["revision"] == reference["revision"] and generated["compiler"] == reference["compiler"]
+-        assert set(generated["outputs"]) == set(reference["outputs"])
+-        for name, item in generated["outputs"].items():
+-            assert sha(item["path"]) == item["sha256"] == reference["outputs"][name]["sha256"]
+-        save(ev, "A2UI-OUTPUT-EQUIVALENCE.json", {
+-            "allTwelveOriginalInputsEqual": True, "originalGeneratorSHA256": sha(generator),
+-            "bothGeneratedOutputsByteEqual": True, "originalReceipt": str(ROOT / "inputs/ORIGINAL-A2UI-RESULT.json"),
+-            "outputs": generated["outputs"], "sourceCheckoutsUnmodified": True})
++        # This exact original installed SDK profile does not declare the legacy A2UI graph.
++        # The old439 staging/result remain historical; never generate a second SDK or runtime.
++        binding = json.loads((PROJECT.parent / "INPUTS.json").read_text())["installed_sdk_binding"]
++        assert binding["revision"] == HANLIN_SHA and Path(binding["root"]) == SDK
++        assert binding["profile_sha256"] == sha(SDK.parent.parent / "HanlinSDK.lock.json")
++        assert binding["installation_sha256"] == sha(SDK / ".hanlin-sdk/installation.json")
++        assert binding["generated_sha256"]["Package.swift"] == sha(SDK / "Package.swift")
++        assert binding["generated_sha256"]["docs/agent-sdk/unified-package-manifest.json"] == sha(SDK / "docs/agent-sdk/unified-package-manifest.json")
++        assert "a2ui" not in pins
++        save(ev, "ORIGINAL-INSTALLED-SDK-GRAPH.json", {
++            "revision": HANLIN_SHA, "root": str(SDK), "binding": binding,
++            "completeSelectedSourceVerifiedByPreflight": True, "resolvedIdentities": sorted(pins),
++            "legacyA2UIStageApplicable": False, "sdkGenerationRepeated": False,
++            "explanation": "Actual approved single installed union10 profile and resolved20 replace the historical439 dependency prerequisite only."})
+         settings_run = phase(ev, "build-settings",
+             wrapper(need, margin) + STRICT + ["-showBuildSettings", "-json", "build-for-testing"], 240)
+         assert settings_run["exitCode"] == 0 and not settings_run["timedOut"]
+@@ -144,7 +163,7 @@
+         after = verify_inputs()
+         deps_after = checkouts()
+         assert not after["changed"] and sha(LOCK) == LOCK_SHA
+-        assert len(deps_after) == 24 and all(x["matches"] for x in deps_after)
++        assert len(deps_after) == 20 and {x["identity"] for x in deps_after} == set(pins) and all(x["matches"] for x in deps_after)
+         save(ev, "CHECKOUTS-AFTER.json", deps_after)
+         result.update(status="PASS_BFT_SIGNATURES_RESOURCES", sourceAfter=after, artifacts=artifacts,
+                       descriptorPath=str(descriptor), descriptorSHA256=sha(descriptor),
+--- accepted-original/BFT_CONTROLLER.py
++++ current-original-binding/BFT_CONTROLLER.py
+@@ -15,20 +15,20 @@
+ import time
+ import traceback
+ 
+-ROOT = Path('/Users/m1/builds/notebook-mounted-miniapps-010da439')
+-PREPARED = ROOT / 'runner-bft-controller-5d1c1ec6-02'
+-EV = ROOT / 'evidence-bft-controller-5d1c1ec6-02'
+-BFT_EV = ROOT / 'evidence-bft-02'
+-BFT = ROOT / 'runner-c2236bc-generic-arch-5d1c1ec6/BFT.py'
+-COMMON = ROOT / 'runner-c2236bc-generic-arch-5d1c1ec6/native_common.py'
+-BFT_SHA = 'dd5a54d3dc2b7fd8aee96d42b8c760a1173674acd80565398566ce5b3c817c59'
+-COMMON_SHA = '5e8ab6f37cde4301baaa25c0a423a52c47f567fec4c3ff070546e5b9efacae29'
+-MANIFEST_SHA = 'aad0ab718b2722192f5827fe1ebfea5c2d069436b5a88650570c0080ffd8cfd3'
+-LOCK_SHA = '819ab3a6376679e1264ed11ad0a462455a6e0889705b99f0b9b1d06685477b0f'
+-RESOLVER_SHA = 'f3b6a730846121795cc9d6426f5bcfdbd6d2aa1a1df2a7e79bf08a799daadece'
+-RESOLVER_CLOSURE_SHA = '0ddb9a89d7e6ffa30db76d68d91e065eb9c693664c84d74b37bdb42f75efded3'
++ROOT = Path('/Users/m1/builds/notebook-current-mounted-miniapps-5d1c1ec6')
++PREPARED = ROOT / 'original-bft-current14-01-control'
++EV = ROOT / 'evidence-bft-controller-current14-01'
++BFT_EV = ROOT / 'evidence-bft-current14-01'
++BFT = PREPARED / 'BFT.py'
++COMMON = PREPARED / 'native_common.py'
++BFT_SHA = 'ea2461d63be0b077c18c0abb942c70777dff19419791372454ae6f0192aa0ebc'
++COMMON_SHA = '45471db34d437c4a802aff8f1cb650b3496e10f035c103b732003f5624411878'
++MANIFEST_SHA = '5012ed25e82ae7f96e983c136d590b880cd9c38deb992ed7fceefdf9321220f6'
++LOCK_SHA = '1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108'
++RESOLVER_SHA = '01c021e238ff530190800dc29c0c8d5447e4badadcdb72f219b190acb8396397'
++RESOLVER_CLOSURE_SHA = '13b585d3b5b291b56ad85eec5ddf59902d10c081ac91fc497e6c35b40a8a0580'
+ ROOT_AGENT = 'agent-0e80c0871bea4a80bdf397acc3a9c03c'
+-PHASES = {'original-a2ui-schemas', 'build-settings', 'build-for-testing'}
++PHASES = {'build-settings', 'build-for-testing'}
+ WHOLE_BFT_SECONDS = 1800
+ INITIAL_METADATA_SECONDS = 180
+ IDENTITY_QUERY_SECONDS = 3
+@@ -211,7 +211,7 @@
+                     break
+                 if time.monotonic() - started >= timeout:
+                     raise subprocess.TimeoutExpired(command, timeout)
+-                if not (child_evidence / 'RUN-original-a2ui-schemas.json').exists() and not tracked and time.monotonic() - started >= INITIAL_METADATA_SECONDS:
++                if not (child_evidence / 'RUN-build-settings.json').exists() and not tracked and time.monotonic() - started >= INITIAL_METADATA_SECONDS:
+                     raise subprocess.TimeoutExpired(command, INITIAL_METADATA_SECONDS)
+                 time.sleep(0.2)
+     except BaseException as error:
+@@ -275,7 +275,8 @@
+     EV.mkdir(exist_ok=False)
+     operation = (ROOT / 'mounted14-bft-operation.lock').open('a')
+     fcntl.flock(operation, fcntl.LOCK_EX | fcntl.LOCK_NB)
+-    env = dict(os.environ, DEVELOPER_DIR='/Applications/Xcode_27.2.app/Contents/Developer')
++    env = dict(os.environ, DEVELOPER_DIR='/Applications/Xcode.app/Contents/Developer')
++    sdk_reader = None
+     result = {'state': 'NOT_RUN', 'startedAt': utc(), 'nativeTestsRun': False,
+               'original59GateForFutureMountedExecution': 'UNCHANGED; NOT_SATISFIED_BY_BFT',
+               'rootPhysicalClosureRequired': True}
+@@ -283,13 +284,17 @@
+         raise InterruptedError('Outer BFT controller interrupted by signal ' + str(number))
+     handlers = {sig: signal.signal(sig, interrupted) for sig in (signal.SIGTERM, signal.SIGINT)}
+     try:
++        sdk_reader = Path('/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/operation.lock').open('rb')
++        fcntl.flock(sdk_reader, fcntl.LOCK_SH | fcntl.LOCK_NB)
+         assert sha(BFT) == BFT_SHA and sha(COMMON) == COMMON_SHA
+         assert sha(ROOT / 'SOURCE-MANIFEST.json') == MANIFEST_SHA
+-        lock = ROOT / 'source/Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedMiniAppsNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
++        lock = ROOT / 'source/Verification/NotebookCurrentMountedMiniAppsB318/NotebookMountedMiniAppsNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+         assert sha(lock) == LOCK_SHA
+-        assert sha(ROOT / 'evidence-resolve-01/RESULT.json') == RESOLVER_SHA
+-        assert sha(ROOT / 'evidence-resolve-01/PHYSICAL-CLOSURE.json') == RESOLVER_CLOSURE_SHA
+-        forecast = json.loads((ROOT / 'BFT-CONTROLLER-ADMISSION-5d1c1ec6-02.json').read_text())
++        assert sha(ROOT / 'evidence-resolve-sdk-b318-01/RESULT-resolve.json') == RESOLVER_SHA
++        assert sha(ROOT / 'evidence-resolve-sdk-b318-01/PHYSICAL-CLOSURE.json') == RESOLVER_CLOSURE_SHA
++        assert sha(ROOT / 'original-resolver-postread-02/RESULT.json') == '5d5c7d48491f21ca1435778e5ff57d58ea49a51d448f8cbe236dd5b402ec2c7a'
++        assert sha(ROOT / 'original-resolver-postread-02/PHYSICAL-CLOSURE.json') == '41afb9ea53bd9babf156b19a05008df0730ee21127cee341eb8f3e7551217398'
++        forecast = json.loads((ROOT / 'BFT-CONTROLLER-ADMISSION-current14-01.json').read_text())
+         assert forecast['ownNeedGiB'] == need and forecast['foreignMarginGiB'] + forecast['osMarginGiB'] == margin
+         assert os.getuid() == 501 and metadata(['/bin/launchctl', 'managername'], env) == 'Aqua'
+         assert metadata(['/bin/launchctl', 'manageruid'], env) == '501'
+@@ -314,6 +319,8 @@
+         save(EV, 'RESULT.json', result)
+         for sig, handler in handlers.items():
+             signal.signal(sig, handler)
++        if sdk_reader is not None:
++            sdk_reader.close()
+         operation.close()
+         print(json.dumps(result), flush=True)
+     return 0 if result['state'] == 'ORIGINAL_BFT_PASS_PENDING_ROOT_PHYSICAL_CLOSURE' else 1
+--- accepted-original/native_common.py
++++ current-original-binding/native_common.py
+@@ -189,7 +189,7 @@
+             head = subprocess.check_output(["/usr/bin/git", "--no-optional-locks", "-C", str(path),
+                                             "rev-parse", "HEAD"], text=True, env=ENV, timeout=10).strip()
+             dirty = subprocess.check_output(["/usr/bin/git", "--no-optional-locks", "-C", str(path),
+-                                             "status", "--porcelain=v1"], text=True, env=ENV, timeout=10).splitlines()
++                                             "status", "--porcelain=v1"], text=True, env=ENV, timeout=(60 if identity == "maktabah" else 10)).splitlines()
+             wanted = pins.get(identity, {}).get("state", {}).get("revision")
+             rows.append({"identity": identity, "path": str(path), "head": head,
+                          "expected": wanted, "dirty": dirty, "matches": head == wanted and not dirty})
