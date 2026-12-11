@@ -1,0 +1,99 @@
+{
+  "binaryTargets": [],
+  "checkoutMode": "sparse",
+  "filesystemPackages": [],
+  "generatedSHA256": {
+    "Package.swift": "dba5c82a56644ee3bd2974dd9bbeb3e0652879acbe513000b6c65ed087deacf3",
+    "docs/agent-sdk/unified-package-manifest.json": "09090e8bee59f33df57d541dab2df43acb5f8cdcd0652d605e3a3710d73e9647"
+  },
+  "hostRelativePath": "Vendor/HanlinSDK",
+  "managedNativeTargets": [],
+  "packageName": "HanlinSDK",
+  "products": [
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinAgentCore",
+    "HanlinHostContracts",
+    "HanlinPlatformContracts"
+  ],
+  "repository": "https://github.com/davidpovarsky/hanlin-ai.git",
+  "revision": "26c0541c1504760f64ffed58d8a1dbc3bff033ef",
+  "schemaVersion": 1,
+  "sourcePaths": [
+    "Packages/HanlinAgentSDK/Sources/HanlinAgentCore",
+    "Packages/HanlinAgentSDK/Sources/HanlinHostContracts",
+    "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON",
+    "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime",
+    "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema",
+    "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge",
+    "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI",
+    "Packages/HanlinPlatform/Sources/HanlinChatCore",
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts"
+  ],
+  "sparsePatterns": [
+    "/.gitignore",
+    "/.gitattributes",
+    "/Package.swift",
+    "/Scripts/SDK/",
+    "/Scripts/CI/IntegrationValidation/project_graph.py",
+    "/Scripts/ProductSplit/extension_inventory.py",
+    "/Packages/*/Package.swift",
+    "/AI_HLY.xcodeproj/project.pbxproj",
+    "/Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+    "/Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+    "/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+    "/AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
+    "/Vendor/NodeMobile/Package.swift",
+    "/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "/docs/agent-sdk/unified-package-manifest.json",
+    "/docs/native-artifacts.json",
+    "/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/",
+    "/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/",
+    "/Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/",
+    "/Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/",
+    "/Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/",
+    "/Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/",
+    "/Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI/",
+    "/Packages/HanlinPlatform/Sources/HanlinChatCore/",
+    "/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/"
+  ],
+  "state": "installed",
+  "targetOwners": {
+    "HanlinAgentCore": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore"
+    },
+    "HanlinChatCore": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinPlatform/Sources/HanlinChatCore"
+    },
+    "HanlinExactJSONSchema": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema"
+    },
+    "HanlinExternalBridge": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge"
+    },
+    "HanlinExternalBridgeUI": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI"
+    },
+    "HanlinHostContracts": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts"
+    },
+    "HanlinPlatformContracts": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts"
+    },
+    "JSON": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON"
+    },
+    "JSONRegexRuntime": {
+      "packagePath": ".",
+      "targetPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime"
+    }
+  }
+}
