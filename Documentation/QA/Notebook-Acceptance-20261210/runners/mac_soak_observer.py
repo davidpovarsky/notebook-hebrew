@@ -34,6 +34,26 @@ BASE_PLAN_SHA = "c51650953a9169419fae0b326feb596f033c41ace006a40aa16ef0096dc10ac
 BUNDLE = "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0"
 GIB, MIB = 1024 ** 3, 1024 ** 2
 CLOCK_DOMAIN = "POSIX_CLOCK_MONOTONIC_BOOT_EPOCH_NANOSECONDS_V1"
+PHASE_DISK_BUDGET_BYTES = {"2h": 128 * MIB, "8h": 512 * MIB, "24h": 1536 * MIB}
+
+
+def phase_disk_budget(plan):
+    """Validate the complete sealed schedule and its exact active phase cap."""
+    phase_spec(plan["phase"])
+    schedule = plan.get("phaseDiskBudgetBytes")
+    if (not isinstance(schedule, dict) or set(schedule) != set(PHASE_DISK_BUDGET_BYTES)
+            or any(type(schedule[key]) is not int or schedule[key] != cap
+                   for key, cap in PHASE_DISK_BUDGET_BYTES.items())):
+        raise ValueError("APPROVED_FINITE_PHASE_DISK_SCHEDULE_REQUIRED")
+    active = plan.get("newDiskForecastBytes")
+    if type(active) is not int or active != schedule[plan["phase"]]:
+        raise ValueError("ACTIVE_PHASE_DISK_CAP_MISMATCH")
+    return active
+
+
+def resource_requirements(plan):
+    return {"requiredRAMBytes": GIB + plan["peerRAMGrowthBytes"] + 2 * GIB,
+            "requiredDiskBytes": phase_disk_budget(plan) + plan["peerDiskGrowthBytes"] + 4 * GIB}
 
 
 def observer_clock_ns():
@@ -118,17 +138,18 @@ def plan_phase_parent(plan):
 
 
 def validate_plan(plan):
-    if plan.get("schema") != "NotebookMacSoakFiniteObserverPlan.v2":
+    if plan.get("schema") != "NotebookMacSoakFiniteObserverPlan.v3":
         raise ValueError("WRONG_SOAK_PLAN_SCHEMA")
     identifier(plan["campaignID"])
     if plan["sourceSHA"] != SOURCE:
         raise ValueError("ONLY_ORIGINAL_SOURCE_IMPLEMENTED")
     phase = phase_spec(plan["phase"])
+    disk_budget = phase_disk_budget(plan)
     exact = {"observedSecondsRequired": phase["observedSeconds"], "campaignWallSeconds": phase["wallSeconds"],
              "observerWallSeconds": 3600, "closureReserveSeconds": 60,
              "handoffOfferAfterSeconds": 3300, "burstIntervalSeconds": 300,
              "plannedBursts": phase["bursts"], "meaningfulActionsPerBurst": 20,
-             "ownRSSLimitBytes": GIB, "newDiskForecastBytes": 128 * MIB,
+             "ownRSSLimitBytes": GIB, "newDiskForecastBytes": disk_budget,
              "osRAMReserveBytes": 2 * GIB, "osDiskReserveBytes": 4 * GIB,
              "sampleIntervalSeconds": 2, "maximumObservationGapSeconds": 10,
              "monotonicClockDomain": CLOCK_DOMAIN}
@@ -178,10 +199,12 @@ def validate_plan(plan):
 
 def campaign_contract(plan, base):
     # Only rigidly validated phase fields and the current root admission vary.
-    # The complete immutable schedule is part of the same-lifetime contract.
+    # The complete timing AND disk schedules stay in the same-lifetime contract.
+    # Only the exactly derived active phase disk cap varies; no legacy migration.
+    phase_disk_budget(plan)
     changing = {"rootGUIAdmitted", "rootAdmissionAtUTC", "rootAdmissionReference",
                 "peerRAMGrowthBytes", "peerDiskGrowthBytes", "phase",
-                "observedSecondsRequired", "campaignWallSeconds", "plannedBursts",
+                "observedSecondsRequired", "campaignWallSeconds", "plannedBursts", "newDiskForecastBytes",
                 "phaseParentReceiptPath", "phaseParentReceiptSHA256"}
     return digest_json({"plan": {k: v for k, v in plan.items() if k not in changing},
                         "phaseSchedule": PHASES,
@@ -195,6 +218,8 @@ class Observer:
         self.plan, self.base, self.args = plan, base, args
         self.observer_id = identifier(args.observer)
         self.root = Path(plan["evidenceRoot"])
+        if not args.attach_offer and os.path.lexists(self.root):
+            raise RuntimeError("NEW_PHASE_BUDGET_CAMPAIGN_REQUIRES_UNUSED_EVIDENCE_ROOT")
         self.attempt = self.root / self.observer_id
         self.library = Path(plan["libraryPath"])
         self.app = Path(base["appPath"])
@@ -270,10 +295,11 @@ class Observer:
         if config["automatically"] is not False or pref["AppleNotesSync.direction.v2"] != "importOnly" or pref["AppleNotesSync.batchSize.v2"] != 1:
             raise RuntimeError("UNCHANGED_ISOLATED_AUTOMATIC_OFF_QA_DEFAULTS_REQUIRED")
         fresh = self.sample()
-        thresholds = {"requiredRAMBytes": GIB + self.plan["peerRAMGrowthBytes"] + 2 * GIB,
-                      "requiredDiskBytes": 128 * MIB + self.plan["peerDiskGrowthBytes"] + 4 * GIB}
+        thresholds = resource_requirements(self.plan)
         atomic_json(self.attempt / "PRE-ENTRY-RESOURCE.json", {"at": now(), "actual": fresh,
-                    "thresholds": thresholds, "originalGuardsUnchanged": True}, exclusive=True)
+                    "thresholds": thresholds, "originalNonDiskGuardsUnchanged": True,
+                    "activeWorkingFileLimitBytes": phase_disk_budget(self.plan),
+                    "phaseDiskBudgetBytes": self.plan["phaseDiskBudgetBytes"]}, exclusive=True)
         if fresh["pressure"] != "1" or fresh.get("ownRSSBytes") is None:
             raise RuntimeError("ORIGINAL_RESOURCE_OBSERVATION_GUARD")
         available = int(re.search(r"free percentage: (\d+)%", fresh["memory"]).group(1)) / 100 * 16 * GIB
@@ -643,8 +669,8 @@ class Observer:
                 critical_since = None
             if isinstance(resource.get("freeDiskBytes"), int) and resource["freeDiskBytes"] < 2*GIB:
                 self.reason = "ORIGINAL_OS_DISK_FLOOR_EXHAUSTED"
-            if isinstance(resource.get("trackedWorkingFileAllocatedBytes"), int) and resource["trackedWorkingFileAllocatedBytes"] > 128*MIB:
-                self.reason = "ORIGINAL_OWN_WORKING_FILES_BOUND"
+            if isinstance(resource.get("trackedWorkingFileAllocatedBytes"), int) and resource["trackedWorkingFileAllocatedBytes"] > phase_disk_budget(self.plan):
+                self.reason = "ADMITTED_PHASE_WORKING_FILES_BOUND"
             if self.reason:
                 self.abort.set()
             self.done.wait(2)
