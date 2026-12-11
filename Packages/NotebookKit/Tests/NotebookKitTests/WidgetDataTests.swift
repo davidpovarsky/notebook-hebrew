@@ -10,7 +10,9 @@ final class WidgetDataTests: XCTestCase {
     private var library: URL!
     private var errands: URL { library.appendingPathComponent("Errands.md") }
     private var trip: URL { library.appendingPathComponent("Travel/Kyoto trip.md") }
+    #if os(macOS)
     private var window: NSWindow?
+    #endif
     private var workspaces: [Workspace] = []
 
     override func setUp() async throws {
@@ -50,7 +52,9 @@ final class WidgetDataTests: XCTestCase {
 
     override func tearDown() async throws {
         for key in ["NotebookLibrary", "NotebookLibraryName", "expandedFolders"] { UserDefaults.standard.removeObject(forKey: key) }
+        #if os(macOS)
         window?.close()
+        #endif
         // What they still write for the widgets is written before the folder changes under it.
         for workspace in workspaces {
             workspace.widgets.refresh?.cancel()
@@ -63,9 +67,11 @@ final class WidgetDataTests: XCTestCase {
     private func makeWorkspace() -> Workspace {
         let workspace = Workspace()
         workspaces.append(workspace)
+        #if os(macOS)
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 640, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
         self.window = window
         window.contentView = workspace.editor.view
+        #endif
         return workspace
     }
 

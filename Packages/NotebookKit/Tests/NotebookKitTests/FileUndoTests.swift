@@ -1,3 +1,4 @@
+#if os(macOS)
 import XCTest
 @testable import NotebookKit
 
@@ -365,3 +366,4 @@ final class FileUndoTests: XCTestCase {
         XCTAssertEqual(workspace.editor.text, "# Third\n")
     }
 }
+#endif

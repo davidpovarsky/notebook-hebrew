@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -140,3 +141,4 @@ final class CodeBlockTests: XCTestCase {
         XCTAssertNotEqual(h.textView.menu(for: plain)?.items.first?.title, "Copy Code")
     }
 }
+#endif

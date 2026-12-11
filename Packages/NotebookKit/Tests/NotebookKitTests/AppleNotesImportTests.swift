@@ -11,9 +11,11 @@ final class AppleNotesImportTests: XCTestCase {
     private var archive: URL { export.appendingPathComponent("Archive") }
     private var library: URL { base.appendingPathComponent("Library") }
     private var inbox: URL { library.appendingPathComponent("Inbox") }
+    #if os(macOS)
     private var window: NSWindow?
     /// Kept for the test: the workspace holds its sidebar weakly, and finds the window's undo manager through it.
     private var sidebar: SidebarController?
+    #endif
 
     private let png = Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4])
     private let jpeg = Data([0xFF, 0xD8, 0xFF, 0xE0, 0, 0x10, 0x4A, 0x46, 5, 6, 7, 8])
@@ -57,7 +59,9 @@ final class AppleNotesImportTests: XCTestCase {
         for key in ["NotebookLibrary", "NotebookLibraryName", "expandedFolders", "collapsedSections"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
+        #if os(macOS)
         window?.close()
+        #endif
         // Folders and files a test made unreadable or unwritable, back as they were, to be deleted.
         if let enumerator = FileManager.default.enumerator(atPath: base.path) {
             for case let path as String in enumerator { chmod(base.appendingPathComponent(path).path, 0o755) }
@@ -433,6 +437,7 @@ final class AppleNotesImportTests: XCTestCase {
         XCTAssertFalse(exists(inbox.appendingPathComponent("Tree/Attachments")))
     }
 
+    #if os(macOS)
     // MARK: - In the window
 
     /// The library read, with the sidebar in a window, whose undo manager keeps the changes to files, as in the app.
@@ -558,4 +563,5 @@ final class AppleNotesImportTests: XCTestCase {
             try await Task.sleep(for: .milliseconds(20))
         }
     }
+    #endif
 }

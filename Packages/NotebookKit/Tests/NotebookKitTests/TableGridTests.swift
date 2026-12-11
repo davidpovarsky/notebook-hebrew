@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -238,3 +239,4 @@ final class TableGridTests: XCTestCase {
         XCTAssertEqual(h.editor.activeGrid?.rows.count, 3)
     }
 }
+#endif

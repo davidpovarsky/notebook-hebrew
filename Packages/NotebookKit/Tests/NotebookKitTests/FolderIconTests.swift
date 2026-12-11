@@ -11,7 +11,9 @@ final class FolderIconTests: XCTestCase {
     private var library: URL!
     private var recipes: URL { library.appendingPathComponent("Recipes") }
     private var travel: URL { library.appendingPathComponent("Travel") }
+    #if os(macOS)
     private var windows: [NSWindow] = []
+    #endif
 
     override func setUp() async throws {
         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-icons-\(UUID().uuidString)").standardizedFileURL
@@ -25,7 +27,9 @@ final class FolderIconTests: XCTestCase {
 
     override func tearDown() async throws {
         for key in ["NotebookLibrary", "NotebookLibraryName", "expandedFolders", "collapsedSections"] { UserDefaults.standard.removeObject(forKey: key) }
+        #if os(macOS)
         windows.forEach { $0.close() }
+        #endif
         try? FileManager.default.removeItem(at: library)
     }
 
@@ -55,6 +59,7 @@ final class FolderIconTests: XCTestCase {
         return try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any]).mapValues { "\($0)" }
     }
 
+    #if os(macOS)
     /// The library, read, in a sidebar in a window.
     private func makeSidebar() async throws -> (Workspace, SidebarController) {
         let workspace = Workspace()
@@ -75,6 +80,7 @@ final class FolderIconTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(row, 0)
         return try XCTUnwrap(sidebar.outline.view(atColumn: 0, row: row, makeIfNecessary: true) as? SidebarFileCell)
     }
+    #endif
 
     // MARK: - Where the Finder keeps them
 
@@ -163,6 +169,7 @@ final class FolderIconTests: XCTestCase {
         XCTAssertTrue(try XCTUnwrap(top.loadedChildren().first { $0.url.lastPathComponent == "Recipes" }) === node)
     }
 
+    #if os(macOS)
     func testCustomizingShowsAtOnceAndUndoTakesItBack() async throws {
         let (workspace, sidebar) = try await makeSidebar()
         XCTAssertTrue(workspace.canCustomize(recipes))
@@ -192,11 +199,16 @@ final class FolderIconTests: XCTestCase {
         try await until("the sidebar shows the new look") { workspace.folderIcon(for: self.travel) == FolderIcon(emoji: "✈️", color: .blue) }
         try await until("the row shows the emoji") { (try? self.cell(self.travel, in: sidebar).icon.image?.isTemplate) == false }
     }
+    #endif
 
     // MARK: - What Customize Folder offers
 
     func testEverySymbolIsThere() {
+        #if os(macOS)
         let missing = FolderIconCatalog.everySymbol.filter { NSImage(systemSymbolName: $0, accessibilityDescription: nil) == nil }
+        #else
+        let missing = FolderIconCatalog.everySymbol.filter { NSImage(systemName: $0) == nil }
+        #endif
         XCTAssertEqual(missing, [])
         // The README promises over 300.
         XCTAssertGreaterThan(Set(FolderIconCatalog.symbolGroups.flatMap(\.items)).count, 300)

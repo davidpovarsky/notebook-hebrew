@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import CoreText
 import XCTest
@@ -203,3 +204,4 @@ final class TypingRulesTests: XCTestCase {
         XCTAssertEqual(h.text, "| a | b |\n| - | - |\n| **one** | two |")
     }
 }
+#endif

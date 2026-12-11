@@ -1,4 +1,8 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import XCTest
 @testable import NotebookKit
 
@@ -43,6 +47,7 @@ final class TypographicSignsTests: XCTestCase {
         XCTAssertEqual(MarkdownParser.parse("---").lines[0].kind, .thematicBreak, "three dashes alone are still a rule")
     }
 
+    #if os(macOS)
     func testTheNoteDrawsTheArrowAndTheFileKeepsWhatIsWritten() {
         let h = EditorHarness("")
         h.type("Kyoto -> Nara")
@@ -65,6 +70,7 @@ final class TypographicSignsTests: XCTestCase {
         XCTAssertEqual(h.text, "-> Nara\n--> Kyoto\n- item", "a dash typed there still makes a bullet")
         XCTAssertEqual(signs(h.text), ["→", "⟶"])
     }
+    #endif
 
     func testArrowsNoTypefaceHasAreMadeFromItsOwn() {
         for face in Typography.Face.allCases {
@@ -87,14 +93,26 @@ final class TypographicSignsTests: XCTestCase {
 
     func testTableCellsShowTheSign() {
         let font = NSFont.systemFont(ofSize: 15)
+        #if os(macOS)
         let rendered = InlineRenderer.renderMapped("Kyoto -> Nara", font: font, color: .textColor)
+        #else
+        let rendered = InlineRenderer.renderMapped("Kyoto -> Nara", font: font, color: .label)
+        #endif
         XCTAssertEqual(rendered.shown.string, "Kyoto → Nara")
         XCTAssertEqual(rendered.map.count, 14)
         XCTAssertEqual(rendered.map[6], 6, "the arrow's place")
         XCTAssertEqual(rendered.map[8], 7, "after it")
         XCTAssertEqual(rendered.map[13], 12)
+        #if os(macOS)
         let revealed = InlineRenderer.renderMapped("Kyoto -> Nara", font: font, color: .textColor, revealing: [NSRange(location: 6, length: 2)])
+        #else
+        let revealed = InlineRenderer.renderMapped("Kyoto -> Nara", font: font, color: .label, revealing: [NSRange(location: 6, length: 2)])
+        #endif
         XCTAssertEqual(revealed.shown.string, "Kyoto -> Nara", "next to the caret what is written shows")
+        #if os(macOS)
         XCTAssertEqual(InlineRenderer.render("Kyoto -- Nara...", font: font, color: .textColor).string, "Kyoto – Nara…")
+        #else
+        XCTAssertEqual(InlineRenderer.render("Kyoto -- Nara...", font: font, color: .label).string, "Kyoto – Nara…")
+        #endif
     }
 }

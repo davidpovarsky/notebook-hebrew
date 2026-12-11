@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -91,3 +92,4 @@ final class EditorSnapshotTests: XCTestCase {
         XCTAssertFalse(harness.isVisible(cell.location), "the cell's text is drawn by the grid")
     }
 }
+#endif

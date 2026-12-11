@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import UniformTypeIdentifiers
 import XCTest
@@ -420,3 +421,4 @@ private final class Promiser: NSObject, NSFilePromiseProviderDelegate {
         completionHandler(CocoaError(.fileWriteUnknown))
     }
 }
+#endif

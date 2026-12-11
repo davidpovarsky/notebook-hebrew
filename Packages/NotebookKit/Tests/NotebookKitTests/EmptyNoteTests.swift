@@ -1,3 +1,4 @@
+#if os(macOS)
 import XCTest
 @testable import NotebookKit
 
@@ -282,3 +283,4 @@ private final class Gate {
         waiting = []
     }
 }
+#endif

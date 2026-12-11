@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -215,3 +216,4 @@ final class EditorSmoothnessTests: XCTestCase {
         XCTAssertGreaterThan(EditorStyle.weight(of: font ?? .systemFont(ofSize: 1)), 0.2, "the new letter is bold like the rest")
     }
 }
+#endif

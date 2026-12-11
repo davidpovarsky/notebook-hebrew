@@ -1,3 +1,4 @@
+#if os(macOS)
 import AppKit
 import XCTest
 @testable import NotebookKit
@@ -31,3 +32,4 @@ final class SpellingSettingsTests: XCTestCase {
         XCTAssertFalse(EditorHarness("Later").textView.isAutomaticSpellingCorrectionEnabled)
     }
 }
+#endif

@@ -1,4 +1,6 @@
+#if os(macOS)
 import AppKit
+#endif
 import XCTest
 @testable import NotebookKit
 
@@ -110,6 +112,7 @@ final class NoteLoadingTests: XCTestCase {
 
     // MARK: - The editor and Back and Forward
 
+    #if os(macOS)
     /// A workspace on the folder (for this run only), its editor in a window as on screen.
     private func makeWorkspace() -> (Workspace, NSWindow) {
         _ = NSApplication.shared
@@ -195,4 +198,5 @@ final class NoteLoadingTests: XCTestCase {
         XCTAssertEqual(editor.selection, place)
         XCTAssertGreaterThan(editor.scrollTop, 1000)
     }
+    #endif
 }

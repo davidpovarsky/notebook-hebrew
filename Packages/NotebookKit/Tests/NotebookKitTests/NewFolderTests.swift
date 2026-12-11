@@ -11,10 +11,12 @@ final class NewFolderTests: XCTestCase {
     private var desktop: URL { base.appendingPathComponent("Desktop") }
     private var papers: URL { drive.appendingPathComponent("Papers") }
     private var vault: URL { base.appendingPathComponent("Mobile Documents/iCloud~md~obsidian/Documents") }
+    #if os(macOS)
     private var window: NSWindow!
     /// Kept as long as the test is: a new folder's row is still sliding in as a test ends on a busy Mac, and its name
     /// field then asks the sidebar for its row.
     private var sidebar: SidebarController?
+    #endif
 
     override func setUp() async throws {
         base = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-newfolder-\(UUID().uuidString)").standardizedFileURL
@@ -37,7 +39,9 @@ final class NewFolderTests: XCTestCase {
         for key in ["NotebookICloudDrive", "NotebookLibrary", "NotebookLibraryName", "NotebookSlowFolders", "expandedFolders", "collapsedSections"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
+        #if os(macOS)
         window?.close()
+        #endif
         try? FileManager.default.removeItem(at: base)
     }
 
@@ -45,6 +49,7 @@ final class NewFolderTests: XCTestCase {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     }
 
+    #if os(macOS)
     /// iCloud Drive as the only location, read, in a sidebar in a window.
     private func makeSidebar() async throws -> (Workspace, SidebarController) {
         let workspace = Workspace()
@@ -293,6 +298,7 @@ final class NewFolderTests: XCTestCase {
         try XCTUnwrap(nameField(at: row, in: sidebar) as? NSTextView).doCommand(by: #selector(NSResponder.insertNewline(_:)))
         XCTAssertEqual(names(sidebar), ["Arrived", "Desktop", "Obsidian", "Papers"])
     }
+    #endif
 
     func testAFolderMadeHereGoesInInTheSidebarsOrder() throws {
         let root = FileNode(url: drive, kind: .folder, parent: nil)

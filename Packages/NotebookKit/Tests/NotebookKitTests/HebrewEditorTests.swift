@@ -1,15 +1,19 @@
+#if os(macOS)
 import AppKit
+#endif
 import XCTest
 @testable import NotebookKit
 
 /// Hebrew must remain ordinary Markdown/AsciiDoc, including during editing, grid interaction and export layout.
 @MainActor
 final class HebrewEditorTests: XCTestCase {
+    #if os(macOS)
     private func paragraph(_ h: EditorHarness, containing text: String) throws -> NSParagraphStyle {
         let range = h.range(of: text)
         XCTAssertNotEqual(range.location, NSNotFound)
         return try XCTUnwrap(h.editor.storage.attribute(.paragraphStyle, at: range.location, effectiveRange: nil) as? NSParagraphStyle)
     }
+    #endif
 
     func testFirstStrongDirectionIgnoresNumbersPunctuationEmojiAndVowelMarks() {
         XCTAssertEqual(NoteTextDirection.firstStrong(in: "123 — 👋 שָׁלוֹם"), .rightToLeft)
@@ -18,6 +22,7 @@ final class HebrewEditorTests: XCTestCase {
         XCTAssertEqual(NoteTextDirection.firstStrong(in: "العربية 123"), .rightToLeft)
     }
 
+    #if os(macOS)
     func testParagraphsFollowVisibleProseAndLeaveMarkdownUnchanged() throws {
         let source = "# שלום עולם\n\n- [x] משימה שהושלמה\n  - [ ] משימה מקוננת\n1. רשימה ממוספרת\n\n> ציטוט בעברית\n\nEnglish text with עברית and [קישור](https://example.com/inline).\n\n[קישור בעברית](https://example.com/path) ועוד טקסט\n\n> [!note] הערה בעברית\n> תוכן ההערה\n"
         let h = EditorHarness(source)
@@ -125,4 +130,5 @@ final class HebrewEditorTests: XCTestCase {
         h.textView.undoManager?.undo()
         XCTAssertEqual(h.text, source)
     }
+    #endif
 }

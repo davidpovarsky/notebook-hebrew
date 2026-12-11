@@ -13,7 +13,9 @@ final class FileChangeTests: XCTestCase {
     private var draft: URL { papers.appendingPathComponent("Draft.md") }
     private var other: URL { papers.appendingPathComponent("Other.md") }
     private var chart: URL { papers.appendingPathComponent(".assets/chart.png") }
+    #if os(macOS)
     private var windows: [NSWindow] = []
+    #endif
     private var readsBefore = 0
     private var writesBefore = 0
 
@@ -35,13 +37,16 @@ final class FileChangeTests: XCTestCase {
             UserDefaults.standard.removeObject(forKey: key)
         }
         FileLoading.debugDelay = nil
+        #if os(macOS)
         for window in windows {
             if let sheet = window.attachedSheet { window.endSheet(sheet) }
             window.close()
         }
+        #endif
         try? FileManager.default.removeItem(at: library)
     }
 
+    #if os(macOS)
     /// The library, read, in a sidebar in a window, with Papers and Archive open.
     private func makeSidebar() async throws -> (Workspace, SidebarController) {
         let workspace = Workspace()
@@ -69,6 +74,7 @@ final class FileChangeTests: XCTestCase {
         window.contentView = workspace.editor.view
         return window
     }
+    #endif
 
     private func slow(writes: Double = 0, folders: Double = 0) {
         UserDefaults.standard.set(writes, forKey: "NotebookSlowWrites")
@@ -85,6 +91,7 @@ final class FileChangeTests: XCTestCase {
 
     private func exists(_ url: URL) -> Bool { FileManager.default.fileExists(atPath: url.path) }
 
+    #if os(macOS)
     /// The row of a file by its file name, wherever it is in the sidebar.
     private func row(_ fileName: String, under folder: URL? = nil, in sidebar: SidebarController) -> Int? {
         (0..<sidebar.outline.numberOfRows).first {
@@ -113,6 +120,7 @@ final class FileChangeTests: XCTestCase {
         field.insertText(name, replacementRange: field.selectedRange())
         field.doCommand(by: #selector(NSResponder.insertNewline(_:)))
     }
+    #endif
 
     private func assertNothingOnTheMainThread(file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertEqual(FileNode.mainThreadReads.withLock { $0 }, readsBefore, "folders read on the main thread", file: file, line: line)
@@ -121,6 +129,7 @@ final class FileChangeTests: XCTestCase {
 
     // MARK: - Renaming
 
+    #if os(macOS)
     /// While iCloud takes its time, the row keeps the name typed, whatever reloads the sidebar meanwhile; once the file
     /// is renamed it shows under its new name before Papers has been read again, and never under the old one.
     func testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten() async throws {
@@ -331,6 +340,7 @@ final class FileChangeTests: XCTestCase {
         XCTAssertFalse(workspace.isLeaving(writing.appendingPathComponent("Plan.md")))
         XCTAssertTrue(workspace.leaving.isEmpty)
     }
+    #endif
 
     /// "Delete immediately?" asks about one file at a time, in the order they couldn't go to the Trash, and the next
     /// question waits until the alert answered has gone. One that fails while it is going away waits its turn too,
@@ -360,6 +370,7 @@ final class FileChangeTests: XCTestCase {
         XCTAssertEqual(questions.asking, a, "with no alert going away, at once")
     }
 
+    #if os(macOS)
     /// Search finds a note thrown away until it has read its folder again: it is left out of the results meanwhile,
     /// and so is what was in a folder thrown away. Put back from the Trash, it is there again.
     func testSearchLeavesOutWhatWasThrownAway() async throws {
@@ -504,4 +515,5 @@ final class FileChangeTests: XCTestCase {
         XCTAssertNotNil(row("Old", in: sidebar))
         assertNothingOnTheMainThread()
     }
+    #endif
 }
