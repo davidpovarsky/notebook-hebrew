@@ -1,0 +1,1672 @@
+{
+  "schema": "NotebookOriginal54ActualStatus.v1",
+  "documentDate": "2026-12-11",
+  "generatedAtUTC": "2026-12-11T13:59:30.694532+00:00",
+  "owner": "/root/asana_quality_storage",
+  "conversationID": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "rootEvidenceSnapshotSHA": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+  "ownEvidenceBaseSHA": "94de4293fd70aac2ebfe649f9bcc796a63e8e71e",
+  "status": "IN_PROGRESS_NOT_COMPLETE",
+  "purpose": "Dated actual-status overlay for the unchanged original 54 scenarios; no new acceptance specification or test harness.",
+  "scopeCutoff": "The immutable root evidence snapshot plus the parent/native_quality handoff received for this update. HE177 is imported/staged but NOT_RUN at this cutoff. Later native59 or Hebrew receipts must update the exact original rows; they are not anticipated here.",
+  "originalSpecification": {
+    "guide": {
+      "path": "Documentation/QA/Notebook-Full-App-Physical-Acceptance-20261210.md",
+      "sha256": "ea035871ef7be5055352a0bf95ed4305052d664fc130fac8b15fe7709137163c"
+    },
+    "blankCoverageTemplate": {
+      "path": "Documentation/QA/Notebook-Acceptance-20261210/coverage-template.csv",
+      "sha256": "6600658507f5127d6376158a02714beab3cb407ac0bd46ee24bc51c8f6cfe6a3",
+      "rows": 54,
+      "allOriginalRows": "NOT_RUN",
+      "unchanged": true
+    },
+    "orderingAndText": "Original row order, CSV scenario metadata, table scenario header, action and acceptance criterion are preserved verbatim.",
+    "crossCuttingPlatformCells": [
+      "iPhone/HE/light",
+      "iPhone/HE/dark",
+      "iPhone/EN/light",
+      "iPhone/EN/dark",
+      "iPad/HE/light",
+      "iPad/HE/dark",
+      "iPad/EN/light",
+      "iPad/EN/dark",
+      "Mac/HE/light",
+      "Mac/HE/dark",
+      "Mac/EN/light",
+      "Mac/EN/dark"
+    ],
+    "platformRule": "Apply the original supported-surface/platform criteria. A supported Mac subcase may PASS without accepting physical iOS; N/A requires evidence for only the unsupported cell.",
+    "preReleaseVersusPhysical": "Actual qualified internal TestFlight delivery is accepted separately. This open S09/S11/full-app matrix is not a retroactive claim that every physical/long-run/provider case was an upload prerequisite."
+  },
+  "statusDefinitions": {
+    "PASS": "The entire original criterion and applicable platform scope are directly satisfied by a qualified actual receipt. No full row is marked PASS in this snapshot.",
+    "PARTIAL": "A qualified actual application/native/release subcase exists, but the row retains unmet original actions, scope or applicable cells. AcceptedSubcaseScopes never imply the full row passed.",
+    "COMPONENT_ONLY": "Related component or isolated-control evidence is accepted; the required original native scenario is not. Adjacent app receipts may constrain interpretation without executing the missing fault boundary.",
+    "BLOCKED_EXTERNAL": "The original scenario remains unaccepted because its real device, endpoint, URL or shared contract prerequisite is unavailable/unqualified at the cutoff.",
+    "NOT_RUN": "No qualifying actual execution of the original scenario is established in the retained scope.",
+    "NOT_COMPLETE": "The original native phase ran but did not meet its duration/continuity gate; retain actual observations without a PASS or invented application failure."
+  },
+  "summary": {
+    "originalScenarioCount": 54,
+    "fullCriterionStatusCounts": {
+      "PARTIAL": 23,
+      "BLOCKED_EXTERNAL": 9,
+      "COMPONENT_ONLY": 10,
+      "NOT_RUN": 11,
+      "NOT_COMPLETE": 1
+    },
+    "wholeRowsPASS": 0,
+    "all54Accepted": false,
+    "physicalS11Complete": false,
+    "actualRelease": "1.5.2 / 2026121101 COMPLETE / VALID / IN_BETA_TESTING with exact internal בדיקה membership",
+    "acceptedScopesToReuse": [
+      "One original Mac Recovery200:200 cycles/1200 actions",
+      "Four original iPhone simulator UI cases",
+      "Two original iOS exact-fence callback cases",
+      "One actual English/table batch with returned CLI ACK",
+      "Original frozen-f0 four-window, PDF and1000-note Mac subcases",
+      "Historical10000-note/100ACK and90048-operation component cohorts"
+    ],
+    "partialScopesToPreserve": [
+      "PDF durable commit/internal ACK, final CLI transport not completed",
+      "Full-app soak3428.013663/7200 observed seconds,11bursts/220actions; no live continuation",
+      "Actual fenced recovery epoch12 with retained211B JSON; not third-note import"
+    ],
+    "currentSyncStateAtCutoff": {
+      "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+      "epoch": 12,
+      "status": "waitingNext",
+      "batchNumber": 7,
+      "claimAbsent": true,
+      "committedSources": 2,
+      "receipts": 2,
+      "storedFiles": 5,
+      "sessionSHA256": "ca1d10e0d88058e2565b308d21500815d3bbf43d1230038247cde62163066532",
+      "unfinishedHebrewImport": "NOT_ACCEPTED",
+      "evidenceRef": "RECOVERY_RUN06"
+    }
+  },
+  "sourceCohorts": {
+    "acceptedFrozenApplicationBehavior": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "publishedReleaseCandidate": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9",
+    "productionEquivalence": "TF1101 receipt proves all605 merged production inputs match the signed candidate. The710 full release/test manifests are not falsely equated.",
+    "iOSCallbackTestOnlyAdaptation": "907a4210; original callback file4f0350 remains unchanged; actual tests passed with qualified production equivalence.",
+    "historicalComponentCohorts": "Preserve each original tested source, duration, timeout, continuation and verified-readback scope.",
+    "currentPRO01Integration": "Source or component acceptance does not imply acceptance of the current combined editor/Hanlin/UIKit/MiniApps/shared-provider composition."
+  },
+  "evidence": {
+    "TF1101": {
+      "kind": "actual_release",
+      "scopeResult": "PASS",
+      "scope": "One original validation/upload of 1.5.2 / 2026121101; ASC COMPLETE / VALID / IN_BETA_TESTING and reciprocal בדיקה membership at 2026-12-11T09:24:10.093855Z.",
+      "limits": "Physical installation/in-app identity and S11 scenarios remain separate.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Notebook-Acceptance-20261210/Publication-Recovery-20261211/TESTFLIGHT-ACCEPTANCE.json",
+        "sha256": "30f5c139b8692530ee54003ae123a2b6567686cf7c6a4c0d479c9ff5103a4d04"
+      },
+      "releaseSourceSHA": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9",
+      "buildID": "63252573-9a08-45a1-a06e-54a1cd8a281b",
+      "IPA": {
+        "bytes": 38558004,
+        "sha256": "e5bbf058427080f2a2d3dc261e082b36f22ebf879ca79169381c779c96a3d616"
+      },
+      "resultSHA256": "1117c79fa7584a784e4c75df610e544e944fa11722e36ae0bf7f81ebb1e33290",
+      "physicalClosureSHA256": "8fda75a1cf0727e5162716424391307c3c35bb07ac307c3d293ad05f75f908a1"
+    },
+    "UI4": {
+      "kind": "actual_iOS_application_UI",
+      "scopeResult": "PASS",
+      "scope": "Four unchanged iPhone18Pro/iOS27 simulator cases: mixed HE/EN edit-save-reopen, English settings/progress, Hebrew recovery controls and actual system Shortcuts discovery/insert; 4 passed, 0 failures/skips.",
+      "limits": "Controlled UI-test state, not real Notes ACK; not physical devices, all 12 cells or installed TestFlight1101. Discovery inserted the action but did not run it.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/iOS-Recovery-20261211-3ffe18bd/UI4-RESULT-20261211.md",
+        "sha256": "455c3d600391513e91c03d5980d0554cf3728276e1cfdfc06919a4e3343d2e6e"
+      },
+      "applicationBehaviorSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "resultSHA256": "ecab014ebb79cb97ebf4d6cceba091c14bf310caa8439f34fcebdae8b7d6ef62",
+      "testSummarySHA256": "aeb0d6b40cf7611e62a5cd36a8c051821e4e837d1225bdb25170dd4e49dc3641",
+      "physicalClosureSHA256": "ffef5eef0ab671cfa036aaf74f72f168e89b9239259b7dd4e2b52fb6d04faeda"
+    },
+    "CALLBACK2": {
+      "kind": "actual_iOS_component_tests",
+      "scopeResult": "PASS",
+      "scope": "Two unchanged NotesSyncLiveControlTests methods actually executed on iOS: exact-fence cancel forwarding and pause forwarding/error propagation; 2 passed, 0 failures/skips.",
+      "limits": "The actual process-global callback contract is accepted, not physical Live Activity taps or a real batch's pause/cancel lifecycle.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/iOS-Recovery-20261211-3ffe18bd/CALLBACK-NATIVE2-RESULT-20261211.md",
+        "sha256": "9938c7b19582a31e453a22c9b731c3a0ba9e48fe20ef98c7de835a09237bdbfb"
+      },
+      "testFileSHA256": "4f0350c9e15055f92d35a1c5ff5b8902af7e3fd6dc01eecc87dc2c195a3a3c13",
+      "testOnlySourcePrefix": "907a4210",
+      "resultSHA256": "d479b08e965bb08f0b31085e7f8cd30b3af2a90470bfe4ba1bbd2fdd54e4423d",
+      "physicalClosureSHA256": "a3ac1e2c0069c650fa6ebb4b55c094c30197f36ffb3407c033784e3bc0254dcc"
+    },
+    "RECOVERY200": {
+      "kind": "actual_Mac_application_lifecycle",
+      "scopeResult": "PASS",
+      "scope": "200/200 original Mac2 cycles: 180 normal and 20 forced closes after exact saved readback, 200 background/foreground pairs, 1,200 verified meaningful actions, zero failures. 2026-12-11T09:54:00.301336Z–10:07:31.294357Z.",
+      "limits": "All 200 iOS orientation selections explicitly skipped on Mac. Not pre-ACK sync faults, kill-during-save, sanitizers or a same-PID soak.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/QL04-Next-Run-20261211-3ffe18bd/RECOVERY200-ACTUAL-ACCEPTANCE.md",
+        "sha256": "8c88fc9c8c408b570bfa5bda4850f067f32251128b9fa51fc72406c6a1d3e9d9"
+      },
+      "applicationBehaviorSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sourceInputs": 710,
+      "appMembers": 134,
+      "resultSHA256": "757596b8b316e494404c24f2c90defe0af73164cad5a4f9b54ba0652505bdd58",
+      "physicalClosureSHA256": "8adb3094d9d8c85f9a7a40cc917c893869b47974d09fbd93aaa9b46025e47aa1"
+    },
+    "SOAK_PARTIAL": {
+      "kind": "actual_Mac_application_partial_soak",
+      "scopeResult": "NOT_COMPLETE",
+      "scope": "3,428.013663 credited observed seconds, 11 bursts, 220 verified actions, zero action failures; five raw gaps excluded. Closed normally without successor at original boundary.",
+      "limits": "2h not complete; 8h/24h not run; >=5,000-event gate not met. Unknown external forecast prevented an honest next admission. No application failure is claimed, no eligible continuation remains, and a new campaign cannot credit this elapsed time.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/QL04-Next-Run-20261211-3ffe18bd/soak-observer02-partial/SUMMARY.json",
+        "sha256": "373d64d2a32666ed39164545ed99f8ef2cc3985f252efc7b8ebe02817930dd0e"
+      },
+      "applicationBehaviorSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "observedSeconds": 3428.013663,
+      "requiredSeconds": 7200,
+      "bursts": 11,
+      "verifiedActions": 220,
+      "rawGapsCount": 5,
+      "excludedGapSeconds": 78.526131,
+      "appAndObserverPhysicallyClosed": true,
+      "allHostRawFilesRetained": true,
+      "hostPrivatePNGCount": 23,
+      "resultSHA256": "597c3db700d22d01fd5b05878387037916f0d199ec49fbd7b72812f5e6b5601e",
+      "physicalClosureSHA256": "38c49a3eadbdf03aca875ff08a238fa8a613b724f9ddb87146199afbf02b5742",
+      "handoffOfferSHA256": "e3b6311a79e9d98841ae8919f0396e803e10931075da287b1e71821e184c85fc"
+    },
+    "MAC_WINDOWS": {
+      "kind": "historical_actual_Mac_application",
+      "scopeResult": "PASS",
+      "scope": "Frozen-f0 real OS windows62/66/69/72, independent geometry, one unique saved marker in each, normal closes, warm and cold reopening with exact AX/disk readback; 306 samples.",
+      "limits": "DebugRemote opened the documents. Not native picker, same-document conflict, mixed PDF/settings, current PRO-01 routing, cross-app provider or 2-hour soak. Reuse without repeating accepted actions unless a relevant source change requires a scoped check.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Notebook-Mac-Windows-20261210.md",
+        "sha256": "20628d6d49201f11cdd03cb32613273511ca7197ee17b77983ff114f60e5fb9f"
+      },
+      "applicationBehaviorSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "archiveSHA256": "a1774d54030cbba77af947bf036dd0757db6f9eb9ad05a3229be2eaf9848e19e",
+      "physicalClosureSHA256": "95b5cb0c18094e7bee900fdabe30b86c144d31f389898b5334875ffd744df2ea",
+      "maxRSSBytes": 217284608
+    },
+    "MAC_PDF_SCALE": {
+      "kind": "historical_actual_Mac_application",
+      "scopeResult": "PASS",
+      "scope": "Frozen-f0 PDFKit rendered real 3/16/64-page PDFs and page markers, native zoom worked, 24 PNG attachments retained exact bytes; 1,000-note sidebar/search/edit/save and cold-reopen/readback were observed.",
+      "limits": "Not Notes rich-import UI, provider permissions, iPad ink, current combined editor or complete performance/soak. Preserve observed sidebar gap around995/996. Encrypted remote archive PUT failed quota; exact local/GCP custody exists, not verified remote restoration.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Notebook-Mac-PDF-Scale-20261210.md",
+        "sha256": "385bfde61eff2bf396ea6ca22a8d2fad4f94ae0fd8f9b9da9c37ebbb77ad55ea"
+      },
+      "applicationBehaviorSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "archiveSHA256": "c874084234a31f7f408ad3b0f5629f8ac9a25725e0238c4833f4687108a1f7ac",
+      "physicalClosureSHA256": "3289cb34212144cd50766ea6b8560da3e18c91ecc83b2b16c1595d910ab79bc4",
+      "GCPMirrorCustodySHA256": "d7cd57c7b8a3c93ad841dbe78a044ea768885e799516dfd577e4eecaade13e51",
+      "maxNumericRSSBytes": 588890112
+    },
+    "EN_ACK": {
+      "kind": "actual_Apple_Notes_to_Notebook_AppIntent",
+      "scopeResult": "PASS",
+      "scope": "One actual manual175 English/table batch exported Apple Notes, committed through the signed QA Notebook app, retained Markdown and original WebArchive, continued and returned exact nonempty durable CLI ACK.",
+      "limits": "Only one scoped native local batch. Not imported-note visible rendering/cold-open, shipping172/Resume4, all three notes, physical iOS, remote replication or full rich54 fixtures.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/actual-next-English01/ACK-AND-CONTENT-ACCEPTANCE.json",
+        "sha256": "7f1fac5021135f480dde1122de95639360ed71b3dc6e7eabd0ca9c5157c9da4f"
+      },
+      "report": {
+        "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/ENGLISH-ROUNDTRIP-AND-HEBREW-NEXT.md",
+        "sha256": "c13ef1efbc6b7eff9338322b3b496f215c4c4e7e8f5f929ef21713b497cf51b1"
+      },
+      "CLIACK": {
+        "bytes": 1029,
+        "sha256": "de7b7f178a4859086e9f526fc94b41b172e5a279c4ad42d66e91b75412282d2c"
+      },
+      "receiptID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+      "Markdown": {
+        "bytes": 3432,
+        "sha256": "9c84709fd485049aa126fe57e13c2c381e62a644b814253603b94993a34fd1d8"
+      },
+      "originalWebArchive": {
+        "bytes": 1894,
+        "sha256": "91591cfa16b12d915eda383b9f6fef0ad52eddf3a2446544acee011699faee20"
+      },
+      "physicalClosureSHA256": "45cc35ed4f42807bea3fffdbf3ed96fa56e60173efba1e59a5c6d7680e4f73a0"
+    },
+    "PDF_DURABLE": {
+      "kind": "actual_Apple_Notes_to_Notebook_AppIntent",
+      "scopeResult": "PARTIAL_DURABLE_COMMIT",
+      "scope": "One real PDF note durably committed its Markdown, raw WebArchive, PDF attachment, original receipt and continuation. The returned internal ACK matched the stored envelope under the documented Date encoding difference.",
+      "limits": "Native TIMEOUT_UNCERTAIN/exit-15 at final CLI output privacy handoff; CLI output absent. Preserve the already committed note and do not replay it. Not a complete round trip, exact pre-ACK hook or actual imported-note UI.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/ACTUAL-PDF-COMMIT-CLI-DELIVERY-RESULT.md",
+        "sha256": "daa35e5f841d41f55b728265d792ede70876cbd0eecd627fe07d5857d4932bdf"
+      },
+      "receiptID": "4271B593-FE94-446A-9F10-0C3A02F7FBEC",
+      "Markdown": {
+        "bytes": 1343,
+        "sha256": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa"
+      },
+      "originalWebArchive": {
+        "bytes": 2900,
+        "sha256": "a524cbae9f6d8d00a3344f3c0534648afab7e1b4e262910f25772f4c2a3d8787"
+      },
+      "PDF": {
+        "bytes": 677,
+        "sha256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad"
+      },
+      "resultSHA256": "e6602d5f91501426f679f76df8192f54a8e136422674e07be5c897afe2da679a",
+      "physicalClosureSHA256": "e073b0f758ef34c89c7b6c0244c83ae0a96516c3a380ab43810529a65907cf3f"
+    },
+    "RECOVERY_RUN06": {
+      "kind": "actual_original_SDK_fenced_recovery",
+      "scopeResult": "PASS",
+      "scope": "One repaired-v5 recovery invocation returned exact211B JSON and durably advanced session6D04 epoch11→12, waitingNext/batch7/no claim; two receipts and five files were preserved.",
+      "limits": "Not a third-note import or ACK. Final output permission predicate was not exercised. The original CLI path later disappeared for unknown reasons; exact bytes read immediately from that original path are retained. Continuing original-path existence is not claimed.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/RECOVERY-RUN06-ACTUAL-20261211.md",
+        "sha256": "f525536324c68f9a313e8092e8f1bf53ab7511f94d3e5198868085b7029e851c"
+      },
+      "qualifierSHA256": "04e6afbc485ffa81f267e04ba65d8ad22ff867c03dd9672a6c7f1fad8ea933d2",
+      "retainedCLI": {
+        "bytes": 211,
+        "sha256": "968f751bf5ba261e8d488dfedf90f667e55d625c2e0167285bcd02b8cb6e5f50"
+      },
+      "immediateDirectOriginalPathRead": {
+        "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery05-run06/immediate-direct-cli-read-provider.json",
+        "sha256": "50e4859672f701299de74d8f78119e0417cf024e098d3047534a1d0e18e3e284",
+        "sourceCommit": "b02f8754807045797cf756b29817975b5d0a5756"
+      },
+      "physicalClosureSHA256": "0c1036745ca8635778e4102983b8296ad0cbd11c1cbfe6737cd994caff805f07",
+      "sessionSHA256": "ca1d10e0d88058e2565b308d21500815d3bbf43d1230038247cde62163066532"
+    },
+    "HE03_FAILURE": {
+      "kind": "actual_native_file_handoff_failure",
+      "scopeResult": "FAILED_BEFORE_COMMIT",
+      "scope": "Native export/name/append each returned one item, but the original commit's IntentFile decode found the temporary rich.webarchive path missing (ENOENT); no Hebrew commit/ACK occurred.",
+      "limits": "The repeated multiple-value warning also exists in the successful English control and is not accepted as the cause. Later epoch12 recovery does not accept the Hebrew import. The approved177 byte-materialization graph is imported/staged, NOT_RUN at this snapshot.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/actual-next-Hebrew03-failed/HE03-NATIVE-FILE-PARAMETER.json",
+        "sha256": "e32558fbe517bf3d2eed60e0bc1dd1a6e91c8cec5dfebf7ac37af25804b391e3"
+      }
+    },
+    "HE_SOURCE_EXPECTATIONS": {
+      "kind": "retained_source_fixture_comparison",
+      "scopeResult": "PREPARATION_ONLY",
+      "scope": "Exact retained Hebrew/image source, native carrier archive and asset provenance establish comparison expectations only: two source image placements, one unique3x2 RGB asset.",
+      "limits": "No parser or native import acceptance. It does not satisfy the original54 F-PNG64x64 RGBA fixture.",
+      "source": {
+        "gitCommit": "94de4293fd70aac2ebfe649f9bcc796a63e8e71e",
+        "path": "Documentation/QA/Notebook-Hebrew-Image-Comparison-20261211-3ffe18bd/SOURCE-COMPARISON.json",
+        "sha256": "34c993cffb1be55eae65d6b10200c608c0cbdc3c8e1cbc2edd56d02a2d9df084"
+      }
+    },
+    "NOTES_PRIMITIVES": {
+      "kind": "historical_actual_Apple_Notes_primitives",
+      "scopeResult": "PASS_IN_SEPARATE_PRIMITIVE_SCOPE",
+      "scope": "Actual creation and one Append67 to an existing Apple Note were independently proved; exactly one Create and one Append marker were retained.",
+      "limits": "Not Notebook's original outbox/ACK, full rich sync or unsupported Apple operations. Never run Append again on this protected note. Prior failure history and uncertain outbox remain preserved.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Notebook-Notes-Native-Comparison-Append-20261210.md",
+        "sha256": "8a18e27535fb7c034a066fbbc931bb8705fb0840be4509598f3d694955890629"
+      },
+      "earlierReport": {
+        "path": "Documentation/QA/Notebook-Notes-Native-Create-Append-20261210.md",
+        "sha256": "5ffa002d3c03947dd2426a268f621f0d50bcae7d40fd0c2b44f81313af13fd8b"
+      },
+      "Append67ResultSHA256": "4d4f148ed0ea6b7c96d6f4f94b21e2d3cb936cb436e7a8e11f647d0c39d95f3e"
+    },
+    "HISTORICAL_REUSE": {
+      "kind": "historical_component_cohorts",
+      "scopeResult": "REUSE_SCOPED",
+      "scope": "Fresh ba65 writer PASS10,000 actual synthetic Markdown notes/100 batches/ACKs with replay preserved; distinct earlier timeout/continuation cohorts remain distinct. Parser/cache archive90,048 operations/42,036 checks/4,512 expected refusals was restored and verified without rerun.",
+      "limits": "Not native application UI, actual Notes multi-batch export, full-app 24h, physical devices, provider or whole54 acceptance. Earlier writer timeouts remain timeouts; verifier/continuation timings are not writer timings.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Notebook-QA-Reuse-And-Native-Gates-20261210.md",
+        "sha256": "c1437612829014232a57c7b9b60758d2c131e9fcc6f0a83ba6d0fa752264ee7a"
+      },
+      "writerSourceSHA": "ba65eb1d51d69a41a84e3a262834998d47ec7b8b",
+      "writerObserverWallSeconds": 506.531305,
+      "historicalComponent24hNotFullApp": true
+    },
+    "STORAGE_COMPONENTS": {
+      "kind": "historical_actual_native_component_tests",
+      "scopeResult": "REUSE_SCOPED",
+      "scope": "Frozen-f0 native10 passed Location4 + Nextcloud manager2 + LiveActivity4; original d729 fixes and NC13/DAV6 transport fixtures remain reusable.",
+      "limits": "These are component cases, not an actual native provider picker, real server, iOS security-scoped access or physical Live Activity.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Notebook-Storage-Acceptance-Recovery-20261210.md",
+        "sha256": "1e5dfb29a5397d8b27659daff0d03a33893209e370c3e4d40a8114b6b588a2af"
+      },
+      "resultSHA256": "a352f4708bd95635197f16282d4de944c1c05dd895216b6a40f6e751f5d7bbb9",
+      "physicalClosureSHA256": "7154cd07d5269bb4ae75577bebb716c7537244d98ffe1172a20b0589f842c205"
+    },
+    "NEXTCLOUD_GAPS": {
+      "kind": "bounded_source_and_runtime_readiness",
+      "scopeResult": "BLOCKED_EXTERNAL",
+      "scope": "Seven d729 source blobs match. The bounded record/runtime inquiry found no authorized live QA endpoint or ready isolated Nextcloud server; native49 remains historical isolated-source acceptance with18 current exact/five changed/five absent files.",
+      "limits": "Do not infer current external-destination coverage from native49 or activate a shared provider before PRO-01's current authority/ACK/CAS/ownership contract. Local picker cancellation/three-file preparation remains NOT_RUN.",
+      "source": {
+        "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "path": "Documentation/QA/Nextcloud-Storage-Recovery-20261211-3ffe18bd.md",
+        "sha256": "c099f6b6a5d60001971f42d955871a55fa14424ab1fcf1adfde247b9c25cbbe7"
+      },
+      "originalSourceSHA": "d72940a476bbbd1304ac65b60bc7c9e832d7ceb1",
+      "native49EvidenceCommit": "2a28dcf3210e95d1dd8c83144305016092f4f0b3",
+      "native49TestSource": "3cc84a82fa04c40cb7994dc7e70bfa0c493b6344",
+      "sharedWritesActive": false
+    },
+    "COORDINATOR_CURRENT": {
+      "kind": "current_coordination_handoff",
+      "scopeResult": "PENDING_NATIVE_OR_EXTERNAL_ACCEPTANCE",
+      "source": {
+        "type": "parent_task_and_retained_native_quality_handoff",
+        "date": "2026-12-11",
+        "rootSnapshot": "df50828c6a586b80ab59eefed363e1d45263fe8d",
+        "from": [
+          "/root",
+          "/root/native_quality"
+        ],
+        "noNewAsanaOrMacRead": true
+      },
+      "scope": "At the report cutoff, HE177 is installed/staged but NOT_RUN, imported-note UI/cold-open is open, real outbox/provider/iCloud/physical lanes are open, and current combined PRO-01 native59/mounted14/public4/14 routing/two UIWindowScenes are unaccepted.",
+      "limits": "Older controlled-renderer11 and UIKit3 fixture acceptances retain their original component scope; source GO, compilation and an installed graph are not current combined application acceptance. Later actual receipts must update their exact rows without rewriting the original criterion."
+    }
+  },
+  "rows": [
+    {
+      "check_id": "REL-01",
+      "original": {
+        "area": "זהות ומסירה",
+        "fixture_ids": "F-EMPTY",
+        "legacy_s11_cases": "01",
+        "asana_scope": "S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**REL-01** — F-EMPTY",
+        "action": "מלאו רשומת ריצה מהבנייה המותקנת: SHA מלא, גרסה/build, bundle/executable SHA, OS/מכשיר וכלי מדידה. במכשיר התקינו את הבנייה המדויקת מתוך הקבוצה הפנימית בדיקה ובדקו את מספרה במסך האפליקציה.",
+        "acceptanceCriterion": "**נדרש:** זהות ההתקנה תואמת לקבלת המסירה. COMPLETE / VALID / IN_BETA_TESTING וחברות אותה בנייה בקבוצה מאומתים בידי בעל ההפצה. זיהוי build אינו PASS לתרחישי המכשיר. **ראיות:** צילום build/OS, קבלת ASC וקישור מקור, hashes מוצר/קיצור, זמני התחלה וסיום."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The exact 1.5.2 / 2026121101 release passed Apple validation/upload and was observed COMPLETE / VALID / IN_BETA_TESTING with reciprocal membership in בדיקה.",
+      "acceptedSubcaseScopes": [
+        "ASC delivery and internal-group identity"
+      ],
+      "evidenceRefs": [
+        "TF1101"
+      ],
+      "remainingOriginalScope": "Record the actual installed physical iPhone/iPad identity and in-app build/OS against this delivery. Distribution acceptance does not accept device scenarios."
+    },
+    {
+      "check_id": "MAP-01",
+      "original": {
+        "area": "זהות ומסירה",
+        "fixture_ids": "F-EMPTY;F-FILES",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-MAP;QL-FLOW",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**MAP-01** — F-EMPTY, F-FILES",
+        "action": "מפו את האפליקציה המלאה מהמקור ומההרצה: כל מסך ותת־מסך, פקד/תפריט, sheet/popover/alert, מחווה, חלון, עורך/engine/storage והגדרה. קבלו מ־PRO-01 את מפת משטחי העורך/MiniApps והראיות עם SHA.",
+        "acceptanceCriterion": "**נדרש:** לכל משטח יש selector או דרך גישה שנצפתה ו־check ID יחיד. קוד שקיים אך לא הופעל נשאר NOT_RUN; רכיב חסר/ניסיוני אינו מקבל PASS או מופעל בלי חוזה. **ראיות:** source-to-runtime coverage CSV, screenshot/scene/selector, מקור רכיב, בעלות בדיקה וסטטוס מדויק."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "Observed runtime surfaces are retained for the four iOS UI cases, Mac four-window/PDF/scale runs and real QA AppIntents. These are bounded observed subsets.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "UI4",
+        "MAC_WINDOWS",
+        "MAC_PDF_SCALE",
+        "EN_ACK",
+        "COORDINATOR_CURRENT"
+      ],
+      "remainingOriginalScope": "Complete the original source-to-runtime surface map and obtain current PRO-01 editor/MiniApps/component ownership and native evidence. Current combined native59/mounted14/public4, 14 routing cases and two UIWindowScenes remain unaccepted in this snapshot."
+    },
+    {
+      "check_id": "SET-01",
+      "original": {
+        "area": "התקנה ויעד",
+        "fixture_ids": "F-EMPTY",
+        "legacy_s11_cases": "01",
+        "asana_scope": "S11;S05",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**SET-01** — F-EMPTY",
+        "action": "פתחו Notebook פעם אחת; פתחו Sync ו־Resume ב־Shortcuts וודאו שהפעולות של Notebook ו־Receive/Return נפתרות. השתמשו בקיצור המקורי המאושר בן 172 הפעולות, או בגרסה חדשה רק לפי קבלת שינוי מאושרת.",
+        "acceptanceCriterion": "**נדרש:** אין Unknown Action. השמות המקוריים מדויקים. מופע נוסף ששמו מסתיים ב־2 אינו הוכחת חיבור ה־dispatcher. **ראיות:** צילום קטלוג פעולות ושמות, hash של הקיצור שהותקן, קבלת המהדר והחתימה."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The actual system Shortcuts editor discovered and inserted Synchronize Apple Notes. The isolated manual175 QA graph executed real AppIntents; repaired recovery v5 returned actual JSON. Approved manual177 is imported/staged but not run.",
+      "acceptedSubcaseScopes": [
+        "System Shortcuts discovery/insert in the original iPhone simulator case"
+      ],
+      "evidenceRefs": [
+        "UI4",
+        "EN_ACK",
+        "RECOVERY_RUN06",
+        "HE03_FAILURE",
+        "COORDINATOR_CURRENT"
+      ],
+      "remainingOriginalScope": "Qualify the currently selected shipping Sync172/Resume4 or explicitly approved replacement graph end to end, including every required action/Receive/Return. Discovery or a differently named imported QA copy is not dispatcher acceptance."
+    },
+    {
+      "check_id": "SET-02",
+      "original": {
+        "area": "התקנה ויעד",
+        "fixture_ids": "F-EMPTY",
+        "legacy_s11_cases": "",
+        "asana_scope": "S08;S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**SET-02** — F-EMPTY",
+        "action": "במשתמש QA חדש הפעילו חיבור וסנכרון. בנפרד פתחו התקנה עם יעד ו־ledger סינתטיים קיימים; תעדו אותם לפני הפעולה.",
+        "acceptanceCriterion": "**נדרש:** נוצר יעד אוטומטי בלי דרישת בחירת תיקייה מיותרת. יעד קיים, ledger, checkpoints ו־outbox נשמרים; המסך מציג חיבור, סנכרן עכשיו, התקדמות, מספר פתקים ועדכון אחרון אמיתי. **ראיות:** צילומי מסך בשני המצבים, זיהוי יעד ומצב SDK לפני/אחרי; אין איפוס נתונים."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The existing QA destination, two committed receipts, source mappings, outbox and five stored files were preserved through actual batches and fenced recovery. English/Hebrew sync settings were exercised using isolated UI-test data.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "UI4",
+        "EN_ACK",
+        "RECOVERY_RUN06"
+      ],
+      "remainingOriginalScope": "Exercise a fresh QA user's automatic destination in the app, then inspect the existing real managed destination and truthful counts/last-update in Notebook. Actual imported-note rendering and cold reopening remain open."
+    },
+    {
+      "check_id": "CAT-01",
+      "original": {
+        "area": "קיצורים וקטלוג",
+        "fixture_ids": "F-EMPTY",
+        "legacy_s11_cases": "",
+        "asana_scope": "SHORTCUTS-ICLOUD;S05",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**CAT-01** — F-EMPTY",
+        "action": "בדקו את קישור ההתקנה מתוך האפליקציה ואת קישור iCloud המאושר בפועל. לאחר שהבעלים מפרסם עדכון קיצור מאושר בקטלוג, רעננו והתקינו אותו על אותה בניית אפליקציה; אל תפרסמו קטלוג ניסיוני לצורך סימון PASS.",
+        "acceptanceCriterion": "**נדרש:** הקישור פותח את הקיצור הנכון; עדכון הקטלוג אינו מריץ אותו או משנה ledger. עדכון קיצור אינו מחייב build חדש. קישור הורדה חתום הוא כיסוי נפרד ואינו הוכחת התקנה דרך iCloud. **ראיות:** bytes/SHA/version של קטלוג קודם וחדש, URL מאושר, סרטון התקנה/עדכון, hash ומספר פעולות בפועל; app build לפני/אחרי."
+      },
+      "fullCriterionStatus": "BLOCKED_EXTERNAL",
+      "actualEvidence": "Catalog/source preparation and native local import custody do not establish a genuine iCloud share URL installation or catalog update.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "COORDINATOR_CURRENT"
+      ],
+      "remainingOriginalScope": "Use the authorized real iCloud catalog/share URLs to install and update the selected shortcut without rebuilding the app; prove unchanged app/ledger and no automatic invocation."
+    },
+    {
+      "check_id": "IN-01",
+      "original": {
+        "area": "ייבוא וזהות",
+        "fixture_ids": "F-EMPTY;F-N201",
+        "legacy_s11_cases": "",
+        "asana_scope": "S09;S03",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**IN-01** — F-EMPTY, F-N201",
+        "action": "במקורות QA מבודדים או במסנן QA מאומת בדקו גבולות 0, 1, 99, 100, 101 ו־201. תעדו במפורש איזה תת־מלאי נבחר בכל ריצה; לא מאפסים ledger כדי לקבל שוב מצב חדש.",
+        "acceptanceCriterion": "**נדרש:** אין crash או סבב ריק שחוזר ללא סוף. גבול המנה מכובד. המלאי הסופי שווה למלאי הצפוי בכל קבוצה, ללא אובדן או כפילות. **ראיות:** inventory צפוי/בפועל, גדלי מנות, session/batch/lease/ACK, תוצאת כל גבול."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "One real PDF import committed durably, and one separate real English/table batch committed and returned its exact CLI ACK. Both used the original batch-size-one QA configuration.",
+      "acceptedSubcaseScopes": [
+        "One English/table native batch with returned durable ACK"
+      ],
+      "evidenceRefs": [
+        "PDF_DURABLE",
+        "EN_ACK"
+      ],
+      "remainingOriginalScope": "Run the original 0/1/99/100/101/201 native cohorts with independently counted inputs, <=100-note batches and preserved state; do not multiply two individual accepted notes into matrix coverage."
+    },
+    {
+      "check_id": "IN-02",
+      "original": {
+        "area": "ייבוא וזהות",
+        "fixture_ids": "F-N201",
+        "legacy_s11_cases": "02",
+        "asana_scope": "S09;S03;S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**IN-02** — F-N201",
+        "action": "הריצו את הקיצור החתום ללא שינוי על 201 פתקים לא נעולים, גודל מנה 100, והמשיכו דרך המסלול הנבדק עד סיום.",
+        "acceptanceCriterion": "**נדרש:** שלוש מנות 100/100/1 כאשר אין סירוב פריט. 201 זהויות קיימות פעם אחת. progress עולה לפי commit עמיד/ACK בלבד, לא לפי prepare או מספר פעולות Shortcuts. **ראיות:** וידאו או צילומי כל סבב, 3 קבלות, metadata checkpointSync, readback של כל marker וספירת הקבצים."
+      },
+      "fullCriterionStatus": "COMPONENT_ONLY",
+      "actualEvidence": "The historical 10,000-note / 100-ACK writer/readback is retained in its original storage cohort; the two current real native imports do not form 201 notes.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "HISTORICAL_REUSE",
+        "EN_ACK",
+        "PDF_DURABLE"
+      ],
+      "remainingOriginalScope": "Execute the original signed selected shortcut with 201 actual fixture notes in 100/100/1 batches, verify every stored note and ACK-driven application progress."
+    },
+    {
+      "check_id": "IN-03",
+      "original": {
+        "area": "ייבוא וזהות",
+        "fixture_ids": "F-N201",
+        "legacy_s11_cases": "03",
+        "asana_scope": "S03;S09",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**IN-03** — F-N201",
+        "action": "הריצו replay בלי שינוי; לאחר מכן שנו רק N-0001 מ־v1 ל־v2 והוסיפו N-0202. בצעו סבב נוסף.",
+        "acceptanceCriterion": "**נדרש:** replay אינו מוסיף עותק; בסוף 202 זהויות, תוספת אחת ועדכון אחד. hashes של כל פריט שלא השתנה נשמרים. **ראיות:** מיפוי fixture→sourceID→destinationID, ספירות ו־hash manifests לפני/אחרי."
+      },
+      "fullCriterionStatus": "COMPONENT_ONLY",
+      "actualEvidence": "Historical writer/replay evidence remains valid only for its original SDK/storage scope. Current real batch receipts were preserved, without replaying uncertain writes.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "HISTORICAL_REUSE",
+        "EN_ACK",
+        "RECOVERY_RUN06"
+      ],
+      "remainingOriginalScope": "Perform the exact native no-change replay followed by one update and one new note; independently prove 202 notes and unchanged hashes for all unaffected items."
+    },
+    {
+      "check_id": "IN-04",
+      "original": {
+        "area": "ייבוא וזהות",
+        "fixture_ids": "F-IDENTITY",
+        "legacy_s11_cases": "03",
+        "asana_scope": "S03;S09",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**IN-04** — F-IDENTITY",
+        "action": "צרו שני פתקים סינתטיים בעלי אותה כותרת וגוף שונה; שנו שם והעבירו אחד בין תיקיות QA. בדקו בנפרד fixture מקורי של timestamp זהה ב־SDK, או תאריך זהה שנצפה באמת ב־Notes.",
+        "acceptanceCriterion": "**נדרש:** הזהות נובעת מהמקור ולא משם, סדר או תאריך בלבד. שני פתקים נשארים נפרדים; שינוי שם/תיקייה אינו יוצר כפילות. אם לא הושג timestamp זהה במכשיר — אותו תת־מקרה NOT_OBSERVED. **ראיות:** מזהי מקור נצפים, תיקייה לפני/אחרי, markers; תוצאת SDK מופרדת מתצפית מכשיר."
+      },
+      "fullCriterionStatus": "COMPONENT_ONLY",
+      "actualEvidence": "Existing source/SDK identity and timestamp evidence is retained. The current QA legacy identities are metadata-derived and are not represented as native Apple UUIDs.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "HISTORICAL_REUSE",
+        "EN_ACK",
+        "PDF_DURABLE"
+      ],
+      "remainingOriginalScope": "Exercise the original same-title distinct-source, rename/move and timestamp-collision cases through the real app/shortcut; verify no unintended merge or ID substitution."
+    },
+    {
+      "check_id": "IN-05",
+      "original": {
+        "area": "ייבוא וזהות",
+        "fixture_ids": "F-CONFLICT",
+        "legacy_s11_cases": "",
+        "asana_scope": "S07;S09",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**IN-05** — F-CONFLICT",
+        "action": "ערכו את אותו פתק סינתטי מקומית ב־Notebook וב־Notes לפני סנכרון. חזרו כשמסמך מקומי פתוח ועם שינוי נוסף בזמן המתנה לרשת.",
+        "acceptanceCriterion": "**נדרש:** עריכה מקומית לא נדרסת בשקט. שתי גרסאות נשמרות או מוצג סכסוך מפורש בהתאם לחוזה; readback ו־ACK משקפים רק כתיבה עמידה. **ראיות:** תוכן בסיס ושני tokens, אירועי שמירה/סכסוך, גרסאות/readback לאחר פתיחה קרה."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "No qualifying real local-versus-Notes conflict/native open-file or network-wait run is established by the retained acceptance receipts.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "COORDINATOR_CURRENT"
+      ],
+      "remainingOriginalScope": "Execute the original conflict scenario under the current editor/producer contract, preserve both versions and demonstrate actual save/readback."
+    },
+    {
+      "check_id": "RICH-01",
+      "original": {
+        "area": "תוכן עשיר",
+        "fixture_ids": "F-RICH",
+        "legacy_s11_cases": "04",
+        "asana_scope": "S12;S09;S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**RICH-01** — F-RICH",
+        "action": "ייצאו את פתק ה־rich דרך Notes/Shortcuts האמיתיים. שמרו hash של ה־WebArchive שנלכד לפני מסירתו; יבאו ופתחו ב־Notebook. בדקו heading, bold/italic/underline, רשימות, קישור, טבלה 3×3 וכיווניות.",
+        "acceptanceCriterion": "**נדרש:** מקור ה־WebArchive נשמר זהה בבתים. כל רכיב צפוי נבדק חזותית וסמנטית; טקסט מלא/סדר תאים/כיווניות נשמרים. שמירת המקור לבדה אינה PASS לתצוגה עשירה שאבדה. **ראיות:** WebArchive input/stored SHA, screenshots Notes מול Notebook, טקסט/טבלה צפויים מול readback."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The real English batch stored Markdown and the original WebArchive; its actual output retains the 2x2 table, styled text and link. This is application/AppIntent output, not a standalone parser result.",
+      "acceptedSubcaseScopes": [
+        "One English/table export, original retention, conversion and exact durable ACK"
+      ],
+      "evidenceRefs": [
+        "EN_ACK",
+        "HE03_FAILURE",
+        "HE_SOURCE_EXPECTATIONS"
+      ],
+      "remainingOriginalScope": "Inspect the imported note in the running Notebook app and cold reopen it; complete the original heading/list/link/3x3 table/RTL set. The 2x2 source is not the original 3x3 fixture, and HE177 has not run."
+    },
+    {
+      "check_id": "RICH-02",
+      "original": {
+        "area": "תוכן עשיר",
+        "fixture_ids": "F-PNG;F-PDF3;F-ATTACH24",
+        "legacy_s11_cases": "04",
+        "asana_scope": "S12;S09;S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**RICH-02** — F-PNG, F-PDF3, F-ATTACH24",
+        "action": "יבאו תמונת QA, PDF אמיתי בן 3 עמודים ופתק עם 24 מצורפים. פתחו כל קישור/קובץ מתוך Notebook ורשמו מספר משאבים שהועברו.",
+        "acceptanceCriterion": "**נדרש:** המשאבים המיוצאים מהמקור נשמרים בבתים ומקושרים למקור הנכון; אין קישורים שבורים או ערבוב בין פתקים. ספירת ACK לבדה אינה מוכיחה מצורפים. **ראיות:** מקור קובץ לפני Notes, resource hash בפלט המקורי, stored resource hash, ספירות וקישורים, צילום עמודי PDF."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The real PDF batch stored its original PDF attachment and WebArchive, but CLI transport did not complete. Historical Mac native acceptance independently rendered real 3/16/64-page PDFs and preserved 24 PNG attachments. Hebrew/image import remains unaccepted.",
+      "acceptedSubcaseScopes": [
+        "Actual PDF durable file/attachment retention",
+        "Historical local Mac PDF rendering and 24-attachment byte retention"
+      ],
+      "evidenceRefs": [
+        "PDF_DURABLE",
+        "MAC_PDF_SCALE",
+        "HE_SOURCE_EXPECTATIONS",
+        "HE03_FAILURE"
+      ],
+      "remainingOriginalScope": "Complete actual Notes image/attachment handoff, native app rendering and cold reopening for the original rich fixture. The seeded Hebrew image is 3x2 RGB with two source placements, not F-PNG's 64x64 RGBA fixture. Do not count repeated source references as converter-created duplicates."
+    },
+    {
+      "check_id": "RICH-03",
+      "original": {
+        "area": "תוכן עשיר",
+        "fixture_ids": "F-LOCKED;F-SCAN;F-OTHER",
+        "legacy_s11_cases": "04",
+        "asana_scope": "S12;S09;S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**RICH-03** — F-LOCKED, F-SCAN, F-OTHER",
+        "action": "נסו לייצא פתק QA נעול, סריקה וקובץ שאינו תמונה. השתמשו רק ביכולות המערכת הקיימות; תעדו סירוב או מגבלה לכל פריט.",
+        "acceptanceCriterion": "**נדרש:** פריט שלא יוצא/לא נתמך אינו מוצג כייבוא מלא. אין ACK מוקדם לתוכן חסר, איפוס מלאי או מחיקת מקור. שאר הפריטים והסיבה למגבלה נשארים ברורים. **ראיות:** תוצאה נפרדת לכל סוג, הודעת מערכת/אפליקציה, inventory/ACK לפני ואחרי."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "No qualifying actual locked/scanned/unsupported-content native acceptance is retained for the full original case.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [],
+      "remainingOriginalScope": "Observe each real Apple-supported/unsupported export outcome; show explicit limitations and no premature ACK. Do not claim unsupported Apple operations work."
+    },
+    {
+      "check_id": "INPUT-01",
+      "original": {
+        "area": "תוכן עשיר",
+        "fixture_ids": "F-INVALID",
+        "legacy_s11_cases": "",
+        "asana_scope": "S09;QL-FLOW",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**INPUT-01** — F-INVALID",
+        "action": "במסלול ייבוא נתמך בדקו עותק synthetic פגום/קטוע וגבול גודל מתועד של המועמד. השתמשו ב־fixtures המקוריים המאושרים כשיש ראיית שקילות; אין לייצר שחיתות ledger במכשיר או לרוץ שוב על cohort תקף.",
+        "acceptanceCriterion": "**נדרש:** הקלט נדחה באופן מפורש ללא crash, כתיבה חלקית, מחיקת מקור או ACK שגוי. בדיקת parser היסטורית נשארת נפרדת מהודעת ה־UI בפועל. **ראיות:** fixture ID/SHA וגודל, policy של המועמד, שגיאה נצפית, counters/readback ללא שינוי."
+      },
+      "fullCriterionStatus": "COMPONENT_ONLY",
+      "actualEvidence": "The accepted parser/cache stress archive has 90,048 operations and explicitly scoped expected refusals; this does not exercise the application import UI.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "HISTORICAL_REUSE"
+      ],
+      "remainingOriginalScope": "Use the original malformed/truncated/oversized fixture through actual import UI and prove explicit refusal with unchanged destination/ledger."
+    },
+    {
+      "check_id": "REC-01",
+      "original": {
+        "area": "עמידות והתאוששות",
+        "fixture_ids": "F-PAIR",
+        "legacy_s11_cases": "05",
+        "asana_scope": "S03;S04",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**REC-01** — F-PAIR",
+        "action": "בעותק QA מתועד החזיקו אחרי prepare ולפני commit; הפסיקו את הקיצור. הוכיחו שסיים, פתחו מחדש וחזרו דרך אישור ההתאוששות המקורי.",
+        "acceptanceCriterion": "**נדרש:** אין ACK או קידום cursor לפני שמירה. claim לא משתחרר בשל זמן בלבד. חידוש אינו מאבד או מכפיל מנה. **ראיות:** מיקום hook, hash נגזרת QA, אירוע prepare/עצירה, checkpointSync ו־inventory."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "Actual Mac Recovery200 interrupts only after saved readback. It is not a prepare-before-commit sync fault-injection run.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "RECOVERY200"
+      ],
+      "remainingOriginalScope": "Use the original observed prepare-before-commit hold/stop boundary and confirmed recovery; prove no early ACK, no age-based claim recovery and no duplicate replay."
+    },
+    {
+      "check_id": "REC-02",
+      "original": {
+        "area": "עמידות והתאוששות",
+        "fixture_ids": "F-PAIR",
+        "legacy_s11_cases": "",
+        "asana_scope": "S03;S09;S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**REC-02** — F-PAIR",
+        "action": "בדקו crash אחרי durable commit ולפני פרסום/קבלת ACK רק אם hook נייטיבי קיים ומוכיח את הגבול. אם אי אפשר לתפוס את הגבול, סמנו NOT_OBSERVED והעבירו לשער native ייעודי.",
+        "acceptanceCriterion": "**נדרש:** replay משחזר את הקבלה מתוך journal בלי כתיבה כפולה; ACK לא מומצא. אין עריכה ידנית של ledger או השחתת מאגר מכשיר. **ראיות:** durable-write/hook events, מצב journal/counters לפני/אחרי, readback והפרש hashes."
+      },
+      "fullCriterionStatus": "COMPONENT_ONLY",
+      "actualEvidence": "The PDF run proves a durable commit/internal ACK despite later CLI delivery timeout; it is not a controlled durable-commit-before-ACK hook. Original SDK journal/replay evidence remains component-scoped.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "PDF_DURABLE",
+        "HISTORICAL_REUSE"
+      ],
+      "remainingOriginalScope": "Exercise the exact original post-durable-commit/pre-ACK fault hook, then prove journal recovery and no duplicate. Preserve the already committed PDF instead of replaying it as uncommitted."
+    },
+    {
+      "check_id": "REC-03",
+      "original": {
+        "area": "עמידות והתאוששות",
+        "fixture_ids": "F-PAIR",
+        "legacy_s11_cases": "06",
+        "asana_scope": "S03",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**REC-03** — F-PAIR",
+        "action": "החזיקו אחרי החזרת ACK מ־commitSync ולפני continueSync; הפסיקו את הקיצור. קראו checkpointSync מאותו יעד ואז המשיכו.",
+        "acceptanceCriterion": "**נדרש:** הקבלה העמידה קיימת; ההמשך מקבל רק ACK תואם. אין תלות ב־checkpoint.json חיצוני ואין ייבוא כפול. **ראיות:** ACK המקורי, checkpointSync, timestamps, קבצים/מזהים לפני ואחרי."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The English invocation returned the actual durable ACK and completed the original continuation. No controlled ACK-before-continue interruption was inserted.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "EN_ACK"
+      ],
+      "remainingOriginalScope": "Use the original ACK-before-continue hold/stop point; verify the authoritative checkpoint and exact continuation after interruption without importing external authority."
+    },
+    {
+      "check_id": "REC-04",
+      "original": {
+        "area": "עמידות והתאוששות",
+        "fixture_ids": "F-PAIR",
+        "legacy_s11_cases": "07",
+        "asana_scope": "S03;S04;S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**REC-04** — F-PAIR",
+        "action": "אחרי סיום מוכח קראו checkpointSync, המתינו לפחות 10 דקות, בצעו relaunch ובמכשיר QA גם reboot. בדקו בנפרד אובדן זמני והחזרת הרשאת יעד QA בלבד.",
+        "acceptanceCriterion": "**נדרש:** אותם session/cursor/receipt נשמרים. חוסר הרשאה מחזיר כשל מפורש ואינו מאפס מצב; אין דילוג/כפילות אחרי החזרת הגישה. **ראיות:** קריאות SDK עם זמן, אירוע reboot, readback/hashes והודעת הרשאה."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "Real Mac app cold reopens passed in Recovery200, four-window and PDF/scale scopes. Current sync state and receipts survived separately qualified recovery.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "RECOVERY200",
+        "MAC_WINDOWS",
+        "MAC_PDF_SCALE",
+        "RECOVERY_RUN06"
+      ],
+      "remainingOriginalScope": "Verify the same sync checkpoint after >=10 minutes, app relaunch and device reboot, including destination-permission loss and restoration. Ordinary document cold-open evidence does not cover these sync boundaries."
+    },
+    {
+      "check_id": "REC-05",
+      "original": {
+        "area": "עמידות והתאוששות",
+        "fixture_ids": "F-N201",
+        "legacy_s11_cases": "08",
+        "asana_scope": "S04;S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**REC-05** — F-N201",
+        "action": "השהו במהלך סבב ובין מנות; עברו Notes→Notebook, בצעו relaunch ואז Resume. בצעו force quit נפרד של אפליקציית QA בזמן עבודה, בלי לפגוע בתהליכים זרים.",
+        "acceptanceCriterion": "**נדרש:** Pause מונע מנה חדשה אך אינו משחרר כותב שעוד עובד; resume דורש lease תקף. תוכן שכבר נשמר וה־outbox נשמרים. timeout אינו הוכחת סיום. **ראיות:** רצף מצבים, process/shortcut completion, lease וכתיבות, re-open readback."
+      },
+      "fullCriterionStatus": "COMPONENT_ONLY",
+      "actualEvidence": "The original iOS pause callback case passed exact-fence/error propagation; UI recovery controls were shown in isolated simulator fixtures.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "CALLBACK2",
+        "UI4"
+      ],
+      "remainingOriginalScope": "Pause a real active batch and a between-batch session, preserve live-writer ownership, relaunch/force quit at the allowed boundary and Resume the same checkpoint."
+    },
+    {
+      "check_id": "REC-06",
+      "original": {
+        "area": "עמידות והתאוששות",
+        "fixture_ids": "F-PAIR",
+        "legacy_s11_cases": "22",
+        "asana_scope": "S03;S04",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**REC-06** — F-PAIR",
+        "action": "בין מנות פתחו Cancel ובטלו את החלונית; אחר כך אשרו ביטול. נסו Resume רגיל.",
+        "acceptanceCriterion": "**נדרש:** ביטול החלונית אינו משנה מצב. אישור ביטול מגדר את הסשן; Resume רגיל אינו מפעיל מחדש סשן שבוטל. תוכן ו־outbox נשמרים. **ראיות:** צילומי שתי הפעולות, state/lease/counters ו־hashes."
+      },
+      "fullCriterionStatus": "COMPONENT_ONLY",
+      "actualEvidence": "The original iOS cancel callback case passed exact-fence forwarding; isolated Hebrew recovery-control UI was exercised.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "CALLBACK2",
+        "UI4"
+      ],
+      "remainingOriginalScope": "Complete actual cancel dismiss/confirm behavior, ordinary-resume refusal after cancellation and content/outbox preservation in the real sync session."
+    },
+    {
+      "check_id": "REC-07",
+      "original": {
+        "area": "עמידות והתאוששות",
+        "fixture_ids": "F-PAIR",
+        "legacy_s11_cases": "23",
+        "asana_scope": "S04;S06",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**REC-07** — F-PAIR",
+        "action": "ב־claim פעיל ומוכח בקשו ביטול. אפשרו למנה לסיים וקראו את המצב מחדש. בדקו גם בקשה שנדחית busy.",
+        "acceptanceCriterion": "**נדרש:** אין שחרור כותב מוקדם או דיווח שביטול נשמר כשנדחה. commit שהושלם נשמר; ACK היסטורי אינו מחזיר Resume ישן או מבטל את הגידור. **ראיות:** hook, תשובת ביטול, ACK המקורי ומצב SDK/Activity אחרי הסיום."
+      },
+      "fullCriterionStatus": "COMPONENT_ONLY",
+      "actualEvidence": "The iOS callback forwarding evidence and existing SDK ownership/fence scope do not constitute real active-claim cancellation.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "CALLBACK2",
+        "HISTORICAL_REUSE"
+      ],
+      "remainingOriginalScope": "Exercise cancellation while a real writer owns the claim; observe busy/terminal truth and reject historical ACKs without early ownership release."
+    },
+    {
+      "check_id": "REC-08",
+      "original": {
+        "area": "עמידות והתאוששות",
+        "fixture_ids": "F-PAIR",
+        "legacy_s11_cases": "24",
+        "asana_scope": "S04;S07",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**REC-08** — F-PAIR",
+        "action": "אחרי claim לא ודאי הוכיחו שהריצה הקודמת הסתיימה; השתמשו באישור הסיום/Restart הקיים ואשרו מפורשות.",
+        "acceptanceCriterion": "**נדרש:** אין הסתמכות על timeout. רק עבודה שלא הושלמה נבחרת לפי אותו מלאי/חוזה; קבלות ופעולות יוצאות לא ודאיות נשמרות. מלאי שהושלם אינו מיוצא שוב. **ראיות:** הוכחת סיום, session/lease/inventory לפני/אחרי, אישור restart ותוצאות."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The original fenced recovery actually advanced the current session from epoch11 to epoch12/waitingNext/no claim while preserving both receipts and all five files. Returned 211-byte JSON is retained and qualified.",
+      "acceptedSubcaseScopes": [
+        "One original fenced recovery with exact returned JSON and durable preservation"
+      ],
+      "evidenceRefs": [
+        "RECOVERY_RUN06",
+        "EN_ACK",
+        "PDF_DURABLE"
+      ],
+      "remainingOriginalScope": "Complete the original uncertain-claim recovery scenario through selection of only the unfinished Hebrew note and its actual import. Do not replay the two committed notes or infer completion from recovery alone."
+    },
+    {
+      "check_id": "ORCH-01",
+      "original": {
+        "area": "תזמור ו־Live Activity",
+        "fixture_ids": "F-N201",
+        "legacy_s11_cases": "09",
+        "asana_scope": "S04;S05",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**ORCH-01** — F-N201",
+        "action": "הפעילו שני טריגרים מורשים סמוכים ולחיצה כפולה. במסלול QA מבוקר הציגו הודעת אותה session עם epoch ישן, ללא שינוי ledger ידני.",
+        "acceptanceCriterion": "**נדרש:** כותב יחיד; בקשה כפולה ממתינה/נדחית. trigger ישן אינו בוחר מנה או מאשר ACK חדש; אין לולאה או איפוס ledger. **ראיות:** זמני שתי בקשות, request/session/batch/lease, תוצאות Receive/prepare ו־counters."
+      },
+      "fullCriterionStatus": "COMPONENT_ONLY",
+      "actualEvidence": "Existing exact-fence callback and SDK ownership tests are retained; no qualifying real simultaneous-trigger/double-tap run is established.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "CALLBACK2",
+        "HISTORICAL_REUSE"
+      ],
+      "remainingOriginalScope": "Exercise the actual double-trigger/double-tap/stale-epoch case and prove one writer, unchanged state authority and no reset."
+    },
+    {
+      "check_id": "ORCH-02",
+      "original": {
+        "area": "תזמור ו־Live Activity",
+        "fixture_ids": "F-N201",
+        "legacy_s11_cases": "10",
+        "asana_scope": "S05;S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**ORCH-02** — F-N201",
+        "action": "השתמשו רק באוטומציה קיימת ומורשית; עקבו אחר בקשת המשך, Associated Content, Receive, Resume, Sync ו־Return.",
+        "acceptanceCriterion": "**נדרש:** אותו קלט מגיע לבקשה הנכונה והיעד הקבוע בלבד רץ. queued/notification אינם completion. אין להמציא trigger כללי של קבלת התראה שאינו זמין במערכת. **ראיות:** צילום האוטומציה, קלט מקורי, requestID, receipt סבב ו־checkpointSync."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The scoped manual175 QA workflow executed actual Notebook AppIntents and returned a durable ACK for the English batch; v5 recovery returned JSON.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "EN_ACK",
+        "RECOVERY_RUN06"
+      ],
+      "remainingOriginalScope": "Qualify the original authorized automation/associated-content Receive-Resume-Sync-Return path. Queue admission and a manual wrapper are not the automatic completion contract."
+    },
+    {
+      "check_id": "ORCH-03",
+      "original": {
+        "area": "תזמור ו־Live Activity",
+        "fixture_ids": "F-N201",
+        "legacy_s11_cases": "11",
+        "asana_scope": "S11;S05",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**ORCH-03** — F-N201",
+        "action": "חזרו על המשך כש־Notebook ברקע, בעת נעילה ובמעבר Notes→Notebook. לאחר דרישת unlock בצעו חידוש.",
+        "acceptanceCriterion": "**נדרש:** תוצאת המערכת בפועל מתועדת: רץ/נדחה/דורש אישור. אין אובדן או כפילות בעיכוב. חלופה ידנית אינה PASS להמשך אוטומטי נעול. **ראיות:** זמן נעילה/פתיחה, דגם/OS, timestamps בקשה/ACK, וידאו חיצוני אם המשטח אינו מצטלם."
+      },
+      "fullCriterionStatus": "BLOCKED_EXTERNAL",
+      "actualEvidence": "No physical locked/background automatic-sync acceptance is established in this snapshot.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "COORDINATOR_CURRENT"
+      ],
+      "remainingOriginalScope": "Run the original background/locked/unlock cases on the qualified physical device with actual system outcomes; do not substitute a manual run for automation."
+    },
+    {
+      "check_id": "ORCH-04",
+      "original": {
+        "area": "תזמור ו־Live Activity",
+        "fixture_ids": "F-PAIR",
+        "legacy_s11_cases": "25",
+        "asana_scope": "S04;S05",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**ORCH-04** — F-PAIR",
+        "action": "ב־session ללא התקדמות committed בקשו המשך חוזר; בדקו את התקציב גם אחרי שינוי lease מורשה. אמתו לפני הריצה את חוזה המועמד: התקציב המקורי הוא עד 3 ניסיונות ו־backoff של 10/20 שניות.",
+        "acceptanceCriterion": "**נדרש:** שינוי lease לבדו אינו מאפס תקציב session+committed count. התקדמות חדשה או session חדש מזוהים לפי החוזה. אם הגבול אינו ניתן לצפייה במערכת, אותו חלק NOT_OBSERVED. **ראיות:** זמני בקשות, committed count, סיבות דחייה ו־completion; policy/source SHA הנבדקים."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "No qualifying native timing receipt for the complete original three-attempt, 10/20-second backoff scenario is retained.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [],
+      "remainingOriginalScope": "Observe actual retry count/timing and session/committed counters under the original budget; do not reset the lease to replenish the budget."
+    },
+    {
+      "check_id": "LA-01",
+      "original": {
+        "area": "תזמור ו־Live Activity",
+        "fixture_ids": "F-N201",
+        "legacy_s11_cases": "12",
+        "asana_scope": "S06;S04",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**LA-01** — F-N201",
+        "action": "תעדו progress, paused, stale, error ו־completed; המתינו ל־staleDate הנצפה. הפעילו המשך, השהיה וביטול במשטח הנתמך, כולל לחיצה כפולה על Resume.",
+        "acceptanceCriterion": "**נדרש:** הספירה שווה ל־ACK/committed, עם זמן עדכון אמיתי. אין תוכן פתק אישי במסך נעול. הפקדים מכבדים את הגידור ואינם יוצרים שני כותבים. **ראיות:** צילומים לכל מצב ובארבעת שילובי שפה/מראה, Activity identifiers, counters ו־receipts."
+      },
+      "fullCriterionStatus": "COMPONENT_ONLY",
+      "actualEvidence": "Historical native10 includes four Live Activity component cases; the two exact iOS callbacks passed. Neither demonstrates physical Live Activity surfaces/taps and real ACK progress.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "STORAGE_COMPONENTS",
+        "CALLBACK2"
+      ],
+      "remainingOriginalScope": "Exercise progress/paused/stale/error/completed on supported physical surfaces, all required language/appearance combinations and double Resume; bind displayed counts to actual receipts."
+    },
+    {
+      "check_id": "LA-02",
+      "original": {
+        "area": "תזמור ו־Live Activity",
+        "fixture_ids": "F-PAIR",
+        "legacy_s11_cases": "13",
+        "asana_scope": "S06;S11",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**LA-02** — F-PAIR",
+        "action": "כבו בנפרד התראות ו־Live Activity רק ב־QA ובהתאם לאפשרויות OS; המשיכו מתוך Notebook ושחזרו את ההגדרות.",
+        "acceptanceCriterion": "**נדרש:** המצב נשאר מדויק והחלופה הידנית משלימה שמירה. משטח שאינו נתמך נרשם N/A מנומק, בלי להפוך אותו ל־PASS פיזי. **ראיות:** ערכים לפני/אחרי, צילום חלופה וקבלת סבב. אין שינוי הרשאות גלובלי לצורך עקיפת חסם."
+      },
+      "fullCriterionStatus": "BLOCKED_EXTERNAL",
+      "actualEvidence": "The physical notification/Live Activity availability and fallback matrix remains open.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "COORDINATOR_CURRENT"
+      ],
+      "remainingOriginalScope": "In the isolated QA device settings, disable each supported surface, finish the real manual fallback and restore the exact original values; unsupported surfaces require scoped N/A evidence."
+    },
+    {
+      "check_id": "OUT-01",
+      "original": {
+        "area": "פעולות יוצאות",
+        "fixture_ids": "F-OUT",
+        "legacy_s11_cases": "14",
+        "asana_scope": "S07;NOTES",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**OUT-01** — F-OUT",
+        "action": "העבירו רק את יעד QA למצב דו־כיווני; צרו בקשת עותק חדש מתוך ממשק Notebook והריצו את הקיצור הראשי.",
+        "acceptanceCriterion": "**נדרש:** ב־Notes נוצר פתק אחד עם כותרת, גוף עברי/אנגלי מלא ו־operation marker אחד. ACK עמיד רק אחרי readback אמיתי; כותרת בלבד היא FAIL. **ראיות:** פעולת UI, operationID, source Note ID, גוף/marker ומצב outbox."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "Creation of a real Apple Note was proved separately, including one Create marker. It did not originate from the Notebook UI's original outbox.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "NOTES_PRIMITIVES"
+      ],
+      "remainingOriginalScope": "Create exactly one actual note through the original Notebook UI/outbox, prove full body, one marker and outbox ACK/readback. Preserve existing uncertain operations."
+    },
+    {
+      "check_id": "OUT-02",
+      "original": {
+        "area": "פעולות יוצאות",
+        "fixture_ids": "F-OUT;F-PNG",
+        "legacy_s11_cases": "15",
+        "asana_scope": "S07;S09",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**OUT-02** — F-OUT, F-PNG",
+        "action": "דרך פקד ההוספה ב־Notebook הוסיפו token לפתק QA קיים עם PNG; פתחו אותו ב־Notes.",
+        "acceptanceCriterion": "**נדרש:** אותו Note ID והמצורף נשמרים; גוף קודם, תוספת וסמן מופיעים פעם אחת. אין הצגת replace-body/עריכת מצורף כיכולת אם המערכת אינה מספקת אותה. **ראיות:** סרטון פקד UI, IDs, גוף לפני/אחרי, resource hash ו־ACK."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "Append67 actually appended once to the existing Apple Note; final SHA and exactly one Create/Append marker were verified. This protected note must not receive another Append.",
+      "acceptedSubcaseScopes": [
+        "The already completed protected Append67 primitive only"
+      ],
+      "evidenceRefs": [
+        "NOTES_PRIMITIVES"
+      ],
+      "remainingOriginalScope": "Qualify a separately authorized original Notebook UI/outbox append with same target ID/body/asset and outbox ACK. The accepted primitive is not repeated and is not promoted to outbox acceptance."
+    },
+    {
+      "check_id": "OUT-03",
+      "original": {
+        "area": "פעולות יוצאות",
+        "fixture_ids": "F-OUT",
+        "legacy_s11_cases": "16",
+        "asana_scope": "S07;S04",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**OUT-03** — F-OUT",
+        "action": "בנגזרת QA מתועדת עצרו פעם לפני create/append ופעם אחרי כתיבת Notes ולפני ACK יוצא. הוכיחו סיום ריצה ובקשו חידוש.",
+        "acceptanceCriterion": "**נדרש:** אין retry עיוור, פתק כפול או append חוזר. תוצאה לא ודאית שומרת claim/outbox לבירור; inbound ACK אינו אישור outbound. **ראיות:** מיקום העצירה, operation/marker/lease, Notes readback, outbox ותגובת חידוש."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "The original uncertain outbox operation remains preserved; preserving it is not execution of both fault boundaries.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "NOTES_PRIMITIVES"
+      ],
+      "remainingOriginalScope": "Use only fresh explicitly owned fixtures for the original before-write and after-Notes-write/pre-outbox-ACK faults; leave uncertain writes fenced and never automatically retry."
+    },
+    {
+      "check_id": "OUT-04",
+      "original": {
+        "area": "פעולות יוצאות",
+        "fixture_ids": "F-AMBIG",
+        "legacy_s11_cases": "17",
+        "asana_scope": "S07",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**OUT-04** — F-AMBIG",
+        "action": "צרו רק ב־QA שני פתקים עם אותו marker של ניסיון סינתטי ובקשו המשך.",
+        "acceptanceCriterion": "**נדרש:** אין ניחוש יעד, כתיבה או ACK שגוי. הפעולה נשארת מבודדת לבירור; אין מחיקה/החלפת גוף אוטומטית. **ראיות:** שני מזהי Notes, הודעת ambiguity, outbox והוכחת היעדר כתיבה."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "No qualifying actual duplicate-marker ambiguity refusal is retained.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [],
+      "remainingOriginalScope": "Construct the authorized isolated ambiguity case and prove explicit refusal, with no target chosen, no write and no ACK."
+    },
+    {
+      "check_id": "FP-01",
+      "original": {
+        "area": "ספק ואחסון",
+        "fixture_ids": "F-FILES",
+        "legacy_s11_cases": "18",
+        "asana_scope": "NEXTCLOUD",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**FP-01** — F-FILES",
+        "action": "רק עם ספק Nextcloud מורשה ומוגדר, בחרו כמה קובצי Markdown/AsciiDoc ב־Files; אחר כך בחרו קובץ במסלול בחירת מיקום.",
+        "acceptanceCriterion": "**נדרש:** כל קובץ נפתח; קובץ אינו נרשם כתיקייה. שגיאה מתארת את הבעיה האמיתית ולא מייחסת כל כשל ל־Nextcloud. **ראיות:** ספק/גרסה, בחירה מרובה, readback וקביעת סוג פריט. בלי ספק — BLOCKED_EXTERNAL."
+      },
+      "fullCriterionStatus": "BLOCKED_EXTERNAL",
+      "actualEvidence": "Location4/native manager evidence is reusable; the prepared local picker cancellation/three-file cases have not run. No authorized real Nextcloud provider endpoint was found in the bounded recovery.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "STORAGE_COMPONENTS",
+        "NEXTCLOUD_GAPS",
+        "MAC_WINDOWS"
+      ],
+      "remainingOriginalScope": "Configure the authorized real provider and execute the native multi-select picker/file-as-location case using fresh F-FILES copies. DebugRemote open and URL unit tests do not satisfy it."
+    },
+    {
+      "check_id": "FP-02",
+      "original": {
+        "area": "ספק ואחסון",
+        "fixture_ids": "F-FILES",
+        "legacy_s11_cases": "19",
+        "asana_scope": "NEXTCLOUD",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**FP-02** — F-FILES",
+        "action": "תנו לקובץ QA הרשאה עצמאית וגם גישה דרך תיקיית QA. בצעו relaunch/reboot ושמרו שינוי קטן.",
+        "acceptanceCriterion": "**נדרש:** bookmarks משיבים גישה לאותו קובץ; אין עותק חדש או אובדן שמירה. **ראיות:** זהות קובץ/הרשאה סינתטית, לפני/אחרי reboot ו־readback מהספק."
+      },
+      "fullCriterionStatus": "BLOCKED_EXTERNAL",
+      "actualEvidence": "Original bookmark/selected-URL logic is component-tested; actual independent provider grants across relaunch/reboot are not accepted.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "STORAGE_COMPONENTS",
+        "NEXTCLOUD_GAPS"
+      ],
+      "remainingOriginalScope": "Obtain the actual provider/device QA configuration; prove separate file/folder grants, cold/reboot reopening and same-file provider save."
+    },
+    {
+      "check_id": "FP-03",
+      "original": {
+        "area": "ספק ואחסון",
+        "fixture_ids": "F-FILES",
+        "legacy_s11_cases": "20",
+        "asana_scope": "NEXTCLOUD",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**FP-03** — F-FILES",
+        "action": "הפכו רק תיקיית QA ללא זמינה או הסירו את מיקומה בפקד הקיים; השאירו grants עצמאיים של הקבצים. בדקו offline/reconnect.",
+        "acceptanceCriterion": "**נדרש:** גישה עצמאית חוקית נשמרת. טיוטה או שגיאת שמירה אינן נעלמות; חוסר גישה מפורש וחזרה לרשת ניתנת להתאוששות. **ראיות:** פעולת ספק, metadata grants לפני/אחרי, שגיאה ו־readback לאחר שחזור."
+      },
+      "fullCriterionStatus": "BLOCKED_EXTERNAL",
+      "actualEvidence": "Existing provider error/ownership code and component cases do not establish actual unavailable-provider/grant-loss behavior.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "STORAGE_COMPONENTS",
+        "NEXTCLOUD_GAPS"
+      ],
+      "remainingOriginalScope": "Under the authorized dedicated provider fixture, test offline/unavailable/removal/reconnect while preserving independently granted files and unsaved drafts."
+    },
+    {
+      "check_id": "DAV-01",
+      "original": {
+        "area": "ספק ואחסון",
+        "fixture_ids": "F-DAV",
+        "legacy_s11_cases": "",
+        "asana_scope": "NEXTCLOUD;S09",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**DAV-01** — F-DAV",
+        "action": "בחיבור בדיקה קיים עם אוסף סינתטי ייעודי, בדקו הורדה/העלאה, שינוי מקומי לא מקוון, שינוי מקביל בשרת, חזרה לרשת ופתרון conflict דרך UI.",
+        "acceptanceCriterion": "**נדרש:** ETag/preconditions ושני העותקים נשמרים לפי החוזה; אין דריסה שקטה או propagation של מחיקה. שגיאת שרת נרשמת בפועל; mock אינו קבלה של שרת. **ראיות:** URL מטושטש/כינוי שרת, fixture hashes/ETags, בקשות ללא credentials, conflict/readback."
+      },
+      "fullCriterionStatus": "BLOCKED_EXTERNAL",
+      "actualEvidence": "The seven original d72940a blobs and NC13/DAV6 component evidence remain reusable. There is no authorized live QA endpoint or ready isolated server in the checked project/runtime records.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "NEXTCLOUD_GAPS"
+      ],
+      "remainingOriginalScope": "Provide an authorized HTTPS endpoint, dedicated synthetic collection and secure account provisioning; observe real app read/write/ETag/offline/concurrent-conflict preservation. Do not install/start an unapproved server or touch production collections."
+    },
+    {
+      "check_id": "DAV-02",
+      "original": {
+        "area": "ספק ואחסון",
+        "fixture_ids": "F-DAV",
+        "legacy_s11_cases": "",
+        "asana_scope": "NEXTCLOUD",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**DAV-02** — F-DAV",
+        "action": "במהלך פעולת WebDAV אמיתית הפעילו Pause, לחצו סנכרון שוב, בצעו relaunch ואז Resume; בדקו ספק לא זמין.",
+        "acceptanceCriterion": "**נדרש:** נשמר כותב יחיד עד סיום הביטול; pause נשמר ומונע auto-start; resume משתמש ב־checkpoints הקיימים. אין מחיקת תוכן. **ראיות:** Task/state transitions נצפים, timestamps/קבלות פריטים, readback אחר חזרה לרשת."
+      },
+      "fullCriterionStatus": "BLOCKED_EXTERNAL",
+      "actualEvidence": "Original native manager pause/cancellation ownership cases passed in their component scope; no live WebDAV transfer acceptance exists.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "STORAGE_COMPONENTS",
+        "NEXTCLOUD_GAPS"
+      ],
+      "remainingOriginalScope": "With the authorized dedicated endpoint, pause a real transfer, wait for writer drain, relaunch paused and Resume the same checkpoint through unavailable-server handling."
+    },
+    {
+      "check_id": "DOC-01",
+      "original": {
+        "area": "מסמכים ו־PDF",
+        "fixture_ids": "F-FILES;F-CONFLICT",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-FLOW;S09",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**DOC-01** — F-FILES, F-CONFLICT",
+        "action": "פתחו Markdown ו־AsciiDoc, ערכו token ייחודי, שמרו, בצעו Undo/Redo וביטול עריכה לפי ה־UI; סגרו ופתחו קר.",
+        "acceptanceCriterion": "**נדרש:** רק שמירה אמיתית משתקפת בקובץ; ביטול אינו מסמן שמירה שלא קרתה. שגיאה משמרת draft, ומסמך אחר אינו מקבל את ה־ACK. **ראיות:** הקלט ופעולות UI, bytes/readback, saved/draft state, מקור וראיית רכיב PRO-01."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "Actual iPhone mixed Hebrew/English edit-save-reopen and historical Mac document save/cold-reopen passed. These do not exhaust Markdown plus AsciiDoc Undo/Redo/cancel and the current combined editor.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "UI4",
+        "MAC_WINDOWS",
+        "MAC_PDF_SCALE",
+        "COORDINATOR_CURRENT"
+      ],
+      "remainingOriginalScope": "Run the missing original document/editor actions at the current selected PRO-01 composition. Inspect actual imported Notes content and cold reopening separately; keep ownership/draft assertions."
+    },
+    {
+      "check_id": "PDF-01",
+      "original": {
+        "area": "מסמכים ו־PDF",
+        "fixture_ids": "F-PDF3;F-PDF8;F-PDF24",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-FLOW;QL-PERF;S09",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**PDF-01** — F-PDF3, F-PDF8, F-PDF24",
+        "action": "פתחו PDF אמיתי קטן, 8 MiB ו־24 MiB/64 עמודים במסלול המקומי. עברו עמודים/zoom/scroll; ב־iPad עם עט נתמך הוסיפו 3 סימני דיו בעמודים ידועים, שמרו ופתחו קר.",
+        "acceptanceCriterion": "**נדרש:** העמודים הנכונים נפתחים, marker העמוד אינו מתחלף, דיו נשאר ניתן לעריכה בעמוד הנכון. PNG/PDF signature-only אינו תחליף לרינדור. מגבלת WebArchive נבדקת בנפרד. **ראיות:** PDF original/saved hashes, page count/markers, screenshots/וידאו, stroke/page readback בכלי המקורי אם זמין."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "Historical frozen-f0 Mac acceptance actually rendered 3/16/64-page PDFs, sampled first/middle/last markers and exercised native zoom. It is retained as a valid Mac subcase.",
+      "acceptedSubcaseScopes": [
+        "Historical local Mac PDF page/render/zoom subcase"
+      ],
+      "evidenceRefs": [
+        "MAC_PDF_SCALE"
+      ],
+      "remainingOriginalScope": "Complete the supported iPad three-stroke/page/editable-ink save/cold-open case and remaining target-device cells. Actual PDF rendering is not inferred from signature or parser checks."
+    },
+    {
+      "check_id": "UI-01",
+      "original": {
+        "area": "שפה ומראה",
+        "fixture_ids": "F-RICH;F-N201",
+        "legacy_s11_cases": "",
+        "asana_scope": "S08;QL-FLOW;QL-PERF",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**UI-01** — F-RICH, F-N201",
+        "action": "הריצו ליבת מסך הסנכרון, התקדמות, שגיאה, הוספה ופתיחה מחדש בארבעת השילובים he/light, he/dark, en/light, en/dark בכל משפחת מכשיר זמינה.",
+        "acceptanceCriterion": "**נדרש:** RTL/LTR ותוכן מעורב תקינים; פקדים ושמות אינם נחתכים; המסך נקי ולא חושף פרטי implementation מיותרים; accessibility labels ומוקד מקלדת שימושיים. **ראיות:** screenshots עם cellID/גודל חלון/locale/appearance; תוצאת כל פקד, לא צילום דמה."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The four original iPhone simulator UI cases passed, including English settings/progress, Hebrew recovery controls, mixed-language save/reopen and system Shortcuts discovery. They use controlled fixture state.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "UI4"
+      ],
+      "remainingOriginalScope": "Complete all 12 original platform/language/appearance cells with actual connection/progress/error/add/reopen and accessibility checks. Four tests/screenshots do not constitute 12 cells or actual Notes ACK-driven UI."
+    },
+    {
+      "check_id": "UI-02",
+      "original": {
+        "area": "שפה ומראה",
+        "fixture_ids": "F-RICH",
+        "legacy_s11_cases": "21",
+        "asana_scope": "QL-FLOW",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**UI-02** — F-RICH",
+        "action": "בחלון iPad צר/Split View אמיתי פתחו Reminder מה־Inspector ומרשימת הפתקים, בצעו cancel/add/edit/reopen ובדקו Outline; חזרו בגודל טקסט מוגדל ובמקלדת.",
+        "acceptanceCriterion": "**נדרש:** פקדי אישור/ביטול נשארים בחלון ונגישים; כיוון כותרת לפי תוכנה; שמירה ופתיחה מחדש אמיתיות. **ראיות:** מידות חלון/OS, צילומים משני הנתיבים ובכל שפה/מראה, תוצאות Reminder/Outline."
+      },
+      "fullCriterionStatus": "BLOCKED_EXTERNAL",
+      "actualEvidence": "Physical iPad narrow Split View, pen/keyboard/dynamic text and current Inspector/list/Outline acceptance remain open; current component fixtures are not substitutes.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "COORDINATOR_CURRENT"
+      ],
+      "remainingOriginalScope": "Use the qualified iPad build and original full-app cases, including add/edit/cancel/reopen and actual current PRO-01 integration."
+    },
+    {
+      "check_id": "WIN-02",
+      "original": {
+        "area": "חלונות ושימוש מקבילי",
+        "fixture_ids": "F-FILES;F-CONFLICT",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-PARALLEL;QL-FLOW",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**WIN-02** — F-FILES, F-CONFLICT",
+        "action": "פתחו שני חלונות מערכת אמיתיים: תחילה שני מסמכים שונים, אחר כך אותו מסמך. ערכו/שמרו משני החלונות ושנו גודל.",
+        "acceptanceCriterion": "**נדרש:** שני scene IDs או גאומטריה עצמאית ומצב נפרד מוכחים; אין זליגת selection/draft/ACK. קונפליקט נשמר לפי חוזה בעל העורך. **ראיות:** OS scene IDs/מידות, per-scene doc IDs, אירועי כתיבה/readback. XCUI overlay Window אינו scene."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The accepted frozen-f0 Mac run proved distinct real OS windows, independent geometry, unique saved markers and cold reopening. Original window identities 62/66/69/72 are preserved.",
+      "acceptedSubcaseScopes": [
+        "Historical independent Mac windows/save/reopen subcase"
+      ],
+      "evidenceRefs": [
+        "MAC_WINDOWS",
+        "COORDINATOR_CURRENT"
+      ],
+      "remainingOriginalScope": "Complete same-document simultaneous edit/conflict and selection/draft/ACK isolation under the current editor contract. Do not rerun accepted independent-window actions without a relevant source change."
+    },
+    {
+      "check_id": "WIN-03",
+      "original": {
+        "area": "חלונות ושימוש מקבילי",
+        "fixture_ids": "F-FILES",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-PARALLEL",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**WIN-03** — F-FILES",
+        "action": "הרחיבו לשלושה חלונות במערכת שתומכת בכך; פתחו PDF, מסמך וטופס הגדרות, סגרו חלון במהלך פעולה ושמרו באחר.",
+        "acceptanceCriterion": "**נדרש:** שלושה חלונות אמיתיים ומצבים נפרדים; סגירת חלון אינה מאבדת draft/ownership של חלון אחר. **ראיות:** מפת scene→document→operation, גאומטריה/וידאו, readback; אי־תמיכה נרשמת רק לאותו מכשיר."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The accepted Mac run expanded to four real document windows and closed/reopened them without losing saved content.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "MAC_WINDOWS"
+      ],
+      "remainingOriginalScope": "Complete the original mixed PDF/document/settings three-window case with close-during-work and another active draft/ownership mapping. Do not treat four Markdown windows as that mixed case."
+    },
+    {
+      "check_id": "WIN-04",
+      "original": {
+        "area": "חלונות ושימוש מקבילי",
+        "fixture_ids": "F-FILES;F-PDF8",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-PARALLEL;QL-FLOW",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**WIN-04** — F-FILES, F-PDF8",
+        "action": "הרחיבו לארבעה חלונות במכשיר/OS תומך, resize, cancel, close-during-work, reopen ושמירה. חיבור cross-app/shared destination מופעל רק עם חוזה מקור מאושר.",
+        "acceptanceCriterion": "**נדרש:** ארבעה מופעים אמיתיים ללא אובדן או ACK זר. אין שינוי מקור סמכות/הפעלת shared provider לפני החוזה; החלק החסר נשאר BLOCKED. **ראיות:** אותה מפת מזהים, מקור חוזה ספק וראיות נפרדות לשיתוף בין תהליכים."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The already accepted frozen-f0 Mac four-window resize/save/normal-close/warm-and-cold-reopen evidence is reused. It is not repeated.",
+      "acceptedSubcaseScopes": [
+        "Historical four real Mac windows and saved-content cold reopening"
+      ],
+      "evidenceRefs": [
+        "MAC_WINDOWS",
+        "NEXTCLOUD_GAPS",
+        "COORDINATOR_CURRENT"
+      ],
+      "remainingOriginalScope": "Keep cancel/close-during-work and current cross-process composition scoped as open. Shared destination activation remains blocked until PRO-01 supplies the approved authority/capability/ACK/ownership contract; sharedWritesActive remains false."
+    },
+    {
+      "check_id": "SCALE-01",
+      "original": {
+        "area": "עומס וביצועים",
+        "fixture_ids": "F-LOCAL1000;F-REUSE10000",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-FLOW;QL-PERF;S09",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**SCALE-01** — F-LOCAL1000, F-REUSE10000",
+        "action": "פתחו ספרייה מקומית סינתטית בת 1,000 פתקים; בדקו סינון, גלילה, פתיחה, שינוי אחד ושמירה. למטריצת 10,000 השתמשו בעותק מבודד של fixture מאומת, בלי להריץ מחדש את writer המקורי.",
+        "acceptanceCriterion": "**נדרש:** UI ו־storage בפועל מחזיקים את המלאי. מספרים מקוריים של writer/readback נשארים cohort היסטורי נפרד; בדיקת UI חדשה אינה משנה את הראיה המקורית. **ראיות:** fixture manifest/readback, פעולות נצפות, readiness/RSS/staging ו־source equivalence."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "Historical native Mac acceptance loaded 1,000 sidebar IDs, searched/scrolled/opened/edited/saved and cold-reopened exact content. Original 10,000-note/100-ACK evidence is separately retained.",
+      "acceptedSubcaseScopes": [
+        "Historical 1,000-note Mac application actions/readback"
+      ],
+      "evidenceRefs": [
+        "MAC_PDF_SCALE",
+        "HISTORICAL_REUSE"
+      ],
+      "remainingOriginalScope": "Complete any remaining actual UI coverage of a verified isolated 10,000-note copy without rerunning the writer. Preserve the observed sidebar gap around 995/996 as unresolved rather than inventing an application defect or full UI PASS."
+    },
+    {
+      "check_id": "PERF-01",
+      "original": {
+        "area": "עומס וביצועים",
+        "fixture_ids": "F-N201;F-PDF24;F-LOCAL1000",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-PERF",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**PERF-01** — F-N201, F-PDF24, F-LOCAL1000",
+        "action": "מדדו cold/warm start עד מסך אינטראקטיבי אמיתי, הקלדה/מחוות/גלילה, CPU/GPU/allocations/RSS/footprint, storage/network ו־ActivityKit updates.",
+        "acceptanceCriterion": "**נדרש:** נשמרים raw samples/traces והגדרות המדידה. זמני CLI אינם startup latency; simulator/shared-host אינם benchmark של מכשיר פיזי. אין סף מספרי מומצא לפני baseline. **ראיות:** traces/TOC/xcresult, timestamps ויחידות, median/p95 לפי cohort, גודל dataset ומגבלות כלי."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "Actual Mac window/PDF runs retained resource samples and limits; Recovery200 and the partial soak record real app actions. Historical writer/parser metrics are explicitly separate cohorts.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "MAC_WINDOWS",
+        "MAC_PDF_SCALE",
+        "RECOVERY200",
+        "SOAK_PARTIAL",
+        "HISTORICAL_REUSE"
+      ],
+      "remainingOriginalScope": "Collect original comparative cold/warm readiness, typing/gesture CPU/GPU/allocation/RSS/physical-footprint/storage/network/ActivityKit traces and required baselines on the relevant targets. Short sampling is not 2/8/24-hour acceptance."
+    },
+    {
+      "check_id": "RECOVERY-200",
+      "original": {
+        "area": "עומס וביצועים",
+        "fixture_ids": "F-FILES;F-PAIR",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-STRESS;S09",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**RECOVERY-200** — F-FILES, F-PAIR",
+        "action": "ב־QA automation מורשה בצעו מסלול נפרד של 200 מחזורי save→background/foreground→orientation→cold reopen, עם הפרעות מבוקרות רק בנקודות מוכחות. בצעו לפני ה־soak ארוך החיים.",
+        "acceptanceCriterion": "**נדרש:** ספירות בפועל נפרדות לכל lifecycle/restart/orientation; כל marker שמור נשאר. מחזור שלא הגיע ל־assertions אינו נספר מוצלח. אין מחזורי reset שמסתירים מגמת זיכרון ב־soak. **ראיות:** seed, action IDs, actual/failed/skipped counts, state/hash checks אחרי כל מחזור."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The original Mac2 run actually passed 200 cycles: 180 normal closes and 20 forced closes only after exact saved readback; 200 background/foreground pairs and 1,200 verified meaningful actions, zero failures. All 200 iOS orientation selections were explicitly skipped on Mac.",
+      "acceptedSubcaseScopes": [
+        "Original Mac Recovery200: 200/200 cycles and 1,200/1,200 actions"
+      ],
+      "evidenceRefs": [
+        "RECOVERY200"
+      ],
+      "remainingOriginalScope": "Keep the accepted Mac lifecycle subcase PASS; complete the original applicable iOS/device orientation/lifecycle scope separately. Do not relabel these after-save closes as REC-01/02/03 pre-ACK sync faults or as a long-lived same-PID soak."
+    },
+    {
+      "check_id": "SOAK-02",
+      "original": {
+        "area": "הרצות זמן",
+        "fixture_ids": "F-LOCAL1000;F-PDF8;F-RICH",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-STRESS;QL-PERF",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**SOAK-02** — F-LOCAL1000, F-PDF8, F-RICH",
+        "action": "בצעו את פרוטוקול ה־soak בפרק הייעודי עד 2 שעות נצפות, עם אפליקציה מלאה, אירועים אמיתיים ו־checksums; חתמו קבלת שלב.",
+        "acceptanceCriterion": "**נדרש:** קבלת 2h עצמאית כוללת מקור/בינארי/משך/ספירות/assertions; אין הסקת 8h או 24h. אין אובדן, כפילות, crash או כשל שלא סווג. **ראיות:** phase receipt 2h, JSONL events, metrics/traces, checkpoint/readback."
+      },
+      "fullCriterionStatus": "NOT_COMPLETE",
+      "actualEvidence": "The actual full-app observer closed at 3,428.013663 credited seconds of 7,200, 11 bursts and 220 verified actions with zero action failures. Five raw gaps were excluded. No successor was admitted before the original cutoff because an external producer forecast remained unjoined.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "SOAK_PARTIAL"
+      ],
+      "remainingOriginalScope": "A separately admitted complete original 2-hour campaign is still required. Preserve this partial run and its physical closure; it has no eligible continuation and no elapsed credit for a new campaign. A prepared finite disk-schedule source is not native acceptance."
+    },
+    {
+      "check_id": "SOAK-08",
+      "original": {
+        "area": "הרצות זמן",
+        "fixture_ids": "F-LOCAL1000;F-PDF8;F-RICH",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-STRESS;QL-PERF",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**SOAK-08** — F-LOCAL1000, F-PDF8, F-RICH",
+        "action": "המשיכו את אותה ריצה התקפה מ־2h עד 8h מצטברות (עוד 6h), בלי לאפס state או לחזור על 2h שכבר התקבלו.",
+        "acceptanceCriterion": "**נדרש:** זהות source/binary/fixture/environment רציפה; קבלת 8h נפרדת. הפסקות מדידה מתועדות ואינן מומצאות כזמן נצפה. **ראיות:** phase receipt 8h ושרשרת receipt-parent, counts/metrics/readback מצטברים וגם של השלב."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "No accepted complete 2-hour predecessor or same-PID +6-hour phase receipt exists. The closed partial observer cannot become a predecessor.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "SOAK_PARTIAL"
+      ],
+      "remainingOriginalScope": "After a genuinely accepted live 2-hour phase, execute the original continuous +6 hours with exact identity/receipts and bounded observer handoffs under fresh allocations."
+    },
+    {
+      "check_id": "SOAK-24",
+      "original": {
+        "area": "הרצות זמן",
+        "fixture_ids": "F-LOCAL1000;F-PDF8;F-RICH",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-STRESS;QL-PERF",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**SOAK-24** — F-LOCAL1000, F-PDF8, F-RICH",
+        "action": "המשיכו מ־8h עד 24h מצטברות (עוד 16h), עם לפחות 5,000 אירועי UI/Monkey אמיתיים ישימים לאורך הקמפיין ומדדי התנהגות וזיכרון.",
+        "acceptanceCriterion": "**נדרש:** קבלת 24h נפרדת; כל מספר נובע מאירוע שהופעל ונבדק. parser soak היסטורי אינו קבלת אפליקציה מלאה; source/fixture change מחייב cohort חדש לחלק שנפסל. **ראיות:** phase receipt 24h, actual action counts, raw memory/performance trace, inventory סופי וחריגות."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "No accepted same-PID 8-hour predecessor, +16-hour phase receipt or >=5,000-event full-app campaign exists. Historical component 24-hour loops are not app-soak evidence.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "SOAK_PARTIAL",
+        "HISTORICAL_REUSE"
+      ],
+      "remainingOriginalScope": "Execute the original continuous +16-hour extension only from a qualified live predecessor; retain actual observed time, meaningful event counts, original workload and exact physical/ownership handoff."
+    },
+    {
+      "check_id": "SAN-ASAN",
+      "original": {
+        "area": "אבחון native",
+        "fixture_ids": "F-FILES",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-STRESS",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**SAN-ASAN** — F-FILES",
+        "action": "בעל השער יבנה ויריץ ASan בנפרד על יעד נתמך ומקור נעול; ישמור descriptor ובינארי נפרדים.",
+        "acceptanceCriterion": "**נדרש:** תוצאת sanitizer קשורה רק לריצה הזאת. בינארי ללא sanitizer אינו הוכחת היעדר בעיות; חוסר תמיכה מסומן במפורש. **ראיות:** toolchain/build flags/source/binary, raw diagnostic log וטרמינל."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "No actual separately qualified AddressSanitizer build/run receipt closes this original case.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [],
+      "remainingOriginalScope": "Use the original supported target/toolchain and retain exact build, runtime log and target scope. Ordinary successful builds and source controls do not count."
+    },
+    {
+      "check_id": "SAN-TSAN",
+      "original": {
+        "area": "אבחון native",
+        "fixture_ids": "F-CONFLICT",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-STRESS",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**SAN-TSAN** — F-CONFLICT",
+        "action": "בעל השער יבנה ויריץ TSan בנפרד על יעד נתמך, לרבות ownership/שמירה מקבילית סינתטית.",
+        "acceptanceCriterion": "**נדרש:** אין הסקת clean result מריצה שלא הושלמה או מיעד לא נתמך; כשל harness נשמר בנפרד. **ראיות:** toolchain/build flags/source/binary, raw log וטרמינל."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "No actual separately qualified ThreadSanitizer concurrency/ownership run receipt closes this original case.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [],
+      "remainingOriginalScope": "Run the original supported concurrency scope in a separately qualified sanitizer build and preserve all findings and target limitations."
+    },
+    {
+      "check_id": "SAN-UBSAN",
+      "original": {
+        "area": "אבחון native",
+        "fixture_ids": "F-FILES;F-PDF3",
+        "legacy_s11_cases": "",
+        "asana_scope": "QL-STRESS",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**SAN-UBSAN** — F-FILES, F-PDF3",
+        "action": "בעל השער יגדיר UBSan רק לקוד/target שהכלי תומך בו, ויתעד את גבול הכיסוי.",
+        "acceptanceCriterion": "**נדרש:** הכיסוי המדויק מוצג, בלי לייחס sanitizer לכל Swift/UI או לכל הפלטפורמות אוטומטית. **ראיות:** toolchain/flags/targets, log וטרמינל, סיבת N/A או חסם אם רלוונטיים."
+      },
+      "fullCriterionStatus": "NOT_RUN",
+      "actualEvidence": "No actual separately qualified UndefinedBehaviorSanitizer target-scope receipt closes this original case.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [],
+      "remainingOriginalScope": "Prove supported target/instrumentation and actual runtime results; do not imply complete Swift coverage from tool availability."
+    },
+    {
+      "check_id": "CLOSE-01",
+      "original": {
+        "area": "סיום ושחזור",
+        "fixture_ids": "F-EMPTY",
+        "legacy_s11_cases": "26",
+        "asana_scope": "S11;S09;QL-ACCEPT",
+        "owner": "",
+        "platform_cell": "",
+        "scenarioHeader": "**CLOSE-01** — F-EMPTY",
+        "action": "עצרו רק עבודת QA שבבעלות הריצה, שמרו ראיות, שחזרו רק הגדרות/אוטומציות שנרשמו כמשתנות ואמתו את השחזור. השאירו ניסיונות outbox לא ודאיים מתועדים ומבודדים.",
+        "acceptanceCriterion": "**נדרש:** אין אוטומציית QA כפולה או כיוון/הרשאת שיתוף שנשארו בטעות. אין איפוס ledger, מחיקת תור, מחיקת נתוני משתמש או סגירת Asana בגלל הכנת מסמך. **ראיות:** טבלת before/after, screenshots, manifest/archives/readback, רשימת שערים פתוחים ותוצאות אמיתיות."
+      },
+      "fullCriterionStatus": "PARTIAL",
+      "actualEvidence": "The completed new native phases have recorded terminal/physical closures; historical proofs retain their original custody limits. Current session/ledger/receipts and uncertain outbox history are preserved; no task is closed by this report.",
+      "acceptedSubcaseScopes": [],
+      "evidenceRefs": [
+        "TF1101",
+        "UI4",
+        "CALLBACK2",
+        "RECOVERY200",
+        "SOAK_PARTIAL",
+        "EN_ACK",
+        "PDF_DURABLE",
+        "RECOVERY_RUN06",
+        "NOTES_PRIMITIVES"
+      ],
+      "remainingOriginalScope": "Complete before/after restoration and scoped raw/archive/readback custody for each remaining run; preserve host-private GUI/account content and unresolved output-path disappearance. Campaign-wide closure is not complete while original acceptance gates remain open."
+    }
+  ],
+  "nextReceiptPlacement": [
+    {
+      "rows": [
+        "RICH-01",
+        "RICH-02",
+        "IN-01",
+        "REC-08"
+      ],
+      "gate": "An actual177 Hebrew commit/ACK must bind the same unfinished source, current fence, actual transferred archive/assets, retained source and content/receipt preservation. Then actual Notebook rendering/cold-open remains separate."
+    },
+    {
+      "rows": [
+        "SET-02",
+        "RICH-01",
+        "RICH-02",
+        "DOC-01",
+        "UI-01"
+      ],
+      "gate": "Inspect existing imported notes through the real managed destination and cold reopen without inventing a new import or replaying committed notes."
+    },
+    {
+      "rows": [
+        "MAP-01",
+        "DOC-01",
+        "UI-01",
+        "UI-02",
+        "WIN-02",
+        "WIN-03",
+        "WIN-04"
+      ],
+      "gate": "Intake current PRO-01 actual full-app/native/scene receipts only at their exact source and component scope; obtain producer/shared-destination contract before activation."
+    },
+    {
+      "rows": [
+        "FP-01",
+        "FP-02",
+        "FP-03",
+        "DAV-01",
+        "DAV-02"
+      ],
+      "gate": "Authorized real provider/HTTPS QA endpoint/dedicated collection and current ownership contract; retain existing component proofs without rerun."
+    },
+    {
+      "rows": [
+        "SOAK-02",
+        "SOAK-08",
+        "SOAK-24"
+      ],
+      "gate": "A separately admitted new original workload campaign with complete observed-time and same-PID continuation receipts; no old partial-time credit."
+    }
+  ],
+  "publicationEffects": {
+    "newTestsRun": false,
+    "newMacOrNativeCalls": false,
+    "newAsanaReadsOrWrites": false,
+    "productOrTestSourceChanged": false,
+    "templateChanged": false,
+    "replayedWrites": false,
+    "fixturesOrLedgersChanged": false,
+    "rootWorktreeChanged": false,
+    "taskClosureAuthorized": false,
+    "rawPrivateGUIOrAccountContentCopied": false
+  },
+  "documentIntegrity": {
+    "rowCount": 54,
+    "uniqueIDs": 54,
+    "originalOrderAndCriterionTextVerified": true,
+    "primaryEvidenceSourceHashesVerified": 16,
+    "validationScope": "Document identity/text/reference checks only; no application or helper acceptance test was run."
+  }
+}
