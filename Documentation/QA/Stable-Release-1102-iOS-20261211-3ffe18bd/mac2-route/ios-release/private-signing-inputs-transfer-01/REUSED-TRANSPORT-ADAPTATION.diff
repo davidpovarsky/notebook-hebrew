@@ -1,0 +1,80 @@
+--- prior-products/transit_launcher.py
++++ private-signing/transit_launcher.py
+@@ -8,7 +8,7 @@
+ controller=p.parent/plan["controllerFile"]
+ assert sha(controller)==plan["controllerSHA256"] and sha(p.parent/"finite_observer.py")==plan["observerSHA256"]
+ end=dt.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+-remaining=end-time.time();assert 20<remaining<=120
++remaining=end-time.time();assert 20<remaining<=60
+ argv=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-H","-u","m1","/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer","/usr/bin/python3",str(controller),str(p),str(a)]
+ assert end-time.time()>20
+ proc=subprocess.Popen(argv,start_new_session=True)
+--- prior-products/STREAM-SIGNING-INPUTS.prepared.py
++++ private-signing/STREAM-SIGNING-INPUTS.prepared.py
+@@ -1,14 +1,14 @@
+-"""Retained finite two-Mac relay, path-bound to historical product bytes; no resident archive."""
++"""Retained finite two-Mac relay, path-bound to private signing input bytes; no resident archive."""
+ from pathlib import Path
+ import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil,concurrent.futures
+ Q=Path(__file__).resolve().parent;ap,ev=map(Path,sys.argv[1:3])
+-planpath=Q/"PLAN.products-transit.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
++planpath=Q/"PLAN.signing-inputs-transit.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ assert ad["rootAllocationConfirmed"] is True and ad["planSHA256"]==sha(planpath) and ad["owner"]=="/root/asana_quality_storage"
+ assert ad["sourceSHA"]==plan["sourceSHA"] and ad["rootAdmissionReference"]
+ end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+-assert 20<end-time.time()<=120
++assert 20<end-time.time()<=60
+ active=end-20;start=time.monotonic();procs={};handles=[];entries={};terminal={};closures={}
+ assert not os.path.lexists(ev) and ev.parent.is_dir()
+ assert isinstance(ad["peerAdditionalGCPBudgetBytes"],int) and ad["peerAdditionalGCPBudgetBytes"]>=0
+@@ -43,7 +43,7 @@
+  print(json.dumps(entries[role]),flush=True)
+  return p
+ def allowance():
+- r=active-time.time();assert r>0,"Original 100-second active source window expired";return min(1,r)
++ r=active-time.time();assert r>0,"Original 40-second active private transfer window expired";return min(1,r)
+ def disk_guard():
+  assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())<=16*1024**2,"GCP metadata cap"
+  assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+--- prior-products/REMOTE-ENVELOPE.prepared.py
++++ private-signing/REMOTE-ENVELOPE.prepared.py
+@@ -2,7 +2,7 @@
+ import pathlib,os,sys,json,hashlib,base64,socket,datetime,time
+ AD=ROOT_FILL_FRESH_ADMISSION
+ FILES=ROOT_FILL_SMALL_FILES
+-PLAN_NAME="PLAN.products-transit.prepared.json"
++PLAN_NAME="PLAN.signing-inputs-transit.prepared.json"
+ planbytes=base64.b64decode(FILES[PLAN_NAME]["base64"],validate=True)
+ assert hashlib.sha256(planbytes).hexdigest()==AD["planSHA256"]
+ plan=json.loads(planbytes);cfg=plan["hosts"][AD["role"]];base=pathlib.Path(cfg["root"])
+@@ -10,7 +10,7 @@
+ assert AD["rootAllocationConfirmed"] is True and AD["owner"]=="/root/asana_quality_storage"
+ assert AD["sourceSHA"]==plan["sourceSHA"] and AD["rootAdmissionReference"]
+ deadline=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()
+-assert 20<deadline-time.time()<=120 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
++assert 20<deadline-time.time()<=60 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
+ assert not os.path.lexists(base),"Existing transit namespace must be reconciled, never overwritten"
+ for p in [base.parent,*base.parent.parents]:assert p.is_dir() and not p.is_symlink()
+ assert base.parent.stat().st_uid==501 and base.parent.stat().st_gid==20
+@@ -23,7 +23,7 @@
+  data[n]=b
+ assert sum(map(len,data.values()))<131072
+ base.mkdir(mode=0o755);os.chown(base,501,20)
+-ctrl=base/"control-products-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
++ctrl=base/"control-signing-inputs-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
+ for name,b in data.items():
+  f=ctrl/name
+  with f.open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
+--- prior-products/PHYSICAL.prepared.py
++++ private-signing/PHYSICAL.prepared.py
+@@ -7,7 +7,7 @@
+ def remaining(cap=3):
+  r=end-time.time();assert r>0,"Closure deadline exhausted";return min(r,cap)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ev=P/"evidence/products-transfer-01";rp=ev/"RESULT.json"
++ev=P/"evidence/signing-inputs-transfer-01";rp=ev/"RESULT.json"
+ result=json.loads(rp.read_bytes());assert sha(rp)==REQUEST["resultSHA256"]
+ pids={result["controllerPID"],REQUEST["launcherPID"],REQUEST["childPID"]}
+ groups={result["controllerPGID"],REQUEST["launcherPGID"],REQUEST["childPGID"]}
