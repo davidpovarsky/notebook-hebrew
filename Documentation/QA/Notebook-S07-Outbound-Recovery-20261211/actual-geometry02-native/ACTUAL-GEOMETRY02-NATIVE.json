@@ -1,0 +1,126 @@
+{
+  "atUTC": "2026-12-11T20:06:14.886670+00:00",
+  "phase": "qa-s07-outbound-claim-recovery-02",
+  "status": "BLOCKED_BEFORE_ANY_UI_INPUT",
+  "functionalRecovery": "NOT_PERFORMED",
+  "runtime": {
+    "jobID": "job_698b28e7bed8",
+    "admission": {
+      "path": "mac-files/PHASE-ADMISSION.json",
+      "sha256": "b475e90b8999bdf4f419d84a31df90e54eacbae2ca874c240e6aac80c4fdd7c0"
+    },
+    "controllerPID": 92639,
+    "controllerPGID": 92638,
+    "appPID": 92661,
+    "appLaunchAtUTC": "2026-12-11T19:56:44.056033+00:00",
+    "observationDeadlineUTC": "2026-12-11T20:01:13.849592+00:00",
+    "wholeDeadlineUTC": "2026-12-11T20:01:43.849592+00:00",
+    "terminalAtUTC": "2026-12-11T20:00:55.035594+00:00",
+    "providerExitCode": 0,
+    "phaseResult": {
+      "atUTC": "2026-12-11T20:00:55.035594+00:00",
+      "reason": "OWN_APP_EXITED",
+      "appPID": 92661,
+      "closureTargetPID": 92661,
+      "appAbsent": true,
+      "closureError": null,
+      "actualQAApplications": [],
+      "elapsedSeconds": 251.187,
+      "maxMeasuredAppAndControllerRSSBytes": 156057600,
+      "measurementScope": "Only app and controller sampled; transient helpers covered by separate64MiB forecast, not measured aggregate",
+      "phaseRSSForecastBytes": 1073741824,
+      "maxObservedOwnStateGrowthBytes": 402473,
+      "noShortcutRun": true,
+      "noAppIntentCall": true,
+      "noManualRegistryOrCacheMutation": true,
+      "normalOpenMayUpdateOSRegistration": true,
+      "physicalIndependentClosureStillRequired": true,
+      "resourceReleaseClaim": false,
+      "notesPreservationError": null,
+      "notesPreserved": true,
+      "uiAcceptance": "EXTERNAL: original Settings outgoing recovery confirmation and exact captured claim release; no Notes write, claim, ACK or Shortcut.",
+      "permittedStateDelta": "Only original outgoing lease IDs and generation become nil/omitted; unclaimed IDs stay empty, sole queued operation, configuration, incoming session and all files remain exact."
+    },
+    "providerExitIsNotRecoveryPASS": true
+  },
+  "originalEntryRestoration": {
+    "dispatchSHA256": "7d25d419865ed3aa645a39abdabd1a62fa8df336db596f7ecf09a8204e20564d",
+    "diffSHA256": "4cc1c54c27df52a5c1c929dadf2c4e40e78bbdaaf027984dea84a58fd06a1e88",
+    "inverseSHA256": "112653c46e3db385ec3a2a78a3d3e15a0c8aa69acdb86914bc543f379680aa2c",
+    "scope": "Remove only the added non-original prelaunch focus probe and record refusal/renewed timing; all original runner, observer, input, plan, and per-input focus/secure/direct-hit/all-layer guards remain exact.",
+    "priorPrelaunchRefusalPreserved": "actual-geometry02-preflight, commit69f71c0b555bdb4fcf013f56a1673dc1a3aa1770"
+  },
+  "actualSteps": [
+    {
+      "sequence": 1,
+      "mode": "observe",
+      "result": "Own main window5953 and current QA app92661 observed; full raw AX and screenshot retained."
+    },
+    {
+      "sequence": 2,
+      "mode": "input attempt",
+      "result": "REFUSED before input intent",
+      "trace": "AssertionError at UI-INPUT.py:21: observation age exceeds original120s."
+    },
+    {
+      "sequence": 3,
+      "mode": "observe",
+      "result": "Fresh own window/AX/image; identical image bytes to01."
+    },
+    {
+      "sequence": 4,
+      "mode": "input attempt",
+      "result": "REFUSED before input intent",
+      "trace": "UI-INPUT.py:71 -> exact_keyboard_owner(), line55 -> NativeAX.copy(): AXFocusedApplication returned {'AXError': -25204}."
+    }
+  ],
+  "counts": {
+    "normalAppLaunches": 1,
+    "observations": 2,
+    "UIInputAttempts": 2,
+    "UIInputIntents": 0,
+    "UIInputsDispatched": 0,
+    "geometryChanges": 0,
+    "SettingsActions": 0,
+    "recoveryRequests": 0,
+    "recoveryConfirmations": 0,
+    "shortcutRuns": 0,
+    "AppleNotesWrites": 0,
+    "ACKs": 0
+  },
+  "closure": {
+    "normalEarlyCloseSHA256": "088c0c2c4afbfea9531d3f892f0fe0d1cc84b9d5767991a23d3b44c086a56bd7",
+    "originalPhysicalSHA256": "3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194",
+    "fullSupplementSHA256": "53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c",
+    "allRecordedPIDCount": 35,
+    "allRecordedPGCount": 25,
+    "signalCount": 0,
+    "nativeClosedWithinOriginalDeadline": true,
+    "independentPhysicalReadbackCompletedAfterNativeClosure": true,
+    "futureRAMReturnedBytes": 1073741824,
+    "futureNewDiskReturnedBytes": 134217728
+  },
+  "locked": {
+    "sha256": "1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851",
+    "stableTwoReads": true,
+    "stateSHA256": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b",
+    "sessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+    "outgoingLeaseState": "CLAIMED",
+    "claim": {
+      "generation": "268CA23D-A931-48DB-A74F-E21109D13706",
+      "operationIDs": [
+        "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5"
+      ]
+    },
+    "managedFileCount": 8,
+    "allPriorDataPreserved": true,
+    "currentConfigDirection": "both",
+    "unclaimedIDsRemainEmpty": true,
+    "acknowledgement": false
+  },
+  "sourceDiagnosis": {
+    "path": "NATIVEAX-SOURCE-DIAGNOSIS.json",
+    "sha256": "320be7b81d593c8693cb685c3e3ed48d2d5c5a51247a651f46f6bf10b76becf1"
+  },
+  "noAutomaticRetryOrSuccessor": true
+}
