@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "qualifiedAt": "2026-12-11T09:05:53.275175+00:00",
+  "scope": "Archival of the already accepted original Hanlin58a union10 installer/check evidence only; no build or native runtime acceptance is implied.",
+  "profileEvidenceCommit": "0966f2b1381f45abd3e0f153692d3ce00d3c6955",
+  "appCandidate": "4b6eea49297a329ff2370970bc933a17817d7d92",
+  "sdkSource": "58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa",
+  "originalInstaller": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+  "packet": {
+    "bytes": 10240,
+    "sha256": "4d70998f898e3eeff964e55a30c02b7c1b969a51f2bac566224869726b0729ac",
+    "files": 38,
+    "remote": "dev_archive_crypt:evidence/Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/original58a-union10-profile/ORIGINAL58A-UNION10-INSTALL-RAW.tar.gz"
+  },
+  "actualOriginalPutAndSeparateFreshGet": [
+    {
+      "name": "put-original",
+      "exitCode": 0,
+      "seconds": 10.816194791000001,
+      "stdoutSHA256": "1b8268dd828de32114a224c643e55289384b82a827d11fe85a33f9ff80baa71d",
+      "stderrSHA256": "b08b7f738d3980a1cfbfb05beafecf401f6f2cb287c7a4170e1923070a2593cd"
+    },
+    {
+      "name": "get-original",
+      "exitCode": 0,
+      "seconds": 4.280892332999999,
+      "stdoutSHA256": "4a6f6096ce68f1c3f130e3fffa2fe6dc308ee9a8d38f9710d9de35ea0f6a5913",
+      "stderrSHA256": "a958eb2ce176d0b419d6cfb525a868d96a917cfee23a03f156d15b8c2220ccf3"
+    }
+  ],
+  "verification": {
+    "originalRetained": true,
+    "all38RestoredMemberHashesMatch": true,
+    "ownedPIDsAbsentTwice": 6,
+    "ownedProcessGroupsAbsentTwice": 2,
+    "metadataFutureReturned": true
+  },
+  "rawReceipts": {
+    "RESULT.json": "41ce1cef03685ee4e26cd0fd70f96fbbff4277c38592cfa99a190d8bd5f5c7f1",
+    "PHYSICAL-CLOSURE.json": "11aa9c5cd3ae14df4110c19eb676070eb2e20486bea191b5bc58c0f108ebfb82",
+    "GCP-CUSTODY.json": "1f456fd34cdc1a7adc2a0015525e9d8d0419571c7a0adaa38a2f92df01ea7bdb"
+  },
+  "privateCustody": "/mnt/development/projects/evidence/notebook-hanlin-app58a-5d1c1ec6/profile-archive-02",
+  "omittedFromPublicProof": [
+    "Raw packet",
+    "Full helper logs",
+    "Operational controller and owned process inventories"
+  ],
+  "earlierAttempt": {
+    "status": "FAILED_ENTRY_GUARD_BEFORE_HELPER_QUERY",
+    "resultSHA256": "8d1b86b1e6c4682baa43e4fa91a9f832e9a913c3c269b4ad7b967dc011142a7a",
+    "physicalClosureSHA256": "56a566c75852cc63a0f7b7e75f989aced4296df51080e2d345a5e356818a8df7",
+    "preserved": true
+  },
+  "unchangedAcceptance": {
+    "Session15": "accepted independently; not rerun",
+    "Workspace11": "accepted independently; not rerun",
+    "Bridge4": "accepted independently; not rerun",
+    "combinedApp": "actual original build is a separate current operation; this archival record does not qualify it",
+    "native59On58a": "not accepted by this record",
+    "sharedFactoryAndLiveGateway": "separate open original producer contracts"
+  }
+}

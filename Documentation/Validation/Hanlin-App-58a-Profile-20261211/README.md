@@ -28,3 +28,11 @@ A subsequent combined application attempt stopped before the compiler because un
 The ten-product profile does not include HanlinApplication. The application retains its truthful unavailable-capability state until the original shared session, authenticated principal, receiving-scene lifetime and external gateway contracts are delivered and accepted. No substitute factory, storage engine, runtime or authentication identity is introduced.
 
 Session15, Workspace11 and the four original consumer-contract cases retain their separate accepted evidence. This profile qualification does not rerun them or expand their acceptance scope.
+
+## Verified archive and independent fresh restore
+
+The original archive helper uploaded the closed 10,240-byte profile packet and retrieved it into a separate new file on 11 December 2026 at 09:03 UTC. The whole-packet SHA-256 and all 38 restored member hashes match the original. Both original files remain. The archive helper/controller processes and their groups were independently absent in two observations at 09:05 UTC; the small metadata allocation was returned.
+
+See [ARCHIVE-VERIFIED.json](ARCHIVE-VERIFIED.json) for the exact encrypted archive locator, checksums and original helper receipts. Complete raw records remain in the private development evidence archive. The earlier entry-guard refusal remains preserved and was never an upload attempt.
+
+This addendum verifies evidence custody only. It does not transfer the existing Session15, Workspace11 or Bridge4 acceptance to the changed combined application or original59 runtime graph. The actual combined app build and the original shared factory/live gateway contracts remain separate gates.
