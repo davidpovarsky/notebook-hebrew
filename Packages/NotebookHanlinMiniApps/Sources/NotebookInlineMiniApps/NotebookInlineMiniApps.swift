@@ -63,17 +63,14 @@ public enum NotebookInlineMiniApps {
     /// boundary and must itself authorize each action before performing any privileged effect.
     public static func factory(perform: NotebookInlineMiniAppActionHandler? = nil,
                                onStagingError: (@MainActor (any Error) -> Void)? = nil) -> NotebookEmbeddedContentFactory {
-        { content, _ in
-            _ = try validatedDocument(content)
-            // The pinned original policy contribution is still awaiting native qualification
-            // and its original owner's API acceptance. Keep the public activation boundary
-            // closed until both are supplied; there is deliberately no Boolean bypass.
-            throw NotebookInlineMiniAppError.originalMediaPolicyUnavailable
+        { content, changed in
+            try presentation(content: content, changed: changed, perform: perform,
+                             onStagingError: onStagingError)
         }
     }
 
-    /// The actual original UI/lifecycle adapter. Kept internal until the original live media
-    /// boundary is accepted; tests of its model/lifecycle are not a product activation receipt.
+    /// The original UI/lifecycle adapter used by the public factory. Its session validates
+    /// the document/profile/identity and stages only through the native editor callback.
     static func presentation(content: NotebookEmbeddedContent,
                              changed: @escaping NotebookEmbeddedContentChangeHandler,
                              perform: NotebookInlineMiniAppActionHandler?,

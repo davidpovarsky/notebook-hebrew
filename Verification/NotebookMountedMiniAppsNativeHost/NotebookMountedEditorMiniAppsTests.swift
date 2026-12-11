@@ -9,11 +9,12 @@ import HanlinRichUI
 @testable import NotebookKit
 @testable import NotebookInlineMiniApps
 
-/// Actual original editor, renderer, UIKit input and NoteDocument persistence.
-/// The internal adapter is mounted only by this isolated test bundle. The public
-/// factory remains closed. No renderer document/state is injected by these tests.
+/// Positive public-consumer acceptance through the actual original editor, renderer,
+/// UIKit input and NoteDocument persistence. The three original whole-case bodies
+/// are unchanged; this distinct class mounts the public factory, never its internal adapter.
+/// No renderer document/state is injected by these tests.
 @MainActor
-final class NotebookMountedEditorMiniAppsTests: XCTestCase {
+final class NotebookMountedPublicMiniAppsTests: XCTestCase {
     private enum FixtureError: Error { case timeout, prerequisite }
     private var folders: [URL] = []
     private var hosts: [MountedEditor] = []
@@ -278,12 +279,11 @@ final class NotebookMountedEditorMiniAppsTests: XCTestCase {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive })
         let workspace = Workspace(), observation = Observation()
+        let factory = NotebookInlineMiniApps.factory(
+            onStagingError: { observation.stagingErrors.append(String(describing: $0)) })
         workspace.installEmbeddedContent(allowedAppIDs: [NotebookInlineMiniApps.appID], factory: { content, changed in
             observation.presentedInstances.append(content.reference.instanceID)
-            // Test-only access to the existing internal production adapter.
-            // No public activation switch or state mutation is added.
-            return try NotebookInlineMiniApps.presentation(content: content, changed: changed, perform: nil,
-                onStagingError: { observation.stagingErrors.append(String(describing: $0)) })
+            return try factory(content, changed)
         })
         workspace.open(url)
         let previous = scene.windows.first(where: \.isKeyWindow)

@@ -31,11 +31,11 @@ APP_LOCK = "Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.
 APP_LOCK_SHA = "eaff266c5d9f37a388e8923c22011a2f990285eb0845957d2785f462e3c32a4c"
 MOUNTED_SOURCE = "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift"
 LOCK_SHA = "819ab3a6376679e1264ed11ad0a462455a6e0889705b99f0b9b1d06685477b0f"
-TEST_SHA = "74182c6ff5ee00bd7b0af0d93eb1fc329167ba1756af7f1cbeb8bdec04f3df76"
+TEST_SHA = "4539af98a299e4c1c8926470faa83bca851eb295830afbe60b606558a15e0789"
 SDK_LOCK_SHA = "407178ca68c7afaec62d505ce52cdcc0ccad8264ddf3be9fd041f99654d40725"
 SDK_RECEIPT_SHA = "bcbcd0a26a7acf2a65e1c9df90a853ae3f18b05b3ead7ace5e23b5e60d2fcd99"
 SDK_APP_LOCK_SHA = "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108"
-MOUNTED_SHA = "0000a9f2ca1332c8c659b8d9b529b44ded60519874cb12452d7e43a9f74fc631"
+MOUNTED_SHA = "60be4afb0f718ec335ad849a00f6978ac5c6d4c6487c4412f07527094bbf8a53"
 # Original 617/921dac helpers are byte-identical at selected b318.
 ORIGINAL_HELPERS = {
     "Scripts/CI/IntegrationValidation/project_graph.py": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
@@ -85,7 +85,7 @@ def generate(sdk_root=None, sdk_lock=None, hanlin_source=None, resolved_lock=Non
             "products": profile["products"], "original_helper_root": str(source_root),
             "original_helpers_sha256": ORIGINAL_HELPERS,
             "required_build_environment": {"NOTEBOOK_HANLIN_SDK_ROOT": str(sdk_root)},
-            "scope": "Existing original installed profile only; no SDK generation, public factory activation or native acceptance.",
+            "scope": "Existing original b318 profile only; public consumer source candidate, no SDK generation or native acceptance.",
         }
     else:
         assert not os.environ.get("NOTEBOOK_HANLIN_SDK_ROOT"), "Explicit SDK mode requires its profile, lock and separate output."
@@ -112,6 +112,9 @@ def generate(sdk_root=None, sdk_lock=None, hanlin_source=None, resolved_lock=Non
     assert len(mounted_methods) == 3 and len(set(mounted_methods)) == 3
     methods = re.findall(r"^\s*func (test\w+)\(", (ROOT / TEST_SOURCE).read_text(), re.MULTILINE)
     assert len(methods) == 11 and len(set(methods)) == 11
+    public_factory_methods = [name for name in methods if name == 'testPublicFactoryCreatesOriginalPresentationsAndFencesOnlyTheRevokedInstance']
+    unchanged_methods = [name for name in methods if name not in public_factory_methods]
+    assert len(public_factory_methods) == 1 and len(unchanged_methods) == 10
     shared_config = ROOT / "Config/Shared.xcconfig"
     resource_sandbox = re.search(r"^ENABLE_USER_SCRIPT_SANDBOXING\s*=\s*(\w+)\s*$", shared_config.read_text(), re.MULTILINE)
     assert resource_sandbox and resource_sandbox.group(1) == "NO"
@@ -270,8 +273,8 @@ def generate(sdk_root=None, sdk_lock=None, hanlin_source=None, resolved_lock=Non
         HANLIN / "Packages/HanlinMiniAppsBridge/Package.swift",
     ])
     manifest = {
-        "purpose": "Two distinct native ledgers: original eleven adapter controls and three whole actual mounted editor/input/persistence cases; NOT_RUN",
-        "notebook_base_sha": "20529f6696486e6de9336677805ece0addc663a1" if unified else BASE,
+        "purpose": "Public consumer candidate: four affected positive identities and ten unchanged original controls; native evidence is separately required",
+        "notebook_base_sha": "bf17a6822d3dd2967bad902ff174fa8ac744f4ba" if unified else BASE,
         "original_hanlin_sha": binding["revision"] if unified else HANLIN_PIN,
         "original_fixture": recorded_path(original),
         "original_fixture_sha256": digest(original / "project.pbxproj"),
@@ -287,14 +290,16 @@ def generate(sdk_root=None, sdk_lock=None, hanlin_source=None, resolved_lock=Non
         "initial_lock": {"source": recorded_path(seed_lock), "sha256": digest(seed_lock), "pins": len(seed_pins),
                          "policy": "Unmodified original app20 resolver receipt as seed; actual mounted resolution and qualification still required." if unified else "Original admitted lock; preserve/report any strict resolver discrepancy before compilation"},
         "expected_suites": [
-            {"id": "original_adapter_11", "class": "NotebookInlineMiniAppsTests", "source": TEST_SOURCE, "sha256": TEST_SHA, "methods": methods, "status": "NOT_RUN"},
-            {"id": "mounted_editor_3", "class": "NotebookMountedEditorMiniAppsTests", "source": MOUNTED_SOURCE, "sha256": digest(ROOT / MOUNTED_SOURCE), "methods": mounted_methods, "status": "NOT_RUN"},
+            {"id": "unchanged_adapter_10", "class": "NotebookInlineMiniAppsTests", "source": TEST_SOURCE, "sha256": TEST_SHA, "methods": unchanged_methods, "status": "PRIOR_EVIDENCE_REQUIRES_EXACT_VERIFICATION"},
+            {"id": "public_factory_1", "class": "NotebookInlineMiniAppsTests", "source": TEST_SOURCE, "sha256": TEST_SHA, "methods": public_factory_methods, "status": "NOT_RUN"},
+            {"id": "public_mounted_editor_3", "class": "NotebookMountedPublicMiniAppsTests", "source": MOUNTED_SOURCE, "sha256": digest(ROOT / MOUNTED_SOURCE), "methods": mounted_methods, "status": "NOT_RUN"},
         ],
         "main_app_lock": {"source": recorded_path(app_lock), "sha256": digest(app_lock), "pins": len(app_pins), "identical_subset": True, "app_only_pins": sorted(set(app_pins) - set(seed_pins))},
         "original_editor_view": {"path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/DocumentScreen.swift", "sha256": digest(ROOT / "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/DocumentScreen.swift")},
         "original_inline_route": {"path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift", "sha256": digest(ROOT / "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift")},
         "test_status": "NOT_RUN",
-        "factory_activation": False,
+        "factory_activation": True,
+        "release_status": "NOT_ACCEPTED: original59, producer Factory10, original mounted14 and four affected public-consumer cases remain separate gates",
     }
     if unified:
         manifest["installed_sdk_binding"] = binding
@@ -304,7 +309,7 @@ def generate(sdk_root=None, sdk_lock=None, hanlin_source=None, resolved_lock=Non
     (output / "EXPECTED.json").write_text(json.dumps({
         "target": TEST_TARGET, "declared_methods": len(methods) + len(mounted_methods),
         "suites": manifest["expected_suites"],
-        "acceptance": "Reconcile original11 and mounted3 independently; every whole case must execute, with no skipped, missing or substituted assertion",
+        "acceptance": "Execute all four affected positive cases without skips or substituted assertions. The ten unchanged controls require authenticated exact-input prior passes or fresh execution; never count the retired negative factory case as a public pass.",
     }, indent=2) + "\n")
     rebuilt = parse_project((destination / "project.pbxproj").read_text())["objects"]
     assert len([v for v in rebuilt.values() if v.get("isa") == "PBXNativeTarget"]) == 2
