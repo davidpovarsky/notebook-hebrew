@@ -1,0 +1,23 @@
+{
+  "atUTC": "2026-12-11T12:18:28.109314+00:00",
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--style",
+    "json",
+    "--start",
+    "2026-12-11 12:12:21+0000",
+    "--end",
+    "2026-12-11 12:12:28+0000",
+    "--info",
+    "--debug",
+    "--predicate",
+    "processIdentifier == 82003 AND (eventMessage BEGINSWITH \"Running action\" OR eventMessage BEGINSWITH \"Action finished running\" OR eventMessage CONTAINS \"finished with output\" OR eventMessage CONTAINS \"finished with error\" OR eventMessage CONTAINS \"Failed to convert\")"
+  ],
+  "timeoutSeconds": 8,
+  "maxBytes": 2097152,
+  "returncode": 0,
+  "stdoutBytes": 207305,
+  "stdoutSHA256": "ff2148b9c17ab77002b832876f95a2ccbbc6afd82c0ec564c3c721261efce2c0",
+  "stderr": ""
+}
