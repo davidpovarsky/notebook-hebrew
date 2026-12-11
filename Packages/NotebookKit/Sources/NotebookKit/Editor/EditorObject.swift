@@ -21,6 +21,8 @@ final class EditorObject: NSObject {
         case drawing(url: URL)
         case fileCard(url: URL?, name: String)
         case noteEmbed(target: String, url: URL?)
+        /// A bounded original renderer mounted over this source-preserving block.
+        case interactive(NotebookEmbeddedContentReference)
         case horizontalRule
         case table(TableModel)
         case mermaid(source: String)
@@ -89,7 +91,7 @@ final class EditorObject: NSObject {
     var isBlock: Bool {
         switch kind {
         case .image(_, _, let inline): !inline
-        case .drawing, .fileCard, .noteEmbed, .horizontalRule, .table, .mermaid, .mathBlock, .frontmatter: true
+        case .drawing, .fileCard, .noteEmbed, .interactive, .horizontalRule, .table, .mermaid, .mathBlock, .frontmatter: true
         default: false
         }
     }
@@ -114,6 +116,7 @@ final class EditorObject: NSObject {
         case .drawing(let url): "drawing\(url.path)"
         case .fileCard(let url, let name): "file\(url?.path ?? name)"
         case .noteEmbed(let target, _): "embed\(target)"
+        case .interactive(let reference): "interactive\(reference.documentID)\(reference.instanceID)\(reference.revision)\(reference.payloadDigest)"
         case .horizontalRule: "hr"
         case .table(let model): "table\(model.signature)"
         case .mermaid(let source): "mermaid\(source)"

@@ -217,6 +217,9 @@ extension EditorController {
             return [ReadingItem(kind: .file, label: name, line: line, range: range, hit: .picture(range: source, url: url))]
         case .noteEmbed(let target, _):
             return [ReadingItem(kind: .link, label: target, line: line, range: range, hit: .link(.note(target)))]
+        case .interactive(let reference):
+            return [ReadingItem(kind: .block, label: reference.title, value: reference.fallbackSummary,
+                                line: line, range: range)]
         case .table(let model):
             guard let block = document.lines[safe: line]?.block else { return nil }
             let header = model.rows.first?.map { Self.tidy($0.string) } ?? []
