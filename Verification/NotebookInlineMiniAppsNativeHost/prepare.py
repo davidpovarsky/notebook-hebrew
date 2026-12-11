@@ -1,0 +1,269 @@
+"""Build an isolated UIKit app-host graph for the whole original adapter suite.
+
+Only verification metadata is generated. Notebook and Hanlin implementation,
+package manifests and the original test file remain unchanged.
+"""
+from pathlib import Path
+from copy import deepcopy
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+raw_root = os.environ.get("NOTEBOOK_HANLIN_RAW_ROOT")
+assert raw_root and Path(raw_root).is_absolute(), "Bind the exact original raw Hanlin checkout explicitly."
+HANLIN = Path(raw_root).resolve(strict=True)
+assert not os.environ.get("NOTEBOOK_HANLIN_SDK_ROOT"), "This original consumer route uses the raw nested packages."
+BASE = "84a06cd1d44e75c6f48f0c16995b9842f663443f"
+HANLIN_PIN = "e56f8ef72f94cf532d12acf0b8f0256c279bad22"
+HANLIN_TREE = "add071786418a4d55d6ed8be11dc2d08c82b78a2"
+RAW_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1")
+for expression, expected in [("HEAD", HANLIN_PIN), ("HEAD^{tree}", HANLIN_TREE)]:
+    actual = subprocess.check_output(["git", "-C", str(HANLIN), "rev-parse", expression],
+                                     text=True, timeout=10, env=RAW_ENV).strip()
+    assert actual == expected, (expression, actual, expected)
+# Authenticate original code before importing it, and the original host/graph
+# inputs before generating metadata. A clean HEAD alone does not prove file bytes.
+RAW_INPUTS = [
+    "Scripts/CI/IntegrationValidation/project_graph.py",
+    "Scripts/CI/IntegrationValidation/extract_target.py",
+    "Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
+    "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/project.pbxproj",
+    "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/xcshareddata/xcschemes/ComposerNativeHost.xcscheme",
+    "Packages/HanlinPresentationSDK/Package.swift",
+    "Packages/HanlinMiniAppsBridge/Package.swift",
+    "Packages/HanlinPlatform/Package.swift",
+    "Packages/HanlinAgentSDK/Package.swift",
+]
+for path in RAW_INPUTS:
+    expected = subprocess.check_output(["git", "-C", str(HANLIN), "show", HANLIN_PIN + ":" + path],
+                                       timeout=10, env=RAW_ENV)
+    actual = (HANLIN / path).read_bytes()
+    assert actual == expected, ("Original raw input changed", path)
+sys.path.insert(0, str(HANLIN / "Scripts/CI/IntegrationValidation"))
+from project_graph import parse_project
+from extract_target import render
+SCHEME = "NotebookInlineMiniAppsNativeHost"
+TEST_TARGET = "NotebookInlineMiniAppsNativeTests"
+PROJECT = SCHEME + ".xcodeproj"
+ORIGINAL = HANLIN / "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj"
+HOST_SOURCE = "Vendor/Hanlin/Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift"
+TEST_SOURCE = "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineMiniAppsTests.swift"
+HISTORICAL_LOCK_SHA = "819ab3a6376679e1264ed11ad0a462455a6e0889705b99f0b9b1d06685477b0f"
+TEST_SHA = "74b9a706a670759b6aa4eb3dbbe2acf7e0c9e07e33a16bc56a2022c0415cf0e6"
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def identifier(name):
+    return hashlib.sha256(("NotebookInlineMiniAppsNativeHost:" + name).encode()).hexdigest()[:24].upper()
+
+def original_path(path):
+    prefix = "Vendor/Hanlin/"
+    return HANLIN / path[len(prefix):] if path.startswith(prefix) else ROOT / path
+
+def generate():
+    destination = HERE / PROJECT
+    lock = destination / "project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    assert not lock.exists(), "Do not overwrite an existing natural resolver receipt."
+    assert digest(ROOT / TEST_SOURCE) == TEST_SHA
+    methods = re.findall(r"^\s*func (test\w+)\(", (ROOT / TEST_SOURCE).read_text(), re.MULTILINE)
+    assert len(methods) == 14 and len(set(methods)) == 14
+    graph = parse_project((ORIGINAL / "project.pbxproj").read_text())
+    objects = graph["objects"]
+    app = next(v for v in objects.values() if v.get("isa") == "PBXNativeTarget" and v["name"] == "AI_Hanlin")
+    tests = next(v for v in objects.values() if v.get("isa") == "PBXNativeTarget" and v["name"] == "AI_HanlinTests")
+    for target, name in [(app, SCHEME), (tests, TEST_TARGET)]:
+        target["name"] = target["productName"] = name
+        target["packageProductDependencies"] = []
+        objects[target["productReference"]]["path"] = name + (".app" if target is app else ".xctest")
+        for key in objects[target["buildConfigurationList"]]["buildConfigurations"]:
+            settings = objects[key]["buildSettings"]
+            settings["PRODUCT_NAME"] = settings["PRODUCT_MODULE_NAME"] = name
+            settings["ONLY_ACTIVE_ARCH"] = "YES"
+            settings.pop("CODE_SIGNING_ALLOWED", None)
+            settings.pop("CODE_SIGNING_REQUIRED", None)
+            settings["CODE_SIGN_STYLE"] = "Automatic"
+            settings["PRODUCT_BUNDLE_IDENTIFIER"] = "com.itorah.notebook.inline-native" + ("" if target is app else ".tests")
+            if target is tests:
+                settings["TEST_HOST"] = "$(BUILT_PRODUCTS_DIR)/" + SCHEME + ".app/" + SCHEME
+                settings["BUNDLE_LOADER"] = "$(TEST_HOST)"
+            else:
+                # Same original dynamic-framework lookup as Notebook's iOS app.
+                settings["LD_RUNPATH_SEARCH_PATHS"] = ["$(inherited)", "@executable_path/Frameworks"]
+        for key in target["buildPhases"]:
+            if objects[key]["isa"] in ["PBXSourcesBuildPhase", "PBXFrameworksBuildPhase"]:
+                objects[key]["files"] = []
+    for value in objects.values():
+        if value.get("isa") == "PBXContainerItemProxy":
+            value["remoteInfo"] = SCHEME
+    project = objects[graph["rootObject"]]
+    group = objects[project["mainGroup"]]
+    group["children"] = [project["productRefGroup"]]
+    for key in list(objects):
+        value = objects[key]
+        if value.get("isa") == "PBXBuildFile" or (value.get("isa") == "PBXFileReference" and value.get("lastKnownFileType") == "sourcecode.swift"):
+            del objects[key]
+    inputs = []
+    def source(path, target):
+        reference, build = identifier(path), identifier(path + ":build")
+        objects[reference] = {"isa": "PBXFileReference", "lastKnownFileType": "sourcecode.swift",
+                              "path": os.path.relpath(original_path(path), HERE), "sourceTree": "SOURCE_ROOT"}
+        objects[build] = {"isa": "PBXBuildFile", "fileRef": reference}
+        group["children"].append(reference)
+        phase = next(objects[x] for x in target["buildPhases"] if objects[x]["isa"] == "PBXSourcesBuildPhase")
+        phase["files"].append(build)
+        inputs.append({"path": path, "sha256": digest(original_path(path)), "target": target["name"]})
+    source(HOST_SOURCE, app)
+    source(TEST_SOURCE, tests)
+
+    packages = {}
+    for name, path in [
+        ("NotebookHanlinMiniApps", "Packages/NotebookHanlinMiniApps"),
+        ("NotebookKit", "Packages/NotebookKit"),
+        ("HanlinPresentationSDK", "Vendor/Hanlin/Packages/HanlinPresentationSDK"),
+    ]:
+        key = identifier("package:" + name)
+        packages[name] = key
+        objects[key] = {"isa": "XCLocalSwiftPackageReference",
+                        "relativePath": os.path.relpath(original_path(path), HERE)}
+    project["packageReferences"] = list(packages.values())
+
+    products = {}
+    def link(name, package, target):
+        product = products.get(name)
+        if product is None:
+            product = identifier("product:" + name)
+            products[name] = product
+            objects[product] = {"isa": "XCSwiftPackageProductDependency", "package": packages[package], "productName": name}
+        build = identifier(target["name"] + ":" + name + ":link")
+        objects[build] = {"isa": "PBXBuildFile", "productRef": product}
+        target["packageProductDependencies"].append(product)
+        phase = next(objects[x] for x in target["buildPhases"] if objects[x]["isa"] == "PBXFrameworksBuildPhase")
+        phase["files"].append(build)
+    link("NotebookKit", "NotebookKit", app)
+    for name, package in [
+        ("NotebookInlineMiniApps", "NotebookHanlinMiniApps"),
+        ("NotebookKit", "NotebookKit"),
+        ("HanlinPresentationKit", "HanlinPresentationSDK"),
+        ("HanlinRichUI", "HanlinPresentationSDK"),
+    ]:
+        link(name, package, tests)
+
+    # Preserve Notebook's original framework-resource and CodeSignOnCopy route.
+    # Only paths are rebased from the isolated verification project to repo root.
+    original_graph = parse_project((ROOT / "Notebook.xcodeproj/project.pbxproj").read_text())
+    original_objects = original_graph["objects"]
+    original_app = next(v for v in original_objects.values() if v.get("isa") == "PBXNativeTarget" and v["name"] == "Notebook")
+    resource_phase = next(original_objects[x] for x in original_app["buildPhases"]
+                          if original_objects[x].get("isa") == "PBXShellScriptBuildPhase"
+                          and original_objects[x].get("name") == "NotebookKit's resources")
+    resource = deepcopy(resource_phase)
+    resource["inputPaths"] = [x.replace("$(SRCROOT)/", "$(SRCROOT)/../../") for x in resource["inputPaths"]]
+    # The original parser preserves the PBX quoted-string newline escape.
+    # Feed the serializer an actual newline so Xcode executes the original
+    # command, not a path with a literal trailing "n".
+    assert resource["shellScript"].endswith("\\n")
+    resource["shellScript"] = resource["shellScript"][:-2] + "\n"
+    resource["shellScript"] = resource["shellScript"].replace("$SRCROOT/Config/", "$SRCROOT/../../Config/")
+    resource_id = identifier("original-notebook-resource-phase")
+    objects[resource_id] = resource
+    app["buildPhases"].append(resource_id)
+
+    original_embed = next(original_objects[x] for x in original_app["buildPhases"]
+                          if original_objects[x].get("isa") == "PBXCopyFilesBuildPhase"
+                          and original_objects[x].get("name") == "Embed Frameworks")
+    assert len(original_embed["files"]) == 1
+    embed_file = deepcopy(original_objects[original_embed["files"][0]])
+    assert original_objects[embed_file["productRef"]]["productName"] == "NotebookKit"
+    embed_file["productRef"] = products["NotebookKit"]
+    embed_file_id, embed_phase_id = identifier("embed-notebookkit"), identifier("original-notebook-embed-phase")
+    objects[embed_file_id] = embed_file
+    embed_phase = deepcopy(original_embed)
+    embed_phase["files"] = [embed_file_id]
+    objects[embed_phase_id] = embed_phase
+    app["buildPhases"].append(embed_phase_id)
+
+    destination.mkdir(exist_ok=True)
+    (destination / "project.pbxproj").write_text("// !$*UTF8*$!\n" + render(graph) + "\n")
+    scheme = ET.parse(ORIGINAL / "xcshareddata/xcschemes/ComposerNativeHost.xcscheme")
+    test_action = scheme.find("TestAction")
+    assert test_action.attrib["selectedDebuggerIdentifier"] == "Xcode.DebuggerFoundation.Debugger.LLDB"
+    test_action.set("selectedLauncherIdentifier", "Xcode.DebuggerFoundation.Launcher.LLDB")
+    test_action.set("shouldUseLaunchSchemeArgsEnv", "NO")
+    for reference in scheme.findall(".//BuildableReference"):
+        old = reference.attrib["BlueprintName"]
+        name = SCHEME if old == "AI_Hanlin" else TEST_TARGET
+        reference.attrib["BlueprintName"] = name
+        reference.attrib["BuildableName"] = name + (".app" if old == "AI_Hanlin" else ".xctest")
+        reference.attrib["ReferencedContainer"] = "container:" + PROJECT
+    scheme_dir = destination / "xcshareddata/xcschemes"
+    scheme_dir.mkdir(parents=True, exist_ok=True)
+    scheme_path = scheme_dir / (SCHEME + ".xcscheme")
+    scheme.write(scheme_path, encoding="utf-8", xml_declaration=True)
+
+    # The raw e56/current Notebook graph has changed. Historical 24-pin 819a and
+    # producer-only natural 20-pin 47e5 do not qualify this consumer graph.
+    # Its original resolver must produce a natural lock before strict BFT.
+    required_environment = {
+        "NOTEBOOK_HANLIN_BRIDGE_PACKAGE": str(HANLIN / "Packages/HanlinMiniAppsBridge"),
+        "NOTEBOOK_HANLIN_PRESENTATION_PACKAGE": str(HANLIN / "Packages/HanlinPresentationSDK"),
+    }
+    manifest_paths = [
+        "Packages/NotebookHanlinMiniApps/Package.swift",
+        "Packages/NotebookKit/Package.swift",
+        "Packages/NotesSyncKit/Package.swift",
+        "Vendor/Hanlin/Packages/HanlinPresentationSDK/Package.swift",
+        "Vendor/Hanlin/Packages/HanlinMiniAppsBridge/Package.swift",
+    ]
+    manifest = {
+        "purpose": "The whole current fourteen-method original Notebook inline-adapter suite in the original UIKit host; not mounted editor or release acceptance",
+        "notebook_base_sha": BASE,
+        "original_hanlin_sha": HANLIN_PIN,
+        "original_hanlin_tree": HANLIN_TREE,
+        "original_hanlin_root": str(HANLIN),
+        "required_package_environment": required_environment,
+        "original_fixture": os.path.relpath(ORIGINAL, ROOT),
+        "original_fixture_sha256": digest(ORIGINAL / "project.pbxproj"),
+        "host_route": "Original SwiftUI app source, app target dependency, TEST_HOST/BUNDLE_LOADER and original LLDB TestAction",
+        "signing_route": "Standard Xcode Automatic simulator signing; strict app/test/framework signature admission before unchanged-descriptor launch",
+        "notebook_dynamic_framework_route": "Original main-app resource script and CodeSignOnCopy embedding, with only source paths rebased",
+        "notebook_resource_script": {"path": "Config/notebookkit-resources.sh", "sha256": digest(ROOT / "Config/notebookkit-resources.sh")},
+        "test_sources": inputs,
+        "package_manifests": [{"path": p, "sha256": digest(original_path(p))} for p in manifest_paths],
+        "generated_graph_sha256": digest(destination / "project.pbxproj"),
+        "generated_scheme_sha256": digest(scheme_path),
+        "initial_lock": {"status": "NOT_RUN_CURRENT_GRAPH", "historical_24_pin_lock_sha256": HISTORICAL_LOCK_SHA,
+                         "policy": "Resolve the exact current original graph, preserve its natural lock and all discrepancies, then require strict lock/checkouts/signatures before compilation; no historical or producer-only acceptance."},
+        "expected_test_class": "NotebookInlineMiniAppsTests",
+        "expected_methods": methods,
+        "test_status": "NOT_RUN",
+        "factory_scope": "Current public factory identity/revocation controls only; no whole-app mounted authoring or persistence acceptance.",
+    }
+    (HERE / "INPUTS.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (HERE / "EXPECTED.json").write_text(json.dumps({
+        "source": TEST_SOURCE, "source_sha256": TEST_SHA, "declared_methods": len(methods),
+        "target": TEST_TARGET, "class": "NotebookInlineMiniAppsTests", "methods": methods,
+        "acceptance": "Every original method must execute and pass; no skipped, filtered or substituted assertion",
+    }, indent=2) + "\n")
+    rebuilt = parse_project((destination / "project.pbxproj").read_text())["objects"]
+    assert len([v for v in rebuilt.values() if v.get("isa") == "PBXNativeTarget"]) == 2
+    assert len([v for v in rebuilt.values() if v.get("isa") == "XCLocalSwiftPackageReference"]) == 3
+    assert tests["dependencies"] and len(inputs) == 2
+    assert embed_file["settings"]["ATTRIBUTES"] == ["CodeSignOnCopy"]
+    for target in [app, tests]:
+        for key in rebuilt[target["buildConfigurationList"]]["buildConfigurations"]:
+            settings = rebuilt[key]["buildSettings"]
+            assert settings["IPHONEOS_DEPLOYMENT_TARGET"] == "27.0"
+            assert settings["SWIFT_VERSION"] == "6.0" and settings["ENABLE_TESTABILITY"] == "YES"
+            assert settings["ONLY_ACTIVE_ARCH"] == "YES" and settings["CODE_SIGN_STYLE"] == "Automatic"
+            assert "CODE_SIGNING_ALLOWED" not in settings and "CODE_SIGNING_REQUIRED" not in settings
+    print(json.dumps(manifest, indent=2))
+
+if __name__ == "__main__":
+    generate()
