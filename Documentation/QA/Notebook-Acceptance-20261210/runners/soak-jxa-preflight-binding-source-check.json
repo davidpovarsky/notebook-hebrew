@@ -1,0 +1,186 @@
+{
+  "schema": "NotebookSoakJXAPreflightBindingSourceCorrection.v1",
+  "at": "2026-12-11T10:50:15.697446+00:00",
+  "baselineCommit": "cc354588a22d13961635fd7c506d054751ba56f7",
+  "observedFailure": {
+    "providerJob": "job_575a3a663243",
+    "resultSHA256": "0f6efb396a5103ea728d245216976410025c0532f271e016fa422a48bce33147",
+    "startedAt": "2026-12-11T10:41:24.051Z",
+    "endedAt": "2026-12-11T10:41:24.369Z",
+    "error": "TypeError: $.CGPreflightScreenCaptureAccess is not a function",
+    "interpretation": "JXA symbol exposure failure before app launch; no observed permission denial.",
+    "nativeActions": 0,
+    "nativeObservedSeconds": 0,
+    "source": "Root actual terminal handoff; raw failure remains immutable with native execution owner."
+  },
+  "change": "Conditional explicit JXA ObjC.bindFunction of the original public bool/no-arguments API within the unchanged self.jxa call.",
+  "beforeSHA256": "f84dc426f4d0fbfbf84d76f8bd811eb5d02c03c9720c4cd1e4a394fc356553a9",
+  "afterSHA256": "b04aa30d7b58f4431e79a641dee4f5e9b5b3bfb55edd6db71f4128486c69eda1",
+  "preparedPlanSHA256": {
+    "mac-soak-finite.prepared.json": "e1e4caa013a41441ffa460ff088eaabafa1fadb1d49a5355c2a61faaca730281",
+    "mac-soak-finite-8h.prepared.json": "bddc26de14f5be9fb94072e8ceb47b9d1fa8c4ca5cd3743b440cecf85e637988",
+    "mac-soak-finite-24h.prepared.json": "acea53e57720803085de9aac1d05fd78643bfeb6a6880ceb4713ae65a6909578"
+  },
+  "protocolSHA256": "c7325f78dc8cd7a3ba77e70e53997f4f9b0aef6735a2beb0f8e5826c127e3919",
+  "nativeRouteTrustGateWorkloadResourceAndDeadlineBodiesUnchanged": true,
+  "verification": {
+    "pythonSyntax": "PASS",
+    "onlyObserverDeltaIsTwoAddedStringLiterals": true,
+    "plansOnlyRunnerHashChanged": true,
+    "durationSeconds": 0.465723,
+    "javascriptSHA256": "41cc70548dba02820cc02528640d8c2725e6c36654a9613f04042c88262efadb",
+    "controlProgramSHA256": "146a7f5d29eece7f9b2d1eb53cd4cddfa3cca61b650d7fcd7ef8de09c53103e4",
+    "controlProgram": "\nconst vm=require(\"vm\");\nconst fs=require(\"fs\");\nconst source=JSON.parse(fs.readFileSync(0,\"utf8\")).source;\nconst results=[];\nfor(const test of [\n {name:\"missingBridgeBindsExactPublicBoolNoArgs\",available:false,ax:true,screen:true},\n {name:\"existingBridgeRetained\",available:true,ax:true,screen:true},\n {name:\"captureDenialPreserved\",available:false,ax:true,screen:false},\n {name:\"accessibilityDenialPreserved\",available:false,ax:false,screen:true},\n {name:\"unavailableNativeSymbolFailsClosed\",available:false,ax:true,screen:true,bindFailure:true}\n]){\n const calls=[];\n const $={AXIsProcessTrusted(){calls.push(\"ax\");return test.ax;}};\n if(test.available) $.CGPreflightScreenCaptureAccess=()=>{calls.push(\"screen\");return test.screen;};\n const ObjC={\n   import(name){calls.push([\"import\",name]);},\n   bindFunction(name,signature){\n     calls.push([\"bind\",name,signature]);\n     if(name!==\"CGPreflightScreenCaptureAccess\"||JSON.stringify(signature)!=='[\"bool\",[]]') throw Error(\"wrongNativeSignature\");\n     if(test.bindFailure) throw Error(\"unavailableNativeSymbol\");\n     $[name]=()=>{calls.push(\"screen\");return test.screen;};\n   }\n };\n let result=null,error=null;\n try{result=JSON.parse(vm.runInNewContext(source,{$,ObjC},{timeout:100}));}\n catch(e){error=String(e);}\n const binds=calls.filter(c=>Array.isArray(c)&&c[0]===\"bind\");\n const pass=test.bindFailure?\n   error===\"Error: unavailableNativeSymbol\"&&result===null&&binds.length===1&&!calls.includes(\"screen\"):\n   error===null&&result.ax===test.ax&&result.screen===test.screen&&binds.length===(test.available?0:1)&&calls.filter(c=>c===\"screen\").length===1;\n results.push({name:test.name,passed:pass,result,error,calls});\n if(!pass) throw Error(JSON.stringify(results));\n}\nprocess.stdout.write(JSON.stringify({scope:\"GCP JavaScript boundary controls only; no native API/TCC/app invocation\",count:results.length,passed:results.length,results}));\n",
+    "scope": "GCP JavaScript boundary controls only; no native API/TCC/app invocation",
+    "count": 5,
+    "passed": 5,
+    "results": [
+      {
+        "name": "missingBridgeBindsExactPublicBoolNoArgs",
+        "passed": true,
+        "result": {
+          "ax": true,
+          "screen": true
+        },
+        "error": null,
+        "calls": [
+          [
+            "import",
+            "ApplicationServices"
+          ],
+          [
+            "import",
+            "CoreGraphics"
+          ],
+          [
+            "bind",
+            "CGPreflightScreenCaptureAccess",
+            [
+              "bool",
+              []
+            ]
+          ],
+          "ax",
+          "screen"
+        ]
+      },
+      {
+        "name": "existingBridgeRetained",
+        "passed": true,
+        "result": {
+          "ax": true,
+          "screen": true
+        },
+        "error": null,
+        "calls": [
+          [
+            "import",
+            "ApplicationServices"
+          ],
+          [
+            "import",
+            "CoreGraphics"
+          ],
+          "ax",
+          "screen"
+        ]
+      },
+      {
+        "name": "captureDenialPreserved",
+        "passed": true,
+        "result": {
+          "ax": true,
+          "screen": false
+        },
+        "error": null,
+        "calls": [
+          [
+            "import",
+            "ApplicationServices"
+          ],
+          [
+            "import",
+            "CoreGraphics"
+          ],
+          [
+            "bind",
+            "CGPreflightScreenCaptureAccess",
+            [
+              "bool",
+              []
+            ]
+          ],
+          "ax",
+          "screen"
+        ]
+      },
+      {
+        "name": "accessibilityDenialPreserved",
+        "passed": true,
+        "result": {
+          "ax": false,
+          "screen": true
+        },
+        "error": null,
+        "calls": [
+          [
+            "import",
+            "ApplicationServices"
+          ],
+          [
+            "import",
+            "CoreGraphics"
+          ],
+          [
+            "bind",
+            "CGPreflightScreenCaptureAccess",
+            [
+              "bool",
+              []
+            ]
+          ],
+          "ax",
+          "screen"
+        ]
+      },
+      {
+        "name": "unavailableNativeSymbolFailsClosed",
+        "passed": true,
+        "result": null,
+        "error": "Error: unavailableNativeSymbol",
+        "calls": [
+          [
+            "import",
+            "ApplicationServices"
+          ],
+          [
+            "import",
+            "CoreGraphics"
+          ],
+          [
+            "bind",
+            "CGPreflightScreenCaptureAccess",
+            [
+              "bool",
+              []
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "references": [
+    {
+      "url": "https://developer.apple.com/library/archive/releasenotes/InterapplicationCommunication/RN-JavaScriptForAutomation/Articles/OSX10-10.html",
+      "section": "Function Binding / Types",
+      "finding": "Imported bridge support exposes only listed C functions; bindFunction supplies explicit return and argument types; bool is allowed."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpreflightscreencaptureaccess()?language=objc",
+      "finding": "Public CGPreflightScreenCaptureAccess returns bool and takes no arguments."
+    }
+  ],
+  "nativeVerification": "NOT_RUN: actual next admitted observer must obtain true from both original permission APIs before any app action.",
+  "permissionsRequestedOrChanged": false,
+  "productInputsChanged": false
+}

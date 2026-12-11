@@ -249,6 +249,8 @@ class Observer:
         if os.getuid() != 0 or self.run(["/bin/launchctl", "managername"])["out"].strip() != "Aqua":
             raise RuntimeError("ORIGINAL_SENTINEL_SUDO_AQUA_ROUTE_REQUIRED")
         trust = self.jxa('ObjC.import("ApplicationServices");ObjC.import("CoreGraphics");'
+                         'if(typeof $.CGPreflightScreenCaptureAccess!=="function")'
+                         '{ObjC.bindFunction("CGPreflightScreenCaptureAccess",["bool",[]]);}'
                          'JSON.stringify({ax:Boolean($.AXIsProcessTrusted()),'
                          'screen:Boolean($.CGPreflightScreenCaptureAccess())});')
         if trust != {"ax": True, "screen": True}:
