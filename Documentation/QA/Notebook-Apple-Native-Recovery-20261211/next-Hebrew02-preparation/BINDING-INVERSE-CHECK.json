@@ -1,0 +1,108 @@
+{
+  "atUTC": "2026-12-11T10:19:42.537632+00:00",
+  "runnerInverseExactlyMatchesAccepted7661": true,
+  "driverInverseExactlyMatchesAcceptedf775": true,
+  "changes": {
+    "runner": [
+      [
+        "PREP = BASE / 'notes-evidence/qa-manual175-nextbatch-01'",
+        "PREP = BASE / 'notes-evidence/qa-manual175-nextbatch-02'"
+      ],
+      [
+        "PHASE = 'qa-manual175-nextbatch-01'",
+        "PHASE = 'qa-manual175-nextbatch-02'"
+      ],
+      [
+        "PRIOR = BASE / 'notes-evidence/qa-manual175-recoveredbatch-05'",
+        "PRIOR = BASE / 'notes-evidence/qa-manual175-nextbatch-01'"
+      ],
+      [
+        "5d8507c8f9673bb1896cacddb0e11bac2e8fc010978227fa7d9241dc4e9d2949",
+        "50f716c4ffc37e8c74d425ba8cabb18df6cc758523e91b9a2d5bef1c836dff42"
+      ],
+      [
+        "cbd2f82526a27090aedba945c361db945c0d6bb75fe22718736b54cdd48084f3",
+        "52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f"
+      ],
+      [
+        "session['leaseEpoch'] == 7 and session['status'] == 'waitingNext' and session['batchNumber'] == 4",
+        "session['leaseEpoch'] == 8 and session['status'] == 'waitingNext' and session['batchNumber'] == 5"
+      ],
+      [
+        "4271B593-FE94-446A-9F10-0C3A02F7FBEC",
+        "5F0CDA06-19AE-4DCD-982E-28183647877F"
+      ],
+      [
+        "len(session['committed']) == len(session['receipts']) == 1",
+        "len(session['committed']) == len(session['receipts']) == 2"
+      ],
+      [
+        "len(remaining) == 2 and remaining[0]['title'] == 'NBQ edd324e7 01 English table'",
+        "len(remaining) == 1 and remaining[0]['title'] == 'NBQ edd324e7 02 עברית ותמונה'"
+      ],
+      [
+        "'leaseEpoch':7,'batchNumber':4,",
+        "'leaseEpoch':8,'batchNumber':5,"
+      ],
+      [
+        "e073b0f758ef34c89c7b6c0244c83ae0a96516c3a380ab43810529a65907cf3f",
+        "45cc35ed4f42807bea3fffdbf3ed96fa56e60173efba1e59a5c6d7680e4f73a0"
+      ],
+      [
+        "403ce56bd308acb3f3d1cd1ff5d5c86d49c7b59aca8d24e741a39debd59c2157",
+        "6a62d478193837bd35bc4feeb0067fc36df2642e39bea1e922ffedf4398aa50b"
+      ],
+      [
+        "digest(PRIOR/'DURABLE-CONTENT-READBACK.json')=='488a20db8fcc821a9ddcdbe18cfccd1e84f68188ee1f724cb8c30d1713327f98'",
+        "digest(PRIOR/'ACK-AND-CONTENT-ACCEPTANCE.json')=='7f1fac5021135f480dde1122de95639360ed71b3dc6e7eabd0ca9c5157c9da4f'"
+      ],
+      [
+        "One next uncommitted English/table batch in exact session6D04; original SDK prepare advances epoch7 to8 and batch4 to5, then at most one new durable import/ACK. Prior PDF receipt, source identity, and all three stored files remain unchanged. No recovery or PDF replay.",
+        "One final uncommitted Hebrew/image batch in exact session6D04; original SDK prepare advances epoch8 to9 and batch5 to6, then at most one new durable import/ACK with completed/finish/cursor3. Prior PDF and English receipts, source identities, and all five stored files remain unchanged. No recovery, replay, or automatic successor."
+      ]
+    ],
+    "driver": [
+      [
+        "E=B/'notes-evidence/qa-manual175-nextbatch-01'",
+        "E=B/'notes-evidence/qa-manual175-nextbatch-02'"
+      ],
+      [
+        "admission['phase']=='qa-manual175-nextbatch-01'",
+        "admission['phase']=='qa-manual175-nextbatch-02'"
+      ],
+      [
+        "baseline['phase']=='qa-manual175-nextbatch-01'",
+        "baseline['phase']=='qa-manual175-nextbatch-02'"
+      ],
+      [
+        "len(prior['committed'])==len(prior['receipts'])==1 and prior['lastReceiptID']=='4271B593-FE94-446A-9F10-0C3A02F7FBEC'",
+        "len(prior['committed'])==len(prior['receipts'])==2 and prior['lastReceiptID']=='5F0CDA06-19AE-4DCD-982E-28183647877F'"
+      ],
+      [
+        "sealed['nextManifestItem']['title']=='NBQ edd324e7 01 English table'",
+        "sealed['nextManifestItem']['title']=='NBQ edd324e7 02 עברית ותמונה'"
+      ],
+      [
+        "expected_checkpoint['cursor']==len(prior['committed'])==1",
+        "expected_checkpoint['cursor']==len(prior['committed'])==2"
+      ],
+      [
+        "current['status']=='waitingNext' and current.get('claim') is None",
+        "current['status']=='completed' and current.get('claim') is None"
+      ],
+      [
+        "ack['status']=='waitingNext' and ack['nextAction']=='nextBatch'",
+        "ack['status']=='completed' and ack['nextAction']=='finish'"
+      ],
+      [
+        "ack['progress']['status']=='waitingNext' and ack['progress']['totalCount']==len(prior['manifest']) and ack['progress']['canResume'] is True",
+        "ack['progress']['status']=='completed' and ack['progress']['totalCount']==len(prior['manifest']) and ack['progress']['canResume'] is False"
+      ]
+    ]
+  },
+  "onlyNewStateIdentityNamespaceAndOriginalTerminalValues": true,
+  "originalDeadlineResourceAndUIBodiesUnchanged": true,
+  "actualPrompt04And08And09RemainLiteralOriginalPaths": true,
+  "nativeActions": 0,
+  "futureHebrewAcceptance": false
+}
