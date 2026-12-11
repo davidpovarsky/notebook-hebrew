@@ -28,7 +28,8 @@ profile = json.loads(profile_file.read_text())
 plan = json.loads(plan_file.read_text())
 forecast = json.loads((ev / "PHASE-FORECAST.json").read_text())
 result = {"schema": 1, "phase": args.phase, "status": "FAILED",
-          "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+          "sourceSHA": "1e1239b2533c5a8882702e1669ce77bb7e7a163c",
+          "baseSourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
           "sdkSHA": "26c0541c1504760f64ffed58d8a1dbc3bff033ef",
           "expectedTests": 4, "commands": [], "nativeCasesExecuted": 0}
 locks = []
@@ -60,7 +61,7 @@ def verify_source():
     original_manifest = original_root / "SOURCE-MANIFEST.json"
     assert digest(original_manifest) == "bd5beedc0fdcec5838067778e26f0eedc772c0ff72ad44ca6c4ba1748da646e0"
     retained = json.loads(original_manifest.read_text())
-    assert retained["notebookSHA"] == result["sourceSHA"]
+    assert retained["notebookSHA"] == result["baseSourceSHA"]
     assert retained["providerSHA"] == "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599"
     assert len(retained["files"]) == 600
     for entry in retained["files"]:
@@ -74,7 +75,22 @@ def verify_source():
             body = path.read_bytes()
         assert hashlib.sha256(body).hexdigest() == entry["sha256"], entry["path"]
     actual = json.loads(manifest_file.read_text())
-    assert digest(manifest_file) == "48ab7988fff8fb3918d371363a76e30df56ccb27701323146a2f135ed237f77f"
+    assert digest(manifest_file) == "f4a8a14c6601c8dd4260ffc808323e9d7d24a586b99734a8138a740b9a263e77"
+    baseline_file = root / "control/ORIGINAL-NOTEBOOK-BRIDGE4-SOURCE-MANIFEST.json"
+    assert digest(baseline_file) == "48ab7988fff8fb3918d371363a76e30df56ccb27701323146a2f135ed237f77f"
+    baseline = json.loads(baseline_file.read_text())
+    assert baseline["sourceSHA"] == actual["baseSourceSHA"] == profile["sourceSHA"] == result["baseSourceSHA"]
+    before = {entry["path"]: entry for entry in baseline["files"]}
+    after = {entry["path"]: entry for entry in actual["files"]}
+    assert set(before) == set(after) and len(before) == 473
+    changed = [path for path in before if before[path] != after[path]]
+    assert changed == ["Packages/NotebookHanlinIntegration/Package.swift"], changed
+    assert actual["changes"] == [{
+        "path": changed[0],
+        "beforeSHA256": "5a06653ab68be3ff540b6c9ed9ca88b131b874a5ce1ee152e8af7f2d485d6d66",
+        "afterSHA256": "544c7cfa26685ffb819c6ac8e06f9232b08c6a3626d2fecb8b9112fc615e8b05",
+    }]
+    assert digest(package / "Tests/NotebookHanlinIntegrationTests/NotebookBridgeRootReplacementTests.swift") == "bc8f4d489f848cf6e6fa979cc0f6fa712fb7d80c9b54b4c0537c510cadd8570e"
     assert actual["sourceSHA"] == result["sourceSHA"] and len(actual["files"]) == 473
     mismatches = [f["path"] for f in actual["files"]
                   if not (source / f["path"]).is_file()
