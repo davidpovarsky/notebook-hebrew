@@ -1,0 +1,54 @@
+--- 01/PLAN.source-transit.prepared.json
++++ 02/PLAN.source-transit.prepared.json
+@@ -1,12 +1,12 @@
+ {
+   "schema": "NotebookGenuineSourceDirectTransit.v1",
+-  "status": "PREPARED_NOT_ADMITTED",
++  "status": "PREPARED_CORRECTIVE02_NOT_ADMITTED",
+   "owner": "/root/asana_quality_storage",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+   "sourceInputCount": 710,
+   "controllerFile": "source_transit.py",
+-  "controllerSHA256": "db4f710707b498434c08e579e3be47599081a29e1fb576da1a3f5e6a5b2f41e7",
++  "controllerSHA256": "8202ce3709ad70c1ac069ec910a700de39678ef8add10450266e2c9d890b99eb",
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+   "launcherSHA256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+   "wholeSeconds": 120,
+@@ -21,16 +21,21 @@
+     "export": {
+       "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+       "sshAlias": "scaleway-mac",
+-      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/transit-mac2-export-01",
++      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/transit-mac2-export-02",
+       "newDiskForecastBytes": 16777216,
+       "RAMForecastBytes": 268435456
+     },
+     "import": {
+       "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+       "sshAlias": "scaleway-mac-2",
+-      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2",
++      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-02",
+       "newDiskForecastBytes": 536870912,
+-      "RAMForecastBytes": 536870912
++      "RAMForecastBytes": 536870912,
++      "priorReceiver": {
++        "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2",
++        "resultSHA256": "7c887186c9973cf60018c51fce1481acf45cb79ae3db939c27f13a08bcabbdfd",
++        "physicalSHA256": "65bfb55ef4353637721c65633f29e30067848bb61c6a5e2c63219277434e035d"
++      }
+     }
+   },
+   "GCPNewDiskForecastBytes": 16777216,
+@@ -99,9 +104,9 @@
+     }
+   ],
+   "transportFiles": {
+-    "source_transit.py": "db4f710707b498434c08e579e3be47599081a29e1fb576da1a3f5e6a5b2f41e7",
++    "source_transit.py": "8202ce3709ad70c1ac069ec910a700de39678ef8add10450266e2c9d890b99eb",
+     "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+-    "REMOTE-ENVELOPE.prepared.py": "a37524fc39c91e010cadb7f1cbe2e75dd9e69a69110321ef7bc6e594e43f5505",
++    "REMOTE-ENVELOPE.prepared.py": "713e9601aaa5d468501e034885867cdb73fc4faa4a9ab19250b7b489becd284f",
+     "PHYSICAL.prepared.py": "91e19b8ef2a9ed535211e49353d8bb40c2283a7782099ffca85166be46fea5ee",
+     "STREAM-SOURCE.prepared.py": "28799f9c3cfd1ac3cec977841b86c5e508fbf887ee7d90fc98c0f5c575676a38",
+     "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
