@@ -8,7 +8,7 @@
   "ownEvidenceBaseSHA": "94de4293fd70aac2ebfe649f9bcc796a63e8e71e",
   "status": "IN_PROGRESS_NOT_COMPLETE",
   "purpose": "Dated actual-status overlay for the unchanged original 54 scenarios; no new acceptance specification or test harness.",
-  "scopeCutoff": "The original df508 evidence snapshot and subsequent Hebrew177 qualification are extended only by actual frozen-QA warm UI90faefef, cold UIbaa2ba66, owner-qualified native AppKit file-chip4 evidence dfcbde1f and root53426b33 source coordination. The completed session/eight files were unchanged in both UI runs. Root53426 includes Mac lifecycle and PDF-chip source fixes but its combined application is not built or natively accepted. S07 UI/outbox preparation or admission is not execution/queue/ACK acceptance at this cutoff.",
+  "scopeCutoff": "The original df508 evidence snapshot and subsequent Hebrew177 qualification are extended only by actual frozen-QA warm UI90faefef, cold UIbaa2ba66, owner-qualified native AppKit file-chip4 evidence dfcbde1f and root53426b33 source coordination. The completed session/eight files were unchanged in both UI runs. Root53426 includes Mac lifecycle and PDF-chip source fixes but its combined application is not built or natively accepted. S07 UI/outbox preparation or admission is not execution/queue/ACK acceptance at this cutoff. Later S07 UI evidence52dc is now included strictly as partial same-note navigation/saved-content evidence with no queued operation; chosen current product source57f8 still lacks new-binary acceptance.",
   "originalSpecification": {
     "guide": {
       "path": "Documentation/QA/Notebook-Full-App-Physical-Acceptance-20261210.md",
@@ -76,7 +76,8 @@
       "Full-app soak3428.013663/7200 observed seconds,11bursts/220actions; no live continuation",
       "Actual fenced recovery epoch12 with retained211B JSON; not third-note import",
       "Frozen-QA warm/cold runs require explicit Show imported notes and show overlapping PDF attachment labels; source fixes in root53426 have no current combined-app acceptance",
-      "Hebrew right-aligned/mixed-text readability is observed; complete bidi/font/two tiny PNG visual fidelity and the original rich/platform fixture set remain open"
+      "Hebrew right-aligned/mixed-text readability is observed; complete bidi/font/two tiny PNG visual fidelity and the original rich/platform fixture set remain open",
+      "Actual S07 UI created/saved one protected97-byte private note and later reached Advanced; no direction change, outbox enqueue, Apple Notes consumer or outbound ACK was observed. Source-corrected continuation02 remains unentered."
     ],
     "currentSyncStateAtCutoff": {
       "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
@@ -95,9 +96,13 @@
       "evidenceRef": "HE177_ACK",
       "laterPreservationEvidenceRefs": [
         "MANAGED_UI_WARM",
-        "MANAGED_UI_COLD"
+        "MANAGED_UI_COLD",
+        "S07_UI_PARTIAL"
       ],
-      "stateObservationCutoff": "Exact completed session and eight files were preserved through the cold run locked readback; this is not a read or acceptance of any later S07 action."
+      "stateObservationCutoff": "Two locked reads at16:06:10.800847 and16:06:15.906837UTC after actualS07 continuation01 preserved the completed session and eight managed files. The separately saved private97-byte note was exact; directionimportOnly/outboxempty. Later staged continuation02 has no native entry.",
+      "stateSHA256": "5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b",
+      "outboxOperationCount": 0,
+      "separatePrivateQANoteCount": 1
     },
     "historicalPDFCLITransportGapPreserved": true
   },
@@ -624,6 +629,41 @@
       "selectedCombinedRootSHA": "53426b33b5e8ae9975263c3ff4c9d846c76a33b4",
       "combinedApplicationBuildOrAcceptance": false,
       "publishedTF1101Changed": false
+    },
+    "S07_UI_PARTIAL": {
+      "kind": "actual_original_Notebook_UI_partial",
+      "scopeResult": "PARTIAL_NO_OUTBOX_ENQUEUE",
+      "scope": "One 97-byte private QA note was created and durably saved through Notebook UI. A later same-note native continuation reached the actual Advanced sheet. No direction change, original queue operation, Shortcut consumer, Apple Notes write or outbound ACK occurred.",
+      "source": {
+        "gitCommit": "52dc1447914195383ca04a8552ee1dcb37dc6ee2",
+        "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/s07-saved-copy-continuation01/ACTUAL-S07-PARTIAL.json",
+        "sha256": "756666199f442d6428bd4286321231b906dfc16f78e1af7d3f9ccf11138ea85f"
+      },
+      "receipts": [
+        {
+          "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/s07-saved-copy-continuation01/PHYSICAL-CLOSURE.json",
+          "sha256": "bdfed190332643449ed77c6cb554e25c04f9737645252c57cc63d0e0daa90cb5"
+        },
+        {
+          "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/s07-saved-copy-continuation01/PHYSICAL-PARTIAL-REASON-SUPPLEMENT.json",
+          "sha256": "128932eb175979f65edaa835947241961535094c7cd92dda1ec553042fe9bcfd"
+        },
+        {
+          "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/s07-saved-copy-continuation01/LOCKED-QUEUE-RECONCILIATION.json",
+          "sha256": "f3f5b6cf1198073f68dcbc1bc12ecfc68f1de52c6b4e752ba9925e60a89824a4"
+        },
+        {
+          "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/s07-saved-copy-continuation01/PHASE-RESULT.json",
+          "sha256": "c8fb4c2bbe339929e45a99ac5b8068e0b7f4a2a7592f6694d752d141ed343dcf"
+        }
+      ],
+      "protectedPrivateNote": {
+        "relativePath": "Inbox/NBQ S07 edd324e7 20261211 copy 01.md",
+        "bytes": 97,
+        "sha256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2",
+        "mustNotRecreateOrRetype": true
+      },
+      "limits": "Provider exit0 is controller completion at PHASE_DEADLINE only. Full physical closure and two locked reads preserve session2f26/state5abc/eight managed files/importOnly/outbox[]. The attached-sheet predicate correction is source-reviewed and staged but its native continuation02 has not entered. Existing uncertain operations and Append67 are not replayed."
     }
   },
   "rows": [
@@ -1301,12 +1341,13 @@
         "acceptanceCriterion": "**נדרש:** ב־Notes נוצר פתק אחד עם כותרת, גוף עברי/אנגלי מלא ו־operation marker אחד. ACK עמיד רק אחרי readback אמיתי; כותרת בלבד היא FAIL. **ראיות:** פעולת UI, operationID, source Note ID, גוף/marker ומצב outbox."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "Creation of a real Apple Note was proved separately, including one Create marker. It did not originate from the Notebook UI's original outbox.",
+      "actualEvidence": "Creation of a real Apple Note was proved separately, including one Create marker. It did not originate from the Notebook UI's original outbox. Separately, actual Notebook UI saved one exact 97-byte private QA note. The later same-note continuation reached Advanced and ended at its original deadline; direction stayed importOnly and no outgoing operation existed in either locked read. This is partial UI progress, not Apple Notes or outbound ACK acceptance.",
       "acceptedSubcaseScopes": [],
       "evidenceRefs": [
-        "NOTES_PRIMITIVES"
+        "NOTES_PRIMITIVES",
+        "S07_UI_PARTIAL"
       ],
-      "remainingOriginalScope": "Create exactly one actual note through the original Notebook UI/outbox, prove full body, one marker and outbox ACK/readback. Preserve existing uncertain operations."
+      "remainingOriginalScope": "From the existing protected 97-byte note, enqueue exactly one copy through the original Notebook UI/outbox, then run the original consumer and prove full body, one marker, source Note ID and durable outbox ACK after real readback. Do not recreate the note or replay existing uncertain operations."
     },
     {
       "check_id": "OUT-02",
@@ -2000,8 +2041,19 @@
       "priorEvidenceHashesNotRepeated": true,
       "S07RowUnchangedAndUnaccepted": true,
       "validationScope": "Focused document identity/criterion/reference/hash checks only; no application, helper test, Mac, Asana, product or fixture operation."
+    },
+    "S07UIFollowup": {
+      "baseMatrixSHA256": "02669e960b91f6d13873ff909bee9136b33b9f172b32d52ff0441268dfa3a617",
+      "coordinatorRootSHA": "a89c5b26f4d1974beb75626c7174b21107fa99f0",
+      "changedRows": [
+        "OUT-01"
+      ],
+      "original54IDsOrderCriteriaAndFullStatusesUnchanged": true,
+      "newEvidenceHashBindingsVerified": 5,
+      "priorEvidenceHashesNotRepeated": true,
+      "validationScope": "Focused documentation and exact new receipt binding only. No app, helper test, Mac, fixture or user-data operation."
     }
   },
-  "updatedAtUTC": "2026-12-11T15:35:28.924172+00:00",
-  "latestCoordinatorRootSHA": "53426b33b5e8ae9975263c3ff4c9d846c76a33b4"
+  "updatedAtUTC": "2026-12-11T16:31:19.916506+00:00",
+  "latestCoordinatorRootSHA": "a89c5b26f4d1974beb75626c7174b21107fa99f0"
 }
