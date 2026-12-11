@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-11T12:43:36.412042+00:00",
+  "pid": 97225,
+  "pgid": 97225,
+  "argv": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "-e",
+    "ObjC.import('AppKit');var p=$.NSPasteboard.generalPasteboard;var c=Number(p.changeCount);var t=ObjC.deepUnwrap(p.types);var a=p.pasteboardItems;var n=Number(a.count);JSON.stringify({changeCount:c,types:t,itemCount:n});"
+  ],
+  "timeout": 3
+}

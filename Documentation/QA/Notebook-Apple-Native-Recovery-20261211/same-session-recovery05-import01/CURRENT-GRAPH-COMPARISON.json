@@ -1,0 +1,49 @@
+{
+  "exactEqual": false,
+  "knownNativeNormalizationEqual": true,
+  "expectedUnsignedSHA256": "deb5ed2e73764ed1718fdcce8442069d42a0ff9b5e64178162fdf997afeeba2a",
+  "currentGraphSHA256": "abb4b08c8bb9c9eb6b0ad2edcb03d9c633e7bbb4e14be7d76a973fa5ebdff11c",
+  "differences": [
+    {
+      "index": 1,
+      "expected": {
+        "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+        "WFWorkflowActionParameters": {
+          "AppIntentDescriptor": {
+            "ActionRequiresAppInstallation": true,
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "OpenWhenRun": false,
+          "UUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+          "action": "resumeSync",
+          "payload": {
+            "Value": {
+              "attachmentsByRange": {},
+              "string": "{\"confirmedPreviousRunEnded\":true,\"leaseEpoch\":11,\"sessionID\":\"6D04AF39-6A25-4729-A2F5-E22210403E3D\"}"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          }
+        }
+      },
+      "native": {
+        "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+        "WFWorkflowActionParameters": {
+          "payload": "{\"confirmedPreviousRunEnded\":true,\"leaseEpoch\":11,\"sessionID\":\"6D04AF39-6A25-4729-A2F5-E22210403E3D\"}",
+          "AppIntentDescriptor": {
+            "ActionRequiresAppInstallation": true,
+            "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+            "AppIntentIdentifier": "AppleNotesSyncIntent",
+            "Name": "Notebook Synthetic QA d2f85ca0",
+            "TeamIdentifier": "NA6HPWARQ2"
+          },
+          "UUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+          "OpenWhenRun": false,
+          "action": "resumeSync"
+        }
+      }
+    }
+  ]
+}
