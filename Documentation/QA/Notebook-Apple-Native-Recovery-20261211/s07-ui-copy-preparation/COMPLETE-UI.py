@@ -38,7 +38,7 @@ try:
   y=json.loads(r.read_text());assert y['AXError']==0 and y['intent']['path']==str(p) and y['intent']['sha256']==hashlib.sha256(p.read_bytes()).hexdigest()
   intents.append({'action':x['request']['action'],'atUTC':x['atUTC'],'intent':str(p),'intentSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'resultSHA256':hashlib.sha256(r.read_bytes()).hexdigest()})
  assert len(intents)<=16
- for name in ['newNote','typeTitle','typeBody','chooseBoth','queueCopy']:
+ for name in ['newNote','typeTitle','typeBody','saveNote','chooseBoth','queueCopy']:
   assert len([x for x in intents if x['action']==name])==1
  queue=next(x for x in intents if x['action']=='queueCopy')
  confirmations=[];observations=[]
