@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "testedSourceSHA": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+  "nativeAcceptance": false,
+  "nativeSixStatus": "NOT_RUN",
+  "buildForTesting": "PASS_BFT_SIGNATURES_RESOURCES",
+  "nativeOutcomeSHA256": "9b3ed01bb6ec02812af76777846cac3586ef4afac2194285b08bd5a751b780ca",
+  "historyArchive": {
+    "status": "VERIFIED_OFFLOAD_AND_RESTORE",
+    "at": 1796916821.1409652,
+    "sourceSHA": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+    "archiveSHA256": "9d901ce193d28282205dd0dca1c4cf0844a4ecd4c29b579c26ab48a1bf89d3d6",
+    "archiveBytes": 3437168,
+    "upload": {
+      "schema": 1,
+      "at": "2026-12-10T15:33:36.097047+00:00",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "status": "VERIFIED_OFFLOAD_OK",
+      "source": "/Users/m1/builds/notebook-pro01-torah-uikit-010da439/torah-uikit-evidence-20261210.tar.gz",
+      "remote": "dev_archive_crypt:evidence/Notebook/7e17a1bdbe85cb736704b3875643e9d70745d080-010da439/torah-uikit-evidence-20261210.tar.gz",
+      "bytes": 3437168,
+      "sha256": "9d901ce193d28282205dd0dca1c4cf0844a4ecd4c29b579c26ab48a1bf89d3d6",
+      "local_deleted": false
+    },
+    "restore": {
+      "schema": 1,
+      "at": "2026-12-10T15:33:40.825230+00:00",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "status": "VERIFIED_RESTORE_OK",
+      "remote": "dev_archive_crypt:evidence/Notebook/7e17a1bdbe85cb736704b3875643e9d70745d080-010da439/torah-uikit-evidence-20261210.tar.gz",
+      "destination": "/Users/m1/builds/notebook-pro01-torah-uikit-010da439/restore-verified/torah-uikit-evidence-20261210.tar.gz",
+      "bytes": 3437168,
+      "sha256": "9d901ce193d28282205dd0dca1c4cf0844a4ecd4c29b579c26ab48a1bf89d3d6"
+    },
+    "metadataContainer": "bsdtar --acls --xattrs",
+    "restoredRawFiles": 93,
+    "mismatches": [],
+    "sourceAndProductsRetained": true,
+    "localDeleted": false
+  },
+  "retry04Archive": {
+    "status": "VERIFIED_OFFLOAD_AND_RESTORE",
+    "at": 1796917718.939411,
+    "sourceSHA": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+    "archiveSHA256": "8fbc6b919e153d26f18bdcecaa83325f4a8409f01cf392fd44740d851c5d44e3",
+    "archiveBytes": 25021,
+    "upload": {
+      "schema": 1,
+      "at": "2026-12-10T15:48:34.930459+00:00",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "status": "VERIFIED_OFFLOAD_OK",
+      "source": "/Users/m1/builds/notebook-pro01-torah-uikit-010da439/torah-uikit-retry04-20261210.tar.gz",
+      "remote": "dev_archive_crypt:evidence/Notebook/7e17a1bdbe85cb736704b3875643e9d70745d080-010da439/torah-uikit-retry04-20261210.tar.gz",
+      "bytes": 25021,
+      "sha256": "8fbc6b919e153d26f18bdcecaa83325f4a8409f01cf392fd44740d851c5d44e3",
+      "local_deleted": false
+    },
+    "restore": {
+      "schema": 1,
+      "at": "2026-12-10T15:48:38.747103+00:00",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "status": "VERIFIED_RESTORE_OK",
+      "remote": "dev_archive_crypt:evidence/Notebook/7e17a1bdbe85cb736704b3875643e9d70745d080-010da439/torah-uikit-retry04-20261210.tar.gz",
+      "destination": "/Users/m1/builds/notebook-pro01-torah-uikit-010da439/restore04-verified/torah-uikit-retry04-20261210.tar.gz",
+      "bytes": 25021,
+      "sha256": "8fbc6b919e153d26f18bdcecaa83325f4a8409f01cf392fd44740d851c5d44e3"
+    },
+    "metadataContainer": "bsdtar --acls --xattrs",
+    "restoredRawFiles": 33,
+    "mismatches": [],
+    "sourceAndProductsRetained": true,
+    "localDeleted": false
+  },
+  "gcpEvidenceRoot": "/mnt/development/projects/evidence/notebook-pro01-torah-uikit-010da439",
+  "gcpHistoryContainer": "torah-uikit-evidence-20261210.tar.gz",
+  "gcpRetry04Container": "torah-uikit-retry04-20261210.tar.gz",
+  "gcpVerifiedRawFiles": {
+    "history": 93,
+    "retry04": 33
+  },
+  "macWorkspace": "/Users/m1/builds/notebook-pro01-torah-uikit-010da439",
+  "managedDerivedAndSourcesKey": "6459a450b8aa34f0b864afb7",
+  "compatiblePackageKey": "531d350288f23d256d9f2e49",
+  "signedProductsRetained": true,
+  "sourceRetained": true,
+  "simulatorHandoffReceipt": "SIMULATOR-HANDOFF-04.json",
+  "simulatorHandoffSHA256": "a565de2ea7e14623b63fbc4efe955079bdaf32327c2e779a3bdb940c3c28e2b7",
+  "acceptanceRule": "A compiler/resource/signature pass is not acceptance of the six runtime scenarios. Both runtime gates remain open."
+}

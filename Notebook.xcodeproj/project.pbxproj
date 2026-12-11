@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F50000000000000000000001 /* NotebookHanlinIntegration in Frameworks */ = {isa = PBXBuildFile; productRef = F50000000000000000000002 /* NotebookHanlinIntegration */; };
+		F40000000000000000000001 /* NotebookTorahIntegration in Frameworks */ = {isa = PBXBuildFile; productRef = F40000000000000000000002 /* NotebookTorahIntegration */; };
+		F30000000000000000000001 /* NotebookMiniAppsHost in Frameworks */ = {isa = PBXBuildFile; productRef = F30000000000000000000002 /* NotebookMiniAppsHost */; };
 		D3F10C260600000000000002 /* Notebook Notes Sync.shortcut in Resources */ = {isa = PBXBuildFile; fileRef = D3F10C260600000000000001 /* Notebook Notes Sync.shortcut */; };
 		F20000000000000000000001 /* iTorahShortcutsKit in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = F20000000000000000000002 /* iTorahShortcutsKit */; };
 		F10000000000000000000001 /* NotebookKit in Frameworks */ = {isa = PBXBuildFile; productRef = F10000000000000000000010 /* NotebookKit */; };
@@ -155,6 +158,9 @@
 			files = (
 				F10000000000000000000001 /* NotebookKit in Frameworks */,
 				F20000000000000000000001 /* iTorahShortcutsKit in Frameworks */,
+				F30000000000000000000001 /* NotebookMiniAppsHost in Frameworks */,
+				F40000000000000000000001 /* NotebookTorahIntegration in Frameworks */,
+				F50000000000000000000001 /* NotebookHanlinIntegration in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -280,6 +286,9 @@
 			packageProductDependencies = (
 				F10000000000000000000010 /* NotebookKit */,
 				F20000000000000000000002 /* iTorahShortcutsKit */,
+				F30000000000000000000002 /* NotebookMiniAppsHost */,
+				F40000000000000000000002 /* NotebookTorahIntegration */,
+				F50000000000000000000002 /* NotebookHanlinIntegration */,
 			);
 			productName = Notebook;
 			productReference = F10000000000000000000002 /* Notebook.app */;
@@ -443,6 +452,9 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				F1000000000000000000000F /* XCLocalSwiftPackageReference "Packages/NotebookKit" */,
+				F30000000000000000000003 /* XCLocalSwiftPackageReference "Packages/NotebookHanlinMiniApps" */,
+				F40000000000000000000003 /* XCLocalSwiftPackageReference "Packages/NotebookTorahIntegration" */,
+				F50000000000000000000003 /* XCLocalSwiftPackageReference "Packages/NotebookHanlinIntegration" */,
 				F20000000000000000000003 /* XCRemoteSwiftPackageReference "iTorahShortcutsKit" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -734,7 +746,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Notebook Hebrew";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = NO;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad[sdk=iphone*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -754,6 +766,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_OBJC_INTEROP_MODE[sdk=iphone*]" = objcxx;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -775,7 +788,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Notebook Hebrew";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = NO;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad[sdk=iphone*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -795,6 +808,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_OBJC_INTEROP_MODE[sdk=iphone*]" = objcxx;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -817,7 +831,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Notebook Hebrew";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = NO;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
 				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad[sdk=iphone*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -837,6 +851,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				"SWIFT_OBJC_INTEROP_MODE[sdk=iphone*]" = objcxx;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -1392,6 +1407,18 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		F50000000000000000000003 /* XCLocalSwiftPackageReference "Packages/NotebookHanlinIntegration" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/NotebookHanlinIntegration;
+		};
+		F40000000000000000000003 /* XCLocalSwiftPackageReference "Packages/NotebookTorahIntegration" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/NotebookTorahIntegration;
+		};
+		F30000000000000000000003 /* XCLocalSwiftPackageReference "Packages/NotebookHanlinMiniApps" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/NotebookHanlinMiniApps;
+		};
 		F1000000000000000000000F /* XCLocalSwiftPackageReference "Packages/NotebookKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/NotebookKit;
@@ -1407,6 +1434,21 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		F50000000000000000000002 /* NotebookHanlinIntegration */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F50000000000000000000003 /* XCLocalSwiftPackageReference "Packages/NotebookHanlinIntegration" */;
+			productName = NotebookHanlinIntegration;
+		};
+		F40000000000000000000002 /* NotebookTorahIntegration */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F40000000000000000000003 /* XCLocalSwiftPackageReference "Packages/NotebookTorahIntegration" */;
+			productName = NotebookTorahIntegration;
+		};
+		F30000000000000000000002 /* NotebookMiniAppsHost */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F30000000000000000000003 /* XCLocalSwiftPackageReference "Packages/NotebookHanlinMiniApps" */;
+			productName = NotebookMiniAppsHost;
+		};
         F20000000000000000000002 /* iTorahShortcutsKit */ = {
             isa = XCSwiftPackageProductDependency;
             package = F20000000000000000000003 /* XCRemoteSwiftPackageReference "iTorahShortcutsKit" */;
