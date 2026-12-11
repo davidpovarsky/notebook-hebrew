@@ -38,9 +38,16 @@ try:
   y=json.loads(r.read_text());assert y['AXError']==0 and y['intent']['path']==str(p) and y['intent']['sha256']==hashlib.sha256(p.read_bytes()).hexdigest()
   intents.append({'action':x['request']['action'],'atUTC':x['atUTC'],'intent':str(p),'intentSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'resultSHA256':hashlib.sha256(r.read_bytes()).hexdigest()})
  assert len(intents)<=16
- for name in ['newNote','typeTitle','typeBody','saveNote','chooseBoth','queueCopy']:
+ for name in ['newNote','typeTitle','typeBody','chooseBoth','queueCopy']:
   assert len([x for x in intents if x['action']==name])==1
  queue=next(x for x in intents if x['action']=='queueCopy')
+ settings=next(x for x in intents if x['action']=='settings')
+ checkpoint=E/'SAVED-BYTES-CHECKPOINT.json';saved=json.loads(checkpoint.read_text())
+ assert saved['phase']==E.name and saved['appPID']==R['appPID'] and saved['launchProcessSHA256']==hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest()
+ assert saved['samples'][0]==saved['samples'][1]==state['newLocalFiles'][0] and saved['elapsedBetweenReadsSeconds']>=.6
+ assert saved['expectedUTF8']=={'bytes':len(P['newNote']['markdown'].encode('utf-8')),'sha256':hashlib.sha256(P['newNote']['markdown'].encode('utf-8')).hexdigest()}
+ assert datetime.datetime.fromisoformat(saved['atUTC'])<=datetime.datetime.fromisoformat(settings['atUTC'])<datetime.datetime.fromisoformat(queue['atUTC'])
+ assert saved['stateSHA256']==P['protectedState']['state.json'] and saved['sessionSHA256']==P['protectedState']['session-v2.json'] and saved['direction']=='importOnly' and saved['actualOperationID']is None
  confirmations=[];observations=[]
  for p in sorted(E.glob('UI-OBSERVATION-*.json')):
   v=json.loads(p.read_text());assert v['phase']==E.name and v['appPID']==R['appPID']
@@ -51,7 +58,7 @@ try:
     if 'Queued for the next sync.'in texts and 'Apple Notes Sync'in texts:
      confirmations.append({'observation':str(p),'observationSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'window':w['CG'],'screenshots':v['screenshots']})
  assert confirmations and len(observations)<=24
- result={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'ONE_NEW_NORMAL_UI_NOTE_QUEUED_BY_ORIGINAL_OUTBOX','queueOperation':state['queueOperation'],'marker':state['marker'],'newLocalFile':state['newLocalFiles'][0],'lockedPreservation':state,'inputCount':len(intents),'inputs':intents,'observations':observations,'actualQueuedConfirmations':confirmations,'noNativeAppleNotesWrite':True,'noShortcutOrAppIntentInvocation':True,'noOutgoingClaimOrACKYet':True,'noAutomaticSuccessor':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children,'remainingOriginalObservationSeconds':left(),'physicalClosureStillRequired':True}
+ result={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'ONE_NEW_NORMAL_UI_NOTE_QUEUED_BY_ORIGINAL_OUTBOX','queueOperation':state['queueOperation'],'marker':state['marker'],'newLocalFile':state['newLocalFiles'][0],'lockedPreservation':state,'savedByteCheckpointSHA256':hashlib.sha256(checkpoint.read_bytes()).hexdigest(),'noCmdSHandlerClaim':True,'inputCount':len(intents),'inputs':intents,'observations':observations,'actualQueuedConfirmations':confirmations,'noNativeAppleNotesWrite':True,'noShortcutOrAppIntentInvocation':True,'noOutgoingClaimOrACKYet':True,'noAutomaticSuccessor':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children,'remainingOriginalObservationSeconds':left(),'physicalClosureStillRequired':True}
  p=E/'UI-DONE.json'
  with p.open('x')as f:json.dump(result,f,indent=2,ensure_ascii=False);f.write('\n');f.flush();os.fsync(f.fileno())
  os.chown(p,501,20)

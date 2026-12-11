@@ -6,7 +6,7 @@ assert hashlib.sha256(observer.read_bytes()).hexdigest()=='149e6903ea96c373d92c3
 # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
 exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
 req=UI_REQUEST
-ACTIONS=('newNote','typeTitle','typeBody','saveNote','settings','scrollSettings','advanced','directionPicker','chooseBoth','advancedDone','closeSettings','fileMenu','appleNotesMenu','queueCopy','queuedOK')
+ACTIONS=('newNote','typeTitle','typeBody','settings','scrollSettings','advanced','directionPicker','chooseBoth','advancedDone','closeSettings','fileMenu','appleNotesMenu','queueCopy','queuedOK')
 assert req['action']in ACTIONS
 assert not any(json.loads(p.read_text())['request']['action']==req['action']for p in E.glob('UI-INPUT-*-INTENT.json')),'No repeated action in this finite new-note phase'
 stateSource=E/'S07-STATE-FENCES.py'
@@ -40,7 +40,7 @@ with NativeAX(axleft)as ax:
  root=wins[0]
  if scope=='window':node=root
  elif scope=='focused':
-  assert req['action']in('typeTitle','typeBody','saveNote'),'Only the new editor input may use the focused-element scope'
+  assert req['action']in('typeTitle','typeBody'),'Only the new editor input may use the focused-element scope'
   node=ax.copy(app,'AXFocusedUIElement')
   ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
   assert ax.f.CFEqual(ax.copy(node,'AXWindow'),root),'Focused input must belong to the exact observed own window'
@@ -76,13 +76,26 @@ with NativeAX(axleft)as ax:
   exact_new_note()
   assert scope=='focused' and current['role']=='AXTextArea' and current['description']=='Note' and current['value']==''
   assert ax.boolean(node,'AXFocused') and notes['queueOperation']is None
- elif req['action']=='saveNote':
-  exact_new_note()
-  assert current['role']=='AXTextArea' and current['description']=='Note' and current['value']==P['newNote']['markdown']
-  assert ax.boolean(node,'AXFocused') and notes['queueOperation']is None
  elif req['action']=='settings':
   exact_new_note(True)
   assert req.get('path',[])==[] and scope=='window' and current['role']=='AXWindow'
+  # Read-only persistence witness: original NoteDocument autosave interval, same phase deadline.
+  assert notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
+  assert not (E/'SAVED-BYTES-CHECKPOINT.json').exists()
+  assert axleft()>2 and left()>6
+  firstTime=datetime.datetime.now(datetime.timezone.utc).isoformat();startSaved=time.monotonic()
+  first=dict(notes['newLocalFiles'][0]);expected={'bytes':len(P['newNote']['markdown'].encode('utf-8')),'sha256':hashlib.sha256(P['newNote']['markdown'].encode('utf-8')).hexdigest()}
+  assert all(first[k]==v for k,v in expected.items())
+  time.sleep(.65)
+  again=stateNS['inspect_s07'](E,P,run)
+  assert time.monotonic()-startSaved>=.6 and again['newLocalFiles']==notes['newLocalFiles']
+  assert again['stateSHA256']==notes['stateSHA256']==P['protectedState']['state.json']
+  assert again['sessionSHA256']==notes['sessionSHA256']==P['protectedState']['session-v2.json']
+  assert again['configuration']==notes['configuration'] and again['queueOperation']is None
+  assert ax.boolean(app,'AXFrontmost')
+  ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+  assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root),'Settings shortcut remains bound to the same own main window'
+  save('SAVED-BYTES-CHECKPOINT.json',{'atUTC':now(),'phase':E.name,'appPID':PID,'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'firstReadAtUTC':firstTime,'secondReadAtUTC':again['atUTC'],'elapsedBetweenReadsSeconds':time.monotonic()-startSaved,'minimumOriginalAutosaveIntervalSeconds':.6,'samples':[first,dict(again['newLocalFiles'][0])],'expectedUTF8':expected,'stateSHA256':again['stateSHA256'],'sessionSHA256':again['sessionSHA256'],'direction':again['configuration']['direction'],'actualOperationID':None,'sameExactSavedBytes':True,'readOnlyNoUIInputInCheckpoint':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children})
  elif req['action']=='scrollSettings':
   assert scope=='window' and current['role']=='AXScrollBar' and txt(ax,node,'AXOrientation')=='AXVerticalOrientation'
   assert any(z.get('identifier')=='notesSync.advanced'for z in previous[0]['AX'])
@@ -110,6 +123,8 @@ with NativeAX(axleft)as ax:
   exact_new_note(True)
   assert scope=='fileMenu' and notes['configuration']['direction']=='both' and notes['queueOperation']is None
   assert current['title']=={'fileMenu':'File','appleNotesMenu':'Apple Notes','queueCopy':'Create a copy in Apple Notes'}[req['action']]
+  saved=json.loads((E/'SAVED-BYTES-CHECKPOINT.json').read_text())
+  assert saved['phase']==E.name and saved['appPID']==PID and saved['samples'][0]==saved['samples'][1]==notes['newLocalFiles'][0] and saved['elapsedBetweenReadsSeconds']>=.6
   assert current['role']in('AXMenuBarItem','AXMenuItem') and ax.boolean(node,'AXEnabled')
   body=[z for z in previous[0]['AX']if z['role']=='AXTextArea'and z.get('description')=='Note']
   assert len(body)==1 and body[0].get('value')==P['newNote']['markdown']
@@ -138,7 +153,6 @@ with NativeAX(axleft)as ax:
  elif req['action']=='typeTitle':
   ax.keyboard(0,1048576);ax.keyboard(0,text=P['newNote']['title']);ax.keyboard(36);code=0
  elif req['action']=='typeBody':ax.keyboard(0,text=P['newNote']['markdown']);code=0
- elif req['action']=='saveNote':ax.keyboard(1,1048576);code=0
  elif req['action']=='scrollSettings':
   ax.f.CFNumberCreate.argtypes=[C.c_void_p,C.c_int,C.c_void_p];ax.f.CFNumberCreate.restype=C.c_void_p
   value=C.c_double(1.0);ref=ax.hold(ax.f.CFNumberCreate(None,13,C.byref(value)))
