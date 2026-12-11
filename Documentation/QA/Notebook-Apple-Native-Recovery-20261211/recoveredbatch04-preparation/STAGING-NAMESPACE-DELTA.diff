@@ -1,0 +1,48 @@
+--- retained03-a28b
++++ complete-inputs04
+@@ -16,7 +16,7 @@
+ import traceback
+ 
+ BASE = pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-PREP = BASE / 'notes-evidence/qa-manual175-recoveredbatch-03'
++PREP = BASE / 'notes-evidence/qa-manual175-recoveredbatch-04'
+ EVIDENCE = PREP
+ NAME = 'Notebook QA edd324e7 scoped manual v2'
+ UUID = 'F6041994-99B3-4FC9-BFDA-F5500C6CB23A'
+@@ -24,7 +24,7 @@
+ SOURCE_SHA = '9f9095cc1aa9782b7d6be5f233be1013969030b1d53a938f500382673aa2c829'
+ COMPILER_SOURCE = '174bddee87313445c3ce16e2e27af696bbe118f5'
+ COMPILER_BINARY = 'a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7'
+-PHASE = 'qa-manual175-recoveredbatch-03'
++PHASE = 'qa-manual175-recoveredbatch-04'
+ SECONDS = 60
+ ENVELOPE_SECONDS = 120
+ ACTIVE_SECONDS = 80
+--- reviewed-semantic7cc-runtime03
++++ same-semantic-runtime04
+@@ -1,6 +1,6 @@
+ import pathlib,json,hashlib,datetime,time,subprocess,os,signal,plistlib,collections
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-manual175-recoveredbatch-03'
++E=B/'notes-evidence/qa-manual175-recoveredbatch-04'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ NAME='Notebook QA edd324e7 scoped manual v2'
+ UUID='F6041994-99B3-4FC9-BFDA-F5500C6CB23A'
+@@ -19,7 +19,7 @@
+ fresh=json.loads((E/'FRESH-ADMISSION-SCOPE.json').read_text())
+ assert fresh['nativeShortcut']==[{'id':UUID,'name':NAME,'actionCount':175}]
+ admission=fresh['admission']
+-assert admission['phase']=='qa-manual175-recoveredbatch-03' and admission['exclusiveNativeRunCustody'] is True
++assert admission['phase']=='qa-manual175-recoveredbatch-04' and admission['exclusiveNativeRunCustody'] is True
+ assert admission['appSourceSHA']=='f0b1de974750e5430bdfc747a3568e60aaba4f57'
+ graph=B/'notes-evidence/qa-manual175-copy-items01/CURRENT-NATIVE-GRAPH.json'
+ assert hashlib.sha256(graph.read_bytes()).hexdigest()=='3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044'
+@@ -48,7 +48,7 @@
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+ assert info['CFBundleIdentifier']=='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0' and info['CFBundleVersion']=='2026121001'
+ baseline=json.loads((E/'PRE-NATIVE-PRIVACY-BASELINE.json').read_text())
+-assert baseline['phase']=='qa-manual175-recoveredbatch-03' and baseline['nativeUUID']==UUID
++assert baseline['phase']=='qa-manual175-recoveredbatch-04' and baseline['nativeUUID']==UUID
+ assert baseline['controllerPID']==r['controllerPID'] and baseline['controllerPGID']==r['controllerPGID']
+ assert baseline['admissionSHA256']==hashlib.sha256((E/'PHASE-ADMISSION.json').read_bytes()).hexdigest()
+ assert baseline['privacyWindows']==[] and baseline['noPreexistingPrivacy'] is True

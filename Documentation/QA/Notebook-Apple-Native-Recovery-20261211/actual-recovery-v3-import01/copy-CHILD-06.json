@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-11T09:39:13.385748+00:00",
+  "pid": 23199,
+  "pgid": 23199,
+  "argv": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "-e",
+    "ObjC.import('AppKit');var p=$.NSPasteboard.generalPasteboard;var c=Number(p.changeCount);var t=ObjC.deepUnwrap(p.types);var a=p.pasteboardItems;var n=Number(a.count);if(c!==15||JSON.stringify(t)!=='[\"com.apple.shortcuts.action\"]'||n!==3)throw Error('Fresh owned type/count mismatch');var rows=[],total=0;for(var i=0;i<n;i++){var x=a.objectAtIndex(i);if(JSON.stringify(ObjC.deepUnwrap(x.types))!=='[\"com.apple.shortcuts.action\"]')throw Error('Item type mismatch');var d=x.dataForType('com.apple.shortcuts.action'),s=Number(d.length);total+=s;if(s<1||total>65536)throw Error('Owned three-action cap');rows.push({index:i,bytes:s,base64:ObjC.unwrap(d.base64EncodedStringWithOptions(0))});}if(Number(p.changeCount)!==c)throw Error('Clipboard changed');JSON.stringify({changeCount:c,bytes:total,items:rows});"
+  ],
+  "timeout": 3
+}

@@ -1,0 +1,449 @@
+{
+  "providers": {
+    "controller": {
+      "ok": true,
+      "job": {
+        "id": "job_769292b7dda9",
+        "type": "job_result",
+        "source": "script_run@host_4b47bdb65d00e49d",
+        "severity": "info",
+        "tool": "script_run",
+        "host": "host_4b47bdb65d00e49d",
+        "status": "succeeded",
+        "exit_code": 0,
+        "created_at": 1796984531.0635805,
+        "started_at": "2026-12-11T10:22:11.112465+00:00",
+        "finished_at": "2026-12-11T10:23:13.830236+00:00",
+        "duration_s": 62.72,
+        "error": null,
+        "output_truncated": false,
+        "timeout_s": 130,
+        "read": false,
+        "notified": {
+          "telegram": null,
+          "resend": null
+        },
+        "notify_spec": {},
+        "output": "{\"admitted\": true, \"admissionSHA256\": \"15976e691391d5682a77997e9ab1d0a65d02aaffc6ba13d5f38a09a7b0a2a7c0\", \"admission\": {\"atUTC\": \"2026-12-11T10:22:11.355983+00:00\", \"rootConversation\": \"conv-3ffe18bd91cf4ed6903e9176b701739a\", \"authorizedByRoot\": true, \"delegatedAuthority\": \"Root grant msg-2e09ae3bc69244f3885ef96d17426f26 issued2026-12-11T10:21:41.883Z authorizes ONE final uncommitted Hebrew/image batch through original F604 manual175. Root reviewed complete bindingdiffd4346026 and originalterminalcontract39736bc5; runnerbc0c/driver118b/plana31f/stagea413. Exact current50f716 epoch8/cursor2/batch5/two prior receipts/five files and physical45cc/locked6a62/state52d04 must remain. ExpectedoriginalSDKcompleted/finish/canResumefalse; no recovery, source replay, outbox, reset, UI successor, or automatic next batch. Startby10:23:41.883/latestwhole10:25:41.883; original60native80active40closure120whole and128MiBNEW1GiBRSS. Ordinary512MiBNEW/.5GiBRAM; OS4disk2RAM.\", \"phase\": \"qa-manual175-nextbatch-02\", \"maxSeconds\": 60, \"maxActiveSeconds\": 80, \"maxEnvelopeSeconds\": 120, \"ownMaxNewDiskBytes\": 134217728, \"ownMaxRSSBytes\": 1073741824, \"nativeUUID\": \"F6041994-99B3-4FC9-BFDA-F5500C6CB23A\", \"signedSHA256\": \"af39dc9862bd8d23f14a705233934890a05c5e5370a1437f9f21e37e61ca97e3\", \"exclusiveNativeRunCustody\": true, \"appSourceSHA\": \"f0b1de974750e5430bdfc747a3568e60aaba4f57\", \"runnerSHA256\": \"bc0c5c682887526f9de1a19847b13c4293bb39ab1751f15a56a1e8fe90858654\", \"promptDriverSHA256\": \"118b847825b3da9e2ccd265d2d5243b8a2d5c1366a75e36af2152e2a2a8af5c1\", \"planSHA256\": \"a31fa7f9cdf82b530bd6d23b8ffc4378f92c65a163b32e41dc7c9d0b3546f83c\", \"currentNativeGraphSHA256\": \"3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044\", \"priorPhysicalClosureSHA256\": \"c7d690350ec810d12187ca7aa9ac4dd3fd2d8dc47280a4b9738596f23a619f1a\", \"priorReconciliationSHA256\": \"6a62d478193837bd35bc4feeb0067fc36df2642e39bea1e922ffedf4398aa50b\", \"priorSessionSHA256\": \"50f716c4ffc37e8c74d425ba8cabb18df6cc758523e91b9a2d5bef1c836dff42\", \"priorStateSHA256\": \"52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f\", \"osDiskReserveBytes\": 4294967296, \"osRAMReserveBytes\": 2147483648, \"peerFutureNewDiskBytes\": 536870912, \"peerFutureRAMBytes\": 536870912, \"peers\": {\"ordinary\": {\"newDiskGiB\": 0.5, \"ramGiB\": 0.5, \"noGUI\": true}}, \"maximumStandardAllowActions\": 11, \"maximumBatchInvocations\": 1, \"maximumRecoveryInvocations\": 0, \"actualPressure\": 1, \"actualFreeDiskBytes\": 9955762176, \"actualEstimatedFreeRAMBytes\": 9277129359, \"actualRAMPercent\": 54, \"physicalRAMBytes\": 17179869184, \"callbackPhysicalClosureSHA256\": \"a3ac1e2c0069c650fa6ebb4b55c094c30197f36ffb3407c033784e3bc0254dcc\", \"startByUTC\": \"2026-12-11T10:23:41.883+00:00\", \"absoluteWholeClosureUTC\": \"2026-12-11T10:25:41.883+00:00\", \"requiredDiskBytes\": 4966055936, \"requiredRAMBytes\": 3758096384}}\n{\"receipt\": {\"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/RUN-RESULT.json\", \"sha256\": \"2b7eede233affdbfa80bc2c5cdfe0ffc210bc0b27f1bc969960a8d558da8bbb8\"}, \"dispatchCount\": 1, \"exitCode\": -15, \"reason\": \"TIMEOUT_UNCERTAIN\", \"appClosure\": {\"atUTC\": \"2026-12-11T10:23:13.272757+00:00\", \"appPID\": 54167, \"appAbsent\": true, \"actualQAApplications\": []}, \"remainingNativeRuns\": [], \"custody\": {\"exists\": false, \"retained\": false}}"
+      }
+    },
+    "observerInitial": {
+      "ok": true,
+      "job": {
+        "id": "job_28f136e8d5ca",
+        "type": "job_result",
+        "source": "script_run@host_4b47bdb65d00e49d",
+        "severity": "info",
+        "tool": "script_run",
+        "host": "host_4b47bdb65d00e49d",
+        "status": "succeeded",
+        "exit_code": 0,
+        "created_at": 1796984534.312085,
+        "started_at": "2026-12-11T10:22:14.367383+00:00",
+        "finished_at": "2026-12-11T10:22:18.852229+00:00",
+        "duration_s": 4.48,
+        "error": null,
+        "output_truncated": false,
+        "timeout_s": 85,
+        "read": false,
+        "notified": {
+          "telegram": null,
+          "resend": null
+        },
+        "notify_spec": {},
+        "output": "{\"actualNativeEntry\": {\"atUTC\": \"2026-12-11T10:22:12.701359+00:00\", \"controllerPID\": 54138, \"controllerPGID\": 54137, \"cliPID\": 54173, \"cliPGID\": 54173, \"appPID\": 54167, \"argv\": [\"/bin/launchctl\", \"asuser\", \"501\", \"/usr/bin/sudo\", \"-n\", \"-u\", \"m1\", \"/usr/bin/shortcuts\", \"run\", \"Notebook QA edd324e7 scoped manual v2\", \"--output-path\", \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CLI-OUTPUT.txt\", \"--output-type\", \"public.plain-text\"], \"nativeDeadlineUTC\": \"2026-12-11T10:23:12.699598+00:00\", \"wholeDeadlineUTC\": \"2026-12-11T10:24:11.380714+00:00\"}, \"observerPID\": 54187, \"observerPGID\": 54186}\n{\"receipt\": {\"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CONSENT-DRIVER-RESULT-01.json\", \"sha256\": \"48ec0e7aa2838558813fcba344dfb5fe01ebc0f69d632ce98c3df7bf71128b1e\", \"bytes\": 15174}, \"status\": \"ACTUAL_UNKNOWN_PROMPT_REQUIRES_SEMANTIC_REVIEW\", \"detail\": {\"sequence\": 4, \"key\": \"0:d31d3d5ae91877959689c572b3255d9c3fb6f908d959b555a47a5818f1507a7c\", \"receipt\": {\"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CONSENT-PROMPT-04.json\", \"sha256\": \"0e82083aa65267e9b2adfd1a2465cd7829159cec2bcf4b0e1eff38aed6161e22\", \"bytes\": 11743}, \"observation\": {\"atUTC\": \"2026-12-11T10:22:18.836640+00:00\", \"sequence\": 4, \"key\": \"0:d31d3d5ae91877959689c572b3255d9c3fb6f908d959b555a47a5818f1507a7c\", \"CG\": {\"number\": 5613, \"pid\": 49292, \"owner\": \"Shortcuts\", \"name\": \"Privacy\", \"layer\": 8, \"bounds\": {\"X\": 755, \"Height\": 485, \"Y\": 241, \"Width\": 410}}, \"ownerIdentity\": [\"501\", \"/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/ShortcutsViewService.xpc/Contents/MacOS/ShortcutsViewService\"], \"AX\": [{\"role\": \"AXWindow\", \"title\": \"Privacy\", \"description\": null, \"bounds\": {\"X\": 755.0, \"Y\": 241.0, \"Width\": 410.0, \"Height\": 485.0}}, {\"role\": \"AXGroup\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 755.0, \"Y\": 241.0, \"Width\": 410.0, \"Height\": 485.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"Allow “Notebook QA edd324e7 scoped manual v2” to share 2 text items and 3 note with “Notebook”?\", \"bounds\": {\"X\": 779.5, \"Y\": 257.0, \"Width\": 361.0, \"Height\": 39.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"Allow “Notebook QA edd324e7 scoped manual v2” to share 2 text items and 3 note with “Notebook”?\", \"bounds\": {\"X\": 779.5, \"Y\": 257.0, \"Width\": 361.0, \"Height\": 39.0}}, {\"role\": \"AXScrollArea\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 763.0, \"Y\": 304.0, \"Width\": 394.0, \"Height\": 343.0}}, {\"role\": \"AXOpaqueProviderGroup\", \"title\": null, \"description\": \"Previews\", \"bounds\": {\"X\": 773.0, \"Y\": 314.0, \"Width\": 374.0, \"Height\": 410.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"NBQ edd324e7 03 PDF\", \"bounds\": {\"X\": 773.0, \"Y\": 314.0, \"Width\": 183.0, \"Height\": 130.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"NBQ edd324e7 03 PDF\", \"bounds\": {\"X\": 793.5, \"Y\": 371.0, \"Width\": 142.0, \"Height\": 16.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"⁨NBQ edd324e7 02 עברית ותמונה⁩\", \"bounds\": {\"X\": 964.0, \"Y\": 314.0, \"Width\": 183.0, \"Height\": 130.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"⁨NBQ edd324e7 02 עברית ותמונה⁩\", \"bounds\": {\"X\": 997.0, \"Y\": 363.0, \"Width\": 117.0, \"Height\": 32.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"NBQ edd324e7 01 English table\", \"bounds\": {\"X\": 773.0, \"Y\": 454.0, \"Width\": 183.0, \"Height\": 130.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"NBQ edd324e7 01 English table\", \"bounds\": {\"X\": 807.0, \"Y\": 503.0, \"Width\": 115.0, \"Height\": 32.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"{\\\"batchID\\\":\\\"8D7F6EF1-0DFC-44FD-ABA3-F3330F44AD43\\\",\\\"captureFormat\\\":\\\"webarchive-v1\\\",\\\"checkpoint\\\":{\\\"cursor\\\":2,\\\"leaseEpoch\\\":9,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"receiptID\\\":\\\"5F0CDA06-19AE-4DCD-982E-28183647877F\\\",\\\"schemaVersion\\\":2,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\"},\\\"leaseEpoch\\\":9,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"nextAction\\\":\\\"export\\\",\\\"progress\\\":{\\\"batchID\\\":\\\"8D7F6EF1-0DFC-44FD-ABA3-F3330F44AD43\\\",\\\"batchNumber\\\":6,\\\"canResume\\\":false,\\\"committedCount\\\":2,\\\"deferredCount\\\":0,\\\"leaseEpoch\\\":9,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\",\\\"status\\\":\\\"exporting\\\",\\\"totalCount\\\":3,\\\"updatedAt\\\":\\\"2026-12-11T10:22:16Z\\\"},\\\"schemaVersion\\\":2,\\\"selectedEntries\\\":[{\\\"exportBasename\\\":\\\"nsync-07c3c140044415d7843bdb1a60f414b5c5c2c0b380055bd3aefa2df6f65be352\\\",\\\"index\\\":2}],\\\"selectedIndices\\\":[2],\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\",\\\"status\\\":\\\"exporting\\\"}\", \"bounds\": {\"X\": 964.0, \"Y\": 454.0, \"Width\": 183.0, \"Height\": 130.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"{\\\"cursor\\\":2,\\\"leaseEpoch\\\":8,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"receiptID\\\":\\\"5F0CDA06-19AE-4DCD-982E-28183647877F\\\",\\\"schemaVersion\\\":2,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\"}\", \"bounds\": {\"X\": 773.0, \"Y\": 594.0, \"Width\": 183.0, \"Height\": 130.0}}, {\"role\": \"AXScrollBar\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 1139.0, \"Y\": 303.0, \"Width\": 19.0, \"Height\": 345.0}}, {\"role\": \"AXValueIndicator\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 1148.0, \"Y\": 307.0, \"Width\": 6.0, \"Height\": 268.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": null, \"value\": null, \"bounds\": {\"X\": 1140.0, \"Y\": 304.0, \"Width\": 0.0, \"Height\": 0.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": null, \"value\": null, \"bounds\": {\"X\": 1140.0, \"Y\": 304.0, \"Width\": 0.0, \"Height\": 0.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": null, \"value\": null, \"bounds\": {\"X\": 1148.0, \"Y\": 576.0, \"Width\": 6.0, \"Height\": 68.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": null, \"value\": null, \"bounds\": {\"X\": 1148.0, \"Y\": 307.0, \"Width\": 6.0, \"Height\": 0.0}}, {\"role\": \"AXGroup\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 773.0, \"Y\": 658.0, \"Width\": 96.0, \"Height\": 24.0}}, {\"role\": \"AXRadioGroup\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 773.0, \"Y\": 658.0, \"Width\": 96.0, \"Height\": 24.0}}, {\"role\": \"AXRadioButton\", \"title\": null, \"description\": \"Rectangle\", \"bounds\": {\"X\": 773.0, \"Y\": 658.0, \"Width\": 32.0, \"Height\": 24.0}}, {\"role\": \"AXRadioButton\", \"title\": null, \"description\": \"List\", \"bounds\": {\"X\": 805.0, \"Y\": 658.0, \"Width\": 32.0, \"Height\": 24.0}}, {\"role\": \"AXRadioButton\", \"title\": null, \"description\": \"Rectangle Grid, Two By Two\", \"bounds\": {\"X\": 837.0, \"Y\": 658.0, \"Width\": 32.0, \"Height\": 24.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": \"Show\", \"value\": null, \"bounds\": {\"X\": 1103.0, \"Y\": 660.0, \"Width\": 44.0, \"Height\": 21.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": \"Don’t Allow\", \"value\": null, \"bounds\": {\"X\": 763.0, \"Y\": 690.0, \"Width\": 126.0, \"Height\": 28.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": \"Allow Once\", \"value\": null, \"bounds\": {\"X\": 897.0, \"Y\": 690.0, \"Width\": 126.0, \"Height\": 28.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": \"Always Allow\", \"value\": null, \"bounds\": {\"X\": 1031.0, \"Y\": 690.0, \"Width\": 126.0, \"Height\": 28.0}}], \"text\": [\"Privacy\", \"Allow “Notebook QA edd324e7 scoped manual v2” to share 2 text items and 3 note with “Notebook”?\", \"Allow “Notebook QA edd324e7 scoped manual v2” to share 2 text items and 3 note with “Notebook”?\", \"Previews\", \"NBQ edd324e7 03 PDF\", \"NBQ edd324e7 03 PDF\", \"⁨NBQ edd324e7 02 עברית ותמונה⁩\", \"⁨NBQ edd324e7 02 עברית ותמונה⁩\", \"NBQ edd324e7 01 English table\", \"NBQ edd324e7 01 English table\", \"{\\\"batchID\\\":\\\"8D7F6EF1-0DFC-44FD-ABA3-F3330F44AD43\\\",\\\"captureFormat\\\":\\\"webarchive-v1\\\",\\\"checkpoint\\\":{\\\"cursor\\\":2,\\\"leaseEpoch\\\":9,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"receiptID\\\":\\\"5F0CDA06-19AE-4DCD-982E-28183647877F\\\",\\\"schemaVersion\\\":2,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\"},\\\"leaseEpoch\\\":9,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"nextAction\\\":\\\"export\\\",\\\"progress\\\":{\\\"batchID\\\":\\\"8D7F6EF1-0DFC-44FD-ABA3-F3330F44AD43\\\",\\\"batchNumber\\\":6,\\\"canResume\\\":false,\\\"committedCount\\\":2,\\\"deferredCount\\\":0,\\\"leaseEpoch\\\":9,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\",\\\"status\\\":\\\"exporting\\\",\\\"totalCount\\\":3,\\\"updatedAt\\\":\\\"2026-12-11T10:22:16Z\\\"},\\\"schemaVersion\\\":2,\\\"selectedEntries\\\":[{\\\"exportBasename\\\":\\\"nsync-07c3c140044415d7843bdb1a60f414b5c5c2c0b380055bd3aefa2df6f65be352\\\",\\\"index\\\":2}],\\\"selectedIndices\\\":[2],\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\",\\\"status\\\":\\\"exporting\\\"}\", \"{\\\"cursor\\\":2,\\\"leaseEpoch\\\":8,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"receiptID\\\":\\\"5F0CDA06-19AE-4DCD-982E-28183647877F\\\",\\\"schemaVersion\\\":2,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\"}\", \"Rectangle\", \"List\", \"Rectangle Grid, Two By Two\", \"Show\", \"Don’t Allow\", \"Allow Once\", \"Always Allow\"], \"screenshot\": {\"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CONSENT-PROMPT-04.png\", \"sha256\": \"5fdd1315bea3e82b993f15c28c363f3c6b4c00a23df9c1f23c97d7ade37579c5\", \"bytes\": 47898}, \"nativeRunProcess\": {\"atUTC\": \"2026-12-11T10:22:12.701359+00:00\", \"controllerPID\": 54138, \"controllerPGID\": 54137, \"cliPID\": 54173, \"cliPGID\": 54173, \"appPID\": 54167, \"argv\": [\"/bin/launchctl\", \"asuser\", \"501\", \"/usr/bin/sudo\", \"-n\", \"-u\", \"m1\", \"/usr/bin/shortcuts\", \"run\", \"Notebook QA edd324e7 scoped manual v2\", \"--output-path\", \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CLI-OUTPUT.txt\", \"--output-type\", \"public.plain-text\"], \"nativeDeadlineUTC\": \"2026-12-11T10:23:12.699598+00:00\", \"wholeDeadlineUTC\": \"2026-12-11T10:24:11.380714+00:00\"}, \"nativeRunSHA256\": \"49ae5f1676119e009bd9634a376a022f805326c31e79493a284c95e0c0abae76\", \"clearEpoch\": 0, \"normalPermissionNotYetGrantedByThisObservation\": true}}, \"remainingNativeSeconds\": 53.858593, \"allowCount\": 3}"
+      }
+    },
+    "observerCaption": {
+      "ok": true,
+      "job": {
+        "id": "job_5c5b2de33ca4",
+        "type": "job_result",
+        "source": "script_run@host_4b47bdb65d00e49d",
+        "severity": "warning",
+        "tool": "script_run",
+        "host": "host_4b47bdb65d00e49d",
+        "status": "failed",
+        "exit_code": 1,
+        "created_at": 1796984576.6239629,
+        "started_at": "2026-12-11T10:22:56.668233+00:00",
+        "finished_at": "2026-12-11T10:22:57.086460+00:00",
+        "duration_s": 0.42,
+        "error": null,
+        "output_truncated": false,
+        "timeout_s": 55,
+        "read": false,
+        "notified": {
+          "telegram": null,
+          "resend": null
+        },
+        "notify_spec": {},
+        "output": "{\"receipt\": {\"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CONSENT-DRIVER-RESULT-02.json\", \"sha256\": \"1dcfd039f9657c40b5debdb1ba7b6ac0b0809a8a01df7b2548dee0fde60893e8\", \"bytes\": 15885}, \"status\": \"OBSERVER_STOPPED_WITHOUT_RETRY\", \"detail\": {\"exception\": \"AssertionError()\", \"pending\": {\"sequence\": 4, \"key\": \"0:d31d3d5ae91877959689c572b3255d9c3fb6f908d959b555a47a5818f1507a7c\", \"receipt\": {\"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CONSENT-PROMPT-04.json\", \"sha256\": \"0e82083aa65267e9b2adfd1a2465cd7829159cec2bcf4b0e1eff38aed6161e22\", \"bytes\": 11743}, \"observation\": {\"atUTC\": \"2026-12-11T10:22:18.836640+00:00\", \"sequence\": 4, \"key\": \"0:d31d3d5ae91877959689c572b3255d9c3fb6f908d959b555a47a5818f1507a7c\", \"CG\": {\"number\": 5613, \"pid\": 49292, \"owner\": \"Shortcuts\", \"name\": \"Privacy\", \"layer\": 8, \"bounds\": {\"X\": 755, \"Height\": 485, \"Y\": 241, \"Width\": 410}}, \"ownerIdentity\": [\"501\", \"/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/ShortcutsViewService.xpc/Contents/MacOS/ShortcutsViewService\"], \"AX\": [{\"role\": \"AXWindow\", \"title\": \"Privacy\", \"description\": null, \"bounds\": {\"X\": 755.0, \"Y\": 241.0, \"Width\": 410.0, \"Height\": 485.0}}, {\"role\": \"AXGroup\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 755.0, \"Y\": 241.0, \"Width\": 410.0, \"Height\": 485.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"Allow “Notebook QA edd324e7 scoped manual v2” to share 2 text items and 3 note with “Notebook”?\", \"bounds\": {\"X\": 779.5, \"Y\": 257.0, \"Width\": 361.0, \"Height\": 39.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"Allow “Notebook QA edd324e7 scoped manual v2” to share 2 text items and 3 note with “Notebook”?\", \"bounds\": {\"X\": 779.5, \"Y\": 257.0, \"Width\": 361.0, \"Height\": 39.0}}, {\"role\": \"AXScrollArea\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 763.0, \"Y\": 304.0, \"Width\": 394.0, \"Height\": 343.0}}, {\"role\": \"AXOpaqueProviderGroup\", \"title\": null, \"description\": \"Previews\", \"bounds\": {\"X\": 773.0, \"Y\": 314.0, \"Width\": 374.0, \"Height\": 410.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"NBQ edd324e7 03 PDF\", \"bounds\": {\"X\": 773.0, \"Y\": 314.0, \"Width\": 183.0, \"Height\": 130.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"NBQ edd324e7 03 PDF\", \"bounds\": {\"X\": 793.5, \"Y\": 371.0, \"Width\": 142.0, \"Height\": 16.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"⁨NBQ edd324e7 02 עברית ותמונה⁩\", \"bounds\": {\"X\": 964.0, \"Y\": 314.0, \"Width\": 183.0, \"Height\": 130.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"⁨NBQ edd324e7 02 עברית ותמונה⁩\", \"bounds\": {\"X\": 997.0, \"Y\": 363.0, \"Width\": 117.0, \"Height\": 32.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"NBQ edd324e7 01 English table\", \"bounds\": {\"X\": 773.0, \"Y\": 454.0, \"Width\": 183.0, \"Height\": 130.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"NBQ edd324e7 01 English table\", \"bounds\": {\"X\": 807.0, \"Y\": 503.0, \"Width\": 115.0, \"Height\": 32.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"{\\\"batchID\\\":\\\"8D7F6EF1-0DFC-44FD-ABA3-F3330F44AD43\\\",\\\"captureFormat\\\":\\\"webarchive-v1\\\",\\\"checkpoint\\\":{\\\"cursor\\\":2,\\\"leaseEpoch\\\":9,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"receiptID\\\":\\\"5F0CDA06-19AE-4DCD-982E-28183647877F\\\",\\\"schemaVersion\\\":2,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\"},\\\"leaseEpoch\\\":9,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"nextAction\\\":\\\"export\\\",\\\"progress\\\":{\\\"batchID\\\":\\\"8D7F6EF1-0DFC-44FD-ABA3-F3330F44AD43\\\",\\\"batchNumber\\\":6,\\\"canResume\\\":false,\\\"committedCount\\\":2,\\\"deferredCount\\\":0,\\\"leaseEpoch\\\":9,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\",\\\"status\\\":\\\"exporting\\\",\\\"totalCount\\\":3,\\\"updatedAt\\\":\\\"2026-12-11T10:22:16Z\\\"},\\\"schemaVersion\\\":2,\\\"selectedEntries\\\":[{\\\"exportBasename\\\":\\\"nsync-07c3c140044415d7843bdb1a60f414b5c5c2c0b380055bd3aefa2df6f65be352\\\",\\\"index\\\":2}],\\\"selectedIndices\\\":[2],\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\",\\\"status\\\":\\\"exporting\\\"}\", \"bounds\": {\"X\": 964.0, \"Y\": 454.0, \"Width\": 183.0, \"Height\": 130.0}}, {\"role\": \"AXStaticText\", \"title\": null, \"description\": null, \"value\": \"{\\\"cursor\\\":2,\\\"leaseEpoch\\\":8,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"receiptID\\\":\\\"5F0CDA06-19AE-4DCD-982E-28183647877F\\\",\\\"schemaVersion\\\":2,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\"}\", \"bounds\": {\"X\": 773.0, \"Y\": 594.0, \"Width\": 183.0, \"Height\": 130.0}}, {\"role\": \"AXScrollBar\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 1139.0, \"Y\": 303.0, \"Width\": 19.0, \"Height\": 345.0}}, {\"role\": \"AXValueIndicator\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 1148.0, \"Y\": 307.0, \"Width\": 6.0, \"Height\": 268.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": null, \"value\": null, \"bounds\": {\"X\": 1140.0, \"Y\": 304.0, \"Width\": 0.0, \"Height\": 0.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": null, \"value\": null, \"bounds\": {\"X\": 1140.0, \"Y\": 304.0, \"Width\": 0.0, \"Height\": 0.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": null, \"value\": null, \"bounds\": {\"X\": 1148.0, \"Y\": 576.0, \"Width\": 6.0, \"Height\": 68.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": null, \"value\": null, \"bounds\": {\"X\": 1148.0, \"Y\": 307.0, \"Width\": 6.0, \"Height\": 0.0}}, {\"role\": \"AXGroup\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 773.0, \"Y\": 658.0, \"Width\": 96.0, \"Height\": 24.0}}, {\"role\": \"AXRadioGroup\", \"title\": null, \"description\": null, \"bounds\": {\"X\": 773.0, \"Y\": 658.0, \"Width\": 96.0, \"Height\": 24.0}}, {\"role\": \"AXRadioButton\", \"title\": null, \"description\": \"Rectangle\", \"bounds\": {\"X\": 773.0, \"Y\": 658.0, \"Width\": 32.0, \"Height\": 24.0}}, {\"role\": \"AXRadioButton\", \"title\": null, \"description\": \"List\", \"bounds\": {\"X\": 805.0, \"Y\": 658.0, \"Width\": 32.0, \"Height\": 24.0}}, {\"role\": \"AXRadioButton\", \"title\": null, \"description\": \"Rectangle Grid, Two By Two\", \"bounds\": {\"X\": 837.0, \"Y\": 658.0, \"Width\": 32.0, \"Height\": 24.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": \"Show\", \"value\": null, \"bounds\": {\"X\": 1103.0, \"Y\": 660.0, \"Width\": 44.0, \"Height\": 21.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": \"Don’t Allow\", \"value\": null, \"bounds\": {\"X\": 763.0, \"Y\": 690.0, \"Width\": 126.0, \"Height\": 28.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": \"Allow Once\", \"value\": null, \"bounds\": {\"X\": 897.0, \"Y\": 690.0, \"Width\": 126.0, \"Height\": 28.0}}, {\"role\": \"AXButton\", \"title\": null, \"description\": \"Always Allow\", \"value\": null, \"bounds\": {\"X\": 1031.0, \"Y\": 690.0, \"Width\": 126.0, \"Height\": 28.0}}], \"text\": [\"Privacy\", \"Allow “Notebook QA edd324e7 scoped manual v2” to share 2 text items and 3 note with “Notebook”?\", \"Allow “Notebook QA edd324e7 scoped manual v2” to share 2 text items and 3 note with “Notebook”?\", \"Previews\", \"NBQ edd324e7 03 PDF\", \"NBQ edd324e7 03 PDF\", \"⁨NBQ edd324e7 02 עברית ותמונה⁩\", \"⁨NBQ edd324e7 02 עברית ותמונה⁩\", \"NBQ edd324e7 01 English table\", \"NBQ edd324e7 01 English table\", \"{\\\"batchID\\\":\\\"8D7F6EF1-0DFC-44FD-ABA3-F3330F44AD43\\\",\\\"captureFormat\\\":\\\"webarchive-v1\\\",\\\"checkpoint\\\":{\\\"cursor\\\":2,\\\"leaseEpoch\\\":9,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"receiptID\\\":\\\"5F0CDA06-19AE-4DCD-982E-28183647877F\\\",\\\"schemaVersion\\\":2,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\"},\\\"leaseEpoch\\\":9,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"nextAction\\\":\\\"export\\\",\\\"progress\\\":{\\\"batchID\\\":\\\"8D7F6EF1-0DFC-44FD-ABA3-F3330F44AD43\\\",\\\"batchNumber\\\":6,\\\"canResume\\\":false,\\\"committedCount\\\":2,\\\"deferredCount\\\":0,\\\"leaseEpoch\\\":9,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\",\\\"status\\\":\\\"exporting\\\",\\\"totalCount\\\":3,\\\"updatedAt\\\":\\\"2026-12-11T10:22:16Z\\\"},\\\"schemaVersion\\\":2,\\\"selectedEntries\\\":[{\\\"exportBasename\\\":\\\"nsync-07c3c140044415d7843bdb1a60f414b5c5c2c0b380055bd3aefa2df6f65be352\\\",\\\"index\\\":2}],\\\"selectedIndices\\\":[2],\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\",\\\"status\\\":\\\"exporting\\\"}\", \"{\\\"cursor\\\":2,\\\"leaseEpoch\\\":8,\\\"manifestRevision\\\":\\\"6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38\\\",\\\"receiptID\\\":\\\"5F0CDA06-19AE-4DCD-982E-28183647877F\\\",\\\"schemaVersion\\\":2,\\\"sessionID\\\":\\\"6D04AF39-6A25-4729-A2F5-E22210403E3D\\\"}\", \"Rectangle\", \"List\", \"Rectangle Grid, Two By Two\", \"Show\", \"Don’t Allow\", \"Allow Once\", \"Always Allow\"], \"screenshot\": {\"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CONSENT-PROMPT-04.png\", \"sha256\": \"5fdd1315bea3e82b993f15c28c363f3c6b4c00a23df9c1f23c97d7ade37579c5\", \"bytes\": 47898}, \"nativeRunProcess\": {\"atUTC\": \"2026-12-11T10:22:12.701359+00:00\", \"controllerPID\": 54138, \"controllerPGID\": 54137, \"cliPID\": 54173, \"cliPGID\": 54173, \"appPID\": 54167, \"argv\": [\"/bin/launchctl\", \"asuser\", \"501\", \"/usr/bin/sudo\", \"-n\", \"-u\", \"m1\", \"/usr/bin/shortcuts\", \"run\", \"Notebook QA edd324e7 scoped manual v2\", \"--output-path\", \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CLI-OUTPUT.txt\", \"--output-type\", \"public.plain-text\"], \"nativeDeadlineUTC\": \"2026-12-11T10:23:12.699598+00:00\", \"wholeDeadlineUTC\": \"2026-12-11T10:24:11.380714+00:00\"}, \"nativeRunSHA256\": \"49ae5f1676119e009bd9634a376a022f805326c31e79493a284c95e0c0abae76\", \"clearEpoch\": 0, \"normalPermissionNotYetGrantedByThisObservation\": true}}, \"uncertainAction\": false}, \"remainingNativeSeconds\": 15.620646, \"allowCount\": 3}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_86cd44b860834a0d8d75d48a20564e51/script.py\", line 23, in <module>\n    exec(compile(source,str(p)+' [actual observed caption permutation]','exec'),globals())\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CONSENT-DRIVER.py [actual observed caption permutation]\", line 399, in <module>\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CONSENT-DRIVER.py [actual observed caption permutation]\", line 251, in exact_prepared_share\nAssertionError"
+      }
+    }
+  },
+  "originalSetContract": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_664f26ec88934d19800a6927f27d737a/script.py"
+    ],
+    "output": "{\"source\": \"f0b1de974750e5430bdfc747a3568e60aaba4f57\", \"path\": \"Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift\", \"sha256\": \"e537b2979c5bab22dcff069fddb27ccc0f4f13d2c304d2d9a32dd2a74911d970\", \"matches\": [{\"line\": 21, \"text\": \"        var envelope: NotesSyncBatchEnvelope\\n        var items: [NotesSyncManifestItem]\\n        var selection: [NotesSyncSelectedEntry]\\n    }\\n\\n    struct SessionLedger: Codable {\\n        var schemaVersion = 2\\n        var sessionID: String\\n        var manifestRevision: String\\n        var manifest: [NotesSyncManifestItem]\\n        var committed: Set<String> = []\\n        var deferred: [String: String] = [:]\\n        var leaseEpoch = 0\"}, {\"line\": 26, \"text\": \"    struct SessionLedger: Codable {\\n        var schemaVersion = 2\\n        var sessionID: String\\n        var manifestRevision: String\\n        var manifest: [NotesSyncManifestItem]\\n        var committed: Set<String> = []\\n        var deferred: [String: String] = [:]\\n        var leaseEpoch = 0\\n        var batchNumber = 0\\n        var status: SyncPhase = .discovering\\n        var updatedAt = Date()\\n        var errorCode: String?\\n        var claim: BatchClaim?\"}]}",
+    "duration": 0.12,
+    "returncode": 0
+  },
+  "physicalLocked": {
+    "physical": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/PHYSICAL-CLOSURE.json",
+      "sha256": "c7d690350ec810d12187ca7aa9ac4dd3fd2d8dc47280a4b9738596f23a619f1a"
+    },
+    "recordedPIDs": 34,
+    "recordedPGIDs": 33,
+    "reconciliation": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/LOCKED-DURABLE-RECONCILIATION.json",
+      "sha256": "714925e17c43ebbda0867898378c1ddd6c72e385196bcd396a04bdc4a1919698"
+    },
+    "changedFields": [
+      "batchNumber",
+      "claim",
+      "committed",
+      "leaseEpoch",
+      "status",
+      "updatedAt"
+    ],
+    "after": {
+      "atUTC": "2026-12-11T10:23:45.290414+00:00",
+      "sessionSHA256": "2a7d8846d5789ca97febfce2a08d2a49b23249e8b2db2d32de4fc41fcf3d2406",
+      "session": {
+        "batchNumber": 6,
+        "captureFormat": "webarchive-v1",
+        "claim": {
+          "batchID": "8D7F6EF1-0DFC-44FD-ABA3-F3330F44AD43",
+          "captureFormat": "webarchive-v1",
+          "createdAt": 818677336.496477,
+          "items": [
+            {
+              "createdAt": "2026-12-10T16:32:04Z",
+              "folder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+              "modifiedAt": "2026-12-10T16:32:35Z",
+              "title": "NBQ edd324e7 02 עברית ותמונה"
+            }
+          ],
+          "leaseEpoch": 9,
+          "selection": [
+            {
+              "exportBasename": "nsync-07c3c140044415d7843bdb1a60f414b5c5c2c0b380055bd3aefa2df6f65be352",
+              "index": 2
+            }
+          ]
+        },
+        "committed": [
+          "legacy:2a90802aa38dcc27bb50ed8d6ca584aa60795ec7c9568d1f088ccfa5f4870724",
+          "legacy:7f41b7610ba9b868ba8989460d863174bbe3464da2cba07341e851698da18d49"
+        ],
+        "consumedTriggers": {},
+        "deferred": {},
+        "lastReceiptID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+        "leaseEpoch": 9,
+        "manifest": [
+          {
+            "createdAt": "2026-12-10T16:32:05Z",
+            "folder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+            "modifiedAt": "2026-12-10T16:37:35Z",
+            "title": "NBQ edd324e7 03 PDF"
+          },
+          {
+            "createdAt": "2026-12-10T16:29:09Z",
+            "folder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+            "modifiedAt": "2026-12-10T16:29:09Z",
+            "title": "NBQ edd324e7 01 English table"
+          },
+          {
+            "createdAt": "2026-12-10T16:32:04Z",
+            "folder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+            "modifiedAt": "2026-12-10T16:32:35Z",
+            "title": "NBQ edd324e7 02 עברית ותמונה"
+          }
+        ],
+        "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+        "pauseRequested": false,
+        "receipts": {
+          "4271B593-FE94-446A-9F10-0C3A02F7FBEC": {
+            "contentHash": "8cbf84bc9bdd3ff0c0ff40e76e02bedd00f5befcd4eb1dd4f94f9976293066fd",
+            "envelope": {
+              "batchID": "4271B593-FE94-446A-9F10-0C3A02F7FBEC",
+              "captureFormat": "webarchive-v1",
+              "checkpoint": {
+                "cursor": 1,
+                "leaseEpoch": 7,
+                "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+                "receiptID": "4271B593-FE94-446A-9F10-0C3A02F7FBEC",
+                "schemaVersion": 2,
+                "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D"
+              },
+              "leaseEpoch": 7,
+              "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+              "nextAction": "nextBatch",
+              "progress": {
+                "batchNumber": 4,
+                "canResume": true,
+                "committedCount": 1,
+                "deferredCount": 0,
+                "leaseEpoch": 7,
+                "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+                "status": "waitingNext",
+                "totalCount": 3,
+                "updatedAt": 818675568.281062
+              },
+              "receipt": {
+                "completedAt": 818675568.28249,
+                "conflicts": 0,
+                "created": 1,
+                "missingFromSource": 0,
+                "missingLocally": 0,
+                "renamed": 0,
+                "replayed": false,
+                "runID": "4271B593-FE94-446A-9F10-0C3A02F7FBEC",
+                "unchanged": 0,
+                "updated": 0
+              },
+              "schemaVersion": 2,
+              "selectedEntries": [],
+              "selectedIndices": [],
+              "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+              "status": "waitingNext"
+            },
+            "items": [
+              {
+                "createdAt": "2026-12-10T16:32:05Z",
+                "folder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+                "modifiedAt": "2026-12-10T16:37:35Z",
+                "title": "NBQ edd324e7 03 PDF"
+              }
+            ],
+            "selection": [
+              {
+                "exportBasename": "nsync-dbb4e1bc4f78c829797ae0f77a3ab7a49fde00657d48f17fc363544e2f3f69d7",
+                "index": 1
+              }
+            ]
+          },
+          "5F0CDA06-19AE-4DCD-982E-28183647877F": {
+            "contentHash": "81d483bdcc926bb81d987ff9ecf362fe0e606b9c0e0d319bdd6bd0423ff600bf",
+            "envelope": {
+              "batchID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+              "captureFormat": "webarchive-v1",
+              "checkpoint": {
+                "cursor": 2,
+                "leaseEpoch": 8,
+                "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+                "receiptID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+                "schemaVersion": 2,
+                "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D"
+              },
+              "leaseEpoch": 8,
+              "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+              "nextAction": "nextBatch",
+              "progress": {
+                "batchNumber": 5,
+                "canResume": true,
+                "committedCount": 2,
+                "deferredCount": 0,
+                "leaseEpoch": 8,
+                "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+                "status": "waitingNext",
+                "totalCount": 3,
+                "updatedAt": 818676905.660666
+              },
+              "receipt": {
+                "completedAt": 818676905.662178,
+                "conflicts": 0,
+                "created": 1,
+                "missingFromSource": 0,
+                "missingLocally": 0,
+                "renamed": 0,
+                "replayed": false,
+                "runID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+                "unchanged": 0,
+                "updated": 0
+              },
+              "schemaVersion": 2,
+              "selectedEntries": [],
+              "selectedIndices": [],
+              "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+              "status": "waitingNext"
+            },
+            "items": [
+              {
+                "createdAt": "2026-12-10T16:29:09Z",
+                "folder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+                "modifiedAt": "2026-12-10T16:29:09Z",
+                "title": "NBQ edd324e7 01 English table"
+              }
+            ],
+            "selection": [
+              {
+                "exportBasename": "nsync-090b50ba9726a8869a42a7c415b197de7d1386d6328413422719ec526e9c3a17",
+                "index": 3
+              }
+            ]
+          }
+        },
+        "schemaVersion": 2,
+        "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+        "status": "exporting",
+        "suggestedBatchSize": 100,
+        "updatedAt": 818677336.496477
+      },
+      "ledgerNames": [
+        "session-v2.json",
+        "state.json",
+        "sync.lock"
+      ],
+      "managedNames": [
+        "Apple Notes"
+      ],
+      "destinationNames": [
+        "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7"
+      ],
+      "ledgerInventory": [
+        {
+          "name": "session-v2.json",
+          "bytes": 4508,
+          "sha256": "2a7d8846d5789ca97febfce2a08d2a49b23249e8b2db2d32de4fc41fcf3d2406"
+        },
+        {
+          "name": "state.json",
+          "bytes": 1867,
+          "sha256": "52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f"
+        },
+        {
+          "name": "sync.lock",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "destinationInventory": [
+        {
+          "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 01 English table.md",
+          "bytes": 3432,
+          "sha256": "9c84709fd485049aa126fe57e13c2c381e62a644b814253603b94993a34fd1d8"
+        },
+        {
+          "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 03 PDF.md",
+          "bytes": 1343,
+          "sha256": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa"
+        },
+        {
+          "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/6c8295e2c6b3d9b7-0001-fixture.pdf",
+          "bytes": 677,
+          "sha256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad"
+        },
+        {
+          "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/91591cfa16b12d91-source.webarchive",
+          "bytes": 1894,
+          "sha256": "91591cfa16b12d915eda383b9f6fef0ad52eddf3a2446544acee011699faee20"
+        },
+        {
+          "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/a524cbae9f6d8d00-source.webarchive",
+          "bytes": 2900,
+          "sha256": "a524cbae9f6d8d00a3344f3c0534648afab7e1b4e262910f25772f4c2a3d8787"
+        }
+      ]
+    },
+    "configurationUnchanged": true,
+    "outputs": [
+      {
+        "name": "CLI-OUTPUT.txt",
+        "lexists": false,
+        "bytes": null,
+        "sha256": null
+      },
+      {
+        "name": "CLI-OUTPUT-RETAINED.txt",
+        "lexists": false,
+        "bytes": null,
+        "sha256": null
+      },
+      {
+        "name": "RUN-STDOUT.txt",
+        "lexists": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "RUN-STDERR.txt",
+        "lexists": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "result": {
+      "atUTC": "2026-12-11T10:23:13.769684+00:00",
+      "dispatchCount": 1,
+      "exitCode": -15,
+      "reason": "TIMEOUT_UNCERTAIN",
+      "error": null,
+      "appClosure": {
+        "atUTC": "2026-12-11T10:23:13.272757+00:00",
+        "appPID": 54167,
+        "appAbsent": true,
+        "actualQAApplications": []
+      },
+      "custody": {
+        "exists": false,
+        "retained": false
+      },
+      "elapsedWholeSeconds": 62.389
+    },
+    "observedOwnedProcessIdentities": [
+      {
+        "pid": 54138,
+        "ppid": 54137,
+        "pgid": 54137,
+        "rssKiB": 23216,
+        "started": "Fri Dec 11 11:22:11 2026",
+        "args": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_729c635829b24f508ee1ff55618978d0/script.py"
+      },
+      {
+        "pid": 54167,
+        "ppid": 1,
+        "pgid": 54167,
+        "rssKiB": 123248,
+        "started": "Fri Dec 11 11:22:12 2026",
+        "args": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app/Contents/MacOS/Notebook -NotebookLibrary /Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/library -NotebookDemo NO -NotebookDemoExport NO"
+      },
+      {
+        "pid": 54173,
+        "ppid": 54138,
+        "pgid": 54173,
+        "rssKiB": 7856,
+        "started": "Fri Dec 11 11:22:12 2026",
+        "args": "/usr/bin/sudo -n -u m1 /usr/bin/shortcuts run Notebook QA edd324e7 scoped manual v2 --output-path /Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CLI-OUTPUT.txt --output-type public.plain-text"
+      },
+      {
+        "pid": 54178,
+        "ppid": 54173,
+        "pgid": 54173,
+        "rssKiB": 20256,
+        "started": "Fri Dec 11 11:22:12 2026",
+        "args": "/usr/bin/shortcuts run Notebook QA edd324e7 scoped manual v2 --output-path /Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CLI-OUTPUT.txt --output-type public.plain-text"
+      },
+      {
+        "pid": 54181,
+        "ppid": 1,
+        "pgid": 54181,
+        "rssKiB": 44384,
+        "started": "Fri Dec 11 11:22:12 2026",
+        "args": "/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/BackgroundShortcutRunner.xpc/Contents/MacOS/BackgroundShortcutRunner"
+      }
+    ]
+  },
+  "rootGrant": "msg-2e09ae3bc69244f3885ef96d17426f26",
+  "actualFailurePreserved": true
+}

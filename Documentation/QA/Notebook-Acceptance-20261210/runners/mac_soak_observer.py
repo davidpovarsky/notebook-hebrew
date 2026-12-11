@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finite, manually admitted observers of the same real Notebook app lifetime.
 
-Only a two-hour phase is implemented. Each Sentinel call remains <= 3600 s.
+Each 2h -> 8h -> 24h phase needs a fresh admission. Each observer stays <= 3600 s.
 An observer never launches a successor. The root coordinator must actually
 start an independently admitted successor before the bounded handoff ends.
 """
@@ -22,10 +22,11 @@ import threading
 import time
 import traceback
 
-from soak_protocol import (ACTIONS_PER_BURST, NS, TARGET_BURSTS, TARGET_SECONDS,
+from soak_protocol import (ACTIONS_PER_BURST, NS, PHASES, PHASE_STATUS,
                            Journal, atomic_json, check_identity, checked_json,
                            continue_state, digest_bytes, digest_json, fresh_state,
-                           identifier, now, qualification, read_json, validate_handoff)
+                           identifier, now, phase_reference, phase_spec, qualification,
+                           read_json, validate_handoff, validate_phase_transfer_result)
 
 SOURCE = "f0b1de974750e5430bdfc747a3568e60aaba4f57"
 HELPER_SHA = "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381"
@@ -97,16 +98,36 @@ def corpus_files(path):
     return values
 
 
+def plan_phase_parent(plan):
+    previous = phase_spec(plan["phase"])["previous"]
+    path, sha = plan.get("phaseParentReceiptPath"), plan.get("phaseParentReceiptSHA256")
+    if previous is None:
+        if path is not None or sha is not None:
+            raise ValueError("INITIAL_PHASE_CANNOT_HAVE_A_PARENT_RECEIPT")
+        return None, None
+    reference = phase_reference(previous, path, sha)
+    receipt_path = Path(path)
+    if (receipt_path.parent.parent != Path(plan["evidenceRoot"])
+            or receipt_path.name != "PHASE-" + previous + ".json"):
+        raise ValueError("PARENT_PHASE_RECEIPT_MUST_BELONG_TO_THIS_CAMPAIGN")
+    receipt = checked_json(receipt_path, sha)
+    if (receipt.get("phase") != previous or receipt.get("sourceSHA") != SOURCE
+            or receipt.get("monotonicClockDomain") != CLOCK_DOMAIN):
+        raise ValueError("WRONG_PREVIOUS_PHASE_SOURCE_OR_CLOCK")
+    return reference, receipt
+
+
 def validate_plan(plan):
-    if plan.get("schema") != "NotebookMacSoakFiniteObserverPlan.v1":
+    if plan.get("schema") != "NotebookMacSoakFiniteObserverPlan.v2":
         raise ValueError("WRONG_SOAK_PLAN_SCHEMA")
     identifier(plan["campaignID"])
-    if plan["sourceSHA"] != SOURCE or plan["phase"] != "2h":
-        raise ValueError("ONLY_ORIGINAL_SOURCE_TWO_HOUR_PHASE_IMPLEMENTED")
-    exact = {"observedSecondsRequired": 7200, "campaignWallSeconds": 7440,
+    if plan["sourceSHA"] != SOURCE:
+        raise ValueError("ONLY_ORIGINAL_SOURCE_IMPLEMENTED")
+    phase = phase_spec(plan["phase"])
+    exact = {"observedSecondsRequired": phase["observedSeconds"], "campaignWallSeconds": phase["wallSeconds"],
              "observerWallSeconds": 3600, "closureReserveSeconds": 60,
              "handoffOfferAfterSeconds": 3300, "burstIntervalSeconds": 300,
-             "plannedBursts": 24, "meaningfulActionsPerBurst": 20,
+             "plannedBursts": phase["bursts"], "meaningfulActionsPerBurst": 20,
              "ownRSSLimitBytes": GIB, "newDiskForecastBytes": 128 * MIB,
              "osRAMReserveBytes": 2 * GIB, "osDiskReserveBytes": 4 * GIB,
              "sampleIntervalSeconds": 2, "maximumObservationGapSeconds": 10,
@@ -151,13 +172,19 @@ def validate_plan(plan):
             or isolation.get("verifiedMemberSHA256") != plan["fixtureManifestSHA256"]
             or isolation.get("distinctPhysicalDestination") is not True):
         raise ValueError("EXACT_SYNTHETIC_FIXTURE_ISOLATION_RECEIPT_REQUIRED")
+    plan_phase_parent(plan)
     return base
 
 
 def campaign_contract(plan, base):
+    # Only rigidly validated phase fields and the current root admission vary.
+    # The complete immutable schedule is part of the same-lifetime contract.
     changing = {"rootGUIAdmitted", "rootAdmissionAtUTC", "rootAdmissionReference",
-                "peerRAMGrowthBytes", "peerDiskGrowthBytes"}
+                "peerRAMGrowthBytes", "peerDiskGrowthBytes", "phase",
+                "observedSecondsRequired", "campaignWallSeconds", "plannedBursts",
+                "phaseParentReceiptPath", "phaseParentReceiptSHA256"}
     return digest_json({"plan": {k: v for k, v in plan.items() if k not in changing},
+                        "phaseSchedule": PHASES,
                         "originalArtifactPlanSHA256": BASE_PLAN_SHA,
                         "originalAppMembersSHA256": digest_json(base["appMembers"])})
 
@@ -193,6 +220,7 @@ class Observer:
         self.contract_sha = campaign_contract(plan, base)
         self.manifest = checked_json(plan["fixtureManifestPath"], plan["fixtureManifestSHA256"])
         self.expected = {}
+        self.phase_receipt = None
         self.root.mkdir(parents=True, exist_ok=True)
         self.attempt.mkdir(exist_ok=False)
         for directory in (self.root, self.attempt):
@@ -221,6 +249,8 @@ class Observer:
         if os.getuid() != 0 or self.run(["/bin/launchctl", "managername"])["out"].strip() != "Aqua":
             raise RuntimeError("ORIGINAL_SENTINEL_SUDO_AQUA_ROUTE_REQUIRED")
         trust = self.jxa('ObjC.import("ApplicationServices");ObjC.import("CoreGraphics");'
+                         'if(typeof $.CGPreflightScreenCaptureAccess!=="function")'
+                         '{ObjC.bindFunction("CGPreflightScreenCaptureAccess",["bool",[]]);}'
                          'JSON.stringify({ax:Boolean($.AXIsProcessTrusted()),'
                          'screen:Boolean($.CGPreflightScreenCaptureAccess())});')
         if trust != {"ax": True, "screen": True}:
@@ -297,6 +327,8 @@ class Observer:
                 "visualPixelReview": "NOT_AUTOMATICALLY_INFERRED_FROM_PNG_OR_LOG"}
 
     def initial_start(self):
+        if self.plan["phase"] != "2h":
+            raise RuntimeError("LATER_PHASE_MUST_ATTACH_TO_THE_SAME_LIVE_PROCESS")
         self.acquire()
         if (self.root / "STATE.json").exists() or (self.root / "OWNERSHIP.json").exists():
             raise RuntimeError("START_MUST_NOT_REUSE_EXISTING_OR_UNCERTAIN_CAMPAIGN")
@@ -329,9 +361,17 @@ class Observer:
         self.journal = Journal(self.root, state, self.observer_id)
         self.counts = self.journal.state["counts"]
         self.journal.persist()
+        self.bind_phase_deadline()
         self.journal.append("ACTUAL_INITIAL_READINESS", identity=self.identity, capture=capture,
                             controllerStartupSeconds=time.monotonic()-self.start)
         self.write_owner("ACTIVE")
+
+    def bind_phase_deadline(self):
+        remaining = (self.journal.state["campaignDeadlineMonotonicNanoseconds"]-observer_clock_ns()) / NS
+        self.hard_deadline = min(self.hard_deadline, time.monotonic()+remaining)
+        self.deadline = self.hard_deadline-60
+        if time.monotonic() >= self.deadline:
+            raise RuntimeError("PHASE_DEADLINE_HAS_NO_ACTIVE_ALLOWANCE")
 
     def write_owner(self, status, **extra):
         atomic_json(self.root / "OWNERSHIP.json", {"at": now(), "state": status,
@@ -347,9 +387,11 @@ class Observer:
         offer = checked_json(offer_path, self.args.offer_sha256)
         if offer.get("monotonicClockDomain") != CLOCK_DOMAIN:
             raise RuntimeError("HANDOFF_CLOCK_DOMAIN_MISMATCH")
+        reference, phase_receipt = plan_phase_parent(self.plan)
         self.pid = offer["identity"]["pid"]
         self.identity, _ = self.current_identity()
         ready = {"at": now(), "observerID": self.observer_id, "controllerPID": os.getpid(),
+                 "phase": self.plan["phase"], "phaseParentReceipt": reference,
                  "contractSHA256": self.contract_sha, "identity": self.identity,
                  "monotonicClockDomain": CLOCK_DOMAIN,
                  "offerSHA256": digest_json(offer), "admissionSHA256": file_hash(self.attempt / "ADMISSION.json")}
@@ -382,18 +424,43 @@ class Observer:
         self.current_identity()
         self.expected = dict(parent["state"]["expectedBodies"])
         self.verify_library()
+        advancing = parent["state"]["phase"] != self.plan["phase"]
         state = continue_state(parent["state"], self.contract_sha, self.identity,
-                               parent_receipt_sha=transfer["parentReceiptSHA256"], observer_id=self.observer_id)
+                               parent_receipt_sha=transfer["parentReceiptSHA256"], observer_id=self.observer_id,
+                               phase=self.plan["phase"], parent_phase_reference=reference,
+                               parent_phase_receipt=phase_receipt, accepted_ns=observer_clock_ns())
         self.journal = Journal(self.root, state, self.observer_id)
         self.counts = self.journal.state["counts"]
         self.journal.persist()
         self.owns_app, self.launch_issued = True, True
+        self.bind_phase_deadline()
         self.observed_pids.add(self.pid)
         self.write_owner("ACTIVE", predecessor=offer["observerID"], parentReceiptSHA256=transfer["parentReceiptSHA256"])
         atomic_json(self.attempt / "HANDOFF-ACCEPTED.json", {"at": now(), "observerID": self.observer_id,
                     "identity": self.identity, "contractSHA256": self.contract_sha,
                     "parentReceiptSHA256": transfer["parentReceiptSHA256"],
                     "offerSHA256": digest_json(offer), "runtimeLockHeld": True}, exclusive=True)
+        if advancing:
+            # Acceptance lets the old owner finish its immutable result. Before
+            # the first next-phase action, require that actual terminal transfer.
+            path = Path(reference["path"]).with_name("RESULT.json")
+            until = min(self.deadline, time.monotonic()+60)
+            while not path.exists() and time.monotonic() < until:
+                self.check()
+                time.sleep(.2)
+            if not path.exists():
+                raise RuntimeError("PREVIOUS_PHASE_TERMINAL_TRANSFER_UNAVAILABLE")
+            raw = path.read_bytes()
+            validate_phase_transfer_result(json.loads(raw), reference, self.identity, self.observer_id)
+            self.journal.state["phaseParentResult"] = {"path": str(path), "sha256": digest_bytes(raw),
+                                                       "firstSuccessorObserverID": self.observer_id}
+            self.journal.persist()
+        elif reference:
+            terminal = state.get("phaseParentResult")
+            if not terminal:
+                raise RuntimeError("PREVIOUS_PHASE_TERMINAL_TRANSFER_BINDING_MISSING")
+            actual = checked_json(terminal["path"], terminal["sha256"])
+            validate_phase_transfer_result(actual, reference, self.identity, terminal["firstSuccessorObserverID"])
 
     def native_action(self, kind, function, **facts):
         self.check()
@@ -589,17 +656,62 @@ class Observer:
             if self.monitor_thread.is_alive():
                 raise RuntimeError("OWN_RESOURCE_OBSERVER_NOT_JOINED")
 
-    def handoff(self):
+    def seal_phase(self):
+        self.stop_observer()
+        self.check()
+        self.current_identity()
+        corpus_sha = self.verify_library()
+        if self.app_identity() != self.base["appMembers"]:
+            raise RuntimeError("ORIGINAL_134_APP_MEMBERS_CHANGED_AT_PHASE_BOUNDARY")
+        state = self.journal.snapshot()
+        q = qualification(state)
+        phase = state["phase"]
+        if phase != self.plan["phase"] or not q["currentPhaseComplete"]:
+            raise RuntimeError("ACTUAL_PHASE_OBSERVATIONS_NOT_COMPLETE")
+        if any(row["phase"] == phase for row in state["phaseReceipts"]):
+            raise RuntimeError("PHASE_ALREADY_SEALED_NO_DUPLICATE")
+        receipt = {"schema": "NotebookMacSoakPhaseReceipt.v1", "at": now(),
+                   "status": "OBSERVED_PHASE_COMPLETE_PENDING_OWNERSHIP_DISPOSITION",
+                   "phase": phase, "sourceSHA": SOURCE, "observerID": self.observer_id,
+                   "contractSHA256": self.contract_sha, "identity": self.identity,
+                   "monotonicClockDomain": CLOCK_DOMAIN,
+                   "sealedAtMonotonicNanoseconds": observer_clock_ns(),
+                   "parentPhaseReceipt": state["phaseParentReceipt"],
+                   "originalAppMembersSHA256": digest_json(self.base["appMembers"]),
+                   "appBinarySHA256": self.base["appBinarySHA256"],
+                   "corpusSHA256": corpus_sha, "state": state, "qualification": q,
+                   "ownershipDisposition": "SEE_IMMUTABLE_OBSERVER_RESULT_NOT_AN_UNBOUNDED_APP_HOLD",
+                   "plannedCountsAreNotResults": True,
+                   "sourceControlTestsGrantNoNativeElapsedCredit": True}
+        path = self.attempt / ("PHASE-" + phase + ".json")
+        sha = atomic_json(path, receipt, exclusive=True)
+        self.phase_receipt = phase_reference(phase, str(path), sha)
+        with self.journal.lock:
+            self.journal.state["phaseReceipts"].append(self.phase_receipt)
+            self.journal.persist()
+        return self.phase_receipt
+
+    def handoff(self, target_phase=None):
         state = self.journal.snapshot()
         if state["unresolvedAction"] is not None or state["pendingEdits"] or not qualification(state)["cleanActionBoundary"]:
             raise RuntimeError("UNCERTAIN_ACTION_FORBIDS_HANDOFF")
         successor = self.args.successor
         if not successor:
-            return False  # No root-started successor: normal close, partial receipt.
+            return False  # No root-started successor: normal close; keep actual phase/partial scope.
+        target_phase = state["phase"] if target_phase is None else target_phase
+        phase_spec(target_phase)
+        reference = state["phaseParentReceipt"]
+        if target_phase != state["phase"]:
+            if (PHASES[state["phase"]]["next"] != target_phase
+                    or not self.phase_receipt or self.phase_receipt["phase"] != state["phase"]):
+                raise RuntimeError("EXACT_COMPLETED_PHASE_REQUIRED_BEFORE_CONTINUATION_OFFER")
+            reference = self.phase_receipt
         offer = {"at": now(), "observerID": self.observer_id, "successorObserverID": identifier(successor),
+                 "phase": state["phase"], "successorPhase": target_phase, "phaseParentReceipt": reference,
                  "contractSHA256": self.contract_sha, "identity": self.identity, "unresolvedAction": None, "pendingEdits": {},
                  "monotonicClockDomain": CLOCK_DOMAIN,
-                 "handoffDeadlineMonotonicNanoseconds": self.start_ns + 3540 * NS}
+                 "handoffDeadlineMonotonicNanoseconds": min(self.start_ns + 3540 * NS,
+                        state["campaignDeadlineMonotonicNanoseconds"]-60*NS)}
         atomic_json(self.attempt / "HANDOFF-OFFER.json", offer, exclusive=True)
         ready_path = self.root / successor / "HANDOFF-READY.json"
         while time.monotonic() < self.hard_deadline-90:
@@ -673,14 +785,20 @@ class Observer:
             self.monitor_thread = threading.Thread(target=self.observe_resources, daemon=True)
             self.monitor_thread.start()
             while True:
-                self.check()
                 state = self.journal.snapshot()
-                if observer_clock_ns() >= state["campaignDeadlineMonotonicNanoseconds"]:
+                if (observer_clock_ns() >= state["campaignDeadlineMonotonicNanoseconds"]-60*NS
+                        or time.monotonic() >= self.deadline):
                     result["status"] = "PARTIAL_CAMPAIGN_WALL_BOUND"
                     break
+                self.check()
                 q = qualification(state)
-                if q["twoHourPhaseComplete"]:
-                    result["status"] = "TWO_HOUR_OBSERVATIONS_COMPLETE_PENDING_PHYSICAL_CLOSURE"
+                if q["currentPhaseComplete"]:
+                    self.seal_phase()
+                    result["status"] = "PHASE_OBSERVATIONS_COMPLETE_PENDING_OWNERSHIP_DISPOSITION"
+                    next_phase = PHASES[state["phase"]]["next"]
+                    if next_phase and not (self.root / "STOP.REQUEST").exists():
+                        if self.handoff(target_phase=next_phase):
+                            result["phaseSuccessorObserverID"] = self.args.successor
                     break
                 if (self.root / "STOP.REQUEST").exists():
                     result["status"] = "STOPPED_AT_VERIFIED_BURST_BOUNDARY"
@@ -689,7 +807,7 @@ class Observer:
                     result["status"] = "HANDED_OFF_SAME_APP" if self.handoff() else "CLOSED_PARTIAL_NO_SUCCESSOR"
                     break
                 burst = state["burstsCompleted"]
-                if burst < TARGET_BURSTS and state["observedNanoseconds"] >= burst * 300 * NS:
+                if burst < PHASES[state["phase"]]["bursts"] and state["observedNanoseconds"] >= burst * 300 * NS:
                     self.burst(burst+1)
                 else:
                     self.done.wait(.5)
@@ -731,15 +849,19 @@ class Observer:
                           transferUncertain=self.transfer_uncertain, peakCombinedRSSBytes=self.peak_rss,
                           actualRunnerSHA256=file_hash(__file__), protocolSHA256=self.plan["protocolSHA256"],
                           originalAppMembersExactAfter=full_app_unchanged,
-                          originalHelperSHA256=HELPER_SHA, noEightOrTwentyFourHourCredit=True,
+                          originalHelperSHA256=HELPER_SHA, noUnobservedDurationCredit=True,
+                          phaseReceipt=self.phase_receipt,
                           noSaveBoundaryOrACKFaultCredit=True, noOrientationOrSanitizerCredit=True)
             if state:
                 result["qualification"] = qualification(state)
-            if (result["status"] == "TWO_HOUR_OBSERVATIONS_COMPLETE_PENDING_PHYSICAL_CLOSURE"
-                    and closure and closure.get("physicallyClosed") and result["originalAppMembersExactAfter"]
+            if (result["status"] == "PHASE_OBSERVATIONS_COMPLETE_PENDING_OWNERSHIP_DISPOSITION"
+                    and ((closure and closure.get("physicallyClosed")) or self.handed_off)
+                    and not self.transfer_uncertain and result["originalAppMembersExactAfter"]
                     and not result.get("observerJoinError")):
-                result["status"] = "VERIFIED_TWO_HOUR_MAC_APP_SOAK"
-                result["nativeAcceptance"] = "ACTUAL_TWO_HOUR_MAC_SCOPE_ONLY"
+                result["status"] = PHASE_STATUS[state["phase"]]
+                result["nativeAcceptance"] = "ACTUAL_" + state["phase"].upper() + "_MAC_SCOPE_ONLY"
+                result["phaseOwnershipDisposition"] = ("HANDED_OFF_LIVE_SAME_PROCESS" if self.handed_off
+                                                       else "NORMALLY_CLOSED_NO_CONTINUATION")
             elif closure and not closure.get("physicallyClosed"):
                 result["status"] = "OWN_APP_CLOSURE_INCOMPLETE"
             if self.transfer_uncertain:
@@ -748,7 +870,7 @@ class Observer:
             self.unlock()
             self.lease.close()
             print(json.dumps(result, ensure_ascii=False))
-        return 0 if result["status"] in {"VERIFIED_TWO_HOUR_MAC_APP_SOAK", "HANDED_OFF_SAME_APP",
+        return 0 if result["status"] in set(PHASE_STATUS.values()) | {"HANDED_OFF_SAME_APP",
                                           "CLOSED_PARTIAL_NO_SUCCESSOR", "STOPPED_AT_VERIFIED_BURST_BOUNDARY",
                                           "PARTIAL_CAMPAIGN_WALL_BOUND"} else 1
 
@@ -764,6 +886,8 @@ def main():
     if bool(args.attach_offer) != bool(args.offer_sha256):
         parser.error("Attach requires the exact offer path and SHA256")
     plan = read_json(args.plan)
+    if plan["phase"] != "2h" and not args.attach_offer:
+        parser.error("8h/24h require an exact live predecessor offer; a new launch cannot continue the cohort")
     base = validate_plan(plan)
     spec = importlib.util.spec_from_file_location("qualified_native_recovery_helper", plan["nativeHelperPath"])
     native = importlib.util.module_from_spec(spec)

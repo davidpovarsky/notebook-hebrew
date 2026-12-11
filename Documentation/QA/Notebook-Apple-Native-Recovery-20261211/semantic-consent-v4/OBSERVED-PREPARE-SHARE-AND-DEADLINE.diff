@@ -1,0 +1,115 @@
+--- batch04/CONSENT-DRIVER.py
++++ semantic-v4/CONSENT-DRIVER.py
+@@ -1,4 +1,4 @@
+-import pathlib,json,hashlib,datetime,time,subprocess,os,signal,plistlib,collections
++import pathlib,json,hashlib,datetime,time,subprocess,os,signal,plistlib,collections,fcntl,uuid
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+ E=B/'notes-evidence/qa-manual175-recoveredbatch-04'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+@@ -195,6 +195,63 @@
+  index,value=found[0]
+  return value==expected_checkpoint and collections.Counter(texts[:index]+texts[index+1:])==share_static
+ 
++# This grammar was actually observed at two distinct, successive native Privacy windows.
++prepared_proof=B/'notes-evidence/qa-manual175-recoveredbatch-04/CONSENT-PROMPT-04.json'
++assert hashlib.sha256(prepared_proof.read_bytes()).hexdigest()=='ab916c6d45780f34a3983cab6262f846a18ba55e5142fbf6dae4ff95818b7a44'
++known_prepared=json.loads(prepared_proof.read_text())
++assert known_prepared['screenshot']['sha256']=='9ef88b57fcaeba1d6a2daec13b9a1e417a3081ace14bfe7a5fbea622af5c7bad'
++def json_dictionary(text):
++ try:value=json.loads(text)
++ except (ValueError,TypeError):return None
++ return value if isinstance(value,dict) else None
++proof_objects=[(i,json_dictionary(t)) for i,t in enumerate(known_prepared['text']) if json_dictionary(t) is not None]
++assert len(proof_objects)==2
++prepared_static=collections.Counter(t for i,t in enumerate(known_prepared['text']) if i not in {x[0] for x in proof_objects})
++assert prepared_static['Allow \u201c'+NAME+'\u201d to share 3 note and 2 text items with \u201cNotebook\u201d?']==2
++assert all(prepared_static[t]==2 for t in expected_titles)
++def exact_prepared_share(texts):
++ objects=[(i,json_dictionary(t)) for i,t in enumerate(texts) if json_dictionary(t) is not None]
++ if len(objects)!=2:return False
++ if collections.Counter(t for i,t in enumerate(texts) if i not in {x[0] for x in objects})!=prepared_static:return False
++ checkpoints=[v for i,v in objects if checkpoint_value(json.dumps(v)) is not None]
++ prepared=[v for i,v in objects if 'selectedEntries' in v]
++ if checkpoints!=[expected_checkpoint] or len(prepared)!=1:return False
++ ledger=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')
++ assert ledger.is_dir() and not ledger.is_symlink() and all(not p.is_symlink() for p in ledger.parents)
++ fd=os.open(str(ledger/'sync.lock'),os.O_RDONLY|os.O_NOFOLLOW)
++ try:
++  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++  st=os.fstat(fd);assert [st.st_dev,st.st_ino]==sealed['existingLockDevInode']
++  p=ledger/'session-v2.json';assert not p.is_symlink() and p.stat().st_size<=65536
++  raw=p.read_bytes();current=json.loads(raw)
++ finally:os.close(fd)
++ assert current['sessionID']==sealed['sessionID'] and current['manifestRevision']==expected_checkpoint['manifestRevision']
++ assert current['leaseEpoch']==sealed['leaseEpoch']+1 and current['batchNumber']==sealed['batchNumber']+1
++ assert current['status']=='exporting' and current['committed']==[] and current['receipts']=={} and current['deferred']=={}
++ assert current['captureFormat']=='webarchive-v1' and not current.get('cancelRequested') and not current['pauseRequested']
++ assert hashlib.sha256(json.dumps(current['manifest'],sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()==expected_checkpoint['manifestRevision']
++ claim=current['claim'];selection=claim['selection']
++ assert claim['leaseEpoch']==current['leaseEpoch'] and claim['captureFormat']=='webarchive-v1'
++ assert len(claim['items'])==len(selection)==1 and selection[0]['index']==1
++ assert claim['items']==[current['manifest'][0]] and claim['items'][0]['title']=='NBQ edd324e7 03 PDF'
++ assert selection[0]['exportBasename']=='nsync-dbb4e1bc4f78c829797ae0f77a3ab7a49fde00657d48f17fc363544e2f3f69d7'
++ assert str(uuid.UUID(claim['batchID'])).upper()==claim['batchID']
++ created=datetime.datetime(2001,1,1,tzinfo=datetime.timezone.utc)+datetime.timedelta(seconds=claim['createdAt'])
++ assert datetime.datetime.fromisoformat(r['atUTC'])<=created<=datetime.datetime.now(datetime.timezone.utc)
++ cp={**expected_checkpoint,'leaseEpoch':current['leaseEpoch']}
++ progress={'batchID':claim['batchID'],'batchNumber':current['batchNumber'],'canResume':False,'committedCount':0,
++  'deferredCount':0,'leaseEpoch':current['leaseEpoch'],'sessionID':current['sessionID'],'status':'exporting',
++  'totalCount':3,'updatedAt':created.strftime('%Y-%m-%dT%H:%M:%SZ')}
++ expected={'schemaVersion':2,'sessionID':current['sessionID'],'batchID':claim['batchID'],'leaseEpoch':current['leaseEpoch'],
++  'manifestRevision':current['manifestRevision'],'selectedEntries':selection,'selectedIndices':[1],
++  'status':'exporting','nextAction':'export','checkpoint':cp,'progress':progress,'captureFormat':'webarchive-v1'}
++ canonical=lambda value:json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)
++ if canonical(prepared[0])!=canonical(expected):return False
++ custody['lastPreparedShareValidation']={'atUTC':now(),'currentSessionSHA256':hashlib.sha256(raw).hexdigest(),
++  'claimBatchID':claim['batchID'],'leaseEpoch':current['leaseEpoch'],'incomingCheckpoint':expected_checkpoint,
++  'preparedEnvelope':expected,'existingLockOnlyNoCreate':True,'noProductMutation':True}
++ return True
++
+ checkpoint()
+ try:
+  while left()>2:
+@@ -234,6 +291,9 @@
+    if exact_checkpoint_share(texts):
+     act(ax,root,w,texts,pending,'Allow Once','Exact 3-fixture preview multiset and parsed checkpoint equal sealed current session/lease/manifest/cursor; current F604/175/QA identity and full screenshot captured')
+     continue
++   if exact_prepared_share(texts):
++    act(ax,root,w,texts,pending,'Allow Once','Actually observed 3-note/2-text grammar; incoming checkpoint and complete SDK prepare envelope match the current locked one-note claim, original manifest, run timestamp, and live QA workflow; distinct-window anti-repeat unchanged')
++    continue
+    review_path=E/('CONSENT-REVIEW-%02d.json'%pending['sequence'])
+    if not review_path.exists():
+     finish('ACTUAL_UNKNOWN_PROMPT_REQUIRES_SEMANTIC_REVIEW',pending);break
+--- batch04/RUNNER.py
++++ semantic-v4/RUNNER.py
+@@ -87,8 +87,14 @@
+             'stdout': stdout, 'stderr': stderr}
+ 
+ 
++class NativeObservationDeadline(Exception):
++    pass
++
++
+ def checked(argv, seconds=3):
+     result = call(argv, seconds)
++    if native_deadline is not None and result.get('notLaunched') == 'remaining deadline budget':
++        raise NativeObservationDeadline('No observer subprocess started inside its existing 1.25s closure margin')
+     assert result['exitCode'] == 0 and not result['timedOut'], result
+     return result['stdout']
+ 
+@@ -320,6 +326,15 @@
+                 if rss>RSS_CAP or growth>DISK_CAP or output_size>OUTPUT_CAP:reason='RESOURCE_CAP_UNCERTAIN';break
+                 if any((EVIDENCE/n).stat().st_size>65536 for n in ['RUN-STDOUT.txt','RUN-STDERR.txt']):reason='LOG_CAP_UNCERTAIN';break
+                 time.sleep(min(.5,max(0,native_deadline-time.monotonic())))
++    except NativeObservationDeadline as ex:
++        boundary={'atUTC':now(),'reason':str(ex),'remainingNativeSeconds':max(0,native_deadline-time.monotonic()),
++                  'noObserverChildLaunched':True,'originalNativeSeconds':SECONDS,'deadlineUnchanged':True}
++        if process is not None and process.poll() is None:
++            try:process.wait(timeout=max(0,native_deadline-time.monotonic()))
++            except subprocess.TimeoutExpired:reason='TIMEOUT_UNCERTAIN'
++        boundary['atNativeBoundaryUTC']=now()
++        boundary['nativeExitCode']=process.poll() if process is not None else None
++        save('MONITOR-DEADLINE-BOUNDARY.json',boundary)
+     except Exception as ex:
+         error=repr(ex);reason='OBSERVER_OR_ENTRY_ERROR_UNCERTAIN' if dispatched else 'PRE_NATIVE_ENTRY_FAILED'
+         save('CONTROLLER-ERROR-TRACEBACK.json',{'atUTC':now(),'error':repr(ex),'traceback':traceback.format_exc(),'dispatched':dispatched,'noErrorSuppressionOrRetry':True})

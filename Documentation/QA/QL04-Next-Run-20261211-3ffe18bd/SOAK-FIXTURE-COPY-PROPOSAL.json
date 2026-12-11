@@ -1,0 +1,33 @@
+{
+  "schema": "NotebookSoakFixtureCopyProposal.v1",
+  "status": "PREPARED_ONLY_NO_MAC_COPY_OR_ALLOCATION",
+  "at": "2026-12-11T09:58:47.426791+00:00",
+  "originalLibraryPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/library",
+  "isolatedLibraryPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-soak-2h-3ffe18bd/library",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "originalColdManifestSHA256": "135d699594b5f26c7e1804181000303aa93053fc3cffca4e30b11ec4f349cbf0",
+  "currentObservedOriginalMapSHA256": "6a8b5a3c3ee51f62011b0a6fd556e3b111aa445b6330be2e0b9ce41f7194fe35",
+  "comparisonReceiptSHA256": "9b25f382e6646760175f40184ed177ac179d6cb1cf900caedbe177ca94d0e042",
+  "files": 1043,
+  "logicalBytes": 60794019,
+  "previousObservedSourceFileAllocatedBytes": 64757760,
+  "preparedFixtureManifestPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ql04-next-native/SOAK-FIXTURE-1043-PREPARED.json",
+  "preparedFixtureManifestSHA256": "1a5f839ceb528f26b89cf9a6bddf2b9c37b7ad55e0ff3ede945ed4f65bdc40ec",
+  "preparedFixtureManifestBytes": 121637,
+  "proposedMacManifestPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-1043-01/FIXTURE-MANIFEST.json",
+  "proposedMacIsolationReceiptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-1043-01/FIXTURE-ISOLATION.json",
+  "proposedCopyWholeSeconds": 60,
+  "proposedNewDiskBytes": 134217728,
+  "proposedRAMBytes": 268435456,
+  "requirements": [
+    "No copy before separate root file-stage grant",
+    "Destination directory and receipt namespace must be absent; no overwrite, merge, hardlink or uncertain partial-copy replay",
+    "Verify source inventory, every hash and absence of symlinks before copying; original accepted source remains read-only",
+    "Copy1043 files once into fresh independently owned destination; verify exact content, distinct source/destination inode and final allocated bytes",
+    "Persist exact originalLibraryPath, isolatedLibraryPath, verifiedMemberSHA256 and distinctPhysicalDestination=true only after actual successful verification",
+    "No app/GUI/Notes/sync/Shortcuts/device action in copy phase",
+    "Final native phase still requires actualRecovery200PASS, fresh physical handback, final reviewed cumulative-soak controller/protocol and fresh native admission"
+  ],
+  "retainedOriginalData": true,
+  "actualCopy": null
+}

@@ -111,7 +111,19 @@
     "noAutomatic8hOr24hExtension": true,
     "samePIDFreshOwnerHandoffRequiredForContinuous8h": true,
     "ifClosedAt2h": "Keep2h receipt valid; do not represent a later cold process as the same continuous memory cohort.",
-    "noUnboundedLiveAppHold": true
+    "noUnboundedLiveAppHold": true,
+    "implementedContinuation": "Original producer seals each actual 2h/8h/24h phase; fresh root-admitted external successor must take the same PID/start identity with exact parent receipt before finite closure. No autonomous successor.",
+    "cumulativeWallSeconds": {
+      "2h": 7440,
+      "8h": 29040,
+      "24h": 86640
+    },
+    "additionalObservedSeconds": {
+      "2h": 7200,
+      "8h": 21600,
+      "24h": 57600
+    },
+    "fixedBudgetsPreserved": true
   },
   "entryGates": [
     "Recovery200 terminal acceptance on same product, or explicit parent scope reclassification",

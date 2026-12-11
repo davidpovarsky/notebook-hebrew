@@ -1,0 +1,427 @@
+{
+  "atUTC": "2026-12-11T10:16:31.045969+00:00",
+  "classification": "PASS_ONE_NATIVE_ENGLISH_BATCH_AND_RETURNED_DURABLE_ACK",
+  "phase": "qa-manual175-nextbatch-01",
+  "oneInvocation": true,
+  "nativeExitCode": 0,
+  "nativeWholeSeconds": 15.889,
+  "CLIOutputSHA256": "de7b7f178a4859086e9f526fc94b41b172e5a279c4ad42d66e91b75412282d2c",
+  "CLIOutputBytes": 1029,
+  "actualACK": {
+    "batchID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+    "captureFormat": "webarchive-v1",
+    "checkpoint": {
+      "cursor": 2,
+      "leaseEpoch": 8,
+      "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+      "receiptID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+      "schemaVersion": 2,
+      "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D"
+    },
+    "leaseEpoch": 8,
+    "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+    "nextAction": "nextBatch",
+    "progress": {
+      "batchNumber": 5,
+      "canResume": true,
+      "committedCount": 2,
+      "deferredCount": 0,
+      "leaseEpoch": 8,
+      "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+      "status": "waitingNext",
+      "totalCount": 3,
+      "updatedAt": "2026-12-11T10:15:05Z"
+    },
+    "receipt": {
+      "completedAt": "2026-12-11T10:15:05Z",
+      "conflicts": 0,
+      "created": 1,
+      "missingFromSource": 0,
+      "missingLocally": 0,
+      "renamed": 0,
+      "replayed": false,
+      "runID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+      "unchanged": 0,
+      "updated": 0
+    },
+    "schemaVersion": 2,
+    "selectedEntries": [],
+    "selectedIndices": [],
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "status": "waitingNext"
+  },
+  "storedEnvelope": {
+    "batchID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+    "captureFormat": "webarchive-v1",
+    "checkpoint": {
+      "cursor": 2,
+      "leaseEpoch": 8,
+      "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+      "receiptID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+      "schemaVersion": 2,
+      "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D"
+    },
+    "leaseEpoch": 8,
+    "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+    "nextAction": "nextBatch",
+    "progress": {
+      "batchNumber": 5,
+      "canResume": true,
+      "committedCount": 2,
+      "deferredCount": 0,
+      "leaseEpoch": 8,
+      "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+      "status": "waitingNext",
+      "totalCount": 3,
+      "updatedAt": 818676905.660666
+    },
+    "receipt": {
+      "completedAt": 818676905.662178,
+      "conflicts": 0,
+      "created": 1,
+      "missingFromSource": 0,
+      "missingLocally": 0,
+      "renamed": 0,
+      "replayed": false,
+      "runID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+      "unchanged": 0,
+      "updated": 0
+    },
+    "schemaVersion": 2,
+    "selectedEntries": [],
+    "selectedIndices": [],
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "status": "waitingNext"
+  },
+  "documentedDateSerializationOnly": true,
+  "currentSessionSHA256": "50f716c4ffc37e8c74d425ba8cabb18df6cc758523e91b9a2d5bef1c836dff42",
+  "state": {
+    "acknowledged": [],
+    "ambiguousCreationDates": [],
+    "completedReceipts": {
+      "4271B593-FE94-446A-9F10-0C3A02F7FBEC": {
+        "completedAt": 818675568.28249,
+        "conflicts": 0,
+        "created": 1,
+        "missingFromSource": 0,
+        "missingLocally": 0,
+        "renamed": 0,
+        "replayed": false,
+        "runID": "4271B593-FE94-446A-9F10-0C3A02F7FBEC",
+        "unchanged": 0,
+        "updated": 0
+      },
+      "5F0CDA06-19AE-4DCD-982E-28183647877F": {
+        "completedAt": 818676905.662178,
+        "conflicts": 0,
+        "created": 1,
+        "missingFromSource": 0,
+        "missingLocally": 0,
+        "renamed": 0,
+        "replayed": false,
+        "runID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+        "unchanged": 0,
+        "updated": 0
+      }
+    },
+    "completedRuns": {
+      "4271B593-FE94-446A-9F10-0C3A02F7FBEC": "8cbf84bc9bdd3ff0c0ff40e76e02bedd00f5befcd4eb1dd4f94f9976293066fd",
+      "5F0CDA06-19AE-4DCD-982E-28183647877F": "81d483bdcc926bb81d987ff9ecf362fe0e606b9c0e0d319bdd6bd0423ff600bf"
+    },
+    "entries": {
+      "legacy:2a90802aa38dcc27bb50ed8d6ca584aa60795ec7c9568d1f088ccfa5f4870724": {
+        "conflicts": [],
+        "importedHash": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa",
+        "legacyCreatedAt": "2026-12-10T16:32:05Z",
+        "path": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 03 PDF.md",
+        "remoteHash": "21722563bee046335b38f06160459254e0778a54059801e1970d66cd2cff6010",
+        "sourceFolder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+        "sourceTitle": "NBQ edd324e7 03 PDF"
+      },
+      "legacy:7f41b7610ba9b868ba8989460d863174bbe3464da2cba07341e851698da18d49": {
+        "conflicts": [],
+        "importedHash": "9c84709fd485049aa126fe57e13c2c381e62a644b814253603b94993a34fd1d8",
+        "legacyCreatedAt": "2026-12-10T16:29:09Z",
+        "path": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 01 English table.md",
+        "remoteHash": "8a304a925f1e23e5a17002c143d01d81f2bc1411cc471be64ed5d1af9711b4b0",
+        "sourceFolder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+        "sourceTitle": "NBQ edd324e7 01 English table"
+      }
+    },
+    "outbox": [],
+    "sourceID": "apple-notes-shortcuts",
+    "version": 1
+  },
+  "stateEvidence": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-01/POST-BATCH-state.json",
+    "sha256": "52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f",
+    "bytes": 1867
+  },
+  "currentReceipt": {
+    "contentHash": "81d483bdcc926bb81d987ff9ecf362fe0e606b9c0e0d319bdd6bd0423ff600bf",
+    "envelope": {
+      "batchID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+      "captureFormat": "webarchive-v1",
+      "checkpoint": {
+        "cursor": 2,
+        "leaseEpoch": 8,
+        "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+        "receiptID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+        "schemaVersion": 2,
+        "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D"
+      },
+      "leaseEpoch": 8,
+      "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+      "nextAction": "nextBatch",
+      "progress": {
+        "batchNumber": 5,
+        "canResume": true,
+        "committedCount": 2,
+        "deferredCount": 0,
+        "leaseEpoch": 8,
+        "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+        "status": "waitingNext",
+        "totalCount": 3,
+        "updatedAt": 818676905.660666
+      },
+      "receipt": {
+        "completedAt": 818676905.662178,
+        "conflicts": 0,
+        "created": 1,
+        "missingFromSource": 0,
+        "missingLocally": 0,
+        "renamed": 0,
+        "replayed": false,
+        "runID": "5F0CDA06-19AE-4DCD-982E-28183647877F",
+        "unchanged": 0,
+        "updated": 0
+      },
+      "schemaVersion": 2,
+      "selectedEntries": [],
+      "selectedIndices": [],
+      "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+      "status": "waitingNext"
+    },
+    "items": [
+      {
+        "createdAt": "2026-12-10T16:29:09Z",
+        "folder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+        "modifiedAt": "2026-12-10T16:29:09Z",
+        "title": "NBQ edd324e7 01 English table"
+      }
+    ],
+    "selection": [
+      {
+        "exportBasename": "nsync-090b50ba9726a8869a42a7c415b197de7d1386d6328413422719ec526e9c3a17",
+        "index": 3
+      }
+    ]
+  },
+  "sourceIdentity": "legacy:7f41b7610ba9b868ba8989460d863174bbe3464da2cba07341e851698da18d49",
+  "legacyMetadataIdentityNotAppleNativeUUID": true,
+  "nativeRequestSelectionIndex": 3,
+  "priorPDFReceiptAndAllThreeFilesUnchanged": true,
+  "preservedFiles": [
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 03 PDF.md",
+      "bytes": 1343,
+      "sha256": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/6c8295e2c6b3d9b7-0001-fixture.pdf",
+      "bytes": 677,
+      "sha256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/a524cbae9f6d8d00-source.webarchive",
+      "bytes": 2900,
+      "sha256": "a524cbae9f6d8d00a3344f3c0534648afab7e1b4e262910f25772f4c2a3d8787"
+    }
+  ],
+  "newFiles": [
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 01 English table.md",
+      "bytes": 3432,
+      "sha256": "9c84709fd485049aa126fe57e13c2c381e62a644b814253603b94993a34fd1d8",
+      "evidence": {
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-01/IMPORTED-ENGLISH-TABLE.md",
+        "sha256": "9c84709fd485049aa126fe57e13c2c381e62a644b814253603b94993a34fd1d8",
+        "bytes": 3432
+      },
+      "text": "<span data-nb-style=\"eyJmb250U2l6ZSI6MTMsInBhcmFncmFwaCI6dHJ1ZSwic3BhY2luZ0FmdGVyIjowLCJzcGFjaW5nQmVmb3JlIjowfQ\"></span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\">NBQ edd324e7 01 English table</span>\n\n<span data-nb-style=\"eyJmb250U2l6ZSI6MjQsInBhcmFncmFwaCI6dHJ1ZSwic3BhY2luZ0FmdGVyIjowLCJzcGFjaW5nQmVmb3JlIjowfQ\"></span><span data-nb-style=\"eyJib2xkIjp0cnVlLCJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjI0fQ\">NBQ edd324e7 01 English table</span>\n\n<span data-nb-style=\"eyJmb250U2l6ZSI6MTMsInBhcmFncmFwaCI6dHJ1ZSwic3BhY2luZ0FmdGVyIjowLCJzcGFjaW5nQmVmb3JlIjowfQ\"></span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\">NOTEBOOK\\_SYNTHETIC\\_edd324e7-2d29-453a-8f02-740d0aff92e7\\_EN\\_CREATE</span>\n\n<span data-nb-style=\"eyJmb250U2l6ZSI6MTMsInBhcmFncmFwaCI6dHJ1ZSwic3BhY2luZ0FmdGVyIjowLCJzcGFjaW5nQmVmb3JlIjowfQ\"></span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\">English </span><span data-nb-style=\"eyJib2xkIjp0cnVlLCJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\">bold</span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\"> </span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzLCJpdGFsaWMiOnRydWV9\">italic</span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\"> </span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzLCJ1bmRlcmxpbmUiOnRydWV9\">underline</span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\"> </span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjE4LCJmb3JlZ3JvdW5kIjoiMjU0MmE4In0\">blue style</span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\">.</span>\n\n| <span data-nb-style=\"eyJ0YWJsZUhlYWRlcmxlc3MiOnRydWV9\"></span><span data-nb-style=\"eyJmb250U2l6ZSI6MTMsInBhcmFncmFwaCI6dHJ1ZSwic3BhY2luZ0FmdGVyIjowLCJzcGFjaW5nQmVmb3JlIjowfQ\"></span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\">first paragraph</span> <span data-nb-style=\"eyJmb250U2l6ZSI6MTMsInBhcmFncmFwaCI6dHJ1ZSwic3BhY2luZ0FmdGVyIjowLCJzcGFjaW5nQmVmb3JlIjowfQ\"></span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\">second paragraph</span> | <span data-nb-style=\"eyJmb250U2l6ZSI6MTMsInBhcmFncmFwaCI6dHJ1ZSwic3BhY2luZ0FmdGVyIjowLCJzcGFjaW5nQmVmb3JlIjowfQ\"></span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\">second cell</span> |\n| --- | --- |\n| <span data-nb-style=\"eyJmb250U2l6ZSI6MTMsInBhcmFncmFwaCI6dHJ1ZSwic3BhY2luZ0FmdGVyIjowLCJzcGFjaW5nQmVmb3JlIjowfQ\"></span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\">row two</span> | <span data-nb-style=\"eyJmb250U2l6ZSI6MTMsInBhcmFncmFwaCI6dHJ1ZSwic3BhY2luZ0FmdGVyIjowLCJzcGFjaW5nQmVmb3JlIjowfQ\"></span><span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzfQ\">42</span> |\n\n<span data-nb-style=\"eyJmb250U2l6ZSI6MTMsInBhcmFncmFwaCI6dHJ1ZSwic3BhY2luZ0FmdGVyIjowLCJzcGFjaW5nQmVmb3JlIjowfQ\"></span>[<span data-nb-style=\"eyJmb250RmFtaWx5IjoiLkFwcGxlU3lzdGVtVUlGb250IiwiZm9udFNpemUiOjEzLCJ1bmRlcmxpbmUiOnRydWV9\">synthetic link</span>](<https://example.com/notebook-synthetic>)",
+      "stylePayloads": [
+        {
+          "fontSize": 13,
+          "paragraph": true,
+          "spacingAfter": 0,
+          "spacingBefore": 0
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontSize": 24,
+          "paragraph": true,
+          "spacingAfter": 0,
+          "spacingBefore": 0
+        },
+        {
+          "bold": true,
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 24
+        },
+        {
+          "fontSize": 13,
+          "paragraph": true,
+          "spacingAfter": 0,
+          "spacingBefore": 0
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontSize": 13,
+          "paragraph": true,
+          "spacingAfter": 0,
+          "spacingBefore": 0
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "bold": true,
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13,
+          "italic": true
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13,
+          "underline": true
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 18,
+          "foreground": "2542a8"
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "tableHeaderless": true
+        },
+        {
+          "fontSize": 13,
+          "paragraph": true,
+          "spacingAfter": 0,
+          "spacingBefore": 0
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontSize": 13,
+          "paragraph": true,
+          "spacingAfter": 0,
+          "spacingBefore": 0
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontSize": 13,
+          "paragraph": true,
+          "spacingAfter": 0,
+          "spacingBefore": 0
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontSize": 13,
+          "paragraph": true,
+          "spacingAfter": 0,
+          "spacingBefore": 0
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontSize": 13,
+          "paragraph": true,
+          "spacingAfter": 0,
+          "spacingBefore": 0
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13
+        },
+        {
+          "fontSize": 13,
+          "paragraph": true,
+          "spacingAfter": 0,
+          "spacingBefore": 0
+        },
+        {
+          "fontFamily": ".AppleSystemUIFont",
+          "fontSize": 13,
+          "underline": true
+        }
+      ]
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/91591cfa16b12d91-source.webarchive",
+      "bytes": 1894,
+      "sha256": "91591cfa16b12d915eda383b9f6fef0ad52eddf3a2446544acee011699faee20",
+      "evidence": {
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-01/PRESERVED-ENGLISH-source.webarchive",
+        "sha256": "91591cfa16b12d915eda383b9f6fef0ad52eddf3a2446544acee011699faee20",
+        "bytes": 1894
+      },
+      "mainHTML": "<!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n<meta http-equiv=\"Content-Style-Type\" content=\"text/css\">\n<title></title>\n<meta name=\"Generator\" content=\"Cocoa HTML Writer\">\n<meta name=\"CocoaVersion\" content=\"2775.1\">\n<style type=\"text/css\">\np.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px '.AppleSystemUIFont'}\np.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 24.0px '.AppleSystemUIFont'}\nspan.s1 {text-decoration: underline}\nspan.s2 {font: 18.0px '.AppleSystemUIFont'; color: #2542a8}\ntable.t1 {border-collapse: collapse}\ntd.td1 {border-style: solid; border-width: 1.0px 1.0px 1.0px 1.0px; border-color: #9a9a9a #9a9a9a #9a9a9a #9a9a9a; padding: 1.0px 5.0px 1.0px 5.0px}\n</style>\n</head>\n<body>\n<p class=\"p1\">NBQ edd324e7 01 English table</p>\n<p class=\"p2\"><b>NBQ edd324e7 01 English table</b></p>\n<p class=\"p1\">NOTEBOOK_SYNTHETIC_edd324e7-2d29-453a-8f02-740d0aff92e7_EN_CREATE</p>\n<p class=\"p1\">English <b>bold</b> <i>italic</i> <span class=\"s1\">underline</span> <span class=\"s2\">blue style</span>.</p>\n<table cellspacing=\"0\" cellpadding=\"0\" class=\"t1\">\n<tbody>\n<tr>\n<td valign=\"top\" class=\"td1\">\n<p class=\"p1\">first paragraph</p>\n<p class=\"p1\">second paragraph</p>\n</td>\n<td valign=\"top\" class=\"td1\">\n<p class=\"p1\">second cell</p>\n</td>\n</tr>\n<tr>\n<td valign=\"top\" class=\"td1\">\n<p class=\"p1\">row two</p>\n</td>\n<td valign=\"top\" class=\"td1\">\n<p class=\"p1\">42</p>\n</td>\n</tr>\n</tbody>\n</table>\n<p class=\"p1\"><span class=\"s1\"><a href=\"https://example.com/notebook-synthetic\">synthetic link</a></span></p>\n</body>\n</html>\n",
+      "resources": []
+    }
+  ],
+  "lockedRead": {
+    "dev": 16777232,
+    "inode": 147137885,
+    "existingReadOnlyLock": true
+  },
+  "configurationDifferences": [
+    {
+      "path": ".configuration.lastSync",
+      "before": 818675568.301109,
+      "after": 818676905.67729
+    }
+  ],
+  "claimAbsent": true,
+  "outboxEmpty": true,
+  "noPendingOrEntryWindow": true,
+  "noAutomaticSuccessor": true,
+  "allThreeNotesAccepted": false,
+  "physicalDeviceOrShippingShortcutAcceptance": false
+}

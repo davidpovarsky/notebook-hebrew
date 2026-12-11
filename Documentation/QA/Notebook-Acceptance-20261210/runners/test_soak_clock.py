@@ -48,7 +48,7 @@ class SharedClockControls(unittest.TestCase):
             # A different process-local origin must have no effect on the offer.
             obj.hard_deadline = 1
             obj.args = types.SimpleNamespace(successor="observer-02")
-            state = fresh_state(obj.contract_sha, IDENTITY, {}, "start", "end")
+            state = fresh_state(obj.contract_sha, IDENTITY, {}, "start", "end", started_ns=7000*NS)
             obj.journal = types.SimpleNamespace(snapshot=lambda: state)
             obj.event = mock.Mock()
             self.assertFalse(obj.handoff())
@@ -87,6 +87,37 @@ class SharedClockControls(unittest.TestCase):
         self.assertEqual(incoming["gaps"][-1]["excludedNanoseconds"], 9*NS)
         accrue_observation(incoming, sample(7014), 10*NS)
         self.assertEqual(incoming["observedNanoseconds"], 4*NS)
+
+    def test_phase_wall_cap_preserves_closure_and_never_grants_another_hour(self):
+        obj = adapter.Observer.__new__(adapter.Observer)
+        obj.hard_deadline = 4600
+        obj.journal = types.SimpleNamespace(state={"campaignDeadlineMonotonicNanoseconds": 8000*NS})
+        with mock.patch.object(adapter, "observer_clock_ns", return_value=7900*NS):
+            with mock.patch.object(adapter.time, "monotonic", return_value=1000):
+                obj.bind_phase_deadline()
+        self.assertEqual(obj.hard_deadline, 1100)
+        self.assertEqual(obj.deadline, 1040)
+        with mock.patch.object(adapter, "observer_clock_ns", return_value=7950*NS):
+            with mock.patch.object(adapter.time, "monotonic", return_value=1000):
+                with self.assertRaisesRegex(RuntimeError, "NO_ACTIVE_ALLOWANCE"):
+                    obj.bind_phase_deadline()
+
+    def test_phase_offer_caps_shared_deadline_at_original_phase_closure_reserve(self):
+        with tempfile.TemporaryDirectory() as directory:
+            obj = adapter.Observer.__new__(adapter.Observer)
+            obj.root = Path(directory)
+            obj.attempt = obj.root / "observer-03"
+            obj.attempt.mkdir()
+            obj.identity, obj.contract_sha = IDENTITY, "c"*64
+            obj.observer_id, obj.start_ns = "observer-03", 14000*NS
+            obj.hard_deadline = 1
+            obj.args = types.SimpleNamespace(successor="observer-04")
+            state = fresh_state(obj.contract_sha, IDENTITY, {}, "start", "end", started_ns=7000*NS)
+            obj.journal = types.SimpleNamespace(snapshot=lambda: state)
+            obj.event = mock.Mock()
+            self.assertFalse(obj.handoff())
+            offer = read_json(obj.attempt / "HANDOFF-OFFER.json")
+            self.assertEqual(offer["handoffDeadlineMonotonicNanoseconds"], (7000+7440-60)*NS)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,160 @@
+--- English01/RUNNER.py
++++ Hebrew02/RUNNER.py
+@@ -16,7 +16,7 @@
+ import traceback
+ 
+ BASE = pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-PREP = BASE / 'notes-evidence/qa-manual175-nextbatch-01'
++PREP = BASE / 'notes-evidence/qa-manual175-nextbatch-02'
+ EVIDENCE = PREP
+ NAME = 'Notebook QA edd324e7 scoped manual v2'
+ UUID = 'F6041994-99B3-4FC9-BFDA-F5500C6CB23A'
+@@ -24,7 +24,7 @@
+ SOURCE_SHA = '9f9095cc1aa9782b7d6be5f233be1013969030b1d53a938f500382673aa2c829'
+ COMPILER_SOURCE = '174bddee87313445c3ce16e2e27af696bbe118f5'
+ COMPILER_BINARY = 'a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7'
+-PHASE = 'qa-manual175-nextbatch-01'
++PHASE = 'qa-manual175-nextbatch-02'
+ SECONDS = 60
+ ENVELOPE_SECONDS = 120
+ ACTIVE_SECONDS = 80
+@@ -127,7 +127,7 @@
+ MANAGED = pathlib.Path('/Users/m1/Library/Application Support') / BID / 'Imported Notes'
+ DISCOVERY = BASE / 'notes-evidence/qa-version02-discovery-04'
+ PRODUCT = 'f0b1de974750e5430bdfc747a3568e60aaba4f57'
+-PRIOR = BASE / 'notes-evidence/qa-manual175-recoveredbatch-05'
++PRIOR = BASE / 'notes-evidence/qa-manual175-nextbatch-01'
+ ORIGINAL04 = BASE / 'notes-evidence/qa-manual175-firstbatch-04'
+ 
+ def running():
+@@ -173,14 +173,14 @@
+     try:
+         fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+         raw = (LEDGER/'session-v2.json').read_bytes()
+-        assert hashlib.sha256(raw).hexdigest() == '5d8507c8f9673bb1896cacddb0e11bac2e8fc010978227fa7d9241dc4e9d2949'
++        assert hashlib.sha256(raw).hexdigest() == '50f716c4ffc37e8c74d425ba8cabb18df6cc758523e91b9a2d5bef1c836dff42'
+         session = json.loads(raw)
+-        assert session == prior and digest(LEDGER/'state.json') == 'cbd2f82526a27090aedba945c361db945c0d6bb75fe22718736b54cdd48084f3'
++        assert session == prior and digest(LEDGER/'state.json') == '52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f'
+         assert json.loads((LEDGER/'state.json').read_text()) == prior_state
+         assert session['sessionID'] == '6D04AF39-6A25-4729-A2F5-E22210403E3D'
+-        assert session['leaseEpoch'] == 7 and session['status'] == 'waitingNext' and session['batchNumber'] == 4
+-        assert session.get('claim') is None and session['lastReceiptID'] == '4271B593-FE94-446A-9F10-0C3A02F7FBEC'
+-        assert len(session['committed']) == len(session['receipts']) == 1 and prior_state['outbox'] == []
++        assert session['leaseEpoch'] == 8 and session['status'] == 'waitingNext' and session['batchNumber'] == 5
++        assert session.get('claim') is None and session['lastReceiptID'] == '5F0CDA06-19AE-4DCD-982E-28183647877F'
++        assert len(session['committed']) == len(session['receipts']) == 2 and prior_state['outbox'] == []
+         with os.scandir(LEDGER) as entries: assert sorted(x.name for x in entries) == ['session-v2.json','state.json','sync.lock']
+         with os.scandir(MANAGED) as entries: assert sorted(x.name for x in entries) == ['Apple Notes']
+         inventory = []
+@@ -192,11 +192,11 @@
+         assert sorted(inventory,key=lambda x:x['name']) == sorted(prior_read['destinationInventory'],key=lambda x:x['name'])
+         identity = lambda item: 'legacy:'+hashlib.sha256((item['createdAt']+'\0'+item['folder']+'\0'+item['title']).encode()).hexdigest()
+         remaining = [item for item in session['manifest'] if identity(item) not in session['committed']]
+-        assert len(remaining) == 2 and remaining[0]['title'] == 'NBQ edd324e7 01 English table'
++        assert len(remaining) == 1 and remaining[0]['title'] == 'NBQ edd324e7 02 עברית ותמונה'
+         selected = remaining[0];source_id = identity(selected)
+         inode = os.fstat(descriptor)
+         return {'sha256':hashlib.sha256(raw).hexdigest(),'sessionID':session['sessionID'],
+-                'leaseEpoch':7,'batchNumber':4,'claimAbsent':True,'existingLockDevInode':[inode.st_dev,inode.st_ino],
++                'leaseEpoch':8,'batchNumber':5,'claimAbsent':True,'existingLockDevInode':[inode.st_dev,inode.st_ino],
+                 'session':session,'state':prior_state,'preservedFiles':inventory,'nextManifestItem':selected,
+                 'nextSourceID':source_id,'nextExportBasename':'nsync-'+hashlib.sha256(source_id.encode()).hexdigest(),
+                 'noCreateOrProductWriteByPreflight':True,
+@@ -244,11 +244,11 @@
+     assert digest(EVIDENCE/'PLAN-02.json')==admission['planSHA256']
+     assert digest(EVIDENCE/'CONSENT-DRIVER.py')==admission['promptDriverSHA256']
+     assert admission['maximumStandardAllowActions']==11
+-    assert digest(PRIOR/'PHYSICAL-CLOSURE.json')==admission['priorPhysicalClosureSHA256']=='e073b0f758ef34c89c7b6c0244c83ae0a96516c3a380ab43810529a65907cf3f'
+-    assert digest(PRIOR/'LOCKED-DURABLE-RECONCILIATION.json')==admission['priorReconciliationSHA256']=='403ce56bd308acb3f3d1cd1ff5d5c86d49c7b59aca8d24e741a39debd59c2157'
+-    assert digest(PRIOR/'POST-BATCH-session-v2.json')==admission['priorSessionSHA256']=='5d8507c8f9673bb1896cacddb0e11bac2e8fc010978227fa7d9241dc4e9d2949'
+-    assert digest(PRIOR/'POST-BATCH-state.json')==admission['priorStateSHA256']=='cbd2f82526a27090aedba945c361db945c0d6bb75fe22718736b54cdd48084f3'
+-    assert digest(PRIOR/'DURABLE-CONTENT-READBACK.json')=='488a20db8fcc821a9ddcdbe18cfccd1e84f68188ee1f724cb8c30d1713327f98'
++    assert digest(PRIOR/'PHYSICAL-CLOSURE.json')==admission['priorPhysicalClosureSHA256']=='45cc35ed4f42807bea3fffdbf3ed96fa56e60173efba1e59a5c6d7680e4f73a0'
++    assert digest(PRIOR/'LOCKED-DURABLE-RECONCILIATION.json')==admission['priorReconciliationSHA256']=='6a62d478193837bd35bc4feeb0067fc36df2642e39bea1e922ffedf4398aa50b'
++    assert digest(PRIOR/'POST-BATCH-session-v2.json')==admission['priorSessionSHA256']=='50f716c4ffc37e8c74d425ba8cabb18df6cc758523e91b9a2d5bef1c836dff42'
++    assert digest(PRIOR/'POST-BATCH-state.json')==admission['priorStateSHA256']=='52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f'
++    assert digest(PRIOR/'ACK-AND-CONTENT-ACCEPTANCE.json')=='7f1fac5021135f480dde1122de95639360ed71b3dc6e7eabd0ca9c5157c9da4f'
+     assert digest(BASE/'notes-evidence/qa-manual175-copy-items01/CURRENT-NATIVE-GRAPH.json')==admission['currentNativeGraphSHA256']=='3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044'
+ 
+     age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()
+@@ -322,7 +322,7 @@
+         require_sealed_prior_state()
+         save('ONE-RUN-INTENT.json',{'atUTC':now(),'argv':argv,'nativeUUID':UUID,'maximumInvocations':1,
+             'maximumBatches':1,'nativeSeconds':SECONDS,'activeWorkSeconds':ACTIVE_SECONDS,'wholeSeconds':ENVELOPE_SECONDS,
+-            'sourceScope':before_scope,'appPID':app_pid,'expectedWrites':'One next uncommitted English/table batch in exact session6D04; original SDK prepare advances epoch7 to8 and batch4 to5, then at most one new durable import/ACK. Prior PDF receipt, source identity, and all three stored files remain unchanged. No recovery or PDF replay.',
++            'sourceScope':before_scope,'appPID':app_pid,'expectedWrites':'One final uncommitted Hebrew/image batch in exact session6D04; original SDK prepare advances epoch8 to9 and batch5 to6, then at most one new durable import/ACK with completed/finish/cursor3. Prior PDF and English receipts, source identities, and all five stored files remain unchanged. No recovery, replay, or automatic successor.',
+             'noNotesWrite':True,'noProductionWorkflowOrOutbox':True,'noAutomaticRetry':True})
+         with (EVIDENCE/'RUN-STDOUT.txt').open('xb') as stdout,(EVIDENCE/'RUN-STDERR.txt').open('xb') as stderr:
+             native_started=time.monotonic()
+--- English01/CONSENT-DRIVER.py
++++ Hebrew02/CONSENT-DRIVER.py
+@@ -1,6 +1,6 @@
+ import pathlib,json,hashlib,datetime,time,subprocess,os,signal,plistlib,collections,fcntl,uuid
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-manual175-nextbatch-01'
++E=B/'notes-evidence/qa-manual175-nextbatch-02'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ NAME='Notebook QA edd324e7 scoped manual v2'
+ UUID='F6041994-99B3-4FC9-BFDA-F5500C6CB23A'
+@@ -19,7 +19,7 @@
+ fresh=json.loads((E/'FRESH-ADMISSION-SCOPE.json').read_text())
+ assert fresh['nativeShortcut']==[{'id':UUID,'name':NAME,'actionCount':175}]
+ admission=fresh['admission']
+-assert admission['phase']=='qa-manual175-nextbatch-01' and admission['exclusiveNativeRunCustody'] is True
++assert admission['phase']=='qa-manual175-nextbatch-02' and admission['exclusiveNativeRunCustody'] is True
+ assert admission['appSourceSHA']=='f0b1de974750e5430bdfc747a3568e60aaba4f57'
+ graph=B/'notes-evidence/qa-manual175-copy-items01/CURRENT-NATIVE-GRAPH.json'
+ assert hashlib.sha256(graph.read_bytes()).hexdigest()=='3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044'
+@@ -48,7 +48,7 @@
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+ assert info['CFBundleIdentifier']=='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0' and info['CFBundleVersion']=='2026121001'
+ baseline=json.loads((E/'PRE-NATIVE-PRIVACY-BASELINE.json').read_text())
+-assert baseline['phase']=='qa-manual175-nextbatch-01' and baseline['nativeUUID']==UUID
++assert baseline['phase']=='qa-manual175-nextbatch-02' and baseline['nativeUUID']==UUID
+ assert baseline['controllerPID']==r['controllerPID'] and baseline['controllerPGID']==r['controllerPGID']
+ assert baseline['admissionSHA256']==hashlib.sha256((E/'PHASE-ADMISSION.json').read_bytes()).hexdigest()
+ assert baseline['privacyWindows']==[] and baseline['noPreexistingPrivacy'] is True
+@@ -183,12 +183,12 @@
+ sealed=fresh['sealedPriorState']
+ assert sealed['sha256']==admission['priorSessionSHA256']
+ prior=sealed['session']
+-assert len(prior['committed'])==len(prior['receipts'])==1 and prior['lastReceiptID']=='4271B593-FE94-446A-9F10-0C3A02F7FBEC'
+-assert sealed['nextManifestItem']['title']=='NBQ edd324e7 01 English table' and sealed['nextSourceID'] not in prior['committed']
++assert len(prior['committed'])==len(prior['receipts'])==2 and prior['lastReceiptID']=='5F0CDA06-19AE-4DCD-982E-28183647877F'
++assert sealed['nextManifestItem']['title']=='NBQ edd324e7 02 עברית ותמונה' and sealed['nextSourceID'] not in prior['committed']
+ expected_checkpoint=sealed['checkpoint']
+ assert checkpoint_value(json.dumps(expected_checkpoint))==expected_checkpoint
+ assert expected_checkpoint['schemaVersion']==2 and expected_checkpoint['sessionID']==sealed['sessionID']=='6D04AF39-6A25-4729-A2F5-E22210403E3D'
+-assert expected_checkpoint['leaseEpoch']==sealed['leaseEpoch'] and expected_checkpoint['cursor']==len(prior['committed'])==1
++assert expected_checkpoint['leaseEpoch']==sealed['leaseEpoch'] and expected_checkpoint['cursor']==len(prior['committed'])==2
+ assert expected_checkpoint['receiptID']==prior['lastReceiptID']
+ assert expected_checkpoint['manifestRevision']=='6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38'
+ assert fresh['sourceScope']['wholeFolderCount']==3
+@@ -304,7 +304,7 @@
+  assert current['sessionID']==prior['sessionID'] and current['manifest']==prior['manifest']
+  assert current['manifestRevision']==expected_checkpoint['manifestRevision'] and current['captureFormat']=='webarchive-v1'
+  assert current['leaseEpoch']==prior['leaseEpoch']+1 and current['batchNumber']==prior['batchNumber']+1
+- assert current['status']=='waitingNext' and current.get('claim') is None and current['lastReceiptID']==bid
++ assert current['status']=='completed' and current.get('claim') is None and current['lastReceiptID']==bid
+  assert len(current['committed'])==len(prior['committed'])+1 and set(current['committed'])==set(prior['committed'])|{next_id}
+  assert set(current['receipts'])==set(prior['receipts'])|{bid} and bid not in prior['receipts']
+  assert all(current['receipts'][k]==v for k,v in prior['receipts'].items())
+@@ -314,7 +314,7 @@
+  assert ack['batchID']==bid and ack['sessionID']==prior['sessionID'] and ack['leaseEpoch']==current['leaseEpoch']
+  assert ack['checkpoint']=={**expected_checkpoint,'cursor':len(current['committed']),'leaseEpoch':current['leaseEpoch'],'receiptID':bid}
+  assert ack['schemaVersion']==2 and ack['captureFormat']=='webarchive-v1' and ack['manifestRevision']==current['manifestRevision']
+- assert ack['selectedEntries']==[] and ack['selectedIndices']==[] and ack['status']=='waitingNext' and ack['nextAction']=='nextBatch'
++ assert ack['selectedEntries']==[] and ack['selectedIndices']==[] and ack['status']=='completed' and ack['nextAction']=='finish'
+  receipt=ack['receipt']
+  assert receipt['runID']==bid and receipt['created']==1 and receipt['replayed'] is False
+  assert all(receipt[k]==0 for k in ['updated','unchanged','renamed','conflicts','missingFromSource','missingLocally'])
+@@ -322,7 +322,7 @@
+  assert datetime.datetime.fromisoformat(r['atUTC'])<=finished<=datetime.datetime.now(datetime.timezone.utc)
+  assert ack['progress']['committedCount']==len(current['committed']) and ack['progress']['batchNumber']==current['batchNumber']
+  assert ack['progress']['sessionID']==current['sessionID'] and ack['progress']['leaseEpoch']==current['leaseEpoch']
+- assert ack['progress']['status']=='waitingNext' and ack['progress']['totalCount']==len(prior['manifest']) and ack['progress']['canResume'] is True
++ assert ack['progress']['status']=='completed' and ack['progress']['totalCount']==len(prior['manifest']) and ack['progress']['canResume'] is False
+  old=sealed['state']
+  for key in ['completedRuns','completedReceipts','entries']:
+   assert all(state[key][k]==v for k,v in old[key].items())

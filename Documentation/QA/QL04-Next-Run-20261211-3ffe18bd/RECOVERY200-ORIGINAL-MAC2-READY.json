@@ -1,0 +1,117 @@
+{
+  "schema": "NotebookRecovery200OriginalMac2Ready.v1",
+  "status": "READY_FOR_ROOT_FINITE_ADMISSION_NOT_DISPATCHED",
+  "executionOwner": "/root/asana_quality_storage",
+  "rootOwner": "agent-e6f2288e8ca740e481a2369c4de28709",
+  "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "host": {
+    "linkID": "link_6b11909bc164819188351f827bd80d81",
+    "hostID": "host_a7a5c99a2800101b",
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae"
+  },
+  "originalHelper": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_observed_cd2fea9b.py",
+  "originalHelperSHA256": "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381",
+  "originalPreparedPlan": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/inputs/RECOVERY200-cd2fea9b.prepared-v7.json",
+  "originalPreparedPlanSHA256": "c51650953a9169419fae0b326feb596f033c41ace006a40aa16ef0096dc10ac7",
+  "proposedRootAdmissionPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/recovery200-mac2-04/PHASE-ADMISSION.json",
+  "proposedAdmittedPlanPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/recovery200-mac2-04/PLAN.admitted.json",
+  "onlyPlanFieldsToBind": [
+    "rootGUIAdmitted",
+    "rootAdmissionAtUTC",
+    "rootAdmissionReference",
+    "peerRAMGrowthBytes",
+    "peerDiskGrowthBytes"
+  ],
+  "requiredAdmission": {
+    "rootGUIAdmitted": false,
+    "rootAdmissionAtUTC": null,
+    "rootAdmissionReference": null,
+    "peerRAMGrowthBytes": 4831838208,
+    "peerDiskGrowthBytes": 2684354560
+  },
+  "peerScope": "Root instructed retain Cherri full4GiB physical RAM/2GiB NEW plus ordinary.5GiB RAM/.5GiB NEW until explicit handback. This is a conservative proposed join, not a live allocation.",
+  "executableArguments": [
+    "/usr/bin/python3",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_observed_cd2fea9b.py",
+    "--plan",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/recovery200-mac2-04/PLAN.admitted.json",
+    "--attempt",
+    "4"
+  ],
+  "toolRoute": {
+    "interpreter": "python3",
+    "sudo": true,
+    "background": true,
+    "timeoutSeconds": 3600,
+    "explanation": "Root trusted Sentinel controller; unchanged helper launches each native subprocess via launchctl asuser501 -> sudo -n -u m1. No LaunchAgent, separate app build, new simulator or per-process Notes override."
+  },
+  "originalLimits": {
+    "wholeSeconds": 3600,
+    "activeSeconds": 3540,
+    "closureSeconds": 60,
+    "ownRSSBytes": 1073741824,
+    "ownNewDiskBytes": 134217728,
+    "osRAMReserveBytes": 2147483648,
+    "osDiskReserveBytes": 4294967296,
+    "requiredRAMWithDeclaredPeersBytes": 8053063680,
+    "requiredDiskWithDeclaredPeersBytes": 7113539584,
+    "entryPressure": "1",
+    "runtimeCriticalPressureStopSeconds": 20,
+    "observationUnavailableStopSeconds": 30,
+    "runtimeDiskFloorBytes": 2147483648
+  },
+  "privateWritableScope": {
+    "library": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-recovery-03-5f215a58/library",
+    "libraryTotalBytes": 145,
+    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-recovery-200-06",
+    "attempt": "attempt-04",
+    "runtimeLock": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-recovery-200-06/runtime.lock",
+    "commands": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-recovery-200-06/commands.txt",
+    "soak1043CopyCreated": false
+  },
+  "exactQAState": {
+    "configurationSHA256": "2780ea037807e0f95404e062d56fa09e8b539d166b8baa0cf565f300d24e2a1f",
+    "identifier": "5f215a58-35aa-476b-b3f3-5e45277adf96",
+    "automatically": false,
+    "effectiveSyncEnabled": false,
+    "hasDestination": false,
+    "hasSource": false,
+    "direction": "importOnly",
+    "batchSize": 1,
+    "stateDirectoryExists": false,
+    "protectedMac1ScopeUntouched": true,
+    "rootMustRecheckBeforeDispatch": true
+  },
+  "foreignScope": {
+    "pid": 519,
+    "executable": "/Users/m1/builds/notebook-connection-icloud-20261206/mac2-native-isolated-qa-0606/Notebook Native QA 0606.app/Contents/MacOS/Notebook",
+    "action": "NONE; exact own executable+library only, never blanket close"
+  },
+  "priorOriginalAdmission": {
+    "path": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/recovery200-trusted-admission-2149/PHASE-ADMISSION.json",
+    "sha256": "cf245504e1f0203fc3c5e8a926900fb954d36838e903e54c57d9874a6d50d23a",
+    "resultSHA256": "f341190ce6f9df8f300b2c86d75e161d082f408145b0f224de68ad7a64555b96",
+    "physicalSHA256": "d5b40486b7e2fa69de720d3c44114869edc5285d4f4daa2798f7a547a1b9aaad",
+    "actual": "Original disk assertion before app launch;0actions/0cycles; no uncertain mutation to repeat"
+  },
+  "acceptance": {
+    "cycles": 200,
+    "normalClosures": 180,
+    "forcedClosuresAfterSavedReadback": 20,
+    "backgroundConfirmations": 200,
+    "foregroundConfirmations": 200,
+    "exactFileAXAndColdReopen": true,
+    "originalSource710AndApp134Unchanged": true,
+    "independentPhysicalClosure": true,
+    "preACKOrKillDuringSaveCredit": false,
+    "soakCredit": false
+  },
+  "ownershipQualification": "The immutable historical controller still labels /root/native_quality in its legacy OWNERSHIP records; root's fresh external admission must name the actual delegated execution owner /root/asana_quality_storage. Do not infer a continuing native_quality allocation.",
+  "pending": [
+    "Root fresh GUI/peer ownership join and grant",
+    "Fresh actual entry pressure/RAM/disk and exact separate QA state unchanged",
+    "One original invocation only; no automatic retry or soak successor"
+  ]
+}

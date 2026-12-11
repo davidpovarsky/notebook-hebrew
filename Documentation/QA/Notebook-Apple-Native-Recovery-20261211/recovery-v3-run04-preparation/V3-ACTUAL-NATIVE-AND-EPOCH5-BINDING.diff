@@ -1,0 +1,118 @@
+--- actual-v2-run03/RECOVERY-CONTROL-RUNNER.py
++++ qualified-v3-run04/RECOVERY-CONTROL-RUNNER.py
+@@ -16,19 +16,19 @@
+ import traceback
+ 
+ BASE = pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-PREP = BASE / 'notes-evidence/qa-session6d04-recovery-control-run-03'
++PREP = BASE / 'notes-evidence/qa-session6d04-recovery-control-run-04'
+ EVIDENCE = PREP
+-CONTROL = BASE / 'notes-evidence/qa-session6d04-recovery-control-02-preparation'
+-IMPORT_GATE = BASE / 'notes-evidence/qa-session6d04-recovery-control-v2-completion01'
++CONTROL = BASE / 'notes-evidence/qa-session6d04-recovery-control-03-preparation'
++IMPORT_GATE = BASE / 'notes-evidence/qa-session6d04-recovery-control-v3-import01'
+ ORIGINAL04 = BASE / 'notes-evidence/qa-manual175-firstbatch-04'
+-CURRENT_PARTIAL = BASE / 'notes-evidence/qa-manual175-recoveredbatch-02'
+-NAME = 'Notebook-QA-edd324e7-recover-session6D04-v2'
++CURRENT_PARTIAL = BASE / 'notes-evidence/qa-manual175-recoveredbatch-04'
++NAME = 'Notebook-QA-edd324e7-recover-session6D04-v3'
+ UUID = None  # Bound only to the actual imported native gate and fresh root admission.
+-SIGNED_SHA = 'dc119c23a9b62e644017a8abef6eb91727a8f4a1c4da0d6c879838b4a883340a'
+-SOURCE_SHA = '7bd3fe42bb3d5160d6ae18d5af52513ca87715b6c37e3a65a595502ba02be186'
++SIGNED_SHA = 'a8d953ccf97dc3bbab98b110e0e6b8a7d7f25a150ff234184aaeb41ddd038093'
++SOURCE_SHA = 'cf65748f3313d9486a39919101f592d6b98b96b436fe3b8f4ae39c3b853b5d1e'
+ COMPILER_SOURCE = '174bddee87313445c3ce16e2e27af696bbe118f5'
+ COMPILER_BINARY = 'a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7'
+-PHASE = 'qa-session6d04-recovery-control-run-03'
++PHASE = 'qa-session6d04-recovery-control-run-04'
+ SECONDS = 60
+ ENVELOPE_SECONDS = 120
+ ACTIVE_SECONDS = 80
+@@ -167,17 +167,17 @@
+     try:
+         fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+         raw = (LEDGER/'session-v2.json').read_bytes()
+-        assert hashlib.sha256(raw).hexdigest() == 'e05119b4468021f166fad3c5493b2f77cc4aeb1a875eaceba5dfd32b32160a84'
++        assert hashlib.sha256(raw).hexdigest() == 'e92725a2df5025d4077bb9bcbb97f9a2b58ab21f6b524e08bfbbc40aa33584ac'
+         session = json.loads(raw)
+-        assert session['sessionID'] == '6D04AF39-6A25-4729-A2F5-E22210403E3D' and session['leaseEpoch'] == 3
+-        assert session['claim']['batchID'] == '008BD9E2-FB64-4827-A9D5-7D6D3D1D89AC'
++        assert session['sessionID'] == '6D04AF39-6A25-4729-A2F5-E22210403E3D' and session['leaseEpoch'] == 5
++        assert session['claim']['batchID'] == '769DF9BE-507B-4580-A114-3E7D4CE7F457'
+         assert session['committed'] == [] and session['receipts'] == {}
+         with os.scandir(LEDGER) as entries: assert sorted(x.name for x in entries) == ['session-v2.json','sync.lock']
+         with os.scandir(MANAGED) as entries: assert sorted(x.name for x in entries) == ['Apple Notes']
+         with os.scandir(MANAGED/'Apple Notes') as entries: assert list(entries) == []
+         inode = os.fstat(descriptor)
+         return {'sha256':hashlib.sha256(raw).hexdigest(),'sessionID':session['sessionID'],
+-                'claimBatchID':session['claim']['batchID'],'leaseEpoch':3,'existingLockDevInode':[inode.st_dev,inode.st_ino],
++                'claimBatchID':session['claim']['batchID'],'leaseEpoch':5,'existingLockDevInode':[inode.st_dev,inode.st_ino],
+                 'managedDestinationEmpty':True,'noCreateOrProductWriteByPreflight':True}
+     finally:
+         os.close(descriptor)
+@@ -219,8 +219,8 @@
+     assert digest(IMPORT_GATE/'CURRENT-NATIVE-GRAPH.json')==admission['currentNativeGraphSHA256']
+     assert imported['graph']['sha256']==admission['currentNativeGraphSHA256']
+     assert digest(EVIDENCE/'CONSENT-DRIVER.py')==admission['driverSHA256']
+-    assert digest(CURRENT_PARTIAL/'PHYSICAL-CLOSURE.json')=='2070e8b12618f5ca67f58fd14ff39dbf2a9c9a27b829bb253f2afdc5917debfe'
+-    assert digest(CURRENT_PARTIAL/'LOCKED-DURABLE-RECONCILIATION.json')=='700c9faf2dbdcb9daf278f7e7ad32bbf32d8ec156f36c34a77c170822029aa9d'
++    assert digest(CURRENT_PARTIAL/'PHYSICAL-CLOSURE.json')=='2648828b7519006a3f79d1ae323be035bec5a77ca71718bf3fac3230c64966bf'
++    assert digest(CURRENT_PARTIAL/'LOCKED-DURABLE-RECONCILIATION.json')=='144361eb227ad816294b4bfcb7307a79f9c6715bde64aba8425d276d49c22edb'
+     assert admission['phase']==PHASE and admission['authorizedByRoot'] is True
+     assert admission['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+     assert admission['maxSeconds']==SECONDS and admission['maxActiveSeconds']==ACTIVE_SECONDS
+@@ -236,9 +236,9 @@
+     for name in ['APP-LAUNCH-INTENT.json','ONE-RUN-INTENT.json','RUN-PROCESS.json','RUN-RESULT.json',
+                  'CLI-OUTPUT.txt','CLI-OUTPUT-RETAINED.txt','RUN-STDOUT.txt','RUN-STDERR.txt']:
+         assert not (EVIDENCE/name).exists(),name
+-    assert digest(CONTROL/'Notebook-QA-edd324e7-recover-session6D04-v2.shortcut')==SIGNED_SHA
+-    assert digest(CONTROL/'Notebook-QA-edd324e7-recover-session6D04-v2.cherri')==SOURCE_SHA
+-    assert digest(CONTROL/'Notebook-QA-edd324e7-recover-session6D04-v2.unsigned.shortcut')=='b3692a64a1d9c289c7d44d98359882c00903e56411b8b5fbab5a5c9ded88e15e'
++    assert digest(CONTROL/'Notebook-QA-edd324e7-recover-session6D04-v3.shortcut')==SIGNED_SHA
++    assert digest(CONTROL/'Notebook-QA-edd324e7-recover-session6D04-v3.cherri')==SOURCE_SHA
++    assert digest(CONTROL/'Notebook-QA-edd324e7-recover-session6D04-v3.unsigned.shortcut')=='d258b90109c8cab54a4d4d31ba8627cf1705f0fcece5675e7ccaa59178b82b9f'
+     info=plistlib.loads((APP/'Contents/Info.plist').read_bytes())
+     assert info['CFBundleIdentifier']==BID and info['CFBundleVersion']=='2026121001'
+     assert digest(APP/'Contents/MacOS/Notebook')=='e57534a6e9a1fd75fcddb80a08e1ea28781008698ece1322451d5148a0a0eb4b'
+@@ -298,7 +298,7 @@
+         require_exact_partial_state()
+         save('ONE-RUN-INTENT.json',{'atUTC':now(),'argv':argv,'nativeUUID':UUID,'maximumInvocations':1,
+             'maximumRecoveryControls':1,'maximumBatches':0,'nativeSeconds':SECONDS,'activeWorkSeconds':ACTIVE_SECONDS,'wholeSeconds':ENVELOPE_SECONDS,
+-            'sourceScope':before_scope,'appPID':app_pid,'expectedWrites':'Original SDK fences exact existing session epoch1 to2, retires claim56B3, preserves manifest/data/destination; no import/ACK',
++            'sourceScope':before_scope,'appPID':app_pid,'expectedWrites':'Original SDK fences exact existing session epoch5 to6, retires claim769DF9BE, preserves batch3/manifest/data/destination; no import/ACK',
+             'noNotesWrite':True,'noProductionWorkflowOrOutbox':True,'noAutomaticRetry':True})
+         with (EVIDENCE/'RUN-STDOUT.txt').open('xb') as stdout,(EVIDENCE/'RUN-STDERR.txt').open('xb') as stderr:
+             native_started=time.monotonic()
+--- actual-v2-run03/RECOVERY-CONTROL-CONSENT-DRIVER.py
++++ qualified-v3-run04/RECOVERY-CONTROL-CONSENT-DRIVER.py
+@@ -1,9 +1,9 @@
+ import pathlib,json,hashlib,datetime,time,subprocess,os,signal,plistlib,collections
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-session6d04-recovery-control-run-03'
++E=B/'notes-evidence/qa-session6d04-recovery-control-run-04'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+-NAME='Notebook-QA-edd324e7-recover-session6D04-v2'
+-IMPORT_GATE=B/'notes-evidence/qa-session6d04-recovery-control-v2-completion01'
++NAME='Notebook-QA-edd324e7-recover-session6D04-v3'
++IMPORT_GATE=B/'notes-evidence/qa-session6d04-recovery-control-v3-import01'
+ UUID=json.loads((IMPORT_GATE/'IMPORT-QUALIFIED.json').read_text())['nativeShortcut']['id']
+ PRE=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+ r=json.loads((E/'RUN-PROCESS.json').read_text())
+@@ -20,7 +20,7 @@
+ fresh=json.loads((E/'FRESH-ADMISSION-SCOPE.json').read_text())
+ assert fresh['nativeShortcut']==[{'id':UUID,'name':NAME,'actionCount':3}]
+ admission=fresh['admission']
+-assert admission['phase']=='qa-session6d04-recovery-control-run-03' and admission['exclusiveNativeRunCustody'] is True
++assert admission['phase']=='qa-session6d04-recovery-control-run-04' and admission['exclusiveNativeRunCustody'] is True
+ assert admission['appSourceSHA']=='f0b1de974750e5430bdfc747a3568e60aaba4f57'
+ graph=IMPORT_GATE/'CURRENT-NATIVE-GRAPH.json'
+ assert hashlib.sha256(graph.read_bytes()).hexdigest()==admission['currentNativeGraphSHA256']
+@@ -52,7 +52,7 @@
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+ assert info['CFBundleIdentifier']=='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0' and info['CFBundleVersion']=='2026121001'
+ baseline=json.loads((E/'PRE-NATIVE-PRIVACY-BASELINE.json').read_text())
+-assert baseline['phase']=='qa-session6d04-recovery-control-run-03' and baseline['nativeUUID']==UUID
++assert baseline['phase']=='qa-session6d04-recovery-control-run-04' and baseline['nativeUUID']==UUID
+ assert baseline['controllerPID']==r['controllerPID'] and baseline['controllerPGID']==r['controllerPGID']
+ assert baseline['admissionSHA256']==hashlib.sha256((E/'PHASE-ADMISSION.json').read_bytes()).hexdigest()
+ assert baseline['privacyWindows']==[] and baseline['noPreexistingPrivacy'] is True
