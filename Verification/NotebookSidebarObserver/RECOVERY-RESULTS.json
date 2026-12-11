@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "at": "2026-12-11T01:51:23.447346+00:00",
+  "at": "2026-12-11T02:12:13.677368+00:00",
   "conversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
   "workerAgent": "agent-b9056924491c4923bd4bce8bb5423d1d",
   "productionSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
@@ -117,6 +117,44 @@
       "copiedPayloadMismatches": [],
       "fullAppMembersExactAfter": true,
       "nativeAcceptanceClaim": false
+    },
+    {
+      "host": "Mac1",
+      "attempt": "native-01",
+      "terminalPath": "/mnt/development/projects/evidence/notebook-sidebar-recovery-5d1c1ec6/mac1-observation-01/mac1-dispatch-01/ROOT-TERMINAL.json",
+      "terminalSHA256": "6d9b10f9508a24313bfa475cf4e79bee4a4049efab2825009c14e7502c89cc23",
+      "resultPath": "/mnt/development/projects/evidence/notebook-sidebar-recovery-5d1c1ec6/mac1-observation-01/attempt-01/RESULT.json",
+      "resultSHA256": "de9ec5f2dd75b59083c0de1914039621f5886191d192bbb0352bbbb2a76e6ee5",
+      "independentClosureSHA256": "43ecdee4962a6ce9bbaf3e420c4566ba5f34ca0d820e9e778970c2acec6f290d",
+      "appPID": 84400,
+      "controllerPID": 83912,
+      "startedAt": "2026-12-11T02:03:54.720597+00:00",
+      "endedAt": "2026-12-11T02:04:21.795412+00:00",
+      "actionsDispatched": [],
+      "captures": [],
+      "observerExecuted": true,
+      "resourceAbort": {
+        "at": "2026-12-11T02:04:10.373054+00:00",
+        "freeDiskBytes": 8947286016,
+        "availableRAMBytes": 6871947673,
+        "memoryPressure": 1,
+        "ownRSSBytes": 226164736,
+        "ownPIDs": [
+          83912,
+          84400,
+          84813,
+          84815,
+          84826
+        ],
+        "foreignUITestPIDs": []
+      },
+      "error": "RuntimeError('FINITE_SIDEBAR_OBSERVATION_DEADLINE')",
+      "ownAppPhysicallyClosed": true,
+      "ownedControllerChildGroupMembersAfter": [],
+      "sourcePayloadMismatches": [],
+      "copiedPayloadMismatches": [],
+      "fullAppMembersExactAfter": true,
+      "nativeAcceptanceClaim": false
     }
   ],
   "nativeGapAcceptance": false,
@@ -131,7 +169,7 @@
     "sourceFixtureArchiveSHA256": "7048900ab7fa9492e29248f391ebdaf1789a36f00591fbb6cc0fbc7802520529",
     "nativeAcceptance": false
   },
-  "mac1NativeState": "NOT_RUN",
+  "mac1NativeState": "OBSERVATION_FAILED_PREINPUT_RESOURCE_ABORT_PHYSICALLY_CLOSED",
   "archive01and02": {
     "uri": "dev_archive_crypt:evidence/Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/Sidebar-Observations-01-02/SIDEBAR-NATIVE-OBSERVATIONS-01-02.tar.gz",
     "sha256": "bfb3282919fe756348b83f4da58f12c548132eaf3a0adac1f7fca9111f78ea36",
@@ -143,12 +181,26 @@
     "path": "/mnt/development/projects/evidence/notebook-sidebar-recovery-5d1c1ec6/SIDEBAR-NATIVE-OBSERVATION-03.tar.gz",
     "sha256": "2cff8bc6a0d87ea7dd4208212d3694da2feb0eec9c7d74570b58d98e2f68d330",
     "bytes": 92160,
-    "macOriginalAndGcpMirrorRetained": true
+    "macOriginalAndGcpMirrorRetained": true,
+    "uri": "dev_archive_crypt:evidence/Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/Sidebar-Observation-03/SIDEBAR-NATIVE-OBSERVATION-03.tar.gz",
+    "verifiedFreshRestore": true,
+    "putControllerTimeoutSeconds": 50,
+    "noRepeatPut": true,
+    "reconciliationSHA256": "aa5439b5ffc7935a05249928c09a49b2b8f16d40b9823caaf55fcb7416d7f1a3"
   },
   "historicalFocusDiff": {
     "path": "/mnt/development/projects/evidence/notebook-sidebar-recovery-5d1c1ec6/FOCUS-RECOVERY-EXACT.diff",
     "sha256": "99c34dbcc58bc1f83b8e097aa3c4f95bf70704aa720078885cb00567442187a7",
     "archiveCopy": "SIDEBAR-NATIVE-OBSERVATION-03.tar.gz / runner/FOCUS-RECOVERY.diff",
     "reason": "Preserve exact unified-diff context spaces in evidence; current source and tested guards committed directly."
-  }
+  },
+  "archiveMac1_01": {
+    "uri": "dev_archive_crypt:evidence/Notebook/conv-5d1c1ec613fe40c59493eafc1452cfdb/Sidebar-Mac1-Observation-01/SIDEBAR-MAC1-OBSERVATION-01.tar.gz",
+    "sha256": "78aa38f4fbf834dd24d2c63370c86dcff376ddc4990c1cdd57ea99dd34ea1ff2",
+    "bytes": 143360,
+    "verifiedPut": true,
+    "verifiedFreshRestore": true,
+    "receiptSHA256": "3914a090c437a745bf3062735b012040b55ecdd2cf456858ef0f7dab9e0dc455"
+  },
+  "nextNativeCondition": "Actual physical closure and owner release of PRO02 Mac1 BFT83042/xcode83077, then fresh joint capacity and explicit current GUI custody before another heavy successor. No same-floor admission-only retry."
 }
