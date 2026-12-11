@@ -1,0 +1,39 @@
+{
+  "phase": "qa-session6d04-recovery-control-run-01",
+  "status": "SOURCE_PREPARED_NOT_STAGED_NOT_RUN",
+  "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "runnerSHA256": "5e94a73ddd2f72e56a48fdaebc3e927a38351071287676f8ed03edc7c928f8e8",
+  "driverSHA256": "fd8feb14726857d58c1e29f2728dfa4b3dec4fd5681390c01782ecc96a31c5bf",
+  "runnerOriginSHA256": "d76bda0b61c066f8acb780e191be18eb8b7741386a741042c151fa94256b9146",
+  "driverTransitionOriginSHA256": "325b3c62c59e7747ad1caef9466f8366c9917a41b471ca1f25e72ae83ee90620",
+  "runtimePlanAlias": "PLAN-02.json",
+  "nativeName": "Notebook-QA-edd324e7-recover-session6D04-v1",
+  "nativeUUID": "E7094509-000B-42E6-AA3D-25841C363A30",
+  "requiredImportGate": "Current native3-action graph plus independent physical import closure, each SHA bound by root admission",
+  "controlPayload": {
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "leaseEpoch": 1,
+    "confirmedPreviousRunEnded": true
+  },
+  "originalBounds": {
+    "nativeSeconds": 60,
+    "activeSeconds": 80,
+    "closureReserveSeconds": 40,
+    "wholeSeconds": 120,
+    "maxNewDiskBytes": 134217728,
+    "maxRSSBytes": 1073741824,
+    "outputCapBytes": 524288
+  },
+  "before": "Exact unchanged session bytes8c0bc78d under existing lock, same managed destination/configurationcf70, no files/receipts/committed items; no prior control intent/output/result",
+  "expectedAfter": "Same session/manifest/receipts/committed and destination; epoch2, claim absent, waitingNext, progress canResume; no import or ACK",
+  "permissionHandling": "Exact current control run-actions prompt may receive ordinary Allow; unknown full AX/image requires semantic review. At most3 distinct ordinary permissions, no duplicate or Always Allow. Original60-second native deadline.",
+  "noAutomaticSuccessor": true,
+  "timeoutProtocol": "No replay. External physical closure, native lifecycle if needed, and existing-lock reconciliation must decide whether original SDK fence applied. Only separately admitted manual175 may proceed after exact state known.",
+  "diagnosticCorrection": "Preserve any controller exception traceback without suppressing errors or increasing bounds; previously recorded04 PermissionError exact operation remains unknown.",
+  "boundImportPhase": "qa-session6d04-recovery-control-import02-copy01",
+  "namespaceOnlyRebind": "Only imported-native NAME line and actual qualified IMPORT_GATE path change in runner/driver. All control payload literals, lifecycle, guards, time/resource caps and app/source identities remain exact. Both inverse replacements equal the retained prior sources.",
+  "controlQualificationSHA256": "bd0b33909f9bebf74160b598130da79dad1a67ecb9c73606581114806c6dbfa7",
+  "currentNativeGraphSHA256": "315d862f913e16a43b26559fa4021054743581e229b627aa664b27c47aca9a6e",
+  "importPhysicalClosureSHA256": "b7c93d17266fc4e14f6ec0161f9429c27aed598b55c85c85b2357690a5221529",
+  "expectedBatchNumberAfterRecovery": 1
+}
