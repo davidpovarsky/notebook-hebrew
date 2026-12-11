@@ -107,7 +107,7 @@ For ordinary child unmount, the host uses its existing dirty/pending navigation 
 
 ## Manifest and dependency ownership
 
-Package.swift remains byte-identical to the original consumer. It requires the explicit absolute `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` and the original local Modules/UnifiedDocumentsSDK, PinkhaAnyEngine and PinkhaAnyHost; NotebookKit remains the original sibling package. Swift tools6.0 and the Notebook macOS/iOS27 floor remain unchanged.
+At the accepted native21 source74a7d49, Package.swift required the explicit absolute `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` and the original local Modules/UnifiedDocumentsSDK, PinkhaAnyEngine and PinkhaAnyHost. The current manifest gained a default pinned `Vendor/UnifiedDocuments` checkout path at0aec7c4e9656e2a9393de6df77b0bdc9903b493a; the explicit original-root override remains supported. NotebookKit remains the original sibling package, with the same Swift tools6.0 and macOS/iOS27 floor. This later source-routing change does not retag native21 as current full native-host graph acceptance. File existence is not a producer permission or lifetime grant. The three consumer production files and four test/fixture files remain byte-identical to native21; see the [source and acceptance reconciliation](../../Documentation/Validation/Editor-Acceptance-20261211/README.md).
 
 Recovery b1f04d9 restored the following historical Package.resolved. It was subsequently superseded by generated lock 8946369 after the original resolver reconciled b849 with current NotebookKit. The current seven pins, exact command and preserved resolve attempts are in [the native gate report](NativeGate-20261209.md).
 

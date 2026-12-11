@@ -1,0 +1,81 @@
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift
+index e8aa72a..0961b86 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift
+@@ -207,6 +207,12 @@ extension EditorController: NSTextViewDelegate, NSTextFieldDelegate {
+     /// in the order they were made (`Workspace+Undo`), which stay. The text's are also taken from the window it was
+     /// last changed in, should the text view be out of that window now.
+     func forgetTextUndo() {
++        if let sessionUndoManager {
++            // A different document starts fresh within this SDK owner only, including its title.
++            // Neither another pane nor unrelated window/file actions use this manager.
++            sessionUndoManager.removeAllActions()
++            return
++        }
+         for manager in [textView.undoManager, textUndoManager].compactMap({ $0 }) {
+             manager.removeAllActions(withTarget: storage)
+             manager.removeAllActions(withTarget: textView)
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift
+index fe89889..d602992 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift
+@@ -114,6 +114,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
+     public let scrollView = NSScrollView()
+     /// The undo manager the text was last changed in: the window's, which keeps the changes to files too.
+     weak var textUndoManager: UndoManager?
++    /// SDK sessions retain their own native history across host replacement and reattachment.
++    /// Ordinary Notebook controllers leave this nil and keep the original window/file history.
++    var sessionUndoManager: UndoManager?
+     /// The picture being dragged with the mouse, until the drag is over.
+     var objectDrag: ObjectDrag?
+     #endif
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift b/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift
+index 2786edf..7fe9614 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift
+@@ -7,6 +7,8 @@ import AppKit
+ final class MarkdownTextView: NSTextView {
+     weak var controller: EditorController?
+ 
++    override var undoManager: UndoManager? { controller?.sessionUndoManager ?? super.undoManager }
++
+     /// Admit native Undo before AppKit opens the replay group. Its original manager and registrations stay intact.
+     @objc func undo(_ sender: Any?) {
+         guard let manager = undoManager else { return }
+@@ -474,6 +476,8 @@ private final class TitleFieldCell: NSTextFieldCell {
+ final class TitleFieldEditor: NSTextView {
+     private var controller: EditorController? { ((delegate as? NSView)?.superview as? MarkdownTextView)?.controller }
+ 
++    override var undoManager: UndoManager? { controller?.sessionUndoManager ?? super.undoManager }
++
+     override func paste(_ sender: Any?) {
+         if !pasteInTitle() { super.paste(sender) }
+     }
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift
+index dbab3a5..52ff284 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift
+@@ -120,6 +120,9 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         self.onEvent = onEvent
+         controller = EditorController()
+         super.init()
++        #if os(macOS)
++        controller.sessionUndoManager = UndoManager()
++        #endif
+         controller.delegate = self
+         applyConfiguration()
+     }
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift
+index 10bb52d..8e48477 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift
+@@ -13,6 +13,9 @@ public struct NotebookEditorView: View {
+ 
+     public var body: some View {
+         nativeEditor
++            // The native representables retain their original controller for their lifetime.
++            // Replacing an authority at the same SwiftUI position must replace that host too.
++            .id(ObjectIdentifier(session))
+             .allowsHitTesting(!session.hasPendingRecovery && !session.isClosedForRecovery
+                               && !session.isEditingAuthorityRevoked && !session.isDraftCheckpointFrozen)
+             .toolbar {

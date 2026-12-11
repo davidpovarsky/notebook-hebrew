@@ -1,0 +1,251 @@
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift
+index f990ab3..f38b2c4 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift
+@@ -68,6 +68,12 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+     public private(set) var pendingRecoveryHandoff: NotebookEditorRecoveryHandoff?
+     public private(set) var recoveryAcknowledgement: NotebookEditorRecoveryAcknowledgement?
+     public private(set) var isClosedForRecovery = false
++    /// Terminal admission/publication fence for the original host's retired authority.
++    /// The host still owns cancellation, joining tasks and the native workspace drain.
++    public private(set) var isEditingAuthorityRevoked = false
++    /// A validated durable response returned after revocation. This is historical evidence,
++    /// never a current editing baseline or permission to retry under a replacement owner.
++    public private(set) var acknowledgedAfterRevocation: NotebookEditorDocument?
+     public private(set) var isBusy = false
+     public private(set) var hasUnacknowledgedSave = false
+     public private(set) var draftTitle = ""
+@@ -117,7 +123,9 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         guard let document else { return false }
+         return hasUnacknowledgedSave || !Self.exactText(controller.text, document.source) || !Self.exactText(currentTitle, document.title)
+     }
+-    private var permitsHostCallbacks: Bool { hasEditingContext && !hasPendingRecovery && !isClosedForRecovery }
++    private var permitsHostCallbacks: Bool {
++        hasEditingContext && !hasPendingRecovery && !isClosedForRecovery && !isEditingAuthorityRevoked
++    }
+     private var editingCapabilities: NotebookEditorCapabilities {
+         document?.capabilities ?? draft?.capabilities ?? .readOnly
+     }
+@@ -130,7 +138,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         editingCapabilities.contains(.editTitle) ? controller.titleText : draftTitle
+     }
+     public var canSave: Bool {
+-        hasEditingContext && !isBusy && !configuration.isReadOnly && !hasPendingRecovery
++        hasEditingContext && !isBusy && !configuration.isReadOnly && !hasPendingRecovery && !isEditingAuthorityRevoked
+             && !isClosedForRecovery && (pendingCreation == nil || pendingCreation?.draft != nil)
+             && hasUnsavedChanges
+     }
+@@ -148,6 +156,18 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         return pendingCreation?.request
+     }
+ 
++    /// Called synchronously by the ORIGINAL owner's revoke callback before its native drain.
++    /// This freezes the existing editor and fences future/late callbacks without discarding
++    /// the draft, pending operation, undo history or original provider's recovery evidence.
++    /// It does not cancel or drain work, close the native owner, save, or imply rollback.
++    /// A retired session cannot be reactivated; retain it until the host's recovery is durable.
++    public func revokeEditingAuthority() {
++        guard !isEditingAuthorityRevoked else { return }
++        isEditingAuthorityRevoked = true
++        controller.updateAssetBaseURL(nil)
++        applyConfiguration()
++    }
++
+     /// Opens selected text in the original editor without creating a saved document or revision.
+     public func beginDraft(_ draft: NotebookEditorDraft,
+                            discardingUnsavedChanges: Bool = false) throws {
+@@ -168,7 +188,11 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+     /// A read-only capture is permitted while creation awaits. The host must retain later captures
+     /// before disposing of the view; the SDK does not create another draft journal.
+     public func capturePendingCreationRecovery() throws -> NotebookEditorPendingCreationRecovery {
+-        try requireActiveAuthority()
++        // Explicit in-memory recovery must remain possible after forced owner revocation.
++        // It performs no provider access and cannot restore the retired editing authority.
++        guard !applyingDocument else { throw NotebookEditorError.busy }
++        guard !isClosedForRecovery else { throw NotebookEditorError.closedForRecovery }
++        guard !hasPendingRecovery else { throw NotebookEditorError.recoveryRequired }
+         guard let pending = pendingCreation, pending.uncertain, let reserved = pending.draft else {
+             throw NotebookEditorError.unresolvedCreation
+         }
+@@ -221,6 +245,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         guard Self.exactText(loaded.documentID, documentID), !loaded.projectionID.isEmpty, !loaded.revision.isEmpty else {
+             throw NotebookEditorError.invalidStorageResponse
+         }
++        try requirePublicationAuthority()
+         install(loaded)
+     }
+ 
+@@ -266,9 +291,10 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+                   !created.revision.isEmpty, created.syntax == request.syntax else {
+                 throw NotebookEditorError.invalidStorageResponse
+             }
++            try requirePublicationAuthority(acknowledged: created)
+             install(created)
+         } catch {
+-            if error is NotebookEditorStorageError && !preservingUnknownOutcome {
++            if error is NotebookEditorStorageError && !preservingUnknownOutcome && !isEditingAuthorityRevoked {
+                 pendingCreation?.uncertain = false
+                 hasUnacknowledgedCreation = false
+             }
+@@ -313,6 +339,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+                   Self.exactText(saved.title, request.changes.title ?? request.baseline.title) else {
+                 throw NotebookEditorError.invalidStorageResponse
+             }
++            try requirePublicationAuthority(acknowledged: saved)
+             let latestTitle = currentTitle
+             document = saved
+             pendingSave = nil
+@@ -326,7 +353,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         } catch {
+             // A first-attempt pre-dispatch refusal may release the operation. A retry refusal
+             // cannot retract an earlier possible commit; keep its original UUID and baseline.
+-            if error is NotebookEditorStorageError && !preservingUnknownOutcome {
++            if error is NotebookEditorStorageError && !preservingUnknownOutcome && !isEditingAuthorityRevoked {
+                 pendingSave = nil
+                 hasUnacknowledgedSave = false
+             }
+@@ -360,6 +387,8 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+                                   operationID: draft.operationID))
+         }
+         do {
++            // The synchronous draftStarted callback may have retired the host.
++            try requirePublicationAuthority()
+             let created = try await storage.create(request: pending.request)
+             guard Self.exactText(created.documentID, draft.documentID),
+                   !created.projectionID.isEmpty, !created.revision.isEmpty,
+@@ -368,16 +397,19 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+                   Self.exactText(created.title, pending.request.title) else {
+                 throw NotebookEditorError.invalidStorageResponse
+             }
++            try requirePublicationAuthority(acknowledged: created)
+             adoptCreatedBaseline(created)
+             onEvent?(.documentChanged(documentID: created.documentID,
+                 projectionID: created.projectionID, revision: created.revision))
++            // A host callback may revoke synchronously; never emit a second late event.
++            try requirePublicationAuthority(acknowledged: created)
+             onEvent?(.saved(documentID: created.documentID, revision: created.revision,
+                            hasFurtherEdits: hasUnsavedChanges))
+             return created
+         } catch {
+             // Keep the immutable request even on a definitive refusal. Correction requires an
+             // explicit safe discard/new host reservation, never changed bytes under the same UUID.
+-            if error is NotebookEditorStorageError && !preservingUnknownOutcome {
++            if error is NotebookEditorStorageError && !preservingUnknownOutcome && !isEditingAuthorityRevoked {
+                 pendingCreation?.uncertain = false
+                 hasUnacknowledgedCreation = false
+             }
+@@ -462,8 +494,10 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         controller.updateAssetBaseURL(nil)
+         editGeneration += 1
+         applyConfiguration()
+-        onEvent?(.ownershipRetired(documentID: documentID, projectionID: projectionID,
+-                                   operationID: operationID))
++        if !isEditingAuthorityRevoked {
++            onEvent?(.ownershipRetired(documentID: documentID, projectionID: projectionID,
++                                       operationID: operationID))
++        }
+     }
+ 
+     /// Transfers recovery durably through the host's original authority. Failure retains the same
+@@ -513,8 +547,10 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         hasUnacknowledgedSave = false
+         hasUnacknowledgedCreation = false
+         applyConfiguration()
+-        onEvent?(.recoveryHandedOff(documentID: commit.documentID, projectionID: commit.projectionID,
+-                                    operationID: commit.operationID, handoffID: handoff.handoffID))
++        if !isEditingAuthorityRevoked {
++            onEvent?(.recoveryHandedOff(documentID: commit.documentID, projectionID: commit.projectionID,
++                                        operationID: commit.operationID, handoffID: handoff.handoffID))
++        }
+         return acknowledgement
+     }
+ 
+@@ -609,7 +645,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+     public func perform(_ command: FormatCommand) {
+         guard !applyingDocument, hasEditingContext, editingCapabilities.contains(.editSource),
+               !controller.isReadOnly, !configuration.isReadOnly, !isLoadingDocument,
+-              !hasPendingRecovery, !isClosedForRecovery,
++              !hasPendingRecovery, !isClosedForRecovery, !isEditingAuthorityRevoked,
+               configuration.supportedCommands.contains(command) else { return }
+         controller.beginEditing(then: command)
+     }
+@@ -633,7 +669,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+     /// belonging to this exact document projection and keeps its original instance identity.
+     @discardableResult
+     public func activateEmbeddedContent(_ reference: NotebookEditorEmbeddedContentReference) -> Bool {
+-        guard !hasPendingRecovery, !isClosedForRecovery,
++        guard !hasPendingRecovery, !isClosedForRecovery, !isEditingAuthorityRevoked,
+               let document, Self.exactText(document.documentID, reference.documentID),
+               Self.exactText(document.projectionID, reference.projectionID),
+               !reference.instanceID.isEmpty else { return false }
+@@ -651,9 +687,17 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+     private func requireActiveAuthority() throws {
+         guard !applyingDocument else { throw NotebookEditorError.busy }
+         guard !isClosedForRecovery else { throw NotebookEditorError.closedForRecovery }
++        guard !isEditingAuthorityRevoked else { throw NotebookEditorError.editingAuthorityRevoked }
+         guard !hasPendingRecovery else { throw NotebookEditorError.recoveryRequired }
+     }
+ 
++    private func requirePublicationAuthority(acknowledged: NotebookEditorDocument? = nil) throws {
++        guard !isEditingAuthorityRevoked else {
++            if let acknowledged { acknowledgedAfterRevocation = acknowledged }
++            throw NotebookEditorError.editingAuthorityRevoked
++        }
++    }
++
+     private func prepareToOpen(discardingUnsavedChanges: Bool) throws {
+         try requireActiveAuthority()
+         guard !isBusy else { throw NotebookEditorError.busy }
+@@ -704,7 +748,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+     }
+ 
+     private func applyConfiguration() {
+-        let frozen = isLoadingDocument || hasPendingRecovery || isClosedForRecovery
++        let frozen = isLoadingDocument || hasPendingRecovery || isClosedForRecovery || isEditingAuthorityRevoked
+             || (pendingCreation?.uncertain == true && pendingCreation?.draft == nil)
+         controller.isReadOnly = configuration.isReadOnly || frozen || !hasEditingContext
+             || !editingCapabilities.contains(.editSource)
+@@ -727,21 +771,21 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         onEvent?(.edited(documentID: identity.documentID, projectionID: identity.projectionID))
+     }
+     public func editorTitleDidChange(_ editor: EditorController) {
+-        guard !applyingDocument, let identity = editingIdentity, controller.allowsTitleEditing,
++        guard !applyingDocument, permitsHostCallbacks, let identity = editingIdentity, controller.allowsTitleEditing,
+               !configuration.isReadOnly else { return }
+         draftTitle = editor.titleText
+         editGeneration += 1
+         onEvent?(.edited(documentID: identity.documentID, projectionID: identity.projectionID))
+     }
+     public func editorSelectionDidChange(_ editor: EditorController) {
+-        guard !applyingDocument else { return }
++        guard !applyingDocument, !isEditingAuthorityRevoked else { return }
+         let range = editor.sourceSelection
+         guard range != selectedRange else { return }
+         selectedRange = range
+         if permitsHostCallbacks { onEvent?(.selectionChanged(range)) }
+     }
+     public func editor(_ editor: EditorController, commitTitle title: String) {
+-        guard !applyingDocument, let identity = editingIdentity, controller.allowsTitleEditing,
++        guard !applyingDocument, permitsHostCallbacks, let identity = editingIdentity, controller.allowsTitleEditing,
+               !configuration.isReadOnly else { return }
+         guard !Self.exactText(draftTitle, title) else { return }
+         draftTitle = title
+@@ -775,7 +819,7 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         if permitsHostCallbacks { onEvent?(.showTodoReminder(line: line, part: part)) }
+     }
+     public func editor(_ editor: EditorController, mayWriteIn folder: URL) -> Bool {
+-        guard !configuration.isReadOnly, !hasPendingRecovery, !isClosedForRecovery,
++        guard !configuration.isReadOnly, !hasPendingRecovery, !isClosedForRecovery, !isEditingAuthorityRevoked,
+               document?.capabilities.contains([.editSource, .importAttachments]) == true,
+               document?.assetBaseURL?.standardizedFileURL == folder.standardizedFileURL else { return false }
+         return mayWriteAssets?(folder) == true
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift
+index 43ad058..272fc93 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift
+@@ -118,4 +118,5 @@ public enum NotebookEditorError: Error, Equatable {
+     case invalidRecoveryHandoff
+     case recoveryDraftChanged
+     case closedForRecovery
++    case editingAuthorityRevoked
+ }
