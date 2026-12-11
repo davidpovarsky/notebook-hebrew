@@ -1,0 +1,458 @@
+--- continuation02/RUNNER.py
++++ continuation03/RUNNER.py
+@@ -3,7 +3,7 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-s07-saved-copy-continuation-02'
++E=B/'notes-evidence/qa-s07-saved-copy-continuation-03'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+@@ -52,7 +52,7 @@
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-s07-saved-copy-continuation-02' and admission['authorizedByRoot'] is True
++assert admission['phase']=='qa-s07-saved-copy-continuation-03' and admission['authorizedByRoot'] is True
+ assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+@@ -66,7 +66,7 @@
+ assert type(pref['AppleNotesSync.configuration.v1']) is bytes
+ configuration=json.loads(pref['AppleNotesSync.configuration.v1'])
+ assert configuration['identifier']=='edd324e7-2d29-453a-8f02-740d0aff92e7' and configuration['automatically'] is False
+-assert pref['AppleNotesSync.direction.v2']=='importOnly'
++assert pref['AppleNotesSync.direction.v2']=='both'
+ assert type(pref['AppleNotesSync.batchSize.v2']) is int and pref['AppleNotesSync.batchSize.v2']==1
+ assert not running()
+ plan=json.loads((E/'UI-PLAN.json').read_text())
+@@ -152,5 +152,5 @@
+  try:
+   notesAfter=preserved_notes();save('AFTER-NOTES-PRESERVATION.json',notesAfter)
+  except Exception as ex:notesPreservationError=repr(ex)
+- save('PHASE-RESULT.json',{'atUTC':now(),'reason':reason,'appPID':pid,'closureTargetPID':closePID,'appAbsent':absent,'closureError':closureError,'actualQAApplications':finalApps,'elapsedSeconds':round(time.monotonic()-start,3),'maxMeasuredAppAndControllerRSSBytes':max((x['measuredAppAndControllerRSSBytes'] for x in observations),default=0),'measurementScope':'Only app and controller sampled; transient helpers covered by separate64MiB forecast, not measured aggregate','phaseRSSForecastBytes':1073741824,'maxObservedOwnStateGrowthBytes':max((x['ownStateGrowthBytes'] for x in observations),default=0),'noShortcutRun':True,'noAppIntentCall':True,'noManualRegistryOrCacheMutation':True,'normalOpenMayUpdateOSRegistration':True,'physicalIndependentClosureStillRequired':True,'resourceReleaseClaim':False,'notesPreservationError':notesPreservationError,'notesPreserved':notesAfter is not None,'uiAcceptance':'EXTERNAL: actual normal UI new-note creation, direction selection and single queue receipt required; no Apple Notes native send or ACK claim.', 'permittedStateDelta':'One original UI enqueue plus direction both; completed session, all existing receipt maps and8managed files remain exact.'})
++ save('PHASE-RESULT.json',{'atUTC':now(),'reason':reason,'appPID':pid,'closureTargetPID':closePID,'appAbsent':absent,'closureError':closureError,'actualQAApplications':finalApps,'elapsedSeconds':round(time.monotonic()-start,3),'maxMeasuredAppAndControllerRSSBytes':max((x['measuredAppAndControllerRSSBytes'] for x in observations),default=0),'measurementScope':'Only app and controller sampled; transient helpers covered by separate64MiB forecast, not measured aggregate','phaseRSSForecastBytes':1073741824,'maxObservedOwnStateGrowthBytes':max((x['ownStateGrowthBytes'] for x in observations),default=0),'noShortcutRun':True,'noAppIntentCall':True,'noManualRegistryOrCacheMutation':True,'normalOpenMayUpdateOSRegistration':True,'physicalIndependentClosureStillRequired':True,'resourceReleaseClaim':False,'notesPreservationError':notesPreservationError,'notesPreserved':notesAfter is not None,'uiAcceptance':'EXTERNAL: actual same saved note, original File menu and single queue receipt required; direction both already persisted; no Apple Notes native send or ACK claim.', 'permittedStateDelta':'One original UI enqueue only; existing direction both, completed session, all existing receipt maps and8managed files remain exact.'})
+ print(json.dumps({'appPID':pid,'appAbsent':absent,'reason':reason,'evidence':str(E)}))
+--- continuation02/OBSERVE-OWN-UI.py
++++ continuation03/OBSERVE-OWN-UI.py
+@@ -1,7 +1,7 @@
+ # Existing trusted NativeAX/CG observation recipe, bound to one normal QA UI phase.
+ import pathlib,json,hashlib,datetime,time,os,subprocess,signal
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-saved-copy-continuation-02',)
++assert E.name in ('qa-s07-saved-copy-continuation-03',)
+ P=json.loads((E/'UI-PLAN.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ ad=json.loads((E/'PHASE-ADMISSION.json').read_text())
+ assert ad['phase']==E.name and ad['exclusiveNativeGUI'] is True and ad['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+--- continuation02/UI-CALL.py
++++ continuation03/UI-CALL.py
+@@ -1,11 +1,11 @@
+ # Finite trusted in-process call wrapper; records custody even if observation/input refuses.
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-saved-copy-continuation-02',)
++assert E.name in ('qa-s07-saved-copy-continuation-03',)
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'6a710df775aa70d34de27702abef0daeef49edfb789e752117dfc0e6534e0318','UI-INPUT.py':'8711019fdc2950cb36b89d4edc5d3be733bf120eb626a1e45844b63062277c08'}
++expected={'OBSERVE-OWN-UI.py':'3be2105026441493f0a90cac54b95f8f60880795c89f678339e6882f268517f0','UI-INPUT.py':'9bee313e98cd22333f6f491ba20afbb82cd146a048c85c1fe7454c1b1979b97b'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- continuation02/UI-INPUT.py
++++ continuation03/UI-INPUT.py
+@@ -2,11 +2,11 @@
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='6a710df775aa70d34de27702abef0daeef49edfb789e752117dfc0e6534e0318'
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='3be2105026441493f0a90cac54b95f8f60880795c89f678339e6882f268517f0'
+ # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+-ACTIONS=('expandInbox','selectExistingNote','settings','scrollSettings','advanced','directionPicker','chooseBoth','advancedDone','closeSettings','fileMenu','appleNotesMenu','queueCopy','queuedOK')
++ACTIONS=('expandInbox','selectExistingNote','fileMenu','appleNotesMenu','queueCopy','queuedOK')
+ assert req['action']in ACTIONS
+ assert not any(json.loads(p.read_text())['request']['action']==req['action']for p in E.glob('UI-INPUT-*-INTENT.json')),'No repeated action in this finite new-note phase'
+ stateSource=E/'S07-STATE-FENCES.py'
+@@ -62,61 +62,33 @@
+  if req['action']=='expandInbox':
+   assert scope=='window' and current['role']=='AXRow' and 'Inbox'in textValues
+   assert boolean(ax,node,'AXDisclosing')is False and notes['queueOperation']is None
+-  assert notes['configuration']['direction']=='importOnly'
++  assert notes['configuration']['direction']=='both'
+  elif req['action']=='selectExistingNote':
+   assert scope=='window' and current['role']=='AXRow' and P['newNote']['title']in textValues
+   assert notes['newLocalFiles']==[P['continuation']['existingUIFile']] and notes['queueOperation']is None
+-  assert notes['configuration']['direction']=='importOnly' and boolean(ax,node,'AXSelected')is not None
+- elif req['action']=='settings':
+-  exact_new_note(True)
+-  assert req.get('path',[])==[] and scope=='window' and current['role']=='AXWindow'
+-  # Read-only persistence witness: original NoteDocument autosave interval, same phase deadline.
+-  assert notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
+-  assert not (E/'SAVED-BYTES-CHECKPOINT.json').exists()
+-  assert axleft()>2 and left()>6
+-  firstTime=datetime.datetime.now(datetime.timezone.utc).isoformat();startSaved=time.monotonic()
+-  first=dict(notes['newLocalFiles'][0]);expected={'bytes':len(P['newNote']['markdown'].encode('utf-8')),'sha256':hashlib.sha256(P['newNote']['markdown'].encode('utf-8')).hexdigest()}
+-  assert all(first[k]==v for k,v in expected.items())
+-  time.sleep(.65)
+-  again=stateNS['inspect_s07'](E,P,run)
+-  assert time.monotonic()-startSaved>=.6 and again['newLocalFiles']==notes['newLocalFiles']
+-  assert again['stateSHA256']==notes['stateSHA256']==P['protectedState']['state.json']
+-  assert again['sessionSHA256']==notes['sessionSHA256']==P['protectedState']['session-v2.json']
+-  assert again['configuration']==notes['configuration'] and again['queueOperation']is None
+-  assert ax.boolean(app,'AXFrontmost')
+-  ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+-  assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root),'Settings shortcut remains bound to the same own main window'
+-  save('SAVED-BYTES-CHECKPOINT.json',{'atUTC':now(),'phase':E.name,'appPID':PID,'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'firstReadAtUTC':firstTime,'secondReadAtUTC':again['atUTC'],'elapsedBetweenReadsSeconds':time.monotonic()-startSaved,'minimumOriginalAutosaveIntervalSeconds':.6,'samples':[first,dict(again['newLocalFiles'][0])],'expectedUTF8':expected,'stateSHA256':again['stateSHA256'],'sessionSHA256':again['sessionSHA256'],'direction':again['configuration']['direction'],'actualOperationID':None,'sameExactSavedBytes':True,'readOnlyNoUIInputInCheckpoint':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children})
+- elif req['action']=='scrollSettings':
+-  assert scope=='window' and current['role']=='AXScrollArea' and current['identifier']=='notesSync.settings'
+-  assert w['name']=='Apple Notes Sync' and notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
+-  advanced=[z for z in previous[0]['AX']if z.get('identifier')=='notesSync.advanced']
+-  assert len(advanced)==1 and advanced[0]['role']=='AXButton'
+-  assert advanced[0]['bounds']['Y']>=current['bounds']['Y']+current['bounds']['Height'],'Only the actually observed offscreen Advanced route needs scrolling'
+-  assert req['verticalPixels']==-500,'One finite normal downward scroll in the own Settings view'
+- elif req['action']=='advanced':
+-  assert current['role']=='AXButton' and current['identifier']=='notesSync.advanced' and ax.boolean(node,'AXEnabled')
+- elif req['action']=='directionPicker':
+-  assert current['role']=='AXPopUpButton' and ax.boolean(node,'AXEnabled')
+-  assert len([z for z in previous[0]['AX']if z['role']=='AXPopUpButton'])==1,'Only the source-defined sole direction Picker'
+-  assert any(z.get('value')in('Sync direction','Import only')or z.get('description')in('Sync direction','Import only')for z in previous[0]['AX'])
+-  assert notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
+- elif req['action']=='chooseBoth':
+-  assert current['role']=='AXMenuItem' and current['title']=='Import and send queued changes' and ax.boolean(node,'AXEnabled')
+-  assert notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
+- elif req['action']=='advancedDone':
+-  assert current['role']=='AXButton' and 'Done'in textValues and ax.boolean(node,'AXEnabled')
+-  assert notes['configuration']['direction']=='both' and notes['queueOperation']is None
+- elif req['action']=='closeSettings':
+-  assert current['role']=='AXButton' and current['subrole']=='AXCloseButton' and ax.boolean(node,'AXEnabled')
+-  assert any(z.get('identifier')=='notesSync.advanced'for z in previous[0]['AX'])
+-  closeButton=ax.copy(root,'AXCloseButton')
+-  ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+-  assert ax.f.CFEqual(node,closeButton) and notes['configuration']['direction']=='both'
++  assert notes['configuration']['direction']=='both' and boolean(ax,node,'AXSelected')is not None
+  elif req['action']in('fileMenu','appleNotesMenu','queueCopy'):
+   exact_new_note(True)
+   assert scope=='fileMenu' and notes['configuration']['direction']=='both' and notes['queueOperation']is None
+   assert current['title']=={'fileMenu':'File','appleNotesMenu':'Apple Notes','queueCopy':'Create a copy in Apple Notes'}[req['action']]
++  if req['action']=='fileMenu':
++   # Read-only persistence witness: original NoteDocument autosave interval, same phase deadline.
++   assert notes['configuration']['direction']=='both' and notes['queueOperation']is None
++   assert not (E/'SAVED-BYTES-CHECKPOINT.json').exists()
++   assert axleft()>2 and left()>6
++   firstTime=datetime.datetime.now(datetime.timezone.utc).isoformat();startSaved=time.monotonic()
++   first=dict(notes['newLocalFiles'][0]);expected={'bytes':len(P['newNote']['markdown'].encode('utf-8')),'sha256':hashlib.sha256(P['newNote']['markdown'].encode('utf-8')).hexdigest()}
++   assert all(first[k]==v for k,v in expected.items())
++   time.sleep(.65)
++   again=stateNS['inspect_s07'](E,P,run)
++   assert time.monotonic()-startSaved>=.6 and again['newLocalFiles']==notes['newLocalFiles']
++   assert again['stateSHA256']==notes['stateSHA256']==P['protectedState']['state.json']
++   assert again['sessionSHA256']==notes['sessionSHA256']==P['protectedState']['session-v2.json']
++   assert again['configuration']==notes['configuration'] and again['queueOperation']is None
++   assert ax.boolean(app,'AXFrontmost')
++   ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
++   assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root),'Original File menu remains bound to the same own main window'
++   save('SAVED-BYTES-CHECKPOINT.json',{'atUTC':now(),'phase':E.name,'appPID':PID,'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'firstReadAtUTC':firstTime,'secondReadAtUTC':again['atUTC'],'elapsedBetweenReadsSeconds':time.monotonic()-startSaved,'minimumOriginalAutosaveIntervalSeconds':.6,'samples':[first,dict(again['newLocalFiles'][0])],'expectedUTF8':expected,'stateSHA256':again['stateSHA256'],'sessionSHA256':again['sessionSHA256'],'direction':again['configuration']['direction'],'actualOperationID':None,'sameExactSavedBytes':True,'readOnlyNoUIInputInCheckpoint':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children})
+   saved=json.loads((E/'SAVED-BYTES-CHECKPOINT.json').read_text())
+   assert saved['phase']==E.name and saved['appPID']==PID and saved['samples'][0]==saved['samples'][1]==notes['newLocalFiles'][0] and saved['elapsedBetweenReadsSeconds']>=.6
+   assert current['role']in('AXMenuBarItem','AXMenuItem') and ax.boolean(node,'AXEnabled')
+@@ -131,22 +103,7 @@
+  # Check the target against all higher visible windows, including an own Settings window; unrelated disjoint windows remain untouched.
+  target=current.get('bounds',w['bounds'])
+  def intersects(a,b):return a['X']<b['X']+b['Width'] and b['X']<a['X']+a['Width'] and a['Y']<b['Y']+b['Height'] and b['Y']<a['Y']+a['Height']
+- # The observed Advanced modal is an AXSheet descendant with its own CG window.
+- # Only the three source-defined direction-sheet actions may use that exact owner.
+  visibleBounds=w['bounds'];owningSheetCG=None;owningSheetPath=None
+- if req['action']in('directionPicker','chooseBoth','advancedDone'):
+-  sheetAncestors=[(path,n)for path,n in ancestry if ax.text(n,'AXRole')=='AXSheet']
+-  if sheetAncestors:
+-   assert scope=='window' and w['name']=='Apple Notes Sync' and len(sheetAncestors)==1
+-   owningSheetPath,sheet=sheetAncestors[0]
+-   witnessed=[z for z in previous[0]['AX']if z.get('path')==owningSheetPath]
+-   assert len(witnessed)==1 and witnessed[0]['role']=='AXSheet'
+-   sheetBounds=ax.geometry(sheet);assert sheetBounds==witnessed[0]['bounds']
+-   ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+-   assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),sheet),'The actual own attached sheet must hold current focus'
+-   sheetWindows=[z for z in own if z['number']!=w['number'] and z['pid']==PID and z['bounds']==sheetBounds]
+-   assert len(sheetWindows)==1,'Unique live same-PID CG owner of the actual AXSheet ancestor'
+-   owningSheetCG=sheetWindows[0];visibleBounds=sheetBounds
+  visibleBefore=[]
+  for z in state['windows']:
+   if z['number']==w['number']:break
+@@ -161,18 +118,10 @@
+   can=C.c_bool();assert ax.a.AXUIElementIsAttributeSettable(node,ax.string(attr),C.byref(can))==0 and can.value
+ 
+  intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'owningAttachedSheetCG':owningSheetCG,'owningAttachedSheetAXPath':owningSheetPath,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'ordinaryS07UIOnly':True,'noDirectModelOrLedgerWrite':True,'noNativeAppleNotesWrite':True,'noAutomaticRetry':True})
+- if req['action']=='settings':ax.keyboard(43,1048576);code=0
+- elif req['action']in('expandInbox','selectExistingNote'):
++ if req['action']in('expandInbox','selectExistingNote'):
+   attr='AXDisclosing' if req['action']=='expandInbox'else'AXSelected'
+   ax.limit(node);code=ax.a.AXUIElementSetAttributeValue(node,ax.string(attr),C.c_void_p.in_dll(ax.f,'kCFBooleanTrue'))
+- elif req['action']=='scrollSettings':
+-  # Public pixel scroll is aimed only at the freshly observed unobscured own Settings area.
+-  ax.g.CGEventCreateScrollWheelEvent.argtypes=[C.c_void_p,C.c_uint,C.c_uint,C.c_int];ax.g.CGEventCreateScrollWheelEvent.restype=C.c_void_p
+-  ax.g.CGEventSetLocation.argtypes=[C.c_void_p,ax.Point];ax.g.CGEventSetLocation.restype=None
+-  event=ax.hold(ax.g.CGEventCreateScrollWheelEvent(None,0,1,req['verticalPixels']))
+-  ax.g.CGEventSetLocation(event,ax.Point(target['X']+target['Width']/2,target['Y']+target['Height']/2))
+-  assert axleft()>.1,'Original helper and phase deadlines must remain positive at actual scroll dispatch'
+-  ax.g.CGEventPost(0,event);code=0
++
+  else:
+   ax.limit(node);code=ax.a.AXUIElementPerformAction(node,ax.string('AXPress'))
+ 
+--- continuation02/S07-STATE-FENCES.py
++++ continuation03/S07-STATE-FENCES.py
+@@ -47,6 +47,17 @@
+     intent=json.loads(existing_file(ip));receipt=json.loads(existing_file(rp))
+     assert intent['request']['action']==action and receipt['AXError']==0
+     assert receipt['intent']['path']==str(ip) and receipt['intent']['sha256']==sha(existing_file(ip))
++   latest=plan['latestPriorPhase'];latestRoot=pathlib.Path(latest['evidenceRoot'])
++   for name,h in latest['receipts'].items():assert sha(existing_file(latestRoot/name))==h,(name,'Latest actual continuation evidence changed')
++   latestReceipt=json.loads(existing_file(latestRoot/'LOCKED-QUEUE-RECONCILIATION.json'))
++   assert latestReceipt['stableAcrossTwoReads'] and not latestReceipt['exactOneOriginalUIQueuedCopy']
++   latestBefore=latestReceipt['samples'][0]['value']
++   assert latestBefore['queueOperation']is None and latestBefore['configuration']==plan['configuration'] and latestBefore['configuration']['direction']=='both'
++   assert latestBefore['sessionSHA256']==sha(session) and latestBefore['stateSHA256']==sha(raw) and latestBefore['localFiles']==local and latestBefore['managedFiles']==files
++   directionIntent=latestRoot/'UI-INPUT-06-INTENT.json';directionResult=latestRoot/'UI-INPUT-06-RESULT.json'
++   di=json.loads(existing_file(directionIntent));dr=json.loads(existing_file(directionResult))
++   assert di['request']['action']=='chooseBoth' and dr['AXError']==0
++   assert dr['intent']=={'path':str(directionIntent),'sha256':sha(existing_file(directionIntent))}
+    put('BEFORE-STATE.json',current);put('BEFORE-LOCAL-LIBRARY.json',local)
+   else:
+    previous=json.loads(existing_file(E/'BEFORE-STATE.json'));baseline=json.loads(existing_file(E/'BEFORE-LOCAL-LIBRARY.json'))
+@@ -76,10 +87,7 @@
+   pref=plistlib.loads(checked(pre+['/usr/bin/defaults','export',plan['bundleID'],'-'],4).encode())
+   config={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}
+   assert config['configuration']==plan['configuration']['configuration'] and config['batchSize']==1
+-  assert config['direction']in('importOnly','both')
+-  if initial:assert config==plan['configuration']
+-  elif config['direction']=='both':
+-   intents=[p for p in E.glob('UI-INPUT-*-INTENT.json')if json.loads(p.read_text())['request']['action']=='chooseBoth']
+-   assert len(intents)==1,'Direction changes only through this phase ordinary Picker'
++  assert config==plan['configuration'] and config['direction']=='both','Direction was already persisted by the prior actual Picker; no Settings change in this continuation'
++  if initial:assert config==latestBefore['configuration']
+   return {'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sessionSHA256':sha(session),'stateSHA256':sha(raw),'state':current,'managedFiles':files,'localFiles':local,'newLocalFiles':added,'configuration':config,'queueOperation':ops[0]if ops else None,'marker':'[notebook-sync:'+ops[0]['id']+']'if ops else None,'existingLockReadOnly':True,'allOriginalReceiptsAndEightManagedFilesPreserved':True}
+  finally:os.close(fd)
+--- continuation02/UI-PLAN.json
++++ continuation03/UI-PLAN.json
+@@ -83,7 +83,7 @@
+         "/users/m1/library/application support/com.davidpovarsky.notebookhebrew.qa.d2f85ca0/imported notes/apple notes": "edd324e7-2d29-453a-8f02-740d0aff92e7"
+       }
+     },
+-    "direction": "importOnly",
++    "direction": "both",
+     "batchSize": 1
+   },
+   "nativeHelper": {
+@@ -91,18 +91,16 @@
+     "sha256": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0"
+   },
+   "route": [
+-    "One original normal QA launch after prior full physical return; do not create or type a note.",
+-    "Observe the existing private Inbox and exact saved title. Expand only the actual Inbox row if collapsed, then select the exact existing title through public AX row selection.",
+-    "Require visible exact title/body and unchanged97B3aad file. Repeat only read-only saved-byte checkpoint≥0.6s before ordinary Settings.",
+-    "Observe actual own Settings. If Advanced is below current visible notesSync.settings scroll area, perform one bounded500-pixel downward public scroll centered inside that unobscured area. Freshly observe Advanced and require its actual visible bounds before AXPress.",
+-    "Choose original Advanced direction Picker Import and send queued changes once; actual Done and exact Settings close.",
+-    "Observe original own File→Apple Notes→Create a copy in Apple Notes; one original queue action only.",
+-    "Observe queued confirmation and app-generated actualUUID; positive completion then normalclose and independent physical/locked state. No Shortcut or Apple write or automatic consumer."
++    "One normal QA launch after prior full physical return. No creation, typing, Settings, direction selection, Shortcut or Apple write.",
++    "Observe exact existing private Inbox/title and select the same97B saved note. Expand the actual Inbox row only if collapsed.",
++    "Observe original own File menu by the existing observeFileMenu:true option; require exact visible title/body and a fresh two-read saved-byte checkpoint at least0.6s apart before the one normal File menu action.",
++    "Press original File, then actual Apple Notes submenu, then Create a copy in Apple Notes exactly once, with fresh current public AX observations between those dependent actions.",
++    "Observe the actual queued confirmation, reconcile one app-generated never-claimed UUID and exact payload; positive completion, normal app closure and independent physical/locked readback. No consumer or automatic successor."
+   ],
+   "limits": [
+     "Continue only the one previously UI-created and saved file; no new note, rename, title/body input or direct model/file/ledger writes.",
+     "Session2f26, all prior state fields except outbox/unclaimedOutboxIDs, existing8managed files and old private-library files remain exact.",
+-    "Direction may change only importOnly→both through the one current Picker intent; all other Notes settings exact. No direction restoration while item is pending/uncertain.",
++    "Existing direction both must remain exact, bound to actual continuation02 Picker intent/result and locked configuration. No Settings route, direction action or restoration.",
+     "Actual operation UUID is generated by app; payload/title/body exact, one never-claimed create and no outgoing claim.",
+     "Original120/60 outbound consumer is a later separate phase, not created or admitted here.",
+     "No protected17F/F97, Append67, Sync172/Resume4, imported notes or completed ACK replay.",
+@@ -110,12 +108,12 @@
+     "No tests or native dispatch during preparation."
+   ],
+   "noAutomaticSuccessor": true,
+-  "phase": "qa-s07-saved-copy-continuation-02",
+-  "runnerSHA256": "078c5368f9c82c245538141eb05ff0d080b2d9d621c0757968fedfbeaa026d84",
++  "phase": "qa-s07-saved-copy-continuation-03",
++  "runnerSHA256": "3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0",
+   "runner": {
+-    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation02-preparation/RUNNER.py",
+-    "bytes": 12591,
+-    "sha256": "078c5368f9c82c245538141eb05ff0d080b2d9d621c0757968fedfbeaa026d84"
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/RUNNER.py",
++    "bytes": 12616,
++    "sha256": "3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0"
+   },
+   "newNote": {
+     "title": "NBQ S07 edd324e7 20261211 copy 01",
+@@ -129,7 +127,7 @@
+   "privateLibrary": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/library",
+   "ledgerPath": "/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7",
+   "managedRoot": "/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes",
+-  "stateFencesSHA256": "a78dca68277ddbc13f365104fe10fb34cecc3977c51c118116f00614d83e571f",
++  "stateFencesSHA256": "05693ca8a04aee007d9afdbb30ed99169d9228bfa0014d5c9c829798d99c3bc4",
+   "coldPhysicalSHA256": "7ab3f1699febd55e7f149742ac22396515cb817d07eeec931c53cac28016bc94",
+   "coldLockedSHA256": "6517d115314de2716e75200d38470db9f4ca123e58e02b9db8b19acf9c4958c6",
+   "originalS07PlanSHA256": "9c7cb2708e3c26ad6b9ffaf3406fb5f3ffd6d60b63e6e80ce01852e85269dfc3",
+@@ -138,19 +136,19 @@
+   "maximumCalls": 48,
+   "maximumNewNote": 0,
+   "maximumQueueCopy": 1,
+-  "maximumDirectionBothSelection": 1,
+-  "inputSHA256": "8711019fdc2950cb36b89d4edc5d3be733bf120eb626a1e45844b63062277c08",
+-  "wrapperSHA256": "58b6bd492eae5fae65676c0d5ad538fb6d9778a6597263903625886adbd756b0",
+-  "observerSHA256": "6a710df775aa70d34de27702abef0daeef49edfb789e752117dfc0e6534e0318",
++  "maximumDirectionBothSelection": 0,
++  "inputSHA256": "9bee313e98cd22333f6f491ba20afbb82cd146a048c85c1fe7454c1b1979b97b",
++  "wrapperSHA256": "dee824495964b19f62315e9d64179c05fc52917b8b406e5e9ba39e9b037f32f7",
++  "observerSHA256": "3be2105026441493f0a90cac54b95f8f60880795c89f678339e6882f268517f0",
+   "persistenceRequirement": {
+     "sourceContract": "Original NoteDocument autosave and enqueueCopy await save(atOrInside:) before readMarkdown/enqueue",
+     "minimumSecondsBetweenSavedFileReads": 0.6,
+-    "sameExactExpectedUTF8BeforeSettingsAndQueue": true,
+     "noDirectFileOrModelWrite": true,
+-    "noCmdSHandlerClaim": true
++    "noCmdSHandlerClaim": true,
++    "sameExactExpectedUTF8BeforeFileMenuAndQueue": true
+   },
+   "maximumTextInput": 0,
+-  "maximumNormalScrollGestures": 1,
++  "maximumNormalScrollGestures": 0,
+   "continuation": {
+     "previousEvidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01",
+     "requiredPreviousReceipts": {
+@@ -179,36 +177,23 @@
+       "bytes": 97,
+       "sha256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2"
+     },
+-    "priorDirectionAndQueue": "importOnly / no queue",
+-    "sourceCorrection": "Actual Advanced Y939 is below notesSync.settings viewport endingY786. Raw AX does include a scrollbar at[0,0,7]; the brief observer projection omitted it. The guarded alternative uses one normal pixel-scroll gesture in that exact own scroll area and does not rely on scrollbar absence. No generic input or direct property mutation."
++    "priorDirectionAndQueue": "Original creation was importOnly/no queue; current initial both/no queue is bound independently to latestPriorPhase.",
++    "sourceCorrection": "Continue the existing exact97B saved note. Current direction both was actually persisted by continuation02; skip all Settings and direction input."
+   },
+   "latestPriorPhase": {
+-    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01",
++    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02",
+     "receipts": {
+-      "PHYSICAL-CLOSURE.json": "bdfed190332643449ed77c6cb554e25c04f9737645252c57cc63d0e0daa90cb5",
+-      "PHYSICAL-PARTIAL-REASON-SUPPLEMENT.json": "128932eb175979f65edaa835947241961535094c7cd92dda1ec553042fe9bcfd",
+-      "LOCKED-QUEUE-RECONCILIATION.json": "f3f5b6cf1198073f68dcbc1bc12ecfc68f1de52c6b4e752ba9925e60a89824a4",
+-      "PHASE-RESULT.json": "c8fb4c2bbe339929e45a99ac5b8068e0b7f4a2a7592f6694d752d141ed343dcf",
+-      "UI-OBSERVATION-05.json": "d4e370ad0a21414481bde0261810c452562dd53d9942ec6d5949b937cf523265",
+-      "UI-OBSERVATION-05-WINDOW-00.png": "4c283c42c5dde633cfe1f9d9d5f5dd7342a041124f566329054897beba39dc92"
++      "PHYSICAL-CLOSURE.json": "699307b364b9ee3b794397b2ed7e11e3a887ed12f3f68dff9df7204c6b871220",
++      "PHYSICAL-METADATA-SUPPLEMENT.json": "e43e55ad3e65f364cfe7b5618fe2c2b4eb2304bafe4c5fda093a25c2c5ddb82e",
++      "LOCKED-QUEUE-RECONCILIATION.json": "e1293e7d64316fb77483042c6336bcdbb1c94f5afe0c233d86463e43b98884fb",
++      "PHASE-RESULT.json": "ea93fbf2e5d707b44d4f74e7527d024da10f0261fa058934eee6f0af107033f0",
++      "UI-INPUT-06-INTENT.json": "738f804c171d1d280d22dbd523719d407efa1126e7f48c6c80aa9b95213b4f39",
++      "UI-INPUT-06-RESULT.json": "e216ff941dc519a4076eaa22b00f9499af71ff95ddde2e009f8f4f1f743ad9c4",
++      "SAVED-BYTES-CHECKPOINT.json": "ae4b7e066c46c91d36c6a1f439149f56c345a81f95e25eada402157433e394da"
+     },
+-    "actualResult": "PARTIAL: existing note selected, saved-byte checkpoint, Settings scrolled and Advanced opened; no direction or queue intent, no new note or text.",
+-    "stateUnchanged": true,
++    "actualResult": "PARTIAL: exact existing note and stable bytes confirmed; original direction Picker persisted both and Settings closed. No File or queue intent; no new note/text or Apple write.",
++    "sessionStateFilesUnchanged": true,
++    "configurationDelta": "Only direction importOnly to both, through one observed UI action",
+     "sourceContinuationOnly": true
+-  },
+-  "attachedSheetCorrection": {
+-    "historicalObservation": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/UI-OBSERVATION-05.json",
+-    "observationSHA256": "d4e370ad0a21414481bde0261810c452562dd53d9942ec6d5949b937cf523265",
+-    "imageSHA256": "4c283c42c5dde633cfe1f9d9d5f5dd7342a041124f566329054897beba39dc92",
+-    "historicalParentWindow": 5840,
+-    "historicalSheetWindow": 5848,
+-    "historicalAppPID": 26197,
+-    "allowedActions": [
+-      "directionPicker",
+-      "chooseBoth",
+-      "advancedDone"
+-    ],
+-    "scope": "Resolve the live descendant AXSheet in the actual requested path, require current focus and one same-PID CG window with exact geometry, use only that sheet bounds and exclude only that exact sheet from obstruction. All parent/target/freshness/state/foreign-window/action/deadline guards remain. Historical PID/window numbers are provenance, never future constants. No popup exemption.",
+-    "rootAuthorization": "Parent explicit observed-sheet approval during continuation01, followed by standing authorization for narrow observed normal UI containment corrections within this exact route."
+   }
+ }
+--- continuation02/COMPLETE-UI.py
++++ continuation03/COMPLETE-UI.py
+@@ -1,6 +1,6 @@
+ # Existing UI-DONE completion pattern, with positive original-outbox qualification.
+ import pathlib,json,hashlib,datetime,os,subprocess,signal,time
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-03')
+ P=json.loads((E/'UI-PLAN.json').read_text());A=json.loads((E/'PHASE-ADMISSION.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ assert hashlib.sha256((E/'UI-PLAN.json').read_bytes()).hexdigest()==A['planSHA256']
+ deadline=datetime.datetime.fromisoformat(R['deadlineUTC'])
+@@ -38,16 +38,16 @@
+   y=json.loads(r.read_text());assert y['AXError']==0 and y['intent']['path']==str(p) and y['intent']['sha256']==hashlib.sha256(p.read_bytes()).hexdigest()
+   intents.append({'action':x['request']['action'],'atUTC':x['atUTC'],'intent':str(p),'intentSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'resultSHA256':hashlib.sha256(r.read_bytes()).hexdigest()})
+  assert len(intents)<=16
+- for name in ['selectExistingNote','chooseBoth','queueCopy']:
++ for name in ['selectExistingNote','fileMenu','appleNotesMenu','queueCopy']:
+   assert len([x for x in intents if x['action']==name])==1
+  queue=next(x for x in intents if x['action']=='queueCopy')
+- settings=next(x for x in intents if x['action']=='settings')
++ menu=next(x for x in intents if x['action']=='fileMenu')
+  checkpoint=E/'SAVED-BYTES-CHECKPOINT.json';saved=json.loads(checkpoint.read_text())
+  assert saved['phase']==E.name and saved['appPID']==R['appPID'] and saved['launchProcessSHA256']==hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest()
+  assert saved['samples'][0]==saved['samples'][1]==state['newLocalFiles'][0] and saved['elapsedBetweenReadsSeconds']>=.6
+  assert saved['expectedUTF8']=={'bytes':len(P['newNote']['markdown'].encode('utf-8')),'sha256':hashlib.sha256(P['newNote']['markdown'].encode('utf-8')).hexdigest()}
+- assert datetime.datetime.fromisoformat(saved['atUTC'])<=datetime.datetime.fromisoformat(settings['atUTC'])<datetime.datetime.fromisoformat(queue['atUTC'])
+- assert saved['stateSHA256']==P['protectedState']['state.json'] and saved['sessionSHA256']==P['protectedState']['session-v2.json'] and saved['direction']=='importOnly' and saved['actualOperationID']is None
++ assert datetime.datetime.fromisoformat(saved['atUTC'])<=datetime.datetime.fromisoformat(menu['atUTC'])<datetime.datetime.fromisoformat(queue['atUTC'])
++ assert saved['stateSHA256']==P['protectedState']['state.json'] and saved['sessionSHA256']==P['protectedState']['session-v2.json'] and saved['direction']=='both' and saved['actualOperationID']is None
+  confirmations=[];observations=[]
+  for p in sorted(E.glob('UI-OBSERVATION-*.json')):
+   v=json.loads(p.read_text());assert v['phase']==E.name and v['appPID']==R['appPID']
+--- continuation02/PHYSICAL-AND-LOCKED-QUEUE.py
++++ continuation03/PHYSICAL-AND-LOCKED-QUEUE.py
+@@ -1,5 +1,5 @@
+ import pathlib,json,hashlib,os,subprocess,time,datetime,fcntl,plistlib
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-03')
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def save(n,v):
+  p=E/n;b=(json.dumps(v,indent=2,ensure_ascii=False)+'\n').encode()
+--- continuation02/STAGE-MAC1-FILES.py
++++ continuation03/STAGE-MAC1-FILES.py
+@@ -1,13 +1,13 @@
+ import pathlib,json,hashlib,base64,subprocess,shlex,os
+-P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation02-preparation')
++P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation')
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+ spec=[
+-('RUNNER.py', 'RUNNER.py', '078c5368f9c82c245538141eb05ff0d080b2d9d621c0757968fedfbeaa026d84'),
+-('UI-PLAN.json', 'UI-PLAN.json', 'c9bc215f1860017e074cc47537699fc6a82051a5282b97ec08e4bf5135df918d'),
+-('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '6a710df775aa70d34de27702abef0daeef49edfb789e752117dfc0e6534e0318'),
+-('UI-INPUT.py', 'UI-INPUT.py', '8711019fdc2950cb36b89d4edc5d3be733bf120eb626a1e45844b63062277c08'),
+-('UI-CALL.py', 'UI-CALL.py', '58b6bd492eae5fae65676c0d5ad538fb6d9778a6597263903625886adbd756b0'),
+-('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', 'a78dca68277ddbc13f365104fe10fb34cecc3977c51c118116f00614d83e571f')]
++('RUNNER.py', 'RUNNER.py', '3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0'),
++('UI-PLAN.json', 'UI-PLAN.json', '0d8f914486ae6d56b1e8d04fbd700a269654c0907322e62ff731381987331e24'),
++('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '3be2105026441493f0a90cac54b95f8f60880795c89f678339e6882f268517f0'),
++('UI-INPUT.py', 'UI-INPUT.py', '9bee313e98cd22333f6f491ba20afbb82cd146a048c85c1fe7454c1b1979b97b'),
++('UI-CALL.py', 'UI-CALL.py', 'dee824495964b19f62315e9d64179c05fc52917b8b406e5e9ba39e9b037f32f7'),
++('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '05693ca8a04aee007d9afdbb30ed99169d9228bfa0014d5c9c829798d99c3bc4')]
+ files=[]
+ for name,source,h in spec:
+  b=(P/source).read_bytes();assert hashlib.sha256(b).hexdigest()==h
+@@ -27,6 +27,7 @@
+ 'shortcuts-raw-webarchive-v1-attempt03/PICKER-HELPER-03.py':'8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0'}.items()]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/PHYSICAL-CLOSURE.json', 'sha256': '6ec020b3e1242c303c5a1e2a4e8b10e3ec2ad45bd0178bd8ee9d18280c20661d'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/PHYSICAL-TITLE-HIT-SUPPLEMENT.json', 'sha256': '22784ffccc91223bd6e345251e09bf449b793b705aedf5a6d2d7c9bebb684583'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/LOCKED-QUEUE-RECONCILIATION.json', 'sha256': '257b4be45a56375adc7c7a1480ea6245694e0de0c9ce28d9b32d9b2b7894a2d9'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/SAVED-BYTES-CHECKPOINT.json', 'sha256': '3efcdd7962db79948148f1a88f989fbf4296b32c18630ba0e2bf88432d512440'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-01-INTENT.json', 'sha256': '88408a7d4ff1c16e8879433bf050ce3f93c5c756a7ff171e8ace253988873513'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-01-RESULT.json', 'sha256': '1dcbb9cf3ce43a58bfdd9479a2ec80b5e4a2e84548b475dae07c3564dbd844f1'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-03-INTENT.json', 'sha256': '922cdc143dc94e1dc85492da58eb8f0a004e1decb15f57888d379342ba662df6'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-03-RESULT.json', 'sha256': 'eb6b1aa97754f096727f98516f1fe0369217930daecfb58d72e9b0947a8a88d5'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-04-INTENT.json', 'sha256': '082a6fbb8b4467c535e2c1fe765db98b62ad488ae1c7654b357c06db170263b1'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-04-RESULT.json', 'sha256': '432711de0b77a63f7c4504afd5806e6116a9034ef94ceda0759f5d9b3ab0f740'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-OBSERVATION-07.json', 'sha256': 'b7d10e5bc4e46a87cec544366ba5f4bca719d3cb3e32ee4bcd9cf8b468c7b77c'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-OBSERVATION-07-WINDOW-00.png', 'sha256': '8b3b72eb11a746d33f9556c0484b0ed33ff5887823fadbda157893cff78823fc'}]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHYSICAL-CLOSURE.json', 'sha256': 'bdfed190332643449ed77c6cb554e25c04f9737645252c57cc63d0e0daa90cb5'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHYSICAL-PARTIAL-REASON-SUPPLEMENT.json', 'sha256': '128932eb175979f65edaa835947241961535094c7cd92dda1ec553042fe9bcfd'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/LOCKED-QUEUE-RECONCILIATION.json', 'sha256': 'f3f5b6cf1198073f68dcbc1bc12ecfc68f1de52c6b4e752ba9925e60a89824a4'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHASE-RESULT.json', 'sha256': 'c8fb4c2bbe339929e45a99ac5b8068e0b7f4a2a7592f6694d752d141ed343dcf'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/UI-OBSERVATION-05.json', 'sha256': 'd4e370ad0a21414481bde0261810c452562dd53d9942ec6d5949b937cf523265'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/UI-OBSERVATION-05-WINDOW-00.png', 'sha256': '4c283c42c5dde633cfe1f9d9d5f5dd7342a041124f566329054897beba39dc92'}]
++proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/PHYSICAL-CLOSURE.json', 'sha256': '699307b364b9ee3b794397b2ed7e11e3a887ed12f3f68dff9df7204c6b871220'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/PHYSICAL-METADATA-SUPPLEMENT.json', 'sha256': 'e43e55ad3e65f364cfe7b5618fe2c2b4eb2304bafe4c5fda093a25c2c5ddb82e'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/LOCKED-QUEUE-RECONCILIATION.json', 'sha256': 'e1293e7d64316fb77483042c6336bcdbb1c94f5afe0c233d86463e43b98884fb'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/PHASE-RESULT.json', 'sha256': 'ea93fbf2e5d707b44d4f74e7527d024da10f0261fa058934eee6f0af107033f0'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/UI-INPUT-06-INTENT.json', 'sha256': '738f804c171d1d280d22dbd523719d407efa1126e7f48c6c80aa9b95213b4f39'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/UI-INPUT-06-RESULT.json', 'sha256': 'e216ff941dc519a4076eaa22b00f9499af71ff95ddde2e009f8f4f1f743ad9c4'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/SAVED-BYTES-CHECKPOINT.json', 'sha256': 'ae4b7e066c46c91d36c6a1f439149f56c345a81f95e25eada402157433e394da'}]
+ APP='/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app/'
+ proofs += [{'path':APP+n,'sha256':h}for n,h in {
+ 'Contents/MacOS/Notebook':'e57534a6e9a1fd75fcddb80a08e1ea28781008698ece1322451d5148a0a0eb4b',
+@@ -34,7 +35,7 @@
+ 'Contents/Resources/Metadata.appintents/extract.actionsdata':'a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'}.items()]
+ remote=r"""import pathlib,json,hashlib,base64,sys,os,subprocess,re,shutil,time,datetime,fcntl,resource
+ start=time.monotonic();v=json.loads(sys.stdin.buffer.read(2097152))
+-B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-saved-copy-continuation-02'
++B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-saved-copy-continuation-03'
+ assert not os.path.lexists(E),'Existing namespace: inspect, no overwrite/retry'
+ def read(a):return subprocess.run(a,capture_output=True,text=True,timeout=4,check=True).stdout
+ unknown=[]
