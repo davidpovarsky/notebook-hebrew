@@ -3,10 +3,10 @@ P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe1
 # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
 spec=[
 ('RUNNER.py', 'RUNNER.py', '85bf3b25454171cdebf56db7d0e28ce40154c617bd88f54fa319b16848f5d4d0'),
-('UI-PLAN.json', 'UI-PLAN.json', '1b86c06c6d977b68acee8bee7d836a08d02d1649843a1a8a0710d861da5cb131'),
-('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942'),
-('UI-INPUT.py', 'UI-INPUT.py', '5fa32f154fd28a3f21b3e6fbaff68ad5a639a333d14cf7777215b022ac7f48ae'),
-('UI-CALL.py', 'UI-CALL.py', '86b073adc6c55b2eb1f1c193b9d46da739472de296b610d50956528a7d8df75e'),
+('UI-PLAN.json', 'UI-PLAN.json', '3f511e5e6681abe9a77410bbe2a2334e5b1365b1815f7b18a0f48592103d3685'),
+('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', 'bb02e73036a4be7b63b95b2fd85dc3aaeddb008c3e4dd8eea620a74f6268e00e'),
+('UI-INPUT.py', 'UI-INPUT.py', 'dd4dbb1f1917e20e0b5c6845df15f3e32f6b210d229354c99278a747cabcc752'),
+('UI-CALL.py', 'UI-CALL.py', '998a0012db9ee9fb59e1782bb8d274e86aae36b688de8e4f8e77576182ff1dd8'),
 ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '6ca7ab8ea242e6bf09c2dc8330eec20cefbbb2f336c0dbfd476348ed7caf1680')]
 files=[]
 for name,source,h in spec:
