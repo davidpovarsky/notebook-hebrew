@@ -1,0 +1,69 @@
+{
+  "atUTC": "2026-12-11T15:35:56.800040+00:00",
+  "status": "PARTIAL_NORMAL_UI_NOTE_CREATED_AND_DURABLY_SAVED_NO_QUEUE",
+  "phase": "qa-s07-new-ui-copy-01",
+  "source": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "appVersion": "1.5.2/2026121001",
+  "providerExitCode": 0,
+  "controllerReason": "PHASE_DEADLINE",
+  "nativeS07OutboxAcceptance": false,
+  "newFile": {
+    "name": "Inbox/NBQ S07 edd324e7 20261211 copy 01.md",
+    "bytes": 97,
+    "sha256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2"
+  },
+  "actualTitle": "NBQ S07 edd324e7 20261211 copy 01",
+  "actualMarkdown": "Notebook S07 outgoing copy.\nשלום ממחברת Notebook.\nQA S07 edd324e7 20261211 UI copy 01.\n",
+  "savedByteCheckpointSHA256": "3efcdd7962db79948148f1a88f989fbf4296b32c18630ba0e2bf88432d512440",
+  "stableReadIntervalSeconds": 0.8485882089999999,
+  "queueOperation": null,
+  "direction": "importOnly",
+  "sessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+  "stateSHA256": "5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b",
+  "managedFileCount": 8,
+  "actualActions": [
+    "newNote",
+    "focusTitle",
+    "typeTitle",
+    "typeBody",
+    "settings"
+  ],
+  "inputCount": 5,
+  "observationCount": 7,
+  "actualRouteCorrections": [
+    {
+      "kind": "One ordinary focus click",
+      "why": "New Note toolbar left the AX window focused; displayed Title was not an AX child",
+      "evidence": "TITLE-HIT-READONLY.json",
+      "result": "UI-INPUT-02-RESULT.json",
+      "rootExplicitAuthorization": true
+    },
+    {
+      "kind": "Observed empty Untitled placeholder",
+      "why": "Frozen MarkdownTextView.swift line76 gives a placeholder; focused Title actualvalue was empty",
+      "scope": "One sole zero-byte Untitled.md / PID14712 / window5797; other identity, focus, state and exact postconditions retained",
+      "diff": "UI-INPUT-TITLE-PLACEHOLDER-CORRECTION.diff",
+      "rootExplicitAuthorization": true
+    }
+  ],
+  "stopReason": "Original270-second observation deadline reached before actual Advanced offscreen navigation and queue; no direction or queue input",
+  "uiDoneTiming": "Truthful PARTIAL UI-DONE was recorded at15:33:14.731Z after the controller had naturally entered deadline closure; it did not cause an early completion or extend the phase.",
+  "remainingUIBlocker": "Settings Advanced lies below current viewport; actual AX tree exposed no scrollbar. Continue same note using normal own-scroll gesture and fresh observed target.",
+  "noShortcutRun": true,
+  "noAppIntentCall": true,
+  "noNativeAppleNotesWrite": true,
+  "noOutgoingClaimOrACK": true,
+  "protectedAppend67Shipping172Resume4Unknown17FUntouched": true,
+  "noNewNoteOrTextReplay": true,
+  "receipts": {
+    "PHASE-ADMISSION.json": "89c2a93611aee71b6bbd2e688d34aee670ca0eaa67bee0780c7fc482140db63a",
+    "PHASE-RESULT.json": "6df9803b6c38d3f63c00315720a3a83bb2aec320711c54cb145586994ed0a298",
+    "UI-DONE.json": "6dac6177bdfa7bf539c81400c99102fc62317555654b8c2cea49fe89850cd5f3",
+    "PHYSICAL-CLOSURE.json": "6ec020b3e1242c303c5a1e2a4e8b10e3ec2ad45bd0178bd8ee9d18280c20661d",
+    "PHYSICAL-TITLE-HIT-SUPPLEMENT.json": "22784ffccc91223bd6e345251e09bf449b793b705aedf5a6d2d7c9bebb684583",
+    "LOCKED-QUEUE-RECONCILIATION.json": "257b4be45a56375adc7c7a1480ea6245694e0de0c9ce28d9b32d9b2b7894a2d9",
+    "STAGE-PHYSICAL-CLOSURE.json": "cbf07b5ba84d625f6b393c4d2016a0cf0b29aa9fb116c65d6fd9c47eac8b435b",
+    "STAGED-COMPLETE-INPUTS.json": "70443cffbf7d005e8dd2ebccdd7b04387eeb7f540a821bdcc45a445470564768",
+    "MIRROR-MANIFEST.json": "4d12bcd620950227e3a6dc532ad48d73c96f521fe96dd8a78895d527fb02b431"
+  }
+}
