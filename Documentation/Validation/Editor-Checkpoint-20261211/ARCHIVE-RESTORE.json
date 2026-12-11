@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-11T01:25:55.952598+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "get",
+    "--remote",
+    "evidence/notebook/editor-checkpoint-aaedca7-native24-20261211/NATIVE24-RAW.tar.gz",
+    "--sha256",
+    "947f67fda80636a819bb3cd389faebcebbbfa40ce24c4a01d4c10dc4f0de85c9",
+    "--dest",
+    "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-restore/NATIVE24-RAW.tar.gz"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"schema\": 1, \"at\": \"2026-12-11T01:25:55.936227+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/notebook/editor-checkpoint-aaedca7-native24-20261211/NATIVE24-RAW.tar.gz\", \"destination\": \"/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-restore/NATIVE24-RAW.tar.gz\", \"bytes\": 177885, \"sha256\": \"947f67fda80636a819bb3cd389faebcebbbfa40ce24c4a01d4c10dc4f0de85c9\"}\n",
+  "stderr": "2026/12/11 02:25:52 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+  "bytes": 177885,
+  "sha256": "947f67fda80636a819bb3cd389faebcebbbfa40ce24c4a01d4c10dc4f0de85c9",
+  "regularMembers": 17,
+  "acceptanceMemberSHA256": {
+    "native01/RESULT.json": "08fa8fba3ebe575e67fa465fb97f734bbefa508c12595aa4a9e5ca615a04ba06",
+    "native01/native.log": "7e298e6a3a22e3949516727d908e995812cbadce0af7620e1ba450c22213f684"
+  }
+}

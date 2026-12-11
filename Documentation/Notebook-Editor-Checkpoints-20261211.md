@@ -7,19 +7,19 @@ It creates no document format, runtime, database, serializer or recovery queue.
 ## Supported transition
 
 ```swift
+// The host retains both sessions and the transition state until this sequence succeeds.
 let checkpoint = try outgoing.prepareDraftCheckpoint()
 let incoming = NotebookEditorSession(storage: originalTargetStorage)
-do {
-    let receipt = try await incoming.retainDraftCheckpoint(checkpoint, from: outgoing)
-    try outgoing.completeDraftCheckpointTransfer(
-        checkpoint, retainedBy: incoming, receipt: receipt)
-    // The host may now replace its presented original editor with incoming.
-} catch {
-    // Keep outgoing and the exact checkpoint. Resolve any retained target before disposal.
-    try outgoing.cancelDraftCheckpoint(checkpoint)
-    throw error
-}
+let receipt = try await incoming.retainDraftCheckpoint(checkpoint, from: outgoing)
+try outgoing.completeDraftCheckpointTransfer(
+    checkpoint, retainedBy: incoming, receipt: receipt)
+// The host may now replace its presented original editor with incoming.
 ```
+
+Retain the exact checkpoint and any successful target receipt in the host's transition state.
+An error must enter the cancellation/recovery policy below before the host disposes either
+session. In particular, do not cancel the source and drop a target that already retained a
+draft: first resolve that exact target receipt, and keep a stale target for explicit recovery.
 
 Capture freezes native editing without retiring the outgoing session or calling storage.
 It retains the original saved document (logical/projection identity, original revision, syntax,
@@ -86,3 +86,13 @@ The new native test class uses the real original AppKit controller/session with 
 identified storage boundary fixture. It is not evidence of live AnyNativeManagedWorkspace,
 native Hanlin runtime, installed three-app, UIKit, physical iPad or remote convergence acceptance.
 Prior native7/native31/native21 receipts retain their own source identities and overlap accounting.
+
+
+## Actual native acceptance
+
+Code `aaedca7efa0bf908dd0b9de62a10316e9d863ba5` passed the original native24 selection on
+11 December 2026: 16 new checkpoint cases and eight affected existing cases, zero failures
+and zero skips. All 435 source files and four original dependency pins remained exact.
+The complete relevant logs, source binding, closure and verified encrypted archive restore
+are in [the native24 evidence](Validation/Editor-Checkpoint-20261211/README.md).
+This receipt has the platform and producer boundaries stated above.

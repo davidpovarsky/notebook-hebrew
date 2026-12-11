@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "sourceSHA": "aaedca7efa0bf908dd0b9de62a10316e9d863ba5",
+  "outcome": "PASSED",
+  "phase": "complete",
+  "startedAt": "2026-12-11T01:10:34.069483+00:00",
+  "sourceFileCount": 435,
+  "expectedTests": 24,
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501
+  },
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "capacityBudget": {
+    "coordinatedAtEpoch": 1796951433.9082592,
+    "ownIncrementalBytes": 1288490188,
+    "ownTransientBytes": 214748364,
+    "peerRemainingBytes": 536870912,
+    "operatingSystemMarginBytes": 805306368,
+    "estimatedOwnRAMBytes": 3221225472,
+    "parallelism": 2,
+    "peer": "Workspace11 metadata/strict resolver only; BFT deferred",
+    "ownerAgentID": "agent-6b76eff9350b47cc88da16f90f8c46bf",
+    "freeBytesAtAdmission": 8209256448,
+    "memoryPressureAtAdmission": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 4608.00M  used = 3229.88M  free = 1378.12M  (encrypted)\n",
+    "originalCacheReadOnly": "55bc72f51ba5154daa176d47",
+    "scope": "new16 + materially affected existing8; no original native11 rerun"
+  },
+  "freeBytesBefore": 8212545536,
+  "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 4608.00M  used = 3229.88M  free = 1378.12M  (encrypted)\n",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 430.747837458,
+      "sha256": "b4f6b1f688a444d456bc151eb7efd0a89744cdca308e010ea1f9231f54067a2e"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "seconds": 10.752950000000055,
+      "sha256": "b03c63ad5afc611fce50c638e3e7a65e96a70d57ee12fb7b758c91ac7d6942c1"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "EditorSDKCheckpointTests|EditorSDKAuthorityRetirementTests/testRevocationFreezesOriginalEditorAndFencesHostEntrypoints|EditorSDKAuthorityRetirementTests/testLateSaveRetainsOriginalOperationAndDurableRecovery|EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity|EditorSDKTests/testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes|EditorSDKDraftLifecycleTests/testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft|EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo|EditorSDKTests/testNativeProjectionPreservesOpaqueDataAndUnknownSource|EditorSDKTests/testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "seconds": 16.127261707999992,
+      "sha256": "7e298e6a3a22e3949516727d908e995812cbadce0af7620e1ba450c22213f684"
+    }
+  ],
+  "selectedTests": [
+    "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateSaveRetainsOriginalOperationAndDurableRecovery",
+    "NotebookKitTests.EditorSDKAuthorityRetirementTests/testRevocationFreezesOriginalEditorAndFencesHostEntrypoints",
+    "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTargetLoadReleasesOnlyItsReservationAndKeepsOriginalCapture",
+    "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection",
+    "NotebookKitTests.EditorSDKCheckpointTests/testCanonicalUnicodeProviderIdentityIsComparedByteExactly",
+    "NotebookKitTests.EditorSDKCheckpointTests/testChangedProviderContextRefusesBeforeRetainingOrRetiring",
+    "NotebookKitTests.EditorSDKCheckpointTests/testChangedRetainedTargetInvalidatesReceiptWithoutRetiringSource",
+    "NotebookKitTests.EditorSDKCheckpointTests/testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement",
+    "NotebookKitTests.EditorSDKCheckpointTests/testForeignSessionAndReadOnlyTargetCannotConsumeCheckpoint",
+    "NotebookKitTests.EditorSDKCheckpointTests/testNativeReloadSelectionAndConfigurationInvalidateCheckpointEvenAfterReturn",
+    "NotebookKitTests.EditorSDKCheckpointTests/testOnlyOneOriginalTargetMayRetainEachCapture",
+    "NotebookKitTests.EditorSDKCheckpointTests/testOriginalMarkedInputAndExternalRendererCannotBeAssumedDrained",
+    "NotebookKitTests.EditorSDKCheckpointTests/testPreparedCheckpointFencesOriginalCommandsWritesAndCallbacks",
+    "NotebookKitTests.EditorSDKCheckpointTests/testSourceCancellationDuringLoadDoesNotReplaceItsLaterEdit",
+    "NotebookKitTests.EditorSDKCheckpointTests/testSourceRevocationDuringTargetLoadRetainsOutgoingDraftAndEmptyTarget",
+    "NotebookKitTests.EditorSDKCheckpointTests/testTargetRevocationDuringLoadCannotPublishTheCheckpoint",
+    "NotebookKitTests.EditorSDKCheckpointTests/testUnknownSaveAndCreationRetainTheirOriginalOperationsAndRefuseTransfer",
+    "NotebookKitTests.EditorSDKCheckpointTests/testUnsavedReservationMovesWithoutCreatingUntilExplicitFirstSave",
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo",
+    "NotebookKitTests.EditorSDKTests/testNativeProjectionPreservesOpaqueDataAndUnknownSource",
+    "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity",
+    "NotebookKitTests.EditorSDKTests/testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes",
+    "NotebookKitTests.EditorSDKTests/testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor"
+  ],
+  "caseResults": {
+    "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateSaveRetainsOriginalOperationAndDurableRecovery": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKAuthorityRetirementTests/testRevocationFreezesOriginalEditorAndFencesHostEntrypoints": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTargetLoadReleasesOnlyItsReservationAndKeepsOriginalCapture": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testCanonicalUnicodeProviderIdentityIsComparedByteExactly": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testChangedProviderContextRefusesBeforeRetainingOrRetiring": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testChangedRetainedTargetInvalidatesReceiptWithoutRetiringSource": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testForeignSessionAndReadOnlyTargetCannotConsumeCheckpoint": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testNativeReloadSelectionAndConfigurationInvalidateCheckpointEvenAfterReturn": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testOnlyOneOriginalTargetMayRetainEachCapture": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testOriginalMarkedInputAndExternalRendererCannotBeAssumedDrained": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testPreparedCheckpointFencesOriginalCommandsWritesAndCallbacks": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testSourceCancellationDuringLoadDoesNotReplaceItsLaterEdit": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testSourceRevocationDuringTargetLoadRetainsOutgoingDraftAndEmptyTarget": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testTargetRevocationDuringLoadCannotPublishTheCheckpoint": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testUnknownSaveAndCreationRetainTheirOriginalOperationsAndRefuseTransfer": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testUnsavedReservationMovesWithoutCreatingUntilExplicitFirstSave": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testNativeProjectionPreservesOpaqueDataAndUnknownSource": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor": [
+      "passed"
+    ]
+  },
+  "missingOrFailed": [],
+  "unexpectedCases": [],
+  "nativeExitCode": 0,
+  "testCountPassed": 24,
+  "summaries": [
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.810 (0.811) seconds",
+    "\t Executed 16 tests, with 0 failures (0 unexpected) in 0.601 (0.603) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.016 (0.017) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.836 (0.839) seconds",
+    "\t Executed 4 tests, with 0 failures (0 unexpected) in 0.094 (0.095) seconds",
+    "\t Executed 24 tests, with 0 failures (0 unexpected) in 2.358 (2.364) seconds",
+    "\t Executed 24 tests, with 0 failures (0 unexpected) in 2.358 (2.367) seconds"
+  ],
+  "nativeLogSHA256": "7e298e6a3a22e3949516727d908e995812cbadce0af7620e1ba450c22213f684",
+  "sourceMismatches": [],
+  "endedAt": "2026-12-11T01:18:13.622196+00:00",
+  "freeBytesAfter": 7679000576,
+  "publication": {
+    "view": "sanitized exact acceptance record",
+    "omittedFields": [
+      "residentProcesses"
+    ],
+    "reason": "Unrelated host resident process command lines are not needed to evaluate this component. All test, command, source, capacity and closure fields remain unchanged.",
+    "rawResultSHA256": "08fa8fba3ebe575e67fa465fb97f734bbefa508c12595aa4a9e5ca615a04ba06",
+    "rawArchiveSHA256": "947f67fda80636a819bb3cd389faebcebbbfa40ce24c4a01d4c10dc4f0de85c9",
+    "rawArchive": "dev_archive_crypt:evidence/notebook/editor-checkpoint-aaedca7-native24-20261211/NATIVE24-RAW.tar.gz",
+    "omittedUTF8Bytes": 464685,
+    "ownedClosure": "CLOSURE.json"
+  }
+}
