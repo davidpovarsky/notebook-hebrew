@@ -1,0 +1,40 @@
+{"uploads": [], "checkedAt": "2026-12-11T09:14:02.652148+00:00", "sourceSHA": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9", "appId": "6840483652", "builds": []}
+
+AUDIT: {"receipt": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/export-ipa-r2-bundle-localization.json", "sha256": "539ac2657a3ad97b4b86286154d5e77e69a8775b77f8abbcf51ab21d70921bb6", "allHaveEnglishAndHebrew": true, "bundles": [{"bundle": ".", "identifier": "com.davidpovarsky.NotebookHebrew", "localizations": ["he", "en"]}, {"bundle": "PlugIns/NotebookQuickLook.appex", "identifier": "com.davidpovarsky.NotebookHebrew.QuickLook", "localizations": ["he", "en"]}, {"bundle": "PlugIns/NotebookShare.appex", "identifier": "com.davidpovarsky.NotebookHebrew.Share", "localizations": ["he", "en"]}, {"bundle": "PlugIns/NotebookThumbnail.appex", "identifier": "com.davidpovarsky.NotebookHebrew.Thumbnail", "localizations": ["he", "en"]}, {"bundle": "PlugIns/NotebookWidgets.appex", "identifier": "com.davidpovarsky.NotebookHebrew.Widgets", "localizations": ["he", "en"]}, {"bundle": "Frameworks/NotebookKit.framework/NotebookKit_NotebookKit.bundle", "identifier": "notebookkit.NotebookKit.resources", "localizations": ["he", "en"]}, {"bundle": "NotebookKit_NotebookCapture.bundle", "identifier": "notebookkit.NotebookCapture.resources", "localizations": ["he", "en"]}, {"bundle": "PlugIns/NotebookQuickLook.appex/NotebookKit_NotebookCapture.bundle", "identifier": "notebookkit.NotebookCapture.resources", "localizations": ["he", "en"]}, {"bundle": "PlugIns/NotebookShare.appex/NotebookKit_NotebookCapture.bundle", "identifier": "notebookkit.NotebookCapture.resources", "localizations": ["he", "en"]}, {"bundle": "PlugIns/NotebookThumbnail.appex/NotebookKit_NotebookCapture.bundle", "identifier": "notebookkit.NotebookCapture.resources", "localizations": ["he", "en"]}, {"bundle": "PlugIns/NotebookWidgets.appex/NotebookKit_NotebookCapture.bundle", "identifier": "notebookkit.NotebookCapture.resources", "localizations": ["he", "en"]}]}
+VALIDATE EXIT: 0
+VALIDATE OUT: Running altool at path '/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+2026-12-11 10:15:15.561  INFO: [ContentDelivery.Uploader.7CDE841680] 
+==========================================
+VERIFY SUCCEEDED with no errors
+==========================================
+{
+  "details" : {
+
+  },
+  "os-version" : "Version 27.0 (Build 26A428)",
+  "success-message" : "No errors validating archive at '/Users/m1/builds/notebook-hebrew-release-20261127/export/6f7646b1b3cd/Notebook.ipa'.",
+  "tool-path" : "/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources",
+  "tool-version" : "27.0.5 (2.1)"
+}
+
+UPLOAD EXIT: 0
+UPLOAD OUT: Running altool at path '/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+2026-12-11 10:17:45.181  INFO: [ContentDelivery.Uploader.7994811680] 
+==========================================
+UPLOAD SUCCEEDED with no errors
+Delivery UUID: 63252573-9a08-45a1-a06e-54a1cd8a281b
+Transferred 38558004 bytes in 4.269 seconds (9.0MB/s, 72.264Mbps)
+==========================================
+{
+  "details" : {
+    "delivery-uuid" : "63252573-9a08-45a1-a06e-54a1cd8a281b",
+    "transferred" : "38558004 bytes in 4.269 seconds (9.0MB/s, 72.264Mbps)"
+  },
+  "os-version" : "Version 27.0 (Build 26A428)",
+  "success-message" : "No errors uploading archive at '/Users/m1/builds/notebook-hebrew-release-20261127/export/6f7646b1b3cd/Notebook.ipa'.",
+  "tool-path" : "/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources",
+  "tool-version" : "27.0.5 (2.1)"
+}
+

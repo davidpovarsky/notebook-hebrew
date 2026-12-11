@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796980064.8944516,
+    "duration_s": 29.16,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-11T09:08:14.105626+00:00",
+    "host": "host_a7a5c99a2800101b",
+    "id": "job_6a7d064a8e6d",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"actualAdmissionAt\": \"2026-12-11T09:07:52.810612+00:00\", \"absoluteDeadlineUTC\": \"2026-12-11T09:27:52.810612+00:00\", \"admissionSHA256\": \"79de283c8c6a7cf98fd3072f2019b35cf6fb081d5b4c0b27940888e566f167ca\", \"controllerPID\": 42168, \"controllerPGID\": 42147, \"freeDiskBytes\": 23154311168, \"memory\": {\"memory\": \"The system has 17179869184 (1048576 pages with a page size of 16384).\\nSystem-wide memory free percentage: 44%\\n\", \"sysctl\": \"vm.swapusage: total = 2048.00M  used = 1026.06M  free = 1021.94M  (encrypted)\\nkern.memorystatus_vm_pressure_level: 1\\n\", \"at\": \"2026-12-11T09:07:52.810008+00:00\", \"available\": true, \"freePercent\": 44, \"pressure\": 1, \"swapUsedMiB\": 1026.06, \"memoryCapacityIsRoundedEstimate\": true}, \"requiredDiskBytes\": 11811160064, \"requiredRAMBytes\": 6979321856, \"originalControllerUnchanged\": true, \"originalValidationAndUploadInvocationsAuthorized\": 1}\n{\"outcome\": \"REFUSED_BEFORE_PUBLICATION\", \"error\": \"TimeoutExpired: Command '['/usr/bin/sudo', '-n', '-H', '-u', 'm1', '/usr/bin/env', 'GIT_OPTIONAL_LOCKS=0', 'GIT_TERMINAL_PROMPT=0', '/usr/bin/git', '-C', '/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source', 'rev-parse', 'HEAD']' timed out after 5 seconds\", \"endedAt\": \"2026-12-11T09:08:13.692090+00:00\", \"publicationAttempted\": false, \"uploadState\": \"NOT_INVOKED\", \"originalCommandExitCode\": null, \"testFlightVerified\": false}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "warning",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "started_at": "2026-12-11T09:07:44.946761+00:00",
+    "status": "failed",
+    "timeout_s": 1225,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

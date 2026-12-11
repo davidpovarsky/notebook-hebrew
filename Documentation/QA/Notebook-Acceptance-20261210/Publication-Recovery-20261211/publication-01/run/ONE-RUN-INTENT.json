@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-H",
+    "-u",
+    "m1",
+    "/usr/bin/env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "GIT_OPTIONAL_LOCKS=0",
+    "GIT_TERMINAL_PROMPT=0",
+    "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+    "/bin/zsh",
+    "-c",
+    "source /Users/m1/.config/apple-signing/env.sh && export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-hebrew-release-20261127 && exec /Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python /Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Tools/Release/Notebook/validate_verified_ipa.py 6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9"
+  ],
+  "at": "2026-12-11T09:14:01.061225+00:00",
+  "automaticRetry": false,
+  "controllerPGID": 1617,
+  "controllerPID": 1626,
+  "oneOriginalInvocationOnly": true,
+  "rootAdmissionReference": "msg-3c1add9019f34214aae007f15ad62394; Mac1 PRO01 native59 returned59769 and Cherri pending17 returneddad7/msg4597; DE7F physicalca19c582; current Apple original120s fence .125GiBNEW/1GiBRAM plusordinary.5/.5. Mac2 first attempt f1fc6e61 NOT_INVOKED, closure9240a428. No Mac2 retry."
+}

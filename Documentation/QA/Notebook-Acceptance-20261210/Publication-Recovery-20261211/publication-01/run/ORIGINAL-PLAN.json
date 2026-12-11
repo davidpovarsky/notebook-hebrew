@@ -1,0 +1,118 @@
+{
+  "activeSeconds": 900,
+  "admitted": false,
+  "automaticUploadAfterValidation": true,
+  "build": "2026121101",
+  "closureReserveSeconds": 180,
+  "executed": false,
+  "existingArtifactMechanisms": {
+    "encryptedArchive": {
+      "configuredRemote": "dev_archive_crypt:",
+      "historicalVerified0702Path": "dev_archive_crypt:IPA/Notebook/40dd34903ed4021a661a54eb41ef8564e96d286d/Notebook.ipa",
+      "new1101OffloadPerformed": false
+    },
+    "existingTrustedSSH": {
+      "newServerOrAccountRequired": false,
+      "readTransferAvailable": true
+    },
+    "sentinelTemporaryDownload": {
+      "currentPathPolicyEligibility": "Not freshly verified while Mac Sentinel agent offline; no link issued",
+      "expiresMinutesMaximum": 60,
+      "hostID": "host_4b47bdb65d00e49d",
+      "maxBytes": 536870912,
+      "oneCompletedDownload": true,
+      "path": "/Users/m1/builds/notebook-hebrew-release-20261127/export/6f7646b1b3cd/Notebook.ipa"
+    }
+  },
+  "expectedPostcheck": {
+    "appID": "6840483652",
+    "build": "2026121101",
+    "command": [
+      "/Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python",
+      "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Tools/Release/Notebook/observe_release_build.py",
+      "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9"
+    ],
+    "conditionalRelationshipMutation": "Only if necessary and root admitted: attach this exact new build to the existing internal group; no unrelated tester/group edits",
+    "expired": false,
+    "internalBuildState": "IN_BETA_TESTING",
+    "internalGroupID": "87e4847f-6797-4b45-af74-739901d9e8df",
+    "internalGroupName": "\u05d1\u05d3\u05d9\u05e7\u05d4",
+    "membership": "Actual new build appears in betaGroups and original internalGroupBuilds; do not infer from historical automatic-group behavior",
+    "method": "Original GET-only tool, separately bounded; no group query beyond actual new build and original internal group",
+    "processingState": "VALID",
+    "uploadState": "COMPLETE",
+    "version": "1.5.2"
+  },
+  "ipaBytes": 38558004,
+  "ipaPath": "/Users/m1/builds/notebook-hebrew-release-20261127/export/6f7646b1b3cd/Notebook.ipa",
+  "ipaSHA256": "e5bbf058427080f2a2d3dc261e082b36f22ebf879ca79169381c779c96a3d616",
+  "ipaVerificationSHA256": "4c2e527ba09d731d2e3cf52b989cfdc23f1baf2a5d3c9380c19af7a64fe7bba6",
+  "mandatoryEntry": [
+    "Root actual callback2 PASS and coordinated merge authorization",
+    "Fresh root capacity/time admission; exact source Git HEAD and tracked clean",
+    "IPA full SHA and size, five signed production bundle receipt and both action audits unchanged",
+    "Lexical absence of new altool/localization logs and owned publication evidence namespace",
+    "Existing m1 identity/env only; no credential/keychain/trust changes",
+    "Preserve immediate original observe_release_build duplicate guard; prior GET is not a replacement"
+  ],
+  "newlyWrittenOriginalFilesMustBeAbsent": [
+    "/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/altool-validate-r1.log",
+    "/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/altool-upload-r1.log",
+    "/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/export-ipa-r2-bundle-localization.json"
+  ],
+  "noValidationOnlySwitch": true,
+  "originalCommand": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-H",
+    "-u",
+    "m1",
+    "/usr/bin/env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "GIT_OPTIONAL_LOCKS=0",
+    "GIT_TERMINAL_PROMPT=0",
+    "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+    "/bin/zsh",
+    "-c",
+    "source /Users/m1/.config/apple-signing/env.sh && export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-hebrew-release-20261127 && exec /Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python /Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Tools/Release/Notebook/validate_verified_ipa.py 6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9"
+  ],
+  "originalLegacyLocalizationAudit": {
+    "path": "/Users/m1/builds/notebook-hebrew-release-20261127/audit_app_bundle.py",
+    "sha256": "587b6c8c56a1d65d0ed857c1fe55b639aa7cf06810081aeb521ca85b249fc48f",
+    "versionHardcoded": false
+  },
+  "owner": "root sole Notebook publisher",
+  "proposedResourcesRequireFreshRootJoin": {
+    "newDiskBytes": 536870912,
+    "notHistoricallyMeasuredAltoolPeak": true,
+    "ownRAMBytes": 1073741824
+  },
+  "schema": "NotebookOriginalPublicationPrepared.v1",
+  "signExportPhysicalClosureSHA256": "e07bde22b64025d4c8c44f97ac534a5793b2e9eb749afe77fab07e30a68f7f79",
+  "signExportResultSHA256": "5df075f84056ae8560c9f9430ec354442a45a02eeec97ef9decdcfb7c8d5ddc1",
+  "sourceManifestSHA256": "767ffeb40fd8e19f0f7faa5dcb60d22b0bbe80c92bb36ba99ebd6c7493a14f56",
+  "sourceSHA": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9",
+  "timeoutPolicy": "Terminate only the owned process group within closure reserve; preserve all partial logs and unknown upload state. Original GET-only ASC reconciliation must precede any proposed retry; no automatic duplicate upload. Quiet logs alone are not failure.",
+  "timingBasis": {
+    "historicalSingleIPABytes": 38513366,
+    "historicalTransferSeconds": 3.996,
+    "historicalUploadLogSHA256": "a1bb1fb8bb536ae2d19687a28d0001149d0b4987cfe7c6de5256a72fad84d4da",
+    "historicalValidateLogSHA256": "dc0cfe95978317df3857b112f2c85b3a96833383c8b3a5afd72037b4ddec18db",
+    "historicalValidationToUploadSuccessSeconds": 72.277,
+    "historicalZipSHA256": "0158fa66e6971fc9b9368c70fa83d596e98120f2ea9f208d7e58b2d00b8eea8e",
+    "note": "900 seconds bounds the complete unchanged wrapper: immediate duplicate GET, localization audit, Apple validation, then upload. 180 seconds reserved for owned closure; 120 additional seconds cover entry/final custody. Historical successful duration is not a current completion guarantee.",
+    "originalToolsHaveInternalAltoolTimeout": false,
+    "selectedOuterBoundNotOriginalToolOption": true
+  },
+  "tools": {
+    "observe_release_build.py": "9a5edd81a651a162706907213a4eab41a48af3b7a7e7cb55550426ddb3bc6a92",
+    "release_config.py": "8b38f067fd251fc0843bdfdc3e100a9517d31284af9b97e593592d8cd1296bff",
+    "validate_and_upload.py": "eec8ceb39ce9c959139871b772b1e12f517e1b55b0596c5b65a34aa5741c2a62",
+    "validate_verified_ipa.py": "efc5415662c5be3aa01e7b2fd13f8761890e280f5cbbd3bb81bbb650210ba500"
+  },
+  "version": "1.5.2",
+  "wholeSeconds": 1200
+}
