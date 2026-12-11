@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "acceptedAt": "2026-12-11T04:32:20.027067+00:00",
+  "sourceSHA": "1e1239b2533c5a8882702e1669ce77bb7e7a163c",
+  "baseSourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+  "sourceBranch": "fix/notebook-hanlin-profile-contract-20261211-5d1c1ec6",
+  "sdkSHA": "26c0541c1504760f64ffed58d8a1dbc3bff033ef",
+  "sdkScope": "Isolated original five-product compatibility; not a product SDK repin",
+  "runtimeCases": {
+    "failedDrainRemainsAcrossConfigurationGenerations": [
+      "passed"
+    ],
+    "delayedSourceCompletionUsesCurrentBackgroundWitness": [
+      "passed"
+    ],
+    "emptySourceWorkspaceReplacementWaitsForOriginalDrain": [
+      "passed"
+    ],
+    "obsoleteCompletionAndDisappearanceCannotReplaceLatestWorkspace": [
+      "passed"
+    ]
+  },
+  "nativePassed": 4,
+  "failed": 0,
+  "skipped": 0,
+  "manifestContractCasesSeparate": 4,
+  "candidateSourceFiles": 473,
+  "originalBaselineInputs": 600,
+  "originalPins": {
+    "beautiful-mermaid-swift": {
+      "identity": "beautiful-mermaid-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+      "state": {
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "version": "1.0.4"
+      }
+    },
+    "elk-swift": {
+      "identity": "elk-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/elk-swift",
+      "state": {
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "version": "1.0.2"
+      }
+    },
+    "maktabah": {
+      "identity": "maktabah",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/Maktabah.git",
+      "state": {
+        "revision": "a2a44d34d312fa2eb229a6b4e003ed88b068faad"
+      }
+    },
+    "opentelemetry-swift-core": {
+      "identity": "opentelemetry-swift-core",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+      "state": {
+        "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+        "version": "2.6.0"
+      }
+    },
+    "swift-ai-sdk": {
+      "identity": "swift-ai-sdk",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+      "state": {
+        "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+      }
+    },
+    "swift-argument-parser": {
+      "identity": "swift-argument-parser",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-argument-parser",
+      "state": {
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version": "1.8.2"
+      }
+    },
+    "swift-atomics": {
+      "identity": "swift-atomics",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-atomics.git",
+      "state": {
+        "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+        "version": "1.3.1"
+      }
+    },
+    "swiftmath": {
+      "identity": "swiftmath",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/mgriebling/SwiftMath",
+      "state": {
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "version": "1.7.3"
+      }
+    },
+    "swiftsoup": {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup.git",
+      "state": {
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "version": "2.14.4"
+      }
+    },
+    "torahinspectorkit": {
+      "identity": "torahinspectorkit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+      "state": {
+        "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+      }
+    },
+    "zstd": {
+      "identity": "zstd",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/facebook/zstd.git",
+      "state": {
+        "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+        "version": "1.5.7"
+      }
+    }
+  },
+  "pinLockSHA256": "811f570617a83a8d6bf7282bb1dd22118d6e478a35b355426b617a07431d14e0",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-bridge4-hanlin26c-5d1c1ec6/source/Packages/NotebookHanlinIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/95a10ca8bc91db3920a151c4",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/15602470d68c6d12e6696b4e",
+        "--skip-update",
+        "--disable-automatic-resolution",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 278.1343775830028,
+      "sha256": "08912724e9eda429b73ba18fa55b2b9211c3aac7e5b1b21b0dd911a61722b0cf",
+      "peakOwnedRSSBytes": 1806696448,
+      "reason": null
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-bridge4-hanlin26c-5d1c1ec6/source/Packages/NotebookHanlinIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/95a10ca8bc91db3920a151c4",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/15602470d68c6d12e6696b4e",
+        "--skip-update",
+        "--disable-automatic-resolution",
+        "list",
+        "--skip-build"
+      ],
+      "log": "discovery.log",
+      "exitCode": 0,
+      "seconds": 5.623157791000267,
+      "sha256": "34adc5fdb80abace5351aaf3c25e0eabf3809baeb065b0ca375c5d875726460d",
+      "peakOwnedRSSBytes": 175505408,
+      "reason": null
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-bridge4-hanlin26c-5d1c1ec6/source/Packages/NotebookHanlinIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/95a10ca8bc91db3920a151c4",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/15602470d68c6d12e6696b4e",
+        "--skip-update",
+        "--disable-automatic-resolution",
+        "--skip-build",
+        "--filter",
+        "NotebookBridgeRootReplacementTests"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "seconds": 1.217323208002199,
+      "sha256": "d79bb5bed98849632ce9e1eee5476129d3dc19522a612c3e407a6f6e8616b2e9",
+      "peakOwnedRSSBytes": 4128768,
+      "reason": null
+    }
+  ],
+  "resultSHA256": "7904c8616d4f73b31ebe0850992b6c9dfc68404403208c719b1050c1b5b0a7b3",
+  "physicalClosureSHA256": "f0de3c25394d99d594d1f1a2671027486bd1b84468027a56e7a4e16cce765bfd",
+  "observerCommit": "5b84395c7d73cea122cb1de5f8696d5217762068",
+  "pending": [
+    "Original authenticated same-UUID shared conversation factory/Session/renderer and entitled store",
+    "Live external gateway and physical/iOS product acceptance",
+    "Coordinated product composition and release"
+  ],
+  "publicPrivacyRule": "Full raw packet remains private; publish reviewed minimal proof plus raw hashes.",
+  "toolchain": {
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+  },
+  "inputsUnchanged": true,
+  "startedAt": "2026-12-11T04:27:31.333277+00:00",
+  "endedAt": "2026-12-11T04:32:20.027067+00:00",
+  "originalTimeoutSeconds": {
+    "build": 900,
+    "discovery": 60,
+    "test": 300,
+    "overall": 1500
+  },
+  "qualifiedGraphSHA256": "70c2e0ba95aec25b2592cc8f5eddd346d4b2631f5cb1a0fb8aee7f63e0ceccf6",
+  "candidateManifestSHA256": "f4a8a14c6601c8dd4260ffc808323e9d7d24a586b99734a8138a740b9a263e77"
+}
