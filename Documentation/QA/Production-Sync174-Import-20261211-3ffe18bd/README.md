@@ -36,6 +36,20 @@ First invoke PRODUCTION174-IMPORT.py observe. Review the returned actual screens
 
 If the UI only exposes an ambiguous Add/Replace path, record the observed stop. Close only that exact owned preview with an actually observed normal Cancel/close control before returning GUI ownership; do not quit Shortcuts or touch another window. An imported artifact or ambiguous asynchronous Add is reconciled read-only, never repeated. The original external physical closure procedure must record all owned controllers/helpers/groups absent and the existing ledger lock free; a source packet or controller exit is not a handback.
 
-Only if the observed public UI proves a non-replacing separate-identity path may root create the hash-bound live proof and invoke add with the existing screenshot SHA. The packet does not invent a Keep Both button or duplicate action. A second confirmation is not included in the one-input allowance. Copy additionally needs the original reviewed editor image and unique new identity.
+The current observe-only admission cannot enter Add or Copy. Any later phase first needs actual public UI evidence of a non-replacing separate-identity path and a separately explicit root execution scope. The packet does not invent a Keep Both button or duplicate action. A second confirmation is not included in the one-input allowance. Copy additionally needs the original reviewed editor image and unique new identity.
 
 The admission example deliberately has authorization false and missing live fields. The operator will refuse it. No Run, AppIntent, outbox, iCloud, account/security change, installed172 replacement or catalog switch is allowed by this packet.
+
+## Observe-only closure update
+
+The current admission permits only observe, observe-existing and close-preview. Add/Copy are unreachable and their admitted input caps are zero; their retained source is not an execution authorization.
+
+Invoke close-preview with the exact existing BEFORE-ADD.png SHA while at least120 seconds remain in the original300-second envelope. It requires the same observed preview text, CG window number, PID, geometry and frontmost state; exact unchanged original172/Resume4; no Add intent; and unchanged session/state/eight files/configuration. It presses one actual owned Cancel if exactly one is present, otherwise the window's own AXCloseButton with AXButton/AXCloseButton role/subrole. It never sends global Cmd+W, Escape, Quit, termination or another closing input.
+
+The close intent/result preserve the exact observed control and AX return code. Two subsequent CG observations must show the exact owned window absent. Failure or an unresolved close is recorded without retry. External physical closure of the owned controller/helper processes and existing ledger lock remains required before GUI handback. If the preview never became identifiable, do not substitute a global close.
+
+The current configuration guard is the existing Apple cold-phase read-only defaults export: extract only AppleNotesSync.configuration.v1, AppleNotesSync.direction.v2 and AppleNotesSync.batchSize.v2, then compare the parsed dictionary to the accepted cold configuration. It does not reinterpret a new serialization digest as an old receipt.
+
+Stage only the fixed files listed in plan.stageInputs, into the absent new source namespace with normal m1 UID501/GID20. Copy the immutable plan to the fresh evidence namespace as IMPORT-PLAN.json at actual entry. Current cold physical7ab3f169 and locked6517d115 bind completed session2f26bb91/state5abc5f8e/all8 files/config. The real admission still needs a fresh root time/GUI/peer-capacity join; current preparation owns no Mac allocation.
+
+Minimal trusted entry remains the original in-process pattern: set sys.argv to [operator_path, mode, optional_actual_image_sha], verify the operator SHA, then exec(compile(operator.read_text(), operator_path, 'exec'), {'__name__':'__main__','__file__':operator_path}) in the trusted Sentinel Python process. This does not introduce a new process boundary for AX responsibility.

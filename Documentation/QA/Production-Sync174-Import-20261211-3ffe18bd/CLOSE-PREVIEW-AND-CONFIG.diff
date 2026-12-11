@@ -1,0 +1,78 @@
+--- 2cceafd5/PRODUCTION174-IMPORT.py
++++ observe-only-close/PRODUCTION174-IMPORT.py
+@@ -14,7 +14,7 @@
+ LEDGER=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')
+ TYPE='com.apple.shortcuts.action';MAX_BYTES=32*1024*1024;MAX_RSS=256*1024*1024
+ PRE=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+-MODE=sys.argv[1];assert MODE in ('observe','observe-existing','add','copy')
++MODE=sys.argv[1];assert MODE in ('observe','observe-existing','close-preview','add','copy')
+ if MODE=='copy':
+  identity=json.loads((E/'NATIVE-IMPORTED-IDENTITY.json').read_text())['nativeShortcut']
+  assert identity['id'] not in (SYNC172['id'],RESUME4['id']) and identity['actionCount']==174
+@@ -30,11 +30,13 @@
+ auth=json.loads((E/'PHASE-ADMISSION.json').read_text())
+ assert auth['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a' and auth['authorizedByRoot'] is True
+ assert auth['phase']==PHASE and auth['exclusiveNativeGUI'] is True
++assert set(auth['allowedModes'])<= {'observe','observe-existing','close-preview'}
++assert MODE in auth['allowedModes'] and auth['maximumClosePreview']==1
+ assert auth['maxEnvelopeSeconds']==300 and auth['ownMaxNewDiskBytes']==MAX_BYTES and auth['ownMaxRSSBytes']==MAX_RSS
+ assert auth['osDiskReserveBytes']==4*1024**3 and auth['osRAMReserveBytes']==2*1024**3
+ assert auth['maximumObserveExisting']==1
+ assert auth['operatorSHA256']==sha(pathlib.Path(__file__)) and auth['planSHA256']==sha(E/'IMPORT-PLAN.json')
+-assert auth['signedSHA256']==SIGNED and auth['maximumAddShortcut']==1 and auth['maximumCopy']==1
++assert auth['signedSHA256']==SIGNED and auth['maximumAddShortcut']==0 and auth['maximumCopy']==0
+ assert auth['maximumOpen']==1 and auth['reuseExistingPreview'] is False
+ assert auth['rootAcceptedApplePhysicalClosure'] is True
+ handoff=auth['applePhysicalClosure'];assert sha(pathlib.Path(handoff['path']))==handoff['sha256']
+@@ -99,7 +101,10 @@
+    assert p.resolve()==p,'Protected file has a symlink ancestor'
+    total+=p.stat().st_size;assert total<=16*1024*1024
+    actual[name]=sha(p);assert actual[name]==expected,{'changedProtectedFile':name}
+-  return {'sha256':value,'protectedNotesFiles':actual,'existingLockDevInode':[os.fstat(fd).st_dev,os.fstat(fd).st_ino],'noCreateOrProductWrite':True}
++  pref=plistlib.loads(call(PRE+['/usr/bin/defaults','export','com.davidpovarsky.NotebookHebrew.QA.d2f85ca0','-'],4).encode())
++  configuration={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}
++  assert configuration==auth['configuration'],'Existing parsed Notes configuration changed'
++  return {'sha256':value,'protectedNotesFiles':actual,'configuration':configuration,'existingLockDevInode':[os.fstat(fd).st_dev,os.fstat(fd).st_ino],'noCreateOrProductWrite':True}
+  finally:os.close(fd)
+ CG="ObjC.import('AppKit');ObjC.import('CoreGraphics');var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionAll,$.kCGNullWindowID)));var qa=$.NSRunningApplication.runningApplicationsWithBundleIdentifier('com.davidpovarsky.NotebookHebrew.QA.d2f85ca0');JSON.stringify({frontmostPID:Number($.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier),qaAppCount:Number(qa.count),windows:a.filter(function(w){return String(w.kCGWindowOwnerName||'').indexOf('Shortcut')>=0||w.kCGWindowName==='Force Quit Applications'||String(w.kCGWindowOwnerName||'').indexOf('LocalAuthentication')>=0;}).map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName||'',name:w.kCGWindowName||'',layer:Number(w.kCGWindowLayer),bounds:w.kCGWindowBounds,onScreen:Boolean(w.kCGWindowIsOnscreen)};})});"
+ def cg():return jxa(CG)
+@@ -208,6 +213,39 @@
+    assert PREVIEW_NAME in ts,{'text':ts,'canonicalPreviewNameMissing':True}
+   screenshot=shot('BEFORE-ADD.png',w)
+   finish('IMPORT-OBSERVATION.json',{'window':w,'AX':rows,'text':ts,'screenshot':screenshot,'nativeNameCountBefore':1,'protectedSync172':SYNC172,'signedSHA256':SIGNED,'observedButtons':buttons,'maximumAddShortcut':1,'addDisposition':'NOT_AUTHORIZED_BY_GENERIC_ADD_LABEL','nonReplacingAddProof':'Requires independent hash-bound root review of actual public non-replacing separate-identity evidence; no proof is prepared or inferred','noNewImportYet':True})
++ elif MODE=='close-preview':
++  obs=json.loads((E/'IMPORT-OBSERVATION.json').read_text())
++  assert sys.argv[2]==obs['screenshot']['sha256']==sha(E/'BEFORE-ADD.png')
++  assert obs['signedSHA256']==SIGNED and not (E/'ADD-INTENT.json').exists()
++  assert not (E/'CLOSE-PREVIEW-INTENT.json').exists() and left()>=120
++  assert native(PREVIEW_NAME)==[SYNC172]
++  assert old_shortcuts()==json.loads((E/'PRE-IMPORT.json').read_text())['protectedShortcuts']
++  exact_session()
++  w=obs['window'];process_identity(w['pid']);exact_window(w);local_end=time.monotonic()+8
++  with NativeAX(axleft) as ax:
++   app,win=target(ax,w);rows,nodes=scan(ax,win);ts=texts(rows)
++   assert ts==obs['text'] and PREVIEW_NAME in ts,'Preview changed; no closing input'
++   cancels=[node for row,node in zip(rows,nodes) if row['role']=='AXButton' and 'Cancel' in [row.get('title'),row.get('description'),row.get('value')]]
++   assert len(cancels)<=1,'Ambiguous owned Cancel buttons'
++   if cancels:
++    button=cancels[0];method='observed owned Cancel'
++   else:
++    button=ax.copy(win,'AXCloseButton')
++    assert ax.text(button,'AXRole')=='AXButton' and optional(ax,button,'AXSubrole')=='AXCloseButton'
++    method='owned window AXCloseButton'
++   save('CLOSE-PREVIEW-INTENT.json',{'atUTC':now(),'window':w,'reviewedImageSHA256':sys.argv[2],'observationSHA256':sha(E/'IMPORT-OBSERVATION.json'),'signedSHA256':SIGNED,'method':method,'maximumInputs':1,'noGlobalKeyboardOrAppTermination':True})
++   err=press(ax,button)
++   save('CLOSE-PREVIEW-ACTION.json',{'atUTC':now(),'AXError':err,'method':method,'noRetry':True})
++  samples=[]
++  for _ in range(8):
++   state=cg();present=[v for v in state['windows'] if v['number']==w['number'] and v['pid']==w['pid']]
++   samples.append({'atUTC':now(),'ownedPreviewWindows':present,'qaAppCount':state['qaAppCount']})
++   assert state['qaAppCount']==0
++   if len(samples)>=2 and not samples[-1]['ownedPreviewWindows'] and not samples[-2]['ownedPreviewWindows']:break
++   time.sleep(min(.2,max(0,left()-2)))
++  closed=len(samples)>=2 and not samples[-1]['ownedPreviewWindows'] and not samples[-2]['ownedPreviewWindows']
++  finish('CLOSE-PREVIEW-RESULT.json',{'window':w,'method':method,'AXError':err,'ownedPreviewAbsentTwice':closed,'samples':samples,'outcome':'OWNED_PREVIEW_CLOSED' if closed else 'CLOSE_OUTCOME_UNRESOLVED','noNewShortcutImported':native(PREVIEW_NAME)==[SYNC172],'noGlobalCmdWOrTermination':True,'noAutomaticRetry':True})
++  assert closed,'Exact owned preview closure not established; preserve and reconcile, do not repeat input'
+  elif MODE=='add':
+   obs=json.loads((E/'IMPORT-OBSERVATION.json').read_text());assert sys.argv[2]==obs['screenshot']['sha256']==sha(E/'BEFORE-ADD.png')
+   proofpath=E/'NONREPLACING-ADD-PROOF.json';proof=json.loads(proofpath.read_text())
