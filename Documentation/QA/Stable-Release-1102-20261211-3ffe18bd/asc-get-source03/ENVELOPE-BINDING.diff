@@ -1,0 +1,59 @@
+--- accepted/private-cache-envelope
++++ GET-only/source03-envelope
+@@ -3,7 +3,7 @@
+ AD=ROOT_FILL_FRESH_ADMISSION
+ FILES=ROOT_FILL_SMALL_CONTROL_FILES
+ BASE=pathlib.Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-SRC=BASE/"source";CTRL=BASE/"control-private-cache-completion-01";TRANSPORT=BASE/"transport-private-cache-completion-01"
++SRC=BASE/"source";CTRL=BASE/"control-asc-get-01";TRANSPORT=BASE/"transport-asc-get-01"
+ DONOR=pathlib.Path("/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source")
+ CACHE=pathlib.Path("/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf")
+ sha=lambda p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+@@ -20,7 +20,7 @@
+ for p in [BASE,SRC,SRC/".git",SRC/".git/objects",SRC/".git/objects/pack",DONOR,DONOR/".git",CACHE]:
+  assert p.is_dir() and not p.is_symlink() and p.stat().st_uid==501,str(p)
+ for p in BASE.parents:assert not p.is_symlink(),str(p)
+-for p in [CTRL,TRANSPORT,BASE/"evidence/private-cache-completion-01"]:
++for p in [CTRL,TRANSPORT,BASE/"evidence/asc-get-1102-01"]:
+  assert not os.path.lexists(p),str(p)
+ for repo in [SRC,DONOR]:
+  for relative in ["objects/info/alternates","index.lock","config.lock","packed-refs.lock","shallow.lock"]:
+@@ -51,11 +51,11 @@
+ spec=importlib.util.spec_from_file_location("finite_observer_existing",helper);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+ memory=mod.memory_observation(time.monotonic()+6)
+ total=int(run(["/usr/sbin/sysctl","-n","hw.memsize"],3));free=shutil.disk_usage(BASE).free
+-required_disk=16777216+4294967296+AD["peerAdditionalBudgetBytes"]
+-required_ram=536870912+2147483648+AD["peerAdditionalRAMBytes"]
++required_disk=67108864+4294967296+AD["peerAdditionalBudgetBytes"]
++required_ram=268435456+2147483648+AD["peerAdditionalRAMBytes"]
+ assert memory["available"] and memory["pressure"]<4
+ assert free>=required_disk and total*memory["freePercent"]/100>=required_ram,("Current allocation does not fit",free,required_disk,memory,required_ram)
+-expected={'resume_source03_cache.py': '851c8f91a4b56de3b4eaad60129c4c9d0197e2cc7b60f51d306534e376513b5f', 'small_phase_launcher.py': '6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4', 'finite_observer.py': '6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0', 'PLAN.private-cache-completion.prepared.json': '9d4ddb1b7b5f0482a14a067b297c268360c7c1ea9991057892192cda7f2f364b'}
++expected={'asc_get_1102.py': '3f02523c993cad1cef2da06a89666f07cc1e798d3aaddfdc7ec63f425b5e1804', 'small_phase_launcher.py': '6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4', 'finite_observer.py': '6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0', 'PLAN.asc-get.source03.prepared.json': '6cee2d2a900222f0d2ec3e376e6448d918e0b6aa811f6d316a948104848727a9'}
+ assert set(FILES)==set(expected)
+ decoded={}
+ for name,row in FILES.items():
+@@ -63,7 +63,7 @@
+  assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[name]
+  decoded[name]=b
+ assert sum(map(len,decoded.values()))<131072
+-assert hashlib.sha256(decoded["PLAN.private-cache-completion.prepared.json"]).hexdigest()==AD["planSHA256"]
++assert hashlib.sha256(decoded["PLAN.asc-get.source03.prepared.json"]).hexdigest()==AD["planSHA256"]
+ assert deadline-time.time()>35
+ for d in [CTRL,TRANSPORT]:d.mkdir(mode=0o755);os.chown(d,501,20)
+ lock=(TRANSPORT/"operation.lock").open("xb");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+@@ -71,11 +71,11 @@
+  p=CTRL/name
+  with p.open("xb") as f:f.write(b)
+  os.chmod(p,0o644);os.chown(p,501,20);assert sha(p)==expected[name]
+-a=CTRL/"ADMISSION.private-cache-completion.actual.json"
++a=CTRL/"ADMISSION.asc-get.actual.json"
+ with a.open("x") as f:f.write(json.dumps(AD,indent=2)+"\n")
+ os.chown(a,501,20)
+-ready={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"receiverPID":os.getpid(),"receiverPGID":os.getpgrp(),"hostname":socket.gethostname(),"freeBytes":free,"requiredDiskBytes":required_disk,"memory":memory,"requiredRAMBytes":required_ram,"leases":lease_matches,"phase":"FRESH_FIT_READY_FOR_PRIVATE_CACHE_COMPLETION","binaryObjectBytesTransferred":0,"controlHashes":expected,"admissionSHA256":sha(a),"absoluteDeadlineUTC":AD["absoluteDeadlineUTC"]}
++ready={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"receiverPID":os.getpid(),"receiverPGID":os.getpgrp(),"hostname":socket.gethostname(),"freeBytes":free,"requiredDiskBytes":required_disk,"memory":memory,"requiredRAMBytes":required_ram,"leases":lease_matches,"phase":"FRESH_FIT_READY_FOR_ORIGINAL_GET_ONLY","binaryObjectBytesTransferred":0,"controlHashes":expected,"admissionSHA256":sha(a),"absoluteDeadlineUTC":AD["absoluteDeadlineUTC"]}
+ (TRANSPORT/"ENTRY.json").write_text(json.dumps(ready,indent=2)+"\n");os.chown(TRANSPORT/"ENTRY.json",501,20)
+ print(json.dumps(ready),flush=True)
+ os.set_inheritable(lock.fileno(),True)
+-os.execv("/usr/bin/python3",["/usr/bin/python3",str(CTRL/"small_phase_launcher.py"),str(CTRL/"PLAN.private-cache-completion.prepared.json"),str(a)])
++os.execv("/usr/bin/python3",["/usr/bin/python3",str(CTRL/"small_phase_launcher.py"),str(CTRL/"PLAN.asc-get.source03.prepared.json"),str(a)])
