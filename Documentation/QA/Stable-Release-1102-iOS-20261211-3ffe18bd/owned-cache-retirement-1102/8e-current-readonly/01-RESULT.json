@@ -1,0 +1,76 @@
+{
+  "children": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "exit": 0
+    }
+  ],
+  "elapsedSeconds": 0.017863958,
+  "eligibility": "INCOMPLETE",
+  "endedUTC": "2026-12-11T18:11:12.234219+00:00",
+  "errors": [
+    {
+      "message": "fresh full resource fit",
+      "type": "AssertionError"
+    }
+  ],
+  "gid": 20,
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "noDeletion": true,
+  "noIntermediatesTraversal": true,
+  "ownLocksReleased": true,
+  "pgid": 62493,
+  "pid": 62493,
+  "ppid": 62492,
+  "resources": {
+    "availableRAMBytes": 7559142440,
+    "freeDiskBytes": 7800348672,
+    "freeMemoryPercent": 44,
+    "join": {
+      "GaugeNewMiB": 64,
+      "GaugeRAMGiB": 0.125,
+      "InspectorNewGiB": 3,
+      "InspectorRAMGiB": 2,
+      "OSdiskGiB": 4,
+      "OSramGiB": 2.5,
+      "ordinaryNewGiB": 0.5,
+      "ordinaryRAMGiB": 0.5,
+      "prospectiveAppleNewMiB": 128,
+      "prospectiveAppleRAMGiB": 1
+    },
+    "pressure": 1,
+    "requiredDiskBytes": 8271167488,
+    "requiredRAMBytes": 6845104128
+  },
+  "rootAuthority": "root one read-only generated8e audit,60whole40active20closure,16MiB/.25GiB; fullInspector/Gauge/ordinary/prospectiveApple join",
+  "schema": "NotebookExact8eGeneratedCacheReadOnly.v1",
+  "startedUTC": "2026-12-11T18:11:12.216383+00:00",
+  "uid": 501
+}
