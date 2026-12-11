@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T15:23:31.685844+00:00",
+  "outcome": "ACCEPTED_ORIGINAL_APPKIT_BEHAVIOR_AND_GEOMETRY",
+  "sourceSHA": "b56cc7bc9fe3ac8c836c370cc6174f192e3ce539",
+  "sourceParent": "b0f404cc318483f82bdd37d5e1dde0b2c30464f8",
+  "sourceTree": "1eea833b68d45ada09077874bd2b5aeb6eb3f084",
+  "nativeResultSHA256": "74fbe5694db7aca272d8d06ab7cbe8ab6d7ea3d18d85c6babb59500a9885431b",
+  "nativeLogSHA256": "0457a527551221ce956ee114a65f5f051de220a06220b593b6ca1f03d5dd4220",
+  "physicalClosureSHA256": "d24cdc17169a540e75f7b13276a0d3d29eba1b956b4cc7ae905b4fef1d97ab33",
+  "sourceManifestSHA256": "3762a7327eaaa715cabd1b9061b8e19c3ac1d3b36df93a7c1cfb4746f273763a",
+  "originalRunnerSHA256": "c0d968372df73abb778cab9f0e00953c619e6a46e4a925949fa8d1eea03e1e18",
+  "currentRunnerSHA256": "d43ddd51c9cded178231abc95ca3d154422848d30370261c69345bed39f4bf22",
+  "originalGraphUnchanged": true,
+  "sourceFileCount": 421,
+  "compiledFileCount": 401,
+  "testCases": {
+    "NotebookKitTests.InlineFileAttachmentLayoutTests/testFileCopyEmptyAltReadingAndOriginalImagesRemainAvailable": [
+      "passed"
+    ],
+    "NotebookKitTests.InlineFileAttachmentLayoutTests/testFourAdjacentImportedPDFLabelsHaveSeparateNativeLayout": [
+      "passed"
+    ],
+    "NotebookKitTests.InlineFileAttachmentLayoutTests/testHebrewFileLabelsWrapWithoutOverprintingAtNarrowWidth": [
+      "passed"
+    ],
+    "NotebookKitTests.InlineFileAttachmentLayoutTests/testInlineFileLinkRefreshesForFolderAndPreviewPermissions": [
+      "passed"
+    ]
+  },
+  "passed": 4,
+  "failed": 0,
+  "skipped": 0,
+  "unexpected": [],
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "pid": 9834,
+      "processGroup": 9834,
+      "seconds": 120.223172042,
+      "sha256": "08210dc872e2d7cef5ab5705ff4c07b403c8639ad1f76f4fc0d3c76a3c2f3c0f"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "pid": 10595,
+      "processGroup": 10595,
+      "seconds": 9.51364658300001,
+      "sha256": "6d7c8899fa5c74813b554e80e0621e652a545e93967868ebc6ae9040c5f07a95"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "InlineFileAttachmentLayoutTests/(testFourAdjacentImportedPDFLabelsHaveSeparateNativeLayout|testHebrewFileLabelsWrapWithoutOverprintingAtNarrowWidth|testFileCopyEmptyAltReadingAndOriginalImagesRemainAvailable|testInlineFileLinkRefreshesForFolderAndPreviewPermissions)$"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "pid": 10652,
+      "processGroup": 10652,
+      "seconds": 12.343851999999998,
+      "sha256": "0457a527551221ce956ee114a65f5f051de220a06220b593b6ca1f03d5dd4220"
+    }
+  ],
+  "startedAt": "2026-12-11T15:11:25.646592+00:00",
+  "endedAt": "2026-12-11T15:13:49.476298+00:00",
+  "closedAt": "2026-12-11T15:16:45.887242+00:00",
+  "sourceMismatches": [],
+  "dependencyReceiptSHA256": "df1ecc097a4da167d9f90e88df5a5c02da5dacc2dc05a72fa163fdca01283b1b",
+  "images": [
+    {
+      "path": "snapshots/inline-pdf-four-dark.png",
+      "bytes": 30242,
+      "sha256": "74fa88252824207833b5642b3ef5c8c43fdc8776080df46b963d3b65e513e9a6"
+    },
+    {
+      "path": "snapshots/inline-pdf-four-light.png",
+      "bytes": 30219,
+      "sha256": "d9382273ab232b240e882818ac761834b299ef4b80df82880b334b05e973d507"
+    },
+    {
+      "path": "snapshots/inline-pdf-hebrew-narrow-dark.png",
+      "bytes": 27440,
+      "sha256": "4ad4cf778ed1d676dc009724e2e891ba31ef1ad7d24afb105f05ce4839cac2a1"
+    }
+  ],
+  "transparentCaptureReviewSHA256": "19afb1c8e9a273c70a757c284ab0db8d8a0887ced5437f68c2ba517ea0551634",
+  "fullRawPacketSHA256": "f39283c994c29251f0b4dfdd7871bb2bdd6f2bf36aa4723fddd4d134f10093c0",
+  "fullRawReadbackSHA256": "0fe9bec113baecbe5a32daab02f24db4b9453c9cb14cacb5faacf7591017c47e",
+  "fullRawLocation": "/mnt/development/projects/evidence/notebook-inline-file-chips-5d1c1ec6/native-inline-file4-01/actual-mac1",
+  "limitations": [
+    "Actual original AppKit editor test host, not full Notebook app or physical iPad.",
+    "File target hit routing/clipboard/reading checked; no external PDF viewer opening is claimed.",
+    "Original textView transparent snapshots prove recorded layout but not final product backdrop/contrast. No image was edited.",
+    "No original accepted test family was rerun or added to these four counts.",
+    "No final product merge or TestFlight action by PRO01."
+  ]
+}
