@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-11T09:36:56.853902+00:00",
+  "pid": 18908,
+  "pgid": 18908,
+  "argv": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "-e",
+    "var a=Application('Shortcuts Events').shortcuts.whose({name:{_equals:\"Notebook-QA-edd324e7-recover-session6D04-v3\"}})();JSON.stringify(a.map(function(s){return {id:s.id(),name:s.name(),actionCount:s.actionCount()};}));"
+  ],
+  "timeout": 4
+}

@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-11T09:37:50.429574+00:00",
+  "pid": 21758,
+  "pgid": 21758,
+  "argv": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "-e",
+    "ObjC.import('AppKit');ObjC.import('CoreGraphics');var b=$.CGDisplayBounds($.CGMainDisplayID());var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));JSON.stringify({display:{X:b.origin.x,Y:b.origin.y,Width:b.size.width,Height:b.size.height},foreign:a.filter(function(w){return w.kCGWindowName==='Force Quit Applications'||String(w.kCGWindowOwnerName||'').indexOf('LocalAuthentication')>=0;}).map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName,name:w.kCGWindowName||'',bounds:w.kCGWindowBounds};})});"
+  ],
+  "timeout": 3
+}
