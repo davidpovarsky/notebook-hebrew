@@ -1,0 +1,896 @@
+{
+  "atUTC": "2026-12-11T07:06:49.009290+00:00",
+  "phase": "native-recovery-control-import-qualified",
+  "addedFiles": [
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/ENTRY.json",
+      "bytes": 232,
+      "sha256": "cc5a830ac7d6db28fdbaaeab9839c57f527027eafd9a4457e6e0924c639a560c"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/IMPORT-LAUNCHER.py",
+      "bytes": 566,
+      "sha256": "787e95c916eb13eabe9bbc19bd2bac3e632cf7f3044c3c94409f70a7d194900b"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/IMPORT-PLAN.json",
+      "bytes": 2089,
+      "sha256": "2f5e68b94fc4e5c040527b33605ebfb164c1d966f6ce1464bebf1569024fff16"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/MAC-MIRROR-MANIFEST.json",
+      "bytes": 3540,
+      "sha256": "11e4dbc7a2b35eb0e70e481419d3e0ca54edf4f50762cb6297ab5dbb9009b71a"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/OBSERVE-FAILURE.json",
+      "bytes": 479,
+      "sha256": "b3eee3cef1075a2cb08a68474ebb82a51923505ca9e08d3302bd1f0a9015da61"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/PHASE-ADMISSION.json",
+      "bytes": 1446,
+      "sha256": "605af2e4ae40e1b39d81b9557393d020bc80b0744c98e335edcf7524c70a0ae4"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/PHYSICAL-CLOSURE.json",
+      "bytes": 1651,
+      "sha256": "6a1f49875805d1bd3c288d74c285c704ea8309187451da402ce3a879fc968792"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/POST-REFUSAL-CAPACITY.json",
+      "bytes": 475,
+      "sha256": "dc1d4e40a1895894605bae34cd38fa1768f6e4d3b900c03a2fcba283e9e90601"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/PROVIDER-OBSERVE-RESULT.json",
+      "bytes": 2821,
+      "sha256": "1351c51a6f50fe7d04ca26a512aa037e102f6f11b75245156c4678ea24c6d77d"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/PROVIDER-PHYSICAL-RESULT.json",
+      "bytes": 1542,
+      "sha256": "ca2fecf9ae521062817c8e64a39ca8a2067082b2a4e042b3281826af8a5daf70"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/RECOVERY-CONTROL-IMPORT.py",
+      "bytes": 19620,
+      "sha256": "c87d509b19e233e54c0e1b801ec852601882e9306332cfc00e2b607cb111537f"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/observe-CHILD-01.json",
+      "bytes": 505,
+      "sha256": "0eb41a0942409637efbe5b53f1bcb5b43483b288b204dbbb741bbe4268180571"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/observe-CHILD-02.json",
+      "bytes": 481,
+      "sha256": "67e29cce010b2e8544fce9e9da54bd11178366476fa906bb69a8abc7bb6925e7"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/observe-CHILD-03.json",
+      "bytes": 483,
+      "sha256": "b4ca4336f59a21b97bf81a927e945c03260e812cce5d4c510796184e2d565585"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/observe-CHILD-04.json",
+      "bytes": 499,
+      "sha256": "5dc7f7d0a1d02f7672a8373e987ce6374af4f3222bde57af5484f3a198a17518"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/observe-CHILD-05.json",
+      "bytes": 1092,
+      "sha256": "e8fd7d786002ed3a8c8e34243ae0cf2e9f6face38974591dff5b75dc31ef5668"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/observe-CHILD-06.json",
+      "bytes": 192,
+      "sha256": "73fd250b8620096c7ff500f07b1204789fe47357be3eb7bf00fddd0c67365004"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/observe-CHILD-07.json",
+      "bytes": 168,
+      "sha256": "a83db9bf5437a3d383cdd11e4b45e4f67175b41b7816f14e13f43ff4e814a6ac"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/observe-CHILD-08.json",
+      "bytes": 157,
+      "sha256": "737c49ff7afada389d16b6fffb789f46315b9180398b0c05857a21151e404463"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import01/observe-CHILD-09.json",
+      "bytes": 167,
+      "sha256": "349f4b5dcfeff9890f692b20f362aa998e240c1faf79922381e753e85fda7d93"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/MAC-MIRROR-MANIFEST.json",
+      "bytes": 26966,
+      "sha256": "48a7f57f88eef64a80952dfdef325b458ec6d689aafa1cbbb31001edbc75fc2d"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_completion_add_actual.json",
+      "bytes": 3212,
+      "sha256": "18c1119c8d5f37395c5538b64f7bb03bedb66695b98a65ca7efea6a35b2d0db4"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_completion_afteradd_readonly.json",
+      "bytes": 7022,
+      "sha256": "2ad8f89239b72b1e270bc3d51af3c8241b5ab0347d68a50acac9f02060313bef"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_completion_editor_observation.json",
+      "bytes": 601,
+      "sha256": "2e3a049647103592feefa3d75e27768abd7462f8d4e754fa90b2346ca98a70d5"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_completion_observe_actual.json",
+      "bytes": 4671,
+      "sha256": "e88aa3f96257c27b54e0e54b5b07eac6a2ef2e2ceba945200354bb2fbe836fb3"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_completion_observe_dispatch_source.py",
+      "bytes": 512,
+      "sha256": "d780035a694d16cb6459f4f621afc2c5c158605aee219d2bffb42b5d652f97ba"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_completion_physical.json",
+      "bytes": 951,
+      "sha256": "8624865678e39fb99df679a01915147c8b42a06e34192119c38fa82bd30fd699"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_completion_physical_source.py",
+      "bytes": 2424,
+      "sha256": "0a5f12ed663b310a4ffd4774dd5ed142590ab6282fec1e75c6d267002faff22c"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_completion_prepare_source.py",
+      "bytes": 6577,
+      "sha256": "8acbd50484fdee3f9c3d713fc2939255c13f968294fc4c4332d4571743fd89e5"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_completion_stage_source.py",
+      "bytes": 4190,
+      "sha256": "962ae3d3ee453cd4c55033143508994180cb2210672771f3c4eb6127b45b594a"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_copy01_copy_actual.json",
+      "bytes": 2392,
+      "sha256": "33194dd49e8292679f5ce50fbc0b129c7519e2ca3bd41d5d5ee361906fea1984"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_copy01_copy_source.py",
+      "bytes": 1245,
+      "sha256": "67f986a4a5b1514dcd2343b02ad23927765720c14d9c44b37a55d21f7a1678fa"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_copy01_observe_actual.json",
+      "bytes": 20252,
+      "sha256": "2aa50ebd74300fb208c2a3413d7fac25fcb541b8b5e3d680b78879f44ba29001"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_copy01_observe_source.py",
+      "bytes": 3524,
+      "sha256": "563643e99782fbc7eaa2aed1a9797f2ff5848f3b684201915bb68ad65976995f"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_copy01_physical.json",
+      "bytes": 686,
+      "sha256": "91dcf4a2eb7478e285f2e90b0d2f13ea20c15cd02eba0ff22c265fdaf7f02999"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_copy01_physical_source.py",
+      "bytes": 2241,
+      "sha256": "6a37610dfcf4c908e5ce278a0c61b754a6e6949a1e23bdb89dda87bc9da868a6"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_import02_forcequit_actual.json",
+      "bytes": 1179,
+      "sha256": "4b868df7676d1b8881f537f4ae2d46207e1a253d03e7b659740f80850dbec698"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_recovery_control_import02_observe_actual.json",
+      "bytes": 3230,
+      "sha256": "da34f03ece040b0affd76c091a73ba57c4d0ec434bdefb4932fb3cd145e673bb"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/provider-custody/ns_recovery_control_import02_physical.json",
+      "bytes": 2410,
+      "sha256": "9a2a13c4d097031d1169d06d0f09e15a22fd1920d97775f862d000dfc9fede19"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/ACTUAL-IMPORT-OVERLAY-OBSERVATION.json",
+      "bytes": 9051,
+      "sha256": "fe81f8789eb58e1e61570f87271deabc27d061564ef92c9aab620072956e0508"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/ACTUAL-IMPORT-OVERLAY.png",
+      "bytes": 65233,
+      "sha256": "a4264da176019e54f2565322aa5cd498fa544e530197756262ba449f0f0d41ef"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/ENTRY.json",
+      "bytes": 232,
+      "sha256": "1a0473b9e8dbdb7c3fd32407b6e4670a760f17a97c6cce3c23f3272515a768fe"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/IMPORT-LAUNCHER.py",
+      "bytes": 566,
+      "sha256": "f4d4b0c8542914d18f6771edb5a862bb059fb339cfc49cd789b3f5b64541ed86"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/IMPORT-PLAN.json",
+      "bytes": 2694,
+      "sha256": "aaedd064741938f70b972dfb866b3fb0cbc4b154b695ed9487d74af670771095"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/OBSERVE-FAILURE.json",
+      "bytes": 544,
+      "sha256": "9fe0f59db1347bda3cfada11c5ca9ed77329d81ed5c3e1bfaf27b8d14fafb77f"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/OPEN-INTENT.json",
+      "bytes": 407,
+      "sha256": "c864d15ab4ea717a27dc0d810615225d8a8681c6907eb126d9503b70f32ec4ed"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/PHASE-ADMISSION.expired-20261211T064758-ee6c3b0f.json",
+      "bytes": 1451,
+      "sha256": "ee6c3b0ffe90571c2fbea72d0558dd59fe7a8af30cd4cf2c7980aa4512618880"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/PHASE-ADMISSION.json",
+      "bytes": 1283,
+      "sha256": "aa5a2e2af161907e3a9f058699b098b80847adb27b698085a14fe70584c6a070"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/PHYSICAL-CLOSURE.json",
+      "bytes": 2735,
+      "sha256": "701f34153b857a62a9eff3115a62cb9c854ddf2ae2264b4c8f76af2a3ef86133"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/PRE-IMPORT.json",
+      "bytes": 9376,
+      "sha256": "d75e45dce6a0bcd756f5e493a861ea89460bab8c685a4ddad1d49f4f660b72c4"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/PREFLIGHT-CAPACITY.json",
+      "bytes": 242,
+      "sha256": "77440d45ab06d8840f7a25175572ac69d42bdaea8f8d00977f649de57c380cc7"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/RECOVERY-CONTROL-IMPORT.py",
+      "bytes": 19956,
+      "sha256": "40328de4d76f111f4dc99150e00094fbce78e7012baa997f888747eccb7fba05"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/UNCONSUMED-ADMISSION-PRESERVATION.json",
+      "bytes": 844,
+      "sha256": "c37885f91f7df32da0b4df8de0498a3070fd90d53224f9e931a2dabfe8f28497"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-01.json",
+      "bytes": 505,
+      "sha256": "d9c84f182cb2e2f23a32e0c99490630fe8a2d115dd80790e1cacfc7e7f319074"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-02.json",
+      "bytes": 481,
+      "sha256": "efc2d685ed6a2573f89b5820e9cbbb59d985044315f58888bce6383c09399a1c"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-03.json",
+      "bytes": 483,
+      "sha256": "dd949fc8371dad13bb8e8fee03387e2f8ab47115ce4aede4936b6f3f8e93ef95"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-04.json",
+      "bytes": 499,
+      "sha256": "a3e1e6210c6fd411f9173c134f67cf15fcbbfe57798b9d989635c793ce66f521"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-05.json",
+      "bytes": 1092,
+      "sha256": "9025d622bf10b61efbafb8b23478943d441cdfb56d7ea6bf3c2611b4dbef0659"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-06.json",
+      "bytes": 192,
+      "sha256": "854cf605b483167828a47f211fed6825103250b98c362d28d9fa260081722ad4"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-07.json",
+      "bytes": 168,
+      "sha256": "03f0b7d8ac3ade2d0193a8017d7016feb27b1cb87224ce5728baca100956921f"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-08.json",
+      "bytes": 157,
+      "sha256": "6bca4acd24047d4e29424c548600f6076450b70f151f70d482d9ceb7fa332f8d"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-09.json",
+      "bytes": 167,
+      "sha256": "800ca2734eb551d686dd8283f84cbd403bf1861d8a927e75fdd8b4fdb74a1e6f"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-10.json",
+      "bytes": 509,
+      "sha256": "b31f5de6b57638138ca7b4375e28e2ff9eb3d08215a1c0c049ae732fcbf5a9c3"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-11.json",
+      "bytes": 1092,
+      "sha256": "50e7de47f3e7cbd4c81f522a31118075b6a9c5695388b6c2ac86abdcc7015807"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-12.json",
+      "bytes": 1092,
+      "sha256": "693072ffc3ede740aa8b518e22ab2b2157f835e40919c60742fa28cc4558a19f"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-13.json",
+      "bytes": 1092,
+      "sha256": "204d40244e802bdfb9bca5d556788e8e51a3275afb4e93bf66931d1d68998fa3"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-14.json",
+      "bytes": 181,
+      "sha256": "cefaf31a5096ac6f1d2ab4b112cdacf9d4a5e881817f4e21f3262351dd9feb14"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import-02/observe-CHILD-15.json",
+      "bytes": 1092,
+      "sha256": "5a0b8307030cf7aad97073a53464374ae963fc803026ea20a92f2944c9fa7e0e"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/ADD-FAILURE.json",
+      "bytes": 573,
+      "sha256": "a3fabc3cdea1de8150f4b79dd1d4f01fec6fb4498891db66a4bb713bd6a6b1d9"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/ADD-INTENT.json",
+      "bytes": 545,
+      "sha256": "4f4667c6b6b361a371c601d1b46c25eb8d879ef591e9839c37b1ff2ca9abbdbc"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/ADD-RESULT.json",
+      "bytes": 85,
+      "sha256": "c00819626c5a8cdf9bcee4c3cea02db54c2bfff51eb0bd9805afc89f43b96072"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/AFTER-ADD-READONLY-STATE.json",
+      "bytes": 9343,
+      "sha256": "e08d3d297842d57071afd0d9a851a96642f24e20459beee42701454d22272685"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/BEFORE-ADD.png",
+      "bytes": 65233,
+      "sha256": "a4264da176019e54f2565322aa5cd498fa544e530197756262ba449f0f0d41ef"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/ENTRY.json",
+      "bytes": 232,
+      "sha256": "d34e58900c897863534a5c4e12092aeb3dc8febed0253c5732373b8ccbc41625"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/IMPORT-LAUNCHER.py",
+      "bytes": 576,
+      "sha256": "47bbaff95dcfed2d8c08fd389b65c07c2f66e49716041555d9b6d0d6868ed38d"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/IMPORT-OBSERVATION.json",
+      "bytes": 5071,
+      "sha256": "c5a37b7025101d02cf276ffab800cefe94ffda4bf7e1bd3902b8640276b68791"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/IMPORT-PLAN.json",
+      "bytes": 3618,
+      "sha256": "c71888ac220ae14de3f4841c562eb178f0f4bc1da3711cce437d1cb1876ca811"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/NATIVE-IMPORTED-IDENTITY.json",
+      "bytes": 318,
+      "sha256": "117bd9df624468b890eb5ee3074a2f933f11de52ea7bb87580b51f3de6a01f8c"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/PHASE-ADMISSION.json",
+      "bytes": 1557,
+      "sha256": "364a6852a1e5d79fd8f3e58d98c27ac35850b2f753610b78ce2422ce24dad587"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/PHYSICAL-CLOSURE.json",
+      "bytes": 4515,
+      "sha256": "b43018feb5dd8d0b5d4bdb35a2b6eb870f7f3ff645877aade7f4a08b905b2875"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/PRE-IMPORT.json",
+      "bytes": 9653,
+      "sha256": "addb8ae0d1b7b6ad81e357b1336e9acdd93efc8367743d5512a940cf226c20ce"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/PREFLIGHT-CAPACITY.json",
+      "bytes": 242,
+      "sha256": "18006b07bd2e77de0939fb96ec3def57e8b631ccf53f1f1a2c9f7b0ba54038dd"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/RECOVERY-CONTROL-IMPORT.py",
+      "bytes": 21067,
+      "sha256": "760b3d8cae6584253b6d9fa62c23ce0b4df4c146b17eecdd564e5b2fed7136bd"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/REUSE-PREVIEW-INTENT.json",
+      "bytes": 520,
+      "sha256": "0b41c0e8d3afa96e80a1cbe4159a3eec044ddc5318aa227a7af679eb7d074256"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/VIEW-INTENT.json",
+      "bytes": 200,
+      "sha256": "b3dfab255e98ec5b33d2a480a36247e00ff29c7ee712007b179ea1b0d24fd300"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-01.json",
+      "bytes": 505,
+      "sha256": "aee335034d7a1d21967ebe28342686663ff77ec1882f0f5387dd107807490d2d"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-02.json",
+      "bytes": 505,
+      "sha256": "e5b3a60d5d5e99c6e09e2197d8a58ceeb6ec257e1c98dccef5e5d111ed1c97cc"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-03.json",
+      "bytes": 1092,
+      "sha256": "533230876778920af05de39df4ac8da8e6143845aed246102d604994e68786ff"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-04.json",
+      "bytes": 181,
+      "sha256": "eff43992bfb7731a0890876ca871778c38a9706a8338d00fdc6f4f46a55f2064"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-05.json",
+      "bytes": 505,
+      "sha256": "a9c941788524bd90bf22ab6a8b297fb656340ec75a9ae404fad09edf5a0f08da"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-06.json",
+      "bytes": 505,
+      "sha256": "627f8982e5265d6fa7d95556f5f6ee6f9c09cc03c89512f28ed7f7deb6b03814"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-07.json",
+      "bytes": 505,
+      "sha256": "7fcc8aba5c03d8b9821c6cdd44ae69d8cb34b2cf97e0415e5e2d166f09344e5e"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-08.json",
+      "bytes": 505,
+      "sha256": "2818fc7d2955b3abd9f55de2d1959a8c7e16a4a7f3793a78c9f25e5722d1f4d2"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-09.json",
+      "bytes": 505,
+      "sha256": "3e8d59a2065122f853d05eae04a200a0758f4591f50d44442714c067330b1238"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-10.json",
+      "bytes": 505,
+      "sha256": "cfa3ac254c26b91cecf98510fa215f1df6da0fe7deb84c1f0c58febcccd57b6c"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-11.json",
+      "bytes": 505,
+      "sha256": "2c2f84fd631d7fa9a1824bdd07e1e3fc8884b3786820dfcb493e5280e90f1029"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-12.json",
+      "bytes": 505,
+      "sha256": "fff719c09cb7b6a58ede1346f31dbe81e87e41951313384151c1dfbb063e08b3"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-13.json",
+      "bytes": 302,
+      "sha256": "38eb95cf436cda504927ffd5d761c07c82ad9f2d3686786b4c9e1b243fff58dd"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-14.json",
+      "bytes": 1092,
+      "sha256": "e1ab545f16a0efb953e26c934fe2ac3c57cf88539240494f3db6cf7a4546a014"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-15.json",
+      "bytes": 1092,
+      "sha256": "f3e08900ef3fa704b3d4ceac70f001d2394716740de41fda4742766b100cb57e"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-16.json",
+      "bytes": 1092,
+      "sha256": "a285cbf37a64d1bc252deea3ebe7a575611f48f56e33e5381584ff7c1635d4c3"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-17.json",
+      "bytes": 181,
+      "sha256": "87404d8e8aa198bb6d76d6d38d6533b84974800b553bd2e6b1201ff0e0754999"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/add-CHILD-18.json",
+      "bytes": 1092,
+      "sha256": "ac425f7ca5878fcbafaa74cf9d8fd6c530eb328b8dae64bcce6b84e97b1ee694"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/copy-CHILD-01.json",
+      "bytes": 1092,
+      "sha256": "ed22815c59b61882a3f6a429c1d1d75467f92c1821bc223d91aae29aeadcfb7f"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-01.json",
+      "bytes": 505,
+      "sha256": "b2d7b1594978b25ff31c7c2bdce9cfb5a59ea4bf4f39f3efbceafb030d786fec"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-02.json",
+      "bytes": 505,
+      "sha256": "318551b2f05e205a5e25d4b669d45da6a42a21c1f96cdd21946b7db9ae79251d"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-03.json",
+      "bytes": 481,
+      "sha256": "8d61cff648bbe78ff2d4a3d862c864ed9048fe1ef9c12c1ebb77aa808a9263e6"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-04.json",
+      "bytes": 483,
+      "sha256": "69e8433961bb4e9a3be75e8192420016c5fea233028de85c424f35a7f17a0cf6"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-05.json",
+      "bytes": 499,
+      "sha256": "7d80d69e7e9617e6c75c388244b6ade769eefa9812f60b969351de8352520315"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-06.json",
+      "bytes": 1092,
+      "sha256": "c3783bbba7997f813731b328ab9bf94d25fed1a8059b0b83d021b1b16bbb75f5"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-07.json",
+      "bytes": 192,
+      "sha256": "1af49b3c10f463e96b8d5b06d95a33b993ee27ac871df18ef1e7bc4255da398f"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-08.json",
+      "bytes": 168,
+      "sha256": "94b1b0e4d5d7cf803a47b319c25dd404c8f76e860968cea685d1f7cb1bc3d28e"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-09.json",
+      "bytes": 157,
+      "sha256": "6f732cf5bc0cf626f90c1f0755fa930919dd4dd0caa8c888bb6bd64f39141643"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-10.json",
+      "bytes": 167,
+      "sha256": "b01fb7b70499d88f77231a9f20606e058107d0f6d0f337c9654bf2d705f990e6"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-11.json",
+      "bytes": 181,
+      "sha256": "3c179a563e906ce01933dfe5f3201e2c456e139c4bdf2b9132cb6c8c2c6c4a07"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-12.json",
+      "bytes": 1092,
+      "sha256": "f9ad0ef4c0b06af243f167152fcf8a5517be425c40b7e7def5149860353d233a"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-complete01/observe-CHILD-13.json",
+      "bytes": 476,
+      "sha256": "3b25eb105a8f95c3fb186248bb3c8e5601a968573f0012ff8411c51faef4e3d2"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/ACTION-00.bin",
+      "bytes": 187,
+      "sha256": "1468ecdf6b354bb0b3784da2ca5cd3f47121ce580156211dc544b3461557a94e"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/ACTION-01.bin",
+      "bytes": 659,
+      "sha256": "7d9de09a9982901ff825ce1c8152f9ae774a90ae48456956d5fe9ce02b8e3af4"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/ACTION-02.bin",
+      "bytes": 403,
+      "sha256": "396b97359858e9d377c5fc3805ce8c81b7e4de5996586ddbb171e965c43604e0"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/BEFORE-COPY.png",
+      "bytes": 136944,
+      "sha256": "de460f8cb4456764b47e64067d849fa7bac8bc05be38cdd5dd1fa7a993cb1f6a"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/COPY-INTENT.json",
+      "bytes": 581,
+      "sha256": "2ab444fa95ff0bb28ed3987f16dc5fe5da3f2b7b989bffdfb1b6b1313000dd9c"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/COPY-METADATA.json",
+      "bytes": 93,
+      "sha256": "92523ab20eec3d7bc51221517049d58053b6608ef8c93ad2d7c1e06634f69a3d"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/CURRENT-GRAPH-COMPARISON.json",
+      "bytes": 2031,
+      "sha256": "cfcb21b6c9e9820b930ab082e7ed7d836ba37d8b8392ac21f5491289fecba4b3"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/CURRENT-NATIVE-GRAPH.json",
+      "bytes": 2021,
+      "sha256": "315d862f913e16a43b26559fa4021054743581e229b627aa664b27c47aca9a6e"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/EDITOR-OBSERVATION.json",
+      "bytes": 26209,
+      "sha256": "02743bd1316318eb7fa56415e3e14e0882b08eac34fbedd8af66013db646e2b5"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/ENTRY.json",
+      "bytes": 385,
+      "sha256": "51bde0b5e0f78785afd9f3430fbefdbcddcb76a8a160a4ec9ed2be44690194e8"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/IMPORT-QUALIFIED.json",
+      "bytes": 1856,
+      "sha256": "bd0b33909f9bebf74160b598130da79dad1a67ecb9c73606581114806c6dbfa7"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/NATIVE-IMPORTED-IDENTITY.json",
+      "bytes": 317,
+      "sha256": "a70144351e709c5b37db0691f98cad43449e26ad4b6fc62afd154afdbffe6aa3"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/PHASE-ADMISSION.json",
+      "bytes": 843,
+      "sha256": "59d662f30635ad352827ce2ce2c8785c08322ba38ab1b0062e44dce093606f2f"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/PHYSICAL-CLOSURE.json",
+      "bytes": 3212,
+      "sha256": "b7c93d17266fc4e14f6ec0161f9429c27aed598b55c85c85b2357690a5221529"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/PRE-IMPORT.json",
+      "bytes": 9653,
+      "sha256": "addb8ae0d1b7b6ad81e357b1336e9acdd93efc8367743d5512a940cf226c20ce"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/SELECTION-INTENT.json",
+      "bytes": 528,
+      "sha256": "6ab063c971c07cdbcb264ed110ccee933b1f2ec0b57b589dab879e9b765a565e"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-01.json",
+      "bytes": 192,
+      "sha256": "086d3cb9ad8e85d05075ef26cb5eb3cc7ee4f82025a30a01c96423ed5fa805a6"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-02.json",
+      "bytes": 168,
+      "sha256": "9e989839ba43059c8ffe17041630d6ae1bc380c6c552e670af5e84d46a51de38"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-03.json",
+      "bytes": 157,
+      "sha256": "2b2dd25089a8dc946430e8f4af5fca52d48fa0506de06a8326b060b8b6b85709"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-04.json",
+      "bytes": 167,
+      "sha256": "e7079c46877ee3b72c8831742a051a8759c9aa557d8e606352d56434ed4013f4"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-05.json",
+      "bytes": 505,
+      "sha256": "8217f2d549994d04cc28a80c560552cf20059cb4f2bb41ec5f28583d52f4ee73"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-06.json",
+      "bytes": 481,
+      "sha256": "e95292f9a7359d1cfa4c4d6af9017c0c39f7b95e7ef107a2b0e3ce855c2a6817"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-07.json",
+      "bytes": 483,
+      "sha256": "020b2141f06da24f45634f37385030d2abf23e8cf50bd60bd6594a9a3ee23c65"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-08.json",
+      "bytes": 499,
+      "sha256": "6f90aded050e2258b59e849e739ae2bc5bd5f0d279e3786ec5ab3455b9987b69"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-09.json",
+      "bytes": 1092,
+      "sha256": "890db04788c759a66ab99551f8f41010bd95a2d923a8ff315afc37c7bca5c459"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-10.json",
+      "bytes": 181,
+      "sha256": "56d8dba9fe840836f9aa8d31002c194ddd8c7a7612013c50a4736a0b512c18c6"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-101.json",
+      "bytes": 505,
+      "sha256": "00fec3af50269defca51db7187ada3173ec7544e7bccddf68c9d0b20421b6fca"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-102.json",
+      "bytes": 1092,
+      "sha256": "c0c0aad7a5d0d8eee749c133c65a85749e203d717d5016718e129b083478ce61"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-103.json",
+      "bytes": 1092,
+      "sha256": "62d07d17f7e487c1ba0fbe6b9ec7d92d713ac3b795e4283aae5658df705617f3"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-104.json",
+      "bytes": 390,
+      "sha256": "1044ffc49b8dac6221216919b267f67947c712a15711e49867935f1556f7746a"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-105.json",
+      "bytes": 503,
+      "sha256": "cf3a55375ed6fc8fbb7ef07838b0c043f57df0a5f49cb3b1f6e7d6e44b564025"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-106.json",
+      "bytes": 1091,
+      "sha256": "26ef8e232d5640587a2817a98ae094f7e5f5e6b00d81690cac36f0fd1dc2e554"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-107.json",
+      "bytes": 505,
+      "sha256": "9f51306112a73d7a2efd83e073b92e2dedd49f66c2d8773dc6adcd2630438def"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-108.json",
+      "bytes": 481,
+      "sha256": "55553bbf4f8147a068eb1fe55163a85b35e0b28b2638f19381ec62909d6fd7a3"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-109.json",
+      "bytes": 483,
+      "sha256": "65b456bafb424974044e42c788167e312772aeadae47b5de5d67664b823c47e6"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-11.json",
+      "bytes": 1092,
+      "sha256": "d21cc044e224bc029fab0fd9681e299d06a5da92a2eb13279374592cbbe65927"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-110.json",
+      "bytes": 499,
+      "sha256": "6ddf2d48fb6c423c83c31314efc2731c0f5a3465633b6910dd1f3e79f9710992"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-111.json",
+      "bytes": 1092,
+      "sha256": "1df8500257aac33f1e821905b425fd9ebd4033d8b3e508278784c7d66c6a73f6"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-import02/qa-session6d04-recovery-control-import02-copy01/copy-CHILD-12.json",
+      "bytes": 473,
+      "sha256": "c1cf13dbc8f522e7301b0811dc9f2df53c97f94a715304432ca9dbad90aca728"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/import-attempt02/IMPORT-LAUNCHER.py",
+      "bytes": 566,
+      "sha256": "f4d4b0c8542914d18f6771edb5a862bb059fb339cfc49cd789b3f5b64541ed86"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/import-attempt02/IMPORT-PLAN.json",
+      "bytes": 2694,
+      "sha256": "aaedd064741938f70b972dfb866b3fb0cbc4b154b695ed9487d74af670771095"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/import-attempt02/IMPORT02-NAMESPACE-CAPACITY.diff",
+      "bytes": 1909,
+      "sha256": "4b9145a3bb9fe91d4a5c3ce6380a18300ae3e4c870281e6e4cf234158cd80a69"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/import-attempt02/MAC-STAGE.json",
+      "bytes": 877,
+      "sha256": "f523f5b7739443c48d098ec673845795ffc2d3a34ce2f27919057d9c347f9e10"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/import-attempt02/RECOVERY-CONTROL-IMPORT.py",
+      "bytes": 19956,
+      "sha256": "40328de4d76f111f4dc99150e00094fbce78e7012baa997f888747eccb7fba05"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/import02-completion01/EXISTING-PREVIEW-COMPLETION.diff",
+      "bytes": 10334,
+      "sha256": "803b11ed415b71afa4672a1f67bcccdb7ffadca41fe4291dcb959904be257212"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/import02-completion01/IMPORT-LAUNCHER.py",
+      "bytes": 576,
+      "sha256": "47bbaff95dcfed2d8c08fd389b65c07c2f66e49716041555d9b6d0d6868ed38d"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/import02-completion01/IMPORT-PLAN.json",
+      "bytes": 3618,
+      "sha256": "c71888ac220ae14de3f4841c562eb178f0f4bc1da3711cce437d1cb1876ca811"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/import02-completion01/MAC-STAGE-AND-ADMISSION.json",
+      "bytes": 2772,
+      "sha256": "bf7df418f6b905c66fcc23ee2ab36a7951564e5949355e585f6e01c34818cf0c"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/import02-completion01/RECOVERY-CONTROL-IMPORT.py",
+      "bytes": 21067,
+      "sha256": "760b3d8cae6584253b6d9fa62c23ce0b4df4c146b17eecdd564e5b2fed7136bd"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-after-import02/CONTROL-RUN-PLAN.json",
+      "bytes": 2609,
+      "sha256": "e777c295f57ce5ab8b36b008860de496edf96e31d218c34bc328ba4f8aa07425"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-after-import02/RECOVERY-CONTROL-CONSENT-DRIVER.py",
+      "bytes": 14121,
+      "sha256": "97ac21449f5af67752e125ca1bcb015cd17a52ed878ae44b6b9b5fb04dc05460"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-after-import02/RECOVERY-CONTROL-CONSENT-DRIVER.py.diff",
+      "bytes": 666,
+      "sha256": "1adc67c05e40d4f0756509a25a24a330191ab386227f998ef7a3878a04e607a4"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-after-import02/RECOVERY-CONTROL-RUNNER.py",
+      "bytes": 25926,
+      "sha256": "3125c07bb93cf73220abbf494caac9e083df9af196935a38aef73aba02631709"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-after-import02/RECOVERY-CONTROL-RUNNER.py.diff",
+      "bytes": 610,
+      "sha256": "c53a71956d578a6312d556a8cd62eef514baa7ad9b409e9dacab3c1d103c12b3"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-qualified/CONTROL-RUN-PLAN.json",
+      "bytes": 2958,
+      "sha256": "353737273ad553ac97b044b3d6454fcfc00e561e07b68e2aa65d8650e61df1c9"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-qualified/MAC-STAGE.json",
+      "bytes": 990,
+      "sha256": "dc7d5495c6f6e12ac602cd0b67f95f41cfa86dec861af13acb372f81ec62c313"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-qualified/RECOVERY-CONTROL-CONSENT-DRIVER.py",
+      "bytes": 14127,
+      "sha256": "fd8feb14726857d58c1e29f2728dfa4b3dec4fd5681390c01782ecc96a31c5bf"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-qualified/RECOVERY-CONTROL-CONSENT-DRIVER.py.identity.diff",
+      "bytes": 885,
+      "sha256": "181120aea7133ae5197d0eb5cb1efde552c44a4cb294e954949af9d1ce38312f"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-qualified/RECOVERY-CONTROL-RUNNER.py",
+      "bytes": 25932,
+      "sha256": "5e94a73ddd2f72e56a48fdaebc3e927a38351071287676f8ed03edc7c928f8e8"
+    },
+    {
+      "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/same-session-recovery01-preparation/recovery-run-qualified/RECOVERY-CONTROL-RUNNER.py.identity.diff",
+      "bytes": 857,
+      "sha256": "493c65a821ff1f84ee3a9fd0eeeef052b1895ff1a96964e8049e45dc3988d078"
+    }
+  ],
+  "oneAdd": 1,
+  "oneCopy": 1,
+  "workflowRuns": 0,
+  "sourceProductChanged": false,
+  "nextAction": "One separately admitted same-session original SDK recovery; staged but NOT_RUN"
+}
