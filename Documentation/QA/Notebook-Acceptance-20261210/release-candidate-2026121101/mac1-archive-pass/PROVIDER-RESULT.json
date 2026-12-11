@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_142f8a55f7a1\",\"type\":\"job_result\",\"source\":\"script_run@host_4b47bdb65d00e49d\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_4b47bdb65d00e49d\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796971213.7282257,\"started_at\":\"2026-12-11T06:40:13.780194+00:00\",\"finished_at\":\"2026-12-11T06:47:28.512522+00:00\",\"duration_s\":434.73,\"error\":null,\"output_truncated\":false,\"timeout_s\":3240,\"read\":true,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"at\\\": \\\"2026-12-11T06:40:13.942823+00:00\\\", \\\"phase\\\": \\\"single-admitted-unsigned-archive\\\", \\\"entryPID\\\": 34871, \\\"hashes\\\": {\\\"ADMISSION.archive.actual.json\\\": \\\"35518a202141ae28d96c3ab5b05b82e8cb6e3bb8a2d9cb3ef12e969b1d92e051\\\", \\\"PLAN.archive.execution.json\\\": \\\"08ad916545c13be7b793af58ff8abb11cea863d598d95dd55f8221a92fe0ba43\\\", \\\"archive_execution.py\\\": \\\"cccbf2a2edea303a95e300117017214fbe6aea751d86e8e37725648ecb1ecfc5\\\", \\\"archive_launcher.py\\\": \\\"6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04\\\", \\\"finite_observer.py\\\": \\\"6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0\\\"}, \\\"argv\\\": [\\\"/usr/bin/python3\\\", \\\"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/archive_launcher.py\\\", \\\"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/PLAN.archive.execution.json\\\", \\\"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/ADMISSION.archive.actual.json\\\"]}\\n{\\\"at\\\": \\\"2026-12-11T06:40:14.018291+00:00\\\", \\\"launcherPID\\\": 34871, \\\"childPID\\\": 34873, \\\"childPGID\\\": 34873, \\\"argv\\\": [\\\"/bin/launchctl\\\", \\\"asuser\\\", \\\"501\\\", \\\"/usr/bin/sudo\\\", \\\"-n\\\", \\\"-H\\\", \\\"-u\\\", \\\"m1\\\", \\\"/usr/bin/env\\\", \\\"PYTHONDONTWRITEBYTECODE=1\\\", \\\"DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer\\\", \\\"/usr/bin/python3\\\", \\\"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/archive_execution.py\\\", \\\"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/PLAN.archive.execution.json\\\", \\\"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/ADMISSION.archive.actual.json\\\"]}\\n{\\\"outcome\\\": \\\"PASS_UNSIGNED_ARCHIVE_CUSTODY\\\", \\\"error\\\": null, \\\"archiveDispatched\\\": true, \\\"buildExitCode\\\": 0, \\\"archivePath\\\": \\\"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archives/6f7646b1b3cd/NotebookUnsigned.xcarchive\\\", \\\"endedAt\\\": \\\"2026-12-11T06:47:28.447758+00:00\\\"}\\n{\\\"endedAt\\\": \\\"2026-12-11T06:47:28.495943+00:00\\\", \\\"childExitCode\\\": 0, \\\"outerDeadlineExceeded\\\": false, \\\"externalPhysicalClosureRequired\\\": true, \\\"budgetsReleased\\\": false}\"}}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": {
+    "job": {
+      "created_at": 1796971213.7282257,
+      "duration_s": 434.73,
+      "error": null,
+      "exit_code": 0,
+      "finished_at": "2026-12-11T06:47:28.512522+00:00",
+      "host": "host_4b47bdb65d00e49d",
+      "id": "job_142f8a55f7a1",
+      "notified": {
+        "resend": null,
+        "telegram": null
+      },
+      "notify_spec": {},
+      "output": "{\"at\": \"2026-12-11T06:40:13.942823+00:00\", \"phase\": \"single-admitted-unsigned-archive\", \"entryPID\": 34871, \"hashes\": {\"ADMISSION.archive.actual.json\": \"35518a202141ae28d96c3ab5b05b82e8cb6e3bb8a2d9cb3ef12e969b1d92e051\", \"PLAN.archive.execution.json\": \"08ad916545c13be7b793af58ff8abb11cea863d598d95dd55f8221a92fe0ba43\", \"archive_execution.py\": \"cccbf2a2edea303a95e300117017214fbe6aea751d86e8e37725648ecb1ecfc5\", \"archive_launcher.py\": \"6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04\", \"finite_observer.py\": \"6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0\"}, \"argv\": [\"/usr/bin/python3\", \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/archive_launcher.py\", \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/PLAN.archive.execution.json\", \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/ADMISSION.archive.actual.json\"]}\n{\"at\": \"2026-12-11T06:40:14.018291+00:00\", \"launcherPID\": 34871, \"childPID\": 34873, \"childPGID\": 34873, \"argv\": [\"/bin/launchctl\", \"asuser\", \"501\", \"/usr/bin/sudo\", \"-n\", \"-H\", \"-u\", \"m1\", \"/usr/bin/env\", \"PYTHONDONTWRITEBYTECODE=1\", \"DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer\", \"/usr/bin/python3\", \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/archive_execution.py\", \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/PLAN.archive.execution.json\", \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archive-source-01/ADMISSION.archive.actual.json\"]}\n{\"outcome\": \"PASS_UNSIGNED_ARCHIVE_CUSTODY\", \"error\": null, \"archiveDispatched\": true, \"buildExitCode\": 0, \"archivePath\": \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/archives/6f7646b1b3cd/NotebookUnsigned.xcarchive\", \"endedAt\": \"2026-12-11T06:47:28.447758+00:00\"}\n{\"endedAt\": \"2026-12-11T06:47:28.495943+00:00\", \"childExitCode\": 0, \"outerDeadlineExceeded\": false, \"externalPhysicalClosureRequired\": true, \"budgetsReleased\": false}",
+      "output_truncated": false,
+      "read": true,
+      "severity": "info",
+      "source": "script_run@host_4b47bdb65d00e49d",
+      "started_at": "2026-12-11T06:40:13.780194+00:00",
+      "status": "succeeded",
+      "timeout_s": 3240,
+      "tool": "script_run",
+      "type": "job_result"
+    },
+    "ok": true
+  }
+}

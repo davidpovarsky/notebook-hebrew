@@ -1,0 +1,177 @@
+{"managed_build": {"workspace": "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source", "workspace_lock_key": "c05534401214b76763da100d.workspace.lock", "project": "Notebook", "profile": "ios-appstore-release-2026121101-3ffe18bd", "job_key": "a58e053cfadfac774c95822b", "package_key": "7395facf8adaf75d2e6598e8", "derived": "/Users/m1/caches/managed/derived/a58e053cfadfac774c95822b", "sources": "/Users/m1/caches/managed/sources/a58e053cfadfac774c95822b", "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8"}, "available_bytes": 14773075968}
+Writing result bundle at path:
+	/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/unsigned-archive-01/result.xcresult
+
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'NotebookKit' from project 'NotebookKit')
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+UIKit.swift:870:29: warning: conformance of 'EditorController' to protocol 'UIEditMenuInteractionDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+868 |     }
+869 | }
+870 | extension EditorController: UIEditMenuInteractionDelegate {
+    |                             |- warning: conformance of 'EditorController' to protocol 'UIEditMenuInteractionDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+    |                             |- note: isolate this conformance to the main actor with '@MainActor'
+    |                             `- note: turn data races into runtime errors with '@preconcurrency'
+871 |     public func editMenuInteraction(_ interaction: UIEditMenuInteraction, menuFor configuration: UIEditMenuConfiguration, suggestedActions: [UIMenuElement]) -> UIMenu? {
+    |                 |- note: main actor-isolated instance method 'editMenuInteraction(_:menuFor:suggestedActions:)' cannot satisfy nonisolated requirement
+    |                 `- note: mark instance method 'editMenuInteraction(_:menuFor:suggestedActions:)' 'nonisolated'
+872 |         guard interaction === tableMenuInteraction else { return nil }
+873 |         return UIMenu(children: MenuEntry.menuElements(tableMenuEntries))
+874 |     }
+875 | 
+876 |     public func editMenuInteraction(_ interaction: UIEditMenuInteraction, willDismissMenuFor configuration: UIEditMenuConfiguration, animator: any UIEditMenuInteractionAnimating) {
+    |                 |- note: main actor-isolated instance method 'editMenuInteraction(_:willDismissMenuFor:animator:)' cannot satisfy nonisolated requirement
+    |                 `- note: mark instance method 'editMenuInteraction(_:willDismissMenuFor:animator:)' 'nonisolated'
+877 |         guard interaction === tableMenuInteraction else { return }
+878 |         animator.addCompletion { [weak self] in self?.showTableBand(nil, block: nil) }
+
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/Files/NoteHistory.swift:314:25: warning: capture of 'defaults' with non-Sendable type 'UserDefaults' in a '@Sendable' closure [#SendableClosureCaptures]
+312 |             let seen = locations.map(\.standardizedFileURL).filter { (try? FileManager.default.contentsOfDirectory(atPath: $0.path)) != nil }
+313 |                 .map { (place: Self.place(of: $0, iCloudDrive: iCloudDrive).path, url: $0) }
+314 |             goneSince = defaults.dictionary(forKey: Self.goneKey) as? [String: Date] ?? [:]
+    |                         `- warning: capture of 'defaults' with non-Sendable type 'UserDefaults' in a '@Sendable' closure [#SendableClosureCaptures]
+315 |             stillGone = [:]
+316 |             for root in roots() { tidyUp(root, in: root, now: now, device: device, seen: seen) }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:144:12: note: class 'UserDefaults' does not conform to the 'Sendable' protocol
+142 | /// - An app can modify settings for one of its app extensions.
+143 | /// - An app can modify settings for an app group to which it belongs.
+144 | @interface NSUserDefaults : NSObject {
+    |            `- note: class 'UserDefaults' does not conform to the 'Sendable' protocol
+145 | @private
+146 |     id _kvo_;
+
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/UI/VersionViews.swift:118:76: warning: '+' was deprecated in iOS 26.0: Use string interpolation on `Text` instead: `Text("Hello \(name)")` [#DeprecatedDeclaration]
+116 |             Group {
+117 |                 if isShort, !changes.isEmpty {
+118 |                     Text("+\(changes.addedLines)").foregroundStyle(.green) + Text("  −\(changes.removedLines)").foregroundStyle(.red)
+    |                                                                            `- warning: '+' was deprecated in iOS 26.0: Use string interpolation on `Text` instead: `Text("Hello \(name)")` [#DeprecatedDeclaration]
+119 |                 } else {
+120 |                     Text(summary(changes)).foregroundStyle(.secondary)
+
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/UI/VersionViews.swift:146:13: warning: '+' was deprecated in iOS 26.0: Use string interpolation on `Text` instead: `Text("Hello \(name)")` [#DeprecatedDeclaration]
+144 |             Text(version.date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)))
+145 |                 .monospacedDigit()
+146 |             + Text(" · " + version.device).foregroundStyle(.secondary)
+    |             `- warning: '+' was deprecated in iOS 26.0: Use string interpolation on `Text` instead: `Text("Hello \(name)")` [#DeprecatedDeclaration]
+147 |         } icon: {
+148 |             Image(systemName: Self.symbol(for: version.device))
+
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Undo.swift:229:44: warning: use '#selector' instead of explicitly constructing a 'Selector'
+227 |     /// too), else to the changes to files.
+228 |     func undo() {
+229 |         if UIApplication.shared.sendAction(Selector(("undo:")), to: nil, from: nil, for: nil) { return }
+    |                                            `- warning: use '#selector' instead of explicitly constructing a 'Selector'
+230 |         // A field with nothing to undo, such as the note's title or a search, takes nothing else back.
+231 |         if UIResponder.focused is UITextInput { return }
+
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Undo.swift:239:44: warning: use '#selector' instead of explicitly constructing a 'Selector'
+237 | 
+238 |     func redo() {
+239 |         if UIApplication.shared.sendAction(Selector(("redo:")), to: nil, from: nil, for: nil) { return }
+    |                                            `- warning: use '#selector' instead of explicitly constructing a 'Selector'
+240 |         if UIResponder.focused is UITextInput { return }
+241 |         if note != nil, let manager = editor.textView.undoManager, manager.canRedo { return manager.redo() }
+
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/Markup.swift:84:25: warning: reference to captured var 'workspace' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+82 |                 if let error = failure ?? coordination {
+83 |                     await MainActor.run {
+84 |                         workspace?.report(String(localized: "Your markup couldn’t be saved in “\(url.lastPathComponent)”.", bundle: .module), error.localizedDescription)
+   |                         `- warning: reference to captured var 'workspace' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+85 |                     }
+86 |                 }
+
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PDFDrawing.swift:1018:69: warning: conformance of 'PageEditor' to protocol 'Delegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+1016 | /// The canvas over one page, and what Notebook knows of the pictures on it.
+1017 | @MainActor
+1018 | private final class PageEditor: NSObject, PaperMarkupViewController.Delegate {
+     |                                                                     |- warning: conformance of 'PageEditor' to protocol 'Delegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode [#ConformanceIsolation]
+     |                                                                     |- note: isolate this conformance to the main actor with '@MainActor'
+     |                                                                     `- note: turn data races into runtime errors with '@preconcurrency'
+1019 |     weak var session: PDFDrawingSession?
+1020 |     var page: PDFPage
+     :
+1130 |     }
+1131 | 
+1132 |     func paperMarkupViewControllerDidChangeMarkup(_ controller: PaperMarkupViewController) {
+     |          |- note: main actor-isolated instance method 'paperMarkupViewControllerDidChangeMarkup' cannot satisfy nonisolated requirement
+     |          `- note: mark instance method 'paperMarkupViewControllerDidChangeMarkup' 'nonisolated'
+1133 |         session?.session(edited: self)
+1134 |     }
+
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PDFDrawing.swift:559:40: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+ 551 |         let edited = pages.map { page in editors[ObjectIdentifier(page)].flatMap { $0.isEdited ? $0 : nil } }
+ 552 |         let url = url, written = written
+ 553 |         Task { @MainActor in
+     |              |- note: 'self' implicitly strongly captured here
+     |              `- note: add 'self' as a capture list item to silence
+ 554 |             var plan = PDFPlan(slots: slots)
+ 555 |             for (index, editor) in edited.enumerated() {
+     :
+ 557 |             }
+ 558 |             let finalPlan = plan
+ 559 |             PDFInk.queue.async { [weak self] in
+     |                                        |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+     |                                        `- note: explicitly assign the capture list item to silence
+ 560 |                 var plan = finalPlan
+ 561 |                 var base = base
+
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PDFDrawing.swift:589:37: warning: capture of 'pages' with non-Sendable type '[PDFPage]' in a '@Sendable' closure [#SendableClosureCaptures]
+ 587 |                 DispatchQueue.main.async {
+ 588 |                     MainActor.assumeIsolated {
+ 589 |                         self?.saved(pages, counted: counted, date: date, base: newBase, failure: failure)
+     |                                     `- warning: capture of 'pages' with non-Sendable type '[PDFPage]' in a '@Sendable' closure [#SendableClosureCaptures]
+ 590 |                     }
+ 591 |                 }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk/System/Library/Frameworks/PDFKit.framework/Headers/PDFPage.h:50:12: note: class 'PDFPage' does not conform to the 'Sendable' protocol
+ 48 | 
+ 49 | PDFKIT_CLASS_AVAILABLE(10_4, 11_0)
+ 50 | @interface PDFPage : NSObject <NSCopying>
+    |            `- note: class 'PDFPage' does not conform to the 'Sendable' protocol
+ 51 | {
+ 52 | }
+
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PDFDrawing.swift:3:1: warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'PDFKit' [#AddPreconcurrencyImport]
+   1 | #if os(iOS)
+   2 | import PaperKit
+   3 | import PDFKit
+     | `- warning: add '@preconcurrency' to suppress 'Sendable'-related warnings from module 'PDFKit' [#AddPreconcurrencyImport]
+   4 | import PencilKit
+   5 | import UIKit
+
+[#AddPreconcurrencyImport]: <https://docs.swift.org/compiler/documentation/diagnostics/add-preconcurrency-import>
+[#ConformanceIsolation]: <https://docs.swift.org/compiler/documentation/diagnostics/conformance-isolation>
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Packages/NotebookKit/Package.swift: NotebookKit-product: clang: warning: using sysroot for 'macOS 27.0' but targeting 'arm64-apple-ios27.0.0' [-Wincompatible-sysroot]
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'Notebook' from project 'Notebook')
+macro expansion @DeferredProperty:1:5: warning: stored property '_shortcutInput' of 'Sendable'-conforming struct 'TriggerRequestEntity' contains non-Sendable type 'BridgeShortcutValue'; this is an error in the Swift 6 language mode
+`- /Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Notebook/HostBindings.swift:189:6: note: expanded code originates here
+ 72 | 
+ 73 | @UnionValue
+ 74 | public enum BridgeShortcutValue {
+    |             `- note: consider making enum 'BridgeShortcutValue' conform to the 'Sendable' protocol
+ 75 |     case request(TriggerRequestEntity)
+ 76 |     case text(String)
+    :
+158 |     @DeferredProperty(title:"Object collection") public var objectCollection:EntityCollection<iTorahObjectEntity> { get async throws { EntityCollection(entities:try await objects) } }
+159 | 
+160 |     @DeferredProperty(title:"Shortcut input") public var shortcutInput:BridgeShortcutValue? {
+    |     `- note: in expansion of macro 'DeferredProperty' on property 'shortcutInput' here
+161 |         get async throws {
+162 |             let row=try await iTorahBridge.shared.request(id)
+    :
+187 |             }
+188 |         }
+189 |     }
+    +--- macro expansion @DeferredProperty -----------------------------
+    |1 | var _shortcutInput = EntityProperty<BridgeShortcutValue?>(identifier: "shortcutInput", title: "Shortcut input", asyncGetter: { (entity: Self) in
+    |  |     `- warning: stored property '_shortcutInput' of 'Sendable'-conforming struct 'TriggerRequestEntity' contains non-Sendable type 'BridgeShortcutValue'; this is an error in the Swift 6 language mode
+    |2 |         try await entity.shortcutInput
+    |3 |     })
+    +-------------------------------------------------------------------
+190 | 
+191 | 
+note: Using codesigning identity override: 

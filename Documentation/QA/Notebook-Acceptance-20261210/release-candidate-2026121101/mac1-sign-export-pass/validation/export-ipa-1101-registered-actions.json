@@ -1,0 +1,215 @@
+{
+  "sourceSHA": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9",
+  "phase": "export-ipa-1101",
+  "bundle": "com.davidpovarsky.NotebookHebrew",
+  "version": "1.5.2",
+  "build": "2026121101",
+  "syncAction": {
+    "actionConfiguration": {
+      "actionSummary": {
+        "wrapper": {
+          "otherParameterIdentifiers": [
+            "files",
+            "payload"
+          ],
+          "summaryString": {
+            "formatString": "${action}",
+            "parameterIdentifiers": [
+              "action"
+            ]
+          }
+        }
+      }
+    },
+    "assistantDefinedSchemaTraits": [],
+    "assistantDefinedSchemas": [],
+    "authenticationPolicy": 0,
+    "availabilityAnnotations": {
+      "LNPlatformNameWildcard": {
+        "introducedVersion": "*"
+      }
+    },
+    "descriptionMetadata": {
+      "descriptionText": {
+        "alternatives": [],
+        "key": "Imports exported notes, or exchanges supported changes with a Notes shortcut. Configure the destination in Notebook first."
+      },
+      "searchKeywords": []
+    },
+    "effectiveBundleIdentifiers": [],
+    "fullyQualifiedTypeName": "Notebook.AppleNotesSyncIntent",
+    "identifier": "AppleNotesSyncIntent",
+    "isAuthPolExplicit": false,
+    "isDiscoverable": true,
+    "mangledTypeName": "8Notebook20AppleNotesSyncIntentV",
+    "mangledTypeNameByBundleIdentifier": {},
+    "mangledTypeNameByBundleIdentifierV2": {},
+    "mangledTypeNameV2": "8Notebook20AppleNotesSyncIntentV",
+    "openAppWhenRun": false,
+    "outputFlags": 0,
+    "outputType": {
+      "primitive": {
+        "wrapper": {
+          "typeIdentifier": 0
+        }
+      }
+    },
+    "parameters": [
+      {
+        "capabilities": 1,
+        "dynamicOptionsSupport": 0,
+        "inputConnectionBehavior": 0,
+        "isInput": false,
+        "isOptional": false,
+        "name": "action",
+        "resolvableInputTypes": [],
+        "title": {
+          "alternatives": [],
+          "key": "Action"
+        },
+        "typeSpecificMetadata": [
+          "LNValueTypeSpecificMetadataKeyDefaultValue",
+          {
+            "string": {
+              "wrapper": "Import exported notes"
+            }
+          }
+        ],
+        "valueType": {
+          "linkEnumeration": {
+            "wrapper": {
+              "identifier": "AppleNotesSyncAction"
+            }
+          }
+        }
+      },
+      {
+        "capabilities": 0,
+        "dynamicOptionsSupport": 0,
+        "inputConnectionBehavior": 0,
+        "isInput": false,
+        "isOptional": true,
+        "name": "files",
+        "resolvableInputTypes": [],
+        "title": {
+          "alternatives": [],
+          "key": "Exported Files"
+        },
+        "typeSpecificMetadata": [],
+        "valueType": {
+          "array": {
+            "wrapper": {
+              "capabilities": 3,
+              "memberValueType": {
+                "intents": {
+                  "wrapper": {
+                    "typeIdentifier": 12
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "capabilities": 0,
+        "dynamicOptionsSupport": 0,
+        "inputConnectionBehavior": 0,
+        "isInput": false,
+        "isOptional": true,
+        "name": "payload",
+        "resolvableInputTypes": [
+          {
+            "kindValue": 0,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 2
+                }
+              }
+            }
+          },
+          {
+            "kindValue": 0,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "primitive": {
+                      "wrapper": {
+                        "typeIdentifier": 2
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "kindValue": 0,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ],
+        "title": {
+          "alternatives": [],
+          "key": "Manifest or Acknowledgements"
+        },
+        "typeSpecificMetadata": [
+          "LNValueTypeMetadataKeyStringMultiline",
+          {
+            "int": {
+              "wrapper": 1
+            }
+          }
+        ],
+        "valueType": {
+          "primitive": {
+            "wrapper": {
+              "typeIdentifier": 0
+            }
+          }
+        }
+      }
+    ],
+    "presentationStyle": 0,
+    "requiredCapabilities": [],
+    "supportedModes": 1,
+    "systemProtocolMetadata": [
+      "com.apple.link.systemProtocol.SessionStarting",
+      {
+        "empty": {}
+      }
+    ],
+    "systemProtocolMetadataV2": [
+      "com.apple.link.systemProtocol.SessionStarting",
+      {
+        "empty": {}
+      }
+    ],
+    "systemProtocols": [
+      "com.apple.link.systemProtocol.SessionStarting"
+    ],
+    "title": {
+      "alternatives": [],
+      "key": "Synchronize Apple Notes"
+    },
+    "typeSpecificMetadata": [],
+    "visibilityMetadata": {
+      "assistantOnly": false,
+      "isDiscoverable": true
+    }
+  },
+  "frameworkMetadata": {
+    "extract.actionsdata": "316ea33892ae104e43cd8d40646555782523c2d3d851f8c9ed2bf352776ef70c",
+    "extract.packagedata": "98d25f388df29876891d4d5bb17c9a9f476dbcfc112cef63289f230656edd528",
+    "version.json": "dd4247d69cd8c750931505420148b52da7955333be2932b866fef83e3c713ac4"
+  },
+  "checkedAt": "2026-12-11T07:09:00.383061+00:00"
+}
