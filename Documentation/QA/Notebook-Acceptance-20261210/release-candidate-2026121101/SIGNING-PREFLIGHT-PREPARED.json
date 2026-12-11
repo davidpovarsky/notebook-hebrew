@@ -1,0 +1,53 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "sourceSHA": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9",
+  "sourcePath": "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+  "invocationUser": "m1",
+  "existingApprovedEnvironmentLoaderPath": "/Users/m1/.config/apple-signing/env.sh",
+  "loaderExecutedByThisPhase": false,
+  "requiredEnvironmentVariableNames": [
+    "APPLE_TEAM_ID",
+    "APPLE_CODESIGN_SHA1"
+  ],
+  "environmentOverride": {
+    "NOTEBOOK_RELEASE_ROOT": "/Users/m1/builds/notebook-hebrew-release-20261127"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/Tools/Release/Notebook/release_preflight.py",
+    "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9"
+  ],
+  "preflightSourceSHA256": "bdebc2f7b6ddd5db0579fb4f038711c9fc05d10e0c268ee7a9147b08cffa207a",
+  "releaseConfigSourceSHA256": "8b38f067fd251fc0843bdfdc3e100a9517d31284af9b97e593592d8cd1296bff",
+  "outputPath": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/6f7646b1b3cd/signing-preflight.json",
+  "unsignedArchivePath": "/Users/m1/builds/notebook-hebrew-release-20261127/archives/6f7646b1b3cd/NotebookUnsigned.xcarchive",
+  "existingProfilesAndEntitlementPathsReadOnly": [
+    {
+      "bundleID": "com.davidpovarsky.NotebookHebrew",
+      "profileExists": true,
+      "requiredEntitlementsExists": true
+    },
+    {
+      "bundleID": "com.davidpovarsky.NotebookHebrew.QuickLook",
+      "profileExists": true,
+      "requiredEntitlementsExists": true
+    },
+    {
+      "bundleID": "com.davidpovarsky.NotebookHebrew.Share",
+      "profileExists": true,
+      "requiredEntitlementsExists": true
+    },
+    {
+      "bundleID": "com.davidpovarsky.NotebookHebrew.Thumbnail",
+      "profileExists": true,
+      "requiredEntitlementsExists": true
+    },
+    {
+      "bundleID": "com.davidpovarsky.NotebookHebrew.Widgets",
+      "profileExists": true,
+      "requiredEntitlementsExists": true
+    }
+  ],
+  "admissionOwner": "agent-e6f2288e8ca740e481a2369c4de28709",
+  "scope": "Run only after root release execution join; original preflight performs installed identity/profile checks and writes the new SHA-scoped receipt. No credential values, keychain changes, signing or upload have been executed by this source-staging phase."
+}
