@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "phase": "qa-manual175-firstbatch-03",
+  "status": "PREPARED_NOT_ADMITTED_NOT_RUN",
+  "ownerConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "ownerAgent": "apple_notes_sync",
+  "rootAgent": "agent-e6f2288e8ca740e481a2369c4de28709",
+  "purpose": "One actual unchanged synthetic manual175 execution through the signed QA AppIntent, rich conversion, local durable storage, immutable ACK and checkpoint. Stop before a second batch.",
+  "host": "host_4b47bdb65d00e49d",
+  "appSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "appPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app",
+  "appBundle": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+  "appVersion": "1.5.2",
+  "appBuild": "2026121001",
+  "team": "NA6HPWARQ2",
+  "executableSHA256": "e57534a6e9a1fd75fcddb80a08e1ea28781008698ece1322451d5148a0a0eb4b",
+  "frameworkSHA256": "87ffc1558a8b604d3f53ebb6c2abb31dc870fc95dc5c5d0522357da9ead99ead",
+  "rootMetadataSHA256": "a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80",
+  "shortcut": {
+    "name": "Notebook QA edd324e7 scoped manual v2",
+    "nativeID": "F6041994-99B3-4FC9-BFDA-F5500C6CB23A",
+    "actionCount": 175,
+    "sourceCommit": "65ae7a34a476c65b2a9236d8336ec09dc99ba414",
+    "sourceSHA256": "9f9095cc1aa9782b7d6be5f233be1013969030b1d53a938f500382673aa2c829",
+    "unsignedSHA256": "e02ab29522da9a658f0c2565c1fcc9fbd8a4b81ebd07236c10edcc2fd364f410",
+    "signedSHA256": "af39dc9862bd8d23f14a705233934890a05c5e5370a1437f9f21e37e61ca97e3",
+    "newCompileOrSignRequired": false,
+    "compilerSource": "174bddee87313445c3ce16e2e27af696bbe118f5",
+    "compilerBinarySHA256": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+    "originalSDK": "927141c25475f99a0f2a5e1b4e2318005bc99fa1"
+  },
+  "scope": {
+    "identifier": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "folderID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICFolder/p41",
+    "folderName": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "notes": [
+      [
+        "p43",
+        "NBQ edd324e7 01 English table"
+      ],
+      [
+        "p45",
+        "NBQ edd324e7 02 עברית ותמונה"
+      ],
+      [
+        "p46",
+        "NBQ edd324e7 03 PDF"
+      ]
+    ],
+    "configuration": {
+      "automatically": false,
+      "syncDirection": "importOnly",
+      "batchSize": 1,
+      "noExistingDestinationBookmark": true,
+      "noExistingManagedDestinationName": true
+    },
+    "sourceIdentityContract": "Unchanged local legacy identity = SHA256(canonical createdAt + NUL + folder + NUL + title), not genuine originalSourceID/external-provider v2. Genuine native IDs are retained independently only for scope confirmation.",
+    "postRunClaim": "Read-only source ID/title/folder/count equality only; body equality is not measured by this probe."
+  },
+  "paths": {
+    "evidence": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-firstbatch-03",
+    "ledger": "/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "managedRoot": "/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes",
+    "expectedAutoDestination": "/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes",
+    "fixedProductionAppSyncNowResumeControlsForbidden": true
+  },
+  "priorState": {
+    "observedAtUTC": "2026-12-11T03:41:06.312334+00:00",
+    "physicalClosureSHA256": "0f27fc790d61e7cc5568ec1a3e1591ef97888e90fea74caae325021b1129f5a6",
+    "ledgerAbsent": true,
+    "managedRootAbsent": true,
+    "discoveryDoneSHA256": "3cd2a7d294993c03dd1ccc2b7c02254add980f6c007961643e77d335cf551270",
+    "nativeFullEnumCount": 14,
+    "checkpointField": "Read saved note sync checkpoint",
+    "freshEntryRevalidationRequired": true
+  },
+  "actionGraph": {
+    "indexing": "zero-based",
+    "scopeGuardIndices": "0..40",
+    "checkpoint": 43,
+    "prepare": 51,
+    "pendingChanges": 60,
+    "nonemptyOutboxHardStop": 63,
+    "exportOneClaimedOriginalNote": 161,
+    "archiveType": "com.apple.webarchive",
+    "reservedName": 163,
+    "extension": ".rich.webarchive",
+    "commit": 169,
+    "continue": 171,
+    "returnedCommitACK": 174,
+    "saveFileActions": 0,
+    "zipOrMakeArchiveActions": 0,
+    "nestedWorkflowActions": 0,
+    "createAppendBranches": "Unreachable: action62 requires outgoingText != [] then action63 stops; later same condition gates create/append. App bridge independently returns [] for importOnly without claiming outbox."
+  },
+  "nativeRun": {
+    "maximumWorkflowInvocations": 1,
+    "maximumBatches": 1,
+    "nativeTimeoutSeconds": 60,
+    "wholeEnvelopeSeconds": 120,
+    "resourceProposal": {
+      "ownNewDiskBytes": 134217728,
+      "ownRAMBytes": 1073741824,
+      "basis": "Exact retained original readiness cap128MiB/1GiB,120s whole/80active/40closure; root must join actual peers/OS."
+    },
+    "invocation": "Aqua /usr/bin/shortcuts run 'Notebook QA edd324e7 scoped manual v2' --output-path E/CLI-OUTPUT.txt --output-type public.plain-text, no input. Exactly one invocation.",
+    "normalAppLifecycle": "One normal exact-QA open, retain actualPID/path, normal owned termination and independent external physical closure.",
+    "noAppSyncNowResumeRecoveryUI": true,
+    "noAutomaticRetry": true,
+    "noAutomaticNextBatch": true,
+    "activeWorkSeconds": 80,
+    "closureReserveSeconds": 40,
+    "preflightAndAppEntryMustFitActiveWindow": true,
+    "originalBounds": {
+      "source": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/readiness-trusted-01/ADMITTED-PLAN.json",
+      "wallSeconds": 120,
+      "activeWorkSeconds": 80,
+      "closureReserveSeconds": 40,
+      "ownRSSLimitBytes": 1073741824,
+      "newDiskForecastBytes": 134217728,
+      "sha256": "adce9df2b0d69cabe0c23648e1dc6f23e047946b73b93278f6f076d125ee213d"
+    },
+    "controllerBaseline": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/webarchive-bytes-v1/run02-preparation/RUNNER-02.py",
+      "sha256": "14f09f015ed3c252bae995ed313acf0802e66530b74388fafebdfa1e344df12d",
+      "reused": "Bounded call/scope/process-group/ESRCH pattern and native60s; extended to actual QA app lifecycle, first fresh local write,120s original readiness envelope."
+    }
+  },
+  "expectedFirstACK": {
+    "schemaVersion": 2,
+    "captureFormat": "webarchive-v1",
+    "leaseEpoch": 1,
+    "batchNumber": 1,
+    "committedCount": 1,
+    "totalCount": 3,
+    "checkpointCursor": 1,
+    "status": "waitingNext",
+    "nextAction": "nextBatch",
+    "receiptCreated": 1,
+    "receiptReplayed": false,
+    "activeClaim": false
+  },
+  "acceptance": [
+    "Fresh unique native UUID/name/175 and unchanged exact artifact provenance; current scope metadata = same three IDs/titles/folder; critical native fields qualified by retained identical artifact/current fresh editor.",
+    "Actual CLI output is a complete ACK with valid sessionID, batchID/receiptID, manifestRevision, epoch and cursor. An exit0 alone is insufficient.",
+    "After workflow and normal app closure, read-only session-v2.json receipt[batchID].envelope semantically equals actual returned ACK; manifest3/committed1, claim nil, same IDs, captureFormat, epoch and checkpoint.",
+    "state.json version1 contains exactly one expected legacy identity, matching sourceTitle/folder; completedRuns and completedReceipts bind same batchID; no unexpected outbox, acknowledgements or lease; pending.json and entry-window.json absent after completed commit.",
+    "State entry path is regular and inside fresh QA managed destination; SHA256 equals importedHash. Preserve actual Markdown, original archive and all resources, and inspect selected note's content/fidelity against retained actual raw export, with no inferred remote ACK.",
+    "Original known asset hashes may qualify PNG/PDF bytes only for the actually selected source. Separate raw-export/resource evidence is supporting evidence, not a substitute for current storage readback.",
+    "Post-run exact source Notes IDs/count/titles/metadata unchanged; no original Sync172/Resume4/Append67/outbox17F modifications.",
+    "Only local durable ACK is established by this source; no remote replication, physical iOS, full three-note cycle, replay, recovery or UI-rendering acceptance may be inferred."
+  ],
+  "failurePolicy": [
+    "Any preflight mismatch or helper timeout before dispatch records native0 and stops without retry.",
+    "Any failure after workflow invocation preserves original stdout/stderr, app/CLI/child identities, ledger, claim, partial files, journals and imported data. No deletion/reset/replay/resume occurs automatically.",
+    "A missing/ambiguous output is reconciled read-only against durable receipts after physical closure before deciding a successor phase.",
+    "Do not invoke any production fixed-name shortcut or app SyncNow/Resume UI to recover the isolated QA run.",
+    "Root coordinates the next foreground slot after editor10/Sidebar; this preparation owns no current Mac reservation."
+  ],
+  "revision": 1,
+  "supersedesUnadmittedDraftSHA256": "033616ebce086fe042b6667bec53e468ebae5b3dabb04bb7c653c45c25c20e2a",
+  "runnerName": "RUNNER.py",
+  "runnerSHA256": "cbfe9783d24a93ca60e8dfb2e31532751206b31f4d7dd29568304dc82c1d8378",
+  "supersedesUnadmittedPlanSHA256": "1126a12b3aab1cbcbf4c7d9da809439cbc246c1275d24ef0a8feb8d26782eeff",
+  "reviewCorrections": [
+    "Full60s allowance rechecked immediately at native dispatch after all config/fsync/file-open work; no silent shortening",
+    "Missing/null destination optionals only; lexical owned-root absence and no symlink ancestors",
+    "Evidence directory is owned and writable by501 for CLI output"
+  ],
+  "runtimePlanFilename": "PLAN-02.json",
+  "priorAttempt01": {
+    "runnerSHA256": "3c13808350eebf433cf005546a1cf561447a8ea28b5926126642f728ee34bacb",
+    "planSHA256": "bfc9ac518b7ac23df8b1a27a488fede7475d95a62ca6a53d8af86b05046d74cc",
+    "resultSHA256": "bfc3bd80f3c1515d4599ee08ba40413b02a7d42a65faa701e4ef6f74919e729b",
+    "physicalSHA256": "b80ab7d270680c00172212d819ad605b267cbd2a77afc05b3a60a234157d8d3b",
+    "durableAbsenceSHA256": "9a73f443574be48c2134e463cdb82ce9067ed245422900013990e98c2a938746",
+    "causalReconciliationSHA256": "11ae709dc6b096ff2859f84b4222f139997a3c68f08a1343dfb123d4ce761435",
+    "nativeInvocationFailedAndClosedAtCheckpoint43BeforePrepare": true,
+    "originalFailureUnmodified": true
+  },
+  "currentNativeGraphQualification": {
+    "nativeGraphSHA256": "3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044",
+    "appleLaneReviewSHA256": "9253b5e66b737d008bdde369af292c15e2245b8691e50a7113eb3eed00640ae7",
+    "independentReviewSHA256": "cbde1f6c14e2f2c62c67236876446cc2c86ba140fda3eb682878a241ba5ac104",
+    "unchangedInstalledUUIDAnd175Actions": true
+  },
+  "oneNormalSmartPromptResponse": {
+    "maximumAllowActions": 1,
+    "ownerExecution": "Current firstbatch03 CLI/AppPIDs and same native F604 under its original60-second native deadline",
+    "prerequisite": "Observe actual current standard Privacy window and image; exact text Allow “Notebook QA edd324e7 scoped manual v2” to run actions from “Notebook”?; bind current F604/175 and11 QA route dictionaries, original signed QA app source plus actual live appPID/path/build; generic Notebook label is qualified by that identity chain. Press the unique enabled AXButton with AXDescription Allow once only.",
+    "allowedSource": "Only original three synthetic Notes in exact scoped folder, same importOnly/batch1 gates",
+    "unknownOrAmbiguousPrompt": "No input; stop and preserve result. No alternate target, permission class, extra prompt or additional Allow.",
+    "neverActions": [
+      "No TCC database or System Settings changes",
+      "No Full Disk or Accessibility grants",
+      "No authentication or password entry",
+      "No Always Allow/global grant",
+      "No workflow edit or reimport",
+      "No second workflow invocation or automatic successor"
+    ],
+    "helper": "Retained trusted public NativeAX definitions only",
+    "helperSHA256": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0",
+    "maximumSeconds": "Within unchanged original native60 / active80 / whole120; never extend/restart",
+    "afterResponse": "Capture after image and receipt; await actual CLI/output, normal closure, independent physical and durable reconciliation",
+    "operatorLimits": "Existing root metadata helper scope; original native controller128MiB/1GiB unchanged.",
+    "observedButtonAttribute": "AXDescription",
+    "observedButtonText": "Allow",
+    "identityReviewSHA256": "a58e5000e857812c641e1d3744d484f0eb33f6c8ab3350185d8a96c39bd97ec1",
+    "promptObserverSHA256": "156c7aa7835bd16920c4054412c5a70bd208bc0a04c039490ae86858f3fb02d9",
+    "promptOperatorSHA256": "646d02bc28524467511e24552a12de46aa3963bd16ba27df2fec6bd9c812d0ad",
+    "displayNameOrigin": "Not proved. Metadata contains Notebook module/type names; private OS name-selection mechanism is not inferred.",
+    "concreteOperatorCorrections": [
+      "Exclude unrelated old Open windows; observe only current Privacy window",
+      "Use exact observed generic Notebook text plus stronger current QA graph/app/runtime identity, not a required visible suffix",
+      "Use observed AXDescription for the unique enabled standard Allow button; AXTitle was null"
+    ]
+  },
+  "priorAttempt02": {
+    "resultSHA256": "7945e7454e0a44d6201501a7765a8523d7cae122f9e1ff128234f63dbfffbe11",
+    "physicalSHA256": "905aec3ff04c42518198eca25f3ede5b3dffe0c3e9149cebbec34faa5f652a9a",
+    "durableAbsenceSHA256": "ddfa98e87863ccf88dd9e7e695545a2603d183fa140ec7704dd2822b32a2053d",
+    "causalReconciliationSHA256": "9dcc70df8765ec2cae241ac69b3a558148967e404769938d84e9f8c68a91ed30",
+    "actualPromptObservationSHA256": "7828458159d1cd76a071b2bfabb35165ed49a2fc8fcb261822541ad7e3864042",
+    "actualPromptImageSHA256": "791e36764df53009abf2143df87fb9e7c15d1c3b1b4485553057d8cda1d458fc",
+    "permissionResponses": 0,
+    "terminalCancelledBeforePrepareNoSyncState": true,
+    "originalFailuresUnmodified": true
+  }
+}
