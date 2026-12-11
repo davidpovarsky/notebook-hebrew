@@ -1,0 +1,217 @@
+{
+  "atUTC": "2026-12-11T18:57:48.273232+00:00",
+  "rawSHA256": "3de1143d6e9ede0611a5037dad954227ccabb01024b6513bbd2d411ab6c9a0f5",
+  "events": [
+    {
+      "rawIndex": 0,
+      "timestamp": "2026-12-11 19:22:50.077968+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/usr/lib/system/libxpc.dylib",
+      "subsystem": "com.apple.xpc",
+      "category": "connection",
+      "eventMessage": "[0x7c4d094140] activating connection: mach=false listener=false peer=true name=com.apple.tccd.system.peer[65865].0x7c4d094140"
+    },
+    {
+      "rawIndex": 1,
+      "timestamp": "2026-12-11 19:22:50.078011+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "REQUEST: tccd_uid=0, sender_pid=65865, sender_uid=501, sender_auid=501, function=TCCAccessRequest, msgID=65865.1"
+    },
+    {
+      "rawIndex": 2,
+      "timestamp": "2026-12-11 19:22:50.078298+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "AUTHREQ_CTX: msgID=65865.1, function=<private>, service=kTCCServiceListenEvent, preflight=yes, query=1, client_dict=(null), daemon_dict=<private>"
+    },
+    {
+      "rawIndex": 3,
+      "timestamp": "2026-12-11 19:22:50.078305+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "AUTHREQ_ATTRIBUTION: msgID=65865.1, attribution={responsible={TCCDProcess: identifier=com.apple.sshd-keygen-wrapper, pid=65823, auid=501, euid=0, responsible_path=/usr/libexec/sshd-keygen-wrapper, binary_path=/usr/libexec/sshd-session}, requesting={TCCDProcess: identifier=com.apple.osascript, pid=65865, auid=501, euid=501, binary_path=/usr/bin/osascript}, },"
+    },
+    {
+      "rawIndex": 4,
+      "timestamp": "2026-12-11 19:22:50.079537+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "AUTHREQ_SUBJECT: msgID=65865.1, subject=/usr/libexec/sshd-keygen-wrapper,"
+    },
+    {
+      "rawIndex": 5,
+      "timestamp": "2026-12-11 19:22:50.080197+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "-[TCCDAccessIdentity staticCode]: static code for: identifier /usr/libexec/sshd-keygen-wrapper, type: 1: 0x7c4b520300 at /usr/libexec/sshd-keygen-wrapper"
+    },
+    {
+      "rawIndex": 6,
+      "timestamp": "2026-12-11 19:22:50.082652+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "AUTHREQ_RESULT: msgID=65865.1, authValue=0, authReason=4, authVersion=1, desired_auth=0, error=(null),"
+    },
+    {
+      "rawIndex": 7,
+      "timestamp": "2026-12-11 19:22:50.082704+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "REPLY: (0) function=TCCAccessRequest, msgID=65865.1"
+    },
+    {
+      "rawIndex": 8,
+      "timestamp": "2026-12-11 19:22:50.082771+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/usr/lib/system/libxpc.dylib",
+      "subsystem": "com.apple.xpc",
+      "category": "connection",
+      "eventMessage": "[0x7c4d094140] invalidated because the client process (pid 65865) either cancelled the connection or exited"
+    },
+    {
+      "rawIndex": 9,
+      "timestamp": "2026-12-11 19:22:50.083403+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "AUTHREQ_ATTRIBUTION: msgID=168.58594, attribution={responsible={TCCDProcess: identifier=com.apple.sshd-keygen-wrapper, pid=65823, auid=501, euid=0, responsible_path=/usr/libexec/sshd-keygen-wrapper, binary_path=/usr/libexec/sshd-session}, accessing={TCCDProcess: identifier=com.apple.osascript, pid=65865, auid=501, euid=501, binary_path=/usr/bin/osascript}, requesting={TCCDProcess: identifier=com.apple.WindowServer, pid=168, auid=88, euid=88, binary_path=/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer}, },"
+    },
+    {
+      "rawIndex": 10,
+      "timestamp": "2026-12-11 19:22:50.083411+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "requestor: TCCDProcess: identifier=com.apple.WindowServer, pid=168, auid=88, euid=88, binary_path=/System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/Resources/WindowServer is checking access for accessor TCCDProcess: identifier=com.apple.osascript, pid=65865, auid=501, euid=501, binary_path=/usr/bin/osascript"
+    },
+    {
+      "rawIndex": 11,
+      "timestamp": "2026-12-11 19:22:50.084062+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "AUTHREQ_SUBJECT: msgID=168.58594, subject=/usr/libexec/sshd-keygen-wrapper,"
+    },
+    {
+      "rawIndex": 12,
+      "timestamp": "2026-12-11 19:22:50.084755+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "-[TCCDAccessIdentity staticCode]: static code for: identifier /usr/libexec/sshd-keygen-wrapper, type: 1: 0x7c4b520300 at /usr/libexec/sshd-keygen-wrapper"
+    },
+    {
+      "rawIndex": 13,
+      "timestamp": "2026-12-11 19:22:50.109962+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "-[TCCDAccessIdentity staticCode]: static code for: identifier /usr/libexec/sshd-keygen-wrapper, type: 1: 0x7c4b520300 at /usr/libexec/sshd-keygen-wrapper"
+    },
+    {
+      "rawIndex": 14,
+      "timestamp": "2026-12-11 19:22:50.132025+0100",
+      "processID": 34210,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "-[TCCDAccessIdentity staticCode]: static code for: identifier com.apple.Notes, type: 0: 0x7c7ae94300 at /System/Applications/Notes.app"
+    },
+    {
+      "rawIndex": 15,
+      "timestamp": "2026-12-11 19:22:50.152397+0100",
+      "processID": 34210,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "target_executable_path_URL: file:///usr/libexec/sshd-keygen-wrapper"
+    },
+    {
+      "rawIndex": 16,
+      "timestamp": "2026-12-11 19:22:50.170129+0100",
+      "processID": 34210,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "-[TCCDAccessIdentity staticCode]: static code for: identifier /usr/libexec/sshd-keygen-wrapper, type: 1: 0x7c7ae96700 at /usr/libexec/sshd-keygen-wrapper"
+    },
+    {
+      "rawIndex": 17,
+      "timestamp": "2026-12-11 19:22:50.194669+0100",
+      "processID": 34210,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "Prompting for access to indirect object Notes by sshd-keygen-wrapper"
+    },
+    {
+      "rawIndex": 18,
+      "timestamp": "2026-12-11 19:23:03.700496+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "AUTHREQ_ATTRIBUTION: msgID=53545.19642, attribution={responsible={TCCDProcess: identifier=com.apple.sshd-keygen-wrapper, pid=65907, auid=501, euid=0, responsible_path=/usr/libexec/sshd-keygen-wrapper, binary_path=/usr/libexec/sshd-session}, accessing={TCCDProcess: identifier=com.apple.python3, pid=65913, auid=501, euid=501, binary_path=/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python}, requesting={TCCDProcess: identifier=com.apple.sandboxd, pid=53545, auid=0, euid=0, binary_path=/usr/libexec/sandboxd}, },"
+    },
+    {
+      "rawIndex": 19,
+      "timestamp": "2026-12-11 19:23:03.707595+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "AUTHREQ_SUBJECT: msgID=53545.19642, subject=/usr/libexec/sshd-keygen-wrapper,"
+    },
+    {
+      "rawIndex": 20,
+      "timestamp": "2026-12-11 19:23:03.709643+0100",
+      "processID": 53330,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "senderImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "-[TCCDAccessIdentity staticCode]: static code for: identifier /usr/libexec/sshd-keygen-wrapper, type: 1: 0x7c4b520300 at /usr/libexec/sshd-keygen-wrapper"
+    }
+  ],
+  "eventCount": 21
+}

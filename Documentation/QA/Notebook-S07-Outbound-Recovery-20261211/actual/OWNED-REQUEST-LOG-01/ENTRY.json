@@ -1,0 +1,24 @@
+{
+  "atUTC": "2026-12-11T18:57:44.699636+00:00",
+  "PID": 77499,
+  "PGID": 77498,
+  "wholeSeconds": 30,
+  "maximumOutputBytes": 16777216,
+  "maximumRSSForecastBytes": 268435456,
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--style",
+    "json",
+    "--start",
+    "2026-12-11 18:22:45+0000",
+    "--end",
+    "2026-12-11 18:23:05+0000",
+    "--info",
+    "--debug",
+    "--predicate",
+    "(process == \"tccd\" OR process == \"UserNotificationCenter\") AND (eventMessage CONTAINS \"65865\" OR eventMessage CONTAINS \"AppleEvents\" OR eventMessage CONTAINS \"Notes\" OR eventMessage CONTAINS \"sshd-keygen-wrapper\")"
+  ],
+  "readOnly": true,
+  "noAppleEventsNoTCCDatabaseNoGUI": true
+}
