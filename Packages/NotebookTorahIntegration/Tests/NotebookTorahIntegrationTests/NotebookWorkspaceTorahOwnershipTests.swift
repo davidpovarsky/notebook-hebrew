@@ -5,6 +5,7 @@ import AppKit
 import UIKit
 #endif
 import Foundation
+import SwiftUI
 import XCTest
 import TorahInspectorCore
 @testable import NotebookKit
@@ -16,6 +17,8 @@ import TorahInspectorCore
 final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
     private var folders: [URL] = []
     private var workspaces: [Workspace] = []
+    private var presentationScopes: [ObjectIdentifier: NotebookWorkspacePresentationScope] = [:]
+    private var presentationRoots: [AnyObject] = []
     #if os(macOS)
     private var windows: [NSWindow] = []
     #else
@@ -58,6 +61,8 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             window.makeKeyAndVisible()
         }
         #endif
+        presentationRoots.removeAll()
+        presentationScopes.removeAll()
         await NoteDocument.allWritten()
         for folder in folders { try? FileManager.default.removeItem(at: folder) }
     }
@@ -136,7 +141,38 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         workspace.editor.textView.selectedRange = NSRange(location: 0, length: 8)
         #endif
         XCTAssertEqual(try workspace.captureNativeSelection().selection.selectedText, "Private ")
+
+        // Mount the same public window witness used by the real root modifier.
+        // The original native editor/window, activation checks and binding are
+        // unchanged; no synthetic window or foreground state is injected.
+        let scope = NotebookWorkspacePresentationScope()
+        let root = Color.clear.notebookWorkspacePresentationRoot(scope)
+        #if os(macOS)
+        let presentationRoot = NSHostingView(rootView: root)
+        presentationRoot.frame = NSRect(x: 0, y: 0, width: 1, height: 1)
+        workspace.editor.view.addSubview(presentationRoot)
+        presentationRoot.layoutSubtreeIfNeeded()
+        #else
+        let presentationRoot = UIHostingController(rootView: root)
+        controller.addChild(presentationRoot)
+        presentationRoot.view.frame = CGRect(x: 0, y: 0, width: 1, height: 1)
+        workspace.editor.view.addSubview(presentationRoot.view)
+        presentationRoot.didMove(toParent: controller)
+        presentationRoot.view.layoutIfNeeded()
+        #endif
+        presentationRoots.append(presentationRoot)
+        presentationScopes[ObjectIdentifier(workspace)] = scope
+        try await until { scope.containsEditor(in: workspace) }
         return (workspace, first, second)
+    }
+
+    private func invoke(_ host: NotebookWorkspaceTorahHost, in workspace: Workspace,
+                        file: StaticString = #filePath, line: UInt = #line) {
+        guard let scope = presentationScopes[ObjectIdentifier(workspace)] else {
+            XCTFail("The real native fixture root was not mounted", file: file, line: line)
+            return
+        }
+        host.workspaceExtension.scoped(to: scope).perform(in: workspace)
     }
 
     private func host() -> NotebookWorkspaceTorahHost {
@@ -172,7 +208,7 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             validations += 1
             XCTAssertEqual(workspace.currentURL, first)
         }))
-        host.workspaceExtension.perform(in: workspace)
+        self.invoke(host, in: workspace)
         let presentation = try XCTUnwrap(host.makeLookupPresentation())
         XCTAssertTrue(host.lookupPresented)
         XCTAssertEqual(host.lookupQuery, "", "The selected native note text is not an online query")
@@ -206,11 +242,11 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             XCTAssertEqual(workspace.currentURL, first)
             workspace.open(second)
             host.install(replacement)
-            host.workspaceExtension.perform(in: workspace)
+            self.invoke(host, in: workspace)
             host.lookupQuery = "Replacement reference"
             host.notice = "Replacement status"
         }))
-        host.workspaceExtension.perform(in: workspace)
+        self.invoke(host, in: workspace)
         let presentation = try XCTUnwrap(host.makeLookupPresentation())
         XCTAssertEqual(oldValidations, 1)
         XCTAssertEqual(workspace.currentURL, second)
@@ -237,7 +273,7 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             host.dismiss()
             host.notice = "Retired by the original authority"
         }))
-        host.workspaceExtension.perform(in: workspace)
+        self.invoke(host, in: workspace)
         XCTAssertEqual(validations, 1)
         XCTAssertFalse(host.lookupPresented)
         XCTAssertNil(host.selection)
@@ -252,7 +288,7 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             XCTFail("The old native document capture cannot resolve a source")
             return Self.resolved
         }, validateHost: { workspace.open(second) }))
-        host.workspaceExtension.perform(in: workspace)
+        self.invoke(host, in: workspace)
         XCTAssertEqual(workspace.currentURL, second)
         XCTAssertFalse(host.lookupPresented)
         XCTAssertNil(host.selection)
@@ -277,12 +313,12 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             validations += 1
             if replaceOnValidation {
                 host.install(replacement)
-                host.workspaceExtension.perform(in: workspace)
+                self.invoke(host, in: workspace)
                 host.lookupQuery = "New original source intention"
                 host.notice = "New owner status"
             }
         }))
-        host.workspaceExtension.perform(in: workspace)
+        self.invoke(host, in: workspace)
         let presentation = try XCTUnwrap(host.makeLookupPresentation())
         host.lookupQuery = "Genesis 1:1"
         host.resolve()
@@ -307,12 +343,12 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
             return Self.resolved
         }, validateHost: {})
         host.install(runtime)
-        host.workspaceExtension.perform(in: workspace)
+        self.invoke(host, in: workspace)
         let retired = try XCTUnwrap(host.makeLookupPresentation())
 
         workspace.open(second)
         host.install(runtime) // Same original repository, different installation and native binding.
-        host.workspaceExtension.perform(in: workspace)
+        self.invoke(host, in: workspace)
         let current = try XCTUnwrap(host.makeLookupPresentation())
         XCTAssertNotEqual(retired.id, current.id)
         current.setQuery("Replacement typed reference")
@@ -346,7 +382,7 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1")
         XCTAssertEqual(queries, ["Replacement typed reference"])
 
-        host.workspaceExtension.perform(in: workspace)
+        self.invoke(host, in: workspace)
         let canceled = try XCTUnwrap(host.makeLookupPresentation())
         XCTAssertTrue(host.lookupPresented)
         canceled.cancel()
@@ -442,7 +478,7 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
                 receipts += 1
                 workspace.open(second)
                 host.install(replacement)
-                host.workspaceExtension.perform(in: workspace)
+                self.invoke(host, in: workspace)
                 host.lookupQuery = "Replacement original source"
                 host.notice = "Replacement draft receipt status"
             }))
@@ -522,8 +558,139 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         XCTAssertEqual(workspace.currentURL, first)
     }
 
-    private func presentInspector(_ host: NotebookWorkspaceTorahHost, in workspace: Workspace) async throws {
+    // These cases exercise routing through actual native windows and the
+    // original captured capabilities. They do not qualify two UIWindowScenes.
+    func testUnboundAndOtherWindowRootsCannotBorrowTheNativeEditor() async throws {
+        let (workspace, first, _) = try await fixture()
+        let (otherWorkspace, otherFile, _) = try await fixture()
+        let scope = try XCTUnwrap(presentationScopes[ObjectIdentifier(workspace)])
+        let otherScope = try XCTUnwrap(presentationScopes[ObjectIdentifier(otherWorkspace)])
+        let host = host(), repository = repository()
+        var validations = 0
+        host.install(.init(repository: repository, resolveSource: { _ in Self.resolved },
+                           validateHost: { validations += 1 }))
+        XCTAssertTrue(scope.containsEditor(in: workspace))
+        XCTAssertFalse(otherScope.containsEditor(in: workspace))
+
+        var capturedWorkspace: Workspace?
+        var capturedScope: NotebookWorkspacePresentationScope?
+        let invocation = NotebookWorkspaceExtension(title: "Route witness", systemImage: "doc",
+            onScopedInvoke: { result, owner, origin in
+                guard case .success(let binding) = result else {
+                    XCTFail("The mounted native root must capture its own editor")
+                    return
+                }
+                XCTAssertNoThrow(try binding.validate())
+                capturedWorkspace = owner
+                capturedScope = origin
+                binding.invalidate()
+            }) { content, _, _ in content }
+        invocation.scoped(to: scope).perform(in: workspace)
+        XCTAssertTrue(capturedWorkspace === workspace)
+        XCTAssertTrue(capturedScope === scope)
+
+        // The raw app-level extension has no originating root and fails closed.
         host.workspaceExtension.perform(in: workspace)
+        XCTAssertNil(host.lookupPresentationID)
+        XCTAssertNil(host.selection)
+        XCTAssertEqual(validations, 0)
+
+        host.workspaceExtension.scoped(to: otherScope).perform(in: workspace)
+        XCTAssertNil(host.lookupPresentationID)
+        XCTAssertNil(host.selection)
+        XCTAssertEqual(validations, 0, "A different mounted window cannot reach the source authority")
+        XCTAssertNotNil(host.notice)
+
+        // The Hanlin decoratingRoot composition must preserve the same route.
+        host.workspaceExtension.scoped(to: scope).decoratingRoot { content, _ in content }
+            .perform(in: workspace)
+        XCTAssertNotNil(host.makeLookupPresentation(in: scope))
+        XCTAssertNil(host.makeLookupPresentation(in: otherScope))
+        XCTAssertGreaterThan(validations, 0)
+        let owner = try XCTUnwrap(host.makeLookupPresentation(in: scope))
+        let ownerValidations = validations
+        host.workspaceExtension.scoped(to: otherScope).perform(in: workspace)
+        XCTAssertEqual(host.lookupPresentationID, owner.id, "A rejected foreign root cannot retire the active owner")
+        XCTAssertTrue(host.lookupPresented)
+        XCTAssertEqual(validations, ownerValidations)
+        XCTAssertNotNil(host.makeLookupPresentation(in: scope))
+        XCTAssertFalse(host.noticeBinding(in: scope).wrappedValue)
+        XCTAssertTrue(host.noticeBinding(in: otherScope).wrappedValue)
+        owner.resolve() // The original empty-query notice belongs to the still-active owner.
+        XCTAssertEqual(host.lookupPresentationID, owner.id)
+        XCTAssertTrue(host.noticeBinding(in: scope).wrappedValue)
+        XCTAssertFalse(host.noticeBinding(in: otherScope).wrappedValue)
+        XCTAssertEqual(try String(contentsOf: first, encoding: .utf8), "Private selected note text\n")
+        XCTAssertEqual(try String(contentsOf: otherFile, encoding: .utf8), "Private selected note text\n")
+    }
+
+    func testOtherRootLifecycleCannotRetireTheOriginatingLookup() async throws {
+        let (workspace, _, _) = try await fixture()
+        let (otherWorkspace, _, _) = try await fixture()
+        let scope = try XCTUnwrap(presentationScopes[ObjectIdentifier(workspace)])
+        let otherScope = try XCTUnwrap(presentationScopes[ObjectIdentifier(otherWorkspace)])
+        let host = host(), repository = repository()
+        host.install(.init(repository: repository, resolveSource: { _ in Self.resolved }, validateHost: {}))
+        invoke(host, in: workspace)
+        let original = try XCTUnwrap(host.makeLookupPresentation(in: scope))
+        let originalDismissal = host.dismissal(in: scope)
+        XCTAssertNil(host.makeLookupPresentation(in: otherScope))
+        XCTAssertNil(host.inspectorSelection(in: otherScope).wrappedValue)
+        host.dismissal(in: otherScope)()
+        XCTAssertEqual(host.lookupPresentationID, original.id)
+        XCTAssertTrue(host.lookupPresented)
+
+        invoke(host, in: otherWorkspace)
+        let replacement = try XCTUnwrap(host.makeLookupPresentation(in: otherScope))
+        XCTAssertNotEqual(original.id, replacement.id)
+        originalDismissal()
+        original.cancel()
+        original.didDismiss()
+        XCTAssertEqual(host.lookupPresentationID, replacement.id)
+        XCTAssertTrue(host.lookupPresented)
+        XCTAssertNil(host.makeLookupPresentation(in: scope))
+
+        host.dismissal(in: otherScope)()
+        XCTAssertFalse(host.lookupPresented, "The current owning root can still retire its own lookup")
+        XCTAssertNil(host.lookupPresentationID)
+    }
+
+    func testLateSameRootDismissalAndNonownerInspectorSettersCannotRetireReplacement() async throws {
+        let (workspace, first, _) = try await fixture()
+        let (otherWorkspace, _, _) = try await fixture()
+        let scope = try XCTUnwrap(presentationScopes[ObjectIdentifier(workspace)])
+        let otherScope = try XCTUnwrap(presentationScopes[ObjectIdentifier(otherWorkspace)])
+        let host = host(), repository = repository()
+        host.install(.init(repository: repository, resolveSource: { _ in Self.resolved }, validateHost: {}))
+        invoke(host, in: workspace)
+        let retiredLookup = try XCTUnwrap(host.makeLookupPresentation(in: scope))
+        let retiredDismissal = host.dismissal(in: scope)
+        try await presentInspector(host, in: workspace)
+        let inspector = host.inspectorSelection(in: scope)
+        let inspectorActions = host.actions(in: scope)
+        let inspectorDismissal = host.dismissal(in: scope)
+        XCTAssertEqual(inspector.wrappedValue?.canonicalRef, "Genesis 1:1")
+        XCTAssertNil(host.inspectorSelection(in: otherScope).wrappedValue)
+        host.inspectorSelection(in: otherScope).wrappedValue = nil
+        host.actions(in: otherScope).onClose?()
+        host.dismissal(in: otherScope)()
+        retiredDismissal()
+        retiredLookup.cancel()
+        retiredLookup.didDismiss()
+        XCTAssertEqual(inspector.wrappedValue?.canonicalRef, "Genesis 1:1")
+
+        invoke(host, in: workspace)
+        let replacement = try XCTUnwrap(host.makeLookupPresentation(in: scope))
+        inspector.wrappedValue = nil
+        inspectorActions.onClose?()
+        inspectorDismissal()
+        XCTAssertEqual(host.lookupPresentationID, replacement.id)
+        XCTAssertTrue(host.lookupPresented)
+        XCTAssertEqual(try String(contentsOf: first, encoding: .utf8), "Private selected note text\n")
+    }
+
+    private func presentInspector(_ host: NotebookWorkspaceTorahHost, in workspace: Workspace) async throws {
+        self.invoke(host, in: workspace)
         let presentation = try XCTUnwrap(host.makeLookupPresentation())
         presentation.setQuery("Genesis 1:1")
         presentation.resolve()

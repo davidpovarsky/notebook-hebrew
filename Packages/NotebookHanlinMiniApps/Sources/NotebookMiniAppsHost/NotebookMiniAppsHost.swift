@@ -11,9 +11,11 @@ import HanlinChatUI
 /// are the original Hanlin components, with no independent editor or state store.
 @MainActor @Observable
 public final class NotebookMiniAppsHost {
-    @ObservationIgnored private weak var workspace: Workspace?
+    @ObservationIgnored private weak var attachedWorkspace: Workspace?
     fileprivate var composer: NotebookMiniAppComposer?
-    fileprivate var showsOpenError = false
+    fileprivate var composerScope: NotebookWorkspacePresentationScope?
+    fileprivate var openErrorID: UUID?
+    fileprivate var openErrorScope: NotebookWorkspacePresentationScope?
 
     public init() {}
 
@@ -21,10 +23,10 @@ public final class NotebookMiniAppsHost {
         NotebookWorkspaceExtension(
             title: String(localized: "Add Mini App", bundle: .module),
             systemImage: "square.stack.3d.up",
-            onInvoke: { [weak self] result in self?.open(result) }
-        ) { [weak self] content, workspace in
+            onScopedInvoke: { [weak self] result, workspace, scope in self?.open(result, in: workspace, scope: scope) }
+        ) { [weak self] content, workspace, scope in
             if let self {
-                NotebookMiniAppsRoot(content: content, workspace: workspace, host: self)
+                NotebookMiniAppsRoot(content: content, workspace: workspace, host: self, scope: scope)
             } else {
                 content
             }
@@ -32,8 +34,8 @@ public final class NotebookMiniAppsHost {
     }
 
     fileprivate func attach(_ workspace: Workspace) {
-        guard self.workspace !== workspace else { return }
-        self.workspace = workspace
+        guard attachedWorkspace !== workspace else { return }
+        attachedWorkspace = workspace
         workspace.installEmbeddedContent(
             allowedAppIDs: [NotebookInlineMiniApps.appID],
             factory: NotebookInlineMiniApps.factory(),
@@ -44,19 +46,51 @@ public final class NotebookMiniAppsHost {
             })
     }
 
-    fileprivate func close(_ composer: NotebookMiniAppComposer) {
-        guard self.composer === composer else { return }
+    fileprivate func close(_ composer: NotebookMiniAppComposer, in scope: NotebookWorkspacePresentationScope) {
+        guard composerScope === scope, self.composer === composer else { return }
         self.composer = nil
+        composerScope = nil
     }
 
-    private func open(_ result: Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>) {
+    /// A native sheet may retain its old setter after this root opens again.
+    /// Both the originating root and the captured composer must still match.
+    fileprivate func composerBinding(in scope: NotebookWorkspacePresentationScope) -> Binding<NotebookMiniAppComposer?> {
+        let captured = composerScope === scope ? composer : nil
+        return Binding(get: { [weak self, weak captured] in
+            guard let self, let captured, self.composerScope === scope,
+                  self.composer === captured else { return nil }
+            return captured
+        }, set: { [weak self, weak captured] value in
+            guard value == nil, let captured else { return }
+            self?.close(captured, in: scope)
+        })
+    }
+
+    fileprivate func openErrorBinding(in scope: NotebookWorkspacePresentationScope) -> Binding<Bool> {
+        let id = openErrorID
+        return Binding(get: { [weak self] in
+            guard let self else { return false }
+            return id != nil && self.openErrorID == id && self.openErrorScope === scope
+        }, set: { [weak self] value in
+            guard !value, let self, self.openErrorID == id, self.openErrorScope === scope else { return }
+            self.openErrorID = nil
+            self.openErrorScope = nil
+        })
+    }
+
+    private func open(_ result: Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>,
+                      in workspace: Workspace, scope: NotebookWorkspacePresentationScope) {
         do {
-            guard composer == nil, let workspace else { throw NotebookWorkspaceEditError.noActiveNote }
+            guard composer == nil else { throw NotebookWorkspaceEditError.noActiveNote }
             let binding = try result.get()
             try binding.validate()
-            composer = try NotebookMiniAppComposer(workspace: workspace, binding: binding)
+            let composer = try NotebookMiniAppComposer(workspace: workspace, binding: binding)
+            composerScope = scope
+            self.composer = composer
         } catch {
-            showsOpenError = true
+            if case .success(let binding) = result { binding.invalidate() }
+            openErrorScope = scope
+            openErrorID = UUID()
         }
     }
 }
@@ -66,16 +100,17 @@ private struct NotebookMiniAppsRoot: View {
     let content: AnyView
     let workspace: Workspace
     @Bindable var host: NotebookMiniAppsHost
+    let scope: NotebookWorkspacePresentationScope
 
     var body: some View {
         content
             .onAppear { host.attach(workspace) }
-            .sheet(item: $host.composer) { composer in
+            .sheet(item: host.composerBinding(in: scope)) { composer in
                 NotebookMiniAppComposerView(composer: composer) {
-                    host.close(composer)
+                    host.close(composer, in: scope)
                 }
             }
-            .alert(String(localized: "Mini App Unavailable", bundle: .module), isPresented: $host.showsOpenError) {
+            .alert(String(localized: "Mini App Unavailable", bundle: .module), isPresented: host.openErrorBinding(in: scope)) {
                 Button(String(localized: "OK", bundle: .module), role: .cancel) {}
             } message: {
                 Text(String(localized: "Open an editable note and try again.", bundle: .module))

@@ -110,6 +110,7 @@ public struct NotebookWorkspaceTorahRuntime {
 @MainActor
 struct NotebookTorahLookupPresentation: Identifiable {
     let id: UUID
+    let scope: NotebookWorkspacePresentationScope
     let didDismiss: @MainActor () -> Void
     let cancel: @MainActor () -> Void
     let query: @MainActor () -> String
@@ -133,7 +134,12 @@ public final class NotebookWorkspaceTorahHost {
     public var lookupQuery = ""
     public var selectedSourceID = ""
     public private(set) var isResolving = false
-    public var notice: String?
+    public var notice: String? {
+        didSet { noticeID = UUID() }
+    }
+    private var noticeID = UUID()
+    private var noticeScope: NotebookWorkspacePresentationScope?
+    private var presentationScope: NotebookWorkspacePresentationScope?
     public private(set) var runtime: NotebookWorkspaceTorahRuntime?
     /// Resolve against the same captured native intention while SwiftUI observes
     /// the original factory's availability. Do not snapshot a nil factory forever.
@@ -194,9 +200,9 @@ public final class NotebookWorkspaceTorahHost {
 
     public var workspaceExtension: NotebookWorkspaceExtension {
         NotebookWorkspaceExtension(title: String(localized: "Torah Sources", bundle: .module), systemImage: "books.vertical",
-            onInvoke: { [weak self] in self?.open($0) }) { [weak self] root, workspace in
+            onScopedInvoke: { [weak self] result, _, scope in self?.open(result, in: scope) }) { [weak self] root, workspace, scope in
                 if let self {
-                    root.modifier(NotebookWorkspaceTorahModifier(host: self, workspace: workspace))
+                    root.modifier(NotebookWorkspaceTorahModifier(host: self, workspace: workspace, scope: scope))
                 } else { root }
             }
     }
@@ -208,10 +214,79 @@ public final class NotebookWorkspaceTorahHost {
         actionID = nil
         binding?.invalidate()
         binding = nil
+        presentationScope = nil
         selection = nil
         lookupPresentationID = nil
         lookupPresented = false
         resolvedLookupSource = nil
+    }
+
+    /// A view lifecycle callback owns only the native intention captured when
+    /// that view was rendered. A previous presentation in the SAME root cannot
+    /// retire a successor, and another root has no dismissal callback at all.
+    func dismissal(in scope: NotebookWorkspacePresentationScope) -> @MainActor () -> Void {
+        guard presentationScope === scope, let binding else { return {} }
+        let generation = runtimeGeneration
+        return { [weak self, weak binding] in
+            guard let self, let binding, self.presentationScope === scope,
+                  self.binding === binding, self.runtimeGeneration == generation else { return }
+            self.dismiss()
+        }
+    }
+
+    func noticeBinding(in scope: NotebookWorkspacePresentationScope) -> Binding<Bool> {
+        let id = noticeID
+        return Binding(get: { [weak self] in
+            guard let self else { return false }
+            return self.noticeScope === scope && self.noticeID == id && self.notice != nil
+        }, set: { [weak self] value in
+            guard !value, let self, self.noticeScope === scope, self.noticeID == id else { return }
+            self.notice = nil
+        })
+    }
+
+    func inspectorSelection(in scope: NotebookWorkspacePresentationScope) -> Binding<TorahInspectorSelection?> {
+        guard presentationScope === scope else { return .constant(nil) }
+        let captured = inspectorSelection
+        return Binding(get: { [weak self] in
+            guard self?.presentationScope === scope else { return nil }
+            return captured.wrappedValue
+        }, set: { [weak self] value in
+            guard self?.presentationScope === scope else { return }
+            captured.wrappedValue = value
+        })
+    }
+
+    func actions(in scope: NotebookWorkspacePresentationScope) -> TorahInspectorHostActions {
+        guard presentationScope === scope else { return .init() }
+        return actions
+    }
+
+    func selectedTool(in scope: NotebookWorkspacePresentationScope) -> Binding<TorahStudyToolID> {
+        inspectorValue(\.selectedTool, in: scope)
+    }
+
+    func selectedDetent(in scope: NotebookWorkspacePresentationScope) -> Binding<TorahInspectorSheetDetent> {
+        inspectorValue(\.selectedDetent, in: scope)
+    }
+
+    private func inspectorValue<Value>(_ keyPath: ReferenceWritableKeyPath<NotebookWorkspaceTorahHost, Value>,
+                                      in scope: NotebookWorkspacePresentationScope) -> Binding<Value> {
+        let previous = self[keyPath: keyPath]
+        guard presentationScope === scope, let binding, let runtime, let selection else { return .constant(previous) }
+        let generation = runtimeGeneration
+        let selectionID = selection.id
+        let ownsPresentation = { [weak self, weak binding] in
+            guard let self, let binding, self.presentationScope === scope else { return false }
+            return self.ownsInspector(binding, runtime: runtime, generation: generation, selectionID: selectionID)
+        }
+        return Binding(get: { [weak self] in
+            guard let self, ownsPresentation() else { return previous }
+            return self[keyPath: keyPath]
+        }, set: { [weak self] value in
+            guard let self, ownsPresentation() else { return }
+            self[keyPath: keyPath] = value
+        })
     }
 
     /// Native note/url observations can arrive after a successor has already
@@ -225,9 +300,18 @@ public final class NotebookWorkspaceTorahHost {
         }
     }
 
-    private func open(_ result: Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>) {
+    private func open(_ result: Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>,
+                      in scope: NotebookWorkspacePresentationScope) {
+        // A rejected root has no captured native intention to replace the
+        // current owner. Report to that root without retiring another sheet.
+        if case .failure(let error) = result {
+            noticeScope = scope
+            updateNotice(for: error)
+            return
+        }
         dismiss()
         notice = nil
+        noticeScope = scope
         let id = UUID()
         let generation = runtimeGeneration
         actionID = id
@@ -253,6 +337,7 @@ public final class NotebookWorkspaceTorahHost {
             }
             try binding.validate()
             self.binding = binding
+            presentationScope = scope
             lookupQuery = "" // Selected note text is not sent to any service on mount.
             selectedSourceID = runtime.sourceOptions.first?.id ?? ""
             lookupPresentationID = id
@@ -270,6 +355,7 @@ public final class NotebookWorkspaceTorahHost {
         let generation = runtimeGeneration
         let query = lookupQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty, query.utf8.count <= 4_096 else {
+            noticeScope = presentationScope
             notice = String(localized: "Enter a short source reference.", bundle: .module)
             return
         }
@@ -302,15 +388,20 @@ public final class NotebookWorkspaceTorahHost {
 
     /// Capture once for the actual native sheet. A later onDismiss or interactive
     /// cancel must carry this presentation's binding, not read the current one.
+    func makeLookupPresentation(in scope: NotebookWorkspacePresentationScope) -> NotebookTorahLookupPresentation? {
+        guard presentationScope === scope else { return nil }
+        return makeLookupPresentation()
+    }
+
     func makeLookupPresentation() -> NotebookTorahLookupPresentation? {
-        guard let id = lookupPresentationID, let binding else { return nil }
+        guard let id = lookupPresentationID, let binding, let scope = presentationScope else { return nil }
         let generation = runtimeGeneration
         let ownsPresentation: @MainActor () -> Bool = { [weak self, weak binding] in
             guard let self, let binding else { return false }
             return self.lookupPresentationID == id && self.binding === binding
                 && self.runtimeGeneration == generation
         }
-        return NotebookTorahLookupPresentation(id: id, didDismiss: { [weak self, weak binding] in
+        return NotebookTorahLookupPresentation(id: id, scope: scope, didDismiss: { [weak self, weak binding] in
             guard let self, let binding else { return }
             self.lookupDidDismiss(id: id, binding: binding, generation: generation)
         }, cancel: { [weak self] in
@@ -502,7 +593,13 @@ public final class NotebookWorkspaceTorahHost {
     }
 
     private func report(_ error: Error) {
+        let scope = presentationScope ?? noticeScope
         dismiss()
+        noticeScope = scope
+        updateNotice(for: error)
+    }
+
+    private func updateNotice(for error: Error) {
         switch error {
         case NotebookWorkspaceEditError.accessDenied, NotebookTorahFailure.denied, NotebookTorahFailure.readOnly:
             notice = String(localized: "You do not have permission to perform this action in this document.", bundle: .module)
@@ -525,6 +622,7 @@ public final class NotebookWorkspaceTorahHost {
 private struct NotebookWorkspaceTorahModifier: ViewModifier {
     @Bindable var host: NotebookWorkspaceTorahHost
     let workspace: Workspace
+    let scope: NotebookWorkspacePresentationScope
     @Environment(\.scenePhase) private var scenePhase
     @State private var presentedLookup: NotebookTorahLookupPresentation?
     @State private var lookupIsPresented = false
@@ -532,11 +630,12 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
 
     @ViewBuilder
     func body(content: Content) -> some View {
+        let capturedLookup = presentedLookup
+        let dismiss = host.dismissal(in: scope)
+        let notice = host.noticeBinding(in: scope)
         inspector(content)
-            .sheet(isPresented: Binding(get: { lookupIsPresented }, set: { value in
-                if !value && host.lookupPresented { presentedLookup?.cancel() }
-                lookupIsPresented = value
-            }), onDismiss: finishLookupPresentation) {
+            .sheet(isPresented: lookupBinding(for: capturedLookup),
+                   onDismiss: { finishLookupPresentation(capturedLookup) }) {
                 if let presentation = presentedLookup {
                     lookup(for: presentation)
                         .disabled(presentation.id != host.lookupPresentationID)
@@ -551,14 +650,26 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
                 synchronizeLookupPresentation()
             }
             .onChange(of: host.lookupPresented) { _, _ in synchronizeLookupPresentation() }
-            .alert(String(localized: "Torah Sources", bundle: .module), isPresented: Binding(get: { host.notice != nil },
-                set: { if !$0 { host.notice = nil } })) {
-                    Button(String(localized: "OK", bundle: .module), role: .cancel) { host.notice = nil }
-                } message: { Text(host.notice ?? "") }
+            .alert(String(localized: "Torah Sources", bundle: .module), isPresented: notice) {
+                Button(String(localized: "OK", bundle: .module), role: .cancel) { notice.wrappedValue = false }
+            } message: { Text(host.notice ?? "") }
             .onChange(of: workspace.note.map { ObjectIdentifier($0) }) { _, _ in host.nativeWorkspaceDidChange() }
             .onChange(of: workspace.currentURL) { _, _ in host.nativeWorkspaceDidChange() }
-            .onChange(of: scenePhase) { _, phase in if phase != .active { host.dismiss() } }
-            .onDisappear { host.dismiss() }
+            .onChange(of: scenePhase) { _, phase in if phase != .active { dismiss() } }
+            .onDisappear { dismiss() }
+    }
+
+    private func lookupBinding(for presentation: NotebookTorahLookupPresentation?) -> Binding<Bool> {
+        Binding(get: {
+            guard let presentation, presentation.scope === scope,
+                  presentedLookup?.id == presentation.id else { return false }
+            return lookupIsPresented
+        }, set: { value in
+            guard let presentation, presentation.scope === scope,
+                  presentedLookup?.id == presentation.id else { return }
+            if !value && host.lookupPresented { presentation.cancel() }
+            lookupIsPresented = value
+        })
     }
 
     private func synchronizeLookupPresentation() {
@@ -569,15 +680,16 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
             if lookupHasAppeared && (!host.lookupPresented || presentedLookup.id != host.lookupPresentationID) {
                 lookupIsPresented = false
             }
-        } else if host.lookupPresented, let presentation = host.makeLookupPresentation() {
+        } else if host.lookupPresented, let presentation = host.makeLookupPresentation(in: scope) {
             presentedLookup = presentation
             lookupHasAppeared = false
             lookupIsPresented = true
         }
     }
 
-    private func finishLookupPresentation() {
-        guard let presentation = presentedLookup else { return }
+    private func finishLookupPresentation(_ presentation: NotebookTorahLookupPresentation?) {
+        guard let presentation, presentation.scope === scope,
+              presentedLookup?.id == presentation.id else { return }
         presentedLookup = nil
         lookupHasAppeared = false
         lookupIsPresented = false
@@ -625,9 +737,9 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
     @ViewBuilder
     private func inspector(_ content: Content) -> some View {
         if let runtime = host.runtime {
-            content.torahInspectorSheet(selection: host.inspectorSelection, repository: runtime.repository,
-                selectedTool: $host.selectedTool, selectedDetent: $host.selectedDetent,
-                configuration: runtime.configuration, actions: host.actions)
+            content.torahInspectorSheet(selection: host.inspectorSelection(in: scope), repository: runtime.repository,
+                selectedTool: host.selectedTool(in: scope), selectedDetent: host.selectedDetent(in: scope),
+                configuration: runtime.configuration, actions: host.actions(in: scope))
         } else { content }
     }
 }
