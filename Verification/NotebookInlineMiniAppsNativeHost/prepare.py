@@ -32,6 +32,7 @@ for expression, expected in [("HEAD", HANLIN_PIN), ("HEAD^{tree}", HANLIN_TREE)]
 RAW_INPUTS = [
     "Scripts/CI/IntegrationValidation/project_graph.py",
     "Scripts/CI/IntegrationValidation/extract_target.py",
+    "Scripts/ProductSplit/extension_inventory.py",
     "Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
     "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/project.pbxproj",
     "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj/xcshareddata/xcschemes/ComposerNativeHost.xcscheme",

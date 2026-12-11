@@ -48,9 +48,10 @@ generation and successful compilation do not satisfy that gate.
 
 The prior native runner SHA-256
 `20db1182742aa30af57c68d74a562f1b436d83a3847282468dc7d601bf066e74`
-is authenticated by the original archive index but is currently offloaded.
-Restore that original control before native execution; do not substitute the
-different mounted14 target/ledger. No C11 or current consumer14 pass is claimed.
+has been restored byte-for-byte from the original retained file and authenticated
+against its original archive index. Bind that original control before native
+execution; do not substitute the different mounted14 target/ledger. No C11 or
+current consumer14 pass is claimed.
 
 ## Scope
 
