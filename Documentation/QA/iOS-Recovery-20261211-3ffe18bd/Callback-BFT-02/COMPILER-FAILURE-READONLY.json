@@ -1,0 +1,140 @@
+{
+  "at": "2026-12-11T06:12:38.117174+00:00",
+  "buildLogSHA256": "0b18125b5f988bf80afee5dd81387f720779b46831754b6734d2d95748bbef7b",
+  "buildRecords": {
+    "BUILD-RESULT.json": {
+      "data": {
+        "command": [
+          "/Users/m1/.local/bin/mac-storage",
+          "build",
+          "--workspace",
+          "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit",
+          "--project",
+          "NotebookKit",
+          "--profile",
+          "ios-livecontrol-callbacks-3ffe18bd",
+          "--dependency-file",
+          "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Package.resolved",
+          "--need-gib",
+          "3",
+          "--margin-gib",
+          "1",
+          "--",
+          "-scheme",
+          "NotebookKit-Package",
+          "-configuration",
+          "Debug",
+          "-destination",
+          "generic/platform=iOS Simulator",
+          "-disableAutomaticPackageResolution",
+          "-onlyUsePackageVersionsFromResolvedFile",
+          "-skipPackageUpdates",
+          "-jobs",
+          "2",
+          "-resultBundlePath",
+          "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-02/result.xcresult",
+          "-showBuildTimingSummary",
+          "build-for-testing"
+        ],
+        "endedAt": "2026-12-11T06:10:10.787728+00:00",
+        "exitCode": 65,
+        "logBytes": 1776002,
+        "logSHA256": "0b18125b5f988bf80afee5dd81387f720779b46831754b6734d2d95748bbef7b",
+        "startedAt": "2026-12-11T06:04:38.686050+00:00",
+        "stopReason": null
+      },
+      "sha256": "0063c4b8ce1dedd5ded93ea816f1dbee8547bf1e892413f1f08635b380e076e9"
+    },
+    "BUILD-RUN.json": {
+      "data": {
+        "command": [
+          "/Users/m1/.local/bin/mac-storage",
+          "build",
+          "--workspace",
+          "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit",
+          "--project",
+          "NotebookKit",
+          "--profile",
+          "ios-livecontrol-callbacks-3ffe18bd",
+          "--dependency-file",
+          "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Package.resolved",
+          "--need-gib",
+          "3",
+          "--margin-gib",
+          "1",
+          "--",
+          "-scheme",
+          "NotebookKit-Package",
+          "-configuration",
+          "Debug",
+          "-destination",
+          "generic/platform=iOS Simulator",
+          "-disableAutomaticPackageResolution",
+          "-onlyUsePackageVersionsFromResolvedFile",
+          "-skipPackageUpdates",
+          "-jobs",
+          "2",
+          "-resultBundlePath",
+          "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-02/result.xcresult",
+          "-showBuildTimingSummary",
+          "build-for-testing"
+        ],
+        "pgid": 96148,
+        "pid": 96148,
+        "startedAt": "2026-12-11T06:04:38.686050+00:00"
+      },
+      "sha256": "f995cae6b2d9731d1c1c8f9fb227afd245282563e542d5c985c5c1ef6760d1da"
+    }
+  },
+  "compilerRetry": false,
+  "errorOccurrences": 2,
+  "errors": [
+    {
+      "context": [
+        "    cd /Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/.swiftpm/xcode",
+        "    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name NotebookKitTests -Onone @/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/NotebookTestSupport.modulemap -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target x86_64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/Developer/Library/Frameworks -emit-localized-strings -emit-localized-strings-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/ModuleCache.noindex -sdk-module-cache-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -package-name notebookkit -emit-const-values -const-gather-protocols-list /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests_const_extract_protocols.json -Xcc -I/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Tests/NotebookTestSupport/include -Xcc -I/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/DerivedSources-normal/x86_64 -Xcc -I/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/DerivedSources/x86_64 -Xcc -I/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -working-directory /Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo",
+        "error: Clang dependency scanning failure:  (in target 'NotebookKitTests-product' from project 'NotebookKit')",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocEditingTests.swift:1:8: error: Unable to resolve module dependency: 'AppKit' (in target 'NotebookKitTests-product' from project 'NotebookKit')",
+        "    note: A dependency of main module 'NotebookKitTests'",
+        "    /Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Tests/NotebookKitTests/AskBeforeDeletingTests.swift:1:8: note: Also imported here",
+        "    /Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Tests/NotebookKitTests/CodeBlockTests.swift:1:8: note: Also imported here"
+      ],
+      "line": 10113
+    },
+    {
+      "context": [
+        "    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name NotebookKitTests -Onone @/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -Xcc -fmodule-map-file\\=/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/NotebookTestSupport.modulemap -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target x86_64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/Developer/Library/Frameworks -emit-localized-strings -emit-localized-strings-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/ModuleCache.noindex -sdk-module-cache-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -package-name notebookkit -emit-const-values -const-gather-protocols-list /Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests_const_extract_protocols.json -Xcc -I/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Tests/NotebookTestSupport/include -Xcc -I/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/DerivedSources-normal/x86_64 -Xcc -I/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/DerivedSources/x86_64 -Xcc -I/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -working-directory /Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/.swiftpm/xcode -experimental-emit-module-separately -disable-cmo",
+        "error: Clang dependency scanning failure:  (in target 'NotebookKitTests-product' from project 'NotebookKit')",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocEditingTests.swift:1:8: error: Unable to resolve module dependency: 'AppKit' (in target 'NotebookKitTests-product' from project 'NotebookKit')",
+        "    note: A dependency of main module 'NotebookKitTests'",
+        "    /Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Tests/NotebookKitTests/AskBeforeDeletingTests.swift:1:8: note: Also imported here",
+        "    /Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Tests/NotebookKitTests/CodeBlockTests.swift:1:8: note: Also imported here",
+        "    /Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Tests/NotebookKitTests/CopyFileTests.swift:1:8: note: Also imported here"
+      ],
+      "line": 10114
+    }
+  ],
+  "existingAppProductMismatches": [],
+  "managedLease": {
+    "after_bytes": 15090192384,
+    "before_bytes": 16300199936,
+    "child_pid": 96153,
+    "derived": "/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647",
+    "ephemeral": false,
+    "estimate_incremental_bytes": 3221225472,
+    "exit_code": 65,
+    "finished": "2026-12-11T06:10:01.464665+00:00",
+    "job_key": "4a082d080bd6d2bcca4bf647",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+    "pid": 96148,
+    "profile": "ios-livecontrol-callbacks-3ffe18bd",
+    "project": "NotebookKit",
+    "sources": "/Users/m1/caches/managed/sources/4a082d080bd6d2bcca4bf647",
+    "started": "2026-12-11T06:04:38.813128+00:00",
+    "state": "finished",
+    "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit",
+    "workspace_lock_key": "a48226a101d7d956aff26ab7.workspace.lock"
+  },
+  "productSourceMismatches": []
+}
