@@ -669,8 +669,12 @@ enum MarkdownStyler {
             case .image: target = ""
             default: continue
             }
-            if let object = s.attribute(.notebookObject, at: span.range.location, effectiveRange: nil) as? EditorObject,
-               let shown = object.kind.shownFile {
+            let object = s.attribute(.notebookObject, at: span.range.location, effectiveRange: nil) as? EditorObject
+            if case .image(let source, _) = span.kind, case .chipLead(icon: .file)? = object?.kind {
+                guard let link = s.attribute(.notebookLink, at: span.range.location, effectiveRange: nil) as? LinkTarget,
+                      case .file(let shown) = link.kind, fileURL(source, env: env) == shown else { return true }
+                if isAmong(shown, changed) { return true }
+            } else if let object, let shown = object.kind.shownFile {
                 let expected: EditorObject.Kind?
                 if case .image(_, _, true) = object.kind, case .image(let source, _) = span.kind {
                     expected = .image(url: fileURL(source, env: env), source: source, inline: true)
@@ -761,8 +765,15 @@ enum MarkdownStyler {
                 markers(s, span)
             case .image(let source, _):
                 let url = fileURL(source, env: env)
-                s.addAttribute(.notebookObject, value: EditorObject(.image(url: url, source: source, inline: true), range: span.range), range: NSRange(location: span.range.location, length: 1))
-                hide(s, NSRange(location: span.range.location + 1, length: span.range.length - 1), .always)
+                if let url, !isImageFile(url) {
+                    // Adjacent file attachments need room for their labels, as note links do.
+                    // Keep the original Markdown and local-file navigation; only its presentation changes.
+                    chip(s, span: span, icon: .file, resolved: true)
+                    s.addAttribute(.notebookLink, value: LinkTarget(.file(url)), range: span.range)
+                } else {
+                    s.addAttribute(.notebookObject, value: EditorObject(.image(url: url, source: source, inline: true), range: span.range), range: NSRange(location: span.range.location, length: 1))
+                    hide(s, NSRange(location: span.range.location + 1, length: span.range.length - 1), .always)
+                }
             case .wikiLink(let target, _):
                 if let composing = env.composing, span.range.location == composing - 2 {
                     s.addAttribute(.foregroundColor, value: Theme.accent, range: span.content)
