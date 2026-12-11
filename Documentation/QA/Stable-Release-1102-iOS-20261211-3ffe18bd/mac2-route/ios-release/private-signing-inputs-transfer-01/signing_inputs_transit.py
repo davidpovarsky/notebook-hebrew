@@ -18,11 +18,16 @@ assert 20<(end-current).total_seconds()<=60
 hard=time.monotonic()+(end-current).total_seconds();active=hard-20;work=active-6
 started=time.monotonic();ev=root/"evidence/signing-inputs-transfer-01";groups=[];lock=None;counter=0
 result={"outcome":"FAILED","sourceSHA":plan["sourceSHA"],"role":role,"owner":plan["owner"],"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"groups":groups,"lockPaths":[],"startedAt":now(),"wireBytes":0,"profilePayloadLoggedOrPersistedOutsideExactTarget":False,"signingOrUnlockOrBuildInvoked":False,"automaticRetry":False,"automaticSuccessor":False,"budgetsReleased":False}
-def ordinary(path,kind="directory"):
+def ordinary(path,kind="directory",safe_write_parent=False):
  p=Path(path)
+ if safe_write_parent:
+  boundary=Path(plan["destinationRoot"]).parent
+  assert p==boundary or p.is_relative_to(boundary)
  for q in [p,*p.parents]:
   s=q.lstat();assert not stat.S_ISLNK(s.st_mode)
   if q!=p:assert stat.S_ISDIR(s.st_mode)
+  if safe_write_parent and (q==boundary or q.is_relative_to(boundary)):
+   assert stat.S_ISDIR(s.st_mode) and (s.st_uid,s.st_gid)==(501,20) and not (stat.S_IMODE(s.st_mode)&0o022),"Unsafe owned destination parent"
  s=p.lstat();assert (s.st_uid,s.st_gid)==(501,20)
  assert stat.S_ISDIR(s.st_mode) if kind=="directory" else stat.S_ISREG(s.st_mode)
  return s
@@ -58,13 +63,18 @@ def read_file(row,source=True):
  if source:assert (s.st_dev,s.st_ino)==(row["device"],row["inode"])
  fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
  try:
-  before=os.fstat(fd);b=b""
+  identity=lambda x:(x.st_dev,x.st_ino,x.st_size,stat.S_IMODE(x.st_mode),x.st_uid,x.st_gid,x.st_nlink,x.st_mtime_ns)
+  before=os.fstat(fd)
+  assert stat.S_ISREG(before.st_mode) and identity(before)==identity(s),"Opened descriptor differs from qualified leaf"
+  assert (before.st_size,stat.S_IMODE(before.st_mode),before.st_uid,before.st_gid,before.st_nlink)==(row["bytes"],int(row["mode"],8),row["uid"],row["gid"],row["nlink"])
+  b=b""
   while True:
    guard();part=os.read(fd,min(16384,row["bytes"]+1-len(b)))
    if not part:break
    b+=part;assert len(b)<=row["bytes"]
   after=os.fstat(fd)
-  assert (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns)
+  current_leaf=ordinary(p,"file")
+  assert stat.S_ISREG(after.st_mode) and identity(before)==identity(after)==identity(current_leaf),"Descriptor or current leaf changed during read"
  finally:os.close(fd)
  assert len(b)==row["bytes"] and sha(b)==row["sha256"]
  return b,{"path":str(p),"bytes":len(b),"sha256":sha(b),"mode":oct(stat.S_IMODE(s.st_mode)),"uid":s.st_uid,"gid":s.st_gid,"device":s.st_dev,"inode":s.st_ino,"nlink":s.st_nlink}
@@ -107,12 +117,12 @@ try:
  else:
   sr=receipt(plan["destinationSourceResult"]);sf=receipt(plan["destinationSourceFull"])
   assert sr["outcome"]=="PASS" and sr["sourceSHA"]==plan["sourceSHA"] and sf["outcome"]=="FULL_PHYSICAL_RETURN" and sf["resultSHA256"]==plan["destinationSourceResult"]["sha256"]
-  target=Path(plan["destinationRoot"]);ordinary(target.parent)
-  if os.path.lexists(target):ordinary(target)
+  target=Path(plan["destinationRoot"]);ordinary(target.parent,safe_write_parent=True)
+  if os.path.lexists(target):ordinary(target,safe_write_parent=True)
   for row in rows:
    assert not os.path.lexists(row["destination"]),"Existing signing input is protected"
    parent=Path(row["destination"]).parent
-   if os.path.lexists(parent):ordinary(parent)
+   if os.path.lexists(parent):ordinary(parent,safe_write_parent=True)
   print(json.dumps({"phase":"FRESH_FIT_READY_FOR_SOURCE_STREAM","absoluteDeadlineUTC":ad["absoluteDeadlineUTC"],"wireCapBytes":plan["wireCapBytes"]}),flush=True)
   wire=b""
   while True:
@@ -129,16 +139,16 @@ try:
     stream=archive.extractfile(t);assert stream is not None
     b=stream.read(row["bytes"]+1);assert len(b)==row["bytes"] and sha(b)==row["sha256"]
     contents[t.name]=b
-  guard()
+  guard();ordinary(target.parent,safe_write_parent=True)
   if not os.path.lexists(target):target.mkdir(mode=0o700)
-  ordinary(target)
+  ordinary(target,safe_write_parent=True)
   for name in ["provisioning-appstore","required-entitlements"]:
    p=target/name
    if not os.path.lexists(p):p.mkdir(mode=0o700)
-   ordinary(p)
+   ordinary(p,safe_write_parent=True)
   created=[]
   for row in rows:
-   guard();p=Path(row["destination"]);assert not os.path.lexists(p);ordinary(p.parent)
+   guard();p=Path(row["destination"]);assert not os.path.lexists(p);ordinary(p.parent,safe_write_parent=True)
    fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
    try:
     view=memoryview(contents[row["relativePath"]])
