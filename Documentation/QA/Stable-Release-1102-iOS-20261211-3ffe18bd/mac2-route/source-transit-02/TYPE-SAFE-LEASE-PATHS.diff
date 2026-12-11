@@ -1,0 +1,22 @@
+--- db4f7107/source_transit.py
++++ source_transit.py
+@@ -74,12 +74,18 @@
+   if raw:live[name]=[int(x) for x in raw]
+  assert all(pid in ad["joinedProducerPIDs"] for ids in live.values() for pid in ids),("Unjoined producer",live)
+  return {"at":now(),"freeDiskBytes":free,"memory":mem,"physicalRAMBytes":total,"requiredDiskBytes":needdisk,"requiredRAMBytes":needram,"joinedProducerCensus":live}
++def lease_paths(value):
++ if value is None:return []
++ if isinstance(value,str):return [value]
++ assert isinstance(value,list) and all(isinstance(item,str) for item in value),"Unsupported lease path field schema"
++ return value
+ def validate_leases(paths):
+  wanted=set(map(str,paths));out=[]
+  for p in Path("/Users/m1/.local/state/mac-storage/leases").glob("*.json"):
+   left();assert p.stat().st_size<1048576
+   j=json.loads(p.read_bytes())
+-  if any(j.get(k) in wanted for k in ["workspace","sources","derived","packages"]):
++  recorded=[item for k in ["workspace","sources","derived","packages"] for item in lease_paths(j.get(k))]
++  if wanted.intersection(recorded):
+    out.append({"path":str(p),"state":j.get("state"),"finished":j.get("finished"),"pid":j.get("pid")})
+    assert j.get("state")=="finished" and j.get("finished"),("Current cache writer",out[-1])
+  return out
