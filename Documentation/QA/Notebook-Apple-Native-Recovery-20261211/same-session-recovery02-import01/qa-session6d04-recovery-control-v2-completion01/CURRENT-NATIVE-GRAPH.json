@@ -1,0 +1,64 @@
+{
+  "nativeShortcut": {
+    "id": "B0EF0911-E769-46C2-BDA4-48FC28179CC0",
+    "name": "Notebook-QA-edd324e7-recover-session6D04-v2",
+    "actionCount": 3
+  },
+  "actionCount": 3,
+  "actions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.nothing",
+      "WFWorkflowActionParameters": {
+        "UUID": "BF45C02E-22A5-5B81-9D11-861BCECCAC05"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+      "WFWorkflowActionParameters": {
+        "payload": "{\"confirmedPreviousRunEnded\":true,\"leaseEpoch\":3,\"sessionID\":\"6D04AF39-6A25-4729-A2F5-E22210403E3D\"}",
+        "AppIntentDescriptor": {
+          "ActionRequiresAppInstallation": true,
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+          "AppIntentIdentifier": "AppleNotesSyncIntent",
+          "Name": "Notebook Synthetic QA d2f85ca0",
+          "TeamIdentifier": "NA6HPWARQ2"
+        },
+        "UUID": "F98963E6-1C4E-56AD-BB7A-37C0E25D51A1",
+        "OpenWhenRun": false,
+        "action": "resumeSync"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+      "WFWorkflowActionParameters": {
+        "WFOutput": {
+          "Value": {
+            "OutputUUID": "F98963E6-1C4E-56AD-BB7A-37C0E25D51A1",
+            "Type": "ActionOutput",
+            "OutputName": "Recovered original QA session"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "UUID": "7378563A-9C87-5174-980A-36644C47AF0A"
+      }
+    }
+  ],
+  "copyChangeCount": 14,
+  "items": [
+    {
+      "index": 0,
+      "bytes": 187,
+      "sha256": "0b2e1e42be093d592898c98fb51afbfba3d5ee223f32ada9750a7aff0c2728a3"
+    },
+    {
+      "index": 1,
+      "bytes": 659,
+      "sha256": "49d803879c54297788677e7158dc774aebfd4a1541fcb3b42a61a1236a2606f2"
+    },
+    {
+      "index": 2,
+      "bytes": 403,
+      "sha256": "b0d7dc0116468dac38aad390f2bdf7e9bc452465bf7508419ef614066866f4c9"
+    }
+  ]
+}
