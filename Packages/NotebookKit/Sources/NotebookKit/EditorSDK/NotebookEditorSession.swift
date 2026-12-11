@@ -101,8 +101,10 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
     @ObservationIgnored private var recoveryControllerTitle: String?
     public private(set) var preparedDraftCheckpoint: NotebookEditorDraftCheckpoint?
     public private(set) var retainedDraftCheckpoint: NotebookEditorDraftRetentionReceipt?
+    public private(set) var retainedDraftExport: NotebookEditorDraftImportReceipt?
     public var isDraftCheckpointFrozen: Bool {
         checkpointPreparationInProgress || preparedDraftCheckpoint != nil || retainedDraftCheckpoint != nil
+            || retainedDraftExport != nil
     }
     private var checkpointPreparationInProgress = false
     private var checkpointConfigurationGeneration: UInt64 = 0
@@ -361,6 +363,135 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         retainedDraftCheckpoint = nil
         checkpointSourceSession = nil
         clearDraft()
+    }
+
+    /// Exports the complete prepared checkpoint while preserving its ORIGINAL live
+    /// authority. Keep the checkpoint/session alive; bytes alone are not a source lease.
+    public func exportDraftCheckpoint(_ checkpoint: NotebookEditorDraftCheckpoint) throws -> NotebookEditorDraftExport {
+        try validateDraftCheckpoint(checkpoint)
+        return try NotebookEditorDraftExport(checkpoint: checkpoint)
+    }
+
+    /// A host calls this after every awaited target operation and immediately before
+    /// publication. A decoded payload never renews a stale/revoked source checkpoint.
+    public func validateDraftExport(_ exported: NotebookEditorDraftExport) throws {
+        guard let checkpoint = preparedDraftCheckpoint,
+              checkpoint.checkpointID == exported.checkpointID else {
+            throw NotebookEditorCheckpointError.invalidCheckpoint
+        }
+        try validateDraftCheckpoint(checkpoint)
+        guard try NotebookEditorDraftExport(checkpoint: checkpoint) == exported else {
+            throw NotebookEditorCheckpointError.invalidCheckpoint
+        }
+    }
+
+    /// Retains complete original bytes in an EMPTY original target, with no source
+    /// session reconstruction and no write. Only saved contexts are supported here:
+    /// serialized unsaved reservations cannot prove their original storage owner.
+    /// The existing typed same-storage retainDraftCheckpoint route remains available.
+    public func retainDraftExport(_ exported: NotebookEditorDraftExport) async throws -> NotebookEditorDraftImportReceipt {
+        try requireActiveAuthority()
+        try requireCheckpointQuiescence()
+        guard !hasEditingContext, pendingSave == nil, pendingCreation == nil,
+              case let .saved(original) = exported.context else {
+            throw NotebookEditorCheckpointError.incompatibleContext
+        }
+        guard !configuration.isReadOnly else { throw NotebookEditorError.readOnly }
+        isBusy = true
+        isLoadingDocument = true
+        applyConfiguration()
+        let admission = checkpointStamp
+        defer {
+            isBusy = false
+            isLoadingDocument = false
+            applyConfiguration()
+        }
+        let loaded = try await storage.load(documentID: original.documentID)
+        try Task.checkCancellation()
+        try requireCheckpointAuthority()
+        guard checkpointStamp == admission, !configuration.isReadOnly, !hasEditingContext,
+              Self.sameCheckpointDocument(loaded, original),
+              Self.validCheckpointSelection(exported.selection, source: exported.source) else {
+            throw NotebookEditorCheckpointError.incompatibleContext
+        }
+
+        // No suspension, provider mutation or host callback during retention.
+        checkpointPreparationInProgress = true
+        applyingDocument = true
+        document = loaded
+        draft = nil
+        draftTitle = exported.title
+        controller.load(text: exported.source, folder: loaded.assetBaseURL,
+                        title: exported.title, meta: "", syntax: exported.syntax)
+        let selectionAccepted = controller.selectSourceRange(exported.selection)
+        selectedRange = controller.sourceSelection
+        editGeneration += 1
+        applyingDocument = false
+        do {
+            try Task.checkCancellation()
+            try requireCheckpointAuthority()
+            guard selectionAccepted,
+                  checkpointConfigurationGeneration == admission.configurationGeneration,
+                  Self.exactText(controller.text, exported.source),
+                  Self.exactText(controller.titleText, exported.title),
+                  controller.syntax == exported.syntax,
+                  controller.sourceSelection == exported.selection else {
+                throw NotebookEditorCheckpointError.invalidRetention
+            }
+        } catch {
+            // Admission required an empty target. Before issuing any receipt,
+            // roll back only this fresh load; never touch the outgoing owner.
+            checkpointPreparationInProgress = false
+            clearDraft()
+            throw error
+        }
+        let receipt = NotebookEditorDraftImportReceipt(receiptID: UUID(), exportedDraft: exported,
+            targetSessionID: checkpointSessionID, stamp: checkpointStamp)
+        retainedDraftExport = receipt
+        checkpointPreparationInProgress = false
+        return receipt
+    }
+
+    /// Validates the ORIGINAL target receipt and every retained byte against the
+    /// caller's exact export. A matching checkpoint UUID alone is not sufficient.
+    public func validateRetainedDraftExport(_ receipt: NotebookEditorDraftImportReceipt,
+                                           matching exported: NotebookEditorDraftExport) throws {
+        try requireCheckpointAuthority()
+        try requireCheckpointQuiescence()
+        try requireRetainedDraftExport(receipt, matching: exported)
+    }
+
+    /// The host validates BOTH original producers, completes its synchronous
+    /// presentation handoff and retires the outgoing owner before activating this
+    /// exact target. This operation does not attest to an external producer/receipt.
+    public func activateRetainedDraftExport(_ receipt: NotebookEditorDraftImportReceipt) throws {
+        try validateRetainedDraftExport(receipt, matching: receipt.exportedDraft)
+        retainedDraftExport = nil
+        applyConfiguration()
+    }
+
+    /// Rolls back only this exact unchanged target. The source/export are owned
+    /// by the host and survive; a stale receipt cannot discard newer target content.
+    public func discardRetainedDraftExport(_ receipt: NotebookEditorDraftImportReceipt) throws {
+        try requireCheckpointQuiescence()
+        try requireRetainedDraftExport(receipt, matching: receipt.exportedDraft)
+        retainedDraftExport = nil
+        clearDraft()
+    }
+
+    private func requireRetainedDraftExport(_ receipt: NotebookEditorDraftImportReceipt,
+                                           matching exported: NotebookEditorDraftExport) throws {
+        guard let retained = retainedDraftExport,
+              retained.receiptID == receipt.receiptID,
+              retained.exportedDraft == exported, receipt.exportedDraft == exported,
+              receipt.targetSessionID == checkpointSessionID, receipt.stamp == checkpointStamp,
+              Self.exactText(controller.text, exported.source),
+              Self.exactText(currentTitle, exported.title),
+              controller.syntax == exported.syntax,
+              controller.sourceSelection == exported.selection,
+              checkpointContextMatches(exported.context) else {
+            throw NotebookEditorCheckpointError.invalidRetention
+        }
     }
 
     private var checkpointStamp: NotebookEditorCheckpointStamp {
