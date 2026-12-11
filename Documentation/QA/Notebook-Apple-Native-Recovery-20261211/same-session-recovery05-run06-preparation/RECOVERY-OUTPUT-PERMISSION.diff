@@ -1,0 +1,57 @@
+--- reviewed23c8-run-actions-only
++++ known-one-text-progress-output-only
+@@ -152,6 +152,42 @@
+  result=save('CONSENT-ALLOW-%02d-RESULT.json'%n,{'atUTC':now(),'AXError':error,'intent':intent,'nativeRunSHA256':run_sha,'noRetryEvenIfUnclear':True,'remainingNativeSeconds':left()})
+  custody['allowCount']+=1;custody['lastActionResult']=result;custody['uncertainAction']=False;custody['pending']=None;checkpoint()
+  assert error==0,{'AXError':error,'receipt':result}
++def exact_recovery_output(texts):
++ # Actual English prompt09 grammar; only the exact new v5 progress JSON is eligible.
++ plan_path=E/'PLAN-02.json'
++ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==admission['planSHA256']
++ plan=json.loads(plan_path.read_text())
++ assert plan['nativeUUID']==UUID=='2DF95A8C-4EE3-4222-A620-746DFB2350FE'
++ assert plan['controlPayload']=={'sessionID':'6D04AF39-6A25-4729-A2F5-E22210403E3D','leaseEpoch':11,'confirmedPreviousRunEnded':True}
++ assert plan['beforeSessionSHA256']=='3a215e53707865353061631706abb1e9583c6223e0af0cf40ac59925e0bc00e3'
++ assert plan['expectedLeaseEpochAfterRecovery']==12 and plan['expectedBatchNumberAfterRecovery']==7
++ assert r['argv']==PRE+['/usr/bin/shortcuts','run',NAME,'--output-path',str(E/'CLI-OUTPUT.txt'),'--output-type','public.plain-text']
++ token=current_graph['actions'][2]['WFWorkflowActionParameters']['WFOutput']
++ assert token['WFSerializationType']=='WFTextTokenString' and token['Value']['string']=='\uFFFC'
++ assert set(token['Value']['attachmentsByRange'])=={'{0, 1}'}
++ assert token['Value']['attachmentsByRange']['{0, 1}']['OutputUUID']==current_graph['actions'][1]['WFWorkflowActionParameters']['UUID']=='BEFA24C7-3666-55DA-BB83-95D8616490B5'
++ previews=[]
++ for i,t in enumerate(texts):
++  try:value=json.loads(t)
++  except (ValueError,TypeError):continue
++  if isinstance(value,dict):previews.append((i,value))
++ if len(previews)!=1:return None
++ index,value=previews[0]
++ prompt='Allow “'+NAME+'” to output 1 text item?'
++ static=['Privacy',prompt,prompt,'Rectangle','List','Rectangle Grid, Two By Two','Show','Don’t Allow','Allow Once','Always Allow']
++ if collections.Counter(t for i,t in enumerate(texts) if i!=index)!=collections.Counter(static):return None
++ expected={'sessionID':'6D04AF39-6A25-4729-A2F5-E22210403E3D','leaseEpoch':12,'status':'waitingNext','batchNumber':7,'committedCount':2,'totalCount':3,'deferredCount':0,'canResume':True}
++ if set(value)!=set(expected)|{'updatedAt'}:return None
++ if not all(type(value[k]) is type(v) and value[k]==v for k,v in expected.items()):return None
++ if not isinstance(value['updatedAt'],str):return None
++ try:updated=datetime.datetime.strptime(value['updatedAt'],'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
++ except ValueError:return None
++ if updated.strftime('%Y-%m-%dT%H:%M:%SZ')!=value['updatedAt']:return None
++ dispatch=datetime.datetime.fromisoformat(json.loads((E/'ONE-RUN-INTENT.json').read_text())['atUTC'])
++ # JSONEncoder.iso8601 omits fractional seconds; compare the enclosing original run window.
++ if not dispatch.replace(microsecond=0)<=updated<=min(deadline,datetime.datetime.now(datetime.timezone.utc)):return None
++ return value
++
+ known='Allow “'+NAME+'” to run actions from “Notebook”?'
+ checkpoint()
+ try:
+@@ -190,6 +226,11 @@
+     label='Allow Once' if 'Allow Once' in texts else 'Allow'
+     act(ax,root,w,texts,pending,label,'One of the two actually observed standard run-actions button forms + current imported3-action control/root-bound QA graph/live signedQA app identity; never Always Allow')
+     continue
++   recovery_output=exact_recovery_output(texts)
++   if recovery_output is not None:
++    save('CONSENT-OUTPUT-SCOPE-%02d.json'%pending['sequence'],{'atUTC':now(),'nativeRunSHA256':run_sha,'nativeUUID':UUID,'currentNativeGraphSHA256':admission['currentNativeGraphSHA256'],'observationSHA256':pending['receipt']['sha256'],'oneCompleteJSONPreview':recovery_output,'historicalGrammarSHA256':'1bc95869588464b746ad6cfd7d4f0fef298aacec8b978639233dad84334f5153','recipientIsExactOwnedCLIOutputPath':str(E/'CLI-OUTPUT.txt'),'noDurableAcceptanceClaim':True})
++    act(ax,root,w,texts,pending,'Allow Once','Recorded one-text output Privacy grammar + exact current v5 NotesSyncProgress/session/epoch/counts/ISO8601 run window and owned CLI output; never Always Allow')
++    continue
+    review_path=E/('CONSENT-REVIEW-%02d.json'%pending['sequence'])
+    if not review_path.exists():
+     finish('ACTUAL_UNKNOWN_PROMPT_REQUIRES_SEMANTIC_REVIEW',pending);break
