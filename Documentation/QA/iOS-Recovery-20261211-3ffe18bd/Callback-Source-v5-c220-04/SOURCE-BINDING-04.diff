@@ -1,0 +1,131 @@
+--- prior03/finite_observer.py
++++ binding04/finite_observer.py
+@@ -9,7 +9,7 @@
+ import subprocess
+ import time
+ 
+-SOURCE = "f0b1de974750e5430bdfc747a3568e60aaba4f57"
++SOURCE = "c220bde4c2043c4e8a34d4f7d34c50f958bbbd9f"
+ OWNER = "/root/asana_quality_storage"
+ GIB = 1024 ** 3
+ 
+--- prior03/callback_recovery.py
++++ binding04/callback_recovery.py
+@@ -7,7 +7,7 @@
+ mode = sys.argv[1]
+ stage = Path(__file__).parent
+ prepared_path = stage / "PLAN.callbacks.prepared.json"
+-prepared_sha = "37bdca8182280bc06fd20a1253ea8efbf95b27839129e988cdd3a275eb11c549"
++prepared_sha = "d797e7a974d6516c55199d740c311564513a435544452de1f2c8412b67166c71"
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert sha(prepared_path) == prepared_sha
+ prepared = json.loads(prepared_path.read_text())
+--- prior03/PLAN.callbacks.prepared.json
++++ binding04/PLAN.callbacks.prepared.json
+@@ -31,7 +31,7 @@
+     "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+   ],
+   "sourceTestTarget": "NotebookKitTests",
+-  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
++  "observerSHA256": "39aafd54f10bd939a0aae2c065ec9f61123609e6c32643d8c16a0841a369973a",
+   "managedToolSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+   "managedLauncherSHA256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+   "pins": [
+@@ -95,7 +95,7 @@
+   },
+   "bft": {
+     "phase": "callback-bft",
+-    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-03",
++    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-04",
+     "newDiskForecastBytes": 3221225472,
+     "additionalRAMForecastBytes": 3221225472,
+     "diskOperatingMarginBytes": 1073741824,
+@@ -131,7 +131,7 @@
+       "-jobs",
+       "2",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-03/result.xcresult",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-04/result.xcresult",
+       "-showBuildTimingSummary",
+       "build-for-testing"
+     ],
+--- prior03/PLAN.callback-bft.execution.json
++++ binding04/PLAN.callback-bft.execution.json
+@@ -5,14 +5,14 @@
+   "sourceSHA": "c220bde4c2043c4e8a34d4f7d34c50f958bbbd9f",
+   "phase": "callback-bft",
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "29e838d8321ab3e25a900f313a1e8787ad4125e52491badab5fdd87e1563593a",
+-  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+-  "preparedPlanSHA256": "37bdca8182280bc06fd20a1253ea8efbf95b27839129e988cdd3a275eb11c549",
++  "controllerSHA256": "3ca606453e561d39fac0a6d3882a42f62034b93a7b8aa105bc4a660f15f39e03",
++  "observerSHA256": "39aafd54f10bd939a0aae2c065ec9f61123609e6c32643d8c16a0841a369973a",
++  "preparedPlanSHA256": "d797e7a974d6516c55199d740c311564513a435544452de1f2c8412b67166c71",
+   "wallSeconds": 1800,
+   "closureReserveSeconds": 180,
+   "newDiskEstimateBytes": 3221225472,
+   "ownRAMForecastBytes": 3221225472,
+   "operatingMarginBytes": 1073741824,
+-  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-03",
++  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-04",
+   "state": "PREPARED_NOT_ADMITTED_NOT_RUN"
+ }
+--- prior03/PLAN.callback-native.execution.json
++++ binding04/PLAN.callback-native.execution.json
+@@ -5,9 +5,9 @@
+   "sourceSHA": "c220bde4c2043c4e8a34d4f7d34c50f958bbbd9f",
+   "phase": "callback-native",
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "29e838d8321ab3e25a900f313a1e8787ad4125e52491badab5fdd87e1563593a",
+-  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+-  "preparedPlanSHA256": "37bdca8182280bc06fd20a1253ea8efbf95b27839129e988cdd3a275eb11c549",
++  "controllerSHA256": "3ca606453e561d39fac0a6d3882a42f62034b93a7b8aa105bc4a660f15f39e03",
++  "observerSHA256": "39aafd54f10bd939a0aae2c065ec9f61123609e6c32643d8c16a0841a369973a",
++  "preparedPlanSHA256": "d797e7a974d6516c55199d740c311564513a435544452de1f2c8412b67166c71",
+   "wallSeconds": 1500,
+   "closureReserveSeconds": 60,
+   "newDiskEstimateBytes": 2147483648,
+--- prior03/ADMISSION.callback-bft.example.json
++++ binding04/ADMISSION.callback-bft.example.json
+@@ -4,8 +4,8 @@
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "phase": "callback-bft",
+   "sourceSHA": "c220bde4c2043c4e8a34d4f7d34c50f958bbbd9f",
+-  "planSHA256": "2efaada64ef5acb7e46674fbc36e56e2321f49603e0fa6fc8c4daff39aaddf9d",
+-  "preparedPlanSHA256": "37bdca8182280bc06fd20a1253ea8efbf95b27839129e988cdd3a275eb11c549",
++  "planSHA256": "613da30e77cc57abb998b9d05907642a88085c45173ff63499165d63ea2ceeca",
++  "preparedPlanSHA256": "d797e7a974d6516c55199d740c311564513a435544452de1f2c8412b67166c71",
+   "at": "ROOT_FILL_FRESH_UTC",
+   "absoluteDeadlineUTC": "ROOT_FILL_AT_PLUS_AT_MOST_1800_SECONDS",
+   "rootAllocationConfirmed": false,
+--- prior03/ADMISSION.callback-native.example.json
++++ binding04/ADMISSION.callback-native.example.json
+@@ -4,8 +4,8 @@
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "phase": "callback-native",
+   "sourceSHA": "c220bde4c2043c4e8a34d4f7d34c50f958bbbd9f",
+-  "planSHA256": "96902b04c7f0618d788f096f8ac88a21fd84fab2453ecaf8351ac91ad2dfa0ea",
+-  "preparedPlanSHA256": "37bdca8182280bc06fd20a1253ea8efbf95b27839129e988cdd3a275eb11c549",
++  "planSHA256": "f5fcc162bcb2408bfd174593d227183de4e6768d35f08ecee1e5bcbf906c0a1d",
++  "preparedPlanSHA256": "d797e7a974d6516c55199d740c311564513a435544452de1f2c8412b67166c71",
+   "at": "ROOT_FILL_FRESH_UTC",
+   "absoluteDeadlineUTC": "ROOT_FILL_AT_PLUS_AT_MOST_1500_SECONDS",
+   "rootAllocationConfirmed": false,
+--- prior03/callback_launcher.prepared.py
++++ binding04/callback_launcher.prepared.py
+@@ -3,12 +3,12 @@
+ mode="ROOT_FILL_CALLBACK_MODE"
+ admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"
+ assert mode in ("bft","native")
+-stage=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v4-platforms03")
++stage=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v5-c220-04")
+ source=stage/"callback_recovery.py"
+ plan_path=stage/("PLAN.callback-"+mode+".execution.json")
+-expected_plans={"bft":"2efaada64ef5acb7e46674fbc36e56e2321f49603e0fa6fc8c4daff39aaddf9d","native":"96902b04c7f0618d788f096f8ac88a21fd84fab2453ecaf8351ac91ad2dfa0ea"}
++expected_plans={"bft":"613da30e77cc57abb998b9d05907642a88085c45173ff63499165d63ea2ceeca","native":"f5fcc162bcb2408bfd174593d227183de4e6768d35f08ecee1e5bcbf906c0a1d"}
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-assert hashlib.sha256(source.read_bytes()).hexdigest()=="29e838d8321ab3e25a900f313a1e8787ad4125e52491badab5fdd87e1563593a"
++assert hashlib.sha256(source.read_bytes()).hexdigest()=="3ca606453e561d39fac0a6d3882a42f62034b93a7b8aa105bc4a660f15f39e03"
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
+ plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
+ assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
