@@ -1,0 +1,64 @@
+{
+  "nativeShortcut": {
+    "id": "E8E7E600-35C5-4791-827F-999AA470F8B6",
+    "name": "Notebook-QA-edd324e7-recover-session6D04-v4",
+    "actionCount": 3
+  },
+  "actionCount": 3,
+  "actions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.nothing",
+      "WFWorkflowActionParameters": {
+        "UUID": "E395AE1B-7631-5F48-8659-BCFFCDBBD917"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+      "WFWorkflowActionParameters": {
+        "payload": "{\"confirmedPreviousRunEnded\":true,\"leaseEpoch\":9,\"sessionID\":\"6D04AF39-6A25-4729-A2F5-E22210403E3D\"}",
+        "AppIntentDescriptor": {
+          "ActionRequiresAppInstallation": true,
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+          "AppIntentIdentifier": "AppleNotesSyncIntent",
+          "Name": "Notebook Synthetic QA d2f85ca0",
+          "TeamIdentifier": "NA6HPWARQ2"
+        },
+        "UUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+        "OpenWhenRun": false,
+        "action": "resumeSync"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+      "WFWorkflowActionParameters": {
+        "WFOutput": {
+          "Value": {
+            "OutputUUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+            "Type": "ActionOutput",
+            "OutputName": "Recovered original QA session"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "UUID": "30C98A26-6C23-51D4-A696-FD1B59D0AF9E"
+      }
+    }
+  ],
+  "copyChangeCount": 16,
+  "items": [
+    {
+      "index": 0,
+      "bytes": 187,
+      "sha256": "7528e0f51564356d3cd5334435e1c71f982495f8a19fa7161493f90ad6bd91e1"
+    },
+    {
+      "index": 1,
+      "bytes": 659,
+      "sha256": "735c69d73b023555982bb4b635701db5f3271b2447a8936f7ebdb72f479eaa84"
+    },
+    {
+      "index": 2,
+      "bytes": 403,
+      "sha256": "c3e48ca77618ba562e73aef5eec2a8b125722025d0a09cd819de2fccbccb60b9"
+    }
+  ]
+}

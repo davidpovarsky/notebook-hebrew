@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-11T11:15:44.795490+00:00",
+  "pid": 30934,
+  "pgid": 30934,
+  "argv": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "-e",
+    "ObjC.import('AppKit');JSON.stringify({changeCount:Number($.NSPasteboard.generalPasteboard.changeCount)});"
+  ],
+  "timeout": 3
+}
