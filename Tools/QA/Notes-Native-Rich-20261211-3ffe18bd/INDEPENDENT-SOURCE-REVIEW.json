@@ -1,0 +1,24 @@
+{
+  "reviewer": "/root/asana_quality_storage",
+  "scope": "Sequential attachment identity, uncertain-write/no-retry behavior, 25/32/120 bounds",
+  "verdict": "SOURCE_GO_ONLY",
+  "nativeSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+  "pythonSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+  "manifestSHA256": "4e261c35e4792f8707da58f643000d250dccac7ea185b0289143d7d5989ba65b",
+  "nativeDiffSHA256": "08ac56e74a3198505c65d1a12486db2670296590b75ffc387209ad24421c7d74",
+  "findings": [
+    "Exact count 0…23 and duplicate-free complete prior native-ID set before one original make-attachment call.",
+    "Postcondition requires count+1, a unique new ID, and preservation of all old IDs.",
+    "Each prior native identity and byte-identical save-attachment receipt/file is required before next asset.",
+    "Current/later intents refuse; fsync precedes native dispatch; uncertain writes/readbacks stop without reattach.",
+    "AppleEvent25s/subprocess<=32s/whole<=120s monotonic, calls<=3 and Notes writes<=1; attach reserve67s and snapshot98s."
+  ],
+  "nativeAcceptance": false,
+  "reviewerPerformed": {
+    "macCalls": 0,
+    "tests": 0,
+    "sourceEdits": 0
+  },
+  "limits": "No native syntax/runtime, permission, rich fidelity or attachment-success claim. Actual execution still requires fresh root admission.",
+  "recordedAtUTC": "2026-12-11T16:41:24.085722+00:00"
+}
