@@ -1,0 +1,84 @@
+--- accepted-v3/IMPORT.py
++++ v4/IMPORT.py
+@@ -1,19 +1,19 @@
+ import pathlib,json,hashlib,datetime,time,os,sys,subprocess,signal,socket,resource,ctypes as C,base64,plistlib,fcntl,re
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-P=B/'notes-evidence/qa-session6d04-recovery-control-03-preparation'
+-E=B/'notes-evidence/qa-session6d04-recovery-control-v3-import01'
+-NAME='Notebook QA edd324e7 recover session6D04 v3'
+-PHASE='qa-session6d04-recovery-control-v3-import01'
+-PREVIEW_NAME='Notebook-QA-edd324e7-recover-session6D04-v3'
+-SIGNED='a8d953ccf97dc3bbab98b110e0e6b8a7d7f25a150ff234184aaeb41ddd038093'
+-UNSIGNED='d258b90109c8cab54a4d4d31ba8627cf1705f0fcece5675e7ccaa59178b82b9f'
+-BEFORE_SESSION='e92725a2df5025d4077bb9bcbb97f9a2b58ab21f6b524e08bfbbc40aa33584ac'
++P=B/'notes-evidence/qa-session6d04-recovery-control-04-preparation'
++E=B/'notes-evidence/qa-session6d04-recovery-control-v4-import01'
++NAME='Notebook QA edd324e7 recover session6D04 v4'
++PHASE='qa-session6d04-recovery-control-v4-import01'
++PREVIEW_NAME='Notebook-QA-edd324e7-recover-session6D04-v4'
++SIGNED='9703f3d8b1e3dcfd7c24d5492fda51af7c5555ea0791fe019a890045b8a20e9a'
++UNSIGNED='f0b7c6bb11e94783e7ef1240330a037c93babdb1dd14b6bf0900cd2706392471'
++BEFORE_SESSION='2a7d8846d5789ca97febfce2a08d2a49b23249e8b2db2d32de4fc41fcf3d2406'
+ LEDGER=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')
+ TYPE='com.apple.shortcuts.action';MAX_BYTES=32*1024*1024;MAX_RSS=256*1024*1024
+ PRE=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+ MODE=sys.argv[1];assert MODE in ('observe','add','copy')
+ if MODE=='copy':NAME=json.loads((E/'NATIVE-IMPORTED-IDENTITY.json').read_text())['nativeShortcut']['name']
+-assert NAME in ('Notebook QA edd324e7 recover session6D04 v3',PREVIEW_NAME)
++assert NAME in ('Notebook QA edd324e7 recover session6D04 v4',PREVIEW_NAME)
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ assert E.is_dir() and not E.is_symlink() and E.stat().st_uid==501
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -29,10 +29,10 @@
+ assert auth['operatorSHA256']==sha(pathlib.Path(__file__)) and auth['planSHA256']==sha(E/'IMPORT-PLAN.json')
+ assert auth['signedSHA256']==SIGNED and auth['maximumAddShortcut']==1 and auth['maximumCopy']==1
+ assert auth['maximumOpen']==1 and auth['reuseExistingPreview'] is False
+-assert sha(B/'notes-evidence/qa-manual175-recoveredbatch-04/PHYSICAL-CLOSURE.json')=='2648828b7519006a3f79d1ae323be035bec5a77ca71718bf3fac3230c64966bf'
+-assert sha(B/'notes-evidence/qa-manual175-recoveredbatch-04/LOCKED-DURABLE-RECONCILIATION.json')=='144361eb227ad816294b4bfcb7307a79f9c6715bde64aba8425d276d49c22edb'
+-assert sha(P/'Notebook-QA-edd324e7-recover-session6D04-v3.shortcut')==SIGNED
+-assert sha(P/'Notebook-QA-edd324e7-recover-session6D04-v3.unsigned.shortcut')==UNSIGNED
++assert sha(B/'notes-evidence/qa-manual175-nextbatch-02/PHYSICAL-CLOSURE.json')=='c7d690350ec810d12187ca7aa9ac4dd3fd2d8dc47280a4b9738596f23a619f1a'
++assert sha(B/'notes-evidence/qa-manual175-nextbatch-02/LOCKED-DURABLE-RECONCILIATION.json')=='714925e17c43ebbda0867898378c1ddd6c72e385196bcd396a04bdc4a1919698'
++assert sha(P/'Notebook-QA-edd324e7-recover-session6D04-v4.shortcut')==SIGNED
++assert sha(P/'Notebook-QA-edd324e7-recover-session6D04-v4.unsigned.shortcut')==UNSIGNED
+ if MODE=='observe':
+  assert not (E/'ENTRY.json').exists() and not (E/'OPEN-INTENT.json').exists()
+  age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(auth['atUTC'])).total_seconds();assert 0<=age<=120
+@@ -95,7 +95,7 @@
+  app=ax.application(w['pid']);wins=[]
+  for win in ax.array(app,'AXWindows'):
+   try:
+-   if ax.geometry(win)==w['bounds']:wins.append(win)
++   if ax.geometry(win)==w['bounds'] and optional(ax,win,'AXRole')=='AXWindow' and (MODE not in ('copy','position') or optional(ax,win,'AXTitle')==NAME):wins.append(win)
+   except AssertionError:pass
+  assert len(wins)==1,{'window':w,'matches':len(wins)}
+  return app,wins[0]
+@@ -158,8 +158,8 @@
+   assert physical*percent//100>=auth['osRAMReserveBytes']+auth['peerFutureRAMBytes']+MAX_RSS
+   save('PRE-IMPORT.json',{'atUTC':now(),'protectedShortcuts':preserved,'CG':state,'session':exact_session(),'pressure':pressure,'freeDiskBytes':disk,'estimatedFreeRAMBytes':physical*percent//100})
+   oldnums={w['number'] for w in state['windows']}
+-  save('OPEN-INTENT.json',{'atUTC':now(),'signedSHA256':SIGNED,'path':str(P/'Notebook-QA-edd324e7-recover-session6D04-v3.shortcut'),'maximumOpen':1,'nativeRun':False})
+-  call(PRE+['/usr/bin/open','-a','/System/Applications/Shortcuts.app',str(P/'Notebook-QA-edd324e7-recover-session6D04-v3.shortcut')],4)
++  save('OPEN-INTENT.json',{'atUTC':now(),'signedSHA256':SIGNED,'path':str(P/'Notebook-QA-edd324e7-recover-session6D04-v4.shortcut'),'maximumOpen':1,'nativeRun':False})
++  call(PRE+['/usr/bin/open','-a','/System/Applications/Shortcuts.app',str(P/'Notebook-QA-edd324e7-recover-session6D04-v4.shortcut')],4)
+   candidates=[]
+   for _ in range(8):
+    state=cg();candidates=[w for w in state['windows'] if w['owner']=='Shortcuts' and w['onScreen'] and w['number'] not in oldnums and w['layer']==0]
+@@ -209,7 +209,7 @@
+     app=ax.application(candidate['pid']);matches=[]
+     for win in ax.array(app,'AXWindows'):
+      try:
+-      if ax.geometry(win)==candidate['bounds']:matches.append(win)
++      if ax.geometry(win)==candidate['bounds'] and optional(ax,win,'AXRole')=='AXWindow' and optional(ax,win,'AXTitle')==NAME:matches.append(win)
+      except AssertionError:pass
+     assert len(matches)<=1,{'window':candidate,'matchingAXWindows':len(matches)}
+     if not matches:
+@@ -260,7 +260,7 @@
+    os.chown(p,501,20);a=plistlib.loads(raw);assert isinstance(a,dict);actions.append(a);item_rows.append({'index':i,'bytes':len(raw),'sha256':sha(p)})
+   assert len(actions)==3
+   graph=save('CURRENT-NATIVE-GRAPH.json',{'nativeShortcut':identity,'actionCount':3,'actions':actions,'copyChangeCount':meta['changeCount'],'items':item_rows})
+-  expected=plistlib.loads((P/'Notebook-QA-edd324e7-recover-session6D04-v3.unsigned.shortcut').read_bytes())['WFWorkflowActions']
++  expected=plistlib.loads((P/'Notebook-QA-edd324e7-recover-session6D04-v4.unsigned.shortcut').read_bytes())['WFWorkflowActions']
+   def normalize(v):
+    if isinstance(v,list):return [normalize(x) for x in v]
+    if not isinstance(v,dict):return v

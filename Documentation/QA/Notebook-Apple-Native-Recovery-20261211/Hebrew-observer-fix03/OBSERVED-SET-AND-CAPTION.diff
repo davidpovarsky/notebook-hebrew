@@ -1,0 +1,33 @@
+--- actual-Hebrew02/CONSENT-DRIVER.py
++++ scope-fix/CONSENT-DRIVER.py
+@@ -217,6 +217,13 @@
+ prepared_static=collections.Counter(t for i,t in enumerate(known_prepared['text']) if i not in {x[0] for x in proof_objects})
+ assert prepared_static['Allow \u201c'+NAME+'\u201d to share 3 note and 2 text items with \u201cNotebook\u201d?']==2
+ assert all(prepared_static[t]==2 for t in expected_titles)
++prepared_order_proof=B/'notes-evidence/qa-manual175-nextbatch-02/CONSENT-PROMPT-04.json'
++assert hashlib.sha256(prepared_order_proof.read_bytes()).hexdigest()=='0e82083aa65267e9b2adfd1a2465cd7829159cec2bcf4b0e1eff38aed6161e22'
++known_prepared_order=json.loads(prepared_order_proof.read_text())
++assert known_prepared_order['screenshot']['sha256']=='5fdd1315bea3e82b993f15c28c363f3c6b4c00a23df9c1f23c97d7ade37579c5'
++observed_prepared_static=prepared_static.copy()
++observed_prepared_static['Allow “'+NAME+'” to share 2 text items and 3 note with “Notebook”?']=observed_prepared_static.pop('Allow “'+NAME+'” to share 3 note and 2 text items with “Notebook”?')
++assert observed_prepared_static==collections.Counter(t for t in known_prepared_order['text'] if json_dictionary(t) is None)
+ def read_locked_current():
+  ledger=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')
+  destination=pathlib.Path('/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes')
+@@ -238,14 +245,14 @@
+ def exact_prepared_share(texts):
+  objects=[(i,json_dictionary(t)) for i,t in enumerate(texts) if json_dictionary(t) is not None]
+  if len(objects)!=2:return False
+- if collections.Counter(t for i,t in enumerate(texts) if i not in {x[0] for x in objects})!=prepared_static:return False
++ if collections.Counter(t for i,t in enumerate(texts) if i not in {x[0] for x in objects}) not in (prepared_static,observed_prepared_static):return False
+  checkpoints=[v for i,v in objects if checkpoint_value(json.dumps(v)) is not None]
+  prepared=[v for i,v in objects if 'selectedEntries' in v]
+  if checkpoints!=[expected_checkpoint] or len(prepared)!=1:return False
+  raw,current,state=read_locked_current()
+  assert current['sessionID']==sealed['sessionID'] and current['manifestRevision']==expected_checkpoint['manifestRevision']
+  assert current['leaseEpoch']==sealed['leaseEpoch']+1 and current['batchNumber']==sealed['batchNumber']+1
+- assert current['status']=='exporting' and current['committed']==prior['committed'] and current['receipts']==prior['receipts'] and current['deferred']==prior['deferred']=={}
++ assert current['status']=='exporting' and len(current['committed'])==len(set(current['committed']))==len(prior['committed'])==len(set(prior['committed'])) and set(current['committed'])==set(prior['committed']) and current['receipts']==prior['receipts'] and current['deferred']==prior['deferred']=={}
+  assert current['lastReceiptID']==prior['lastReceiptID'] and state==sealed['state']
+  assert current['captureFormat']=='webarchive-v1' and not current.get('cancelRequested') and not current['pauseRequested']
+  assert hashlib.sha256(json.dumps(current['manifest'],sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()==expected_checkpoint['manifestRevision']

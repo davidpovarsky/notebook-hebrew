@@ -1,0 +1,61 @@
+{
+  "atUTC": "2026-12-11T10:28:20.142866+00:00",
+  "status": "OBSERVER_DEFECT_CONFIRMED_NO_HEBREW_COMMIT",
+  "priorSessionSHA256": "50f716c4ffc37e8c74d425ba8cabb18df6cc758523e91b9a2d5bef1c836dff42",
+  "currentSessionSHA256": "2a7d8846d5789ca97febfce2a08d2a49b23249e8b2db2d32de4fc41fcf3d2406",
+  "priorCommitted": [
+    "legacy:7f41b7610ba9b868ba8989460d863174bbe3464da2cba07341e851698da18d49",
+    "legacy:2a90802aa38dcc27bb50ed8d6ca584aa60795ec7c9568d1f088ccfa5f4870724"
+  ],
+  "actualCommitted": [
+    "legacy:2a90802aa38dcc27bb50ed8d6ca584aa60795ec7c9568d1f088ccfa5f4870724",
+    "legacy:7f41b7610ba9b868ba8989460d863174bbe3464da2cba07341e851698da18d49"
+  ],
+  "actualAssertionLine": 251,
+  "originalAssertionLine": 248,
+  "actualLine": " assert current['status']=='exporting' and current['committed']==prior['committed'] and current['receipts']==prior['receipts'] and current['deferred']==prior['deferred']=={}",
+  "originalLine": " assert current['status']=='exporting' and current['committed']==prior['committed'] and current['receipts']==prior['receipts'] and current['deferred']==prior['deferred']=={}",
+  "clauseComparisons": {
+    "statusExporting": true,
+    "orderedCommittedEqual": false,
+    "receiptDictionariesEqual": true,
+    "deferredExactlyEmpty": true,
+    "lastReceiptUnchanged": true,
+    "stateBytesUnchanged": true,
+    "configurationUnchanged": true,
+    "allFiveFilesUnchanged": true
+  },
+  "originalSetContract": {
+    "source": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift",
+    "sha256": "e537b2979c5bab22dcff069fddb27ccc0f4f13d2c304d2d9a32dd2a74911d970",
+    "matches": [
+      {
+        "line": 21,
+        "text": "        var envelope: NotesSyncBatchEnvelope\n        var items: [NotesSyncManifestItem]\n        var selection: [NotesSyncSelectedEntry]\n    }\n\n    struct SessionLedger: Codable {\n        var schemaVersion = 2\n        var sessionID: String\n        var manifestRevision: String\n        var manifest: [NotesSyncManifestItem]\n        var committed: Set<String> = []\n        var deferred: [String: String] = [:]\n        var leaseEpoch = 0"
+      },
+      {
+        "line": 26,
+        "text": "    struct SessionLedger: Codable {\n        var schemaVersion = 2\n        var sessionID: String\n        var manifestRevision: String\n        var manifest: [NotesSyncManifestItem]\n        var committed: Set<String> = []\n        var deferred: [String: String] = [:]\n        var leaseEpoch = 0\n        var batchNumber = 0\n        var status: SyncPhase = .discovering\n        var updatedAt = Date()\n        var errorCode: String?\n        var claim: BatchClaim?"
+      }
+    ]
+  },
+  "trace": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_86cd44b860834a0d8d75d48a20564e51/script.py\", line 23, in <module>\n    exec(compile(source,str(p)+' [actual observed caption permutation]','exec'),globals())\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CONSENT-DRIVER.py [actual observed caption permutation]\", line 399, in <module>\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual175-nextbatch-02/CONSENT-DRIVER.py [actual observed caption permutation]\", line 251, in exact_prepared_share\nAssertionError",
+  "retainedFailureResultSHA256": "2b7eede233affdbfa80bc2c5cdfe0ffc210bc0b27f1bc969960a8d558da8bbb8",
+  "physicalSHA256": "c7d690350ec810d12187ca7aa9ac4dd3fd2d8dc47280a4b9738596f23a619f1a",
+  "lockedSHA256": "714925e17c43ebbda0867898378c1ddd6c72e385196bcd396a04bdc4a1919698",
+  "sourceFix": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-hebrew-observer-fix03/CONSENT-DRIVER-SCOPE-FIX.py",
+    "sha256": "b1c36f85cf09883063517fd3ea66e73df73de2974127979528d5a908f080eda6",
+    "bytes": 32665
+  },
+  "diff": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-hebrew-observer-fix03/OBSERVED-SET-AND-CAPTION.diff",
+    "sha256": "07ae0b5164d5cd278a2d363c5fef8727e365152aa7db1bbf2173d5dc135663b0",
+    "bytes": 3293
+  },
+  "inverseExact": true,
+  "acceptedComparison": "Same cardinality, no duplicates in either JSON array, identical exact string set; no normalization of receipt dictionaries, state, files, manifest, claim or other fields. Only two actual exact caption forms are recognized with their full literal static text multiset and all original semantic current claim fences.",
+  "nextNativeRunAuthorized": false,
+  "nativeActions": 0
+}

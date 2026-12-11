@@ -1,0 +1,21 @@
+--- original118b
++++ same-run-observed-caption
+@@ -217,6 +217,9 @@
+ prepared_static=collections.Counter(t for i,t in enumerate(known_prepared['text']) if i not in {x[0] for x in proof_objects})
+ assert prepared_static['Allow \u201c'+NAME+'\u201d to share 3 note and 2 text items with \u201cNotebook\u201d?']==2
+ assert all(prepared_static[t]==2 for t in expected_titles)
++observed_prepared_static=prepared_static.copy()
++assert observed_prepared_static['Allow “Notebook QA edd324e7 scoped manual v2” to share 3 note and 2 text items with “Notebook”?']==2
++observed_prepared_static['Allow “Notebook QA edd324e7 scoped manual v2” to share 2 text items and 3 note with “Notebook”?']=observed_prepared_static.pop('Allow “Notebook QA edd324e7 scoped manual v2” to share 3 note and 2 text items with “Notebook”?')
+ def read_locked_current():
+  ledger=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')
+  destination=pathlib.Path('/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes')
+@@ -238,7 +241,7 @@
+ def exact_prepared_share(texts):
+  objects=[(i,json_dictionary(t)) for i,t in enumerate(texts) if json_dictionary(t) is not None]
+  if len(objects)!=2:return False
+- if collections.Counter(t for i,t in enumerate(texts) if i not in {x[0] for x in objects})!=prepared_static:return False
++ if collections.Counter(t for i,t in enumerate(texts) if i not in {x[0] for x in objects}) not in (prepared_static,observed_prepared_static):return False
+  checkpoints=[v for i,v in objects if checkpoint_value(json.dumps(v)) is not None]
+  prepared=[v for i,v in objects if 'selectedEntries' in v]
+  if checkpoints!=[expected_checkpoint] or len(prepared)!=1:return False
