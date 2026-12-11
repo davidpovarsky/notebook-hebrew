@@ -1,0 +1,59 @@
+{
+  "schema": "NotebookHistoricalProductTransferScopeReconciliation.v1",
+  "atUTC": "2026-12-11T23:00:35.342097+00:00",
+  "classification": "PRE_PAYLOAD_UNJOINED_PRODUCER_REFUSAL_FULL_ACTUAL_SCOPE_RETURN",
+  "acceptedProductTransfer": false,
+  "new1102Acceptance": false,
+  "rootGrantConsumed": true,
+  "noAutomaticRetry": true,
+  "noSuccessor": true,
+  "admissionSHA256": "514e51674acdff939781c6684beb971382a6451197ee431fb27060f9026153aa",
+  "nativeResultSHA256": "1341e24632c012805b9aef3a4ad5b81ccc60a48aed2e2aab0628baad971d304c",
+  "nativePhysicalSHA256": "32235d039d933cb093667e2f659cd80e663edee4580dc44c193b79b652c89623",
+  "transportResultSHA256": "713361e74b2d157547da8e11dbce39723dde6ac12c2bcad225b0d6e78d82c551",
+  "originalGenericPhysicalSHA256": "a6303ba675a68c25479cf4dcc4ce3dd32125ac90b793309ecebb5bffc82a0e0f",
+  "originalGenericPhysicalOutcomePreserved": "HANDOFF_REQUIRED",
+  "reasonGenericRequiresBothHosts": "Receiver rejected unjoined xcodebuild63521 before READY. Only import entered; original aggregate requires both host closures. Actual sole-host FULL and GCP provider terminal are independently preserved.",
+  "Mac2": {
+    "controllerPID": 64018,
+    "controllerPGID": 64017,
+    "outcome": "FULL_PHYSICAL_RETURN",
+    "observedUnjoinedProducer": {
+      "xcodebuild": [
+        63521
+      ]
+    },
+    "sentBytes": 0,
+    "productsProofsAcceptedProductsAllAbsent": true,
+    "ownFutureBytesReturned": 201326592,
+    "ownFutureRAMReturned": 536870912
+  },
+  "Mac1": {
+    "entered": false,
+    "exportSSHEntryExists": false,
+    "sourceDonorAccessed": false,
+    "ownFutureAllocationHeld": false
+  },
+  "GCP": {
+    "providerJob": "job_df6960537186",
+    "controllerPID": 1472915,
+    "controllerPGID": 1472914,
+    "naturalProviderExit": 1,
+    "providerFinishedAt": "2026-12-11T22:58:09.724936+00:00",
+    "providerDurationSeconds": 7.27,
+    "recordedChildrenAbsentTwice": true,
+    "providerReceiptSHA256": "dcb014ee4f41109f117f0ced9b79b87630c8d115bb99b95e90c9c66238e943ad",
+    "ownFutureBytesReturned": 16777216,
+    "ownFutureRAMReturned": 268435456
+  },
+  "latePeerNotice": {
+    "reportedNative10Runner": 63043,
+    "reportedNative10EnteredAt": "2026-12-11T22:56:11Z",
+    "scopeNoticeReceivedAfterDispatch": true,
+    "noSignalWasNeeded": "The original refusal/FULL/provider terminal had already completed before status recovery",
+    "noNative10ProcessOrDeviceTouched": true
+  },
+  "retainedBytesNotFreed": true,
+  "noForeignResourceReleaseClaim": true,
+  "allActualP2TransferScopeReturned": true
+}
