@@ -1,0 +1,73 @@
+--- read02/WORKER.py
++++ mac1-ten-inputs/WORKER.py
+@@ -33,7 +33,7 @@
+  commands.append({"argv":argv,"pid":p.pid,"pgid":p.pid,"exit":p.returncode})
+  assert p.returncode in allowed,(argv,p.returncode,b.decode(errors="replace")[-500:])
+  return a.decode()
+-result={"outcome":"REFUSED","controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"startedAt":now(),"sourceSHA":cfg["top"]["sourceSHA"],"readOnlyExceptOwnedEvidence":True,"buildCopySignUnlockCalls":0}
++result={"outcome":"REFUSED","controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"startedAt":now(),"historicalReleaseSourceSHA":cfg["top"]["historicalReleaseSourceSHA"],"consumerSourceSHA":cfg["top"]["consumerSourceSHA"],"historicalInputMetadataOnly":True,"readOnlyExceptOwnedEvidence":True,"buildCopySignUnlockCalls":0}
+ try:
+  assert os.getuid()==501 and os.getgid()==20
+  assert run(["/bin/launchctl","managername"]).strip()=="Aqua"
+@@ -42,9 +42,14 @@
+  total=int(run(["/usr/sbin/sysctl","-n","hw.memsize"]).strip())
+  percent=int(re.search(r"System-wide memory free percentage:\s*(\d+)%",mem).group(1))
+  level=int(pressure.strip().rsplit(":",1)[1]);free=os.statvfs(ev).f_bavail*os.statvfs(ev).f_frsize
+- disk_need=6442450944+536870912+16777216+16777216
+- ram_need=2684354560+536870912+268435456+268435456
+- result["entryResources"]={"freeBytes":free,"diskNeedBytes":disk_need,"RAMCapacityBytes":total,"availableRAMRoundedPercent":percent,"RAMNeedBytes":ram_need,"pressure":level,"peerScope":"Root grant: ordinary.5GiB/.5GiB plus conservatively retained Hanlin typedhelperC .25GiB RAM/16MiB NEW; no heavy release entry known"}
++ ad=cfg["admission"]
++ assert ad["rootAllocationConfirmed"] is True and ad["rootAdmissionReference"]
++ assert isinstance(ad["peerAdditionalBudgetBytes"],int) and ad["peerAdditionalBudgetBytes"]>=0
++ assert isinstance(ad["peerAdditionalRAMBytes"],int) and ad["peerAdditionalRAMBytes"]>=0
++ assert ad["operatingDiskMarginBytes"]>=1073741824 and ad["operatingRAMMarginBytes"]>=2684354560
++ disk_need=ad["operatingDiskMarginBytes"]+16777216+ad["peerAdditionalBudgetBytes"]
++ ram_need=ad["operatingRAMMarginBytes"]+268435456+ad["peerAdditionalRAMBytes"]
++ result["entryResources"]={"freeBytes":free,"diskNeedBytes":disk_need,"RAMCapacityBytes":total,"availableRAMRoundedPercent":percent,"RAMNeedBytes":ram_need,"pressure":level,"peerScope":ad["currentPeerEvidenceReference"]}
+  assert level<4 and free>=disk_need and total*percent/100>=ram_need,result["entryResources"]
+  live={}
+  for name in ["xcodebuild","swift-frontend","clang","xctest"]:
+@@ -52,34 +57,20 @@
+   if values:live[name]=[int(x) for x in values]
+  assert not live,("Unjoined producer",live)
+  result["producerCensus"]=live
+- lockp=Path("/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock")
+- assert lockp.is_file() and not lockp.is_symlink() and lockp.stat().st_uid==501 and lockp.stat().st_gid==20
+- f=lockp.open("rb");fcntl.flock(f,fcntl.LOCK_SH|fcntl.LOCK_NB);locks.append(f);result["lockPaths"]=[str(lockp)]
+- top=cfg["top"];src=Path(top["sourcePath"]);base=src.parent
+- assert digest(base/"inputs/SOURCE-57f8ff69.json")==top["sourceManifestSHA256"]
+- assert digest(top["sourceStageResultPath"])==top["sourceStageResultSHA256"]
+- assert digest(Path(top["sourceStageResultPath"]).with_name("PHYSICAL-CLOSURE.json"))==top["sourceStageClosureSHA256"]
+- assert run(["/usr/bin/git","-C",str(src),"rev-parse","HEAD"]).strip()==top["sourceSHA"]
+- assert not run(["/usr/bin/git","-C",str(src),"status","--porcelain","--untracked-files=no"]).strip()
+- step=cfg["step"];tool=step["managedTool"]
+- assert digest(tool["path"])==tool["sha256"] and digest(tool["implementation"])==tool["implementationSHA256"]
+- raw=run(step["command"],10);managed=json.loads(raw)
+- assert set(managed)==set(step["expectedManagedKeys"])
+- assert managed["workspace"]==str(src) and managed["profile"]==step["expectedProfile"] and managed["package_key"]==step["expectedPackageKey"] and managed["project"]=="Notebook"
+- assert re.fullmatch("[0-9a-f]{24}",managed["job_key"])
+- assert managed["sources"]=="/Users/m1/caches/managed/sources/"+managed["job_key"]
+- assert managed["derived"]=="/Users/m1/caches/managed/derived/"+managed["job_key"]
+- save("MANAGED-PLAN.json",managed)
+- result["managedPlanSHA256"]=digest(ev/"MANAGED-PLAN.json");result["managedPlanPath"]=str(ev/"MANAGED-PLAN.json");result["managedPlan"]=managed
+- result["expectedLeasePath"]="/Users/m1/.local/state/mac-storage/leases/"+managed["job_key"]+".json"
+- result["buildLeaseCreatedByThisPhase"]=False
+- result["newArchiveSourceCacheAbsent"]=not os.path.lexists(managed["sources"]);result["newArchiveDerivedAbsent"]=not os.path.lexists(managed["derived"])
++ step=cfg["step"]
++ assert len(step["extraExactReadOnlyInputs"])==10
++ result["historicalPreflightReference"]=cfg["top"]["historicalPreflightReference"]
++ result["currentSigningPreflightExecuted"]=False
++ result["lockPaths"]=[]
+  rows=[]
+  for item in step["extraExactReadOnlyInputs"]:
+   left();p=Path(item["source"]);row={"path":str(p),"destination":item["destination"],"exists":os.path.lexists(p)}
+   if row["exists"]:
+    s=p.lstat();row.update(regularFile=stat.S_ISREG(s.st_mode),symlink=stat.S_ISLNK(s.st_mode),uid=s.st_uid,gid=s.st_gid,mode=oct(stat.S_IMODE(s.st_mode)),bytes=s.st_size,device=s.st_dev,inode=s.st_ino,nlink=s.st_nlink)
+-   if stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode):row["sha256"]=digest(p)
++   if stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode):
++    for parent in [p.parent,*p.parent.parents]:assert parent.is_dir() and not parent.is_symlink()
++    row["sha256"]=digest(p);after=p.lstat()
++    assert (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(after.st_dev,after.st_ino,after.st_mode,after.st_uid,after.st_gid,after.st_nlink,after.st_size,after.st_mtime_ns,after.st_ctime_ns),"Signing input changed during read"
+   rows.append(row)
+  result["signingInputMetadata"]=rows;result["existenceOnly"]=[{"path":x,"exists":os.path.lexists(x)} for x in step["additionalExistenceOnlyPaths"]]
+  missing=[x["path"] for x in rows if not x["exists"] or not x.get("regularFile") or x.get("symlink")]
