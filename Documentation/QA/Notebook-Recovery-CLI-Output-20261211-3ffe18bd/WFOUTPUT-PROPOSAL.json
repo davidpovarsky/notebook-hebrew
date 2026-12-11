@@ -1,0 +1,28 @@
+{
+  "scope": "FIELD_ONLY_PROPOSAL_NOT_EXECUTABLE_NOT_APPLIED",
+  "path": "WFWorkflowActions[2].WFWorkflowActionParameters.WFOutput",
+  "before": {
+    "Value": {
+      "OutputUUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+      "Type": "ActionOutput",
+      "OutputName": "Recovered original QA session"
+    },
+    "WFSerializationType": "WFTextTokenAttachment"
+  },
+  "proposed": {
+    "WFSerializationType": "WFTextTokenString",
+    "Value": {
+      "string": "￼",
+      "attachmentsByRange": {
+        "{0, 1}": {
+          "OutputUUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+          "Type": "ActionOutput",
+          "OutputName": "Recovered original QA session"
+        }
+      }
+    }
+  },
+  "preserveAllOtherWorkflowBytes": true,
+  "runtimeVerified": false,
+  "neverReplayCompletedEpoch9Recovery": true
+}
