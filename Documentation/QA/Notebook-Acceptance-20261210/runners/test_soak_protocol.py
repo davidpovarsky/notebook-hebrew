@@ -499,7 +499,8 @@ class PhaseContinuationControls(unittest.TestCase):
         hashes = []
         for phase, spec in PHASES.items():
             plan = dict(original, phase=phase, observedSecondsRequired=spec["observedSeconds"],
-                        campaignWallSeconds=spec["wallSeconds"], plannedBursts=spec["bursts"])
+                        campaignWallSeconds=spec["wallSeconds"], plannedBursts=spec["bursts"],
+                        newDiskForecastBytes=original["phaseDiskBudgetBytes"][phase])
             hashes.append(campaign_contract(plan, base))
             with self.assertRaisesRegex(ValueError, "NOT_ADMITTED"):
                 validate_plan(plan)

@@ -1,0 +1,206 @@
+{
+  "schema": "NotebookSoakPhaseBudgetSourceControls.v1",
+  "baseCommit": "730f2a416a3187a73f19a9fc77501488190be53a",
+  "worktree": "/mnt/development/projects/notebook-soak-budget-3ffe18bd",
+  "startedAtUTC": "2026-12-11T12:14:36.755724+00:00",
+  "endedAtUTC": "2026-12-11T12:14:37.501944+00:00",
+  "elapsedSeconds": 0.74642949400004,
+  "command": [
+    "sudo",
+    "-u",
+    "sentinelx",
+    "/usr/bin/env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_soak_protocol",
+    "test_soak_clock",
+    "test_soak_phase_budget"
+  ],
+  "cwd": "/mnt/development/projects/notebook-soak-budget-3ffe18bd/Documentation/QA/Notebook-Acceptance-20261210/runners",
+  "exitCode": 0,
+  "testCount": 58,
+  "expectedOriginalControls": 47,
+  "newFocusedControls": 11,
+  "stdout": "",
+  "stderr": "test_missing_successor_normally_closes_app_and_never_credits_two_hours (test_soak_protocol.AdapterClosureControls.test_missing_successor_normally_closes_app_and_never_credits_two_hours) ... ok\ntest_uncertain_handoff_never_closes_successors_app_without_its_lock (test_soak_protocol.AdapterClosureControls.test_uncertain_handoff_never_closes_successors_app_without_its_lock) ... ok\ntest_failed_observer_cannot_be_renamed_a_successful_continuation (test_soak_protocol.DurableActionControls.test_failed_observer_cannot_be_renamed_a_successful_continuation) ... ok\ntest_native_proof_is_bound_to_one_exact_action_id (test_soak_protocol.DurableActionControls.test_native_proof_is_bound_to_one_exact_action_id) ... ok\ntest_pre_dispatch_evidence_failure_never_executes_the_action (test_soak_protocol.DurableActionControls.test_pre_dispatch_evidence_failure_never_executes_the_action) ... ok\ntest_selection_without_native_dispatch_ack_is_not_verified_or_counted (test_soak_protocol.DurableActionControls.test_selection_without_native_dispatch_ack_is_not_verified_or_counted) ... ok\ntest_uncertain_action_survives_reload_and_cannot_be_replayed (test_soak_protocol.DurableActionControls.test_uncertain_action_survives_reload_and_cannot_be_replayed) ... ok\ntest_unsaved_edit_is_not_a_clean_handoff_boundary (test_soak_protocol.DurableActionControls.test_unsaved_edit_is_not_a_clean_handoff_boundary) ... ok\ntest_actual_successor_must_bind_exact_offer_and_contract (test_soak_protocol.HandoffControls.test_actual_successor_must_bind_exact_offer_and_contract) ... ok\ntest_expired_offer_cannot_resurrect_abandoned_app_ownership (test_soak_protocol.HandoffControls.test_expired_offer_cannot_resurrect_abandoned_app_ownership) ... ok\ntest_parent_receipt_hash_rejects_tamper_and_exclusive_seal_refuses_overwrite (test_soak_protocol.HandoffControls.test_parent_receipt_hash_rejects_tamper_and_exclusive_seal_refuses_overwrite) ... ok\ntest_real_os_lock_allows_only_one_writer_process (test_soak_protocol.HandoffControls.test_real_os_lock_allows_only_one_writer_process) ... ok\ntest_same_observer_receipt_cannot_be_consumed_twice (test_soak_protocol.HandoffControls.test_same_observer_receipt_cannot_be_consumed_twice) ... ok\ntest_backward_or_duplicate_sample_cannot_double_count (test_soak_protocol.ObservationControls.test_backward_or_duplicate_sample_cannot_double_count) ... ok\ntest_dropped_interval_is_excluded_and_next_good_interval_resumes (test_soak_protocol.ObservationControls.test_dropped_interval_is_excluded_and_next_good_interval_resumes) ... ok\ntest_first_readiness_observation_does_not_credit_startup (test_soak_protocol.ObservationControls.test_first_readiness_observation_does_not_credit_startup) ... ok\ntest_handoff_gap_is_explicit_even_when_same_pid_survives (test_soak_protocol.ObservationControls.test_handoff_gap_is_explicit_even_when_same_pid_survives) ... ok\ntest_invalid_samples_exclude_whole_gap_from_last_valid_observation (test_soak_protocol.ObservationControls.test_invalid_samples_exclude_whole_gap_from_last_valid_observation) ... ok\ntest_same_pid_reused_with_new_start_identity_is_rejected (test_soak_protocol.ObservationControls.test_same_pid_reused_with_new_start_identity_is_rejected) ... ok\ntest_wrong_library_cannot_inherit_accepted_app_identity (test_soak_protocol.ObservationControls.test_wrong_library_cannot_inherit_accepted_app_identity) ... ok\ntest_completed_phase_handoff_preserves_app_instead_of_forced_two_hour_close (test_soak_protocol.PhaseAdapterControls.test_completed_phase_handoff_preserves_app_instead_of_forced_two_hour_close) ... ok\ntest_completed_phase_without_admitted_successor_normally_closes_and_seals (test_soak_protocol.PhaseAdapterControls.test_completed_phase_without_admitted_successor_normally_closes_and_seals) ... ok\ntest_phase_transfer_uncertainty_never_claims_acceptance_or_closes_new_owner (test_soak_protocol.PhaseAdapterControls.test_phase_transfer_uncertainty_never_claims_acceptance_or_closes_new_owner) ... ok\ntest_cross_phase_and_observer_gaps_are_excluded_without_resetting_counts (test_soak_protocol.PhaseContinuationControls.test_cross_phase_and_observer_gaps_are_excluded_without_resetting_counts) ... ok\ntest_later_phase_can_never_launch_a_fresh_app (test_soak_protocol.PhaseContinuationControls.test_later_phase_can_never_launch_a_fresh_app) ... ok\ntest_new_phase_cannot_use_missing_changed_or_skipped_parent (test_soak_protocol.PhaseContinuationControls.test_new_phase_cannot_use_missing_changed_or_skipped_parent) ... ok\ntest_offer_cannot_sneak_in_a_different_phase_or_parent (test_soak_protocol.PhaseContinuationControls.test_offer_cannot_sneak_in_a_different_phase_or_parent) ... ok\ntest_phase_transfer_requires_final_exact_live_owner_result (test_soak_protocol.PhaseContinuationControls.test_phase_transfer_requires_final_exact_live_owner_result) ... ok\ntest_prepared_phases_require_fresh_admission_and_one_fixed_contract (test_soak_protocol.PhaseContinuationControls.test_prepared_phases_require_fresh_admission_and_one_fixed_contract) ... ok\ntest_prior_phase_overshoot_never_shortens_next_six_hours (test_soak_protocol.PhaseContinuationControls.test_prior_phase_overshoot_never_shortens_next_six_hours) ... ok\ntest_sealed_phase_cannot_restart_as_same_phase_or_replay_pending_write (test_soak_protocol.PhaseContinuationControls.test_sealed_phase_cannot_restart_as_same_phase_or_replay_pending_write) ... ok\ntest_sealed_two_hours_survive_a_later_failed_phase_without_eight_hour_credit (test_soak_protocol.PhaseContinuationControls.test_sealed_two_hours_survive_a_later_failed_phase_without_eight_hour_credit) ... ok\ntest_twentyfour_hours_without_actual_event_gate_never_pass (test_soak_protocol.PhaseContinuationControls.test_twentyfour_hours_without_actual_event_gate_never_pass) ... ok\ntest_two_eight_twentyfour_preserve_cohort_and_exact_parent_receipts (test_soak_protocol.PhaseContinuationControls.test_two_eight_twentyfour_preserve_cohort_and_exact_parent_receipts) ... ok\ntest_verified_action_elapsed_only_is_accounted_not_selection_or_wait (test_soak_protocol.PhaseContinuationControls.test_verified_action_elapsed_only_is_accounted_not_selection_or_wait) ... ok\ntest_large_component_operation_count_is_not_imported_as_native_work (test_soak_protocol.QualificationControls.test_large_component_operation_count_is_not_imported_as_native_work) ... ok\ntest_one_nanosecond_short_never_rounds_up_to_two_hours (test_soak_protocol.QualificationControls.test_one_nanosecond_short_never_rounds_up_to_two_hours) ... ok\ntest_two_hours_of_wall_time_without_native_action_proofs_is_insufficient (test_soak_protocol.QualificationControls.test_two_hours_of_wall_time_without_native_action_proofs_is_insufficient) ... ok\ntest_verified_two_hour_scope_never_closes_5000_or_eight_twentyfour_hour_gates (test_soak_protocol.QualificationControls.test_verified_two_hour_scope_never_closes_5000_or_eight_twentyfour_hour_gates) ... ok\ntest_invalid_clock_values_are_never_persisted (test_soak_clock.SharedClockControls.test_invalid_clock_values_are_never_persisted) ... ok\ntest_legacy_process_local_offer_refused_before_native_lookup (test_soak_clock.SharedClockControls.test_legacy_process_local_offer_refused_before_native_lookup) ... ok\ntest_missing_or_failing_shared_api_refuses_instead_of_local_fallback (test_soak_clock.SharedClockControls.test_missing_or_failing_shared_api_refuses_instead_of_local_fallback) ... ok\ntest_new_process_origin_cannot_add_handoff_gap_to_observed_duration (test_soak_clock.SharedClockControls.test_new_process_origin_cannot_add_handoff_gap_to_observed_duration) ... ok\ntest_phase_offer_caps_shared_deadline_at_original_phase_closure_reserve (test_soak_clock.SharedClockControls.test_phase_offer_caps_shared_deadline_at_original_phase_closure_reserve) ... ok\ntest_phase_wall_cap_preserves_closure_and_never_grants_another_hour (test_soak_clock.SharedClockControls.test_phase_wall_cap_preserves_closure_and_never_grants_another_hour) ... ok\ntest_read_uses_posix_boot_clock_without_process_local_fallback (test_soak_clock.SharedClockControls.test_read_uses_posix_boot_clock_without_process_local_fallback) ... ok\ntest_real_offer_deadline_uses_shared_start_and_preserves_closure_reserve (test_soak_clock.SharedClockControls.test_real_offer_deadline_uses_shared_start_and_preserves_closure_reserve) ... ok\ntest_all_legitimate_phases_share_one_schedule_bound_contract (test_soak_phase_budget.PhaseDiskBudgetControls.test_all_legitimate_phases_share_one_schedule_bound_contract) ... ok\ntest_any_schedule_change_is_refused_before_admission (test_soak_phase_budget.PhaseDiskBudgetControls.test_any_schedule_change_is_refused_before_admission) ... ok\ntest_each_prepared_phase_derives_exact_approved_cap (test_soak_phase_budget.PhaseDiskBudgetControls.test_each_prepared_phase_derives_exact_approved_cap) ... ok\ntest_existing_evidence_root_is_refused_without_writing_or_native_lookup (test_soak_phase_budget.PhaseDiskBudgetControls.test_existing_evidence_root_is_refused_without_writing_or_native_lookup) ... ok\ntest_fresh_fit_uses_current_phase_cap_and_original_peer_os_ram_budgets (test_soak_phase_budget.PhaseDiskBudgetControls.test_fresh_fit_uses_current_phase_cap_and_original_peer_os_ram_budgets) ... ok\ntest_later_disk_budget_does_not_relax_original_rss_or_os_stop (test_soak_phase_budget.PhaseDiskBudgetControls.test_later_disk_budget_does_not_relax_original_rss_or_os_stop) ... ok\ntest_legacy_plan_schema_is_not_migrated (test_soak_phase_budget.PhaseDiskBudgetControls.test_legacy_plan_schema_is_not_migrated) ... ok\ntest_prepared_namespaces_are_new_and_fixture_admission_is_unfilled (test_soak_phase_budget.PhaseDiskBudgetControls.test_prepared_namespaces_are_new_and_fixture_admission_is_unfilled) ... ok\ntest_real_monitor_accepts_exact_cap_and_stops_at_one_byte_over (test_soak_phase_budget.PhaseDiskBudgetControls.test_real_monitor_accepts_exact_cap_and_stops_at_one_byte_over) ... ok\ntest_wrong_active_cap_is_refused_even_if_other_phase_allows_it (test_soak_phase_budget.PhaseDiskBudgetControls.test_wrong_active_cap_is_refused_even_if_other_phase_allows_it) ... ok\ntest_wrong_contract_and_old_partial_chain_cannot_attach (test_soak_phase_budget.PhaseDiskBudgetControls.test_wrong_contract_and_old_partial_chain_cannot_attach) ... ok\n\n----------------------------------------------------------------------\nRan 58 tests in 0.439s\n\nOK\n",
+  "outcome": "PASS",
+  "nativeCalls": 0,
+  "nativeElapsedCreditSeconds": 0,
+  "newFixtureCreated": false,
+  "runtimeAdmission": false,
+  "protocolByteIdentical": true,
+  "sourceMethodComparison": {
+    "__init__": {
+      "unchanged": false,
+      "baselineSHA256": "cdcff41818e0a31f31ae2863da38ad646f0d25f03dc5716accba71e60d3cdb81",
+      "currentSHA256": "e686160d9f8faf7d1730e3661251a0695be409f1773e5d7028ad6baded8c01e5"
+    },
+    "event": {
+      "unchanged": true,
+      "baselineSHA256": "e8f11d9d94bd168a6514c9add198f4b1c87f8869613ddc51f034ed63e6cbccc0",
+      "currentSHA256": "e8f11d9d94bd168a6514c9add198f4b1c87f8869613ddc51f034ed63e6cbccc0"
+    },
+    "acquire": {
+      "unchanged": true,
+      "baselineSHA256": "cef49ce53584953b294538f159d64ba3d7d89416364a869407c0b84d49995dff",
+      "currentSHA256": "cef49ce53584953b294538f159d64ba3d7d89416364a869407c0b84d49995dff"
+    },
+    "unlock": {
+      "unchanged": true,
+      "baselineSHA256": "b05a2f28c55f042004d55ecd56c4906f9081d84145dcd5b6d829d2ff0b946bc6",
+      "currentSHA256": "b05a2f28c55f042004d55ecd56c4906f9081d84145dcd5b6d829d2ff0b946bc6"
+    },
+    "original_preflight": {
+      "unchanged": false,
+      "baselineSHA256": "754874b69a1e17f409037e9afc7a7c0647c55afdca9fdda76a4010d5975ab0a1",
+      "currentSHA256": "7834d6a71e66235c9ffc46e34ef7079ec63cc845d8e46ae904604e19627474f8"
+    },
+    "current_identity": {
+      "unchanged": true,
+      "baselineSHA256": "f4bb0962d078950ac396dd91eb48a6bf295661e96ebbad513e2a71707851bf04",
+      "currentSHA256": "f4bb0962d078950ac396dd91eb48a6bf295661e96ebbad513e2a71707851bf04"
+    },
+    "verify_library": {
+      "unchanged": true,
+      "baselineSHA256": "ed49d64d6d99ea4bafdd984d2589a511e0eedc19f01503c8c275f828a90ae52d",
+      "currentSHA256": "ed49d64d6d99ea4bafdd984d2589a511e0eedc19f01503c8c275f828a90ae52d"
+    },
+    "visible_capture": {
+      "unchanged": true,
+      "baselineSHA256": "0bc3c8669777fd263ddef3937a994c4690ba74cf235c94fe8900dec1d03528ce",
+      "currentSHA256": "0bc3c8669777fd263ddef3937a994c4690ba74cf235c94fe8900dec1d03528ce"
+    },
+    "initial_start": {
+      "unchanged": true,
+      "baselineSHA256": "9443b0f6fffe05dd029b3740dc63b951ed39fce00440b7f7a01d51550ca39567",
+      "currentSHA256": "9443b0f6fffe05dd029b3740dc63b951ed39fce00440b7f7a01d51550ca39567"
+    },
+    "bind_phase_deadline": {
+      "unchanged": true,
+      "baselineSHA256": "e875bc74fb0cc0078ca4f1c98e1adf50135a1aed82d4589f9717b8ede57b48d8",
+      "currentSHA256": "e875bc74fb0cc0078ca4f1c98e1adf50135a1aed82d4589f9717b8ede57b48d8"
+    },
+    "write_owner": {
+      "unchanged": true,
+      "baselineSHA256": "4647932fee43ee9465aa63c8d8f6e35920dd2a7798a91bea656ba5d9b334da49",
+      "currentSHA256": "4647932fee43ee9465aa63c8d8f6e35920dd2a7798a91bea656ba5d9b334da49"
+    },
+    "attach": {
+      "unchanged": true,
+      "baselineSHA256": "ca115a3565e6064b37bedd204456a8f0b1ae1112668cddcf351b48542fa363db",
+      "currentSHA256": "ca115a3565e6064b37bedd204456a8f0b1ae1112668cddcf351b48542fa363db"
+    },
+    "native_action": {
+      "unchanged": true,
+      "baselineSHA256": "2641163513297d08caa70d5b361857e2305319ef41e20a401821c8fff380ae58",
+      "currentSHA256": "2641163513297d08caa70d5b361857e2305319ef41e20a401821c8fff380ae58"
+    },
+    "acknowledge_dispatch": {
+      "unchanged": true,
+      "baselineSHA256": "b65c361c82def7bffaab75caa00cebb07721a44ff52eebe7326ac3fe8cf7b2ba",
+      "currentSHA256": "b65c361c82def7bffaab75caa00cebb07721a44ff52eebe7326ac3fe8cf7b2ba"
+    },
+    "open_document": {
+      "unchanged": true,
+      "baselineSHA256": "81ce6b4ee5f545fbb8e62318b56f06801304116fbe7138a4803b1aa490540761",
+      "currentSHA256": "81ce6b4ee5f545fbb8e62318b56f06801304116fbe7138a4803b1aa490540761"
+    },
+    "edit_document": {
+      "unchanged": true,
+      "baselineSHA256": "3059f2fcc576a2305793f5c1020d0a5e4b43e779dc88c3216db0cd63f68b32c9",
+      "currentSHA256": "3059f2fcc576a2305793f5c1020d0a5e4b43e779dc88c3216db0cd63f68b32c9"
+    },
+    "save_document": {
+      "unchanged": true,
+      "baselineSHA256": "d737fffd7e51981c8dafa184f94262342ad051c98d292e51f6960ca354e7a852",
+      "currentSHA256": "d737fffd7e51981c8dafa184f94262342ad051c98d292e51f6960ca354e7a852"
+    },
+    "pdf_observation": {
+      "unchanged": true,
+      "baselineSHA256": "e9934e1119ebf93e81f639eb9e9c515ac26bf50f4b2fdce720df759156f41b85",
+      "currentSHA256": "e9934e1119ebf93e81f639eb9e9c515ac26bf50f4b2fdce720df759156f41b85"
+    },
+    "open_pdf": {
+      "unchanged": true,
+      "baselineSHA256": "ea6ed1174e55683a0dba89c99b9707c816f3630507001bbeed5ecde0ca2ce77e",
+      "currentSHA256": "ea6ed1174e55683a0dba89c99b9707c816f3630507001bbeed5ecde0ca2ce77e"
+    },
+    "navigate_pdf": {
+      "unchanged": true,
+      "baselineSHA256": "37c2730a479574b2aacd0d98b1aeadf5db11aab3e361afadfe3f9e758a1b5bf2",
+      "currentSHA256": "37c2730a479574b2aacd0d98b1aeadf5db11aab3e361afadfe3f9e758a1b5bf2"
+    },
+    "foreground_transition": {
+      "unchanged": true,
+      "baselineSHA256": "07edf90fba6c4c65d56ed59f2d7b3d4b9cd8c95e59df78137df35aaf06a66068",
+      "currentSHA256": "07edf90fba6c4c65d56ed59f2d7b3d4b9cd8c95e59df78137df35aaf06a66068"
+    },
+    "burst": {
+      "unchanged": true,
+      "baselineSHA256": "6d221bbbf8d04624feede6aac5c16937a17e5bbbd32f1bd24d9c5c22989a4c4e",
+      "currentSHA256": "6d221bbbf8d04624feede6aac5c16937a17e5bbbd32f1bd24d9c5c22989a4c4e"
+    },
+    "observe_resources": {
+      "unchanged": false,
+      "baselineSHA256": "90762fed1b228db0c981dfcda089f46538974090cc9853c916825c5b0b56780b",
+      "currentSHA256": "7ce6eabb839c112923b5a4b4c6ba26d6ca13f73cfb7c8223f1f94fedec45de8b"
+    },
+    "stop_observer": {
+      "unchanged": true,
+      "baselineSHA256": "e458911c3240fb22abfbac9308f73e6fbb31f0570a03a808abad64c76d3c2de8",
+      "currentSHA256": "e458911c3240fb22abfbac9308f73e6fbb31f0570a03a808abad64c76d3c2de8"
+    },
+    "seal_phase": {
+      "unchanged": true,
+      "baselineSHA256": "4ce1994d3e4a00d38b854b5dd5de3fcb4377dd0133076edd7a7a4e04cd27fc62",
+      "currentSHA256": "4ce1994d3e4a00d38b854b5dd5de3fcb4377dd0133076edd7a7a4e04cd27fc62"
+    },
+    "handoff": {
+      "unchanged": true,
+      "baselineSHA256": "bcd8a0565bbede10ebcc7525347d36fd43f55f88b85acb1822be5040b174b906",
+      "currentSHA256": "bcd8a0565bbede10ebcc7525347d36fd43f55f88b85acb1822be5040b174b906"
+    },
+    "execute": {
+      "unchanged": true,
+      "baselineSHA256": "42dd74bb14c8a7b7d0bf137b6cba7379a7d0dab3bfc47ee6490f70b2a971268c",
+      "currentSHA256": "42dd74bb14c8a7b7d0bf137b6cba7379a7d0dab3bfc47ee6490f70b2a971268c"
+    }
+  },
+  "hashes": {
+    "mac_soak_observer.py": {
+      "sha256": "b0d7873e0c4a4488c2ca4f10846bf153c9c57441f688cd2b624d22db3dbaece9",
+      "bytes": 52836
+    },
+    "soak_protocol.py": {
+      "sha256": "c7325f78dc8cd7a3ba77e70e53997f4f9b0aef6735a2beb0f8e5826c127e3919",
+      "bytes": 19842
+    },
+    "mac-soak-finite.prepared.json": {
+      "sha256": "dcfbf909496d46231be175c8e7a471f8eec3335ab8d5be23501589663e19cfd6",
+      "bytes": 3834
+    },
+    "mac-soak-finite-8h.prepared.json": {
+      "sha256": "a3afcb4cb5fe2bc04e90b8d1bd589674945592f41cc08f707bf0a33a26a7ff9d",
+      "bytes": 3836
+    },
+    "mac-soak-finite-24h.prepared.json": {
+      "sha256": "20600c9be4b024e209f2d44e338b4df8db61a46780d19b5a13796c0708a2ef6e",
+      "bytes": 3839
+    },
+    "test_soak_protocol.py": {
+      "sha256": "25062100e2bd4092687a2adaad6297967ddae4842982ec8dbb87b2cafd747f14",
+      "bytes": 32615
+    },
+    "test_soak_clock.py": {
+      "sha256": "cc69cbcb22ecf39ec7192c5f34de8993fe1b35b973bea8c001e1d844381d34a5",
+      "bytes": 6967
+    },
+    "test_soak_phase_budget.py": {
+      "sha256": "7d57b7e82e434e6fa5e487eea78ffed1428993362d1fcae3319fe210190f4626",
+      "bytes": 9624
+    }
+  }
+}
