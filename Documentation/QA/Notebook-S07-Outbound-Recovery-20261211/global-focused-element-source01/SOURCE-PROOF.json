@@ -1,0 +1,59 @@
+{
+  "status": "SOURCE_ONLY_CANDIDATE_NOT_STAGED_NOT_EXECUTED",
+  "baseCommit": "d24eb1e51a523980326c7998daabc7a2b8263231",
+  "original": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation/UI-INPUT.py",
+    "sha256": "8f8c6bb762981b5c391efe5fb00c94e68ae3870c7d3a4a89a34279466b69616b",
+    "bytes": 20070
+  },
+  "candidate": {
+    "name": "UI-INPUT.global-focused-element.py",
+    "bytes": 20566,
+    "sha256": "f16a4a2f29e6b6128ddd0f779010d896ee4bb486fe6bcc34bef7dc17aaca60a1"
+  },
+  "diff": {
+    "name": "UI-INPUT.global-focused-element.diff",
+    "bytes": 1664,
+    "sha256": "36ff76a7fbfd5735b8d3a97bdcc4bac47509948c28fc50a9ee635fa5f6e55465"
+  },
+  "primarySources": {
+    "name": "PRIMARY-SOURCES.json",
+    "bytes": 3313,
+    "sha256": "c4e4b87a174a3577ae099e0cda3c975e26c92ad7117e51131c6cc689918e53cd"
+  },
+  "onlyChangedFunction": "exact_keyboard_owner",
+  "removedBlockSHA256": "bbaa45df0adbd927a8ecc8d924895ad361e20d74b7705d706be1c9190ca6fc41",
+  "replacementBlockSHA256": "aad5b565372a251d55ccdb90597391e3f817ed3a95187a588fbb42182dea013b",
+  "removedBlock": " def exact_keyboard_owner():\n  assert ax.boolean(app,'AXFrontmost')\n  focused_app=ax.copy(system,'AXFocusedApplication');assert element_pid(focused_app)==PID,'No activation bypass of another keyboard owner'\n  focused=ax.copy(focused_app,'AXFocusedUIElement');assert element_pid(focused)==PID\n  focusRole=exact_nonsecure_role(focused)\n  return {'focusedApplicationPID':PID,'focusedElementPID':PID,'focusedElementRole':focusRole['role'],'focusedElementSubrole':focusRole['subrole']}\n",
+  "replacementBlock": " def exact_keyboard_owner():\n  assert ax.boolean(app,'AXFrontmost')\n  # Global focus is mandatory even when a foreign panel does not activate its app.\n  # An error, unsupported attribute, nil element or foreign PID stops; no fallback.\n  focused=ax.copy(system,'AXFocusedUIElement')\n  assert element_pid(focused)==PID,'Global keyboard focus belongs to another application'\n  focusRole=exact_nonsecure_role(focused)\n  own_focused=ax.copy(app,'AXFocusedUIElement')\n  assert element_pid(own_focused)==PID and ax.f.CFEqual(focused,own_focused),'Global and own-app keyboard focus must name the same element'\n  assert exact_nonsecure_role(own_focused)==focusRole,'Focused role or subrole changed during qualification'\n  return {'focusedApplicationPID':PID,'focusedApplicationPIDSource':'AXUIElementGetPid(SystemWide.AXFocusedUIElement)','focusedElementPID':PID,'focusedElementRole':focusRole['role'],'focusedElementSubrole':focusRole['subrole'],'ownFocusedElementMatchesGlobal':True}\n",
+  "inverseRestoresOriginalBytes": true,
+  "ASTOutsideNamedFunctionUnchanged": true,
+  "syntaxParsedWithoutExecution": true,
+  "unchanged": [
+    "Observer NSWorkspace frontmost PID and exact app UID/executable/source/signature checks",
+    "AXFrontmost on the exact own app",
+    "Secure AXRole and AXSubrole exclusion with no secure value reads",
+    "Per-action own focused-window and actual attached-sheet checks",
+    "Every visible window layer in occlusion checks, with no foreign-auth exemption",
+    "SystemWide topmost hit PID and exact target ancestor chain",
+    "Both existing keyboard-owner call sites, including after durable intent immediately before dispatch",
+    "Original input/observation/call limits16/24/48 and300/270/30 phase bounds",
+    "Original eight-second local AX budget and existing per-call time limits",
+    "State1e092/claim268CA/DC2C/session2f26/all8files/private97B/config fences",
+    "All action branches, one recovery request/confirmation, no retry and normal closure",
+    "Original runner/observer/wrapper/plan/helper and all failed native evidence"
+  ],
+  "globalElementAvailability": "NOT_OBSERVED: the old guard failed before it could perform an independent direct global focused-element query.",
+  "failureBehavior": "Any native query error/unsupported/nil/foreign PID/secure role or subrole/global-vs-own mismatch refuses input. No NSWorkspace-only or app-local fallback.",
+  "noCausationClaim": "No evidence here establishes that the foreign authentication overlay caused error-25204.",
+  "bindingStatus": "Candidate helper only. The old hash-pinned wrapper/plan remain unchanged and cannot admit this new file. Any future phase requires separately reviewed hash/namespace/receipt bindings and fresh root admission.",
+  "runtimeActions": {
+    "MacCalls": 0,
+    "nativeProbes": 0,
+    "appLaunches": 0,
+    "UIInputs": 0,
+    "permissionChanges": 0,
+    "ledgerOrDefaultsWrites": 0,
+    "helperExecutions": 0
+  }
+}
