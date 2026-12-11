@@ -69,19 +69,33 @@
       "--dependency-file",
       "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit/Package.resolved"
     ],
-    "newKeyValues": "Not observed; obtain from unchanged managed plan within admitted preflight, never guess",
+    "newKeyValues": "Observed in failed pre-compiler BFT01: job4a082d080bd6d2bcca4bf647 / packagee4c21eb7ee12213e52f381db / workspacea48226a101d7d956aff26ab7; obtain actual plan again at entry.",
     "originalOwnedSources": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf",
     "originalOwnedPackages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
-    "copyPolicy": "Only four exact immutable checkouts and their eight self-contained bare repositories into new owned managed paths; preserve all existing source/cache/product directories; verify identities and relocate only copied owned alternate/origin references.",
+    "copyPolicy": "Copy only four exact immutable owned checkouts and their four self-contained source repositories to new managed source paths. Reuse the existing exact-four-pin shared package repositories after receipt, ownership, finished-lease/lock, pinned-tree and before/after readback qualification; never overwrite or reclone them. Preserve all existing products/manifests/refs.",
     "newMaterializationUpperBoundBytes": 67784704,
     "sourceCachePreparationIncludedWithinBftBudget": true,
     "foreignCacheWrites": false,
     "compiledCacheHitClaimed": false,
-    "appProductsAreNotCallbackTestProducts": true
+    "appProductsAreNotCallbackTestProducts": true,
+    "reconciledSharedPackage": {
+      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+      "receipts": [
+        {
+          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-01/CACHE-COMPATIBILITY-READONLY.json",
+          "sha256": "a4aa9ee1f86afb246b2a3fe29fc8553fd062afe1d24b355109fb2aac5c7bfac8"
+        },
+        {
+          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-01/CACHE-REUSE-AND-LEASES-READONLY.json",
+          "sha256": "47962c263ff5b95a4746628da03628bf437c0ff7089ad7193c65eb877a966c56"
+        }
+      ],
+      "priorOwner": "Finished NotebookEditorSDK UIKit managed lease40468b72adab42877bc28607; both recorded processes absent; current root accepted physical handback. Original managed package key deliberately excludes workspace/profile."
+    }
   },
   "bft": {
     "phase": "callback-bft",
-    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-01",
+    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-02",
     "newDiskForecastBytes": 3221225472,
     "additionalRAMForecastBytes": 3221225472,
     "diskOperatingMarginBytes": 1073741824,
@@ -117,7 +131,7 @@
       "-jobs",
       "2",
       "-resultBundlePath",
-      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-01/result.xcresult",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-02/result.xcresult",
       "-showBuildTimingSummary",
       "build-for-testing"
     ],

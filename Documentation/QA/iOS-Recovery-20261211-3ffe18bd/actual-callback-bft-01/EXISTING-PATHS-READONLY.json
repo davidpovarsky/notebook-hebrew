@@ -1,0 +1,55 @@
+{
+  "actualPlan": {
+    "derived": "/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647",
+    "job_key": "4a082d080bd6d2bcca4bf647",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+    "profile": "ios-livecontrol-callbacks-3ffe18bd",
+    "project": "NotebookKit",
+    "sources": "/Users/m1/caches/managed/sources/4a082d080bd6d2bcca4bf647",
+    "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit",
+    "workspace_lock_key": "a48226a101d7d956aff26ab7.workspace.lock"
+  },
+  "at": "2026-12-11T05:45:53.765558+00:00",
+  "controllerError": "Existing package paths need reconciliation",
+  "managedToolSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "mutations": 0,
+  "noRetry": true,
+  "paths": [
+    {
+      "exists": false,
+      "path": "/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647",
+      "role": "derived"
+    },
+    {
+      "exists": false,
+      "path": "/Users/m1/caches/managed/sources/4a082d080bd6d2bcca4bf647",
+      "role": "sources"
+    },
+    {
+      "birthtime": 1796915185.2595627,
+      "ctime": 1796915186.3304923,
+      "device": 16777232,
+      "empty": false,
+      "entries": [
+        "manifests",
+        "repositories"
+      ],
+      "entryCount": 2,
+      "exists": true,
+      "gid": 20,
+      "inode": 142853238,
+      "mode": "0o755",
+      "mtime": 1796915186.3304923,
+      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+      "role": "packages",
+      "uid": 501
+    }
+  ],
+  "toolRelevantDefinitions": [
+    {
+      "name": "plan",
+      "source": "def plan(args):\n w=P(args.workspace).resolve()\n if not w.is_dir() or not within(w,ROOT) or w==ROOT:raise ValueError('workspace must be an existing isolated path under ~/builds')\n job,pkg=key_for(w,args.project,args.profile,args.dependency_file or [])\n return {'workspace':str(w),'workspace_lock_key':hashlib.sha256(str(w).encode()).hexdigest()[:24]+'.workspace.lock','project':args.project,'profile':args.profile,'job_key':job,'package_key':pkg,'derived':str(MANAGED/'derived'/job),'sources':str(MANAGED/'sources'/job),'packages':str(SHARED/pkg)}"
+    }
+  ]
+}

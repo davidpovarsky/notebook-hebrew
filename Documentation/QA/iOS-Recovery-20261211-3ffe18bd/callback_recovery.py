@@ -7,7 +7,7 @@ assert len(sys.argv) == 2 and sys.argv[1] in ("bft", "native")
 mode = sys.argv[1]
 stage = Path(__file__).parent
 prepared_path = stage / "PLAN.callbacks.prepared.json"
-prepared_sha = "bd0f1bd4f21233fc6a72ab79246de83dcf7470d7b7f1287951fb9a93ad63d739"
+prepared_sha = "4e345af9712ccb6da32323fbc3b21e7c90f3a82869dcb71ab3451eba38346550"
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert sha(prepared_path) == prepared_sha
 prepared = json.loads(prepared_path.read_text())
@@ -195,11 +195,66 @@ def verify_copied_pins(label):
         verified.append({"identity": pin["identity"], "revision": head, "trackedClean": True})
     write(label + ".json", verified)
 
+def qualify_shared_packages(existing, original_packages):
+    qualification = prepared["cache"]["reconciledSharedPackage"]
+    assert existing == Path(qualification["path"]) and existing.is_dir() and not existing.is_symlink()
+    for receipt in qualification["receipts"]:
+        assert sha(receipt["path"]) == receipt["sha256"], "Shared-cache qualification receipt changed"
+    assert set(p.name for p in existing.iterdir()) == {"manifests", "repositories"}
+    expected_names = {PIN_DIRECTORIES[p["identity"]][1] for p in prepared["pins"]}
+    assert set(p.name for p in (existing / "repositories").iterdir()) == expected_names
+    for p in [existing] + list(existing.rglob("*")):
+        bounded_timeout(deadline, 1, reserve=17)
+        metadata = p.lstat()
+        assert (metadata.st_uid, metadata.st_gid) == (501, 20) and not p.is_symlink()
+    prior_leases = []
+    for path in Path("/Users/m1/.local/state/mac-storage/leases").glob("*.json"):
+        bounded_timeout(deadline, 1, reserve=17)
+        lease = json.loads(path.read_text())
+        if lease.get("package_key") != cache["package_key"]:
+            continue
+        assert lease["state"] == "finished", "Shared package cache has an unclosed managed lease"
+        for key in ["pid", "child_pid"]:
+            pid = lease.get(key)
+            if pid is None:
+                continue
+            assert isinstance(pid, int) and pid > 0
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                pass
+            else:
+                raise AssertionError("Shared package cache still has a live recorded process")
+        lock_path = Path("/Users/m1/.local/state/mac-storage/locks") / lease["workspace_lock_key"]
+        assert lock_path.is_file() and not lock_path.is_symlink()
+        with lock_path.open("rb") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(handle, fcntl.LOCK_UN)
+        prior_leases.append({"path": str(path), "sha256": sha(path), "recordedProcessesAbsent": True, "workspaceLockFree": True})
+    assert prior_leases, "No recorded shared-cache owner reconciliation"
+    reused, pins = {}, []
+    for index, pin in enumerate(prepared["pins"]):
+        repository = PIN_DIRECTORIES[pin["identity"]][1]
+        target = existing / "repositories" / repository
+        donor = original_packages / "repositories" / repository
+        assert not (target / "objects/info/alternates").exists()
+        object_arg = pin["revision"] + "^{tree}"
+        actual = probe("shared-pin-tree-" + str(index), ["/usr/bin/git", "--git-dir", str(target), "rev-parse", object_arg], 5).strip()
+        expected = probe("owned-pin-tree-" + str(index), ["/usr/bin/git", "--git-dir", str(donor), "rev-parse", object_arg], 5).strip()
+        assert re.fullmatch(r"[0-9a-f]{40}", actual) and actual == expected
+        reused[str(target)] = tree(target)
+        pins.append({"identity": pin["identity"], "revision": pin["revision"], "tree": actual,
+                     "bareHEADNotUsedAsPin": True})
+    write("SHARED-PACKAGE-REUSE.json", {"path": str(existing), "pins": pins, "priorLeases": prior_leases,
+                                     "exactOwnedPinTrees": True, "stagingCacheWrites": False})
+    return reused
+
 def copy_pins():
     original = Path(prepared["cache"]["originalOwnedSources"])
     old_packages = Path(prepared["cache"]["originalOwnedPackages"])
     target = Path(cache["sources"]); new_packages = Path(cache["packages"])
-    assert not target.exists() and not new_packages.exists() and not Path(cache["derived"]).exists(), "Existing package paths need reconciliation"
+    assert not target.exists() and not Path(cache["derived"]).exists(), "Existing owned source/derived paths need reconciliation"
+    reused = qualify_shared_packages(new_packages, old_packages)
     assert len({p.stat().st_dev for p in [original, old_packages, target.parent, new_packages.parent]}) == 1
     original_lock = hold("/Users/m1/.local/state/mac-storage/locks/0a88dbf37cccf3e4ac500c5a.workspace.lock")
     before = []; copied = []
@@ -216,7 +271,8 @@ def copy_pins():
                 if prefix != "checkout":
                     assert not (source / "objects/info/alternates").exists(), "Original bare repository has external object dependency"
                     probe("source-object-" + str(index) + "-" + prefix, ["/usr/bin/git", "--git-dir", str(source), "cat-file", "-e", pin["revision"] + "^{commit}"], 5)
-                before.append({"source": str(source), "destination": str(destination), "entries": tree(source)})
+                before.append({"source": str(source), "destination": str(destination), "entries": tree(source),
+                               "reuseExistingPackage": prefix == "package-repository"})
         assert len(before) == 12
         logical = sum(x.get("bytes", 0) for item in before for x in item["entries"])
         allocated = sum((Path(item["source"]) / x["path"]).lstat().st_blocks * 512 for item in before for x in item["entries"])
@@ -224,6 +280,9 @@ def copy_pins():
         write("CACHE-COPY-PLAN.json", {"sources": before, "logicalBytes": logical, "allocatedBytes": allocated})
         for index, item in enumerate(before):
             source = Path(item["source"]); destination = Path(item["destination"])
+            if item["reuseExistingPackage"]:
+                assert tree(destination) == reused[str(destination)], "Shared package cache changed before reuse"
+                continue
             destination.parent.mkdir(parents=True, exist_ok=True)
             assert not destination.exists()
             probe("copy-" + str(index), ["/bin/cp", "-cRp", str(source), str(destination)], 15)
@@ -247,8 +306,11 @@ def copy_pins():
                     p.chmod(mode_bits | stat.S_IWUSR)
                     p.write_bytes(changed); p.chmod(mode_bits)
         verify_copied_pins("COPIED-PINS")
+        assert len(copied) == 8 and len(reused) == 4
+        assert all(tree(Path(path)) == entries for path, entries in reused.items()), "Shared package repositories changed during staging"
         assert all(tree(Path(item["source"])) == item["entries"] for item in before), "Original owned cache changed"
-        write("CACHE-COPY.json", {"copies": copied, "sourceUnchanged": True, "pins": prepared["pins"],
+        write("CACHE-COPY.json", {"copies": copied, "reusedPackageRepositories": list(reused),
+                                  "sharedPackagesUnchangedDuringStaging": True, "sourceUnchanged": True, "pins": prepared["pins"],
                                   "workspaceStateCopied": False, "foreignCacheWrites": False,
                                   "compiledProductsReused": False, "sourceLogicalBytes": logical,
                                   "sourceAllocatedBytes": allocated})
