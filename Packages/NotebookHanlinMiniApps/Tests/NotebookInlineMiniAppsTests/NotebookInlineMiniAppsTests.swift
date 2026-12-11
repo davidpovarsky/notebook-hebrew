@@ -256,4 +256,105 @@ final class NotebookInlineMiniAppsTests: XCTestCase {
         XCTAssertEqual(staged, 0, "An unmounted input frontier cannot synthesize a native change")
         secondPresentation.revoke()
     }
+    func testAuthoringBindingStagesOriginalContentAndRetiresAcrossUndoAndRedo() throws {
+        let initial = try form()
+        var staged: [Data] = []
+        let session = try NotebookInlineMiniAppSession(content: initial,
+            changed: { bytes, _ in staged.append(bytes) }, handler: nil)
+        let original = session.document
+        let authoring = session.authoringBinding()
+        let next = try HanlinRichDocumentAuthoring.appending(.text,
+            input: .init(content: "תוספת עריכה"), to: original)
+        try authoring.validate()
+        try authoring.apply(next)
+        XCTAssertEqual(staged.count, 1)
+        XCTAssertEqual(session.document.source.utf8.map { $0 }, next.source.utf8.map { $0 })
+        XCTAssertEqual(session.document.identity, original.identity)
+        let redo = try XCTUnwrap(staged.first)
+
+        try session.replaceDocument(initial.payload)
+        XCTAssertThrowsError(try authoring.validate()) {
+            XCTAssertEqual($0 as? NotebookInlineMiniAppError, .revoked)
+        }
+        authoring.document.wrappedValue = next
+        XCTAssertEqual(staged.count, 1, "A retained pre-Undo binding must not stage an old edit")
+        XCTAssertEqual(session.document, original)
+        XCTAssertNil(session.stagingError)
+
+        let afterUndo = session.authoringBinding()
+        try afterUndo.validate()
+        try session.replaceDocument(redo)
+        XCTAssertThrowsError(try afterUndo.validate()) {
+            XCTAssertEqual($0 as? NotebookInlineMiniAppError, .revoked)
+        }
+        afterUndo.document.wrappedValue = original
+        XCTAssertEqual(staged.count, 1, "A retained pre-Redo binding must not undo the authoritative replacement")
+        XCTAssertEqual(session.document, next)
+        XCTAssertNil(session.stagingError)
+        try session.authoringBinding().validate()
+    }
+
+    func testAuthoringBindingRetiresDuringSynchronousSameValueReplacementOrClose() throws {
+        for close in [false, true] {
+            let initial = try form()
+            weak var captured: NotebookInlineMiniAppSession?
+            var staged = 0
+            let session = try NotebookInlineMiniAppSession(content: initial, changed: { bytes, _ in
+                staged += 1
+                if close { captured?.revoke() }
+                else { try captured?.replaceDocument(bytes) }
+            }, handler: nil)
+            captured = session
+            let original = session.document
+            let next = try HanlinRichDocumentAuthoring.appending(.text,
+                input: .init(content: "Reentrant authoring"), to: original)
+            let authoring = session.authoringBinding()
+            XCTAssertThrowsError(try authoring.apply(next)) {
+                XCTAssertEqual($0 as? NotebookInlineMiniAppError, .revoked)
+            }
+            XCTAssertEqual(staged, 1)
+            XCTAssertThrowsError(try authoring.validate()) {
+                XCTAssertEqual($0 as? NotebookInlineMiniAppError, .revoked)
+            }
+            XCTAssertEqual(session.document, close ? original : next)
+            XCTAssertNil(session.stagingError, "An old authoring callback must not poison a successor generation")
+            authoring.document.wrappedValue = next
+            XCTAssertEqual(staged, 1)
+        }
+    }
+
+    func testAuthoringBindingKeepsNativeRejectionUntilTheExactRetryStages() async throws {
+        for unchanged in [false, true] {
+            let initial = try form()
+            var held = true
+            var staged: Data?
+            let session = try NotebookInlineMiniAppSession(content: initial, changed: { bytes, _ in
+                if held { throw FixtureError.heldWrite }
+                staged = bytes
+            }, handler: nil)
+            let original = session.document
+            let next = unchanged ? original : try HanlinRichDocumentAuthoring.appending(.text,
+                input: .init(content: "Retained draft"), to: original)
+            let authoring = session.authoringBinding()
+            XCTAssertThrowsError(try authoring.apply(next)) {
+                XCTAssertNotNil($0 as? FixtureError)
+            }
+            XCTAssertEqual(session.document, original)
+            XCTAssertNil(staged)
+            do {
+                try await session.commitPendingChanges()
+                XCTFail("Rejected native staging cannot become a successful save frontier")
+            } catch {
+                XCTAssertNotNil(error as? FixtureError)
+            }
+            held = false
+            try authoring.apply(next)
+            XCTAssertEqual(session.document, next)
+            XCTAssertNil(session.stagingError)
+            let encoded = String(decoding: try XCTUnwrap(staged), as: UTF8.self)
+            XCTAssertEqual(try HanlinRichDocument.decodeJSON(encoded).identity, original.identity)
+            try await session.commitPendingChanges()
+        }
+    }
+
 }

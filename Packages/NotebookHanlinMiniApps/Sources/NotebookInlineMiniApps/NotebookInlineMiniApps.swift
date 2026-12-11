@@ -156,7 +156,7 @@ final class NotebookInlineMiniAppSession {
     let controller = HanlinRichDocumentController()
     private(set) var isRevoked = false
     @ObservationIgnored private(set) var stagingError: (any Error)?
-    @ObservationIgnored private var generation = UUID()
+    private(set) var generation = UUID()
     @ObservationIgnored private let identity: PresentationMessageIdentity
     @ObservationIgnored private let changed: NotebookEmbeddedContentChangeHandler
     @ObservationIgnored private let handler: NotebookInlineMiniAppActionHandler?
@@ -175,8 +175,24 @@ final class NotebookInlineMiniAppSession {
 
     /// Original renderer onChange is synchronous and non-throwing. Retain a failed native stage so
     /// the later original input commit can never turn it into a successful save/close.
-    func receive(_ next: HanlinRichDocument) {
+    /// Retained authoring sheets must keep their captured native generation.
+    /// The original editor checks this validator around input and binding writes.
+    func authoringBinding() -> (document: Binding<HanlinRichDocument>,
+                                validate: @MainActor () throws -> Void,
+                                apply: @MainActor (HanlinRichDocument) throws -> Void) {
         let expected = generation
+        return (Binding(get: { self.document }, set: { _ = self.stage($0, expected: expected) }),
+                { try self.requireLive(expected) },
+                { try self.stage($0, expected: expected).get() })
+    }
+
+    func receive(_ next: HanlinRichDocument) {
+        _ = stage(next, expected: generation)
+    }
+
+    /// The returned result belongs to this exact native stage, even if reporting
+    /// its error reenters the host. It is never a durable persistence receipt.
+    private func stage(_ next: HanlinRichDocument, expected: UUID) -> Result<Void, any Error> {
         do {
             try requireLive(expected)
             try next.validate(expectedIdentity: identity)
@@ -188,11 +204,13 @@ final class NotebookInlineMiniAppSession {
             try requireLive(expected)
             document = next
             stagingError = nil
+            return .success(())
         } catch {
             // Keep errors for this generation. An authoritative replacement owns
             // a new generation and must not inherit the retired callback's error.
             if generation == expected { stagingError = error }
             onStagingError?(error)
+            return .failure(error)
         }
     }
 
@@ -244,9 +262,18 @@ private struct NotebookOriginalInlineMiniAppView: View {
     @Bindable var session: NotebookInlineMiniAppSession
 
     var body: some View {
-        HanlinRichDocumentView(document: session.document, controller: session.controller,
-                               configuration: .init(mediaPolicy: .bundledOnly),
-                               onChange: session.receive, perform: session.perform)
-            .allowsHitTesting(!session.isRevoked)
+        // The native note owns the retired fallback. Revocation must remove
+        // this editor, never create another original renderer for the new ID.
+        if !session.isRevoked {
+            let authoring = session.authoringBinding()
+            HanlinRichDocumentEditor(document: authoring.document, controller: session.controller,
+                                     configuration: .init(mediaPolicy: .bundledOnly),
+                                     validateBinding: authoring.validate,
+                                     applyDocument: authoring.apply, perform: session.perform)
+                // An authoritative Undo/Redo retires old editor sheets even when
+                // its document bytes are identical. The validator fences callbacks
+                // synchronously, before SwiftUI mounts the replacement editor.
+                .id(session.generation)
+        }
     }
 }
