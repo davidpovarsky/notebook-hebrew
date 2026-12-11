@@ -1,0 +1,117 @@
+--- v8/callback_recovery.py
++++ v9/callback_recovery.py
+@@ -1,13 +1,13 @@
+ """Run only the reviewed existing NotebookKit iOS callback BFT or native phase."""
+ from pathlib import Path
+-import os, sys, json, hashlib, stat, subprocess, time, datetime, fcntl, traceback, plistlib, socket, re
++import os, sys, json, hashlib, stat, subprocess, time, datetime, fcntl, traceback, plistlib, socket, re, shlex
+ from finite_observer import observe_groups, memory_observation, require_admission, require_resource_fit, bounded_timeout, terminate_owned
+ 
+ assert len(sys.argv) == 2 and sys.argv[1] in ("bft", "native")
+ mode = sys.argv[1]
+ stage = Path(__file__).parent
+ prepared_path = stage / "PLAN.callbacks.prepared.json"
+-prepared_sha = "fc362d68b3dd5b52e38714cfbe8c6da8aee6944097ab5308e9003fb24875eb82"
++prepared_sha = "9e0fd5bcaccbf1ec42eddd65344d845f47f42ae4072d84dbe5f146aee7c2364a"
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert sha(prepared_path) == prepared_sha
+ prepared = json.loads(prepared_path.read_text())
+@@ -317,6 +317,45 @@
+     finally:
+         release(original_lock)
+ 
++def static_notebookkit_metadata(raw, descriptor_path, target, products, executable):
++    expected = prepared["staticNotebookKitDependency"]
++    assert raw == expected["descriptorValue"] and sha(descriptor_path) == expected["xctestrunSHA256"]
++    assert target.get("BlueprintName") == "NotebookKitTests" and target.get("ProductModuleName") == "NotebookKitTests"
++    assert not target.get("IsUITestBundle", False) and target["TestHostPath"].endswith("/Xcode/Agents/xctest")
++    metadata_path = products / "Debug-iphonesimulator/NotebookKit"
++    assert not metadata_path.exists(), "This qualification is only for the observed absent bookkeeping entry"
++    proof_path = Path(expected["proofPath"])
++    assert sha(proof_path) == expected["proofSHA256"]
++    proof = json.loads(proof_path.read_text())
++    object_path = products / "Debug-iphonesimulator/NotebookKit.o"
++    assert str(executable) == proof["binary"]["path"] and str(object_path) == proof["object"]["path"]
++    for path, record in [(executable, proof["binary"]), (object_path, proof["object"])]:
++        bounded_timeout(deadline, 1, reserve=17)
++        assert path.is_file() and not path.is_symlink()
++        assert path.stat().st_size == record["bytes"] and sha(path) == record["sha256"]
++    records = {row["label"]: row for row in proof["probes"]}
++    assert all(row["returncode"] == 0 for row in records.values())
++    for label in ["objectArchitectures", "testBinaryArchitectures"]:
++        assert set(records[label]["stdout"].split()) == {"arm64", "x86_64"}
++    headers = [line for line in records["objectMachOHeader"]["stdout"].splitlines() if line.startswith("MH_MAGIC_64")]
++    assert len(headers) == 2 and all("OBJECT" in line.split() for line in headers)
++    loads = [line.strip().split()[0] for line in records["testBinaryDynamicLoads"]["stdout"].splitlines() if line.startswith("\t")]
++    assert loads and not any("NotebookKit" in load for load in loads), "A missing dynamic NotebookKit dependency is never accepted"
++    symbols = records["testBinaryDefinedSymbols"]
++    assert symbols["productionNotebookKitDefinedSymbolCount"] > 0 and symbols["productionExamples"]
++    assert all("$s11NotebookKit" in line and " U " not in line for line in symbols["productionExamples"])
++    links = proof["linkFileLists"]
++    assert len(links) == 2 and {Path(row["path"]).parent.name for row in links} == {"arm64", "x86_64"}
++    for row in links:
++        path = Path(row["path"])
++        assert Path(cache["derived"]) in path.parents and sha(path) == row["sha256"]
++        assert str(object_path) in shlex.split(path.read_text())
++    return {"descriptorValue": raw, "metadataPath": str(metadata_path), "metadataPathExists": False,
++            "testTargetLinkage": "NotebookKit.o linked directly as MH_OBJECT into this non-UI test bundle",
++            "shippingLibraryDeclaration": "dynamic unchanged", "objectPath": str(object_path),
++            "objectSHA256": proof["object"]["sha256"], "testExecutableSHA256": proof["binary"]["sha256"],
++            "proofSHA256": expected["proofSHA256"], "xctestrunUnchanged": True}
++
+ def descriptor(products):
+     matches = []
+     for path in products.glob("*.xctestrun"):
+@@ -347,11 +386,16 @@
+     executable = bundle / info["CFBundleExecutable"]
+     archs = probe("test-bundle-architecture", ["/usr/bin/xcrun", "lipo", "-archs", str(executable)], 15, reserve=17).split()
+     assert "arm64" in archs, "Actual iOS test bundle lacks arm64"
+-    dependencies = [str(resolve(v, host)) for v in target.get("DependentProductPaths", [])]
++    dependencies, static_metadata = [], []
++    for value in target.get("DependentProductPaths", []):
++        if value == prepared["staticNotebookKitDependency"]["descriptorValue"]:
++            static_metadata.append(static_notebookkit_metadata(value, path, target, products, executable))
++        else:
++            dependencies.append(str(resolve(value, host)))
+     assert not target.get("OnlyTestIdentifiers") and not target.get("SkipTestIdentifiers"), "Generated descriptor already filters required cases"
+     return {"xctestrun": {"path": str(path), "sha256": sha(path), "bytes": path.stat().st_size},
+             "testBundle": str(bundle), "testHost": str(host) if host else None, "architectures": archs,
+-            "dependentProducts": dependencies, "actualTargets": targets, "selectedTarget": target}
++            "dependentProducts": dependencies, "staticLinkedTargetMetadata": static_metadata, "actualTargets": targets, "selectedTarget": target}
+ 
+ def app_products_verify():
+     old = root / "recovery-3ffe18bd/ios-bft-01"; bad = []
+@@ -384,14 +428,29 @@
+     result["resourceFit"] = current_fit("PRE-ENTRY-RESOURCES")
+     cache = observed_cache()
+     package_lock = Path("/Users/m1/.local/state/mac-storage/locks") / cache["workspace_lock_key"]
+-    probe_lock = hold(package_lock); release(probe_lock)
++    probe_lock = hold(package_lock)
++    if mode != "bft" or not prepared.get("completedBuildReuse"): release(probe_lock)
+     result["cachePlan"] = cache
+     assert not (ev / "result.xcresult").exists()
+     write("PREFLIGHT.json", result)
+     if mode == "bft":
+-        copy_pins()
+-        current_fit("PRE-BUILD-RESOURCES")
+-        build, _ = monitored("BUILD", phase["command"], phase["commandLimitSeconds"])
++        reuse = prepared.get("completedBuildReuse")
++        assert reuse is not None, "This continuation cannot compile or copy caches"
++        built = Path(reuse["evidenceRoot"])
++        assert built != ev and reuse["sourceSHA"] == prepared["sourceSHA"]
++        for name, digest in reuse["receiptSHA256"].items():
++            assert sha(built / name) == digest
++        prior_result = json.loads((built / "RESULT.json").read_text())
++        prior_closure = json.loads((built / "PHYSICAL-CLOSURE.json").read_text())
++        build = json.loads((built / "BUILD-RESULT.json").read_text())
++        assert prior_result["sourceSHA"] == prepared["sourceSHA"] and prior_result["cachePlan"] == cache
++        assert prior_result["outcome"] == "FAILED" and prior_result["error"] == "Descriptor product missing: " + str(Path(cache["derived"]) / "Build/Products/Debug-iphonesimulator/NotebookKit")
++        assert not prior_result["sourceMismatchesAfter"] and not prior_result["appProductMismatchesAfter"]
++        assert prior_closure["physicalClosureConfirmed"] is True and prior_closure["sourceSHA"] == prepared["sourceSHA"]
++        assert build["exitCode"] == 0 and build["stopReason"] is None and build["command"] == reuse["buildCommand"]
++        assert sha(built / "BUILD.log") == build["logSHA256"]
++        result.update(compilationReusedFrom=str(built), compilerRanThisPhase=False, priorBuildResultSHA256=reuse["receiptSHA256"]["BUILD-RESULT.json"])
++        write("COMPLETED-COMPILATION-REUSED.json", reuse)
+         result["build"] = {k: v for k, v in build.items() if k != "samples"}
+         assert not source_verify()
+         verify_copied_pins("POST-BUILD-PINS")
