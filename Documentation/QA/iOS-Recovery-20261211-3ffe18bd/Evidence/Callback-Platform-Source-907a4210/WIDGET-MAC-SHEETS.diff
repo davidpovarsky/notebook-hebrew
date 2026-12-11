@@ -1,0 +1,38 @@
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift
+index 5f750d1..9d62014 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift
+@@ -221,9 +221,11 @@ final class WidgetDataTests: XCTestCase {
+         await workspace.takeWidgetTicks()
+         XCTAssertEqual(try read(errands), changed)
+         XCTAssertTrue(WidgetData.ticks.isEmpty)
++        #if os(macOS)
+         workspace.showReportsWaiting()
+         try await until("the alert") { window?.attachedSheet != nil }
+         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }
++        #endif
+     }
+ 
+     /// A to-do whose note was renamed, moved or deleted outside Notebook isn't waited for: dropped, and you're told.
+@@ -234,9 +236,11 @@ final class WidgetDataTests: XCTestCase {
+         try FileManager.default.moveItem(at: errands, to: library.appendingPathComponent("Errands renamed.md"))
+         await workspace.takeWidgetTicks()
+         XCTAssertTrue(WidgetData.ticks.isEmpty, "it waits for a note that's gone")
++        #if os(macOS)
+         workspace.showReportsWaiting()
+         try await until("the alert") { window?.attachedSheet != nil }
+         if let sheet = window?.attachedSheet { window?.endSheet(sheet) }
++        #endif
+     }
+ 
+     /// Unticked in the widget while Notebook writes the tick: the tick is taken back, so the note says what the widget
+@@ -317,7 +321,9 @@ final class WidgetDataTests: XCTestCase {
+         XCTAssertEqual(try read(errands), elsewhere, "ticked twice")
+         XCTAssertTrue(WidgetData.ticks.isEmpty)
+         try await Task.sleep(for: .milliseconds(200))
++        #if os(macOS)
+         XCTAssertNil(window?.attachedSheet, "told about a to-do that was done")
++        #endif
+     }
+ 
+     /// Ticked in the widget and written, a to-do that repeats gets its next one, as in To-dos.
