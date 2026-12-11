@@ -1,0 +1,58 @@
+{
+  "startedAt": "2026-12-11T03:14:12.380521+00:00",
+  "endedAt": "2026-12-11T03:14:15.541223+00:00",
+  "exitCode": 0,
+  "stopReason": null,
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "boot",
+    "43964F76-ABD8-4318-A137-E47DE085AC63"
+  ],
+  "logBytes": 0,
+  "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "samples": [
+    {
+      "at": "2026-12-11T03:14:12.385143+00:00",
+      "freeBytes": 8875204608,
+      "ownedGroupRSSBytes": 3964928,
+      "ownedPIDs": [
+        42368
+      ],
+      "processObservation": {
+        "at": "2026-12-11T03:14:12.398766+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 42368,
+            "ppid": 42300,
+            "pgid": 42368,
+            "rssBytes": 3964928,
+            "elapsed": "00:00",
+            "executable": "/usr/bin/xcrun"
+          }
+        ],
+        "rssBytes": 3964928,
+        "observations": [
+          {
+            "at": "2026-12-11T03:14:12.398701+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 42368,
+                "ppid": 42300,
+                "pgid": 42368,
+                "rssBytes": 3964928,
+                "elapsed": "00:00",
+                "executable": "/usr/bin/xcrun"
+              }
+            ],
+            "rssBytes": 3964928,
+            "pgid": 42368,
+            "attempts": 1
+          }
+        ]
+      }
+    }
+  ]
+}

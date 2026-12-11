@@ -1,0 +1,470 @@
+{
+  "startedAt": "2026-12-11T03:15:04.421792+00:00",
+  "endedAt": "2026-12-11T03:15:35.582481+00:00",
+  "exitCode": 143,
+  "stopReason": "TIMEOUT",
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "spawn",
+    "43964F76-ABD8-4318-A137-E47DE085AC63",
+    "defaults",
+    "write",
+    "-g",
+    "AppleLanguages",
+    "-array",
+    "en"
+  ],
+  "logBytes": 52,
+  "logSHA256": "bbd6bc5ca84311fb1bb93a586062abfca22761192ea289e38f7b866567c4608c",
+  "samples": [
+    {
+      "at": "2026-12-11T03:15:04.522867+00:00",
+      "freeBytes": 8508284928,
+      "ownedGroupRSSBytes": 4194304,
+      "ownedPIDs": [
+        42918
+      ],
+      "processObservation": {
+        "at": "2026-12-11T03:15:04.823849+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 42918,
+            "ppid": 42300,
+            "pgid": 42918,
+            "rssBytes": 4194304,
+            "elapsed": "00:00",
+            "executable": "/usr/bin/xcrun"
+          }
+        ],
+        "rssBytes": 4194304,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:04.823816+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 42918,
+                "ppid": 42300,
+                "pgid": 42918,
+                "rssBytes": 4194304,
+                "elapsed": "00:00",
+                "executable": "/usr/bin/xcrun"
+              }
+            ],
+            "rssBytes": 4194304,
+            "pgid": 42918,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T03:15:08.373610+00:00",
+      "freeBytes": 8445444096,
+      "ownedGroupRSSBytes": 4194304,
+      "ownedPIDs": [
+        42918,
+        42933,
+        42939
+      ],
+      "processObservation": {
+        "at": "2026-12-11T03:15:08.405101+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 42918,
+            "ppid": 42300,
+            "pgid": 42918,
+            "rssBytes": 2375680,
+            "elapsed": "00:04",
+            "executable": "/bin/bash"
+          },
+          {
+            "pid": 42933,
+            "ppid": 42918,
+            "pgid": 42918,
+            "rssBytes": 1687552,
+            "elapsed": "00:03",
+            "executable": "/bin/bash"
+          },
+          {
+            "pid": 42939,
+            "ppid": 42933,
+            "pgid": 42918,
+            "rssBytes": 131072,
+            "elapsed": "00:02",
+            "executable": "head"
+          }
+        ],
+        "rssBytes": 4194304,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:08.403358+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 42918,
+                "ppid": 42300,
+                "pgid": 42918,
+                "rssBytes": 2375680,
+                "elapsed": "00:04",
+                "executable": "/bin/bash"
+              },
+              {
+                "pid": 42933,
+                "ppid": 42918,
+                "pgid": 42918,
+                "rssBytes": 1687552,
+                "elapsed": "00:03",
+                "executable": "/bin/bash"
+              },
+              {
+                "pid": 42939,
+                "ppid": 42933,
+                "pgid": 42918,
+                "rssBytes": 131072,
+                "elapsed": "00:02",
+                "executable": "head"
+              }
+            ],
+            "rssBytes": 4194304,
+            "pgid": 42918,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T03:15:11.598602+00:00",
+      "freeBytes": 8370421760,
+      "ownedGroupRSSBytes": 1687552,
+      "ownedPIDs": [
+        42918
+      ],
+      "processObservation": {
+        "at": "2026-12-11T03:15:11.612649+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 42918,
+            "ppid": 42300,
+            "pgid": 42918,
+            "rssBytes": 1687552,
+            "elapsed": "00:07",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 1687552,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:11.612616+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 42918,
+                "ppid": 42300,
+                "pgid": 42918,
+                "rssBytes": 1687552,
+                "elapsed": "00:07",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 1687552,
+            "pgid": 42918,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T03:15:14.923146+00:00",
+      "freeBytes": 8261017600,
+      "ownedGroupRSSBytes": 8667136,
+      "ownedPIDs": [
+        42918
+      ],
+      "processObservation": {
+        "at": "2026-12-11T03:15:15.253506+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 42918,
+            "ppid": 42300,
+            "pgid": 42918,
+            "rssBytes": 8667136,
+            "elapsed": "00:10",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 8667136,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:15.253430+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 42918,
+                "ppid": 42300,
+                "pgid": 42918,
+                "rssBytes": 8667136,
+                "elapsed": "00:10",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 8667136,
+            "pgid": 42918,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T03:15:18.400073+00:00",
+      "freeBytes": 8178589696,
+      "ownedGroupRSSBytes": 8863744,
+      "ownedPIDs": [
+        42918
+      ],
+      "processObservation": {
+        "at": "2026-12-11T03:15:18.544213+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 42918,
+            "ppid": 42300,
+            "pgid": 42918,
+            "rssBytes": 8863744,
+            "elapsed": "00:14",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 8863744,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:18.544183+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 42918,
+                "ppid": 42300,
+                "pgid": 42918,
+                "rssBytes": 8863744,
+                "elapsed": "00:14",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 8863744,
+            "pgid": 42918,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T03:15:22.008605+00:00",
+      "freeBytes": 8039387136,
+      "ownedGroupRSSBytes": 9388032,
+      "ownedPIDs": [
+        42918
+      ],
+      "processObservation": {
+        "at": "2026-12-11T03:15:22.360422+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 42918,
+            "ppid": 42300,
+            "pgid": 42918,
+            "rssBytes": 9388032,
+            "elapsed": "00:18",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 9388032,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:22.360387+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 42918,
+                "ppid": 42300,
+                "pgid": 42918,
+                "rssBytes": 9388032,
+                "elapsed": "00:18",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 9388032,
+            "pgid": 42918,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T03:15:25.432065+00:00",
+      "freeBytes": 7846076416,
+      "ownedGroupRSSBytes": 9748480,
+      "ownedPIDs": [
+        42918
+      ],
+      "processObservation": {
+        "at": "2026-12-11T03:15:25.553231+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 42918,
+            "ppid": 42300,
+            "pgid": 42918,
+            "rssBytes": 9748480,
+            "elapsed": "00:21",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 9748480,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:25.553192+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 42918,
+                "ppid": 42300,
+                "pgid": 42918,
+                "rssBytes": 9748480,
+                "elapsed": "00:21",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 9748480,
+            "pgid": 42918,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T03:15:28.630619+00:00",
+      "freeBytes": 7715647488,
+      "ownedGroupRSSBytes": 11124736,
+      "ownedPIDs": [
+        42918
+      ],
+      "processObservation": {
+        "at": "2026-12-11T03:15:28.688384+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 42918,
+            "ppid": 42300,
+            "pgid": 42918,
+            "rssBytes": 11124736,
+            "elapsed": "00:24",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 11124736,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:28.683722+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 42918,
+                "ppid": 42300,
+                "pgid": 42918,
+                "rssBytes": 11124736,
+                "elapsed": "00:24",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 11124736,
+            "pgid": 42918,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T03:15:31.832991+00:00",
+      "freeBytes": 7609430016,
+      "ownedGroupRSSBytes": 16220160,
+      "ownedPIDs": [
+        42918
+      ],
+      "processObservation": {
+        "at": "2026-12-11T03:15:32.150155+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 42918,
+            "ppid": 42300,
+            "pgid": 42918,
+            "rssBytes": 16220160,
+            "elapsed": "00:28",
+            "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+          }
+        ],
+        "rssBytes": 16220160,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:32.150126+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 42918,
+                "ppid": 42300,
+                "pgid": 42918,
+                "rssBytes": 16220160,
+                "elapsed": "00:28",
+                "executable": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl"
+              }
+            ],
+            "rssBytes": 16220160,
+            "pgid": 42918,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T03:15:35.337703+00:00",
+      "freeBytes": 7605858304,
+      "ownedGroupRSSBytes": null,
+      "ownedPIDs": null,
+      "processObservation": {
+        "at": "2026-12-11T03:15:35.338378+00:00",
+        "available": false,
+        "rows": null,
+        "rssBytes": null,
+        "observations": [
+          {
+            "at": "2026-12-11T03:15:35.338192+00:00",
+            "available": false,
+            "rows": null,
+            "rssBytes": null,
+            "pgid": 42918,
+            "attempts": 2,
+            "errors": [
+              "OBSERVATION_DEADLINE_EXHAUSTED"
+            ]
+          }
+        ]
+      },
+      "termination": {
+        "at": "2026-12-11T03:15:35.582284+00:00",
+        "exitCode": 143,
+        "terminalObserved": true,
+        "actions": [
+          {
+            "signal": "SIGTERM",
+            "dispatched": true
+          }
+        ]
+      }
+    }
+  ]
+}
