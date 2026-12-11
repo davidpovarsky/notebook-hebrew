@@ -22,7 +22,10 @@ enum TestRun {
     /// Waits until the file watchers made so far are watching. They start a moment after the locations have been read,
     /// which on a busy Mac can be a while, and a change made before then is never told about.
     static func watching() async {
+        // iOS registers its file presenters synchronously in FileWatcher.init.
+        #if os(macOS)
         await withCheckedContinuation { done in FileWatcher.whenWatching { done.resume() } }
+        #endif
     }
 
     /// Waits while `condition` holds, at most `patience`; the test then checks what it waited for.
