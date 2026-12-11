@@ -1,0 +1,224 @@
+{
+  "outcome": "PASS",
+  "startedAt": "2026-12-11T20:36:54.292552+00:00",
+  "controllerPID": 33853,
+  "controllerPGID": 33853,
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "phase": "mac2-original-qa-control-stage-01",
+  "authority": "root standing tiny metadata binding/staging after293ed/5b4d; conditional build remains separate",
+  "wholeSeconds": 60,
+  "activeSeconds": 40,
+  "closureSeconds": 20,
+  "newBudgetBytes": 16777216,
+  "RAMBudgetBytes": 268435456,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ],
+      "pid": 33854,
+      "pgid": 33854,
+      "exitCode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ],
+      "pid": 33855,
+      "pgid": 33855,
+      "exitCode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ],
+      "pid": 33856,
+      "pgid": 33856,
+      "exitCode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swiftc"
+      ],
+      "pid": 33857,
+      "pgid": 33857,
+      "exitCode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ],
+      "pid": 33858,
+      "pgid": 33858,
+      "exitCode": 1
+    },
+    {
+      "argv": [
+        "/bin/df",
+        "-k",
+        "/System/Volumes/Data"
+      ],
+      "pid": 33860,
+      "pgid": 33860,
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "pid": 33861,
+      "pgid": 33861,
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "pid": 33862,
+      "pgid": 33862,
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pid": 33863,
+      "pgid": 33863,
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pid": 33864,
+      "pgid": 33864,
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "pid": 33865,
+      "pgid": 33865,
+      "exitCode": 0
+    }
+  ],
+  "buildInvoked": false,
+  "appLaunched": false,
+  "automaticSuccessor": false,
+  "budgetsReleased": false,
+  "lockPaths": [
+    "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock",
+    "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock"
+  ],
+  "census": {
+    "xcodebuild": [],
+    "swift-frontend": [],
+    "clang": [],
+    "swiftc": [],
+    "xctest": []
+  },
+  "freshResources": {
+    "freeBytes": 10912337920,
+    "requiredBytes": 6996099072,
+    "OSDiskBytes": 6442450944,
+    "ordinaryNewBytes": 536870912,
+    "peerFutureNewBytes": 0,
+    "memoryFreePercent": 60,
+    "availableRAMBytes": 10307921510,
+    "requiredRAMBytes": 3489660928,
+    "OSRAMBytes": 2684354560,
+    "ordinaryRAMBytes": 536870912,
+    "peerRAMBytes": 0,
+    "pressure": 1,
+    "peerReturn": "AA exact24 FULLbecffaef, pending4 not entered as latest authentic coordinator message"
+  },
+  "staged": [
+    {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-mac-qa-build-01/mac_qa_build_1102.py",
+      "sha256": "5bcaa451a0b74cb71789cad488fc7d7143c8e7224f6a63222e96d7f019dc013b",
+      "bytes": 17560,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0644"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-mac-qa-build-01/mac_qa_launcher.py",
+      "sha256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
+      "bytes": 2012,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0644"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-mac-qa-build-01/finite_observer.py",
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+      "bytes": 8311,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0644"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-mac-qa-build-01/PLAN.mac-qa.actual.json",
+      "sha256": "c4c173a2dfb2a597f38b0cdfda88e294af34524f561c5d1768cfc84a79a2fa14",
+      "bytes": 6628,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0644"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-mac-qa-build-01/ADMISSION.mac-qa.example.json",
+      "sha256": "161173d050f04b2d74af1d9d7d4ac2bccbab2f0044a1baf83c65c4435942568b",
+      "bytes": 367,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0644"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-mac-qa-build-01/ASC-1102-OBSERVATION.json",
+      "sha256": "d3679fab8ce1dbf843b847a45919777046e1547594edaff4fd927c59ae19a213",
+      "bytes": 159,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0644"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-mac-qa-build-01/BINDING.json",
+      "sha256": "aab7ac461222196f3a4e035450ed6d752be5887ebbe7d5c94a6902ef3f982ca0",
+      "bytes": 1713,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0644"
+    }
+  ],
+  "appBuildEvidenceDirectory": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01",
+  "controlDirectory": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-mac-qa-build-01",
+  "payloadBytes": 36750,
+  "sourceReceiptHashesUnchanged": true,
+  "endedAt": "2026-12-11T20:36:54.785566+00:00",
+  "elapsedSeconds": 0.493169209
+}
