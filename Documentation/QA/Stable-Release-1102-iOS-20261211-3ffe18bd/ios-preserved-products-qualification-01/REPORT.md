@@ -1,0 +1,7 @@
+# Historical iOS product qualification — actual capacity refusal
+
+The one authorized read-only phase on Mac1 refused at 2026-12-11 20:45:23 UTC before reading the two products or checking their signatures. The unchanged helper6b57 RAM guard saw45% of16GiB free (a rounded7,730,941,132.8-byte estimate), below7,784,628,224 bytes required by this phase, Inspector04, ordinary scope and the current OS reserve. Free disk was4,242,825,216 bytes; the joined requirement was8,069,840,896 bytes. The RAM assertion fired first; disk also did not fit.
+
+RESULTcb1647 and FULL0ca2 are retained exactly. All recorded child identities were absent twice; providerjob_6e5fb18199e2 naturally exited1 at20:45:24.128076. Root accepted the resource handback. Evidence occupied61,440 allocated bytes on Mac1; no donor/product/source mutation, app launch, code signing, tests or automatic retry occurred.
+
+The source preparation retains the exact original172-file app and8-file UI runner manifests, custody700efd52 and original physical1c50. The validator maps only their base paths to the recorded preserved copies, retains the original file-size/SHA-256/symlink comparisons and uses the original strict read-only signature verification. Those prepared checks did not run past admission in this attempt. Existence observed earlier is not promoted to current byte/signature custody; the iOS callback prerequisite remains open. This is a capacity refusal, not an application or test failure.
