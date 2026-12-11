@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_b07cae3da0c5",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796982839.6889565,
+    "started_at": "2026-12-11T09:53:59.740032+00:00",
+    "finished_at": "2026-12-11T10:07:31.433824+00:00",
+    "duration_s": 811.69,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 3600,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"DISPATCHING_ORIGINAL_CONTROLLER\", \"controllerPID\": 83896, \"controllerPGID\": 83895, \"at\": \"2026-12-11T09:54:00.234819+00:00\", \"admissionSHA256\": \"38a3125bd809f209d5609062141a04d5856cadba2e5ecc5e5d70e35a027238ef\", \"planSHA256\": \"ed1539e908e4b984e66f3fc24ebb36f2f32a6b37a828c90bd24f38b8477cf819\", \"maximumControllerDeadline\": \"2026-12-11T10:54:00.234819+00:00\", \"relevantProcesses\": [{\"pid\": 519, \"executable\": \"/Users/m1/builds/notebook-connection-icloud-20261206/mac2-native-isolated-qa-0606/Notebook Native QA 0606.app/Contents/MacOS/Notebook\"}, {\"pid\": 82673, \"executable\": \"/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild\"}]}\n{\"startedAt\": \"2026-12-11T09:54:00.301336+00:00\", \"sourceSHA\": \"f0b1de974750e5430bdfc747a3568e60aaba4f57\", \"seed\": 202612100402, \"status\": \"VERIFIED_200_MAC_RECOVERY_CYCLES\", \"controllerPID\": 83896, \"physicalScopeClosure\": {\"startedAt\": \"2026-12-11T10:07:28.958359+00:00\", \"launchWasIssued\": true, \"rediscoveries\": [{\"at\": \"2026-12-11T10:07:29.081533+00:00\", \"apps\": [{\"pid\": 12668, \"ppid\": 1, \"rssBytes\": 181977088, \"args\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app/Contents/MacOS/Notebook -NotebookLibrary /Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-recovery-03-5f215a58/library -NotebookDemo NO -NotebookDemoExport NO -AppleLanguages (he) -AppleLocale he_IL -debugCommandFile /Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-recovery-200-06/commands.txt\"}]}], \"normalRequests\": [{\"pid\": 12668, \"closed\": true}], \"physicalChecks\": [{\"at\": \"2026-12-11T10:07:30.039123+00:00\", \"exactScope\": [], \"knownPIDsStillPresent\": [], \"priorPIDsNowOutsideOwnedScope\": []}, {\"at\": \"2026-12-11T10:07:30.718976+00:00\", \"exactScope\": [], \"knownPIDsStillPresent\": [], \"priorPIDsNowOutsideOwnedScope\": []}], \"physicallyClosed\": true, \"endedAt\": \"2026-12-11T10:07:31.294109+00:00\"}, \"normalFinalClosure\": true, \"endedAt\": \"2026-12-11T10:07:31.294357+00:00\", \"elapsedSeconds\": 810.994898125, \"completedCycles\": 200, \"counts\": {\"cyclesVerified\": 200, \"normalClosures\": 180, \"forcedPostReadbackClosures\": 20, \"backgroundVerified\": 200, \"foregroundVerified\": 200, \"orientationSkipped\": 200, \"actionsSelected\": 1400, \"actionsDispatched\": 1200, \"actionsVerified\": 1200, \"actionsSkipped\": 200, \"actionsUnhittable\": 0, \"failedDispatches\": 0, \"verificationFailures\": 0, \"actionsFailed\": 0}, \"observedAppPIDs\": [285, 558, 801, 999, 1215, 1295, 1390, 1460, 1582, 1755, 1919, 2056, 2139, 2205, 2270, 2339, 2404, 2468, 2536, 2618, 2742, 2852, 2915, 2980, 3042, 3100, 3166, 3299, 3396, 3479, 3577, 3714, 3833, 3904, 4005, 4196, 4394, 4511, 4669, 4822, 4967, 5131, 5272, 5427, 5571, 5737, 5894, 6053, 6263, 6475, 6712, 6913, 7110, 7288, 7462, 7624, 7801, 7965, 8137, 8311, 8497, 8665, 8829, 9020, 9197, 9374, 9549, 9750, 9938, 10135, 10332, 10530, 10622, 10716, 10821, 10944, 11112, 11294, 11458, 11661, 11738, 11829, 11895, 11971, 12038, 12107, 12257, 12403, 12497, 12668, 83928, 84020, 84118, 84297, 84487, 84684, 84771, 84831, 84890, 84988, 85086, 85423, 85525, 85690, 85854, 86004, 86177, 86328, 86486, 86652, 86834, 87014, 87217, 87402, 87589, 87774, 87975, 88184, 88353, 88538, 88719, 88927, 89142, 89344, 89563, 89771, 89985, 90270, 90480, 90706, 90964, 91047, 91110, 91172, 91250, 91319, 91423, 91621, 91810, 91937, 92009, 92096, 92177, 92248, 92319, 92383, 92440, 92511, 92570, 92666, 92733, 92794, 92864, 92926, 92987, 93065, 93119, 93186, 93252, 93381, 93532, 93622, 93712, 93781, 93844, 93945, 94088, 94192, 94257, 94349, 94544, 94732, 94866, 95035, 95187, 95338, 95481, 95637, 95786, 95934, 96091, 96271, 96431, 96612, 96784, 96952, 97130, 97285, 97466, 97643, 97907, 98161, 98471, 98717, 98892, 99083, 99249, 99412, 99575, 99746, 99929], \"peakObservedCombinedRSSBytes\": 271155200, \"currentPID\": null, \"noLongSoakCredit\": true, \"noSaveBoundaryOrACKFaultCredit\": true, \"orientationPlatformGate\": \"NOT_RUN_IOS\", \"finalFileHashes\": {\"recovery-en.md\": \"a56e126d7cffb1c5b6598e0c9bb4889d060d4c9126f637dfd55bdedd81ee8c14\", \"recovery-he.md\": \"3f571c1f5ad689badc78afe1cb93efd5d01db1e220d0809a9b272d23aa2db918\"}, \"appBinarySHA256After\": \"9c784ffe3b37a40683cd7f5fd0a231e456d5f0a372cbc6bac6cd85c0b4fc1566\", \"fullAppMembersExactAfter\": true}"
+  }
+}

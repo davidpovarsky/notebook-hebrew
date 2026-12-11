@@ -1,0 +1,32 @@
+{
+  "provider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_3697854297c24f0f8d14307562d8b9ef/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_3697854297c24f0f8d14307562d8b9ef/script.py\", line 6, in <module>\n    assert now()<datetime.datetime(2026,12,11,10,17,10,126000,tzinfo=UTC),\"Root start-by expired\"\nAssertionError: Root start-by expired",
+    "duration": 0.08,
+    "returncode": 1,
+    "hub_request_id": "hreq_8e884abc54514889"
+  },
+  "independentNoWriteClosure": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_a0c31fa096f04d0786333e989357cf66/script.py"
+    ],
+    "output": "{\"phase\": \"soak-fixture-1043-01\", \"nativeActions\": 0, \"copyWrites\": 0, \"namespaceExists\": false, \"destinationParentExists\": false, \"checks\": [{\"at\": \"2026-12-11T10:18:00.671219+00:00\", \"returnCode\": 1, \"matchingPIDs\": []}, {\"at\": \"2026-12-11T10:18:02.876414+00:00\", \"returnCode\": 1, \"matchingPIDs\": []}], \"controllerPID\": \"not recorded before first assertion; not invented\", \"noChildSubprocessReachedInRefusedScript\": true}",
+    "duration": 2.33,
+    "returncode": 0
+  },
+  "scope": "Expired before resource/source/destination access; no copy or app. Subsequent independently admitted resource refusal is separate."
+}
