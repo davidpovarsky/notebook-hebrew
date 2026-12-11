@@ -445,7 +445,7 @@ try:
         '--project','NotebookSidebarGestureTests','--profile','macos27.2-gesture-5d1c1ec6',
         '--need-gib',str(join['ownNeedGiB']),'--margin-gib',str(join['foreignMarginGiB']+join['osMarginGiB']),
         '--','/usr/bin/xcodebuild','test-without-building','-xctestrun',str(descriptor),
-        '-destination','platform=macOS,arch=arm64','-parallel-testing-enabled','NO','-test-iterations','1',
+        '-destination','platform=macOS,arch=arm64','-parallel-testing-enabled','NO',
         '-only-testing:NotebookSidebarGestureTests/SidebarCoordinateDriverTests/testOriginalOwnedSidebarCoordinateScroll',
         '-resultBundlePath',str(control/'NativeGesture.xcresult')]
     save('XCTEST-LAUNCH-INTENT.json',{'at':o.now(),'command':command,'source':BUILT_SOURCE,
