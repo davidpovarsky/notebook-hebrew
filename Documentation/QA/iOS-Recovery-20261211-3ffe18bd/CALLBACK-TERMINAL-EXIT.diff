@@ -1,0 +1,38 @@
+--- callback_recovery.py reviewed49ed
++++ callback_recovery.py terminal-exit
+@@ -440,3 +440,5 @@
+                              "controllerPGID": os.getpgrp(), "commandPGIDs": groups,
+                              "deviceUDID": device, "cachePlan": cache, "budgetsReleased": False})
+     print(json.dumps({k: v for k, v in result.items() if k not in ["traceback", "admission"]}))
++
++sys.exit(0 if result.get("outcome") == "PASS" else 1)
+
+--- callback_launcher reviewed11497
++++ callback_launcher terminal-exit
+@@ -1,14 +1,14 @@
+ from pathlib import Path
+-import os,json,hashlib,subprocess,datetime,time,socket
++import os,json,hashlib,subprocess,datetime,time,socket,sys
+ mode="ROOT_FILL_CALLBACK_MODE"
+ admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"
+ assert mode in ("bft","native")
+ stage=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v2-executable")
+ source=stage/"callback_recovery.py"
+ plan_path=stage/("PLAN.callback-"+mode+".execution.json")
+-expected_plans={"bft":"392b27da45a2056b652b114016e63a6b7eaa28da2d73104d2d873d6583e11f78","native":"5e18cd1e6860301144d9ff8a6edc258bb5c15a45f3ac2945c1e6486eaace0040"}
++expected_plans={"bft":"8eff4ef163202a9055ad7203bbefc3f8c1d8e574ac18f231d02b6edf7a9c7767","native":"4bed3539ad0fe495051f9afdaaca5676845066e167b979919e4f5f5724135a16"}
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-assert hashlib.sha256(source.read_bytes()).hexdigest()=="49ed233c109777a05ae5c9b50edf11268ffd57acf2db6fac3ab1cc57375e26d3"
++assert hashlib.sha256(source.read_bytes()).hexdigest()=="3c3452f54eb55af904cc25649eb6b6a52cc950bfb92f268e875321efee36cd61"
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
+ plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
+ assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
+@@ -47,3 +47,8 @@
+         terminal={"state":"HANDOFF_REQUIRED_WRAPPER_TIMEOUT","exitCode":child.poll()}
+ terminal.update(wrapperPID=child.pid,wrapperPGID=child.pid,endedAt=now(),elapsedSeconds=time.monotonic()-started,budgetsReleased=False,requiresExternalPhysicalClosure=True)
+ write("LAUNCH-RESULT.json",terminal);print(json.dumps(terminal),flush=True)
++
++if terminal["state"] == "WRAPPER_TERMINAL":
++    code = terminal["exitCode"]
++    sys.exit(code if code >= 0 else 128 - code)
++sys.exit(124)
