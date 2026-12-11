@@ -1,0 +1,137 @@
+{
+  "acceptance": {
+    "catalogChangedDestinationWithoutAppBuild": "NOT_RUN",
+    "genuineICloudPublication": "BLOCKED_CURRENT_MAC1_SIGNIN_PREREQUISITE",
+    "iPhoneIPadInstallation": "NOT_RUN",
+    "physicalS11": "NOT_CLAIMED",
+    "syncRuntimeACK": "NOT_CLAIMED"
+  },
+  "at": "2026-12-11T09:54:43.390386+00:00",
+  "catalog": {
+    "changed": false,
+    "existingOptionalICloudURLAndFallbackSupported": true,
+    "genuineICloudURLs": 0,
+    "sha256": "fb0b49bd9fb259f96ea388c83d4143fcc8aa202027ead28b7edf2e12cf90ab98"
+  },
+  "evidence": [
+    {
+      "bytes": 3117,
+      "name": "PUBLIC-READBACK.json",
+      "sha256": "9c087c65b3bd0a5bc6ecaf4f83c6b65e4d7a788f6c5683cb0e3aae161f5ac07b",
+      "source": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/shortcut-catalogue-1101/PUBLIC-READBACK.json"
+    },
+    {
+      "bytes": 925,
+      "name": "PRODUCTION-IDENTITY.json",
+      "sha256": "86bf86cd566f53924d923a449291b460390d2da718d9c04d6df659bd471b919e",
+      "source": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/shortcut-catalogue-1101/share-observation-01/PRODUCTION-IDENTITY.json"
+    },
+    {
+      "bytes": 1196,
+      "name": "SHARE-TERMINAL.json",
+      "sha256": "8f5f7748e36a5830ef7b42f1880b1efae724ccb2127628224c0b704bb7a80f23",
+      "source": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/shortcut-catalogue-1101/share-observation-02/SHARE-TERMINAL.json"
+    },
+    {
+      "bytes": 10521,
+      "name": "PHYSICAL-CLOSURE.json",
+      "sha256": "eff43d648227e38ff71e28c34256751f49eea0d7bf4a5392b5e19dfbe5d66294",
+      "source": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/shortcut-catalogue-1101/share-observation-02/PHYSICAL-CLOSURE.json"
+    },
+    {
+      "bytes": 267,
+      "name": "OBSERVATION-01-FAILURE.json",
+      "sha256": "6477e6032703b4e567cdcd07d76488792102546730283b7d6b0864a20f87d432",
+      "source": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/shortcut-catalogue-1101/share-observation-01/OBSERVE-FAILURE.json"
+    },
+    {
+      "bytes": 3502,
+      "name": "OBSERVATION-01-CLOSURE.json",
+      "sha256": "5345cf90e011ccded5047d7dd45756f707ad4c406e478291e7862f75c701d7ff",
+      "source": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/shortcut-catalogue-1101/share-observation-01/PHYSICAL-CLOSURE.json"
+    },
+    {
+      "bytes": 1880,
+      "name": "MIRROR-01.json",
+      "sha256": "d0612f4e65a954e21812654677875a4b0660ad5c75e31989dd87ce96aeff892f",
+      "source": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/shortcut-catalogue-1101/share-observation-01/MIRROR.json"
+    },
+    {
+      "bytes": 4806,
+      "name": "MIRROR-02.json",
+      "sha256": "363abb1de14438c9c4e69357f53d477dbc5fb5f7ab21e7d23ba267919e04bc59",
+      "source": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/shortcut-catalogue-1101/share-observation-02/MIRROR.json"
+    }
+  ],
+  "nativeSharing": {
+    "appIntentInvocations": 0,
+    "clipboardChanged": false,
+    "closed": true,
+    "closurePGCount": 22,
+    "closurePIDCount": 22,
+    "closureUTC": "2026-12-11T09:51:22.638203+00:00",
+    "copyICloudLinkInvocations": 1,
+    "deadlineUTC": "2026-12-11T09:51:22.585937+00:00",
+    "entryUTC": "2026-12-11T09:48:22.586212+00:00",
+    "exactProductionSync172AndResume4Retained": true,
+    "foreignWindowsUntouched": true,
+    "lastUIActionUTC": "2026-12-11T09:51:09.195148+00:00",
+    "ordinaryShareConfirmations": 1,
+    "ownedAlertDismissed": true,
+    "phase": "production-shortcut-icloud-share-observation-02",
+    "publicURLs": 0,
+    "readOnlyClosureSampleAfterDeadlineSeconds": 0.052266,
+    "result": "CURRENT_ICLOUD_SIGN_IN_REQUIRED",
+    "resumeShares": 0,
+    "screenshot": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/shortcut-catalogue-1101/share-observation-02/SHARE-TERMINAL.png",
+      "sha256": "2a001f235f6a6c356747a5db1fc6f35e72fd1d6be5812d9daf8a739891f249c4"
+    },
+    "shareButtonInvocations": 1,
+    "signinInvocations": 0,
+    "workflowInvocations": 0
+  },
+  "nextAction": "Obtain two original workflow iCloud links from an already signed-in iPhone/iPad; qualify returned identity and graph, then coordinate only two catalog iCloudURL fields without rebuilding the app.",
+  "publicDownloads": {
+    "authentication": "none",
+    "certificateAndHostnameVerified": true,
+    "checkedAt": "2026-12-11T09:35:28Z",
+    "requests": 3,
+    "status": "PASS"
+  },
+  "relatedTasks": [
+    "1220994928125428",
+    "1220994928146852",
+    "1221127934575617"
+  ],
+  "release": {
+    "build": "2026121101",
+    "productMergeSHA": "36f7b9c78aeba6bd0b598cdb0f52c04840bb3cb8",
+    "sourceSHA": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9",
+    "version": "1.5.2"
+  },
+  "schemaVersion": 1,
+  "sourceBindings": [
+    {
+      "bytes": 9562,
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NotebookShortcutDistribution.swift",
+      "sha256": "f9a2ff2427f23dddcc2abd7d1b9eff08fcd4e7b416592c17ca8f41ea02039147"
+    },
+    {
+      "bytes": 33460,
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift",
+      "sha256": "c1603db217e7b4df3c4218eb0e2c80fd2d3c8c84cf9ddd1933b0241994ddf3b8"
+    },
+    {
+      "bytes": 28754,
+      "path": "Notebook/HostBindings.swift",
+      "sha256": "b92b21e502db5c55da57d8a4b661d507c19113ff3688f82ad7b8bc9133d72b58"
+    },
+    {
+      "bytes": 927,
+      "path": "Tools/Shortcuts/distribution.json",
+      "sha256": "fb0b49bd9fb259f96ea388c83d4143fcc8aa202027ead28b7edf2e12cf90ab98"
+    }
+  ],
+  "task": "1221117167899861"
+}
