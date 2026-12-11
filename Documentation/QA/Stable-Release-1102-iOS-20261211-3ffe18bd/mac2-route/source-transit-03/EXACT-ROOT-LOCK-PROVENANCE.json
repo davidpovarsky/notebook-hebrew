@@ -1,0 +1,19 @@
+{
+  "sourceEnvelopePath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-private-cache-completion-01/REMOTE-ENVELOPE.actual.py",
+  "sourceEnvelopeSHA256": "78462b1c8458a87ad33805635fd78363d4a3575cebab11cadd9309e3f263dcab",
+  "sourceCreation": "Original root envelope asserts uid0; line69 opens TRANSPORT/operation.lock with xb and never chowns that lock. Only directories/control files are chowned501:20.",
+  "identityReceiptSHA256": "adea607ef886213aa1df21a9241ad64a8161c6f50ee30e116c583ba7ae940b1b",
+  "expectedIdentity": {
+    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/transport-private-cache-completion-01/operation.lock",
+    "uid": 0,
+    "gid": 20,
+    "mode": 420,
+    "nlink": 1,
+    "device": 16777232,
+    "inode": 149466680,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "change": "Only this exact existing historical lock uses its proved0:20/0644/dev/inode identity. Acquisition rb+shared/nonblocking and closure rb+exclusive/nonblocking remain unchanged. Every other source/control/workspace/package lock retains its original owner guard.",
+  "noLockOrPermissionMutation": true
+}

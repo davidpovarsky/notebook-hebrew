@@ -1,0 +1,171 @@
+{
+  "outcome": "FAILED",
+  "role": "export",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "startedAt": "2026-12-11T19:50:07.981198+00:00",
+  "controllerPID": 90826,
+  "controllerPGID": 90825,
+  "groups": [
+    {
+      "pid": 90827,
+      "pgid": 90827,
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ]
+    },
+    {
+      "pid": 90830,
+      "pgid": 90830,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ]
+    },
+    {
+      "pid": 90831,
+      "pgid": 90831,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ]
+    },
+    {
+      "pid": 90832,
+      "pgid": 90832,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ]
+    },
+    {
+      "pid": 90833,
+      "pgid": 90833,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ]
+    },
+    {
+      "pid": 90834,
+      "pgid": 90834,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "pid": 90827,
+      "pgid": 90827,
+      "exit": 0,
+      "stdout": "Aqua\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pid": 90830,
+      "pgid": 90830,
+      "exit": 0,
+      "stdout": "17179869184\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ],
+      "pid": 90831,
+      "pgid": 90831,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ],
+      "pid": 90832,
+      "pgid": 90832,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ],
+      "pid": 90833,
+      "pgid": 90833,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ],
+      "pid": 90834,
+      "pgid": 90834,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "absoluteDeadlineUTC": "2026-12-11T19:52:03.877579+00:00",
+  "noBuildOrAppOrResolve": true,
+  "automaticRetry": false,
+  "physicalClosureRequired": true,
+  "budgetsReleased": false,
+  "entryResources": {
+    "at": "2026-12-11T19:50:08.213156+00:00",
+    "freeDiskBytes": 7027322880,
+    "memory": {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 44%\n",
+      "sysctl": "vm.swapusage: total = 5632.00M  used = 4318.69M  free = 1313.31M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "at": "2026-12-11T19:50:07.993843+00:00",
+      "available": true,
+      "freePercent": 44,
+      "pressure": 1,
+      "swapUsedMiB": 4318.69,
+      "memoryCapacityIsRoundedEstimate": true
+    },
+    "physicalRAMBytes": 17179869184,
+    "requiredDiskBytes": 5184159744,
+    "requiredRAMBytes": 4966055936,
+    "joinedProducerCensus": {}
+  },
+  "leases": [],
+  "error": "AssertionError: ('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/transport-private-cache-completion-01/operation.lock', 0, 20)",
+  "partialMustBeReconciledBeforeAnyNewAttempt": true,
+  "endedAt": "2026-12-11T19:50:08.471049+00:00",
+  "elapsedSeconds": 0.490517334,
+  "lockPaths": [
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/transit-mac2-export-02/evidence/source-stage-01/operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/bba6792006962f1e03fb4d80.workspace.lock",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/operation.lock"
+  ],
+  "selfPeakRSSBytes": 18432000,
+  "freeBytesAfter": 7027249152
+}

@@ -1,0 +1,177 @@
+{
+  "outcome": "FAILED",
+  "role": "import",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "startedAt": "2026-12-11T19:50:05.729080+00:00",
+  "controllerPID": 26792,
+  "controllerPGID": 26791,
+  "groups": [
+    {
+      "pid": 26794,
+      "pgid": 26794,
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ]
+    },
+    {
+      "pid": 26798,
+      "pgid": 26798,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ]
+    },
+    {
+      "pid": 26799,
+      "pgid": 26799,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ]
+    },
+    {
+      "pid": 26800,
+      "pgid": 26800,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ]
+    },
+    {
+      "pid": 26801,
+      "pgid": 26801,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ]
+    },
+    {
+      "pid": 26802,
+      "pgid": 26802,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "pid": 26794,
+      "pgid": 26794,
+      "exit": 0,
+      "stdout": "Aqua\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pid": 26798,
+      "pgid": 26798,
+      "exit": 0,
+      "stdout": "17179869184\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ],
+      "pid": 26799,
+      "pgid": 26799,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ],
+      "pid": 26800,
+      "pgid": 26800,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ],
+      "pid": 26801,
+      "pgid": 26801,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ],
+      "pid": 26802,
+      "pgid": 26802,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "absoluteDeadlineUTC": "2026-12-11T19:52:03.877579+00:00",
+  "noBuildOrAppOrResolve": true,
+  "automaticRetry": false,
+  "physicalClosureRequired": true,
+  "budgetsReleased": false,
+  "entryResources": {
+    "at": "2026-12-11T19:50:05.902666+00:00",
+    "freeDiskBytes": 10883330048,
+    "memory": {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 62%\n",
+      "sysctl": "vm.swapusage: total = 2048.00M  used = 1276.25M  free = 771.75M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "at": "2026-12-11T19:50:05.740971+00:00",
+      "available": true,
+      "freePercent": 62,
+      "pressure": 1,
+      "swapUsedMiB": 1276.25,
+      "memoryCapacityIsRoundedEstimate": true
+    },
+    "physicalRAMBytes": 17179869184,
+    "requiredDiskBytes": 5368709120,
+    "requiredRAMBytes": 3758096384,
+    "joinedProducerCensus": {}
+  },
+  "cacheLeases": [
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/411a88806ba1be976c3f73aa.json",
+      "state": "finished",
+      "finished": "2026-12-10T17:39:38.649164+00:00",
+      "pid": 31541
+    }
+  ],
+  "error": "ReadError: empty file",
+  "partialMustBeReconciledBeforeAnyNewAttempt": true,
+  "endedAt": "2026-12-11T19:50:08.652331+00:00",
+  "elapsedSeconds": 2.923846583,
+  "lockPaths": [
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-02/evidence/source-stage-01/operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock"
+  ],
+  "selfPeakRSSBytes": 18137088,
+  "freeBytesAfter": 10883289088
+}
