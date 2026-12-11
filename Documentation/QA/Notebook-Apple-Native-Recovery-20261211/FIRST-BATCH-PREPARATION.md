@@ -1,0 +1,17 @@
+# First real manual175 batch — prepared, not admitted or run
+
+The retained original 175-action QA workflow is the candidate for one actual AppIntent → Notebook rich conversion → durable local storage → ACK phase. Its source graph contains no Save File/ZIP action, and hard stop63 rejects any pendingChanges value other than `[]` before the original Create/Append branches. The isolated QA app independently returns `[]` for importOnly.
+
+The reviewed executable candidate is `RUNNER-REVIEWED.py`, SHA256 `3c13808350eebf433cf005546a1cf561447a8ea28b5926126642f728ee34bacb`; its reviewed plan is `PLAN-REVIEWED.json`, SHA256 `bfc9ac518b7ac23df8b1a27a488fede7475d95a62ca6a53d8af86b05046d74cc`. The runtime plan filename remains `PLAN-02.json`: stage the reviewed plan byte-for-byte under that name. Do not stage an older draft in its place. All earlier drafts and the focused review diff remain preserved.
+
+The original readiness limits are 120 seconds whole, 80 seconds active and 40 seconds closure, with 128 MiB new disk and 1 GiB RAM. The unchanged 60-second native CLI allowance must fit completely at the instant of dispatch. The controller requires a genuinely new QA destination/ledger, nil or missing destination optionals, no redirected roots, an m1-writable output namespace, exact app/artifact identities, native UUID/name/175, importOnly, batchSize1 and automatic=false. It never retries or starts a second batch.
+
+**Native-entry clearance is withheld for a concrete current-artifact custody gap.** The original native copied checkpoint action had the production outer action identifier while its AppIntentDescriptor named QA. Discovery04 resolved the live enum/checkpoint label, but did not capture current raw action contents or prove the current hard stop63 / commit169 parameter bindings. `NATIVE-CUSTODY-GAP.json` preserves the exact historical receipts and the proposed fresh public native Copy qualification. That read must be coordinated by root before a first app write. No Mac source staging or actual dispatch occurred in this preparation.
+
+The first expected result is one committed note out of three, status waitingNext, nextAction nextBatch, epoch1, cursor1 and no active claim. Returned ACK selections are intentionally empty after commit. Reconciliation must use `session.receipts[batchID].items` and `.selection`, verify the source-defined legacy identity, and match the stored immutable envelope to actual CLI output. Genuine Apple native IDs remain independent scope evidence; they are not the generated ledger identity.
+
+An uncertain timeout preserves all source/output/files/state/claims/journals. Independent physical closure and stable locked durable readback come before any successor. No reset, automatic recovery, replay, production shortcut, app SyncNow/Resume control or original outbox operation is permitted by this candidate.
+
+The native raw3 WebArchives and exact PNG/PDF resource comparison may be reused for the one actually selected source. No converter was previously run on those real3 archives; actual import output must be inspected rather than compared against invented expected converter output. The full set of three ACKs, replay/recovery, physical iOS and rendered UI acceptance remain separate open gates.
+
+Raw unified-diff evidence is encoded as JSON text with original byte hashes in this Git delivery, preserving the required blank context lines exactly. The original raw diff files remain unchanged at the GCP preparation path; see `GIT-DIFF-ENCODING.json`.
