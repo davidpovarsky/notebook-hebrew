@@ -45,6 +45,9 @@ extension EditorController {
                 file = url
             case .drawing(let url):
                 file = url
+            case .chipLead(icon: .file):
+                if let target = storage.attribute(.notebookLink, at: range.location, effectiveRange: nil) as? LinkTarget,
+                   case .file(let url) = target.kind { file = url }
             default:
                 break
             }
