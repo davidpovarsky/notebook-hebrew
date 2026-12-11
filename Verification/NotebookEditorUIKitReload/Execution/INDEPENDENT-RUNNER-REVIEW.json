@@ -1,0 +1,88 @@
+{
+  "atUTC": "2026-12-11T18:53:28.703780+00:00",
+  "status": "SOURCE_ACCEPTED_CONDITIONAL_ACTUAL_ORIGINAL_PHASES",
+  "reviewer": "/root/ui_upstream",
+  "originalRunner": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-rich-export-5d1c1ec6/control-01/run_uikit3.py",
+    "sha256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4"
+  },
+  "candidateRunner": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/control-01/run_uikit4.py",
+    "sha256": "9cd49237f6b4e152a43484cc38019c82444d8d8fe5d60b52ee32fe14cabf4d57"
+  },
+  "diffSHA256": "9f21e40163d22c328a9bca8ae3bc8aa39389f6348f06a6492dab0d13a7f85306",
+  "bindingSHA256": "685ef4770f207a17af735ba29142011f84e25d818cc15d7bcf44c47a842d2e99",
+  "inverseExact": true,
+  "originalDefinitions": 30,
+  "unchangedDefinitions": [
+    "utc",
+    "sha",
+    "save",
+    "metadata",
+    "source_snapshot",
+    "location_key",
+    "cache_snapshot",
+    "checkout_snapshot",
+    "ProcBSDInfo",
+    "process_identity",
+    "same_process",
+    "group_exists",
+    "run_owned",
+    "allocation",
+    "original_environment",
+    "read_plan",
+    "prerequisite",
+    "strict_command",
+    "bundle_manifest",
+    "verify_built_host",
+    "case_method",
+    "test_host_admission",
+    "simulator_admission"
+  ],
+  "changedDefinitions": [
+    "capacity",
+    "phase_path",
+    "verify_source",
+    "expected_ledger",
+    "qualify_xcresult",
+    "execute_test",
+    "main"
+  ],
+  "sourceSHA": "8a06f60f4661a7a7842da5087b113ccfc517e667",
+  "fixtureSHA256": "4cfad3a1c83d75966001a1c13d9029290e6aa6fad62cb3c9ef752eceba9b1227",
+  "sourceManifestSHA256": "0915c09009a348cdf3025997e756ebe922458529e0d5e19d8b80d26a713c12e8",
+  "manifestEntries": 436,
+  "delta": {
+    "replaced": 9,
+    "added": 5,
+    "removed": 0
+  },
+  "newMethods": [
+    "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+    "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+    "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+    "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping"
+  ],
+  "preservedMethodsNotSelected": [
+    "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+    "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+    "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+  ],
+  "declarationOrderExactlyMatchesPublishedSource": true,
+  "sourceReview": "Full seven changed definitions and full diff read. Only exact source/owner/phase/count/receipt bindings and truthful declaration concatenation order differ; no set-equivalence relaxation. Original operation/managed graph/pin/custody/signature/resources/foreground and timeout semantics retained. Existing inherited23 definition bodies are byte-identical.",
+  "limits": "Native four cases and fresh source/cache/BFT/device/physical admission remain required. Accepted prior cohorts keep their original scope; no prior runtime pass is promoted to this source.",
+  "originalBounds": {
+    "resolve": 240,
+    "build": 900,
+    "test": 360,
+    "boot": 60,
+    "bootstatus": 180,
+    "extract": 60,
+    "shutdown": 60
+  },
+  "MacActions": false,
+  "newTestsRun": 0,
+  "sourceEditsByReviewer": false
+}
