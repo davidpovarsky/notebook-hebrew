@@ -1,0 +1,934 @@
+{
+  "schema": "notebook-test-platform-source-equivalence/v1",
+  "status": "COMMITTED_TEST_SOURCE_ONLY_RUNTIME_NOT_RUN",
+  "baselineSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "baselineTree": "24c2a523fab5eed1ac574472bd7dd10ba6b8ecd7",
+  "baselineManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "candidateSourceSHA": "edb2179257b477514e4be40f0aa945084aa71105",
+  "candidateTree": "9f85a7b32f6a4cf2d79532ea7d323fa430d0cf5f",
+  "previousTestSourceSHA": "65203cfe2a664382a56fc1b03234ad08fc0a60d4",
+  "candidateManifestSHA256": "0dfd6554ec49fcb6369f438e80452361f8e3ebf3164e4295230df917a83781a2",
+  "inputCount": 710,
+  "changedInputCount": 53,
+  "unchangedInputCount": 657,
+  "notebookKitTestAndSupportInputCount": 105,
+  "unchangedOutsideNotebookKitTestsInputCount": 605,
+  "outsideNotebookKitTestsChanges": [],
+  "modeChanges": [],
+  "missing": [],
+  "callback": {
+    "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotesSyncLiveControlTests.swift",
+    "bytes": 6662,
+    "sha256": "4f0350c9e15055f92d35a1c5ff5b8902af7e3fd6dc01eecc87dc2c195a3a3c13",
+    "gitBlob": "b1b9601045f0f0417469fa5657b5da443fe4f560",
+    "mode": "100644"
+  },
+  "changedFiles": [
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/AppReviewTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/AppReviewTests.swift",
+        "bytes": 9698,
+        "sha256": "8da4a112c16a5963f341ad0bedc04e1166d67106dcab610c96065ca6dfe22857",
+        "gitBlob": "f4577c12e48695827fbd82eb9e3485fdab19cbf7",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/AppReviewTests.swift",
+        "bytes": 9793,
+        "sha256": "3cf18ceda28eb8e62596874d3baa890360c6749422371a0f0422818003f620f7",
+        "gitBlob": "9e3a06ec98d153190439ab75da53a6b61bdfa868",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift",
+        "bytes": 33503,
+        "sha256": "d5f966fb08b16758326067b38f54a58afb56193889b35f93a72f21fd6db953e3",
+        "gitBlob": "fe7cbdfdd0c0f9c1504ae0f0a65cf4d09a2ba87b",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift",
+        "bytes": 33598,
+        "sha256": "0f3f6082c28d80f4f3a2ebae982b5da821c1b70a96616b1a7cae37dd79d9a016",
+        "gitBlob": "b7c3202761e4365f8bc6ce9711a5cb3a1e55c886",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocEditingTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocEditingTests.swift",
+        "bytes": 17821,
+        "sha256": "58c9cdcacc7b12cac12d25f1ffb81f82fad3821db8b5b40bd857197d04650641",
+        "gitBlob": "156e30931c19e28eb716ffa5a3a2c2816f65cfac",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocEditingTests.swift",
+        "bytes": 17863,
+        "sha256": "2deb7b834fec78fc7c955bb723bd4a61ee4bd97450bed12a966fafb25a5e53db",
+        "gitBlob": "e3e343ccf8daf3512c4ec97be08d8b448f6f86d4",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/AskBeforeDeletingTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/AskBeforeDeletingTests.swift",
+        "bytes": 12772,
+        "sha256": "ad2e38ec74a1d6f6279ce0673dec074406ecfec41e7d404c2cf74019b133d1dd",
+        "gitBlob": "a4d6ca6d494ca69b81b8c885e6203976e1110510",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/AskBeforeDeletingTests.swift",
+        "bytes": 12946,
+        "sha256": "f41428dc16ca6e7c4df040451fa56bc09951d45d09271dffe6a52369f770e669",
+        "gitBlob": "09b1bdb54b27c09570540c7de5bae7444b2c30db",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/CaretPlacedTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/CaretPlacedTests.swift",
+        "bytes": 1514,
+        "sha256": "5ffbba6351c398fae578f869caed784a120263beeb34a095fc996dbcafc2e964",
+        "gitBlob": "f2d859d6a55b00f384e28fdd9d0f3c2f03ec18da",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/CaretPlacedTests.swift",
+        "bytes": 1535,
+        "sha256": "9a16225f99bc98e34d91a5ac03a27f0fdce9ef03cdbfc2b58a07fa02ccb6fa7a",
+        "gitBlob": "785d8bfc99623f46d2f00900feb1c0ae6eac9153",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/CodeBlockTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/CodeBlockTests.swift",
+        "bytes": 8270,
+        "sha256": "497112b8ddfe5aa9404ce40825e81fa422a2d6e39db3101e1fc491631ce93786",
+        "gitBlob": "93e7072f62959d7ae50023ae254b2d0be63ac6ef",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/CodeBlockTests.swift",
+        "bytes": 8291,
+        "sha256": "109aa7d7b99ba96a28c804d83a277d999fab035e85fe32699bd03d8b7d1dc517",
+        "gitBlob": "095ce77385ce9999d616fec110bbd9502d296d40",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/CopyFileTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/CopyFileTests.swift",
+        "bytes": 26690,
+        "sha256": "d1dcb73cfe1c099e64ee5771e2593918f45bf58d3e7c3d75da7aa3e3feaa6865",
+        "gitBlob": "f583cd0edb8177299517129a62d8a7072e794656",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/CopyFileTests.swift",
+        "bytes": 26711,
+        "sha256": "0a04792aa0b612d2ae41eb1963100450619156083e0fa16e24379aa48d9fee0d",
+        "gitBlob": "62c554758d0358bb82c0cd24d307a10c29e104d7",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/DragAndDropTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/DragAndDropTests.swift",
+        "bytes": 24735,
+        "sha256": "e8d9a18a7bcbb7b3e4bafc3b28aeb69f13d4703859c55752ad1504cba0cc7820",
+        "gitBlob": "9ab02f3bc0866f28227c72120195def46cef7e88",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/DragAndDropTests.swift",
+        "bytes": 24756,
+        "sha256": "c3b71c3fc14818f8d89d884366124b4c848d5e9547e2adc33cc2df770b2b21de",
+        "gitBlob": "49a59d722b08cf832a6315b9cbeb505236058760",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/DrawingTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/DrawingTests.swift",
+        "bytes": 28981,
+        "sha256": "4979ba85a94dd9dbd3ca59c4ea20bdee5929a9ab502a6189dcd81a1ba5d6b8cd",
+        "gitBlob": "65d326b6139dccf33dd7349b062806ddf01fa259",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/DrawingTests.swift",
+        "bytes": 29060,
+        "sha256": "60b71f31da71b51e85205a0aef3f72370e53e226c5a6276c893cb818b742e619",
+        "gitBlob": "fd01843405e2441a8936faa8e5398f8afd7350f6",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorBehaviorTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorBehaviorTests.swift",
+        "bytes": 36853,
+        "sha256": "d3961cc3de3b2534051aedc098418e6c9c661a8ae100fda4a8db05d4308c4003",
+        "gitBlob": "f4e031b9860082449f3e75b17b29f70afc56db09",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorBehaviorTests.swift",
+        "bytes": 36874,
+        "sha256": "298b41d530288a7f0e291d7aa598cc6617c004816d8bc840f3b4a6fc20acf089",
+        "gitBlob": "907bc945c0be67d7a0cc09688816ca1eabf32527",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorFeatureTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorFeatureTests.swift",
+        "bytes": 8949,
+        "sha256": "d9e95a3cbd062efb4e7b5945b4a405c1fef0c507a2823614d1df9d4c3ceb485c",
+        "gitBlob": "a2c24e02f89881f2a18417c714cb50b3434ee370",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorFeatureTests.swift",
+        "bytes": 9028,
+        "sha256": "6b3b9505011fa0eba562936ff513f140f6d4f947f84cc4544139c0ce8b031a65",
+        "gitBlob": "8b96c550d426bf5a021d691f8c819c1356624958",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift",
+        "bytes": 9757,
+        "sha256": "1adb06acabdeafa2f329fe09f6b1eabf40a72274e7333b36c1637fb87a2fa2c6",
+        "gitBlob": "ff6f535367a4dac39a1d12b0a346ee16a971e094",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift",
+        "bytes": 9778,
+        "sha256": "e78f524c6763cb920cc5111b276dcca84addb542f57be2731d45ca9a65a823b5",
+        "gitBlob": "2b408f6e44926996fffe93faf8bb07629fed5443",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSmoothnessTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSmoothnessTests.swift",
+        "bytes": 11849,
+        "sha256": "3e929e62f27d2f1ebe02eb676cbb81438603da54780f06dd79b72efa29b3a7c9",
+        "gitBlob": "f3115284bf22c25c069318784488c42314907bdb",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSmoothnessTests.swift",
+        "bytes": 11870,
+        "sha256": "e1eceb37bcfae86ea8077cc51e64c4d24f622a67b6d2a654cb22c57fafb464f3",
+        "gitBlob": "4be3e59006d48096da92b84ab96b233dcf631f82",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSnapshotTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSnapshotTests.swift",
+        "bytes": 2917,
+        "sha256": "782d0d942ad6c216039edeb9947a22cf5def64eff5bbdcd28029639620480ed2",
+        "gitBlob": "975252360a7f6c8b5237bc6d8945d817c4c5ca67",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSnapshotTests.swift",
+        "bytes": 2938,
+        "sha256": "b13e6054c95fdef4fb91adf3110a68f3a2bc972a319b7e5ae01ef92bfd49b82a",
+        "gitBlob": "a5eb623e889c8a24498eb3444930a631f2b4a3c3",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EmptyNoteTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EmptyNoteTests.swift",
+        "bytes": 13823,
+        "sha256": "f721ef8c2daefd5862b60552e40a97b60eab2049c7a04d979253cd70e523f6fb",
+        "gitBlob": "cfc4654c2e1d48b0c57078b0eb81ad8f10cdcb35",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/EmptyNoteTests.swift",
+        "bytes": 13844,
+        "sha256": "90d3a7c9e40b03ce412fb51bb301e4408ce21735ab9a6430e2d0fcfa5f030f12",
+        "gitBlob": "a70a9ba35cf9fb2e2faa5dd6b5f821c14f9bf4f0",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileAttributeTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileAttributeTests.swift",
+        "bytes": 3464,
+        "sha256": "61eff1aef0ee3eb1f842761ea5beef114cf1ae45dc7b6f4b464e51ec5bc5d690",
+        "gitBlob": "3d961c9e102500793bab8a1b2ff48f18612194b1",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileAttributeTests.swift",
+        "bytes": 3627,
+        "sha256": "a9e222a0fedb26f7953820841fb1fd0330baf153b626c75db01893a86d2ce2df",
+        "gitBlob": "ce832b7dd15628da2c3dba85511130057e31a502",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift",
+        "bytes": 28104,
+        "sha256": "c7a31973ebae9b744c1356344bde04e00eb9f1c79eeffd4ebf0edb0846f2d9db",
+        "gitBlob": "289fac0954125b9fb98047e242e3f6b6554f9865",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift",
+        "bytes": 28286,
+        "sha256": "7e776908d6970d5fdc64bac57ac0e82ff9afba364023c8bf9d76c70f5ade01f3",
+        "gitBlob": "bd2fca4cff250219dd7f892a68a52200e566f01d",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileOrderTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileOrderTests.swift",
+        "bytes": 21697,
+        "sha256": "5b9a00ca36f170d58254eec581add4336537730d2bfb97e27d726065c57c84d5",
+        "gitBlob": "318b57fad02d73d6b226c415fce3adbb2c88b6dd",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileOrderTests.swift",
+        "bytes": 21850,
+        "sha256": "e2618abfd09b0ed89c8e46b08e4e71d0f962d3f54baf90505a59584ac29a775c",
+        "gitBlob": "17aad73de1f2a11f3d61aae5698f233acd40b6cb",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileUndoTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileUndoTests.swift",
+        "bytes": 18103,
+        "sha256": "bc4f90a3fa667f388645ba40ec3da78d7740b5f954aca37bb7cedaad952771c4",
+        "gitBlob": "bfc331d7c112ce31b1a1aa4bd11e5873fe32554c",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileUndoTests.swift",
+        "bytes": 18124,
+        "sha256": "b90b5f07e937f291b4a9dd3f1607b3b620b7e689cb260572bd6ee0b3f29a476f",
+        "gitBlob": "5eef929ddf627b830bf22f4de0c1c3afffaaa278",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/FolderIconTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FolderIconTests.swift",
+        "bytes": 13643,
+        "sha256": "e09deb1d0ef3f84529f17c15e06ed439ee1cf4d61c1f08a18e1a2fbe96fc4d09",
+        "gitBlob": "5918a9269077fd0363d7add35ce0a447f54cdf76",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FolderIconTests.swift",
+        "bytes": 13912,
+        "sha256": "1749f69a232a654ef50a6b249736d26efb04c9e7086e99cce0c3611d5649ab53",
+        "gitBlob": "333969e26b1f36a1df12de1e51e3121152bafa8d",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/HandwrittenNoteTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/HandwrittenNoteTests.swift",
+        "bytes": 50513,
+        "sha256": "e4c4edbcb3946b9fd53fe97b7874859ddec4c5449f51b3a04b3e1d08c3b88f80",
+        "gitBlob": "62ec91b8e5bbe31b13d9702d8eb87f139d21bfd2",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/HandwrittenNoteTests.swift",
+        "bytes": 51830,
+        "sha256": "25761acbd1283321462b4f041602f4658c74d4e0b755c39e99d62712b4623ee8",
+        "gitBlob": "ea11c17e67acc572be6c040fb084920ae3399044",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/HebrewEditorTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/HebrewEditorTests.swift",
+        "bytes": 8701,
+        "sha256": "0b61103565fb9f1213ac57836b9602cc4d4c79d0b7f0e7344016b9a4d039e82b",
+        "gitBlob": "35585ef0ba1e6ead70bff9187d745028a3aadd23",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/HebrewEditorTests.swift",
+        "bytes": 8780,
+        "sha256": "dcfd1582959e72129be7949f9a6ed9d9b1cd9050a32758a38ba3365ded4d4e96",
+        "gitBlob": "6ccdc13e09f92bde541165f8ac64e8abc28b7b37",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/HiddenFolderTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/HiddenFolderTests.swift",
+        "bytes": 10777,
+        "sha256": "e57a19ed2329946c486633173ec65387bfee6a359c4c3e26b115c041b08e5477",
+        "gitBlob": "ab28499bd611c9f646521899a536da55f2bb06ea",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/HiddenFolderTests.swift",
+        "bytes": 10835,
+        "sha256": "5c1c64833a95c44e696fd366cf10dede7a705a68d79efc9f11c54c36c2e6d361",
+        "gitBlob": "d7a4557041ce2cfeff4a4ca535c2245e236f8e8e",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/IncrementalParsingTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/IncrementalParsingTests.swift",
+        "bytes": 16758,
+        "sha256": "3e79050ae57b11d1350165cb0fc6c360a62bb7b28e1ebe99fe61471375fe3adc",
+        "gitBlob": "3f24647a6c848f6c3eba9331c4f87accae9e61be",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/IncrementalParsingTests.swift",
+        "bytes": 16808,
+        "sha256": "2ce45bd1080b24c84b644387a33d3c41b1afc568e7c7e403c59e0d6d8bf83246",
+        "gitBlob": "a196fa1e248e8d3cd55aca3416dea72561129a81",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/LinkFollowingTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/LinkFollowingTests.swift",
+        "bytes": 23402,
+        "sha256": "3c9767b7a572b82e9a4365c1f791933521923159820365795a86eb6bdaeb8b1e",
+        "gitBlob": "ca2bb8de11cca0dbb45528d5850af07ef2a9ea3c",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/LinkFollowingTests.swift",
+        "bytes": 23555,
+        "sha256": "288327b49b00717348ab507f18a3a9963eabc65bfe0fd616ad31f1ada848dfd5",
+        "gitBlob": "04b3b0b9e57bc0b54fcbda5590a3b6a0e3491626",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/LocationTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/LocationTests.swift",
+        "bytes": 38558,
+        "sha256": "aebdae4b70976b9ebfc35f574e912965613904725406f88add4a20d2f255c626",
+        "gitBlob": "ee7f273dd6a36e12f886aa98cdd6f839f614b810",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/LocationTests.swift",
+        "bytes": 38637,
+        "sha256": "75af3f447aed9abbbbc89e4740701c0978d77d5cca4adc7d8a5862245097e04b",
+        "gitBlob": "26445567e521fbae99dd3f1af95e3981ad9919e5",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/MarkupInkTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/MarkupInkTests.swift",
+        "bytes": 40103,
+        "sha256": "d07e4fe30787d47a98470e394eaa7d26965c7cefc082bf4488202764c1aba410",
+        "gitBlob": "312d47d39472165d089acd9c9c6eb2236f7c90ce",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/MarkupInkTests.swift",
+        "bytes": 40570,
+        "sha256": "a5ee1733fcfdd7609ab15d75bfbec6cad2c754c5a831d535e3beb9ffe1c74841",
+        "gitBlob": "64e0318c374ae450324c764337e54da173bf4642",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NewFolderTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NewFolderTests.swift",
+        "bytes": 18677,
+        "sha256": "7876291163fd6acf4274d5b103c4286ff6d1ea6451272a10d78173184053907d",
+        "gitBlob": "8cd13c1f899fb781538133f9309d583db74957ba",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NewFolderTests.swift",
+        "bytes": 18772,
+        "sha256": "1f370120bd264eda12a85b6a3db2f35e3543b6860a2ad86014f15fc2a702d91a",
+        "gitBlob": "ba69f5318865ded194f0b143b04dcdad46e108de",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NewNoteIntentTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NewNoteIntentTests.swift",
+        "bytes": 5934,
+        "sha256": "578f5ddd543d2a8bdeee6713df6a65789fec5b8c3e2943e4eb0ecb6b8e3ec893",
+        "gitBlob": "7dc27bfc000b09ca7b934454b7f773f3057eadce",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NewNoteIntentTests.swift",
+        "bytes": 6037,
+        "sha256": "5b232cef95c11e74e977166637b7fdc641aa2ac14106e89b7a99c890acec9233",
+        "gitBlob": "f652f05054c4886cccb5bd9b59670209a85144c8",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NewNoteTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NewNoteTests.swift",
+        "bytes": 14804,
+        "sha256": "bee7a8ed8f4a8f22362269891951654df66b203f6a5b570c005cd265e198e93b",
+        "gitBlob": "f301e1ab914ab409dbcbd68b0fb42371ad384677",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NewNoteTests.swift",
+        "bytes": 14994,
+        "sha256": "ed18ea37904677e963e69d6795c1ff33da682177894461e30a6dc04b8ff3bd4d",
+        "gitBlob": "b98ab697fac8f9fa0e2c60796e6ad72fd6e41544",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NoteDocumentTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NoteDocumentTests.swift",
+        "bytes": 50596,
+        "sha256": "2aefde7334d12549ec7008fd6b03dd0304dde44dc18b6cebd832551e57a2fab6",
+        "gitBlob": "632b589f3572beb47cb4c90f3652b1dab60bbbb3",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NoteDocumentTests.swift",
+        "bytes": 50625,
+        "sha256": "85b82a58634f74b093e8da6ec83cc498062546a9a21fae19e691de4745adc5f6",
+        "gitBlob": "c88b8913cfb3bcc2cb17dfab8dce889098a9d487",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NoteLoadingTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NoteLoadingTests.swift",
+        "bytes": 8499,
+        "sha256": "7992b47ae6a22c3cfb0da1c51242a44294e5bdc9dd14ac3636742bf920cdfda8",
+        "gitBlob": "c1ccdd45e01c815dd4f6ed3066bf5a47d003d3df",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NoteLoadingTests.swift",
+        "bytes": 8549,
+        "sha256": "c5d566e5b6d13f0ed2b22f82be71a14146d577f8c3c189421705ed8197111ae8",
+        "gitBlob": "484282c7b69a2e6c4262b2f802eae078ac187154",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookIconTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookIconTests.swift",
+        "bytes": 4782,
+        "sha256": "14d6ab4de9545734a6ebcd3bc957fed2bf25c02984e80e768c328c4ee07efa8f",
+        "gitBlob": "b7ffeba0deafbda9ccd3651daf55ab1663decfa6",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookIconTests.swift",
+        "bytes": 4803,
+        "sha256": "ff3ea6681ec642bb68b2cd2e2308663588d332965d15af1a55de33c21149bca7",
+        "gitBlob": "057a9ae6541d7fc070ca52c3de90e665f45a38a0",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/PDFMarkupTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/PDFMarkupTests.swift",
+        "bytes": 17585,
+        "sha256": "930daecb9bbb2941a302fd2c469cd687b47e61c70ac011b241578efb6713ba01",
+        "gitBlob": "cb5c3dd50a123de784da6d55d59cf46e99e8e194",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/PDFMarkupTests.swift",
+        "bytes": 17810,
+        "sha256": "7687669408c8cf4ed1edc5a4109e09a57ee82a88be0f349b48afcb55835d85f7",
+        "gitBlob": "cb3f3df8e7d7cf86f669c95a95e3b90e4b8a0281",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/PastedNoteTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/PastedNoteTests.swift",
+        "bytes": 7945,
+        "sha256": "4b08dd32c21a3dece8c0a14844aa8c453db086c14d143e59aa6fe1cad2bcacbb",
+        "gitBlob": "95af1cfad2decb40e5fd5557b7c0fc7ee60781c1",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/PastedNoteTests.swift",
+        "bytes": 8024,
+        "sha256": "21eff2053d565d0ba313a21eb976062b9f959f85a795ec8463ff3757e4592cd0",
+        "gitBlob": "a22caa12f005d48689654ff00ef00a037c0dda2a",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift",
+        "bytes": 20478,
+        "sha256": "413f684f0a1f84f3eee8cca1e60dcaad9c5f7213202fb2c466440aec84c23373",
+        "gitBlob": "63452489e046b6183693d6f087b55c2667f79ca1",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift",
+        "bytes": 20605,
+        "sha256": "16bde521e5a00805784e381fd2756d31b5e55ae1f835ba27cd56aef67924942e",
+        "gitBlob": "19e34b5027a64db5cd8e23621ec783248dba542b",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/ReadingTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/ReadingTests.swift",
+        "bytes": 17603,
+        "sha256": "22e6df9c0b3a117bd5720e9ad38be51a432b60e1d4a297616686a464e517b46d",
+        "gitBlob": "c64998177e3687f1e2fd60cc42dc3ba869d4dc4b",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/ReadingTests.swift",
+        "bytes": 17624,
+        "sha256": "075defad494b220102a3f5da5ab08415e21bedbc730cbbe6d3e911c828b97244",
+        "gitBlob": "ea053a7ec7e0fc3428346023c64f9850a94d9c7a",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/RichNotesImportTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/RichNotesImportTests.swift",
+        "bytes": 7532,
+        "sha256": "173e5e0b63dedc4aec393c52f72aa71172ee9f3f8650e99948b10e9df93e5d31",
+        "gitBlob": "2aba7f29143e76e6b1e48a0d756bb45c7b873dbd",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/RichNotesImportTests.swift",
+        "bytes": 7868,
+        "sha256": "298fdc80e5dfb86b44cb1b687b2865590f97860d9ef8a66437e5301bcfaeeece",
+        "gitBlob": "eddba3e47e53ac80fe754a88fdfb3032e8d86e1f",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/SearchTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/SearchTests.swift",
+        "bytes": 24403,
+        "sha256": "bdb39e5ac206145cc5a4a0299ea0b016a8291a3220a8a2df4ee83f5d88514a40",
+        "gitBlob": "6e9feb7fc7041ed4ace2cd6f978efddd9423874c",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/SearchTests.swift",
+        "bytes": 24453,
+        "sha256": "1c2e93a6e4972dfb5e92f7c713e4abb977fa7d53100f23392c7d40d6df68fa3f",
+        "gitBlob": "ae6e4b5fb953002ffb0833004e118c0496e49064",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/SharedNotesTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/SharedNotesTests.swift",
+        "bytes": 18852,
+        "sha256": "4bd0a446f3466a396894bcf62a2184294aef1c73ca8451a8426a92ecbfc11450",
+        "gitBlob": "2f9dcb155ab3c3b7c4c6296315ce658c36c6a385",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/SharedNotesTests.swift",
+        "bytes": 18984,
+        "sha256": "140bd9d785b518d23eb25e60e9e92e7288f64492edc325b6ec5240481749b8dc",
+        "gitBlob": "b21563896c191e9a18b171100bb565f3cec01ed9",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/ShownTextTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/ShownTextTests.swift",
+        "bytes": 4337,
+        "sha256": "9e7e54065e2b19365c04e976c59d3c4f627f9dd4976158461241c3abe5fac1c8",
+        "gitBlob": "0736e765f302ff45a420456f79c32913d58321cf",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/ShownTextTests.swift",
+        "bytes": 4358,
+        "sha256": "5f90ac309e16cd2af50c48195f3bdf7627376a738bcd7823db143a8cf673f6bd",
+        "gitBlob": "0359be5b6f62e75aa40472e5bb5df072f3a6adbd",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/SpellingSettingsTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/SpellingSettingsTests.swift",
+        "bytes": 1519,
+        "sha256": "e95e381a34ca9780314c3187472fd92a62786e187feb32e063dcf026de080d54",
+        "gitBlob": "39ec32fc95fb4a640fdc71ea016eb19a72af2192",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/SpellingSettingsTests.swift",
+        "bytes": 1540,
+        "sha256": "a9dd85dc91ba6a22ec9cb26f4579b90402c5862d05172b4744b5945055cf77a0",
+        "gitBlob": "cfc03e8f8fddfa088fc0570531da17e03f75ddf3",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/TableDeletingTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TableDeletingTests.swift",
+        "bytes": 10285,
+        "sha256": "5ad96a6f0736c11ebe69b4da4ce214f1375ef6ada4670ddb45b801b094316e97",
+        "gitBlob": "5efdbd986639c425d0deaeb70e537b2dfd65db3c",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TableDeletingTests.swift",
+        "bytes": 10306,
+        "sha256": "7e24a71b17feff1eb89eb96ce3f35dee014952be9a69f4df134f7e864ca2f0ef",
+        "gitBlob": "fa0f766846f2b70a4b1801643ca3bc598e83582c",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/TableGridTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TableGridTests.swift",
+        "bytes": 14701,
+        "sha256": "7e99944bdeb2d54655ec952ad59feb5866658c93f96dd9fc8241bf9c95b892f4",
+        "gitBlob": "4728abbee47fcebf5f2ac76c9be51923c810e418",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TableGridTests.swift",
+        "bytes": 14722,
+        "sha256": "6e197ebd09619fbd9fd000a28c265e156437c80b21932d85ee504f352449b685",
+        "gitBlob": "62ad2a23099ead751096cba60ec6c2940be20cd2",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/TestRun.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TestRun.swift",
+        "bytes": 6263,
+        "sha256": "e67ca10dfbd19e36c4f775dd0918b8f621279c4d5acdfb2d4760b7230b22f386",
+        "gitBlob": "3ade287228d9024492fee86f0a78b8ab7df16e44",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TestRun.swift",
+        "bytes": 6380,
+        "sha256": "cff042f6f3e3716aa13766e8ea349d7906996cb022cd2c27ed49e4bc8483d699",
+        "gitBlob": "f18c637f40ca68ff0b508b016533cae364dfeb61",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/TitleAndMarksTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TitleAndMarksTests.swift",
+        "bytes": 8568,
+        "sha256": "4cd581d027df0a68e18ec93b9a02636b913f19df03f51791bf404abe853e3ba9",
+        "gitBlob": "91be2ee6b4e8ca5c56f7e7b395c7d8b0f843f4de",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TitleAndMarksTests.swift",
+        "bytes": 8589,
+        "sha256": "609c7d4200d1eae45d4d856f4301772d4ca77e753e07eb17613c737f24e00b06",
+        "gitBlob": "c4bce0ab24c5aabc09fba36bd5ae2258669ac5ba",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/TodoEditorTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TodoEditorTests.swift",
+        "bytes": 9210,
+        "sha256": "60423f685ecea9f4cce4df19002fa64bbd79daaab53b6c4b3500d63b888c1613",
+        "gitBlob": "4154a4d471b39a060daae00cb50131993a25456a",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TodoEditorTests.swift",
+        "bytes": 9231,
+        "sha256": "673a5339a44ba9939a82108382b530f6db6dd4b2b8ab1a3db77feeadd3d5e886",
+        "gitBlob": "b403d26e86c401cef87056b304da28be827eacf8",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/TypingRulesTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TypingRulesTests.swift",
+        "bytes": 7708,
+        "sha256": "891a600ef71f20c069c7d266611d65a2f59b711b435cc45d7b989ec5cb240dac",
+        "gitBlob": "297043c902c0e0dbbeba9dd898ffb240b46951e8",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TypingRulesTests.swift",
+        "bytes": 7729,
+        "sha256": "c47798c0a9480d304239f3c3ad7ae2c9e4caf06e2445ced7c4234a3ecff8da13",
+        "gitBlob": "ee1c747bc1dd7071e07a30416502c450b2837552",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/TypingScrollTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TypingScrollTests.swift",
+        "bytes": 6276,
+        "sha256": "f3dde3e485b6d0492f883efcaa18e3acceb4fad682e6bc556e4503ce5c1ab0f4",
+        "gitBlob": "4184a70950b81e79e39b562a423704c8516e02e3",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TypingScrollTests.swift",
+        "bytes": 6297,
+        "sha256": "51722d75b453a25fb1409ed17a89e5dab05a29fa7ed7b1b8e65620c1014d1168",
+        "gitBlob": "212892b0a27201e0361b6933c97caa91aa53209f",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/TypographicSignsTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TypographicSignsTests.swift",
+        "bytes": 5473,
+        "sha256": "fa88e8498e17314d1e5ce688bb948a3fbfe91e79c2037aa3dce76bca345e9b56",
+        "gitBlob": "a6313cd8c65353227d8fe7ab672d438a8ec61bef",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/TypographicSignsTests.swift",
+        "bytes": 6052,
+        "sha256": "529ae672f673bade47613a7b2a35413f66f8109a9229aa16c01f3b6ba0b108eb",
+        "gitBlob": "da2b4293da3145c7fffd506e667121f51cedc638",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/VersionHistoryTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/VersionHistoryTests.swift",
+        "bytes": 29268,
+        "sha256": "046a95c26ee1b94838367af07732d2b78dc87dc529e32122ae36849af5f9c320",
+        "gitBlob": "2472d2313e9421117d4fa73bd9c2197a737af71f",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/VersionHistoryTests.swift",
+        "bytes": 29289,
+        "sha256": "8d68acb46de711395d20a73f48ea3b8a723bc6b1ec46524b6de14157e9f8abc7",
+        "gitBlob": "b82c5a4a7706cbcf43bc75254e6155a29783d255",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift",
+        "bytes": 28246,
+        "sha256": "145f690aa668bbe4195ef1b7e437a02a5dd958b95b7862e52132bb2d5eff04c7",
+        "gitBlob": "bcaa1f3107f51910abe3ed1bbfc67ddd1f35eab6",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift",
+        "bytes": 28349,
+        "sha256": "3882ff19365aeeb9a8ed9367c6374377854d9fc1b366524c19ffa5dd2481fe33",
+        "gitBlob": "5f750d1864949f2c99836e6fd3ce9d3df78ff240",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/WindowInFrontTests.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/WindowInFrontTests.swift",
+        "bytes": 7313,
+        "sha256": "ac1369cba84ea43eac5bf611a59fcf127f1def3222c2f8f529dd8361dee3c8a1",
+        "gitBlob": "b38245afd0c9d7df3c2dde47d1fe48ad03f50712",
+        "mode": "100644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/WindowInFrontTests.swift",
+        "bytes": 7334,
+        "sha256": "8fd63a07e6f0b3fd2c2ef7f831442c25375d01fda4835c3522af8f0f7d8748c0",
+        "gitBlob": "0b2f1d44e236d66ddb8d787ec8254221a46e6603",
+        "mode": "100644"
+      }
+    }
+  ],
+  "productionChanged": false,
+  "callbackAssertionsChanged": false,
+  "runtimeAcceptance": false,
+  "incrementalDiffSHA256": "e6107f3f567bae679a1da0cb4bc93e60605f4070fc4b2f227850076fcede5c5f",
+  "rationale": "Root reviewed full mixed FileAttributeTests. Scope only Finder-tag setup and cached tag assertion to macOS. Keep custom setxattr/getxattr and all save/todo/link rewrite assertions active on iOS."
+}
