@@ -7,6 +7,30 @@ import AppKit
 final class MarkdownTextView: NSTextView {
     weak var controller: EditorController?
 
+    /// Admit native Undo before AppKit opens the replay group. Its original manager and registrations stay intact.
+    @objc func undo(_ sender: Any?) {
+        guard let manager = undoManager else { return }
+        if controller?.deferNativeUndo(in: manager, direction: .undo) == true { return }
+        NotebookNativeUndoDirection.undo.perform(in: manager)
+    }
+
+    @objc func redo(_ sender: Any?) {
+        guard let manager = undoManager else { return }
+        if controller?.deferNativeUndo(in: manager, direction: .redo) == true { return }
+        NotebookNativeUndoDirection.redo.perform(in: manager)
+    }
+
+    override func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
+        // The first renderer edit has not necessarily produced its native Undo record yet. Admission creates
+        // that record through the original change callback before the original manager replays it.
+        if item.action == #selector(undo(_:)), let manager = undoManager,
+           controller?.hasPendingEmbeddedContentInput == true {
+            if let menuItem = item as? NSMenuItem { menuItem.title = manager.undoMenuItemTitle }
+            return true
+        }
+        return super.validateUserInterfaceItem(item)
+    }
+
     /// True while the mouse button is down and AppKit is tracking a click or drag. Markdown doesn't show next to the
     /// caret until the button comes up, so selecting never moves text around under the pointer.
     var isTrackingMouse = false
@@ -93,6 +117,7 @@ final class MarkdownTextView: NSTextView {
         let changed = newSize != frame.size
         super.setFrameSize(newSize)
         updateInsets()
+        if changed { controller?.scheduleEmbeddedContentLayout() }
         // Drawings are as wide as the text, and the last one reaches down to the end of the page: their canvases
         // follow.
         if changed, controller?.isDrawing == true {

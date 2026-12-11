@@ -1,0 +1,83 @@
+{
+  "state": "PASS_DEPENDENCY_ADMISSION",
+  "sourceSHA": "0aec7c4e9656e2a9393de6df77b0bdc9903b493a",
+  "started": 1796783533.86066,
+  "driver_pid": 29243,
+  "compiler_started": false,
+  "commands": [
+    {
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/source",
+        "--project",
+        "Notebook",
+        "--profile",
+        "ios-simulator-debug-xcode27.2-f19b6fc7-b",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "--need-gib",
+        "8",
+        "--margin-gib",
+        "4",
+        "--",
+        "-resolvePackageDependencies",
+        "-project",
+        "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/source/Notebook.xcodeproj",
+        "-scheme",
+        "Notebook",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-skipPackageUpdates",
+        "-jobs",
+        "2"
+      ],
+      "started": 1796783535.4359329,
+      "deadline_seconds": 900,
+      "log": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/evidence/resolve-02-0aec7c4e/resolve.log",
+      "pid": 29256,
+      "process_group": 29256,
+      "exit_code": 0,
+      "finished": 1796783697.245342,
+      "log_sha256": "7afef82d16b8266491662597bcfaf4e48c741f3f93d408f3439d021ec4c8b63f"
+    }
+  ],
+  "scope": "Original complete app dependency resolver only; no app compile, install, route activation, test or release.",
+  "phase": "Resolve and admit exact original27 package graph",
+  "managed_plan_before": {
+    "workspace": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/source",
+    "workspace_lock_key": "c06b1d98f28ce8b3db7ce77d.workspace.lock",
+    "project": "Notebook",
+    "profile": "ios-simulator-debug-xcode27.2-f19b6fc7-b",
+    "job_key": "4b6f3e3b5229904b8f3fad05",
+    "package_key": "0d8553e3f611e977a72ded6a",
+    "derived": "/Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05",
+    "sources": "/Users/m1/caches/managed/sources/4b6f3e3b5229904b8f3fad05",
+    "packages": "/Users/m1/caches/managed/packages/0d8553e3f611e977a72ded6a"
+  },
+  "expected_pin_count": 27,
+  "raw_resolver_exit": 0,
+  "errors": [],
+  "actual_pin_count": 27,
+  "lock_after_sha256": "eaff266c5d9f37a388e8923c22011a2f990285eb0845957d2785f462e3c32a4c",
+  "source_changes": [
+    "Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+  ],
+  "pin_diff": {},
+  "managed_plan_after": {
+    "workspace": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/source",
+    "workspace_lock_key": "c06b1d98f28ce8b3db7ce77d.workspace.lock",
+    "project": "Notebook",
+    "profile": "ios-simulator-debug-xcode27.2-f19b6fc7-b",
+    "job_key": "4b6f3e3b5229904b8f3fad05",
+    "package_key": "4f5b9df7b1cd710cc2c62dba",
+    "derived": "/Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05",
+    "sources": "/Users/m1/caches/managed/sources/4b6f3e3b5229904b8f3fad05",
+    "packages": "/Users/m1/caches/managed/packages/4f5b9df7b1cd710cc2c62dba"
+  },
+  "finished": 1796783703.5957918,
+  "free_after": 12667195392
+}

@@ -103,7 +103,12 @@ extension EditorController: NSTextViewDelegate, NSTextFieldDelegate {
         set { textView.titleField.stringValue = newValue }
     }
 
-    var isEditingTitle: Bool { textView.window?.firstResponder === textView.titleField.currentEditor() }
+    var isEditingTitle: Bool {
+        // A detached editor has neither responder. Two nil references are identical,
+        // but do not represent an active title edit or prevent a committed title update.
+        guard let fieldEditor = textView.titleField.currentEditor() else { return false }
+        return textView.window?.firstResponder === fieldEditor
+    }
     var titleFrame: NSRect { textView.titleField.frame }
 
     var metaText: String {
@@ -116,7 +121,7 @@ extension EditorController: NSTextViewDelegate, NSTextFieldDelegate {
         let editable = !isWaitingForText
         textView.isEditable = editable && !isReadOnly
         textView.isSelectable = editable
-        textView.titleField.isEditable = editable && !isReadOnly
+        textView.titleField.isEditable = editable && !isReadOnly && allowsTitleEditing
         textView.titleField.isSelectable = editable
     }
 
@@ -342,6 +347,10 @@ extension EditorController: NSTextViewDelegate, NSTextFieldDelegate {
         default:
             return false
         }
+    }
+
+    public func controlTextDidChange(_ notification: Notification) {
+        delegate?.editorTitleDidChange(self)
     }
 
     public func controlTextDidEndEditing(_ notification: Notification) {

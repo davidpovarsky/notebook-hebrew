@@ -2,8 +2,8 @@ import Foundation
 import CryptoKit
 import Darwin
 
-/// The local half of the Notes bridge. It never opens Apple's database and never deletes a source note.
-/// A completed snapshot is applied incrementally, with a journal before each file write.
+/// The reusable Notes bridge. It never opens Apple's database and never deletes a source note.
+/// Local snapshots use the file journal; external batches share the same scheduler and ACK ledger.
 public actor NotesSyncEngine {
     public struct Asset: Codable, Sendable {
         public var path: String
@@ -103,6 +103,9 @@ public actor NotesSyncEngine {
         fileprivate var unclaimedOutboxIDs: [String]?
         fileprivate var withdrawnOutboxIDs: [String]?
         public var ambiguousCreationDates: [String]?
+        // External v3 keeps only verified references and sync metadata, never document bodies or paths.
+        var externalBinding: NotesSyncExternalBinding?
+        var externalLinks: [String: ExternalStoredLink]?
     }
 
     private struct Journal: Codable {
@@ -128,15 +131,39 @@ public actor NotesSyncEngine {
         }
     }
 
-    public let destination: URL
+    /// Local folder, or nil for an external native destination. No synthetic filesystem path is used.
+    public let destination: URL?
+    public var localDestinationURL: URL? { destination }
+    let externalBinding: NotesSyncExternalBinding?
+    var externalInFlight: Set<String> = []
+    #if DEBUG
+    var externalCommittedReceiptFault: (@Sendable () throws -> Void)?
+    func setExternalCommittedReceiptFault(_ fault: (@Sendable () throws -> Void)?) {
+        externalCommittedReceiptFault = fault
+    }
+    #endif
     public let stateFolder: URL
     private let fm = FileManager.default
     private let normalizer: NotesSyncContentNormalizer
 
     public init(destination: URL, stateFolder: URL, normalizer: @escaping NotesSyncContentNormalizer) {
         self.normalizer = normalizer
+        self.externalBinding = nil
         self.destination = destination.resolvingSymlinksInPath().standardizedFileURL
         self.stateFolder = stateFolder.standardizedFileURL
+    }
+
+    public init(externalDestination: NotesSyncExternalBinding, stateFolder: URL) throws {
+        try externalDestination.validate()
+        self.externalBinding = externalDestination
+        self.destination = nil
+        self.stateFolder = stateFolder.standardizedFileURL
+        self.normalizer = { _, _, _ in throw NotesSyncExternalError.localOperationUnavailable }
+    }
+
+    private func requireLocalDestination() throws -> URL {
+        guard externalBinding == nil, let destination else { throw NotesSyncExternalError.localOperationUnavailable }
+        return destination
     }
 
     public static func hash(_ data: Data) -> String {
@@ -166,6 +193,7 @@ public actor NotesSyncEngine {
         defer { Darwin.close(fd) }
         guard flock(fd, LOCK_EX | LOCK_NB) == 0 else { throw Failure.busy }
         defer { flock(fd, LOCK_UN) }
+        try validateStorageMode()
         return try body()
     }
 
@@ -181,9 +209,15 @@ public actor NotesSyncEngine {
     private static let entryWindowSize = 100
     private var entryJournalURL: URL { stateFolder.appendingPathComponent("entry-window.json") }
 
-    private func load() throws -> State {
+    func load() throws -> State {
         guard fm.fileExists(atPath: stateURL.path) else { return State() }
         var state = try JSONDecoder().decode(State.self, from: Data(contentsOf: stateURL))
+        if let externalBinding {
+            guard state.version == 3, state.externalBinding == externalBinding,
+                  state.entries.isEmpty, state.entryJournalID == nil else { throw NotesSyncExternalError.wrongDestination }
+            return state
+        }
+        guard state.externalBinding == nil, state.externalLinks == nil else { throw NotesSyncExternalError.wrongDestination }
         if state.version == 1 && state.entryJournalID == nil { return state }
         guard state.version == 2, let id = state.entryJournalID else {
             throw Failure.invalid(NotesSyncText.text("The sync data was created by a newer version."))
@@ -228,12 +262,13 @@ public actor NotesSyncEngine {
         }
     }
 
-    private func store(_ state: State) throws {
+    func store(_ state: State) throws {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
         try NotesSyncDurableFile.write(encoder.encode(state), to: stateURL)
     }
 
     private func url(_ relative: String) throws -> URL {
+        let destination = try requireLocalDestination()
         let parts = relative.split(separator: "/", omittingEmptySubsequences: false)
         guard !relative.isEmpty, !relative.hasPrefix("/"),
               parts.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." && !$0.contains("\u{0}") }) else {
@@ -259,6 +294,7 @@ public actor NotesSyncEngine {
     }
 
     private func confined(_ file: URL) throws {
+        let destination = try requireLocalDestination()
         if let type = (try? fm.attributesOfItem(atPath: destination.path)[.type]) as? FileAttributeType,
            type == .typeSymbolicLink {
             throw Failure.invalid(NotesSyncText.text("The export contains an unsafe file path."))
@@ -302,6 +338,7 @@ public actor NotesSyncEngine {
     }
 
     private func write(_ data: Data, to file: URL, expected: String?) throws {
+        let destination = try requireLocalDestination()
         try confined(file)
         try fm.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         // Check again after directory creation: an existing child must not be a symbolic link out of the library.
@@ -450,6 +487,7 @@ public actor NotesSyncEngine {
     }
 
     func applyUnlocked(_ snapshot: Snapshot) throws -> Receipt {
+        let destination = try requireLocalDestination()
         guard snapshot.complete else { throw Failure.incomplete }
         guard snapshot.version == 1, !snapshot.runID.isEmpty, !snapshot.sourceID.isEmpty,
               snapshot.notes.count <= 25_000, Set(snapshot.notes.map(\.id)).count == snapshot.notes.count,
@@ -578,11 +616,12 @@ public actor NotesSyncEngine {
             throw Failure.invalid(NotesSyncText.text("Choose a note and enter text to send."))
         }
         return try locked {
-            var state = try load(); try recover(&state)
+            var state = try load()
+            if externalBinding == nil { try recover(&state) }
             if kind == .append {
                 let created = String((sourceNoteID ?? "").dropFirst("created:".count))
                 guard !(state.ambiguousCreationDates ?? []).contains(created),
-                      state.entries.values.filter({ $0.legacyCreatedAt == created }).count == 1 else {
+                      sourceCount(createdAt: created, state: state) == 1 else {
                     throw Failure.invalid(NotesSyncText.text("This source identity is ambiguous. Create a copy instead."))
                 }
             }
@@ -616,12 +655,13 @@ public actor NotesSyncEngine {
     }
 
     public func sourceID(for localURL: URL) throws -> String? {
-        try locked {
+        _ = try requireLocalDestination()
+        return try locked {
             let state = try load()
             guard let match = try state.entries.first(where: { try url($0.value.path).resolvingSymlinksInPath().standardizedFileURL == localURL.resolvingSymlinksInPath().standardizedFileURL }) else { return nil }
             if let created = match.value.legacyCreatedAt,
                !(state.ambiguousCreationDates ?? []).contains(created),
-               state.entries.values.filter({ $0.legacyCreatedAt == created }).count == 1 {
+               sourceCount(createdAt: created, state: state) == 1 {
                 return "created:" + created
             }
             // "created:" was used by a prerelease timestamp-only mapping. Never expose it as appendable.
@@ -666,7 +706,7 @@ public actor NotesSyncEngine {
                 guard operation.kind == .append else { return true }
                 let created = String((operation.sourceNoteID ?? "").dropFirst("created:".count))
                 return !(state.ambiguousCreationDates ?? []).contains(created)
-                    && state.entries.values.filter({ $0.legacyCreatedAt == created }).count == 1
+                    && sourceCount(createdAt: created, state: state) == 1
             }.prefix(100))
             guard !pending.isEmpty else { return [] }
             let ids = pending.map(\.id)

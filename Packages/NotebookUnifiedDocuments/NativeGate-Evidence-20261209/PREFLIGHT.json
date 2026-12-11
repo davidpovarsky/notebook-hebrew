@@ -1,0 +1,64 @@
+{
+  "source_sha": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6",
+  "sdk_sha": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+  "inputs_verified": [
+    {
+      "root": "resolution-source",
+      "files": 418
+    },
+    {
+      "root": "original-b849",
+      "files": 572
+    }
+  ],
+  "seven_pins_exact": true,
+  "prior_resolution_source_preserved": "/Users/m1/builds/notebook-recovery-unified-f19b6fc7/resolution-source-resolved-198bce4",
+  "native_jobs": [],
+  "available_bytes": 23860219904,
+  "estimate_incremental_bytes": 3221225472,
+  "margin_bytes": 1073741824,
+  "commands": [
+    {
+      "command": [
+        "hostname"
+      ],
+      "exit": 0,
+      "output": "b9c3396a-d75c-4700-870e-9cb7387c97ae\n"
+    },
+    {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exit": 0,
+      "output": "Xcode 27.0\nBuild version 27A266a\n"
+    },
+    {
+      "command": [
+        "swift",
+        "--version"
+      ],
+      "exit": 0,
+      "output": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n"
+    },
+    {
+      "command": [
+        "df",
+        "-k",
+        "/System/Volumes/Data"
+      ],
+      "exit": 0,
+      "output": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 410368728  23300964    95% 7417752 233009640    3%   /System/Volumes/Data\n"
+    },
+    {
+      "command": [
+        "memory_pressure",
+        "-Q"
+      ],
+      "exit": 0,
+      "output": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 52%\n"
+    }
+  ],
+  "producer_acceptance_flags": "absent",
+  "at": 1796772250.5784352
+}

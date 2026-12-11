@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "observer": "/root/asana_sync_recovery",
+  "scope": "READ_ONLY_INDEPENDENT_DIAGNOSIS",
+  "sourceSHA": "2a49ce0a59645da2131a9e6e91725f01be434021",
+  "originalProductSHA": "8cd13b0615b518b6c94afe83f7ff478a07c76187",
+  "rawFailure": {
+    "job": "job_237914868b2b",
+    "directory": "/Users/m1/builds/notebook-recovery-editor-f19b6fc7/evidence-03",
+    "log": "native.log",
+    "bytes": 69975,
+    "sha256": "2b95aa51ad52eee03ba48c9421c8698d763d2acfe299ed03bc86bb5b02222ce3",
+    "status": "FAIL",
+    "compiled": true,
+    "mostOtherSuites": "NOT_REACHED"
+  },
+  "unchangedFiles": [
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/CopyFileTests.swift",
+      "blob": "f583cd0edb8177299517129a62d8a7072e794656",
+      "bothCommitsIdentical": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+CopyFile.swift",
+      "blob": "199eaa9a511578f3015c285dcad3d7dacca54701",
+      "bothCommitsIdentical": true
+    }
+  ],
+  "sourceAssertions": [
+    {
+      "path": "CopyFileTests.swift",
+      "lines": [
+        47,
+        73,
+        74,
+        75,
+        76
+      ],
+      "meaning": "Test-scoped named pasteboards; no user general clipboard data inspected."
+    },
+    {
+      "path": "CopyFileTests.swift",
+      "lines": [
+        113,
+        257
+      ],
+      "meaning": "Original paste assertions false."
+    },
+    {
+      "path": "CopyFileTests.swift",
+      "lines": [
+        124,
+        126,
+        127,
+        128
+      ],
+      "meaning": "Original native readback of items, URLs, string and image data was nil after writeFile."
+    },
+    {
+      "path": "CopyFileTests.swift",
+      "lines": [
+        363
+      ],
+      "meaning": "Original sidebar paste validation false."
+    },
+    {
+      "path": "CopyFileTests.swift",
+      "lines": [
+        388,
+        389,
+        390,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        406,
+        407,
+        410,
+        411,
+        412,
+        413
+      ],
+      "meaning": "Original setString/setData followed by note creation/open timeouts and wrong existing note. These tests do not assert setString's return value."
+    },
+    {
+      "path": "CopyFileTests.swift",
+      "lines": [
+        347
+      ],
+      "meaning": "XCTAssertNotEqual(appPasteboard, .general), exact crash frame."
+    }
+  ],
+  "bootstrap": {
+    "effectiveUID": 501,
+    "user": "m1",
+    "consoleUser": "m1",
+    "managerName": "System",
+    "managerPID": 1,
+    "managerUID": 0,
+    "pboardGUI": {
+      "domain": "gui/501",
+      "state": "running",
+      "pid": 34205,
+      "asid": 100002
+    },
+    "pboardSystem": {
+      "exists": false,
+      "launchctlExit": 113
+    }
+  },
+  "crash": {
+    "path": "/Library/Logs/DiagnosticReports/xctest-2026-12-09-003155.ips",
+    "bytes": 36497,
+    "sha256": "d7c8eb797563e9f7b5e0a3747c95f677d6533b9b1de5449a8353b8fd4a227ee0",
+    "pid": 37514,
+    "userID": 501,
+    "parent": "swift-test",
+    "parentPID": 36035,
+    "coalition": "app.sentinelx.core",
+    "responsible": "Python",
+    "exception": "EXC_BREAKPOINT",
+    "signal": "SIGTRAP",
+    "signalCode": 5,
+    "firstFrame": "XCTAssertNotEqual<A>",
+    "secondFrame": "CopyFileTests.testSidebarMenuAndKeysCopyTheFile()",
+    "sourceLine": 347
+  },
+  "inference": "The failure pattern and live bootstrap observations identify an unmet Aqua GUI test-host prerequisite as a strong explanation for native clipboard failures. This does not prove the changed lifecycle implementation correct; the original failed and unreached registered controls still require execution in the supported GUI context.",
+  "supportedOriginalDispatcher": {
+    "paths": [
+      "/Users/m1/builds/notebook-hebrew-release-20261127/validation/native-20261201/NormalControls-1e6abbf/submit_gui_job.py",
+      "/Users/m1/builds/notebook-codex02-attachment-probe-20261203/submit_gui_job.py"
+    ],
+    "bytes": 520,
+    "sha256": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca",
+    "behavior": "Creates a uniquely named RunAtLoad plist under its own directory/GUI then /bin/launchctl bootstrap gui/501 <plist>. Copy exact helper to root-owned new evidence directory before invoking to preserve historical owner paths.",
+    "invocation": [
+      "/usr/bin/python3",
+      "<owned-evidence>/submit_gui_job.py",
+      "recovery-f19b6fc7-native04",
+      "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+      "<owned-evidence>/runner.py"
+    ],
+    "executionByThisReviewer": false
+  },
+  "priorRejectedRoute": {
+    "path": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/77a288bc832c/pasteboard-gui-diagnostic-r2.json",
+    "sha256": "9bef5a03360c26455330b4d6b9299feba87a54f3ac157fd7f2675daf207f45fc",
+    "commandPrefix": [
+      "/bin/launchctl",
+      "asuser",
+      "501"
+    ],
+    "exit": 1,
+    "doNotRepeatOrBypass": true
+  },
+  "pending": "Root owns rerun and must derive the registered class/method inventory from SwiftPM discovery: source filenames are not sufficient because VersionHistoryTests.swift contains multiple classes.",
+  "mutations": {
+    "nativeSource": false,
+    "nativeTestsRun": false,
+    "TCC": false,
+    "ACL": false,
+    "bootstrapOwnership": false,
+    "unrelatedProcesses": false
+  },
+  "recordedAt": "2026-12-08T23:45:46.123638+00:00"
+}

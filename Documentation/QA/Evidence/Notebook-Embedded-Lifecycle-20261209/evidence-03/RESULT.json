@@ -1,0 +1,980 @@
+{
+  "sourceSHA": "2a49ce0a59645da2131a9e6e91725f01be434021",
+  "sourceTree": "0b52e6ae0c503f5beb9e5c357847213e08a1a134",
+  "command": [
+    "swift",
+    "test",
+    "--jobs",
+    "2",
+    "--package-path",
+    "/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit",
+    "--scratch-path",
+    "/Users/m1/caches/DerivedData/notebook-recovery-nextcloud-f19b6fc7",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--filter",
+    "EditorSDKTests|EditorSDKDraftLifecycleTests|NotebookEmbeddedContentTests|NotebookEmbeddedContentDuplicateTests|NotebookEmbeddedContentLifecycleTests|NoteDocumentTests|FileUndoTests|CopyFileTests|FileChangeTests|VersionChangesTests|VersionHistoryTests"
+  ],
+  "startedAt": "2026-12-08T23:27:23.277317+00:00",
+  "pid": 36035,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "freeBytesBefore": 25157709824,
+  "estimatedIncrementalBytes": 3221225472,
+  "OSMarginBytes": 2147483648,
+  "sourceFilesVerified": 408,
+  "selectors": [
+    [
+      "EditorSDKTests",
+      "testNativeProjectionPreservesOpaqueDataAndUnknownSource"
+    ],
+    [
+      "EditorSDKTests",
+      "testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes"
+    ],
+    [
+      "EditorSDKTests",
+      "testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision"
+    ],
+    [
+      "EditorSDKTests",
+      "testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard"
+    ],
+    [
+      "EditorSDKTests",
+      "testFailedReplacementLoadRetainsUnsavedDraft"
+    ],
+    [
+      "EditorSDKTests",
+      "testCancelledLoadRetainsCurrentDocument"
+    ],
+    [
+      "EditorSDKTests",
+      "testDirtySwitchAndBusyLifecycleAreRejected"
+    ],
+    [
+      "EditorSDKTests",
+      "testConflictRefusalPreservesDraftAndPermitsExplicitReload"
+    ],
+    [
+      "EditorSDKTests",
+      "testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor"
+    ],
+    [
+      "EditorSDKTests",
+      "testSelectionEventsAndCancellationKeepSourceCoordinates"
+    ],
+    [
+      "EditorSDKTests",
+      "testNativeSwiftUIHostAndEmbeddedContentIdentity"
+    ],
+    [
+      "EditorSDKTests",
+      "testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused"
+    ],
+    [
+      "EditorSDKTests",
+      "testInvalidAcknowledgementCannotReplaceDocumentIdentity"
+    ],
+    [
+      "EditorSDKTests",
+      "testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits"
+    ],
+    [
+      "EditorSDKTests",
+      "testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact"
+    ],
+    [
+      "EditorSDKTests",
+      "testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes"
+    ],
+    [
+      "EditorSDKTests",
+      "testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent"
+    ],
+    [
+      "EditorSDKDraftLifecycleTests",
+      "testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testTwoIndependentInstancesPreserveUnknownOriginalBytesInBothSyntaxes"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testForeignDuplicateAndAmbiguousIdentitiesFailClosed"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testLiteralCodeNeverExecutesMetadata"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testFinitePayloadAndInstanceLimits"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testCASChangesOnlyItsOwnInstanceAndRejectsStaleRevision"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testReplayIsIdempotentAndCannotChangeCommittedPayload"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testUnknownEnvelopeKeepsReadableFallbackAndOpaqueBytes"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testUnicodeEquivalenceDoesNotWeakenByteIdentityCAS"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testOriginalTextKitPositionsBothObjectsAndRetainsExactSource"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testAtomicNativePersistenceAndReopenKeepIndependentSnapshots"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testHeldNativeSaveCannotPublishDurableReceipt"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testOldRendererCallbackIsRevokedAfterAuthoritativeUndoAndDocumentSwitch"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testSynchronousFactoryReentryRevokesReturnedPresentation"
+    ],
+    [
+      "NotebookEmbeddedContentTests",
+      "testFirstInsertionPreservesFrontmatterAndAllocatesIdentityOnlyOnce"
+    ],
+    [
+      "NotebookEmbeddedContentDuplicateTests",
+      "testCopyRemapsEveryInstanceAndKeepsSurroundingSourceInBothSyntaxes"
+    ],
+    [
+      "NotebookEmbeddedContentDuplicateTests",
+      "testMetadataOnlyCopyGetsNewIdentityAndOrdinaryTextDoesNotInvokeRemapper"
+    ],
+    [
+      "NotebookEmbeddedContentDuplicateTests",
+      "testRejectedPayloadOrAmbiguousIdentityNeverReturnsPartialCopy"
+    ],
+    [
+      "NotebookEmbeddedContentLifecycleTests",
+      "testNavigationJoinsInputAndOnlyLatestDestinationChangesHistory"
+    ],
+    [
+      "NotebookEmbeddedContentLifecycleTests",
+      "testFailedInputPreservesNoteHistoryAndQuitAndDoesNotCreateNewFile"
+    ],
+    [
+      "NotebookEmbeddedContentLifecycleTests",
+      "testCancelledCallerDoesNotReleaseSuspendedWriteOrAdmitConcurrentDrain"
+    ],
+    [
+      "NotebookEmbeddedContentLifecycleTests",
+      "testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained"
+    ],
+    [
+      "NotebookEmbeddedContentLifecycleTests",
+      "testRestoreVersionJoinsPendingInputBeforeOriginalUndoableReplacement"
+    ],
+    [
+      "NotebookEmbeddedContentLifecycleTests",
+      "testDuplicateWithoutOriginalRemapperFailsAndCopiedByteRaceNeverPublishes"
+    ],
+    [
+      "NotebookEmbeddedContentLifecycleTests",
+      "testFailedTransformLeavesOriginalAndExistingDestinationUntouched"
+    ],
+    [
+      "NoteDocumentTests",
+      "testSaveMergesChangeMadeElsewhere"
+    ],
+    [
+      "NoteDocumentTests",
+      "testSameLineChangedBothWaysAsks"
+    ],
+    [
+      "NoteDocumentTests",
+      "testDiff3"
+    ],
+    [
+      "NoteDocumentTests",
+      "testSavingDoesNotHoldUpTheMainThread"
+    ],
+    [
+      "NoteDocumentTests",
+      "testTypingBackDuringASaveIsSavedToo"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAWriterHoldingTheFileDoesNotHoldUpTheWindow"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAVersionPutInPlaceIsAChangeNotADeletion"
+    ],
+    [
+      "NoteDocumentTests",
+      "testOpeningANoteWhileItIsWrittenDoesNotWait"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAnotherWriterGetsWhatWasTyped"
+    ],
+    [
+      "NoteDocumentTests",
+      "testTwoNotesOnOneFileHearEachOther"
+    ],
+    [
+      "NoteDocumentTests",
+      "testTypingInBothAtOnceKeepsBoth"
+    ],
+    [
+      "NoteDocumentTests",
+      "testQuittingWaitsForANoteLeftWhileItIsWritten"
+    ],
+    [
+      "NoteDocumentTests",
+      "testQuittingWithTheNoteOpenTwiceKeepsBothAndQuits"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteLeftThatMeetsAConflictKeepsBoth"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAConflictNotAnsweredKeepsBothAsTheNoteIsLeft"
+    ],
+    [
+      "NoteDocumentTests",
+      "testTwoNotesLeftAtOnceKeepACopyEach"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAConflictLeftAfterTheNoteWentToTheTrashKeepsTheCopyWhereItWas"
+    ],
+    [
+      "NoteDocumentTests",
+      "testCopiesMadeAtOnceTakeANameEach"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAConflictLeftAfterTheNoteWasDeletedKeepsTheCopy"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteLeftWithNothingNewMakesNoCopy"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteDeletedElsewhereIsNotWrittenAgain"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteTrashedElsewhereIsGoneNotReplaced"
+    ],
+    [
+      "NoteDocumentTests",
+      "testACaseOnlyRenameKeepsTheOtherNoteOpen"
+    ],
+    [
+      "NoteDocumentTests",
+      "testTextTypedInTheEditorIsTakenWhenNeeded"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAnUnreadableFileIsNotWrittenOver"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteLeftWhileItsFileCantBeReadKeepsACopy"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteLeftThatCantBeWrittenIsTriedAgain"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteLeftThatStillCantBeWrittenIsKeptInNotebooksFolder"
+    ],
+    [
+      "NoteDocumentTests",
+      "testNotesKeptInNotebooksFolderTakeANameEach"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteThatCantBeWrittenNorKeptWaitsForAnAnswer"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteNotKeptIsLetGoOnceAnswered"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAConflictCopyThatCantBeWrittenIsKeptInNotebooksFolder"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAnOpenNoteThatCantBeWrittenIsTriedAgain"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAnOpenNoteThatCantBeWrittenIsKeptOnceLeft"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAnOpenNoteThatCantBeWrittenOutOfSightIsKeptAtOnce"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteTriedAgainInFrontIsKeptAsNotebookGoesOutOfSight"
+    ],
+    [
+      "NoteDocumentTests",
+      "testACopyKeptOutOfSightFollowsTheNoteAndGoesOnceItIsWritten"
+    ],
+    [
+      "NoteDocumentTests",
+      "testACopyKeptOutOfSightIsKeptOverAndSaidOnceTheNoteIsLeft"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteLeftOutOfSightIsKeptAtOnceAndSaidOnceTriedAgain"
+    ],
+    [
+      "NoteDocumentTests",
+      "testACopyChangedInNotebooksFolderIsLeftAlone"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteWaitingToBeTriedAgainIsKeptAsNotebookGoesOutOfSight"
+    ],
+    [
+      "NoteDocumentTests",
+      "testACopyGoesWhenTheNoteIsTypedBackToWhatWasSaved"
+    ],
+    [
+      "NoteDocumentTests",
+      "testANoteLeftWhileItIsWrittenGoesToTheTrashWithWhatWasTyped"
+    ],
+    [
+      "NoteDocumentTests",
+      "testWhatIsTypedDuringAMoveIsWrittenWhereTheNoteWent"
+    ],
+    [
+      "NoteDocumentTests",
+      "testPicturesStayWhileANoteThereIsInICloud"
+    ],
+    [
+      "NoteDocumentTests",
+      "testPicturesStayWhenTheirLinksChangeCase"
+    ],
+    [
+      "NoteDocumentTests",
+      "testAMovedNotesLinkInAnotherCaseFollowsItsRenamedPicture"
+    ],
+    [
+      "FileUndoTests",
+      "testUndoPutsATrashedNoteBackAndRedoThrowsItAwayAgain"
+    ],
+    [
+      "FileUndoTests",
+      "testUndoAtOnceWaitsForTheChange"
+    ],
+    [
+      "FileUndoTests",
+      "testWhatNotebookKnewComesBackFromTheTrash"
+    ],
+    [
+      "FileUndoTests",
+      "testUndoRenameGivesTheNameBack"
+    ],
+    [
+      "FileUndoTests",
+      "testUndoMoveTakesTheNoteBackWithItsPicture"
+    ],
+    [
+      "FileUndoTests",
+      "testOneUndoTakesBackADrop"
+    ],
+    [
+      "FileUndoTests",
+      "testANameAlreadyTakenLeavesNothingToUndo"
+    ],
+    [
+      "FileUndoTests",
+      "testUndoTakesNewFilesAway"
+    ],
+    [
+      "FileUndoTests",
+      "testUndoTakesANewNoteWrittenInToTheTrash"
+    ],
+    [
+      "FileUndoTests",
+      "testANewNoteLeftEmptyLeavesNothingToUndo"
+    ],
+    [
+      "FileUndoTests",
+      "testANewNoteIsAsMadeUntilItIsWrittenIn"
+    ],
+    [
+      "FileUndoTests",
+      "testANewFolderIsAsMadeWhileNothingIsInIt"
+    ],
+    [
+      "FileUndoTests",
+      "testACopyChangedIsNoLongerAsMade"
+    ],
+    [
+      "FileUndoTests",
+      "testUndoTakesBackTypingAndFilesNewestFirst"
+    ],
+    [
+      "CopyFileTests",
+      "testCopiedPictureIsTheFileAndThePicture"
+    ],
+    [
+      "CopyFileTests",
+      "testCopiedVideoAndFolderAreTheirAddresses"
+    ],
+    [
+      "CopyFileTests",
+      "testFilesOfTheLocationsGoInAsLinks"
+    ],
+    [
+      "CopyFileTests",
+      "testLinkAfterAPictureGoesOnItsOwnLine"
+    ],
+    [
+      "CopyFileTests",
+      "testLinkHasTheFoldersItTakes"
+    ],
+    [
+      "CopyFileTests",
+      "testOddNamesAndFoldersGoInAsMarkdownLinks"
+    ],
+    [
+      "CopyFileTests",
+      "testFilesFromElsewhereAndOptionDropsAreCopied"
+    ],
+    [
+      "CopyFileTests",
+      "testPicturesInAssetsAreNotLinked"
+    ],
+    [
+      "CopyFileTests",
+      "testALocationsFolderGoesInAsALink"
+    ],
+    [
+      "CopyFileTests",
+      "testAFolderFromElsewhereStaysOut"
+    ],
+    [
+      "CopyFileTests",
+      "testFilesTheIndexDoesntReadAreCopied"
+    ],
+    [
+      "CopyFileTests",
+      "testAFileGoneSinceItWasCopiedIsntPasted"
+    ],
+    [
+      "CopyFileTests",
+      "testAFileStillInICloudIsLinked"
+    ],
+    [
+      "CopyFileTests",
+      "testPackagesAreCopiedInTheBackgroundAndNeverIntoThemselves"
+    ],
+    [
+      "CopyFileTests",
+      "testANoteWrittenForADropIsCopied"
+    ],
+    [
+      "CopyFileTests",
+      "testLocationsFindFilesByEitherAddress"
+    ],
+    [
+      "CopyFileTests",
+      "testSidebarMenuAndKeysCopyTheFile"
+    ],
+    [
+      "CopyFileTests",
+      "testPasteInTheSidebarCopiesFilesIntoTheSelectedFolder"
+    ],
+    [
+      "CopyFileTests",
+      "testMarkdownPastedInTheSidebarIsANoteNamedByItsHeading"
+    ],
+    [
+      "CopyFileTests",
+      "testOtherTextPastedInTheSidebarIsANoteToName"
+    ],
+    [
+      "FileChangeTests",
+      "testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten"
+    ],
+    [
+      "FileChangeTests",
+      "testANameAlreadyTakenGoesBack"
+    ],
+    [
+      "FileChangeTests",
+      "testWhatIsTypedWhileTheOpenNoteIsRenamedIsSavedUnderItsNewName"
+    ],
+    [
+      "FileChangeTests",
+      "testARenamedFolderStaysOpen"
+    ],
+    [
+      "FileChangeTests",
+      "testANewNoteShowsAndOpensAtOnce"
+    ],
+    [
+      "FileChangeTests",
+      "testTheFirstNoteMakesTheInbox"
+    ],
+    [
+      "FileChangeTests",
+      "testADuplicateShowsNextToTheFile"
+    ],
+    [
+      "FileChangeTests",
+      "testATrashedNoteGoesAtOnce"
+    ],
+    [
+      "FileChangeTests",
+      "testFilesOnTheirWayToTheTrashLeaveTheLists"
+    ],
+    [
+      "FileChangeTests",
+      "testAFileLeavingFollowsARenameUnderWay"
+    ],
+    [
+      "FileChangeTests",
+      "testDeleteQuestionsAskOneAtATime"
+    ],
+    [
+      "FileChangeTests",
+      "testSearchLeavesOutWhatWasThrownAway"
+    ],
+    [
+      "FileChangeTests",
+      "testWhatWasTypedGoesAlongToTheTrash"
+    ],
+    [
+      "FileChangeTests",
+      "testWhatWasTypedMovesAlong"
+    ],
+    [
+      "FileChangeTests",
+      "testAMovedNoteTakesItsPicturesAlong"
+    ],
+    [
+      "FileChangeTests",
+      "testANoteStillInICloudMovesWithoutWaitingForIt"
+    ],
+    [
+      "FileChangeTests",
+      "testDroppedFilesMoveOrAreCopied"
+    ],
+    [
+      "FileChangeTests",
+      "testChangesAskedForMeanwhileFollowTheFile"
+    ],
+    [
+      "VersionChangesTests",
+      "testNothingChanged"
+    ],
+    [
+      "VersionChangesTests",
+      "testLinesAddedAndTakenOut"
+    ],
+    [
+      "VersionChangesTests",
+      "testAWordChangedInALine"
+    ],
+    [
+      "VersionChangesTests",
+      "testAWordPutInBetween"
+    ],
+    [
+      "VersionChangesTests",
+      "testLinesWithLittleInCommonHaveNoWordMarks"
+    ],
+    [
+      "VersionChangesTests",
+      "testALongNoteWithTwoChangesShowsJustThose"
+    ],
+    [
+      "VersionChangesTests",
+      "testManyChangesAreFoundAndStayQuick"
+    ],
+    [
+      "VersionChangesTests",
+      "testTheLineDiffIsRightAndAsSmallAsCanBe"
+    ],
+    [
+      "VersionChangesTests",
+      "testPastTheLimitTheLinesBothHaveOnceHoldTheRestTogether"
+    ],
+    [
+      "VersionChangesTests",
+      "testTheEditPastTheLimitIsStillRight"
+    ],
+    [
+      "VersionChangesTests",
+      "testPlacesFoundBothWays"
+    ],
+    [
+      "VersionChangesTests",
+      "testRangesCountInUTF16"
+    ],
+    [
+      "VersionHistoryTests",
+      "testVersionsFollowRenamesAndMovesAndComeBackWithUndo"
+    ],
+    [
+      "VersionHistoryTests",
+      "testVersionsFollowARenamedFolder"
+    ],
+    [
+      "VersionHistoryTests",
+      "testVersionsGoToTheTrashWithTheNoteAndComeBackWithUndo"
+    ],
+    [
+      "VersionHistoryTests",
+      "testVersionsComeBackUnderTheNameANotePutBackGets"
+    ],
+    [
+      "VersionHistoryTests",
+      "testRestoreIsOneChangeUndoTakesBackAndKeepsWhatWasThere"
+    ],
+    [
+      "VersionHistoryTests",
+      "testRestoreKeepsTheCaretWhereTheChangeBegins"
+    ],
+    [
+      "VersionHistoryTests",
+      "testRevertToLastOpened"
+    ],
+    [
+      "VersionHistoryTests",
+      "testTheBrowserListsReadsAndShowsChanges"
+    ],
+    [
+      "VersionHistoryTests",
+      "testTheVersionShowsReadOnlyWithItsChangesMarked"
+    ],
+    [
+      "VersionHistoryTests",
+      "testShowChangesKeepsThePlaceYouWereAt"
+    ],
+    [
+      "VersionHistoryTests",
+      "testAVersionIsNeverRestoredIntoAnotherNote"
+    ],
+    [
+      "VersionHistoryTests",
+      "testTheVersionsGoWhenAnotherNoteOpensAndAreLetGo"
+    ],
+    [
+      "VersionHistoryTests",
+      "testAnotherVersionsChangesNeverShowForTheOnePicked"
+    ],
+    [
+      "VersionHistoryTests",
+      "testRevertToFollowsTheWindowThatBecameKey"
+    ],
+    [
+      "VersionHistoryTests",
+      "testRevertToFollowsTheNoteWindowYouAreIn"
+    ],
+    [
+      "VersionHistoryTests",
+      "testANoteOpenInAWindowOfItsOwnTakesWhatWasTypedToTheTrash"
+    ],
+    [
+      "VersionHistoryTests",
+      "testANoteMadeWhereVersionsWereLeftStartsWithoutThem"
+    ],
+    [
+      "VersionHistoryTests",
+      "testADuplicateStartsWithoutVersions"
+    ],
+    [
+      "VersionHistoryTests",
+      "testTheFirstChangeKeepsTheNoteAsItWasOnce"
+    ],
+    [
+      "VersionHistoryTests",
+      "testStoppingKeepsWhatWasWritten"
+    ],
+    [
+      "VersionHistoryTests",
+      "testStoppingWithoutWritingKeepsNothing"
+    ],
+    [
+      "VersionHistoryTests",
+      "testWritingKeepsACopyNowAndThen"
+    ],
+    [
+      "VersionHistoryTests",
+      "testAChangeFromElsewhereKeepsWhatYouWroteAndIt"
+    ],
+    [
+      "VersionHistoryTests",
+      "testAChangeFromElsewhereAloneIsLeftToItsDevice"
+    ],
+    [
+      "VersionHistoryTests",
+      "testAMergeKeepsBothTexts"
+    ],
+    [
+      "VersionHistoryTests",
+      "testUseOtherCanBeTakenBack"
+    ],
+    [
+      "VersionHistoryTests",
+      "testLeavingANoteInAConflictKeepsWhatYouWroteAsAVersion"
+    ],
+    [
+      "VersionHistoryTests",
+      "testOpeningANoteAnotherAppChangedKeepsIt"
+    ],
+    [
+      "VersionHistoryTests",
+      "testRevertToKnowsWhetherTheTextIsAsItOpened"
+    ],
+    [
+      "VersionHistoryTests",
+      "testCopiesWaitForARenameAndGoWhereTheNoteWent"
+    ]
+  ],
+  "endedAt": "2026-12-08T23:31:37.051362+00:00",
+  "exitCode": 1,
+  "timedOut": false,
+  "casePass": {
+    "EditorSDKTests.testNativeProjectionPreservesOpaqueDataAndUnknownSource": false,
+    "EditorSDKTests.testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes": false,
+    "EditorSDKTests.testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision": false,
+    "EditorSDKTests.testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard": false,
+    "EditorSDKTests.testFailedReplacementLoadRetainsUnsavedDraft": false,
+    "EditorSDKTests.testCancelledLoadRetainsCurrentDocument": false,
+    "EditorSDKTests.testDirtySwitchAndBusyLifecycleAreRejected": false,
+    "EditorSDKTests.testConflictRefusalPreservesDraftAndPermitsExplicitReload": false,
+    "EditorSDKTests.testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor": false,
+    "EditorSDKTests.testSelectionEventsAndCancellationKeepSourceCoordinates": false,
+    "EditorSDKTests.testNativeSwiftUIHostAndEmbeddedContentIdentity": false,
+    "EditorSDKTests.testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused": false,
+    "EditorSDKTests.testInvalidAcknowledgementCannotReplaceDocumentIdentity": false,
+    "EditorSDKTests.testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits": false,
+    "EditorSDKTests.testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact": false,
+    "EditorSDKTests.testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes": false,
+    "EditorSDKTests.testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice": false,
+    "EditorSDKDraftLifecycleTests.testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping": false,
+    "EditorSDKDraftLifecycleTests.testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft": false,
+    "EditorSDKDraftLifecycleTests.testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries": false,
+    "EditorSDKDraftLifecycleTests.testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice": false,
+    "EditorSDKDraftLifecycleTests.testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent": false,
+    "EditorSDKDraftLifecycleTests.testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift": false,
+    "NotebookEmbeddedContentTests.testTwoIndependentInstancesPreserveUnknownOriginalBytesInBothSyntaxes": false,
+    "NotebookEmbeddedContentTests.testForeignDuplicateAndAmbiguousIdentitiesFailClosed": false,
+    "NotebookEmbeddedContentTests.testLiteralCodeNeverExecutesMetadata": false,
+    "NotebookEmbeddedContentTests.testFinitePayloadAndInstanceLimits": false,
+    "NotebookEmbeddedContentTests.testCASChangesOnlyItsOwnInstanceAndRejectsStaleRevision": false,
+    "NotebookEmbeddedContentTests.testReplayIsIdempotentAndCannotChangeCommittedPayload": false,
+    "NotebookEmbeddedContentTests.testUnknownEnvelopeKeepsReadableFallbackAndOpaqueBytes": false,
+    "NotebookEmbeddedContentTests.testUnicodeEquivalenceDoesNotWeakenByteIdentityCAS": false,
+    "NotebookEmbeddedContentTests.testOriginalTextKitPositionsBothObjectsAndRetainsExactSource": false,
+    "NotebookEmbeddedContentTests.testAtomicNativePersistenceAndReopenKeepIndependentSnapshots": false,
+    "NotebookEmbeddedContentTests.testHeldNativeSaveCannotPublishDurableReceipt": false,
+    "NotebookEmbeddedContentTests.testOldRendererCallbackIsRevokedAfterAuthoritativeUndoAndDocumentSwitch": false,
+    "NotebookEmbeddedContentTests.testSynchronousFactoryReentryRevokesReturnedPresentation": false,
+    "NotebookEmbeddedContentTests.testFirstInsertionPreservesFrontmatterAndAllocatesIdentityOnlyOnce": false,
+    "NotebookEmbeddedContentDuplicateTests.testCopyRemapsEveryInstanceAndKeepsSurroundingSourceInBothSyntaxes": false,
+    "NotebookEmbeddedContentDuplicateTests.testMetadataOnlyCopyGetsNewIdentityAndOrdinaryTextDoesNotInvokeRemapper": false,
+    "NotebookEmbeddedContentDuplicateTests.testRejectedPayloadOrAmbiguousIdentityNeverReturnsPartialCopy": false,
+    "NotebookEmbeddedContentLifecycleTests.testNavigationJoinsInputAndOnlyLatestDestinationChangesHistory": false,
+    "NotebookEmbeddedContentLifecycleTests.testFailedInputPreservesNoteHistoryAndQuitAndDoesNotCreateNewFile": false,
+    "NotebookEmbeddedContentLifecycleTests.testCancelledCallerDoesNotReleaseSuspendedWriteOrAdmitConcurrentDrain": false,
+    "NotebookEmbeddedContentLifecycleTests.testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained": false,
+    "NotebookEmbeddedContentLifecycleTests.testRestoreVersionJoinsPendingInputBeforeOriginalUndoableReplacement": false,
+    "NotebookEmbeddedContentLifecycleTests.testDuplicateWithoutOriginalRemapperFailsAndCopiedByteRaceNeverPublishes": false,
+    "NotebookEmbeddedContentLifecycleTests.testFailedTransformLeavesOriginalAndExistingDestinationUntouched": false,
+    "NoteDocumentTests.testSaveMergesChangeMadeElsewhere": false,
+    "NoteDocumentTests.testSameLineChangedBothWaysAsks": false,
+    "NoteDocumentTests.testDiff3": false,
+    "NoteDocumentTests.testSavingDoesNotHoldUpTheMainThread": false,
+    "NoteDocumentTests.testTypingBackDuringASaveIsSavedToo": false,
+    "NoteDocumentTests.testAWriterHoldingTheFileDoesNotHoldUpTheWindow": false,
+    "NoteDocumentTests.testAVersionPutInPlaceIsAChangeNotADeletion": false,
+    "NoteDocumentTests.testOpeningANoteWhileItIsWrittenDoesNotWait": false,
+    "NoteDocumentTests.testAnotherWriterGetsWhatWasTyped": false,
+    "NoteDocumentTests.testTwoNotesOnOneFileHearEachOther": false,
+    "NoteDocumentTests.testTypingInBothAtOnceKeepsBoth": false,
+    "NoteDocumentTests.testQuittingWaitsForANoteLeftWhileItIsWritten": false,
+    "NoteDocumentTests.testQuittingWithTheNoteOpenTwiceKeepsBothAndQuits": false,
+    "NoteDocumentTests.testANoteLeftThatMeetsAConflictKeepsBoth": false,
+    "NoteDocumentTests.testAConflictNotAnsweredKeepsBothAsTheNoteIsLeft": false,
+    "NoteDocumentTests.testTwoNotesLeftAtOnceKeepACopyEach": false,
+    "NoteDocumentTests.testAConflictLeftAfterTheNoteWentToTheTrashKeepsTheCopyWhereItWas": false,
+    "NoteDocumentTests.testCopiesMadeAtOnceTakeANameEach": false,
+    "NoteDocumentTests.testAConflictLeftAfterTheNoteWasDeletedKeepsTheCopy": false,
+    "NoteDocumentTests.testANoteLeftWithNothingNewMakesNoCopy": false,
+    "NoteDocumentTests.testANoteDeletedElsewhereIsNotWrittenAgain": false,
+    "NoteDocumentTests.testANoteTrashedElsewhereIsGoneNotReplaced": false,
+    "NoteDocumentTests.testACaseOnlyRenameKeepsTheOtherNoteOpen": false,
+    "NoteDocumentTests.testTextTypedInTheEditorIsTakenWhenNeeded": false,
+    "NoteDocumentTests.testAnUnreadableFileIsNotWrittenOver": false,
+    "NoteDocumentTests.testANoteLeftWhileItsFileCantBeReadKeepsACopy": false,
+    "NoteDocumentTests.testANoteLeftThatCantBeWrittenIsTriedAgain": false,
+    "NoteDocumentTests.testANoteLeftThatStillCantBeWrittenIsKeptInNotebooksFolder": false,
+    "NoteDocumentTests.testNotesKeptInNotebooksFolderTakeANameEach": false,
+    "NoteDocumentTests.testANoteThatCantBeWrittenNorKeptWaitsForAnAnswer": false,
+    "NoteDocumentTests.testANoteNotKeptIsLetGoOnceAnswered": false,
+    "NoteDocumentTests.testAConflictCopyThatCantBeWrittenIsKeptInNotebooksFolder": false,
+    "NoteDocumentTests.testAnOpenNoteThatCantBeWrittenIsTriedAgain": false,
+    "NoteDocumentTests.testAnOpenNoteThatCantBeWrittenIsKeptOnceLeft": false,
+    "NoteDocumentTests.testAnOpenNoteThatCantBeWrittenOutOfSightIsKeptAtOnce": false,
+    "NoteDocumentTests.testANoteTriedAgainInFrontIsKeptAsNotebookGoesOutOfSight": false,
+    "NoteDocumentTests.testACopyKeptOutOfSightFollowsTheNoteAndGoesOnceItIsWritten": false,
+    "NoteDocumentTests.testACopyKeptOutOfSightIsKeptOverAndSaidOnceTheNoteIsLeft": false,
+    "NoteDocumentTests.testANoteLeftOutOfSightIsKeptAtOnceAndSaidOnceTriedAgain": false,
+    "NoteDocumentTests.testACopyChangedInNotebooksFolderIsLeftAlone": false,
+    "NoteDocumentTests.testANoteWaitingToBeTriedAgainIsKeptAsNotebookGoesOutOfSight": false,
+    "NoteDocumentTests.testACopyGoesWhenTheNoteIsTypedBackToWhatWasSaved": false,
+    "NoteDocumentTests.testANoteLeftWhileItIsWrittenGoesToTheTrashWithWhatWasTyped": false,
+    "NoteDocumentTests.testWhatIsTypedDuringAMoveIsWrittenWhereTheNoteWent": false,
+    "NoteDocumentTests.testPicturesStayWhileANoteThereIsInICloud": false,
+    "NoteDocumentTests.testPicturesStayWhenTheirLinksChangeCase": false,
+    "NoteDocumentTests.testAMovedNotesLinkInAnotherCaseFollowsItsRenamedPicture": false,
+    "FileUndoTests.testUndoPutsATrashedNoteBackAndRedoThrowsItAwayAgain": false,
+    "FileUndoTests.testUndoAtOnceWaitsForTheChange": false,
+    "FileUndoTests.testWhatNotebookKnewComesBackFromTheTrash": false,
+    "FileUndoTests.testUndoRenameGivesTheNameBack": false,
+    "FileUndoTests.testUndoMoveTakesTheNoteBackWithItsPicture": false,
+    "FileUndoTests.testOneUndoTakesBackADrop": false,
+    "FileUndoTests.testANameAlreadyTakenLeavesNothingToUndo": false,
+    "FileUndoTests.testUndoTakesNewFilesAway": false,
+    "FileUndoTests.testUndoTakesANewNoteWrittenInToTheTrash": false,
+    "FileUndoTests.testANewNoteLeftEmptyLeavesNothingToUndo": false,
+    "FileUndoTests.testANewNoteIsAsMadeUntilItIsWrittenIn": false,
+    "FileUndoTests.testANewFolderIsAsMadeWhileNothingIsInIt": false,
+    "FileUndoTests.testACopyChangedIsNoLongerAsMade": false,
+    "FileUndoTests.testUndoTakesBackTypingAndFilesNewestFirst": false,
+    "CopyFileTests.testCopiedPictureIsTheFileAndThePicture": false,
+    "CopyFileTests.testCopiedVideoAndFolderAreTheirAddresses": false,
+    "CopyFileTests.testFilesOfTheLocationsGoInAsLinks": false,
+    "CopyFileTests.testLinkAfterAPictureGoesOnItsOwnLine": false,
+    "CopyFileTests.testLinkHasTheFoldersItTakes": false,
+    "CopyFileTests.testOddNamesAndFoldersGoInAsMarkdownLinks": false,
+    "CopyFileTests.testFilesFromElsewhereAndOptionDropsAreCopied": false,
+    "CopyFileTests.testPicturesInAssetsAreNotLinked": false,
+    "CopyFileTests.testALocationsFolderGoesInAsALink": false,
+    "CopyFileTests.testAFolderFromElsewhereStaysOut": false,
+    "CopyFileTests.testFilesTheIndexDoesntReadAreCopied": false,
+    "CopyFileTests.testAFileGoneSinceItWasCopiedIsntPasted": false,
+    "CopyFileTests.testAFileStillInICloudIsLinked": true,
+    "CopyFileTests.testPackagesAreCopiedInTheBackgroundAndNeverIntoThemselves": true,
+    "CopyFileTests.testANoteWrittenForADropIsCopied": true,
+    "CopyFileTests.testLocationsFindFilesByEitherAddress": true,
+    "CopyFileTests.testSidebarMenuAndKeysCopyTheFile": false,
+    "CopyFileTests.testPasteInTheSidebarCopiesFilesIntoTheSelectedFolder": false,
+    "CopyFileTests.testMarkdownPastedInTheSidebarIsANoteNamedByItsHeading": false,
+    "CopyFileTests.testOtherTextPastedInTheSidebarIsANoteToName": false,
+    "FileChangeTests.testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten": false,
+    "FileChangeTests.testANameAlreadyTakenGoesBack": false,
+    "FileChangeTests.testWhatIsTypedWhileTheOpenNoteIsRenamedIsSavedUnderItsNewName": false,
+    "FileChangeTests.testARenamedFolderStaysOpen": false,
+    "FileChangeTests.testANewNoteShowsAndOpensAtOnce": false,
+    "FileChangeTests.testTheFirstNoteMakesTheInbox": false,
+    "FileChangeTests.testADuplicateShowsNextToTheFile": false,
+    "FileChangeTests.testATrashedNoteGoesAtOnce": false,
+    "FileChangeTests.testFilesOnTheirWayToTheTrashLeaveTheLists": false,
+    "FileChangeTests.testAFileLeavingFollowsARenameUnderWay": false,
+    "FileChangeTests.testDeleteQuestionsAskOneAtATime": false,
+    "FileChangeTests.testSearchLeavesOutWhatWasThrownAway": false,
+    "FileChangeTests.testWhatWasTypedGoesAlongToTheTrash": false,
+    "FileChangeTests.testWhatWasTypedMovesAlong": false,
+    "FileChangeTests.testAMovedNoteTakesItsPicturesAlong": false,
+    "FileChangeTests.testANoteStillInICloudMovesWithoutWaitingForIt": false,
+    "FileChangeTests.testDroppedFilesMoveOrAreCopied": false,
+    "FileChangeTests.testChangesAskedForMeanwhileFollowTheFile": false,
+    "VersionChangesTests.testNothingChanged": false,
+    "VersionChangesTests.testLinesAddedAndTakenOut": false,
+    "VersionChangesTests.testAWordChangedInALine": false,
+    "VersionChangesTests.testAWordPutInBetween": false,
+    "VersionChangesTests.testLinesWithLittleInCommonHaveNoWordMarks": false,
+    "VersionChangesTests.testALongNoteWithTwoChangesShowsJustThose": false,
+    "VersionChangesTests.testManyChangesAreFoundAndStayQuick": false,
+    "VersionChangesTests.testTheLineDiffIsRightAndAsSmallAsCanBe": false,
+    "VersionChangesTests.testPastTheLimitTheLinesBothHaveOnceHoldTheRestTogether": false,
+    "VersionChangesTests.testTheEditPastTheLimitIsStillRight": false,
+    "VersionChangesTests.testPlacesFoundBothWays": false,
+    "VersionChangesTests.testRangesCountInUTF16": false,
+    "VersionHistoryTests.testVersionsFollowRenamesAndMovesAndComeBackWithUndo": false,
+    "VersionHistoryTests.testVersionsFollowARenamedFolder": false,
+    "VersionHistoryTests.testVersionsGoToTheTrashWithTheNoteAndComeBackWithUndo": false,
+    "VersionHistoryTests.testVersionsComeBackUnderTheNameANotePutBackGets": false,
+    "VersionHistoryTests.testRestoreIsOneChangeUndoTakesBackAndKeepsWhatWasThere": false,
+    "VersionHistoryTests.testRestoreKeepsTheCaretWhereTheChangeBegins": false,
+    "VersionHistoryTests.testRevertToLastOpened": false,
+    "VersionHistoryTests.testTheBrowserListsReadsAndShowsChanges": false,
+    "VersionHistoryTests.testTheVersionShowsReadOnlyWithItsChangesMarked": false,
+    "VersionHistoryTests.testShowChangesKeepsThePlaceYouWereAt": false,
+    "VersionHistoryTests.testAVersionIsNeverRestoredIntoAnotherNote": false,
+    "VersionHistoryTests.testTheVersionsGoWhenAnotherNoteOpensAndAreLetGo": false,
+    "VersionHistoryTests.testAnotherVersionsChangesNeverShowForTheOnePicked": false,
+    "VersionHistoryTests.testRevertToFollowsTheWindowThatBecameKey": false,
+    "VersionHistoryTests.testRevertToFollowsTheNoteWindowYouAreIn": false,
+    "VersionHistoryTests.testANoteOpenInAWindowOfItsOwnTakesWhatWasTypedToTheTrash": false,
+    "VersionHistoryTests.testANoteMadeWhereVersionsWereLeftStartsWithoutThem": false,
+    "VersionHistoryTests.testADuplicateStartsWithoutVersions": false,
+    "VersionHistoryTests.testTheFirstChangeKeepsTheNoteAsItWasOnce": false,
+    "VersionHistoryTests.testStoppingKeepsWhatWasWritten": false,
+    "VersionHistoryTests.testStoppingWithoutWritingKeepsNothing": false,
+    "VersionHistoryTests.testWritingKeepsACopyNowAndThen": false,
+    "VersionHistoryTests.testAChangeFromElsewhereKeepsWhatYouWroteAndIt": false,
+    "VersionHistoryTests.testAChangeFromElsewhereAloneIsLeftToItsDevice": false,
+    "VersionHistoryTests.testAMergeKeepsBothTexts": false,
+    "VersionHistoryTests.testUseOtherCanBeTakenBack": false,
+    "VersionHistoryTests.testLeavingANoteInAConflictKeepsWhatYouWroteAsAVersion": false,
+    "VersionHistoryTests.testOpeningANoteAnotherAppChangedKeepsIt": false,
+    "VersionHistoryTests.testRevertToKnowsWhetherTheTextIsAsItOpened": false,
+    "VersionHistoryTests.testCopiesWaitForARenameAndGoWhereTheNoteWent": false
+  },
+  "sourceMismatches": [],
+  "freeBytesAfter": 26234454016,
+  "logBytes": 69975,
+  "logSHA256": "2b95aa51ad52eee03ba48c9421c8698d763d2acfe299ed03bc86bb5b02222ce3",
+  "outcome": "FAILED"
+}

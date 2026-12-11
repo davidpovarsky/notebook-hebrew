@@ -226,6 +226,7 @@ extension Workspace {
     /// here: to what has the focus when it has something to take back (the note's text takes the files' changes back
     /// too), else to the changes to files.
     func undo() {
+        if deferEmbeddedContentMutation(editor: editor, isCurrent: { [weak self] in self?.note != nil }, { [weak self] in self?.undo() }) { return }
         if UIApplication.shared.sendAction(Selector(("undo:")), to: nil, from: nil, for: nil) { return }
         // A field with nothing to undo, such as the note's title or a search, takes nothing else back.
         if UIResponder.focused is UITextInput { return }
@@ -236,6 +237,7 @@ extension Workspace {
     }
 
     func redo() {
+        if deferEmbeddedContentMutation(editor: editor, isCurrent: { [weak self] in self?.note != nil }, { [weak self] in self?.redo() }) { return }
         if UIApplication.shared.sendAction(Selector(("redo:")), to: nil, from: nil, for: nil) { return }
         if UIResponder.focused is UITextInput { return }
         if note != nil, let manager = editor.textView.undoManager, manager.canRedo { return manager.redo() }

@@ -1,0 +1,18 @@
+{
+  "status": "FIXTURE_SERIALIZATION_DEFECT_REPRODUCED_AND_CORRECTED",
+  "failedSourceSHA": "cb0260464e8ef2e0b50770342de5951cca623331",
+  "nativeCases": "NOT_RUN",
+  "buildExitCode": 65,
+  "buildSeconds": 126.754,
+  "rawLogSHA256": "bad211358cb096584ce74873ebd08dc98ef5970d322addda1037d8d2b159fafd",
+  "actualGeneratedScriptSHA256": "6ec0516e9bba23cda4f90561207fdae31c75b533c3e94e8abf777dee1b891e83",
+  "actualGeneratedScript": "#!/bin/sh\n\"$SRCROOT/../../Config/notebookkit-resources.sh\"\\n\n",
+  "diagnosis": "Original parser preserves the quoted PBX newline escape; serializing that literal escape again produced a trailing shell n, attempting notebookkit-resources.shn. Normalize this one copied phase escape to an actual newline before original serialization.",
+  "correctedSerializedPBXCommand": "\"\\\"$SRCROOT/../../Config/notebookkit-resources.sh\\\"\\n\";",
+  "originalPBXCommandAfterPathRebaseMatchesExactly": true,
+  "originalResourceScriptSHA256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971",
+  "originalTestSHA256": "74182c6ff5ee00bd7b0af0d93eb1fc329167ba1756af7f1cbeb8bdec04f3df76",
+  "originalSourcesAndTestsChanged": false,
+  "resourceOrSignatureChecksWeakened": false,
+  "nativeRetryStatus": "NOT_RUN"
+}

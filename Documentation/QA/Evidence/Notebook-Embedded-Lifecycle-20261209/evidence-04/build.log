@@ -1,0 +1,184 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 450]
+[Planning deferred tasks]
+[10 / 75] SwiftMath_SwiftMath
+[16 / 55]
+[19 / 52] NotebookCapture
+[21 / 59] ElkSwift
+[23 / 60] ElkSwift
+[24 / 60] SwiftSoup
+[24 / 60] ElkSwift
+[36 / 66] SwiftSoup
+[39 / 67] SwiftMath
+[39 / 67] SwiftSoup
+[41 / 70] ElkSwift
+[46 / 71] NotesSyncKit
+[53 / 77]
+[54 / 76] BeautifulMermaid
+[56 / 78] BeautifulMermaid
+[66 / 86] NotebookKit
+[69 / 97] NotebookKit
+[70 / 97] NotebookKit
+[71 / 97] NotebookKit
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:149:18: [1;33mwarning: [1;39mconstant 'patched' inferred to have type 'AnyClass' (aka 'any AnyObject.Type'), which may be unexpected[0;0m
+ [0;36m147 |[0;0m                 patches.append((sheetClass, #selector(getter: NSWindow.isKeyWindow)))
+ [0;36m148 |[0;0m             }
+ [0;36m149 |[0;0m             for (patched, selector) in patches {
+     [0;36m|[0;0m                  |- [1;33mwarning: [1;39mconstant 'patched' inferred to have type 'AnyClass' (aka 'any AnyObject.Type'), which may be unexpected[0;0m
+     [0;36m|[0;0m                  `- [1;39mnote: [1;39madd an explicit type annotation to silence this warning[0;0m
+ [0;36m150 |[0;0m                 guard let method = class_getInstanceMethod(patched, selector) else { continue }
+ [0;36m151 |[0;0m                 typealias Getter = @convention(c) (AnyObject, Selector) -> Bool
+
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:616:69: [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+ [0;36m614 |[0;0m                 guard let first = search.results.first else { return }
+ [0;36m615 |[0;0m                 let place = await search.place(for: first)
+ [0;36m616 |[0;0m                 log("placesearch place: \(place.map { "\($0.name) \([4;39m$0.latitude[0;0m) \($0.longitude)" } ?? "none")")
+     [0;36m|[0;0m                                                                     |  |- [1;39mnote: [1;39muse a default value parameter to avoid this warning[0;0m
+     [0;36m|[0;0m                                                                     |  |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+     [0;36m|[0;0m                                                                     |  `- [1;39mnote: [1;39muse 'String(describing:)' to silence this warning[0;0m
+     [0;36m|[0;0m                                                                     `- [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+ [0;36m617 |[0;0m             }
+ [0;36m618 |[0;0m         case "mapsnapshot":
+
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:616:84: [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+ [0;36m614 |[0;0m                 guard let first = search.results.first else { return }
+ [0;36m615 |[0;0m                 let place = await search.place(for: first)
+ [0;36m616 |[0;0m                 log("placesearch place: \(place.map { "\($0.name) \($0.latitude) \([4;39m$0.longitude[0;0m)" } ?? "none")")
+     [0;36m|[0;0m                                                                                    |  |- [1;39mnote: [1;39muse a default value parameter to avoid this warning[0;0m
+     [0;36m|[0;0m                                                                                    |  |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+     [0;36m|[0;0m                                                                                    |  `- [1;39mnote: [1;39muse 'String(describing:)' to silence this warning[0;0m
+     [0;36m|[0;0m                                                                                    `- [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+ [0;36m617 |[0;0m             }
+ [0;36m618 |[0;0m         case "mapsnapshot":
+
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:942:113: [1;33mwarning: [1;39mcapture of 'shown' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m940 |[0;0m             let observer = NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: shown, queue: nil) { _ in
+ [0;36m941 |[0;0m                 MainActor.assumeIsolated { log("mainmenu: open") }
+ [0;36m942 |[0;0m                 let close = Timer(timeInterval: seconds ?? 3, repeats: false) { _ in MainActor.assumeIsolated { shown.cancelTracking() } }
+     [0;36m|[0;0m                                                                                                                 `- [1;33mwarning: [1;39mcapture of 'shown' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m943 |[0;0m                 RunLoop.main.add(close, forMode: .common)
+ [0;36m944 |[0;0m             }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSMenu.h:56:12: [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m54 |[0;0m @protocol NSMenuDelegate;
+ [0;36m55 |[0;0m 
+ [0;36m56 |[0;0m @interface NSMenu : NSObject <NSCopying, NSCoding, NSUserInterfaceItemIdentification, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+    [0;36m|[0;0m            `- [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m57 |[0;0m 
+ [0;36m58 |[0;0m /* Designated initializer.  If this menu is used as a submenu of an item in the application's main menu, then the title is what appears in the menu bar.  Otherwise, the title is ignored.  Do not pass nil (an exception will result), but you may pass an empty string.
+
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:1018:102: [1;33mwarning: [1;39mcapture of 'menu' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m1016 |[0;0m                   let menu = button.menu else { log("defaultfoldermenu: no pop-up; open Settings first"); break }
+[0;36m1017 |[0;0m             if argument == "open" {
+[0;36m1018 |[0;0m                 let timer = Timer(timeInterval: 2, repeats: false) { _ in MainActor.assumeIsolated { menu.cancelTracking() } }
+     [0;36m|[0;0m                                                                                                      `- [1;33mwarning: [1;39mcapture of 'menu' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m1019 |[0;0m                 RunLoop.main.add(timer, forMode: .common)
+[0;36m1020 |[0;0m                 DispatchQueue.main.async { button.performClick(nil) }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSMenu.h:56:12: [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m54 |[0;0m @protocol NSMenuDelegate;
+ [0;36m55 |[0;0m 
+ [0;36m56 |[0;0m @interface NSMenu : NSObject <NSCopying, NSCoding, NSUserInterfaceItemIdentification, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+    [0;36m|[0;0m            `- [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m57 |[0;0m 
+ [0;36m58 |[0;0m /* Designated initializer.  If this menu is used as a submenu of an item in the application's main menu, then the title is what appears in the menu bar.  Otherwise, the title is ignored.  Do not pass nil (an exception will result), but you may pass an empty string.
+
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+[74 / 97] NotebookKit
+[76 / 100] NotebookKit
+[79 / 101] NotebookKit
+[80 / 101] NotebookKitTests-product
+[82 / 99] NotebookKit
+[83 / 99] NotebookKit
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:63:41: [1;33mwarning: [1;39mresult of call to function returning 'Unmanaged<AnyObject>?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+  [0;36m61 |[0;0m     /// been handled, which it does for events it handles itself only.
+  [0;36m62 |[0;0m     static func endEvent() {
+  [0;36m63 |[0;0m         (UndoManager.self as AnyObject).perform(NSSelectorFromString("_endTopLevelGroupings"))
+     [0;36m|[0;0m                                         `- [1;33mwarning: [1;39mresult of call to function returning 'Unmanaged<AnyObject>?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+  [0;36m64 |[0;0m     }
+  [0;36m65 |[0;0m 
+
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:149:18: [1;33mwarning: [1;39mconstant 'patched' inferred to have type 'AnyClass' (aka 'any AnyObject.Type'), which may be unexpected[0;0m
+ [0;36m147 |[0;0m                 patches.append((sheetClass, #selector(getter: NSWindow.isKeyWindow)))
+ [0;36m148 |[0;0m             }
+ [0;36m149 |[0;0m             for (patched, selector) in patches {
+     [0;36m|[0;0m                  |- [1;33mwarning: [1;39mconstant 'patched' inferred to have type 'AnyClass' (aka 'any AnyObject.Type'), which may be unexpected[0;0m
+     [0;36m|[0;0m                  `- [1;39mnote: [1;39madd an explicit type annotation to silence this warning[0;0m
+ [0;36m150 |[0;0m                 guard let method = class_getInstanceMethod(patched, selector) else { continue }
+ [0;36m151 |[0;0m                 typealias Getter = @convention(c) (AnyObject, Selector) -> Bool
+
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:616:69: [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+ [0;36m614 |[0;0m                 guard let first = search.results.first else { return }
+ [0;36m615 |[0;0m                 let place = await search.place(for: first)
+ [0;36m616 |[0;0m                 log("placesearch place: \(place.map { "\($0.name) \([4;39m$0.latitude[0;0m) \($0.longitude)" } ?? "none")")
+     [0;36m|[0;0m                                                                     |  |- [1;39mnote: [1;39muse a default value parameter to avoid this warning[0;0m
+     [0;36m|[0;0m                                                                     |  |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+     [0;36m|[0;0m                                                                     |  `- [1;39mnote: [1;39muse 'String(describing:)' to silence this warning[0;0m
+     [0;36m|[0;0m                                                                     `- [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+ [0;36m617 |[0;0m             }
+ [0;36m618 |[0;0m         case "mapsnapshot":
+
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:616:84: [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+ [0;36m614 |[0;0m                 guard let first = search.results.first else { return }
+ [0;36m615 |[0;0m                 let place = await search.place(for: first)
+ [0;36m616 |[0;0m                 log("placesearch place: \(place.map { "\($0.name) \($0.latitude) \([4;39m$0.longitude[0;0m)" } ?? "none")")
+     [0;36m|[0;0m                                                                                    |  |- [1;39mnote: [1;39muse a default value parameter to avoid this warning[0;0m
+     [0;36m|[0;0m                                                                                    |  |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+     [0;36m|[0;0m                                                                                    |  `- [1;39mnote: [1;39muse 'String(describing:)' to silence this warning[0;0m
+     [0;36m|[0;0m                                                                                    `- [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+ [0;36m617 |[0;0m             }
+ [0;36m618 |[0;0m         case "mapsnapshot":
+
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:798:90: [1;33mwarning: [1;39mconverting non-Sendable function value to '@MainActor @Sendable @convention(block) () -> Void' may introduce data races[0;0m
+ [0;36m796 |[0;0m                 func report() {
+ [0;36m797 |[0;0m                     guard !session.isSearching else {
+ [0;36m798 |[0;0m                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.005, execute: report)
+     [0;36m|[0;0m                                                                                          `- [1;33mwarning: [1;39mconverting non-Sendable function value to '@MainActor @Sendable @convention(block) () -> Void' may introduce data races[0;0m
+ [0;36m799 |[0;0m                         return
+ [0;36m800 |[0;0m                     }
+
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:942:113: [1;33mwarning: [1;39mcapture of 'shown' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m940 |[0;0m             let observer = NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: shown, queue: nil) { _ in
+ [0;36m941 |[0;0m                 MainActor.assumeIsolated { log("mainmenu: open") }
+ [0;36m942 |[0;0m                 let close = Timer(timeInterval: seconds ?? 3, repeats: false) { _ in MainActor.assumeIsolated { shown.cancelTracking() } }
+     [0;36m|[0;0m                                                                                                                 `- [1;33mwarning: [1;39mcapture of 'shown' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+ [0;36m943 |[0;0m                 RunLoop.main.add(close, forMode: .common)
+ [0;36m944 |[0;0m             }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSMenu.h:56:12: [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m54 |[0;0m @protocol NSMenuDelegate;
+ [0;36m55 |[0;0m 
+ [0;36m56 |[0;0m @interface NSMenu : NSObject <NSCopying, NSCoding, NSUserInterfaceItemIdentification, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+    [0;36m|[0;0m            `- [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m57 |[0;0m 
+ [0;36m58 |[0;0m /* Designated initializer.  If this menu is used as a submenu of an item in the application's main menu, then the title is what appears in the menu bar.  Otherwise, the title is ignored.  Do not pass nil (an exception will result), but you may pass an empty string.
+
+/Users/m1/builds/notebook-recovery-editor-f19b6fc7/source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:1018:102: [1;33mwarning: [1;39mcapture of 'menu' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m1016 |[0;0m                   let menu = button.menu else { log("defaultfoldermenu: no pop-up; open Settings first"); break }
+[0;36m1017 |[0;0m             if argument == "open" {
+[0;36m1018 |[0;0m                 let timer = Timer(timeInterval: 2, repeats: false) { _ in MainActor.assumeIsolated { menu.cancelTracking() } }
+     [0;36m|[0;0m                                                                                                      `- [1;33mwarning: [1;39mcapture of 'menu' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+[0;36m1019 |[0;0m                 RunLoop.main.add(timer, forMode: .common)
+[0;36m1020 |[0;0m                 DispatchQueue.main.async { button.performClick(nil) }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSMenu.h:56:12: [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m54 |[0;0m @protocol NSMenuDelegate;
+ [0;36m55 |[0;0m 
+ [0;36m56 |[0;0m @interface NSMenu : NSObject <NSCopying, NSCoding, NSUserInterfaceItemIdentification, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+    [0;36m|[0;0m            `- [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+ [0;36m57 |[0;0m 
+ [0;36m58 |[0;0m /* Designated initializer.  If this menu is used as a submenu of an item in the application's main menu, then the title is what appears in the menu bar.  Otherwise, the title is ignored.  Do not pass nil (an exception will result), but you may pass an empty string.
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+[84 / 99] NotebookKit
+[86 / 100] NotebookKit
+[91 / 100] NotebookKitTests-product
+[92 / 105]
+[96 / 105] NotebookKitTests-product
+[103 / 105] NotebookKitTests-product
+[105 / 105] NotebookKitTests-product
+[106 / 107] NotebookKit-product
+Build complete! (29,73 secs)

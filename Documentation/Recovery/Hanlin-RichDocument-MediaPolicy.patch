@@ -1,0 +1,672 @@
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift b/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift
+@@ -3,6 +3,7 @@
+ import UIKit
+ import SwiftStreamingMarkdown
+ import HanlinPresentationKit
++import HanlinRichUI
+
+ /// The original Hanlin paragraph, code, LaTeX, media and selection renderer.
+ /// Host persistence/navigation stays in callbacks and the original renderer's
+@@ -20,6 +21,7 @@
+     @Environment(\.scenePhase) private var scene
+     @Environment(\.hanlinActivityBranchVisible) private var branchVisible
+     private let imageConfig: ImageConfig
++    private let mediaPolicy: OpenUIMediaPolicy
+     private let documentParts: [MarkdownDocumentPart]?
+     private let citationGroups: [HanlinCitationGroup]
+     private let contextMenuItems: [TextContextMenuItem]
+@@ -38,10 +40,11 @@
+                 onRendered: (@MainActor @Sendable () -> Void)? = nil,
+                 onSelectionAction: (@MainActor @Sendable (String, MarkdownTextSelection) -> Void)? = nil,
+                 documentParts: [MarkdownDocumentPart]? = nil, isStreaming: Bool = false, isLiveResponse: Bool? = nil,
+-                retentionID: String? = nil) {
++                retentionID: String? = nil, mediaPolicy: OpenUIMediaPolicy = .inherited) {
+         self.text = text; self.imageConfig = imageConfig; self.isStreaming = isStreaming
+         self.isLiveResponse = isLiveResponse ?? isStreaming
+         self.retentionID = retentionID
++        self.mediaPolicy = mediaPolicy
+         self.documentParts = documentParts
+         self.citationGroups = citationGroups; self.contextMenuItems = contextMenuItems
+         self.onRendered = onRendered; self.onSelectionAction = onSelectionAction
+@@ -52,6 +55,7 @@
+         let _ = listener.update(onSelectionAction: onSelectionAction, onRendered: onRendered)
+         MarkdownView(text: text, config: config, listener: listener, documentParts: documentParts,
+             retentionID: retentionID, retainsCompletedDocument: !isLiveResponse)
++            .id(mediaPolicy)
+             .markdownParagraphLayout(.interface)
+             .markdownLiveParagraphRenderer(liveParagraphRenderer)
+             .transaction { if responseMotion.streaming == .wordReveal { $0.animation = nil } }
+@@ -134,17 +138,21 @@
+                 codeTextColor: inline.codeTextColor, codeBackgroundColor: inline.codeBackgroundColor,
+                 codeUnderlineColor: inline.codeUnderlineColor))
+         }
+-        // The existing host configuration hook remains the final authority.
+-        return configurationTransform(original)
++        // Apply the acquisition boundary after the host style hook; a style
++        // transform may not silently re-enable network media for an embedded note.
++        let configured = configurationTransform(original)
++        return configured.withImageConfig(Self.permittedImageConfiguration(configured.imageConfig, policy: mediaPolicy))
+     }
+
+     private var citationIconURLs: [URL] {
++        guard mediaPolicy == .inherited else { return [] }
+         var seen = Set<URL>()
+         return Array(citationGroups.compactMap { $0.sources.first?.iconURL }
+             .filter { $0.scheme == "https" && seen.insert($0).inserted }.prefix(24))
+     }
+
+     private var iconsByCitationURL: [String: Data] {
++        guard mediaPolicy == .inherited else { return [:] }
+         var result: [String: Data] = [:]
+         for group in citationGroups {
+             if let url = group.sources.first?.iconURL, let data = citationIcons[url] {
+@@ -152,6 +160,18 @@
+             }
+         }
+         return result
++    }
++
++    static func permittedImageConfiguration(_ image: ImageConfig, policy: OpenUIMediaPolicy) -> ImageConfig {
++        guard policy == .bundledOnly else { return image }
++        // These are the original Markdown renderer's bundled-only resolvers.
++        // They reject arbitrary file/data/http paths and do not acquire URLs.
++        return ImageConfig(enabled: image.enabled, allowedImageTypes: image.allowedImageTypes.filter {
++            switch $0 {
++            case .assetCatalog, .bundledResource: true
++            case .remote: false
++            }
++        }, fullscreenViewerEnabled: image.fullscreenViewerEnabled)
+     }
+
+     private func loadCitationIcons() async {
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift b/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift
+@@ -15,6 +15,8 @@
+ @MainActor
+ public struct HanlinRichDocumentView: View {
+     public let document: HanlinRichDocument
++    public let configuration: OpenUIRendererConfiguration
++    @Environment(\.openURL) private var inheritedOpenURL
+     public let onChange: @MainActor (HanlinRichDocument) -> Void
+     public let perform: @MainActor (PresentationAction) async throws -> PresentationValue
+     private let suppliedController: HanlinRichDocumentController?
+@@ -25,11 +27,19 @@
+
+     public init(document: HanlinRichDocument,
+                 controller: HanlinRichDocumentController? = nil,
++                configuration: OpenUIRendererConfiguration = .bundled,
+                 onChange: @escaping @MainActor (HanlinRichDocument) -> Void,
+                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+         self.document = document; self.onChange = onChange; self.perform = perform
++        self.configuration = configuration
+         self.suppliedController = controller
+         _session = State(initialValue: HanlinRichDocumentSession(document: document))
++    }
++
++    private static func markdown(_ text: String, mediaPolicy: OpenUIMediaPolicy) -> AttributedString {
++        var value = (try? AttributedString(markdown: text)) ?? AttributedString(text)
++        if mediaPolicy == .bundledOnly { value.imageURL = nil; value.link = nil }
++        return value
+     }
+
+     public var body: some View {
+@@ -44,13 +54,13 @@
+                     switch part.payload {
+                     case .markdown(let text):
+                         #if canImport(UIKit)
+-                        HanlinMarkdownView(text: text)
++                        HanlinMarkdownView(text: text, mediaPolicy: configuration.mediaPolicy)
+                         #else
+-                        Text((try? AttributedString(markdown: text)) ?? AttributedString(text)).textSelection(.enabled)
++                        Text(Self.markdown(text, mediaPolicy: configuration.mediaPolicy)).textSelection(.enabled)
+                             .frame(maxWidth: .infinity, alignment: .leading)
+                         #endif
+                     case .openUI:
+-                        OpenUIBlock(part: part, state: session.state, commitScope: controller.inputScope,
++                        OpenUIBlock(part: part, state: session.state, configuration: configuration, commitScope: controller.inputScope,
+                             validateState: session.validateRendererSnapshot, perform: perform)
+                     }
+                 }
+@@ -64,6 +74,8 @@
+         .hanlinRichDocumentInputHost(controller)
+         .accessibilityElement(children: .contain)
+         .accessibilityIdentifier("hanlin-rich-document")
++        .environment(\.openURL, configuration.mediaPolicy == .bundledOnly
++            ? OpenURLAction { _ in .discarded } : inheritedOpenURL)
+         .allowsHitTesting(!controller.isCommitting)
+         .onAppear { controller.attach(session); session.onChange = onChange; session.receive(document) }
+         .onDisappear { controller.detach(session) }
+@@ -137,6 +149,7 @@
+ public struct HanlinRichDocumentEditor: View {
+     @Binding private var document: HanlinRichDocument
+     private let actions: [HanlinRichDocumentAction]
++    private let configuration: OpenUIRendererConfiguration
+     private let perform: @MainActor (PresentationAction) async throws -> PresentationValue
+     private let suppliedController: HanlinRichDocumentController?
+     @State private var ownedController = HanlinRichDocumentController()
+@@ -150,9 +163,11 @@
+     private var controller: HanlinRichDocumentController { suppliedController ?? ownedController }
+
+     public init(document: Binding<HanlinRichDocument>, controller: HanlinRichDocumentController? = nil,
++                configuration: OpenUIRendererConfiguration = .bundled,
+                 actions: [HanlinRichDocumentAction] = [],
+                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
+         _document = document; self.actions = actions; self.perform = perform
++        self.configuration = configuration
+         self.suppliedController = controller
+     }
+
+@@ -197,7 +212,7 @@
+                     Label { localized("Rich content") } icon: { Image(systemName: "doc.richtext") }
+                 } description: { localized("Add text, checklists, cards, tables, charts or forms.") }
+             } else {
+-                HanlinRichDocumentView(document: document, controller: controller, onChange: { document = $0 }, perform: perform)
++                HanlinRichDocumentView(document: document, controller: controller, configuration: configuration, onChange: { document = $0 }, perform: perform)
+             }
+             if let error { localized(error).font(.callout).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-editor-error") }
+         }
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift
+@@ -810,7 +810,7 @@
+         return Text(value.displayText)
+     }
+     private func markdown(_ source: String) -> Text {
+-        guard configuration.policy == .localPreview else { return Text(.init(source)) }
++        guard configuration.policy == .localPreview || configuration.mediaPolicy == .bundledOnly else { return Text(.init(source)) }
+         return Text(Self.previewMarkdown(source))
+     }
+
+@@ -825,10 +825,12 @@
+     @ViewBuilder private func image(url: String, alt: String,
+                                    previewIdentifier: String? = nil,
+                                    openPreview: (@MainActor (Image) -> Void)? = nil) -> some View {
+-        if configuration.policy == .localPreview {
+-            // Exact allowlisted local asset, owned by the host. No network/file
+-            // acquisition based on model-supplied URLs is enabled here.
+-            if let local = configuration.bundledPreviewImage?(url) {
++        if configuration.mediaPolicy == .bundledOnly || configuration.policy == .localPreview {
++            // Live restricted input keeps the original commit scope. Media is
++            // supplied by the trusted host, never acquired from a model URL.
++            let local = configuration.mediaPolicy == .bundledOnly
++                ? configuration.bundledImages[url] : configuration.bundledPreviewImage?(url)
++            if let local {
+                 RoundedRectangle(cornerRadius: 12).fill(.secondary.opacity(0.08))
+                     .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                     .overlay { local.resizable().scaledToFit() }
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift
+@@ -113,6 +113,8 @@
+             onRendererLifecycle: onRendererLifecycle,
+             onActionCompleted: onActionCompleted, perform: perform)
+             .id(configuration.resourceDirectory?.standardizedFileURL)
++            // A restrictive policy must never reuse a permissive loaded page.
++            .id(configuration.mediaPolicy)
+     }
+
+     public var body: some View {
+@@ -163,7 +165,7 @@
+                 }
+                 .accessibilityElement(children: .contain)
+                 .accessibilityIdentifier("hanlin-openui-\(target.rawValue)-\(part.streamOrder)")
+-                .environment(\.openURL, configuration.policy == .localPreview
++                .environment(\.openURL, configuration.policy == .localPreview || configuration.mediaPolicy == .bundledOnly
+                     ? OpenURLAction { _ in .discarded } : inheritedOpenURL)
+             } else {
+                 Text(String(localized: "Preview unavailable", table: "AgentPresentation", bundle: HanlinLocalization.bundle))
+@@ -185,12 +187,14 @@
+     var treePart: MessageRichPart?
+     var treeOwner: ObjectIdentifier?
+     var treePolicy: OpenUIRendererPolicy?
++    var treeMediaPolicy: OpenUIMediaPolicy?
+     var treeDirectory: URL?
+     var treeAllowsPreviewAction = false
+     func visibleTree(for part: MessageRichPart, state: MessageOpenUIStateStore,
+                      configuration: OpenUIRendererConfiguration) -> PresentationValue? {
+         guard let treePart, treeOwner == ObjectIdentifier(state),
+               treePolicy == configuration.policy,
++              treeMediaPolicy == configuration.mediaPolicy,
+               treeDirectory == configuration.resourceDirectory?.standardizedFileURL,
+               treeAllowsPreviewAction == configuration.allowsPreviewAction,
+               OpenUIStreamContinuity.retainsRenderer(from: treePart, to: part) else { return nil }
+@@ -201,6 +205,7 @@
+     var error: String? { didSet { commitScope?.refresh() } }
+     var nativeInput = OpenUINativeInputState()
+     @ObservationIgnored weak var webView: WKWebView?
++    @ObservationIgnored var documentPageName = "index.html"
+     @ObservationIgnored private var commandTail: Task<Void, Never>?
+     @ObservationIgnored private var commandID: UUID?
+     @ObservationIgnored private weak var commitScope: OpenUICommitScope?
+@@ -257,6 +262,7 @@
+         treePart = nil
+         treeOwner = nil
+         treePolicy = nil
++        treeMediaPolicy = nil
+         treeDirectory = nil
+         treeAllowsPreviewAction = false
+         editorialProjection = nil
+@@ -326,7 +332,7 @@
+     func reloadDocument(from directory: URL) -> Bool {
+         guard hasDocumentFailure, let webView, directory.isFileURL else { return false }
+         hasDocumentFailure = false
+-        guard webView.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory) != nil else {
++        guard webView.loadFileURL(directory.appending(path: documentPageName), allowingReadAccessTo: directory) != nil else {
+             hasDocumentFailure = true
+             return false
+         }
+@@ -451,10 +457,11 @@
+         // any delegate or script message from the old document can return.
+         runtime.documentWillLoad()
+         runtime.webView = view
++        runtime.documentPageName = self.configuration.documentPageName
+         runtime.onRendererLifecycle = onRendererLifecycle
+         runtime.attach(commitScope, part: part)
+         if let directory = self.configuration.resourceDirectory {
+-            view.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory)
++            view.loadFileURL(directory.appending(path: self.configuration.documentPageName), allowingReadAccessTo: directory)
+         } else { runtime.error = "OpenUI assets are unavailable." }
+         return view
+     }
+@@ -482,6 +489,7 @@
+         var sourcePart: MessageRichPart?
+         var sourceState: ObjectIdentifier?
+         var sourcePolicy: OpenUIRendererPolicy?
++        var sourceMediaPolicy: OpenUIMediaPolicy?
+         var sourceAllowsPreviewAction: Bool?
+         var updateSequence = 0
+         private var streamFlush: Task<Void, Never>?
+@@ -517,6 +525,7 @@
+         func update(_ view: WKWebView) {
+             guard !invalidated, parent.runtime.webView === view, ready else { return }
+             let policyChanged = sourcePolicy != parent.configuration.policy ||
++                sourceMediaPolicy != parent.configuration.mediaPolicy ||
+                 sourceAllowsPreviewAction != parent.configuration.allowsPreviewAction
+             let sameStream = sourcePart.map {
+                 OpenUIStreamContinuity.retainsRenderer(from: $0, to: parent.part)
+@@ -536,6 +545,7 @@
+             sourcePart = parent.part
+             sourceState = ObjectIdentifier(parent.state)
+             sourcePolicy = parent.configuration.policy
++            sourceMediaPolicy = parent.configuration.mediaPolicy
+             sourceAllowsPreviewAction = parent.configuration.allowsPreviewAction
+             // Only incomplete native chat blocks are coalesced. Explicit
+             // commit surfaces, completed controls, initial mount and the
+@@ -637,12 +647,14 @@
+                             parent.runtime.treePart = parent.part
+                             parent.runtime.treeOwner = ObjectIdentifier(parent.state)
+                             parent.runtime.treePolicy = parent.configuration.policy
++                            parent.runtime.treeMediaPolicy = parent.configuration.mediaPolicy
+                             parent.runtime.treeDirectory = parent.configuration.resourceDirectory?.standardizedFileURL
+                             parent.runtime.treeAllowsPreviewAction = parent.configuration.allowsPreviewAction
+                         } else if parent.runtime.treePart == nil, next != nil {
+                             parent.runtime.treePart = parent.part
+                             parent.runtime.treeOwner = ObjectIdentifier(parent.state)
+                             parent.runtime.treePolicy = parent.configuration.policy
++                            parent.runtime.treeMediaPolicy = parent.configuration.mediaPolicy
+                             parent.runtime.treeDirectory = parent.configuration.resourceDirectory?.standardizedFileURL
+                             parent.runtime.treeAllowsPreviewAction = parent.configuration.allowsPreviewAction
+                         }
+@@ -889,6 +901,14 @@
+                     }
+                 }
+                 decisionHandler(.cancel)
++            } else if parent.configuration.mediaPolicy == .bundledOnly {
++                // Permit only the exact original restricted entry point. A file
++                // navigation to the permissive sibling page must not drop CSP.
++                let expected = parent.configuration.resourceDirectory?
++                    .appending(path: parent.configuration.documentPageName).standardizedFileURL
++                let requested = navigationAction.request.url?.standardizedFileURL
++                decisionHandler(navigationAction.targetFrame?.isMainFrame == true &&
++                    requested != nil && requested == expected ? .allow : .cancel)
+             } else { decisionHandler(navigationAction.request.url?.isFileURL == true ? .allow : .cancel) }
+         }
+     }
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift
+@@ -12,6 +12,14 @@
+     var bridgeValue: String { self == .live ? "live" : "localPreview" }
+ }
+
++/// Media acquisition is independent of live input and its original commit ACK.
++/// Restricted hosts use only original bundled web resources and explicitly
++/// supplied native images. Model strings never become native file/network loads.
++public enum OpenUIMediaPolicy: Sendable, Hashable {
++    case inherited
++    case bundledOnly
++}
++
+ /// A host may bundle its own versioned upstream library extension and supply
+ /// native mappings. These assets are trusted application code, never model output.
+ /// Local previews support only bundled SwiftUI mappings and an ephemeral original
+@@ -19,6 +27,10 @@
+ @MainActor public struct OpenUIRendererConfiguration {
+     public let resourceDirectory: URL?
+     public let policy: OpenUIRendererPolicy
++    public let mediaPolicy: OpenUIMediaPolicy
++    /// Already-resolved trusted host images, keyed by an exact symbolic identifier.
++    /// A supplied model URL is only a lookup key; no resolver callback is invoked.
++    public let bundledImages: [String: Image]
+     /// Optional article-style presentation, rather than a dashboard.
+     /// Local images are resolved by trusted host code, never by a model URL.
+     public let editorialStyle: Bool
+@@ -32,9 +44,13 @@
+                 onPreviewAction: (@MainActor (PresentationAction) async throws -> Void)? = nil,
+                 nativeComponent: ((OpenUINativeElement, OpenUINativeActions) -> AnyView?)? = nil,
+                 editorialStyle: Bool = false,
+-                bundledPreviewImage: ((String) -> Image?)? = nil) {
++                bundledPreviewImage: ((String) -> Image?)? = nil,
++                mediaPolicy: OpenUIMediaPolicy = .inherited,
++                bundledImages: [String: Image] = [:]) {
+         self.resourceDirectory = resourceDirectory
+         self.policy = policy
++        self.mediaPolicy = mediaPolicy
++        self.bundledImages = bundledImages
+         self.editorialStyle = editorialStyle
+         self.bundledPreviewImage = bundledPreviewImage
+         self.onPreviewAction = onPreviewAction
+@@ -42,13 +58,19 @@
+     }
+     public static var bundled: Self { .init(resourceDirectory: OpenUICatalogs.resourceDirectory) }
+
++    var documentPageName: String {
++        mediaPolicy == .bundledOnly ? "index-bundled-media.html" : "index.html"
++    }
++
+     var allowsPreviewAction: Bool { policy == .localPreview && onPreviewAction != nil }
+
+     func supports(_ target: OpenUIRenderTarget) -> Bool {
+-        guard policy == .localPreview else { return true }
+-        guard target == .swiftui, nativeComponent == nil,
+-              let resourceDirectory, let bundled = OpenUICatalogs.resourceDirectory else { return false }
+-        return resourceDirectory.standardizedFileURL == bundled.standardizedFileURL
++        if mediaPolicy == .bundledOnly || policy == .localPreview {
++            guard nativeComponent == nil,
++                  let resourceDirectory, let bundled = OpenUICatalogs.resourceDirectory,
++                  resourceDirectory.standardizedFileURL == bundled.standardizedFileURL else { return false }
++        }
++        return policy != .localPreview || target == .swiftui
+     }
+
+     func validatePreviewAction(_ action: PresentationAction) throws {
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/image-placeholder.svg b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/image-placeholder.svg
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/image-placeholder.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#e5e5ea"/><path d="M6 24l7-9 5 6 3-4 5 7z" fill="#8e8e93"/><circle cx="22" cy="10" r="3" fill="#8e8e93"/></svg>
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html
+@@ -0,0 +1 @@
++<!doctype html><html dir="auto"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><link rel="stylesheet" href="bridge.css"></head><body><div id="root"></div><script src="bridge.js"></script></body></html>
+diff --git a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift
+--- a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift
++++ b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift
+@@ -7,6 +7,8 @@
+ import UIKit
+ import WebKit
+ import HanlinPresentationKit
++@testable import HanlinChatUI
++import SwiftStreamingMarkdown
+ @testable import HanlinRichUI
+
+ /// Mounts the shipping public block and its actual WK bridge in the original
+@@ -573,6 +575,228 @@
+         return find(view)
+     }
+
++    // Original live media-boundary regression cases. The renderer, interpreter,
++    // controller, input ACK and network acquisition paths are the shipping ones.
++    @Test(arguments: ["Image", "ImageBlock", "ImageGallery", "ListBlock"])
++    func bundledLiveNativeImagesDoNotAcquireUnlistedURLs(_ type: String) async throws {
++        let images = try OpenUIPreviewImageServer()
++        defer {
++            #expect(images.stop())
++            #expect(images.failures.isEmpty)
++        }
++        let liveURL = try images.observe("positive.png"), deniedURL = try images.observe("denied.png")
++        try await withHost(NativeOpenUINode(value: imageTree(type, url: liveURL),
++            runtime: OpenUIBridgeModel(), configuration: .bundled)) { _ in
++            try await eventually { images.count(liveURL) > 0 }
++        }
++        let baseline = images.connections, recorder = Recorder()
++        let configuration = OpenUIRendererConfiguration(bundledPreviewImage: { _ in
++            recorder.customMappings += 1
++            return Image(systemName: "photo")
++        }, mediaPolicy: .bundledOnly)
++        #expect(configuration.policy == .live)
++        try await withHost(NativeOpenUINode(value: imageTree(type, url: deniedURL),
++            runtime: OpenUIBridgeModel(), configuration: configuration)
++            .onAppear { recorder.appeared = true }) { _ in
++            try await eventually { recorder.appeared }
++            try await Task.sleep(for: .milliseconds(300))
++            #expect(images.count(deniedURL) == 0 && images.connections == baseline)
++            #expect(recorder.customMappings == 0, "A legacy resolver must not gain acquisition authority")
++        }
++    }
++
++    @MainActor private final class MediaDocumentOutput {
++        var document: HanlinRichDocument
++        var changes = 0
++        var actions = 0
++        init(_ document: HanlinRichDocument) { self.document = document }
++    }
++
++    @Test(arguments: [false, true])
++    func bundledOriginalDocumentAndEditorKeepNativeInputACK(_ useEditor: Bool) async throws {
++        let images = try OpenUIPreviewImageServer()
++        defer { #expect(images.stop()); #expect(images.failures.isEmpty) }
++        let deniedURL = try images.observe("document.png")
++        let fence = String(repeating: "\u{60}", count: 3)
++        let input = """
++        $draft = "Initial"
++        root = Input("documentDraft", "Draft", "text", null, $draft)
++        """
++        let source = fence + "openui-lang renderTarget=swiftui\n" + input + "\n" + fence + "\n\n" +
++            fence + "openui-lang renderTarget=swiftui\n" +
++            (try galleryProgram([(deniedURL, "Denied automatic media")])) + "\n" + fence
++        let document = try OpenUICatalogs.richDocument(appID: "original-media-policy-tests",
++            containerID: UUID(), documentID: UUID(), source: source, plainText: "Original input and media")
++        let controller = HanlinRichDocumentController(), output = MediaDocumentOutput(document)
++        let configuration = OpenUIRendererConfiguration(mediaPolicy: .bundledOnly)
++        let perform: @MainActor (PresentationAction) async throws -> PresentationValue = { _ in
++            output.actions += 1
++            Issue.record("Input commit must not perform a host action")
++            return .null
++        }
++        let content: AnyView
++        if useEditor {
++            content = AnyView(HanlinRichDocumentEditor(
++                document: Binding(get: { output.document }, set: { output.document = $0; output.changes += 1 }),
++                controller: controller, configuration: configuration, perform: perform))
++        } else {
++            content = AnyView(HanlinRichDocumentView(document: document, controller: controller,
++                configuration: configuration, onChange: { output.document = $0; output.changes += 1 },
++                perform: perform))
++        }
++        try await withHost(content) { host in
++            try await eventually { mediaWebViews(in: host.view).count == 2 && mediaTextField(in: host.view) != nil }
++            for web in mediaWebViews(in: host.view) {
++                try await waitForGeneration(1, in: web)
++                #expect(web.url?.lastPathComponent == "index-bundled-media.html")
++            }
++            let field = try #require(mediaTextField(in: host.view))
++            try #require(field.becomeFirstResponder())
++            field.selectAll(nil)
++            let text = "Original live input שלום"
++            field.setMarkedText(text, selectedRange: NSRange(location: (text as NSString).length, length: 0))
++            try #require(field.isFirstResponder && field.markedTextRange != nil && field.text == text)
++            try await controller.commitPendingChanges()
++            #expect(output.document.snapshot.values["$draft"] == .string(text))
++            #expect(!field.isFirstResponder && field.markedTextRange == nil)
++            #expect(output.changes > 0 && output.actions == 0 && !controller.hasPendingChanges)
++            try await Task.sleep(for: .milliseconds(300))
++            #expect(images.count(deniedURL) == 0 && images.connections == 0)
++        }
++    }
++
++    @Test func bundledReactPageLoadsRealBundledMediaAndRejectsRemoteAndForeignFilesAcrossRefresh() async throws {
++        let images = try OpenUIPreviewImageServer()
++        defer { #expect(images.stop()); #expect(images.failures.isEmpty) }
++        let positiveURL = try images.observe("positive.png")
++        try await withHost(NativeOpenUINode(value: imageTree("Image", url: positiveURL),
++            runtime: OpenUIBridgeModel(), configuration: .bundled)) { _ in
++            try await eventually { images.count(positiveURL) > 0 }
++        }
++        let baseline = images.connections
++        let httpProbe = try images.observe("denied-tls.png")
++        var remote = try #require(URLComponents(url: httpProbe, resolvingAgainstBaseURL: false))
++        remote.scheme = "https"
++        let deniedURL = try #require(remote.url)
++        let directory = try #require(OpenUICatalogs.resourceDirectory)
++        let bundled = directory.appending(path: "image-placeholder.svg")
++        try #require(try Data(contentsOf: bundled).count > 0, "The positive asset must exist in the original shipped bundle")
++        let temporary = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
++        try FileManager.default.createDirectory(at: temporary, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: temporary) }
++        let foreignFile = temporary.appending(path: "foreign.svg")
++        try Data("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"72\" height=\"72\"><rect width=\"72\" height=\"72\" fill=\"red\"/></svg>".utf8).write(to: foreignFile)
++        let fixture = try fixture("""
++        $photo = "image-placeholder.svg"
++        root = ImageGallery([{src: $photo, alt: "Original bundled image"}])
++        """, target: .react)
++        let recorder = Recorder()
++        try await withHost(block(fixture, configuration: .init(mediaPolicy: .bundledOnly), recorder: recorder)) { host in
++            let web = try await readyWebView(in: host.view)
++            #expect(web.url?.lastPathComponent == "index-bundled-media.html")
++            try await eventuallyJavaScript(in: web, """
++                const image = document.querySelector('img[src="image-placeholder.svg"]');
++                return image && image.complete && image.naturalWidth === 32;
++                """)
++            _ = try await web.callAsyncJavaScript("""
++                window.__mediaViolations = [];
++                document.addEventListener('securitypolicyviolation', e => {
++                    window.__mediaViolations.push({directive:e.effectiveDirective, uri:e.blockedURI});
++                });
++                """, arguments: [:], in: nil, contentWorld: .page)
++            fixture.state.set(.string(deniedURL.absoluteString), for: "$photo")
++            try await eventuallyJavaScript(in: web, """
++                return window.__mediaViolations.some(v =>
++                    v.directive === 'img-src' && v.uri.startsWith('https://localhost:'));
++                """)
++            #expect(images.connections == baseline,
++                "Even a failed TLS acquisition is forbidden; count actual accepted sockets, not only valid HTTP requests")
++            fixture.state.set(.string(foreignFile.absoluteString), for: "$photo")
++            try await eventuallyJavaScript(in: web, """
++                const image = Array.from(document.images).find(i => i.getAttribute('src') === \(String(reflecting: foreignFile.absoluteString)));
++                return image && image.complete && image.naturalWidth === 0;
++                """)
++            fixture.state.set(.string("image-placeholder.svg"), for: "$photo")
++            try await eventuallyJavaScript(in: web, """
++                const image = document.querySelector('img[src="image-placeholder.svg"]');
++                return image && image.complete && image.naturalWidth === 32;
++                """)
++            // The original Refresh button must retain the restricted entry point.
++            let delegate = try #require(web.navigationDelegate)
++            delegate.webViewWebContentProcessDidTerminate?(web)
++            try await eventually {
++                findGalleryElement(identifier: "hanlin-openui-document-refresh", button: true, in: host.view) != nil
++            }
++            let refresh = try #require(findGalleryElement(identifier: "hanlin-openui-document-refresh", button: true, in: host.view))
++            try #require(refresh.accessibilityActivate())
++            try await eventuallyJavaScript(in: web, """
++                const image = document.querySelector('img[src="image-placeholder.svg"]');
++                return location.pathname.endsWith('/index-bundled-media.html') &&
++                    image && image.complete && image.naturalWidth === 32;
++                """)
++            _ = web.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory)
++            try await Task.sleep(for: .milliseconds(300))
++            #expect(web.url?.lastPathComponent == "index-bundled-media.html",
++                "A file navigation may not downgrade the original media policy")
++            #expect(images.connections == baseline && recorder.production.isEmpty)
++        }
++    }
++
++    @Test func bundledNativeImageUsesOnlyExplicitTrustedValue() async throws {
++        let trusted = try #require(UIImage(data: galleryPNG(.blue)))
++        let key = try #require(URL(string: "asset://trusted"))
++        let recorder = Recorder()
++        let configuration = OpenUIRendererConfiguration(mediaPolicy: .bundledOnly,
++            bundledImages: [key.absoluteString: Image(uiImage: trusted)])
++        try await withHost(NativeOpenUINode(value: imageTree("Image", url: key),
++            runtime: OpenUIBridgeModel(), configuration: configuration)
++            .onAppear { recorder.appeared = true }) { host in
++            try await eventually { recorder.appeared }
++            let rendered = try #require(findGalleryElement(identifier: "hanlin-editorial-photo", in: host.view))
++            #expect(rendered.accessibilityTraits.contains(.image))
++        }
++        // A URL-shaped key confers no file permission when absent from the exact map.
++        let denied = URL(fileURLWithPath: "/private/unlisted-native-image.png")
++        try await withHost(NativeOpenUINode(value: imageTree("Image", url: denied),
++            runtime: OpenUIBridgeModel(), configuration: configuration)) { host in
++            try await Task.sleep(for: .milliseconds(150))
++            #expect(findGalleryElement(identifier: "hanlin-editorial-photo", in: host.view) == nil)
++        }
++    }
++
++    @Test func bundledMediaCannotUseCustomRuntimeAssetsOrNativeMappings() {
++        let foreign = OpenUIRendererConfiguration(resourceDirectory: URL(fileURLWithPath: "/tmp/unapproved-openui"),
++            mediaPolicy: .bundledOnly)
++        #expect(!foreign.supports(.swiftui) && !foreign.supports(.react))
++        let custom = OpenUIRendererConfiguration(nativeComponent: { _, _ in AnyView(Text("Unapproved mapping")) },
++            mediaPolicy: .bundledOnly)
++        #expect(!custom.supports(.swiftui) && !custom.supports(.react))
++        let original = OpenUIRendererConfiguration(mediaPolicy: .bundledOnly)
++        #expect(original.supports(.swiftui) && original.supports(.react) && original.policy == .live)
++    }
++
++    @Test func restrictedMarkdownRetainsOriginalBundledResolversButRemovesRemoteGrants() {
++        let requested = ImageConfig(enabled: true,
++            allowedImageTypes: [.remote(allowedDomains: []), .assetCatalog, .bundledResource],
++            fullscreenViewerEnabled: false)
++        #expect(HanlinMarkdownView.permittedImageConfiguration(requested, policy: .inherited) == requested)
++        let bounded = HanlinMarkdownView.permittedImageConfiguration(requested, policy: .bundledOnly)
++        #expect(bounded.enabled && !bounded.fullscreenViewerEnabled)
++        #expect(bounded.allowedImageTypes == [.assetCatalog, .bundledResource])
++        #expect(HanlinMarkdownView.permittedImageConfiguration(.disabled, policy: .bundledOnly) == .disabled)
++    }
++
++    private func mediaWebViews(in view: UIView) -> [WKWebView] {
++        if let web = view as? WKWebView { return [web] }
++        return view.subviews.flatMap { mediaWebViews(in: $0) }
++    }
++
++    private func mediaTextField(in view: UIView) -> UITextField? {
++        if let field = view as? UITextField { return field }
++        for child in view.subviews { if let field = mediaTextField(in: child) { return field } }
++        return nil
++    }
++
+     private func fixture(_ program: String, target: OpenUIRenderTarget = .swiftui) throws -> Fixture {
+         let host = try OpenUICatalogs.host(appID: "openui-preview-tests", capabilities: ["original-host-actions"])
+         let identity = PresentationMessageIdentity(appID: host.appID, conversationID: UUID(), messageID: UUID())
+@@ -701,6 +925,7 @@
+     }
+     private struct Values: Sendable {
+         var requests: [String: Observation] = [:]
++        var connections = 0
+         var failures: [String] = []
+         var stopped = false
+         var closed = false
+@@ -753,6 +978,7 @@
+                     }
+                     break
+                 }
++                storage.values.withLock { $0.connections += 1 }
+                 Self.respond(to: client, storage: storage)
+                 Darwin.shutdown(client, SHUT_RDWR)
+                 Darwin.close(client)
+@@ -777,6 +1003,7 @@
+     }
+
+     var failures: [String] { shared.values.withLock { $0.failures } }
++    var connections: Int { shared.values.withLock { $0.connections } }
+
+     /// Wake accept without releasing its descriptor for reuse until the worker
+     /// exits. Each accepted socket has bounded I/O, so cleanup also joins it.
