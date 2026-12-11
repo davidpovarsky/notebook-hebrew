@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+  "outcome": "PASSED",
+  "phase": "complete",
+  "expectedTests": 15,
+  "startedAt": "2026-12-11T00:55:51.965750+00:00",
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501
+  },
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "plan": {
+    "workspace": "/Users/m1/builds/notebook-torah-final-010da439/source",
+    "workspace_lock_key": "d23e592e545e6b56021efaf3.workspace.lock",
+    "project": "NotebookTorahIntegration",
+    "profile": "macOS-TorahSession15-Final-010da439",
+    "job_key": "5bb556151acc996a1d3c3da6",
+    "package_key": "531d350288f23d256d9f2e49",
+    "derived": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+    "sources": "/Users/m1/caches/managed/sources/5bb556151acc996a1d3c3da6",
+    "packages": "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49"
+  },
+  "dependenciesBefore": {
+    "maktabah": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/Maktabah",
+      "head": "a2a44d34d312fa2eb229a6b4e003ed88b068faad",
+      "status": ""
+    },
+    "swiftmath": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftMath",
+      "head": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    "swiftsoup": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftSoup",
+      "head": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    "torahinspectorkit": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/TorahInspectorKit",
+      "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "status": ""
+    },
+    "beautiful-mermaid-swift": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/beautiful-mermaid-swift",
+      "head": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    "elk-swift": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/elk-swift",
+      "head": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    },
+    "zstd": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/zstd",
+      "head": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "status": ""
+    }
+  },
+  "capacityForecast": {
+    "schema": 1,
+    "observedAtEpoch": 1796950551.8075368,
+    "rootAgentID": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+    "executionAgentID": "agent-7dde1fe600c143b0bedfddeb653ade6e",
+    "conversationID": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+    "phase": "Session15 build/discover/test",
+    "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "ownNeedGiB": 3.0,
+    "foreignMarginGiB": 0.5,
+    "osMarginGiB": 1.25,
+    "ownRAMNeedGiB": 3.0,
+    "foreignRAMMarginGiB": 0.0,
+    "osRAMMarginGiB": 1.0,
+    "freeBytesObserved": 6815789056,
+    "memoryObserved": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 4608.00M  used = 3237.88M  free = 1370.12M  (encrypted)\n",
+    "rationale": "Reuse original closed resolved5bb graph (4,340,883,456 allocated bytes historical) with seven exact locked pins; no compiler/XCTest peer observed on Mac1. 3GiB incremental compile/test estimate from original handoff; no cold dependency allocation. 0.5GiB ordinary-background growth; root coordinates separate Mac2 jobs.",
+    "ownershipEvidence": "Parent root current assignment; both exact workspace d23 and cache531 locks observed FREE at 00:55Z; unchanged original dispatcher acquires both nonblocking before build."
+  },
+  "freeBytesBefore": 6812651520,
+  "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 4608.00M  used = 3237.88M  free = 1370.12M  (encrypted)\n",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 296.72845787499995,
+      "sha256": "2d5c96610f84972044af76034d50a555897cc5c869528b276e6dd241c9a56ee6"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "seconds": 3.951612041999965,
+      "sha256": "6483f58f0ff17fc586fda4cfdc4682b4f36844d7f45d9604c2d13dd44e3d3639"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "NotebookTorahSessionTests"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "seconds": 2.358597583000005,
+      "sha256": "d71856a1f530ead782e7327e6a397d8e011aa61df08a02b27509ca7ffe7c1ef7"
+    }
+  ],
+  "selectedTests": [
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testCancellationWhileConsentAwaitsPreventsInsertion",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testCurrentHostActionReportsRevocationAndStillClosesItsOwnContext",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testDeniedConsentLeavesOriginalTextAndStorageUntouched",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testExactNativeInsertionRetainsIdentityUnknownStateAndCitation",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testOriginalRevisionChangedDuringConsentIsRejected",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testProviderTextMismatchCannotEnterNativeEditor",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testQueuedOldHostActionCannotBlockReplacementBeforeTaskStarts",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRetiredHostCannotReopenOrReuseIdenticalEditor",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRetiredHostCloseAndOriginalSheetBindingCannotDismissNewContext",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRetiredHostInsertCannotBorrowNewContextOrBlockCurrentInsertion",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRevocationWhileOriginalProviderAwaitsPreventsInsertion",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSefariaRuntimeRevalidatesAfterAuthorityInvalidatesOriginalOwner",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSelectionMovedDuringConsentIsRejected",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSourceRoundTripDuringConsentDoesNotReviveOldCapture",
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSynchronousAuthorityInvalidationCannotReopenRetiredSession"
+  ],
+  "caseResults": {
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testCancellationWhileConsentAwaitsPreventsInsertion": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testCurrentHostActionReportsRevocationAndStillClosesItsOwnContext": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testDeniedConsentLeavesOriginalTextAndStorageUntouched": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testExactNativeInsertionRetainsIdentityUnknownStateAndCitation": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testOriginalRevisionChangedDuringConsentIsRejected": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testProviderTextMismatchCannotEnterNativeEditor": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testQueuedOldHostActionCannotBlockReplacementBeforeTaskStarts": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRetiredHostCannotReopenOrReuseIdenticalEditor": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRetiredHostCloseAndOriginalSheetBindingCannotDismissNewContext": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRetiredHostInsertCannotBorrowNewContextOrBlockCurrentInsertion": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testRevocationWhileOriginalProviderAwaitsPreventsInsertion": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSefariaRuntimeRevalidatesAfterAuthorityInvalidatesOriginalOwner": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSelectionMovedDuringConsentIsRejected": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSourceRoundTripDuringConsentDoesNotReviveOldCapture": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookTorahSessionTests/testSynchronousAuthorityInvalidationCannotReopenRetiredSession": [
+      "passed"
+    ]
+  },
+  "missingOrFailed": [],
+  "unexpectedCases": [],
+  "nativeExitCode": 0,
+  "testCountPassed": 15,
+  "summaries": [
+    "\t Executed 15 tests, with 0 failures (0 unexpected) in 0.850 (0.853) seconds",
+    "\t Executed 15 tests, with 0 failures (0 unexpected) in 0.850 (0.853) seconds",
+    "\t Executed 15 tests, with 0 failures (0 unexpected) in 0.850 (0.855) seconds"
+  ],
+  "sourceMismatches": [],
+  "dependenciesAfter": {
+    "maktabah": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/Maktabah",
+      "head": "a2a44d34d312fa2eb229a6b4e003ed88b068faad",
+      "status": ""
+    },
+    "swiftmath": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftMath",
+      "head": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    "swiftsoup": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftSoup",
+      "head": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    "torahinspectorkit": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/TorahInspectorKit",
+      "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "status": ""
+    },
+    "beautiful-mermaid-swift": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/beautiful-mermaid-swift",
+      "head": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    "elk-swift": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/elk-swift",
+      "head": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    },
+    "zstd": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/zstd",
+      "head": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "status": ""
+    }
+  },
+  "nativeLogSHA256": "d71856a1f530ead782e7327e6a397d8e011aa61df08a02b27509ca7ffe7c1ef7",
+  "endedAt": "2026-12-11T01:00:59.039136+00:00",
+  "freeBytesAfter": 5132316672
+}
