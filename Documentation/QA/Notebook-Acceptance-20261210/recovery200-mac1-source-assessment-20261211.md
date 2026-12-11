@@ -127,3 +127,29 @@ The root can select this no-build Mac1 route and prepare a new host-bound plan u
 Before dispatch, record the fresh plan/controller hashes, host, current root approval, complete app identity, actual peer join, fixture nonexistence, finite deadline, input ownership and physical-closure responsibility. Execute the original controller once with attempt 4, retain every failure/uncertain action, and require its original actual-cycle counters and independent physical closure. If Mac1 cannot satisfy its unchanged entry conditions, keep the original Mac2 route queued without changing thresholds.
 
 No alternate test, fixture mutation, app build, controller change, test replay, native acceptance or runtime result was created by this source assessment.
+
+
+## Actual preparation on Mac1
+
+At 2026-12-11T03:21:48.509785+00:00, the authorized one-off metadata stage completed with exit 0. It wrote exactly two files, 75705 bytes total, under:
+
+`/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/recovery200-mac1-prepared-04`
+
+- `mac_recovery_200_trusted_observed_cd2fea9b.py`: unchanged 39,180-byte controller, SHA256 `cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381`.
+- `PLAN.recovery200.mac1.prepared.json`: 36,525 bytes, SHA256 `a17e5cffec231c984749838cfc0413962a4d01c2e1934801c9e4c0cb422b7a2e`.
+
+Both files were read back byte-for-byte and fsynced, with owner501/group20/mode0644. The original controller was not executed. The stage checked the source-manifest hash and 710-input count and the presence of the existing app/source paths; it did not rehash the application or 710 individual source files.
+
+The new private library `/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/recovery200-mac1-3ffe18bd-04/library` and new evidence root `/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac1-recovery-200-3ffe18bd-04` were absent before and after staging. No fixture, application launch, native action, simulator or recovery cycle was created.
+
+The exact staged plan is retained in `runners/mac_recovery_200_mac1.prepared.v1.json`. It has `rootGUIAdmitted=false`, null root-admission fields and null peer growth forecasts. It includes all134 signed QA1001 identities and the same original acceptance limits. `recovery200-mac1-staged-20261211.json` records the actual terminal staging result. This is preparation, not runtime permission or acceptance.
+
+The root should preserve the prepared plan and derive a separate fresh admitted plan only after the current host/input/resource join. For example, once that separate plan actually exists:
+
+```bash
+python3 /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/recovery200-mac1-prepared-04/mac_recovery_200_trusted_observed_cd2fea9b.py \
+  --plan /Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/recovery200-mac1-prepared-04/PLAN.recovery200.mac1.admitted.json \
+  --attempt 4
+```
+
+Run through the original root Sentinel route. The example admitted filename has not been created by this stage. No `--resume`, automatic replay or old Mac2 mutation is authorized by staging.
