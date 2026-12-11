@@ -1,0 +1,86 @@
+--- original-c3f9:INIT
++++ RECEIVER-INIT.py
+@@ -1,5 +1,5 @@
+ import os,sys,json,pathlib,subprocess,datetime,shutil,socket,re
+-root=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02')
++root=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01')
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==501
+ assert not root.exists() and not root.is_symlink()
+ records=[]
+@@ -17,8 +17,8 @@
+ memory=run(['/usr/bin/memory_pressure','-Q'])
+ percent=int(re.search(r'free percentage:\s*(\d+)%',memory).group(1))
+ free=shutil.disk_usage('/Users/m1/builds').free
+-assert pressure=='1' and free>=5645533184 and 17179869184*percent//100>=6199181312,('capacity',free,percent,pressure)
++assert pressure=='1' and free>=(AD['osDiskBytes']+AD['peerDiskBytes']+AD['ownNewDiskBytes']) and 17179869184*percent//100>=(AD['osRAMBytes']+AD['peerRAMBytes']+AD['ownRAMBytes']),('capacity',free,percent,pressure)
+ root.mkdir(mode=0o700);(root/'received').mkdir(mode=0o700)
+-d={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'commands':records,'freeBytes':free,'freeMemoryPercent':percent,'pressureLevel':pressure,'requiredDiskBytes':5645533184,'requiredRAMBytes':6199181312,'ownNewDiskBytes':134217728,'ownRAMBytes':268435456,'peerDiskBytes':1216348160,'peerRAMBytes':3783262208,'osDiskBytes':4294967296,'osRAMBytes':2147483648,'scope':'Receive and verify immutable QA-only version copy; no launch/registration/signing/source/user-data changes.'}
++d={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'commands':records,'freeBytes':free,'freeMemoryPercent':percent,'pressureLevel':pressure,'requiredDiskBytes':(AD['osDiskBytes']+AD['peerDiskBytes']+AD['ownNewDiskBytes']),'requiredRAMBytes':(AD['osRAMBytes']+AD['peerRAMBytes']+AD['ownRAMBytes']),'ownNewDiskBytes':134217728,'ownRAMBytes':268435456,'peerDiskBytes':AD['peerDiskBytes'],'peerRAMBytes':AD['peerRAMBytes'],'osDiskBytes':AD['osDiskBytes'],'osRAMBytes':AD['osRAMBytes'],'scope':'Receive and verify immutable QA-only version copy; no launch/registration/signing/source/user-data changes.'}
+ (root/'TRANSFER-ADMISSION.json').write_text(json.dumps(d,indent=2)+'\n')
+ print(json.dumps(d))
+--- original-c3f9:VERIFY
++++ RECEIVER-VERIFY.py
+@@ -1,11 +1,11 @@
+-import os,json,pathlib,subprocess,datetime,shutil,socket,hashlib,tarfile,posixpath,plistlib,time
+-root=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02')
+-packet=root/'received/notebook-qa-version-2026121001-d2f85ca0.tar.gz'
++import os,json,pathlib,subprocess,datetime,shutil,socket,hashlib,tarfile,posixpath,plistlib,time,stat
++root=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01')
++packet=root/'received/notebook-qa-2026121102-57f8ff69.tar.gz'
+ out=root/'restored';app=out/'Notebook.app';records=[]
+ start=time.monotonic()
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==501
+-assert packet.is_file() and not packet.is_symlink() and packet.stat().st_size==28583180
+-assert hashlib.sha256(packet.read_bytes()).hexdigest()=='966f687614f799b53f8df693f099282c2ee0cdbbb24c4dee045e946435704bba'
++assert packet.is_file() and not packet.is_symlink() and packet.stat().st_size==28562789
++assert hashlib.sha256(packet.read_bytes()).hexdigest()=='cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a'
+ assert not out.exists()
+ def run(c,t=12):
+  assert time.monotonic()-start<75
+@@ -19,11 +19,11 @@
+  assert p.returncode==0,(c[0],p.returncode,e)
+  return o,e
+ assert run(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level'])[0].strip()=='1'
+-assert shutil.disk_usage(root).free>=5511315456
++assert shutil.disk_usage(root).free>=(AD['osDiskBytes']+AD['peerDiskBytes'])
+ expected={}
+ with tarfile.open(packet,'r:gz') as t:
+  members=t.getmembers()
+- assert len(members)==223
++ assert len(members)==217
+  for m in members:
+   n=posixpath.normpath(m.name)
+   assert not(n.startswith('../') or n.startswith('/') or n=='..')
+@@ -33,7 +33,7 @@
+   else:assert m.isfile() or m.isdir()
+   if n.startswith('Notebook.app/') and (m.isfile() or m.issym()):
+    rel=n[len('Notebook.app/'):]
+-   expected[rel]={'kind':'symlink','target':m.linkname} if m.issym() else {'kind':'file','size':m.size,'sha256':hashlib.sha256(t.extractfile(m).read()).hexdigest()}
++   expected[rel]={'kind':'symlink','target':m.linkname} if m.issym() else {'kind':'file','size':m.size,'sha256':hashlib.sha256(t.extractfile(m).read()).hexdigest(),'mode':stat.S_IMODE(m.mode)}
+ assert len(expected)==134
+ out.mkdir(mode=0o700)
+ run(['/usr/bin/tar','-xpf',str(packet),'-C',str(out)],20)
+@@ -42,7 +42,7 @@
+  for name in files+dirs:
+   p=pathlib.Path(base)/name;rel=p.relative_to(app).as_posix()
+   if p.is_symlink():actual[rel]={'kind':'symlink','target':os.readlink(p)}
+-  elif p.is_file():actual[rel]={'kind':'file','size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
++  elif p.is_file():actual[rel]={'kind':'file','size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'mode':stat.S_IMODE(p.stat().st_mode)}
+ assert actual==expected
+ targets=[app,app/'Contents/Frameworks/NotebookKit.framework']+sorted((app/'Contents/PlugIns').glob('*.appex'))
+ assert len(targets)==6
+@@ -55,12 +55,12 @@
+  identities.append({'path':str(p.relative_to(out)),'strict':True,'team':'NA6HPWARQ2'})
+ for p in [app]+sorted((app/'Contents/PlugIns').glob('*.appex')):
+  info=plistlib.loads((p/'Contents/Info.plist').read_bytes())
+- assert info['CFBundleVersion']=='2026121001' and info['CFBundleShortVersionString']=='1.5.2'
++ assert info['CFBundleVersion']=='2026121102' and info['CFBundleShortVersionString']=='1.5.2'
+ main=plistlib.loads((app/'Contents/Info.plist').read_bytes())
+ assert main['CFBundleIdentifier']=='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ allocated=sum(p.lstat().st_blocks*512 for p in root.rglob('*') if not p.is_dir())
+ assert allocated<=134217728
+-result={'status':'TRANSFER_VERIFIED','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'commands':records,'elapsedSeconds':time.monotonic()-start,'packageSHA256':'966f687614f799b53f8df693f099282c2ee0cdbbb24c4dee045e946435704bba','packageBytes':28583180,'appPath':str(app),'appMembers':len(actual),'allAppMembersByteExact':True,'identities':identities,'version':'1.5.2/2026121001','bundleIdentifier':main['CFBundleIdentifier'],'allocatedBytes':allocated,'freeBytesAfter':shutil.disk_usage(root).free,'appLaunched':False,'appRegistered':False,'signingOrProfilesChanged':False,'originalCopiesChanged':False}
++result={'status':'TRANSFER_VERIFIED','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'commands':records,'elapsedSeconds':time.monotonic()-start,'packageSHA256':'cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a','packageBytes':28562789,'appPath':str(app),'appMembers':len(actual),'allAppMembersByteExact':True,'identities':identities,'version':'1.5.2/2026121102','bundleIdentifier':main['CFBundleIdentifier'],'allocatedBytes':allocated,'freeBytesAfter':shutil.disk_usage(root).free,'appLaunched':False,'appRegistered':False,'signingOrProfilesChanged':False,'originalCopiesChanged':False}
+ (root/'TRANSFER-RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+ (root/'TRANSFER-APP-MEMBERS.json').write_text(json.dumps(actual,indent=2)+'\n')
+ print(json.dumps(result))
