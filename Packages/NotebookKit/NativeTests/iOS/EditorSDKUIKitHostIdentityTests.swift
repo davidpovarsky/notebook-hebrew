@@ -160,7 +160,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                         "isButton": object.accessibilityTraits.contains(.button),
                         "isEnabled": !object.accessibilityTraits.contains(.notEnabled),
                         "frameIsEmpty": frame.isEmpty, "frameIsInfinite": frame.isInfinite,
-                        "frame": NSStringFromCGRect(frame)
+                        "frame": NSCoder.string(for: frame)
                     ])
                 }
             }
@@ -213,7 +213,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
             facts["windowHidden"] = window.isHidden
             facts["editorAttachedToOwnedWindow"] = session.controller.textView.window === window
             facts["editorDescendsFromOwnedWindow"] = session.controller.view.isDescendant(of: window)
-            facts["windowFrame"] = NSStringFromCGRect(window.frame)
+            facts["windowFrame"] = NSCoder.string(for: window.frame)
             if let data = try? JSONSerialization.data(withJSONObject: facts, options: [.sortedKeys]) {
                 let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
                 attachment.name = "original-owned-window-activation-lookup"
