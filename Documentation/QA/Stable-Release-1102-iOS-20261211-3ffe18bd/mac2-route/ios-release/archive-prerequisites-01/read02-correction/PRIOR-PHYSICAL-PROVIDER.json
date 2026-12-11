@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_7f2469cfaa0245dab17071ff76c974f0/script.py"
+  ],
+  "output": "STDERR Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-profile-read-01/WORKER.py\", line 95, in <module>\n    save(\"RESULT.json\",result)\n  File \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-profile-read-01/WORKER.py\", line 10, in save\n    with (ev/name).open(\"w\") as f:f.write(b);f.flush();os.fsync(f.fileno())\nTypeError: write() argument must be str, not bytes\n\n{\"physicalSHA256\": \"4781b0cecec218e467cee2d450e6c2a721091514ed58dd0b29ef25cd32060b14\", \"path\": \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-profile-read-01/PHYSICAL-CLOSURE.json\", \"record\": {\"outcome\": \"FULL_PHYSICAL_RETURN\", \"atUTC\": \"2026-12-11T22:25:03.429615+00:00\", \"providerNaturalTerminalReference\": \"job_d7767f556865 exit1 at2026-12-11T22:23:18.184448+00:00\", \"knownPIDs\": [58191, 58192], \"knownPGIDs\": [58190, 58192], \"observations\": [{\"atUTC\": \"2026-12-11T22:25:01.163026+00:00\", \"knownPIDAndPGRows\": [], \"exactPossibleUnjournaledFirstCommandRows\": []}, {\"atUTC\": \"2026-12-11T22:25:03.427371+00:00\", \"knownPIDAndPGRows\": [], \"exactPossibleUnjournaledFirstCommandRows\": []}], \"firstReadCommandJournalFailedBeforePIDDurablyWritten\": true, \"possibleFirstCommandExactNameAbsenceVerifiedTwice\": true, \"workspaceLockFree\": true, \"workspaceLockPath\": \"/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock\", \"managedPlanWasExecuted\": false, \"profileMetadataWasRead\": false, \"files\": {\"ENTRY.json\": {\"bytes\": 516, \"sha256\": \"8fa02e3ab4aa8199552558c8059c355428a8c7b27b81f321e36cc0e8327b864e\"}, \"STDERR.txt\": {\"bytes\": 511, \"sha256\": \"992433508533813ef745b775df2e230b5a48626c567d6ad83b1421ed851dc443\"}, \"STDOUT.json\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"CHILDREN.json\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"RESULT.json\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"INPUT.json\": {\"bytes\": 8033, \"sha256\": \"0a53a255bb305752686b1965f4c8f64f7794decbddb6b2e1a94ef5616699be41\"}, \"WORKER.py\": {\"bytes\": 6501, \"sha256\": \"937faccd5e8d3d22e7ed62584293743d68eac07322cccf50539d548d270d072a\"}, \"ADMISSION.json\": {\"bytes\": 592, \"sha256\": \"dcde6be25c753b1be2da17e7429f48b82621821e08ba10eaa9bee45856520b36\"}}, \"noSignalsOrSourceCacheChanges\": true, \"freeBytes\": 7366557696, \"originalDeadlineUTC\": \"2026-12-11T22:24:18.109666+00:00\", \"withinOriginalWholeDeadline\": false}}",
+  "duration": 2.44,
+  "returncode": 0
+}

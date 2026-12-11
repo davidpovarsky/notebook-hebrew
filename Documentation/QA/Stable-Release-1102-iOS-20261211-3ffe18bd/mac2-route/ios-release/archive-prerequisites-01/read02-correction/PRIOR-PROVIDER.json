@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_d7767f556865",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797027797.9339266,
+    "started_at": "2026-12-11T22:23:17.983866+00:00",
+    "finished_at": "2026-12-11T22:23:18.184448+00:00",
+    "duration_s": 0.2,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 60,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"atUTC\": \"2026-12-11T22:23:18.109268+00:00\", \"controllerPID\": 58191, \"controllerPGID\": 58190, \"workerPID\": 58192, \"workerPGID\": 58192, \"absoluteDeadlineUTC\": \"2026-12-11T22:24:18.109666+00:00\", \"evidence\": \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-profile-read-01\", \"workerSHA256\": \"937faccd5e8d3d22e7ed62584293743d68eac07322cccf50539d548d270d072a\", \"stepSHA256\": \"5703725df0bbba270d793116f826826cd3349ceb7698b29487a9c84ab6778c70\"}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_477f79301f0f4999b99adb9aec9b2edf/script.py\", line 35, in <module>\n    if (ev/\"RESULT.json\").exists():result[\"resultSHA256\"]=hashlib.sha256((ev/\"RESULT.json\").read_bytes()).hexdigest();result[\"result\"]=json.loads((ev/\"RESULT.json\").read_bytes())\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/decoder.py\", line 355, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  }
+}
