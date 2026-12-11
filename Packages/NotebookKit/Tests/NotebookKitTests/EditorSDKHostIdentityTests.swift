@@ -245,8 +245,10 @@ final class EditorSDKHostIdentityTests: XCTestCase {
     }
 
     func testOriginalTitleFieldEditorUsesTheCurrentSessionUndoOwner() async throws {
-        let first = try await session(HostIdentityStore(source: "First"))
-        let second = try await session(HostIdentityStore(source: "Second"))
+        let firstStore = HostIdentityStore(source: "First")
+        let secondStore = HostIdentityStore(source: "Second")
+        let first = try await session(firstStore)
+        let second = try await session(secondStore)
         let firstHolder = HostIdentityHolder(first)
         let secondHolder = HostIdentityHolder(second)
         let window = window(HStack {
@@ -256,22 +258,60 @@ final class EditorSDKHostIdentityTests: XCTestCase {
         try await until("Both original title owners are mounted") {
             first.controller.textView.window === window && second.controller.textView.window === window
         }
+        let unrelatedHistory = try windowHistory(window)
+        try append(" body A", to: first)
+        try append(" body B", to: second)
+        let firstBody = first.source
+        let secondBody = second.source
         first.controller.focusTitle()
         try await until("Original AppKit field editor is active") {
             first.controller.textView.titleField.currentEditor() is TitleFieldEditor
         }
         let firstTitle = try XCTUnwrap(first.controller.textView.titleField.currentEditor() as? TitleFieldEditor)
-        XCTAssertTrue(firstTitle.undoManager === first.controller.textView.undoManager)
+        let firstUndo = try undo(first)
+        XCTAssertTrue(firstTitle.undoManager === firstUndo)
         XCTAssertFalse(firstTitle.undoManager === second.controller.textView.undoManager)
+        let initialTitle = firstTitle.string
+        firstUndo.beginUndoGrouping()
+        firstTitle.insertText("כותרת ראשונה", replacementRange: NSRange(location: 0, length: (firstTitle.string as NSString).length))
+        firstTitle.breakUndoCoalescing()
+        firstUndo.endUndoGrouping()
+        XCTAssertEqual(firstTitle.string, "כותרת ראשונה")
+        firstUndo.undo()
+        XCTAssertEqual(firstTitle.string, initialTitle)
+        firstUndo.redo()
+        XCTAssertEqual(firstTitle.string, "כותרת ראשונה")
+        XCTAssertEqual(first.source, firstBody)
+        XCTAssertEqual(second.source, secondBody)
+
         window.makeFirstResponder(nil)
         second.controller.focusTitle()
         try await until("The peer uses its own original field editor") {
             second.controller.textView.titleField.currentEditor() is TitleFieldEditor
         }
         let secondTitle = try XCTUnwrap(second.controller.textView.titleField.currentEditor() as? TitleFieldEditor)
-        XCTAssertTrue(secondTitle.undoManager === second.controller.textView.undoManager)
-        XCTAssertFalse(secondTitle.undoManager === first.controller.textView.undoManager)
+        let secondUndo = try undo(second)
+        XCTAssertTrue(secondTitle.undoManager === secondUndo)
+        XCTAssertFalse(secondTitle.undoManager === firstUndo)
+        secondUndo.beginUndoGrouping()
+        secondTitle.insertText("Second title", replacementRange: NSRange(location: 0, length: (secondTitle.string as NSString).length))
+        secondTitle.breakUndoCoalescing()
+        secondUndo.endUndoGrouping()
+        secondUndo.undo()
+        XCTAssertEqual(secondTitle.string, initialTitle)
+        secondUndo.redo()
+        XCTAssertEqual(secondTitle.string, "Second title")
+        XCTAssertEqual(first.controller.titleText, "כותרת ראשונה")
+        XCTAssertEqual(first.source, firstBody)
+        XCTAssertEqual(second.source, secondBody)
         window.makeFirstResponder(nil)
+        try XCTUnwrap(window.undoManager).undo()
+        XCTAssertEqual(unrelatedHistory.value, 0)
+        XCTAssertEqual(first.controller.titleText, "כותרת ראשונה")
+        XCTAssertEqual(second.controller.titleText, "Second title")
+        XCTAssertEqual(first.source, firstBody)
+        XCTAssertEqual(second.source, secondBody)
+        XCTAssertEqual(firstStore.writes + secondStore.writes, 0)
     }
 
     func testLegacyNativeEditorKeepsWindowUndoAuthority() throws {
