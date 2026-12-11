@@ -1,0 +1,633 @@
+{
+  "schema": "NotebookOriginalMac2RouteProposal.v1",
+  "state": "GCP_SOURCE_ONLY_NOT_STAGED_NOT_ADMITTED_NOT_RUN",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "version": "1.5.2",
+  "build": "2026121102",
+  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "sourceInputCount": 710,
+  "sourceInputLogicalBytes": 21030363,
+  "target": {
+    "hostRole": "Mac2",
+    "historicalExpectedHostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "actualCurrentIdentity": null,
+    "normalUID": 501,
+    "normalGID": 20,
+    "bootstrap": "Aqua",
+    "expectedToolchain": "Xcode 27.0 / 27A266a",
+    "expectedToolchainVersionPlistSHA256": "99aa0f4ffa738d03c9d86b273745d4a3945c7cdc7462221033fb807463d895e9",
+    "freshRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2",
+    "rootAbsenceObserved": false,
+    "actualMemoryCapacityBytes": null,
+    "actualFreeDiskBytes": null,
+    "activePeers": null
+  },
+  "admission": {
+    "rootAllocationConfirmed": false,
+    "rootSigningGranted": false,
+    "rootPublishGranted": false,
+    "rootAdmissionReference": null,
+    "startByUTC": null,
+    "absoluteDeadlineUTC": null,
+    "currentHigherOSDiskReserveBytes": 4294967296,
+    "currentHigherOSRAMReserveBytes": 2684354560,
+    "peerAdditionalDiskBytes": null,
+    "peerAdditionalRAMBytes": null,
+    "allOriginalPhaseGuardsRemain": true,
+    "eachPhaseNeedsItsOwnFreshJoinAndPhysicalReturn": true,
+    "automaticSuccessor": false
+  },
+  "donor": {
+    "hostRole": "Mac1",
+    "chosenSourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "source710PreviouslyVerified": true,
+    "fullGitFsckActuallyPassed": true,
+    "finalStagePASSReceipt": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-private-cache-completion-01/mac-raw/RESULT.json",
+      "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a",
+      "outcome": "PASS"
+    },
+    "finalStagePhysicalReceipt": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-private-cache-completion-01/mac-raw/PHYSICAL-CLOSURE.json",
+      "sha256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628",
+      "outcome": "FULL_PHYSICAL_RETURN"
+    },
+    "stageLimitation": "Earlier source03 alternate-mode failure remains preserved; the exact five private alternates are now rebound,0444 restored, five clean pins/source710/Git identity and independent inodes qualified by actualc56d PASS andaf151 FULL. Whole source/.git transfer size is still unmeasured.",
+    "wholeGitLogicalBytes": null,
+    "wholeSourceWireBytes": null,
+    "newGitObjectTransportComponentBytes": 235218620,
+    "newGitObjectComponentIsNotWholeSourceSize": true,
+    "independentCacheDestination": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3",
+    "independentCacheQualified": true,
+    "pairedGCPPhysicalReceipt": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-private-cache-completion-01/PHYSICAL-CLOSURE.json",
+      "sha256": "3e43eebc35ebe4f1270e43ce612c3509d00458afd65853667965f6f63887bd8e"
+    },
+    "cacheSourceCopyPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/CACHE-SOURCE-COPY.json",
+    "cacheSourceCopySHA256": "16b97730e43790d7de69c3f6e37be114944a0f66e8bea476366e7b3612c56fdb",
+    "managedPlanPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/MANAGED-PLAN.json",
+    "managedPlanSHA256": "ff8ac3b99a2cbf20ef87a63507c8100cce5bb88416dd6bc0cf0be5e8f8a922aa"
+  },
+  "minimumTransit": [
+    {
+      "item": "Genuine selected source Git plus exact710 sparse inputs",
+      "donorPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+      "inputLogicalBytes": 21030363,
+      "gitBytes": null,
+      "allocatedBytes": null,
+      "wireBytes": null,
+      "requirements": [
+        "Copy the actual self-contained Git object store and exact index/refs/config state; preserve original source and failed attempts.",
+        "No new remote clone/fetch/resolution and no synthetic Git metadata.",
+        "Fresh target absence, independent content/inodes, actual full fsck, HEAD57f8, tracked clean and all710 hashes/modes, shared config and dependency locks.",
+        "Measure complete source transfer and retained allocation before choosing the bounded transport budget; do not reuse obsolete256MiB source-stage estimate."
+      ]
+    },
+    {
+      "item": "Original exact five-pin source donor or already retained packet",
+      "donorPath": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf",
+      "actualSourceAllocatedBytes": 45993984,
+      "actualSourceEntries": 1588,
+      "actualSourceFiles": 1313,
+      "actualSourceDirectories": 275,
+      "restoreResultSHA256": "875463909d932bc1df7e15c279f15d3aa208e498a599fe82a473a722b3e96ac9",
+      "restorePhysicalSHA256": "3138b57c8637be532a08d8e7075d9dcde92dc9ed10abfba80ec3d3c732db316e",
+      "packetPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-cache-import-01/five-pins15.tar.gz",
+      "packetSHA256": "a43ec6ec3db11c1319426292cdd47c072fc1e9802953b4a11f183815b5da2ce3",
+      "packetWireBytes": 53221539,
+      "manifestSHA256": "463987371b0749c93a961867243f0d6fc40ab94d27077a331828f18e002e1265",
+      "manifestBytes": 481813,
+      "fullPacketEntries": 1743,
+      "fullPacketTrees": 15,
+      "todayRestoreDidNotAccessSharedPackages": true,
+      "requirements": [
+        "Five exact clean tracked/untracked pin HEADs; verify copied bytes/modes and complete independent object custody.",
+        "If the source has only internal alternates, rebind exactly those under an approved existing copy procedure; never weaken a readonly failure into acceptance.",
+        "Mac2 old411a/source/package7395 and callback shared e4c are unknown until a separately granted read. Reuse only exact owned compatible repositories with actual finished lease/lock proof.",
+        "Read actual mac-storage plan keys on the target; never predict keys, overwrite different refs/packs or claim a compiled cache hit."
+      ],
+      "additionalQualifiedPrivateDonorPath": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3",
+      "additionalQualifiedPrivateDonorReceiptSHA256": "16b97730e43790d7de69c3f6e37be114944a0f66e8bea476366e7b3612c56fdb"
+    },
+    {
+      "item": "Historical iOS app preservation dependency of original callback producer",
+      "notFresh57RuntimeAcceptance": true,
+      "currentOriginalDerivedRootKnownAbsentOnMac1": true,
+      "manifestPaths": [
+        "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ios-bft-01/APP-FILES.json",
+        "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ios-bft-01/UITEST-RUNNER-FILES.json"
+      ],
+      "manifestSHA256": [
+        "d7d9d7f940d58a9d8d29dc60689c5d2b354dd4c4378b83bf73f7dc36ff81d5fd",
+        "cbeb78b9c80acf30039242c89c3f2b641782f0570af583b4ca44ec0588e62733"
+      ],
+      "custodySHA256": "700efd52a5d48aa30e95ad2b60c708d54aaaeb523389f1919ab2e073c246c01a",
+      "preservedDonorRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/preserved-products",
+      "currentPreservedDonorExists": null,
+      "appFiles": 172,
+      "appLogicalBytes": 144785846,
+      "runnerFiles": 8,
+      "runnerLogicalBytes": 3980262,
+      "minimumTwoTreeLogicalBytes": 148766108,
+      "allocatedOrWireBytes": null,
+      "historicalDescriptorSHA256": "4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137",
+      "requirements": [
+        "Do not delete or bypass app_products_verify. Its current original manifests point at the absent derived8e531 root.",
+        "First qualify the recorded preserved donor against both original complete manifests and strict signatures. If absent, stop and recover an actual archived copy; do not rebuild history or mark it present.",
+        "For a Mac2 callback entry, preserve the original manifests/custody and use separately hash-bound path-only copies referring to independently copied identical app/runner trees. Keep all original byte/link checks before/after the new build.",
+        "Do not use these historical products as fresh callback test bundles; new57 BFT and strict two actual cases remain required."
+      ]
+    }
+  ],
+  "originalFiles": [
+    {
+      "path": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/mac_qa_build_1102.py",
+      "sha256": "959c26485473f47b7419112533d383ad5a0d11b1994d0dc8ff45aceda47a8b86",
+      "bytes": 17559
+    },
+    {
+      "path": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/PLAN.mac-qa.prepared.json",
+      "sha256": "6f01e846fb5392c0a7343276695661018fb9d1a213e14b6ffa28d4e1a57e93f8",
+      "bytes": 5703
+    },
+    {
+      "path": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/mac_qa_launcher.py",
+      "sha256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
+      "bytes": 2012
+    },
+    {
+      "path": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/originals/runner-jobs1-rss15.original.py",
+      "sha256": "c3d2cafae60494f9e66c41dae44ef50271b2c236c2ccf4ffd956973e5abcfa1d",
+      "bytes": 14603
+    },
+    {
+      "path": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/originals/PLAN-JOBS1-RSS15.original.json",
+      "sha256": "1462aab812857f01607da28100bf866d595930cf11cd647847361f05393a7a2b",
+      "bytes": 3403
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac-qa-team-signature/sign-qa-copy.prepared.py",
+      "sha256": "c08e769722c012b4340488e24473a42d86ecf86b84a6391a5187eb3982d47d3e",
+      "bytes": 7573
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac-qa-team-signature/PLAN.mac-qa-team-signature.prepared.json",
+      "sha256": "62c14469833791196415f3abd1b4fad771207a310dd030bd6a4acb9565334e3f",
+      "bytes": 6282
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/archive_execution.py",
+      "sha256": "018ceea08e63a390585bb77a88fb8ca85292274d6748169cd7846ca40956c34f",
+      "bytes": 22322
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/post_archive_execution.py",
+      "sha256": "1571e65bb418ae8811acd0af9d831d36c8231e872af402fa554a9b6e14e89ce2",
+      "bytes": 13834
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/publication_execution.py",
+      "sha256": "7ec71433c262f4c933faaa253afa12c355e90280c7a1810c303627aef714a7f0",
+      "bytes": 14427
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/PLAN.archive.prepared.json",
+      "sha256": "b19016ab2ab9b7ddacd19628587e4925c7e3fb203a5e77072df9b82769836d11",
+      "bytes": 7244
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/PLAN.sign-export.prepared.json",
+      "sha256": "99d06358a7ab7aef5cd15e8b0363a0f300ba750cf02b60f6eae6d61af28e4767",
+      "bytes": 3893
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/PLAN.publication.prepared.json",
+      "sha256": "6a24acd4279e00a719f5cd84246aed9ad9e0de0eea5677598df356c64b1cc616",
+      "bytes": 3803
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/PLAN.publication.original.prepared.json",
+      "sha256": "33c24e26f60bfe8bb9015abccfdcac4c126da47566195ac4f1a637b8af3b3607",
+      "bytes": 6351
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/SIGNING-PREFLIGHT.prepared.json",
+      "sha256": "621d96babc8c356241b027c36ea98f2e1cadcc2e90f51ef3b426eb59968704a3",
+      "bytes": 1759
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/callback-build/callback_recovery.py",
+      "sha256": "55ede9561d6879cc0afd4de838d18739f358c441a3ae47fb54903b82530b2ffa",
+      "bytes": 33293
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/callback-build/PLAN.callbacks.prepared.json",
+      "sha256": "821634c81602e358621de750b8485da01711ada6ec9acea7638afb41ac68e414",
+      "bytes": 12649
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/callback-build/PLAN.callback-bft.execution.json",
+      "sha256": "a52229f507db629b062b401d67f01e3664b9da9d6b628f99f63e58c16139b7be",
+      "bytes": 871
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/callback-build/PLAN.callback-native.execution.json",
+      "sha256": "7332c570b6d28530bad4e66ff7d2d15dcc3dc98803400d05b86216332406354f",
+      "bytes": 876
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/callback-qualification/callback_recovery.py",
+      "sha256": "64134fda157eb060798df230d978b9971b185302a580be042eb1797d2f80c911",
+      "bytes": 38106
+    },
+    {
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/callback-qualification/PLAN.callbacks.prepared.json",
+      "sha256": "5db16b169f0b2647a7653e59f3241abb59a5fad0eb68abc658283c39ebf8a8b3",
+      "bytes": 15219
+    }
+  ],
+  "macBuildPlanProposal": {
+    "status": "PREPARED_NOT_DISPATCHED",
+    "hostRole": "Mac2",
+    "owner": "/root/native_quality",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "sourceManifest": "inputs/SOURCE-57f8ff69.json",
+    "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "sourceStageReceiptSHA256": null,
+    "sourceStageClosureSHA256": null,
+    "newDiskEstimateBytes": 3556769792,
+    "newDiskBreakdownBytes": {
+      "derived": 3221225472,
+      "packagesAndCloneOverhead": 268435456,
+      "evidence": 67108864
+    },
+    "stageAlreadySpentBytes": null,
+    "operatingMarginBytes": 4294967296,
+    "additionalRAMPlanningBytes": 1610612736,
+    "memoryEstimateIsHardCap": false,
+    "exactToolchainVersionPlistSHA256": "99aa0f4ffa738d03c9d86b273745d4a3945c7cdc7462221033fb807463d895e9",
+    "command": [
+      "/Users/m1/.local/bin/mac-storage",
+      "build",
+      "--workspace",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/source",
+      "--project",
+      "Notebook",
+      "--profile",
+      "macos-stable-qa-2026121102-57f8ff69",
+      "--dependency-file",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "--need-gib",
+      "3.3125",
+      "--margin-gib",
+      "4",
+      "--",
+      "-project",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/source/Notebook.xcodeproj",
+      "-scheme",
+      "Notebook",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "platform=macOS",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-skipPackageUpdates",
+      "-jobs",
+      "1",
+      "-resultBundlePath",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/evidence/app-macos-qa-build-01/result.xcresult",
+      "-showBuildTimingSummary",
+      "NOTEBOOK_BUNDLE_IDENTIFIER=com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+      "build"
+    ],
+    "cachePlan": null,
+    "qaBundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "scope": "Cold full original macOS QA app plus four extensions, exact27.0 toolchain/Aqua501; no runtime launch",
+    "noMac1DeletionOrResourceHold": true,
+    "monitoredOwnedRSSLimitBytes": 1610612736,
+    "monitoredRSSStopIsOSAllocationGuarantee": false,
+    "packageWriterLock": "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock",
+    "priorPreparedRunnerSHA256": "1dd443e63f0dca8ea9a62b5d54d0e1bafc4e2b993561045d20b9cb400183b74e",
+    "priorPreparedPlanSHA256": "ee84d538a2e65318449df5e1a63047fd12775004f6eab5f129e2741a514d9d58",
+    "adjustmentReason": "Parent-authorized own-consumption reduction, using prior original iOS BFT actual compiler-attributed peak 1190248448 bytes. New macOS peak is unproven; stop own build if observed attributed RSS exceeds 1.5 GiB. Source, signing, metadata, disk and OS guards are unchanged.",
+    "monitoring": "One process table snapshot with two bounded retries; own group, runner and unique source/cache411 compiler attribution. Failed observations recorded unavailable. No shared-service termination.",
+    "state": "PREPARED_NO_ACTUAL_STAGE_ASC_OR_MANAGED_PLAN",
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "sourceStageReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/evidence/source-stage-01/RESULT.json",
+    "sourceStageClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/evidence/source-stage-01/PHYSICAL-CLOSURE.json",
+    "controllerFile": "mac_qa_build_1102.py",
+    "controllerSHA256": "b58d97b21ec8e5185d2a5a5606e5a37a1c7f791f58cff1964ce3ab3a7fb0fc60",
+    "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+    "launcherFile": "mac_qa_launcher.py",
+    "launcherSHA256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
+    "commandLimitSeconds": 1500,
+    "closureReserveSeconds": 60,
+    "wallSeconds": 1560,
+    "ASCObservationPath": null,
+    "ASCObservationSHA256": null,
+    "automaticSuccessor": false,
+    "buildOnly": true,
+    "appLaunch": false,
+    "signExport": false,
+    "upload": false,
+    "managedPlanCommand": [
+      "/Users/m1/.local/bin/mac-storage",
+      "plan",
+      "--workspace",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/source",
+      "--project",
+      "Notebook",
+      "--profile",
+      "macos-stable-qa-2026121102-57f8ff69",
+      "--dependency-file",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    ],
+    "preparedCannotRunUntil": "Actual source result/closure, GET-only empty build1102+upload result, actual managed keys and unchanged exact five-pin source-cache custody are bound; fresh root allocation is separate.",
+    "protectedNotes": "No app launch/defaults setup. Existing edd session/ledger, eight managed files, and S07 Inbox/NBQ S07 edd324e7 20261211 copy 01.md SHA3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2 remain outside this build scope.",
+    "cacheSourceCopyPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/evidence/source-stage-01/CACHE-SOURCE-COPY.json",
+    "cacheSourceCopySHA256": null,
+    "pins": [
+      {
+        "directory": "beautiful-mermaid-swift",
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec"
+      },
+      {
+        "directory": "elk-swift",
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0"
+      },
+      {
+        "directory": "iTorahShortcutsKit",
+        "revision": "927141c25475f99a0f2a5e1b4e2318005bc99fa1"
+      },
+      {
+        "directory": "SwiftMath",
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7"
+      },
+      {
+        "directory": "SwiftSoup",
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015"
+      }
+    ]
+  },
+  "macSignerPlanProposal": {
+    "actualControllerSHA256": null,
+    "actualMacQABuildPhysicalClosureSHA256": null,
+    "actualMacQABuildResultPath": null,
+    "actualMacQABuildResultSHA256": null,
+    "actualOutputInventorySHA256": null,
+    "actualResultSHA256": null,
+    "actualSourceStageClosureSHA256": null,
+    "actualSourceStageResultSHA256": null,
+    "appLaunched": false,
+    "automaticSuccessor": false,
+    "build": "2026121102",
+    "bundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "controlNamespace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/control-mac-qa-sign-01",
+    "controllerFile": "sign-qa-copy.prepared.py",
+    "controllerSHA256": "beb457307fe7a7ce534b7f9d06ff4cf6b7f4875fb7d05c2774e106e4d3adac2d",
+    "displayName": "Notebook Sync QA d2f85ca0",
+    "existing1001QACopyAction": "NONE: retain original qa-team-signature-mac2-transfer-02/restored/Notebook.app and its state untouched",
+    "gid": 20,
+    "historicalPhysicalClosure": {
+      "gitPath": "Documentation/QA/Evidence/QA-Team-Signature-20261210/PHYSICAL-CLOSURE.json",
+      "new1102Handback": false,
+      "sha256": "97acf4e13462c09277f77c5ff71f9465d09662898f4bc95ab66095ab26c5d83a"
+    },
+    "historicalResult": {
+      "gitPath": "Documentation/QA/Evidence/QA-Team-Signature-20261210/RESULT.json",
+      "new1102Acceptance": false,
+      "sha256": "753fcfd473294dfa122de118019c5615110e2647a38d72d657660184cc3f6a27"
+    },
+    "hostnamePin": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "identityEnvironmentVariable": "APPLE_CODESIGN_SHA1",
+    "identityKind": "existing authorized Apple Distribution",
+    "keychainChanged": false,
+    "keychainPath": "/Users/m1/Library/Keychains/apple-signing.keychain-db",
+    "marketingVersion": "1.5.2",
+    "operatorPreEntryRequirements": [
+      "Fresh root grant, exact actual app build/source710/member/closure binding",
+      "Normal501/Aqua and existing authorized environment, no credential/keychain/profile changes",
+      "Actual required source app exists; fresh output app/RESULT/START namespace absent; no conflicting writer or same-bundle GUI phase",
+      "Literal8791261184B disk floor plus actual current root peer admission; pressure<4 and freeMemory>=28%;192MiB/.25GiB forecast",
+      "Actual input build already1102; all five input bundle versions checked from the original build receipt, no old1001 metadata reused",
+      "One original producer invocation within210s execution/250s total; no automatic retry or native successor"
+    ],
+    "originalBehaviorPreserved": [
+      "Exact isolated ditto copy and before/copy equality",
+      "Main/localized QA display names only; version values preserved",
+      "Sign nested dylibs/frameworks, exactly four extensions and app using existing identity",
+      "Preserve identifier/entitlements/flags/runtime metadata",
+      "Strict verification of all emitted bundles and expected team",
+      "Actual entitlement and App Intents metadata equality",
+      "Original input app inventory unchanged before/after",
+      "Final Info.plist equality except original two display-name keys",
+      "No app launch or native acceptance"
+    ],
+    "originalResourceProvenance": {
+      "gitCommit": "e40709cb702b25f0140a2e89f96789efa6d53ffa",
+      "gitPath": "Documentation/QA/Evidence/QA-Version-Mac2-Diagnostic-20261210/PLAN.json",
+      "scope": "Only the original resource envelope is reused. That later diagnostic used helper546dc and0702-to1001 version edits; neither its version-write behavior nor old app/Info.plist pins are adopted.",
+      "sha256": "d40eb1a4b4ad4d056dbdf9dfcb50d145ebeb4faa488f36c404268500d03a5316"
+    },
+    "originalSigner": {
+      "gitCommit": "e40709cb702b25f0140a2e89f96789efa6d53ffa",
+      "gitPath": "Documentation/QA/Evidence/QA-Team-Signature-20261210/sign-qa-copy.py",
+      "sha256": "811cb7cab273831cca644afc333fc7cd86c331ec2410c86ef994c1e26aa9c750"
+    },
+    "outputApp": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/mac-qa-team-signature-01/Notebook.app",
+    "outputNamespace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/mac-qa-team-signature-01",
+    "physicalClosureSHA256": null,
+    "postconditions": [
+      "RESULT.status=PASS with exact new source/version/output binding",
+      "Actual input and output inventories, actual team identities, unchanged entitlements/AppIntents, source app preserved",
+      "All recorded own subprocess/controller identities independently absent twice; return only after physical closure",
+      "No runtime/Shortcuts/ACK/release/AppGroup acceptance inferred from signing"
+    ],
+    "productionOrSDKChanges": false,
+    "profilesChanged": false,
+    "registrationChanged": false,
+    "resourcePlan": {
+      "currentPeerBudgetsAndHigherRootReservesRequiredAtEntry": true,
+      "executionTimeoutSeconds": 210,
+      "existingDiskFloorBytes": 8791261184,
+      "existingMaximumPressureExclusive": 4,
+      "existingMinimumFreeMemoryPercent": 28,
+      "forecastIsNotCurrentAllocation": true,
+      "innerSigningDeadlineSeconds": 180,
+      "literalDiskFloorNotReplaceableByLowerGeneralReserve": true,
+      "newDiskBytes": 201326592,
+      "outerDeadlineSeconds": 250,
+      "requiresFreshRootAdmission": true,
+      "rssBytes": 268435456
+    },
+    "rootAdmissionReference": null,
+    "rootAllocationConfirmed": false,
+    "rootSigningGranted": false,
+    "schema": "Notebook1102OriginalMacQATeamCopySigning.v1",
+    "sourceApp": null,
+    "sourceAppAllocatedBytes": null,
+    "sourceAppInfoPlistSHA256": null,
+    "sourceAppIntentsMetadataSHA256": null,
+    "sourceAppLogicalBytes": null,
+    "sourceAppManifestPath": null,
+    "sourceAppManifestSHA256": null,
+    "sourceAppMemberCount": null,
+    "sourceAppStrictSignatureResultSHA256": null,
+    "sourceInputCount": 710,
+    "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/inputs/SOURCE-57f8ff69.json",
+    "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "sourceMutation": false,
+    "sourcePathBinding": "Prepared SRC=None is deliberately not executable. After actual build/result/member/closure qualification, bind only SRC=pathlib.Path(the actual app path), then seal the actual controller and its hash.",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_EXECUTED",
+    "teamIdentifier": "NA6HPWARQ2",
+    "uid": 501,
+    "versionChangedPaths": [],
+    "versionRewrite": false
+  },
+  "proposedCodeDelta": {
+    "path": "HOST-PATH-REBIND.proposed.diff",
+    "sha256": "74c4f9a09a31b7a2a2b599484aec5224f2bedad31f5bb110e1b255495c30e7f0",
+    "macProducerChangedOnly": [
+      "root literal",
+      "hostRole audit label"
+    ],
+    "signerChangedOnly": [
+      "ROOT literal",
+      "expected hostname literal"
+    ],
+    "originalSourceRestoresExactly": true,
+    "executableCopiesWritten": false,
+    "willBindOnlyAfterFreshTargetIdentityAndSourceAcceptance": true
+  },
+  "phases": [
+    {
+      "phase": "original-mac-QA-build",
+      "newDiskBytes": 3556769792,
+      "ownRAMBytes": 1610612736,
+      "commandSeconds": 1500,
+      "wholeSeconds": 1560,
+      "closureSeconds": 60,
+      "kind": "Sampled attributed own RSS stop, not a whole-host or shared-service memory guarantee",
+      "controllerSHA256": "b58d97b21ec8e5185d2a5a5606e5a37a1c7f791f58cff1964ce3ab3a7fb0fc60"
+    },
+    {
+      "phase": "original-Mac-team-copy-and-sign",
+      "newDiskBytes": 201326592,
+      "ownRAMBytes": 268435456,
+      "commandSeconds": 180,
+      "executionSeconds": 210,
+      "wholeSeconds": 250,
+      "literalFreeDiskFloorBytes": 8791261184,
+      "minFreeMemoryPercent": 28,
+      "maxPressureExclusive": 4,
+      "controllerSHA256": "beb457307fe7a7ce534b7f9d06ff4cf6b7f4875fb7d05c2774e106e4d3adac2d"
+    },
+    {
+      "phase": "callback-package-build-for-testing",
+      "newDiskBytes": 3221225472,
+      "ownRAMBytes": 3221225472,
+      "commandSeconds": 1500,
+      "wholeSeconds": 1800,
+      "closureSeconds": 180
+    },
+    {
+      "phase": "conditional-static-link-qualification-only",
+      "newDiskBytes": 1073741824,
+      "ownRAMBytes": 536870912,
+      "commandSeconds": 180,
+      "wholeSeconds": 240,
+      "closureSeconds": 45,
+      "optionalOnlyAfterActualNewCompilerExit0AndSpecificQualificationFailure": true,
+      "noCompilerOrCacheCopy": true
+    },
+    {
+      "phase": "exact-two-callback-native-tests",
+      "newDiskBytes": 2147483648,
+      "ownRAMBytes": 3221225472,
+      "commandSeconds": 1080,
+      "wholeSeconds": 1500,
+      "closureSeconds": 60,
+      "wholeSimulatorMemoryCapClaimed": false
+    },
+    {
+      "phase": "original-unsigned-generic-iOS-Archive",
+      "newDiskBytes": 5368709120,
+      "ownRAMBytes": 3221225472,
+      "commandSeconds": 3000,
+      "wholeSeconds": 3180,
+      "closureSeconds": 180
+    },
+    {
+      "phase": "original-sign-export",
+      "newDiskBytes": 2147483648,
+      "ownRAMBytes": 805306368,
+      "commandSeconds": 900,
+      "wholeSeconds": 1200,
+      "closureSeconds": 180
+    },
+    {
+      "phase": "original-Apple-validation-and-upload",
+      "newDiskBytes": 536870912,
+      "ownRAMBytes": 1073741824,
+      "commandSeconds": 900,
+      "wholeSeconds": 1200,
+      "closureSeconds": 180,
+      "validateVerifiedIPAUploads": true,
+      "rootPublishGrantRequired": true
+    }
+  ],
+  "iOSHostRebind": {
+    "originalPacket": "../",
+    "targetSourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/source",
+    "replaceOnlySourceRootAndPhasePathsFrom": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd",
+    "replaceOnlySourceRootAndPhasePathsTo": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2",
+    "hostFieldsRequireFreshIdentity": true,
+    "physicalRAMBytesRequireActualTargetMeasurement": true,
+    "originalReleaseRoot": "/Users/m1/builds/notebook-hebrew-release-20261127",
+    "originalReleaseRootMustBeQualifiedOnTarget": true,
+    "existingASCInterpreter": "/Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python",
+    "existingASCRuntimeAndSigningAvailabilityOnTarget": null,
+    "existingAuthAndProfilesMustBeQualifiedWithoutPrintingOrCopyingSecrets": true,
+    "originalReleaseToolsBytesUnchanged": true,
+    "originalPublicationMutatesASC": true,
+    "freshUnused1102GETRequired": true,
+    "old1101AcceptanceNotPromoted": true,
+    "callbackScheme": "NotebookKit-Package",
+    "selectors": [
+      "NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+      "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+    ],
+    "callbackStaticQualificationOnlyAfterActualSpecificNewFailure": true,
+    "actualTargetManagedPlan": null,
+    "actualTargetSourceCacheReceipt": null,
+    "actualTargetSourceClosure": null,
+    "actualTargetSigningPreflight": null,
+    "actualTargetUnusedBuildGET": null,
+    "actualTargetCallbackBFT": null,
+    "actualTargetCallbackNative2": null,
+    "actualTargetMacBuild": null,
+    "actualTargetSignedQAApp": null,
+    "actualTargetArchive": null,
+    "actualTargetSignExport": null,
+    "actualPublication": null
+  },
+  "capacity": {
+    "sourceAndPackageStagingNotYetMeasured": true,
+    "noCurrentMac2CapacityClaim": true,
+    "afterStageBeforeMacBuildConservativeNoPeerPlanningTargetBytes": 12348030976,
+    "formula": "3556769792 full Mac build NEW forecast + 8791261184 unchanged signer literal floor; add actual peer future disk. This is conservative sequencing guidance, not a replacement for each original entry guard.",
+    "archiveOwnPlusCurrentOSDiskMinimumBytes": 9663676416,
+    "historicalPeakAttributedRSSBytes": 910704640,
+    "historicalRSSIsNotDiskGrowth": true,
+    "noFreedByteOrFutureCacheDonationClaim": true
+  },
+  "retainedScope": [
+    "Mac1 original plans and all source attempts",
+    "QA1001 binary and all Apple Notes session/ledger/eight files/private97B/outbox",
+    "All historical Products, descriptors, raw logs, xcresults and native devices",
+    "All source/package caches except a separately authorized exact independent copy",
+    "No Mac2 allocation, host call, transfer, install, build, signing, upload or cleanup in this preparation"
+  ]
+}
