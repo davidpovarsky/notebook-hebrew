@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-11T11:03:09.683070+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "status": "SOURCE_CLEAR_CONDITIONAL_NATIVE",
+  "candidate": "/mnt/development/projects/notebook-editor-uikit-rich-export-5d1c1ec6/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+  "sha256": "c7b6367c0754e15cac018448b20a9873c36968b9dfb9957b4b674f3a8825b79b",
+  "originalFixture": "154bdf102ab878ee8d76ac4b405a958143fb06df",
+  "productionBase": "a9123dc1e41cc1429c2976aa7429b8d75c6f5692",
+  "scope": [
+    "three new original UIKit host methods",
+    "explicit existing memory-store document initializer"
+  ],
+  "findings": [
+    "Original two method bodies unchanged by exact full diff comparison",
+    "Original EditorController.load accepts String? and URL? with focusTitle default; supplied signature matches",
+    "Existing session helper loads the exact store document identity, including decomposed UTF8",
+    "Real native UITextView insertion and own UndoManager groups exercise retained target independent history",
+    "Saved baseline plus dirty native edit supports canSave only after explicit original-source retirement and target activation",
+    "Rollback and stale same-text native load preserve original source authority/view/loadCount/selection/Undo"
+  ],
+  "limitations": [
+    "Source-only review; no edits, tests or Mac activity",
+    "Actual Xcode compilation and exactly three new foreground UIKit cases remain required",
+    "No unsaved cross-producer, shared writer or full-app acceptance claim"
+  ]
+}

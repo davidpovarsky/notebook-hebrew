@@ -1,0 +1,49 @@
+{
+  "applePrimarySources": [
+    {
+      "claim": "Public NSObject accessibility action returns activation success or failure.",
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityactivate()"
+    },
+    {
+      "claim": "Teardown is performed before removal; it is not an attachment/removal observation.",
+      "url": "https://developer.apple.com/documentation/swiftui/uiviewrepresentable/dismantleuiview(_:coordinator:)"
+    }
+  ],
+  "candidate": {
+    "base": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+    "diffSHA256": "7fccc02964692e647ebc281b84f18e6aff03c1d879ed4b6ecd480d650b82fb19",
+    "fixtureBase": "49242d1e686dcbbac8c66f11ff94db9f5a34ece6",
+    "oldFixtureSHA256": "c7b6367c0754e15cac018448b20a9873c36968b9dfb9957b4b674f3a8825b79b",
+    "testSHA256": "890d9a36d28a619b9b7c9ff0343696bb9a4120bb49083a9126e0b5a037e05189"
+  },
+  "findings": [
+    {
+      "detail": "Created/dismantled counters alone observe representable lifecycle callbacks. They do not establish actual attachment or completed removal of the supplied UIView; Apple documents dismantle as anticipating removal.",
+      "id": "UIVIEW_LIFETIME",
+      "requested": "Retain weak references to created probes, require each expected probe.window === the exact owned UIWindow, then require the retired probe.window == nil in the existing bounded waits. Keep original counters and four cases."
+    },
+    {
+      "detail": "activateContent currently asserts foreground before an awaited search that can take up to five seconds.",
+      "id": "CURRENT_NATIVE_ACTIVATION",
+      "requested": "Revalidate current foreground/key-window/editor ownership immediately after the element wait and before the original public accessibilityActivate call; do not add a synthetic fallback."
+    }
+  ],
+  "macAllocation": {
+    "NEWBytes": 0,
+    "RAMBytes": 0
+  },
+  "nativeAcceptance": "NOT_RUN",
+  "publicationNote": "The owner's new sparse/no-checkout index currently reports broad staged omissions. Review binds the immutable scoped diff and source bytes, not acceptance of that index. Owner notified to preserve narrow publication.",
+  "reviewedAt": "2026-12-11T18:32:28.583330+00:00",
+  "reviewer": "/root/ui_upstream",
+  "scope": "Read-only GCP source review of four new UIKit reload regressions; no compilation, tests, Mac action or source edits.",
+  "status": "BOUNDED_FIXTURE_REFINEMENTS_REQUESTED_NATIVE_NOT_RUN",
+  "verified": [
+    "Full unified diff reconstructed exactly from original fixture49242 and current fixture890d.",
+    "All five existing method bodies and existing helpers are unchanged; only four new cases/helpers and activationRefused enum member are added.",
+    "Original app source, project.pbxproj, scheme and Package.resolved bytes match fixture49242.",
+    "Controller e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d, Session81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419 and View867ece2cb2b708fda47ef8aeac848c886c4760b5da61f99042fb1d2985bb2351 match immutable2a3.",
+    "MainActor delegate defaults satisfy the test's legacy delegate. Real mounted, nonempty UIKit controller takes the keepingPlace path; the reentrant load reaches the new original load-count fence.",
+    "The original synchronous cancelEditing and public same-byte load paths use the actual controller/load delegate; no callback activation fallback is present."
+  ]
+}

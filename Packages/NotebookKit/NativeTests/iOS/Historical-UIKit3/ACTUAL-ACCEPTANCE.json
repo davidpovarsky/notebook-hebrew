@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T12:33:23.199646+00:00",
+  "owner": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "status": "ACTUAL_UIKIT3_ACCEPTED",
+  "sourceSHA": "49242d1e686dcbbac8c66f11ff94db9f5a34ece6",
+  "baseProductSHA": "a9123dc1e41cc1429c2976aa7429b8d75c6f5692",
+  "executedOnce": true,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "methods": [
+    "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+  ],
+  "resultSHA256": "85296a3779c7176e8d1657de8268530bd4b9342787dc764a7163513fe6f5fe0a",
+  "physicalClosureSHA256": "a27ada76d7bc36601f5d2e8753e14b1b8009d287174ec13506c2021a014dbb6c",
+  "archiveSHA256": "435b0c0666063f410ef4b69ca38f4651d0b4ecdb582433ab3cd0aa42055e0fdf",
+  "restoreSHA256": "3cf4e43199bc1633beb15ed028badc2ecb2bb89cf94b28c7a348c519bc9d0a19",
+  "rawFiles": 143,
+  "toolchain": "Xcode 27.0\nBuild version 27A266a",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "25408F68-7CD7-4BD2-A6BE-7B099471A1DA",
+    "deviceName": "Notebook-EditorSDKUIKit2-5d1c1ec6-01",
+    "modelName": "iPad Pro 13-inch (M4)",
+    "osBuildNumber": "24A434",
+    "osVersion": "27.0",
+    "platform": "iOS Simulator"
+  },
+  "dependencyPins": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+      "state": {
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "version": "1.0.4"
+      }
+    },
+    {
+      "identity": "elk-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/elk-swift",
+      "state": {
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "version": "1.0.2"
+      }
+    },
+    {
+      "identity": "swiftmath",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/mgriebling/SwiftMath",
+      "state": {
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "version": "1.7.3"
+      }
+    },
+    {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup.git",
+      "state": {
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "version": "2.14.4"
+      }
+    }
+  ],
+  "nativeTestSourceSHA256": "c7b6367c0754e15cac018448b20a9873c36968b9dfb9957b4b674f3a8825b79b",
+  "originalUIKit2CasesRerun": false,
+  "scope": "Original foreground UIKit host: serialised rich-draft bytes/UTF16 selection/opaque metadata/attachments/embedded-content preservation; real native UITextView input and Undo/Redo; failed publication rollback; same-text reload invalidates stale export without discarding drafts. In-memory serialisation boundary is explicit.",
+  "notClaimed": [
+    "Physical iPad or suspended/background acceptance",
+    "Whole combined Notebook/Hanlin product acceptance",
+    "Native59, Factory10, mounted14 or public4 acceptance",
+    "A second storage/runtime or live shared writer",
+    "Final product merge or release"
+  ],
+  "failedPreparationPreserved": "First original resolver refused noncanonical source file modes before resolver execution. Exact431 Git modes tightened without byte changes; original resolver02 and BFT01 then passed. All original refused/result/closure evidence retained in raw archive."
+}

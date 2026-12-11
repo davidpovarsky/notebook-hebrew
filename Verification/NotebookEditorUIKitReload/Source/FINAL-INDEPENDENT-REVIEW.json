@@ -1,0 +1,40 @@
+{
+  "applePrimarySources": [
+    "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityactivate()",
+    "https://developer.apple.com/documentation/swiftui/uiviewrepresentable/dismantleuiview(_:coordinator:)"
+  ],
+  "base": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+  "findingsResolved": [
+    "Actual first and replacement UIView must attach to the exact owned window; the original probe must detach or deallocate within the unchanged bounded wait. Counters retained.",
+    "Immediately before original accessibilityActivate, current UIApplication/foreground scene/key-visible window/editor attachment and hierarchy must all hold; guard throws on failure.",
+    "Sparse owner index no longer stages broad deletions; observed status contains only owned untracked NativeTests."
+  ],
+  "fixtureBase": "49242d1e686dcbbac8c66f11ff94db9f5a34ece6",
+  "fourSelectors": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping"
+  ],
+  "fullDiffSHA256": "f26ca5c6cc773430dee8ef302f2b5550b7b855e60fa29b2f8d14f20f65e87b50",
+  "incrementalDiffSHA256": "fbbe7bf8bb84c8715a29b71570be090e7697771530db7497f25ba2f1d4df36ea",
+  "incrementalHunksReversed": 10,
+  "inputsSHA256": "b52a595b1f8c74668762a4cf77c5ef4e0ec7528c9de7d878c9af4bba95d421cf",
+  "nativeStatus": "NOT_RUN",
+  "priorReviewSHA256": "eb56012a3184e85aa93ea51b6df30f9a5e9bd2ec3cdbfde92db6619d08293fb2",
+  "remainingMacAllocation": 0,
+  "reversedExactCandidate01SHA256": "890d9a36d28a619b9b7c9ff0343696bb9a4120bb49083a9126e0b5a037e05189",
+  "reviewedAt": "2026-12-11T18:37:38.524771+00:00",
+  "reviewer": "/root/ui_upstream",
+  "reviewerMacActions": 0,
+  "reviewerSourceEdits": 0,
+  "reviewerTests": 0,
+  "scope": [
+    "Same four new selectors; exact five accepted original methods/helpers.",
+    "Original app/project/scheme/four pins and production2a3 are unchanged.",
+    "Public native action has no direct-session callback fallback.",
+    "Real delegate keepingPlace reentry uses the original mounted UIKit controller."
+  ],
+  "status": "ACCEPTED_SOURCE_CONDITIONAL_ORIGINAL_NATIVE_EXECUTION",
+  "testSHA256": "4cfad3a1c83d75966001a1c13d9029290e6aa6fad62cb3c9ef752eceba9b1227"
+}

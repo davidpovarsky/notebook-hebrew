@@ -1,0 +1,135 @@
+--- candidate01/EditorSDKUIKitHostIdentityTests.swift
++++ candidate02/EditorSDKUIKitHostIdentityTests.swift
+@@ -170,6 +170,15 @@
+             return candidate != nil
+         }
+         let element = try XCTUnwrap(candidate)
++        // The wait above can suspend; the exact owned native window must still be authoritative.
++        guard UIApplication.shared.applicationState == .active,
++              window.windowScene?.activationState == .foregroundActive,
++              window.isKeyWindow, !window.isHidden,
++              session.controller.textView.window === window,
++              session.controller.view.isDescendant(of: window) else {
++            XCTFail("The original activation window lost foreground ownership during the wait")
++            throw SDKUIKitFailure.activationRefused
++        }
+         // Invoke the original native accessibility action, never the session callback directly.
+         // A refused action remains a failure; there is no synthetic activation fallback.
+         guard element.accessibilityActivate() else {
+@@ -194,7 +203,11 @@
+         let lifetime = SDKUIKitContentLifetime()
+         let window = try await mountContent(editor, reference: reference, lifetime: lifetime)
+         try await activateContent(in: window, session: editor)
+-        try await until("The original supplied UIKit content must mount") { lifetime.created == 1 }
++        try await until("The actual supplied UIKit content must attach to the owned window") {
++            lifetime.created == 1 && lifetime.probes.count == 1 &&
++                lifetime.probes.first?.view?.window === window
++        }
++        let firstProbe = try XCTUnwrap(lifetime.probes.first)
+         let load = editor.controller.loadCount
+ 
+         try await editor.open(documentID: baseline.documentID)
+@@ -202,7 +215,7 @@
+         XCTAssertEqual(editor.controller.loadCount, load + 1)
+         XCTAssertEqual(editor.embeddedContentLoadCount, editor.controller.loadCount)
+         try await until("A successful same-ID reload must retire the previous supplied UIView") {
+-            lifetime.dismantled == 1
++            lifetime.dismantled == 1 && firstProbe.view?.window == nil
+         }
+         try await settleContent()
+         XCTAssertEqual(lifetime.created, 1)
+@@ -213,8 +226,10 @@
+ 
+         try await activateContent(in: window, session: editor)
+         try await until("Only a new explicit activation may mount the reloaded projection") {
+-            lifetime.created == 2
+-        }
++            lifetime.created == 2 && lifetime.probes.count == 2 &&
++                lifetime.probes.last?.view?.window === window
++        }
++        XCTAssertNil(firstProbe.view?.window)
+         XCTAssertEqual(lifetime.dismantled, 1)
+         assertForeground(window, session: editor)
+     }
+@@ -229,7 +244,11 @@
+         let window = try await mountContent(editor, reference: contentReference(editor),
+                                             lifetime: lifetime)
+         try await activateContent(in: window, session: editor)
+-        try await until("The original supplied UIKit content must mount") { lifetime.created == 1 }
++        try await until("The actual supplied UIKit content must attach to the owned window") {
++            lifetime.created == 1 && lifetime.probes.count == 1 &&
++                lifetime.probes.first?.view?.window === window
++        }
++        let firstProbe = try XCTUnwrap(lifetime.probes.first)
+         let load = editor.controller.loadCount
+ 
+         editor.controller.load(text: baseline.source, folder: baseline.assetBaseURL,
+@@ -237,7 +256,7 @@
+         XCTAssertEqual(editor.controller.loadCount, load + 1)
+         XCTAssertEqual(editor.embeddedContentLoadCount, editor.controller.loadCount)
+         try await until("A public same-byte native load must retire the old supplied content") {
+-            lifetime.dismantled == 1
++            lifetime.dismantled == 1 && firstProbe.view?.window == nil
+         }
+         try await settleContent()
+         XCTAssertEqual(lifetime.created, 1)
+@@ -248,8 +267,10 @@
+ 
+         try await activateContent(in: window, session: editor)
+         try await until("The completed native load still needs a new explicit activation") {
+-            lifetime.created == 2
+-        }
++            lifetime.created == 2 && lifetime.probes.count == 2 &&
++                lifetime.probes.last?.view?.window === window
++        }
++        XCTAssertNil(firstProbe.view?.window)
+         XCTAssertEqual(lifetime.dismantled, 1)
+         assertForeground(window, session: editor)
+     }
+@@ -280,13 +301,15 @@
+         XCTAssertEqual(editor.embeddedContentLoadCount, editor.controller.loadCount)
+         XCTAssertFalse(editor.isEditingAuthorityRevoked)
+         XCTAssertEqual(lifetime.created, 0)
++        XCTAssertTrue(lifetime.probes.isEmpty)
+         XCTAssertEqual(lifetime.dismantled, 0)
+         XCTAssertEqual(store.writes, 0)
+ 
+         editor.onEvent = nil
+         try await activateContent(in: window, session: editor)
+-        try await until("A later explicit activation may mount the current original load") {
+-            lifetime.created == 1
++        try await until("A later explicit activation may attach the current content to the owned window") {
++            lifetime.created == 1 && lifetime.probes.count == 1 &&
++                lifetime.probes.first?.view?.window === window
+         }
+         assertForeground(window, session: editor)
+     }
+@@ -611,9 +634,16 @@
+ 
+ 
+ @MainActor
++private final class SDKUIKitWeakContentProbe {
++    weak var view: UIView?
++    init(_ view: UIView) { self.view = view }
++}
++
++@MainActor
+ private final class SDKUIKitContentLifetime {
+     var created = 0
+     var dismantled = 0
++    var probes: [SDKUIKitWeakContentProbe] = []
+ }
+ 
+ @MainActor
+@@ -640,8 +670,10 @@
+     let lifetime: SDKUIKitContentLifetime
+     func makeCoordinator() -> SDKUIKitContentLifetime { lifetime }
+     func makeUIView(context: Context) -> UIView {
++        let view = UIView()
++        lifetime.probes.append(SDKUIKitWeakContentProbe(view))
+         lifetime.created += 1
+-        return UIView()
++        return view
+     }
+     func updateUIView(_ view: UIView, context: Context) {}
+     static func dismantleUIView(_ view: UIView, coordinator: SDKUIKitContentLifetime) {

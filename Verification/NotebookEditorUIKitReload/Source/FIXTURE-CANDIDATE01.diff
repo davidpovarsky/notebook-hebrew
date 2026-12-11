@@ -1,0 +1,310 @@
+--- accepted-UIKit3/EditorSDKUIKitHostIdentityTests.swift
++++ UIKit-reload4/EditorSDKUIKitHostIdentityTests.swift
+@@ -94,6 +94,235 @@
+         defer { manager.endUndoGrouping() }
+         // This is the original UITextView insertion/delegate path, not a rewritten source value.
+         session.controller.textView.insertText(value)
++    }
++
++
++    private let contentIdentifier = "notebook-sdk-original-reload-content"
++
++    private func mountContent(_ session: NotebookEditorSession,
++                              reference: NotebookEditorEmbeddedContentReference,
++                              lifetime: SDKUIKitContentLifetime) async throws -> UIWindow {
++        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes
++            .compactMap { $0 as? UIWindowScene }
++            .first { $0.activationState == .foregroundActive })
++        if let previous = scene.windows.first(where: \.isKeyWindow) {
++            previousKeyWindows.append(previous)
++        }
++        let window = UIWindow(windowScene: scene)
++        window.frame = scene.coordinateSpace.bounds
++        window.rootViewController = UIHostingController(rootView:
++            SDKUIKitContentRoot(session: session, reference: reference,
++                                lifetime: lifetime, identifier: contentIdentifier))
++        windows.append(window)
++        window.makeKeyAndVisible()
++        try await until("The actual original editor and content host must own the foreground window") {
++            UIApplication.shared.applicationState == .active &&
++                scene.activationState == .foregroundActive && window.isKeyWindow &&
++                !window.isHidden && session.controller.textView.window === window
++        }
++        assertForeground(window, session: session)
++        return window
++    }
++
++    private func contentReference(_ session: NotebookEditorSession) throws
++        -> NotebookEditorEmbeddedContentReference {
++        let document = try XCTUnwrap(session.document)
++        return .init(documentID: document.documentID, projectionID: document.projectionID,
++                     instanceID: "original-reload-instance", title: "Original reload content",
++                     fallbackSummary: "Explicit original host boundary")
++    }
++
++    private func activationElements(in window: UIWindow) -> [NSObject] {
++        var pending: [NSObject] = [window]
++        var visited = Set<ObjectIdentifier>()
++        var matches: [NSObject] = []
++        while let object = pending.popLast(), visited.count < 1024 {
++            guard visited.insert(ObjectIdentifier(object)).inserted else { continue }
++            if (object as? UIAccessibilityIdentification)?.accessibilityIdentifier == contentIdentifier,
++               object.isAccessibilityElement, object.accessibilityTraits.contains(.button),
++               !object.accessibilityTraits.contains(.notEnabled),
++               !object.accessibilityFrame.isEmpty, !object.accessibilityFrame.isInfinite {
++                matches.append(object)
++            }
++            if let view = object as? UIView { pending.append(contentsOf: view.subviews) }
++            if let elements = object.accessibilityElements {
++                pending.append(contentsOf: elements.compactMap { $0 as? NSObject })
++            }
++            let count = object.accessibilityElementCount()
++            if count > 0 && count <= 1024 {
++                for index in 0..<count {
++                    if let element = object.accessibilityElement(at: index) as? NSObject {
++                        pending.append(element)
++                    }
++                }
++            }
++        }
++        return matches
++    }
++
++    private func activateContent(in window: UIWindow,
++                                 session: NotebookEditorSession) async throws {
++        assertForeground(window, session: session)
++        var candidate: NSObject?
++        try await until("The actual original SwiftUI activation button must expose one native element") {
++            let matches = self.activationElements(in: window)
++            candidate = matches.count == 1 ? matches[0] : nil
++            return candidate != nil
++        }
++        let element = try XCTUnwrap(candidate)
++        // Invoke the original native accessibility action, never the session callback directly.
++        // A refused action remains a failure; there is no synthetic activation fallback.
++        guard element.accessibilityActivate() else {
++            XCTFail("The actual original native button refused activation")
++            throw SDKUIKitFailure.activationRefused
++        }
++    }
++
++    private func settleContent() async throws {
++        for _ in 0..<8 {
++            windows.forEach { $0.layoutIfNeeded() }
++            try await Task.sleep(for: .milliseconds(20))
++        }
++    }
++
++
++    func testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation() async throws {
++        let store = SDKUIKitStore(source: "# Retained\nשלום English")
++        let editor = try await session(store)
++        let baseline = try XCTUnwrap(editor.document)
++        let reference = try contentReference(editor)
++        let lifetime = SDKUIKitContentLifetime()
++        let window = try await mountContent(editor, reference: reference, lifetime: lifetime)
++        try await activateContent(in: window, session: editor)
++        try await until("The original supplied UIKit content must mount") { lifetime.created == 1 }
++        let load = editor.controller.loadCount
++
++        try await editor.open(documentID: baseline.documentID)
++        XCTAssertEqual(editor.document, baseline)
++        XCTAssertEqual(editor.controller.loadCount, load + 1)
++        XCTAssertEqual(editor.embeddedContentLoadCount, editor.controller.loadCount)
++        try await until("A successful same-ID reload must retire the previous supplied UIView") {
++            lifetime.dismantled == 1
++        }
++        try await settleContent()
++        XCTAssertEqual(lifetime.created, 1)
++        XCTAssertFalse(editor.isEditingAuthorityRevoked)
++        XCTAssertEqual(store.writes, 0)
++        XCTAssertThrowsError(try editor.prepareDraftCheckpoint(),
++                             "Unmounting alone does not attest to the external owner's drain")
++
++        try await activateContent(in: window, session: editor)
++        try await until("Only a new explicit activation may mount the reloaded projection") {
++            lifetime.created == 2
++        }
++        XCTAssertEqual(lifetime.dismantled, 1)
++        assertForeground(window, session: editor)
++    }
++
++    func testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent() async throws {
++        let store = SDKUIKitStore(source: "# Same native bytes\nשלום e\u{301}")
++        let editor = try await session(store)
++        let baseline = try XCTUnwrap(editor.document)
++        let lifetime = SDKUIKitContentLifetime()
++        var editedEvents = 0
++        editor.onEvent = { if case .edited = $0 { editedEvents += 1 } }
++        let window = try await mountContent(editor, reference: contentReference(editor),
++                                            lifetime: lifetime)
++        try await activateContent(in: window, session: editor)
++        try await until("The original supplied UIKit content must mount") { lifetime.created == 1 }
++        let load = editor.controller.loadCount
++
++        editor.controller.load(text: baseline.source, folder: baseline.assetBaseURL,
++                               title: baseline.title, meta: "", syntax: baseline.syntax)
++        XCTAssertEqual(editor.controller.loadCount, load + 1)
++        XCTAssertEqual(editor.embeddedContentLoadCount, editor.controller.loadCount)
++        try await until("A public same-byte native load must retire the old supplied content") {
++            lifetime.dismantled == 1
++        }
++        try await settleContent()
++        XCTAssertEqual(lifetime.created, 1)
++        XCTAssertEqual(editedEvents, 0)
++        XCTAssertEqual(editor.document, baseline)
++        XCTAssertEqual(Data(editor.source.utf8), Data(baseline.source.utf8))
++        XCTAssertEqual(store.writes, 0)
++
++        try await activateContent(in: window, session: editor)
++        try await until("The completed native load still needs a new explicit activation") {
++            lifetime.created == 2
++        }
++        XCTAssertEqual(lifetime.dismantled, 1)
++        assertForeground(window, session: editor)
++    }
++
++    func testSynchronousUIKitActivationReloadNeverMountsRetiredContent() async throws {
++        let store = SDKUIKitStore(source: "Original activation שלום")
++        let editor = try await session(store)
++        let baseline = try XCTUnwrap(editor.document)
++        let load = editor.controller.loadCount
++        let lifetime = SDKUIKitContentLifetime()
++        var activations = 0
++        var callbackError: Error?
++        editor.onEvent = { [weak editor] event in
++            if case .embeddedContentRequested = event {
++                activations += 1
++                do { try editor?.cancelEditing() }
++                catch { callbackError = error }
++            }
++        }
++        let window = try await mountContent(editor, reference: contentReference(editor),
++                                            lifetime: lifetime)
++        try await activateContent(in: window, session: editor)
++        try await until("The original activation callback must actually run") { activations == 1 }
++        try await settleContent()
++        XCTAssertNil(callbackError)
++        XCTAssertEqual(editor.document, baseline)
++        XCTAssertEqual(editor.controller.loadCount, load + 1)
++        XCTAssertEqual(editor.embeddedContentLoadCount, editor.controller.loadCount)
++        XCTAssertFalse(editor.isEditingAuthorityRevoked)
++        XCTAssertEqual(lifetime.created, 0)
++        XCTAssertEqual(lifetime.dismantled, 0)
++        XCTAssertEqual(store.writes, 0)
++
++        editor.onEvent = nil
++        try await activateContent(in: window, session: editor)
++        try await until("A later explicit activation may mount the current original load") {
++            lifetime.created == 1
++        }
++        assertForeground(window, session: editor)
++    }
++
++    func testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping() async throws {
++        let store = SDKUIKitStore(source: String(repeating: "Original line\n", count: 80))
++        let editor = try await session(store)
++        let window = try await mount(SDKUIKitHolder(editor))
++        let controller = editor.controller
++        let load = controller.loadCount
++        var reentered = false
++        var staleMappingCalls = 0
++        let delegate = SDKUIKitReentrantLoadDelegate { current in
++            guard !reentered else { return }
++            reentered = true
++            current.load(text: "Newest original UIKit note", folder: nil,
++                         title: "Newest", meta: "")
++        }
++        controller.delegate = delegate
++        defer { controller.delegate = editor }
++        withExtendedLifetime(delegate) {
++            controller.load(text: String(repeating: "Intermediate line\n", count: 80),
++                folder: nil, title: "Intermediate", meta: "", keepingPlace: { index in
++                    staleMappingCalls += 1
++                    return index
++                })
++        }
++        XCTAssertTrue(reentered)
++        XCTAssertEqual(controller.loadCount, load + 2)
++        XCTAssertEqual(controller.text, "Newest original UIKit note")
++        XCTAssertEqual(controller.titleText, "Newest")
++        XCTAssertEqual(staleMappingCalls, 0,
++                       "A superseded native load must not map the newly loaded note's scroll position")
++        XCTAssertEqual(controller.sourceSelection, NSRange(location: 0, length: 0))
++        XCTAssertEqual(store.writes, 0)
++        assertForeground(window, session: editor)
+     }
+ 
+     func testSamePositionReplacementMountsNewOriginalUIKitEditor() async throws {
+@@ -380,6 +609,62 @@
+ 
+ }
+ 
++
++@MainActor
++private final class SDKUIKitContentLifetime {
++    var created = 0
++    var dismantled = 0
++}
++
++@MainActor
++private struct SDKUIKitContentRoot: View {
++    let session: NotebookEditorSession
++    let reference: NotebookEditorEmbeddedContentReference
++    let lifetime: SDKUIKitContentLifetime
++    let identifier: String
++
++    var body: some View {
++        VStack {
++            NotebookEditorView(session: session, showsToolbar: false)
++            NotebookEditorEmbeddedContentHost(session: session, reference: reference) { _ in
++                SDKUIKitContentProbe(lifetime: lifetime)
++            }
++            .accessibilityIdentifier(identifier)
++            .frame(height: 140)
++        }
++    }
++}
++
++@MainActor
++private struct SDKUIKitContentProbe: UIViewRepresentable {
++    let lifetime: SDKUIKitContentLifetime
++    func makeCoordinator() -> SDKUIKitContentLifetime { lifetime }
++    func makeUIView(context: Context) -> UIView {
++        lifetime.created += 1
++        return UIView()
++    }
++    func updateUIView(_ view: UIView, context: Context) {}
++    static func dismantleUIView(_ view: UIView, coordinator: SDKUIKitContentLifetime) {
++        coordinator.dismantled += 1
++    }
++}
++
++/// Original public delegate seam; the controller, UIKit view and every load are real.
++@MainActor
++private final class SDKUIKitReentrantLoadDelegate: EditorControllerDelegate {
++    let didLoad: (EditorController) -> Void
++    init(didLoad: @escaping (EditorController) -> Void) { self.didLoad = didLoad }
++    func editorDocumentDidLoad(_ editor: EditorController) { didLoad(editor) }
++    func editorTextDidChange(_ editor: EditorController) {}
++    func editorTitleDidChange(_ editor: EditorController) {}
++    func editor(_ editor: EditorController, open target: LinkTarget.Kind) {}
++    func editor(_ editor: EditorController, quickLook url: URL) {}
++    func editor(_ editor: EditorController, commitTitle title: String) {}
++    func editor(_ editor: EditorController, suggestionsFor query: String) -> [LinkSuggestion] { [] }
++    func editor(_ editor: EditorController, resolve target: String) -> URL? { nil }
++    func editorNoteName(_ editor: EditorController) -> String { editor.titleText }
++}
++
+ @MainActor @Observable
+ private final class SDKUIKitHolder {
+     var session: NotebookEditorSession
+@@ -394,7 +679,7 @@
+     }
+ }
+ 
+-private enum SDKUIKitFailure: Error { case timeout, unexpectedWrite }
++private enum SDKUIKitFailure: Error { case timeout, unexpectedWrite, activationRefused }
+ 
+ @MainActor
+ private final class SDKUIKitStore: NotebookEditorStorage {
