@@ -10,6 +10,27 @@ guard let hanlinRoot = suppliedRoot, hanlinRoot.hasPrefix("/"),
       FileManager.default.fileExists(atPath: hanlinRoot + "/Package.swift") else {
     fatalError("Set NOTEBOOK_HANLIN_SDK_ROOT to the verified coherent original HanlinSDK checkout.")
 }
+// The original installer can expose a product subset. SwiftPM validates every
+// declared product before filtering its platform condition, so an absent optional
+// iOS renderer must not prevent the installed bridge profile from loading.
+let installationPath = hanlinRoot + "/.hanlin-sdk/installation.json"
+let includesApplication: Bool
+if FileManager.default.fileExists(atPath: installationPath) {
+    guard let data = FileManager.default.contents(atPath: installationPath),
+          let receipt = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+          receipt["state"] as? String == "installed",
+          let products = receipt["products"] as? [String] else {
+        fatalError("The original Hanlin SDK installation receipt is invalid; run its original installer.")
+    }
+    includesApplication = products.contains("HanlinApplication")
+} else {
+    // Preserve the existing full-source SDK contract when no installer receipt exists.
+    includesApplication = true
+}
+let applicationDependencies: [Target.Dependency] = includesApplication
+    ? [.product(name: "HanlinApplication", package: "HanlinSDK", condition: .when(platforms: [.iOS]))]
+    : []
+
 let inspector: Package.Dependency
 if let root = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"] {
     guard root.hasPrefix("/"), FileManager.default.fileExists(atPath: root + "/Package.swift") else {
@@ -39,8 +60,7 @@ let package = Package(
         .product(name: "TorahInspectorUI", package: "TorahInspectorKit"),
         .product(name: "HanlinExternalBridge", package: "HanlinSDK"),
         .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK"),
-        .product(name: "HanlinApplication", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
-    ], resources: [.process("Resources/Localization")],
+    ] + applicationDependencies, resources: [.process("Resources/Localization")],
        swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
         .testTarget(name: "NotebookHanlinIntegrationTests", dependencies: [
             "NotebookHanlinIntegration",
