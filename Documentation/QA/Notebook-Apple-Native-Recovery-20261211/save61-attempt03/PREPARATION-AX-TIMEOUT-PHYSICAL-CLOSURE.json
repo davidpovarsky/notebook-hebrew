@@ -1,0 +1,37 @@
+{
+  "atUTC": "2026-12-11T01:09:20.503167+00:00",
+  "failure": "PREPARATION_AX_RAISE_TIMEOUT_5S_BEFORE_SCROLL",
+  "job": "215b2f5d815c484c8986c4a4166514c1",
+  "noShortcutDispatch": true,
+  "scrollStageNotReached": true,
+  "matches": [
+    {
+      "pid": 40171,
+      "ppid": 1,
+      "pgid": 40168,
+      "uid": 501,
+      "args": "/usr/bin/osascript -e tell application \"System Events\"\\012 set ids to unix id of every application process\\012 set idx to 0\\012 repeat with j from 1 to count ids\\012 if item j of ids is 79088 then set idx to j\\012 end repeat\\012 if idx is 0 then error \"Expected process absent\"\\012 if unix id of application process idx is not 79088 then error \"Process changed\"\\012 set hits to windows of application process idx whose name is \"Notebook QA edd324e7 raw WebArchive export v1\"\\012 if count of hits is not 1 then error \"Owned editor ambiguous\"\\012 if position of item 1 of hits is not {650,189} then error \"Owned editor moved\"\\012 if size of item 1 of hits is not {1200,750} then error \"Owned editor resized\"\\012 set frontmost of application process idx to true\\012 perform action \"AXRaise\" of item 1 of hits\\012 return \"EXACT_EDITOR_RAISED\"\\012end tell"
+    }
+  ],
+  "signals": [
+    {
+      "pid": 40171,
+      "signal": "SIGTERM",
+      "scope": "Exact newly owned osascript only; no PG or application signal"
+    }
+  ],
+  "snapshots": [
+    {
+      "atUTC": "2026-12-11T01:09:20.643571+00:00",
+      "exactOwnedHelperPIDs": []
+    },
+    {
+      "atUTC": "2026-12-11T01:09:21.789691+00:00",
+      "exactOwnedHelperPIDs": []
+    }
+  ],
+  "closure": "EXACT_OWNED_HELPER_ABSENT_TWICE",
+  "ShortcutsViewServiceSignals": 0,
+  "foreignApplicationSignals": 0,
+  "noActionReplay": true
+}

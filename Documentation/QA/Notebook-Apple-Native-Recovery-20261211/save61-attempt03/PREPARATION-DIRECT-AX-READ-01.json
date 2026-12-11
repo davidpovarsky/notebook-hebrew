@@ -1,0 +1,9 @@
+{
+  "atUTC": "2026-12-11T01:10:44.125300+00:00",
+  "scope": "Public AX read by exact Shortcuts PID79088;1sAXtimeout; no UI action",
+  "code": "ObjC.import('ApplicationServices');ObjC.import('AppKit');ObjC.import('CoreGraphics');var pid=79088;var app=$.AXUIElementCreateApplication(pid);var tr=Number($.AXUIElementSetMessagingTimeout(app,1));var ref=Ref();var err=Number($.AXUIElementCopyAttributeValue(app,$('AXWindows'),ref));var rows=[];if(err===0){var n=Number($.CFArrayGetCount(ref[0]));for(var i=0;i<n;i++){var w=$.CFArrayGetValueAtIndex(ref[0],i);var title=Ref();var rc=Number($.AXUIElementCopyAttributeValue(w,$('AXTitle'),title));rows.push({index:i,titleError:rc,title:rc===0?ObjC.unwrap(ObjC.castRefToObject(title[0])):null});}}JSON.stringify({trusted:Boolean($.AXIsProcessTrusted()),frontmostPID:Number($.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier),pid:pid,timeoutResult:tr,windowsError:err,windows:rows});",
+  "helperPID": 41419,
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "execution error: Error: Error: Ref has incompatible type (-2700)\n"
+}
