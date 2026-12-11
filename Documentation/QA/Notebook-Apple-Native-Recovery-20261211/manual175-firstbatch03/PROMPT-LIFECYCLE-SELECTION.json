@@ -1,0 +1,77 @@
+{
+  "sourceLogSHA256": "7d5571f6612939866225fc8878bfc990ee1e090fe4807e2d9ecad9d551622940",
+  "events": [
+    {
+      "rawIndex": 2,
+      "timestamp": "2026-12-11 06:18:05.956911+0100",
+      "processID": 39203,
+      "category": "Security",
+      "eventMessage": "-[WFActionContentPermissionRequestor initWithAction:] Creating a WFActionContentPermissionRequestor without userInterface. We won't be able to present any prompts, and requests will be denied."
+    },
+    {
+      "rawIndex": 4,
+      "timestamp": "2026-12-11 06:18:05.958342+0100",
+      "processID": 39203,
+      "category": "Security",
+      "eventMessage": "-[WFActionContentPermissionRequestor initWithAction:] Creating a WFActionContentPermissionRequestor without userInterface. We won't be able to present any prompts, and requests will be denied."
+    },
+    {
+      "rawIndex": 5,
+      "timestamp": "2026-12-11 06:18:05.970855+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Starting shortcut run: <WFWorkflow: 0x75ad471880, name: Notebook QA edd324e7 scoped manual v2, actions: 175>, request: <WFWorkflowRunRequest: 0x75ace454a0, runSource: commandline, input: yes, presentationMode: Persistent, output behavior: Implicit (Return the output of the last action run), automationType: (null), allowsHandoff: no, allowsDialogNotifications: yes>"
+    },
+    {
+      "rawIndex": 318,
+      "timestamp": "2026-12-11 06:18:06.230560+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x75ad82c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 323,
+      "timestamp": "2026-12-11 06:18:33.672477+0100",
+      "processID": 39203,
+      "category": "Dialog",
+      "eventMessage": "-[WFUIPresenter showDialogRequest:runningContext:completionHandler:]_block_invoke Received dialog response: <private>"
+    },
+    {
+      "rawIndex": 325,
+      "timestamp": "2026-12-11 06:18:33.749045+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x75ad82c500, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: false, output: <private>."
+    },
+    {
+      "rawIndex": 401,
+      "timestamp": "2026-12-11 06:18:33.798234+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Running action <WFLinkAction: 0x75ad82c780, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>"
+    },
+    {
+      "rawIndex": 409,
+      "timestamp": "2026-12-11 06:19:04.179911+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Action finished running <WFLinkAction: 0x75ad82c780, identifier: com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent>, error: true, output: <private>."
+    },
+    {
+      "rawIndex": 410,
+      "timestamp": "2026-12-11 06:19:04.182721+0100",
+      "processID": 39203,
+      "category": "RunningLifecycle",
+      "eventMessage": "Shortcut <private> was cancelled."
+    },
+    {
+      "rawIndex": 411,
+      "timestamp": "2026-12-11 06:19:04.183543+0100",
+      "processID": 39203,
+      "category": "XPCRunner",
+      "eventMessage": "-[WFBackgroundShortcutRunner callWorkflowRunningCompletionBlockWithResult:] Workflow Did Finish: Calling Completion Block"
+    }
+  ],
+  "rawEventCount": 412,
+  "noInferenceOfUnobservedPromptText": true
+}
