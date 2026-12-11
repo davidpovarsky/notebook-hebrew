@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "sourceSHA": "e268a938424ad64960ef159407f1ddba854a2a58",
+  "outcome": "FAILED",
+  "phase": "test",
+  "startedAt": "2026-12-11T03:55:05.451468+00:00",
+  "sourceFileCount": 436,
+  "expectedTests": 10,
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501
+  },
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "capacityBudget": {
+    "cherriPhysicalClosureSHA256": "e690a49eac407fc44703dab04a984455fd6d1784c7ad1dbac3203ee26c185ea8",
+    "cherriTerminalLeaseSHA256": "d29d227590faaa23f52dfe42697dec7f65625bd46e2c2ea3b2ef06b3900a669d",
+    "schema": 1,
+    "coordinatedAtEpoch": 1796961305.30561,
+    "at": "2026-12-11T03:55:05.305259+00:00",
+    "ownerAgentID": "agent-be124d18093f4c47ba0bcb1781de807a",
+    "conversationID": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+    "sourceSHA": "e268a938424ad64960ef159407f1ddba854a2a58",
+    "ownIncrementalBytes": 858993459,
+    "ownTransientBytes": 214748365,
+    "peerRemainingBytes": 2684354560,
+    "operatingSystemMarginBytes": 4294967296,
+    "estimatedOwnRAMBytes": 3221225472,
+    "peerRemainingRAMBytes": 1342177280,
+    "operatingSystemRAMMarginBytes": 2147483648,
+    "parallelism": 2,
+    "freeBytesAtAdmission": 13616443392,
+    "availableBytesAtAdmission": 7559142440,
+    "availablePercentAtAdmission": 44,
+    "memoryPressureAtAdmission": 1,
+    "maximumWholeSeconds": 1440,
+    "wholeDeadline": "2026-12-11T04:19:05.197702+00:00",
+    "startBy": "2026-12-11T03:56:05.197702+00:00",
+    "discoveryPhysicalClosureSHA256": "0f27fc790d61e7cc5568ec1a3e1591ef97888e90fea74caae325021b1129f5a6",
+    "foregroundHandback": "msg-22c4a3fc167648dbb436a968557c5159",
+    "peerJoin": "PRO02 idle64MiB/.25GiB; pending iTorah128MiB/.5GiB conservatively retained; VReader16MiB/.125GiB; Pinkha4MiB/24MiB; old Shortcuts2GiB disk retained without foreign lease mutation; remaining314572800B disk/377487360B RAM conservative metadata padding, not grants. Inspector Mac1 explicitly no hold; Cherri no actual unfinished claim/native at final check.",
+    "scope": "Original native10 six new host cases plus four directly affected existing cases; UIKit separate."
+  },
+  "freeBytesBefore": 13616390144,
+  "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 4608.00M  used = 3201.56M  free = 1406.44M  (encrypted)\n",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "pid": 86152,
+      "processGroup": 86152,
+      "seconds": 109.40910175000317,
+      "sha256": "65003929a796e14de1ea0e07730b47c6e9ae3f05f5660c567b1eaa0884c520a8"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "pid": 89085,
+      "processGroup": 89085,
+      "seconds": 8.986899417126551,
+      "sha256": "2b4bf6633c230a851e38cdba9f3a3a50673d448574c9ee943d37de1f61ede7f8"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "EditorSDKHostIdentityTests|EditorSDKCheckpointTests/testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection|EditorSDKCheckpointTests/testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement|EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo|EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "pid": 89151,
+      "processGroup": 89151,
+      "seconds": 8.839844916947186,
+      "sha256": "8b2fd8b8997e6b3a14573e31b6ee7fe1ac544864ad0b52bc75c9ba8d13ab8535"
+    }
+  ],
+  "selectedTests": [
+    "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection",
+    "NotebookKitTests.EditorSDKCheckpointTests/testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement",
+    "NotebookKitTests.EditorSDKHostIdentityTests/testLegacyNativeEditorKeepsWindowUndoAuthority",
+    "NotebookKitTests.EditorSDKHostIdentityTests/testMountedCheckpointTargetStartsFreshHistoryAndRetainsRetiredDraft",
+    "NotebookKitTests.EditorSDKHostIdentityTests/testOpeningAnotherDocumentClearsOnlyCurrentSessionNativeHistory",
+    "NotebookKitTests.EditorSDKHostIdentityTests/testOriginalTitleFieldEditorUsesTheCurrentSessionUndoOwner",
+    "NotebookKitTests.EditorSDKHostIdentityTests/testReplacementAtSameSwiftUIPositionUsesNewOriginalController",
+    "NotebookKitTests.EditorSDKHostIdentityTests/testReplacingOnePaneKeepsPeerAndWindowUndoWhileRetainedSessionCanReturn",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo",
+    "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity"
+  ],
+  "caseResults": {
+    "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKCheckpointTests/testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKHostIdentityTests/testLegacyNativeEditorKeepsWindowUndoAuthority": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKHostIdentityTests/testMountedCheckpointTargetStartsFreshHistoryAndRetainsRetiredDraft": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKHostIdentityTests/testOpeningAnotherDocumentClearsOnlyCurrentSessionNativeHistory": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKHostIdentityTests/testOriginalTitleFieldEditorUsesTheCurrentSessionUndoOwner": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKHostIdentityTests/testReplacementAtSameSwiftUIPositionUsesNewOriginalController": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKHostIdentityTests/testReplacingOnePaneKeepsPeerAndWindowUndoWhileRetainedSessionCanReturn": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo": [
+      "passed"
+    ],
+    "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity": [
+      "passed"
+    ]
+  },
+  "missingOrFailed": [],
+  "unexpectedCases": [],
+  "nativeExitCode": 0,
+  "testCountPassed": 10,
+  "summaries": [
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.789 (0.789) seconds",
+    "\t Executed 6 tests, with 0 failures (0 unexpected) in 0.506 (0.506) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.209 (0.209) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.017 (0.017) seconds",
+    "\t Executed 10 tests, with 0 failures (0 unexpected) in 1.520 (1.522) seconds",
+    "\t Executed 10 tests, with 0 failures (0 unexpected) in 1.520 (1.525) seconds"
+  ],
+  "nativeLogSHA256": "8b2fd8b8997e6b3a14573e31b6ee7fe1ac544864ad0b52bc75c9ba8d13ab8535",
+  "error": "Command '['/usr/bin/git', '-C', '/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/checkouts/SwiftMath', 'status', '--porcelain']' returned non-zero exit status 128.",
+  "sourceMismatches": [],
+  "endedAt": "2026-12-11T03:57:14.043978+00:00",
+  "freeBytesAfter": 13508755456,
+  "publication": {
+    "kind": "sanitized view; original raw FAILED outcome retained",
+    "removedFields": [
+      "residentProcessIdentities"
+    ],
+    "reason": "Unrelated host process snapshot remains in the encrypted raw archive.",
+    "rawSourceSHA256": "c3b508b3830c4e4eaad823abaf6d01463c8737448a61ca3219b133b888dd08a4",
+    "removedFieldSHA256": "8d99d31aa0fab0f14da98805391ddf80f9f391a7a577782c3285dc0defe2a799"
+  }
+}

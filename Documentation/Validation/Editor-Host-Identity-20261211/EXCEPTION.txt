@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/host10-01/runner.py", line 81, in <module>
+    status=subprocess.check_output(["/usr/bin/git","-C",str(directory),"status","--porcelain"],text=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/git', '-C', '/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/checkouts/SwiftMath', 'status', '--porcelain']' returned non-zero exit status 128.
