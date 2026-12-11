@@ -3,12 +3,12 @@ import os,json,hashlib,subprocess,datetime,time,socket,sys
 mode="ROOT_FILL_CALLBACK_MODE"
 admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"
 assert mode in ("bft","native")
-stage=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v2-executable")
+stage=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-source-v3-reuse02")
 source=stage/"callback_recovery.py"
 plan_path=stage/("PLAN.callback-"+mode+".execution.json")
-expected_plans={"bft":"8eff4ef163202a9055ad7203bbefc3f8c1d8e574ac18f231d02b6edf7a9c7767","native":"4bed3539ad0fe495051f9afdaaca5676845066e167b979919e4f5f5724135a16"}
+expected_plans={"bft":"501c791dbfafb095323991dcbfedcf836954796d48d1a0c5e8c67c20bb2762b3","native":"7d9e730592b10c4cda8eb672ea588bcd92a035251ca0196dc5fb3af8e442c924"}
 assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
-assert hashlib.sha256(source.read_bytes()).hexdigest()=="3c3452f54eb55af904cc25649eb6b6a52cc950bfb92f268e875321efee36cd61"
+assert hashlib.sha256(source.read_bytes()).hexdigest()=="251b1691a7ec1e404226625a82953c391134d6372d6d3a12ede285f310688735"
 assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
 plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
 assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha

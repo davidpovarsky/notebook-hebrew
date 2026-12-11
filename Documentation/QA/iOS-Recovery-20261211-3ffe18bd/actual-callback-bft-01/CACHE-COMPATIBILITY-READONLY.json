@@ -1,0 +1,245 @@
+{
+  "allFourExpectedCommitsPresent": true,
+  "allObservedOwners": [
+    [
+      501,
+      20
+    ]
+  ],
+  "elapsedSeconds": 0.275475875,
+  "entries": [
+    "manifests",
+    "repositories"
+  ],
+  "logicalFileBytes": 20956704,
+  "managedToolHeader": "#!/usr/bin/env python3\n\"\"\"Mac runner storage supervisor. Runs as m1, never removes source or retained products.\"\"\"\nimport storage_pressure_v4 as pressure_v4\nimport storage_retire_v4 as retire_v4\nimport argparse, collections, ctypes, datetime, fcntl, hashlib, json, os, pathlib, plistlib, re, shutil, signal, sqlite3, stat, subprocess, sys, time, uuid\nP=pathlib.Path\nHOME=P('/Users/m1')\nROOT=HOME/'builds'\nCACHE=HOME/'caches'\nSTATE=HOME/'.local/state/mac-storage'\nMANAGED=CACHE/'managed'\nSHARED=MANAGED/'packages'\nGIB=1024**3\nWARN=100*GIB\nURGENT=50*GIB\nTARGET=200*GIB\nLABEL='com.scaleway.mac-storage'\nDENY=('preserv','retain','custody','backup','archive','handoff','evidence','receipt','sealed','pinned','keychain','credential','secret','signing','private_keys')\nCOMPILER={'Index.noindex','ModuleCache.noindex','SDKStatCaches.noindex','CompilationCache.noindex','SDKExplicitPrecompiledModules','Intermediates.noindex'}\nPRUNE={'.git','node_modules','SourcePackages','Pods','vendor','Vendor','Products','Logs','TestResults','checkouts','repositories'}\nPY='/opt/homebrew/opt/python@3.12/libexec/bin/python3'\ndef init():\n for p in (STATE,STATE/'leases',STATE/'locks',MANAGED,SHARED,MANAGED/'derived',MANAGED/'sources'):\n  p.mkdir(mode=0o700,parents=True,exist_ok=True)\ndef free():return shutil.disk_usage(str(ROOT)).free\ndef utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()\ndef atomic(p,obj):\n p=P(p);tmp=p.with_name('.'+p.name+'.'+uuid.uuid4().hex)\n with tmp.open('w') as f:json.dump(obj,f,ensure_ascii=False);f.write('\\n');f.flush();os.fsync(f.fileno())\n os.replace(tmp,p)\ndef log(row):\n row={'at':utc(),**row}\n with (STATE/'audit.jsonl').open('a') as f:f.write(json.dumps(row,ensure_ascii=False)+'\\n')\ndef cmd(args,timeout=20):\n return subprocess.run(list(map(str,args)),capture_output=True,text=True,timeout=timeout)\ndef ok(args,timeout=20):\n r=cmd(args,timeout)\n if r.returncode:raise RuntimeError('command failed: '+str(args[0]))\n return r.stdout\ndef load(p):\n try:return json.loads(P(p).read_text())\n except (OSError,ValueError):return None\ndef alive(pid):\n try:os.kill(int(pid),0);return True\n except (ProcessLookupError,ValueError,TypeError):return False\n except PermissionError:return True\ndef leases():\n result=[]\n for p in (STATE/'leases').glob('*.json'):\n  j=load(p)\n  if isinstance(j,dict) and j.get('state')=='running' and (alive(j.get('pid')) or alive(j.get('child_pid'))):result.append(j)\n return result\ndef within(p,root):\n try:return os.path.commonpath((str(p),str(root)))==str(root)\n except ValueError:return False",
+  "managedToolSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "manifestsEntries": [
+    "manifest.db",
+    "manifest.db-shm",
+    "manifest.db-wal"
+  ],
+  "noCacheMutation": true,
+  "observedAt": "2026-12-11T05:47:12.307377+00:00",
+  "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+  "pinObjects": [
+    {
+      "alternatesExists": false,
+      "commands": [
+        {
+          "argv": [
+            "rev-parse",
+            "--is-bare-repository"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "true"
+        },
+        {
+          "argv": [
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec"
+        },
+        {
+          "argv": [
+            "cat-file",
+            "-t",
+            "6a23a29e91af8f5b3e9fc09945332ca193bd69ec"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "commit"
+        },
+        {
+          "argv": [
+            "rev-parse",
+            "6a23a29e91af8f5b3e9fc09945332ca193bd69ec^{tree}"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "22349f8a12ed44b7106ca0eee08e4cca5721cf07"
+        }
+      ],
+      "exists": true,
+      "expectedRevision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "gid": 20,
+      "identityCompatible": true,
+      "mode": "0o755",
+      "name": "beautiful-mermaid-swift-b33dfee2",
+      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/beautiful-mermaid-swift-b33dfee2",
+      "uid": 501
+    },
+    {
+      "alternatesExists": false,
+      "commands": [
+        {
+          "argv": [
+            "rev-parse",
+            "--is-bare-repository"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "true"
+        },
+        {
+          "argv": [
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "32f8042e3509a4819f00ff9cd46e829ec2b26da0"
+        },
+        {
+          "argv": [
+            "cat-file",
+            "-t",
+            "32f8042e3509a4819f00ff9cd46e829ec2b26da0"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "commit"
+        },
+        {
+          "argv": [
+            "rev-parse",
+            "32f8042e3509a4819f00ff9cd46e829ec2b26da0^{tree}"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "1053c1c0b80c7246063b23fe2ea570ed593c3d60"
+        }
+      ],
+      "exists": true,
+      "expectedRevision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "gid": 20,
+      "identityCompatible": true,
+      "mode": "0o755",
+      "name": "elk-swift-c0e11bee",
+      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/elk-swift-c0e11bee",
+      "uid": 501
+    },
+    {
+      "alternatesExists": false,
+      "commands": [
+        {
+          "argv": [
+            "rev-parse",
+            "--is-bare-repository"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "true"
+        },
+        {
+          "argv": [
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "f7ad032487d647730d1f06edf5228ea65bcf84c8"
+        },
+        {
+          "argv": [
+            "cat-file",
+            "-t",
+            "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "commit"
+        },
+        {
+          "argv": [
+            "rev-parse",
+            "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7^{tree}"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "587746b227bc83da886bb65018497282d1fc0616"
+        }
+      ],
+      "exists": true,
+      "expectedRevision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "gid": 20,
+      "identityCompatible": true,
+      "mode": "0o755",
+      "name": "SwiftMath-843ed1ef",
+      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftMath-843ed1ef",
+      "uid": 501
+    },
+    {
+      "alternatesExists": false,
+      "commands": [
+        {
+          "argv": [
+            "rev-parse",
+            "--is-bare-repository"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "true"
+        },
+        {
+          "argv": [
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "73399b41161da90a1b1644b04cdd84d2ad2b7679"
+        },
+        {
+          "argv": [
+            "cat-file",
+            "-t",
+            "8397a860c6955924b584c50c5265c6aac0970015"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "commit"
+        },
+        {
+          "argv": [
+            "rev-parse",
+            "8397a860c6955924b584c50c5265c6aac0970015^{tree}"
+          ],
+          "exit": 0,
+          "stderr": "",
+          "stdout": "b4255d59e38959e7f7cb1316206490e79912656a"
+        }
+      ],
+      "exists": true,
+      "expectedRevision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "gid": 20,
+      "identityCompatible": true,
+      "mode": "0o755",
+      "name": "SwiftSoup-04d4e63a",
+      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftSoup-04d4e63a",
+      "uid": 501
+    }
+  ],
+  "readOnly": true,
+  "repositories": [
+    "SwiftMath-843ed1ef",
+    "SwiftSoup-04d4e63a",
+    "beautiful-mermaid-swift-b33dfee2",
+    "elk-swift-c0e11bee"
+  ],
+  "symlinks": [],
+  "toolRelevantDefinitions": [
+    {
+      "name": "leases",
+      "source": "def leases():\n result=[]\n for p in (STATE/'leases').glob('*.json'):\n  j=load(p)\n  if isinstance(j,dict) and j.get('state')=='running' and (alive(j.get('pid')) or alive(j.get('child_pid'))):result.append(j)\n return result"
+    },
+    {
+      "name": "key_for",
+      "source": "def key_for(workspace,project,profile,dep_files=()):\n tool=ok(['/usr/bin/xcodebuild','-version'],15)\n pieces=[]\n for f in dep_files:\n  p=P(f).resolve()\n  if not within(p,workspace) or not p.is_file():raise ValueError('dependency file must be in workspace')\n  pieces.append((p.name,sha(p).hex()))\n if not pieces:\n  # Discover shallow lockfiles; avoid recursing through caches and generated dependencies.\n  for r,ds,fs in os.walk(workspace,followlinks=False):\n   here=P(r)\n   if len(here.relative_to(workspace).parts)>5:ds[:]=[];continue\n   ds[:]=[d for d in ds if d not in ('.git','node_modules','build','.build','DerivedData','SourcePackages','Pods','Vendor','vendor') and not (here/d).is_symlink()]\n   for n in fs:\n    if n in ('Package.resolved','Package.swift','Podfile.lock'):\n     p=here/n\n     if not p.is_symlink() and p.stat().st_size<8*1024**2:pieces.append((n,sha(p).hex()))\n # No known dependency lock: isolate by workspace rather than assuming compatibility.\n raw=json.dumps([tool,os.uname().machine,sorted(pieces) if pieces else [str(workspace)]],sort_keys=True)\n pkg=hashlib.sha256(raw.encode()).hexdigest()[:24]\n job=hashlib.sha256(json.dumps([str(workspace),project,profile,tool,os.uname().machine]).encode()).hexdigest()[:24]\n return job,pkg"
+    }
+  ]
+}
