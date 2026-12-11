@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "scope": "Original SDK installation and consumer root declarations; combined app native build remains a separate gate",
+  "sourceSHA": "c9ecb6909daa60b0700b7ad480239e4594350d39",
+  "sourceBranch": "fix/notebook-hanlin-app-composition-20261211-5d1c1ec6",
+  "sdkRevision": "26c0541c1504760f64ffed58d8a1dbc3bff033ef",
+  "originalInstallerCommit": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+  "union": {
+    "status": "PASS_ORIGINAL_UNION10_INSTALL_AND_CHECK",
+    "products": [
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinAgentCore",
+      "HanlinHostContracts",
+      "HanlinPlatformContracts"
+    ],
+    "targetOwners": {
+      "HanlinAgentCore": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore"
+      },
+      "HanlinChatCore": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinPlatform/Sources/HanlinChatCore"
+      },
+      "HanlinChatUI": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI"
+      },
+      "HanlinExactJSONSchema": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema"
+      },
+      "HanlinExternalBridge": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge"
+      },
+      "HanlinExternalBridgeUI": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI"
+      },
+      "HanlinHostContracts": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts"
+      },
+      "HanlinLocalization": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization"
+      },
+      "HanlinMiniAppsBridge": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge"
+      },
+      "HanlinMiniAppsPicker": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsPicker"
+      },
+      "HanlinPlatformContracts": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts"
+      },
+      "HanlinPresentationKit": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit"
+      },
+      "HanlinRichUI": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI"
+      },
+      "JSON": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON"
+      },
+      "JSONRegexRuntime": {
+        "packagePath": ".",
+        "targetPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime"
+      }
+    },
+    "filesystemPackages": [],
+    "binaryTargets": [],
+    "managedNativeTargets": [],
+    "receiptSHA256": "3eb5576f3ffd596dfea1d42e66872bacca581200f67fae0eb6ca5f098a36b57e",
+    "generatedSHA256": {
+      "Package.swift": "8e7b2c94dd8d4a32baaba1148bc570f028fffe23a2c866d6eba7fa97b3d6bc52",
+      "docs/agent-sdk/unified-package-manifest.json": "927bedfe188e7b74e41c5ac348dbde584f477c77b58f103d32fc7d33bf7bc64f"
+    },
+    "resultSHA256": "80d7f19f07333e7e6d5012b57270b701d0ddea3636fc88fdc2305f83713014d4",
+    "physicalClosureSHA256": "ec6c460b813d44c010a7c17a8502ac5844cd0752ade684a082dcebcd1407aec9",
+    "seconds": 8.3992755,
+    "peakRSSBytes": 100696064,
+    "acceptedFiveProfileUnchanged": true
+  },
+  "selector": {
+    "status": "PASS_ORIGINAL_ROOT_SELECTION6",
+    "cases": [
+      {
+        "name": "standalone_original",
+        "status": "PASS",
+        "exitCode": 0,
+        "stdoutSHA256": "8b9107b6e13c22a90cb0e068cf7a14489259b206cfe0a06ba7295fef4850cd67",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "unified_original",
+        "status": "PASS",
+        "exitCode": 0,
+        "stdoutSHA256": "f29d32f215aa7d58d59da3fbaa595a42f26b974696c0f9798981d62e4ffe68f4",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "matching_explicit_roots",
+        "status": "PASS",
+        "exitCode": 0,
+        "stdoutSHA256": "f29d32f215aa7d58d59da3fbaa595a42f26b974696c0f9798981d62e4ffe68f4",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "conflicting_bridge",
+        "status": "PASS",
+        "exitCode": 1,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "9ae7681392d369c77ae728fbb3142bfc76b3a5815a00d0fb9955b6da8222f08c"
+      },
+      {
+        "name": "conflicting_presentation",
+        "status": "PASS",
+        "exitCode": 1,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "2ed4dafa8badc16a34a05c0ca07f7572e32870171682fc6fc6431f5a302a853e"
+      },
+      {
+        "name": "invalid_explicit_sdk",
+        "status": "PASS",
+        "exitCode": 1,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "60fa8d285699de80a317c67c11f5443e74225ca399b860b40b659821d9eb67d5"
+      }
+    ],
+    "resultSHA256": "20e53ebad303e1066027124fd179f66012178a0b6d1401834c3cb39402d080de",
+    "caseResultSHA256": "8ea1c827f44d23b0be4d2a528dabef55a21b1960e2e2b0b69998fbdd5b206b25",
+    "physicalClosureSHA256": "74037024349a3c5137d1fbbc9b30ba42ec0dc224228d65f9a42e21e8b84b7686",
+    "inputsUnchanged": true
+  },
+  "reviews": {
+    "appAndProject": "8b38071edf74c6400177f08feec8cd474a8dfb0ed1a4ef2852f907d789ff34ec",
+    "consumerSelector": "67f65cb075c25e1e854bd539da3d250f1f8530bfd8bf8efc5bedca6007fad1bd"
+  },
+  "rawCustody": {
+    "packetSHA256": "634d6c0d690325b0d17a26c9cc6936476879fd9881e1d29e21d0ac9bc56be8b2",
+    "bytes": 182210,
+    "files": 65,
+    "independentGCPReadbackSHA256": "91700f88153326a1cbc61faf891f737141081b24c79cc8970fb7684071f93683",
+    "publicOmissions": "Raw process observations, absolute host paths, original diagnostic traces and environment inventory remain in private custody."
+  },
+  "nativeCasesExecuted": 0,
+  "combinedAppBuild": "NOT_RUN",
+  "canonicalFactoryActivation": "NOT_ESTABLISHED",
+  "liveExternalGateway": "NOT_ESTABLISHED"
+}

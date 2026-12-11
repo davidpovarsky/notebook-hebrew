@@ -1,0 +1,9 @@
+# Original Hanlin union profile and Notebook root selection
+
+Source `c9ecb6909daa60b0700b7ad480239e4594350d39` connects the existing Notebook Torah Sheet to the original NotebookHanlinWorkspace and gives composed MiniApps one original SDK authority. It preserves standalone nested package consumers and refuses conflicting explicit roots. The app/PBX and consumer selector received independent source review.
+
+The original installer at tooling commit `6315f47e8c49c544e35c591d1b8a98a9257cd377`, followed by its original read-only check, actually completed the separate ten-product profile on immutable SDK `26c0541c1504760f64ffed58d8a1dbc3bff033ef`. The accepted five-product native4 profile stayed unchanged. The new original closure has fifteen targets, no retained filesystem packages, and no binary or managed native targets.
+
+Six actual SwiftPM dump-package cases passed: original standalone roots, one unified root, matching explicit roots, conflicting bridge refusal, conflicting presentation refusal, and invalid SDK refusal. The last three require SwiftPM to reject the manifest with the intended diagnostic; their exit code1 is expected. Input hashes stayed unchanged. Each finite process tree was physically closed and normal leases returned.
+
+`ACCEPTANCE.json` records the exact sources, results, review hashes and private raw custody. These are installation and consumer-declaration checks. They execute zero native product test cases and do not establish the combined app build, original authenticated shared-conversation factory, or live external gateway. The original resolver must separately qualify the Markdown revision required by SDK26c and the app must then build against that exact graph. Session15, Workspace11 and native4 acceptance remain separate and were not rerun for this work.
