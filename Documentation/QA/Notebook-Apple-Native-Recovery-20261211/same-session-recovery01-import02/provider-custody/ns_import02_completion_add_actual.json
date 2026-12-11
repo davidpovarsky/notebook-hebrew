@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_7ab0906196dd452a88d4a54658296483/script.py"
+  ],
+  "output": "{\"atUTC\": \"2026-12-11T07:00:40.092547+00:00\", \"mode\": \"add\", \"type\": \"AssertionError\", \"message\": \"\", \"remainingSeconds\": 37.158314, \"controllerPID\": 46351, \"controllerPGID\": 46350, \"ownChildrenFinished\": [46352, 46354, 46357, 46361, 46363, 46369, 46374, 46376, 46378, 46380, 46382, 46385, 46388, 46390, 46392, 46394, 46396, 46397], \"openIntentExists\": false, \"addIntentExists\": true, \"copyIntentExists\": false, \"noWorkflowOrAppIntent\": true, \"noAutomaticRetry\": true}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_7ab0906196dd452a88d4a54658296483/script.py\", line 4, in <module>\n    runpy.run_path(str(E/'IMPORT-LAUNCHER.py'),run_name='__main__')\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-import02-complete01/IMPORT-LAUNCHER.py\", line 7, in <module>\n    runpy.run_path(str(p),run_name='__main__')\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-import02-complete01/RECOVERY-CONTROL-IMPORT.py\", line 201, in <module>\n    w=windows[0];process_identity(w['pid']);exact_window(w);local_end=time.monotonic()+8\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-import02-complete01/RECOVERY-CONTROL-IMPORT.py\", line 142, in exact_window\n    assert len(matches)==1 and state['frontmostPID']==w['pid'] and state['qaAppCount']==0\nAssertionError",
+  "duration": 4.27,
+  "returncode": 1,
+  "hub_request_id": "hreq_a0f1a71e11504d05"
+}

@@ -1,0 +1,13 @@
+--- prior-RECOVERY-CONTROL-CONSENT-DRIVER.py
++++ qualified-RECOVERY-CONTROL-CONSENT-DRIVER.py
+@@ -2,8 +2,8 @@
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+ E=B/'notes-evidence/qa-session6d04-recovery-control-run-01'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+-NAME='Notebook QA edd324e7 recover session6D04 v1'
+-IMPORT_GATE=B/'notes-evidence/qa-session6d04-recovery-control-import-02'
++NAME='Notebook-QA-edd324e7-recover-session6D04-v1'
++IMPORT_GATE=B/'notes-evidence/qa-session6d04-recovery-control-import02-copy01'
+ UUID=json.loads((IMPORT_GATE/'IMPORT-QUALIFIED.json').read_text())['nativeShortcut']['id']
+ PRE=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+ r=json.loads((E/'RUN-PROCESS.json').read_text())

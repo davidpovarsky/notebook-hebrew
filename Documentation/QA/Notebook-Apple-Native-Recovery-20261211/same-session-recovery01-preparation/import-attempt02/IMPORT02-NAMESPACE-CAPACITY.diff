@@ -1,0 +1,22 @@
+--- actual-import01-c87d.py
++++ import02.py
+@@ -1,9 +1,9 @@
+ import pathlib,json,hashlib,datetime,time,os,sys,subprocess,signal,socket,resource,ctypes as C,base64,plistlib,fcntl,re
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+ P=B/'notes-evidence/qa-session6d04-recovery-control-01-preparation'
+-E=B/'notes-evidence/qa-session6d04-recovery-control-import-01'
++E=B/'notes-evidence/qa-session6d04-recovery-control-import-02'
+ NAME='Notebook QA edd324e7 recover session6D04 v1'
+-PHASE='qa-session6d04-recovery-control-import-01'
++PHASE='qa-session6d04-recovery-control-import-02'
+ SIGNED='555ab33e44ca2508c6517c2f0bd6b6cc1fd90b4c261e7c294eb15b3067208dab'
+ UNSIGNED='4632fb490d2fbf78888fbd00323b280438c90293d93b653add960937a68717c3'
+ BEFORE_SESSION='8c0bc78d56b3a621e9d054f6d8f410c7b38fec7025cecb332ee300c811a26611'
+@@ -144,6 +144,7 @@
+   disk=int(call(['/bin/df','-k','/System/Volumes/Data']).splitlines()[-1].split()[3])*1024
+   memory=call(['/usr/bin/memory_pressure','-Q']);percent=int(re.search(r'free percentage:\s*(\d+)%',memory).group(1))
+   physical=int(call(['/usr/sbin/sysctl','-n','hw.memsize']))
++  save('PREFLIGHT-CAPACITY.json',{'atUTC':now(),'pressure':pressure,'freeDiskBytes':disk,'estimatedFreeRAMBytes':physical*percent//100,'requiredDiskBytes':auth['osDiskReserveBytes']+auth['peerFutureNewDiskBytes']+MAX_BYTES,'requiredRAMBytes':auth['osRAMReserveBytes']+auth['peerFutureRAMBytes']+MAX_RSS,'originalNormalPressureGate':1})
+   assert pressure==1 and disk>=auth['osDiskReserveBytes']+auth['peerFutureNewDiskBytes']+MAX_BYTES
+   assert physical*percent//100>=auth['osRAMReserveBytes']+auth['peerFutureRAMBytes']+MAX_RSS
+   save('PRE-IMPORT.json',{'atUTC':now(),'protectedShortcuts':preserved,'CG':state,'session':exact_session(),'pressure':pressure,'freeDiskBytes':disk,'estimatedFreeRAMBytes':physical*percent//100})
