@@ -1,0 +1,5596 @@
+{
+  "startedAt": "2026-12-11T04:25:45.443224+00:00",
+  "endedAt": "2026-12-11T04:30:22.762885+00:00",
+  "exitCode": 0,
+  "stopReason": null,
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+    "--project",
+    "Notebook",
+    "--profile",
+    "ios-simulator-sync-quality-3ffe18bd",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "--need-gib",
+    "2",
+    "--margin-gib",
+    "1",
+    "--",
+    "-xctestrun",
+    "/Users/m1/caches/managed/derived/8e53126f8ff60a0ba4da64cf/Build/Products/NotebookUITests_iphonesimulator27.0-arm64-x86_64.xctestrun",
+    "-destination",
+    "platform=iOS Simulator,id=43964F76-ABD8-4318-A137-E47DE085AC63",
+    "-testLanguage",
+    "en",
+    "-testRegion",
+    "US",
+    "-parallel-testing-enabled",
+    "NO",
+    "-maximum-concurrent-test-simulator-destinations",
+    "1",
+    "-test-timeouts-enabled",
+    "YES",
+    "-default-test-execution-time-allowance",
+    "240",
+    "-maximum-test-execution-time-allowance",
+    "300",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-ui-four-02/result.xcresult",
+    "-only-testing:NotebookUITests/NotesSyncWave3UITests/testEnglishSettingsAndCommittedProgress",
+    "-only-testing:NotebookUITests/NotesSyncWave3UITests/testHebrewSettingsAndRecoveryControls",
+    "-only-testing:NotebookUITests/HebrewLocalizationUITests/testMixedHebrewEnglishNoteSurvivesEditingAndReopening",
+    "-only-testing:NotebookUITests/ShortcutsDiscoveryUITests/testSyncActionIsDiscoverableInSystemEditor",
+    "test-without-building"
+  ],
+  "logBytes": 39181,
+  "logSHA256": "feddb5242a157b08595f33c1077d63e8b65d3d57c0015b804acccdaf13eeb657",
+  "samples": [
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 40%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:25:45.522106+00:00",
+      "available": true,
+      "freePercent": 40,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23162118144,
+      "ownedGroupRSSBytes": 114688,
+      "ownedPIDs": [
+        22499
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:25:45.529400+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 114688,
+            "elapsed": "00:00",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          }
+        ],
+        "rssBytes": 114688,
+        "observations": [
+          {
+            "at": "2026-12-11T04:25:45.529365+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 114688,
+                "elapsed": "00:00",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              }
+            ],
+            "rssBytes": 114688,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 40%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:25:49.267700+00:00",
+      "available": true,
+      "freePercent": 40,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23158169600,
+      "ownedGroupRSSBytes": 75300864,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:25:49.462090+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 26230784,
+            "elapsed": "00:04",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 49070080,
+            "elapsed": "00:03",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 75300864,
+        "observations": [
+          {
+            "at": "2026-12-11T04:25:49.461919+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 26230784,
+                "elapsed": "00:04",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 49070080,
+                "elapsed": "00:03",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 75300864,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 40%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:25:52.545549+00:00",
+      "available": true,
+      "freePercent": 40,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23154257920,
+      "ownedGroupRSSBytes": 106299392,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:25:52.603024+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 26198016,
+            "elapsed": "00:07",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 80101376,
+            "elapsed": "00:06",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 106299392,
+        "observations": [
+          {
+            "at": "2026-12-11T04:25:52.602978+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 26198016,
+                "elapsed": "00:07",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 80101376,
+                "elapsed": "00:06",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 106299392,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 40%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:25:55.983556+00:00",
+      "available": true,
+      "freePercent": 40,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23151001600,
+      "ownedGroupRSSBytes": 213041152,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:25:56.115410+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 21168128,
+            "elapsed": "00:11",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 191873024,
+            "elapsed": "00:10",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 213041152,
+        "observations": [
+          {
+            "at": "2026-12-11T04:25:56.115134+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 21168128,
+                "elapsed": "00:11",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 191873024,
+                "elapsed": "00:10",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 213041152,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:25:59.124317+00:00",
+      "available": true,
+      "freePercent": 39,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23149473792,
+      "ownedGroupRSSBytes": 206766080,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:25:59.128128+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 14843904,
+            "elapsed": "00:14",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 191922176,
+            "elapsed": "00:13",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 206766080,
+        "observations": [
+          {
+            "at": "2026-12-11T04:25:59.128094+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 14843904,
+                "elapsed": "00:14",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 191922176,
+                "elapsed": "00:13",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 206766080,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 37%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:02.136984+00:00",
+      "available": true,
+      "freePercent": 37,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23149395968,
+      "ownedGroupRSSBytes": 157171712,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:02.140745+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 14729216,
+            "elapsed": "00:17",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 142442496,
+            "elapsed": "00:16",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 157171712,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:02.140690+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 14729216,
+                "elapsed": "00:17",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 142442496,
+                "elapsed": "00:16",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 157171712,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:05.173696+00:00",
+      "available": true,
+      "freePercent": 39,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23148118016,
+      "ownedGroupRSSBytes": 148291584,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:05.180089+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 14729216,
+            "elapsed": "00:20",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 133562368,
+            "elapsed": "00:19",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 148291584,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:05.179944+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 14729216,
+                "elapsed": "00:20",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 133562368,
+                "elapsed": "00:19",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 148291584,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:08.884974+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23134613504,
+      "ownedGroupRSSBytes": 148783104,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:08.898709+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 14729216,
+            "elapsed": "00:23",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 134053888,
+            "elapsed": "00:22",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 148783104,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:08.898663+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 14729216,
+                "elapsed": "00:23",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 134053888,
+                "elapsed": "00:22",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 148783104,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 37%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:12.269627+00:00",
+      "available": true,
+      "freePercent": 37,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23116402688,
+      "ownedGroupRSSBytes": 147357696,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:12.342769+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 14729216,
+            "elapsed": "00:27",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 132628480,
+            "elapsed": "00:26",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 147357696,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:12.342742+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 14729216,
+                "elapsed": "00:27",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 132628480,
+                "elapsed": "00:26",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 147357696,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:15.687668+00:00",
+      "available": true,
+      "freePercent": 39,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23111376896,
+      "ownedGroupRSSBytes": 147996672,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:15.746794+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 14729216,
+            "elapsed": "00:30",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 133267456,
+            "elapsed": "00:29",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 147996672,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:15.746715+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 14729216,
+                "elapsed": "00:30",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 133267456,
+                "elapsed": "00:29",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 147996672,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:18.904841+00:00",
+      "available": true,
+      "freePercent": 39,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23110365184,
+      "ownedGroupRSSBytes": 146587648,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:19.181535+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 13418496,
+            "elapsed": "00:34",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 133169152,
+            "elapsed": "00:33",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 146587648,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:19.181206+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 13418496,
+                "elapsed": "00:34",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 133169152,
+                "elapsed": "00:33",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 146587648,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:22.708893+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23098781696,
+      "ownedGroupRSSBytes": 124764160,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:22.771520+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 9928704,
+            "elapsed": "00:37",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 114835456,
+            "elapsed": "00:36",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 124764160,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:22.771477+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 9928704,
+                "elapsed": "00:37",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 114835456,
+                "elapsed": "00:36",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 124764160,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 37%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:27.611806+00:00",
+      "available": true,
+      "freePercent": 37,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23106248704,
+      "ownedGroupRSSBytes": 83296256,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:29.727725+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 7749632,
+            "elapsed": "00:44",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 75546624,
+            "elapsed": "00:43",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 83296256,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:29.727093+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 7749632,
+                "elapsed": "00:44",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 75546624,
+                "elapsed": "00:43",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 83296256,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:33.351666+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23095963648,
+      "ownedGroupRSSBytes": 30916608,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:34.185538+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 7733248,
+            "elapsed": "00:49",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 23183360,
+            "elapsed": "00:48",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 30916608,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:34.185440+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 7733248,
+                "elapsed": "00:49",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 23183360,
+                "elapsed": "00:48",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 30916608,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:39.221421+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23071088640,
+      "ownedGroupRSSBytes": 31014912,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:39.493774+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 7733248,
+            "elapsed": "00:54",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 23281664,
+            "elapsed": "00:53",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 31014912,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:39.493692+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 7733248,
+                "elapsed": "00:54",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 23281664,
+                "elapsed": "00:53",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 31014912,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:44.152589+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23047946240,
+      "ownedGroupRSSBytes": 30490624,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:44.213711+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6602752,
+            "elapsed": "00:59",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 23887872,
+            "elapsed": "00:58",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 30490624,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:44.213191+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6602752,
+                "elapsed": "00:59",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 23887872,
+                "elapsed": "00:58",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 30490624,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:47.546044+00:00",
+      "available": true,
+      "freePercent": 31,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 23027011584,
+      "ownedGroupRSSBytes": 49659904,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:47.864549+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6586368,
+            "elapsed": "01:02",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 43073536,
+            "elapsed": "01:01",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 49659904,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:47.863283+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6586368,
+                "elapsed": "01:02",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 43073536,
+                "elapsed": "01:01",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 49659904,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 30%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:51.545603+00:00",
+      "available": true,
+      "freePercent": 30,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22995697664,
+      "ownedGroupRSSBytes": 90570752,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:51.561899+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6586368,
+            "elapsed": "01:06",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 83984384,
+            "elapsed": "01:05",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 90570752,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:51.561578+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6586368,
+                "elapsed": "01:06",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 83984384,
+                "elapsed": "01:05",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 90570752,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:54.841697+00:00",
+      "available": true,
+      "freePercent": 32,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22957346816,
+      "ownedGroupRSSBytes": 85606400,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:54.979930+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6586368,
+            "elapsed": "01:09",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 79020032,
+            "elapsed": "01:08",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 85606400,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:54.979848+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6586368,
+                "elapsed": "01:09",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 79020032,
+                "elapsed": "01:08",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 85606400,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:26:58.261369+00:00",
+      "available": true,
+      "freePercent": 32,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22937276416,
+      "ownedGroupRSSBytes": 78266368,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:26:58.265950+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6553600,
+            "elapsed": "01:13",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 71712768,
+            "elapsed": "01:12",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 78266368,
+        "observations": [
+          {
+            "at": "2026-12-11T04:26:58.265905+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6553600,
+                "elapsed": "01:13",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 71712768,
+                "elapsed": "01:12",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 78266368,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 31%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:01.484379+00:00",
+      "available": true,
+      "freePercent": 31,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22935334912,
+      "ownedGroupRSSBytes": 67846144,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:01.514309+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:16",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 61472768,
+            "elapsed": "01:15",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 67846144,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:01.514243+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:16",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 61472768,
+                "elapsed": "01:15",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 67846144,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:04.997798+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22930751488,
+      "ownedGroupRSSBytes": 76857344,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:05.007554+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:20",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 70483968,
+            "elapsed": "01:19",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 76857344,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:05.007518+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:20",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 70483968,
+                "elapsed": "01:19",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 76857344,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 38%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:08.292722+00:00",
+      "available": true,
+      "freePercent": 38,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22927101952,
+      "ownedGroupRSSBytes": 76939264,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:08.323443+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:23",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 70565888,
+            "elapsed": "01:22",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 76939264,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:08.323406+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:23",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 70565888,
+                "elapsed": "01:22",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 76939264,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:11.554392+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22887088128,
+      "ownedGroupRSSBytes": 70975488,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:11.650134+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:26",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 64602112,
+            "elapsed": "01:25",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 70975488,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:11.650096+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:26",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 64602112,
+                "elapsed": "01:25",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 70975488,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 37%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:14.744840+00:00",
+      "available": true,
+      "freePercent": 37,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22882783232,
+      "ownedGroupRSSBytes": 71073792,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:14.776411+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:29",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 64700416,
+            "elapsed": "01:28",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 71073792,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:14.776296+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:29",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 64700416,
+                "elapsed": "01:28",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 71073792,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:17.872189+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22806859776,
+      "ownedGroupRSSBytes": 71385088,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:17.880917+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:32",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 65011712,
+            "elapsed": "01:31",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 71385088,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:17.880863+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:32",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 65011712,
+                "elapsed": "01:31",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 71385088,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:21.021106+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22749302784,
+      "ownedGroupRSSBytes": 74039296,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:21.028548+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:36",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 67665920,
+            "elapsed": "01:35",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 74039296,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:21.028505+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:36",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 67665920,
+                "elapsed": "01:35",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 74039296,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 37%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:24.237501+00:00",
+      "available": true,
+      "freePercent": 37,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22652542976,
+      "ownedGroupRSSBytes": 78249984,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:24.242065+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:39",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 71876608,
+            "elapsed": "01:38",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 78249984,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:24.242034+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:39",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 71876608,
+                "elapsed": "01:38",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 78249984,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:27.285562+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22577606656,
+      "ownedGroupRSSBytes": 67174400,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:27.302253+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:42",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 60801024,
+            "elapsed": "01:41",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 67174400,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:27.302196+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:42",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 60801024,
+                "elapsed": "01:41",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 67174400,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 38%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:30.392877+00:00",
+      "available": true,
+      "freePercent": 38,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22520627200,
+      "ownedGroupRSSBytes": 66486272,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:30.572099+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:45",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 60112896,
+            "elapsed": "01:44",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 66486272,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:30.571771+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:45",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 60112896,
+                "elapsed": "01:44",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 66486272,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 37%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:33.743546+00:00",
+      "available": true,
+      "freePercent": 37,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22481805312,
+      "ownedGroupRSSBytes": 64110592,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:33.826127+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:48",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 57737216,
+            "elapsed": "01:47",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 64110592,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:33.825602+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:48",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 57737216,
+                "elapsed": "01:47",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 64110592,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 38%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:36.975417+00:00",
+      "available": true,
+      "freePercent": 38,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22490054656,
+      "ownedGroupRSSBytes": 72171520,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:36.980357+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:51",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 65798144,
+            "elapsed": "01:50",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 72171520,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:36.980317+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:51",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 65798144,
+                "elapsed": "01:50",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 72171520,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:40.239902+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22483206144,
+      "ownedGroupRSSBytes": 64258048,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:40.243731+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:55",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 57884672,
+            "elapsed": "01:54",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 64258048,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:40.243701+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:55",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 57884672,
+                "elapsed": "01:54",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 64258048,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:43.407895+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22482595840,
+      "ownedGroupRSSBytes": 59375616,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:43.419606+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "01:58",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 53002240,
+            "elapsed": "01:57",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 59375616,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:43.419534+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "01:58",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 53002240,
+                "elapsed": "01:57",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 59375616,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:46.611030+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22483128320,
+      "ownedGroupRSSBytes": 51625984,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:46.620896+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6373376,
+            "elapsed": "02:01",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 45252608,
+            "elapsed": "02:00",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 51625984,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:46.620859+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6373376,
+                "elapsed": "02:01",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 45252608,
+                "elapsed": "02:00",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 51625984,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:49.791164+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22477533184,
+      "ownedGroupRSSBytes": 52871168,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:49.970838+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6111232,
+            "elapsed": "02:04",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 46759936,
+            "elapsed": "02:03",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 52871168,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:49.970756+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6111232,
+                "elapsed": "02:04",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 46759936,
+                "elapsed": "02:03",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 52871168,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:53.003111+00:00",
+      "available": true,
+      "freePercent": 33,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22456946688,
+      "ownedGroupRSSBytes": 49217536,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:53.015411+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6078464,
+            "elapsed": "02:08",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 43139072,
+            "elapsed": "02:07",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 49217536,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:53.015234+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6078464,
+                "elapsed": "02:08",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 43139072,
+                "elapsed": "02:07",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 49217536,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:56.191326+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22444916736,
+      "ownedGroupRSSBytes": 58851328,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:56.208590+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6094848,
+            "elapsed": "02:11",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 52756480,
+            "elapsed": "02:10",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 58851328,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:56.208512+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6094848,
+                "elapsed": "02:11",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 52756480,
+                "elapsed": "02:10",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 58851328,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:27:59.420055+00:00",
+      "available": true,
+      "freePercent": 33,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22439124992,
+      "ownedGroupRSSBytes": 58834944,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:27:59.433333+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6094848,
+            "elapsed": "02:14",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 52740096,
+            "elapsed": "02:13",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 58834944,
+        "observations": [
+          {
+            "at": "2026-12-11T04:27:59.433269+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6094848,
+                "elapsed": "02:14",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 52740096,
+                "elapsed": "02:13",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 58834944,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:02.518455+00:00",
+      "available": true,
+      "freePercent": 33,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22435946496,
+      "ownedGroupRSSBytes": 46235648,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:02.525669+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "02:17",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 40189952,
+            "elapsed": "02:16",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 46235648,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:02.525608+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "02:17",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 40189952,
+                "elapsed": "02:16",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 46235648,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:05.694747+00:00",
+      "available": true,
+      "freePercent": 33,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22433951744,
+      "ownedGroupRSSBytes": 40894464,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:05.707390+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:20",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 34832384,
+            "elapsed": "02:19",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 40894464,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:05.707303+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:20",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 34832384,
+                "elapsed": "02:19",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 40894464,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:08.803760+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22421520384,
+      "ownedGroupRSSBytes": 40501248,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:08.842964+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:23",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 34439168,
+            "elapsed": "02:22",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 40501248,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:08.842920+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:23",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 34439168,
+                "elapsed": "02:22",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 40501248,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:11.957960+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22425501696,
+      "ownedGroupRSSBytes": 45105152,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:11.972790+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:26",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 39043072,
+            "elapsed": "02:25",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 45105152,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:11.972753+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:26",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 39043072,
+                "elapsed": "02:25",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 45105152,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:15.126309+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22418628608,
+      "ownedGroupRSSBytes": 45023232,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:15.137558+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:30",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 38961152,
+            "elapsed": "02:29",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 45023232,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:15.137285+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:30",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 38961152,
+                "elapsed": "02:29",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 45023232,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:18.157680+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22383960064,
+      "ownedGroupRSSBytes": 61898752,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:18.173284+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:33",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 55836672,
+            "elapsed": "02:32",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 61898752,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:18.173083+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:33",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 55836672,
+                "elapsed": "02:32",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 61898752,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:21.281867+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22354460672,
+      "ownedGroupRSSBytes": 75759616,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:21.344954+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:36",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 69697536,
+            "elapsed": "02:35",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 75759616,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:21.344877+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:36",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 69697536,
+                "elapsed": "02:35",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 75759616,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 38%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:24.498850+00:00",
+      "available": true,
+      "freePercent": 38,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22352855040,
+      "ownedGroupRSSBytes": 75825152,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:24.508658+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:39",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 69763072,
+            "elapsed": "02:38",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 75825152,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:24.508595+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:39",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 69763072,
+                "elapsed": "02:38",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 75825152,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 38%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:27.568849+00:00",
+      "available": true,
+      "freePercent": 38,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22342791168,
+      "ownedGroupRSSBytes": 75792384,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:27.577492+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:42",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 69730304,
+            "elapsed": "02:41",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 75792384,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:27.577431+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:42",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 69730304,
+                "elapsed": "02:41",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 75792384,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 38%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:30.707658+00:00",
+      "available": true,
+      "freePercent": 38,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22351425536,
+      "ownedGroupRSSBytes": 75792384,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:30.724524+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:45",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 69730304,
+            "elapsed": "02:44",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 75792384,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:30.724474+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:45",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 69730304,
+                "elapsed": "02:44",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 75792384,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:33.902825+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22324342784,
+      "ownedGroupRSSBytes": 68403200,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:33.911410+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:48",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 62341120,
+            "elapsed": "02:47",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 68403200,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:33.911351+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:48",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 62341120,
+                "elapsed": "02:47",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 68403200,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:37.031103+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22309687296,
+      "ownedGroupRSSBytes": 68517888,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:37.043072+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:52",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 62455808,
+            "elapsed": "02:51",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 68517888,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:37.043004+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:52",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 62455808,
+                "elapsed": "02:51",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 68517888,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:40.223108+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22307049472,
+      "ownedGroupRSSBytes": 68419584,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:40.244059+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:55",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 62357504,
+            "elapsed": "02:54",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 68419584,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:40.243996+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:55",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 62357504,
+                "elapsed": "02:54",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 68419584,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:43.436450+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22300692480,
+      "ownedGroupRSSBytes": 58163200,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:43.440659+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "02:58",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 52101120,
+            "elapsed": "02:57",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 58163200,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:43.440632+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "02:58",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 52101120,
+                "elapsed": "02:57",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 58163200,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:46.469560+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22295367680,
+      "ownedGroupRSSBytes": 63504384,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:46.474385+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "03:01",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 57442304,
+            "elapsed": "03:00",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 63504384,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:46.474360+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "03:01",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 57442304,
+                "elapsed": "03:00",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 63504384,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:49.510322+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22285758464,
+      "ownedGroupRSSBytes": 67010560,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:49.520921+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "03:04",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 60948480,
+            "elapsed": "03:03",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 67010560,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:49.520851+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "03:04",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 60948480,
+                "elapsed": "03:03",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 67010560,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:52.569835+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22282944512,
+      "ownedGroupRSSBytes": 67633152,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:52.574614+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "03:07",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 61571072,
+            "elapsed": "03:06",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 67633152,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:52.574579+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "03:07",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 61571072,
+                "elapsed": "03:06",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 67633152,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:55.605534+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22277484544,
+      "ownedGroupRSSBytes": 66158592,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:55.622074+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "03:10",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 60096512,
+            "elapsed": "03:09",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 66158592,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:55.622036+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "03:10",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 60096512,
+                "elapsed": "03:09",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 66158592,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 37%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:28:58.636759+00:00",
+      "available": true,
+      "freePercent": 37,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22269267968,
+      "ownedGroupRSSBytes": 86212608,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:28:58.641522+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6062080,
+            "elapsed": "03:13",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 80150528,
+            "elapsed": "03:12",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 86212608,
+        "observations": [
+          {
+            "at": "2026-12-11T04:28:58.641494+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6062080,
+                "elapsed": "03:13",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 80150528,
+                "elapsed": "03:12",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 86212608,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:01.714779+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22265733120,
+      "ownedGroupRSSBytes": 47890432,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:01.730256+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6029312,
+            "elapsed": "03:16",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 41861120,
+            "elapsed": "03:15",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 47890432,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:01.730213+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6029312,
+                "elapsed": "03:16",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 41861120,
+                "elapsed": "03:15",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 47890432,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:04.750008+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22233235456,
+      "ownedGroupRSSBytes": 51216384,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:04.757468+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:19",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 45170688,
+            "elapsed": "03:18",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 51216384,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:04.757397+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:19",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 45170688,
+                "elapsed": "03:18",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 51216384,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:07.854274+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22212444160,
+      "ownedGroupRSSBytes": 65339392,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:07.861680+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:22",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 59293696,
+            "elapsed": "03:21",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 65339392,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:07.861617+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:22",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 59293696,
+                "elapsed": "03:21",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 65339392,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:10.965934+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22203518976,
+      "ownedGroupRSSBytes": 73285632,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:10.988824+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:25",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 67239936,
+            "elapsed": "03:24",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 73285632,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:10.988788+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:25",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 67239936,
+                "elapsed": "03:24",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 73285632,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:14.011631+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22161244160,
+      "ownedGroupRSSBytes": 73728000,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:14.015473+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:29",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 67682304,
+            "elapsed": "03:28",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 73728000,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:14.015447+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:29",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 67682304,
+                "elapsed": "03:28",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 73728000,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:17.069027+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22163402752,
+      "ownedGroupRSSBytes": 71925760,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:17.074340+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:32",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 65880064,
+            "elapsed": "03:31",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 71925760,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:17.074308+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:32",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 65880064,
+                "elapsed": "03:31",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 71925760,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:20.140584+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22161162240,
+      "ownedGroupRSSBytes": 46170112,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:20.168636+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:35",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 40124416,
+            "elapsed": "03:34",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 46170112,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:20.168551+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:35",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 40124416,
+                "elapsed": "03:34",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 46170112,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:23.284346+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22179655680,
+      "ownedGroupRSSBytes": 52346880,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:23.288725+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:38",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 46301184,
+            "elapsed": "03:37",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 52346880,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:23.288691+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:38",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 46301184,
+                "elapsed": "03:37",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 52346880,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:26.338706+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22178238464,
+      "ownedGroupRSSBytes": 59867136,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:26.343233+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:41",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 53821440,
+            "elapsed": "03:40",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 59867136,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:26.343203+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:41",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 53821440,
+                "elapsed": "03:40",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 59867136,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:29.403574+00:00",
+      "available": true,
+      "freePercent": 33,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22175166464,
+      "ownedGroupRSSBytes": 59949056,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:29.408130+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:44",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 53903360,
+            "elapsed": "03:43",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 59949056,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:29.408101+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:44",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 53903360,
+                "elapsed": "03:43",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 59949056,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:32.474234+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22173569024,
+      "ownedGroupRSSBytes": 57409536,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:32.481470+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:47",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 51363840,
+            "elapsed": "03:46",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 57409536,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:32.481430+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:47",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 51363840,
+                "elapsed": "03:46",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 57409536,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:35.656677+00:00",
+      "available": true,
+      "freePercent": 33,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22168178688,
+      "ownedGroupRSSBytes": 47824896,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:35.694151+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:50",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 41779200,
+            "elapsed": "03:49",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 47824896,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:35.694099+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:50",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 41779200,
+                "elapsed": "03:49",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 47824896,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:38.832496+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22167089152,
+      "ownedGroupRSSBytes": 48431104,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:38.844404+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:53",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 42385408,
+            "elapsed": "03:52",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 48431104,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:38.844345+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:53",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 42385408,
+                "elapsed": "03:52",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 48431104,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:42.018199+00:00",
+      "available": true,
+      "freePercent": 33,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22123888640,
+      "ownedGroupRSSBytes": 47398912,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:42.038698+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "03:57",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 41353216,
+            "elapsed": "03:56",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 47398912,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:42.038632+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "03:57",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 41353216,
+                "elapsed": "03:56",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 47398912,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:45.204943+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 22039384064,
+      "ownedGroupRSSBytes": 47480832,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:45.237314+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "04:00",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 41435136,
+            "elapsed": "03:59",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 47480832,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:45.237153+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "04:00",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 41435136,
+                "elapsed": "03:59",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 47480832,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:48.387426+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21900259328,
+      "ownedGroupRSSBytes": 47546368,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:48.398798+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "04:03",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 41500672,
+            "elapsed": "04:02",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 47546368,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:48.398708+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "04:03",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 41500672,
+                "elapsed": "04:02",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 47546368,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:51.509544+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21737795584,
+      "ownedGroupRSSBytes": 42319872,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:51.544794+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "04:06",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 36274176,
+            "elapsed": "04:05",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 42319872,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:51.544756+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "04:06",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 36274176,
+                "elapsed": "04:05",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 42319872,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:54.679364+00:00",
+      "available": true,
+      "freePercent": 32,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21734678528,
+      "ownedGroupRSSBytes": 35946496,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:54.684339+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6029312,
+            "elapsed": "04:09",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 29917184,
+            "elapsed": "04:08",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 35946496,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:54.684292+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6029312,
+                "elapsed": "04:09",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 29917184,
+                "elapsed": "04:08",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 35946496,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:29:57.719474+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21731799040,
+      "ownedGroupRSSBytes": 35160064,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:29:57.728323+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6045696,
+            "elapsed": "04:12",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 29114368,
+            "elapsed": "04:11",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 35160064,
+        "observations": [
+          {
+            "at": "2026-12-11T04:29:57.728224+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6045696,
+                "elapsed": "04:12",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 29114368,
+                "elapsed": "04:11",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 35160064,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 23%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:30:00.938285+00:00",
+      "available": true,
+      "freePercent": 23,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21720469504,
+      "ownedGroupRSSBytes": 28131328,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:30:00.946769+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6029312,
+            "elapsed": "04:15",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 22102016,
+            "elapsed": "04:14",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 28131328,
+        "observations": [
+          {
+            "at": "2026-12-11T04:30:00.946733+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6029312,
+                "elapsed": "04:15",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 22102016,
+                "elapsed": "04:14",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 28131328,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 32%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:30:04.066167+00:00",
+      "available": true,
+      "freePercent": 32,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21717839872,
+      "ownedGroupRSSBytes": 32194560,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:30:04.077938+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6029312,
+            "elapsed": "04:19",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 26165248,
+            "elapsed": "04:18",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 32194560,
+        "observations": [
+          {
+            "at": "2026-12-11T04:30:04.077885+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6029312,
+                "elapsed": "04:19",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 26165248,
+                "elapsed": "04:18",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 32194560,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:30:07.255776+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21713805312,
+      "ownedGroupRSSBytes": 34799616,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:30:07.264294+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6029312,
+            "elapsed": "04:22",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 28770304,
+            "elapsed": "04:21",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 34799616,
+        "observations": [
+          {
+            "at": "2026-12-11T04:30:07.264229+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6029312,
+                "elapsed": "04:22",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 28770304,
+                "elapsed": "04:21",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 34799616,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:30:10.430523+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21713399808,
+      "ownedGroupRSSBytes": 34848768,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:30:10.440131+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6029312,
+            "elapsed": "04:25",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 28819456,
+            "elapsed": "04:24",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 34848768,
+        "observations": [
+          {
+            "at": "2026-12-11T04:30:10.440017+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6029312,
+                "elapsed": "04:25",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 28819456,
+                "elapsed": "04:24",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 34848768,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:30:13.491098+00:00",
+      "available": true,
+      "freePercent": 34,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21713371136,
+      "ownedGroupRSSBytes": 34865152,
+      "ownedPIDs": [
+        22499,
+        22507
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:30:13.504006+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 6029312,
+            "elapsed": "04:28",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 22507,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 28835840,
+            "elapsed": "04:27",
+            "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+          }
+        ],
+        "rssBytes": 34865152,
+        "observations": [
+          {
+            "at": "2026-12-11T04:30:13.503949+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 6029312,
+                "elapsed": "04:28",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 22507,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 28835840,
+                "elapsed": "04:27",
+                "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+              }
+            ],
+            "rssBytes": 34865152,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 36%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:30:16.647973+00:00",
+      "available": true,
+      "freePercent": 36,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21778735104,
+      "ownedGroupRSSBytes": 55083008,
+      "ownedPIDs": [
+        22499,
+        24417
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:30:16.652499+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 49725440,
+            "elapsed": "04:31",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 24417,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 5357568,
+            "elapsed": "00:00",
+            "executable": "/bin/ps"
+          }
+        ],
+        "rssBytes": 55083008,
+        "observations": [
+          {
+            "at": "2026-12-11T04:30:16.652462+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 49725440,
+                "elapsed": "04:31",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 24417,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 5357568,
+                "elapsed": "00:00",
+                "executable": "/bin/ps"
+              }
+            ],
+            "rssBytes": 55083008,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+      "sysctl": "vm.swapusage: total = 4608.00M  used = 3260.38M  free = 1347.62M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+      "at": "2026-12-11T04:30:19.701630+00:00",
+      "available": true,
+      "freePercent": 35,
+      "pressure": 2,
+      "swapUsedMiB": 3260.38,
+      "memoryCapacityIsRoundedEstimate": true,
+      "freeBytes": 21778685952,
+      "ownedGroupRSSBytes": 72531968,
+      "ownedPIDs": [
+        22499,
+        24442,
+        24443
+      ],
+      "processObservation": {
+        "at": "2026-12-11T04:30:19.705775+00:00",
+        "available": true,
+        "rows": [
+          {
+            "pid": 22499,
+            "ppid": 21972,
+            "pgid": 22499,
+            "rssBytes": 50348032,
+            "elapsed": "04:34",
+            "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+          },
+          {
+            "pid": 24442,
+            "ppid": 22499,
+            "pgid": 22499,
+            "rssBytes": 21020672,
+            "elapsed": "00:00",
+            "executable": "/usr/sbin/lsof"
+          },
+          {
+            "pid": 24443,
+            "ppid": 24442,
+            "pgid": 22499,
+            "rssBytes": 1163264,
+            "elapsed": "00:00",
+            "executable": "/usr/sbin/lsof"
+          }
+        ],
+        "rssBytes": 72531968,
+        "observations": [
+          {
+            "at": "2026-12-11T04:30:19.705741+00:00",
+            "available": true,
+            "rows": [
+              {
+                "pid": 22499,
+                "ppid": 21972,
+                "pgid": 22499,
+                "rssBytes": 50348032,
+                "elapsed": "04:34",
+                "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+              },
+              {
+                "pid": 24442,
+                "ppid": 22499,
+                "pgid": 22499,
+                "rssBytes": 21020672,
+                "elapsed": "00:00",
+                "executable": "/usr/sbin/lsof"
+              },
+              {
+                "pid": 24443,
+                "ppid": 24442,
+                "pgid": 22499,
+                "rssBytes": 1163264,
+                "elapsed": "00:00",
+                "executable": "/usr/sbin/lsof"
+              }
+            ],
+            "rssBytes": 72531968,
+            "pgid": 22499,
+            "attempts": 1
+          }
+        ]
+      }
+    }
+  ]
+}
