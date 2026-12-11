@@ -36,10 +36,12 @@
   finally:os.close(fd)
  CG="ObjC.import('AppKit');ObjC.import('CoreGraphics');var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionAll,$.kCGNullWindowID)));var qa=$.NSRunningApplication.runningApplicationsWithBundleIdentifier('com.davidpovarsky.NotebookHebrew.QA.d2f85ca0');JSON.stringify({frontmostPID:Number($.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier),qaAppCount:Number(qa.count),windows:a.filter(function(w){return String(w.kCGWindowOwnerName||'').indexOf('Shortcut')>=0||w.kCGWindowName==='Force Quit Applications'||String(w.kCGWindowOwnerName||'').indexOf('LocalAuthentication')>=0;}).map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName||'',name:w.kCGWindowName||'',layer:Number(w.kCGWindowLayer),bounds:w.kCGWindowBounds,onScreen:Boolean(w.kCGWindowIsOnscreen)};})});"
  def cg():return jxa(CG)
-@@ -208,6 +213,39 @@
+@@ -207,7 +212,40 @@
+    buttons=[r for r in rows if r['role']=='AXButton']
     assert PREVIEW_NAME in ts,{'text':ts,'canonicalPreviewNameMissing':True}
    screenshot=shot('BEFORE-ADD.png',w)
-   finish('IMPORT-OBSERVATION.json',{'window':w,'AX':rows,'text':ts,'screenshot':screenshot,'nativeNameCountBefore':1,'protectedSync172':SYNC172,'signedSHA256':SIGNED,'observedButtons':buttons,'maximumAddShortcut':1,'addDisposition':'NOT_AUTHORIZED_BY_GENERIC_ADD_LABEL','nonReplacingAddProof':'Requires independent hash-bound root review of actual public non-replacing separate-identity evidence; no proof is prepared or inferred','noNewImportYet':True})
+-  finish('IMPORT-OBSERVATION.json',{'window':w,'AX':rows,'text':ts,'screenshot':screenshot,'nativeNameCountBefore':1,'protectedSync172':SYNC172,'signedSHA256':SIGNED,'observedButtons':buttons,'maximumAddShortcut':1,'addDisposition':'NOT_AUTHORIZED_BY_GENERIC_ADD_LABEL','nonReplacingAddProof':'Requires independent hash-bound root review of actual public non-replacing separate-identity evidence; no proof is prepared or inferred','noNewImportYet':True})
++  finish('IMPORT-OBSERVATION.json',{'window':w,'AX':rows,'text':ts,'screenshot':screenshot,'nativeNameCountBefore':1,'protectedSync172':SYNC172,'signedSHA256':SIGNED,'observedButtons':buttons,'maximumAddShortcut':0,'addDisposition':'NOT_AUTHORIZED_BY_GENERIC_ADD_LABEL','nonReplacingAddProof':'Requires independent hash-bound root review of actual public non-replacing separate-identity evidence; no proof is prepared or inferred','noNewImportYet':True})
 + elif MODE=='close-preview':
 +  obs=json.loads((E/'IMPORT-OBSERVATION.json').read_text())
 +  assert sys.argv[2]==obs['screenshot']['sha256']==sha(E/'BEFORE-ADD.png')

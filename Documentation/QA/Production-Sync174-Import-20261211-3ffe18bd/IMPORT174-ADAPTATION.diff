@@ -168,7 +168,7 @@
 +   assert PREVIEW_NAME in ts,{'text':ts,'canonicalPreviewNameMissing':True}
    screenshot=shot('BEFORE-ADD.png',w)
 -  finish('IMPORT-OBSERVATION.json',{'window':w,'AX':rows,'text':ts,'screenshot':screenshot,'nativeNameCountBefore':0,'signedSHA256':SIGNED,'maximumAddShortcut':1})
-+  finish('IMPORT-OBSERVATION.json',{'window':w,'AX':rows,'text':ts,'screenshot':screenshot,'nativeNameCountBefore':1,'protectedSync172':SYNC172,'signedSHA256':SIGNED,'observedButtons':buttons,'maximumAddShortcut':1,'addDisposition':'NOT_AUTHORIZED_BY_GENERIC_ADD_LABEL','nonReplacingAddProof':'Requires independent hash-bound root review of actual public non-replacing separate-identity evidence; no proof is prepared or inferred','noNewImportYet':True})
++  finish('IMPORT-OBSERVATION.json',{'window':w,'AX':rows,'text':ts,'screenshot':screenshot,'nativeNameCountBefore':1,'protectedSync172':SYNC172,'signedSHA256':SIGNED,'observedButtons':buttons,'maximumAddShortcut':0,'addDisposition':'NOT_AUTHORIZED_BY_GENERIC_ADD_LABEL','nonReplacingAddProof':'Requires independent hash-bound root review of actual public non-replacing separate-identity evidence; no proof is prepared or inferred','noNewImportYet':True})
 + elif MODE=='close-preview':
 +  obs=json.loads((E/'IMPORT-OBSERVATION.json').read_text())
 +  assert sys.argv[2]==obs['screenshot']['sha256']==sha(E/'BEFORE-ADD.png')
