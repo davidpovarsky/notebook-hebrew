@@ -96,3 +96,9 @@ and zero skips. All 435 source files and four original dependency pins remained 
 The complete relevant logs, source binding, closure and verified encrypted archive restore
 are in [the native24 evidence](Validation/Editor-Checkpoint-20261211/README.md).
 This receipt has the platform and producer boundaries stated above.
+
+
+The same code also passed a separate original NotebookKit product compilation for
+arm64 iOS Simulator, minOS/SDK 27.0, with all 435 source files and four pins unchanged.
+See [the UIKit compilation and verified product archive](Validation/Editor-Checkpoint-20261211/UIKit/README.md).
+This adds compilation evidence, not UIKit runtime or physical-device acceptance.

@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "kind": "UIKit compilation only",
+  "nativeTestsExecuted": 0,
+  "sourceSHA": "aaedca7efa0bf908dd0b9de62a10316e9d863ba5",
+  "outcome": "PASSED",
+  "phase": "complete",
+  "startedAt": "2026-12-11T01:45:18.828274+00:00",
+  "sourceFileCount": 435,
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501
+  },
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "capacityBudget": {
+    "coordinatedAtEpoch": 1796953518.62313,
+    "ownIncrementalBytes": 1610612736,
+    "ownTransientBytes": 268435456,
+    "peerRemainingBytes": 2415919104,
+    "operatingSystemMarginBytes": 1073741824,
+    "estimatedOwnRAMBytes": 3221225472,
+    "peerRemainingRAMBytes": 2684354560,
+    "operatingSystemMarginRAMBytes": 1073741824,
+    "parallelism": 2,
+    "ownerAgentID": "agent-6b76eff9350b47cc88da16f90f8c46bf",
+    "rootJoin": "Workspace11 root closure a0a1b6da; UIKit priority; PRO02/Cherri prospective only. Preserve foreign2GiBdisk/2GiBRAM plus UI.25GiBdisk/.5GiBRAM; OS1GiBdisk/1GiBRAM.",
+    "scope": "Original NotebookKit UIKit product compile only, no simulator boot or tests",
+    "sourceSHA": "aaedca7efa0bf908dd0b9de62a10316e9d863ba5"
+  },
+  "freeBytesBefore": 6737616896,
+  "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 4608.00M  used = 3337.56M  free = 1270.44M  (encrypted)\n",
+  "memoryAvailability": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 46%\n",
+  "estimatedFreeRAMBytes": 7902739824,
+  "seed": {
+    "source": "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+    "parts": [
+      "checkouts",
+      "repositories",
+      "workspace-state.json"
+    ],
+    "method": "APFS clone",
+    "dependencies": [
+      {
+        "name": "SwiftMath",
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "status": ""
+      },
+      {
+        "name": "SwiftSoup",
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "status": ""
+      },
+      {
+        "name": "beautiful-mermaid-swift",
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "status": ""
+      },
+      {
+        "name": "elk-swift",
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "status": ""
+      }
+    ],
+    "binaryArtifactsReused": false,
+    "sourceSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+    "freeBytesBefore": 6737592320,
+    "freeBytesAfter": 6735675392,
+    "seconds": 0.7324151670000001,
+    "measurementScope": "Host-wide free delta may include simultaneous peer activity; APFS clones share immutable source blocks."
+  },
+  "command": {
+    "args": [
+      "/usr/bin/swift",
+      "build",
+      "--product",
+      "NotebookKit",
+      "--jobs",
+      "2",
+      "--package-path",
+      "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/e1228f50be6d954d5616df41",
+      "--cache-path",
+      "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+      "--disable-automatic-resolution",
+      "--skip-update",
+      "--triple",
+      "arm64-apple-ios27.0-simulator",
+      "--sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+      "--verbose"
+    ],
+    "exitCode": 0,
+    "seconds": 175.27938137499999,
+    "logSHA256": "13a370bde56f7113ea9580acb781920af2ba70f406400ff82546fc3d0e0a7ef0"
+  },
+  "products": [
+    {
+      "path": "/Users/m1/caches/managed/derived/e1228f50be6d954d5616df41/out/Products/Debug-iphonesimulator/libNotebookKit.dylib",
+      "bytes": 56525280,
+      "sha256": "67477a0704bf11e34e79f528a2f1dd6fd2b3358e4da4c352eae05dbab84d7313",
+      "architectures": "arm64",
+      "buildVersion": "/Users/m1/caches/managed/derived/e1228f50be6d954d5616df41/out/Products/Debug-iphonesimulator/libNotebookKit.dylib:\nLoad command 10\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform IOSSIMULATOR\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n"
+    }
+  ],
+  "compiledChangedSources": {
+    "NotebookEditorCheckpoint.swift": true,
+    "NotebookEditorSession.swift": true,
+    "NotebookEditorView.swift": true
+  },
+  "sourceMismatches": [],
+  "endedAt": "2026-12-11T01:48:16.354652+00:00",
+  "freeBytesAfter": 6028947456
+}

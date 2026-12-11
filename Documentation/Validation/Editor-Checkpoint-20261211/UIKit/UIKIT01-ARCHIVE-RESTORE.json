@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-11T01:54:42.207336+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "get",
+    "--remote",
+    "evidence/notebook/editor-checkpoint-aaedca7-uikit-20261211/UIKIT01-RAW-AND-PRODUCT.tar.gz",
+    "--sha256",
+    "a0baf460d19fa7be916748c4a9ae7ec87631daebbb20affdc6e0ec8c0f31338c",
+    "--dest",
+    "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-restore/UIKIT01-RAW-AND-PRODUCT.tar.gz"
+  ],
+  "pid": 78622,
+  "processGroup": 78622,
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 40.78103275,
+  "stdout": "{\"schema\": 1, \"at\": \"2026-12-11T01:54:42.201588+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/notebook/editor-checkpoint-aaedca7-uikit-20261211/UIKIT01-RAW-AND-PRODUCT.tar.gz\", \"destination\": \"/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-restore/UIKIT01-RAW-AND-PRODUCT.tar.gz\", \"bytes\": 16085123, \"sha256\": \"a0baf460d19fa7be916748c4a9ae7ec87631daebbb20affdc6e0ec8c0f31338c\"}\n",
+  "stderr": "2026/12/11 02:54:01 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+  "sha256": "a0baf460d19fa7be916748c4a9ae7ec87631daebbb20affdc6e0ec8c0f31338c",
+  "bytes": 16085123,
+  "regularMembers": 17,
+  "memberSHA256": {
+    "uikit01/RESULT.json": "eb4a7f63613d463aa7f2e5ef0957a8364e05750e3097501146eea8202c32b735",
+    "uikit01/build.log": "13a370bde56f7113ea9580acb781920af2ba70f406400ff82546fc3d0e0a7ef0",
+    "products/libNotebookKit.dylib": "67477a0704bf11e34e79f528a2f1dd6fd2b3358e4da4c352eae05dbab84d7313"
+  }
+}

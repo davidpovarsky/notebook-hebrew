@@ -68,6 +68,6 @@ renderers and live embedded content remain refused until their original drain co
 available. Pinkha/other-editor import receipts, live managed-workspace owner/session
 permissions, installed three-app transitions, UIKit runtime, physical iPad and remote
 convergence remain separate acceptance. Shared writes remain disabled; the no-E2EE
-experiment remains isolated. A no-boot UIKit compilation check is still pending when this
-native24 evidence record is published. No product merge, deployment or TestFlight action
+experiment remains isolated. A later no-boot [UIKit compilation check](UIKit/README.md) passed for this exact source.
+That separate gate adds compilation compatibility; UIKit runtime acceptance remains separate. No product merge, deployment or TestFlight action
 is included in this component handoff.
