@@ -1,0 +1,206 @@
+{
+  "RUNNER.py": {
+    "originalSHA256": "e9b2a63b4a14342c51244a279b141404cfe4652e629ed5194f45cc998df56d3d",
+    "newSHA256": "1bcc0d4ce1bdbb96b5bdd2d11049b55c16a97a7c766b7504a1f6334a97c0879a",
+    "inverseRestoresExactOriginal": true,
+    "replacements": [
+      {
+        "from": "qa-manual175-nextbatch-03",
+        "to": "qa-manual177-hebrew-batch-01",
+        "count": 2
+      },
+      {
+        "from": "One original manual175 invocation",
+        "to": "One imported materialized177 invocation",
+        "count": 1
+      },
+      {
+        "from": "NAME = 'Notebook QA edd324e7 scoped manual v2'",
+        "to": "NAME = 'Notebook-QA-edd324e7-scoped-materialized-v3'",
+        "count": 1
+      },
+      {
+        "from": "UUID = 'F6041994-99B3-4FC9-BFDA-F5500C6CB23A'",
+        "to": "UUID = '8C8FACEA-CBDF-4294-BB16-3742FEF2212A'",
+        "count": 1
+      },
+      {
+        "from": "af39dc9862bd8d23f14a705233934890a05c5e5370a1437f9f21e37e61ca97e3",
+        "to": "0f9ebf2524d890b42063906c8ffb9dfe120e6868872ff65561c68b4a8298d789",
+        "count": 1
+      },
+      {
+        "from": "9f9095cc1aa9782b7d6be5f233be1013969030b1d53a938f500382673aa2c829",
+        "to": "f6e9e24e06e5e3a09528d7b166dfe511d26fbc9169762d8a3128277398846e4e",
+        "count": 1
+      },
+      {
+        "from": "qa-session6d04-recovery-control-run-05",
+        "to": "qa-session6d04-recovery-control-run-06",
+        "count": 1
+      },
+      {
+        "from": "RECOVERED-EPOCH10-session-v2.json",
+        "to": "POST-RECOVERY-session-v2.json",
+        "count": 2
+      },
+      {
+        "from": "LOCKED-RECOVERY-RECONCILIATION.json",
+        "to": "LOCKED-DURABLE-RECONCILIATION.json",
+        "count": 3
+      },
+      {
+        "from": "['reads'][-1]",
+        "to": "['samples'][-1]",
+        "count": 1
+      },
+      {
+        "from": "prior_read['destinationInventory']",
+        "to": "prior_read['managedFiles']",
+        "count": 1
+      },
+      {
+        "from": "d2a348e6f69ebb7164af0bf551fa911b7ee34e904996baeab93c69bead640da3",
+        "to": "ca1d10e0d88058e2565b308d21500815d3bbf43d1230038247cde62163066532",
+        "count": 2
+      },
+      {
+        "from": "session['leaseEpoch'] == 10 and session['status'] == 'waitingNext' and session['batchNumber'] == 6",
+        "to": "session['leaseEpoch'] == 12 and session['status'] == 'waitingNext' and session['batchNumber'] == 7",
+        "count": 1
+      },
+      {
+        "from": "'leaseEpoch':10,'batchNumber':6",
+        "to": "'leaseEpoch':12,'batchNumber':7",
+        "count": 1
+      },
+      {
+        "from": "PRIOR/'PHYSICAL-CLOSURE.json'",
+        "to": "PRIOR/'PHYSICAL-CLOSURE-FULL.json'",
+        "count": 1
+      },
+      {
+        "from": "ea1be0fd20f65004d3f482850f4cab7a965eeaf46b27be6146073852b350cc93",
+        "to": "0c1036745ca8635778e4102983b8296ad0cbd11c1cbfe6737cd994caff805f07",
+        "count": 1
+      },
+      {
+        "from": "81402fd27babfd744682f578b61f53c163c72dd1ad0149900792489e0d2baa1d",
+        "to": "89d160e5dfa5b01fe4ff008e28e443c6c3277d589ce3e4a94ee63ea437cb89e5",
+        "count": 1
+      },
+      {
+        "from": "qa-manual175-copy-items01/CURRENT-NATIVE-GRAPH.json",
+        "to": "qa-manual177-materialized-import01/CURRENT-NATIVE-GRAPH.json",
+        "count": 1
+      },
+      {
+        "from": "3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044",
+        "to": "bd06903dde6ea1f35510cf52d5054391bffdd668c3d6009a43203a5ea0dfe2bc",
+        "count": 1
+      },
+      {
+        "from": "MANUAL-175.",
+        "to": "MANUAL-177.",
+        "count": 3
+      },
+      {
+        "from": "e02ab29522da9a658f0c2565c1fcc9fbd8a4b81ebd07236c10edcc2fd364f410",
+        "to": "98f1c43a17fbea096420e5df1e102800fd7845fe94ce2f1e50fbc7253b16966d",
+        "count": 1
+      },
+      {
+        "from": "assert gate['actualEnumCaseCount']==14 and gate['nativeShortcut']=={'id':UUID,'name':NAME,'actionCount':175}",
+        "to": "assert gate['actualEnumCaseCount']==14 and gate['nativeShortcut']=={'id':'F6041994-99B3-4FC9-BFDA-F5500C6CB23A','name':'Notebook QA edd324e7 scoped manual v2','actionCount':175}",
+        "count": 1
+      },
+      {
+        "from": "assert native==[{'id':UUID,'name':NAME,'actionCount':175}],native",
+        "to": "assert native==[{'id':UUID,'name':NAME,'actionCount':177}],native",
+        "count": 1
+      },
+      {
+        "from": "['sameConfiguration']",
+        "to": "['samples'][-1]['configuration']",
+        "count": 1
+      },
+      {
+        "from": "epoch10 to11 and batch6 to7",
+        "to": "epoch12 to13 and batch7 to8",
+        "count": 1
+      },
+      {
+        "from": "    info=plistlib.loads((APP/'Contents/Info.plist').read_bytes())",
+        "to": "    # Preserve the original14-case discovery witness, then bind the actual new177 native graph.\n    import_gate=BASE/'notes-evidence/qa-manual177-materialized-import01'\n    assert digest(import_gate/'IMPORT-QUALIFIED.json')=='e424ac8c4d51c492339613f47c76dfd5b5fdd8803596499219cc2a4f722d7736'\n    imported=json.loads((import_gate/'IMPORT-QUALIFIED.json').read_text())\n    assert imported['current177ActionsQualified'] is True and imported['syncInvocation']=='NOT_RUN'\n    assert imported['nativeShortcut']=={'id':UUID,'name':NAME,'actionCount':177} and imported['signedSHA256']==SIGNED_SHA\n    assert digest(import_gate/'PHYSICAL-CLOSURE.json')=='f6527d259fbd34049730f587ad05348d18d4b811d4787196414c7f7cdf4bcaff'\n    info=plistlib.loads((APP/'Contents/Info.plist').read_bytes())",
+        "count": 1
+      }
+    ]
+  },
+  "CONSENT-DRIVER.py": {
+    "originalSHA256": "7fb8bffef150c00e80cd5033d7f07f65c7abe990c9c6f43cd7d19d2be238d8a3",
+    "newSHA256": "2787a4b46cf6ed7c619e1fe9a529813b66ec7c33af5915f90510912b9063bade",
+    "inverseRestoresExactOriginal": true,
+    "replacements": [
+      {
+        "from": "qa-manual175-nextbatch-03",
+        "to": "qa-manual177-hebrew-batch-01",
+        "count": 3
+      },
+      {
+        "from": "NAME='Notebook QA edd324e7 scoped manual v2'",
+        "to": "NAME='Notebook-QA-edd324e7-scoped-materialized-v3'\nHISTORICAL_NAME='Notebook QA edd324e7 scoped manual v2'",
+        "count": 1
+      },
+      {
+        "from": "UUID='F6041994-99B3-4FC9-BFDA-F5500C6CB23A'",
+        "to": "UUID='8C8FACEA-CBDF-4294-BB16-3742FEF2212A'",
+        "count": 1
+      },
+      {
+        "from": "'actionCount':175",
+        "to": "'actionCount':177",
+        "count": 1
+      },
+      {
+        "from": "qa-manual175-copy-items01/CURRENT-NATIVE-GRAPH.json",
+        "to": "qa-manual177-materialized-import01/CURRENT-NATIVE-GRAPH.json",
+        "count": 1
+      },
+      {
+        "from": "3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044",
+        "to": "bd06903dde6ea1f35510cf52d5054391bffdd668c3d6009a43203a5ea0dfe2bc",
+        "count": 2
+      },
+      {
+        "from": "F604/175",
+        "to": "8C8FACEA/177",
+        "count": 3
+      },
+      {
+        "from": "unchanged175 uses",
+        "to": "materialized177 preserves175 and uses",
+        "count": 1
+      },
+      {
+        "from": "known='Allow “'+NAME+'” to run actions from “Notebook”?'\nallow_proof=B/'notes-evidence/qa-manual175-recoveredbatch-01/CONSENT-PROMPT-01.json'\nonce_proof=B/'notes-evidence/qa-manual175-recoveredbatch-02/CONSENT-PROMPT-02.json'\nshare_proof=B/'notes-evidence/qa-manual175-recoveredbatch-01/CONSENT-PROMPT-02.json'\nassert hashlib.sha256(allow_proof.read_bytes()).hexdigest()=='6e4615842e8ba80ae9a6de31ebfddd4ef475a6ac18ca79026924a6687131a36d'\nassert hashlib.sha256(once_proof.read_bytes()).hexdigest()=='4fef46f73f67fea4755813f65f51743be3878f175d6d38cbc3212304edf0eef2'\nassert hashlib.sha256(share_proof.read_bytes()).hexdigest()=='7e92a743fb68b1df901e800b3da036654febdf272455eac96f81871d25bc1e38'\nknown_allow=json.loads(allow_proof.read_text())\nknown_once=json.loads(once_proof.read_text())\nknown_share=json.loads(share_proof.read_text())\nassert known_once['screenshot']['sha256']=='26d4ff2d208f0c078d8165c062642f1450302484220f81a349265bce034b70e3'\nassert known_share['screenshot']['sha256']=='e46a23148007fd2681c9b8daf52a65b834c14dd284f0d07f61f95894a0b85c36'\nassert all(p['nativeRunProcess']['argv'][9]==NAME for p in [known_allow,known_once,known_share])\nassert collections.Counter(known_allow['text'])==collections.Counter(['Privacy',known,known,'Don’t Allow','Allow'])\nassert collections.Counter(known_once['text'])==collections.Counter(['Privacy',known,known,'Don’t Allow','Allow Once','Always Allow'])\ndef checkpoint_value(text):\n variants=[text]\n if text.startswith('{'+chr(92)+'\"'):variants.append(text.replace(chr(92)+'\"','\"'))\n for value in variants:\n  try:obj=json.loads(value)\n  except (ValueError,TypeError):continue\n  if not isinstance(obj,dict):continue\n  fields={'schemaVersion':int,'sessionID':str,'leaseEpoch':int,'manifestRevision':str,'cursor':int}\n  if set(obj) in (set(fields),set(fields)|{'receiptID'}) and all(type(obj[k]) is t for k,t in fields.items()) and ('receiptID' not in obj or type(obj['receiptID']) is str):return obj\n return None\nproof_checkpoints=[(i,checkpoint_value(t)) for i,t in enumerate(known_share['text']) if checkpoint_value(t) is not None]\nassert len(proof_checkpoints)==1\nindex,old_checkpoint=proof_checkpoints[0]\nassert old_checkpoint=={'schemaVersion':2,'sessionID':'6D04AF39-6A25-4729-A2F5-E22210403E3D','leaseEpoch':2,'manifestRevision':'6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38','cursor':0}\nshare_static=collections.Counter(known_share['text'][:index]+known_share['text'][index+1:])\nexpected_titles=['NBQ edd324e7 03 PDF','⁨NBQ edd324e7 02 עברית ותמונה⁩','NBQ edd324e7 01 English table']\nassert all(share_static[x]==2 for x in expected_titles)\nsealed=fresh['sealedPriorState']\nassert sealed['sha256']==admission['priorSessionSHA256']\nprior=sealed['session']\nassert len(prior['committed'])==len(prior['receipts'])==2 and prior['lastReceiptID']=='5F0CDA06-19AE-4DCD-982E-28183647877F'\nassert sealed['nextManifestItem']['title']=='NBQ edd324e7 02 עברית ותמונה' and sealed['nextSourceID'] not in prior['committed']\nexpected_checkpoint=sealed['checkpoint']\nassert checkpoint_value(json.dumps(expected_checkpoint))==expected_checkpoint\nassert expected_checkpoint['schemaVersion']==2 and expected_checkpoint['sessionID']==sealed['sessionID']=='6D04AF39-6A25-4729-A2F5-E22210403E3D'\nassert expected_checkpoint['leaseEpoch']==sealed['leaseEpoch'] and expected_checkpoint['cursor']==len(prior['committed'])==2\nassert expected_checkpoint['receiptID']==prior['lastReceiptID']\nassert expected_checkpoint['manifestRevision']=='6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38'\nassert fresh['sourceScope']['wholeFolderCount']==3\nassert set(x['title'] for x in fresh['sourceScope']['notes'])=={'NBQ edd324e7 03 PDF','NBQ edd324e7 02 עברית ותמונה','NBQ edd324e7 01 English table'}\ndef exact_checkpoint_share(texts):\n found=[(i,checkpoint_value(t)) for i,t in enumerate(texts) if checkpoint_value(t) is not None]\n if len(found)!=1:return False\n index,value=found[0]\n return value==expected_checkpoint and collections.Counter(texts[:index]+texts[index+1:])==share_static\n\n# This grammar was actually observed at two distinct, successive native Privacy windows.\nprepared_proof=B/'notes-evidence/qa-manual175-recoveredbatch-04/CONSENT-PROMPT-04.json'\nassert hashlib.sha256(prepared_proof.read_bytes()).hexdigest()=='ab916c6d45780f34a3983cab6262f846a18ba55e5142fbf6dae4ff95818b7a44'\nknown_prepared=json.loads(prepared_proof.read_text())\nassert known_prepared['screenshot']['sha256']=='9ef88b57fcaeba1d6a2daec13b9a1e417a3081ace14bfe7a5fbea622af5c7bad'\ndef json_dictionary(text):\n variants=[text]\n if text.startswith('{'+chr(92)+'\"'):variants.append(text.replace(chr(92)+'\"','\"'))\n for candidate in variants:\n  try:value=json.loads(candidate)\n  except (ValueError,TypeError):continue\n  if isinstance(value,dict):return value\n return None\nproof_objects=[(i,json_dictionary(t)) for i,t in enumerate(known_prepared['text']) if json_dictionary(t) is not None]\nassert len(proof_objects)==2\nprepared_static=collections.Counter(t for i,t in enumerate(known_prepared['text']) if i not in {x[0] for x in proof_objects})\nassert prepared_static['Allow \\u201c'+NAME+'\\u201d to share 3 note and 2 text items with \\u201cNotebook\\u201d?']==2\nassert all(prepared_static[t]==2 for t in expected_titles)\nprepared_order_proof=B/'notes-evidence/qa-manual175-nextbatch-02/CONSENT-PROMPT-04.json'\nassert hashlib.sha256(prepared_order_proof.read_bytes()).hexdigest()=='0e82083aa65267e9b2adfd1a2465cd7829159cec2bcf4b0e1eff38aed6161e22'\nknown_prepared_order=json.loads(prepared_order_proof.read_text())\nassert known_prepared_order['screenshot']['sha256']=='5fdd1315bea3e82b993f15c28c363f3c6b4c00a23df9c1f23c97d7ade37579c5'\nobserved_prepared_static=prepared_static.copy()\nobserved_prepared_static['Allow “'+NAME+'” to share 2 text items and 3 note with “Notebook”?']=observed_prepared_static.pop('Allow “'+NAME+'” to share 3 note and 2 text items with “Notebook”?')\nassert observed_prepared_static==collections.Counter(t for t in known_prepared_order['text'] if json_dictionary(t) is None)\ndef read_locked_current():\n ledger=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')\n destination=pathlib.Path('/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes')\n assert ledger.is_dir() and not ledger.is_symlink() and all(not p.is_symlink() for p in ledger.parents)\n fd=os.open(str(ledger/'sync.lock'),os.O_RDONLY|os.O_NOFOLLOW)\n try:\n  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)\n  st=os.fstat(fd);assert [st.st_dev,st.st_ino]==sealed['existingLockDevInode']\n  p=ledger/'session-v2.json';assert not p.is_symlink() and p.stat().st_size<=65536\n  raw=p.read_bytes();current=json.loads(raw)\n  q=ledger/'state.json';assert not q.is_symlink() and q.stat().st_size<=65536\n  state=json.loads(q.read_text())\n  for row in sealed['preservedFiles']:\n   q=destination/row['name'];assert not q.is_symlink() and all(not x.is_symlink() for x in q.parents)\n   assert q.stat().st_size==row['bytes'] and hashlib.sha256(q.read_bytes()).hexdigest()==row['sha256']\n finally:os.close(fd)\n return raw,current,state\n\ndef exact_prepared_share(texts):\n objects=[(i,json_dictionary(t)) for i,t in enumerate(texts) if json_dictionary(t) is not None]\n if len(objects)!=2:return False\n if collections.Counter(t for i,t in enumerate(texts) if i not in {x[0] for x in objects}) not in (prepared_static,observed_prepared_static):return False\n checkpoints=[v for i,v in objects if checkpoint_value(json.dumps(v)) is not None]\n prepared=[v for i,v in objects if 'selectedEntries' in v]\n if checkpoints!=[expected_checkpoint] or len(prepared)!=1:return False\n raw,current,state=read_locked_current()\n assert current['sessionID']==sealed['sessionID'] and current['manifestRevision']==expected_checkpoint['manifestRevision']\n assert current['leaseEpoch']==sealed['leaseEpoch']+1 and current['batchNumber']==sealed['batchNumber']+1\n assert current['status']=='exporting' and len(current['committed'])==len(set(current['committed']))==len(prior['committed'])==len(set(prior['committed'])) and set(current['committed'])==set(prior['committed']) and current['receipts']==prior['receipts'] and current['deferred']==prior['deferred']=={}\n assert current['lastReceiptID']==prior['lastReceiptID'] and state==sealed['state']\n assert current['captureFormat']=='webarchive-v1' and not current.get('cancelRequested') and not current['pauseRequested']\n assert hashlib.sha256(json.dumps(current['manifest'],sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()==expected_checkpoint['manifestRevision']\n claim=current['claim'];selection=claim['selection']\n assert claim['leaseEpoch']==current['leaseEpoch'] and claim['captureFormat']=='webarchive-v1'\n assert current['manifest']==prior['manifest']\n assert len(claim['items'])==len(selection)==1 and type(selection[0]['index']) is int and 1<=selection[0]['index']<=len(prior['manifest'])\n assert claim['items']==[sealed['nextManifestItem']] and selection[0]['exportBasename']==sealed['nextExportBasename']\n # The original SDK binds this ephemeral request-array index to the exact item identity;\n # the materialized177 preserves175 and uses that same Find Notes array for metadata and native export.\n assert str(uuid.UUID(claim['batchID'])).upper()==claim['batchID']\n created=datetime.datetime(2001,1,1,tzinfo=datetime.timezone.utc)+datetime.timedelta(seconds=claim['createdAt'])\n assert datetime.datetime.fromisoformat(r['atUTC'])<=created<=datetime.datetime.now(datetime.timezone.utc)\n cp={**expected_checkpoint,'leaseEpoch':current['leaseEpoch']}\n progress={'batchID':claim['batchID'],'batchNumber':current['batchNumber'],'canResume':False,'committedCount':len(prior['committed']),\n  'deferredCount':0,'leaseEpoch':current['leaseEpoch'],'sessionID':current['sessionID'],'status':'exporting',\n  'totalCount':3,'updatedAt':created.strftime('%Y-%m-%dT%H:%M:%SZ')}\n expected={'schemaVersion':2,'sessionID':current['sessionID'],'batchID':claim['batchID'],'leaseEpoch':current['leaseEpoch'],\n  'manifestRevision':current['manifestRevision'],'selectedEntries':selection,'selectedIndices':[selection[0]['index']],\n  'status':'exporting','nextAction':'export','checkpoint':cp,'progress':progress,'captureFormat':'webarchive-v1'}\n canonical=lambda value:json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)\n if canonical(prepared[0])!=canonical(expected):return False\n custody['lastPreparedShareValidation']={'atUTC':now(),'currentSessionSHA256':hashlib.sha256(raw).hexdigest(),\n  'claimBatchID':claim['batchID'],'leaseEpoch':current['leaseEpoch'],'incomingCheckpoint':expected_checkpoint,\n  'preparedEnvelope':expected,'existingLockOnlyNoCreate':True,'noProductMutation':True}\n return True\n\n# These two final permission grammars were captured from the actual completed batch05.\ncommitted_proof=B/'notes-evidence/qa-manual175-recoveredbatch-05/CONSENT-PROMPT-08.json'\noutput_proof=B/'notes-evidence/qa-manual175-recoveredbatch-05/CONSENT-PROMPT-09.json'\nassert hashlib.sha256(committed_proof.read_bytes()).hexdigest()=='2d58ad51875d76bcdd97108444a275251d3ddd1580e28edf54dc4c72e3158079'\nassert hashlib.sha256(output_proof.read_bytes()).hexdigest()=='5858120c797d3776096859cb94e6e9cb510a25f3ddc06eacbf936979f752c356'\nknown_committed=json.loads(committed_proof.read_text());known_output=json.loads(output_proof.read_text())\nassert known_committed['screenshot']['sha256']=='a1a2beff259b6440182fb2387109ee9b55a6f1d5380a0b7347e6683f7d4623c1'\nassert known_output['screenshot']['sha256']=='47dd71d0795dd15f83404ea36f5c162de290fff28a6b1e9b91bdfd9f6575620e'\ncommitted_static=collections.Counter(t for t in known_committed['text'] if json_dictionary(t) is None)\noutput_static=collections.Counter(t for t in known_output['text'] if json_dictionary(t) is None)\nassert sum(json_dictionary(t) is not None for t in known_committed['text'])==3\nassert sum(json_dictionary(t) is not None for t in known_output['text'])==1\nassert committed_static['Allow “'+NAME+'” to share 3 note and 3 text items with “Notebook”?']==2\nassert all(committed_static[t]==2 for t in expected_titles)\nassert output_static['Allow “'+NAME+'” to output 1 text item?']==2\n",
+        "to": "known='Allow “'+HISTORICAL_NAME+'” to run actions from “Notebook”?'\nallow_proof=B/'notes-evidence/qa-manual175-recoveredbatch-01/CONSENT-PROMPT-01.json'\nonce_proof=B/'notes-evidence/qa-manual175-recoveredbatch-02/CONSENT-PROMPT-02.json'\nshare_proof=B/'notes-evidence/qa-manual175-recoveredbatch-01/CONSENT-PROMPT-02.json'\nassert hashlib.sha256(allow_proof.read_bytes()).hexdigest()=='6e4615842e8ba80ae9a6de31ebfddd4ef475a6ac18ca79026924a6687131a36d'\nassert hashlib.sha256(once_proof.read_bytes()).hexdigest()=='4fef46f73f67fea4755813f65f51743be3878f175d6d38cbc3212304edf0eef2'\nassert hashlib.sha256(share_proof.read_bytes()).hexdigest()=='7e92a743fb68b1df901e800b3da036654febdf272455eac96f81871d25bc1e38'\nknown_allow=json.loads(allow_proof.read_text())\nknown_once=json.loads(once_proof.read_text())\nknown_share=json.loads(share_proof.read_text())\nassert known_once['screenshot']['sha256']=='26d4ff2d208f0c078d8165c062642f1450302484220f81a349265bce034b70e3'\nassert known_share['screenshot']['sha256']=='e46a23148007fd2681c9b8daf52a65b834c14dd284f0d07f61f95894a0b85c36'\nassert all(p['nativeRunProcess']['argv'][9]==HISTORICAL_NAME for p in [known_allow,known_once,known_share])\nassert collections.Counter(known_allow['text'])==collections.Counter(['Privacy',known,known,'Don’t Allow','Allow'])\nassert collections.Counter(known_once['text'])==collections.Counter(['Privacy',known,known,'Don’t Allow','Allow Once','Always Allow'])\ndef checkpoint_value(text):\n variants=[text]\n if text.startswith('{'+chr(92)+'\"'):variants.append(text.replace(chr(92)+'\"','\"'))\n for value in variants:\n  try:obj=json.loads(value)\n  except (ValueError,TypeError):continue\n  if not isinstance(obj,dict):continue\n  fields={'schemaVersion':int,'sessionID':str,'leaseEpoch':int,'manifestRevision':str,'cursor':int}\n  if set(obj) in (set(fields),set(fields)|{'receiptID'}) and all(type(obj[k]) is t for k,t in fields.items()) and ('receiptID' not in obj or type(obj['receiptID']) is str):return obj\n return None\nproof_checkpoints=[(i,checkpoint_value(t)) for i,t in enumerate(known_share['text']) if checkpoint_value(t) is not None]\nassert len(proof_checkpoints)==1\nindex,old_checkpoint=proof_checkpoints[0]\nassert old_checkpoint=={'schemaVersion':2,'sessionID':'6D04AF39-6A25-4729-A2F5-E22210403E3D','leaseEpoch':2,'manifestRevision':'6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38','cursor':0}\nshare_static=collections.Counter(known_share['text'][:index]+known_share['text'][index+1:])\nexpected_titles=['NBQ edd324e7 03 PDF','⁨NBQ edd324e7 02 עברית ותמונה⁩','NBQ edd324e7 01 English table']\nassert all(share_static[x]==2 for x in expected_titles)\nsealed=fresh['sealedPriorState']\nassert sealed['sha256']==admission['priorSessionSHA256']\nprior=sealed['session']\nassert len(prior['committed'])==len(prior['receipts'])==2 and prior['lastReceiptID']=='5F0CDA06-19AE-4DCD-982E-28183647877F'\nassert sealed['nextManifestItem']['title']=='NBQ edd324e7 02 עברית ותמונה' and sealed['nextSourceID'] not in prior['committed']\nexpected_checkpoint=sealed['checkpoint']\nassert checkpoint_value(json.dumps(expected_checkpoint))==expected_checkpoint\nassert expected_checkpoint['schemaVersion']==2 and expected_checkpoint['sessionID']==sealed['sessionID']=='6D04AF39-6A25-4729-A2F5-E22210403E3D'\nassert expected_checkpoint['leaseEpoch']==sealed['leaseEpoch'] and expected_checkpoint['cursor']==len(prior['committed'])==2\nassert expected_checkpoint['receiptID']==prior['lastReceiptID']\nassert expected_checkpoint['manifestRevision']=='6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38'\nassert fresh['sourceScope']['wholeFolderCount']==3\nassert set(x['title'] for x in fresh['sourceScope']['notes'])=={'NBQ edd324e7 03 PDF','NBQ edd324e7 02 עברית ותמונה','NBQ edd324e7 01 English table'}\ndef exact_checkpoint_share(texts):\n found=[(i,checkpoint_value(t)) for i,t in enumerate(texts) if checkpoint_value(t) is not None]\n if len(found)!=1:return False\n index,value=found[0]\n return value==expected_checkpoint and collections.Counter(texts[:index]+texts[index+1:])==share_static\n\n# This grammar was actually observed at two distinct, successive native Privacy windows.\nprepared_proof=B/'notes-evidence/qa-manual175-recoveredbatch-04/CONSENT-PROMPT-04.json'\nassert hashlib.sha256(prepared_proof.read_bytes()).hexdigest()=='ab916c6d45780f34a3983cab6262f846a18ba55e5142fbf6dae4ff95818b7a44'\nknown_prepared=json.loads(prepared_proof.read_text())\nassert known_prepared['screenshot']['sha256']=='9ef88b57fcaeba1d6a2daec13b9a1e417a3081ace14bfe7a5fbea622af5c7bad'\ndef json_dictionary(text):\n variants=[text]\n if text.startswith('{'+chr(92)+'\"'):variants.append(text.replace(chr(92)+'\"','\"'))\n for candidate in variants:\n  try:value=json.loads(candidate)\n  except (ValueError,TypeError):continue\n  if isinstance(value,dict):return value\n return None\nproof_objects=[(i,json_dictionary(t)) for i,t in enumerate(known_prepared['text']) if json_dictionary(t) is not None]\nassert len(proof_objects)==2\nprepared_static=collections.Counter(t for i,t in enumerate(known_prepared['text']) if i not in {x[0] for x in proof_objects})\nassert prepared_static['Allow \\u201c'+HISTORICAL_NAME+'\\u201d to share 3 note and 2 text items with \\u201cNotebook\\u201d?']==2\nassert all(prepared_static[t]==2 for t in expected_titles)\nprepared_order_proof=B/'notes-evidence/qa-manual175-nextbatch-02/CONSENT-PROMPT-04.json'\nassert hashlib.sha256(prepared_order_proof.read_bytes()).hexdigest()=='0e82083aa65267e9b2adfd1a2465cd7829159cec2bcf4b0e1eff38aed6161e22'\nknown_prepared_order=json.loads(prepared_order_proof.read_text())\nassert known_prepared_order['screenshot']['sha256']=='5fdd1315bea3e82b993f15c28c363f3c6b4c00a23df9c1f23c97d7ade37579c5'\nobserved_prepared_static=prepared_static.copy()\nobserved_prepared_static['Allow “'+HISTORICAL_NAME+'” to share 2 text items and 3 note with “Notebook”?']=observed_prepared_static.pop('Allow “'+HISTORICAL_NAME+'” to share 3 note and 2 text items with “Notebook”?')\nassert observed_prepared_static==collections.Counter(t for t in known_prepared_order['text'] if json_dictionary(t) is None)\ndef read_locked_current():\n ledger=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')\n destination=pathlib.Path('/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes')\n assert ledger.is_dir() and not ledger.is_symlink() and all(not p.is_symlink() for p in ledger.parents)\n fd=os.open(str(ledger/'sync.lock'),os.O_RDONLY|os.O_NOFOLLOW)\n try:\n  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)\n  st=os.fstat(fd);assert [st.st_dev,st.st_ino]==sealed['existingLockDevInode']\n  p=ledger/'session-v2.json';assert not p.is_symlink() and p.stat().st_size<=65536\n  raw=p.read_bytes();current=json.loads(raw)\n  q=ledger/'state.json';assert not q.is_symlink() and q.stat().st_size<=65536\n  state=json.loads(q.read_text())\n  for row in sealed['preservedFiles']:\n   q=destination/row['name'];assert not q.is_symlink() and all(not x.is_symlink() for x in q.parents)\n   assert q.stat().st_size==row['bytes'] and hashlib.sha256(q.read_bytes()).hexdigest()==row['sha256']\n finally:os.close(fd)\n return raw,current,state\n\ndef exact_prepared_share(texts):\n objects=[(i,json_dictionary(t)) for i,t in enumerate(texts) if json_dictionary(t) is not None]\n if len(objects)!=2:return False\n if collections.Counter(t for i,t in enumerate(texts) if i not in {x[0] for x in objects}) not in (prepared_static,observed_prepared_static):return False\n checkpoints=[v for i,v in objects if checkpoint_value(json.dumps(v)) is not None]\n prepared=[v for i,v in objects if 'selectedEntries' in v]\n if checkpoints!=[expected_checkpoint] or len(prepared)!=1:return False\n raw,current,state=read_locked_current()\n assert current['sessionID']==sealed['sessionID'] and current['manifestRevision']==expected_checkpoint['manifestRevision']\n assert current['leaseEpoch']==sealed['leaseEpoch']+1 and current['batchNumber']==sealed['batchNumber']+1\n assert current['status']=='exporting' and len(current['committed'])==len(set(current['committed']))==len(prior['committed'])==len(set(prior['committed'])) and set(current['committed'])==set(prior['committed']) and current['receipts']==prior['receipts'] and current['deferred']==prior['deferred']=={}\n assert current['lastReceiptID']==prior['lastReceiptID'] and state==sealed['state']\n assert current['captureFormat']=='webarchive-v1' and not current.get('cancelRequested') and not current['pauseRequested']\n assert hashlib.sha256(json.dumps(current['manifest'],sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()==expected_checkpoint['manifestRevision']\n claim=current['claim'];selection=claim['selection']\n assert claim['leaseEpoch']==current['leaseEpoch'] and claim['captureFormat']=='webarchive-v1'\n assert current['manifest']==prior['manifest']\n assert len(claim['items'])==len(selection)==1 and type(selection[0]['index']) is int and 1<=selection[0]['index']<=len(prior['manifest'])\n assert claim['items']==[sealed['nextManifestItem']] and selection[0]['exportBasename']==sealed['nextExportBasename']\n # The original SDK binds this ephemeral request-array index to the exact item identity;\n # the materialized177 preserves175 and uses that same Find Notes array for metadata and native export.\n assert str(uuid.UUID(claim['batchID'])).upper()==claim['batchID']\n created=datetime.datetime(2001,1,1,tzinfo=datetime.timezone.utc)+datetime.timedelta(seconds=claim['createdAt'])\n assert datetime.datetime.fromisoformat(r['atUTC'])<=created<=datetime.datetime.now(datetime.timezone.utc)\n cp={**expected_checkpoint,'leaseEpoch':current['leaseEpoch']}\n progress={'batchID':claim['batchID'],'batchNumber':current['batchNumber'],'canResume':False,'committedCount':len(prior['committed']),\n  'deferredCount':0,'leaseEpoch':current['leaseEpoch'],'sessionID':current['sessionID'],'status':'exporting',\n  'totalCount':3,'updatedAt':created.strftime('%Y-%m-%dT%H:%M:%SZ')}\n expected={'schemaVersion':2,'sessionID':current['sessionID'],'batchID':claim['batchID'],'leaseEpoch':current['leaseEpoch'],\n  'manifestRevision':current['manifestRevision'],'selectedEntries':selection,'selectedIndices':[selection[0]['index']],\n  'status':'exporting','nextAction':'export','checkpoint':cp,'progress':progress,'captureFormat':'webarchive-v1'}\n canonical=lambda value:json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False)\n if canonical(prepared[0])!=canonical(expected):return False\n custody['lastPreparedShareValidation']={'atUTC':now(),'currentSessionSHA256':hashlib.sha256(raw).hexdigest(),\n  'claimBatchID':claim['batchID'],'leaseEpoch':current['leaseEpoch'],'incomingCheckpoint':expected_checkpoint,\n  'preparedEnvelope':expected,'existingLockOnlyNoCreate':True,'noProductMutation':True}\n return True\n\n# These two final permission grammars were captured from the actual completed batch05.\ncommitted_proof=B/'notes-evidence/qa-manual175-recoveredbatch-05/CONSENT-PROMPT-08.json'\noutput_proof=B/'notes-evidence/qa-manual175-recoveredbatch-05/CONSENT-PROMPT-09.json'\nassert hashlib.sha256(committed_proof.read_bytes()).hexdigest()=='2d58ad51875d76bcdd97108444a275251d3ddd1580e28edf54dc4c72e3158079'\nassert hashlib.sha256(output_proof.read_bytes()).hexdigest()=='5858120c797d3776096859cb94e6e9cb510a25f3ddc06eacbf936979f752c356'\nknown_committed=json.loads(committed_proof.read_text());known_output=json.loads(output_proof.read_text())\nassert known_committed['screenshot']['sha256']=='a1a2beff259b6440182fb2387109ee9b55a6f1d5380a0b7347e6683f7d4623c1'\nassert known_output['screenshot']['sha256']=='47dd71d0795dd15f83404ea36f5c162de290fff28a6b1e9b91bdfd9f6575620e'\ncommitted_static=collections.Counter(t for t in known_committed['text'] if json_dictionary(t) is None)\noutput_static=collections.Counter(t for t in known_output['text'] if json_dictionary(t) is None)\nassert sum(json_dictionary(t) is not None for t in known_committed['text'])==3\nassert sum(json_dictionary(t) is not None for t in known_output['text'])==1\nassert committed_static['Allow “'+HISTORICAL_NAME+'” to share 3 note and 3 text items with “Notebook”?']==2\nassert all(committed_static[t]==2 for t in expected_titles)\nassert output_static['Allow “'+HISTORICAL_NAME+'” to output 1 text item?']==2\n",
+        "count": 1
+      },
+      {
+        "from": "\ndef api_dates",
+        "to": "\n# Historical files/hashes and their raw labels above remain unchanged. Bind only the\n# exact quoted workflow-name prefix to the separately qualified live177 identity.\ndef live_prompt_label(text):\n old='Allow “'+HISTORICAL_NAME+'”'\n if old not in text:\n  assert HISTORICAL_NAME not in text\n  return text\n assert text.startswith(old+' ') and text.count(old)==1\n return 'Allow “'+NAME+'”'+text[len(old):]\ndef live_static(counter):\n result=collections.Counter({live_prompt_label(k):v for k,v in counter.items()})\n assert len(result)==len(counter) and sum(result.values())==sum(counter.values())\n return result\nlive_allow=collections.Counter(live_prompt_label(t) for t in known_allow['text'])\nlive_once=collections.Counter(live_prompt_label(t) for t in known_once['text'])\nshare_static=live_static(share_static)\nprepared_static=live_static(prepared_static)\nobserved_prepared_static=live_static(observed_prepared_static)\ncommitted_static=live_static(committed_static)\noutput_static=live_static(output_static)\n\ndef api_dates",
+        "count": 1
+      },
+      {
+        "from": "if collections.Counter(texts)==collections.Counter(known_once['text']):",
+        "to": "if collections.Counter(texts)==live_once:",
+        "count": 1
+      },
+      {
+        "from": "if collections.Counter(texts)==collections.Counter(known_allow['text']):",
+        "to": "if collections.Counter(texts)==live_allow:",
+        "count": 1
+      }
+    ]
+  }
+}
