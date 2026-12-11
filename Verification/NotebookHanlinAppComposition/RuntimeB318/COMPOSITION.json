@@ -1,0 +1,193 @@
+{
+  "status": "PASS_EXACT_ACCEPTED_EDITOR_PRODUCTION_AND_TEST_CHAIN",
+  "at": "2026-12-11T10:26:52.443431+00:00",
+  "base": "4b6eea49297a329ff2370970bc933a17817d7d92",
+  "sourceSHA": "860923f7b2b216e293d74a88fa13cf16258d13d2",
+  "acceptedProducer": "a648f8ecbeb5cdd9b28bbc73d38b0bc742e95e60",
+  "exactTrees": {
+    "Packages/NotebookKit/Sources": "8c4e86e72d3e6cabc6f87de473a949e083c29daa",
+    "Packages/NotebookKit/Tests": "9ac7346933fef7be220bad488f658dd645281c7d",
+    "Packages/NotebookKit/Package.swift": "c663e6ecdeb953977a0f785400b19a6a674d61e1",
+    "Packages/NotebookKit/Package.resolved": "6654dd6f0833ac4973586af0843e9b899c9b305f",
+    "Packages/NotesSyncKit": "b7486a9a1463ab239e121529eca6744fb86f3f7e"
+  },
+  "unchangedAppObjects": {
+    "Notebook.xcodeproj/project.pbxproj": "3c12906c2d58ed9a4b0f07f08af696fbea720dc5",
+    "Packages/NotebookHanlinIntegration": "3719c3539c3da2f80a9aac2e5ab28e559dcdc380",
+    "Packages/NotebookHanlinMiniApps": "5beb8783b1dd17746f9fd9bc6a31479e80db59b8",
+    "Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "b444152dbb14ffa706ff617b7befcac1c44bcf78"
+  },
+  "changedPaths": [
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorCheckpoint.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraftExport.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKCheckpointTests.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKHostIdentityTests.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift"
+  ],
+  "originalContributions": [
+    {
+      "original": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+      "integratedCommit": "327d90a4558b7fc80c791cc2ad1a3c005b92f5e2",
+      "patchSHA256": "0add2dd986c0c1e443da833214f6638e09c6a366061458965f4650ee65ec05bc",
+      "paths": [
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+          "preimage": "f990ab3039f31f074ba05a398c472a8993961f40",
+          "expectedTarget": "f38b2c4451488469488a7f0983ed3e0296680308"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+          "preimage": "43ad0583e3c0440a9a72e1ef9d23f5218ce9b020",
+          "expectedTarget": "272fc9343a5f9ebf666817737d14bcb805977f4c"
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
+          "preimage": null,
+          "expectedTarget": "41926ddc3d49bd998c43c11ed56b7c8fca04bd55"
+        }
+      ]
+    },
+    {
+      "original": "bae59dec3931fe9b717f41b6bbffc27ff2b1836d",
+      "integratedCommit": "74660e03b1b4cb621e941597536f212f22d4b813",
+      "patchSHA256": "1fd9c26d91054ce83f3be0f6d97d0bd7638e89a4f31f2d1051e905f6f1987c46",
+      "paths": [
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+          "preimage": "e68cf99ff21484f9bfacad33986d986d96d791dd",
+          "expectedTarget": "60e5c1d5e59a4449aaa28e6724fc29ed02d8b1ad"
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+          "preimage": null,
+          "expectedTarget": "ae26d1c411c729326816ed8ca3a213902680bb32"
+        }
+      ]
+    },
+    {
+      "original": "76bd9ff52f7a78e40154c557ab810675a6521eb7",
+      "integratedCommit": "ae747aa0dd0e679a99852c264668a5792646933d",
+      "patchSHA256": "34b355675bcbe4c51119d56126077c38a0606e18a33a499b61c63d58abd1be60",
+      "paths": [
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+          "preimage": "60e5c1d5e59a4449aaa28e6724fc29ed02d8b1ad",
+          "expectedTarget": "ec141baefa3fd0cdff9c94602eb20913df7ed73a"
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+          "preimage": "ae26d1c411c729326816ed8ca3a213902680bb32",
+          "expectedTarget": "d4430612ebeafb222313c510a5d54678e5aac1e3"
+        }
+      ]
+    },
+    {
+      "original": "aaedca7efa0bf908dd0b9de62a10316e9d863ba5",
+      "integratedCommit": "4f226701dd0405d5eeccfa9c327bf26ab1934e88",
+      "patchSHA256": "c4a8636c37fb1442284c0c66132edc2c24c9bb3cbb99e8995f139d8ec9ed81fc",
+      "paths": [
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorCheckpoint.swift",
+          "preimage": null,
+          "expectedTarget": "8ed9a59078e0ac5699e94ddd03d467026d5099d3"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+          "preimage": "f38b2c4451488469488a7f0983ed3e0296680308",
+          "expectedTarget": "dbab3a5ba664c534cdc7b60e499b074238c36945"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+          "preimage": "ec141baefa3fd0cdff9c94602eb20913df7ed73a",
+          "expectedTarget": "10bb52dfe03f4755e6168ef9ce3c66449cfe9c82"
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKCheckpointTests.swift",
+          "preimage": null,
+          "expectedTarget": "323855b63c17d318008e5731e4ea31125ba6c83d"
+        }
+      ]
+    },
+    {
+      "original": "264f2d429624e26fd0cdce8a4e4c3cdc696bdb76",
+      "integratedCommit": "d499a025f07789051ac90840fe06267d8d1a1024",
+      "patchSHA256": "bdc026e6b8452f91a9c3f48f24293088a38fa8a0cc41a0a4b998f5eab715e5ba",
+      "paths": [
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift",
+          "preimage": "e8aa72adb520a8298ea8f89a9897126cdfa78583",
+          "expectedTarget": "0961b86b0185c60b43ab84b3c5bced6251e04778"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+          "preimage": "fe89889f2be5f8a6d55e8195b0aaf64eda377a61",
+          "expectedTarget": "d602992e82bd5b8e59aaff08147bd59419631ec0"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift",
+          "preimage": "2786edfb00fd7f1830ad99c5224da87fc5832f54",
+          "expectedTarget": "7fe96144aa56ebc8f1b83516bc346193f6f69031"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+          "preimage": "dbab3a5ba664c534cdc7b60e499b074238c36945",
+          "expectedTarget": "52ff284b875938ade5f6215194b97892d4ac6f94"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+          "preimage": "10bb52dfe03f4755e6168ef9ce3c66449cfe9c82",
+          "expectedTarget": "8e484770d8799ada22065adfe648e4e197a0a1c2"
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKHostIdentityTests.swift",
+          "preimage": null,
+          "expectedTarget": "46d90ba8c80c09f7120cc3e36457c6bf096ec441"
+        }
+      ]
+    },
+    {
+      "original": "e268a938424ad64960ef159407f1ddba854a2a58",
+      "integratedCommit": "05c155c81495e0a6531f770c29bc17f2955fe4fd",
+      "patchSHA256": "a0f5af081190e1900c2a3e472fb8c0ae57d0bd2308eeefa1980a88e6ae67c434",
+      "paths": [
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKHostIdentityTests.swift",
+          "preimage": "46d90ba8c80c09f7120cc3e36457c6bf096ec441",
+          "expectedTarget": "d54b1961625ce384457a54ada8a10691d67edcf7"
+        }
+      ]
+    },
+    {
+      "original": "a648f8ecbeb5cdd9b28bbc73d38b0bc742e95e60",
+      "integratedCommit": "309588b56aed1c753d4d80f89665ab1b3a14c98b",
+      "patchSHA256": "b0bafe73843c220352a7f315e369f9e251a327db56701377d0741b03df060643",
+      "paths": [
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraftExport.swift",
+          "preimage": null,
+          "expectedTarget": "83dcf0e0da8614eefeee224e48fa1c336a56be09"
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+          "preimage": "52ff284b875938ade5f6215194b97892d4ac6f94",
+          "expectedTarget": "a254387984b1123b527ee089aa96dfb2a30ddc47"
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKCheckpointTests.swift",
+          "preimage": "323855b63c17d318008e5731e4ea31125ba6c83d",
+          "expectedTarget": "8ba0202d11a7d509f473e866d6a03cda8756658a"
+        }
+      ]
+    }
+  ],
+  "additionalOriginalTestOnly": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+  "priorFailedPostcheckPreserved": "RESULT.json",
+  "actualNewCompilerOrRuntimeAcceptance": false
+}
