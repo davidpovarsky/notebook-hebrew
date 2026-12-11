@@ -4,7 +4,7 @@ Owner: /root/native_quality. Chosen product source remains 57f8ff693807700e6dc9f
 
 ## Original producer and bounds
 
-The controller is reviewed 959c with two changes: the prepared Mac2 candidate-source-03 root path and the Mac2 audit label. The complete inverse restores 959c byte for byte. NAMESPACE-FROM-F10FE.diff separately shows the sole root-path adjustment from the already reviewed f10fe proposal. Original c3d2/1462 provenance is in INVERSE-CUSTODY.json. The bcbb launcher and 6b57 observer remain byte-identical.
+The controller preserves reviewed959c with the Mac2 root/host label and two receipt-path operands. RECEIPT-PATH-BINDING.diff changes only the two hardcoded receipt paths to existing plan fields; its inverse restores9c38913a byte for byte. The retained namespace/host inverse then restores959c. NAMESPACE-FROM-F10FE.diff separately shows the sole root-path adjustment from the already reviewed f10fe proposal. Original c3d2/1462 provenance is in INVERSE-CUSTODY.json. The bcbb launcher and 6b57 observer remain byte-identical.
 
 The producer retains 1500 seconds of active work, 60 seconds for closure, and 1560 seconds whole. Its forecast remains 3,556,769,792 bytes NEW (3.3125 GiB), 1,610,612,736 bytes attributed own RSS (1.5 GiB), and jobs=1. The outer reserves 15 seconds for its existing owned TERM/KILL waits. External physical closure is still required. The sampled RSS stop is not an OS allocation guarantee.
 
@@ -16,11 +16,11 @@ No Mac build has been admitted or run. The first transit refusal had zero payloa
 
  /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03
 
-All actual source-result, closure, cache-plan, cache-copy and ASC-path/hash fields remain null. After real transit PASS and both-host/GCP physical return, create a separate actual plan and bind:
+All actual source-result path/hash, closure path/hash, cache-plan, cache-copy path/hash and ASC-path/hash fields remain null. After real transit PASS and both-host/GCP physical return, create a separate actual plan and bind:
 
-- Target evidence/source-stage-01/RESULT.json and PHYSICAL-CLOSURE.json hashes. Root must also accept the paired transit return and provider terminal.
-- The actual MANAGED-PLAN.json paths for derived, sources and packages, plus workspace_lock_key. Do not infer old 411/a91 keys.
-- Actual CACHE-SOURCE-COPY.json path/hash, all five exact pins and clean tracked/untracked checkout contents.
+- Real new completion RESULT.json and PHYSICAL-CLOSURE.json paths/hashes after storage PASS/FULL. The proposed namespace is evidence/cache-completion-01; never overwrite or reclassify the failed source-stage-01 receipts. Root also accepts paired transit return and provider terminal.
+- Verify original source-stage-01/MANAGED-PLAN.json8ef75a0a and read top-level derived/sources/packages/workspace_lock_key. Storage reports1c279760/7395/workspace89cc359a; do not bind until actual readback or infer old411/a91 keys.
+- The real untouched completion CACHE-SOURCE-COPY.json path/hash, all five exact pins and clean tracked/untracked checkout contents. No synthetic receipt under failed source-stage-01.
 - Actual source-stage allocated bytes, without treating used bytes as reclaimed.
 - A byte-exact target copy of the accepted GET-only observation d3679fab, checked at 18:57:53.791763 UTC, and that copy's path/hash. Its empty builds/uploads describe that observation time, not a permanent reservation.
 - state=READY_ACTUAL_SOURCE_AND_MANAGED_PLAN_BOUND only after these bindings.

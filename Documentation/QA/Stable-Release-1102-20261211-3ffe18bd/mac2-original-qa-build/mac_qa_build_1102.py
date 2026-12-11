@@ -112,8 +112,8 @@ try:
  tc=plistlib.loads(toolchain_file.read_bytes())
  toolchain="Xcode "+tc["CFBundleShortVersionString"]+"\nBuild version "+tc["ProductBuildVersion"]
  assert toolchain=="Xcode 27.0\nBuild version 27A266a",toolchain
- assert sha(root/"evidence/source-stage-01/RESULT.json")==plan["sourceStageReceiptSHA256"]
- assert sha(root/"evidence/source-stage-01/PHYSICAL-CLOSURE.json")==plan["sourceStageClosureSHA256"]
+ assert sha(Path(plan["sourceStageReceiptPath"]))==plan["sourceStageReceiptSHA256"]
+ assert sha(Path(plan["sourceStageClosurePath"]))==plan["sourceStageClosureSHA256"]
  requirement=plan["newDiskEstimateBytes"]+plan["operatingMarginBytes"]+admission["peerAdditionalBudgetBytes"]
  memory=memory_observation(time.monotonic()+6)
  assert memory["available"] and memory["pressure"]<4, "Fresh memory observation unavailable or critical"
