@@ -1,0 +1,34 @@
+{
+  "schema": "NotebookCallbackPreparationSourceReview.v1",
+  "state": "PASS_AS_PREPARATION_NOT_ADMISSION",
+  "reviewer": "/root/native_quality",
+  "reviewedCommit": "76e8bb234189f19e9374797c39452445d6df68f5",
+  "planSHA256": "bd0f1bd4f21233fc6a72ab79246de83dcf7470d7b7f1287951fb9a93ad63d739",
+  "reportSHA256": "97ac311442b8bc89b1cb8ef637db0529ba078c146afae21c4dd703414a1fa212",
+  "scope": "Narrow GCP source/command/acceptance review; no Mac probe or test execution",
+  "accepted": [
+    "Actually observed NotebookKit-Package scheme with four exact dependency pins",
+    "Managed command argument boundaries",
+    "Actual enabled NotebookKitTests xctestrun target and bundle binding",
+    "Serial execution of exactly two original methods, 0 failures, 0 skips and 0 expected failures",
+    "Explicitly unobserved new managed keys",
+    "Prior five-pin 67,784,704-byte source materialization only an upper bound, no compiled cache hit claimed",
+    "Artifact custody conditions and bounded physical closure"
+  ],
+  "productTestOrObserverChangeRequired": false,
+  "materialNativeAdmissionQualification": {
+    "ramBytesAreForecastNotWholeSimulatorCap": 3221225472,
+    "unmeasured": true,
+    "scopeGap": "Process-group RSS does not include every owned CoreSimulator service launched by launchd.",
+    "peerIllustration": {
+      "reportedBy": "/root/native_quality",
+      "sourceReference": "Cherri actual02 peer message8d5e",
+      "observedBytesBeforeTests": 4816486400,
+      "notAClaimAboutNotebookIPhoneRequirement": true
+    },
+    "requirement": "Before native admission, account for actual owned simulator services and current peers where observed, or explicitly retain global free-memory/pressure guarding and unknown per-service attribution. Never call the client-group RSS a whole-simulator cap.",
+    "sameObserverAppliesToOriginalUI4": true
+  },
+  "noNewHelperTests": true,
+  "executionStillRequiresFreshRootAdmission": true
+}
