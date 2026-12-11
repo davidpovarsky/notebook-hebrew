@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T01:50:53.621404+00:00",
+  "status": "BLOCKED_EXTERNAL_DRIVE_QUOTA",
+  "verifiedOffload": false,
+  "verifiedRestore": false,
+  "intendedRemote": "dev_archive_crypt:evidence/Notebook/0e9d256-Workspace11-5d1c1ec6/torah-workspace11-native-5d1c1ec6.tar.gz",
+  "archiveSHA256": "29f3bd63ceb5201dfa4ac91e210b85ed8a0253bbf4f30ba81d01d92ee840ceb5",
+  "archiveBytes": 1083657,
+  "durableGCPVerified": true,
+  "rawFilesVerified": 242,
+  "firstPutFailure": {
+    "receipt": "WORKSPACE11-ARCHIVE-PUT-5d1c1ec6.json",
+    "returncode": 2,
+    "reason": "Drive API403 RATE_LIMIT_EXCEEDED, shared project per-minute quota"
+  },
+  "secondPutFailure": {
+    "sentinelJobID": "job_9e5430054522",
+    "timeoutSeconds": 48,
+    "exitCode": 1,
+    "ownArchiveProcessesAbsentObservedAt": "2026-12-11T01:46:41.205495Z",
+    "partialTransferNotClaimed": true
+  },
+  "thirdPutFailure": {
+    "receipt": "WORKSPACE11-ARCHIVE-PUT-RETRY03-5d1c1ec6.json",
+    "returncode": 2,
+    "reason": "Drive API403 RATE_LIMIT_EXCEEDED, shared project per-minute quota",
+    "seconds": 3.964369708
+  },
+  "sourceOrNativeTestsRerunForArchiveFailure": false,
+  "fullOriginalReceiptsCustody": "Private canonical GCP alongside sealed original archive; original failure logs are omitted from public Git."
+}

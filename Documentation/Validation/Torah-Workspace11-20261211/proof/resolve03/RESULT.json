@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+  "providerSHA": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+  "phase": "resolve",
+  "attempt": 3,
+  "startedAt": "2026-12-11T01:19:14.723731+00:00",
+  "status": "PASS_STRICT_GRAPH",
+  "oldSixAcceptanceClaim": false,
+  "globalPhysicalClosure": "NOT_CLAIMED; root postflight required",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "runnerIdentity": {
+    "pid": 49167,
+    "ppid": 1,
+    "pgid": 49167,
+    "birth": [
+      1796951953,
+      232691
+    ]
+  },
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "plan": {
+    "workspace": "/Users/m1/builds/notebook-torah-final-010da439/source",
+    "workspace_lock_key": "d23e592e545e6b56021efaf3.workspace.lock",
+    "project": "NotebookTorahIntegration",
+    "profile": "ios27-Debug-TorahWorkspace11-Final-010da439",
+    "job_key": "fddd7ec0c358609bbf733708",
+    "package_key": "531d350288f23d256d9f2e49",
+    "derived": "/Users/m1/caches/managed/derived/fddd7ec0c358609bbf733708",
+    "sources": "/Users/m1/caches/managed/sources/fddd7ec0c358609bbf733708",
+    "packages": "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49"
+  },
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/notebook-torah-final-010da439/source",
+    "--project",
+    "NotebookTorahIntegration",
+    "--profile",
+    "ios27-Debug-TorahWorkspace11-Final-010da439",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration/Package.resolved",
+    "--need-gib",
+    "0.5",
+    "--margin-gib",
+    "2.5",
+    "--",
+    "/usr/bin/xcodebuild",
+    "-resolvePackageDependencies",
+    "-project",
+    "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj",
+    "-scheme",
+    "NotebookTorahNativeHost",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates"
+  ],
+  "exitCode": 0,
+  "ownedPhaseClosure": {
+    "at": "2026-12-11T01:21:01.850694+00:00",
+    "phase": "resolve",
+    "identity": {
+      "pid": 49694,
+      "ppid": 49167,
+      "pgid": 49694,
+      "birth": [
+        1796951996,
+        353152
+      ]
+    },
+    "pid": 49694,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 65.498579417,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "99215828f9dca4a1f78fea9556c848a3c7b6ea4d1beb1a87468de3eb96ef4b7e"
+  },
+  "inputsUnchanged": true,
+  "endedAt": "2026-12-11T01:21:04.312944+00:00"
+}

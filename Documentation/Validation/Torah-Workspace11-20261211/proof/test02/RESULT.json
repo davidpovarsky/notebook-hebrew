@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+  "providerSHA": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+  "phase": "test",
+  "attempt": 2,
+  "startedAt": "2026-12-11T01:36:21.081111+00:00",
+  "status": "NATIVE11_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE",
+  "oldSixAcceptanceClaim": false,
+  "globalPhysicalClosure": "NOT_CLAIMED; root postflight required",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "runnerIdentity": {
+    "pid": 70953,
+    "ppid": 1,
+    "pgid": 70953,
+    "birth": [
+      1796952980,
+      965498
+    ]
+  },
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "plan": {
+    "workspace": "/Users/m1/builds/notebook-torah-final-010da439/source",
+    "workspace_lock_key": "d23e592e545e6b56021efaf3.workspace.lock",
+    "project": "NotebookTorahIntegration",
+    "profile": "ios27-Debug-TorahWorkspace11-Final-010da439",
+    "job_key": "fddd7ec0c358609bbf733708",
+    "package_key": "531d350288f23d256d9f2e49",
+    "derived": "/Users/m1/caches/managed/derived/fddd7ec0c358609bbf733708",
+    "sources": "/Users/m1/caches/managed/sources/fddd7ec0c358609bbf733708",
+    "packages": "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49"
+  },
+  "executedCases": 11,
+  "simulator": "57993826-6FEA-479F-B277-E12E6ADAFD72",
+  "exitCode": 0,
+  "ownTestPhaseClosure": {
+    "at": "2026-12-11T01:40:45.624205+00:00",
+    "phase": "test",
+    "identity": {
+      "pid": 71474,
+      "ppid": 70953,
+      "pgid": 71474,
+      "birth": [
+        1796953035,
+        116249
+      ]
+    },
+    "pid": 71474,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 210.511896459,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "75558c6f70e0374810cefdd651bbce249784dd796c9096e1a9da24ea2999bf50"
+  },
+  "extract-summary-exit": 0,
+  "extract-tests-exit": 0,
+  "qualification": {
+    "exactCaseCount": 11,
+    "cases": [
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testCurrentInspectorDeniedInsertionReportsFailureWithoutEditingDraft()",
+        "method": "testCurrentInspectorDeniedInsertionReportsFailureWithoutEditingDraft",
+        "result": "Passed"
+      },
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testCurrentOriginalWorkspaceResolvesTypedReferenceAndKeepsNativeDraft()",
+        "method": "testCurrentOriginalWorkspaceResolvesTypedReferenceAndKeepsNativeDraft",
+        "result": "Passed"
+      },
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testDraftReceiptReopeningInspectorCannotBeDismissedByCompletedInsertion()",
+        "method": "testDraftReceiptReopeningInspectorCannotBeDismissedByCompletedInsertion",
+        "result": "Passed"
+      },
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testNativeDocumentChangedInsideAuthorityCannotPublishOldCapture()",
+        "method": "testNativeDocumentChangedInsideAuthorityCannotPublishOldCapture",
+        "result": "Passed"
+      },
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testQueuedWorkspaceObservationsPreserveCurrentBindingButRetireStaleBinding()",
+        "method": "testQueuedWorkspaceObservationsPreserveCurrentBindingButRetireStaleBinding",
+        "result": "Passed"
+      },
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testReplacementDuringLookupDismissalCannotPublishOldInspectorOrError()",
+        "method": "testReplacementDuringLookupDismissalCannotPublishOldInspectorOrError",
+        "result": "Passed"
+      },
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testRetiredInspectorCloseAndSheetSetterCannotDismissReplacement()",
+        "method": "testRetiredInspectorCloseAndSheetSetterCannotDismissReplacement",
+        "result": "Passed"
+      },
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testRetiredInspectorInsertCannotBorrowReplacementNativeSelection()",
+        "method": "testRetiredInspectorInsertCannotBorrowReplacementNativeSelection",
+        "result": "Passed"
+      },
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testRetiredLookupCompletionAndCancelCannotDismissReplacement()",
+        "method": "testRetiredLookupCompletionAndCancelCannotDismissReplacement",
+        "result": "Passed"
+      },
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testSynchronousDismissalDuringOpenPreservesRetirementNotice()",
+        "method": "testSynchronousDismissalDuringOpenPreservesRetirementNotice",
+        "result": "Passed"
+      },
+      {
+        "identity": "NotebookWorkspaceTorahOwnershipTests/testSynchronousReplacementDuringOpenKeepsNewNativeBindingAndLookup()",
+        "method": "testSynchronousReplacementDuringOpenKeepsNewNativeBindingAndLookup",
+        "result": "Passed"
+      }
+    ],
+    "startedExactlyOnce": true,
+    "passedExactlyOnce": true,
+    "skipped": 0,
+    "unexpectedCases": [],
+    "testCaseLines": [
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testCurrentInspectorDeniedInsertionReportsFailureWithoutEditingDraft]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testCurrentInspectorDeniedInsertionReportsFailureWithoutEditingDraft]' passed (3.864 seconds).",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testCurrentOriginalWorkspaceResolvesTypedReferenceAndKeepsNativeDraft]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testCurrentOriginalWorkspaceResolvesTypedReferenceAndKeepsNativeDraft]' passed (0.730 seconds).",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testDraftReceiptReopeningInspectorCannotBeDismissedByCompletedInsertion]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testDraftReceiptReopeningInspectorCannotBeDismissedByCompletedInsertion]' passed (1.383 seconds).",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testNativeDocumentChangedInsideAuthorityCannotPublishOldCapture]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testNativeDocumentChangedInsideAuthorityCannotPublishOldCapture]' passed (0.540 seconds).",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testQueuedWorkspaceObservationsPreserveCurrentBindingButRetireStaleBinding]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testQueuedWorkspaceObservationsPreserveCurrentBindingButRetireStaleBinding]' passed (0.630 seconds).",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testReplacementDuringLookupDismissalCannotPublishOldInspectorOrError]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testReplacementDuringLookupDismissalCannotPublishOldInspectorOrError]' passed (0.536 seconds).",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testRetiredInspectorCloseAndSheetSetterCannotDismissReplacement]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testRetiredInspectorCloseAndSheetSetterCannotDismissReplacement]' passed (1.243 seconds).",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testRetiredInspectorInsertCannotBorrowReplacementNativeSelection]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testRetiredInspectorInsertCannotBorrowReplacementNativeSelection]' passed (1.127 seconds).",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testRetiredLookupCompletionAndCancelCannotDismissReplacement]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testRetiredLookupCompletionAndCancelCannotDismissReplacement]' passed (0.350 seconds).",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testSynchronousDismissalDuringOpenPreservesRetirementNotice]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testSynchronousDismissalDuringOpenPreservesRetirementNotice]' passed (1.583 seconds).",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testSynchronousReplacementDuringOpenKeepsNewNativeBindingAndLookup]' started.",
+      "Test Case '-[NotebookTorahNativeTests.NotebookWorkspaceTorahOwnershipTests testSynchronousReplacementDuringOpenKeepsNewNativeBindingAndLookup]' passed (0.747 seconds)."
+    ]
+  },
+  "testLogSHA256": "75558c6f70e0374810cefdd651bbce249784dd796c9096e1a9da24ea2999bf50",
+  "shutdownExitCode": 0,
+  "shutdownPhaseClosure": {
+    "at": "2026-12-11T01:41:02.244480+00:00",
+    "phase": "shutdown",
+    "identity": {
+      "pid": 72799,
+      "ppid": 70953,
+      "pgid": 72799,
+      "birth": [
+        1796953247,
+        711712
+      ]
+    },
+    "pid": 72799,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 14.533274167000002,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "inputsUnchanged": true,
+  "endedAt": "2026-12-11T01:41:10.372609+00:00"
+}
