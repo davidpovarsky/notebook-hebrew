@@ -1,0 +1,127 @@
+{
+  "utc": "2026-12-09T02:47:18.486226+00:00",
+  "scope": "Bounded read-only termination and actual lease diagnosis; no native retry",
+  "helperStateDefinitions": [
+    "HOME=P('/Users/m1')",
+    "CACHE=HOME/'caches'",
+    "STATE=HOME/'.local/state/mac-storage'",
+    "MANAGED=CACHE/'managed'"
+  ],
+  "lease": {
+    "workspace": "/Users/m1/builds/notebook-inline-uikit-f19b6fc7/source",
+    "workspace_lock_key": "b630cea3bc1c2c3cc4f16e94.workspace.lock",
+    "project": "NotebookInlineMiniApps",
+    "profile": "ios-inline11-xcode27.2-f19b6fc7",
+    "job_key": "f3d4a8aac5f53aff3398c0a6",
+    "package_key": "0d8553e3f611e977a72ded6a",
+    "derived": "/Users/m1/caches/managed/derived/f3d4a8aac5f53aff3398c0a6",
+    "sources": "/Users/m1/caches/managed/sources/f3d4a8aac5f53aff3398c0a6",
+    "packages": "/Users/m1/caches/managed/packages/0d8553e3f611e977a72ded6a",
+    "state": "finished",
+    "pid": 89845,
+    "started": "2026-12-09T02:27:58.881544+00:00",
+    "estimate_incremental_bytes": 6442450944,
+    "before_bytes": 20855324672,
+    "ephemeral": false,
+    "child_pid": 89849,
+    "finished": "2026-12-09T02:28:07.375309+00:00",
+    "exit_code": -9,
+    "after_bytes": 20798558208
+  },
+  "ownProcesses": [
+    {
+      "pid": 89746,
+      "exitCode": 1,
+      "output": "  PID  PPID   UID ELAPSED COMMAND\n"
+    },
+    {
+      "pid": 89845,
+      "exitCode": 1,
+      "output": "  PID  PPID   UID ELAPSED COMMAND\n"
+    },
+    {
+      "pid": 89849,
+      "exitCode": 1,
+      "output": "  PID  PPID   UID ELAPSED COMMAND\n"
+    }
+  ],
+  "ownWorkspaceLock": "FREE",
+  "currentNativePeers": [],
+  "systemLog": {
+    "command": [
+      "/usr/bin/log",
+      "show",
+      "--last",
+      "15m",
+      "--style",
+      "json",
+      "--predicate",
+      "eventMessage CONTAINS[c] \"89849\" OR (process == \"kernel\" AND (eventMessage CONTAINS[c] \"memorystatus\" OR eventMessage CONTAINS[c] \"jetsam\")) OR process == \"amfid\""
+    ],
+    "exitCode": 0,
+    "bytes": 100406,
+    "stderr": "",
+    "relevantRows": [
+      {
+        "timestamp": "2026-12-09 03:33:31.856440+0100",
+        "processID": 266,
+        "processImagePath": "/usr/libexec/syspolicyd",
+        "eventMessage": "GK evaluateScanResult: 2, PST: (path: 62c948f389849fd1), (team: (null)), (id: (null)), (bundle_id: (null)), 0, 0, 1, 0, 0, 0, 0"
+      },
+      {
+        "timestamp": "2026-12-09 03:35:03.899852+0100",
+        "processID": 75221,
+        "processImagePath": "/System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd",
+        "eventMessage": "viewer is locked out for 773.025547 more seconds 818476503.898496 818477276.924043"
+      },
+      {
+        "timestamp": "2026-12-09 03:38:34.776930+0100",
+        "processID": 266,
+        "processImagePath": "/usr/libexec/syspolicyd",
+        "eventMessage": "GK evaluateScanResult: 2, PST: (path: 62c948f389849fd1), (team: (null)), (id: (null)), (bundle_id: (null)), 0, 0, 1, 0, 0, 0, 0"
+      },
+      {
+        "timestamp": "2026-12-09 03:43:34.573311+0100",
+        "processID": 122,
+        "processImagePath": "/usr/libexec/watchdogd",
+        "eventMessage": "471008984968416: <private>"
+      },
+      {
+        "timestamp": "2026-12-09 03:43:34.573313+0100",
+        "processID": 122,
+        "processImagePath": "/usr/libexec/watchdogd",
+        "eventMessage": "471008984975541: <private>"
+      },
+      {
+        "timestamp": "2026-12-09 03:43:34.573314+0100",
+        "processID": 122,
+        "processImagePath": "/usr/libexec/watchdogd",
+        "eventMessage": "471008984977500: <private>"
+      },
+      {
+        "timestamp": "2026-12-09 03:43:34.573315+0100",
+        "processID": 122,
+        "processImagePath": "/usr/libexec/watchdogd",
+        "eventMessage": "471008984979000: <private>"
+      },
+      {
+        "timestamp": "2026-12-09 03:43:34.573317+0100",
+        "processID": 122,
+        "processImagePath": "/usr/libexec/watchdogd",
+        "eventMessage": "471008984980166: <private>"
+      },
+      {
+        "timestamp": "2026-12-09 03:43:44.573483+0100",
+        "processID": 122,
+        "processImagePath": "/usr/libexec/watchdogd",
+        "eventMessage": "471018984986375: <private>"
+      },
+      {
+        "timestamp": "2026-12-09 03:47:18.654426+0100",
+        "processID": 94663,
+        "processImagePath": "/usr/bin/log",
+        "eventMessage": "log run noninteractively, parent: 94650 (Python), args: '/usr/bin/log' 'show' '--last' '15m' '--style' 'json' '--predicate' 'eventMessage CONTAINS[c] \"89849\" OR (process == \"kernel\" AND (eventMessage CONTAINS[c] \"memorystatus\" OR eventMessage CONTAINS[c] "
+      }
+    ]
+  }
+}

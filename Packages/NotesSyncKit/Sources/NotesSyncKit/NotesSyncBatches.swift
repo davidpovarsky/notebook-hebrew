@@ -38,19 +38,23 @@ extension NotesSyncEngine {
         // Missing in older schema-2 ledgers; nil means no cancellation request.
         var cancelRequested: Bool?
         var suggestedBatchSize = 100
+        var externalBinding: NotesSyncExternalBinding?
+        var externalCommit: ExternalPreparedCommit?
         /// Version of the capture used when this inventory was started.
         var captureFormat: String? = nil
     }
 
     private var sessionURL: URL { stateFolder.appendingPathComponent("session-v2.json") }
 
-    private func loadSession() throws -> SessionLedger? {
+    func loadSession() throws -> SessionLedger? {
         guard FileManager.default.fileExists(atPath: sessionURL.path) else { return nil }
         do {
             let data = try Data(contentsOf: sessionURL)
             guard data.count <= 32 * 1024 * 1024 else { throw NotesSyncBatchError.invalidCheckpoint }
             let ledger = try JSONDecoder().decode(SessionLedger.self, from: data)
-            guard ledger.schemaVersion == 2, ledger.manifest.count <= 25_000,
+            guard ledger.schemaVersion == (externalBinding == nil ? 2 : 3),
+                  ledger.externalBinding == externalBinding,
+                  externalBinding != nil || ledger.externalCommit == nil, ledger.manifest.count <= 25_000,
                   Set(ledger.manifest.map(\.identity)).count == ledger.manifest.count,
                   ledger.committed.isSubset(of: Set(ledger.manifest.map(\.identity))) else {
                 throw NotesSyncBatchError.invalidCheckpoint
@@ -59,9 +63,15 @@ extension NotesSyncEngine {
         } catch { throw NotesSyncBatchError.invalidCheckpoint }
     }
 
-    private func storeSession(_ ledger: SessionLedger) throws {
+    func storeSession(_ ledger: SessionLedger) throws {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        try NotesSyncDurableFile.write(encoder.encode(ledger), to: sessionURL)
+        let data = try encoder.encode(ledger)
+        // Never publish an external checkpoint that loadSession cannot read on the next launch.
+        // Local encoding and its established write path are unchanged.
+        guard externalBinding == nil || data.count <= 32 * 1024 * 1024 else {
+            throw NotesSyncExternalError.checkpointCapacity
+        }
+        try NotesSyncDurableFile.write(data, to: sessionURL)
     }
 
     private func archiveSession(_ ledger: SessionLedger) throws {
@@ -71,7 +81,7 @@ extension NotesSyncEngine {
         try NotesSyncDurableFile.write(encoder.encode(ledger), to: directory.appendingPathComponent(ledger.sessionID + ".json"))
     }
 
-    private func progress(_ ledger: SessionLedger, now: Date) -> NotesSyncProgress {
+    func progress(_ ledger: SessionLedger, now: Date) -> NotesSyncProgress {
         let stale = ledger.claim != nil && now.timeIntervalSince(ledger.updatedAt) > 180
         let phase: SyncPhase = stale ? .stale : ledger.status
         return NotesSyncProgress(sessionID: ledger.sessionID, batchID: ledger.claim?.batchID,
@@ -82,7 +92,7 @@ extension NotesSyncEngine {
             pauseRequested: ledger.pauseRequested ? true : nil)
     }
 
-    private func envelope(_ ledger: SessionLedger, nextAction: String, selection: [NotesSyncSelectedEntry] = [],
+    func envelope(_ ledger: SessionLedger, nextAction: String, selection: [NotesSyncSelectedEntry] = [],
                           receipt: Receipt? = nil, now: Date) -> NotesSyncBatchEnvelope {
         NotesSyncBatchEnvelope(sessionID: ledger.sessionID, batchID: ledger.claim?.batchID ?? receipt?.runID,
             leaseEpoch: ledger.leaseEpoch, manifestRevision: ledger.manifestRevision,
@@ -135,6 +145,7 @@ extension NotesSyncEngine {
                     return envelope(saved, nextAction: saved.status == .completed ? "finish" : "wait", now: now)
                 }
             }
+            try recordExternalInventory(inventory)
             if let saved = existing, saved.claim != nil {
                 return envelope(saved, nextAction: "wait", now: now)
             }
@@ -158,6 +169,9 @@ extension NotesSyncEngine {
                 existing = nil
             }
             var ledger = existing ?? SessionLedger(sessionID: UUID().uuidString, manifestRevision: revision, manifest: canonical, captureFormat: request.captureFormat)
+            if existing == nil, let externalBinding {
+                ledger.schemaVersion = 3; ledger.externalBinding = externalBinding
+            }
             if ledger.status == .blocked { return envelope(ledger, nextAction: "wait", now: now) }
             let current = Dictionary(uniqueKeysWithValues: inventory.enumerated().map { ($0.element.identity, ($0.offset + 1, $0.element)) })
             var selected: [NotesSyncManifestItem] = []
@@ -210,7 +224,7 @@ extension NotesSyncEngine {
         }
     }
 
-    private func validate(_ envelope: NotesSyncBatchEnvelope, ledger: SessionLedger) throws -> BatchClaim {
+    func validate(_ envelope: NotesSyncBatchEnvelope, ledger: SessionLedger) throws -> BatchClaim {
         guard envelope.schemaVersion == 2, envelope.sessionID == ledger.sessionID,
               envelope.manifestRevision == ledger.manifestRevision else { throw NotesSyncBatchError.unknownSession }
         guard envelope.leaseEpoch == ledger.leaseEpoch else { throw NotesSyncBatchError.staleLease }
@@ -241,6 +255,7 @@ extension NotesSyncEngine {
     /// Uses the same process lock as legacy imports and the per-note journal. ACK is durable only after
     /// both imported files/state and the session receipt have been fsynced. Lost ACK can be replayed exactly.
     public func commitBatch(_ prepared: NotesSyncBatchEnvelope, notes: [Note], now: Date = Date()) throws -> NotesSyncBatchEnvelope {
+        guard externalBinding == nil else { throw NotesSyncExternalError.localOperationUnavailable }
         guard notes.count <= 100, notes.allSatisfy({ $0.markdown.utf8.count <= 8 * 1024 * 1024 && $0.assets.count <= 10_000 }),
               notes.reduce(0, { $0 + $1.markdown.utf8.count + $1.assets.reduce(0, { $0 + $1.data.count }) }) <= 128 * 1024 * 1024 else {
             throw NotesSyncBatchError.invalidBatch
@@ -279,30 +294,8 @@ extension NotesSyncEngine {
                     ledger.status = .blocked; ledger.errorCode = "missingLocalNote"; try storeSession(ledger)
                     throw NotesSyncBatchError.blocked
                 }
-                ledger.committed.formUnion(claim.items.map(\.identity))
-                ledger.claim = nil
-                ledger.lastReceiptID = batchID
-                ledger.updatedAt = now
-                ledger.errorCode = nil
-                let byteCount = notes.reduce(0) { $0 + $1.markdown.utf8.count + $1.assets.reduce(0) { $0 + $1.data.count } }
-                if byteCount > 32 * 1024 * 1024 {
-                    ledger.suggestedBatchSize = max(1, min(ledger.suggestedBatchSize, notes.count * 32 * 1024 * 1024 / byteCount))
-                }
-                if ledger.cancelRequested == true {
-                    ledger.status = .cancelled; ledger.cancelRequested = nil; ledger.pauseRequested = false
-                    // Preserve this claim's epoch in its immutable ACK. A later explicit restart fences it.
-                } else if ledger.pauseRequested { ledger.status = .paused; ledger.pauseRequested = false }
-                else if ledger.committed.count == ledger.manifest.count { ledger.status = .completed }
-                else if ledger.committed.count + ledger.deferred.count == ledger.manifest.count {
-                    ledger.status = .blocked; ledger.errorCode = "sourceChanged"
-                } else { ledger.status = .waitingNext }
-                var result = envelope(ledger, nextAction: ledger.status == .completed ? "finish" : (ledger.status == .waitingNext ? "nextBatch" : "wait"), receipt: receipt, now: now)
-                // A legacy session may be upgraded between batches. Preserve the exact
-                // capture format of this claim in its immutable ACK for replay.
-                result.captureFormat = claim.captureFormat
-                ledger.receipts[batchID] = BatchCommit(contentHash: contentHash, envelope: result, items: claim.items, selection: claim.selection)
-                try storeSession(ledger)
-                return result
+                return try finishBatch(&ledger, claim: claim, contentHash: contentHash, receipt: receipt,
+                    byteCount: notes.reduce(0) { $0 + $1.markdown.utf8.count + $1.assets.reduce(0) { $0 + $1.data.count } }, now: now)
             } catch {
                 if ledger.status != .blocked { ledger.status = .retryableFailure; ledger.errorCode = "commitInterrupted" }
                 ledger.updatedAt = now
@@ -310,6 +303,36 @@ extension NotesSyncEngine {
                 throw error
             }
         }
+    }
+
+    func finishBatch(_ ledger: inout SessionLedger, claim: BatchClaim, contentHash: String,
+                     receipt: Receipt, byteCount: Int, externalReceipt: NotesSyncExternalReceipt? = nil,
+                     now: Date) throws -> NotesSyncBatchEnvelope {
+        ledger.committed.formUnion(claim.items.map(\.identity))
+        ledger.claim = nil
+        ledger.lastReceiptID = claim.batchID
+        ledger.updatedAt = now
+        ledger.errorCode = nil
+        if byteCount > 32 * 1024 * 1024 {
+            ledger.suggestedBatchSize = max(1, min(ledger.suggestedBatchSize, claim.items.count * 32 * 1024 * 1024 / byteCount))
+        }
+        if ledger.cancelRequested == true {
+            ledger.status = .cancelled; ledger.cancelRequested = nil; ledger.pauseRequested = false
+            // Preserve this claim's epoch in its immutable ACK. A later explicit restart fences it.
+        } else if ledger.pauseRequested { ledger.status = .paused; ledger.pauseRequested = false }
+        else if ledger.committed.count == ledger.manifest.count { ledger.status = .completed }
+        else if ledger.committed.count + ledger.deferred.count == ledger.manifest.count {
+            ledger.status = .blocked; ledger.errorCode = "sourceChanged"
+        } else { ledger.status = .waitingNext }
+        var result = envelope(ledger, nextAction: ledger.status == .completed ? "finish" : (ledger.status == .waitingNext ? "nextBatch" : "wait"), receipt: receipt, now: now)
+        // A legacy session may be upgraded between batches. Preserve the exact
+        // capture format of this claim in its immutable ACK for replay.
+        result.captureFormat = claim.captureFormat
+        result.externalReceipt = externalReceipt
+        ledger.externalCommit = nil
+        ledger.receipts[claim.batchID] = BatchCommit(contentHash: contentHash, envelope: result, items: claim.items, selection: claim.selection)
+        try storeSession(ledger)
+        return result
     }
 
     public func batchProgress(now: Date = Date()) throws -> NotesSyncProgress? {
@@ -376,6 +399,7 @@ extension NotesSyncEngine {
             guard ledger.leaseEpoch == leaseEpoch else { throw NotesSyncBatchError.staleLease }
             guard ledger.status != .completed && ledger.status != .cancelled,
                   ledger.cancelRequested != true else { throw NotesSyncBatchError.blocked }
+            guard ledger.externalCommit == nil else { throw NotesSyncExternalError.unresolvedOperation }
             ledger.claim = nil; ledger.leaseEpoch += 1; ledger.status = .waitingNext
             ledger.pauseRequested = false; ledger.errorCode = nil; ledger.updatedAt = now
             try storeSession(ledger)
@@ -417,6 +441,7 @@ extension NotesSyncEngine {
             if ledger.status == .cancelled { return progress(ledger, now: now) }
             guard ledger.cancelRequested == true, ledger.claim != nil else { throw NotesSyncBatchError.blocked }
             guard ledger.leaseEpoch < Int.max else { throw NotesSyncBatchError.invalidCheckpoint }
+            guard ledger.externalCommit == nil else { throw NotesSyncExternalError.unresolvedOperation }
             ledger.claim = nil; ledger.leaseEpoch += 1; ledger.status = .cancelled
             ledger.cancelRequested = nil; ledger.pauseRequested = false; ledger.errorCode = nil; ledger.updatedAt = now
             try storeSession(ledger)

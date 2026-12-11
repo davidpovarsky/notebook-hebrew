@@ -1,0 +1,173 @@
+{
+  "utc": "2026-12-09T02:48:07.248465+00:00",
+  "command": [
+    "/usr/bin/log",
+    "show",
+    "--start",
+    "2026-12-09 03:27:50",
+    "--end",
+    "2026-12-09 03:28:20",
+    "--style",
+    "json",
+    "--predicate",
+    "processID == 89849 OR eventMessage CONTAINS[c] \"89849\" OR (process == \"kernel\" AND (eventMessage CONTAINS[c] \"kill\" OR eventMessage CONTAINS[c] \"memorystatus\" OR eventMessage CONTAINS[c] \"jetsam\")) OR process == \"amfid\""
+  ],
+  "windowQualification": "Host log output explicitly uses +0100; this local window is02:27:50Z through02:28:20Z. Previous15m query after interruption missed the event and is not causal evidence.",
+  "exitCode": 0,
+  "bytes": 173345,
+  "stderr": "",
+  "sha256": "b6440e46af9701250391e8696d0bdb204b7024694f13ab6abd843051c71d5916",
+  "rows": [
+    {
+      "timestamp": "2026-12-09 03:27:57.515466+0100",
+      "processID": 78765,
+      "processImagePath": "/usr/libexec/amfid",
+      "eventMessage": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12 not valid: Error Domain=AppleMobileFileIntegrityError Code=-423 \"The file is adhoc signed or signed by an unknown certificate chain\" UserInfo={NSURL=file:///opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12, NSLocalizedDescription=The file is adhoc signed or signed by an unknown certificate chain}"
+    },
+    {
+      "timestamp": "2026-12-09 03:27:58.925774+0100",
+      "processID": 89849,
+      "processImagePath": "/usr/bin/xcodebuild",
+      "eventMessage": "Membership API: translate identifier"
+    },
+    {
+      "timestamp": "2026-12-09 03:27:58.981444+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "vm: xcodebuild[89849] triggered unnest of range 0x1fa000000->0x1fc000000 of DYLD shared region in VM map 0xc98338e0d61e022d. While not abnormal for debuggers, this increases system memory footprint until the target exits."
+    },
+    {
+      "timestamp": "2026-12-09 03:27:58.990341+0100",
+      "processID": 89849,
+      "processImagePath": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+      "eventMessage": "Retrieve User by ID"
+    },
+    {
+      "timestamp": "2026-12-09 03:27:58.994062+0100",
+      "processID": 89849,
+      "processImagePath": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+      "eventMessage": "[0x1056f62d0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon"
+    },
+    {
+      "timestamp": "2026-12-09 03:27:58.994180+0100",
+      "processID": 89849,
+      "processImagePath": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+      "eventMessage": "[0x1056f7610] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.agent"
+    },
+    {
+      "timestamp": "2026-12-09 03:27:58.994280+0100",
+      "processID": 172,
+      "processImagePath": "/usr/sbin/cfprefsd",
+      "eventMessage": "[0x7703240280] activating connection: mach=false listener=false peer=true name=com.apple.cfprefsd.daemon.peer[89849].0x7703240280"
+    },
+    {
+      "timestamp": "2026-12-09 03:27:58.994368+0100",
+      "processID": 24458,
+      "processImagePath": "/usr/sbin/cfprefsd",
+      "eventMessage": "[0x795121fc00] activating connection: mach=false listener=false peer=true name=com.apple.cfprefsd.agent.peer[89849].0x795121fc00"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:00.538579+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: killing (idle) amsengagementd [1718] due to idle-exit (9)"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:00.538630+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: memorystatus_update_jetsam_snapshot_entry_locked: failed to update pid 1718, priority 0, count 0"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:00.546779+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: killing_idle_process pid 1718 [amsengagementd] (idle-exit 0 10874s rf:low type:daemon) 6448KB - memorystatus_available_pages: 259927 compressor_size:264059"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:01.548809+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: killing (idle) aslmanager [1728] due to idle-exit (9)"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:01.548822+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: memorystatus_update_jetsam_snapshot_entry_locked: failed to update pid 1728, priority 0, count 0"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:01.555367+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: killing_idle_process pid 1728 [aslmanager] (idle-exit 0 10675s rf:low type:daemon) 1344KB - memorystatus_available_pages: 267574 compressor_size:273845"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:01.869576+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "vm: xcodebuild[89849] triggered unnest of range 0x1fc000000->0x1fe000000 of DYLD shared region in VM map 0xc98338e0d61e022d. While not abnormal for debuggers, this increases system memory footprint until the target exits."
+    },
+    {
+      "timestamp": "2026-12-09 03:28:02.556922+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: killing (idle) calaccessd [43850] due to idle-exit (9)"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:02.556935+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: memorystatus_update_jetsam_snapshot_entry_locked: failed to update pid 43850, priority 0, count 0"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:02.661348+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: killing_idle_process pid 43850 [calaccessd] (idle-exit 0 10651s rf:- type:daemon) 12706KB - memorystatus_available_pages: 395457 compressor_size:276038"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:03.666264+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: killing (idle) avatarsd [19160] due to idle-exit (9)"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:03.666279+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: memorystatus_update_jetsam_snapshot_entry_locked: failed to update pid 19160, priority 0, count 0"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:03.675699+0100",
+      "processID": 0,
+      "processImagePath": "/kernel",
+      "eventMessage": "memorystatus: killing_idle_process pid 19160 [avatarsd] (idle-exit 0 10643s rf:- type:daemon) 7682KB - memorystatus_available_pages: 401147 compressor_size:274266"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:05.530498+0100",
+      "processID": 89849,
+      "processImagePath": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+      "eventMessage": "[0x779e85c000] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@Uv3"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:05.531157+0100",
+      "processID": 666,
+      "processImagePath": "/usr/sbin/distnoted",
+      "eventMessage": "New connection from /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild (89849)"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:05.531194+0100",
+      "processID": 666,
+      "processImagePath": "/usr/sbin/distnoted",
+      "eventMessage": "[0x7b14cb4640] activating connection: mach=false listener=false peer=true name=com.apple.distributed_notifications@Uv3.peer[89849].0x7b14cb4640"
+    },
+    {
+      "timestamp": "2026-12-09 03:28:05.531431+0100",
+      "processID": 666,
+      "processImagePath": "/usr/sbin/distnoted",
+      "eventMessage": "register name: DVTDiagnosticsGatherNotification object: kCFNotificationAnyObject token: 100000000 pid: 89849"
+    }
+  ],
+  "rowCount": 126
+}

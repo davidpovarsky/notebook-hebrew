@@ -1,0 +1,19 @@
+# Native Notebook host candidate — 9 December 2026
+
+The app composition uses the original NotebookScene/Workspace, original NotebookWorkspaceEditBinding, original HanlinRichDocumentEditor and original RichDocument input controller. The shared Hanlin repository is pinned at `4391d7f2cf0325e3a3aa46482e0bbf9829cb8be0` for isolated acceptance. This composes the reviewed media-policy contribution, original native fixtures and exact SwiftSoup 2.14.4 compatibility requirement; original-owner/API coordination and actual renderer acceptance remain pending. The production consumer factory still refuses activation until those gates close. No new renderer, authoring language, picker, AI engine, data store or synchronization path is introduced.
+
+The neutral NotebookKit extension supplies the existing toolbar/menu action and decorates its original scene. It captures a one-use native edit binding after user invocation. Original authoring runs with explicit `.bundledOnly` media acquisition and denied host actions. Before insertion the original pending input commits, the exact captured source/selection is revalidated, and the native editor inserts the original encoded payload. The binding is immediately retired after insertion. A save retry cannot insert a duplicate. Original Workspace flush joins renderer input and native coordinated persistence before normal dismissal.
+
+Original Hanlin picker and bridge products remain available unchanged; this first rich-document surface does not claim the complete MiniApps catalog, shared AI conversation factory, generated-code runtimes, full-screen transfer, cross-application storage, or the seven requested real scenarios. Their existing owner contracts and acceptance requirements remain open. The default original render factory is fail-closed during this source candidate; a built app is not a feature-release receipt.
+
+The package defaults resolve the original Git-pinned Hanlin package paths. Existing explicit package-path environment inputs remain supported for verified original SDK consumers. The app target alone adds NotebookMiniAppsHost; extension membership, signing, entitlements and Apple Notes shortcut resource remain unchanged. EN/HE host labels are in the target's original String Catalog. Full Notebook iOS/native compilation and real UI evidence are the next gate; macOS component tests do not substitute for them.
+
+## Native recovery exit
+
+Once insertion succeeds, the original NoteDocument owns the encoded draft. If its coordinated write fails (including a conflict), the composer now offers an explicit **Return to Note** action so that the original conflict/recovery controls are reachable. This does not acknowledge a save, discard the native draft, or implement a second persistence path. Retry remains on the same insertion and is labeled **Retry Saving**. Before insertion, dismissal still requires the original discard decision; an in-flight save cannot be discarded. A composer completion only closes that exact composer identity.
+
+This repairs a source-visible modal dead end in the isolated host candidate. Actual native UI acceptance must exercise a failed write, return to the existing note, original conflict resolution, and reopen with exactly one instance. It is not claimed from source inspection or the earlier component gates.
+
+## Original inline media configuration
+
+The inactive original inline view now supplies the same explicit `.bundledOnly` configuration as the original composer. It uses the reviewed public original SDK initializer and leaves action denial, document/profile/identity checks, staged-input lifecycle and the closed public factory unchanged. This prepares the actual view for native qualification; it is not an activation switch or a UI acceptance receipt. The earlier frozen full-app source9e8c6cf remains separately identified; this single consumer-view delta needs compilation and original mounted-media acceptance before distribution.

@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-09T02:07:52.277051+00:00",
+  "uid": 501,
+  "commands": [
+    {
+      "name": "manager",
+      "command": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "exitCode": 0,
+      "stdout": "Aqua\n",
+      "stderr": ""
+    },
+    {
+      "name": "manageruid",
+      "command": [
+        "/bin/launchctl",
+        "manageruid"
+      ],
+      "exitCode": 0,
+      "stdout": "501\n",
+      "stderr": ""
+    },
+    {
+      "name": "front",
+      "command": [
+        "/usr/bin/lsappinfo",
+        "front"
+      ],
+      "exitCode": 0,
+      "stdout": "ASN:0x0-0x60b60b:\n",
+      "stderr": ""
+    },
+    {
+      "name": "window",
+      "command": [
+        "/usr/sbin/screencapture",
+        "-x",
+        "-l158",
+        "/Users/m1/builds/notebook-inline-uikit-f19b6fc7/evidence-gui-observation/window-158.png"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "could not create image from window\n"
+    }
+  ],
+  "scope": "Read-only specific observed system-notification window; no UI input or permission change"
+}

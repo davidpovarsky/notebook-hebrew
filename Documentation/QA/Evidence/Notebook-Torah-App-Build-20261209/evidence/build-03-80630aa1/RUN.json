@@ -1,0 +1,121 @@
+{
+  "state": "PASS_SIGNED_SIMULATOR_APP_TORAH_INTEGRATION",
+  "phase": "Exact806 integrated Torah app normal simulator signing with original27 dependency graph",
+  "sourceSHA": "80630aa1c4f958004445bf492bfed22c3c5218a3",
+  "vendorSHA": "4391d7f2cf0325e3a3aa46482e0bbf9829cb8be0",
+  "started": 1796786144.431807,
+  "driver_pid": 52581,
+  "managed_plan": {
+    "workspace": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/source",
+    "workspace_lock_key": "c06b1d98f28ce8b3db7ce77d.workspace.lock",
+    "project": "Notebook",
+    "profile": "ios-simulator-debug-xcode27.2-f19b6fc7-b",
+    "job_key": "4b6f3e3b5229904b8f3fad05",
+    "package_key": "4f5b9df7b1cd710cc2c62dba",
+    "derived": "/Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05",
+    "sources": "/Users/m1/caches/managed/sources/4b6f3e3b5229904b8f3fad05",
+    "packages": "/Users/m1/caches/managed/packages/4f5b9df7b1cd710cc2c62dba"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/source",
+        "--project",
+        "Notebook",
+        "--profile",
+        "ios-simulator-debug-xcode27.2-f19b6fc7-b",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "--need-gib",
+        "8",
+        "--margin-gib",
+        "4",
+        "--",
+        "-project",
+        "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/source/Notebook.xcodeproj",
+        "-scheme",
+        "Notebook",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-onlyUsePackageVersionsFromResolvedFile",
+        "-skipPackageUpdates",
+        "-jobs",
+        "2",
+        "-resultBundlePath",
+        "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/evidence/build-03-80630aa1/Notebook-Signed-80630aa1.xcresult",
+        "-showBuildTimingSummary",
+        "build"
+      ],
+      "started": 1796786144.4355252,
+      "deadline_seconds": 1800,
+      "log": "/Users/m1/builds/notebook-recovery-ios-f19b6fc7/evidence/build-03-80630aa1/build.log",
+      "pid": 52656,
+      "process_group": 52656,
+      "exit_code": 0,
+      "finished": 1796786302.366324,
+      "log_sha256": "8112c18991e41234d258f3986ae16b9680d9b280adc878671c522b5bd383cd07"
+    }
+  ],
+  "prior_resolver_sourceSHA": "0aec7c4e9656e2a9393de6df77b0bdc9903b493a",
+  "scope": "Normal simulator-signed compilation and generated scene-manifest proof; no app install/launch, distribution signing, upload or feature activation",
+  "raw_build_exit": 0,
+  "compiler_errors": [],
+  "compiler_error_count": 0,
+  "source_changes": [],
+  "lock_sha256_after": "eaff266c5d9f37a388e8923c22011a2f990285eb0845957d2785f462e3c32a4c",
+  "product": {
+    "app": "/Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05/Build/Products/Debug-iphonesimulator/Notebook.app",
+    "executable_sha256": "12627169df58dce631ab3bf5492a5b3b3aad40ee7bc36ea9f471c6efdbf9489a",
+    "info_plist_sha256": "bc3f3bbfc71c6e2ca1bee499f11c51c71d90c9f2e8cadb86e4ee6bbd66d94821",
+    "architectures": "arm64",
+    "bundle_id": "com.davidpovarsky.NotebookHebrew",
+    "version": "1.5.2",
+    "build": "2026120702",
+    "scene_manifest": {
+      "UIApplicationSupportsMultipleScenes": false
+    },
+    "root_supports_multiple_scenes": null,
+    "minimum_os": "27.0"
+  },
+  "extensions": [
+    {
+      "path": "/Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookQuickLook.appex",
+      "bundle_id": "com.davidpovarsky.NotebookHebrew.QuickLook",
+      "info_sha256": "26f1fe253b876d38b5b2ec7be21cace6d88afc75b77980f559a0d9839ff56d22",
+      "extension_point": "com.apple.quicklook.preview"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookShare.appex",
+      "bundle_id": "com.davidpovarsky.NotebookHebrew.Share",
+      "info_sha256": "be4913461836e5cb7fdceff5279d08000d1d46628b19450c85405c780bec653e",
+      "extension_point": "com.apple.share-services"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookThumbnail.appex",
+      "bundle_id": "com.davidpovarsky.NotebookHebrew.Thumbnail",
+      "info_sha256": "4fd272ff13128863ef1a111c2aacbe949cee9f3e4319ff5af0e3e3b89540563d",
+      "extension_point": "com.apple.quicklook.thumbnail"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/4b6f3e3b5229904b8f3fad05/Build/Products/Debug-iphonesimulator/Notebook.app/PlugIns/NotebookWidgets.appex",
+      "bundle_id": "com.davidpovarsky.NotebookHebrew.Widgets",
+      "info_sha256": "e050eb3af172d88b598653730faffd7f3560fb63e71537bf42c7ca5b59857162",
+      "extension_point": "com.apple.widgetkit-extension"
+    }
+  ],
+  "actualSceneSupportsMultiple": false,
+  "appAndFourExtensionsStrictSignatures": "PASS",
+  "deepSignature": "PASS",
+  "signedBundleFiles": 458,
+  "sourceChangesAfterSignatures": [],
+  "recordedDependencies": 27,
+  "originalGeneratedAppIntents": "PASS",
+  "embeddedNotebookKitStrictSignature": "PASS",
+  "finished": 1796786307.630246,
+  "free_after": 12164521984
+}

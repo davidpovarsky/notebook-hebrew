@@ -1,0 +1,533 @@
+import SwiftUI
+import Observation
+#if os(macOS)
+import AppKit
+#else
+import UIKit
+#endif
+
+public typealias NotebookEmbeddedContentChangeHandler = @MainActor (Data, String) throws -> Void
+public typealias NotebookEmbeddedContentFactory = @MainActor (
+    NotebookEmbeddedContent, @escaping NotebookEmbeddedContentChangeHandler
+) throws -> NotebookEmbeddedContentPresentation
+
+/// The host supplies only original renderer UI and lifecycle operations. It receives no file,
+/// credential, other-note or network authority from Notebook's embedded editor seam.
+@MainActor
+public final class NotebookEmbeddedContentPresentation {
+    public let view: AnyView
+    let commitPendingChanges: @MainActor () async throws -> Void
+    let replaceDocument: @MainActor (Data) throws -> Void
+    let revoke: @MainActor () -> Void
+    let hasPendingChanges: @MainActor () -> Bool
+
+    public init(view: AnyView,
+                commitPendingChanges: @escaping @MainActor () async throws -> Void,
+                replaceDocument: @escaping @MainActor (Data) throws -> Void,
+                revoke: @escaping @MainActor () -> Void,
+                hasPendingChanges: @escaping @MainActor () -> Bool = { false }) {
+        self.view = view
+        self.commitPendingChanges = commitPendingChanges
+        self.replaceDocument = replaceDocument
+        self.revoke = revoke
+        self.hasPendingChanges = hasPendingChanges
+    }
+}
+
+@MainActor
+final class NotebookEmbeddedContentBinding {
+    weak var document: NoteDocument?
+    let generation: Int
+    let allowedAppIDs: Set<String>
+    let factory: NotebookEmbeddedContentFactory
+    var mounts: [UUID: NotebookEmbeddedContentMount] = [:]
+    var isFlushing = false
+    var staged: [UUID: NotebookEmbeddedContentCommit] = [:]
+
+    init(document: NoteDocument, generation: Int, allowedAppIDs: Set<String>,
+         factory: @escaping NotebookEmbeddedContentFactory) {
+        self.document = document
+        self.generation = generation
+        self.allowedAppIDs = allowedAppIDs
+        self.factory = factory
+    }
+}
+
+@MainActor @Observable
+final class NotebookEmbeddedContentSession {
+    var content: NotebookEmbeddedContent
+    var active = false
+    var error: String?
+    var busy = false
+    var fullScreen = false
+    @ObservationIgnored weak var editor: EditorController?
+    @ObservationIgnored var presentation: NotebookEmbeddedContentPresentation?
+    @ObservationIgnored var applyingRendererChange = false
+    @ObservationIgnored var rendererGeneration = UUID()
+
+    init(content: NotebookEmbeddedContent, editor: EditorController) {
+        self.content = content
+        self.editor = editor
+    }
+
+    func activate() {
+        do {
+            guard let editor else { throw NotebookEmbeddedContentError.closed }
+            try editor.activateEmbeddedContent(self)
+            error = nil
+        } catch {
+            self.error = String(localized: "This mini app could not be opened.", bundle: .module)
+        }
+    }
+
+    func expand() {
+        guard !busy else { return }
+        busy = true
+        Task { @MainActor in
+            defer { busy = false }
+            do {
+                guard let editor else { throw NotebookEmbeddedContentError.closed }
+                try await editor.flushEmbeddedContent()
+                // One mounted renderer for this instance. Move only after its original input ACK
+                // and native persistence receipt, then recreate from that authoritative snapshot.
+                presentation?.revoke()
+                presentation = nil
+                active = false
+                try editor.activateEmbeddedContent(self)
+                fullScreen = true
+            } catch {
+                self.error = String(localized: "Your changes could not be saved. Keep this mini app open and try again.", bundle: .module)
+            }
+        }
+    }
+
+    func returnToNote() {
+        guard !busy else { return }
+        busy = true
+        Task { @MainActor in
+            defer { busy = false }
+            do {
+                guard let editor else { throw NotebookEmbeddedContentError.closed }
+                try await editor.flushEmbeddedContent()
+                presentation?.revoke()
+                presentation = nil
+                active = false
+                fullScreen = false
+                try editor.activateEmbeddedContent(self)
+                error = nil
+            } catch {
+                self.error = String(localized: "Your changes could not be saved. Keep this mini app open and try again.", bundle: .module)
+            }
+        }
+    }
+
+    func retire() {
+        presentation?.revoke()
+        presentation = nil
+        active = false
+        fullScreen = false
+        editor = nil
+    }
+}
+
+@MainActor
+private struct NotebookInlineContentView: View {
+    @Bindable var session: NotebookEmbeddedContentSession
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label(session.content.reference.title, systemImage: "square.stack.3d.up")
+                    .font(.headline)
+                Spacer(minLength: 8)
+                if session.active {
+                    Button(action: session.expand) {
+                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                    }
+                    .accessibilityLabel(String(localized: "Open mini app full screen", bundle: .module))
+                    .disabled(session.busy)
+                }
+            }
+            if session.active, !session.fullScreen, let presentation = session.presentation {
+                ScrollView { presentation.view.frame(maxWidth: .infinity, alignment: .leading) }
+            } else {
+                Text(session.content.reference.fallbackSummary)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                if !session.fullScreen {
+                    Button(String(localized: "Open mini app", bundle: .module), action: session.activate)
+                        .buttonStyle(.bordered)
+                }
+            }
+            if let error = session.error {
+                Text(error).font(.caption).foregroundStyle(.red)
+                    .accessibilityAddTraits(.updatesFrequently)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(.background, in: RoundedRectangle(cornerRadius: 10))
+        .overlay(RoundedRectangle(cornerRadius: 10).stroke(.secondary.opacity(0.25)))
+        .sheet(isPresented: $session.fullScreen) {
+            NavigationStack {
+                ScrollView {
+                    if let presentation = session.presentation {
+                        presentation.view.frame(maxWidth: .infinity, alignment: .leading).padding()
+                    }
+                    if let error = session.error {
+                        Text(error).foregroundStyle(.red).padding()
+                    }
+                }
+                .navigationTitle(session.content.reference.title)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(String(localized: "Done", bundle: .module), action: session.returnToNote)
+                            .disabled(session.busy)
+                    }
+                }
+            }
+            .interactiveDismissDisabled(true)
+        }
+    }
+}
+
+@MainActor
+final class NotebookEmbeddedContentMount {
+    let session: NotebookEmbeddedContentSession
+    #if os(macOS)
+    let view: NSHostingView<AnyView>
+    #else
+    let controller: UIHostingController<AnyView>
+    var view: UIView { controller.view }
+    #endif
+
+    init(session: NotebookEmbeddedContentSession) {
+        self.session = session
+        let root = AnyView(NotebookInlineContentView(session: session))
+        #if os(macOS)
+        view = NSHostingView(rootView: root)
+        #else
+        controller = UIHostingController(rootView: root)
+        controller.view.backgroundColor = .clear
+        #endif
+    }
+
+    func attach(to editor: EditorController) {
+        #if os(iOS)
+        if controller.parent == nil {
+            var responder: UIResponder? = editor.textView
+            while let next = responder?.next {
+                if let parent = next as? UIViewController {
+                    parent.addChild(controller)
+                    editor.textView.addSubview(view)
+                    controller.didMove(toParent: parent)
+                    return
+                }
+                responder = next
+            }
+        }
+        #endif
+        if view.superview !== editor.textView { editor.textView.addSubview(view) }
+    }
+
+    func remove() {
+        session.retire()
+        #if os(iOS)
+        controller.willMove(toParent: nil)
+        #endif
+        view.removeFromSuperview()
+        #if os(iOS)
+        controller.removeFromParent()
+        #endif
+    }
+}
+
+extension EditorController {
+    /// Binds a loaded native note. Call after loading its text, and await closeEmbeddedContent
+    /// before navigation. A source marker alone never authorizes a renderer to run.
+    public func configureEmbeddedContent(document note: NoteDocument, allowedAppIDs: Set<String>,
+                                         factory: @escaping NotebookEmbeddedContentFactory) throws {
+        guard !isReadOnly, !isWaitingForText, note.isEmbeddedContentWritable,
+              Data(note.text.utf8) == Data(text.utf8) else { throw NotebookEmbeddedContentError.readOnly }
+        if let binding = embeddedContentBinding {
+            guard binding.document === note, binding.generation == loadCount else {
+                throw NotebookEmbeddedContentError.closed
+            }
+            // A live binding is not silently replaced by a new authority/factory.
+            return
+        }
+        embeddedContentBinding = NotebookEmbeddedContentBinding(document: note, generation: loadCount,
+                                                                allowedAppIDs: allowedAppIDs, factory: factory)
+        // A pending original input is a draft even before its serialized snapshot arrives.
+        // The weak binding makes retirement revoke this query without retaining another note.
+        let binding = embeddedContentBinding
+        note.hasPendingEmbeddedInput = { [weak self, weak binding] in
+            guard let self, let binding, self.embeddedContentBinding === binding,
+                  self.loadCount == binding.generation else { return false }
+            return self.hasPendingEmbeddedContentInput
+        }
+        updateEmbeddedContentViews()
+    }
+
+    public var hasPendingEmbeddedContentInput: Bool {
+        guard let binding = embeddedContentBinding, binding.generation == loadCount else { return false }
+        return binding.mounts.values.contains { $0.session.presentation?.hasPendingChanges() == true }
+    }
+
+    public var embeddedDocumentID: UUID? { embeddedContentScan.documentID }
+
+    /// Inserts an original validated document at the caret. The caller must use this documentID
+    /// when constructing the original Hanlin identity; insertion never rewrites opaque JSON.
+    public func insertEmbeddedContent(_ content: NotebookEmbeddedContent) throws -> NotebookEmbeddedContentCommit {
+        guard let binding = embeddedContentBinding, binding.generation == loadCount,
+              binding.document?.isEmbeddedContentWritable == true else { throw NotebookEmbeddedContentError.unconfigured }
+        guard !isReadOnly, !isWaitingForText else { throw NotebookEmbeddedContentError.readOnly }
+        guard binding.allowedAppIDs.contains(content.reference.appID) else { throw NotebookEmbeddedContentError.rendererUnavailable }
+        guard !embeddedContentScan.hasInvalidDocumentIdentity else { throw NotebookEmbeddedContentError.ambiguousDocumentIdentity }
+        if let id = embeddedContentScan.documentID, id != content.reference.documentID {
+            throw NotebookEmbeddedContentError.foreignDocument
+        }
+        guard embeddedContentScan.blocks.count < NotebookEmbeddedContent.maximumInstances else {
+            throw NotebookEmbeddedContentError.tooManyInstances
+        }
+        guard !embeddedContentScan.blocks.contains(where: { $0.content.reference.instanceID == content.reference.instanceID }) else {
+            throw NotebookEmbeddedContentError.duplicateInstance
+        }
+        // Refuse an unresolved invalid block rather than accepting a colliding/foreign identity.
+        guard embeddedContentScan.issues.isEmpty else { throw NotebookEmbeddedContentError.invalidMetadata }
+        let addition = try NotebookEmbeddedContentFormat.source(content, syntax: syntax)
+        let selectedLine = document.lineIndex(containing: min(selection.location, storage.length))
+        var anchor = document.lines[safe: selectedLine]?.range.location ?? 0
+        if let blockIndex = document.lines[safe: selectedLine]?.block {
+            let block = document.blocks[blockIndex]
+            if case .frontmatter = block.kind {
+                anchor = document.lines[block.lines.upperBound].fullRange.upperBound
+            } else {
+                anchor = block.range.location
+            }
+        }
+        var inserted = "\n" + addition + "\n\n"
+        if embeddedContentScan.documentID == nil {
+            inserted += NotebookEmbeddedContentFormat.documentMetadata(content.reference.documentID, syntax: syntax) + "\n\n"
+        }
+        // Whole-source restore uses original native Undo and keeps frontmatter and untouched paragraphs intact.
+        let next = nsText.replacingCharacters(in: NSRange(location: anchor, length: 0), with: inserted)
+        guard restore(text: next, actionName: String(localized: "Insert Mini App", bundle: .module)) else {
+            throw NotebookEmbeddedContentError.readOnly
+        }
+        let receipt = NotebookEmbeddedContentCommit(reference: content.reference, operationID: content.operationID)
+        binding.staged[content.reference.instanceID] = receipt
+        updateEmbeddedContentViews()
+        return receipt
+    }
+
+    /// An original renderer change only stages a native edit. This is NOT a durability ACK.
+    func stageEmbeddedContent(_ session: NotebookEmbeddedContentSession, payload: Data, summary: String) throws {
+        guard let binding = embeddedContentBinding, binding.generation == loadCount,
+              binding.mounts[session.content.reference.instanceID]?.session === session,
+              binding.document?.isEmbeddedContentDraftEditable == true, !isReadOnly else { throw NotebookEmbeddedContentError.closed }
+        if session.content.payload == payload,
+           session.content.reference.fallbackSummary.utf8.elementsEqual(summary.utf8) { return }
+        let updated = try NotebookEmbeddedContentFormat.replacing(in: text, expected: session.content.reference,
+                                                                  payload: payload, fallbackSummary: summary,
+                                                                  operationID: UUID(), syntax: syntax)
+        session.applyingRendererChange = true
+        defer { session.applyingRendererChange = false }
+        guard restore(text: updated.text, actionName: String(localized: "Edit Mini App", bundle: .module)) else {
+            throw NotebookEmbeddedContentError.readOnly
+        }
+        guard let authoritative = embeddedContentScan.blocks.first(where: {
+            $0.content.reference.instanceID == updated.commit.reference.instanceID
+        }) else { throw NotebookEmbeddedContentError.staleRevision }
+        session.content = authoritative.content
+        binding.staged[updated.commit.reference.instanceID] = updated.commit
+    }
+
+    /// Waits for the original renderer's input frontier, then the native note's coordinated atomic
+    /// write. A failed/held/conflicting save throws and keeps the view and staged source available.
+    public func flushEmbeddedContent() async throws {
+        guard let binding = embeddedContentBinding else { return }
+        guard binding.generation == loadCount, let note = binding.document else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        guard !binding.isFlushing else { throw NotebookEmbeddedContentError.notDurable }
+        binding.isFlushing = true
+        defer { binding.isFlushing = false }
+        try await drainEmbeddedContentInput(binding)
+        let receipts = Array(binding.staged.values)
+        try await note.persistEmbeddedContent(receipts, from: self, generation: binding.generation)
+        guard embeddedContentBinding === binding, loadCount == binding.generation else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        // Original input may arrive after its frontier ACK while native I/O is
+        // suspended. A saved older snapshot cannot authorize retiring that input.
+        guard !hasPendingEmbeddedContentInput else { throw NotebookEmbeddedContentError.notDurable }
+        for receipt in receipts where binding.staged[receipt.reference.instanceID] == receipt {
+            binding.staged.removeValue(forKey: receipt.reference.instanceID)
+        }
+    }
+
+    /// Joins the original input frontier into the existing native draft. This performs no
+    /// durable write and issues no receipt; conflict resolution may then use the original
+    /// Keep Both / Keep This / Use Other decision without discarding unacknowledged input.
+    public func drainEmbeddedContentInput() async throws {
+        guard let binding = embeddedContentBinding else { return }
+        guard binding.generation == loadCount, binding.document != nil else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        guard !binding.isFlushing else { throw NotebookEmbeddedContentError.notDurable }
+        binding.isFlushing = true
+        defer { binding.isFlushing = false }
+        try await drainEmbeddedContentInput(binding)
+    }
+
+    private func drainEmbeddedContentInput(_ binding: NotebookEmbeddedContentBinding) async throws {
+        let active = binding.mounts.values.map(\.session).filter(\.active)
+        for session in active {
+            try Task.checkCancellation()
+            try await session.presentation?.commitPendingChanges()
+            guard embeddedContentBinding === binding, loadCount == binding.generation,
+                  binding.mounts[session.content.reference.instanceID]?.session === session
+            else { throw NotebookEmbeddedContentError.closed }
+        }
+    }
+
+    public func closeEmbeddedContent() async throws {
+        try await flushEmbeddedContent()
+        retireEmbeddedContent()
+    }
+
+    /// Synchronous loading revokes old callbacks immediately. The host must await the public close
+    /// boundary first; revocation is never represented as a successful flush.
+    func retireEmbeddedContent() {
+        let binding = embeddedContentBinding
+        embeddedContentBinding = nil
+        if let binding {
+            for mount in binding.mounts.values { mount.remove() }
+        }
+    }
+
+    func activateEmbeddedContent(_ session: NotebookEmbeddedContentSession) throws {
+        guard let binding = embeddedContentBinding, binding.generation == loadCount,
+              binding.document?.isEmbeddedContentWritable == true, !isReadOnly,
+              binding.allowedAppIDs.contains(session.content.reference.appID),
+              binding.mounts[session.content.reference.instanceID]?.session === session
+        else { throw NotebookEmbeddedContentError.rendererUnavailable }
+        if session.active { return }
+        guard binding.mounts.values.filter({ $0.session.active }).count < 4 else {
+            throw NotebookEmbeddedContentError.rendererUnavailable
+        }
+        let generation = loadCount
+        let rendererGeneration = UUID()
+        session.rendererGeneration = rendererGeneration
+        let presentation = try binding.factory(session.content) { [weak self, weak session, weak binding] payload, summary in
+            guard let self, let session, let binding, self.embeddedContentBinding === binding,
+                  self.loadCount == generation, session.rendererGeneration == rendererGeneration
+            else { throw NotebookEmbeddedContentError.closed }
+            try self.stageEmbeddedContent(session, payload: payload, summary: summary)
+        }
+        // A synchronous host factory can itself close, reload or reconfigure the editor.
+        // Never attach its returned presentation to a session retired during that call.
+        guard embeddedContentBinding === binding, loadCount == generation,
+              session.rendererGeneration == rendererGeneration,
+              binding.mounts[session.content.reference.instanceID]?.session === session,
+              binding.document?.isEmbeddedContentWritable == true, !isReadOnly else {
+            presentation.revoke()
+            throw NotebookEmbeddedContentError.closed
+        }
+        session.presentation = presentation
+        session.active = true
+        if let block = embeddedContentScan.blocks.first(where: { $0.content.reference.instanceID == session.content.reference.instanceID }) {
+            objectNeedsLayout(block.range)
+        }
+        updateEmbeddedContentViews()
+    }
+
+    func embeddedContentHeight(for instanceID: UUID) -> CGFloat {
+        embeddedContentBinding?.mounts[instanceID]?.session.active == true ? 360 : 148
+    }
+
+    func refreshEmbeddedContent() {
+        embeddedContentScan = NotebookEmbeddedContentFormat.scan(nsText, document: document)
+        var map: [Int: NotebookEmbeddedContentBlock] = [:]
+        for block in embeddedContentScan.blocks {
+            for line in block.lines { map[line] = block }
+        }
+        embeddedContentByLine = map
+    }
+
+    func scheduleEmbeddedContentLayout() {
+        guard !embeddedContentLayoutScheduled else { return }
+        embeddedContentLayoutScheduled = true
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.embeddedContentLayoutScheduled = false
+            self.updateEmbeddedContentViews()
+        }
+    }
+
+    func updateEmbeddedContentViews() {
+        guard let binding = embeddedContentBinding, binding.generation == loadCount, !isLoading else { return }
+        let visible = Set(embeddedContentScan.blocks.map { $0.content.reference.instanceID })
+        var changedMounts = false
+        for (id, mount) in binding.mounts where !visible.contains(id) {
+            mount.remove()
+            changedMounts = true
+            binding.mounts[id] = nil
+            // Undo/remove discards the staged receipt for that deleted source, without deleting assets.
+            binding.staged[id] = nil
+        }
+        for block in embeddedContentScan.blocks where binding.allowedAppIDs.contains(block.content.reference.appID) {
+            let id = block.content.reference.instanceID
+            let mount: NotebookEmbeddedContentMount
+            if let existing = binding.mounts[id] {
+                mount = existing
+                if existing.session.content != block.content, !existing.session.applyingRendererChange {
+                    do {
+                        let wasActive = existing.session.active
+                        // Let the original controller invalidate its pending frontier, then rotate
+                        // the host callback generation so a late pre-Undo event cannot write back.
+                        try existing.session.presentation?.replaceDocument(block.content.payload)
+                        existing.session.rendererGeneration = UUID()
+                        existing.session.presentation?.revoke()
+                        existing.session.presentation = nil
+                        existing.session.active = false
+                        existing.session.content = block.content
+                        binding.staged[id] = .init(reference: block.content.reference, operationID: block.content.operationID)
+                        if wasActive { try activateEmbeddedContent(existing.session) }
+                    } catch {
+                        existing.session.error = String(localized: "This mini app could not be updated.", bundle: .module)
+                        existing.session.presentation?.revoke()
+                        existing.session.presentation = nil
+                        existing.session.active = false
+                    }
+                }
+            } else {
+                mount = NotebookEmbeddedContentMount(session: .init(content: block.content, editor: self))
+                binding.mounts[id] = mount
+                changedMounts = true
+            }
+            layoutManager.ensureLayout(forCharacterRange: NSRange(location: 0, length: min(storage.length, block.range.location + 1)))
+            guard let rect = layoutManager.blockObjectRect(at: block.range.location, origin: textOrigin) else { continue }
+            mount.attach(to: self)
+            mount.view.frame = rect
+        }
+        #if os(iOS)
+        if changedMounts { textView.reader.invalidate() }
+        #else
+        _ = changedMounts
+        #endif
+    }
+
+    func embeddedContentContains(_ point: CGPoint) -> Bool {
+        embeddedContentBinding?.mounts.values.contains(where: { $0.view.frame.contains(point) }) ?? false
+    }
+
+    #if os(iOS)
+    func embeddedContentView(at location: Int) -> UIView? {
+        guard let block = embeddedContentScan.blocks.first(where: { $0.range.location == location }) else { return nil }
+        return embeddedContentBinding?.mounts[block.content.reference.instanceID]?.view
+    }
+    #endif
+}
