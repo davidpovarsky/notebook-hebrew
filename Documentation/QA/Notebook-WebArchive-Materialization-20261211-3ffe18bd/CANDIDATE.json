@@ -1,0 +1,69 @@
+{
+  "schema": "notebook-webarchive-carrier-source-proposal-v1",
+  "sourceOnly": true,
+  "executableWorkflow": false,
+  "compiled": false,
+  "installed": false,
+  "nativeVerified": false,
+  "baselineGraphSHA256": "e02ab29522da9a658f0c2565c1fcc9fbd8a4b81ebd07236c10edcc2fd364f410",
+  "compilerSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "baselineActionCount": 175,
+  "proposedActionCount": 177,
+  "insertBetweenOriginalIndices": [
+    161,
+    163
+  ],
+  "encode": {
+    "identifier": "is.workflow.actions.base64encode",
+    "parameters": {
+      "WFEncodeMode": "Encode",
+      "WFBase64LineBreakMode": "None",
+      "input": "Encode"
+    },
+    "WFInput": "Direct attachment to existing producer 9A0E5762-597E-5C80-A032-D7E490A1FC6B",
+    "newUUID": null
+  },
+  "decode": {
+    "identifier": "is.workflow.actions.base64encode",
+    "parameters": {
+      "WFEncodeMode": "Decode"
+    },
+    "WFInput": "Direct attachment to the newly authored Encode result",
+    "newUUID": null
+  },
+  "existingDelta": {
+    "actionIndex": 163,
+    "onlyField": "WFWorkflowActionParameters.WFInput",
+    "newValue": "Direct ActionOutput attachment to the newly authored Decode result"
+  },
+  "preserve": [
+    "All 175 original UUIDs",
+    "Original 161 converter and 162 reserved filename",
+    "Original 163 identity and filename parameters",
+    "Original 164 append",
+    "Original heartbeat actions",
+    "Original 169 files-array carrier and payload",
+    "SDK fences and acceptance",
+    "Session, claim and ledger until a separately authorized original fenced operation",
+    "Shipping Sync172 and Resume4"
+  ],
+  "outputQualification": "Decode is AnyContent/public.data; durable file lifetime and AppIntent INFile decode are not established by source.",
+  "explicitPersistenceAlternative": {
+    "identifier": "is.workflow.actions.documentpicker.save",
+    "parameters": {
+      "WFAskWhereToSave": false,
+      "WFSaveFileOverwrite": false
+    },
+    "WFInput": "Direct named-original-binary reference",
+    "WFFileDestinationPath": "Exact unchanged reserved basename as a relative path in an already authorized available folder",
+    "WFFolder": "Existing runtime default Shortcuts folder or already authorized folder reference; no fabricated bookmark",
+    "consumer": "Saved File action output, not the old temporary reference",
+    "preconditions": [
+      "Exact target absent; no overwrite",
+      "Default/provider available and authorized",
+      "Preserve exact reserved basename",
+      "Preserve the real ACK and ledger contract"
+    ],
+    "nativeKnownFailure": "Retained Save61 attempt03 native WFFileRepresentation assertion; not a proven workaround."
+  }
+}
