@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-11T05:07:33.551459+00:00",
+  "phase": "resolve",
+  "identity": {
+    "pid": 35737,
+    "ppid": 35694,
+    "pgid": 35737,
+    "birth": [
+      1796965653,
+      549945
+    ]
+  },
+  "runnerPID": 35694,
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source",
+    "--project",
+    "NotebookEditorSDK",
+    "--profile",
+    "ios27-Debug-EditorSDKUIKit2-5d1c1ec6",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source/Packages/NotebookKit/Package.resolved",
+    "--need-gib",
+    "0.5",
+    "--margin-gib",
+    "6.1875",
+    "--",
+    "/usr/bin/xcodebuild",
+    "-resolvePackageDependencies",
+    "-project",
+    "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj",
+    "-scheme",
+    "NotebookEditorSDKNativeHost",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates"
+  ],
+  "timeoutSeconds": 240
+}

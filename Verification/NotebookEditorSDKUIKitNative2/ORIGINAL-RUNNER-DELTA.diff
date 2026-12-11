@@ -1,0 +1,286 @@
+--- original-Workspace11-runner174fe3e1
++++ original-SDKUIKit2-bindings
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+-"""Original Workspace UIKit host, final-source graph/build/test handoff.
+-
+-Only root dispatches this operational helper. It contains no app runtime or
++"""Original Notebook SDK UIKit host, exact-source graph/build/test handoff.
++
++Only the root-delegated Notebook editor owner dispatches this operational helper. It contains no app runtime or
+ replacement tests. The historical iOS6 receipts stay immutable and separate.
+ """
+ from pathlib import Path
+@@ -24,26 +24,26 @@
+ import time
+ import traceback
+ 
+-ROOT = Path('/Users/m1/builds/notebook-torah-final-010da439')
+-CONTROL = ROOT / 'native-workspace11'
+-SOURCE_SHA = '0e9d25695cf784a193430e249d9b6714ce7d616c'
+-PROVIDER_SHA = 'b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599'
+-MANIFEST_SHA = 'bd5beedc0fdcec5838067778e26f0eedc772c0ff72ad44ca6c4ba1748da646e0'
+-LOCK_SHA = 'b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189'
+-EXPECTED_SHA = '8c0e5cb7ff929b5f2ca40c74e6ba7a86f95614dd531c38f0c61e98757f8635c8'
+-ROOT_AGENT = 'agent-0e80c0871bea4a80bdf397acc3a9c03c'
+-PROFILE = 'ios27-Debug-TorahWorkspace11-Final-010da439'
+-PACKAGE_KEY = '531d350288f23d256d9f2e49'
+-WORKSPACE_LOCK_KEY = 'd23e592e545e6b56021efaf3.workspace.lock'
++ROOT = Path('/Users/m1/builds/notebook-editor-uikit-5d1c1ec6')
++CONTROL = ROOT / 'native-uikit2'
++SOURCE_SHA = '154bdf102ab878ee8d76ac4b405a958143fb06df'
++PROVIDER_SHA = None  # This SDK-only target has no external managed-provider dependency.
++MANIFEST_SHA = '65070d0d8ed2ff54601de8efd8193e474d2b35452fe7d847ff02785fb3950a29'
++LOCK_SHA = '35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660'
++EXPECTED_SHA = '82ace34c8edf316ef85d5b43d657d6fe3a6d01fbfb00d64faaf50a6678ef9e9c'
++ROOT_AGENT = 'agent-be124d18093f4c47ba0bcb1781de807a'
++PROFILE = 'ios27-Debug-EditorSDKUIKit2-5d1c1ec6'
++PACKAGE_KEY = 'e4c21eb7ee12213e52f381db'
++WORKSPACE_LOCK_KEY = 'f7bdb7b3b59d19a81d4d1cfe.workspace.lock'
+ HELPER = '/Users/m1/.local/bin/mac-storage'
+ PHASE = None
+ EV = None
+ MANIFEST = None
+-BASELINE = ROOT / 'source/Packages/NotebookTorahIntegration/Package.resolved'
+-PROJECT = ROOT / 'source/Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj'
++BASELINE = ROOT / 'source/Packages/NotebookKit/Package.resolved'
++PROJECT = ROOT / 'source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj'
+ PROJECT_LOCK = PROJECT / 'project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+-TEST_TARGET = 'NotebookTorahNativeTests'
+-TEST_CLASS = 'NotebookWorkspaceTorahOwnershipTests'
++TEST_TARGET = 'NotebookEditorSDKNativeTests'
++TEST_CLASS = 'EditorSDKUIKitHostIdentityTests'
+ 
+ 
+ def utc():
+@@ -75,7 +75,7 @@
+     for row in manifest['files']:
+         rel = Path(row['path'])
+         assert not rel.is_absolute() and '..' not in rel.parts
+-        assert rel.parts[0] in {'source', 'original-b849'}
++        assert rel.parts[0] == 'source'
+         path = root / rel
+         item = {'path': row['path'], 'expectedGitMode': row['gitMode']}
+         try:
+@@ -109,7 +109,7 @@
+     folder = Path(plan['packages']) / 'repositories'
+     assert folder.is_dir() and not folder.is_symlink()
+     by_location = {location_key(pin['location']): name for name, pin in pins.items()}
+-    assert len(by_location) == 7
++    assert len(by_location) == 4
+     found = {}
+     for repo in sorted(folder.iterdir()):
+         if not repo.is_dir():
+@@ -257,7 +257,7 @@
+ 
+ def capacity(forecast, env):
+     assert forecast['rootAgentID'] == ROOT_AGENT
+-    assert forecast['phase'] == 'workspace11-' + PHASE
++    assert forecast['phase'] == 'uikit2-' + PHASE
+     assert forecast['workspaceOwnershipConfirmed'] is True and forecast['packageCacheLaneOwnershipConfirmed'] is True
+     assert isinstance(forecast['ownershipEvidence'], str) and forecast['ownershipEvidence'].strip()
+     assert 0 <= time.time() - forecast['observedAtEpoch'] < 180
+@@ -284,45 +284,41 @@
+ 
+ 
+ def allocation():
+-    return ['--workspace', str(ROOT / 'source'), '--project', 'NotebookTorahIntegration',
++    return ['--workspace', str(ROOT / 'source'), '--project', 'NotebookEditorSDK',
+             '--profile', PROFILE, '--dependency-file', str(BASELINE)]
+ 
+ 
+ def phase_path(phase, attempt):
+     assert phase in {'resolve', 'build', 'test'} and 1 <= attempt <= 99
+-    return ROOT / ('native-workspace11-%s-%02d' % (phase, attempt))
++    return ROOT / ('native-uikit2-%s-%02d' % (phase, attempt))
+ 
+ 
+ def original_environment():
+     env = os.environ.copy()
+     env['DEVELOPER_DIR'] = '/Applications/Xcode.app/Contents/Developer'
+-    env['NOTEBOOK_UNIFIED_DOCUMENTS_ROOT'] = str(ROOT / 'original-b849')
++    assert 'NOTEBOOK_UNIFIED_DOCUMENTS_ROOT' not in env
+     assert not any(key.startswith(('PINKHA_', 'OTZARIA_')) or key == 'TORAH_INSPECTOR_KIT_ROOT' for key in env)
+     assert 'GIT_CONFIG_COUNT' not in env
+-    # Exactly the three original graph-only submodule settings from iOS6.
+-    env['GIT_CONFIG_COUNT'] = '3'
+-    for index, name in enumerate(['Vendor/SefariaMobile/Upstream', 'Vendor/HanlinSDK', 'Vendor/NotebookEditorSDK']):
+-        env['GIT_CONFIG_KEY_' + str(index)] = 'submodule.' + name + '.update'
+-        env['GIT_CONFIG_VALUE_' + str(index)] = 'none'
++    # The original four-pin NotebookKit graph has no provider/vendor overrides.
+     return env
+ 
+ 
+ def verify_source():
+     assert sha(ROOT / 'SOURCE-MANIFEST.json') == MANIFEST_SHA
+     value = source_snapshot(ROOT, MANIFEST)
+-    assert value['entryCount'] == 600 and not value['mismatches'], value['mismatches']
++    assert value['entryCount'] == 445 and not value['mismatches'], value['mismatches']
+     assert sha(BASELINE) == sha(PROJECT_LOCK) == LOCK_SHA
+     return value
+ 
+ 
+ def expected_ledger():
+-    path = CONTROL / 'EXPECTED-WORKSPACE11.json'
++    path = CONTROL / 'EXPECTED-UIKIT2.json'
+     assert sha(path) == EXPECTED_SHA
+     expected = json.loads(path.read_text())
+-    assert expected['sourceSHA'] == SOURCE_SHA and expected['count'] == 11
++    assert expected['sourceSHA'] == SOURCE_SHA and expected['count'] == 2
+     names = expected['methods']
+-    assert len(names) == len(set(names)) == 11
+-    test_path = ROOT / 'source/Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift'
++    assert len(names) == len(set(names)) == 2
++    test_path = ROOT / 'source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift'
+     assert sha(test_path) == expected['testSourceSHA256']
+     declared = re.findall(r'^\s*func (test\w+)\(\)', test_path.read_text(), re.MULTILINE)
+     assert declared == names, 'Every final-source test must be in the exact ledger'
+@@ -334,7 +330,7 @@
+     path = CONTROL / 'STORAGE-PLAN.json'
+     plan = json.loads(path.read_text())
+     assert plan['workspace'] == str(ROOT / 'source')
+-    assert plan['project'] == 'NotebookTorahIntegration' and plan['profile'] == PROFILE
++    assert plan['project'] == 'NotebookEditorSDK' and plan['profile'] == PROFILE
+     assert plan['package_key'] == PACKAGE_KEY and plan['workspace_lock_key'] == WORKSPACE_LOCK_KEY
+     assert re.fullmatch(r'[0-9a-f]{24}', plan['job_key'])
+     assert plan['derived'] == '/Users/m1/caches/managed/derived/' + plan['job_key']
+@@ -368,12 +364,12 @@
+               '--margin-gib', str(margin), '--', '/usr/bin/xcodebuild']
+     if action == 'resolve':
+         return prefix + ['-resolvePackageDependencies', '-project', str(PROJECT),
+-                         '-scheme', 'NotebookTorahNativeHost', '-configuration', 'Debug',
++                         '-scheme', 'NotebookEditorSDKNativeHost', '-configuration', 'Debug',
+                          '-destination', 'generic/platform=iOS Simulator',
+                          '-disableAutomaticPackageResolution', '-onlyUsePackageVersionsFromResolvedFile',
+                          '-skipPackageUpdates']
+     assert action == 'build'
+-    return prefix + ['-project', str(PROJECT), '-scheme', 'NotebookTorahNativeHost',
++    return prefix + ['-project', str(PROJECT), '-scheme', 'NotebookEditorSDKNativeHost',
+                      '-configuration', 'Debug', '-destination', 'generic/platform=iOS Simulator',
+                      'ARCHS=arm64', '-jobs', '2', '-disableAutomaticPackageResolution',
+                      '-onlyUsePackageVersionsFromResolvedFile', '-skipPackageUpdates',
+@@ -400,9 +396,9 @@
+     signatures, artifacts = [], []
+     products = Path(plan['derived']) / 'Build/Products'
+     built = products / 'Debug-iphonesimulator'
+-    app = built / 'NotebookTorahNativeHost.app'
++    app = built / 'NotebookEditorSDKNativeHost.app'
+     framework = app / 'Frameworks/NotebookKit.framework'
+-    tests = list(app.rglob('NotebookTorahNativeTests.xctest'))
++    tests = list(app.rglob('NotebookEditorSDKNativeTests.xctest'))
+     assert app.is_dir() and framework.is_dir() and len(tests) == 1
+     for item in [app, framework, tests[0]]:
+         command = ['/usr/bin/codesign', '--verify', '--strict', '--verbose=3', str(item)]
+@@ -467,7 +463,7 @@
+ def case_method(identifier):
+     assert isinstance(identifier, str)
+     value = identifier.removesuffix('()')
+-    match = re.fullmatch(r'(?:(?:NotebookTorahNativeTests[./])?NotebookWorkspaceTorahOwnershipTests/)(test\w+)', value)
++    match = re.fullmatch(r'(?:(?:NotebookEditorSDKNativeTests[./])?EditorSDKUIKitHostIdentityTests/)(test\w+)', value)
+     if not match:
+         raise ValueError('Unknown or foreign XCTest identity: ' + value)
+     return match.group(1)
+@@ -476,10 +472,10 @@
+ def qualify_xcresult(summary, tree, log_text, methods):
+     """Fail closed on unfamiliar schema; preserve raw output for readback."""
+     expected = Counter(methods)
+-    assert len(expected) == len(methods) == 11 and all(count == 1 for count in expected.values())
+-    assert summary['passedTests'] == 11 and summary['failedTests'] == summary['skippedTests'] == 0
++    assert len(expected) == len(methods) == 2 and all(count == 1 for count in expected.values())
++    assert summary['passedTests'] == 2 and summary['failedTests'] == summary['skippedTests'] == 0
+     if 'totalTestCount' in summary:
+-        assert summary['totalTestCount'] == 11
++        assert summary['totalTestCount'] == 2
+     cases = []
+     def walk(node):
+         if isinstance(node, dict):
+@@ -513,7 +509,7 @@
+         else:
+             rejected.append({'method': method, 'outcome': outcome})
+     assert not rejected and Counter(started) == expected and Counter(passed) == expected
+-    return {'exactCaseCount': 11, 'cases': cases, 'startedExactlyOnce': True,
++    return {'exactCaseCount': 2, 'cases': cases, 'startedExactlyOnce': True,
+             'passedExactlyOnce': True, 'skipped': 0, 'unexpectedCases': [],
+             'testCaseLines': observed_lines}
+ 
+@@ -521,7 +517,7 @@
+ def test_host_admission(plan, bft, bft_folder, env):
+     assert bft['frameworkResourcesVerified'] and bft['signatureCount'] == 4
+     app = Path(bft['app'])
+-    assert app == Path(plan['derived']) / 'Build/Products/Debug-iphonesimulator/NotebookTorahNativeHost.app'
++    assert app == Path(plan['derived']) / 'Build/Products/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app'
+     manifest_path = bft_folder / 'APP-BUNDLE-MANIFEST.json'
+     assert sha(manifest_path) == bft['appBundleManifestSHA256']
+     manifest = json.loads(manifest_path.read_text())
+@@ -542,7 +538,7 @@
+     assert expand(target['TestHostPath']) == app.resolve()
+     test_bundle = expand(target['TestBundlePath'])
+     assert test_bundle.is_dir() and test_bundle.is_relative_to(app.resolve())
+-    assert test_bundle.name == 'NotebookTorahNativeTests.xctest'
++    assert test_bundle.name == 'NotebookEditorSDKNativeTests.xctest'
+     assert not target.get('IsUITestBundle', False)
+     info = plistlib.loads((app / 'Info.plist').read_bytes())
+     assert (app / info['CFBundleExecutable']).is_file()
+@@ -602,7 +598,7 @@
+                    '-resultBundlePath', str(EV / 'Tests.xcresult')]
+         command += ['-only-testing:%s/%s/%s' % (TEST_TARGET, TEST_CLASS, name) for name in expected['methods']]
+         save('TEST-COMMAND.json', {'sourceSHA': SOURCE_SHA, 'command': command, 'exactInvocations': expected['invocations'],
+-                                   'expectedTests': 11, 'actualSceneGate': 'Original unchanged UIKit fixture assertions'})
++                                   'expectedTests': 2, 'actualSceneGate': 'Original unchanged UIKit fixture assertions'})
+         code, closure = run_owned(command, ROOT / 'source', env, 360, phase='test')
+         result.update(exitCode=code, ownTestPhaseClosure=closure)
+         for kind in ['summary', 'tests']:
+@@ -621,8 +617,8 @@
+             summary = json.loads((EV / 'XCRESULT-summary.json').read_text())
+             tree = json.loads((EV / 'XCRESULT-tests.json').read_text())
+             qualification = qualify_xcresult(summary, tree, text, expected['methods'])
+-            save('EXACT11-QUALIFICATION.json', qualification)
+-            result.update(status='NATIVE11_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE', qualification=qualification)
++            save('EXACT2-QUALIFICATION.json', qualification)
++            result.update(status='NATIVE2_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE', qualification=qualification)
+         elif result['executedCases'] > 0:
+             result['status'] = 'FAIL'
+     finally:
+@@ -658,7 +654,7 @@
+     args = parser.parse_args()
+     PHASE = args.phase
+     EV = phase_path(PHASE, args.attempt)
+-    assert Path(__file__).resolve() == CONTROL / 'run_workspace11.py'
++    assert Path(__file__).resolve() == CONTROL / 'run_uikit2.py'
+     assert EV.is_dir() and not (EV / 'RESULT.json').exists(), 'Root must stage a distinct immutable attempt'
+     lock = (ROOT / 'native-operation.lock').open('a')
+     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+@@ -668,7 +664,7 @@
+     env = original_environment()
+     plan = pins = None
+     def interrupted(number, frame):
+-        raise InterruptedError('Owned Workspace11 phase interrupted: ' + str(number))
++        raise InterruptedError('Owned UIKit2 phase interrupted: ' + str(number))
+     previous = {sig: signal.signal(sig, interrupted) for sig in (signal.SIGTERM, signal.SIGINT)}
+     try:
+         assert os.getuid() == 501 and metadata(['/bin/launchctl', 'managername'], env) == 'Aqua'
+@@ -682,13 +678,13 @@
+         assert sha(ROOT / 'SOURCE-MANIFEST.json') == MANIFEST_SHA
+         MANIFEST = json.loads((ROOT / 'SOURCE-MANIFEST.json').read_text())
+         assert MANIFEST['notebookSHA'] == SOURCE_SHA and MANIFEST['providerSHA'] == PROVIDER_SHA
+-        assert len(MANIFEST['files']) == len({entry['path'] for entry in MANIFEST['files']}) == 600
++        assert len(MANIFEST['files']) == len({entry['path'] for entry in MANIFEST['files']}) == 445
+         save('SOURCE-BEFORE.json', verify_source())
+         expected = expected_ledger()
+         save('EXPECTED-TESTS.json', expected)
+         rows = json.loads(BASELINE.read_text())['pins']
+         pins = {row['identity']: row for row in rows}
+-        assert len(rows) == len(pins) == 7
++        assert len(rows) == len(pins) == 4
+         save('ORIGINAL-PINS.json', {'lockSHA256': LOCK_SHA, 'pins': rows})
+         plan = read_plan(env)
+         save('CACHE-BEFORE.json', cache_snapshot(plan, pins, env))
+@@ -757,7 +753,7 @@
+             signal.signal(sig, handler)
+         lock.close()
+     return 0 if result['status'] in {'PASS_STRICT_GRAPH', 'PASS_BFT_SIGNATURES_RESOURCES',
+-                                    'NATIVE11_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE'} else 1
++                                    'NATIVE2_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE'} else 1
+ 
+ 
+ if __name__ == '__main__':
