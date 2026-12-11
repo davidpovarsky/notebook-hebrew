@@ -10,7 +10,7 @@ The actual three-note import is terminal at session6D04/epoch13/batch8/cursor3/c
 
 1. In the exact existing QA private library, one normal New Note toolbar action.
 2. Bind the actual sole newly created private file and focused Title. Type the chosen title, then Return through the editor's original commitTitle/leaveTitle path.
-3. Type the exact small English/Hebrew body into that new empty Note, then ordinary Save if used. No helper writes a note file or accesses the hidden app model.
+3. Type the exact small English/Hebrew body into that new empty Note, then one ordinary Cmd+S Save with its successful native input receipt required. No helper writes a note file or accesses the hidden app model.
 4. Open Settings and Advanced. Use the actual direction Picker to select Import and send queued changes. Other configuration stays exact.
 5. Close only the actual Settings window after Done. The front document must be the newly saved private note.
 6. File → Apple Notes → Create a copy in Apple Notes once. The app calls queueCopy, generates UUID().uuidString and saves/reads the selected document before original SDK enqueue.
