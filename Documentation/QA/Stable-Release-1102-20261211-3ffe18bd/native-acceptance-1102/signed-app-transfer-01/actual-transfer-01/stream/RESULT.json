@@ -1,0 +1,215 @@
+{
+  "outcome": "TRANSFER_VERIFIED",
+  "startedAtUTC": "2026-12-11T21:47:13.284662+00:00",
+  "controllerPID": 1453963,
+  "controllerPGID": 1453963,
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "packetSHA256": "cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a",
+  "packetBytes": 28562789,
+  "commands": [
+    {
+      "label": "remote-init",
+      "pid": 1453964,
+      "pgid": 1453964
+    },
+    {
+      "label": "binary-receiver",
+      "pid": 1453966,
+      "pgid": 1453966
+    },
+    {
+      "label": "binary-source",
+      "pid": 1453968,
+      "pgid": 1453968
+    },
+    {
+      "label": "remote-verify",
+      "pid": 1453974,
+      "pgid": 1453974
+    }
+  ],
+  "archiveResidentOnGCP": false,
+  "automaticRetry": false,
+  "appLaunches": 0,
+  "physicalClosure": "PENDING_ALL_HOSTS",
+  "remoteAdmission": {
+    "at": "2026-12-11T21:47:14.853133+00:00",
+    "controllerPID": 27264,
+    "commands": [
+      {
+        "pid": 27271,
+        "pgid": 27271,
+        "tool": "/usr/sbin/sysctl"
+      },
+      {
+        "pid": 27272,
+        "pgid": 27272,
+        "tool": "/usr/bin/memory_pressure"
+      }
+    ],
+    "freeBytes": 5432233984,
+    "freeMemoryPercent": 46,
+    "pressureLevel": "1",
+    "requiredDiskBytes": 5100273664,
+    "requiredRAMBytes": 4563402752,
+    "ownNewDiskBytes": 134217728,
+    "ownRAMBytes": 268435456,
+    "peerDiskBytes": 671088640,
+    "peerRAMBytes": 1610612736,
+    "osDiskBytes": 4294967296,
+    "osRAMBytes": 2684354560,
+    "scope": "Receive and verify immutable QA-only version copy; no launch/registration/signing/source/user-data changes."
+  },
+  "verification": {
+    "status": "TRANSFER_VERIFIED",
+    "at": "2026-12-11T21:47:24.720537+00:00",
+    "controllerPID": 27328,
+    "commands": [
+      {
+        "pid": 27335,
+        "pgid": 27335,
+        "tool": "/usr/sbin/sysctl"
+      },
+      {
+        "pid": 27338,
+        "pgid": 27338,
+        "tool": "/usr/bin/tar"
+      },
+      {
+        "pid": 27339,
+        "pgid": 27339,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27340,
+        "pgid": 27340,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27341,
+        "pgid": 27341,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27342,
+        "pgid": 27342,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27344,
+        "pgid": 27344,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27345,
+        "pgid": 27345,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27346,
+        "pgid": 27346,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27347,
+        "pgid": 27347,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27348,
+        "pgid": 27348,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27349,
+        "pgid": 27349,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27350,
+        "pgid": 27350,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27351,
+        "pgid": 27351,
+        "tool": "/usr/bin/codesign"
+      },
+      {
+        "pid": 27352,
+        "pgid": 27352,
+        "tool": "/usr/bin/codesign"
+      }
+    ],
+    "elapsedSeconds": 0.879728792,
+    "packageSHA256": "cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a",
+    "packageBytes": 28562789,
+    "appPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app",
+    "appMembers": 134,
+    "allAppMembersByteExact": true,
+    "identities": [
+      {
+        "path": "Notebook.app",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      },
+      {
+        "path": "Notebook.app/Contents/Frameworks/NotebookKit.framework",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      },
+      {
+        "path": "Notebook.app/Contents/PlugIns/NotebookQuickLook.appex",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      },
+      {
+        "path": "Notebook.app/Contents/PlugIns/NotebookShare.appex",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      },
+      {
+        "path": "Notebook.app/Contents/PlugIns/NotebookThumbnail.appex",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      },
+      {
+        "path": "Notebook.app/Contents/PlugIns/NotebookWidgets.appex",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      }
+    ],
+    "version": "1.5.2/2026121102",
+    "bundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "allocatedBytes": 108240896,
+    "freeBytesAfter": 5322227712,
+    "appLaunched": false,
+    "appRegistered": false,
+    "signingOrProfilesChanged": false,
+    "originalCopiesChanged": false
+  },
+  "readBytes": 28562789,
+  "sentBytes": 28562789,
+  "wireSHA256": "cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a",
+  "endedAtUTC": "2026-12-11T21:47:24.788028+00:00",
+  "elapsedSeconds": 11.503370312973857,
+  "localExitCodes": [
+    {
+      "pid": 1453964,
+      "exit": 0
+    },
+    {
+      "pid": 1453966,
+      "exit": 0
+    },
+    {
+      "pid": 1453968,
+      "exit": 0
+    },
+    {
+      "pid": 1453974,
+      "exit": 0
+    }
+  ],
+  "freeGCPBytes": 180846592
+}
