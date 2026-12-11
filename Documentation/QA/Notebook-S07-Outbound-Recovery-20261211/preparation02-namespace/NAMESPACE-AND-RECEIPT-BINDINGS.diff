@@ -1,0 +1,200 @@
+--- original01/RUNNER.py
++++ continuation02/RUNNER.py
+@@ -3,7 +3,7 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-s07-outbound-claim-recovery-01'
++E=B/'notes-evidence/qa-s07-outbound-claim-recovery-02'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+@@ -52,7 +52,7 @@
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-s07-outbound-claim-recovery-01' and admission['authorizedByRoot'] is True
++assert admission['phase']=='qa-s07-outbound-claim-recovery-02' and admission['authorizedByRoot'] is True
+ assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+--- original01/OBSERVE-OWN-UI.py
++++ continuation02/OBSERVE-OWN-UI.py
+@@ -1,7 +1,7 @@
+ # Existing trusted NativeAX/CG observation recipe, bound to one normal QA UI phase.
+ import pathlib,json,hashlib,datetime,time,os,subprocess,signal
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-outbound-claim-recovery-01',)
++assert E.name in ('qa-s07-outbound-claim-recovery-02',)
+ P=json.loads((E/'UI-PLAN.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ ad=json.loads((E/'PHASE-ADMISSION.json').read_text())
+ assert ad['phase']==E.name and ad['exclusiveNativeGUI'] is True and ad['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+--- original01/UI-INPUT.py
++++ continuation02/UI-INPUT.py
+@@ -2,7 +2,7 @@
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='1e86a0d3db0a64ca45ff0b7b52e9c9eaa6ed8feecef15c78db565a80d588f5fb'
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='d350123c63c95a07932b589e698a1942e32f06bf45a7f8f6cb47130dd7935199'
+ # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+--- original01/UI-CALL.py
++++ continuation02/UI-CALL.py
+@@ -1,11 +1,11 @@
+ # Finite trusted in-process call wrapper; records custody even if observation/input refuses.
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-outbound-claim-recovery-01',)
++assert E.name in ('qa-s07-outbound-claim-recovery-02',)
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'1e86a0d3db0a64ca45ff0b7b52e9c9eaa6ed8feecef15c78db565a80d588f5fb','UI-INPUT.py':'7a917f27a47892a7832b6b3eccc97136e2e40497b8666ee08de9a405c140ecc7'}
++expected={'OBSERVE-OWN-UI.py':'d350123c63c95a07932b589e698a1942e32f06bf45a7f8f6cb47130dd7935199','UI-INPUT.py':'18142ff59eda696742c25ca814bd04c8eacae3f6d2d2c17990f5d3748100e64e'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- original01/COMPLETE-UI.py
++++ continuation02/COMPLETE-UI.py
+@@ -1,6 +1,6 @@
+ # Existing UI-DONE completion pattern, with positive original-outbox qualification.
+ import pathlib,json,hashlib,datetime,os,subprocess,signal,time
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02')
+ P=json.loads((E/'UI-PLAN.json').read_text());A=json.loads((E/'PHASE-ADMISSION.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ assert hashlib.sha256((E/'UI-PLAN.json').read_bytes()).hexdigest()==A['planSHA256']
+ deadline=datetime.datetime.fromisoformat(R['deadlineUTC'])
+--- original01/PHYSICAL-AND-LOCKED-RECOVERY.py
++++ continuation02/PHYSICAL-AND-LOCKED-RECOVERY.py
+@@ -1,5 +1,5 @@
+ import pathlib,json,hashlib,os,subprocess,time,datetime,fcntl,plistlib
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02')
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def save(n,v):
+  p=E/n;b=(json.dumps(v,indent=2,ensure_ascii=False)+'\n').encode()
+--- original01/UI-PLAN.json
++++ continuation02/UI-PLAN.json
+@@ -106,11 +106,11 @@
+     "No replay or automatic next consumer; released operation remains non-undoable because unclaimedOutboxIDs stays empty."
+   ],
+   "noAutomaticSuccessor": true,
+-  "phase": "qa-s07-outbound-claim-recovery-01",
+-  "runnerSHA256": "020312b24db87e60f6cf60f71039c09673096c68a6eb54261af15e731482a42a",
++  "phase": "qa-s07-outbound-claim-recovery-02",
++  "runnerSHA256": "7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd",
+   "runner": {
+-    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation/RUNNER.py",
+-    "sha256": "020312b24db87e60f6cf60f71039c09673096c68a6eb54261af15e731482a42a",
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-preparation/RUNNER.py",
++    "sha256": "7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd",
+     "bytes": 13428
+   },
+   "newNote": {
+@@ -135,9 +135,9 @@
+   "maximumNewNote": 0,
+   "maximumQueueCopy": 0,
+   "maximumDirectionBothSelection": 0,
+-  "inputSHA256": "7a917f27a47892a7832b6b3eccc97136e2e40497b8666ee08de9a405c140ecc7",
+-  "wrapperSHA256": "bf2756b5ddcba14d9652b55b7d9c4d54580c7c8ee99b5b54cd0c1f5cd553d73c",
+-  "observerSHA256": "1e86a0d3db0a64ca45ff0b7b52e9c9eaa6ed8feecef15c78db565a80d588f5fb",
++  "inputSHA256": "18142ff59eda696742c25ca814bd04c8eacae3f6d2d2c17990f5d3748100e64e",
++  "wrapperSHA256": "8f28c619ed27193d44ea430657dce3cf015ea3e9b343b0f398030f2fe3597b6e",
++  "observerSHA256": "d350123c63c95a07932b589e698a1942e32f06bf45a7f8f6cb47130dd7935199",
+   "persistenceRequirement": {
+     "minimumSecondsBetweenSavedFileReads": 0.6,
+     "noDirectFileOrModelWrite": true,
+@@ -191,7 +191,15 @@
+       "RUN-RESULT.json": "47dcb3e5dbc69d12923d84915f1d2cba231ec450036f66b2e3288ae3e3e55f4a",
+       "SOURCE-SCOPE-AFTER.json": "b455127bd066297d0a85f28819ba5cdea55d4754cf8cfada01f2d4dc1fcb956f",
+       "OWNED-NATIVE-LIFECYCLE-01.json": "3443500626282bd392375f3590df00412bd8ea02507338ae0151b9b1aa36bcfa",
+-      "OWNED-NATIVE-LIFECYCLE-01-SELECTION.json": "273e750e233a8a7b137e386e49d05aaf9afa24d72e00bebb7e59456f39a5f22f"
++      "OWNED-NATIVE-LIFECYCLE-01-SELECTION.json": "273e750e233a8a7b137e386e49d05aaf9afa24d72e00bebb7e59456f39a5f22f",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHYSICAL-CLOSURE.json": "656ac558d919c0626f91e4553d9c12ad5619645932275ddd6b41dcc9ad6e7249",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHYSICAL-NOTIFICATION-OBSERVERS-SUPPLEMENT.json": "9df6161cd7e5a482afef2047143e6a709d4ce2c8878f25f0d116da3bc9d5f05b",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/LOCKED-OUTGOING-RECOVERY.json": "a11c9c079a8550fd75f419589bab3f67027c87fad3bebca72c15749e8c970c64",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHASE-RESULT.json": "df6f64acf5a993db59dc297aaae8d00c48b58be05da169968be51e6c95aa80e1",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/RESULT.json": "0938b7e8bb77b3ad96915460052943cd8f34f4a9e0ed5376b896b2e6b1246a54",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/PHYSICAL-CLOSURE.json": "f664d2fa40e8175f991d964a99d6b23ec9f5e773c6a966df5264fa0df34a246f",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/LOCKED-AFTER-PHYSICAL.json": "4b9016561008254ad15cba230831119004c21e06d32ebf7e420e420e5fc04a5d",
++      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/AFTER-AX.json": "9e8f7ad776d303b1d910007a26ff8521f0f0e300e646356694ad815a538204c1"
+     },
+     "actualTerminal": "Only pendingChanges completed; Find Notes25 smart prompt cancelled with error, native completion18:19:13.888694UTC; no Create47/ACK53. Original runner postflight zero same-Name-contains candidates18:19:15.726562UTC. Later additional metadata query timed out, not promoted.",
+     "allNewWorkflowAndClaimActionsForbidden": true
+@@ -202,12 +210,41 @@
+     "core": "352de45ef28ba1add98841fddc96bacd6575caf8baf0a9493324963eed659086",
+     "bridge": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5"
+   },
+-  "bindingOnly": false,
+-  "sourceChangeScope": "Original S07 UI controller/state/target/completion adaptation to one supported outgoing claim recovery; no product, Shortcut or SDK source change.",
++  "bindingOnly": true,
++  "sourceChangeScope": "Namespace/hash bindings and actual prior closure/cancellation receipt prerequisites only. Existing functions, original300/270/30 and16/24/48, target semantics and state transition unchanged.",
+   "immediateControllerSource": {
+     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/RUNNER.py",
+     "sha256": "3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0"
+   },
+-  "completionSHA256": "39bcb3ccff011b739bd1449024dcb560c49da87e4a57db00382f6eda7d2d4beb",
+-  "physicalSHA256": "3c43712c1acdde8a116975c07713523e0d032d71186de57ebac958373bde0529"
++  "completionSHA256": "aaf0eab2795c806ed40ea116c9438ac91adb354cf21c5ed687941acaa0bdffde",
++  "physicalSHA256": "a24c00f779cf174331566387e7cb3ab30a2d06a3aa7e25868187202d1f13774f",
++  "previousAttempt": {
++    "phase": "qa-s07-outbound-claim-recovery-01",
++    "status": "PHASE_DEADLINE_BLOCKED_BEFORE_SETTINGS",
++    "requestCount": 0,
++    "confirmationCount": 0,
++    "capturedClaimUnchanged": true
++  },
++  "priorRequestCancellation": {
++    "phase": "qa-s07-ssh-notes-request-cancel-01",
++    "status": "OWN_REQUEST_CANCELLED",
++    "inputCount": 1,
++    "oldSSHWindow5933Gone": true,
++    "stateUnchanged": true,
++    "noAuthorizationForForeignAuthenticationDialog": true
++  },
++  "currentForeignWindowQualification": {
++    "observedOwner": "coreautha",
++    "observedPID": 80839,
++    "observedWindow": 5445,
++    "observedLayer": 1000,
++    "observedBounds": {
++      "X": 830,
++      "Y": 196,
++      "Width": 260,
++      "Height": 301
++    },
++    "readonlyReceiptSHA256": "3f6968da24d96bc7aa7eebe696dabb5a5e0fb30a4f4dad7107446df50c9eaabb",
++    "status": "UNRESOLVED_FOREIGN_AUTHENTICATION; no native entry while obstructing. Fresh root GUI qualification required; no input to this dialog."
++  }
+ }
+--- original01/STAGE-MAC1-FILES.py
++++ continuation02/STAGE-MAC1-FILES.py
+@@ -1,7 +1,7 @@
+ import pathlib,json,hashlib,base64,subprocess,shlex,os
+-P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01-preparation')
++P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-preparation')
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+-spec=[('RUNNER.py', 'RUNNER.py', '020312b24db87e60f6cf60f71039c09673096c68a6eb54261af15e731482a42a'), ('UI-PLAN.json', 'UI-PLAN.json', '164ffab579b9960b8ff425b74b84db1faffd104a2fb23a00eda6ea479f585bce'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '1e86a0d3db0a64ca45ff0b7b52e9c9eaa6ed8feecef15c78db565a80d588f5fb'), ('UI-INPUT.py', 'UI-INPUT.py', '7a917f27a47892a7832b6b3eccc97136e2e40497b8666ee08de9a405c140ecc7'), ('UI-CALL.py', 'UI-CALL.py', 'bf2756b5ddcba14d9652b55b7d9c4d54580c7c8ee99b5b54cd0c1f5cd553d73c'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
++spec=[('RUNNER.py', 'RUNNER.py', '7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd'), ('UI-PLAN.json', 'UI-PLAN.json', '7059e4b0483795dfc266d991377f7321cf5b747967aee65c4346e9104bf93c58'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', 'd350123c63c95a07932b589e698a1942e32f06bf45a7f8f6cb47130dd7935199'), ('UI-INPUT.py', 'UI-INPUT.py', '18142ff59eda696742c25ca814bd04c8eacae3f6d2d2c17990f5d3748100e64e'), ('UI-CALL.py', 'UI-CALL.py', '8f28c619ed27193d44ea430657dce3cf015ea3e9b343b0f398030f2fe3597b6e'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
+ files=[]
+ for name,source,h in spec:
+  b=(P/source).read_bytes();assert hashlib.sha256(b).hexdigest()==h
+@@ -23,6 +23,7 @@
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHYSICAL-CLOSURE.json', 'sha256': 'bdfed190332643449ed77c6cb554e25c04f9737645252c57cc63d0e0daa90cb5'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHYSICAL-PARTIAL-REASON-SUPPLEMENT.json', 'sha256': '128932eb175979f65edaa835947241961535094c7cd92dda1ec553042fe9bcfd'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/LOCKED-QUEUE-RECONCILIATION.json', 'sha256': 'f3f5b6cf1198073f68dcbc1bc12ecfc68f1de52c6b4e752ba9925e60a89824a4'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHASE-RESULT.json', 'sha256': 'c8fb4c2bbe339929e45a99ac5b8068e0b7f4a2a7592f6694d752d141ed343dcf'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/UI-OBSERVATION-05.json', 'sha256': 'd4e370ad0a21414481bde0261810c452562dd53d9942ec6d5949b937cf523265'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/UI-OBSERVATION-05-WINDOW-00.png', 'sha256': '4c283c42c5dde633cfe1f9d9d5f5dd7342a041124f566329054897beba39dc92'}]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/PHYSICAL-CLOSURE.json', 'sha256': '699307b364b9ee3b794397b2ed7e11e3a887ed12f3f68dff9df7204c6b871220'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/PHYSICAL-METADATA-SUPPLEMENT.json', 'sha256': 'e43e55ad3e65f364cfe7b5618fe2c2b4eb2304bafe4c5fda093a25c2c5ddb82e'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/LOCKED-QUEUE-RECONCILIATION.json', 'sha256': 'e1293e7d64316fb77483042c6336bcdbb1c94f5afe0c233d86463e43b98884fb'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/PHASE-RESULT.json', 'sha256': 'ea93fbf2e5d707b44d4f74e7527d024da10f0261fa058934eee6f0af107033f0'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/UI-INPUT-06-INTENT.json', 'sha256': '738f804c171d1d280d22dbd523719d407efa1126e7f48c6c80aa9b95213b4f39'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/UI-INPUT-06-RESULT.json', 'sha256': 'e216ff941dc519a4076eaa22b00f9499af71ff95ddde2e009f8f4f1f743ad9c4'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02/SAVED-BYTES-CHECKPOINT.json', 'sha256': 'ae4b7e066c46c91d36c6a1f439149f56c345a81f95e25eada402157433e394da'}]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/PHYSICAL-CLOSURE.json', 'sha256': '1dde1ca31cf4a97e20a52e5a585740f017d6457f5a0851b7630b4d3d00591f7d'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/LOCKED-OUTBOX-RECONCILIATION.json', 'sha256': '6a2aa7fb934ac2e024a4c5af5b525224237093f318da332e47f8df7fc1c60ef2'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/RUN-RESULT.json', 'sha256': '47dcb3e5dbc69d12923d84915f1d2cba231ec450036f66b2e3288ae3e3e55f4a'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/SOURCE-SCOPE-AFTER.json', 'sha256': 'b455127bd066297d0a85f28819ba5cdea55d4754cf8cfada01f2d4dc1fcb956f'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/OWNED-NATIVE-LIFECYCLE-01.json', 'sha256': '3443500626282bd392375f3590df00412bd8ea02507338ae0151b9b1aa36bcfa'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/OWNED-NATIVE-LIFECYCLE-01-SELECTION.json', 'sha256': '273e750e233a8a7b137e386e49d05aaf9afa24d72e00bebb7e59456f39a5f22f'}]
++proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHYSICAL-CLOSURE.json', 'sha256': '656ac558d919c0626f91e4553d9c12ad5619645932275ddd6b41dcc9ad6e7249'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHYSICAL-NOTIFICATION-OBSERVERS-SUPPLEMENT.json', 'sha256': '9df6161cd7e5a482afef2047143e6a709d4ce2c8878f25f0d116da3bc9d5f05b'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/LOCKED-OUTGOING-RECOVERY.json', 'sha256': 'a11c9c079a8550fd75f419589bab3f67027c87fad3bebca72c15749e8c970c64'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHASE-RESULT.json', 'sha256': 'df6f64acf5a993db59dc297aaae8d00c48b58be05da169968be51e6c95aa80e1'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/RESULT.json', 'sha256': '0938b7e8bb77b3ad96915460052943cd8f34f4a9e0ed5376b896b2e6b1246a54'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/PHYSICAL-CLOSURE.json', 'sha256': 'f664d2fa40e8175f991d964a99d6b23ec9f5e773c6a966df5264fa0df34a246f'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/LOCKED-AFTER-PHYSICAL.json', 'sha256': '4b9016561008254ad15cba230831119004c21e06d32ebf7e420e420e5fc04a5d'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/AFTER-AX.json', 'sha256': '9e8f7ad776d303b1d910007a26ff8521f0f0e300e646356694ad815a538204c1'}]
+ APP='/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app/'
+ proofs += [{'path':APP+n,'sha256':h}for n,h in {
+ 'Contents/MacOS/Notebook':'e57534a6e9a1fd75fcddb80a08e1ea28781008698ece1322451d5148a0a0eb4b',
+@@ -30,7 +31,7 @@
+ 'Contents/Resources/Metadata.appintents/extract.actionsdata':'a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'}.items()]
+ remote=r"""import pathlib,json,hashlib,base64,sys,os,subprocess,re,shutil,time,datetime,fcntl,resource
+ start=time.monotonic();v=json.loads(sys.stdin.buffer.read(2097152))
+-B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-outbound-claim-recovery-01'
++B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-outbound-claim-recovery-02'
+ assert not os.path.lexists(E),'Existing namespace: inspect, no overwrite/retry'
+ def read(a):return subprocess.run(a,capture_output=True,text=True,timeout=4,check=True).stdout
+ unknown=[]

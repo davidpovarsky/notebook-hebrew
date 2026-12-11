@@ -1,0 +1,177 @@
+--- before-secure-bounds-fix/OBSERVE-OWN-UI.py
++++ corrected-geometry/OBSERVE-OWN-UI.py
+@@ -46,14 +46,15 @@
+  assert len(rows)<256 and len(path)<=10,'Owned window tree limit; no completeness or absent-control claim'
+  role=ax.text(node,'AXRole')
+  row={'path':list(path),'role':role,'subrole':txt(ax,node,'AXSubrole'),'title':txt(ax,node,'AXTitle'),'description':txt(ax,node,'AXDescription'),'identifier':txt(ax,node,'AXIdentifier')}
+- if role!='AXSecureTextField':
++ secure=role=='AXSecureTextField' or row['subrole']=='AXSecureTextField'
++ if not secure:
+   if role in ('AXStaticText','AXTextField','AXTextArea','AXButton','AXRow'):row['value']=txt(ax,node,'AXValue')
+   row['document']=txt(ax,node,'AXDocument')
+  for k in ['AXEnabled','AXSelected','AXExpanded','AXDisclosing','AXFocused']:row[k]=boolean(ax,node,k)
+  try:row['bounds']=ax.geometry(node)
+  except AssertionError:pass
+  rows.append(row)
+- if role=='AXSecureTextField':return rows
++ if secure:return rows
+  if len(path)<10:
+   try:xs=ax.array(node,'AXChildren')
+   except AssertionError as ex:row['childrenObservationError']=str(ex);xs=[]
+--- before-secure-bounds-fix/UI-INPUT.py
++++ corrected-geometry/UI-INPUT.py
+@@ -2,7 +2,7 @@
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='1eb82330f81acd1dd788fe7ab595804d4f1f32a5c11de4ff29fb377540e03266'
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='ca4909d5047adad02aeeb58b36c119c4b3654b1d9f3d7c96ac9d2c811c4d4e39'
+ # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+@@ -46,19 +46,24 @@
+  def element_pid(element):
+   value=C.c_int();ax.limit(element);assert ax.a.AXUIElementGetPid(element,C.byref(value))==0
+   return value.value
++ def exact_nonsecure_role(element):
++  role=ax.text(element,'AXRole');subrole=txt(ax,element,'AXSubrole')
++  assert role!='AXSecureTextField' and subrole!='AXSecureTextField','No secure role or subrole; values are never read'
++  return {'role':role,'subrole':subrole}
+  def exact_keyboard_owner():
+   assert ax.boolean(app,'AXFrontmost')
+   focused_app=ax.copy(system,'AXFocusedApplication');assert element_pid(focused_app)==PID,'No activation bypass of another keyboard owner'
+-  focused=ax.copy(focused_app,'AXFocusedUIElement');assert element_pid(focused)==PID and ax.text(focused,'AXRole')!='AXSecureTextField'
+-  return {'focusedApplicationPID':PID,'focusedElementPID':PID,'focusedElementRole':ax.text(focused,'AXRole')}
++  focused=ax.copy(focused_app,'AXFocusedUIElement');assert element_pid(focused)==PID
++  focusRole=exact_nonsecure_role(focused)
++  return {'focusedApplicationPID':PID,'focusedElementPID':PID,'focusedElementRole':focusRole['role'],'focusedElementSubrole':focusRole['subrole']}
+  def exact_point(point,expected):
+   hit=C.c_void_p();ax.limit(system)
+   assert ax.a.AXUIElementCopyElementAtPosition(system,float(point[0]),float(point[1]),C.byref(hit))==0
+   hit=ax.hold(hit.value);assert element_pid(hit)==PID,'Actual point belongs to a foreign window'
+-  assert ax.text(hit,'AXRole')!='AXSecureTextField'
++  exact_nonsecure_role(hit)
+   chain=[];cursor=hit
+   for depth in range(16):
+-   chain.append({'role':ax.text(cursor,'AXRole'),'PID':element_pid(cursor)})
++   chain.append({**exact_nonsecure_role(cursor),'PID':element_pid(cursor)})
+    assert chain[-1]['PID']==PID
+    if ax.f.CFEqual(cursor,expected):return {'point':list(point),'ancestorChain':chain,'exactTargetAncestor':True}
+    cursor=ax.copy(cursor,'AXParent')
+@@ -97,18 +102,22 @@
+    if req['action']=='resizeMainWindow':
+     assert (w['bounds']['Width'],w['bounds']['Height'])!=(main['Width'],main['Height'])
+     attr='AXSize';value=[main['Width'],main['Height']]
++    expectedBounds={**w['bounds'],'Width':main['Width'],'Height':main['Height']}
+    else:
+     assert (w['bounds']['Width'],w['bounds']['Height'])==(main['Width'],main['Height'])
+     attr='AXPosition';value=[main['X'],main['Y']]
++    expectedBounds={**w['bounds'],'X':main['X'],'Y':main['Y']}
+   else:
+    assert w['name']=='Apple Notes Sync'
+    desired={**w['bounds'],**P['geometryFocus']['settingsTargetPosition']}
+    attr='AXPosition';value=[desired['X'],desired['Y']]
++   expectedBounds=dict(desired)
+   display=state['display']
+-  assert desired['X']>=display['X'] and desired['Y']>=display['Y'] and desired['X']+desired['Width']<=display['X']+display['Width'] and desired['Y']+desired['Height']<=display['Y']+display['Height']
++  for bounds in (expectedBounds,desired):
++   assert bounds['X']>=display['X'] and bounds['Y']>=display['Y'] and bounds['X']+bounds['Width']<=display['X']+display['Width'] and bounds['Y']+bounds['Height']<=display['Y']+display['Height'],'Each attribute result and eventual target must fit the actual display'
+   ax.a.AXUIElementIsAttributeSettable.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_bool)];ax.a.AXUIElementIsAttributeSettable.restype=C.c_int
+   settable=C.c_bool();ax.limit(root);assert ax.a.AXUIElementIsAttributeSettable(root,ax.string(attr),C.byref(settable))==0 and settable.value
+-  layout={'attribute':attr,'value':value,'finalBounds':desired,'display':display,'oneNativeAttributeSet':True}
++  layout={'attribute':attr,'value':value,'expectedBounds':expectedBounds,'eventualTargetBounds':desired,'display':display,'oneNativeAttributeSet':True,'requiresSubsequentActualBoundsObservation':True}
+  if req['action']=='expandInbox':
+   current_claimed()
+   assert current['role']=='AXRow' and 'Inbox'in textValues and boolean(ax,node,'AXDisclosing')is False
+@@ -182,7 +191,10 @@
+   higher.append(z)
+  # All on-screen layers participate, including coreautha layer1000. None is whitelisted.
+  if layout is not None:
+-  assert not [z for z in higher if intersects(layout['finalBounds'],z['bounds'])],'Proposed final own bounds intersect a higher visible window'
++  assert not [z for z in higher if intersects(layout['eventualTargetBounds'],z['bounds'])],'Proposed eventual own bounds intersect a higher visible window'
++  # AXSize preserves the current origin; its intermediate frame may still overlap.
++  # This is a prediction from current geometry, not an observed unobscured-window claim.
++  layout['expectedBoundsHigherVisibleWindows']=[z for z in higher if intersects(layout['expectedBounds'],z['bounds'])]
+   # Window attributes are operated through an actually exposed own title-bar point.
+   # No content action is permitted through the covered portion of the window.
+   candidates=[(w['bounds']['X']+20,w['bounds']['Y']+14),(w['bounds']['X']+w['bounds']['Width']/2,w['bounds']['Y']+14),(w['bounds']['X']+w['bounds']['Width']-20,w['bounds']['Y']+14)]
+@@ -199,6 +211,8 @@
+    assert w['bounds']==P['geometryFocus']['mainTargetBounds'],'Main window must reach its fully unobscured layout first'
+   else:
+    assert all(w['bounds'][k]==v for k,v in P['geometryFocus']['settingsTargetPosition'].items()),'Settings must be normally placed before its controls'
++  containerBlocked=[z for z in higher if intersects(w['bounds'],z['bounds']) or intersects(visibleBounds,z['bounds'])]
++  assert not containerBlocked,{'finalOwnWindowOrSheetObscuredBy':containerBlocked}
+   visibleBefore=[z for z in higher if intersects(target,z['bounds'])]
+   assert not visibleBefore,{'targetObscuredBy':visibleBefore}
+   point=(target['X']+target['Width']/2,target['Y']+target['Height']/2)
+--- before-secure-bounds-fix/UI-CALL.py
++++ corrected-geometry/UI-CALL.py
+@@ -5,7 +5,7 @@
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'1eb82330f81acd1dd788fe7ab595804d4f1f32a5c11de4ff29fb377540e03266','UI-INPUT.py':'88886ecdc7a2bd0f2aced7bd9d301516ae14a77c79ef11828429ef8bdacfe8e3'}
++expected={'OBSERVE-OWN-UI.py':'ca4909d5047adad02aeeb58b36c119c4b3654b1d9f3d7c96ac9d2c811c4d4e39','UI-INPUT.py':'8f8c6bb762981b5c391efe5fb00c94e68ae3870c7d3a4a89a34279466b69616b'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- before-secure-bounds-fix/UI-PLAN.json
++++ corrected-geometry/UI-PLAN.json
+@@ -136,9 +136,9 @@
+   "maximumNewNote": 0,
+   "maximumQueueCopy": 0,
+   "maximumDirectionBothSelection": 0,
+-  "inputSHA256": "88886ecdc7a2bd0f2aced7bd9d301516ae14a77c79ef11828429ef8bdacfe8e3",
+-  "wrapperSHA256": "c75a3af62b87dffb484232319b9c87ddb9487ab28887737a23cbc8e6c3123afb",
+-  "observerSHA256": "1eb82330f81acd1dd788fe7ab595804d4f1f32a5c11de4ff29fb377540e03266",
++  "inputSHA256": "8f8c6bb762981b5c391efe5fb00c94e68ae3870c7d3a4a89a34279466b69616b",
++  "wrapperSHA256": "12f48897fa856430a9460da18dc1b896ac78d3a6ca3ba8c294efb489bd749c02",
++  "observerSHA256": "ca4909d5047adad02aeeb58b36c119c4b3654b1d9f3d7c96ac9d2c811c4d4e39",
+   "persistenceRequirement": {
+     "minimumSecondsBetweenSavedFileReads": 0.6,
+     "noDirectFileOrModelWrite": true,
+@@ -212,7 +212,7 @@
+     "bridge": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5"
+   },
+   "bindingOnly": false,
+-  "sourceChangeScope": "Focused all-visible-layer occlusion, immediate global keyboard ownership and exact target-point ownership, plus at most one each of normal own-main resize/position and own-Settings position. Original Settings recovery, state predicate, controller300/270/30 and16/24/48 remain unchanged.",
++  "sourceChangeScope": "Focused all-visible-layer occlusion, immediate global keyboard ownership and exact target-point ownership, plus at most one each of normal own-main resize/position and own-Settings position. Original Settings recovery, state predicate, controller300/270/30 and16/24/48 remain unchanged. Root-requested correction rejects secure subroles before reading values, records truthful per-attribute expected bounds separately from eventual bounds, and explicitly enforces final whole-container occlusion.",
+   "immediateControllerSource": {
+     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/RUNNER.py",
+     "sha256": "3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0"
+@@ -268,6 +268,8 @@
+     "exactPointPIDAndAncestorMustBeReviewedTarget": true,
+     "noForeignAuthenticationOrSecureInput": true,
+     "minSizeIsNotAssumed": "Only actual AXIsAttributeSettable and subsequent native geometry can qualify the requested layout. Refusal or clamping stops; no fallback.",
+-    "displayBoundsMustBeFresh": true
++    "displayBoundsMustBeFresh": true,
++    "secureFieldExclusion": "Reject AXRole or AXSubrole AXSecureTextField on actual focused element and every direct-hit ancestor; observer does not read secure AXValue/AXDocument or descendants.",
++    "layoutReceiptSemantics": "expectedBounds is the result of this one requested attribute: resize retains current X/Y. eventualTargetBounds is separate. Both fit the fresh display; any predicted intermediate overlap is recorded, not called unobscured. Every content action requires the final fully unobscured own parent/sheet frame."
+   }
+ }
+--- before-secure-bounds-fix/STAGE-MAC1-FILES.py
++++ corrected-geometry/STAGE-MAC1-FILES.py
+@@ -1,7 +1,7 @@
+ import pathlib,json,hashlib,base64,subprocess,shlex,os
+ P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation')
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+-spec=[('RUNNER.py', 'RUNNER.py', '7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd'), ('UI-PLAN.json', 'UI-PLAN.json', '81d872791d0ad0d2ae58828956f0ee32ab4c17df016cfeba3896731153f0153f'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '1eb82330f81acd1dd788fe7ab595804d4f1f32a5c11de4ff29fb377540e03266'), ('UI-INPUT.py', 'UI-INPUT.py', '88886ecdc7a2bd0f2aced7bd9d301516ae14a77c79ef11828429ef8bdacfe8e3'), ('UI-CALL.py', 'UI-CALL.py', 'c75a3af62b87dffb484232319b9c87ddb9487ab28887737a23cbc8e6c3123afb'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
++spec=[('RUNNER.py', 'RUNNER.py', '7998a1c24959793d4ffb3ffc885e8adbb3666a2be79eadc328d4bc0c4dffc0cd'), ('UI-PLAN.json', 'UI-PLAN.json', '5fd0efd0646acb2f1a9aaf14e7ccec57338a95fca3d1e2616a15862df962256e'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', 'ca4909d5047adad02aeeb58b36c119c4b3654b1d9f3d7c96ac9d2c811c4d4e39'), ('UI-INPUT.py', 'UI-INPUT.py', '8f8c6bb762981b5c391efe5fb00c94e68ae3870c7d3a4a89a34279466b69616b'), ('UI-CALL.py', 'UI-CALL.py', '12f48897fa856430a9460da18dc1b896ac78d3a6ca3ba8c294efb489bd749c02'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
+ files=[]
+ for name,source,h in spec:
+  b=(P/source).read_bytes();assert hashlib.sha256(b).hexdigest()==h
+--- before-secure-bounds-fix/FEASIBILITY.json
++++ corrected-geometry/FEASIBILITY.json
+@@ -38,5 +38,11 @@
+     "Foreign dialog action, credential, permission, reset or focus bypass",
+     "Shortcut, Notes write, new claim or consumer"
+   ],
+-  "old19_15GrantNotConsumed": true
++  "old19_15GrantNotConsumed": true,
++  "rootRequestedCorrections": {
++    "secureFocusAndHit": "AXRole and AXSubrole both checked; observer excludes secure values/documents/descendants.",
++    "layoutReceipts": "Each action records current-origin resize or actual position expectedBounds separately from eventualTargetBounds.",
++    "intermediateGeometry": "Display containment and current exposed titlebar ownership required per operation. Predicted overlap is retained; no intermediate unobscured acceptance without actual observation.",
++    "contentGeometry": "All content actions require exact final owned window location and full parent/sheet rectangle unobscured by every other higher visible window."
++  }
+ }
