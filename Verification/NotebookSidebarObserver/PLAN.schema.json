@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fresh root-owned finite Sidebar observation admission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "sourceSHA",
+    "rootAgentID",
+    "route",
+    "originalRecoverySHA256",
+    "runnerSHA256",
+    "attempt",
+    "rootOwnsAppWindowAndCommandFile",
+    "rootGUIAdmitted",
+    "rootContinuousResourceObservationConfirmed",
+    "rootObservedCurrentRouteTrustedBeforeAppLaunch",
+    "rootTrustBeforeAppLaunchEvidence",
+    "ownerJoinEvidence",
+    "observedAtEpoch",
+    "wallSeconds",
+    "language",
+    "pid",
+    "processBirth",
+    "appPath",
+    "appBinarySHA256",
+    "bundleIdentifier",
+    "sourceLibraryPath",
+    "libraryPath",
+    "commandsPath",
+    "appMembersPath",
+    "appMembersSHA256",
+    "libraryManifestPath",
+    "libraryManifestSHA256",
+    "targetRelativePath",
+    "targetSHA256",
+    "window",
+    "ownNeedGiB",
+    "foreignMarginGiB",
+    "osMarginGiB",
+    "ownRAMNeedGiB",
+    "foreignRAMMarginGiB",
+    "osRAMMarginGiB"
+  ],
+  "properties": {
+    "schema": {
+      "const": "NotebookSidebarObservationPlan.v1"
+    },
+    "sourceSHA": {
+      "const": "f0b1de974750e5430bdfc747a3568e60aaba4f57"
+    },
+    "rootAgentID": {
+      "const": "agent-0e80c0871bea4a80bdf397acc3a9c03c"
+    },
+    "route": {
+      "const": "Original Sentinel -> launchctl asuser501 -> sudo m1"
+    },
+    "originalRecoverySHA256": {
+      "const": "f2663e2abb31df122a83963c9eecd3dd6edbf735a7a2e7b387390b83f5968890"
+    },
+    "runnerSHA256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 99
+    },
+    "rootOwnsAppWindowAndCommandFile": {
+      "const": true
+    },
+    "rootGUIAdmitted": {
+      "const": true
+    },
+    "rootContinuousResourceObservationConfirmed": {
+      "const": true
+    },
+    "rootObservedCurrentRouteTrustedBeforeAppLaunch": {
+      "const": true
+    },
+    "rootTrustBeforeAppLaunchEvidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ownerJoinEvidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observedAtEpoch": {
+      "type": "number",
+      "description": "Fresh root ownership/resource join, less than 180 seconds old at admission."
+    },
+    "wallSeconds": {
+      "const": 330
+    },
+    "language": {
+      "const": "he"
+    },
+    "pid": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "processBirth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seconds",
+        "microseconds"
+      ],
+      "properties": {
+        "seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "microseconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+        }
+      }
+    },
+    "appPath": {
+      "const": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app"
+    },
+    "appBinarySHA256": {
+      "const": "9c784ffe3b37a40683cd7f5fd0a231e456d5f0a372cbc6bac6cd85c0b4fc1566"
+    },
+    "bundleIdentifier": {
+      "const": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0"
+    },
+    "sourceLibraryPath": {
+      "const": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/library"
+    },
+    "libraryPath": {
+      "const": "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/library"
+    },
+    "commandsPath": {
+      "const": "/Users/m1/builds/notebook-sidebar-observer-5d1c1ec6/commands.txt"
+    },
+    "appMembersPath": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "appMembersSHA256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "libraryManifestPath": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "libraryManifestSHA256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "targetRelativePath": {
+      "type": "string",
+      "pattern": "(^|/)LOCAL-000990\\.md$"
+    },
+    "targetSHA256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "bounds"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bounds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 500
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 200
+            }
+          }
+        }
+      }
+    },
+    "ownNeedGiB": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "foreignMarginGiB": {
+      "type": "number",
+      "minimum": 0
+    },
+    "osMarginGiB": {
+      "type": "number",
+      "minimum": 1
+    },
+    "ownRAMNeedGiB": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "foreignRAMMarginGiB": {
+      "type": "number",
+      "minimum": 0
+    },
+    "osRAMMarginGiB": {
+      "type": "number",
+      "minimum": 1
+    }
+  }
+}

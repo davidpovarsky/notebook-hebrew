@@ -1,0 +1,60 @@
+{
+  "schema": "NotebookSidebarObservationLedger.v1",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "fixture": "Original PRO02 synthetic 1000-document library, own copy",
+  "target": "LOCAL-000990",
+  "nativeStatus": "NOT_RUN",
+  "productCause": "UNPROVEN",
+  "visualReview": "REQUIRED_AFTER_ACTUAL_CAPTURE",
+  "controllerAppLaunches": 0,
+  "controllerEditsOrSaves": 0,
+  "originalCommandFileWrites": 0,
+  "controllerCycles": 1,
+  "actionsInOrder": [
+    "native-cmd-k",
+    "native-type-query",
+    "native-return",
+    "native-wheel-away",
+    "native-wheel-return",
+    "original-clickrow-comparison"
+  ],
+  "capturesInOrder": [
+    "native-baseline-1",
+    "native-baseline-2",
+    "native-wheel-away",
+    "native-wheel-return",
+    "instrumented-clickrow-1",
+    "instrumented-clickrow-2"
+  ],
+  "readLimits": {
+    "eachOriginalChildSeconds": 6,
+    "originalWaitTextTotalSeconds": 20,
+    "activeSeconds": 300,
+    "cleanupReserveSeconds": 30,
+    "wallSeconds": 330
+  },
+  "acceptance": {
+    "rawNativeBodyPreserved": true,
+    "comparison": "Original f266 trailing-LF policy only",
+    "samePIDBirthExeAndUniqueCGWindowRequired": true,
+    "directAXWindowIDBinding": false,
+    "nativeWheelCreditOnlyOnActualOutlineMovement": true,
+    "visualGapVerdictByRoot": true,
+    "physicalAppAndEscapedChildClosureByRoot": true
+  },
+  "nativeFocusBeforeInputs": {
+    "typeQuery": {
+      "role": "AXTextField",
+      "label": "חיפוש או הפעלת פקודה",
+      "value": ""
+    },
+    "submitReturn": {
+      "role": "AXTextField",
+      "label": "חיפוש או הפעלת פקודה",
+      "value": "LOCAL-000990"
+    },
+    "oneOriginalWindowRequired": true,
+    "readOnlyProbeThenGuardWithinOriginalInput": true,
+    "liveNativeQualification": "NOT_RUN"
+  }
+}

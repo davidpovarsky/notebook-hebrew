@@ -1,0 +1,57 @@
+{
+  "schema": "NotebookSidebarObserverProvenance.v1",
+  "productionSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "baseInvestigationCommit": "7c81f8c1e93c616d0ccfefe66d76d9b4b1809fa1",
+  "writerScope": "Verification/NotebookSidebarObserver only",
+  "runnerSHA256": "b065c41f01d0536736f8095250bfc544786b9390f8dd4cf70581e49fa422f5fa",
+  "originalRecovery": {
+    "commit": "916a52c53cae925060fa4eb28b40cbbe0d89541d",
+    "sha256": "f2663e2abb31df122a83963c9eecd3dd6edbf735a7a2e7b387390b83f5968890",
+    "copiedByteIdentical": true,
+    "constructorOrRecoveryCyclesCalled": false
+  },
+  "qualifiedRoute": {
+    "sourceCommit": "b647d770b97cbdd65a99fa3d1dab666518427121",
+    "runnerSHA256": "603320c68ead818b5ec83585c268923672d4ce5144354cbc19ef4f9032119eec",
+    "actualReadOnlyResult": "1052ff98bc9b07da87c455d05a82d88d803ac6284c996e66a792da5df05ce6bf",
+    "physicalClosure": "ad49626a345e19e6a8f27646b6d4dadc0051518833c7f64a64c4c3baae2645fe",
+    "mirrorCustody": "3bbc6eef9668536fabbae0b4bfdf2382d91cc033c26954a129b15966eff0f71b",
+    "alternativeAXHelperRequired": true,
+    "reusedPublicAXReader": "PUBLIC-AX-REUSE.json (only focus ancestry; original body reader unchanged)"
+  },
+  "sourceControls": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/CommandPalette.swift",
+      "gitBlob": "f5c825d9379bee059c6f288711cf73f768451d24",
+      "sha256": "5130b51af7845bbe7e580be54dd4274f0a554724d8a0e2332e11f6972fc37ac6"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/he.lproj/Localizable.strings",
+      "gitBlob": "603199d567f194af637c117294625aa78f938645",
+      "sha256": "f8290579c21f1af4e871d9f8fd9a637e527724523bc7bb516fb339a005cda599"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift",
+      "gitBlob": "6706cbea38d5a5522378bf4de436e3cc1facf12b",
+      "sha256": "f5ce23ee419b95e92cc60e68a2c5ff7f9039cc279c1f33015dd79744144558bd"
+    }
+  ],
+  "nativeFocus": {
+    "label": "חיפוש או הפעלת פקודה",
+    "declaration": "CommandPalette.swift TextField accessibilityLabel",
+    "role": "AXTextField",
+    "beforeTypingValue": "",
+    "beforeReturnValue": "LOCAL-000990",
+    "actualNativeAttributeQualification": "Prior System Events reference and collection attempts failed; current public AX adapter not reached before resource abort",
+    "wrongNativeFocusPreventsTypingInControlledCheck": true
+  },
+  "newInertTests": 4,
+  "reusedUnchangedInertTests": 9,
+  "bodySelection": "Original structural window1 text-area path under same PID/birth and unique CG window before/after; no direct AX-window-ID equivalence claimed",
+  "nativeStatus": "THREE_NATIVE_OBSERVER_ATTEMPTS_CLOSED_NO_GAP_ACCEPTANCE",
+  "productSourceChanged": false,
+  "recoveredFromRunnerSHA256": "3fa9466afff54805123ba6734cd498070cd1bb23988245649c9acce02808549c",
+  "recoveryConversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+  "currentQualificationLimit": "PUBLIC-AX-FOCUS-GUARDS.json records exact tested source9d95; currentb065 removes only a new extra AXFocusedWindow assumption; neither is native qualification",
+  "actualResults": "RECOVERY-RESULTS.json"
+}
