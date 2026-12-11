@@ -1,0 +1,183 @@
+{
+  "at": "2026-12-11T08:27:38.342307+00:00",
+  "knownPIDSet": [
+    54346,
+    54354,
+    55146,
+    55193,
+    56104,
+    57216,
+    63404,
+    63409
+  ],
+  "knownPGIDSet": [
+    54346,
+    55193,
+    56104,
+    57216,
+    63404
+  ],
+  "censusAvailable": true,
+  "knownOwnerAndDescendants": [
+    {
+      "pid": 54346,
+      "ppid": 54345,
+      "pgid": 54346,
+      "rssKiB": 752,
+      "executable": "zsh"
+    },
+    {
+      "pid": 54354,
+      "ppid": 54346,
+      "pgid": 54346,
+      "rssKiB": 704,
+      "executable": "/bin/bash"
+    },
+    {
+      "pid": 55146,
+      "ppid": 54354,
+      "pgid": 54346,
+      "rssKiB": 3728,
+      "executable": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+    },
+    {
+      "pid": 55193,
+      "ppid": 55146,
+      "pgid": 55193,
+      "rssKiB": 4160,
+      "executable": "/Applications/Xcode_27.2.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/MacOS/SWBBuildService"
+    },
+    {
+      "pid": 63404,
+      "ppid": 55193,
+      "pgid": 63404,
+      "rssKiB": 2966672,
+      "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 63409,
+      "ppid": 63404,
+      "pgid": 63404,
+      "rssKiB": 2816,
+      "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server"
+    }
+  ],
+  "actualProducerCensus": [
+    {
+      "pid": 55146,
+      "ppid": 54354,
+      "pgid": 54346,
+      "rssKiB": 3728,
+      "executable": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+    },
+    {
+      "pid": 63404,
+      "ppid": 55193,
+      "pgid": 63404,
+      "rssKiB": 2966672,
+      "executable": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    }
+  ],
+  "identityObservation": [
+    {
+      "kind": "pid",
+      "id": 54346,
+      "state": "present"
+    },
+    {
+      "kind": "pid",
+      "id": 54354,
+      "state": "present"
+    },
+    {
+      "kind": "pid",
+      "id": 55146,
+      "state": "present"
+    },
+    {
+      "kind": "pid",
+      "id": 55193,
+      "state": "present"
+    },
+    {
+      "kind": "pid",
+      "id": 56104,
+      "state": "absent"
+    },
+    {
+      "kind": "pid",
+      "id": 57216,
+      "state": "absent"
+    },
+    {
+      "kind": "pid",
+      "id": 63404,
+      "state": "present"
+    },
+    {
+      "kind": "pid",
+      "id": 63409,
+      "state": "present"
+    },
+    {
+      "kind": "pgid",
+      "id": 54346,
+      "state": "present"
+    },
+    {
+      "kind": "pgid",
+      "id": 55193,
+      "state": "present"
+    },
+    {
+      "kind": "pgid",
+      "id": 56104,
+      "state": "absent"
+    },
+    {
+      "kind": "pgid",
+      "id": 57216,
+      "state": "absent"
+    },
+    {
+      "kind": "pgid",
+      "id": 63404,
+      "state": "present"
+    }
+  ],
+  "allKnownIdentitiesAbsent": false,
+  "memory": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%\n",
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 5116.88M  free = 515.12M  (encrypted)\nkern.memorystatus_vm_pressure_level: 2\n",
+    "at": "2026-12-11T08:27:38.430718+00:00",
+    "available": true,
+    "freePercent": 39,
+    "pressure": 2,
+    "swapUsedMiB": 5116.88,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "availableDiskBytes": 6680231936,
+  "potentialNativeFit": null,
+  "endedAt": "2026-12-11T08:27:38.430777+00:00",
+  "knownPIDSetAfter": [
+    54346,
+    54354,
+    55146,
+    55193,
+    56104,
+    57216,
+    63404,
+    63409
+  ],
+  "knownPGIDSetAfter": [
+    54346,
+    55193,
+    56104,
+    57216,
+    63404
+  ],
+  "foreignLocksObserved": false,
+  "foreignOwnerReleaseClaimed": false,
+  "nativeNamespaceExists": false,
+  "ourNativeDispatchCount": 0
+}

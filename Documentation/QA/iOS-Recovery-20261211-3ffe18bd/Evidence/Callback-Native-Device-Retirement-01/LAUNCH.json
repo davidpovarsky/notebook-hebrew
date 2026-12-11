@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-11T09:08:50.304601+00:00",
+  "deadline": "2026-12-11T09:10:50.304996+00:00",
+  "outerPID": 99635,
+  "outerPGID": 99628,
+  "wrapperPID": 99636,
+  "wrapperPGID": 99636,
+  "command": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+    "/usr/bin/python3",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/callback-native-device-retirement-01/retire_exact_device.py",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/callback-native-device-retirement-01"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796980439.0029173,
+    "duration_s": 231.58,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-11T09:17:50.608198+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_a5dd0a59d9d7",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"transport\": \"existing strict SSH\", \"gcpSupervisorPID\": 1109336, \"nativeInvocationsRequested\": 1}\n{\"sshPID\": 1109337, \"sshPGID\": 1109337}\n{\"knownProducerNames\": {}}\n{\"actualAdmissionAt\": \"2026-12-11T09:14:00.771115+00:00\", \"absoluteDeadlineUTC\": \"2026-12-11T09:34:00.771115+00:00\", \"admissionSHA256\": \"9bd149f6aad27dd54d821dc7d47dbf1e17abfa918b671db8a414698e00c8e840\", \"controllerPID\": 1626, \"controllerPGID\": 1617, \"freeDiskBytes\": 6532747264, \"memory\": {\"memory\": \"The system has 17179869184 (1048576 pages with a page size of 16384).\\nSystem-wide memory free percentage: 49%\\n\", \"sysctl\": \"vm.swapusage: total = 5632.00M  used = 4780.81M  free = 851.19M  (encrypted)\\nkern.memorystatus_vm_pressure_level: 1\\n\", \"at\": \"2026-12-11T09:14:00.771016+00:00\", \"available\": true, \"freePercent\": 49, \"pressure\": 1, \"swapUsedMiB\": 4780.81, \"memoryCapacityIsRoundedEstimate\": true}, \"requiredDiskBytes\": 5502926848, \"requiredRAMBytes\": 4831838208, \"originalControllerUnchanged\": true, \"originalValidationAndUploadInvocationsAuthorized\": 1}\n{\"enteredAt\": \"2026-12-11T09:14:01.063430+00:00\", \"controllerPID\": 1626, \"commandPID\": 1643, \"commandPGID\": 1643, \"evidence\": \"/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/publication-01\"}\n{\"outcome\": \"PASS_ORIGINAL_VALIDATION_UPLOAD_COMMAND\", \"error\": null, \"endedAt\": \"2026-12-11T09:17:50.446643+00:00\", \"publicationAttempted\": true, \"uploadState\": \"UPLOAD_TOOL_SUCCEEDED_PENDING_ASC_POSTCHECK\", \"originalCommandExitCode\": 0, \"testFlightVerified\": false}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-11T09:13:59.024697+00:00",
+    "status": "succeeded",
+    "timeout_s": 1225,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}
