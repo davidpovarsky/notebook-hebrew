@@ -8,7 +8,7 @@
     {
       "name": "ADMISSION.pack-supervisor.example.json",
       "bytes": 664,
-      "sha256": "44ef515e2e2f6f0b88c62adb8c710031f06d008fa790b12c1fe19058110869e6"
+      "sha256": "a065379797b43a2381b500afd4610e18bd886d79732bf421ce19c74a9fdf9133"
     },
     {
       "name": "DISPATCH-STREAM.template.py",
@@ -17,13 +17,13 @@
     },
     {
       "name": "NEW-PACK-SUPERVISION.diff",
-      "bytes": 42520,
-      "sha256": "0e6fff85a27636e1a3b3087c73287d6c1d70d0d552da2968869edb05faaa399e"
+      "bytes": 44783,
+      "sha256": "63c526d0f493cf23cc179bb132640403d3e0cb1dd31b8a61c27ff2c4ba9450cd"
     },
     {
       "name": "NEW-PACK-SUPERVISION.inverse.diff",
-      "bytes": 42520,
-      "sha256": "e799322b9c01c0d9217a4f967cfacf9341df1d9c099d95239dbd64b3a7c5ef5a"
+      "bytes": 44783,
+      "sha256": "53e92e3861636efe16ab1c6542daf33daebe6eb2750441b2ca37f7e1a05ddf51"
     },
     {
       "name": "PACK-ADMISSION.example.json",
@@ -56,9 +56,14 @@
       "sha256": "336fb893bee93955755da8e93f917ed11b921bcf6ef58f7d653ac073b0f7022e"
     },
     {
-      "name": "PACK-PHYSICAL.template.py",
+      "name": "PACK-PHYSICAL.before-worker-inventory.py",
       "bytes": 6970,
       "sha256": "c0077a9ba40c67255fe704ebd5212b5216f4756dceaaca26e3f63a7d6d327168"
+    },
+    {
+      "name": "PACK-PHYSICAL.template.py",
+      "bytes": 7154,
+      "sha256": "b331f9f89cfbe44192afb7182915ef4717d77ec716ae5627fc54f753845a3b04"
     },
     {
       "name": "PACK-PLAN.json",
@@ -98,7 +103,7 @@
     {
       "name": "PACK-SUPERVISOR-PLAN.json",
       "bytes": 3221,
-      "sha256": "b271186f18c6d7b9983ec00c8b13c2feeb3d175b9d766272992a3caf178a6ccb"
+      "sha256": "fa6f5287443b6778eff7ded22fe596d9e2ffa3e6b3f11c05608eb16aaa244d3e"
     },
     {
       "name": "PACK-SUPERVISOR.before-dispatch-deadline.py",
@@ -111,9 +116,29 @@
       "sha256": "5bde23f89146f0a107d9d3d559520dd1cd07b9c5e011e39c9e6716fb9ccca355"
     },
     {
+      "name": "PACK-TERMINAL-RESERVE.diff",
+      "bytes": 5077,
+      "sha256": "641a164897ab0d25fadeea0893d6d0f13daabf818d83fbbe8d173877c62d6ea8"
+    },
+    {
+      "name": "PACK-TERMINAL-RESERVE.inverse.diff",
+      "bytes": 5077,
+      "sha256": "c54470c51deb0a160bb09949961313f421d2312e49d170b838e235bc175b6b29"
+    },
+    {
       "name": "PACK-UNSIGNED-ARCHIVE.py",
       "bytes": 20451,
       "sha256": "3942d9744607e39d954d47f8878235a96549e6ae403f59c6a8add758b8791949"
+    },
+    {
+      "name": "PACK-WORKER-INVENTORY.diff",
+      "bytes": 554,
+      "sha256": "14f147f8e130e58b85a2e66e26825c272b4e0ef6f170bb8a9a31fe611b800183"
+    },
+    {
+      "name": "PACK-WORKER-INVENTORY.inverse.diff",
+      "bytes": 554,
+      "sha256": "f57beb95e063a158c69c802323fb2ff2dc74b6fbb4d81289c4d54c4899bcdfd8"
     },
     {
       "name": "PACKET-STREAM-ENDPOINT.py",
@@ -161,9 +186,14 @@
       "sha256": "bacf1c5f7b4cda86125354e4857f9fd217a135327bade9610b49d6c24d1a0160"
     },
     {
-      "name": "RUN-PACK.prepared.py",
+      "name": "RUN-PACK.before-terminal-reserve.py",
       "bytes": 9866,
       "sha256": "fcd4d4823524a1acdbb9e9de675fd3da3512648d7f688dce04fe51353460f058"
+    },
+    {
+      "name": "RUN-PACK.prepared.py",
+      "bytes": 10822,
+      "sha256": "264a26cb45bc9fa12c99e1692208156e1e04c939c23ba1391f4b5aa2a592b8f7"
     },
     {
       "name": "SIGNING-HANDOFF.diff",
@@ -172,8 +202,8 @@
     },
     {
       "name": "SOURCE-PROOF.json",
-      "bytes": 12657,
-      "sha256": "b767fa38532262e23ca53e6a5d01427ee0d60b80548c0853c9ada8f1f2d244df"
+      "bytes": 14012,
+      "sha256": "4257b8ddd894346c739ca4ccf68be4cc105d71b9bae669a69bd551558164f5b0"
     },
     {
       "name": "STREAM-ADMISSION.example.json",
@@ -224,5 +254,7 @@
     "pythonSourcesParsedWithoutExecution": true,
     "actualExecutableWhitespaceCheck": "PASS",
     "unifiedDiffEvidence": "Preserved exact regenerated context lines; git whitespace check flags the required single-space empty context lines in PAYLOAD-ADAPTER.diff and its inverse. No source whitespace defect or altered diff bytes."
-  }
+  },
+  "terminalReserveCorrectionDiffSHA256": "641a164897ab0d25fadeea0893d6d0f13daabf818d83fbbe8d173877c62d6ea8",
+  "missingWorkerInventoryCorrectionDiffSHA256": "14f147f8e130e58b85a2e66e26825c272b4e0ef6f170bb8a9a31fe611b800183"
 }
