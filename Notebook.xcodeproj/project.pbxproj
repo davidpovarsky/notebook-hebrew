@@ -24,6 +24,7 @@
 		F10000000000000000000102 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F100000000000000000000B1 /* Assets.xcassets */; };
 		F100000000000000000000A1 /* NotebookQuickLook.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F100000000000000000000A2 /* NotebookQuickLook.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F10000000000000000000103 /* NotebookThumbnail.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F10000000000000000000104 /* NotebookThumbnail.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EA6000000000000000000001 /* NotebookHanlinIntegration in Frameworks */ = {isa = PBXBuildFile; productRef = F50000000000000000000002 /* NotebookHanlinIntegration */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -61,6 +62,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = F10000000000000000000106;
 			remoteInfo = NotebookThumbnail;
+		};
+		EA600000000000000000000B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F1000000000000000000000B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F10000000000000000000008;
+			remoteInfo = Notebook;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -116,6 +124,7 @@
 		F100000000000000000000A6 /* QuickLook-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "QuickLook-Info.plist"; sourceTree = "<group>"; };
 		F10000000000000000000108 /* Thumbnail-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Thumbnail-Info.plist"; sourceTree = "<group>"; };
 		F100000000000000000000B1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Notebook/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		EA6000000000000000000002 /* NotebookApplicationTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NotebookApplicationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -147,6 +156,11 @@
 		F10000000000000000000109 /* NotebookThumbnail */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = NotebookThumbnail;
+			sourceTree = "<group>";
+		};
+		EA6000000000000000000003 /* NotebookApplicationTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NotebookApplicationTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -203,6 +217,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EA6000000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA6000000000000000000001 /* NotebookHanlinIntegration in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -211,6 +233,7 @@
 			children = (
 				F10000000000000000000004 /* Notebook */,
 				F10000000000000000000032 /* NotebookUITests */,
+				EA6000000000000000000003 /* NotebookApplicationTests */,
 				F10000000000000000000061 /* NotebookWidgets */,
 				F10000000000000000000081 /* NotebookShare */,
 				F100000000000000000000A7 /* NotebookQuickLook */,
@@ -226,6 +249,7 @@
 			children = (
 				F10000000000000000000002 /* Notebook.app */,
 				F10000000000000000000030 /* NotebookUITests.xctest */,
+				EA6000000000000000000002 /* NotebookApplicationTests.xctest */,
 				F10000000000000000000060 /* NotebookWidgets.appex */,
 				F10000000000000000000080 /* NotebookShare.appex */,
 				F100000000000000000000A2 /* NotebookQuickLook.appex */,
@@ -409,6 +433,30 @@
 			productReference = F10000000000000000000104 /* NotebookThumbnail.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		EA6000000000000000000007 /* NotebookApplicationTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EA6000000000000000000009 /* Build configuration list for PBXNativeTarget "NotebookApplicationTests" */;
+			buildPhases = (
+				EA6000000000000000000005 /* Sources */,
+				EA6000000000000000000004 /* Frameworks */,
+				EA6000000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EA600000000000000000000A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				EA6000000000000000000003 /* NotebookApplicationTests */,
+			);
+			name = NotebookApplicationTests;
+			packageProductDependencies = (
+				F50000000000000000000002 /* NotebookHanlinIntegration */,
+			);
+			productName = NotebookApplicationTests;
+			productReference = EA6000000000000000000002 /* NotebookApplicationTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -419,6 +467,10 @@
 				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
+					EA6000000000000000000007 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = F10000000000000000000008;
+					};
 					F10000000000000000000008 = {
 						CreatedOnToolsVersion = 27.0;
 					};
@@ -464,6 +516,7 @@
 			targets = (
 				F10000000000000000000008 /* Notebook */,
 				F10000000000000000000034 /* NotebookUITests */,
+				EA6000000000000000000007 /* NotebookApplicationTests */,
 				F10000000000000000000062 /* NotebookWidgets */,
 				F10000000000000000000082 /* NotebookShare */,
 				F100000000000000000000A4 /* NotebookQuickLook */,
@@ -515,6 +568,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				F10000000000000000000102 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EA6000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -633,6 +693,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EA6000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -660,6 +727,11 @@
 			isa = PBXTargetDependency;
 			target = F10000000000000000000106 /* NotebookThumbnail */;
 			targetProxy = F10000000000000000000105 /* PBXContainerItemProxy */;
+		};
+		EA600000000000000000000A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F10000000000000000000008 /* Notebook */;
+			targetProxy = EA600000000000000000000B /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1331,6 +1403,36 @@
 			};
 			name = AppStore;
 		};
+		EA6000000000000000000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.davidpovarsky.NotebookHebrewApplicationTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_INTEROP_MODE = objcxx;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Notebook.app/Notebook";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1403,6 +1505,14 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+		EA6000000000000000000009 /* Build configuration list for PBXNativeTarget "NotebookApplicationTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EA6000000000000000000008 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 

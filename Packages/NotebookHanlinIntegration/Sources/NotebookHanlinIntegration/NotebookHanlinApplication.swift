@@ -18,6 +18,10 @@ import HanlinMiniAppsUI
 public final class NotebookHanlinApplication {
     public static let shared = NotebookHanlinApplication()
 
+    /// A nonowning witness of the owner already initialized by the app.
+    /// Reading it never initializes the lazy shared application.
+    private(set) static weak var initializedApplication: NotebookHanlinApplication?
+
     #if canImport(AI_Hanlin)
     private enum Phase { case unavailable, ready, starting, active, failed, retiring, retired }
     private var phase = Phase.unavailable
@@ -48,6 +52,7 @@ public final class NotebookHanlinApplication {
             phase = .unavailable
         }
         #endif
+        Self.initializedApplication = self
     }
 
     /// Settings remain available without an open note. Model/provider editors,
@@ -190,6 +195,20 @@ public final class NotebookHanlinApplication {
     }
 
     #if canImport(AI_Hanlin)
+    /// Joins this owner's original startup without transferring its lifetime to
+    /// the caller. The returned Context and its model container remain owned by
+    /// the application; this read creates no configuration, Session or source grant.
+    func preparedApplicationContext() async throws -> HanlinApplicationContext {
+        try Task.checkCancellation()
+        await activate()
+        try Task.checkCancellation()
+        guard phase == .active, let context, let scopes else {
+            throw NotebookHanlinProductionError.retiredApplication
+        }
+        try scopes.requireNativeApplication(context)
+        return context
+    }
+
     private func makeInstallation(for source: NotebookHanlinSourceScope) async throws -> NotebookHanlinInstallation {
         try source.validate()
         // install publishes the renderer factory before this owner's awaiting
