@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "conversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+  "disposition": "NO_CONCRETE_PRODUCT_ROOT_CAUSE_ESTABLISHED",
+  "scope": "Read only retained Sidebar06/09 evidence and exact source; no Mac replay, new observer, tests, product edits, authentication interaction or acceptance.",
+  "historicalSource": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "frozenProductSource": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "reviewWorktreeHead": "a5f512ff09e6b08828d60d3a281f58c9fc65ed65",
+  "sourceEquality": [
+    {
+      "kind": "sourceEquality",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+      "values": {
+        "f0b1de974750e5430bdfc747a3568e60aaba4f57": {
+          "sha256": "e5cb1039e022b59b175bfd0fe0f56c57c3a5d761f811df2924f5d299409a7130",
+          "bytes": 94612
+        },
+        "57f8ff693807700e6dc9f177a845c5f1ebc38a91": {
+          "sha256": "e5cb1039e022b59b175bfd0fe0f56c57c3a5d761f811df2924f5d299409a7130",
+          "bytes": 94612
+        },
+        "HEAD": {
+          "sha256": "e5cb1039e022b59b175bfd0fe0f56c57c3a5d761f811df2924f5d299409a7130",
+          "bytes": 94612
+        }
+      },
+      "allEqual": true
+    },
+    {
+      "kind": "sourceEquality",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/SwipeNavigation.swift",
+      "values": {
+        "f0b1de974750e5430bdfc747a3568e60aaba4f57": {
+          "sha256": "490e8ec1ca4c434d1854e1bef87ab0d8dc3b31e3a0633253e840cc45a27d866f",
+          "bytes": 23506
+        },
+        "57f8ff693807700e6dc9f177a845c5f1ebc38a91": {
+          "sha256": "490e8ec1ca4c434d1854e1bef87ab0d8dc3b31e3a0633253e840cc45a27d866f",
+          "bytes": 23506
+        },
+        "HEAD": {
+          "sha256": "490e8ec1ca4c434d1854e1bef87ab0d8dc3b31e3a0633253e840cc45a27d866f",
+          "bytes": 23506
+        }
+      },
+      "allEqual": true
+    },
+    {
+      "kind": "sourceEquality",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift",
+      "values": {
+        "f0b1de974750e5430bdfc747a3568e60aaba4f57": {
+          "sha256": "f5ce23ee419b95e92cc60e68a2c5ff7f9039cc279c1f33015dd79744144558bd",
+          "bytes": 108359
+        },
+        "57f8ff693807700e6dc9f177a845c5f1ebc38a91": {
+          "sha256": "f5ce23ee419b95e92cc60e68a2c5ff7f9039cc279c1f33015dd79744144558bd",
+          "bytes": 108359
+        },
+        "HEAD": {
+          "sha256": "f5ce23ee419b95e92cc60e68a2c5ff7f9039cc279c1f33015dd79744144558bd",
+          "bytes": 108359
+        }
+      },
+      "allEqual": true
+    }
+  ],
+  "additionalSourceEquality": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/MainView.swift",
+      "sha256": "393b3048c141aeb2d8c3c1e9fdf235119ec25aa779bea92e1a271c8fe884a879",
+      "historicalEqualsFrozen": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/CommandPalette.swift",
+      "sha256": "5130b51af7845bbe7e580be54dd4274f0a554724d8a0e2332e11f6972fc37ac6",
+      "historicalEqualsFrozen": true
+    }
+  ],
+  "retainedReceipts": [
+    {
+      "path": "Verification/NotebookSidebarObserver/native06/README.md",
+      "sha256": "128e384e421510266b5b5650cef01582b1ddbceaa13867052ab75e7b25d6dca6",
+      "bytes": 3458
+    },
+    {
+      "path": "Verification/NotebookSidebarObserver/native06/HANDOFF.json",
+      "sha256": "1fe3b52b20f7fee40552126f084cf2c12ae2c1427d47de501e6245225af5364d",
+      "bytes": 2156
+    },
+    {
+      "path": "Verification/NotebookSidebarObserver/native06/RESULT.json",
+      "sha256": "6cb59f25ac925f3b6373a80e0e41654bc009d795ad3ea7937af023d12fc5c3d1",
+      "bytes": 7305
+    },
+    {
+      "path": "Verification/NotebookSidebarObserver/native06/WHEEL-REQUEST.json",
+      "sha256": "276e24e442f468bf7378e8a2e97fc85077d4c44b474f98bf982f81d5e6e8cfd3",
+      "bytes": 162
+    },
+    {
+      "path": "Verification/NotebookSidebarObserver/native06/EVENTS.jsonl",
+      "sha256": "4c7c6594b5d5e5d04d56562318d90977809a87cbc3a45b8bff52625a14ed4f4a",
+      "bytes": 7403
+    },
+    {
+      "path": "Verification/NotebookSidebarObserver/native06/GCP-RESTORE-PROOF.json",
+      "sha256": "66421a6de8cb387a42e36ad212849dce6270c3e97c61aa3e73cf4d68343d8bce",
+      "bytes": 511
+    },
+    {
+      "path": "Verification/NotebookSidebarObserver/NativeGesture/Qualification/ACTUAL09-AUTHENTICATION-HANDOFF.json",
+      "sha256": "cd769fdf171ccba3cf78a98268e583fb0097d2ca446260a0d4d67686174f9ab4",
+      "bytes": 2266
+    }
+  ],
+  "originalObserver": {
+    "path": "mac1-observation-06/restored/runner/observe_sidebar.py",
+    "sha256": "08331180ff0e4a63162596cc44bbd75529d8d613ace92fc719bd1bf204cc4db8",
+    "bytes": 49387
+  },
+  "originalRecovery": {
+    "path": "mac1-observation-06/restored/runner/original_recovery.py",
+    "sha256": "f2663e2abb31df122a83963c9eecd3dd6edbf735a7a2e7b387390b83f5968890",
+    "bytes": 37800
+  },
+  "actual06": {
+    "result": "OBSERVATION_FAILED_NO_PRODUCT_CAUSE_CLAIM",
+    "error": "Native wheel dispatch did not establish actual Sidebar movement",
+    "intervalUTC": {
+      "start": "2026-12-11T05:07:33.317695+00:00",
+      "end": "2026-12-11T05:07:48.532444+00:00"
+    },
+    "pid": 35674,
+    "birth": {
+      "seconds": 1796965650,
+      "microseconds": 832972
+    },
+    "window": {
+      "id": 5376,
+      "title": "LOCAL-000990",
+      "bounds": {
+        "x": 320,
+        "y": 101,
+        "width": 1280,
+        "height": 820
+      }
+    },
+    "actionsExecuted": [
+      "native Cmd-K",
+      "native typing of LOCAL-000990 after original focus checks",
+      "native Return",
+      "one PID-bound mouseMoved prelude and one +8 line wheel"
+    ],
+    "dispatchReturnedUTC": "2026-12-11T05:07:45.195055+00:00",
+    "dispatchReceiptStatus": "DISPATCHED_NOT_YET_OBSERVED",
+    "bodySHA256": "0abeff5fbb3b2a8cb43c47e239e7331ea0f541148a74750bac0c24d394f2ebdb",
+    "threeGeometryLogsSHA256": "c27101bce7e902988f5a23a39b85bc0e836ed7d36fba2c864d61a5180b7284cb",
+    "baseline2ReceiptSHA256": "f29c276404bad3f31f281030d5f4b53adbb444f5694bcfc1429a7777139104a9",
+    "afterWheelReceiptSHA256": "db8b96f69f38c9f408f82abf21b9e12ef46a7d54be5159de5cb2bfeda382672c",
+    "screenshot": {
+      "path": "mac1-observation-06/restored/attempt-06/native-wheel-away.png",
+      "bytes": 306239,
+      "sha256": "9c21e640ad33a09419ff154ec70f71e42b2790ab28a0f0ffdc4fd94afa849b18",
+      "baseline2SameSHA256": true,
+      "visuallyInspectedAgainUTC": "2026-12-12T01:30:35Z",
+      "observation": "Consecutive LOCAL-000972 through LOCAL-000990 rows are visible, LOCAL-000990 is selected, its actual body/title are open, and the Sidebar tips card is below the list. No blank gap between the visible file rows is shown in this captured viewport.",
+      "limit": "Original screencapture -l 5376 captures the owned window, not a full desktop occlusion or WindowServer receiver trace."
+    },
+    "geometry": {
+      "outline": [
+        0,
+        -647,
+        250,
+        33547
+      ],
+      "sidebarClip": [
+        0,
+        163,
+        250,
+        605
+      ],
+      "editorClip": [
+        250,
+        0,
+        830,
+        820
+      ],
+      "globalWheelPoint": {
+        "x": 445,
+        "y": 455.5
+      },
+      "cursorBefore": {
+        "x": 1279,
+        "y": 372
+      },
+      "cursorAfterPrelude": {
+        "x": 1279,
+        "y": 372
+      },
+      "cursorAfterWheel": {
+        "x": 1279,
+        "y": 372
+      }
+    },
+    "measuredChange": "No change in outline origin, mounted row origins or complete geometry log. Baseline2 and postwheel images are byte identical.",
+    "authority": "Original state checks require unhidden owned birth-qualified PID, frontmostPID equal to that PID, one visible owned main window, fixed window number/bounds and unchanged native body. The retained diagnostic state also records frontmostPID35674. This weighs against persistent foreign foreground ownership; it does not prove the receiver at the precise post instant.",
+    "stop": "Original movement assertion stopped the run. No inverse wheel, instrumented clickrow comparison or replay occurred."
+  },
+  "sourceFindings": [
+    {
+      "path": "SidebarController.swift",
+      "locations": "68–69,118–131,1820–1827",
+      "finding": "A standard NSScrollView owns the SidebarOutlineView document view; the SwiftUI representable returns that exact scroll view. Bounds notification only schedules hover update. No Sidebar scrollWheel or hitTest override was found."
+    },
+    {
+      "path": "MainView.swift",
+      "locations": "38–43,57",
+      "finding": "SidebarOutline and SidebarTips are separate VStack children in the navigation column. PaletteHost is an overlay on the split view, not a second scroll store or Sidebar runtime."
+    },
+    {
+      "path": "CommandPalette.swift",
+      "locations": "535–554",
+      "finding": "Palette dimmer and content are conditional on workspace.palette. The source alone cannot prove the exact dynamic hit-test target at historical dispatch; no speculative empty-overlay fix is warranted."
+    },
+    {
+      "path": "SidebarController.swift",
+      "locations": "143,350–407,529–554,585–591",
+      "finding": "Selection/reload scroll restoration is conditional; regular file rows use the ordinary row height. The retained stable captures do not show a reload-driven scroll reset. Absence of transient reset cannot be established without receiver/timing evidence."
+    },
+    {
+      "path": "SidebarController.swift",
+      "locations": "1121–1123,1157 onward",
+      "finding": "Hover reads window.mouseLocationOutsideOfEventStream rather than the supplied mouseMoved event location. With the real cursor left over the editor, the prelude does not establish Sidebar hover. This concerns hover and does not prove the wheel receiver or explain the scroll failure."
+    },
+    {
+      "path": "SwipeNavigation.swift",
+      "locations": "47–49,142–180,184 onward",
+      "finding": "The original local monitor returns the event unless its page-swipe handler accepts it. An ordinary unphased vertical wheel takes the default false path; phased handling also requires the original page/precise-horizontal conditions. The actual delivered NSEvent phase/window/deltas were not logged, so this is source reasoning, not a measured consumption verdict."
+    },
+    {
+      "path": "DebugRemote.swift",
+      "locations": "21–26,90–101,365–373,563–570",
+      "finding": "The retained views command traverses the selected main-window content root and converts each mounted view's bounds to window coordinates. Bare scrollers reads the original workspace Sidebar; it does not change style. The observer's sole owned-window and fixed geometry guards constrain this window selection."
+    },
+    {
+      "path": "observe_sidebar.py",
+      "locations": "260–278,419–438,700–736,833–904",
+      "finding": "Exactly one mounted outline and one matching-width/x clip are required. The original conversion gives x=320+125=445 and y=101+820-(163+302.5)=455.5, the middle of the recorded Sidebar clip. No coordinate or editor-clip selection error is established. Posting is PID bound and returned void calls are recorded explicitly as dispatch only."
+    }
+  ],
+  "geometryInference": {
+    "classification": "SOURCE_AND_RECORDED_GEOMETRY_INFERENCE",
+    "arithmetic": {
+      "clipMinY": 163,
+      "clipMaxY": 768,
+      "outlineMinY": -647,
+      "outlineMaxY": 32900,
+      "remainingBelow": 810,
+      "remainingAbove": 32132
+    },
+    "conclusion": "The recorded outline extends beyond the clip at both ends; a simple already-at-document-end clamp is not supported. This does not prove AppKit received or processed the wheel."
+  },
+  "actual09": {
+    "receiptSHA256": "cd769fdf171ccba3cf78a98268e583fb0097d2ca446260a0d4d67686174f9ab4",
+    "actualInputs": 0,
+    "actualTestCases": 0,
+    "reason": "Original XCTest runner did not reach READY/observer before the retained UI Automation authentication block.",
+    "conclusion": "Adds no movement or event-consumption evidence to Sidebar06.",
+    "authentication": "Retained prompt text/PID/window/birth do not identify a currently owned authorization request. No credential value, private authentication read, click, cancel, TCC change or repeated user request was performed."
+  },
+  "unresolved": [
+    "No product-side receipt establishes the delivered NSEvent window number, phase/deltas, first hit-tested view or final responder.",
+    "No contemporaneous full-desktop point-occlusion/frontmost-at-post trace establishes or excludes a transient foreign/overlay receiver.",
+    "No continuous scroll-offset trace distinguishes never-delivered input from a transient movement/reset between captures.",
+    "The later Sidebar09 authentication prompt cannot be retroactively assigned as the cause of the earlier Sidebar06 failure."
+  ],
+  "decision": "Preserve the actual movement failure and pending Sidebar acceptance. These raw records do not support a specific product repair or a claim that foreign UI caused the failure. Keep original source and all guards unchanged; do not replay the consumed action or create new observer infrastructure for this read.",
+  "newAcceptance": false,
+  "newMacExecution": false,
+  "newTests": false,
+  "productChanges": false,
+  "reviewedAtUTC": "2026-12-12T01:33:35.939690+00:00"
+}
