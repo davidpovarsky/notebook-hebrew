@@ -1,0 +1,37 @@
+{
+  "atUTC": "2026-12-12T02:03:15.938220+00:00",
+  "sourceOnly": true,
+  "actual02Entered": false,
+  "originalSHA256": "4fcad941169372eb80b592c9fc72c192bd4806fa16db8e95577604d276d7fa1f",
+  "candidateSHA256": "241886754eabc64a53743fd6e644c87be9d4e389477a571963cdf7f8db5763a8",
+  "diffSHA256": "1540bb5e59061bcd0ecab8582faac70200fe117c56ba4ebc287691e932089533",
+  "inverseSHA256": "4fcad941169372eb80b592c9fc72c192bd4806fa16db8e95577604d276d7fa1f",
+  "inverseExact": true,
+  "replacements": [
+    [
+      "ObjC.import('CoreGraphics');ObjC.import('AppKit');var begin=(new Date()).toISOString();var ok=Boolean($.CGPreflightScreenCaptureAccess());var out={atUTC:begin,preflightGranted:ok,requestedAccess:false};if(ok){var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));out.screenCount=Number($.NSScreen.screens.count);out.mainDisplay={id:Number($.CGMainDisplayID()),pixelsWide:Number($.CGDisplayPixelsWide($.CGMainDisplayID())),pixelsHigh:Number($.CGDisplayPixelsHigh($.CGMainDisplayID()))};out.selectedWindows=a.map(function(w,i){return {order:i,number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName||'',name:w.kCGWindowName||'',layer:Number(w.kCGWindowLayer),alpha:w.kCGWindowAlpha===undefined?null:Number(w.kCGWindowAlpha),bounds:w.kCGWindowBounds,onScreen:w.kCGWindowIsOnscreen,sharingState:w.kCGWindowSharingState,storeType:w.kCGWindowStoreType};}).filter(function(w){return [51,37,2991].indexOf(w.number)>=0;});out.missingRequestedIDs=[51,37,2991].filter(function(id){return !out.selectedWindows.some(function(w){return w.number===id;});});out.metadataCompletedUTC=(new Date()).toISOString();}JSON.stringify(out);",
+      "ObjC.import('CoreGraphics');ObjC.import('AppKit');ObjC.bindFunction('CGPreflightScreenCaptureAccess',['bool',[]]);var begin=(new Date()).toISOString();var ok=Boolean($.CGPreflightScreenCaptureAccess());var out={atUTC:begin,preflightGranted:ok,requestedAccess:false};if(ok){var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));out.screenCount=Number($.NSScreen.screens.count);out.mainDisplay={id:Number($.CGMainDisplayID()),pixelsWide:Number($.CGDisplayPixelsWide($.CGMainDisplayID())),pixelsHigh:Number($.CGDisplayPixelsHigh($.CGMainDisplayID()))};out.selectedWindows=a.map(function(w,i){return {order:i,number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName||'',name:w.kCGWindowName||'',layer:Number(w.kCGWindowLayer),alpha:w.kCGWindowAlpha===undefined?null:Number(w.kCGWindowAlpha),bounds:w.kCGWindowBounds,onScreen:w.kCGWindowIsOnscreen,sharingState:w.kCGWindowSharingState,storeType:w.kCGWindowStoreType};}).filter(function(w){return [51,37,2991].indexOf(w.number)>=0;});out.missingRequestedIDs=[51,37,2991].filter(function(id){return !out.selectedWindows.some(function(w){return w.number===id;});});out.metadataCompletedUTC=(new Date()).toISOString();}JSON.stringify(out);"
+    ],
+    [
+      "E=B/\"notes-evidence/pdf02-desktop-visibility-01\"",
+      "E=B/\"notes-evidence/pdf02-desktop-visibility-02\""
+    ],
+    [
+      "assert h(prior/\"LOCKED-AFTER-PHYSICAL.json\")==\"02fd46533c45c7e49a8728f703548c8d64b9a1197c8eb9680aeecd15cb9277dc\"\n",
+      "assert h(prior/\"LOCKED-AFTER-PHYSICAL.json\")==\"02fd46533c45c7e49a8728f703548c8d64b9a1197c8eb9680aeecd15cb9277dc\"\nfailed=E.parent/\"pdf02-desktop-visibility-01\"\nassert h(failed/\"RESULT.json\")==\"f1c2e9c56105006cccc1282f38c03cc996a644557c2cd27e0b38a07f370d2a36\"\nassert h(failed/\"PHYSICAL-CLOSURE.json\")==\"0831eb4e47c7bc3a6135979e48da63eb6ff6854ad897e7d851e8123a6eab677e\"\n"
+    ],
+    [
+      "2026-12-12 current-desktop read-only diagnostic; latest parent continuation after UIKit FULL9489",
+      "2026-12-12 explicit JXA preflight binding correction; separate root runtime grant required before dispatch"
+    ]
+  ],
+  "sameAquaAndOsascriptIdentity": true,
+  "scope": {
+    "wholeSeconds": 30,
+    "RAMBytes": 268435456,
+    "MacOutputBytes": 4194304,
+    "GCPMetadataBytes": 131072
+  },
+  "originalFailureResultSHA256": "f1c2e9c56105006cccc1282f38c03cc996a644557c2cd27e0b38a07f370d2a36",
+  "originalFullSHA256": "0831eb4e47c7bc3a6135979e48da63eb6ff6854ad897e7d851e8123a6eab677e"
+}
