@@ -1,0 +1,163 @@
+{
+  "schema": "NotebookDirectFiveCacheReadSourceProof.v1",
+  "sourceOnly": true,
+  "originalCommit": "81ddfd2830dbee72256df6cdfd2d948660eb0361",
+  "directPatternCommit": "0801ab0daa9b7d989176a79c6da57b292ac01975",
+  "sourceMutation": "Only a separate transport, plan, admission and binder; original worker/operator/physical/plan/config remain byte-exact.",
+  "originalBodies": {
+    "WORKER.py": {
+      "bytes": 10691,
+      "sha256": "689c6e29cdf6738b6eb84b669cbddc3d50dd7c22220db216cdc969ab101db63f"
+    },
+    "OPERATOR.template.py": {
+      "bytes": 6030,
+      "sha256": "772eb47b5de568ccde2c5bf9a346913a4fb9c484a7050245d24738e5256e7b50"
+    },
+    "PHYSICAL.template.py": {
+      "bytes": 4551,
+      "sha256": "831d235744b616ad381b2d320d37b71e620470ecf060319acf448aab04cfc001"
+    },
+    "PLAN.prepared.json": {
+      "bytes": 4079,
+      "sha256": "e36eddba252408e7a9691318fef5ede4ee4416bd0bccf0efd0d2a3e891f57853"
+    },
+    "EXECUTION-BINDING.json": {
+      "bytes": 2019,
+      "sha256": "e5c5aeedae3c2883f9b729c1db460ce23e4b08a2054acb9fe9261e89771ffe67"
+    },
+    "RUN-READ.prepared.py": {
+      "bytes": 10645,
+      "sha256": "40151d081cfa3a7412e2565dbad8aff6ea72d166e36fb10d138c00249ad35780"
+    }
+  },
+  "forwardInverseChecks": {
+    "DIRECT-TRANSPORT": {
+      "forward": true,
+      "inverse": true,
+      "diffSHA256": "23001a3e2a78a59394e0ff3574073b4c444c592d413425ac7976afb5b01f2999",
+      "inverseSHA256": "b9633081968fd548ff239ba465b9cb00e47297b967115ef23475b1411c66db53"
+    },
+    "DIRECT-BINDER": {
+      "forward": true,
+      "inverse": true,
+      "diffSHA256": "862019817160246dbe024755737876a55e4a28dcdc2688b172baef37b8c07285",
+      "inverseSHA256": "f7067fbce5e2f2139c42f3e33893314e9dbee4818c5ddc17e11b153120028a02"
+    },
+    "DIRECT-ADMISSION": {
+      "forward": true,
+      "inverse": true,
+      "diffSHA256": "cf275466f7e67aded53f5a905f259d2fd46302908f85b41ba3ef4fcccdbfafa0",
+      "inverseSHA256": "48e3796a4155bd65f49f2fe8656ca17f6dd66670c78d806a178a3ee30f8b7ec5"
+    }
+  },
+  "retainedOriginalHelperBodies": [
+    {
+      "name": "used",
+      "exact": true
+    },
+    {
+      "name": "persist",
+      "exact": true
+    },
+    {
+      "name": "remaining",
+      "exact": true
+    },
+    {
+      "name": "jsonlines",
+      "exact": true
+    },
+    {
+      "name": "stop_local",
+      "exact": true
+    }
+  ],
+  "retained0801DefinitionBodies": [
+    {
+      "name": "ProcBSDInfo",
+      "exact": true
+    },
+    {
+      "name": "process_identity",
+      "exact": true
+    },
+    {
+      "name": "metadata",
+      "exact": true
+    },
+    {
+      "name": "phaseargv",
+      "exact": true
+    }
+  ],
+  "unsetAdmissionRefusal": "Error: Separate direct admission required",
+  "unadmittedSerializedSourceBytes": 62815,
+  "sourceCapBytes": 180000,
+  "commandCapBytes": 250000,
+  "sevenBinderInputs": {
+    "DIRECT-SUPERVISOR.template.py": {
+      "bytes": 18868,
+      "sha256": "b6a013c5dc3eb7eae98e71c80e62e91f1ad1a2c090811a8ce2f7245f44cb709c"
+    },
+    "PLAN.direct.json": {
+      "bytes": 6583,
+      "sha256": "72adfa56da7fbe423a4840f305024302f0fa51dae66b8dd096055d6b110d194c"
+    },
+    "EXECUTION-BINDING.json": {
+      "bytes": 2019,
+      "sha256": "e5c5aeedae3c2883f9b729c1db460ce23e4b08a2054acb9fe9261e89771ffe67"
+    },
+    "WORKER.py": {
+      "bytes": 10691,
+      "sha256": "689c6e29cdf6738b6eb84b669cbddc3d50dd7c22220db216cdc969ab101db63f"
+    },
+    "PLAN.prepared.json": {
+      "bytes": 4079,
+      "sha256": "e36eddba252408e7a9691318fef5ede4ee4416bd0bccf0efd0d2a3e891f57853"
+    },
+    "OPERATOR.template.py": {
+      "bytes": 6030,
+      "sha256": "772eb47b5de568ccde2c5bf9a346913a4fb9c484a7050245d24738e5256e7b50"
+    },
+    "PHYSICAL.template.py": {
+      "bytes": 4551,
+      "sha256": "831d235744b616ad381b2d320d37b71e620470ecf060319acf448aab04cfc001"
+    }
+  },
+  "runtimeScope": {
+    "wholeSeconds": 60,
+    "workerActiveSeconds": 40,
+    "closureSeconds": 20,
+    "operatorTailSecondsWithinClosure": 8,
+    "independentAndOuterRemainingSeconds": 12,
+    "ownRAMBytes": 268435456,
+    "aggregateMacNewBytes": 16777216,
+    "operatingDiskMarginBytes": 6442450944,
+    "operatingRAMMarginBytes": 2684354560,
+    "ordinaryAndLivePeerBudgetsUnchanged": true,
+    "noGCPFilesystem": true,
+    "originalGCPFloorsUntouched": true
+  },
+  "preservation": {
+    "fiveLiteralCacheTargetsOnly": true,
+    "noIntermediates": true,
+    "noDeletion": true,
+    "noBuildOrNotes": true,
+    "all134OriginalProductsAnd710SourceProtected": true,
+    "currentProtectedContentsRehashed": false,
+    "exactLeaseAndLocksRetained": true,
+    "originalInventoryPersistentOnMac": true,
+    "inventoryNotReturnedByUnchangedOriginalPhysical": true,
+    "noEligibilityOrReclaim": true
+  },
+  "allocation": "The provider and original evidence trees are jointly measured. Transport writes include projected allocation; active guard and final receipt reserve plus final observed allocation remain inside the original16MiB. Transient root writes do not require finalized UID/GID; final ownership does.",
+  "closure": "Original operator natural terminal and independent831d receive unchanged fields/raw serialization. Original missing result/child inventory is HANDOFF, never invented FULL. New direct parent/child identities and two final PID/PG observations follow0801. Provider natural terminal and API durable receipt custody remain required.",
+  "actual": {
+    "admission": null,
+    "entry": null,
+    "read": null,
+    "physical": null,
+    "provider": null
+  },
+  "validation": "Pure in-memory text/hash/inverse/field and JavaScript unset-admission checks only. No Python, worker, native, host, CI or filesystem execution."
+}

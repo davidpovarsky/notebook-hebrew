@@ -1,0 +1,77 @@
+--- 0801/DIRECT-DISPATCH.js
++++ DIRECT-DISPATCH.js
+@@ -18,41 +18,38 @@
+  }
+  return out;
+ }
+-function bindDirectArchiveControlStage(files,freshAdmission) {
++function bindDirectTypedCacheRead(files,freshAdmission) {
+  const fixed={
+-  "DIRECT-SUPERVISOR.template.py": "744de50d75be76f59c85fe4ba6e1dbe347843a8faf33dc5060afcd10359aa0a9",
+-  "EXECUTION-BINDING.direct.json": "b5afd6be67d6439346b7d499fdd044150819589e1b7c64d1ec206e55d8f79de4",
+-  "PLAN.direct.json": "491a51f4b5e50c3f41fc798bb12a5d9c9532e164b50ea8a7c9ed851d507fb6ef",
+-  "FILE-STAGE-ENTRY.template.py": "6f60498566aa7cfe23912f76e0e0183da15e976e9eebe6e4f6abe5b92d40f58e",
+-  "PHYSICAL-ARCHIVE.template.py": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a",
+-  "ADMISSION.archive.example.json": "381cee0352300550b7b913ee0cf5973959fb2f3fb91317793f2619947b6c83a9",
+-  "PLAN.archive.actual.json": "0e22846755e093d70cab33a8f075dd98031bc1c6eb5ed2e4cc6d43c5e66b72f7",
+-  "UNSIGNED-ARCHIVE.actual.json": "f7a71d481d3c671af5e8737040759f6415e5c13463b0e87911a5f16595408280",
+-  "archive_execution.py": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+-  "archive_launcher.py": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04",
+-  "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
++  "DIRECT-SUPERVISOR.template.py": "b6a013c5dc3eb7eae98e71c80e62e91f1ad1a2c090811a8ce2f7245f44cb709c",
++  "PLAN.direct.json": "72adfa56da7fbe423a4840f305024302f0fa51dae66b8dd096055d6b110d194c",
++  "EXECUTION-BINDING.json": "e5c5aeedae3c2883f9b729c1db460ce23e4b08a2054acb9fe9261e89771ffe67",
++  "WORKER.py": "689c6e29cdf6738b6eb84b669cbddc3d50dd7c22220db216cdc969ab101db63f",
++  "PLAN.prepared.json": "e36eddba252408e7a9691318fef5ede4ee4416bd0bccf0efd0d2a3e891f57853",
++  "OPERATOR.template.py": "772eb47b5de568ccde2c5bf9a346913a4fb9c484a7050245d24738e5256e7b50",
++  "PHYSICAL.template.py": "831d235744b616ad381b2d320d37b71e620470ecf060319acf448aab04cfc001"
+ };
+  for(const [name,digest]of Object.entries(fixed))if(hash256(files[name])!==digest)throw Error("Reviewed source mismatch "+name);
+- const plan=JSON.parse(files["PLAN.direct.json"]),cfg=JSON.parse(files["EXECUTION-BINDING.direct.json"]);
+- if(freshAdmission.owner!==plan.owner||freshAdmission.sourceSHA!==plan.sourceSHA||freshAdmission.executionBindingSHA256!==fixed["EXECUTION-BINDING.direct.json"])throw Error("Original source/custody mismatch");
+- if(freshAdmission.phase!=="archive-control-stage"||freshAdmission.directPhaseIdentity!==plan.phaseIdentity||freshAdmission.rootAllocationConfirmed!==true||freshAdmission.directProvider!==true||freshAdmission.GCPWrites!==false)throw Error("Separate direct admission required");
+- for(const key of ["at","startByUTC","absoluteDeadlineUTC"])if(typeof freshAdmission[key]!=="string"||!freshAdmission[key].endsWith("+00:00")||!Number.isFinite(Date.parse(freshAdmission[key])))throw Error("Explicit UTC required");
+- if(Date.parse(freshAdmission.absoluteDeadlineUTC)-Date.parse(freshAdmission.at)!==120000)throw Error("Original 120-second whole bound");
+- if(Date.parse(freshAdmission.startByUTC)-Date.parse(freshAdmission.at)!==30000)throw Error("Fresh start-by bound");
++ const plan=JSON.parse(files["PLAN.direct.json"]),cfg=JSON.parse(files["EXECUTION-BINDING.json"]);
++ if(freshAdmission.owner!==plan.owner||freshAdmission.sourceSHA!==plan.sourceSHA||freshAdmission.executionBindingSHA256!==fixed["EXECUTION-BINDING.json"]||freshAdmission.planSHA256!==fixed["PLAN.prepared.json"]||freshAdmission.directPlanSHA256!==fixed["PLAN.direct.json"])throw Error("Original source/custody mismatch");
++ if(freshAdmission.phase!=="macqa-typed-cache-read"||freshAdmission.directPhaseIdentity!==plan.phaseIdentity||freshAdmission.rootAllocationConfirmed!==true||freshAdmission.directProvider!==true||freshAdmission.GCPWrites!==false||freshAdmission.GCPFilesystemRequired!==false)throw Error("Separate direct admission required");
++ for(const key of ["createdAtUTC","startByUTC","absoluteDeadlineUTC"])if(typeof freshAdmission[key]!=="string"||!freshAdmission[key].endsWith("+00:00")||!Number.isFinite(Date.parse(freshAdmission[key])))throw Error("Explicit UTC required");
++ if(Date.parse(freshAdmission.absoluteDeadlineUTC)-Date.parse(freshAdmission.createdAtUTC)!==60000)throw Error("Original 60-second whole bound");
++ if(Date.parse(freshAdmission.startByUTC)-Date.parse(freshAdmission.createdAtUTC)!==30000)throw Error("Fresh start-by bound");
+  for(const key of ["peerAdditionalBudgetBytes","peerAdditionalRAMBytes"])if(!Number.isSafeInteger(freshAdmission[key])||freshAdmission[key]<536870912)throw Error("Ordinary plus actual peer budget required");
+- for(const key of ["rootAdmissionReference","sourceReviewReference","MainWindowReference","peerJoinReference"])if(typeof freshAdmission[key]!=="string"||!freshAdmission[key].trim())throw Error("Missing current authority/compatibility "+key);
++ if(freshAdmission.operatingDiskMarginBytes!==6442450944||freshAdmission.operatingRAMMarginBytes!==2684354560)throw Error("Original Mac2 OS margins");
++ for(const key of ["rootAdmissionReference","sourceReviewReference","MainCoordinatedReadWindowReference","peerJoinReference"])if(typeof freshAdmission[key]!=="string"||!freshAdmission[key].trim())throw Error("Missing current authority/compatibility "+key);
+  if(!Array.isArray(freshAdmission.peerScopes))throw Error("Explicit actual peers required");
+- const six={},templates={};
+- for(const [name,row]of Object.entries(cfg.archiveFiles)){
++ const readFiles={},templates={};
++ for(const [name,row]of Object.entries(cfg.readFiles)){
+   if(files[name].length!==row.bytes||fixed[name]!==row.sha256)throw Error("Original payload mismatch "+name);
+-  six[name]={bytes:row.bytes,base64:asciiBase64(files[name])};
++  readFiles[name]={bytes:row.bytes,base64:asciiBase64(files[name])};
+  }
+- if(Object.keys(six).length!==6||Object.values(six).reduce((n,x)=>n+x.bytes,0)!==51701)throw Error("Original six-file bounds");
++ if(Object.keys(readFiles).length!==2||Object.values(readFiles).reduce((n,x)=>n+x.bytes,0)!==14770)throw Error("Original two-file bounds");
+  for(const name of Object.keys(plan.originalControls))templates[name]={bytes:files[name].length,base64:asciiBase64(files[name])};
+  const replacements={
+   "AD=ROOT_DIRECT_FILL_ADMISSION":"AD=json.loads("+JSON.stringify(JSON.stringify(freshAdmission))+")",
+-  "CFG_BYTES=ROOT_DIRECT_FILL_BINDING_BYTES":"CFG_BYTES=base64.b64decode("+JSON.stringify(asciiBase64(files["EXECUTION-BINDING.direct.json"]))+",validate=True)",
+-  "FILES=ROOT_DIRECT_FILL_SIX_FILES":"FILES=json.loads("+JSON.stringify(JSON.stringify(six))+")",
++  "CFG_BYTES=ROOT_DIRECT_FILL_BINDING_BYTES":"CFG_BYTES=base64.b64decode("+JSON.stringify(asciiBase64(files["EXECUTION-BINDING.json"]))+",validate=True)",
++  "FILES=ROOT_DIRECT_FILL_READ_FILES":"FILES=json.loads("+JSON.stringify(JSON.stringify(readFiles))+")",
+   "TEMPLATES=ROOT_DIRECT_FILL_ORIGINAL_CONTROLS":"TEMPLATES=json.loads("+JSON.stringify(JSON.stringify(templates))+")",
+   "PLAN=ROOT_DIRECT_FILL_PLAN":"PLAN=json.loads("+JSON.stringify(JSON.stringify(plan))+")"
+  };
+@@ -60,8 +57,8 @@
+  for(const [from,to]of Object.entries(replacements)){if(source.split(from).length!==2)throw Error("Unique assignment boundary required");source=source.replace(from,to);}
+  if(source.includes("ROOT_DIRECT_FILL_")||source.length>=180000)throw Error("Unbound or oversized direct provider");
+  const digest=hash256(source),encoded=asciiBase64(source);
+- const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook direct Archive control stage>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
++ const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook direct five-cache read>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
+  const command="sudo -n /usr/bin/python3 -c '"+bootstrap.replaceAll("'","'\"'\"'")+"'";
+  if(command.length>=250000)throw Error("Bounded direct argv");
+- return {command,executionSource:source,executionSHA256:digest,executionBytes:source.length,bootstrap,filesSHA256:fixed,admission:freshAdmission,provider:{host_id:plan.hostID,link_id:plan.linkID,background:true,timeout:120}};
++ return {command,executionSource:source,executionSHA256:digest,executionBytes:source.length,bootstrap,filesSHA256:fixed,admission:freshAdmission,provider:{host_id:plan.hostID,link_id:plan.linkID,background:true,timeout:60}};
+ }
