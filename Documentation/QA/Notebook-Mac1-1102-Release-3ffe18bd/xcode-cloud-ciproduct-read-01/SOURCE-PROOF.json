@@ -12,17 +12,17 @@
     "originalObserverCommit": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
     "originalObserverPath": "Tools/Release/Notebook/observe_release_build.py",
     "originalObserverSHA256": "9a5edd81a651a162706907213a4eab41a48af3b7a7e7cb55550426ddb3bc6a92",
-    "originalSigningPlanSHA256": "7465107e",
-    "originalSigningCaller": "launchctl asuser 501 → sudo -n -H -u m1 → zsh sources existing env.sh → /usr/bin/python3"
+    "originalSigningPlanSHA256": "7465107e767ae0405622e0d68a74fb077e72077217416b581f86e4e08b1232a3",
+    "originalSigningCaller": "launchctl asuser 501 → sudo -n -H -u m1 → zsh sources existing env.sh → /usr/bin/python3",
+    "originalSigningPlanCommit": "81ddfd2830dbee72256df6cdfd2d948660eb0361",
+    "originalSigningPlanPath": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/signing-preflight-source-01/PLAN.prepared.json"
   },
   "sourceDerived": {
     "syntaxPASS": [
       "oldSupervisor",
       "newSupervisor",
       "oldPhysical",
-      "newPhysical",
-      "worker",
-      "bound"
+      "newPhysical"
     ],
     "supervisorExactFunctions": [
       "jsonlines",
@@ -39,8 +39,8 @@
       "used"
     ],
     "physicalReadRawExact": true,
-    "boundBytes": 36060,
-    "boundSHA256": "ff0f4229ba19e94a7c615a2a89ac123b2053ba4428ef74dfcd316395a99d5b02",
+    "boundBytes": 38122,
+    "boundSHA256": "81a650c3514e9c0f6a2dcfa3dec97e10b120062faf1020ca5a8a7b679ec53a64",
     "authAssignmentsExactAfterSingleTryIndent": true,
     "authLineIndentOnly": true,
     "binderUtilityFunctionsExactToD7": [
@@ -55,7 +55,18 @@
     "responseCapProvenance": "New explicit local envelope, not an Apple numerical limit",
     "metadataCapBytes": 1048576,
     "metadataCapScope": "All control and response file logical bytes",
-    "completeCombinedAllocationCapBytes": 16777216
+    "completeCombinedAllocationCapBytes": 16777216,
+    "originalE413SyntaxReport": [
+      "oldSupervisor",
+      "newSupervisor",
+      "oldPhysical",
+      "newPhysical",
+      "worker",
+      "bound"
+    ],
+    "correctedWorkerSyntaxCheck": "Source inspection only; this reviewer did not execute Python or the worker",
+    "requestWallTimeBound": "POSIX ITIMER_REAL over the single open plus complete body read; at most30s and remaining active time; finally cancels/restores the previous handler and known inactive timer; elapsed time must remain within the same bound",
+    "responseCompleteness": "At most one Content-Length; if present, only ASCII nonnegative decimal with optional HTTP whitespace, <=131072 and exact received length; duplicate, combined, malformed, excess, EOF-short, protocol and timeout failures remain unknown"
   },
   "bounds": {
     "wholeSeconds": 60,
@@ -76,10 +87,11 @@
   "staticBinding": {
     "unsetAdmissionRejected": true,
     "dates": "Synthetic expired 2026-01-01 values used only for in-memory binding; not an admission",
-    "sourceBytes": 36060,
-    "bootstrapBytes": 48364,
-    "commandBytes": 48434,
-    "sourceSHA256": "ff0f4229ba19e94a7c615a2a89ac123b2053ba4428ef74dfcd316395a99d5b02"
+    "sourceBytes": 38122,
+    "bootstrapBytes": 51116,
+    "commandBytes": 51186,
+    "sourceSHA256": "81a650c3514e9c0f6a2dcfa3dec97e10b120062faf1020ca5a8a7b679ec53a64",
+    "oversizedSourceRejected": true
   },
   "credentialCustody": {
     "originalJWTAssignmentsRetained": true,
@@ -105,7 +117,9 @@
     "qualifiedProductOnly": "2xx, complete valid single ciProducts JSON resource with bounded nonempty opaque data.id and all custody/source/physical/provider gates",
     "HTTPErrorDisposition": "Record HTTP status and stable codes; 401/403 stop, PATH_ERROR and NOT_FOUND distinct, 429 rate limited; 5xx/transport/cap/truncated/schema errors remain unqualified",
     "accountWideAbsenceClaim": false,
-    "missingChildInventory": "HANDOFF_REQUIRED; never infer complete return"
+    "missingChildInventory": "HANDOFF_REQUIRED; never infer complete return",
+    "requestTotalWallTimeMaximumSeconds": 30,
+    "contentLengthWhenProvidedMustMatchCompleteBody": true
   },
   "docs": [
     {
@@ -125,8 +139,8 @@
   },
   "sourceManifest": {
     "asc_ci_product_read.py": {
-      "sha256": "e184efb8e67c8ffff74420e4967145ea00e6b27d95f30f525b4b1bcbf9d918ab",
-      "bytes": 6281
+      "sha256": "f48fa22773ded5ef651d2e43582eec69a61d1cfd3e1f6c7e588f8ba42c9126e9",
+      "bytes": 7843
     },
     "ASC-PHYSICAL.template.py": {
       "sha256": "8989463259e145561e69eab3d81faf936410462ece77b9e0ab7855d7bfd87a44",
@@ -137,15 +151,15 @@
       "bytes": 16457
     },
     "PLAN.ciproduct.json": {
-      "sha256": "f1731b9cf4285650772385716d4d2670a0856bec3e3a6611b2ce9594b0bf247d",
+      "sha256": "682c2188ba2b33754f464ca732d0f108a0147a77ea995564b1900c813ecec72d",
       "bytes": 3125
     },
     "DIRECT-DISPATCH.js": {
-      "sha256": "081be741fbd64283235b535114615e65093b43d3420c661fc48c8116852eb2a7",
+      "sha256": "d23b4e6704b31e9f581d497e01e3c44d455cef14f230de645403ecf668bd63a1",
       "bytes": 7107
     },
     "ADMISSION.ciproduct.example.json": {
-      "sha256": "5cbf5b1af23eee0691231d23c230d36ce755480f34157b015daf5983879ee3eb",
+      "sha256": "dd14f9b115b8800de07a0f4e1f27cb4223d7258102d19db33a63a69b686b98f2",
       "bytes": 1099
     },
     "SUPERVISOR.diff": {
@@ -163,6 +177,89 @@
     "PHYSICAL.inverse.diff": {
       "sha256": "ae263babedd08dc1ce400957bdeb7b6edcb9b1f771d086043794f12d1e69f74b",
       "bytes": 11110
+    },
+    "WORKER-RESPONSE-BOUND.diff": {
+      "sha256": "b0fcf1862b92ee3788d9eb9133e29fc340fdd78c9b467948cb6e834159019006",
+      "bytes": 3422
+    },
+    "WORKER-RESPONSE-BOUND.inverse.diff": {
+      "sha256": "8501ee6b076c6f00723517824001a796ec9392ad5895558afaa564ca5984c63f",
+      "bytes": 3422
+    },
+    "PLAN-RESPONSE-BOUND.diff": {
+      "sha256": "a9b490d10bb1cea524791effaa0fe3e5f76faa70ce2e53c3aad3b862135ff7b9",
+      "bytes": 563
+    },
+    "PLAN-RESPONSE-BOUND.inverse.diff": {
+      "sha256": "25f451ce8aa363da2c02369c7a22a263934a19d5fd5f23273c3b953086a9a84e",
+      "bytes": 563
+    },
+    "BINDER-RESPONSE-BOUND.diff": {
+      "sha256": "dcc9bead3d2f4d4e0a95118f8c9ae47780576270056c7bfe268237f6de7e4543",
+      "bytes": 965
+    },
+    "BINDER-RESPONSE-BOUND.inverse.diff": {
+      "sha256": "efd9346295c50bf869b745d87ed08ca1797b5a87f46fe48c4d8aa1bd3c1afd2a",
+      "bytes": 965
+    },
+    "AD-RESPONSE-BOUND.diff": {
+      "sha256": "1e35badf17aee12c6f08a58ea2ac07d29037d4690fe5e76c9f7554980e81e346",
+      "bytes": 444
+    },
+    "AD-RESPONSE-BOUND.inverse.diff": {
+      "sha256": "fde5015f6fa1846d65c26dc21e1dc89caa667ad81df6e0aac8304ce02b0ca723",
+      "bytes": 444
     }
+  },
+  "correction": {
+    "parentCommit": "e413bbbd647d8b09c67267122d029bdc06a7f27d",
+    "parentManifestSHA256": "9b2ac56ba608da625e77f31388ea1650b3027ac1319e6a14d93b0ed5dbd50c29",
+    "parentFiles": 13,
+    "parentBytes": 134496,
+    "parentReadbackAllExact": true,
+    "parentRuntime": "NOT_RUN; no HTTP or credential access",
+    "scope": [
+      "Content-Length completeness validation",
+      "Single open and body-read total wall-time timer plus elapsed evidence",
+      "Dependent worker/plan/binder/admission pins only"
+    ],
+    "unchangedSupervisorSHA256": "a6e9f6239693c1590b0896f08fc21daa7fa62cb2dc0011d53ccc77e70789390d",
+    "unchangedPhysicalSHA256": "8989463259e145561e69eab3d81faf936410462ece77b9e0ab7855d7bfd87a44",
+    "workerHelpersUnchanged": [
+      "utc",
+      "put",
+      "metadata"
+    ],
+    "noHostOrFilesystemAction": true,
+    "forwardInversePairs": [
+      {
+        "name": "asc_ci_product_read.py",
+        "forward": true,
+        "inverse": true,
+        "sha256": "f48fa22773ded5ef651d2e43582eec69a61d1cfd3e1f6c7e588f8ba42c9126e9",
+        "bytes": 7843
+      },
+      {
+        "name": "PLAN.ciproduct.json",
+        "forward": true,
+        "inverse": true,
+        "sha256": "682c2188ba2b33754f464ca732d0f108a0147a77ea995564b1900c813ecec72d",
+        "bytes": 3125
+      },
+      {
+        "name": "DIRECT-DISPATCH.js",
+        "forward": true,
+        "inverse": true,
+        "sha256": "d23b4e6704b31e9f581d497e01e3c44d455cef14f230de645403ecf668bd63a1",
+        "bytes": 7107
+      },
+      {
+        "name": "ADMISSION.ciproduct.example.json",
+        "forward": true,
+        "inverse": true,
+        "sha256": "dd14f9b115b8800de07a0f4e1f27cb4223d7258102d19db33a63a69b686b98f2",
+        "bytes": 1099
+      }
+    ]
   }
 }

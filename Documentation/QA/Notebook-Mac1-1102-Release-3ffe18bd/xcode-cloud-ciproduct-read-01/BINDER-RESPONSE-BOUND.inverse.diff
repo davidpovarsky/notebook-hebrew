@@ -1,0 +1,15 @@
+--- corrected/DIRECT-DISPATCH.js
++++ e413bbbd/DIRECT-DISPATCH.js
+@@ -24,10 +24,10 @@
+ }
+ function bindDirectASCCiProduct(files,freshAdmission) {
+  const fixed={
+-  "asc_ci_product_read.py": "f48fa22773ded5ef651d2e43582eec69a61d1cfd3e1f6c7e588f8ba42c9126e9",
++  "asc_ci_product_read.py": "e184efb8e67c8ffff74420e4967145ea00e6b27d95f30f525b4b1bcbf9d918ab",
+   "ASC-PHYSICAL.template.py": "8989463259e145561e69eab3d81faf936410462ece77b9e0ab7855d7bfd87a44",
+   "DIRECT-SUPERVISOR.template.py": "a6e9f6239693c1590b0896f08fc21daa7fa62cb2dc0011d53ccc77e70789390d",
+-  "PLAN.ciproduct.json": "682c2188ba2b33754f464ca732d0f108a0147a77ea995564b1900c813ecec72d"
++  "PLAN.ciproduct.json": "f1731b9cf4285650772385716d4d2670a0856bec3e3a6611b2ce9594b0bf247d"
+ };
+  for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Reviewed ASC source mismatch "+name);
+  const plan=JSON.parse(files["PLAN.ciproduct.json"]);
