@@ -1,0 +1,92 @@
+{
+  "acceptanceInvalidation": [
+    "New opt-in preserving transition behavior is NOT_RUN and requires the10 new native methods",
+    "Historical default11 acceptance is unchanged only in its exact original source/platform scope; no new combined native acceptance",
+    "Actual Hanlin mounted-handle adoption, UIKit and visual/focus continuity remain separate acceptance gates"
+  ],
+  "additions": [
+    {
+      "addedLines": 8,
+      "newStartLine": 153,
+      "oldLine": 153,
+      "sha256": "e6b429c46da076cf33c55b2b18416a00e8d64c44e02a43e9788392bdc9996ada"
+    },
+    {
+      "addedLines": 1,
+      "newStartLine": 165,
+      "oldLine": 157,
+      "sha256": "751660ad3f9c205fb2fe5bac90371ee5dabfc62c381973bb91d18c8fd424c054"
+    },
+    {
+      "addedLines": 1,
+      "newStartLine": 172,
+      "oldLine": 163,
+      "sha256": "bcc5a4db99b2e5074e37173b876e92bce3fd739030187365c316ab7d6cb06021"
+    },
+    {
+      "addedLines": 1,
+      "newStartLine": 178,
+      "oldLine": 168,
+      "sha256": "e415525e2baeae6ea26146727233dac1f12633764619615acfe065077cb1094c"
+    },
+    {
+      "addedLines": 9,
+      "newStartLine": 284,
+      "oldLine": 273,
+      "sha256": "f7acc0398bf08b534a930eefc90986d15cf5c3873e7f38957e18ed27721b36c4"
+    }
+  ],
+  "at": "2026-12-12T12:14:44Z",
+  "base": "47ca4ae37954901b3533c99eebbb6c2eeefb1377",
+  "ciActions": 0,
+  "compilerRun": false,
+  "inverseProductionByteExact": true,
+  "macActions": 0,
+  "newMethodCount": 10,
+  "newMethodsRun": 0,
+  "newXCTestMethods": [
+    "testDefaultTransitionsStillRecreateAndRevokeOldAccess",
+    "testPreservedRoundTripKeepsOnePresentationAndPersistsBothInputFrontiers",
+    "testRejectedPreservedInputKeepsItsRouteAndCanRetry",
+    "testHeldNativeWriteKeepsPreservedPresentationUntilDurableRetry",
+    "testPreservedCommandsCannotMoveAReplacementInstalledBeforeTheirTask",
+    "testSuspendedPreservedCommandsCannotMoveAuthoritativeReplacement",
+    "testCancelledPreservedTransitionRetainsAppliedDraftAndSameOwner",
+    "testSuspendedPreservedCommandCannotMoveSameIdentityInANewBinding",
+    "testNativeUndoRedoAndCloseStillRevokePreservedAccess",
+    "testPreservedRouteIsScopedToActualWindowAndInstance"
+  ],
+  "notClaimed": [
+    "No new runtime/store",
+    "No rebindable native authority",
+    "No no-op production lifecycle callbacks",
+    "No provider/compiler/native/UI acceptance from source proof"
+  ],
+  "oldNative11Evidence": "original controlled AppKit11PASS/0FAIL/0SKIP atb032; replayreview487fb74ecc7055449e28b644dec2b3d81bb984ed5df0864a79beb2c240a4152a",
+  "originalClose11TestSHA256": "416e118632892cb0a5583568d4de6ef31763cbb5cc42c188485e45f975b6684f",
+  "originalSourceSHA256": "3cc450f1e6e2363b370fdb429b2a32d0e676ba90e894da53527ac312c9eb6a02",
+  "originalTestEntriesUnchanged": 119,
+  "originalTrackedEntriesUnchangedExceptProduction": 3616,
+  "paths": {
+    "Documentation/Validation/Native-Presentation-Transitions-20261212/README.md": {
+      "bytes": 5078,
+      "sha256": "241d34853b3db306ac1a2b054f34c80a1f54138546c111429d0c57e84ab90d76"
+    },
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift": {
+      "bytes": 45629,
+      "sha256": "e530c1936227cbdda6126dcefa27991834ce1e6e7f76763c25d4d716736144a0"
+    },
+    "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTransitionTests.swift": {
+      "bytes": 31483,
+      "sha256": "8d71092bd4cc5f48194e5ea3c04c7022cee41df1564aa9e09672408d8c503a99"
+    }
+  },
+  "producerCurrentCore": {
+    "mountedHandleDeclarationLine": 307,
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/textstudio-native-adopter-01/foundation/after/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+    "sha256": "efb167a14c62fc07d59b3cd962fd862f7c0ff794255607ae942cf83e924b1c2a"
+  },
+  "productionChange": "20 added lines only; exact original pre/post-flush captured-owner gates retained; opt-in branch after them",
+  "sourceSHA256": "e530c1936227cbdda6126dcefa27991834ce1e6e7f76763c25d4d716736144a0",
+  "worktree": "/mnt/development/projects/notebook-miniapp-presentation-preservation-5d1c1ec6"
+}

@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR",
+  "reviewer": "Inspector / agent-137d4f38ed924d66aa5f89274edc929a",
+  "repository": "davidpovarsky/notebook-hebrew",
+  "commit": "1fbdf042201e18e959575528f0d0cbaf6caf5650",
+  "scope": "Independent source/API and cleanup review of the ten new native presentation-transition test methods; production review belongs to Root.",
+  "test": {
+    "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTransitionTests.swift",
+    "sha256": "8d71092bd4cc5f48194e5ea3c04c7022cee41df1564aa9e09672408d8c503a99",
+    "bytes": 31483,
+    "methods": [
+      "testDefaultTransitionsStillRecreateAndRevokeOldAccess",
+      "testPreservedRoundTripKeepsOnePresentationAndPersistsBothInputFrontiers",
+      "testRejectedPreservedInputKeepsItsRouteAndCanRetry",
+      "testHeldNativeWriteKeepsPreservedPresentationUntilDurableRetry",
+      "testPreservedCommandsCannotMoveAReplacementInstalledBeforeTheirTask",
+      "testSuspendedPreservedCommandsCannotMoveAuthoritativeReplacement",
+      "testCancelledPreservedTransitionRetainsAppliedDraftAndSameOwner",
+      "testSuspendedPreservedCommandCannotMoveSameIdentityInANewBinding",
+      "testNativeUndoRedoAndCloseStillRevokePreservedAccess",
+      "testPreservedRouteIsScopedToActualWindowAndInstance"
+    ],
+    "methodCount": 10,
+    "variants": "Four test methods exercise both directions within the same method; these are not separately counted native cases."
+  },
+  "originalInputs": [
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+      "unchangedFromParent": true,
+      "sha256": "416e118632892cb0a5583568d4de6ef31763cbb5cc42c188485e45f975b6684f"
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift",
+      "unchangedFromParent": true,
+      "sha256": "0a40591898d254aa02dfbc66047f0b881feb91df841951d47ecff55e9ba22be6"
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift",
+      "unchangedFromParent": true,
+      "sha256": "e78f524c6763cb920cc5111b276dcca84addb542f57be2731d45ca9a65a823b5"
+    }
+  ],
+  "apiSources": [
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift",
+      "sha256": "e78f524c6763cb920cc5111b276dcca84addb542f57be2731d45ca9a65a823b5",
+      "bytes": 9778
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "sha256": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95",
+      "bytes": 54053
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "sha256": "e530c1936227cbdda6126dcefa27991834ce1e6e7f76763c25d4d716736144a0",
+      "bytes": 45629
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+NativeUndo.swift",
+      "sha256": "dbae61109a04d4a34c66840f7b7381e2e20b0adda8619d15fb706402951eeb8b",
+      "bytes": 5909
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+      "sha256": "f2d3e645ea2ec41e7685337595ea7798bf5ea8ecd20beb202e23d047f9b07302",
+      "bytes": 22087
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+      "sha256": "416e118632892cb0a5583568d4de6ef31763cbb5cc42c188485e45f975b6684f",
+      "bytes": 23975
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift",
+      "sha256": "f81a0eacba7f8f1d227378f88f5269c3053690cb25e62c5997920c6072cd8e88",
+      "bytes": 22313
+    }
+  ],
+  "findings": [
+    {
+      "area": "Real native fixture",
+      "finding": "Uses the unchanged EditorHarness, actual AppKit windows/text view/UndoManager, native embedded-content access, real NoteDocument and original coordinated atomic persistence. No provider, runtime, alternative journal or fabricated native receipt."
+    },
+    {
+      "area": "Default compatibility",
+      "finding": "Omitting TransitionBehavior exercises the original recreate/revoke path; explicit preserve requires stable presentation identity and renderer generation across both route changes."
+    },
+    {
+      "area": "Applied effects and durability",
+      "finding": "Held original moves allow the actual native stage but prevent durable route completion. Retry requires the same staged commit without a second edit. The cancellation case cancels the actual transition task after stage; original persistEmbeddedContent calls saved() before checking cancellation, so the test correctly retains the applied/saved effect and refuses route movement."
+    },
+    {
+      "area": "Ownership races",
+      "finding": "Captures before task entry, suspends an empty input frontier, restores authoritative content and rebinds the same reference. The resumed old callbacks return normally; native owner/generation checks must reject movement and must preserve the replacement's state/error."
+    },
+    {
+      "area": "Undo and windows",
+      "finding": "The original text-view Undo/Redo path joins closeEmbeddedContent through the existing Workspace lifecycle and rebinds the real document. The two-editor case uses distinct windows/accesses for the same NoteDocument plus a second instance, without treating matching reference identity as editor ownership."
+    },
+    {
+      "area": "Cleanup",
+      "finding": "Releases every controlled continuation and held move, observes all captured session busy flags and original lifecycle pending count, retires/ closes native owners, and awaits NoteDocument.allWritten. Failure preserves draft/file attachments and owned directories. If the bounded completion wait times out it records XCTest failure; the source does not turn that timeout into a successful join or delete failed evidence."
+    }
+  ],
+  "qualification": {
+    "oldClose11Unchanged": true,
+    "oldStaging10Unchanged": true,
+    "originalHarnessUnchanged": true,
+    "fixtureMatchesPublishedGitObject": true,
+    "worktreeClean": true,
+    "noConcreteAPIOrAssertionBlockerFound": true,
+    "actualCompilation": "NOT_RUN",
+    "nativeCases": "NOT_RUN",
+    "macOperations": 0,
+    "reviewExecution": "Source reads/hash/diff checks only",
+    "scopeLimit": "Generic original native presentation-transition contract. Controlled renderer callbacks and EmptyView do not qualify Hanlin mounted UI, focus, text-selection or cross-platform behavior."
+  },
+  "reviewedAt": "2026-12-12T12:30:16.067867+00:00"
+}
