@@ -1,0 +1,134 @@
+{
+  "status": "PREPARED_ONLY_NOT_ADMITTED",
+  "sourceSHA": "c84682089f25ce6381a93765da13bb0c55dea557",
+  "baseSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "pullRequest": "https://github.com/davidpovarsky/notebook-hebrew/pull/11",
+  "owner": "/root/native_quality",
+  "rootDispatcher": "/root",
+  "manifest": "SOURCE-c8468208.json",
+  "manifestSHA256": "224f176b46cbd9194f48ee75a55dd69411f38bede27fb6967b5c42933f43a507",
+  "selectedClass": "AppleNotesSyncCheckpointBridgeTests",
+  "expectedNormalizedPassedCases": [
+    "AppleNotesSyncCheckpointBridgeTests.testCompletedIncomingKeepsClaimUnknownOnBusyThenShowsRecoveryAfterExplicitRetry",
+    "AppleNotesSyncCheckpointBridgeTests.testOutboxRefreshRejectsStaleDestinationRevisionAndCancelledCompletions"
+  ],
+  "requiredPassedCount": 2,
+  "requiredFailureCount": 0,
+  "requiredSkipCount": 0,
+  "originalProducer": {
+    "path": "ORIGINAL-runner.py",
+    "sha256": "416bb7165767dbcededc25611f373f04f60719ab69f425e7185b10c1b472bb2d",
+    "finalBoundRunnerPath": null,
+    "finalBoundRunnerSHA256": null,
+    "plannedDelta": [
+      "new isolated source/evidence/manifest paths and c846 source SHA",
+      "exact two expected test names, filter and count",
+      "absolute reference to original prior-failure evidence"
+    ]
+  },
+  "candidatePaths": {
+    "root": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd",
+    "source": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source",
+    "manifest": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/inputs/SOURCE-c8468208.json",
+    "evidence": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/evidence/notebookkit-outbox-refresh-01",
+    "currentExistence": "UNOBSERVED"
+  },
+  "historicalWarmCacheCandidate": {
+    "scratch": "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+    "originalOperationLock": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+    "currentExistence": null,
+    "currentOwner": null,
+    "currentLease": null,
+    "currentNoWriterReceipt": null,
+    "fourCleanPinsReceipt": null,
+    "currentManagedPlan": null,
+    "reuseAuthorized": false
+  },
+  "commands": {
+    "resolve": [
+      "/usr/bin/xcrun",
+      "swift",
+      "package",
+      "--package-path",
+      "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source/Packages/NotebookKit",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+      "--cache-path",
+      "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+      "--skip-update",
+      "resolve",
+      "--force-resolved-versions"
+    ],
+    "native": [
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source/Packages/NotebookKit",
+      "--scratch-path",
+      "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+      "--cache-path",
+      "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+      "--skip-update",
+      "--disable-automatic-resolution",
+      "--jobs",
+      "2",
+      "--filter",
+      "AppleNotesSyncCheckpointBridgeTests/(testCompletedIncomingKeepsClaimUnknownOnBusyThenShowsRecoveryAfterExplicitRetry|testOutboxRefreshRejectsStaleDestinationRevisionAndCancelledCompletions)"
+    ],
+    "requireActualSourceAndCacheBinding": true
+  },
+  "originalBounds": {
+    "resolveSeconds": 120,
+    "nativeTestSeconds": 650,
+    "operationDeadlineSeconds": 800,
+    "jobs": 2,
+    "pollSeconds": 2,
+    "ownedTerminationGraceSeconds": 12,
+    "internalClosureSamples": 2,
+    "closureSampleIntervalSeconds": 5,
+    "strictExternalWholeSeconds": null,
+    "note": "The original 800-second operation deadline is not a strict all-host physical-return deadline. Bind existing finite supervision and actual external closure before dispatch."
+  },
+  "originalResources": {
+    "warmIncrementalDiskEstimateBytes": 805306368,
+    "estimateIsEnforcedAllocation": false,
+    "peakObservedGroupRSSBytes": 731381760,
+    "memoryIsObservedNotCapped": true,
+    "originalEntryFreeThresholdBytes": 3489660928,
+    "originalRuntimeDiskFloorBytes": 805306368,
+    "currentNativeAdmission": null,
+    "note": "Historical 1 GiB OS margin and 1.5 GiB peer growth are not current reservations. Current root OS floors and authentic peer forecasts govern fresh admission; no cold-build budget is inferred."
+  },
+  "sourceStage": {
+    "methodProposal": "Independent 710-file snapshot from a qualified retained57 read-only donor plus the four canonical c846 files; verify all bytes/modes. The original runner does not require a new full Git clone.",
+    "sourceLogicalBytes": 21042404,
+    "overlayBytes": 737134,
+    "donorPath": null,
+    "donorReceipt": null,
+    "controller": null,
+    "result": null,
+    "physicalClosure": null
+  },
+  "qualificationRequest": {
+    "scope": "Read-only exact historical scratch/packages/operation lock and chosen source donor. Toolchain, owner/lease/current writer, four clean pinned checkouts, workspace state, allocation and retained artifact reuse. No resolve/build/copy.",
+    "proposedWholeSeconds": 60,
+    "proposedClosureSeconds": 20,
+    "proposedRAMBytes": 268435456,
+    "proposedNewBytes": 16777216,
+    "rootGranted": false
+  },
+  "actual": {
+    "sourceStage": null,
+    "cacheQualification": null,
+    "resourceAdmission": null,
+    "nativeEntry": null,
+    "testResult": null,
+    "physicalClosure": null
+  },
+  "separateGates": [
+    "Changed-app Settings visibility and in-app confirmation remain NOT_RUN.",
+    "No live outgoing release, requeue, ACK, Shortcut execution, app install or release in this unit-test phase."
+  ]
+}
