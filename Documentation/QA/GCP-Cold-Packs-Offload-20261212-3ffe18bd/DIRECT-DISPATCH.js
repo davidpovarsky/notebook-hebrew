@@ -49,5 +49,5 @@ function bindDirectColdPackProvider(files,freshGrant) {
  const digest=hash256(source),encoded=asciiBase64(source);
  const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook cold-packs direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
  const command="sudo -n /usr/bin/python3 -c '"+bootstrap.replaceAll("'","'\"'\"'")+"'";
- return {command,executionSource:source,executionSHA256:digest,executionBytes:source.length,bootstrap,filesSHA256:fixed,grant:freshGrant,provider:{host_id:"host_4b47bdb65d00e49d",link_id:"link_6b05f2866b80819186b74f8c85154eac",background:true,timeout:245}};
+ return {command,executionSource:source,executionSHA256:digest,executionBytes:source.length,bootstrap,filesSHA256:fixed,grant:freshGrant,provider:{host_id:"host_4b47bdb65d00e49d",link_id:"link_6b05f2866b80819186b74f8c85154eac",background:true,timeout:240}};
 }
