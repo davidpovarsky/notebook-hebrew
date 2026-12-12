@@ -1,0 +1,60 @@
+--- original3063/OPERATOR.prepared.py
++++ STAGE.prepared.py
+@@ -2,8 +2,8 @@
+ import os,sys,json,base64,hashlib,subprocess,datetime,time,shutil,signal
+ R=Path("/mnt/development/projects/notebook-ios1102-release-3ffe18bd")
+ P=R/"Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02"
+-E=Path("/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-control-stage-02")
+-assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=R,text=True).strip()=="e55625f16b7e34df61abfad4c20d27d9f9063ccf"
++E=Path("/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-qualifier-control-stage-01")
++assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=R,text=True).strip()=="afe80cbafb3bd4a28891235ba13a4da794be1336"
+ assert not subprocess.check_output(["git","status","--porcelain"],cwd=R,text=True)
+ assert not E.exists()
+ assert shutil.disk_usage(R).free>=128*1024*1024
+@@ -11,14 +11,14 @@
+ now=lambda:datetime.datetime.now(datetime.timezone.utc)
+ started=now();absolute=started+datetime.timedelta(seconds=60)
+ files=[]
+-for f in sorted((P/"callback-build").rglob("*")):
++for f in sorted((P/"callback-qualification").rglob("*")):
+  if not f.is_file():continue
+  assert not f.is_symlink()
+  b=f.read_bytes();files.append({"path":str(f.relative_to(P)),"bytes":len(b),"sha256":H(b),"data":base64.b64encode(b).decode()})
+-assert len(files)==8 and sum(x["bytes"] for x in files)==71712
+-payload={"files":files,"absoluteDeadlineUTC":absolute.isoformat(),"owner":"/root/asana_quality_storage","sourceCommit":"e55625f16b7e34df61abfad4c20d27d9f9063ccf","rootGrant":"ROOT_FILL_FRESH_STAGE_GRANT","target":"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-callback-mac1-02"}
++assert len(files)==8 and sum(x["bytes"] for x in files)==75555
++payload={"files":files,"absoluteDeadlineUTC":absolute.isoformat(),"owner":"/root/asana_quality_storage","sourceCommit":"afe80cbafb3bd4a28891235ba13a4da794be1336","rootGrant":"ROOT_FILL_FRESH_STAGE_GRANT","target":"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-callback-qualification-mac1-02"}
+ assert payload["rootGrant"] != "ROOT_FILL_FRESH_STAGE_GRANT", "Fresh root stage admission is unbound"
+-payload["priorReceipts"]=[{'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01/RESULT.json', 'sha256': '5052dd83f1deddf380325289993f1c8b7db317f307aa9942a0cf24b4bb18abf7'}, {'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01/PHYSICAL-CLOSURE.json', 'sha256': '8b86c7c28491b9dabe37c943396244f8743266910649c875f4ef087af75edd26'}, {'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-donor-diagnosis-01/RESULT.json', 'sha256': 'bcd4c90ef5dd098f133afcce8e97a9a7c8337bc6037c3918eb83e4f641c15749'}, {'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-donor-diagnosis-01/PHYSICAL-CLOSURE.json', 'sha256': '6d17c286aa453b0c9366e64911c55bbf42c11f3864a7198028c6c7ef93a6dcc2'}]
++payload["priorReceipts"]=[{'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02/RESULT.json', 'sha256': 'b0f5583fa9ea222c6c359a533f1dabc892969efa719245eedeaea5d82df2eb1b'}, {'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02/PHYSICAL-CLOSURE.json', 'sha256': '07b464b96245bf3af418aa284b1f564183e8bb78941b526e62830c33b0c987ca'}, {'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/RESULT.json', 'sha256': 'f2c4e7dfcb61858ae3070afe947a6bdb19c68a40de8411fa2faa8d9fb61bb06d'}, {'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/PHYSICAL-CLOSURE.json', 'sha256': 'b0d3c7066a095a6c3cf7e68286d206bde81e3b8f6720865dff338162460b0612'}, {'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/STATIC-LINK-READONLY.json', 'sha256': '38734df36aa99923828eb241c052a6721e19cadb5a4b405bd9cb3e1cecaa534b'}]
+ worker=r'''
+ from pathlib import Path
+ import os,sys,json,time,datetime,hashlib,base64,stat,subprocess,socket,fcntl,types,traceback
+@@ -66,7 +66,7 @@
+   remaining();q=Path(item["path"]);s=q.lstat()
+   assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode) and (s.st_uid,s.st_gid)==(501,20) and s.st_nlink==1
+   assert H(q.read_bytes())==item["sha256"],"Prior failed invocation/physical/diagnosis receipt changed"
+- obs=next(x for x in P["files"] if x["path"]=="callback-build/finite_observer.py")
++ obs=next(x for x in P["files"] if x["path"]=="callback-qualification/finite_observer.py")
+  raw=base64.b64decode(obs["data"]);assert H(raw)=="e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5"
+  m=types.ModuleType("existing_finite_observer");exec(compile(raw,"existing_finite_observer","exec"),m.__dict__)
+  memory=m.memory_observation(deadline=min(active,time.monotonic()+6))
+@@ -87,15 +87,15 @@
+   assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode) and s.st_uid==501
+   f=q.open("rb");fcntl.flock(f,fcntl.LOCK_SH|fcntl.LOCK_NB);locks.append(f)
+  remaining();os.mkdir(root,0o700);created=True
+- for name in ["callback-build"]:os.mkdir(root/name,0o700)
++ for name in ["callback-qualification"]:os.mkdir(root/name,0o700)
+  entries=[]
+  for item in P["files"]:
+   rel=Path(item["path"]);assert not rel.is_absolute() and ".." not in rel.parts and len(rel.parts)<=2
+   data=base64.b64decode(item["data"]);assert len(data)==item["bytes"] and H(data)==item["sha256"]
+   entries.append(write_exclusive(root/rel,data))
+- assert sum(x["bytes"] for x in entries)==71712
++ assert sum(x["bytes"] for x in entries)==75555
+  for row in entries:assert H((root/row["path"]).read_bytes())==row["sha256"]
+- result.update(outcome="PASS",files=entries,logicalBytes=71712,allocatedBytes=sum((root/x["path"]).stat().st_blocks*512 for x in entries),callbackInvocations=0)
++ result.update(outcome="PASS",files=entries,logicalBytes=75555,allocatedBytes=sum((root/x["path"]).stat().st_blocks*512 for x in entries),callbackInvocations=0)
+ except BaseException as e:
+  result.update(outcome="FAILED",error=str(e),traceback=traceback.format_exc())
+ finally:
