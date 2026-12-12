@@ -1,0 +1,157 @@
+{
+  "schema": "NotebookAppleRecoverySparseOption.v1",
+  "status": "QUALIFIED_RETAINED_OPTION_NOT_AUTHORIZED_NOT_RUN",
+  "qualification": {
+    "sourceSHA256": "06b00037e1714ffad83995c9c68f6d91a5cc186ca8817b4afce85bcdb35d628e",
+    "returnedOutputSHA256": "60c148dcad80ac7f38eaef27bee6dd7ee7aad960cdc1f105efc9e5bd9b90d2a5",
+    "at": "2026-12-12T17:45:41.601819+00:00",
+    "providerNaturalExit": 0,
+    "providerDurationSeconds": 7.3
+  },
+  "scope": {
+    "worktree": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd",
+    "relativePath": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211",
+    "absolutePath": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Apple-Native-Recovery-20261211",
+    "head": "81ddfd2830dbee72256df6cdfd2d948660eb0361",
+    "branch": "refs/heads/qa/notebook-apple-native-evidence-20261211-3ffe18bd",
+    "subtree": "1444658d1bb09b85bfc6d5d96c1781f8cae38244",
+    "gitDirectory": "/mnt/development/projects/notebook-stale-trigger-20261207/.git/worktrees/notebook-apple-evidence-delivery-3ffe18bd",
+    "commonGitDirectory": "/mnt/development/projects/notebook-stale-trigger-20261207/.git"
+  },
+  "ownership": {
+    "folderOwnerReleased": true,
+    "rootPathConsumerReleased": true,
+    "storagePathConsumerReleased": true,
+    "dispositionOnly": true,
+    "futureEntryRequiresFreshCoordination": true
+  },
+  "localQualification": {
+    "trackedFiles": 3218,
+    "directories": 109,
+    "allBytesAndModesMatchHEAD": true,
+    "indexMatchesHEAD": true,
+    "noUntrackedOrIgnored": true,
+    "noSymlinks": true,
+    "noSpecialFiles": true,
+    "regularFilesNlinkOne": true,
+    "metadataStable": true,
+    "gitStateUnchanged": true,
+    "twoCompleteZeroHolderSamples": true,
+    "zeroUnknowns": true
+  },
+  "preservationBasis": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "branch": "refs/heads/qa/notebook-apple-native-evidence-20261211-3ffe18bd",
+    "remoteCommit": "81ddfd2830dbee72256df6cdfd2d948660eb0361",
+    "localCommit": "81ddfd2830dbee72256df6cdfd2d948660eb0361",
+    "rootTree": "cfa143d9e3756526b88a5975da95dbd427ddef68",
+    "Documentation": "814421f779e18ff2cef0afc751da4f2592d44896",
+    "QA": "7373ea7859c4487622e3819dc3a8e5f82d8b9939",
+    "relativePath": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211",
+    "remoteSubtree": "1444658d1bb09b85bfc6d5d96c1781f8cae38244",
+    "localSubtree": "1444658d1bb09b85bfc6d5d96c1781f8cae38244",
+    "branchMatches": true,
+    "immutableCommitReachabilityMatches": true,
+    "subtreeMatches": true,
+    "truncated": false,
+    "allBlobContentsDownloaded": false,
+    "restorationBasis": "Identical published Git commit and exact subtree identities, with every materialized local leaf freshly hashed against that subtree"
+  },
+  "measuredAllocation": {
+    "uniqueAllocatedBytes": 58761216,
+    "regularSingleLinkAllocatedBytes": 58294272,
+    "regularLogicalBytes": 49503661,
+    "uniqueInodes": 3327,
+    "notExclusiveReclaim": true
+  },
+  "sparseConfig": {
+    "extensionsWorktreeConfig": true,
+    "alreadyWorktreeLocal": true,
+    "coreSparseCheckout": true,
+    "coreSparseCheckoutCone": false,
+    "indexSparseExplicitlyConfigured": false,
+    "priorSkipWorktreeCount": 77,
+    "commonConfigSHA256": "27ef7856826d8b158087175a8254f24c30bd01a4e26e4a4ffb8e33d1803a0c92",
+    "worktreeConfigSHA256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+    "indexSHA256": "b0b3fc943196d08bef858e9340443f1e326249b50285120b523ffc9932274b75"
+  },
+  "proposedExclusion": {
+    "authority": null,
+    "invocationPerformed": false,
+    "method": "Existing non-cone sparse-checkout set, retaining the original complete pattern list and adding one anchored negative rule",
+    "argv": [
+      "git",
+      "-c",
+      "safe.directory=/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd",
+      "-c",
+      "core.fsmonitor=false",
+      "-C",
+      "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd",
+      "sparse-checkout",
+      "set",
+      "--no-cone",
+      "--stdin"
+    ],
+    "stdinUTF8": "/*\n!/Design/\n!/Documentation/QA/Notebook-Apple-Native-Recovery-20261211/\n",
+    "stdinSHA256": "2a50ca26e0af9a8705a799e8b2b1acbe692c0fe748fb3e4cea9ba49a797a1c74",
+    "processOwnerUID": 999,
+    "processOwnerGID": 1003,
+    "noForce": true,
+    "noCommit": true,
+    "noBranchMove": true,
+    "noSharedConfigChange": true,
+    "noGitObjectRemoval": true,
+    "freshPreconditions": [
+      "Root explicitly authorizes this exact option, with current owner/peer coordination and a finite resource/deadline envelope.",
+      "Repeat the same exact subtree HEAD/index/content/metadata, untracked/ignored and two complete holder checks; all remain qualified.",
+      "The local and published HEAD/subtree identities and exact original sparse pattern bytes still match this plan.",
+      "extensions.worktreeConfig remains enabled and the sparse settings remain local; common Git config and all other worktrees remain untouched.",
+      "Using the complete current index metadata, verify that the only changed selection/skip-worktree paths would be the 3218 exact qualified leaves under this subtree; any unexpected existing sparsity/vivification or outside-path effect is a refusal, not a reason to clean additional paths.",
+      "Preserve the exact original patterns in the durable API receipt before mutation; run Git as the recorded worktree/index owner without a force option.",
+      "The command-only recipe is not an admitted automatic executor; final finite execution and postchecks must be bound before any mutation."
+    ],
+    "requiredPostconditions": [
+      "Git returns naturally; this subtree's 3218 tracked leaves are absent from the working copy and remain in the same Git tree/index.",
+      "Only the intended subtree's sparse membership changes; all other index object/mode/stage entries and outside sparse selection remain equal.",
+      "The branch, HEAD, shared Git objects/config, other worktrees, and all other materialized paths are preserved.",
+      "The new pattern bytes match the exact proposed input; worktree configuration remains local with the same effective values.",
+      "Parent metadata is synced, known command PID/private group is absent, no complete-census unknowns or holders remain, and actual free before/after is recorded without exclusive attribution."
+    ],
+    "onRefusalOrPartial": "Stop and preserve exact evidence; no force, automatic retry, broader cleanup, or automatic materializing rollback."
+  },
+  "rollback": {
+    "authorityRequired": true,
+    "automatic": false,
+    "argv": [
+      "git",
+      "-c",
+      "safe.directory=/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd",
+      "-c",
+      "core.fsmonitor=false",
+      "-C",
+      "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd",
+      "sparse-checkout",
+      "set",
+      "--no-cone",
+      "--stdin"
+    ],
+    "stdinUTF8": "/*\n!/Design/\n",
+    "stdinSHA256": "189ad9b05fe7e3d8200e5c7426eae706d78c1fb0da06585c20914bcd02c6970a",
+    "description": "Restore the exact prior complete sparse pattern list at unchanged HEAD, through the same Git command, then verify all 3218 blob/mode identities and outside sparse state. Inodes/timestamps may legitimately differ after rematerialization.",
+    "requiredFreshConditions": [
+      "Original HEAD/subtree retained and verified; no intervening unique edits or path conflicts.",
+      "Adequate current free space and resource admission for rematerializing the folder; observed 58,761,216 allocated bytes is historical, not a guaranteed future requirement.",
+      "Root authorizes rollback; preserve any newly created or modified content and refuse conflicts instead of forcing."
+    ]
+  },
+  "capacity": {
+    "freeBeforeRead": 610918400,
+    "freeAfterRead": 610930688,
+    "totalBytes": 258906374144,
+    "observedAt": "2026-12-12T17:45:41.601819+00:00",
+    "cleanupPerformed": false,
+    "capacityChangeAttributedToThisRead": false,
+    "compileAndArchiveFloorsUnchanged": true
+  },
+  "currentDisposition": "Keep the checkout intact. The later 610,930,688-byte free-space observation removes the earlier immediate space rationale; this option is retained only."
+}
