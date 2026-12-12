@@ -1,0 +1,268 @@
+--- accepted9e06/ci_support.py
++++ preservation10/ci_support.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import datetime, hashlib, json, os, re, signal, subprocess, time
+ 
+-SOURCE_SHA = "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036"
+-MANIFEST_SHA = "b566491bca542fa51ad3ed2927922f757aa9e3eb98dc5b4924c828e72f910a8f"
+-BRANCH = "refs/heads/fix/notebook-native16-ci-20261212-5d1c1ec6"
++SOURCE_SHA = "3cf412b029096683e97e4bf7f0fb6e935770941d"
++MANIFEST_SHA = "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5"
++BRANCH = "refs/heads/fix/notebook-preservation10-ci-20261212-5d1c1ec6"
+ DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+ GIB = 1024 ** 3
+-PRIOR_CI_SHA = "ddc95e39c6326e1a25a09ae04cbd1aac47848cb6"
++SOURCE_PARENT_SHA = "e27b1e47062e46c158a906f6b9f35abaa8d4414f"
+ CI_RAM_PROFILE = "isolated-github-vm-serial-2gib-work-512mib-reserve"
+ 
+ def now():
+@@ -64,12 +64,12 @@
+ def verify_ci(root):
+     c = context(root)
+     source = Path(c["source"])
+-    manifest_path = source / "Tools/Validation/native16/manifest.json"
++    manifest_path = source / "Tools/Validation/preservation10/manifest.json"
+     assert sha(manifest_path) == MANIFEST_SHA
+     manifest = json.loads(manifest_path.read_text())
+     assert manifest["sourceSHA"] == SOURCE_SHA
+-    assert manifest["sourceFileCount"] == len(manifest["files"]) == 424
+-    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 16
++    assert manifest["sourceFileCount"] == len(manifest["files"]) == 425
++    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 10
+     assert checked_output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip() == c["ciCommit"]
+     for name, expected in c["controlFiles"].items():
+         assert sha(source / name) == expected, ("CI control changed", name)
+@@ -86,7 +86,7 @@
+ def capacity(root, allocation, *, enforce=True):
+     c = context(root)
+     assert c["runnerEnvironment"] == "github-hosted" and c["resourceProfile"] == CI_RAM_PROFILE
+-    assert c["ciParentSHA"] == PRIOR_CI_SHA and c["host"] == os.uname().nodename
++    assert c["ciParentSHA"] == SOURCE_SHA and c["host"] == os.uname().nodename
+     assert allocation["standardUniqueVM"] and allocation["resourceProfile"] == CI_RAM_PROFILE
+     assert allocation["workRAMBytes"] == 2 * GIB and allocation["osRAMMarginBytes"] == GIB // 2
+     assert allocation["swiftJobs"] == 1 and allocation["peerRemainingBytes"] == 0
+@@ -203,7 +203,7 @@
+             witnesses = group_members(child.pid)
+             assert qualified_group(witnesses, [leader])
+             # Print first as well: a receipt-write failure must not hide a live child.
+-            print("NATIVE16_CHILD_STARTED " + json.dumps(row), flush=True)
++            print("PRESERVATION10_CHILD_STARTED " + json.dumps(row), flush=True)
+             journal(root, row)
+             save(root, process_file, row)
+             rc = child.wait(timeout=timeout)
+--- accepted9e06/coordinator.py
++++ preservation10/coordinator.py
+@@ -1,7 +1,7 @@
+-"""Run the original native16 phases once, then independently close their owned scope."""
++"""Run the original preservation10 phases once, then independently close their owned scope."""
+ from pathlib import Path
+ import datetime, fcntl, json, os, platform, re, signal, subprocess, sys, time, traceback
+-from ci_support import (SOURCE_SHA, MANIFEST_SHA, BRANCH, DEVELOPER, GIB, PRIOR_CI_SHA, CI_RAM_PROFILE,
++from ci_support import (SOURCE_SHA, MANIFEST_SHA, BRANCH, DEVELOPER, GIB, SOURCE_PARENT_SHA, CI_RAM_PROFILE,
+                         now, sha, save, context, verify_ci, capacity, run_owned,
+                         process_rows, process_identity, same_process, qualified_group)
+ 
+@@ -20,7 +20,7 @@
+     run_id, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
+     assert re.fullmatch(r"[0-9]+", run_id) and re.fullmatch(r"[0-9]+", attempt)
+     temp = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+-    return temp / ("notebook-native16-" + SOURCE_SHA[:12] + "-" + run_id + "-" + attempt)
++    return temp / ("notebook-preservation10-" + SOURCE_SHA[:12] + "-" + run_id + "-" + attempt)
+ 
+ def ps_rows():
+     return process_rows()
+@@ -180,16 +180,16 @@
+     for name in ("derived", "packages", "tmp", "GUI"):
+         (root / name).mkdir(mode=0o700)
+     source = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+-    assert HERE == source / "Tools/Validation/native16"
++    assert HERE == source / "Tools/Validation/preservation10"
+     head = output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip()
+     assert head == os.environ["GITHUB_SHA"]
+-    assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^"]).strip() == PRIOR_CI_SHA
+-    assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^^"]).strip() == SOURCE_SHA
++    assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^"]).strip() == SOURCE_SHA
++    assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^^"]).strip() == SOURCE_PARENT_SHA
+     changed = output(["/usr/bin/git", "-C", str(source), "diff", "--name-only", SOURCE_SHA, "HEAD"]).splitlines()
+-    assert changed and all(p == ".github/workflows/notebook-native16.yml" or
+-                           p.startswith("Tools/Validation/native16/") for p in changed)
++    assert changed and all(p == ".github/workflows/notebook-preservation10.yml" or
++                           p.startswith("Tools/Validation/preservation10/") for p in changed)
+     c = {"schema": 1, "sourceSHA": SOURCE_SHA, "ciCommit": head,
+-         "ciParentSHA": PRIOR_CI_SHA, "resourceProfile": CI_RAM_PROFILE,
++         "ciParentSHA": SOURCE_SHA, "sourceParentSHA": SOURCE_PARENT_SHA, "resourceProfile": CI_RAM_PROFILE,
+          "source": str(source), "runnerTemp": str(root.parent), "evidenceDirectory": str(root),
+          "host": os.uname().nodename, "uid": os.getuid(), "gid": os.getgid(),
+          "coordinatorPID": os.getpid(), "coordinatorPGID": os.getpgrp(),
+@@ -199,9 +199,9 @@
+          "githubRef": os.environ["GITHUB_REF"], "githubRepository": os.environ["GITHUB_REPOSITORY"],
+          "runnerName": os.environ.get("RUNNER_NAME"), "runnerEnvironment": os.environ["RUNNER_ENVIRONMENT"],
+          "developerDir": DEVELOPER, "python": str(Path(sys.executable).resolve(strict=True)),
+-         "controlFiles": {"Tools/Validation/native16/" + n: sha(HERE / n) for n in CONTROL_NAMES},
++         "controlFiles": {"Tools/Validation/preservation10/" + n: sha(HERE / n) for n in CONTROL_NAMES},
+          "createdAt": now(), "canonicalMacCacheOrLeaseUsed": False}
+-    c["controlFiles"][".github/workflows/notebook-native16.yml"] = sha(source / ".github/workflows/notebook-native16.yml")
++    c["controlFiles"][".github/workflows/notebook-preservation10.yml"] = sha(source / ".github/workflows/notebook-preservation10.yml")
+     save(root, "CI-CONTEXT.json", c)
+     verify_ci(root)
+     plan = {"workspace": str(source), "derived": str(root / "derived"),
+@@ -234,7 +234,7 @@
+     allocation(root, phase)
+     path = root / "GUI-JOBS.json"
+     items = json.loads(path.read_text()) if path.exists() else []
+-    item = {"phase": phase, "label": "com.notebook.qa.native16." + c["runKey"] + "-" + phase,
++    item = {"phase": phase, "label": "com.notebook.qa.preservation10." + c["runKey"] + "-" + phase,
+             "absenceVerified": False, "submitted": False}
+     items.append(item); save(root, "GUI-JOBS.json", items)
+     assert not gui_state(root, item)["present"], "Owned GUI label already exists"
+@@ -281,7 +281,7 @@
+         prepare(root); entered = True
+         launch_phase(root, "build", 1020, result)
+         native = launch_phase(root, "test", 480, result)
+-        assert native["testCountPassed"] == 16 and not native["missingOrFailed"] and not native["unexpectedCases"]
++        assert native["testCountPassed"] == 10 and not native["missingOrFailed"] and not native["unexpectedCases"]
+         result["nativeStatus"] = "PASSED"
+         result["status"] = "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING"
+     except BaseException as error:
+@@ -309,14 +309,14 @@
+     allowed_suffixes = {".json", ".jsonl", ".log", ".txt", ".stdout", ".stderr"}
+     for p in sorted(root.iterdir()):
+         if p.is_file() and p.suffix in allowed_suffixes:
+-            print("::group::native16/" + p.name, flush=True)
++            print("::group::preservation10/" + p.name, flush=True)
+             print(p.read_text(errors="replace"), flush=True)
+             print("::endgroup::", flush=True)
+     gui = root / "GUI"
+     if gui.exists():
+         for p in sorted(gui.iterdir()):
+             if p.suffix in {".stdout", ".stderr"}:
+-                print("::group::native16/GUI/" + p.name, flush=True)
++                print("::group::preservation10/GUI/" + p.name, flush=True)
+                 print(p.read_text(errors="replace"), flush=True)
+                 print("::endgroup::", flush=True)
+ 
+--- accepted9e06/build_only.py
++++ preservation10/build_only.py
+@@ -5,10 +5,10 @@
+ root=Path(sys.argv[1]).resolve(strict=True)
+ ci=worker_entry(root,"build")
+ ev=root;source=Path(ci["source"])
+-manifestPath=source/"Tools/Validation/native16/manifest.json"
++manifestPath=source/"Tools/Validation/preservation10/manifest.json"
+ manifest=json.loads(manifestPath.read_text())
+ plan=json.loads((ev/"storage-plan.json").read_text())
+-result={"executedTests":0,"testOutcome":"NOT_RUN","derivedPath":plan["derived"],"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":16}
++result={"executedTests":0,"testOutcome":"NOT_RUN","derivedPath":plan["derived"],"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":10}
+ lock=(ev/".run.lock").open("a")
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+@@ -21,9 +21,9 @@
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+- assert digest(manifestPath)=="b566491bca542fa51ad3ed2927922f757aa9e3eb98dc5b4924c828e72f910a8f","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="731a1eea3def9d20bca9369ebf9dfaa7bcbd8036"
+- assert manifest["expectedTests"]==16 and len(manifest["files"])==424
++ assert digest(manifestPath)=="23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="3cf412b029096683e97e4bf7f0fb6e935770941d"
++ assert manifest["expectedTests"]==10 and len(manifest["files"])==425
+  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
+  assert plan["owner"]==ci["runKey"]
+  verify_ci(ev)
+--- accepted9e06/test_only.py
++++ preservation10/test_only.py
+@@ -5,10 +5,10 @@
+ root=Path(sys.argv[1]).resolve(strict=True)
+ ci=worker_entry(root,"test")
+ ev=root;source=Path(ci["source"])
+-manifestPath=source/"Tools/Validation/native16/manifest.json"
++manifestPath=source/"Tools/Validation/preservation10/manifest.json"
+ manifest=json.loads(manifestPath.read_text())
+ plan=json.loads((ev/"storage-plan.json").read_text())
+-result={"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":16}
++result={"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":10}
+ lock=(ev/".run.lock").open("a")
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+@@ -21,9 +21,9 @@
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+- assert digest(manifestPath)=="b566491bca542fa51ad3ed2927922f757aa9e3eb98dc5b4924c828e72f910a8f","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="731a1eea3def9d20bca9369ebf9dfaa7bcbd8036"
+- assert manifest["expectedTests"]==16 and len(manifest["files"])==424
++ assert digest(manifestPath)=="23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="3cf412b029096683e97e4bf7f0fb6e935770941d"
++ assert manifest["expectedTests"]==10 and len(manifest["files"])==425
+  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
+  assert plan["owner"]==ci["runKey"]
+  verify_ci(ev)
+@@ -65,7 +65,7 @@
+  if rc:raise RuntimeError("Original test discovery failed")
+  discovered=re.findall(r"^(NotebookKitTests\.(\w+)/(test[^\s]+))$",listed,re.M)
+  selected=sorted({full for full,cls,method in discovered if cls in manifest["testClasses"] or full in manifest["testNames"]})
+- assert len(selected)==16,(len(selected),selected)
++ assert len(selected)==10,(len(selected),selected)
+  assert set(selected)==set(manifest["testNames"]),("Different native test identity",selected)
+  assert set(manifest["testNames"]).issubset(selected)
+  result["selectedTests"]=selected
+--- accepted9e06/submit_gui_job.py
++++ preservation10/submit_gui_job.py
+@@ -13,8 +13,8 @@
+ assert re.fullmatch(r"[a-z0-9-]+", name)
+ q = d / (name + ".plist")
+ assert not q.exists()
+-label = "com.notebook.qa.native16." + name
+-program = [c["python"], "-B", str(Path(c["source"]) / "Tools/Validation/native16" /
++label = "com.notebook.qa.preservation10." + name
++program = [c["python"], "-B", str(Path(c["source"]) / "Tools/Validation/preservation10" /
+                                     (phase + "_only.py")), str(root)]
+ q.write_bytes(plistlib.dumps({
+     "Label": label, "ProgramArguments": program, "RunAtLoad": True,
+--- accepted9e06/workflow.yml
++++ preservation10/workflow.yml
+@@ -1,20 +1,20 @@
+-name: Notebook native staging and payload format (16)
++name: Notebook native presentation preservation (10)
+ 
+ on:
+   push:
+     branches:
+-      - fix/notebook-native16-ci-20261212-5d1c1ec6
++      - fix/notebook-preservation10-ci-20261212-5d1c1ec6
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: notebook-native16-${{ github.ref }}
++  group: notebook-preservation10-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:
+-  native16:
+-    if: github.ref == 'refs/heads/fix/notebook-native16-ci-20261212-5d1c1ec6' && github.event.repository.private == false
++  preservation10:
++    if: github.ref == 'refs/heads/fix/notebook-preservation10-ci-20261212-5d1c1ec6' && github.event.repository.private == false
+     runs-on: xcode-27
+     timeout-minutes: 35
+     env:
+@@ -31,12 +31,12 @@
+           sparse-checkout: |
+             /Packages/NotebookKit/
+             /Packages/NotesSyncKit/
+-            /Tools/Validation/native16/
+-            /.github/workflows/notebook-native16.yml
++            /Tools/Validation/preservation10/
++            /.github/workflows/notebook-preservation10.yml
+ 
+-      - name: Build, discover and execute the original sixteen native cases
+-        run: python3 -B Tools/Validation/native16/coordinator.py run
++      - name: Build, discover and execute the original ten preservation cases
++        run: python3 -B Tools/Validation/preservation10/coordinator.py run
+ 
+       - name: Close the owned GUI jobs and process groups; emit original logs and receipts
+         if: always() && steps.checkout.outcome == 'success'
+-        run: python3 -B Tools/Validation/native16/coordinator.py close
++        run: python3 -B Tools/Validation/preservation10/coordinator.py close

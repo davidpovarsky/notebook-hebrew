@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "sourceSHA": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+  "sourceParentSHA": "e27b1e47062e46c158a906f6b9f35abaa8d4414f",
+  "branch": "fix/notebook-preservation10-ci-20261212-5d1c1ec6",
+  "worktree": "/mnt/development/projects/notebook-preservation10-ci-5d1c1ec6",
+  "acceptedController": "9e06fa4d01414f66312a90d02ae0ededbb276cd8",
+  "acceptedRun": "48977358370",
+  "manifestSHA256": "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+  "sourceFileCount": 425,
+  "sourceBytes": 8806756,
+  "expectedTests": 10,
+  "testNames": [
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testCancelledPreservedTransitionRetainsAppliedDraftAndSameOwner",
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testDefaultTransitionsStillRecreateAndRevokeOldAccess",
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testHeldNativeWriteKeepsPreservedPresentationUntilDurableRetry",
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testNativeUndoRedoAndCloseStillRevokePreservedAccess",
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedCommandsCannotMoveAReplacementInstalledBeforeTheirTask",
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedRoundTripKeepsOnePresentationAndPersistsBothInputFrontiers",
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedRouteIsScopedToActualWindowAndInstance",
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testRejectedPreservedInputKeepsItsRouteAndCanRetry",
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testSuspendedPreservedCommandCannotMoveSameIdentityInANewBinding",
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testSuspendedPreservedCommandsCannotMoveAuthoritativeReplacement"
+  ],
+  "testFileSHA256": "8d71092bd4cc5f48194e5ea3c04c7022cee41df1564aa9e09672408d8c503a99",
+  "controls": {
+    "ci_support.py": {
+      "originalSHA256": "d35e4951a9ddac5b4dedeae53a23be8247537ea921b43e0d1a081b8d39ea9274",
+      "newSHA256": "f60f4983f3e75443f39f4cd7c67d5f67189ed966c2878f100d9ca790f191c12b",
+      "pythonSyntax": "PASS"
+    },
+    "coordinator.py": {
+      "originalSHA256": "82344a324e3e54b3d521e56fdde741ad3642a81ff7d58269b8ca381e5e9b2cb7",
+      "newSHA256": "4b80108e04c2de33b8fbffbc765e49956d2738f7b0edfb508951040d02cd8e81",
+      "pythonSyntax": "PASS"
+    },
+    "build_only.py": {
+      "originalSHA256": "b1d615f0e80f8ea5db07414ac840e26a5c4795e07b7759ede86e4d65705bb538",
+      "newSHA256": "4a5bfc2b64853ee2eb5ef4cc004c9bda6013bfbcb4957c411f5e7e71c45a21ed",
+      "pythonSyntax": "PASS"
+    },
+    "test_only.py": {
+      "originalSHA256": "3d027ba142dbacdfff6f039632e8baadbf5bddc33a71dd8efb90548221b5c705",
+      "newSHA256": "ab11be1952a828fa197ddc90e7a72ecb7ceb7f5682b5863828d731a1f7cb403c",
+      "pythonSyntax": "PASS"
+    },
+    "submit_gui_job.py": {
+      "originalSHA256": "616de0607879e0764f7a43ab0e9a831859ca9fb406d1165719776207a485243e",
+      "newSHA256": "18ef7005e59151de291fc49313eb342c76a27fb2a8384461dc11a357d4a2711c",
+      "pythonSyntax": "PASS"
+    }
+  },
+  "workflowSHA256": "f929b025e445b9e15505e20746e33d200a2e9c331dcc1ac22c14e8aead1bf6de",
+  "adaptationDiffSHA256": "07781be6bc45be74502c608cbbecef8512cb05ab561891f43740e5e00bc40590",
+  "changedOriginalSourceFiles": [],
+  "nativeAcceptance": "NOT_RUN",
+  "recordedAt": "2026-12-12T13:32:48.960875+00:00"
+}

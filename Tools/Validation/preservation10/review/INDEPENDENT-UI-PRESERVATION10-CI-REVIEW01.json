@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "atUTC": "2026-12-12T13:36:04.354766+00:00",
+  "disposition": "SOURCE_CLEAR",
+  "scope": "Read-only source/selector/lineage adaptation of the existing successful original CI controls; no dispatch, import, compiler, test or Mac action.",
+  "sourceSHA": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+  "sourceParentSHA": "e27b1e47062e46c158a906f6b9f35abaa8d4414f",
+  "acceptedController": "9e06fa4d01414f66312a90d02ae0ededbb276cd8",
+  "acceptedRun": "48977358370",
+  "acceptedRunAttribution": "Root's genuine16/0/0 and physical-return handoff; no repeated execution or independent recount by this review.",
+  "adaptationDiffSHA256": "07781be6bc45be74502c608cbbecef8512cb05ab561891f43740e5e00bc40590",
+  "sourceAndSelectorsSHA256": "a972b211dc89e9ded504d249ebe2bafa6596243272f9114647e6db430b25ca3a",
+  "manifestSHA256": "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+  "sourceProof": {
+    "allPathsEqualActualGitTree": true,
+    "files": 425,
+    "bytes": 8806756,
+    "gitBlobModeByteCountAndSHA256VerifiedForEveryFile": true,
+    "sourceRoots": [
+      "Packages/NotebookKit",
+      "Packages/NotesSyncKit"
+    ],
+    "packageAndLockBytesEqualAcceptedControllerSource": {
+      "Packages/NotebookKit/Package.resolved": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "Packages/NotebookKit/Package.swift": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+      "Packages/NotesSyncKit/Package.swift": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483"
+    }
+  },
+  "testProof": {
+    "class": "NotebookEmbeddedContentTransitionTests",
+    "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTransitionTests.swift",
+    "sha256": "8d71092bd4cc5f48194e5ea3c04c7022cee41df1564aa9e09672408d8c503a99",
+    "gitBlob": "0170bc8b2e8056d4c6326ffa404983fdf2ffba9e",
+    "exactlyOriginalPublished1fbdfBlob": true,
+    "completeFixturePreviouslyRereadAt3cf": true,
+    "declaredMethods": [
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testCancelledPreservedTransitionRetainsAppliedDraftAndSameOwner",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testDefaultTransitionsStillRecreateAndRevokeOldAccess",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testHeldNativeWriteKeepsPreservedPresentationUntilDurableRetry",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testNativeUndoRedoAndCloseStillRevokePreservedAccess",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedCommandsCannotMoveAReplacementInstalledBeforeTheirTask",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedRoundTripKeepsOnePresentationAndPersistsBothInputFrontiers",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedRouteIsScopedToActualWindowAndInstance",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testRejectedPreservedInputKeepsItsRouteAndCanRetry",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testSuspendedPreservedCommandCannotMoveSameIdentityInANewBinding",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testSuspendedPreservedCommandsCannotMoveAuthoritativeReplacement"
+    ],
+    "count": 10,
+    "manifestSelectorSetExact": true,
+    "originalDiscoveryAndExactPassOracle": "Unchanged; refuses missing, failed, skipped, duplicate or unexpected selected results."
+  },
+  "controlProof": {
+    "completeSixFileDiffIndependentlyReproduced": true,
+    "controls": {
+      "ci_support.py": {
+        "originalSHA256": "d35e4951a9ddac5b4dedeae53a23be8247537ea921b43e0d1a081b8d39ea9274",
+        "newSHA256": "f60f4983f3e75443f39f4cd7c67d5f67189ed966c2878f100d9ca790f191c12b",
+        "pythonSyntax": "PASS"
+      },
+      "coordinator.py": {
+        "originalSHA256": "82344a324e3e54b3d521e56fdde741ad3642a81ff7d58269b8ca381e5e9b2cb7",
+        "newSHA256": "4b80108e04c2de33b8fbffbc765e49956d2738f7b0edfb508951040d02cd8e81",
+        "pythonSyntax": "PASS"
+      },
+      "build_only.py": {
+        "originalSHA256": "b1d615f0e80f8ea5db07414ac840e26a5c4795e07b7759ede86e4d65705bb538",
+        "newSHA256": "4a5bfc2b64853ee2eb5ef4cc004c9bda6013bfbcb4957c411f5e7e71c45a21ed",
+        "pythonSyntax": "PASS"
+      },
+      "test_only.py": {
+        "originalSHA256": "3d027ba142dbacdfff6f039632e8baadbf5bddc33a71dd8efb90548221b5c705",
+        "newSHA256": "ab11be1952a828fa197ddc90e7a72ecb7ceb7f5682b5863828d731a1f7cb403c",
+        "pythonSyntax": "PASS"
+      },
+      "submit_gui_job.py": {
+        "originalSHA256": "616de0607879e0764f7a43ab0e9a831859ca9fb406d1165719776207a485243e",
+        "newSHA256": "18ef7005e59151de291fc49313eb342c76a27fb2a8384461dc11a357d4a2711c",
+        "pythonSyntax": "PASS"
+      }
+    },
+    "workflowSHA256": "f929b025e445b9e15505e20746e33d200a2e9c331dcc1ac22c14e8aead1bf6de",
+    "allowedAdaptation": "Cohort namespace/labels, exact source and manifest hashes,425source/10case counts, and truthful direct-source parent lineage.",
+    "lineage": "The new CI commit must be a direct child of3cf; HEAD^==SOURCE3cf, HEAD^^==e27, ciParentSHA==3cf. fetch-depth3 and changed-path restriction match that topology.",
+    "unchangedContracts": [
+      "Original discovered-test/list/build/test command structure and exact test result oracle",
+      "Original actual immutable dependency pin/clean-checkout and executable-hash validation",
+      "Original owned process identity, GUI job custody, closure and independent handback requirements",
+      "Original accepted disposable-VM resource profile:2GiB work plus512MiB reserve, jobs1, pressure/raw measurement; no hardRSScap or measured-peak claim",
+      "Original phase/time/capacity/growth limits and always-run closure"
+    ],
+    "sourceOnlyDeltaRestriction": "The CI child can change only its exact workflow and Tools/Validation/preservation10 namespace; original production/test files remain exactly3cf."
+  },
+  "limitations": [
+    "Ten tests are NOT_RUN at review time; source clearance is not native acceptance.",
+    "The controlled native renderer fixtures qualify the generic preservation boundary, not actual Hanlin mounted UI, Library/gallery4 or full Application.",
+    "The prior16-case acceptance remains bound to its own731a source/run; this review does not transplant it onto3cf."
+  ],
+  "findings": [],
+  "ownAllocation": {
+    "Mac1": 0,
+    "Mac2": 0,
+    "CI": 0
+  }
+}

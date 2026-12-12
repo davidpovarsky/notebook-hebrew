@@ -1,0 +1,181 @@
+{
+  "acceptedControlCommit": "9e06fa4d01414f66312a90d02ae0ededbb276cd8",
+  "actualSourceCommit": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+  "actualSourceParent": "e27b1e47062e46c158a906f6b9f35abaa8d4414f",
+  "candidateFiles": [
+    {
+      "bytes": 13611,
+      "path": "Tools/Validation/preservation10/ci_support.py",
+      "sha256": "f60f4983f3e75443f39f4cd7c67d5f67189ed966c2878f100d9ca790f191c12b"
+    },
+    {
+      "bytes": 20489,
+      "path": "Tools/Validation/preservation10/coordinator.py",
+      "sha256": "4b80108e04c2de33b8fbffbc765e49956d2738f7b0edfb508951040d02cd8e81"
+    },
+    {
+      "bytes": 6481,
+      "path": "Tools/Validation/preservation10/build_only.py",
+      "sha256": "4a5bfc2b64853ee2eb5ef4cc004c9bda6013bfbcb4957c411f5e7e71c45a21ed"
+    },
+    {
+      "bytes": 8212,
+      "path": "Tools/Validation/preservation10/test_only.py",
+      "sha256": "ab11be1952a828fa197ddc90e7a72ecb7ceb7f5682b5863828d731a1f7cb403c"
+    },
+    {
+      "bytes": 1263,
+      "path": "Tools/Validation/preservation10/submit_gui_job.py",
+      "sha256": "18ef7005e59151de291fc49313eb342c76a27fb2a8384461dc11a357d4a2711c"
+    },
+    {
+      "bytes": 1452,
+      "path": ".github/workflows/notebook-preservation10.yml",
+      "sha256": "f929b025e445b9e15505e20746e33d200a2e9c331dcc1ac22c14e8aead1bf6de"
+    },
+    {
+      "bytes": 1485,
+      "path": "Tools/Validation/preservation10/README.md",
+      "sha256": "542ac4ce9de5cacc957204a1aa15cdd7879135bcdd410235d51347f43771861f"
+    },
+    {
+      "bytes": 135609,
+      "path": "Tools/Validation/preservation10/manifest.json",
+      "sha256": "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5"
+    }
+  ],
+  "ciDispatchByReviewer": false,
+  "compiler": "NOT_RUN_BY_REVIEWER",
+  "completeDelta": {
+    "bytes": 15664,
+    "independentlyReconstructedFromActualGitAndCandidateBytes": true,
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/preservation10-ci-01/ACCEPTED-CONTROLLER-ADAPTATION.diff",
+    "sha256": "07781be6bc45be74502c608cbbecef8512cb05ab561891f43740e5e00bc40590"
+  },
+  "decision": "SOURCE_CLEAR",
+  "findings": [
+    {
+      "area": "Truthful source lineage",
+      "result": "Actual current HEAD is3cf412b029096683e97e4bf7f0fb6e935770941d and its actual sole parent is e27b1e47062e46c158a906f6b9f35abaa8d4414f. prepare requires the future CI HEAD to equal actual GITHUB_SHA, its direct parent to equal SOURCE_SHA3cf, and its grandparent to equal SOURCE_PARENT_SHAe27. Only the new workflow/preservation10 control prefix may differ from3cf. capacity now checks ciParentSHA against SOURCE_SHA, matching that genuine direct-child model. A separate intervening commit would fail these guards."
+    },
+    {
+      "area": "Original resource profile retained",
+      "result": "allocation is byte-identical to accepted9e06: isolated standard unique GitHub VM, jobs1,2GiB work allowance plus512MiB additional RAM reserve, original build1.125GiB incremental+.375GiB transient+1GiB fresh dependency budget,4GiB OS disk margin+.5GiB ordinary margin. Test uses the same authenticated current-run build. No shared-Mac threshold, hard-cap claim, measured-RSS claim, or warm initial-cache claim changes. capacity changes only its required parent identity; normal pressure/raw sysctl/vm_stat/disk measurements and saved-before-refusal/return observations remain exact."
+    },
+    {
+      "area": "Started-process and cancellation custody retained",
+      "result": "All original identity/group primitives, terminate_group, worker_entry, coordinator targets/scopes/matched/absence/stop_owned_groups are byte-identical. The started/exited union, birth witnesses, qualified group membership, failure cleanup and two-sample closed-lifetime tombstones remain intact. run_owned differs only in its human-readable child-start prefix; it retains every original receipt/cancellation/finally path."
+    },
+    {
+      "area": "Actual Aqua and GUI ownership retained",
+      "result": "Original current UID/Aqua child verification remains unchanged. The coordinator and submitter both use the same new preservation10 label prefix and run/attempt/phase identity. Absolute Python/source/toolchain inputs, actual job completion, terminal exit readback, exact label bootout and return observations remain unchanged."
+    },
+    {
+      "area": "Independent physical return retained",
+      "result": "Coordinator close, close_gui and absence are byte-identical. Workflow still has the always-run independent close step after successful checkout. Coordinator native success remains TESTS_PASSED_PHYSICAL_HANDOFF_PENDING until the distinct closer proves the prior coordinator/children/groups and GUI jobs closed. Failure, cancellation and native acceptance are not conflated."
+    },
+    {
+      "area": "Bounded original phases retained",
+      "result": "Build900/discovery60/native300 command limits and build1020/test480 outer allowances remain unchanged by the complete independently reconstructed delta. The count/path/name adjustments correspond to the new ten-case cohort; source and selector qualification belongs to UI and is not duplicated here."
+    },
+    {
+      "area": "Workflow scope retained",
+      "result": "The exact isolated branch-only push trigger, public repository condition, standard xcode-27 runner,35-minute workflow bound, contents:read, pinned official checkout, fetch-depth3, persist-credentials:false and original source-only sparse paths remain. No secrets/signing/release/upload/cache purchase/new paid runner is introduced."
+    }
+  ],
+  "macAllocation": 0,
+  "mechanicalDefinitionComparison": [
+    {
+      "added": [],
+      "changed": [
+        "verify_ci",
+        "capacity",
+        "run_owned"
+      ],
+      "path": "Tools/Validation/preservation10/ci_support.py",
+      "removed": [],
+      "unchanged": [
+        "now",
+        "sha",
+        "save",
+        "context",
+        "checked_output",
+        "process_rows",
+        "same_process",
+        "process_identity",
+        "group_members",
+        "qualified_group",
+        "journal",
+        "terminate_group",
+        "worker_entry",
+        "verify_dependencies",
+        "growth"
+      ]
+    },
+    {
+      "added": [],
+      "changed": [
+        "run_root",
+        "prepare",
+        "launch_phase",
+        "run",
+        "emit"
+      ],
+      "path": "Tools/Validation/preservation10/coordinator.py",
+      "removed": [],
+      "unchanged": [
+        "output",
+        "ps_rows",
+        "scopes",
+        "targets",
+        "matched",
+        "absence",
+        "gui_state",
+        "stop_owned_groups",
+        "close_gui",
+        "allocation",
+        "close"
+      ]
+    },
+    {
+      "added": [],
+      "changed": [],
+      "path": "Tools/Validation/preservation10/build_only.py",
+      "removed": [],
+      "unchanged": [
+        "digest",
+        "free",
+        "verify",
+        "run"
+      ]
+    },
+    {
+      "added": [],
+      "changed": [],
+      "path": "Tools/Validation/preservation10/test_only.py",
+      "removed": [],
+      "unchanged": [
+        "digest",
+        "free",
+        "verify",
+        "run"
+      ]
+    },
+    {
+      "added": [],
+      "changed": [],
+      "path": "Tools/Validation/preservation10/submit_gui_job.py",
+      "removed": [],
+      "unchanged": []
+    }
+  ],
+  "nativePreservation10": "NOT_RUN",
+  "requiredBranch": "fix/notebook-preservation10-ci-20261212-5d1c1ec6",
+  "reviewer": "/root/editor_ud_recovery",
+  "schemaVersion": 1,
+  "scope": "Bounded independent review of retained resource admission, process custody, physical closure and direct-parent lineage for the preservation10 adaptation. UI owns the separate425-source and10-selector review.",
+  "sealedAtUTC": "2026-12-12T13:35:19.516965+00:00",
+  "sourceEditsByReviewer": false,
+  "sourceReviewOnly": true,
+  "worktree": "/mnt/development/projects/notebook-preservation10-ci-5d1c1ec6"
+}
