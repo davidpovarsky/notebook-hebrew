@@ -1,0 +1,78 @@
+--- 189c58cf961c3691e478e45092416c3709bd164b:Tools/Validation/sidebar-rename/ci_support.py
++++ 6cb65d7d70bb8aeca235afa1932c117d862cbc3c:Tools/Validation/sidebar-rename/ci_support.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import datetime, hashlib, json, os, re, signal, subprocess, time
+ 
+-SOURCE_SHA = "1dee80c236b70b531312575b044e8f1aced80a92"
+-MANIFEST_SHA = "bc8397fa43ec9ea8990e330af8f76613a75f58d16465d11b8a841402d60e86f2"
+-BRANCH = "refs/heads/test/notebook-sidebar-rename5-reuse-ci-20261212-5d1c1ec6"
++SOURCE_SHA = "6cb65d7d70bb8aeca235afa1932c117d862cbc3c"
++MANIFEST_SHA = "8cede1fb1b3373f89a679a67d76542ce1e78fc279bef7493ef935a67351454fc"
++BRANCH = "refs/heads/test/notebook-sidebar-release5-ci-20261212-5d1c1ec6"
+ DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+ GIB = 1024 ** 3
+-SOURCE_PARENT_SHA = "3e1a0eaff58ae93aa6854031015053a6a917544d"
++SOURCE_PARENT_SHA = "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f"
+ CI_RAM_PROFILE = "isolated-github-vm-serial-2gib-work-512mib-reserve"
+ 
+ def now():
+@@ -68,7 +68,7 @@
+     assert sha(manifest_path) == MANIFEST_SHA
+     manifest = json.loads(manifest_path.read_text())
+     assert manifest["sourceSHA"] == SOURCE_SHA
+-    assert manifest["sourceFileCount"] == len(manifest["files"]) == 425
++    assert manifest["sourceFileCount"] == len(manifest["files"]) == 395
+     assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 5
+     assert checked_output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip() == c["ciCommit"]
+     for name, expected in c["controlFiles"].items():
+--- 189c58cf961c3691e478e45092416c3709bd164b:Tools/Validation/sidebar-rename/build_only.py
++++ 6cb65d7d70bb8aeca235afa1932c117d862cbc3c:Tools/Validation/sidebar-rename/build_only.py
+@@ -21,9 +21,9 @@
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+- assert digest(manifestPath)=="bc8397fa43ec9ea8990e330af8f76613a75f58d16465d11b8a841402d60e86f2","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="1dee80c236b70b531312575b044e8f1aced80a92"
+- assert manifest["expectedTests"]==5 and len(manifest["files"])==425
++ assert digest(manifestPath)=="8cede1fb1b3373f89a679a67d76542ce1e78fc279bef7493ef935a67351454fc","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="6cb65d7d70bb8aeca235afa1932c117d862cbc3c"
++ assert manifest["expectedTests"]==5 and len(manifest["files"])==395
+  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
+  assert plan["owner"]==ci["runKey"]
+  verify_ci(ev)
+--- 189c58cf961c3691e478e45092416c3709bd164b:Tools/Validation/sidebar-rename/test_only.py
++++ 6cb65d7d70bb8aeca235afa1932c117d862cbc3c:Tools/Validation/sidebar-rename/test_only.py
+@@ -21,9 +21,9 @@
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+- assert digest(manifestPath)=="bc8397fa43ec9ea8990e330af8f76613a75f58d16465d11b8a841402d60e86f2","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="1dee80c236b70b531312575b044e8f1aced80a92"
+- assert manifest["expectedTests"]==5 and len(manifest["files"])==425
++ assert digest(manifestPath)=="8cede1fb1b3373f89a679a67d76542ce1e78fc279bef7493ef935a67351454fc","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="6cb65d7d70bb8aeca235afa1932c117d862cbc3c"
++ assert manifest["expectedTests"]==5 and len(manifest["files"])==395
+  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
+  assert plan["owner"]==ci["runKey"]
+  verify_ci(ev)
+--- 189c58cf961c3691e478e45092416c3709bd164b:.github/workflows/notebook-sidebar-rename.yml
++++ 6cb65d7d70bb8aeca235afa1932c117d862cbc3c:.github/workflows/notebook-sidebar-rename.yml
+@@ -3,7 +3,7 @@
+ on:
+   push:
+     branches:
+-      - test/notebook-sidebar-rename5-reuse-ci-20261212-5d1c1ec6
++      - test/notebook-sidebar-release5-ci-20261212-5d1c1ec6
+ 
+ permissions:
+   contents: read
+@@ -14,7 +14,7 @@
+ 
+ jobs:
+   sidebar-rename:
+-    if: github.ref == 'refs/heads/test/notebook-sidebar-rename5-reuse-ci-20261212-5d1c1ec6' && github.event.repository.private == false
++    if: github.ref == 'refs/heads/test/notebook-sidebar-release5-ci-20261212-5d1c1ec6' && github.event.repository.private == false
+     runs-on: xcode-27
+     timeout-minutes: 35
+     env:

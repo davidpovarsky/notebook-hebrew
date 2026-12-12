@@ -1,0 +1,165 @@
+{
+  "role": "RELEASE5",
+  "source": "6cb65d7d70bb8aeca235afa1932c117d862cbc3c",
+  "parent": "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f",
+  "donor": "189c58cf961c3691e478e45092416c3709bd164b",
+  "donorAcceptedRun": 48995677141,
+  "branch": "test/notebook-sidebar-release5-ci-20261212-5d1c1ec6",
+  "W": "/mnt/development/projects/notebook-sidebar-release5-ci-5d1c1ec6",
+  "manifestSHA256": "8cede1fb1b3373f89a679a67d76542ce1e78fc279bef7493ef935a67351454fc",
+  "workflowSHA256": "9b48bff72460dc46c7e2e9428cad81d16398da721c5da50cb440dc173fad62f7",
+  "sourceFileCount": 395,
+  "fixtureSHA256": "8907fb3354d349ca62964abc0a5af4ec1c49aaa5785aec0af14219064f408693",
+  "sidebarSHA256": "0d2adc03cc4757434c7567002ccc11bf008abeadac1b6dee37c73a9260e3177e",
+  "testNames": [
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit",
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow",
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds",
+    "NotebookKitTests.FileChangeTests/testANameAlreadyTakenGoesBack",
+    "NotebookKitTests.FileChangeTests/testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten"
+  ],
+  "controlProofs": [
+    {
+      "path": "Tools/Validation/sidebar-rename/ci_support.py",
+      "oldSHA256": "421917f6fa76868a999044db18b70b2ffae557a92da3ae6fc65b6d4c0567eb2d",
+      "newSHA256": "bbfed7a2838fc369e936bf63babc058a012092b8c771fb9681e4781ca328ff60",
+      "inverseExact": true
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/submit_gui_job.py",
+      "oldSHA256": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+      "newSHA256": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+      "inverseExact": true
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/build_only.py",
+      "oldSHA256": "a251acdf64d06a75120b85b872a2ce432657894fc5fb4bb944be485f3a01c699",
+      "newSHA256": "f63b0fd5d371e2e2a1783e08c9239d201aa4f6fc492fec6155008d2149594e6a",
+      "inverseExact": true
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/test_only.py",
+      "oldSHA256": "e32086adec63073420d7593725b633618efc963703a43e53b6877312d15256b2",
+      "newSHA256": "66d7f1bd8999e04d904210ded50dc9beff56dfee39e92f8d9692547774a81976",
+      "inverseExact": true
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/coordinator.py",
+      "oldSHA256": "4853f654ac4814cce5bed47920855c74bceb139bb88f49829cf0381c0660ab86",
+      "newSHA256": "4853f654ac4814cce5bed47920855c74bceb139bb88f49829cf0381c0660ab86",
+      "inverseExact": true
+    }
+  ],
+  "bindingMap": {
+    "1dee80c236b70b531312575b044e8f1aced80a92": "6cb65d7d70bb8aeca235afa1932c117d862cbc3c",
+    "3e1a0eaff58ae93aa6854031015053a6a917544d": "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f",
+    "bc8397fa43ec9ea8990e330af8f76613a75f58d16465d11b8a841402d60e86f2": "8cede1fb1b3373f89a679a67d76542ce1e78fc279bef7493ef935a67351454fc",
+    "test/notebook-sidebar-rename5-reuse-ci-20261212-5d1c1ec6": "test/notebook-sidebar-release5-ci-20261212-5d1c1ec6",
+    "len(manifest[\"files\"]) == 425": "len(manifest[\"files\"]) == 395",
+    "len(manifest[\"files\"])==425": "len(manifest[\"files\"])==395"
+  },
+  "allControlBodiesInverseExact": true,
+  "sourceBytes": 8249595,
+  "sourceDeltaFromFeatureDonor": {
+    "removed_from_feature_donor": [
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+NativeUndo.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent+Duplicate.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/EditorController+Embedding.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorCheckpoint.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraftExport.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookSettingsContribution.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookWorkspaceExtension.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKCheckpointTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKDraftLifecycleTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKHostIdentityTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/InlineFileAttachmentLayoutTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentDuplicateTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentLifecycleTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentPayloadFormatTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentPendingInputTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTests.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTransitionTests.swift"
+    ],
+    "added_to_release_candidate": [],
+    "changed_common_inputs": [
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Editing.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Reading.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+UIKit.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorObject.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorUndo+UIKit.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/FormatCommand.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView+UIKit.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/NoteAccessibility+UIKit.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookLayoutManager.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Files/FileOperations.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/FileWindow.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/MainView.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Undo.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Versions.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/DocumentScreen.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/FileUndoFocus.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/TouchScene.swift"
+    ]
+  },
+  "files": [
+    {
+      "path": ".github/workflows/notebook-sidebar-rename.yml",
+      "sha256": "9b48bff72460dc46c7e2e9428cad81d16398da721c5da50cb440dc173fad62f7",
+      "bytes": 1446
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/build_only.py",
+      "sha256": "f63b0fd5d371e2e2a1783e08c9239d201aa4f6fc492fec6155008d2149594e6a",
+      "bytes": 6479
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/ci_support.py",
+      "sha256": "bbfed7a2838fc369e936bf63babc058a012092b8c771fb9681e4781ca328ff60",
+      "bytes": 13613
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/coordinator.py",
+      "sha256": "4853f654ac4814cce5bed47920855c74bceb139bb88f49829cf0381c0660ab86",
+      "bytes": 20488
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/manifest.json",
+      "sha256": "8cede1fb1b3373f89a679a67d76542ce1e78fc279bef7493ef935a67351454fc",
+      "bytes": 125233
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/submit_gui_job.py",
+      "sha256": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+      "bytes": 1263
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/test_only.py",
+      "sha256": "66d7f1bd8999e04d904210ded50dc9beff56dfee39e92f8d9692547774a81976",
+      "bytes": 8202
+    }
+  ],
+  "nativeStatus": "NOT_RUN",
+  "commitStatus": "FROZEN_UNCOMMITTED",
+  "sharedMacAllocation": 0
+}
