@@ -1,0 +1,63 @@
+{
+  "status": "SOURCE_ONLY_AST_PARSE_AND_BYTE_INVERSE_NOT_NATIVE_TEST",
+  "originalFiles": {
+    "RUNNER-COLD.py": "284aa19de51a773a558441ba6426135f48b043d280d09bed366aab7197372505",
+    "OBSERVE-OWN-UI.py": "8800c77bdef8935790a4e0706e3f0ab02d23fe2fac764ef093beed78d6742ab3",
+    "UI-INPUT.py": "4b9e7db1792fe3aea0f239b72712dfee111870fb845b10d118da8e8780f5119c",
+    "UI-CALL.py": "b0965e7c5b486db904f473b3b71693cb60b605c943cae70c43947f77ba9ef2f0",
+    "UI-PLAN-COLD.json": "8f46582fa5479208746c59ebfb986e30b1070211c2e9949106556aab4869974e"
+  },
+  "newFiles": {
+    "RUNNER.py": {
+      "bytes": 13789,
+      "sha256": "9c8c36f70bec9821508adae2f7ea4a3169046d7a9b72a999d63b8927ebe769b1"
+    },
+    "OBSERVE-OWN-UI.py": {
+      "bytes": 20411,
+      "sha256": "c007ba408e6d16bb52b1f06a4329700c4df96417b696bbb13890b5c71c7cd70b"
+    },
+    "UI-INPUT.py": {
+      "bytes": 6498,
+      "sha256": "66f7dc2288b58062c58e22f3095a19679b52053fde02d9ee7f29c10f9ee26cd8"
+    },
+    "UI-CALL.py": {
+      "bytes": 1417,
+      "sha256": "5e6996163a5a95a5819a665f8455ae4f13b437b475f76492d92e3e1e3b7f7a20"
+    },
+    "UI-PLAN.json": {
+      "bytes": 17382,
+      "sha256": "21c4eb8da0635521707841788ad54f43ceaa8dc0ad7389222d95da633b61aae1"
+    },
+    "ORIGINAL-1102-PDF-DELTA.diff": {
+      "bytes": 49698,
+      "sha256": "491c3e82a611e414fddfa10b0824791ff3df537bffa9a24b3009084c3ce286c5"
+    }
+  },
+  "byteInverse": {
+    "RUNNER.py": true,
+    "OBSERVE-OWN-UI.py": true,
+    "UI-INPUT.py": true,
+    "UI-CALL.py": true,
+    "UI-PLAN.json": true
+  },
+  "runnerNamespaceInverseExact": true,
+  "originalNativeAXUnchangedSHA256": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0",
+  "preservedPlanFieldsExact": [
+    "protectedState",
+    "managedFiles",
+    "configuration",
+    "protectedLocalFiles",
+    "protectedCurrentClaim",
+    "protectedQueueOperation",
+    "nativeHelper",
+    "appPath",
+    "ownMaxRSSBytes",
+    "ownMaxNewDiskBytes",
+    "perPhaseSeconds",
+    "perPhaseObservationSeconds",
+    "perPhaseNormalClosureSeconds"
+  ],
+  "noMacCalls": true,
+  "rootGUIAdmitted": false,
+  "prewritePreparationRefusal": "Initial GCP builder expected14 preserved fields instead of actual13 and stopped before creating the directory. Count assertion corrected; no Mac or source-stage attempt existed."
+}
