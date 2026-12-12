@@ -1,0 +1,38 @@
+--- original/mac_qa_build_1102.py
++++ prepared/mac_qa_build_1102.py
+@@ -1,7 +1,7 @@
+ from pathlib import Path
+ import os,json,hashlib,stat,subprocess,time,datetime,signal,fcntl,traceback,contextlib,plistlib,sys
+ from finite_observer import memory_observation, bounded_timeout
+-root=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03")
++root=Path("/Users/m1/builds/notebook-current-app-debug-3130-5d1c1ec6")
+ src=root/"source";ev=root/"evidence/app-macos-qa-build-01"
+ plan_path=Path(sys.argv[1]); admission_path=Path(sys.argv[2])
+ plan=json.loads(plan_path.read_text())
+@@ -81,22 +81,22 @@
+   elif p.is_file():files.append({"path":str(p.relative_to(base)),"bytes":p.stat().st_size,"sha256":sha(p)})
+  return {"path":str(base),"files":files,"symlinks":links}
+ operation_deadline=time.monotonic()+1500
+-result={"host":os.uname().nodename,"hostRole":"Mac2","sourceSHA":manifest["sourceSHA"],"manifestSHA256":sha(manifest_path),"runnerPID":os.getpid(),"owner":"/root/native_quality","startedAt":now(),"outcome":"NOT_RUN","scope":"Actual original Notebook app and four extensions for macOS arm64, isolated QA bundle; not runtime UI or distribution signing","command":plan["command"]}
++result={"host":os.uname().nodename,"hostRole":"Mac2","sourceSHA":manifest["sourceSHA"],"manifestSHA256":sha(manifest_path),"runnerPID":os.getpid(),"owner":"/root/inspector_ai_recovery","startedAt":now(),"outcome":"NOT_RUN","scope":"Actual original Notebook app and four extensions for macOS arm64, isolated QA bundle; not runtime UI or distribution signing","command":plan["command"]}
+ lock=None;package_lock=None;proc=None;phase_group=None
+ try:
+  assert os.getuid()==501 and os.uname().nodename==plan["hostname"]
+  assert not (ev/"RESULT.json").exists()
+  admission=json.loads(admission_path.read_text())
+  assert sha(plan_path)==admission["planSHA256"] and sha(Path(__file__))==plan["controllerSHA256"]
+- assert sha(manifest_path)==plan["sourceManifestSHA256"] and len(manifest["files"])==710
++ assert sha(manifest_path)==plan["sourceManifestSHA256"] and len(manifest["files"])==790
+  assert plan["state"]=="READY_ACTUAL_SOURCE_AND_MANAGED_PLAN_BOUND"
+  assert plan["cachePlan"] and plan["sourceStageReceiptSHA256"] and plan["sourceStageClosureSHA256"]
+  assert plan["cacheSourceCopySHA256"] and sha(Path(plan["cacheSourceCopyPath"]))==plan["cacheSourceCopySHA256"]
+  assert plan["ASCObservationSHA256"] and sha(Path(plan["ASCObservationPath"]))==plan["ASCObservationSHA256"]
+  asc=json.loads(Path(plan["ASCObservationPath"]).read_text())
+  assert asc["sourceSHA"]==manifest["sourceSHA"] and asc["builds"]==[] and asc["uploads"]==[], "Build1102 is already present or upload state is not clear"
+- assert admission["sourceSHA"]==manifest["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++ assert admission["sourceSHA"]==manifest["sourceSHA"]=="3130f9acb75985f906a9e5a495938e96f7527c5c"
+- assert admission["owner"]=="/root/native_quality" and admission["rootAllocationConfirmed"] is True
++ assert admission["owner"]=="/root/inspector_ai_recovery" and admission["rootAllocationConfirmed"] is True
+  assert not verify(),"Chosen source mismatch"
+  assert subprocess.check_output(["/usr/bin/git","-C",str(src),"rev-parse","HEAD"],text=True,timeout=5).strip()==manifest["sourceSHA"]
+  assert not subprocess.check_output(["/usr/bin/git","-C",str(src),"status","--porcelain","--untracked-files=no"],text=True,timeout=5).strip()
