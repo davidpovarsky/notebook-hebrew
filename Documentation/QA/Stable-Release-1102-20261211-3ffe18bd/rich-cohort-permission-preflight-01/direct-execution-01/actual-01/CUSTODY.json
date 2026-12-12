@@ -1,0 +1,473 @@
+{
+  "schema": "NotebookNotesPermissionActualCustody.v1",
+  "sourceCommit": "f09cb4dec834e8f5ef1e30134cfe136f8c85ccdb",
+  "sourceDirectory": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/rich-cohort-permission-preflight-01/direct-execution-01",
+  "authority": "ROOT-MAC1-PERMISSION-READ-F09C-3ffe18bd",
+  "principalProofPublication": "cfda8bef41af2ae50f67dba0a62bb7f64b04b5fe",
+  "priorStage": {
+    "completeCustodyCommit": "6bee52e16191297bbe83bc26c565d05044d60d05",
+    "providerJob": "job_882b3cfa265f",
+    "stageReplayed": false
+  },
+  "execution": {
+    "sourceSHA256": "9354dab361886e05a3d3e6d7286e90464c1b4a5c208fe69397375f76c36f3f77",
+    "sourceBytes": 61530,
+    "sameAsDispatchedBytes": true,
+    "admissionObjectEqual": true,
+    "actualPlanByteEqual": true,
+    "rootAdmissionSHA256": "22f76102ffd234d40057ba9eca6adad181c316fbc51c54f725c7677c1bd2d889",
+    "nativeAdmissionSHA256": "22f76102ffd234d40057ba9eca6adad181c316fbc51c54f725c7677c1bd2d889"
+  },
+  "actual": {
+    "outcome": "PERMITTED_AT_CHECK",
+    "atUTC": "2026-12-12T14:38:14.124032+00:00",
+    "permissionGrantedAtCheck": true,
+    "rawOSStatus": 0,
+    "askUserIfNeeded": false,
+    "nativePermissionCallAttempts": 1,
+    "permissionCheckReturned": true,
+    "notesEvents": 0,
+    "notesWrites": 0,
+    "accountQueries": 0,
+    "fixtureProducerInvocations": 0,
+    "automaticSuccessor": false,
+    "targetBefore": {
+      "count": 1,
+      "instance": {
+        "pid": 80400,
+        "bundleID": "com.apple.Notes",
+        "launchEpochSeconds": 1796587448.8099608
+      }
+    },
+    "targetAfter": {
+      "count": 1,
+      "instance": {
+        "pid": 80400,
+        "bundleID": "com.apple.Notes",
+        "launchEpochSeconds": 1796587448.8099608
+      }
+    },
+    "caller": {
+      "pid": 93024,
+      "ppid": 93023,
+      "uid": 501,
+      "euid": 501,
+      "pgid": 93022,
+      "executable": "/usr/bin/osascript"
+    },
+    "callerContract": {
+      "provider": "Same authorized Sentinel direct Mac1 provider and root Python bootstrap",
+      "hostID": "host_4b47bdb65d00e49d",
+      "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+      "userUID": 501,
+      "userName": "m1",
+      "bootstrap": "Aqua",
+      "prefix": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-u",
+        "m1"
+      ],
+      "pythonPath": "/usr/bin/python3",
+      "osascriptPath": "/usr/bin/osascript",
+      "homeOverride": false,
+      "preflightPythonPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission_preflight.py",
+      "preflightJXAPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission-preflight.js",
+      "futureProducerPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py",
+      "futureProducerSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+      "futureAppleScriptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/native-notes.applescript",
+      "futureAppleScriptSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+      "requiresSameFutureExecutableUIDBootstrapChain": true,
+      "permissionPortableToDifferentCaller": false,
+      "permissionIsTimeLocalOnly": true,
+      "futureProducerInvoked": false
+    }
+  },
+  "closure": {
+    "independentOutcome": "FULL_PHYSICAL_RETURN",
+    "independentAtUTC": "2026-12-12T14:38:19.435096+00:00",
+    "pids": [
+      93022,
+      93023,
+      93024
+    ],
+    "pgids": [
+      93022
+    ],
+    "samples": [
+      {
+        "atUTC": "2026-12-12T14:38:14.253502+00:00",
+        "remaining": []
+      },
+      {
+        "atUTC": "2026-12-12T14:38:19.433211+00:00",
+        "remaining": []
+      }
+    ],
+    "independentNaturalExit": 0,
+    "entryDirectChildExitCode": 0,
+    "entryWasStopped": false,
+    "sourceAndProducerInputsUnchanged": true,
+    "ledgerReadOnlyLockFree": true,
+    "aggregate": {
+      "at": "2026-12-12T14:38:20.203518+00:00",
+      "automaticSuccessor": false,
+      "directKnownChildObservations": [
+        {
+          "at": "2026-12-12T14:38:19.549751+00:00",
+          "available": true,
+          "remainingRecordedOwnedRows": []
+        },
+        {
+          "at": "2026-12-12T14:38:20.203463+00:00",
+          "available": true,
+          "remainingRecordedOwnedRows": []
+        }
+      ],
+      "directProviderNaturalTerminalRequired": true,
+      "mode": "permission",
+      "outcome": "FULL_RECORDED_CHILD_RETURN",
+      "providerIdentity": {
+        "birth": [
+          1797086292,
+          867288
+        ],
+        "pgid": 93015,
+        "pid": 93015,
+        "ppid": 93012
+      },
+      "remote": {
+        "externalReadNaturalExit": 0,
+        "externalReadPGID": 93026,
+        "externalReadPID": 93026,
+        "receipt": {
+          "atUTC": "2026-12-12T14:38:19.435096+00:00",
+          "bytes": 3288,
+          "metadataObserverPGID": 93026,
+          "metadataObserverPID": 93026,
+          "outcome": "FULL_PHYSICAL_RETURN",
+          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-01/PHYSICAL-CLOSURE.json",
+          "phase": "PHYSICAL_TERMINAL",
+          "resultSHA256": "0bfc822a1b9f2aecde902683e6bc30d5cc66ee404c2a21cc49ca0434aa132092",
+          "sha256": "6cace61d437b0be00353bc5fd83b712da819cf956e23c72ff5ad747a626bce18"
+        }
+      },
+      "retainedBytesNotFreed": true,
+      "withinOriginalWholeDeadline": true
+    },
+    "providerStatus": "succeeded",
+    "providerExitCode": 0,
+    "providerError": null,
+    "providerOutputTruncated": false,
+    "providerStartedAt": "2026-12-12T14:38:12.759255+00:00",
+    "providerFinishedAt": "2026-12-12T14:38:20.214922+00:00",
+    "providerDurationSeconds": 7.46,
+    "currentOwnMacScope": 0
+  },
+  "capacityAtAdmission": {
+    "availableRAMBytes": 7559142440,
+    "freeBytes": 7079493632,
+    "pressure": 1,
+    "requiredDiskBytes": 4865392640,
+    "requiredRAMBytes": 3489660928
+  },
+  "bounds": {
+    "wholeSeconds": 120,
+    "activeSeconds": 100,
+    "closureSeconds": 20,
+    "ownRAMBytes": 268435456,
+    "ownNEWBytes": 33554432,
+    "OSDiskBytes": 4294967296,
+    "OSRAMBytes": 2684354560,
+    "ordinaryRAMBytes": 536870912,
+    "ordinaryDiskBytes": 536870912,
+    "GCPPacketFilesystemWrites": 0
+  },
+  "semantics": "PERMITTED_AT_CHECK applies only to the unchanged existing Notes instance and exact caller at this check. It is not a persistent grant or permission for a different caller. No account lookup, Notes event, fixture creation, UI, TCC change, producer or next phase occurred.",
+  "retrieval": {
+    "principal": [
+      {
+        "name": "RESULT.mac-raw.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/RESULT.mac-raw.json",
+        "bytes": 1556,
+        "sha256": "0bfc822a1b9f2aecde902683e6bc30d5cc66ee404c2a21cc49ca0434aa132092",
+        "complete": true,
+        "lines": 61,
+        "totalLines": 61,
+        "totalLinesExact": true
+      },
+      {
+        "name": "PHYSICAL-CLOSURE.mac-raw.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/PHYSICAL-CLOSURE.mac-raw.json",
+        "bytes": 3288,
+        "sha256": "6cace61d437b0be00353bc5fd83b712da819cf956e23c72ff5ad747a626bce18",
+        "complete": true,
+        "lines": 93,
+        "totalLines": 93,
+        "totalLinesExact": true
+      },
+      {
+        "name": "PHYSICAL-CLOSURE.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/PHYSICAL-CLOSURE.json",
+        "bytes": 1390,
+        "sha256": "e3cb5b811456748c909faf15ec90f78e7776a4f283cbe12b4e3153debbed8efd",
+        "complete": true,
+        "lines": 46,
+        "totalLines": 46,
+        "totalLinesExact": true
+      }
+    ],
+    "companions": [
+      {
+        "name": "caller/ENTRY.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-01/caller/ENTRY.json",
+        "bytes": 1390,
+        "sha256": "3081087533b8fd2d4a29d73ed5f84be4cda48e58fbfced25528768385ba50d6a",
+        "complete": true,
+        "source": "native file API; matches independent physical inventory"
+      },
+      {
+        "name": "caller/CALL-INTENT.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-01/caller/CALL-INTENT.json",
+        "bytes": 415,
+        "sha256": "66e6311a26aa1f32e0d29d80b004286e7c49498bdd3cc2e60a4f65f9da53c5f7",
+        "complete": true,
+        "source": "native file API; matches independent physical inventory"
+      },
+      {
+        "name": "caller/CALL-CHILD.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-01/caller/CALL-CHILD.json",
+        "bytes": 83,
+        "sha256": "f79b170e012ced3ebeb66926e75394c4e0e89511610f6c9d9a9426b44c80e4aa",
+        "complete": true,
+        "source": "native file API; matches independent physical inventory"
+      },
+      {
+        "name": "caller/CALL-RESULT.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-01/caller/CALL-RESULT.json",
+        "bytes": 944,
+        "sha256": "e275defef5a72f743c4d822897eb9bed6124cc3fff27a7ebdd6d314b7f3b19fe",
+        "complete": true,
+        "source": "native file API; matches independent physical inventory"
+      },
+      {
+        "name": "PLAN.actual.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/PLAN.actual.json",
+        "bytes": 10280,
+        "sha256": "eceaa8cef0c11d084f8d1eaa972a7e5fedaa1ff8dca02c1fa52f6ffcda0a8984",
+        "complete": true,
+        "source": "Complete native file API response"
+      },
+      {
+        "name": "DIRECT-ADMISSION.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/DIRECT-ADMISSION.json",
+        "bytes": 4268,
+        "sha256": "478a1f52f34061b717a208372126b55d23cf0169783f783bd5d3dfa28afc6327",
+        "complete": true,
+        "source": "Complete native file API response"
+      },
+      {
+        "name": "CALLER-LAUNCH.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/CALLER-LAUNCH.json",
+        "bytes": 1109,
+        "sha256": "a9800febf88a891aae4c404479ce5ce94dc64a2c795e0c51bdefaad5c98eb454",
+        "complete": true,
+        "source": "Complete native file API response"
+      },
+      {
+        "name": "TRANSPORT-RESULT.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/TRANSPORT-RESULT.json",
+        "bytes": 453,
+        "sha256": "2ace826e24a48da189167c6b881df120efbeac8464f8b960cefbe7ede1af20d8",
+        "complete": true,
+        "source": "Complete native file API response"
+      },
+      {
+        "name": "PHYSICAL-LAUNCH.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/PHYSICAL-LAUNCH.json",
+        "bytes": 80,
+        "sha256": "39470f48240dd5aa306bd0451df01944d6a83ac6f0f17f2e779073e8e33475d9",
+        "complete": true,
+        "source": "Complete native file API response"
+      },
+      {
+        "name": "STDOUT.log",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/STDOUT.log",
+        "bytes": 1294,
+        "sha256": "922d7d496690bd7a6489b5e2940745b21bcd43fecd3ac8429f199ac1ce102812",
+        "complete": true,
+        "source": "Complete native file API response"
+      },
+      {
+        "name": "PHYSICAL-STDERR.log",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/PHYSICAL-STDERR.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "complete": true,
+        "source": "Complete native file API response"
+      },
+      {
+        "name": "ADMISSION.actual.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/ADMISSION.actual.json",
+        "bytes": 4159,
+        "sha256": "22f76102ffd234d40057ba9eca6adad181c316fbc51c54f725c7677c1bd2d889",
+        "complete": true,
+        "source": "Complete native file API response"
+      },
+      {
+        "name": "STDERR.log",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/STDERR.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "complete": true,
+        "source": "Complete native file API response"
+      },
+      {
+        "name": "DIRECT-SUPERVISOR.actual.py",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/DIRECT-SUPERVISOR.actual.py",
+        "bytes": 61530,
+        "sha256": "9354dab361886e05a3d3e6d7286e90464c1b4a5c208fe69397375f76c36f3f77",
+        "complete": true,
+        "source": "Complete native file API response"
+      }
+    ],
+    "transientReadErrors": [
+      {
+        "name": "ADMISSION.actual.json",
+        "error": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error",
+        "noRuntimeInvocation": true
+      },
+      {
+        "name": "STDERR.log",
+        "error": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error",
+        "noRuntimeInvocation": true
+      }
+    ],
+    "note": "Only already-existing receipt/source files were retrieved. No runtime or permission check was repeated."
+  },
+  "files": [
+    {
+      "name": "RESULT.mac-raw.json",
+      "bytes": 1556,
+      "sha256": "0bfc822a1b9f2aecde902683e6bc30d5cc66ee404c2a21cc49ca0434aa132092",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "PHYSICAL-CLOSURE.mac-raw.json",
+      "bytes": 3288,
+      "sha256": "6cace61d437b0be00353bc5fd83b712da819cf956e23c72ff5ad747a626bce18",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "PHYSICAL-CLOSURE.json",
+      "bytes": 1390,
+      "sha256": "e3cb5b811456748c909faf15ec90f78e7776a4f283cbe12b4e3153debbed8efd",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "PROVIDER-TERMINAL.json",
+      "bytes": 5203,
+      "sha256": "32eb3317e3db7907cdcf254c2b3d9533bf9495037e5cf9c5692cdda4d86c3f34",
+      "origin": "Complete natural provider notification envelope, serialized once"
+    },
+    {
+      "name": "caller/ENTRY.json",
+      "bytes": 1390,
+      "sha256": "3081087533b8fd2d4a29d73ed5f84be4cda48e58fbfced25528768385ba50d6a",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "caller/CALL-INTENT.json",
+      "bytes": 415,
+      "sha256": "66e6311a26aa1f32e0d29d80b004286e7c49498bdd3cc2e60a4f65f9da53c5f7",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "caller/CALL-CHILD.json",
+      "bytes": 83,
+      "sha256": "f79b170e012ced3ebeb66926e75394c4e0e89511610f6c9d9a9426b44c80e4aa",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "caller/CALL-RESULT.json",
+      "bytes": 944,
+      "sha256": "e275defef5a72f743c4d822897eb9bed6124cc3fff27a7ebdd6d314b7f3b19fe",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "caller/RESULT.json",
+      "bytes": 1556,
+      "sha256": "0bfc822a1b9f2aecde902683e6bc30d5cc66ee404c2a21cc49ca0434aa132092",
+      "origin": "Byte-identical copy of RESULT.mac-raw.json; independently named and hashed by physical callerEvidence"
+    },
+    {
+      "name": "PLAN.actual.json",
+      "bytes": 10280,
+      "sha256": "eceaa8cef0c11d084f8d1eaa972a7e5fedaa1ff8dca02c1fa52f6ffcda0a8984",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "DIRECT-ADMISSION.json",
+      "bytes": 4268,
+      "sha256": "478a1f52f34061b717a208372126b55d23cf0169783f783bd5d3dfa28afc6327",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "CALLER-LAUNCH.json",
+      "bytes": 1109,
+      "sha256": "a9800febf88a891aae4c404479ce5ce94dc64a2c795e0c51bdefaad5c98eb454",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "TRANSPORT-RESULT.json",
+      "bytes": 453,
+      "sha256": "2ace826e24a48da189167c6b881df120efbeac8464f8b960cefbe7ede1af20d8",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "PHYSICAL-LAUNCH.json",
+      "bytes": 80,
+      "sha256": "39470f48240dd5aa306bd0451df01944d6a83ac6f0f17f2e779073e8e33475d9",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "STDOUT.log",
+      "bytes": 1294,
+      "sha256": "922d7d496690bd7a6489b5e2940745b21bcd43fecd3ac8429f199ac1ce102812",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "PHYSICAL-STDERR.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "ROOT-ADMISSION.actual.json",
+      "bytes": 4159,
+      "sha256": "22f76102ffd234d40057ba9eca6adad181c316fbc51c54f725c7677c1bd2d889",
+      "origin": "Exact dispatcher admission serialization"
+    },
+    {
+      "name": "DIRECT-SUPERVISOR.actual.py",
+      "bytes": 61530,
+      "sha256": "9354dab361886e05a3d3e6d7286e90464c1b4a5c208fe69397375f76c36f3f77",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "ADMISSION.actual.json",
+      "bytes": 4159,
+      "sha256": "22f76102ffd234d40057ba9eca6adad181c316fbc51c54f725c7677c1bd2d889",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    },
+    {
+      "name": "STDERR.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "Complete native raw file read; no serialization rewrite"
+    }
+  ]
+}
