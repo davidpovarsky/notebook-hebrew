@@ -1,0 +1,92 @@
+{
+  "schema": "Notebook74bFailedInspectionRecoveryInputs.v1",
+  "status": "TIMED_OUT_NO_SCRIPT_RECEIPT_NO_INDEPENDENT_CLOSURE",
+  "source": {
+    "filename": "notebook74b_readonly_packet_inspection.py",
+    "bytes": 9606,
+    "sha256": "4792f4b72c15954770dc2b7501fcebfa938e27a0f5b443efded1d5f76f7db005",
+    "uniqueSchema": "Notebook74bReadOnlyPacketInspection.v1"
+  },
+  "job_id": "job_902f01050941",
+  "initialRequestID": null,
+  "initialWorkdir": null,
+  "actualPID": null,
+  "actualChildPIDs": null,
+  "actualPrivatePGs": null,
+  "omittedToolArguments": [
+    "args",
+    "cwd",
+    "env",
+    "opaque_ref"
+  ],
+  "childCwd": "/mnt/development/projects",
+  "childPopen": {
+    "start_new_session": true,
+    "stdin": "PIPE only when input_bytes is supplied; otherwise DEVNULL",
+    "stdout": "PIPE",
+    "stderr": "PIPE"
+  },
+  "gitPrefix": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0"
+  ],
+  "gitCommandsInSource": [
+    [
+      "-C",
+      "/mnt/development/projects/notebook-ios1102-release-3ffe18bd",
+      "status",
+      "--porcelain=v1",
+      "--branch",
+      "--untracked-files=normal"
+    ],
+    [
+      "-C",
+      "/mnt/development/projects/notebook-ios1102-release-3ffe18bd",
+      "rev-parse",
+      "HEAD",
+      "--git-common-dir"
+    ],
+    [
+      "--git-dir=/mnt/development/projects/notebook-stale-trigger-20261207/.git",
+      "cat-file",
+      "--batch-check=%(objectname) %(objecttype) %(objectsize)"
+    ],
+    [
+      "--git-dir=/mnt/development/projects/notebook-stale-trigger-20261207/.git",
+      "count-objects",
+      "-v"
+    ],
+    [
+      "--git-dir=/mnt/development/projects/notebook-stale-trigger-20261207/.git",
+      "rev-list",
+      "--objects",
+      "--no-object-names",
+      "74b455109a29949f260d3c1af485daa194cd7637",
+      "^57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+    ],
+    [
+      "--git-dir=/mnt/development/projects/notebook-stale-trigger-20261207/.git",
+      "cat-file",
+      "--batch-check=%(objectname) %(objecttype) %(objectsize)"
+    ]
+  ],
+  "knownSourceDefect": "run() writes all input_bytes to child stdin before selector-driven stdout/stderr/deadline handling. A sufficiently large optional delta list can block there. Actual cause is unestablished; no script ENTRY/result/command inventory was returned.",
+  "actualPacketsWritten": 0,
+  "requestedMacCalls": 0,
+  "requestedFetches": 0,
+  "requestedRepositoryWrites": 0,
+  "independentClosureEstablished": false,
+  "retainedAllocation": {
+    "RAMBytes": 268435456,
+    "newMetadataBytes": 16777216
+  },
+  "automaticRetry": false,
+  "recoveryOwner": "Root assigns Native after attribution; this packet authorizes no signal or execution"
+}
