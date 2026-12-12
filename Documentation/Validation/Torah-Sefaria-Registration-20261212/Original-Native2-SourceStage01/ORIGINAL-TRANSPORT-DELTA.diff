@@ -1,0 +1,92 @@
+--- actual78de-transport
++++ source-stage-transport
+@@ -1,12 +1,13 @@
+ from pathlib import Path
+ import datetime, hashlib, json, os, selectors, signal, subprocess, sys, time
+ C=Path("/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control")
+-A=C/"actual-known-inputs-01"
+-E="/Users/m1/builds/notebook-torah-final-010da439/sefaria2-known-inputs-qualification-01"
+-EXPECTED="f9a3e08a9374f2f42b3ff317101a10caaf846aa085527d3f6dc5d061ea2b342f"
+-assert hashlib.sha256((C/"qualify_original_inputs.py").read_bytes()).hexdigest()==EXPECTED
++O=C/"source-cache-stage-01-control"
++A=O/"actual-dispatch-01"
++E="/Users/m1/builds/notebook-torah-final-010da439/sefaria2-source-cache-stage-01"
++EXPECTED='f4013fa3eb85bd90a9a9d9ff391dbfdbd1696ff6644059bf3a4ec35ffea2764d'
++assert hashlib.sha256((O/"stage_source_and_original_cache.py").read_bytes()).hexdigest()==EXPECTED
+ A.mkdir(exist_ok=False)
+-started=time.time(); deadline=started+60
++started=time.time(); deadline=started+120
+ prefix=["sudo","-n","-u","d_povarsky","--"]
+ ssh=prefix+["ssh","-oBatchMode=yes","-oConnectTimeout=5","scaleway-mac"]
+ scp=prefix+["scp","-p","-oBatchMode=yes","-oConnectTimeout=5"]
+@@ -39,15 +40,22 @@
+  (A/(name+".log")).write_text(out)
+  save("TRANSPORT.json",record)
+  return p.returncode,out
+-peer={"observedAtEpoch":time.time(),"ownerReportedAt":"2026-12-12T08:46:12Z","receipt":"msg-6443fc948af349d3986f5f7048738449","reference":"PRO02-PEER-MAC1-SEFARIA2-READ-20261212T0845Z","actualDisposition":"P2 Mac1 and Mac2 scope0; P2 sequences0721 only after this actual handback. Root/Editor Mac1 scopes0. UI Mac2 FULLb474.","ownRAMGiB":0.25,"ownNEWBytes":33554432,"osDiskGiB":4,"osRAMGiB":2.5,"ordinaryDiskGiB":0.5,"ordinaryRAMGiB":0.5,"actualPeers":[]}
++peer_path=Path(sys.argv[1])
++assert peer_path.is_file() and not peer_path.is_symlink()
++peer=json.loads(peer_path.read_bytes())
++assert 0 <= time.time()-peer["observedAtEpoch"] < 180
++assert peer["ownRAMGiB"]==0.5 and peer["ownNEWBytes"]==64*1024**2
++assert peer["receipt"] and peer["actualDisposition"]
+ save("PEER-JOIN.json",peer)
+ peer_sha=hashlib.sha256((A/"PEER-JOIN.json").read_bytes()).hexdigest()
+ try:
+  import shlex
+- stage="from pathlib import Path;import os;assert os.getuid()==501;assert os.uname().nodename in {'109bcd84-6a7a-475f-9c53-0cf427912d04','b9c3396a-d75c-4700-870e-9cb7387c97ae'};p=Path("+repr(E)+");assert p.parent.is_dir() and not p.exists();p.mkdir()"
++ stage="from pathlib import Path;import os;assert os.getuid()==501;assert os.uname().nodename in {'109bcd84-6a7a-475f-9c53-0cf427912d04','b9c3396a-d75c-4700-870e-9cb7387c97ae'};p=Path("+repr(E)+");assert p.parent.is_dir() and not p.exists();p.mkdir();(p/\'inputs\').mkdir()"
+  rc,_=call(ssh+["/usr/bin/python3","-c",shlex.quote(stage)],"create-own-evidence",8);assert rc==0
+- rc,_=call(scp+[str(C/"qualify_original_inputs.py"),str(A/"PEER-JOIN.json"),"scaleway-mac:"+E+"/"],"stage-read-script",8);assert rc==0
+- args=ssh+["/usr/bin/python3",E+"/qualify_original_inputs.py",peer_sha,str(deadline)]
++ rc,_=call(scp+[str(O/"stage_source_and_original_cache.py"),str(A/"PEER-JOIN.json"),"scaleway-mac:"+E+"/"],"stage-source-script",8);assert rc==0
++ input_paths=[C/"SOURCE-5c08.tar.gz",C/"SOURCE-MANIFEST.json",C/"STORAGE-PLAN.json",O/"ORIGINAL-FDDD-PLAN.json"]
++ rc,_=call(scp+[str(x) for x in input_paths]+["scaleway-mac:"+E+"/inputs/"],"stage-frozen-inputs",15);assert rc==0
++ args=ssh+["/usr/bin/python3",E+"/stage_source_and_original_cache.py",peer_sha,str(deadline)]
+  p=subprocess.Popen(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1,start_new_session=True)
+  row={"name":"worker","pid":p.pid,"pgid":p.pid,"args":args,"startedAt":time.time()};record["commands"].append(row)
+  sel=selectors.DefaultSelector();sel.register(p.stdout,selectors.EVENT_READ)
+@@ -68,14 +76,14 @@
+     try: item=json.loads(line)
+     except (ValueError,TypeError): continue
+     if "entry" in item and entry is None:
+-     entry=item["entry"];record["actualEntry"]=entry;record["MacScope"]="ACTUAL_READ"
++     entry=item["entry"];record["actualEntry"]=entry;record["MacScope"]="ACTUAL_SOURCE_STAGE"
+      save("ACTUAL-ENTRY.json",entry)
+-     notice("ACTUAL Sefaria2 exact input read", "Mac1 read entered "+entry["at"]+" PID/private PG "+str(entry["pid"])+", own .25GiB RAM/32MiB NEW, same60s deadline. Exact source/cache metadata only, no resolver/build/restore. Native path "+E+". P2 actual msg6443 join consumed; physical handback follows automatically.")
++     notice("ACTUAL Sefaria2 original source/cache handoff", "Mac1 original source/cache stage entered "+entry["at"]+" PID/private PG "+str(entry["pid"])+", own .5GiB RAM/64MiB NEW, same120s deadline. Immutable5c08 source plus conditional closed-original-cache handoff; no resolver/build/native tests. Native path "+E+". Actual fresh P2 join "+peer["receipt"]+" consumed; physical handback follows automatically.")
+    else: sel.unregister(key.fileobj)
+   if p.poll() is not None and not sel.get_map(): break
+  out="".join(log);(A/"worker.log").write_text(out);row["returncode"]=p.wait();row["childReaped"]=True
+  save("TRANSPORT.json",record)
+- rc,out=call(ssh+["/usr/bin/python3",E+"/qualify_original_inputs.py","--close",str(deadline)],"physical",12)
++ rc,out=call(ssh+["/usr/bin/python3",E+"/stage_source_and_original_cache.py","--close",str(deadline)],"physical",12)
+  closure=None
+  for line in out.splitlines():
+   try:
+@@ -84,11 +92,22 @@
+   except (ValueError,TypeError): pass
+  record["physical"]=closure
+  assert rc==0 and closure and closure["state"]=="PHYSICALLY_CLOSED"
++ record["MacScope"]="RETURNED"
++ notice("FULL Sefaria2 original source/cache stage", "Mac1 source/cache stage is physically FULL: "+closure["endedAt"]+", status "+closure["qualificationStatus"]+", free "+str(closure["freeBytes"])+"B. Two empty PID/PG samples and all three original normal locks returned. Own .5GiB RAM/64MiB NEW returned; current0. No resolver/compiler/native run. Exact "+E+"/PHYSICAL-CLOSURE.json; resultSHA "+closure["resultSHA256"]+". P2 may take its actual next boundary; source/cache result remains exactly as recorded; native2 is not run.")
+  (A/"native").mkdir()
+- rc,_=call(scp+["scaleway-mac:"+E+"/*.json",str(A/"native")+"/"],"mirror-exact-raw",8)
++ fetch="from pathlib import Path;import json,hashlib,base64;p=Path("+repr(E)+");print(json.dumps({n:{'sha256':hashlib.sha256((p/n).read_bytes()).hexdigest(),'data':base64.b64encode((p/n).read_bytes()).decode()} for n in ['RESULT.json','PHYSICAL-CLOSURE.json']}))"
++ rc,raw=call(ssh+["/usr/bin/python3","-c",shlex.quote(fetch)],"retrieve-completed-result-full",8)
+  record["rawMirrorExit"]=rc
+- record["MacScope"]="RETURNED"
+- notice("FULL Sefaria2 exact input read", "Mac1 actual read is physically FULL: "+closure["endedAt"]+", status "+closure["qualificationStatus"]+", free "+str(closure["freeBytes"])+"B. Two empty PID/PG samples and both original normal locks returned. Own .25GiB RAM/32MiB NEW returned; current0. No source stage/resolver/compiler/native run. Exact "+E+"/PHYSICAL-CLOSURE.json; resultSHA "+closure["resultSHA256"]+". P2 may take its actual next boundary; source/cache diagnosis follows from retained raw.")
++ if rc==0:
++  import base64
++  packet=json.loads(raw)
++  for name,item in packet.items():
++   assert name in {"RESULT.json","PHYSICAL-CLOSURE.json"}
++   data=base64.b64decode(item["data"],validate=True)
++   assert hashlib.sha256(data).hexdigest()==item["sha256"]
++   (A/"native"/name).write_bytes(data)
++  record["rawReceiptHashes"]={n:v["sha256"] for n,v in packet.items()}
++
+ except BaseException as error:
+  record["error"]=repr(error)
+  record["MacScope"]="RETURNED" if (record.get("physical") or {}).get("state")=="PHYSICALLY_CLOSED" else "NOT_RETURNED_UNLESS_PHYSICAL_PROVED"

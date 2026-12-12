@@ -1,0 +1,180 @@
+{
+  "status": "SOURCE_STAGED_CACHE_HANDOFF_REFUSED",
+  "pid": 17440,
+  "pgid": 17440,
+  "startedAt": "2026-12-12T09:31:07.938034+00:00",
+  "commands": [
+    {
+      "index": 0,
+      "pid": 17447,
+      "pgid": 17447,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "at": "2026-12-12T09:31:07.940948+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 1,
+      "pid": 17448,
+      "pgid": 17448,
+      "argv": [
+        "/usr/bin/vm_stat"
+      ],
+      "at": "2026-12-12T09:31:07.943964+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "02a64254b5098fed1be58399f2399df088c52c0b7a701658adbd3278e5d01568",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 2,
+      "pid": 17449,
+      "pgid": 17449,
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/notebook-torah-final-010da439/source",
+        "--project",
+        "NotebookTorahIntegration",
+        "--profile",
+        "macOS-TorahSession15-Final-010da439",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration/Package.resolved"
+      ],
+      "at": "2026-12-12T09:31:08.064320+00:00",
+      "returncode": 0,
+      "childReaped": true,
+      "stdoutSHA256": "49403c3bafddb3be2846f70abc3e1a5c60c818f3c03f3b1735793ec58d41ce31",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "index": 3,
+      "pid": 17454,
+      "pgid": 17454,
+      "argv": [
+        "/usr/sbin/lsof",
+        "-nP",
+        "-Fp",
+        "+D",
+        "/Users/m1/builds/notebook-torah-final-010da439/source"
+      ],
+      "at": "2026-12-12T09:31:08.396335+00:00",
+      "returncode": 1,
+      "childReaped": true,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "protectedHashes": {
+    "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration/Package.resolved": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189",
+    "/Users/m1/builds/notebook-torah-final-010da439/native-workspace14-b0f404c/SOURCE-MANIFEST-b0f404c.json": "e89cf191d2ac132065211ec1495c7912012114adb6db44099a562f4f479b1309",
+    "/Users/m1/builds/notebook-torah-final-010da439/SOURCE-MANIFEST.json": "bd5beedc0fdcec5838067778e26f0eedc772c0ff72ad44ca6c4ba1748da646e0",
+    "/Users/m1/.local/bin/mac-storage": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+    "/Users/m1/.local/share/mac-storage/mac_storage.py": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+    "/Users/m1/.local/state/mac-storage/leases/fddd7ec0c358609bbf733708.json": "dde5ba7fb489ed3d0b48ae124bda6fdfc7a40c086206f56c5cc18db4d9bd1242"
+  },
+  "cachePaths": [],
+  "capacity": {
+    "freeBytes": 7281303552,
+    "diskRequiredBytes": 4898947072,
+    "availableRAMBytes": 4234821632,
+    "RAMRequiredBytes": 3758096384,
+    "pressure": 1,
+    "peerSHA256": "2eeb1d3031da36d1c52e0c7e3488155904f3b04cdafe139a40f827f5b51baaff"
+  },
+  "plan": {
+    "workspace": "/Users/m1/builds/notebook-torah-final-010da439/source",
+    "workspace_lock_key": "d23e592e545e6b56021efaf3.workspace.lock",
+    "project": "NotebookTorahIntegration",
+    "profile": "macOS-TorahSession15-Final-010da439",
+    "job_key": "5bb556151acc996a1d3c3da6",
+    "package_key": "531d350288f23d256d9f2e49",
+    "derived": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+    "sources": "/Users/m1/caches/managed/sources/5bb556151acc996a1d3c3da6",
+    "packages": "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49"
+  },
+  "leases": [
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/5bb556151acc996a1d3c3da6.json",
+      "exists": false,
+      "meaning": "Original manual SwiftPM route has no fabricated managed lease"
+    },
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/fddd7ec0c358609bbf733708.json",
+      "exists": true,
+      "sha256": "dde5ba7fb489ed3d0b48ae124bda6fdfc7a40c086206f56c5cc18db4d9bd1242",
+      "value": {
+        "workspace": "/Users/m1/builds/notebook-torah-final-010da439/source",
+        "workspace_lock_key": "d23e592e545e6b56021efaf3.workspace.lock",
+        "project": "NotebookTorahIntegration",
+        "profile": "ios27-Debug-TorahWorkspace11-Final-010da439",
+        "job_key": "fddd7ec0c358609bbf733708",
+        "package_key": "531d350288f23d256d9f2e49",
+        "derived": "/Users/m1/caches/managed/derived/fddd7ec0c358609bbf733708",
+        "sources": "/Users/m1/caches/managed/sources/fddd7ec0c358609bbf733708",
+        "packages": "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+        "state": "finished",
+        "pid": 99419,
+        "started": "2026-12-11T14:43:53.405708+00:00",
+        "estimate_incremental_bytes": 3221225472,
+        "before_bytes": 8013959168,
+        "ephemeral": false,
+        "child_pid": 99445,
+        "finished": "2026-12-11T14:44:12.390891+00:00",
+        "exit_code": 0,
+        "after_bytes": 5701607424
+      }
+    }
+  ],
+  "sourceBefore": {
+    "path": "/Users/m1/builds/notebook-torah-final-010da439/source",
+    "exists": true,
+    "mode": 493,
+    "uid": 501,
+    "gid": 20,
+    "dev": 16777232,
+    "ino": 149252688,
+    "bytes": 128,
+    "allocatedBytes": 0,
+    "symlink": false,
+    "directory": true
+  },
+  "holderChecks": [
+    {
+      "path": "/Users/m1/builds/notebook-torah-final-010da439/source",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "cacheHandoffRefusal": "KeyError('uid')",
+  "sourceStaged": true,
+  "moves": [
+    {
+      "from": "/Users/m1/builds/notebook-torah-final-010da439/source",
+      "to": "/Users/m1/builds/notebook-torah-final-010da439/sefaria2-source-cache-stage-01/source-before-b0f404c",
+      "dev": 16777232,
+      "ino": 149252688
+    },
+    {
+      "from": "/Users/m1/builds/notebook-torah-final-010da439/sefaria2-source-cache-stage-01/source-packet/source",
+      "to": "/Users/m1/builds/notebook-torah-final-010da439/source",
+      "dev": 16777232,
+      "ino": 149949177
+    }
+  ],
+  "resolverInvocations": 0,
+  "compilerInvocations": 0,
+  "nativeTests": "NOT_RUN",
+  "normalLocksReleased": true,
+  "allStartedChildrenReaped": true,
+  "endedAt": "2026-12-12T09:31:09.126247+00:00",
+  "freeBytesAfter": 7269748736
+}

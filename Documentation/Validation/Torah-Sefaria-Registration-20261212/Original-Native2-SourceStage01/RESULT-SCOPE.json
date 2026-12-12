@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "status": "SOURCE_STAGED_CACHE_HANDOFF_REFUSED_PHYSICALLY_CLOSED",
+  "componentSource": "19c8f429319f57eb740ef68b9336ea9a1c23dd66",
+  "compiledSource": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+  "sourceInputs": 594,
+  "sourceManifestSHA256": "b25138c192c4a7b6174edbc6f776914e13f6744026f74dab07bc86554b1f28f1",
+  "actual": {
+    "entryUTC": "2026-12-12T09:31:07.938034+00:00",
+    "pid": 17440,
+    "privatePG": 17440,
+    "resultSHA256": "814319c772eb8bf3cccc0d4950cbe73d51e21e7907c6b6e0dd117ee0cd205d95",
+    "physicalSHA256": "3e501f9146b6d7be5204350669e1c5c05cc794dce5e8c4bf37a1a8de67560aa7",
+    "fullUTC": "2026-12-12T09:31:11.839992+00:00",
+    "providerJob": "job_d943f45a7abb",
+    "providerExitCode": 0,
+    "providerFinishedUTC": "2026-12-12T09:31:13.595465+00:00",
+    "freeBytes": 7269711872,
+    "scopeReturned": true,
+    "nextPhaseAllocation": 0
+  },
+  "diagnosis": {
+    "actualError": "KeyError('uid')",
+    "callsite": "state_qualification: metadata(STATE)['uid']",
+    "sourceBackedMeaning": "The unchanged metadata function omits uid only for FileNotFoundError. Original5bb/workspace-state.json was absent at this qualification read. Handoff stopped before any cache move.",
+    "sourceOnlyOutcome": "Current5c08/594 verified at original source path; original b0f inode retained in source-before-b0f404c; provider135/raw/lease protected unchanged.",
+    "cacheOutcome": "Original fddd seven checkouts/repositories and5bb remnant remain in place; no fabricated state or lock."
+  },
+  "operations": {
+    "sourceStage": 1,
+    "cacheMoves": 0,
+    "resolve": 0,
+    "compiler": 0,
+    "nativeTests": 0
+  },
+  "next": "One genuine original SwiftPM resolution with exact7pins/retained531 bare inputs after current capacity/owner admission. No source restage or fabricated state.",
+  "compilerFloorBytes": 8053063680,
+  "compilerGapAtFullBytes": 783351808,
+  "evidence": [
+    {
+      "path": "stage_source_and_original_cache.py",
+      "bytes": 30570,
+      "sha256": "f4013fa3eb85bd90a9a9d9ff391dbfdbd1696ff6644059bf3a4ec35ffea2764d",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/stage_source_and_original_cache.py"
+    },
+    {
+      "path": "ACTUAL-QUALIFIER-TO-STAGE.diff",
+      "bytes": 32071,
+      "sha256": "23e78ba8669e2f88101af5fd6a1a34f6ddc07a60d04f2629affb2d47e78fabbb",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/ACTUAL-QUALIFIER-TO-STAGE.diff"
+    },
+    {
+      "path": "TRANSPORT-STAGE-TEMPLATE.py",
+      "bytes": 7503,
+      "sha256": "cc878c8de94f97c74cc6665983e301afdfc98198041a24e388d55e95d46b1183",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/TRANSPORT-STAGE-TEMPLATE.py"
+    },
+    {
+      "path": "ORIGINAL-TRANSPORT-DELTA.diff",
+      "bytes": 7815,
+      "sha256": "a828a4bc401aaca2155d2554cd32e1ebaa4dfd19eedd475ad2fd9a2cfc45de5d",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/ORIGINAL-TRANSPORT-DELTA.diff"
+    },
+    {
+      "path": "SOURCE-BINDING.json",
+      "bytes": 1948,
+      "sha256": "f5b9dfcda7a408a35c27be136b62f1bb07fe2461b179bc67eb07259428deebad",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/SOURCE-BINDING.json"
+    },
+    {
+      "path": "ORIGINAL-FDDD-PLAN.json",
+      "bytes": 552,
+      "sha256": "26011ecfd522925fd73a178e2b9aa30545844d2b29eed829ab174226da1404c2",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/ORIGINAL-FDDD-PLAN.json"
+    },
+    {
+      "path": "INDEPENDENT-ROOT-SOURCE-HANDOFF-REVIEW01.json",
+      "bytes": 2714,
+      "sha256": "ab22d9340599a1f21908c8c300f4000daf0d26b34276ab21749f1b8963949d26",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/INDEPENDENT-ROOT-SOURCE-HANDOFF-REVIEW01.json"
+    },
+    {
+      "path": "INDEPENDENT-EDITOR-SOURCE-REVIEW.json",
+      "bytes": 4886,
+      "sha256": "dc9584b8975efaa8295b0027bbd0bcbae20250d43525f6ee98a87da9b0d0a764",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/sefaria-source-stage-closure-review-01/INDEPENDENT-EDITOR-SOURCE-REVIEW.json"
+    },
+    {
+      "path": "actual/PEER-JOIN.json",
+      "bytes": 845,
+      "sha256": "2eeb1d3031da36d1c52e0c7e3488155904f3b04cdafe139a40f827f5b51baaff",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/actual-dispatch-01/PEER-JOIN.json"
+    },
+    {
+      "path": "actual/ACTUAL-ENTRY.json",
+      "bytes": 1200,
+      "sha256": "bd5c0a210bc4d6941a36b619eb52d6df40d278452a16db7d6d59c72e31c2f204",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/actual-dispatch-01/ACTUAL-ENTRY.json"
+    },
+    {
+      "path": "actual/TRANSPORT.json",
+      "bytes": 9343,
+      "sha256": "927bb552a749907f7cc382f2196ce0eec3fcd3348e2696d61b7a8e7d7c7189b7",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/actual-dispatch-01/TRANSPORT.json"
+    },
+    {
+      "path": "actual/PROVIDER-NATURAL-RETURN.json",
+      "bytes": 8959,
+      "sha256": "97eda7b7d713fd533cdfcc8242394a93c667ddf93f6e780b9a5b360d316b2ec7",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/actual-dispatch-01/PROVIDER-NATURAL-RETURN.json"
+    },
+    {
+      "path": "actual/RESULT.json",
+      "bytes": 6777,
+      "sha256": "814319c772eb8bf3cccc0d4950cbe73d51e21e7907c6b6e0dd117ee0cd205d95",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/actual-dispatch-01/native/RESULT.json"
+    },
+    {
+      "path": "actual/PHYSICAL-CLOSURE.json",
+      "bytes": 863,
+      "sha256": "3e501f9146b6d7be5204350669e1c5c05cc794dce5e8c4bf37a1a8de67560aa7",
+      "sourcePath": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/source-cache-stage-01-control/actual-dispatch-01/native/PHYSICAL-CLOSURE.json"
+    }
+  ],
+  "referencedControlCommit": "4fcb6c5004bc271aaff2b75d1ec1145f3f131485",
+  "editorReviewDurable": {
+    "repository": "Hanlin AI",
+    "commit": "25044778a709d1f6eb582f726354fb6f8db2e1ea",
+    "sha256": "dc9584b8975efaa8295b0027bbd0bcbae20250d43525f6ee98a87da9b0d0a764"
+  },
+  "scope": "Source/cache qualification only. Both Sefaria methods NOT_RUN; original Session15/Workspace14 acceptance preserved, not rerun or relabeled.",
+  "sourceValidation": {
+    "codeAndJSONWhitespaceCheck": "PASS",
+    "rawDiffWhitespace": "Original diff bytes preserved verbatim; standard Git added-file whitespace check reports their context-only blank lines. No production/controller source is altered by publication."
+  }
+}
