@@ -1,0 +1,168 @@
+{
+  "schema": "NotebookASCCiProductSourceProof.v1",
+  "status": "SOURCE_ONLY_NOT_ADMITTED",
+  "owner": "/root/apple_notes_sync",
+  "scope": "New finite first-GET binding of existing original credential transport and accepted direct caller/physical pattern; no original observer invocation",
+  "baseline": {
+    "directCommit": "d7efa2ef982aef963e5c461ec3ccbbf5baa19958",
+    "directory": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/rich-cohort-default-account-id-01/direct-execution-01",
+    "supervisorSHA256": "5de9c5f679115d7d075d34dd7e74e9082ba07826a68cff141dcbbad07bb8f1fa",
+    "physicalSHA256": "88c6e7ad839501dc8ac40e2e6a4b73a7af9bd2ed54504553b60d2d573a25450d",
+    "binderSHA256": "f1bce780fe86abc10553098d27eb1ad039e759f9983b49df2e4f0a445eda9647",
+    "originalObserverCommit": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "originalObserverPath": "Tools/Release/Notebook/observe_release_build.py",
+    "originalObserverSHA256": "9a5edd81a651a162706907213a4eab41a48af3b7a7e7cb55550426ddb3bc6a92",
+    "originalSigningPlanSHA256": "7465107e",
+    "originalSigningCaller": "launchctl asuser 501 → sudo -n -H -u m1 → zsh sources existing env.sh → /usr/bin/python3"
+  },
+  "sourceDerived": {
+    "syntaxPASS": [
+      "oldSupervisor",
+      "newSupervisor",
+      "oldPhysical",
+      "newPhysical",
+      "worker",
+      "bound"
+    ],
+    "supervisorExactFunctions": [
+      "jsonlines",
+      "md",
+      "ownedargv",
+      "persist",
+      "read_raw",
+      "remaining",
+      "save",
+      "stop_local"
+    ],
+    "supervisorChangedFunctions": [
+      "allocated",
+      "used"
+    ],
+    "physicalReadRawExact": true,
+    "boundBytes": 36060,
+    "boundSHA256": "ff0f4229ba19e94a7c615a2a89ac123b2053ba4428ef74dfcd316395a99d5b02",
+    "authAssignmentsExactAfterSingleTryIndent": true,
+    "authLineIndentOnly": true,
+    "binderUtilityFunctionsExactToD7": [
+      "hash256",
+      "utf8Bytes",
+      "utf8Base64",
+      "canonical"
+    ],
+    "sourceNewNetworkEndpointExactly": "GET https://api.appstoreconnect.apple.com/v1/apps/6840483652/ciProduct",
+    "redirectPolicy": "NoRedirect; no relationship follow and no retry",
+    "responseCapBytes": 131072,
+    "responseCapProvenance": "New explicit local envelope, not an Apple numerical limit",
+    "metadataCapBytes": 1048576,
+    "metadataCapScope": "All control and response file logical bytes",
+    "completeCombinedAllocationCapBytes": 16777216
+  },
+  "bounds": {
+    "wholeSeconds": 60,
+    "activeSeconds": 40,
+    "closureReserveSeconds": 20,
+    "requestTimeoutMaximumSeconds": 30,
+    "ownRAMBytes": 268435456,
+    "ownNEWBytes": 16777216,
+    "operatingDiskMarginBytes": 4294967296,
+    "operatingRAMMarginBytes": 2684354560,
+    "ordinaryMinimumDiskBytes": 536870912,
+    "ordinaryMinimumRAMBytes": 536870912,
+    "actualPeersRequired": true,
+    "sourceCapBytes": 131072,
+    "pythonArgumentCapBytes": 131072,
+    "providerShellArgumentCapBytes": 131072
+  },
+  "staticBinding": {
+    "unsetAdmissionRejected": true,
+    "dates": "Synthetic expired 2026-01-01 values used only for in-memory binding; not an admission",
+    "sourceBytes": 36060,
+    "bootstrapBytes": 48364,
+    "commandBytes": 48434,
+    "sourceSHA256": "ff0f4229ba19e94a7c615a2a89ac123b2053ba4428ef74dfcd316395a99d5b02"
+  },
+  "credentialCustody": {
+    "originalJWTAssignmentsRetained": true,
+    "tokenMemoryOnly": true,
+    "requestHeadersNeverPrinted": true,
+    "rawChildStdoutStderrWithheld": true,
+    "environmentLoaderContentsNotPublished": true,
+    "environmentLoaderMetadataBeforeAfterRequired": true,
+    "noCredentialRotationOrAuthRefresh": true,
+    "noKeychainUnlockOrTCCChanges": true,
+    "originalObserverInvoked": false,
+    "NotesNoHCallerUnchanged": true,
+    "NotesPermissionPortabilityClaim": false
+  },
+  "acceptance": {
+    "providerNaturalExitZeroRequired": true,
+    "completeChildTerminalRequired": true,
+    "independentCallerPIDAndPGTwoChecksRequired": true,
+    "observerNaturalExitZeroRequired": true,
+    "outerCallerObserverTwoChecksRequired": true,
+    "withinAbsoluteDeadlineRequired": true,
+    "fullResponseWithinCapRequiredForQualifiedProduct": true,
+    "qualifiedProductOnly": "2xx, complete valid single ciProducts JSON resource with bounded nonempty opaque data.id and all custody/source/physical/provider gates",
+    "HTTPErrorDisposition": "Record HTTP status and stable codes; 401/403 stop, PATH_ERROR and NOT_FOUND distinct, 429 rate limited; 5xx/transport/cap/truncated/schema errors remain unqualified",
+    "accountWideAbsenceClaim": false,
+    "missingChildInventory": "HANDOFF_REQUIRED; never infer complete return"
+  },
+  "docs": [
+    {
+      "url": "https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_-ciproduct.md",
+      "directlyRead": true,
+      "claim": "Single app ciProduct GET; response data.id is read as returned rather than inferred from app ID"
+    }
+  ],
+  "actual": {
+    "runtimeAuthority": null,
+    "admission": null,
+    "request": null,
+    "response": null,
+    "productID": null,
+    "provider": null,
+    "physical": null
+  },
+  "sourceManifest": {
+    "asc_ci_product_read.py": {
+      "sha256": "e184efb8e67c8ffff74420e4967145ea00e6b27d95f30f525b4b1bcbf9d918ab",
+      "bytes": 6281
+    },
+    "ASC-PHYSICAL.template.py": {
+      "sha256": "8989463259e145561e69eab3d81faf936410462ece77b9e0ab7855d7bfd87a44",
+      "bytes": 5247
+    },
+    "DIRECT-SUPERVISOR.template.py": {
+      "sha256": "a6e9f6239693c1590b0896f08fc21daa7fa62cb2dc0011d53ccc77e70789390d",
+      "bytes": 16457
+    },
+    "PLAN.ciproduct.json": {
+      "sha256": "f1731b9cf4285650772385716d4d2670a0856bec3e3a6611b2ce9594b0bf247d",
+      "bytes": 3125
+    },
+    "DIRECT-DISPATCH.js": {
+      "sha256": "081be741fbd64283235b535114615e65093b43d3420c661fc48c8116852eb2a7",
+      "bytes": 7107
+    },
+    "ADMISSION.ciproduct.example.json": {
+      "sha256": "5cbf5b1af23eee0691231d23c230d36ce755480f34157b015daf5983879ee3eb",
+      "bytes": 1099
+    },
+    "SUPERVISOR.diff": {
+      "sha256": "e574397a250265fed751984ed682cc5b16f15cc82f491f96056936d59b6f4834",
+      "bytes": 29942
+    },
+    "SUPERVISOR.inverse.diff": {
+      "sha256": "ec9658c1ea2daca869c0dad74a7bebb8c679446cf516dd34296c0235d5de5bfb",
+      "bytes": 29930
+    },
+    "PHYSICAL.diff": {
+      "sha256": "fea66095de349fdc91225a6bd33c51baab930a6849fb11053d5a5f9799d8bf1a",
+      "bytes": 11110
+    },
+    "PHYSICAL.inverse.diff": {
+      "sha256": "ae263babedd08dc1ce400957bdeb7b6edcb9b1f771d086043794f12d1e69f74b",
+      "bytes": 11110
+    }
+  }
+}
