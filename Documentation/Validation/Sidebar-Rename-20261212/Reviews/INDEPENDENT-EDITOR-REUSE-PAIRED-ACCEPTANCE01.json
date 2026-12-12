@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "disposition": "PAIRED_REGRESSION_SENSITIVITY_AND_CORRECTED_FOCUSED5_ACCEPTANCE_VERIFIED",
+  "reviewer": "/root/editor_ud_recovery",
+  "scope": "Read-only review of the two supplied immutable actual-run bundles, exact Git source identities and all425 manifest rows; no CI polling, execution, source modification or optional rerun.",
+  "baseline": {
+    "runID": 48995673694,
+    "sourceSHA": "06dd2b19f01dbbde2274e5c76685d06a9e796360",
+    "ciCommit": "bf976a4344731d554f598a9e6b68a406286901dd",
+    "filesIncludingIndex": 44,
+    "indexSHA256": "ce30e3b5366ed72c959ae503f2bd59466db29abb5c36f50f599c802162d5ecc9",
+    "allIndexedHashesMatch": true,
+    "hashes": {
+      "RESULT.json": "c1da682c7b294c650807c8d2ac097215c6cf86bf573a032b8b26ac31d93f3615",
+      "BUILD-RESULT.json": "49813bb34234adfd2a7e6546d2ac5cceae9f81283aa769ad9d01e901ce4ffcac",
+      "native.log": "3a205d8e2569ac99d1f193fc80cefd5eb8f58123c30aa28b42476cfd5c3184fe",
+      "DEPENDENCIES.json": "df1ecc097a4da167d9f90e88df5a5c02da5dacc2dc05a72fa163fdca01283b1b",
+      "PHYSICAL-CLOSURE.json": "253ba7301c45b28ba467484be961f6340c5f3f68b227246f7bb20a909a3a0435",
+      "CLOSED-SCOPES.json": "fb06568e04f788461998e1544b670a1742b0b494054960f1fd007209518ed890",
+      "OWNED-CHILDREN.jsonl": "cee314483b4e21daee7b0676bd0518854a1c2126fac42f2f30d90fe796505d0d"
+    },
+    "outcome": "FAILED",
+    "exactCaseResults": {
+      "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow": [
+        "failed"
+      ]
+    },
+    "unexpectedCases": [],
+    "build": {
+      "exit": 0,
+      "seconds": 458.3585917500001
+    },
+    "discovery": {
+      "exit": 0,
+      "seconds": 4.654108582999925
+    },
+    "native": {
+      "exit": 1,
+      "seconds": 6.4376316249999945
+    },
+    "executable": {
+      "path": "/Users/runner/work/_temp/notebook-sidebar-rename-06dd2b19f01d-48995673694-1/derived/out/Products/Debug/NotebookKitTests.xctest/Contents/MacOS/NotebookKitTests",
+      "sha256": "473f1abd791d97ba05253398bc9264b05cc51af2fc9febb1bd5d94dc7060dd09",
+      "bytes": 74455600
+    },
+    "sourceCount": 425,
+    "sourceMismatches": [],
+    "buildSourceMismatches": [],
+    "closure": {
+      "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+      "nativeStatus": "NOT_RUN",
+      "cleanupSignals": [],
+      "guiLabelsAbsent": true,
+      "twoEmptySamples": true,
+      "fiveStartedChildrenReapedAndClosed": true,
+      "guiWorkersAndCoordinatorCovered": true,
+      "localLockAvailable": true,
+      "nextPhaseAllocation": 0,
+      "endedAt": "2026-12-12T16:16:53.768701+00:00"
+    }
+  },
+  "corrected": {
+    "runID": 48995677141,
+    "sourceSHA": "1dee80c236b70b531312575b044e8f1aced80a92",
+    "ciCommit": "189c58cf961c3691e478e45092416c3709bd164b",
+    "filesIncludingIndex": 43,
+    "indexSHA256": "884c53bffe1c3d947fe8e584b04cd8570cc39acd9fd1d95ed25f284813a3ee09",
+    "allIndexedHashesMatch": true,
+    "hashes": {
+      "RESULT.json": "4345ff92de88a2733f813900057bdf93a10cc55c6df17d0a162e53cc29328eb4",
+      "BUILD-RESULT.json": "c6c7d222f79ef52684a9b23e313f58de9fb43c8b8c81184936b0e80db3e805fa",
+      "native.log": "55d58d2d9e608465e2eeb5e14b658db868078d01b5fb968f6e19633c90a1933a",
+      "DEPENDENCIES.json": "df1ecc097a4da167d9f90e88df5a5c02da5dacc2dc05a72fa163fdca01283b1b",
+      "PHYSICAL-CLOSURE.json": "3c73353ae8bb101a0384e8cf973269b38cf85294a764baed7114027be99c4835",
+      "CLOSED-SCOPES.json": "639c21b35fb3b088db52e9870032b9ed4e890c28e55bca4d9c2bd25277635c4f",
+      "OWNED-CHILDREN.jsonl": "22b7915da5817ddbd6ead19f4fb2dac13be258dac02c9eb54da640eaf1411dd0"
+    },
+    "outcome": "PASSED",
+    "exactCaseResults": {
+      "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit": [
+        "passed"
+      ],
+      "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow": [
+        "passed"
+      ],
+      "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds": [
+        "passed"
+      ],
+      "NotebookKitTests.FileChangeTests/testANameAlreadyTakenGoesBack": [
+        "passed"
+      ],
+      "NotebookKitTests.FileChangeTests/testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten": [
+        "passed"
+      ]
+    },
+    "unexpectedCases": [],
+    "build": {
+      "exit": 0,
+      "seconds": 420.73292995800006
+    },
+    "discovery": {
+      "exit": 0,
+      "seconds": 4.954964082999936
+    },
+    "native": {
+      "exit": 0,
+      "seconds": 8.40705975000003
+    },
+    "executable": {
+      "path": "/Users/runner/work/_temp/notebook-sidebar-rename-1dee80c236b7-48995677141-1/derived/out/Products/Debug/NotebookKitTests.xctest/Contents/MacOS/NotebookKitTests",
+      "sha256": "9ad32f6a61b0d604f2504a897f3200065f2404fdab93348fa6ee0263ba9b6c5d",
+      "bytes": 74456784
+    },
+    "sourceCount": 425,
+    "sourceMismatches": [],
+    "buildSourceMismatches": [],
+    "closure": {
+      "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+      "nativeStatus": "PASSED",
+      "cleanupSignals": [],
+      "guiLabelsAbsent": true,
+      "twoEmptySamples": true,
+      "fiveStartedChildrenReapedAndClosed": true,
+      "guiWorkersAndCoordinatorCovered": true,
+      "localLockAvailable": true,
+      "nextPhaseAllocation": 0,
+      "endedAt": "2026-12-12T16:16:15.525239+00:00"
+    }
+  },
+  "interpretation": {
+    "baselineCounts": {
+      "executed": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "extra": 0,
+      "xctestFailures": 1,
+      "unexpectedFailures": 0
+    },
+    "baselineCause": "The exact ReusedRow case reached its real same-field/Archive-node witness and the original post-release assertion at312. The sole failure is Draft != Entry 14: the delayed original failure overwrote the actually recycled field. There is no editing, selection, detachment, reuse-timeout or nil-witness failure.",
+    "correctedCounts": {
+      "executed": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "extra": 0,
+      "xctestFailures": 0,
+      "unexpectedFailures": 0
+    },
+    "correctedReuseCaseSeconds": 0.944,
+    "correctedMeaning": "All eligibility guards, the noncreating exact-instance witness and unchanged post-release stale-field/FileNode/file-content assertions completed successfully. This qualifies the focused five-case corrected cohort, including both affected original rename controls.",
+    "contrast": "The revised same fixture fails at the intended production assertion under original Sidebar and passes under corrected Sidebar. The 425-row manifest comparison identifies Sidebar as the only changed source input.",
+    "coarseStatus": "The original baseline coordinator/closure nativeStatus=NOT_RUN is preserved as an inherited coarse fallback. Detailed RESULT/native.log proves its single actual FAILED case. Corrected nativeStatus=PASSED agrees with detailed execution.",
+    "logPreservation": "Original native logs, including non-failing system sandbox-extension diagnostics on passing rename cases, remain untouched.",
+    "limits": "This is the selected AppKit Sidebar cohort's actual acceptance, not a whole-app or all-scheduling guarantee. Earlier failed baseline/corrected attempts remain preserved. Accepted native16/preservation10 are separate and were not rerun."
+  },
+  "sourceComparison": {
+    "equalPathCount": 425,
+    "identicalOtherRows": 424,
+    "differences": [
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+        "baseline": {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+          "mode": "0644",
+          "gitMode": "100644",
+          "gitBlob": "04f8366324af856026fb66e29e66e1c5db291df6",
+          "bytes": 96084,
+          "sha256": "9faf5f33f023ed3257d003d7e5a6d24b27b1d4811c992ceafd51951c17798f67"
+        },
+        "corrected": {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+          "mode": "0644",
+          "gitMode": "100644",
+          "gitBlob": "752e7c7cab2337a48abf8f5742c715a3fa81ddf1",
+          "bytes": 97055,
+          "sha256": "df48b145202102640b55625bdff0dfcf7d2da46385ac66e6f30f5d8f6382afe7"
+        }
+      }
+    ],
+    "sameFixtureRow": true
+  },
+  "exactSharedFixtureSHA256": "8907fb3354d349ca62964abc0a5af4ec1c49aaa5785aec0af14219064f408693",
+  "originalOraclePreservationReview": {
+    "path": "/mnt/development/projects/evidence/notebook-ui-recovery-5d1c1ec6/sidebar-rename-lifetime-01/reuse-fixture-correction-01/INDEPENDENT-EDITOR-REVIEW01.json",
+    "sha256": "b92884fdf0966635247ccc953fe477762c2be9106c9d1ffc0080ca9a84246d60",
+    "proof": "Original live identity witness and entire post-release oracle tail were independently byte-identical before these actual runs; both actual source manifests bind that exact reviewed fixture."
+  },
+  "sameToolchainAndRealGUI": {
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+    "baselineBootstrap": {
+      "manager": "Aqua",
+      "managerUID": "501",
+      "uid": 501
+    },
+    "correctedBootstrap": {
+      "manager": "Aqua",
+      "managerUID": "501",
+      "uid": 501
+    }
+  },
+  "sharedCleanPins": [
+    {
+      "name": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    {
+      "name": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    {
+      "name": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    {
+      "name": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    }
+  ],
+  "currentAllocation": {
+    "mac1": 0,
+    "mac2": 0,
+    "ci": 0
+  },
+  "owner": "Root remains sole publisher/operator; this review requests no further run."
+}

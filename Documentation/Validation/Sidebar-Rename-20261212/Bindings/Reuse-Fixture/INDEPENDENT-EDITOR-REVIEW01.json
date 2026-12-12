@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "disposition": "SOURCE_CLEAR_NATIVE_SENSITIVITY_NOT_YET_RUN",
+  "reviewer": "/root/editor_ud_recovery",
+  "reviewScope": "Only the frozen reused-row fixture correction; no production changes or native execution.",
+  "baseSHA": "3e1a0eaff58ae93aa6854031015053a6a917544d",
+  "worktree": "/mnt/development/projects/notebook-sidebar-rename-lifetime-5d1c1ec6",
+  "fixturePath": "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift",
+  "oldFixtureSHA256": "167722f1b1344a6c6d5fa320bada65ef9a9a30750f78ee4d6341e5815b0b0a12",
+  "fixtureSHA256": "8907fb3354d349ca62964abc0a5af4ec1c49aaa5785aec0af14219064f408693",
+  "fixtureBytes": 38776,
+  "diffSHA256": "28466df4b72ea9c06d851973256477be510d577fe0e405cc6510bf84be8edc4a",
+  "sourceChecksSHA256": "3680914c6661c92482aa22d7724c4c4d9985028b802ff6fabe4d79881735384a",
+  "productionSidebarSHA256": "df48b145202102640b55625bdff0dfcf7d2da46385ac66e6f30f5d8f6382afe7",
+  "independentlyVerified": {
+    "soleChangedFile": true,
+    "outsideReusedRowBodyByteIdentical": true,
+    "productionEqualsHEAD": true,
+    "exactOriginalNoncreatingIdentityWitnessPreserved": true,
+    "originalPostReleaseAssertionsAndFileOraclesByteIdentical": true,
+    "unchangedOriginalHelpersAndCleanup": true,
+    "fullOldBodySubstitutionRestoresOriginalFile": true
+  },
+  "sourceReview": [
+    "Uses the existing sidebar's real NSWindow and ordinary makeKeyAndOrderFront/layout/visibility, without a synthetic view owner.",
+    "Original Return precedes ordinary deselectAll. It refuses if the captured field still has an editor or selection remains; it does not assume those public calls succeeded.",
+    "After collapse, it observes outline.row(for: original field)<0 before expanding the replacement rows. Detachment is an observable precondition, not a claim that AppKit must reuse that cell.",
+    "Archive endpoints come from actual FileNode rows; the test performs one fixed last-to-first viewport turnover and never assigns the captured view to a fabricated row.",
+    "Detachment and reuse consume the same original TestRun.patience deadline. Remaining time is clamped at zero; no timeout expansion or repeated turnover was added.",
+    "The live witness still requires a noncreating current cell query, exact label identity, and a genuine Archive FileNode distinct from the original Papers file.",
+    "Only after genuine reuse does the original gate release and unchanged stale-field/FileNode/file-content oracle execute.",
+    "Failure diagnostics now report real visible rows, selected rows, field row and current-editor presence."
+  ],
+  "limits": [
+    "Public AppKit reuse eligibility does not guarantee a particular reused instance, queue order, or deterministic timing. The fixture preserves failure if no real witness occurs.",
+    "No fixture/source compiler, parser, native test, CI query/dispatch or Mac operation was performed by this review.",
+    "Root alone owns the actual original-production ReusedRow-only sensitivity run and corrected-source five-case run; this source review does not promote either to PASS.",
+    "The existing 50ms observation helper is unchanged and remains a scheduling observation rather than a claimed independent Sidebar Task join."
+  ],
+  "supportingPriorReview": {
+    "path": "/mnt/development/projects/evidence/notebook-ui-recovery-5d1c1ec6/sidebar-rename-lifetime-01/INDEPENDENT-EDITOR-CORRECTED5-REVIEW01.json",
+    "sha256": "04cb4f73b3c9c27da896f0b58795d97bbd2f74f74f7e8c10ca9bfba3fed49cf4",
+    "includes": "Exact failed precondition evidence and six Apple primary AppKit source references."
+  }
+}

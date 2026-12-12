@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "disposition": "FOUR_PASSED_REUSED_ROW_PRECONDITION_FAILED_PHYSICAL_RETURN_VERIFIED",
+  "reviewer": "/root/editor_ud_recovery",
+  "reviewMode": "Original persisted result/native log/closure plus exact Git fixture and Apple primary documentation; no CI polling, source edit, test or Mac action.",
+  "runID": 48992890688,
+  "jobID": 150691277023,
+  "sourceSHA": "3e1a0eaff58ae93aa6854031015053a6a917544d",
+  "ciCommit": "47fd30131329223254be947e3d70c61a577af024",
+  "evidenceDirectory": "/mnt/development/projects/evidence/notebook-ui-recovery-5d1c1ec6/sidebar-rename-lifetime-01/actual-corrected-run-48992890688",
+  "evidenceHashes": {
+    "index": "def0afa74b704eaee8682643496cc8242923df6c0adbec50d35b017efb7634c9",
+    "RESULT.json": "cbae21e4af261692f9e802d946a20a76dbcb4166978cece270e5c244b49e0a43",
+    "BUILD-RESULT.json": "b9c2ccdcd7dccac49bf8728867667e765abbbc551aa3429f4971212ad2e63d2c",
+    "native.log": "8a93e6275e389fc68f01e2d35c7353398112be87314c37be325e7224cbb9d0f0",
+    "DEPENDENCIES.json": "df1ecc097a4da167d9f90e88df5a5c02da5dacc2dc05a72fa163fdca01283b1b",
+    "PHYSICAL-CLOSURE.json": "1a2b227095c238462306eff44c43841b026827544d4eba971da3334b0c328fc4",
+    "OWNED-CHILDREN.jsonl": "f6df13141dab42c926a3e5af06f4063f2e54fd1447059e247a6ec9c589d1122a",
+    "CLOSED-SCOPES.json": "776da490f803396d19d1b7f99f65135f30fed21f05e74a6fd0a28b297ac2fcdc"
+  },
+  "integrity": {
+    "indexEntries": 43,
+    "totalIncludingIndex": 44,
+    "allIndexedBytesAndHashesMatch": true,
+    "immutableRawBundleUnmodified": true
+  },
+  "execution": {
+    "build": {
+      "seconds": 475.933148459,
+      "exitCode": 0
+    },
+    "discovery": {
+      "seconds": 4.899376082999993,
+      "exitCode": 0
+    },
+    "native": {
+      "seconds": 43.00288895799997,
+      "exitCode": 1
+    },
+    "exactCaseResults": {
+      "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit": [
+        "passed"
+      ],
+      "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow": [
+        "failed"
+      ],
+      "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds": [
+        "passed"
+      ],
+      "NotebookKitTests.FileChangeTests/testANameAlreadyTakenGoesBack": [
+        "passed"
+      ],
+      "NotebookKitTests.FileChangeTests/testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten": [
+        "passed"
+      ]
+    },
+    "passedCases": 4,
+    "failedCases": 1,
+    "skippedCases": 0,
+    "extraCases": 0,
+    "xctestFailures": 2,
+    "xctestUnexpectedFailures": 0,
+    "failure": "The reused-row case timed out at FileChangeTests.swift:87 waiting for the original field to represent an Archive FileNode, then XCTUnwrap(reused) failed at269.",
+    "unenteredOracle": "The test-body gate.finish() at274 and stale-field assertion at280 were not reached. Cleanup still releases and joins the owned queue; that cleanup is not an assertion of the intended stale-update behavior.",
+    "passingCases": "Newer active edit, deferred refresh after another edit ends, original name-already-taken restoration, and original keeps-name-while-writing all passed.",
+    "meaning": "This actual run does not show a stale write by corrected production, and it does not qualify the reused-row correction. Overall native gate remains FAILED.",
+    "coarseStatus": "Inherited nativeStatus NOT_RUN in coordinator/closure remains unchanged; detailed child result proves five executed tests."
+  },
+  "source": {
+    "fixtureSHA256": "167722f1b1344a6c6d5fa320bada65ef9a9a30750f78ee4d6341e5815b0b0a12",
+    "sidebarSHA256": "df48b145202102640b55625bdff0dfcf7d2da46385ac66e6f30f5d8f6382afe7",
+    "fixtureEqualsBaselineReviewed167722": true,
+    "selectedSourceBytesIndependentlyVerifiedFromGit": true,
+    "sourceFileCount": 425,
+    "buildSourceMismatches": [],
+    "testSourceMismatches": [],
+    "fourCleanPinsBeforeAndAfter": [
+      {
+        "name": "SwiftMath",
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "status": ""
+      },
+      {
+        "name": "SwiftSoup",
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "status": ""
+      },
+      {
+        "name": "beautiful-mermaid-swift",
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "status": ""
+      },
+      {
+        "name": "elk-swift",
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "status": ""
+      }
+    ]
+  },
+  "fixtureDiagnosis": {
+    "directlyObserved": "One collapse-Papers/expand-Archive/scroll-to-first-child transition is followed by layout and noncreating view queries. The exact original field was not observed on an Archive node in this run.",
+    "evidenceLimit": "The saved log contains no current-editor, selected-row, visibleRect or reuse-queue snapshot. A particular AppKit retention cause, allocation order, or production-caused change in reuse cannot be inferred.",
+    "primaryContract": [
+      "Apple's archived Table View Programming Guide for Mac identifies visible, selected-even-offscreen, and actively edited cells as in use rather than eligible for the reuse queue.",
+      "Current makeView(withIdentifier:owner:) may return a reused same-identifier offscreen view; it does not promise a specific instance or queue order.",
+      "scrollRowToVisible promises visibility of that row, not a particular placement or eviction of another view.",
+      "view(atColumn:row:makeIfNecessary:false) observes existing available views. true may return a prepared temporary view and must not substitute for genuine reuse.",
+      "rows(in: visibleRect) provides actual viewport row geometry; available-row enumeration may include in-flight views and does not promise displayed order."
+    ],
+    "guidance": "Keep the held original queue and exact-field/actual-FileNode identity oracle. Observe real editing termination, ordinary deselection and old-row removal from the active viewport, then drive bounded real viewport turnover. Continue to require genuine observed reuse; do not fabricate a cell assignment, assume LIFO, extend a passive wait as proof, or weaken the precondition. This is source-supported guidance, not a proven deterministic reuse recipe."
+  },
+  "primarySources": [
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/TableView/TableViewOverview/TableViewOverview.html",
+      "webRef": "turn811098992view5",
+      "scope": "Table Views Reuse Rows to Increase Speed and Efficiency; archived guide"
+    },
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nstableview/makeview(withidentifier:owner:).md",
+      "webRef": "turn541634126view0"
+    },
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nstableview/scrollrowtovisible(_:).md",
+      "webRef": "turn541634126view1"
+    },
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nstableview/view(atcolumn:row:makeifnecessary:).md",
+      "webRef": "turn541634126view2"
+    },
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nstableview/rows(in:).md",
+      "webRef": "turn541634126view3"
+    },
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nstableview/enumerateavailablerowviews(_:).md",
+      "webRef": "turn541634126view4"
+    }
+  ],
+  "physicalReturn": {
+    "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+    "cleanupSignals": [],
+    "fiveStartedChildrenReapedAndClosed": true,
+    "twoGUIWorkersAndCoordinatorClosed": true,
+    "guiLabelsAbsent": true,
+    "twoEmptyIndependentSamples": true,
+    "originalLocalLockAvailable": true,
+    "nextPhaseAllocation": 0,
+    "endedAt": "2026-12-12T15:50:13.899721+00:00"
+  },
+  "ownership": "UI retains fixture writer ownership; corrected production df48 remains unchanged. Root alone coordinates any materially corrected follow-on. Accepted native16 and preservation10 are separate and unchanged."
+}

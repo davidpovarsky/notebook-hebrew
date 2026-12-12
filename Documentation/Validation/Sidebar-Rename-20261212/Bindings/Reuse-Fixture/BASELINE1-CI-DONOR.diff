@@ -1,0 +1,117 @@
+--- 7591d64f1db5cc8a6cf92fd7a4d81aeb660d6662:Tools/Validation/sidebar-rename/ci_support.py
++++ BASELINE1:Tools/Validation/sidebar-rename/ci_support.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import datetime, hashlib, json, os, re, signal, subprocess, time
+ 
+-SOURCE_SHA = "2ee95d597d4b11753afaaf0139b87620a21b7fd8"
+-MANIFEST_SHA = "fd07ddc5ecb329a535e3bf8f6f26a15bf71a4b6ed00a3ecb8eeb64e4ac04c863"
+-BRANCH = "refs/heads/test/notebook-sidebar-rename-baseline3-ci-20261212-5d1c1ec6"
++SOURCE_SHA = "06dd2b19f01dbbde2274e5c76685d06a9e796360"
++MANIFEST_SHA = "e0ecce556fcfa98a8d6c452d17ffb4abf69922bd15564b9bb54b07937c852cbb"
++BRANCH = "refs/heads/test/notebook-sidebar-reuse-baseline1-ci-20261212-5d1c1ec6"
+ DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+ GIB = 1024 ** 3
+-SOURCE_PARENT_SHA = "3cf412b029096683e97e4bf7f0fb6e935770941d"
++SOURCE_PARENT_SHA = "2ee95d597d4b11753afaaf0139b87620a21b7fd8"
+ CI_RAM_PROFILE = "isolated-github-vm-serial-2gib-work-512mib-reserve"
+ 
+ def now():
+@@ -69,7 +69,7 @@
+     manifest = json.loads(manifest_path.read_text())
+     assert manifest["sourceSHA"] == SOURCE_SHA
+     assert manifest["sourceFileCount"] == len(manifest["files"]) == 425
+-    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 3
++    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 1
+     assert checked_output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip() == c["ciCommit"]
+     for name, expected in c["controlFiles"].items():
+         assert sha(source / name) == expected, ("CI control changed", name)
+--- 7591d64f1db5cc8a6cf92fd7a4d81aeb660d6662:Tools/Validation/sidebar-rename/build_only.py
++++ BASELINE1:Tools/Validation/sidebar-rename/build_only.py
+@@ -8,7 +8,7 @@
+ manifestPath=source/"Tools/Validation/sidebar-rename/manifest.json"
+ manifest=json.loads(manifestPath.read_text())
+ plan=json.loads((ev/"storage-plan.json").read_text())
+-result={"executedTests":0,"testOutcome":"NOT_RUN","derivedPath":plan["derived"],"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":3}
++result={"executedTests":0,"testOutcome":"NOT_RUN","derivedPath":plan["derived"],"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":1}
+ lock=(ev/".run.lock").open("a")
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+@@ -21,9 +21,9 @@
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+- assert digest(manifestPath)=="fd07ddc5ecb329a535e3bf8f6f26a15bf71a4b6ed00a3ecb8eeb64e4ac04c863","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="2ee95d597d4b11753afaaf0139b87620a21b7fd8"
+- assert manifest["expectedTests"]==3 and len(manifest["files"])==425
++ assert digest(manifestPath)=="e0ecce556fcfa98a8d6c452d17ffb4abf69922bd15564b9bb54b07937c852cbb","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="06dd2b19f01dbbde2274e5c76685d06a9e796360"
++ assert manifest["expectedTests"]==1 and len(manifest["files"])==425
+  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
+  assert plan["owner"]==ci["runKey"]
+  verify_ci(ev)
+--- 7591d64f1db5cc8a6cf92fd7a4d81aeb660d6662:Tools/Validation/sidebar-rename/test_only.py
++++ BASELINE1:Tools/Validation/sidebar-rename/test_only.py
+@@ -8,7 +8,7 @@
+ manifestPath=source/"Tools/Validation/sidebar-rename/manifest.json"
+ manifest=json.loads(manifestPath.read_text())
+ plan=json.loads((ev/"storage-plan.json").read_text())
+-result={"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":3}
++result={"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":1}
+ lock=(ev/".run.lock").open("a")
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+@@ -21,9 +21,9 @@
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+- assert digest(manifestPath)=="fd07ddc5ecb329a535e3bf8f6f26a15bf71a4b6ed00a3ecb8eeb64e4ac04c863","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="2ee95d597d4b11753afaaf0139b87620a21b7fd8"
+- assert manifest["expectedTests"]==3 and len(manifest["files"])==425
++ assert digest(manifestPath)=="e0ecce556fcfa98a8d6c452d17ffb4abf69922bd15564b9bb54b07937c852cbb","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="06dd2b19f01dbbde2274e5c76685d06a9e796360"
++ assert manifest["expectedTests"]==1 and len(manifest["files"])==425
+  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
+  assert plan["owner"]==ci["runKey"]
+  verify_ci(ev)
+@@ -65,7 +65,7 @@
+  if rc:raise RuntimeError("Original test discovery failed")
+  discovered=re.findall(r"^(NotebookKitTests\.(\w+)/(test[^\s]+))$",listed,re.M)
+  selected=sorted({full for full,cls,method in discovered if cls in manifest["testClasses"] or full in manifest["testNames"]})
+- assert len(selected)==3,(len(selected),selected)
++ assert len(selected)==1,(len(selected),selected)
+  assert set(selected)==set(manifest["testNames"]),("Different native test identity",selected)
+  assert set(manifest["testNames"]).issubset(selected)
+  result["selectedTests"]=selected
+--- 7591d64f1db5cc8a6cf92fd7a4d81aeb660d6662:.github/workflows/notebook-sidebar-rename.yml
++++ BASELINE1:.github/workflows/notebook-sidebar-rename.yml
+@@ -1,9 +1,9 @@
+-name: Notebook Sidebar rename pre-fix sensitivity (3)
++name: Notebook Sidebar rename pre-fix sensitivity (1)
+ 
+ on:
+   push:
+     branches:
+-      - test/notebook-sidebar-rename-baseline3-ci-20261212-5d1c1ec6
++      - test/notebook-sidebar-reuse-baseline1-ci-20261212-5d1c1ec6
+ 
+ permissions:
+   contents: read
+@@ -14,7 +14,7 @@
+ 
+ jobs:
+   sidebar-rename:
+-    if: github.ref == 'refs/heads/test/notebook-sidebar-rename-baseline3-ci-20261212-5d1c1ec6' && github.event.repository.private == false
++    if: github.ref == 'refs/heads/test/notebook-sidebar-reuse-baseline1-ci-20261212-5d1c1ec6' && github.event.repository.private == false
+     runs-on: xcode-27
+     timeout-minutes: 35
+     env:
+@@ -34,7 +34,7 @@
+             /Tools/Validation/sidebar-rename/
+             /.github/workflows/notebook-sidebar-rename.yml
+ 
+-      - name: Build, discover and execute the exact 3 Sidebar rename cases
++      - name: Build, discover and execute the exact 1 Sidebar rename cases
+         run: python3 -B Tools/Validation/sidebar-rename/coordinator.py run
+ 
+       - name: Close the owned GUI jobs and process groups; emit original logs and receipts

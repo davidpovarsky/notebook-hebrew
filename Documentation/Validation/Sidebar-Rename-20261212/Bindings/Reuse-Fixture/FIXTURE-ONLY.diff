@@ -1,0 +1,66 @@
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift
+index 8f60083..389eb16 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift
+@@ -243,18 +243,47 @@ final class FileChangeTests: XCTestCase {
+         }
+         let (workspace, sidebar) = try await makeSidebar()
+         _ = showEditor(of: workspace)
++        let window = try XCTUnwrap(sidebar.outline.window)
++        window.makeKeyAndOrderFront(nil)
++        window.layoutIfNeeded()
++        guard window.isVisible else { return XCTFail("reuse requires the actual visible sidebar window") }
+         let papersNode = try XCTUnwrap(workspace.node(for: papers, reading: false))
+         let archiveNode = try XCTUnwrap(workspace.node(for: archive, reading: false))
+         sidebar.outline.collapseItem(archiveNode)
++        sidebar.outline.layoutSubtreeIfNeeded()
+         let gate = holdRenames(in: workspace, sidebar: sidebar)
+         let first = try editingName("Other", for: "Draft.md", in: sidebar)
+         first.editor.doCommand(by: #selector(NSResponder.insertNewline(_:)))
++        sidebar.outline.deselectAll(nil)
++        guard first.field.currentEditor() == nil, sidebar.outline.selectedRowIndexes.isEmpty else {
++            return XCTFail("Return must end editing and ordinary deselection must release the original row")
++        }
++        // Visible, selected or edited cells remain in use. Release those real AppKit conditions first.
++        // This one original patience budget covers detachment and reuse; no extra wait or retry is added.
++        let reuseDeadline = Date().addingTimeInterval(TestRun.patience)
+         sidebar.outline.collapseItem(papersNode)
++        try await until("the collapsed rename field left the real outline", seconds: max(0, reuseDeadline.timeIntervalSinceNow)) {
++            sidebar.outline.layoutSubtreeIfNeeded()
++            return sidebar.outline.row(for: first.field) < 0
++        }
++        guard sidebar.outline.row(for: first.field) < 0 else {
++            return XCTFail("the original field is still attached, so it is not a reuse candidate")
++        }
+         sidebar.outline.expandItem(archiveNode)
+-        sidebar.outline.scrollRowToVisible(sidebar.outline.row(forItem: archiveNode) + 1)
++        let archiveRows = (0..<sidebar.outline.numberOfRows).filter {
++            guard let node = sidebar.outline.item(atRow: $0) as? FileNode else { return false }
++            return FileNode.samePath(node.url.deletingLastPathComponent(), archive)
++        }
++        let firstArchiveRow = try XCTUnwrap(archiveRows.first)
++        let lastArchiveRow = try XCTUnwrap(archiveRows.last)
++        // One fixed end-to-start viewport turnover requests actual row reuse; AppKit chooses the instance.
++        sidebar.outline.scrollRowToVisible(lastArchiveRow)
++        sidebar.outline.layoutSubtreeIfNeeded()
++        sidebar.outline.scrollRowToVisible(firstArchiveRow)
++        sidebar.outline.layoutSubtreeIfNeeded()
+ 
+         var reused: FileNode?
+-        try await until("the original field was reused for an Archive document") {
++        try await until("the original field was reused for an Archive document", seconds: max(0, reuseDeadline.timeIntervalSinceNow)) {
+             sidebar.outline.layoutSubtreeIfNeeded()
+             for row in 0..<sidebar.outline.numberOfRows {
+                 guard let node = sidebar.outline.item(atRow: row) as? FileNode,
+@@ -266,7 +295,10 @@ final class FileChangeTests: XCTestCase {
+             }
+             return false
+         }
+-        let current = try XCTUnwrap(reused, "the regression requires observed reuse, not an assumed row index")
++        let current = try XCTUnwrap(reused, "the regression requires observed reuse, not an assumed row index; "
++            + "visibleRows=\(sidebar.outline.rows(in: sidebar.outline.visibleRect)), "
++            + "selectedRows=\(sidebar.outline.selectedRowIndexes), fieldRow=\(sidebar.outline.row(for: first.field)), "
++            + "editing=\(first.field.currentEditor() != nil)")
+         let expectedName = current.name
+         let expectedContents = try String(contentsOf: current.url, encoding: .utf8)
+         XCTAssertEqual(first.field.stringValue, expectedName)

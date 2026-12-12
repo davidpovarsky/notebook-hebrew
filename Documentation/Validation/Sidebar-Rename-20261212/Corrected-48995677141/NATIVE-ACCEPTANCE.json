@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "sourceSHA": "1dee80c236b70b531312575b044e8f1aced80a92",
+  "ciCommit": "189c58cf961c3691e478e45092416c3709bd164b",
+  "runID": 48995677141,
+  "jobID": 150700166559,
+  "actualNativeResult": "5PASS_0FAIL_0SKIP_0EXTRA",
+  "caseResults": {
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit": [
+      "passed"
+    ],
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow": [
+      "passed"
+    ],
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds": [
+      "passed"
+    ],
+    "NotebookKitTests.FileChangeTests/testANameAlreadyTakenGoesBack": [
+      "passed"
+    ],
+    "NotebookKitTests.FileChangeTests/testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten": [
+      "passed"
+    ]
+  },
+  "sourceRows": 425,
+  "sourceUnchanged": true,
+  "fixtureSHA256": "8907fb3354d349ca62964abc0a5af4ec1c49aaa5785aec0af14219064f408693",
+  "productionSHA256": "df48b145202102640b55625bdff0dfcf7d2da46385ac66e6f30f5d8f6382afe7",
+  "cleanOriginalDependencies": [
+    {
+      "name": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    {
+      "name": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    {
+      "name": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    {
+      "name": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    }
+  ],
+  "resultSHA256": "4345ff92de88a2733f813900057bdf93a10cc55c6df17d0a162e53cc29328eb4",
+  "closureSHA256": "3c73353ae8bb101a0384e8cf973269b38cf85294a764baed7114027be99c4835",
+  "rawSHA256": "51ce2f9e66d75b8a9318d92140c770fa1c68d55f6980ee31edc769a0faa459ff",
+  "nativeSHA256": "55d58d2d9e608465e2eeb5e14b658db868078d01b5fb968f6e19633c90a1933a",
+  "disposition": "CORRECTED_FIVE_ACTUALLY_PASSED_AND_CLOSED",
+  "comparisonBoundary": "The revised-fixture original baseline run48995673694 is independently active at receipt creation; its actual sensitivity outcome is not inferred here.",
+  "scope": "Exactly the five selected macOS AppKit Sidebar rename tests; not whole-app, iPad UI, MiniApps, shared write, or release acceptance."
+}

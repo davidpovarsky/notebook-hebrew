@@ -1,0 +1,96 @@
+{
+  "role": "BASELINE1",
+  "source": "06dd2b19f01dbbde2274e5c76685d06a9e796360",
+  "parent": "2ee95d597d4b11753afaaf0139b87620a21b7fd8",
+  "donor": "7591d64f1db5cc8a6cf92fd7a4d81aeb660d6662",
+  "oldSource": "2ee95d597d4b11753afaaf0139b87620a21b7fd8",
+  "oldParent": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+  "oldBranch": "test/notebook-sidebar-rename-baseline3-ci-20261212-5d1c1ec6",
+  "branch": "test/notebook-sidebar-reuse-baseline1-ci-20261212-5d1c1ec6",
+  "oldCount": 3,
+  "count": 1,
+  "W": "/mnt/development/projects/notebook-sidebar-reuse-baseline-5d1c1ec6",
+  "reuseW": true,
+  "prod": "9faf5f33f023ed3257d003d7e5a6d24b27b1d4811c992ceafd51951c17798f67",
+  "manifestSHA256": "e0ecce556fcfa98a8d6c452d17ffb4abf69922bd15564b9bb54b07937c852cbb",
+  "workflowSHA256": "a8a1bb4b69d59468e1385c8cbddaf5e03a8449660285f21a6cbb96704efa8447",
+  "sourceFileCount": 425,
+  "fixtureSHA256": "8907fb3354d349ca62964abc0a5af4ec1c49aaa5785aec0af14219064f408693",
+  "testNames": [
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow"
+  ],
+  "controlProofs": [
+    {
+      "path": "Tools/Validation/sidebar-rename/ci_support.py",
+      "oldSHA256": "3645965510c3a69042104628754a8ab1f0773e5185b920f085217e6bd498d903",
+      "newSHA256": "16195d24f89492a7d064939868b005a95a98f460afdcfcf57fdfa5851a81e65b",
+      "inverseExact": true
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/submit_gui_job.py",
+      "oldSHA256": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+      "newSHA256": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+      "inverseExact": true
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/build_only.py",
+      "oldSHA256": "dd16348e812c3fdcc89c6723529002cac9db778feaaeaf8c44ebf0ed8fcebe12",
+      "newSHA256": "a50689445dae45ff422f1f6c5bc5930f7b888ea58d6a7fdf1b1cbcd0b30600db",
+      "inverseExact": true
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/test_only.py",
+      "oldSHA256": "8cf374e73c2cf1c194c97eb87cacc5a68c212fc66f770cbfe9ff5c05cac534bc",
+      "newSHA256": "6b08edb946275694284dbcefd3a844a7ce85a1c6296117ce66b0482a2778f872",
+      "inverseExact": true
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/coordinator.py",
+      "oldSHA256": "9e67d1cde87dad64f616d4d4510c973fd16628ce07b677e2724586975e260fff",
+      "newSHA256": "9e67d1cde87dad64f616d4d4510c973fd16628ce07b677e2724586975e260fff",
+      "inverseExact": true
+    }
+  ],
+  "allControlBodiesInverseExact": true,
+  "sourceBytes": 8817246,
+  "files": [
+    {
+      "path": ".github/workflows/notebook-sidebar-rename.yml",
+      "sha256": "a8a1bb4b69d59468e1385c8cbddaf5e03a8449660285f21a6cbb96704efa8447",
+      "bytes": 1470
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/build_only.py",
+      "sha256": "a50689445dae45ff422f1f6c5bc5930f7b888ea58d6a7fdf1b1cbcd0b30600db",
+      "bytes": 6479
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/ci_support.py",
+      "sha256": "16195d24f89492a7d064939868b005a95a98f460afdcfcf57fdfa5851a81e65b",
+      "bytes": 13620
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/coordinator.py",
+      "sha256": "9e67d1cde87dad64f616d4d4510c973fd16628ce07b677e2724586975e260fff",
+      "bytes": 20488
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/manifest.json",
+      "sha256": "e0ecce556fcfa98a8d6c452d17ffb4abf69922bd15564b9bb54b07937c852cbb",
+      "bytes": 134499
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/submit_gui_job.py",
+      "sha256": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+      "bytes": 1263
+    },
+    {
+      "path": "Tools/Validation/sidebar-rename/test_only.py",
+      "sha256": "6b08edb946275694284dbcefd3a844a7ce85a1c6296117ce66b0482a2778f872",
+      "bytes": 8202
+    }
+  ],
+  "nativeStatus": "NOT_RUN",
+  "commitStatus": "FROZEN_UNCOMMITTED",
+  "sharedMacAllocation": 0
+}

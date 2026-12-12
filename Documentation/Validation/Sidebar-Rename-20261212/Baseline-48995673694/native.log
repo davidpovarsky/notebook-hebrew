@@ -1,0 +1,15 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Test Suite 'Selected tests' started at 2026-12-12 16:16:43.475.
+Test Suite 'NotebookKitTests.xctest' started at 2026-12-12 16:16:43.478.
+Test Suite 'FileChangeTests' started at 2026-12-12 16:16:43.478.
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceAReusedRow]' started.
+/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift:312: error: -[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceAReusedRow] : XCTAssertEqual failed: ("Draft") is not equal to ("Entry 14") - the failed rename wrote onto the recycled field
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceAReusedRow]' failed (4.724 seconds).
+Test Suite 'FileChangeTests' failed at 2026-12-12 16:16:48.202.
+	 Executed 1 test, with 1 failure (0 unexpected) in 4.724 (4.725) seconds
+Test Suite 'NotebookKitTests.xctest' failed at 2026-12-12 16:16:48.203.
+	 Executed 1 test, with 1 failure (0 unexpected) in 4.724 (4.725) seconds
+Test Suite 'Selected tests' failed at 2026-12-12 16:16:48.203.
+	 Executed 1 test, with 1 failure (0 unexpected) in 4.724 (4.727) seconds
+Note: Some test targets reported failures:
+  - NotebookKitTests (XCTest)
