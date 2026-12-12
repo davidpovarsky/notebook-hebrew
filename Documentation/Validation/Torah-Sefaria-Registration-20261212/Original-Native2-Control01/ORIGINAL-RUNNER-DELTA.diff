@@ -1,0 +1,76 @@
+--- original/run_session15_v2.py
++++ current/run_sefaria2.py
+@@ -5,13 +5,13 @@
+ # 5f30bd2f70b5854749e49848c6d1a1c8f6803eaf94265bd2d37dbf3b5fba03da.
+ # Same Swift build/discovery/test route and jobs2; root owns admission/launch.
+ root = Path("/Users/m1/builds/notebook-torah-final-010da439")
+-ev = root / "native-session15-01"
++ev = root / "native-sefaria2-01"
+ source = root / "source"
+-source_sha = "0e9d25695cf784a193430e249d9b6714ce7d616c"
+-manifest_sha = "bd5beedc0fdcec5838067778e26f0eedc772c0ff72ad44ca6c4ba1748da646e0"
++source_sha = "5c08d365419bbd25ba9ca5c65edaff0907f5f422"
++manifest_sha = "b25138c192c4a7b6174edbc6f776914e13f6744026f74dab07bc86554b1f28f1"
+ expected_lock_sha = "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189"
+ result = {"schema": 1, "sourceSHA": source_sha, "outcome": "FAILED",
+-          "phase": "preflight", "expectedTests": 15,
++          "phase": "preflight", "expectedTests": 2,
+           "startedAt": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+ ev.mkdir(exist_ok=True)
+ lock = (ev / ".run.lock").open("a")
+@@ -102,15 +102,15 @@
+     return rc, log.read_text(errors="replace")
+ 
+ try:
+-    assert digest(root / "SOURCE-MANIFEST.json") == manifest_sha
+-    manifest = json.loads((root / "SOURCE-MANIFEST.json").read_text())
+-    assert manifest["notebookSHA"] == source_sha and len(manifest["files"]) == 600
++    assert digest(ev / "SOURCE-MANIFEST.json") == manifest_sha
++    manifest = json.loads((ev / "SOURCE-MANIFEST.json").read_text())
++    assert manifest["notebookSHA"] == source_sha and len(manifest["files"]) == 594
+     assert manifest["providerSHA"] == "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599"
+     assert not verify(), "Frozen source mismatch"
+-    expected = json.loads((root / "EXPECTED-TESTS.json").read_text())
+-    assert expected["source"] == source_sha and expected["sessionCount"] == 15
++    expected = json.loads((ev / "EXPECTED-TESTS.json").read_text())
++    assert expected["source"] == source_sha and expected["sessionCount"] == 2
+     expected_names = sorted(expected["sessionCaseNames"])
+-    assert len(expected_names) == len(set(expected_names)) == 15
++    assert len(expected_names) == len(set(expected_names)) == 2
+     assert not any(k.startswith("PINKHA_") or k.startswith("OTZARIA_") or
+                    k == "TORAH_INSPECTOR_KIT_ROOT" for k in env)
+     manager = subprocess.check_output(["/bin/launchctl", "managername"], text=True, timeout=10).strip()
+@@ -139,7 +139,7 @@
+     result["dependenciesBefore"] = dependencies()
+     forecast = json.loads((ev / "PHASE-FORECAST.json").read_text())
+     assert 0 <= time.time() - forecast["observedAtEpoch"] < 180
+-    assert forecast["ownNeedGiB"] > 0 and forecast["osMarginGiB"] >= 1 and forecast["foreignMarginGiB"] >= 0
++    assert forecast["ownNeedGiB"] > 0 and forecast["osMarginGiB"] >= 4 and forecast["foreignMarginGiB"] >= 0.5
+     result["capacityForecast"] = forecast
+     result["freeBytesBefore"] = free()
+     required = int(sum(forecast[k] for k in ["ownNeedGiB", "osMarginGiB", "foreignMarginGiB"]) * 1024 ** 3)
+@@ -158,13 +158,13 @@
+     if rc:
+         raise RuntimeError("Original test discovery failed")
+     selected = sorted(set(re.findall(
+-        r"^(NotebookTorahIntegrationTests\.NotebookTorahSessionTests/test[^\s]+)$", listed, re.M)))
++        r"^(NotebookTorahIntegrationTests\.NotebookSefariaSourceOwnerTests/test[^\s]+)$", listed, re.M)))
+     assert selected == expected_names, (selected, expected_names)
+     result["selectedTests"] = selected
+     save("SELECTED-TESTS.json", selected)
+     result["phase"] = "test"
+     rc, output = run(["/usr/bin/swift", "test", *common, "--skip-build", "--filter",
+-                      "NotebookTorahSessionTests"], "native.log", 300)
++                      "NotebookSefariaSourceOwnerTests"], "native.log", 300)
+     cases = {}
+     for cls, name, status in re.findall(
+             r"Test Case '-\[([^\s]+) ([^\]]+)\]' (passed|failed|skipped)", output):
+@@ -179,7 +179,7 @@
+     result["dependenciesAfter"] = dependencies()
+     result["nativeLogSHA256"] = digest(ev / "native.log")
+     if rc or result["missingOrFailed"] or result["unexpectedCases"] or result["sourceMismatches"]:
+-        raise RuntimeError("Original native Session15 gate did not qualify")
++        raise RuntimeError("Original native Sefaria2 gate did not qualify")
+     result["outcome"] = "PASSED"
+     result["phase"] = "complete"
+ except BaseException as error:

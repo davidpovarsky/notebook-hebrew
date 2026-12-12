@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "status": "ORIGINAL_CONTROL_REBOUND_NOT_STAGED_NOT_ADMITTED",
+  "sourceSHA": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+  "componentOriginSHA": "19c8f429319f57eb740ef68b9336ea9a1c23dd66",
+  "originalRunner": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "eaed71c20cece34c7a85f2ee760a755a4a4390b6",
+    "path": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/run_session15_v2.py",
+    "sha256": "a288d1d0ec58719c300ce918ef663cc50208da0781230a3da04c71a2bb36436c"
+  },
+  "originalDispatcherSHA256": "d6b4d22242380a42fc48e014149ced7a3acaa4c7fc4246c367cdf4b03563d596",
+  "files": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/ORIGINAL-run_session15_v2.py",
+      "sha256": "a288d1d0ec58719c300ce918ef663cc50208da0781230a3da04c71a2bb36436c",
+      "bytes": 10827
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/ORIGINAL-root_dispatch.py",
+      "sha256": "d6b4d22242380a42fc48e014149ced7a3acaa4c7fc4246c367cdf4b03563d596",
+      "bytes": 1300
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/run_sefaria2.py",
+      "sha256": "24a553dd67fdc6627b49c8412bb28889df9492058b69c8ab4d4ff99e0b85a942",
+      "bytes": 10830
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/root_dispatch.py",
+      "sha256": "2f7585d7fea6a53273a2bf188a9b11716e65b8322b91e2d82e905fba12d9d31c",
+      "bytes": 1296
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/ORIGINAL-RUNNER-DELTA.diff",
+      "sha256": "711ea9c5a2433b5e82165a95643a361304977753bac1735b6dae791e0989e070",
+      "bytes": 4466
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/ORIGINAL-DISPATCHER-DELTA.diff",
+      "sha256": "ae4a682e44f8d18228897edbefbb0ede3960d7fd211a61f6da003114857de21c",
+      "bytes": 514
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/STORAGE-PLAN.json",
+      "sha256": "49403c3bafddb3be2846f70abc3e1a5c60c818f3c03f3b1735793ec58d41ce31",
+      "bytes": 545
+    }
+  ],
+  "exactReplacements": [
+    [
+      "ev = root / \"native-session15-01\"",
+      "ev = root / \"native-sefaria2-01\""
+    ],
+    [
+      "source_sha = \"0e9d25695cf784a193430e249d9b6714ce7d616c\"",
+      "source_sha = \"5c08d365419bbd25ba9ca5c65edaff0907f5f422\""
+    ],
+    [
+      "manifest_sha = \"bd5beedc0fdcec5838067778e26f0eedc772c0ff72ad44ca6c4ba1748da646e0\"",
+      "manifest_sha = \"b25138c192c4a7b6174edbc6f776914e13f6744026f74dab07bc86554b1f28f1\""
+    ],
+    [
+      "\"expectedTests\": 15",
+      "\"expectedTests\": 2"
+    ],
+    [
+      "assert digest(root / \"SOURCE-MANIFEST.json\") == manifest_sha",
+      "assert digest(ev / \"SOURCE-MANIFEST.json\") == manifest_sha"
+    ],
+    [
+      "manifest = json.loads((root / \"SOURCE-MANIFEST.json\").read_text())",
+      "manifest = json.loads((ev / \"SOURCE-MANIFEST.json\").read_text())"
+    ],
+    [
+      "len(manifest[\"files\"]) == 600",
+      "len(manifest[\"files\"]) == 594"
+    ],
+    [
+      "expected = json.loads((root / \"EXPECTED-TESTS.json\").read_text())",
+      "expected = json.loads((ev / \"EXPECTED-TESTS.json\").read_text())"
+    ],
+    [
+      "expected[\"sessionCount\"] == 15",
+      "expected[\"sessionCount\"] == 2"
+    ],
+    [
+      "len(expected_names) == len(set(expected_names)) == 15",
+      "len(expected_names) == len(set(expected_names)) == 2"
+    ],
+    [
+      "forecast[\"osMarginGiB\"] >= 1 and forecast[\"foreignMarginGiB\"] >= 0",
+      "forecast[\"osMarginGiB\"] >= 4 and forecast[\"foreignMarginGiB\"] >= 0.5"
+    ],
+    [
+      "r\"^(NotebookTorahIntegrationTests\\.NotebookTorahSessionTests/test[^\\s]+)$\"",
+      "r\"^(NotebookTorahIntegrationTests\\.NotebookSefariaSourceOwnerTests/test[^\\s]+)$\""
+    ],
+    [
+      "\"NotebookTorahSessionTests\"], \"native.log\", 300",
+      "\"NotebookSefariaSourceOwnerTests\"], \"native.log\", 300"
+    ],
+    [
+      "\"Original native Session15 gate did not qualify\"",
+      "\"Original native Sefaria2 gate did not qualify\""
+    ]
+  ],
+  "byteIdenticalFunctionDefinitions": [
+    "digest",
+    "save",
+    "save_phase",
+    "free",
+    "verify",
+    "dependencies",
+    "run"
+  ],
+  "sourceManifestSHA256": "b25138c192c4a7b6174edbc6f776914e13f6744026f74dab07bc86554b1f28f1",
+  "sourceInputs": 594,
+  "notebookInputs": 459,
+  "providerInputs": 135,
+  "sourceLogicalBytes": 9788777,
+  "expectedTestsSHA256": "48db00b4b8fa9d49ed0ce2db1f0a373a97256900d5caddd741f6500a8cd31f15",
+  "expectedTests": 2,
+  "graph": "Original seven pins and local b849; original same workspace/profile/manager plan, recomputed by original helper at entry. New source is not installed yet. Historical source and raw evidence must be preserved during the eventual owned source stage.",
+  "resourceBoundary": {
+    "diskOSMinimumGiB": 4,
+    "ordinaryPlusPeerMinimumGiB": 0.5,
+    "originalForecastFreshnessSeconds": 180,
+    "ownColdGrowth": "UNQUALIFIED_PENDING_EXACT_EXISTING_CACHE_READ",
+    "RAM": "Current parent-governed real RAM floor/own/peer admission remains required before original dispatch; the historical1GiB/1.25GiB margins are not reused.",
+    "phaseSeconds": {
+      "build": 900,
+      "list": 60,
+      "test": 300
+    },
+    "jobs": 2
+  },
+  "physicalClosureBoundary": "Original FULLaebd proves recorded wrapper/phase PID and PG absent in two independent samples, normal workspace/package locks available and owned GUI terminal. No standalone historical closer executable was found in the retained Session15 raw packet; this binding does not invent one. Actual closure must follow that original protocol and current ownership checks.",
+  "nextRequiredEvidence": [
+    "Exact current original source/manifest custody before stage",
+    "Original seven checkout and package-cache current presence/identity; no5bb warmth presumed",
+    "Current mac-storage plan/lease/normal-lock state where applicable",
+    "Fresh current owner and resource join before any Mac interval"
+  ],
+  "validation": {
+    "pythonAST": "PASS",
+    "allOriginalRunnerFunctionsByteIdentical": true,
+    "nativeTests": "NOT_RUN",
+    "MacOperations": 0,
+    "sourceStageInvocations": 0,
+    "resolverInvocations": 0
+  }
+}

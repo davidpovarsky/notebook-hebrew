@@ -1,0 +1,283 @@
+{
+  "startedAt": "2026-12-12T08:54:20.162809+00:00",
+  "deadlineEpoch": 1797065720.16279,
+  "scriptSHA256": "f9a3e08a9374f2f42b3ff317101a10caaf846aa085527d3f6dc5d061ea2b342f",
+  "commands": [
+    {
+      "name": "create-own-evidence",
+      "pid": 1643602,
+      "pgid": 1643602,
+      "args": [
+        "sudo",
+        "-n",
+        "-u",
+        "d_povarsky",
+        "--",
+        "ssh",
+        "-oBatchMode=yes",
+        "-oConnectTimeout=5",
+        "scaleway-mac",
+        "/usr/bin/python3",
+        "-c",
+        "'from pathlib import Path;import os;assert os.getuid()==501;assert os.uname().nodename in {'\"'\"'109bcd84-6a7a-475f-9c53-0cf427912d04'\"'\"','\"'\"'b9c3396a-d75c-4700-870e-9cb7387c97ae'\"'\"'};p=Path('\"'\"'/Users/m1/builds/notebook-torah-final-010da439/sefaria2-known-inputs-qualification-01'\"'\"');assert p.parent.is_dir() and not p.exists();p.mkdir()'"
+      ],
+      "startedAt": 1797065660.1645713,
+      "returncode": 0,
+      "childReaped": true
+    },
+    {
+      "name": "stage-read-script",
+      "pid": 1643606,
+      "pgid": 1643606,
+      "args": [
+        "sudo",
+        "-n",
+        "-u",
+        "d_povarsky",
+        "--",
+        "scp",
+        "-p",
+        "-oBatchMode=yes",
+        "-oConnectTimeout=5",
+        "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/qualify_original_inputs.py",
+        "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/actual-known-inputs-01/PEER-JOIN.json",
+        "scaleway-mac:/Users/m1/builds/notebook-torah-final-010da439/sefaria2-known-inputs-qualification-01/"
+      ],
+      "startedAt": 1797065661.8820875,
+      "returncode": 0,
+      "childReaped": true
+    },
+    {
+      "name": "worker",
+      "pid": 1643609,
+      "pgid": 1643609,
+      "args": [
+        "sudo",
+        "-n",
+        "-u",
+        "d_povarsky",
+        "--",
+        "ssh",
+        "-oBatchMode=yes",
+        "-oConnectTimeout=5",
+        "scaleway-mac",
+        "/usr/bin/python3",
+        "/Users/m1/builds/notebook-torah-final-010da439/sefaria2-known-inputs-qualification-01/qualify_original_inputs.py",
+        "af58bbc50c521fd16a098f767ca46fce05cabf0639c1881ec682c9871c0fcc9d",
+        "1797065720.16279"
+      ],
+      "startedAt": 1797065665.0466993,
+      "returncode": 0,
+      "childReaped": true
+    },
+    {
+      "name": "physical",
+      "pid": 1643614,
+      "pgid": 1643614,
+      "args": [
+        "sudo",
+        "-n",
+        "-u",
+        "d_povarsky",
+        "--",
+        "ssh",
+        "-oBatchMode=yes",
+        "-oConnectTimeout=5",
+        "scaleway-mac",
+        "/usr/bin/python3",
+        "/Users/m1/builds/notebook-torah-final-010da439/sefaria2-known-inputs-qualification-01/qualify_original_inputs.py",
+        "--close",
+        "1797065720.16279"
+      ],
+      "startedAt": 1797065667.31958,
+      "returncode": 0,
+      "childReaped": true
+    },
+    {
+      "name": "mirror-exact-raw",
+      "pid": 1643621,
+      "pgid": 1643621,
+      "args": [
+        "sudo",
+        "-n",
+        "-u",
+        "d_povarsky",
+        "--",
+        "scp",
+        "-p",
+        "-oBatchMode=yes",
+        "-oConnectTimeout=5",
+        "scaleway-mac:/Users/m1/builds/notebook-torah-final-010da439/sefaria2-known-inputs-qualification-01/*.json",
+        "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-session15-two-case-01-control/actual-known-inputs-01/native/"
+      ],
+      "startedAt": 1797065669.9880252,
+      "timedOut": true,
+      "returncode": 1,
+      "childReaped": true
+    }
+  ],
+  "notifications": [
+    {
+      "target": "agent-e6f2288e8ca740e481a2369c4de28709",
+      "returncode": 0,
+      "response": "{\"ok\": true, \"id\": \"msg-d745c9328230440e8110507f6a1ba5af\", \"created_at\": 1797065666, \"target\": \"agent:agent-e6f2288e8ca740e481a2369c4de28709\"}\n"
+    },
+    {
+      "target": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+      "returncode": 0,
+      "response": "{\"ok\": true, \"id\": \"msg-f0fbb50e3e5b4f1f80c6cb5ca286eae2\", \"created_at\": 1797065666, \"target\": \"agent:agent-0e80c0871bea4a80bdf397acc3a9c03c\"}\n"
+    },
+    {
+      "target": "agent-be124d18093f4c47ba0bcb1781de807a",
+      "returncode": 0,
+      "response": "{\"ok\": true, \"id\": \"msg-f5a867485b294762b5ad6d345dc6e0fc\", \"created_at\": 1797065666, \"target\": \"agent:agent-be124d18093f4c47ba0bcb1781de807a\"}\n"
+    },
+    {
+      "target": "agent-e6f2288e8ca740e481a2369c4de28709",
+      "returncode": 0,
+      "response": "{\"ok\": true, \"id\": \"msg-06ddc7fd579e4885a3a4ef09121b4b30\", \"created_at\": 1797065678, \"target\": \"agent:agent-e6f2288e8ca740e481a2369c4de28709\"}\n"
+    },
+    {
+      "target": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+      "returncode": 0,
+      "response": "{\"ok\": true, \"id\": \"msg-1f26b73304204d01bf9a3060ec73febd\", \"created_at\": 1797065678, \"target\": \"agent:agent-0e80c0871bea4a80bdf397acc3a9c03c\"}\n"
+    },
+    {
+      "target": "agent-be124d18093f4c47ba0bcb1781de807a",
+      "returncode": 0,
+      "response": "{\"ok\": true, \"id\": \"msg-0959acad00524152be8f72957164cab4\", \"created_at\": 1797065678, \"target\": \"agent:agent-be124d18093f4c47ba0bcb1781de807a\"}\n"
+    }
+  ],
+  "MacScope": "RETURNED",
+  "actualEntry": {
+    "pid": 7980,
+    "pgid": 7980,
+    "at": "2026-12-12T08:54:26.459965+00:00",
+    "scriptSHA256": "f9a3e08a9374f2f42b3ff317101a10caaf846aa085527d3f6dc5d061ea2b342f",
+    "deadlineEpoch": 1797065720.16279,
+    "lockMetadata": [
+      {
+        "path": "/Users/m1/.local/state/mac-storage/locks/d23e592e545e6b56021efaf3.workspace.lock",
+        "exists": true,
+        "mode": 420,
+        "uid": 501,
+        "gid": 20,
+        "dev": 16777232,
+        "ino": 144211880,
+        "bytes": 0,
+        "allocatedBytes": 0,
+        "symlink": false,
+        "directory": false
+      },
+      {
+        "path": "/Users/m1/.local/state/mac-storage/locks/531d350288f23d256d9f2e49.packages.lock",
+        "exists": true,
+        "mode": 420,
+        "uid": 501,
+        "gid": 20,
+        "dev": 16777232,
+        "ino": 144211881,
+        "bytes": 0,
+        "allocatedBytes": 0,
+        "symlink": false,
+        "directory": false
+      }
+    ]
+  },
+  "physical": {
+    "state": "PHYSICALLY_CLOSED",
+    "startedAt": "2026-12-12T08:54:28.815191+00:00",
+    "samples": [
+      {
+        "at": "2026-12-12T08:54:28.850452+00:00",
+        "matched": []
+      },
+      {
+        "at": "2026-12-12T08:54:29.923535+00:00",
+        "matched": []
+      }
+    ],
+    "protectedFilesUnchanged": true,
+    "resultSHA256": "984250e0ba02b49b1a05d3ad25f201d1c8d333b99e720cbcb0e0856948e28a2d",
+    "qualificationStatus": "EXACT_INPUT_READ_COMPLETE",
+    "pids": [
+      7980,
+      7987,
+      7988,
+      7990,
+      7992,
+      7993,
+      7994,
+      7995,
+      7996,
+      7997,
+      7998,
+      7999,
+      8000,
+      8001,
+      8002,
+      8003,
+      8004,
+      8005,
+      8006,
+      8007,
+      8008,
+      8009,
+      8010,
+      8011,
+      8012,
+      8013,
+      8014,
+      8015,
+      8018,
+      8019,
+      8020,
+      8021,
+      8022,
+      8023
+    ],
+    "processGroups": [
+      7980,
+      7987,
+      7988,
+      7990,
+      7992,
+      7993,
+      7994,
+      7995,
+      7996,
+      7997,
+      7998,
+      7999,
+      8000,
+      8001,
+      8002,
+      8003,
+      8004,
+      8005,
+      8006,
+      8007,
+      8008,
+      8009,
+      8010,
+      8011,
+      8012,
+      8013,
+      8014,
+      8015,
+      8018,
+      8019,
+      8020,
+      8021,
+      8022,
+      8023
+    ],
+    "allNormalLocksAvailable": true,
+    "nextPhaseAllocation": 0,
+    "freeBytes": 7093977088,
+    "normalLocksReleased": true,
+    "endedAt": "2026-12-12T08:54:29.924297+00:00"
+  },
+  "rawMirrorExit": 1,
+  "endedAt": "2026-12-12T08:54:38.206908+00:00"
+}

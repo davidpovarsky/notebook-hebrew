@@ -1,0 +1,12 @@
+--- original/root_dispatch.py
++++ current/root_dispatch.py
+@@ -1,7 +1,7 @@
+ import pathlib,hashlib,json,os,fcntl,runpy,datetime,sys
+ E=pathlib.Path(__file__).parent
+-helper=E/'run_session15_v2.py'
+-assert hashlib.sha256(helper.read_bytes()).hexdigest()=='a288d1d0ec58719c300ce918ef663cc50208da0781230a3da04c71a2bb36436c'
++helper=E/'run_sefaria2.py'
++assert hashlib.sha256(helper.read_bytes()).hexdigest()=='24a553dd67fdc6627b49c8412bb28889df9492058b69c8ab4d4ff99e0b85a942'
+ assert os.getuid()==501
+ locks=[]
+ rc=1
