@@ -1,0 +1,94 @@
+{
+  "schema": "NotebookFolderReconcileCallerResult.v1",
+  "outcome": "OBSERVED_EXACT_FOLDER_ABSENT",
+  "atUTC": "2026-12-12T15:37:31.746046+00:00",
+  "pid": 8692,
+  "pgid": 8691,
+  "permissionGrantedAtCheck": true,
+  "permissionResult": {
+    "schema": "NotebookFolderReconcilePermissionResult.v1",
+    "outcome": "PERMITTED_AT_CHECK",
+    "permissionGrantedAtCheck": true,
+    "atUTC": "2026-12-12T15:37:31.555950+00:00",
+    "pid": 8692,
+    "pgid": 8691,
+    "nativeChild": {
+      "pid": 8693,
+      "pgid": 8691
+    },
+    "nativeResult": {
+      "schema": "NotebookNotesPermissionPreflight.v1",
+      "outcome": "PERMITTED_AT_CHECK",
+      "permissionGrantedAtCheck": true,
+      "rawOSStatus": 0,
+      "nativePermissionCallAttempts": 1,
+      "permissionCheckReturned": true,
+      "notesEventsSent": 0,
+      "notesWrites": 0,
+      "askUserIfNeeded": false,
+      "targetBundleID": "com.apple.Notes",
+      "eventClassHex": "0x2a2a2a2a",
+      "eventIDHex": "0x2a2a2a2a",
+      "before": {
+        "count": 1,
+        "instance": {
+          "pid": 80400,
+          "bundleID": "com.apple.Notes",
+          "launchEpochSeconds": 1796587448.8099608
+        }
+      },
+      "after": {
+        "count": 1,
+        "instance": {
+          "pid": 80400,
+          "bundleID": "com.apple.Notes",
+          "launchEpochSeconds": 1796587448.8099608
+        }
+      },
+      "caller": {
+        "pid": 8693,
+        "ppid": 8692,
+        "uid": 501,
+        "euid": 501,
+        "pgid": 8691,
+        "executable": "/usr/bin/osascript"
+      },
+      "nonce": "867d094624834e448b47f2275c65d624",
+      "error": null
+    },
+    "notesEvents": 0,
+    "notesWrites": 0,
+    "producerInvoked": false,
+    "automaticSuccessor": false,
+    "retry": false,
+    "nonce": "867d094624834e448b47f2275c65d624",
+    "childExitCode": 0,
+    "producerInputsUnchanged": true,
+    "elapsedSeconds": 0.143125
+  },
+  "readChild": {
+    "pid": 8694,
+    "pgid": 8691
+  },
+  "readCommandAttempts": 1,
+  "readNativeExitCode": 0,
+  "folderMultiplicity": "zero",
+  "folderID": null,
+  "noteCount": 0,
+  "explicitAccountID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICAccount/p6",
+  "folderName": "NSQ-20261210-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+  "canonicalJournal": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+  "priorWriteResultSHA256": "1b3067afc3e8f487f88a5263bc7791f0ad54dfaed420d1a19776c82cbc5a8210",
+  "notesWrites": 0,
+  "notesLowLevelAppleEventCount": null,
+  "correctedScriptSHA256": "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3",
+  "priorIntentRetained": true,
+  "priorIntentDisposition": "RETAINED_NO_RETRY_AUTHORITY",
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "correctedScriptCompiledAtRead": true,
+  "originalInputsUnchanged": true,
+  "priorJournalUnchanged": true,
+  "elapsedSeconds": 0.333221,
+  "independentPhysicalClosureRequired": true
+}
