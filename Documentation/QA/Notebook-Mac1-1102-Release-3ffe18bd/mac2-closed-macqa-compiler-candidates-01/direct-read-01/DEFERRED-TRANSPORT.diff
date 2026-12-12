@@ -86,7 +86,7 @@
  except BaseException as exc:allocation["error"]=type(exc).__name__+": "+str(exc)[:1000]
  full=allocation["withinLimit"] and mac_closure.get("externalReadNaturalExit")==0 and mac_closure.get("outcome")!="HANDOFF_REQUIRED" and "error" not in mac_closure and mac_closure.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" and len(local)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local) and time.time()<=end
  physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","mode":MODE,"phaseIdentity":PLAN["phaseIdentity"],"providerIdentity":provider_identity,"allocation":allocation,"remote":mac_closure,"DirectKnownChildObservations":local,"DirectProviderNaturalTerminalRequired":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True,"withinOriginalWholeDeadline":time.time()<=end}
-@@ -260,12 +264,30 @@
+@@ -260,12 +264,32 @@
  except BaseException as exc:
   physical_sha=None;full=False
   print(json.dumps({"phase":"PHYSICAL_PERSISTENCE_FAILED","error":type(exc).__name__+": "+str(exc)[:2000],"record":physical}),flush=True)
@@ -95,6 +95,8 @@
 +final_allocated=None
  try:
 + assert all(x.poll() is not None for x in procs),"Unknown original child prevents deferred persistence"
++ assert mac_closure.get("externalReadNaturalExit")==0 and mac_closure.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" and "error" not in mac_closure,"Unknown original worker inventory prevents deferred persistence"
++ assert len(local)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local),"Incomplete outer closure prevents deferred persistence"
 + assert time.time()<end and not os.path.lexists(ev)
 + unit=os.statvfs(ev.parent).f_frsize;assert unit>0
 + projected=sum(((len(b)+unit-1)//unit)*unit for b in pending_records.values())+unit
@@ -114,7 +116,7 @@
 -raw_result=json.loads((ev/"RESULT.mac-raw.json").read_bytes()) if (ev/"RESULT.mac-raw.json").is_file() else {}
 + assert final_allocated<=PLAN["aggregateMacNewBytes"] and time.time()<=end
 +except BaseException as exc:
-+ full=False;physical["outcome"]="HANDOFF_REQUIRED"
++ full=False;physical_sha=None;physical["outcome"]="HANDOFF_REQUIRED"
 + result["transportPersistenceError"]=type(exc).__name__+": "+str(exc)[:2000]
 + print(json.dumps({"phase":"DEFERRED_TRANSPORT_PERSISTENCE_FAILED","error":result["transportPersistenceError"],"originalMacEvidence":cfg["evidenceRoot"]}),flush=True)
 +raw_result=json.loads(pending_records["RESULT.mac-raw.json"]) if "RESULT.mac-raw.json" in pending_records else {}

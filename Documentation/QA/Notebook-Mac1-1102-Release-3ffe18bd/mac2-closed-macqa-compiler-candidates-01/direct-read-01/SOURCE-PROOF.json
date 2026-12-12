@@ -34,26 +34,32 @@
     "DIRECT-TRANSPORT": {
       "forward": true,
       "inverse": true,
-      "diffSHA256": "a191836538465e8ee8895e606b352f8e905dc74784e9c7f0399119801db2ba0f",
-      "inverseSHA256": "4b3c7a208996dcc7a0ba0aa45bd0775ebbb685bd8230ffbd5ea9426c77c72ea7"
+      "diffSHA256": "c9e9c93cda707a8c5f42b66bfff6959e71e920e978282ab5208515c2f5f57100",
+      "inverseSHA256": "52bbe037ece81a050d4cb3875f1ba42d3b5be9c86196d96c6f99d94072f14a0e"
     },
     "DIRECT-BINDER": {
       "forward": true,
       "inverse": true,
-      "diffSHA256": "0446b91296f7880cb628ffbbd632efef4f3ab73a177ffe7bec2de8dbe3ea04c0",
-      "inverseSHA256": "5a75c3969bdc30ffd268ba3de3c82ed687f169a33189d3dd5e5c14c972772620"
+      "diffSHA256": "c13b1ea45d1da01a878adfb56956196d4f8533cb17ba531ae4440f2e55ff2c05",
+      "inverseSHA256": "32a697bdd54e0d298bd2ae524d866f3078a315d0dd5d870bc86e9283fdee3e92"
     },
     "DIRECT-ADMISSION": {
       "forward": true,
       "inverse": true,
-      "diffSHA256": "0c10f8548349e37b9a408afe5d60ad8a1e937abfe86882d4f99a90d858d7c6e5",
-      "inverseSHA256": "60e26aee19a62676c4df36d8a3eabc8c35d97fb6d584bc3126e224090f205d32"
+      "diffSHA256": "494d2cae1d5d1aee9b03326826408e86eac1f83192a31981f13d331287b03c6d",
+      "inverseSHA256": "3df68a54845fff10adabac8b60800273b3f727e20ae65c864455ad6e9556afa8"
     },
     "DEFERRED-TRANSPORT": {
       "forward": true,
       "inverse": true,
-      "diffSHA256": "80ea01b2ab258a4e355fc44025507883c383cb69c9141e3a454497c02bf263c6",
-      "inverseSHA256": "3c2b5ae5dcdc2b2bd4c16dcb32d82019d6ffb445891fa0a33e96ede62029e243"
+      "diffSHA256": "2b5681f840b433a75acdc8af0db880e473a4e9987a1aa3b870e5d1a2ce4563a0",
+      "inverseSHA256": "fd5cce9c22fbcb6f7cd2ea2c629691cf339e524f056da004f4281e6c3bb2fe61"
+    },
+    "CLOSURE-BEFORE-PERSIST": {
+      "forward": true,
+      "inverse": true,
+      "diffSHA256": "5549f93fc9d04b3b9a2e988e33c83757cb227e4dfee5934e8a21cfe5d3ec908f",
+      "inverseSHA256": "9a052c11bbc424e2c62c55f5d52d416a207c2963a1f8e7448bbd39dacebce8f6"
     }
   },
   "retainedOriginalHelperBodies": [
@@ -89,17 +95,17 @@
     }
   ],
   "unsetAdmissionRefusal": "Error: Separate direct admission required",
-  "unadmittedSerializedSourceBytes": 64954,
+  "unadmittedSerializedSourceBytes": 65511,
   "sourceCapBytes": 180000,
   "commandCapBytes": 250000,
   "sevenBinderInputs": {
     "DIRECT-SUPERVISOR.template.py": {
-      "bytes": 20669,
-      "sha256": "ca8069118138703ae900b12d3b45de14f4484b9094d846ac3b77157dd6f81131"
+      "bytes": 21069,
+      "sha256": "add7bf1630c37f2d7f4f62f9864933b04acf6e8751d81f9f780d8632b73fb5fe"
     },
     "PLAN.direct.json": {
-      "bytes": 6921,
-      "sha256": "53286146a950c0323ba4fe96d5ac54ef457994d49a025c36608ca6774ce045dc"
+      "bytes": 7078,
+      "sha256": "e8b7f3d787a36059781db268d40a6bb95ce6a811501bb742c0c984c042b59505"
     },
     "EXECUTION-BINDING.json": {
       "bytes": 2019,
@@ -148,7 +154,7 @@
     "inventoryNotReturnedByUnchangedOriginalPhysical": true,
     "noEligibilityOrReclaim": true
   },
-  "allocation": "No provider evidence directory or new transport file exists while original operator/physical work. Metadata and logs remain within the same16MiB bounded memory queue and .25GiB RAM forecast. After original children and observations end, the queue is projected with filesystem block size and persisted only under the original combined16MiB and retained OS/peer floors; every write and final actual allocation is checked. Insufficient capacity/deadline or persistence failure is HANDOFF with the original Mac receipts retained. No original worker or cap change.",
+  "allocation": "No provider evidence directory or new transport file exists while original operator/physical work. Metadata and logs remain within the same16MiB bounded memory queue and .25GiB RAM forecast. After original children and observations end, the queue is projected with filesystem block size and persisted only under the original combined16MiB and retained OS/peer floors; every write and final actual allocation is checked. Insufficient capacity/deadline or persistence failure is HANDOFF with the original Mac receipts retained. No original worker or cap change. Missing/unknown original group inventory forbids any provider directory or deferred write; the existing provider output reports HANDOFF, retaining original Mac evidence.",
   "closure": "Original operator natural terminal and independent831d receive unchanged fields/raw serialization. Original missing result/child inventory is HANDOFF, never invented FULL. New direct parent/child identities and two final PID/PG observations follow0801. Provider natural terminal and API durable receipt custody remain required.",
   "actual": {
     "admission": null,
@@ -166,5 +172,13 @@
     "jsonlines"
   ],
   "originalCoreBodiesUnchangedSinceC6af": true,
-  "noPreclosureProviderDiskGrowth": true
+  "noPreclosureProviderDiskGrowth": true,
+  "finalNarrowCorrection": {
+    "supersededUnenteredPublication": "f7c47ce393d95eed0efee176911e7ac5471a9ac5",
+    "changes": [
+      "Require affirmative original independent physical FULL and both empty outer samples before creating provider tree.",
+      "Failed deferred persistence clears physicalSHA256; a queued hash is not a durable receipt."
+    ],
+    "originalControlsChanged": false
+  }
 }

@@ -23,3 +23,5 @@ The direct-provider pattern reuses0801 process identity, bounded complete proces
 Original831d still returns exact bounded RESULT, WRAPPER and independent FULL bytes. The complete INVENTORY remains at the original persistent Mac evidence path with its hash in RESULT; this packet does not claim it has already been mirrored. Missing result/group inventory cannot produce FULL. A natural provider terminal and durable GitHub API byte readback of actual receipts are separate completion facts, not assumed by source approval.
 
 All runtime/actual fields remain null or false. Source validation was in-memory only; no host or Python invocation was performed.
+
+Before any deferred provider write, affirmative original independent FULL and both empty outer observations are mandatory. Unknown original worker groups leave the queue off disk and report HANDOFF. Failed flush clears the advertised physical-file hash. Superseded c6af and f7c4 remain unentered history.
