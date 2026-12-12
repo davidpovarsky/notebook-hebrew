@@ -1,0 +1,114 @@
+--- compile-execution-02/COMPILE.template.py
++++ compile-execution-01/COMPILE.template.py
+@@ -23,10 +23,8 @@
+ assert created<=time.time()<=datetime.datetime.fromisoformat(ad["startByUTC"]).timestamp() and active-time.time()>32
+ assert type(ad["peerAdditionalBudgetBytes"]) is int and ad["peerAdditionalBudgetBytes"]>=0
+ assert type(ad["peerAdditionalRAMBytes"]) is int and ad["peerAdditionalRAMBytes"]>=536870912
+-assert isinstance(ad["peerScopes"],list) and os.geteuid()==999 and os.getegid()==991 and 1003 in os.getgroups()
+-assert str(ev.parent)==PLAN["bootstrapParent"] and not os.path.lexists(ev) and ev.parent.is_dir() and not ev.parent.is_symlink()
+-parent=os.lstat(ev.parent)
+-assert (parent.st_uid,parent.st_gid,stat.S_IMODE(parent.st_mode))==(999,1003,0o2700) and not any(ev.parent.iterdir())
++assert isinstance(ad["peerScopes"],list) and os.geteuid()==999 and os.getegid()==1003
++assert not os.path.lexists(ev) and ev.parent.is_dir() and not ev.parent.is_symlink()
+ assert hashlib.sha256(SOURCE.encode()).hexdigest()==PLAN["sourceSHA256"] and len(SOURCE.encode())==35865
+ assert hashlib.sha256(CONTRACT.encode()).hexdigest()==PLAN["contractSHA256"]
+ assert hashlib.sha256(PHYSICAL.encode()).hexdigest()==PLAN["physicalSHA256"]
+@@ -77,10 +75,7 @@
+   except subprocess.TimeoutExpired:pass
+ 
+ def footprint():
+- parent=os.lstat(ev.parent)
+- assert stat.S_ISDIR(parent.st_mode) and not ev.parent.is_symlink() and (parent.st_uid,parent.st_gid,stat.S_IMODE(parent.st_mode))==(999,1003,0o2700)
+- assert list(ev.parent.iterdir())==[ev]
+- total=parent.st_blocks*512+ev.stat().st_blocks*512
++ total=ev.stat().st_blocks*512
+  for p in ev.iterdir():
+   s=os.lstat(p)
+   assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_nlink==1 and s.st_uid==999 and s.st_gid==1003
+--- compile-execution-02/PLAN.compile.json
++++ compile-execution-01/PLAN.compile.json
+@@ -1,13 +1,13 @@
+ {
+   "schema": "NotebookP69CompileOnly.v1",
+   "state": "SOURCE_ONLY_NOT_ADMITTED",
+-  "phase": "p69-carrier-compile-02",
++  "phase": "p69-carrier-compile-01",
+   "owner": "/root/apple_notes_sync",
+   "hostID": "host_d9371d7904a92eba",
+   "linkID": "link_6b037fa8537081919acb0c7a2cb11e3e",
+   "executionUID": 999,
+-  "executionGID": 991,
+-  "evidenceRoot": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/p69-webarchive-compile-bootstrap-02/output",
++  "executionGID": 1003,
++  "evidenceRoot": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/p69-webarchive-compile-01",
+   "compilerPath": "/mnt/development/projects/evidence/notebook-live-controls-d2f85ca0/tooling-174bd/cherri",
+   "compilerSourceSHA": "174bddee87313445c3ce16e2e27af696bbe118f5",
+   "compilerBinarySHA256": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+@@ -48,7 +48,7 @@
+     "stop_local"
+   ],
+   "physicalSHA256": "c7a1f7ce2e8eaf506b6341dff41f361630d578d90ff5bd4e0331bda6d919b020",
+-  "workerSHA256": "3d8dc384a273c028f6c67a888f646c0d84c3a2099540edcb0b48b576307b208d",
++  "workerSHA256": "afddf9becd58427a4dbeba71b23d4f7b3d0f4be667f5bcd844f345905795aee4",
+   "currentPeerJoinReference": null,
+   "runtimeAuthority": null,
+   "compileResult": null,
+@@ -64,12 +64,5 @@
+   "wholeGraphEqualityRequired": true,
+   "providerNaturalTerminalRequired": true,
+   "protectedOriginalState": "No Mac access or Notes/ledger/source modifications; only absent dedicated GCP compile tree may be created.",
+-  "metadataTerminalReserveBytes": 65536,
+-  "executionSupplementaryGroupID": 1003,
+-  "bootstrapParent": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/p69-webarchive-compile-bootstrap-02",
+-  "bootstrapParentUID": 999,
+-  "bootstrapParentGID": 1003,
+-  "bootstrapParentMode": "0o2700",
+-  "parentAllocationIncluded": true,
+-  "identityCorrectionEvidence": "Attempt01 natural pre-entry refusal job_9be7d197ba7b; exact sudo account999/991 with supplementary1003, parentroot:1003 mode2755 non-writable. New root bootstrap creates only exclusive owned parent; existing directories unchanged."
++  "metadataTerminalReserveBytes": 65536
+ }
+--- compile-execution-02/ADMISSION.compile.example.json
++++ compile-execution-01/ADMISSION.compile.example.json
+@@ -1,7 +1,7 @@
+ {
+-  "phase": "p69-carrier-compile-02",
++  "phase": "p69-carrier-compile-01",
+   "owner": "/root/apple_notes_sync",
+-  "planSHA256": "e5525bb84be82d1763770f183a902efb2fe9dd77f5ead5e0ec83d88ff48ed9fb",
++  "planSHA256": "a2b09cc436d6282f3198b34b5109741b9678250ee6024aa53895b331b547bb14",
+   "rootAllocationConfirmed": false,
+   "rootAdmissionReference": null,
+   "compilerOwnerAcceptanceReference": null,
+--- compile-execution-02/DIRECT-DISPATCH.js
++++ compile-execution-01/DIRECT-DISPATCH.js
+@@ -21,15 +21,15 @@
+ function asciiJSON(value){return JSON.stringify(value).replace(/[\u007f-\uffff]/g,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));}
+ function bindP69Compile(files,ad){
+  const fixed={
+-  "COMPILE.template.py": "3d8dc384a273c028f6c67a888f646c0d84c3a2099540edcb0b48b576307b208d",
++  "COMPILE.template.py": "afddf9becd58427a4dbeba71b23d4f7b3d0f4be667f5bcd844f345905795aee4",
+   "PHYSICAL.template.py": "c7a1f7ce2e8eaf506b6341dff41f361630d578d90ff5bd4e0331bda6d919b020",
+-  "PLAN.compile.json": "db2d695acbd7b286b25ad5c96e7a3629c5c9fc6777fbae354a16b0b9f9df7797",
++  "PLAN.compile.json": "18731d0aed20490d15762adae63638183d558fbb519dc0079bc1914aea0a8a89",
+   "Notebook QA 283615b0 F-RICH WebArchive bytes v1.cherri": "790aba7e575d2af15ed3a6f5d98b9720d05dcf04142f9c5f5d24aa29caf1456a",
+   "SOURCE-CONTRACT.json": "01ae47dfda6cce65655111452dc4517c63a1103278cef8b99f5fa3b9901519a2"
+ };
+  for(const [name,h]of Object.entries(fixed))if(hash256(files[name])!==h)throw Error("Reviewed input mismatch "+name);
+  const p=JSON.parse(files["PLAN.compile.json"]);
+- if(ad.planSHA256!=="e5525bb84be82d1763770f183a902efb2fe9dd77f5ead5e0ec83d88ff48ed9fb"||ad.compilerSourceSHA!==p.compilerSourceSHA||ad.compilerBinarySHA256!==p.compilerBinarySHA256)throw Error("Compiler and canonical plan binding");
++ if(ad.planSHA256!=="a2b09cc436d6282f3198b34b5109741b9678250ee6024aa53895b331b547bb14"||ad.compilerSourceSHA!==p.compilerSourceSHA||ad.compilerBinarySHA256!==p.compilerBinarySHA256)throw Error("Compiler and canonical plan binding");
+  if(ad.rootAllocationConfirmed!==true||ad.phase!==p.phase||ad.owner!==p.owner)throw Error("Fresh separate compile authority required");
+  for(const k of ["rootAdmissionReference","compilerOwnerAcceptanceReference","peerJoinReference"])if(typeof ad[k]!=="string"||!ad[k].trim())throw Error("Missing current authority "+k);
+  for(const k of ["createdAtUTC","startByUTC","absoluteDeadlineUTC"])if(typeof ad[k]!=="string"||!ad[k].endsWith("+00:00")||!Number.isFinite(Date.parse(ad[k])))throw Error("Explicit fresh UTC required");
+@@ -41,9 +41,7 @@
+  if(source.includes("ROOT_FILL_")||source.length>=131072)throw Error("Unbound or oversized source");
+  const digest=hash256(source),encoded=asciiBase64(source);
+  const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook p69 compile>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
+- const rootTemplate="import os,sys,json,time,datetime,pathlib,stat,pwd,shutil\nP=json.loads(ROOT_PLAN_JSON)\nA=json.loads(ROOT_AD_JSON)\nassert os.geteuid()==0\ncreated=datetime.datetime.fromisoformat(A[\"createdAtUTC\"]).timestamp();end=datetime.datetime.fromisoformat(A[\"absoluteDeadlineUTC\"]).timestamp()\nassert end-created==60 and created<=time.time()<=datetime.datetime.fromisoformat(A[\"startByUTC\"]).timestamp() and end-20-time.time()>32\nassert A[\"rootAllocationConfirmed\"] is True and A[\"rootAdmissionReference\"] and A[\"owner\"]==\"/root/apple_notes_sync\"\nassert A[\"planSHA256\"]==ROOT_PLAN_SHA\nassert (pwd.getpwnam(\"sentinelx\").pw_uid,pwd.getpwnam(\"sentinelx\").pw_gid)==(999,991)\nparent=pathlib.Path(P[\"bootstrapParent\"]);expected=pathlib.Path(\"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes\")\nassert parent.parent==expected and parent.name==\"p69-webarchive-compile-bootstrap-02\" and pathlib.Path(P[\"evidenceRoot\"])==parent/\"output\" and not os.path.lexists(parent)\nfor q in (expected,*expected.parents):assert q.is_dir() and not q.is_symlink()\ns=expected.lstat();assert (s.st_uid,s.st_gid,stat.S_IMODE(s.st_mode))==(0,1003,0o2755)\nassert shutil.disk_usage(expected).free>=P[\"operatingDiskReserveBytes\"]+P[\"aggregateNewBytes\"]+A[\"peerAdditionalBudgetBytes\"]\nmem=dict(line.split(\":\",1) for line in pathlib.Path(\"/proc/meminfo\").read_text().splitlines())\nassert int(mem[\"MemAvailable\"].split()[0])*1024>=P[\"operatingRAMReserveBytes\"]+P[\"ownRAMBytes\"]+A[\"peerAdditionalRAMBytes\"]\nassert time.time()<=datetime.datetime.fromisoformat(A[\"startByUTC\"]).timestamp() and end-20-time.time()>32\nparent.mkdir(mode=0o700);os.chown(parent,999,1003);os.chmod(parent,0o2700)\nt=parent.lstat();assert (t.st_uid,t.st_gid,stat.S_IMODE(t.st_mode))==(999,1003,0o2700) and t.st_blocks*512<P[\"aggregateNewBytes\"]\nprint(json.dumps({\"phase\":\"P69_EXCLUSIVE_BOOTSTRAP_PARENT\",\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"path\":str(parent),\"device\":t.st_dev,\"inode\":t.st_ino,\"uid\":t.st_uid,\"gid\":t.st_gid,\"mode\":oct(stat.S_IMODE(t.st_mode)),\"allocatedBytes\":t.st_blocks*512,\"existingDirectoriesChanged\":False}),flush=True)\nos.execv(\"/usr/bin/sudo\",[\"/usr/bin/sudo\",\"-n\",\"-u\",\"sentinelx\",\"/usr/bin/python3\",\"-c\",ROOT_WORKER_BOOTSTRAP])\n";
+- const rootBootstrap=rootTemplate.replace("ROOT_PLAN_JSON",asciiJSON(JSON.stringify(p))).replace("ROOT_AD_JSON",asciiJSON(JSON.stringify(ad))).replace("ROOT_PLAN_SHA",asciiJSON(ad.planSHA256)).replace("ROOT_WORKER_BOOTSTRAP",asciiJSON(bootstrap));
+- const command="sudo -n /usr/bin/python3 -c '"+rootBootstrap.replaceAll("'","'\"'\"'")+"'";
++ const command="sudo -n -u sentinelx /usr/bin/python3 -c '"+bootstrap.replaceAll("'","'\"'\"'")+"'";
+  if(command.length>=250000)throw Error("Bounded direct argv");
+- return {command,executionSource:source,executionSHA256:digest,executionBytes:source.length,bootstrap,rootBootstrap,rootBootstrapSHA256:hash256(rootBootstrap),filesSHA256:fixed,admission:ad,provider:{host_id:p.hostID,link_id:p.linkID,background:true,timeout:60}};
++ return {command,executionSource:source,executionSHA256:digest,executionBytes:source.length,bootstrap,filesSHA256:fixed,admission:ad,provider:{host_id:p.hostID,link_id:p.linkID,background:true,timeout:60}};
+ }
