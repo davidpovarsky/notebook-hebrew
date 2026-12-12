@@ -62,10 +62,10 @@ function qualifyFrozen57Diagnostic(files, expected) {
 }
 
 function bindFrozen57MissingRepair(files,admission) {
- const PINS={"MATERIALIZE.template.py":"38d5a8b013be8bfa92a5c9815e693bbd5be98f4bef4fea9fc5de044bc5e8e6fa","PHYSICAL.template.py":"cbd5cb53bb18606ef879836c9a8b57f1cf8b3b0c2b8c89768f0bcadefc4405ac","DIRECT-SUPERVISOR.template.py":"5cbef767843d489d8aca83af8fa636d8188b578246661099517e2295e5646bdd","PLAN.prepared.json":"9f9ccf8da7336d643656cb1b74307ad341a52291160bfbe8531b7afa139d954d","ADMISSION.repair.example.json":"16fc5067b485e659d2b2b6293e252872319e7df6b39b368b1e9d6fe4ef1a8ca4","REPAIR-PREDECESSOR.json":"2c62ff78aa15ec948a765b70788dd5a00dbe06c61767573ed4e9af9b361ee4ed"};
+ const PINS={"MATERIALIZE.template.py":"38d5a8b013be8bfa92a5c9815e693bbd5be98f4bef4fea9fc5de044bc5e8e6fa","PHYSICAL.template.py":"cbd5cb53bb18606ef879836c9a8b57f1cf8b3b0c2b8c89768f0bcadefc4405ac","DIRECT-SUPERVISOR.template.py":"5cbef767843d489d8aca83af8fa636d8188b578246661099517e2295e5646bdd","PLAN.prepared.json":"9f9ccf8da7336d643656cb1b74307ad341a52291160bfbe8531b7afa139d954d","ADMISSION.repair.example.json":"48c8fa90157afbf75691e734259756aac05a9654569dc3f3e56a86c01821c27c","REPAIR-PREDECESSOR.json":"4552df37fee45ad63797074c894b18893f5b3c0b4a18924f726a79e5a7fec1a1"};
  for(const [n,h] of Object.entries(PINS))if(typeof files[n]!=="string"||hash256(files[n])!==h)throw Error("Exact materialization input required: "+n);
  const plan=JSON.parse(files["PLAN.prepared.json"]),base=JSON.parse(files["ADMISSION.repair.example.json"]),ad=JSON.parse(JSON.stringify(admission));
- if(ad.authorized!==true||ad.mode!=="repair"||typeof ad.rootAuthority!=="string"||!ad.rootAuthority.trim()||ad.rootAuthority===plan.rootDiagnosticAuthority)throw Error("A separate explicit Root missing-only repair authority is required");
+ if(ad.authorized!==true||ad.mode!=="repair"||typeof ad.rootAuthority!=="string"||!ad.rootAuthority.trim()||ad.rootAuthority!=="ROOT-MAC2-FROZEN57-MISSING-REPAIR-01")throw Error("A separate explicit Root missing-only repair authority is required");
  const predecessor=JSON.parse(files["REPAIR-PREDECESSOR.json"]);
  if(!predecessor.diagnosticCommit||!Array.isArray(predecessor.missingPaths)||predecessor.missingPaths.length===0)throw Error("Actual complete diagnostic is still unbound");
  const accepted=qualifyFrozen57Diagnostic(files,predecessor);
@@ -74,7 +74,7 @@ function bindFrozen57MissingRepair(files,admission) {
  for(const k of ["schema","mode","owner","sourceSHA","repairDiagnostic","missingPaths"])if(JSON.stringify(ad[k])!==JSON.stringify(base[k]))throw Error("Fixed diagnostic binding changed "+k);
  for(const k of ["sourceReviewReference","MainWindowReference","peerJoinReference"])if(typeof ad[k]!=="string"||!ad[k].trim())throw Error("Missing actual "+k);
  for(const k of ["createdAtUTC","absoluteDeadlineUTC"])if(typeof ad[k]!=="string"||!ad[k].endsWith("+00:00")||!Number.isFinite(Date.parse(ad[k])))throw Error("Explicit actual UTC required");
- if(Date.parse(ad.absoluteDeadlineUTC)-Date.parse(ad.createdAtUTC)!==120000)throw Error("One fresh120-second repair whole, no original deadline reset");
+ if(Date.parse(ad.absoluteDeadlineUTC)-Date.parse(ad.createdAtUTC)!==120000||Date.parse(ad.absoluteDeadlineUTC)>Date.parse(plan.bounds.maximumDiagnosticDeadlineUTC))throw Error("One fresh120-second repair within Root fixed22:54:41.721 bound; no original deadline reset");
  for(const k of ["peerAdditionalBudgetBytes","peerAdditionalRAMBytes"])if(!Number.isSafeInteger(ad[k])||ad[k]<536870912)throw Error("Original ordinary plus actual peers required");
  if(!Array.isArray(ad.peerScopes))throw Error("Actual peer scopes required");
  const scope=ad.priorKnownScopeReturn;
