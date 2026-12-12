@@ -1,0 +1,60 @@
+{
+  "atUTC": "2026-12-12T13:24:48.089526+00:00",
+  "base": "e27b1e47062e46c158a906f6b9f35abaa8d4414f",
+  "candidate": {
+    "bytes": 40226,
+    "method": "testTwoNativeGalleryInstancesInOneNoteKeepIndependentIdentityAndText",
+    "path": "NotebookUITests/NotebookHanlinPromptUITests.swift",
+    "sha256": "abf1112a25abb1fb1bab5094199dab33fac3eecf9c2d2f2aed127f7f3836f9ca"
+  },
+  "decision": "SOURCE_CLEAR",
+  "findings": [
+    {
+      "result": "The new helper selects exactly one real Open button by the literal public identifier prefix plus the independently supplied custom title, reads/parses the actual UUID, checks its canonical spelling and expected identity on reopen, taps only the actual enabled/nonempty/hittable control through the existing one() guard, and joins the real TextStudio editor and matching Close control. It does not infer a private instance ID or choose by list position.",
+      "subject": "Real public control and identity"
+    },
+    {
+      "result": "Both original gallery insertions use the same Weekend note and different user-entered titles and content. The test requires different real UUIDs, exactly two matching inactive controls, relaunches the original existing library without demo reseeding, reopens both saved identities, edits only the first, checks the second remains byte-exact, and reopens the first again to check its updated bytes.",
+      "subject": "Same-note independence"
+    },
+    {
+      "result": "Each close uses the existing exact Close control and waits for its captured Close identifier and native input to disappear. The already-reviewed production Close path owns original input drain and native persistence; no test callback directly stages or saves content. Original text preservation and no visible AI surface are checked at completion. Existing setup, teardown, original-library relaunch and failure attachment helpers are unchanged.",
+      "subject": "Original native save and lifecycle"
+    },
+    {
+      "result": "No source-visible geometry or exceptional-cleanup defect was identified in the added method/helpers. Hittability and exact-count checks remain strict; no scrolling approximation, firstMatch, synthetic control, changed timeout, or weakened acceptance condition was introduced. Actual AX exposure and two-block layout must be established by the real native run.",
+      "subject": "Geometry and failure handling"
+    }
+  ],
+  "independentPreservation": {
+    "base": "e27b1e47062e46c158a906f6b9f35abaa8d4414f",
+    "bytes": 40226,
+    "candidateSHA256": "abf1112a25abb1fb1bab5094199dab33fac3eecf9c2d2f2aed127f7f3836f9ca",
+    "inverseByteExact": true,
+    "methodCount": 8,
+    "publishedGallery3SHA256": "6ee8a7da871599c25beed7ca1c09d15caf6cb6057eb8a5e00882428b261e249a",
+    "removedNewMethodAndTwoHelpersOnly": true
+  },
+  "inputDiff": {
+    "path": "/mnt/development/projects/evidence/notebook-ui-recovery-5d1c1ec6/original-library-gallery-xcui-02/SAME-NOTE-CANDIDATE01.diff",
+    "sha256": "ee5a15afa01281058a54a967911dd01a87e492505c638a27cc102d372cc8d111"
+  },
+  "limits": [
+    "Compiler/typecheck NOT_RUN.",
+    "New same-note native UI case NOT_RUN; prior gallery3 and prompt4 acceptance remain unchanged.",
+    "No original full Application/provider readiness, native product acceptance, asset durability, cross-process service authority or full-screen acceptance is inferred.",
+    "No source/test mutation by reviewer. No Mac, CI, simulator, external provider, or native test operation."
+  ],
+  "productionPrerequisite": {
+    "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+    "scope": "Two public accessibility attributes on the original Open button; root owns the separate production review. This test-only review does not claim native exposure from source instrumentation.",
+    "sha256": "4de4347797b9809373acf5bf03659d89307a369c015c7eb14f4e90054ddd870d"
+  },
+  "reviewer": "/root/editor_ud_recovery",
+  "schemaVersion": 1,
+  "scope": "Independent source review of only the new same-note fourth native gallery XCUI method and its two helpers",
+  "sourceChecks": {
+    "path": "/mnt/development/projects/evidence/notebook-ui-recovery-5d1c1ec6/original-library-gallery-xcui-02/SOURCE-CHECKS01.json",
+    "sha256": "5e3dc4b56b1d8df41293a4fe9e2160ea43213b259ba7e87813cdb60ec59086ee"
+  }
+}

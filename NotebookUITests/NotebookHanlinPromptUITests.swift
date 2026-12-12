@@ -293,6 +293,55 @@ final class NotebookHanlinPromptUITests: XCTestCase {
         attach("native-gallery-distinct-saved-instances", tree: true)
     }
 
+    // The same-note case is separate from the already-published gallery3.
+    // Public Open/Close identifiers target actual instances, never list positions.
+    func testTwoNativeGalleryInstancesInOneNoteKeepIndependentIdentityAndText() throws {
+        let originalText = try openAndSelectOriginalNote(folder: "Personal", title: "Weekend")
+        let suffix = UUID().uuidString
+        let firstTitle = "First in this note " + suffix
+        let secondTitle = "Second in this note " + suffix
+        let firstText = "First same-note content " + suffix
+        let secondText = "Second same-note content " + suffix
+
+        var composer = try openMiniAppComposer()
+        try setMiniAppTitle(firstTitle, in: composer)
+        try chooseNativeTextStudio(in: composer)
+        let first = try activateNamedNativeMiniApp(title: firstTitle)
+        try replaceNativeMiniAppText(with: firstText)
+        try closeNativeMiniApp(first)
+
+        composer = try openMiniAppComposer()
+        try setMiniAppTitle(secondTitle, in: composer)
+        try chooseNativeTextStudio(in: composer)
+        let second = try activateNamedNativeMiniApp(title: secondTitle)
+        XCTAssertNotEqual(first.id, second.id, "Two blocks in the same note must own different native instances")
+        try replaceNativeMiniAppText(with: secondText)
+        try closeNativeMiniApp(second)
+        try assertTwoInactiveNativeMiniApps(first, second)
+
+        try relaunchExistingMiniAppLibrary()
+        _ = try openAndSelectOriginalNote(folder: "Personal", title: "Weekend")
+        try assertTwoInactiveNativeMiniApps(first, second)
+        let firstAfterReopen = try activateNamedNativeMiniApp(title: firstTitle, expectedID: first.id)
+        try assertNativeMiniAppText(firstText)
+        let firstUpdated = firstText + " edited after reopen"
+        try replaceNativeMiniAppText(with: firstUpdated)
+        try closeNativeMiniApp(firstAfterReopen)
+
+        let secondAfterReopen = try activateNamedNativeMiniApp(title: secondTitle, expectedID: second.id)
+        try assertNativeMiniAppText(secondText)
+        try closeNativeMiniApp(secondAfterReopen)
+
+        let firstAgain = try activateNamedNativeMiniApp(title: firstTitle, expectedID: first.id)
+        try assertNativeMiniAppText(firstUpdated)
+        try closeNativeMiniApp(firstAgain)
+        try assertTwoInactiveNativeMiniApps(first, second)
+        try assertNoAIConversationVisible()
+        let note = try XCTUnwrap(try noteEditor().value as? String)
+        XCTAssertTrue(note.contains(originalText), "Both inline instances must preserve the original note text")
+        attach("two-native-instances-one-note-after-reopen", tree: true)
+    }
+
     // MARK: - Existing application and Kit UI
 
     private func openAndSelectOriginalNote(folder: String, title: String) throws -> String {
@@ -631,6 +680,45 @@ final class NotebookHanlinPromptUITests: XCTestCase {
             self.app.state == .runningForeground
         }
         try assertNoAIConversationVisible()
+    }
+
+    private func activateNamedNativeMiniApp(title: String, expectedID: UUID? = nil) throws -> NativeMiniAppWitness {
+        XCTAssertEqual(app.textViews.matching(identifier("miniapps.textstudio.editor")).count, 0,
+                       "Only the explicitly selected instance may enter native input")
+        let prefix = "notebook-miniapp-open-"
+        let query = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND value == %@",
+                                                    prefix, title))
+        let open = try one(query, "Open exactly the named native block through its public control")
+        let suffix = String(open.identifier.dropFirst(prefix.count))
+        let id = try XCTUnwrap(UUID(uuidString: suffix), "Read the real inactive instance identity")
+        XCTAssertEqual(suffix, id.uuidString.lowercased())
+        if let expectedID {
+            XCTAssertEqual(id, expectedID, "Reopening must address the same saved instance")
+        }
+        XCTAssertEqual(open.value as? String, title)
+        open.tap()
+        _ = try nativeMiniAppEditor()
+        let closeIdentifier = "notebook-miniapp-close-" + id.uuidString.lowercased()
+        let close = try one(app.buttons.matching(identifier(closeIdentifier)),
+                            "Activation must keep the same public native instance identity")
+        XCTAssertEqual(close.value as? String, title)
+        return NativeMiniAppWitness(id: id, closeIdentifier: closeIdentifier, title: title)
+    }
+
+    private func assertTwoInactiveNativeMiniApps(_ first: NativeMiniAppWitness,
+                                                _ second: NativeMiniAppWitness) throws {
+        let prefix = "notebook-miniapp-open-"
+        let all = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix))
+        let firstOpen = app.buttons.matching(identifier(prefix + first.id.uuidString.lowercased()))
+        let secondOpen = app.buttons.matching(identifier(prefix + second.id.uuidString.lowercased()))
+        try require("Both exact saved instances must be present as separate inactive native blocks") {
+            all.count == 2 && firstOpen.count == 1 && secondOpen.count == 1 &&
+                firstOpen.element.value as? String == first.title &&
+                secondOpen.element.value as? String == second.title
+        }
+        XCTAssertEqual(app.textViews.matching(identifier("miniapps.textstudio.editor")).count, 0)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@",
+            "notebook-miniapp-close-")).count, 0)
     }
 
     private func identifier(_ value: String) -> NSPredicate {

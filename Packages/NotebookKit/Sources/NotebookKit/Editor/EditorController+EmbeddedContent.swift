@@ -392,6 +392,8 @@ private struct NotebookInlineContentView: View {
                 if !session.fullScreen {
                     Button(String(localized: "Open mini app", bundle: .module), action: session.activate)
                         .buttonStyle(.bordered)
+                        .accessibilityValue(session.content.reference.title)
+                        .accessibilityIdentifier("notebook-miniapp-open-\(session.content.reference.instanceID.uuidString.lowercased())")
                 }
             }
             if let error = session.error {
