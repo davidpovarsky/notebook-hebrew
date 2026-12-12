@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "purpose": "Durable archive and fresh filesystem restoration of the already accepted original producer20 build, followed by exact owned retirement; no test rerun or consumer acceptance.",
+  "sourceHanlin": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+  "native20": {
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "resultSHA256": "a27cbd375188f53e25edadae3b55740ab3a777490a3a990e27af44b09579974e",
+    "physicalSHA256": "847a5c8ceebc93227267120c9e85e1939af1c5de291db1d011a7be59d22024aa",
+    "rerunDuringArchive": false
+  },
+  "archive": {
+    "object": "dev_archive_crypt:evidence/Notebook/e56-Producer20-5d1c1ec6-20261212/PRODUCER20-E56-OUT.zip",
+    "bytes": 252003888,
+    "sha256": "7336dfc857960afc4222919980a7695ca4c34843d0d16c2478174d2850b5b2ef",
+    "metadataObject": "dev_archive_crypt:evidence/Notebook/e56-Producer20-5d1c1ec6-20261212/OUT-ROOT-RESTORE-METADATA.json",
+    "metadataBytes": 3028019,
+    "metadataSHA256": "060cc12d107e68defa3bfa9f6c64a8025607101a23e9664b381ab9189cdd003c",
+    "offloadAndFreshGet": "81f39f11ffc48f2d5c43a4ca726a7d3f1a209e3caa557bc6e636ee024c6d188d",
+    "fullFilesystemRestore": "d60e573719acc368a74f16f507bbd5aaba4ef3b3d8b0efebfa564bbd0d9ee58e",
+    "restorePhysical": "7490b3425c59fe1baf39f3adfa4b7eda100a846e6a1c8a0a7e1ca312f4e6bbfe",
+    "entriesVerified": 9607,
+    "regularFilesVerified": 8088,
+    "strictCodesignOriginalAndRestoredBundles": 7,
+    "metadataIncludes": [
+      "content",
+      "kind",
+      "mode",
+      "uid",
+      "gid",
+      "flags",
+      "xattrs",
+      "ACL",
+      "symlink target"
+    ],
+    "wholeArchiveDeadlineUTC": "2026-12-12T00:27:30.112824+00:00",
+    "filesystemRestoreEndedUTC": "2026-12-12T00:25:12.42+00:00"
+  },
+  "retirement": {
+    "out": "/Users/m1/caches/managed/derived/5ac85251f1ff18b5db02f17f/out",
+    "resultSHA256": "f979bb40a65cee9dafd21c956ac00cb67af8a9e71af8e1e78c49fd569576f283",
+    "physicalSHA256": "4d0c085b03c0ea9d9ce0454c6bee025767b75593e338073327cf91e6ac9704a4",
+    "finishedUTC": "2026-12-12T00:28:18.342+00:00",
+    "observedGlobalFreeDeltaBytes": 2538360832,
+    "freeDeltaIncludesFreshRestoreAndArchiveScratch": true,
+    "exclusiveGrowthAttribution": false,
+    "preserved": [
+      "source1561",
+      "20 dependency pins",
+      "repositories and checkouts",
+      "workspace-state",
+      "finished lease",
+      "original native20 raw evidence",
+      "durable encrypted archive and metadata"
+    ],
+    "currentAllocation": 0
+  },
+  "rawEvidence": {
+    "files": 60,
+    "logicalBytes": 11575649,
+    "packetBytes": 2181963,
+    "packetSHA256": "b1853ff8393a54f76cca5a5de540def5ea16cac1eb3999e31a7ff0322e6a5d53",
+    "restoredIndexSHA256": "149cc3881320039ac1448ba1374ca59bcc50b8d54d346a031f940cc4844a7ab4"
+  },
+  "honestLimits": [
+    "The first appended-retirement entry refused before locks/mutation because the original archive deadline had insufficient closure time. Its raw refusal is retained. The successful post-archive retirement used a separate explicitly authorized 120-second scope.",
+    "Prior mounted-route Google403 remains a historical failure; this distinct original helper route genuinely passed put and fresh get.",
+    "Producer20 out is archived and retired, not a warm compiler cache. Original C19 BFT/native, genuine supplier activation and final product release remain separate."
+  ]
+}
