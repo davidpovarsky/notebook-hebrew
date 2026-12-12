@@ -7,6 +7,7 @@ import HanlinPresentationKit
 import HanlinRichUI
 import HanlinChatUI
 #if canImport(UIKit)
+import HanlinMiniAppCore
 import HanlinMiniAppsUI
 #endif
 
@@ -17,7 +18,10 @@ public final class NotebookMiniAppsHost {
     @ObservationIgnored private weak var attachedWorkspace: Workspace?
     #if canImport(UIKit)
     public typealias NativeServicesFactory = @MainActor () throws -> HanlinMiniAppsServices
+    public typealias NativeLibrarySelection = @MainActor (HanlinMiniAppCatalogItem) async throws -> Void
+    public typealias NativeLibraryFactory = @MainActor (@escaping NativeLibrarySelection) throws -> AnyView
     @ObservationIgnored private var nativeServicesFactory: NativeServicesFactory?
+    @ObservationIgnored private var nativeLibraryFactory: NativeLibraryFactory?
     #endif
     fileprivate var composer: NotebookMiniAppComposer?
     fileprivate var composerScope: NotebookWorkspacePresentationScope?
@@ -51,9 +55,31 @@ public final class NotebookMiniAppsHost {
     /// The app supplies its original, app-owned context's acquisition port.
     /// This does not borrow a displayed conversation or manufacture a Session.
     public convenience init(makeActionHandler: ActionHandlerFactory? = nil,
-                            makeNativeServices: @escaping NativeServicesFactory) {
+                            makeNativeServices: @escaping NativeServicesFactory,
+                            makeNativeLibrary: NativeLibraryFactory? = nil) {
         self.init(makeActionHandler: makeActionHandler)
         nativeServicesFactory = makeNativeServices
+        nativeLibraryFactory = makeNativeLibrary
+    }
+
+    /// Presentation support is deliberately narrower than the standalone catalog.
+    /// Only this original app currently supplies a native state/input contract.
+    public static func supportsNativeDocumentItem(_ item: HanlinMiniAppCatalogItem) -> Bool {
+        item.engine == .swift && item.id.rawValue.utf8.elementsEqual("nativeapp.textstudio".utf8)
+    }
+
+    fileprivate var hasNativeLibrary: Bool {
+        nativeServicesFactory != nil && nativeLibraryFactory != nil
+    }
+
+    fileprivate func nativeServices() throws -> HanlinMiniAppsServices {
+        guard let nativeServicesFactory else { throw NotebookEmbeddedContentError.rendererUnavailable }
+        return try nativeServicesFactory()
+    }
+
+    fileprivate func nativeLibrary(onSelect: @escaping NativeLibrarySelection) throws -> AnyView {
+        guard let nativeLibraryFactory else { throw NotebookEmbeddedContentError.rendererUnavailable }
+        return try nativeLibraryFactory(onSelect)
     }
     #endif
 
@@ -118,7 +144,8 @@ public final class NotebookMiniAppsHost {
                     $0.id == instanceAccess.identity.appID
                 }
                 try instanceAccess.requireCurrent()
-                guard matches.count == 1, let item = matches.first else {
+                guard matches.count == 1, let item = matches.first,
+                      Self.supportsNativeDocumentItem(item) else {
                     throw NotebookEmbeddedContentError.rendererUnavailable
                 }
                 return try await services.openInstance(item, instanceAccess)
@@ -258,6 +285,19 @@ private struct NotebookMiniAppsRoot: View {
     }
 }
 
+#if canImport(UIKit)
+@MainActor
+fileprivate final class NotebookMiniAppLibraryPresentation: Identifiable {
+    let id: UUID
+    let view: AnyView
+
+    init(id: UUID, view: AnyView) {
+        self.id = id
+        self.view = view
+    }
+}
+#endif
+
 /// The draft retains the captured original editor capability. A successful
 /// insertion retires it immediately, so a failed save can retry without inserting
 /// the same instance twice. Normal dismissal waits for native persistence ACK;
@@ -277,6 +317,10 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
     @ObservationIgnored private weak var workspace: Workspace?
     @ObservationIgnored private weak var note: NoteDocument?
     @ObservationIgnored private let binding: NotebookWorkspaceEditBinding
+    #if canImport(UIKit)
+    @ObservationIgnored private weak var host: NotebookMiniAppsHost?
+    private var library: NotebookMiniAppLibraryPresentation?
+    #endif
 
     init(workspace: Workspace, binding: NotebookWorkspaceEditBinding,
          host: NotebookMiniAppsHost, scope: NotebookWorkspacePresentationScope) throws {
@@ -284,6 +328,9 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
         self.workspace = workspace
         self.note = note
         self.binding = binding
+        #if canImport(UIKit)
+        self.host = host
+        #endif
         let content = try NotebookInlineMiniApps.makeContent(
             documentID: workspace.editor.embeddedDocumentID ?? UUID(),
             title: String(localized: "Mini App", bundle: .module))
@@ -296,6 +343,9 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
     func retire() {
         actions.retire()
         binding.invalidate()
+        #if canImport(UIKit)
+        library = nil
+        #endif
     }
 
     func perform(_ action: PresentationAction) async throws -> PresentationValue {
@@ -315,6 +365,99 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
     var hasDraft: Bool { !document.parts.isEmpty || controller.hasPendingChanges }
     var canInsert: Bool { inserted || !document.parts.isEmpty }
 
+    #if canImport(UIKit)
+    var hasNativeLibrary: Bool { host?.hasNativeLibrary == true }
+
+    func openNativeLibrary(onInserted: @escaping @MainActor () -> Void) throws {
+        guard let host, library == nil, !isSaving, !inserted, !hasDraft else {
+            throw NotebookWorkspaceEditError.staleSelection
+        }
+        try binding.validate()
+        let id = UUID()
+        let view = try host.nativeLibrary { [weak self] item in
+            guard let self else { throw NotebookInlineMiniAppError.revoked }
+            try await self.insertNativeItem(item, libraryID: id)
+            // Only the actual native flush above can finish this presentation.
+            guard self.library?.id == id else { return }
+            self.library = nil
+            onInserted()
+        }
+        library = NotebookMiniAppLibraryPresentation(id: id, view: view)
+    }
+
+    func libraryBinding() -> Binding<NotebookMiniAppLibraryPresentation?> {
+        let captured = library
+        return Binding(get: { [weak self, weak captured] in
+            guard let self, let captured, self.library === captured else { return nil }
+            return captured
+        }, set: { [weak self, weak captured] value in
+            guard value == nil, let captured else { return }
+            self?.closeLibrary(captured)
+        })
+    }
+
+    func closeLibrary(_ presentation: NotebookMiniAppLibraryPresentation) {
+        guard library === presentation, !isSaving else { return }
+        library = nil
+    }
+
+    private func insertNativeItem(_ item: HanlinMiniAppCatalogItem, libraryID: UUID) async throws {
+        guard !isSaving, !inserted, !hasDraft, library?.id == libraryID,
+              NotebookMiniAppsHost.supportsNativeDocumentItem(item),
+              let host, let workspace, let note, workspace.note === note else {
+            throw NotebookWorkspaceEditError.staleSelection
+        }
+        isSaving = true
+        actions.invalidate()
+        defer { isSaving = false }
+        do {
+            try binding.validate()
+            let services = try host.nativeServices()
+            let current = try await services.catalog()
+            // The library can close, the native selection can change, or a rich
+            // draft can be edited while original catalog acquisition is awaited.
+            guard library?.id == libraryID, !inserted, !hasDraft,
+                  self.workspace === workspace, self.note === note, workspace.note === note,
+                  current.contains(where: { $0 == item }),
+                  NotebookMiniAppsHost.supportsNativeDocumentItem(item) else {
+                throw NotebookWorkspaceEditError.staleSelection
+            }
+            // Revalidate application admission after the await. This does not
+            // grant insertion; the captured native binding below still owns it.
+            _ = try host.nativeServices()
+            let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
+            let defaultTitle = String(localized: "Mini App", bundle: .module)
+            let selectedTitle = name.isEmpty || name == defaultTitle
+                ? item.descriptor.name.resolved(locale: Locale.current) : name
+            let content = try NotebookEmbeddedContent(
+                documentID: document.identity.conversationID,
+                appID: item.id.rawValue, title: selectedTitle, fallbackSummary: "",
+                payload: NotebookTextStudioInstanceAccess.initialPayload(),
+                payloadFormat: .textStudioState)
+            try insert(content, in: workspace)
+            try await workspace.flushEmbeddedContent()
+            showsSaveError = false
+        } catch {
+            showsSaveError = true
+            // An applied native insertion belongs to the existing note draft.
+            // Return to its original retry/recovery controls without reinsertion.
+            if inserted, library?.id == libraryID { library = nil }
+            throw error
+        }
+    }
+    #endif
+
+    private func insert(_ content: NotebookEmbeddedContent, in workspace: Workspace) throws {
+        try binding.validate()
+        guard !inserted, self.workspace === workspace, let note, workspace.note === note else {
+            throw NotebookWorkspaceEditError.staleSelection
+        }
+        _ = try workspace.editor.insertEmbeddedContent(content)
+        inserted = true
+        actions.invalidate()
+        binding.invalidate()
+    }
+
     func save() async -> Bool {
         guard !isSaving else { return false }
         isSaving = true
@@ -331,10 +474,7 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
                 let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
                 let content = try NotebookInlineMiniApps.content(document: document,
                     title: name.isEmpty ? String(localized: "Mini App", bundle: .module) : name)
-                _ = try workspace.editor.insertEmbeddedContent(content)
-                inserted = true
-                actions.invalidate()
-                binding.invalidate()
+                try insert(content, in: workspace)
             }
             // This awaits the original renderer frontier and native coordinated
             // write; a staged change alone does not dismiss the authoring sheet.
@@ -369,11 +509,25 @@ private struct NotebookMiniAppComposerView: View {
     @Bindable var composer: NotebookMiniAppComposer
     let close: @MainActor () -> Void
     @State private var confirmsDiscard = false
+    #if canImport(UIKit)
+    @State private var showsLibraryError = false
+    #endif
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    #if canImport(UIKit)
+                    if composer.hasNativeLibrary {
+                        Button(String(localized: "Choose Mini App", bundle: .module), systemImage: "square.grid.2x2") {
+                            do { try composer.openNativeLibrary(onInserted: close) }
+                            catch { showsLibraryError = true }
+                        }
+                        .buttonStyle(.bordered)
+                        .disabled(composer.hasDraft)
+                        .accessibilityIdentifier("notebook-miniapp-choose-library")
+                    }
+                    #endif
                     TextField(String(localized: "Title", bundle: .module), text: $composer.title)
                         .font(.title2)
                         .accessibilityIdentifier("notebook-miniapp-title")
@@ -426,6 +580,24 @@ private struct NotebookMiniAppComposerView: View {
         }
         .frame(minWidth: 320, idealWidth: 640, minHeight: 440, idealHeight: 680)
         .interactiveDismissDisabled(true)
+        #if canImport(UIKit)
+        .sheet(item: composer.libraryBinding()) { library in
+            library.view
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(String(localized: "Back", bundle: .module)) { composer.closeLibrary(library) }
+                            .disabled(composer.isSaving)
+                            .accessibilityIdentifier("notebook-miniapp-library-back")
+                    }
+                }
+                .interactiveDismissDisabled(composer.isSaving)
+        }
+        .alert(String(localized: "Mini App Unavailable", bundle: .module), isPresented: $showsLibraryError) {
+            Button(String(localized: "OK", bundle: .module), role: .cancel) {}
+        } message: {
+            Text(String(localized: "Open an editable note and try again.", bundle: .module))
+        }
+        #endif
         .confirmationDialog(String(localized: "Discard this mini app?", bundle: .module), isPresented: $confirmsDiscard) {
             Button(String(localized: "Discard", bundle: .module), role: .destructive) {
                 if composer.discard() { close() }
