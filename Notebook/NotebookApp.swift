@@ -7,8 +7,22 @@ import SwiftUI
 
 @main
 struct NotebookApp: App {
-    @State private var miniApps = NotebookMiniAppsHost(
-        makeActionHandler: NotebookMiniAppsHost.webLinkActions(in: Workspace.shared))
+    @State private var miniApps: NotebookMiniAppsHost = {
+        let actions = NotebookMiniAppsHost.webLinkActions(in: Workspace.shared)
+        #if canImport(AI_Hanlin) && canImport(UIKit)
+        let application = NotebookHanlinApplication.shared
+        return NotebookMiniAppsHost(
+            makeActionHandler: actions,
+            makeNativeServices: { try application.nativeMiniAppsServices() },
+            makeNativeLibrary: { onSelect in
+                try application.nativeMiniAppsLibrary(
+                    catalogFilter: NotebookMiniAppsHost.supportsNativeDocumentItem,
+                    onSelect: onSelect)
+            })
+        #else
+        return NotebookMiniAppsHost(makeActionHandler: actions)
+        #endif
+    }()
     @State private var torah: NotebookWorkspaceTorahHost
     @State private var hanlin = NotebookHanlinApplication.shared
     #if os(macOS)
