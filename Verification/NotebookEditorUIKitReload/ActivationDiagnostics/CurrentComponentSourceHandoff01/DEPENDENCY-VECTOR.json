@@ -1,0 +1,72 @@
+{
+  "corePackageLockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+  "corePins": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+      "state": {
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "version": "1.0.4"
+      }
+    },
+    {
+      "identity": "elk-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/elk-swift",
+      "state": {
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "version": "1.0.2"
+      }
+    },
+    {
+      "identity": "swiftmath",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/mgriebling/SwiftMath",
+      "state": {
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "version": "1.7.3"
+      }
+    },
+    {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup.git",
+      "state": {
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "version": "2.14.4"
+      }
+    }
+  ],
+  "localPackages": [
+    "Packages/NotesSyncKit"
+  ],
+  "localProductDependencies": [
+    "NotesSyncKit",
+    "NotesRichImport",
+    "NotebookCapture"
+  ],
+  "NotesSyncKitInputsUnchanged": true,
+  "udPackageSHA256": "c8e5c943bb73bf050802186359a500a44b4122de09add519ce9b6dab233f76f2",
+  "udLockSHA256": "9c7c3173fdb7194eb5cb65671bb9aed9943d0dabcbea6f13fa432e9fe8202602",
+  "udProviderGitlink": "160000 commit b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599\tVendor/UnifiedDocuments",
+  "udSourceRootSelection": {
+    "explicitEnvironment": "NOTEBOOK_UNIFIED_DOCUMENTS_ROOT",
+    "default": "../../Vendor/UnifiedDocuments",
+    "requiredOriginalModules": [
+      "Modules/UnifiedDocumentsSDK",
+      "Modules/PinkhaAnyEngine",
+      "Modules/PinkhaAnyHost"
+    ],
+    "currentOwnerAcknowledgement": null,
+    "sharedWritesEnabled": false
+  },
+  "acceptedNative21Provider": {
+    "commit": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+    "version": "0.1.6",
+    "scope": "Historical exact native21 graph only. Current routing and later provider graphs require separate original qualification."
+  },
+  "udProviderSubmoduleSection": "[submodule \"UnifiedDocuments\"]\n\tpath = Vendor/UnifiedDocuments\n\turl = https://github.com/davidpovarsky/anytype-swift.git",
+  "udProviderSourceURL": "https://github.com/davidpovarsky/anytype-swift.git",
+  "qualification": "The provider Git object is a dependency vector, not an installation, current owner acknowledgement or shared-writer grant. Hanlin source5eed is SDK-side and is not a selected Notebook integration target."
+}

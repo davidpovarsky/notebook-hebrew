@@ -1,0 +1,693 @@
+{
+  "schema": "notebook-sdk-minimal-source-vector/1",
+  "at": "2026-12-12T00:46:15.328503+00:00",
+  "integrationTarget": null,
+  "integrationTargetStatus": "NOT_YET_SELECTED",
+  "frozenP2Release": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "frozenReleaseUnmodified": true,
+  "provenBase": "b6469d3937d213eafa5618fd9180812e746b6ccc",
+  "acceptedComponentSource": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+  "scope": [
+    "Packages/NotebookKit",
+    "Packages/NotesSyncKit"
+  ],
+  "orderedSourceCommits": [
+    "a9123dc1e41cc1429c2976aa7429b8d75c6f5692",
+    "5169c4496e867a2b3910012620d0ed1bc9440f77",
+    "2a3ad789e022124a1b7ff75d588f42dbda95638d"
+  ],
+  "steps": [
+    {
+      "commit": "a9123dc1e41cc1429c2976aa7429b8d75c6f5692",
+      "originalParent": "b6469d3937d213eafa5618fd9180812e746b6ccc",
+      "sourcePathCount": 49,
+      "scopedPatchSHA256": "9d36012bf87e7df657ec5b56ffb0144593fec1c5413ffb5bf186c22ab5ec0116",
+      "preimagesAllExactAgainstPrecedingVector": true,
+      "paths": [
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "52563277eae0f96112367a2628c69a27e3b5adf5"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "0961b86b0185c60b43ab84b3c5bced6251e04778"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Editing.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "b3e30995c6bbb434d5b67b1300dae3a03a9cf9ec"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "0fb53ce4d0b07698dd799061f1d2db13148c6dae"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "fbb317cb0cce41c1d6e9279a37dde31401053b44"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+NativeUndo.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "6065da1db53f6baaa8547e47c30f9bf7869cdac4"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Reading.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "466ae9e1f98fa7de5569fee0f039e4f21d4130a6"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "45be1334e2bbfea04bb6415f761c667c0a49db2c"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+UIKit.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "a69d018cbeac87d41be0e21fd81c65b1e8ac1e5b"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "0476de11797678460d7ff5207e4e16e09a2014b9"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "0f789b6538011f695029545e0192395a333996ac"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "d602992e82bd5b8e59aaff08147bd59419631ec0"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorObject.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "d38c474bc4f989f6d15f88b5e5748b4b2c39d6c8"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "a241c7319b2e8012e1163604e64fac8aef3f150a"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorUndo+UIKit.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "21c0a4724cf5506c63fe0ef151753eeb1298fbd1"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "dd664293293691a196669379cd889511139457d6"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/FormatCommand.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "4a178df1c618762508b0598620637a3d012bff37"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "8361f6d2784e9c8a3e6d76784a0968fdb0a4ff07"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "4d3a55259ddb2252d4d89c3cfdba8592789775fd"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "bd6ffc61a47aeca99e848f936e5838629fd43b62"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView+UIKit.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "75d3780c84a2c2253ae7f36c79d9a930760afb17"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "00a2a1a42370518b81fa6755f646c8e98dec5231"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "2542dc47fe2e37f06f4df6231ecd6f9119f5afc9"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "7fe96144aa56ebc8f1b83516bc346193f6f69031"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NoteAccessibility+UIKit.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "2339666b70f6d314b7a900fa93f70383be39a2ec"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "4d6b26f0dc2cca916ad3fba2785001c097516f73"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent+Duplicate.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "e9c681c26eed221eddc202b2062131ac7c525d4a"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "082232314b5bc77c7d013cd5784686533c31754d"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookLayoutManager.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "d1e55b10ace8cdda39eb0dbc8b371fd8a71882fa"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "0ba81ae2e4180ba7ee8723a1b6e0346f5df1c9d8"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/EditorController+Embedding.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "e8f05677c31c8579bc2e5eec95fb41ee0a92d5bb"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorCheckpoint.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "8ed9a59078e0ac5699e94ddd03d467026d5099d3"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "f9b7423f06f2ee04e0b93e1beb61445f8ee66dab"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraftExport.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "83dcf0e0da8614eefeee224e48fa1c336a56be09"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "a254387984b1123b527ee089aa96dfb2a30ddc47"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "272fc9343a5f9ebf666817737d14bcb805977f4c"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "8e484770d8799ada22065adfe648e4e197a0a1c2"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "7ec48e00af43a74c64d7b712419de30eeb8f6d99"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Files/FileOperations.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "87ba5a3f9e666f61e342564275f71de3cf46e025"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "a265e1d9aca9d675ccdc54017271eef4abbfd484"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "34095112fb18733eed4a5f06f8bbf42a3759123f"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "3c00b6bceaeb871b340b009a178ac09bb0389c3f"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/FileWindow.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "a28b822670285a810dc1e00c78bf5e7bf685124c"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "a506230955ba829f270cf2b4337dfa4764a7ff51"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/MainView.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "c144fc7248818dbf56480c09980e48c4fd43afa1"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "b61ff388bb5ef53df950782a886d013f18b98a94"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "a8981158790139a7c6e52b082fa244ef99d2a266"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "637685165e145c045e6f3cebc59e15aac75e31c4"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookWorkspaceExtension.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "1d724028680574600f12f0524e0279b753bdffe2"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "32d8fe99b25b0ee5070ce5a3c28711b34b87ec8b"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "04f8366324af856026fb66e29e66e1c5db291df6"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "a960bad72c339d70abc14d59affbc889d267a1b4"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Undo.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "8c7f279ca350dde01d0dac0f419d55e78fb18c04"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "06a39bd50b9adc57434da5a02743a39dcdd69718"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Versions.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "91901b5c29d6934a711de5e37083c2a9a9a5b02e"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "07a31c8c699aafd53875beaa35c88401dbc8fb99"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "7d87da4de494f3ae73aabf7efbb3343972f2ef3d"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "9ad7846b4568ee4c15ccc0d1ccee69f6207cb36b"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/DocumentScreen.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "9da893fe871494b10f9899537c53c78d343a19ed"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "d6aa4aa0365f3046bf6d4165c45313321a97565e"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/FileUndoFocus.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "4903fcef75ab9b3c59f26d6d4a71ec57abc22eeb"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "32263f05b4f9bb9ce22e55fef875f291769fde85"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/TouchScene.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "1996c72c0093b4cfac72ff95f8758957e86bdf9d"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "526c17088d5d819ddb2fb77319c866bbd190f84d"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "41926ddc3d49bd998c43c11ed56b7c8fca04bd55"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKCheckpointTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "8ba0202d11a7d509f473e866d6a03cda8756658a"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKDraftLifecycleTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "79cfd8a634781b672cc0ee7f55da7dab7694edab"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKHostIdentityTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "d54b1961625ce384457a54ada8a10691d67edcf7"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "8bc5cffc6e89d781067ee8d335a5ae37c3908aef"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "adf737a05e5c6d3488112167a5283b5c188ed94c"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentDuplicateTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "0430ca1bb0cfaa616398c28f364ab5a8d11d9233"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentLifecycleTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "cc91f3d33832b546a2279c02806dcb29b7afeb13"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentPendingInputTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "1f4b03aadd8af03c8160efd4ce22a8c7f4e9f365"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "dcbfa46ae6a180d5ee09779f0c0ff22d21620353"
+          }
+        }
+      ]
+    },
+    {
+      "commit": "5169c4496e867a2b3910012620d0ed1bc9440f77",
+      "originalParent": "d05dee0927c1aad56a152f84bc54c4be0be3e16b",
+      "sourcePathCount": 2,
+      "scopedPatchSHA256": "59a691e053252227ef5a6ec67807484f695f75208ba0675442a69723648a1bee",
+      "preimagesAllExactAgainstPrecedingVector": true,
+      "paths": [
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "fbb317cb0cce41c1d6e9279a37dde31401053b44"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "9c34069d9fc5b4bfb3b1dbf37158915ecce9fc0d"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+          "preimage": null,
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "f254b241a84f7a5993c5342d005937f17f2703aa"
+          }
+        }
+      ]
+    },
+    {
+      "commit": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+      "originalParent": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+      "sourcePathCount": 4,
+      "scopedPatchSHA256": "e3dee9b81eb9c7a3a096b19f17ba42518c49344b024187b918b5985845d1461c",
+      "preimagesAllExactAgainstPrecedingVector": true,
+      "paths": [
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "d602992e82bd5b8e59aaff08147bd59419631ec0"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "fc2d15bdd9aa3426926fdb429954177dc4ee839c"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "a254387984b1123b527ee089aa96dfb2a30ddc47"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "0befd8915891038cccfbf4996b8840d5e68a4c90"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "8e484770d8799ada22065adfe648e4e197a0a1c2"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "85ad069dfb420cdc5ca9d1b9ed16307bd3ed2b0c"
+          }
+        },
+        {
+          "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+          "preimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "8bc5cffc6e89d781067ee8d335a5ae37c3908aef"
+          },
+          "postimage": {
+            "mode": "100644",
+            "kind": "blob",
+            "blob": "cdaf5b80cdca866a5c55727a437b5ddc1eb0cfe9"
+          }
+        }
+      ]
+    }
+  ],
+  "finalSourceTreeEqualsAcceptedComponentWithinScope": true,
+  "entryCount": 420,
+  "changedPathsFromBase": 50,
+  "unchangedDependencyInputs": [
+    {
+      "path": "Packages/NotebookKit/Package.swift",
+      "sha256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+      "bytes": 2885,
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Packages/NotebookKit/Package.resolved",
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "bytes": 1203,
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Packages/NotesSyncKit/Package.swift",
+      "sha256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483",
+      "bytes": 940,
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Packages/NotesSyncKit/Package.resolved",
+      "sha256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+      "bytes": 387,
+      "unchangedFromBase": true
+    }
+  ],
+  "method": "Read-only Git tree/object preimage comparison in memory; no branch, index, worktree, target composition or execution was created. This is not a preimage claim for frozen57f8 or any future integration target."
+}

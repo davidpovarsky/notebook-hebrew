@@ -1,0 +1,500 @@
+{
+  "schema": "notebook-sdk-component-acceptance-handoff/1",
+  "at": "2026-12-12T00:48:20.286783+00:00",
+  "integrationTarget": null,
+  "frozenReleaseUnmodified": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "componentSource": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+  "historicalLedger": {
+    "commit": "310eccf2239e329166dbd478e11e4758565a3b37",
+    "path": "Documentation/Validation/Editor-Acceptance-20261211/COHORTS.json",
+    "sha256": "a5a02be050989a3e1a23e4037c36e374211f81a20998aecfbf5357d43f1b5b42",
+    "copiedFile": "ORIGINAL-COHORTS.json"
+  },
+  "historicalCohorts": [
+    {
+      "id": "native21",
+      "source": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6",
+      "expected": 21,
+      "passedOnce": 21,
+      "failed": 0,
+      "skipped": 0,
+      "identitiesAlreadyCounted": [],
+      "newIdentityCount": 21,
+      "rawOutcome": "FAIL",
+      "rawResultSHA256": "a10d90e277ba5435df72b8a5b3760b28720a44bdf166e7b380e8ad9354de6b68",
+      "qualification": "Actual21 native cases PASS and nativecommand exit0. Raw wrapper FAIL preserved; overbroad diagnostic text classifier matched AppKit naturallanguaged warning. Original reconciliation51cd accepted; no test rerun.",
+      "qualificationSHA256": "51cd994ad4018d4d3516f5f61a1a1b40b9cc9db342b2b226b721295eb8754bf7",
+      "logSHA256": "035661d6c50b954dfae089ec0522c01c095c2921b67453d46996a62bedee499b",
+      "physicalClosureSHA256": null,
+      "evidenceCommit": null,
+      "testIdentities": [
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testAsciiDocRemainsExactSourceAndReadOnlyPolicySurvivesCreation",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testColdStartKeepsOriginalPendingDraftReadOnlyAndRecoversSameQueueIdentity",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testCreationKeepsRequestLogicalIDAndRegistersActualCreatedBlock",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testDefinitiveCASConflictReleasesOperationWithoutChangingBaseline",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testExplicitBlockUsesOriginalOpaqueArchiveAndNarrowNativeEdit",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testHistoricalCommitAndAdvancedReadResolveBothAdapterAndOriginalEditorAtomically",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testHostRegistrationFailureRetriesIdenticalNativeCreationIdentity",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testLogicalScopeMismatchAndReadFailureKeepExistingCapture",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testLostAcknowledgementReconcilesExactOriginalOperationWithoutSecondApply",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testMalformedWeakOrUnrelatedReceiptsNeverAdoptNewBaseline",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testMissingReconciliationNeverRedispatchesOrReplacesPendingDocument",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testReservedCreationIdentityIsRefusedBeforeDispatchAndRetainedOnRetry",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testUnknownOrUnselectedDocumentIsViewableAndCannotBeFlattened",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testUnsupportedCreationMetadataAndTitleEditRefuseBeforeDispatch",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testAsyncPreparationRetainsAdmissionAndCancellationDoesNotDispatch",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testCancellationKeepsInflightSaveOwnedUntilReturnAndReconcilesSameID",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testCancelledCallerDoesNotEnterANewBorrow",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testEverySDKAndRegistryEntryReentersTheOriginalOperationProvider",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testRevocationAfterReturnedWriteReceiptRetainsPendingAndDoesNotPublishSave",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testRevocationDuringReadCannotPublishALateCapture",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testRevocationDuringRegistryAwaitKeepsOriginalCreationAndReceipt"
+      ],
+      "retaggedAsRunOnCurrentSource": false,
+      "rawOutcomeRetainedVerbatim": true,
+      "identitiesNotPreviouslyCounted": [
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testAsciiDocRemainsExactSourceAndReadOnlyPolicySurvivesCreation",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testColdStartKeepsOriginalPendingDraftReadOnlyAndRecoversSameQueueIdentity",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testCreationKeepsRequestLogicalIDAndRegistersActualCreatedBlock",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testDefinitiveCASConflictReleasesOperationWithoutChangingBaseline",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testExplicitBlockUsesOriginalOpaqueArchiveAndNarrowNativeEdit",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testHistoricalCommitAndAdvancedReadResolveBothAdapterAndOriginalEditorAtomically",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testHostRegistrationFailureRetriesIdenticalNativeCreationIdentity",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testLogicalScopeMismatchAndReadFailureKeepExistingCapture",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testLostAcknowledgementReconcilesExactOriginalOperationWithoutSecondApply",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testMalformedWeakOrUnrelatedReceiptsNeverAdoptNewBaseline",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testMissingReconciliationNeverRedispatchesOrReplacesPendingDocument",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testReservedCreationIdentityIsRefusedBeforeDispatchAndRetainedOnRetry",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testUnknownOrUnselectedDocumentIsViewableAndCannotBeFlattened",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedEditorStorageTests/testUnsupportedCreationMetadataAndTitleEditRefuseBeforeDispatch",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testAsyncPreparationRetainsAdmissionAndCancellationDoesNotDispatch",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testCancellationKeepsInflightSaveOwnedUntilReturnAndReconcilesSameID",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testCancelledCallerDoesNotEnterANewBorrow",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testEverySDKAndRegistryEntryReentersTheOriginalOperationProvider",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testRevocationAfterReturnedWriteReceiptRetainsPendingAndDoesNotPublishSave",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testRevocationDuringReadCannotPublishALateCapture",
+        "NotebookUnifiedDocumentsTests.NotebookUnifiedScopedOperationTests/testRevocationDuringRegistryAwaitKeepsOriginalCreationAndReceipt"
+      ]
+    },
+    {
+      "id": "native31",
+      "source": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+      "expected": 31,
+      "passedOnce": 31,
+      "failed": 0,
+      "skipped": 0,
+      "identitiesAlreadyCounted": [],
+      "newIdentityCount": 31,
+      "rawOutcome": "PASSED",
+      "rawResultSHA256": "660ed517401ba13e8efd96a27ad11d8e8e3564d63d04957d560f80e61c56db01",
+      "qualification": null,
+      "qualificationSHA256": null,
+      "logSHA256": "98b2e85866066a9ebda6acbdaeb2c5afcb1368c480456cc2db971b5543853bb6",
+      "physicalClosureSHA256": null,
+      "evidenceCommit": "9aea6724fd9a0a1255db843fd5e946f06174451b",
+      "testIdentities": [
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testDocumentChangedRevocationSuppressesFollowingSavedEvent",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateDraftCreationPreservesNewerDraftAndRecoveryCapture",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateLegacyCreationRetainsItsRequestWithoutInstallingContent",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateLoadDoesNotReplaceOriginalDraftAfterRevocation",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateSaveRetainsOriginalOperationAndDurableRecovery",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testRetirementDuringTypedRefusalDoesNotDiscardPendingInput",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testRevocationFreezesOriginalEditorAndFencesHostEntrypoints",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testSynchronousDraftCallbackCanRevokeBeforeProviderDispatch",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping",
+        "NotebookKitTests.EditorSDKTests/testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes",
+        "NotebookKitTests.EditorSDKTests/testCancelledLoadRetainsCurrentDocument",
+        "NotebookKitTests.EditorSDKTests/testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact",
+        "NotebookKitTests.EditorSDKTests/testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice",
+        "NotebookKitTests.EditorSDKTests/testConflictRefusalPreservesDraftAndPermitsExplicitReload",
+        "NotebookKitTests.EditorSDKTests/testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused",
+        "NotebookKitTests.EditorSDKTests/testDirtySwitchAndBusyLifecycleAreRejected",
+        "NotebookKitTests.EditorSDKTests/testFailedReplacementLoadRetainsUnsavedDraft",
+        "NotebookKitTests.EditorSDKTests/testInvalidAcknowledgementCannotReplaceDocumentIdentity",
+        "NotebookKitTests.EditorSDKTests/testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard",
+        "NotebookKitTests.EditorSDKTests/testNativeProjectionPreservesOpaqueDataAndUnknownSource",
+        "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity",
+        "NotebookKitTests.EditorSDKTests/testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes",
+        "NotebookKitTests.EditorSDKTests/testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor",
+        "NotebookKitTests.EditorSDKTests/testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits",
+        "NotebookKitTests.EditorSDKTests/testSelectionEventsAndCancellationKeepSourceCoordinates",
+        "NotebookKitTests.EditorSDKTests/testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision"
+      ],
+      "retaggedAsRunOnCurrentSource": false,
+      "rawOutcomeRetainedVerbatim": true,
+      "identitiesNotPreviouslyCounted": [
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testDocumentChangedRevocationSuppressesFollowingSavedEvent",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateDraftCreationPreservesNewerDraftAndRecoveryCapture",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateLegacyCreationRetainsItsRequestWithoutInstallingContent",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateLoadDoesNotReplaceOriginalDraftAfterRevocation",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateSaveRetainsOriginalOperationAndDurableRecovery",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testRetirementDuringTypedRefusalDoesNotDiscardPendingInput",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testRevocationFreezesOriginalEditorAndFencesHostEntrypoints",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testSynchronousDraftCallbackCanRevokeBeforeProviderDispatch",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping",
+        "NotebookKitTests.EditorSDKTests/testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes",
+        "NotebookKitTests.EditorSDKTests/testCancelledLoadRetainsCurrentDocument",
+        "NotebookKitTests.EditorSDKTests/testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact",
+        "NotebookKitTests.EditorSDKTests/testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice",
+        "NotebookKitTests.EditorSDKTests/testConflictRefusalPreservesDraftAndPermitsExplicitReload",
+        "NotebookKitTests.EditorSDKTests/testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused",
+        "NotebookKitTests.EditorSDKTests/testDirtySwitchAndBusyLifecycleAreRejected",
+        "NotebookKitTests.EditorSDKTests/testFailedReplacementLoadRetainsUnsavedDraft",
+        "NotebookKitTests.EditorSDKTests/testInvalidAcknowledgementCannotReplaceDocumentIdentity",
+        "NotebookKitTests.EditorSDKTests/testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard",
+        "NotebookKitTests.EditorSDKTests/testNativeProjectionPreservesOpaqueDataAndUnknownSource",
+        "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity",
+        "NotebookKitTests.EditorSDKTests/testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes",
+        "NotebookKitTests.EditorSDKTests/testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor",
+        "NotebookKitTests.EditorSDKTests/testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits",
+        "NotebookKitTests.EditorSDKTests/testSelectionEventsAndCancellationKeepSourceCoordinates",
+        "NotebookKitTests.EditorSDKTests/testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision"
+      ]
+    },
+    {
+      "id": "native7",
+      "source": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+      "expected": 7,
+      "passedOnce": 7,
+      "failed": 0,
+      "skipped": 0,
+      "identitiesAlreadyCounted": [
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping",
+        "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity"
+      ],
+      "newIdentityCount": 5,
+      "rawOutcome": "PASSED",
+      "rawResultSHA256": "668643df75ab307349d1ee83b56ff77e4d912747cc41cb62bd43e3b2770be517",
+      "qualification": null,
+      "qualificationSHA256": null,
+      "logSHA256": "8b41258f35e5b9f9fe001a1d4533e854bf28a5ef659049c94b2c8530d7f286b0",
+      "physicalClosureSHA256": null,
+      "evidenceCommit": "cfd8f388230753ca4a1244f2bc161f4bd97146af",
+      "testIdentities": [
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testReplacementSessionWithSameLogicalIdentityCannotInheritActivation",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testRetiringOneSessionLeavesTheOtherOriginalInstanceMounted",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testReturningToFormerProjectionRequiresExplicitActivationAgain",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testSynchronousActivationCallbackRetirementNeverMountsContent",
+        "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity"
+      ],
+      "retaggedAsRunOnCurrentSource": false,
+      "rawOutcomeRetainedVerbatim": true,
+      "identitiesNotPreviouslyCounted": [
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testReplacementSessionWithSameLogicalIdentityCannotInheritActivation",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testRetiringOneSessionLeavesTheOtherOriginalInstanceMounted",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testReturningToFormerProjectionRequiresExplicitActivationAgain",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testSynchronousActivationCallbackRetirementNeverMountsContent"
+      ]
+    },
+    {
+      "id": "native24",
+      "source": "aaedca7efa0bf908dd0b9de62a10316e9d863ba5",
+      "expected": 24,
+      "passedOnce": 24,
+      "failed": 0,
+      "skipped": 0,
+      "identitiesAlreadyCounted": [
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateSaveRetainsOriginalOperationAndDurableRecovery",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testRevocationFreezesOriginalEditorAndFencesHostEntrypoints",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo",
+        "NotebookKitTests.EditorSDKTests/testNativeProjectionPreservesOpaqueDataAndUnknownSource",
+        "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity",
+        "NotebookKitTests.EditorSDKTests/testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes",
+        "NotebookKitTests.EditorSDKTests/testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor"
+      ],
+      "newIdentityCount": 16,
+      "rawOutcome": "PASSED",
+      "rawResultSHA256": "08fa8fba3ebe575e67fa465fb97f734bbefa508c12595aa4a9e5ca615a04ba06",
+      "qualification": null,
+      "qualificationSHA256": null,
+      "logSHA256": "7e298e6a3a22e3949516727d908e995812cbadce0af7620e1ba450c22213f684",
+      "physicalClosureSHA256": null,
+      "evidenceCommit": "3ae2de1a0897cd135b5305a507310f2fcf93d22f",
+      "testIdentities": [
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateSaveRetainsOriginalOperationAndDurableRecovery",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testRevocationFreezesOriginalEditorAndFencesHostEntrypoints",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTargetLoadReleasesOnlyItsReservationAndKeepsOriginalCapture",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCanonicalUnicodeProviderIdentityIsComparedByteExactly",
+        "NotebookKitTests.EditorSDKCheckpointTests/testChangedProviderContextRefusesBeforeRetainingOrRetiring",
+        "NotebookKitTests.EditorSDKCheckpointTests/testChangedRetainedTargetInvalidatesReceiptWithoutRetiringSource",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement",
+        "NotebookKitTests.EditorSDKCheckpointTests/testForeignSessionAndReadOnlyTargetCannotConsumeCheckpoint",
+        "NotebookKitTests.EditorSDKCheckpointTests/testNativeReloadSelectionAndConfigurationInvalidateCheckpointEvenAfterReturn",
+        "NotebookKitTests.EditorSDKCheckpointTests/testOnlyOneOriginalTargetMayRetainEachCapture",
+        "NotebookKitTests.EditorSDKCheckpointTests/testOriginalMarkedInputAndExternalRendererCannotBeAssumedDrained",
+        "NotebookKitTests.EditorSDKCheckpointTests/testPreparedCheckpointFencesOriginalCommandsWritesAndCallbacks",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSourceCancellationDuringLoadDoesNotReplaceItsLaterEdit",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSourceRevocationDuringTargetLoadRetainsOutgoingDraftAndEmptyTarget",
+        "NotebookKitTests.EditorSDKCheckpointTests/testTargetRevocationDuringLoadCannotPublishTheCheckpoint",
+        "NotebookKitTests.EditorSDKCheckpointTests/testUnknownSaveAndCreationRetainTheirOriginalOperationsAndRefuseTransfer",
+        "NotebookKitTests.EditorSDKCheckpointTests/testUnsavedReservationMovesWithoutCreatingUntilExplicitFirstSave",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo",
+        "NotebookKitTests.EditorSDKTests/testNativeProjectionPreservesOpaqueDataAndUnknownSource",
+        "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity",
+        "NotebookKitTests.EditorSDKTests/testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes",
+        "NotebookKitTests.EditorSDKTests/testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor"
+      ],
+      "retaggedAsRunOnCurrentSource": false,
+      "rawOutcomeRetainedVerbatim": true,
+      "identitiesNotPreviouslyCounted": [
+        "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTargetLoadReleasesOnlyItsReservationAndKeepsOriginalCapture",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCanonicalUnicodeProviderIdentityIsComparedByteExactly",
+        "NotebookKitTests.EditorSDKCheckpointTests/testChangedProviderContextRefusesBeforeRetainingOrRetiring",
+        "NotebookKitTests.EditorSDKCheckpointTests/testChangedRetainedTargetInvalidatesReceiptWithoutRetiringSource",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement",
+        "NotebookKitTests.EditorSDKCheckpointTests/testForeignSessionAndReadOnlyTargetCannotConsumeCheckpoint",
+        "NotebookKitTests.EditorSDKCheckpointTests/testNativeReloadSelectionAndConfigurationInvalidateCheckpointEvenAfterReturn",
+        "NotebookKitTests.EditorSDKCheckpointTests/testOnlyOneOriginalTargetMayRetainEachCapture",
+        "NotebookKitTests.EditorSDKCheckpointTests/testOriginalMarkedInputAndExternalRendererCannotBeAssumedDrained",
+        "NotebookKitTests.EditorSDKCheckpointTests/testPreparedCheckpointFencesOriginalCommandsWritesAndCallbacks",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSourceCancellationDuringLoadDoesNotReplaceItsLaterEdit",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSourceRevocationDuringTargetLoadRetainsOutgoingDraftAndEmptyTarget",
+        "NotebookKitTests.EditorSDKCheckpointTests/testTargetRevocationDuringLoadCannotPublishTheCheckpoint",
+        "NotebookKitTests.EditorSDKCheckpointTests/testUnknownSaveAndCreationRetainTheirOriginalOperationsAndRefuseTransfer",
+        "NotebookKitTests.EditorSDKCheckpointTests/testUnsavedReservationMovesWithoutCreatingUntilExplicitFirstSave"
+      ]
+    },
+    {
+      "id": "native10",
+      "source": "e268a938424ad64960ef159407f1ddba854a2a58",
+      "expected": 10,
+      "passedOnce": 10,
+      "failed": 0,
+      "skipped": 0,
+      "identitiesAlreadyCounted": [
+        "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo",
+        "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity"
+      ],
+      "newIdentityCount": 6,
+      "rawOutcome": "FAILED",
+      "rawResultSHA256": "c3b508b3830c4e4eaad823abaf6d01463c8737448a61ca3219b133b888dd08a4",
+      "qualification": "Actual10 cases PASS; raw FAILED final Git metadata postcheck retained. Exact1019dependencyfiles/modes/pins and436source recovered with4 own stale-alternate metadata repairs only; no code/pin changes or native rerun.",
+      "qualificationSHA256": "3fc883b18f3f74bc6d3321510449cefd7d03bccaf50bfc9e2dfaed73fe2cbb2d",
+      "logSHA256": "8b2fd8b8997e6b3a14573e31b6ee7fe1ac544864ad0b52bc75c9ba8d13ab8535",
+      "physicalClosureSHA256": null,
+      "evidenceCommit": "0b072137adeb8a84086be6bdcc3a9746985e40a6",
+      "testIdentities": [
+        "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testLegacyNativeEditorKeepsWindowUndoAuthority",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testMountedCheckpointTargetStartsFreshHistoryAndRetainsRetiredDraft",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testOpeningAnotherDocumentClearsOnlyCurrentSessionNativeHistory",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testOriginalTitleFieldEditorUsesTheCurrentSessionUndoOwner",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testReplacementAtSameSwiftUIPositionUsesNewOriginalController",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testReplacingOnePaneKeepsPeerAndWindowUndoWhileRetainedSessionCanReturn",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo",
+        "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity"
+      ],
+      "retaggedAsRunOnCurrentSource": false,
+      "rawOutcomeRetainedVerbatim": true,
+      "identitiesNotPreviouslyCounted": [
+        "NotebookKitTests.EditorSDKHostIdentityTests/testLegacyNativeEditorKeepsWindowUndoAuthority",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testMountedCheckpointTargetStartsFreshHistoryAndRetainsRetiredDraft",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testOpeningAnotherDocumentClearsOnlyCurrentSessionNativeHistory",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testOriginalTitleFieldEditorUsesTheCurrentSessionUndoOwner",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testReplacementAtSameSwiftUIPositionUsesNewOriginalController",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testReplacingOnePaneKeepsPeerAndWindowUndoWhileRetainedSessionCanReturn"
+      ]
+    },
+    {
+      "id": "UIKit2",
+      "source": "154bdf102ab878ee8d76ac4b405a958143fb06df",
+      "expected": 2,
+      "passedOnce": 2,
+      "failed": 0,
+      "skipped": 0,
+      "identitiesAlreadyCounted": [],
+      "newIdentityCount": 2,
+      "rawOutcome": "NATIVE2_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE",
+      "rawResultSHA256": "09268129cf111b45c0a3389c8fd867aae54084a339691d08b02f8700815f6121",
+      "qualification": "Raw RESULT was emitted before physical closure and keeps its pending wording. The later original physical closure082cf476 is separately retained; this is not a rerun or a relabelled RESULT.",
+      "qualificationSHA256": null,
+      "logSHA256": "048df157e7ad3871761fc593dd63841e8ce70fbd3453d6e3f2ad3cd270d372b1",
+      "physicalClosureSHA256": "082cf4769d1f46cbd370edd9c4d94df64dba1665cc66cd4a7e72619561ca022b",
+      "evidenceCommit": "35ef9ba08b208ad02d0df23a033997b30d486030",
+      "testIdentities": [
+        "NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests/testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+        "NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests/testSamePositionReplacementMountsNewOriginalUIKitEditor"
+      ],
+      "retaggedAsRunOnCurrentSource": false,
+      "rawOutcomeRetainedVerbatim": true,
+      "identitiesNotPreviouslyCounted": [
+        "NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests/testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+        "NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests/testSamePositionReplacementMountsNewOriginalUIKitEditor"
+      ]
+    }
+  ],
+  "laterComponents": [
+    {
+      "name": "AppKit-rich-export11",
+      "path": "/mnt/development/projects/evidence/notebook-native59-recovery-5d1c1ec6/reviews/RICH-DRAFT-EXPORT-ROOT-NATIVE-ACCEPTANCE.json",
+      "receiptSHA256": "a0b06a1176aaeba63e43d4103f7b880afe06b7f2c789ec9fee5d0b53798f658b",
+      "source": "a648f8ecbeb5cdd9b28bbc73d38b0bc742e95e60",
+      "copiedFile": "ORIGINAL-APPKIT-RICH11-ACCEPTANCE.json",
+      "sourceBoundOnly": true
+    },
+    {
+      "name": "UIKit-rich-export3",
+      "path": "/mnt/development/projects/notebook-editor-uikit-rich-export-5d1c1ec6/Documentation/Validation/UIKit-Rich3-20261211/Actual-20261211/ACCEPTANCE.json",
+      "receiptSHA256": "91e1f5504533a24ef1787bbfbcb2f64a0d588a8c08f3b9712f4b262f5254b69b",
+      "source": "49242d1e686dcbbac8c66f11ff94db9f5a34ece6",
+      "copiedFile": "ORIGINAL-UIKIT-RICH3-ACCEPTANCE.json",
+      "sourceBoundOnly": true
+    },
+    {
+      "name": "AppKit-reload5",
+      "path": "/mnt/development/projects/notebook-sdk-embedded-reload-5d1c1ec6/Verification/NotebookEditorSameDocumentReload/Native5/ACCEPTANCE.json",
+      "receiptSHA256": "c41170a069dd452bf4e8ab32297eb845e8052d907ad72842d76596aac99ce18e",
+      "source": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+      "copiedFile": "ORIGINAL-APPKIT-RELOAD5-ACCEPTANCE.json",
+      "sourceBoundOnly": true
+    }
+  ],
+  "counting": {
+    "historicalCohortsSelected": 95,
+    "historicalLedgerIdentityUnion": 81,
+    "qualification": "Historical identity union is bookkeeping only; no current aggregate/full-suite/runtime acceptance or platform transfer is inferred. New AppKit5 and later rich-export receipts are kept separately with source and exact selections.",
+    "newTestsExecutedForThisAudit": 0,
+    "historicalTestsRepeatedForThisAudit": 0
+  },
+  "adapterReuse": {
+    "acceptedSource": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6",
+    "currentSource": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+    "comparison": {
+      "adapterFiles": [
+        {
+          "path": "Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedClient.swift",
+          "equal": true,
+          "acceptedBlob": "90e45d51566cc55cc1f769431012e87c40d39799",
+          "currentBlob": "90e45d51566cc55cc1f769431012e87c40d39799"
+        },
+        {
+          "path": "Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedEditorStorage.swift",
+          "equal": true,
+          "acceptedBlob": "196ee77035018cfdc14cc497ddb192d71bdb698c",
+          "currentBlob": "196ee77035018cfdc14cc497ddb192d71bdb698c"
+        },
+        {
+          "path": "Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedOperationProvider.swift",
+          "equal": true,
+          "acceptedBlob": "17d67eed6dd88ed8135e36d7f1ccb457ebe3535b",
+          "currentBlob": "17d67eed6dd88ed8135e36d7f1ccb457ebe3535b"
+        },
+        {
+          "path": "Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/NotebookUnifiedEditorStorageTests.swift",
+          "equal": true,
+          "acceptedBlob": "4df03010abb2da733b2ea4d9cd67840aaad3c6fb",
+          "currentBlob": "4df03010abb2da733b2ea4d9cd67840aaad3c6fb"
+        },
+        {
+          "path": "Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/NotebookUnifiedScopedOperationTests.swift",
+          "equal": true,
+          "acceptedBlob": "70f55593be3572015081156da71fc8cb3614eabf",
+          "currentBlob": "70f55593be3572015081156da71fc8cb3614eabf"
+        },
+        {
+          "path": "Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/OriginalSDKFixtures.swift",
+          "equal": true,
+          "acceptedBlob": "dbd89b12fa4b140866b4df9f140a4adad7e063f4",
+          "currentBlob": "dbd89b12fa4b140866b4df9f140a4adad7e063f4"
+        },
+        {
+          "path": "Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/QueuedSDKFixture.swift",
+          "equal": true,
+          "acceptedBlob": "8fa8c7aa529b9a908ffade3bb83d8c7751a5904f",
+          "currentBlob": "8fa8c7aa529b9a908ffade3bb83d8c7751a5904f"
+        }
+      ],
+      "coreCount": 7,
+      "allCoreExact": true
+    },
+    "scope": "Seven original adapter production/fixture blobs are unchanged. This is a source-impact proof for retained native21 evidence, not a new execution or whole current product/provider-graph acceptance.",
+    "packageRoutingQualification": "The separate 0aec default Vendor path/package routing contribution does not retrospectively change the native21 producer graph."
+  },
+  "currentUIKit": {
+    "source": "d2ee3e5d2551456a9737f31f5397073d60a223e8",
+    "productionSource": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+    "fixtureSHA256": "f92e943c98b0448b3333d5aea4d089ea056f7999d6812209ba1c265910594df1",
+    "originalFixtureDeltaOrder": [
+      "8a06f60f4661a7a7842da5087b113ccfc517e667",
+      "b217c10a4acd15872ddae4498ef7e54b213fdf63",
+      "5e87016656bd9c9bd7e0825cd4ed1e0d576c3d1b",
+      "d2ee3e5d2551456a9737f31f5397073d60a223e8"
+    ],
+    "BFT03": {
+      "status": "PASS",
+      "result": "65bdec2ee237305ccb999a3338cd48c0b09382b9bfd8742fd635f734c96a1469",
+      "physical": "849eab8662457e3c0957f654b9479130db5aef7e7f854866508b27d6b2550df1",
+      "evidenceCommit": "f913c9c57b94342487172a29ecb08c1d2fc56c77"
+    },
+    "nativeStatus": "NOT_RUN_FOR_D2_SOURCE",
+    "earlierDiagnosticSourceStatus": "5e source1PASS3FAIL; original failure evidence retained. No acceptance inflation.",
+    "selected4": [
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping"
+    ],
+    "preservedOld5NotSelected": [
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSamePositionReplacementMountsNewOriginalUIKitEditor",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+    ]
+  },
+  "contractBoundary": {
+    "lastTaskVerifiedProviderSHA": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+    "version": "0.1.6",
+    "currentOwnerACK": null,
+    "sharedWritesEnabled": false,
+    "consumerCautions": [
+      "recoverQueuedEdit is an operation-specific recovery route that may mutate the queue, not a generic lookup API.",
+      "resolveCommittedSave publishes an already-retained committed acknowledgement; it is not a fabricated producer acknowledgement or new storage write."
+    ],
+    "openContractObligations": [
+      "Real shared owner/session composition and exact account, scope, document and projection identity.",
+      "Current producer ACL/capability and registration before native mount.",
+      "Durable committed acknowledgement, CAS/idempotent recovery, and owner-approved publication.",
+      "Synchronous revocation followed by correct cancellation/drain without owner self-wait.",
+      "Genuine foreign-editor retained-target validation and coordinated source retirement.",
+      "Cross-application shared-write activation and original real open/edit/reopen acceptance."
+    ]
+  },
+  "newTestsExecutedForThisHandoff": 0,
+  "separateEmbeddedClose11": {
+    "source": "b032809446cb046d011f75062256b1eb9068168a",
+    "currentReplaySource": "5169c4496e867a2b3910012620d0ed1bc9440f77",
+    "receiptSHA256": "f0a7217fe97e37f96787c3ad36fbc5456055305a829c6411c05cba637c244a48",
+    "copiedFile": "ORIGINAL-MINIAPP-CLOSE11-REUSE.json",
+    "scope": "Original NotebookKit/AppKit controlled renderer Expand/Return/Close ownership and durability transitions. This exact component acceptance is retained; current full product and Hanlin runtime acceptance are not inferred.",
+    "noAdditiveWholeProductCount": true
+  },
+  "sourceImpactProof": {
+    "path": "SOURCE-IMPACT.json",
+    "sha256": "cb20e3d969964f326743456e3ba38c1d1c9086eb418f7f16ee9963f2d742d890",
+    "scope": "All declared production objects/modes are unchanged between accepted2a3 component and currentd2 fixture. UIKit execution remains a separate platform gate."
+  },
+  "integrationTargetStatus": "NOT_YET_SELECTED",
+  "frozenReleaseHasNoTransferredAcceptance": true,
+  "hanlinSDKSourceIsNotebookIntegrationTarget": false
+}

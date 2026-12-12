@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T21:59:56.244396+00:00",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "status": "ORIGINAL_NATIVE11_ACCEPTANCE_RECONFIRMED_NO_RERUN",
+  "originalSource": "b032809446cb046d011f75062256b1eb9068168a",
+  "originalEvidenceCommit": "8f0c0d20f4fe6becb3b280ae11073f31c3248a0c",
+  "resultSHA256": "246a9eca7717bb06bc758dcd512b2c0c60c91e2e85c4cd55221878a26e4149ab",
+  "rawIndexSHA256": "51fd5b01f4f4f0738dddf7af6cb6c490bca9d0ce2861e579994844288e1d38bd",
+  "archiveSHA256": "72abaac9c2edd819bb45004db44c53e53f6e324279f9aa20caaca7f1ef56e1ef",
+  "physicalClosureSHA256": "9f95662b7aa74e38f3ac79479790abfdd52cc47e9384f9f62b32a1beacd63b6c",
+  "existingCurrentReuseReceipt": "/mnt/development/projects/evidence/notebook-miniapp-current-transition-5d1c1ec6/NATIVE11-EVIDENCE-REUSE.json",
+  "existingCurrentReuseSHA256": "a549f47b7473e5be8d7c0c2469777d3df85c6f869139d5a99053d3d4d9fbb244",
+  "allRawFiles23ByteHashModeExact": true,
+  "rawBytes": 403775,
+  "originalResult": {
+    "expected": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "eachOnce": true,
+    "endedAt": "2026-12-10T18:58:16.281999+00:00",
+    "physicalFullAt": "2026-12-10T19:00:03.357258+00:00"
+  },
+  "currentReplay": {
+    "worktree": "/mnt/development/projects/notebook-miniapp-current-transition-5d1c1ec6",
+    "head": "5169c4496e867a2b3910012620d0ed1bc9440f77",
+    "productionPath": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+    "productionSHA256": "5a0c6005811c7659989d236b1646af7f0420a9af258511ecff7504855a728508",
+    "productionBytesEqualAccepted": true,
+    "testPath": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+    "acceptedTestSHA256": "69e6bbffb6cb23c8c8e3d93341abe451c423d93b929ac4c32315321dea36d91c",
+    "currentTestSHA256": "416e118632892cb0a5583568d4de6ef31763cbb5cc42c188485e45f975b6684f",
+    "acceptedTestBodyByteEqualInsideOnlyOuterMacOSGuard": true
+  },
+  "scope": "Original NotebookKit/AppKit controlled renderer Expand/Return/Close ownership and durability transitions. This exact component acceptance is retained; current full product and Hanlin runtime acceptance are not inferred.",
+  "distinctGates": [
+    "Hanlin original59",
+    "Original mounted14 including its separate11 adapter plus3 file methods",
+    "Current public consumer and producer factory acceptance"
+  ],
+  "noAdditiveWholeProductCount": true,
+  "newTests": 0,
+  "newMacActions": 0
+}

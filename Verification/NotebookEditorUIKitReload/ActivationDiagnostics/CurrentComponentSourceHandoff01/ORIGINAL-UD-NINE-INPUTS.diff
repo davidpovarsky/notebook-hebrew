@@ -1,0 +1,1796 @@
+diff --git a/Packages/NotebookUnifiedDocuments/Package.resolved b/Packages/NotebookUnifiedDocuments/Package.resolved
+new file mode 100644
+index 0000000..74934e8
+--- /dev/null
++++ b/Packages/NotebookUnifiedDocuments/Package.resolved
+@@ -0,0 +1,68 @@
++{
++  "originHash" : "d1a4d71a3b19153ff915db79472a037bbe00f368704eb72258b0e0c8d9643d01",
++  "pins" : [
++    {
++      "identity" : "beautiful-mermaid-swift",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/lukilabs/beautiful-mermaid-swift",
++      "state" : {
++        "revision" : "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
++        "version" : "1.0.4"
++      }
++    },
++    {
++      "identity" : "elk-swift",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/lukilabs/elk-swift",
++      "state" : {
++        "revision" : "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
++        "version" : "1.0.2"
++      }
++    },
++    {
++      "identity" : "swift-asn1",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-asn1.git",
++      "state" : {
++        "revision" : "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
++        "version" : "1.7.6"
++      }
++    },
++    {
++      "identity" : "swift-crypto",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-crypto.git",
++      "state" : {
++        "revision" : "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
++        "version" : "3.12.3"
++      }
++    },
++    {
++      "identity" : "swiftmath",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/mgriebling/SwiftMath",
++      "state" : {
++        "revision" : "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
++        "version" : "1.7.3"
++      }
++    },
++    {
++      "identity" : "swiftsoup",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/scinfu/SwiftSoup.git",
++      "state" : {
++        "revision" : "8397a860c6955924b584c50c5265c6aac0970015",
++        "version" : "2.14.4"
++      }
++    },
++    {
++      "identity" : "torahinspectorkit",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/davidpovarsky/TorahInspectorKit.git",
++      "state" : {
++        "revision" : "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
++      }
++    }
++  ],
++  "version" : 3
++}
+diff --git a/Packages/NotebookUnifiedDocuments/Package.swift b/Packages/NotebookUnifiedDocuments/Package.swift
+new file mode 100644
+index 0000000..453ddc2
+--- /dev/null
++++ b/Packages/NotebookUnifiedDocuments/Package.swift
+@@ -0,0 +1,39 @@
++// swift-tools-version: 6.0
++import Foundation
++import PackageDescription
++
++// Consume the exact ORIGINAL shared repository pinned by the application.
++// Native/SDK hosts may still supply their explicitly verified original checkout.
++let sourceRoot = ProcessInfo.processInfo.environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"]
++    ?? URL(fileURLWithPath: #filePath).deletingLastPathComponent()
++        .appendingPathComponent("../../Vendor/UnifiedDocuments").standardizedFileURL.path
++guard sourceRoot.hasPrefix("/"),
++      FileManager.default.fileExists(atPath: sourceRoot + "/Modules/UnifiedDocumentsSDK/Package.swift") else {
++    fatalError("Initialize the pinned Vendor/UnifiedDocuments submodule or set NOTEBOOK_UNIFIED_DOCUMENTS_ROOT to the verified original checkout containing Modules/UnifiedDocumentsSDK.")
++}
++
++let package = Package(
++    name: "NotebookUnifiedDocuments",
++    platforms: [.macOS("27.0"), .iOS("27.0")],
++    products: [.library(name: "NotebookUnifiedDocuments", targets: ["NotebookUnifiedDocuments"])],
++    dependencies: [
++        .package(path: "../NotebookKit"),
++        .package(path: sourceRoot + "/Modules/UnifiedDocumentsSDK"),
++        // Tests construct the ORIGINAL public native snapshot value types.
++        .package(path: sourceRoot + "/Modules/PinkhaAnyEngine"),
++        .package(path: sourceRoot + "/Modules/PinkhaAnyHost"),
++    ],
++    targets: [
++        .target(name: "NotebookUnifiedDocuments", dependencies: [
++            .product(name: "NotebookKit", package: "NotebookKit"),
++            .product(name: "UnifiedDocumentsSDK", package: "UnifiedDocumentsSDK"),
++        ]),
++        .testTarget(name: "NotebookUnifiedDocumentsTests", dependencies: [
++            "NotebookUnifiedDocuments",
++            .product(name: "NotebookKit", package: "NotebookKit"),
++            .product(name: "UnifiedDocumentsSDK", package: "UnifiedDocumentsSDK"),
++            .product(name: "PinkhaAnyEngine", package: "PinkhaAnyEngine"),
++            .product(name: "PinkhaAnyHost", package: "PinkhaAnyHost"),
++        ]),
++    ]
++)
+diff --git a/Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedClient.swift b/Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedClient.swift
+new file mode 100644
+index 0000000..90e45d5
+--- /dev/null
++++ b/Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedClient.swift
+@@ -0,0 +1,244 @@
++import Foundation
++import UnifiedDocumentsSDK
++
++/// The original queue can contain intentions from other document views. A host
++/// either owns its on-demand whole-queue drain or keeps its existing scheduler.
++public enum NotebookUnifiedQueueDrainPolicy: Sendable, Equatable {
++    case hostManaged
++    case drainOwnedQueue
++}
++
++/// Failure injection composes ORIGINAL SDK values; production is public-API only.
++@MainActor
++struct NotebookUnifiedClient {
++    typealias SaveResult = (acknowledgement: UnifiedAcknowledgement, currentSnapshot: UnifiedDocumentSnapshot?)
++    let scope: UnifiedDocumentScope
++    private let operations: (any NotebookUnifiedOperationProvider)?
++    let capabilities: () async throws -> UnifiedDocumentCapabilities
++    let read: (UnifiedDocumentReference) async throws -> UnifiedDocumentSnapshot
++    let create: (UnifiedDocumentCreationIntent) async throws -> UnifiedCreationResult
++    let project: (UnifiedDocumentSnapshot, String) async throws -> UnifiedEditorProjection
++    let prepare: (UnifiedEditorProjection, String, UUID) async throws -> UnifiedTextEdit
++    let apply: (UnifiedTextEdit) async throws -> SaveResult
++    let reconcile: ((UnifiedTextEdit) async throws -> SaveResult)?
++    let retainedEdits: (UnifiedDocumentReference) async throws -> [UnifiedQueuedTextEdit]
++    let recoverQueued: (UUID, UnifiedDocumentReference) async throws -> SaveResult
++
++    init(_ store: ManagedDocumentsAdapter, queue: ManagedDocumentsOfflineQueue,
++         drainPolicy: NotebookUnifiedQueueDrainPolicy) {
++        scope = store.scope
++        operations = nil
++        capabilities = { try await queue.capabilities(using: store) }
++        read = { try await store.read($0) }
++        create = { try await store.create($0) }
++        project = { try store.editorProjection(in: $0, blockID: $1) }
++        prepare = { try store.prepareTextEdit(from: $0, source: $1, operationID: $2) }
++        apply = { try await Self.perform($0, using: store, queue: queue, policy: drainPolicy, enqueue: true) }
++        reconcile = { try await Self.perform($0, using: store, queue: queue, policy: drainPolicy, enqueue: false) }
++        retainedEdits = { reference in
++            try await queue.pendingEdits(includeTerminal: true).filter { $0.document == reference }
++        }
++        recoverQueued = { operationID, reference in
++            try await Self.requireReconciliation(using: store, queue: queue)
++            guard let entry = try await queue.pendingEdits(includeTerminal: true).first(where: {
++                $0.operationID == operationID && $0.document == reference
++            }) else { throw UnifiedDocumentFailure.unresolvedWrite(operationID) }
++            return try await Self.finish(entry, using: store, queue: queue, policy: drainPolicy)
++        }
++    }
++
++    init(scope: UnifiedDocumentScope,
++         capabilities: @escaping () async throws -> UnifiedDocumentCapabilities,
++         read: @escaping (UnifiedDocumentReference) async throws -> UnifiedDocumentSnapshot,
++         create: @escaping (UnifiedDocumentCreationIntent) async throws -> UnifiedCreationResult,
++         project: @escaping (UnifiedDocumentSnapshot, String) async throws -> UnifiedEditorProjection,
++         prepare: @escaping (UnifiedEditorProjection, String, UUID) async throws -> UnifiedTextEdit,
++         apply: @escaping (UnifiedTextEdit) async throws -> SaveResult,
++         reconcile: ((UnifiedTextEdit) async throws -> SaveResult)? = nil,
++         retainedEdits: @escaping (UnifiedDocumentReference) async throws -> [UnifiedQueuedTextEdit] = { _ in [] },
++         recoverQueued: @escaping (UUID, UnifiedDocumentReference) async throws -> SaveResult = {
++             id, _ in throw UnifiedDocumentFailure.unresolvedWrite(id)
++         }) {
++        self.scope = scope; self.operations = nil; self.capabilities = capabilities; self.read = read
++        self.create = create; self.project = project; self.prepare = prepare
++        self.apply = apply; self.reconcile = reconcile
++        self.retainedEdits = retainedEdits; self.recoverQueued = recoverQueued
++    }
++
++    /// Keeps only the host's original operation provider. Each closure borrows
++    /// fresh SDK facades inside the fully awaited original owner slot.
++    init(scope: UnifiedDocumentScope, operations: any NotebookUnifiedOperationProvider,
++         drainPolicy: NotebookUnifiedQueueDrainPolicy) {
++        self.scope = scope
++        self.operations = operations
++        capabilities = {
++            try await Self.borrow(operations, scope: scope) { store, queue in
++                try await queue.capabilities(using: store)
++            }
++        }
++        read = { reference in
++            try await Self.borrow(operations, scope: scope) { store, _ in
++                try await store.read(reference)
++            }
++        }
++        create = { intent in
++            try await Self.borrow(operations, scope: scope) { store, _ in
++                try await store.create(intent)
++            }
++        }
++        project = { snapshot, blockID in
++            try await Self.borrow(operations, scope: scope) { store, _ in
++                try store.editorProjection(in: snapshot, blockID: blockID)
++            }
++        }
++        prepare = { projection, source, operationID in
++            try await Self.borrow(operations, scope: scope) { store, _ in
++                try store.prepareTextEdit(from: projection, source: source, operationID: operationID)
++            }
++        }
++        apply = { edit in
++            try await Self.borrow(operations, scope: scope) { store, queue in
++                try await Self.perform(edit, using: store, queue: queue,
++                                       policy: drainPolicy, enqueue: true)
++            }
++        }
++        reconcile = { edit in
++            try await Self.borrow(operations, scope: scope) { store, queue in
++                try await Self.perform(edit, using: store, queue: queue,
++                                       policy: drainPolicy, enqueue: false)
++            }
++        }
++        retainedEdits = { reference in
++            try await Self.borrow(operations, scope: scope) { _, queue in
++                try await queue.pendingEdits(includeTerminal: true).filter { $0.document == reference }
++            }
++        }
++        recoverQueued = { operationID, reference in
++            try await Self.borrow(operations, scope: scope) { store, queue in
++                try await Self.requireReconciliation(using: store, queue: queue)
++                guard let entry = try await queue.pendingEdits(includeTerminal: true).first(where: {
++                    $0.operationID == operationID && $0.document == reference
++                }) else { throw UnifiedDocumentFailure.unresolvedWrite(operationID) }
++                return try await Self.finish(entry, using: store, queue: queue, policy: drainPolicy)
++            }
++        }
++    }
++
++    func requireCurrent() throws {
++        if let operations, !operations.isCurrent {
++            throw NotebookUnifiedEditorError.ownerRevoked
++        }
++    }
++
++    /// Registry callbacks also finish inside an original owner slot. A late
++    /// callback cannot outlive native teardown or publish into a replacement.
++    func performHostOperation<Value: Sendable>(
++        _ operation: @escaping @MainActor @Sendable () async throws -> Value
++    ) async throws -> Value {
++        guard let operations else { return try await operation() }
++        return try await Self.borrow(operations, scope: scope) { _, _ in
++            try await operation()
++        }
++    }
++
++    private static func borrow<Value: Sendable>(
++        _ operations: any NotebookUnifiedOperationProvider,
++        scope: UnifiedDocumentScope,
++        _ operation: @escaping @Sendable (
++            ManagedDocumentsAdapter, ManagedDocumentsOfflineQueue
++        ) async throws -> Value
++    ) async throws -> Value {
++        try Task.checkCancellation()
++        guard operations.isCurrent else { throw NotebookUnifiedEditorError.ownerRevoked }
++        let result = try await operations.withOperation { store, queue in
++            let queueScope = await queue.scope
++            guard store.scope == scope, queueScope == scope else {
++                throw UnifiedDocumentFailure.wrongOwner
++            }
++            return try await operation(store, queue)
++        }
++        try Task.checkCancellation()
++        guard operations.isCurrent else { throw NotebookUnifiedEditorError.ownerRevoked }
++        return result
++    }
++
++    private static func requireReconciliation(using store: ManagedDocumentsAdapter,
++                                              queue: ManagedDocumentsOfflineQueue) async throws {
++        let support = try await queue.capabilities(using: store)
++        guard support.supports(.uncertainWriteReconciliation) else {
++            throw UnifiedDocumentFailure.unsupported(.uncertainWriteReconciliation)
++        }
++    }
++
++    private static func perform(_ edit: UnifiedTextEdit, using store: ManagedDocumentsAdapter,
++                                queue: ManagedDocumentsOfflineQueue, policy: NotebookUnifiedQueueDrainPolicy,
++                                enqueue: Bool) async throws -> SaveResult {
++        try await requireReconciliation(using: store, queue: queue)
++        if enqueue { _ = try await queue.enqueue(edit) }
++        guard let entry = try await queue.pendingEdits(includeTerminal: true).first(where: {
++            $0.operationID == edit.operationID
++        }), entry.document == edit.original.reference,
++            exact(entry.blockID, edit.blockID), exact(entry.text, edit.text),
++            exact(entry.originalNativeVersion, edit.original.nativeVersion),
++            entry.originalResponses.identity == edit.original.responses.identity,
++            entry.originalResponses.object == edit.original.responses.object,
++            entry.originalResponses.blockQuery == edit.original.responses.blockQuery,
++            entry.originalResponses.markdown == edit.original.responses.markdown else {
++            throw UnifiedDocumentFailure.unresolvedWrite(edit.operationID)
++        }
++        return try await finish(entry, using: store, queue: queue, policy: policy)
++    }
++
++    private static func finish(_ entry: UnifiedQueuedTextEdit, using store: ManagedDocumentsAdapter,
++                               queue: ManagedDocumentsOfflineQueue,
++                               policy: NotebookUnifiedQueueDrainPolicy) async throws -> SaveResult {
++        switch entry.state {
++        case .captured, .attempted:
++            guard policy == .drainOwnedQueue else {
++                // The existing host scheduler owns this whole queue. Retain the exact
++                // intention and let a later call observe its authoritative outcome.
++                throw UnifiedDocumentFailure.unresolvedWrite(entry.operationID)
++            }
++            // Only never-attempted captures may dispatch. Attempted entries reconcile
++            // using their original request, enforced inside the original queue owner.
++            for outcome in try await queue.drain(using: store) {
++                switch outcome {
++                case .acknowledged(let id, let acknowledgement) where id == entry.operationID:
++                    return await observed(acknowledgement, using: store)
++                case .conflict(let id) where id == entry.operationID:
++                    throw UnifiedDocumentFailure.conflict
++                case .unresolved(let id) where id == entry.operationID:
++                    throw UnifiedDocumentFailure.unresolvedWrite(entry.operationID)
++                case .deferredBeforeDispatch(let id, _) where id == entry.operationID:
++                    throw UnifiedDocumentFailure.unresolvedWrite(entry.operationID)
++                default: continue
++                }
++            }
++            throw UnifiedDocumentFailure.unresolvedWrite(entry.operationID)
++        case .nativeAccepted:
++            // A previous drain durably retained the ACK before this editor received
++            // it. Ask the ORIGINAL owner using its exact retained request. This is
++            // input-byte preservation, not a wire-byte claim; the owner encodes JSON.
++            guard entry.nativeReceipt?.isEmpty == false,
++                  let request = entry.attemptedNativeRequest, !request.isEmpty else {
++                throw UnifiedDocumentFailure.unresolvedWrite(entry.operationID)
++            }
++            let acknowledgement = try await store.reconcileNativeMutation(in: entry.document,
++                operationID: entry.operationID, originalNativeRequest: request)
++            return await observed(acknowledgement, using: store)
++        case .conflict:
++            throw UnifiedDocumentFailure.conflict // Retained definitive no-write outcome.
++        case .cancelledBeforeAttempt:
++            // Cancellation is terminal in the original queue, never a new intention.
++            throw UnifiedDocumentFailure.unresolvedWrite(entry.operationID)
++        }
++    }
++
++    private static func observed(_ acknowledgement: UnifiedAcknowledgement,
++                                 using store: ManagedDocumentsAdapter) async -> SaveResult {
++        // Historical nativeVersionID is NEVER a current editor CAS.
++        (acknowledgement, try? await store.read(acknowledgement.document))
++    }
++
++    private static func exact(_ a: String, _ b: String) -> Bool { a.utf8.elementsEqual(b.utf8) }
++}
+diff --git a/Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedEditorStorage.swift b/Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedEditorStorage.swift
+new file mode 100644
+index 0000000..196ee77
+--- /dev/null
++++ b/Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedEditorStorage.swift
+@@ -0,0 +1,555 @@
++import Foundation
++import NotebookKit
++import UnifiedDocumentsSDK
++
++/// The host chooses an existing native block ID, never a list index or a new document ID.
++/// A full native Markdown view stays read-only when no supported block is selected.
++public enum NotebookUnifiedProjectionSelection: Sendable, Equatable {
++    case singleTextBlock
++    case block(String)
++    case readOnlyDocument
++}
++
++public enum NotebookUnifiedEditorError: Error, Equatable, Sendable {
++    case busy
++    case ownerRevoked
++    case invalidDocumentID
++    case invalidReference
++    case invalidProjection
++    case invalidAcknowledgement(UUID)
++    case unresolvedWrite(UUID)
++    case unresolvedCreation(UUID)
++    case reconciliationUnavailable(UUID)
++    case acknowledgedCurrentStateUnavailable(UUID)
++    case committedButAdvanced(operationID: UUID, currentRevision: String)
++}
++
++/// Connects Notebook's original editor to the existing shared native document owner.
++/// One instance belongs to one editor session. It keeps only that session's captured read
++/// and pending operation; all durable identity, content, receipts and recovery stay native.
++@MainActor
++public final class NotebookUnifiedEditorStorage: NotebookEditorStorage {
++    public typealias ReferenceResolver = @MainActor (UUID) async throws -> UnifiedDocumentReference
++    public typealias ReferenceRegistration = @MainActor (UnifiedDocumentReference) async throws -> Void
++    public typealias AssetBaseResolver = @MainActor (UnifiedDocumentSnapshot) -> URL?
++
++    public let selection: NotebookUnifiedProjectionSelection
++    public let syntax: NoteSyntax
++    /// Revocation fences admission/publication; it never discards a pending native intention.
++    public private(set) var isRevoked = false
++    public var currentSnapshot: UnifiedDocumentSnapshot? { capture?.snapshot }
++    /// A separately observed native current state; it is never a fabricated receipt/CAS.
++    public private(set) var latestObservedSnapshot: UnifiedDocumentSnapshot?
++    /// Original journal entries, including their exact retained draft and receipt.
++    /// No second body journal is created by this consumer.
++    public private(set) var retainedNativeEdits: [UnifiedQueuedTextEdit] = []
++    public private(set) var lastRecoveredNativeEdit: UnifiedQueuedTextEdit?
++    public var hasUnresolvedSave: Bool { pending != nil }
++    public var hasUnresolvedCreation: Bool { pendingCreation != nil }
++    /// Kept at its original strength. A native/historical receipt is not peer convergence.
++    public private(set) var lastAcknowledgement: UnifiedAcknowledgement?
++
++    private let client: NotebookUnifiedClient
++    private let resolveReference: ReferenceResolver
++    private let registerReference: ReferenceRegistration
++    private let assetBaseURL: AssetBaseResolver
++    private var capture: Capture?
++    private var pending: Pending?
++    private var committedResolution: Capture?
++    private var pendingCreation: NotebookEditorCreateRequest?
++    private var isBusy = false
++
++    private struct Capture {
++        let snapshot: UnifiedDocumentSnapshot
++        let projection: UnifiedEditorProjection?
++        let document: NotebookEditorDocument
++        let capabilities: UnifiedDocumentCapabilities
++    }
++    private struct Pending {
++        let changes: NotebookEditorChanges
++        let baseline: NotebookEditorDocument
++        let edit: UnifiedTextEdit
++        let capabilities: UnifiedDocumentCapabilities
++    }
++
++    /// resolveReference uses the host's existing logical-ID registry. registerReference
++    /// durably registers the verified identity returned by native creation in that same
++    /// registry. If it fails after native commit, retry the identical creation request.
++    ///
++    /// syntax is the host's established source-format classification. This adapter does
++    /// not invent a persisted format field. Assets may resolve through an already
++    /// authorized local materialization; binary ingestion uses the original asset API.
++    /// This initializer requires directly owned adapter/queue lifetimes. Do not pass
++    /// facades borrowed from performEditorOperation; use the scoped initializer below.
++    public convenience init(store: ManagedDocumentsAdapter,
++                            queue: ManagedDocumentsOfflineQueue,
++                            queueDrainPolicy: NotebookUnifiedQueueDrainPolicy = .hostManaged,
++                            resolveReference: @escaping ReferenceResolver,
++                            registerReference: @escaping ReferenceRegistration,
++                            selection: NotebookUnifiedProjectionSelection = .singleTextBlock,
++                            syntax: NoteSyntax = .markdown,
++                            assetBaseURL: @escaping AssetBaseResolver = { _ in nil }) {
++        self.init(client: NotebookUnifiedClient(store, queue: queue, drainPolicy: queueDrainPolicy), resolveReference: resolveReference,
++                  registerReference: registerReference, selection: selection, syntax: syntax,
++                  assetBaseURL: assetBaseURL)
++    }
++
++    /// Uses the host's original borrower for every SDK and registry operation.
++    /// scope is the existing logical mapping, not an authority grant. The provider
++    /// must construct its facades from the current original owner inside each call.
++    public convenience init(scope: UnifiedDocumentScope,
++                            operations: any NotebookUnifiedOperationProvider,
++                            queueDrainPolicy: NotebookUnifiedQueueDrainPolicy = .hostManaged,
++                            resolveReference: @escaping ReferenceResolver,
++                            registerReference: @escaping ReferenceRegistration,
++                            selection: NotebookUnifiedProjectionSelection = .singleTextBlock,
++                            syntax: NoteSyntax = .markdown,
++                            assetBaseURL: @escaping AssetBaseResolver = { _ in nil }) {
++        self.init(client: NotebookUnifiedClient(scope: scope, operations: operations,
++                                               drainPolicy: queueDrainPolicy),
++                  resolveReference: resolveReference, registerReference: registerReference,
++                  selection: selection, syntax: syntax, assetBaseURL: assetBaseURL)
++    }
++
++    /// Called synchronously by the ORIGINAL workspace's registered revoke callback.
++    /// The host also unmounts/revokes its original editor UI. Pending IDs, captures
++    /// and already observed receipts remain available for original reconciliation.
++    /// This does not close the owner or claim that an uncertain write rolled back.
++    public func revoke() {
++        isRevoked = true
++    }
++
++    private func requireCurrent() throws {
++        guard !isRevoked else { throw NotebookUnifiedEditorError.ownerRevoked }
++        try client.requireCurrent()
++        try Task.checkCancellation()
++    }
++
++    init(client: NotebookUnifiedClient,
++         resolveReference: @escaping ReferenceResolver,
++         registerReference: @escaping ReferenceRegistration,
++         selection: NotebookUnifiedProjectionSelection = .singleTextBlock,
++         syntax: NoteSyntax = .markdown,
++         assetBaseURL: @escaping AssetBaseResolver = { _ in nil }) {
++        self.client = client
++        self.resolveReference = resolveReference
++        self.registerReference = registerReference
++        self.selection = selection
++        self.syntax = syntax
++        self.assetBaseURL = assetBaseURL
++    }
++
++    public static func documentID(for logicalID: UUID) -> String {
++        logicalID.uuidString.lowercased()
++    }
++
++    public func load(documentID: String) async throws -> NotebookEditorDocument {
++        try beginReplacement()
++        defer { isBusy = false }
++        guard let logicalID = UUID(uuidString: documentID),
++              Self.exact(documentID, Self.documentID(for: logicalID)) else {
++            throw NotebookUnifiedEditorError.invalidDocumentID
++        }
++        let reference = try await client.performHostOperation {
++            try await self.resolveReference(logicalID)
++        }
++        try requireCurrent()
++        guard reference.scope == client.scope, reference.logicalID == logicalID else {
++            throw NotebookUnifiedEditorError.invalidReference
++        }
++        let capabilities = try await client.capabilities()
++        try requireCurrent()
++        guard capabilities.supports(.read) else { throw NotebookEditorStorageError.permissionDenied }
++        let snapshot = try await client.read(reference)
++        try requireCurrent()
++        guard snapshot.reference == reference else { throw NotebookUnifiedEditorError.invalidReference }
++        let retained = try await client.retainedEdits(reference)
++        try requireCurrent()
++        let unresolved = retained.contains { $0.state == .captured || $0.state == .attempted }
++        let next = try await makeCapture(snapshot, capabilities: capabilities, forcingReadOnly: unresolved)
++        try requireCurrent()
++        retainedNativeEdits = retained
++        capture = next
++        committedResolution = nil
++        latestObservedSnapshot = snapshot
++        return next.document
++    }
++
++    public func create(request: NotebookEditorCreateRequest) async throws -> NotebookEditorDocument {
++        try requireCurrent()
++        guard !isBusy else { throw NotebookUnifiedEditorError.busy }
++        if let pending { throw NotebookUnifiedEditorError.unresolvedWrite(pending.changes.operationID) }
++        if let previous = pendingCreation, !Self.sameCreation(previous, request) {
++            throw NotebookUnifiedEditorError.unresolvedCreation(previous.operationID)
++        }
++        // Original managed creation binds logicalID to the operation UUID. Refuse a host
++        // reservation this contract cannot honor before capability checks or native dispatch.
++        if let reserved = request.reservedDocumentID,
++           !Self.exact(reserved, Self.documentID(for: request.operationID)) {
++            throw NotebookEditorStorageError.unsupportedProjection
++        }
++        guard request.syntax == syntax, request.opaqueContext.isEmpty else {
++            throw NotebookEditorStorageError.unsupportedProjection
++        }
++        isBusy = true
++        defer { isBusy = false }
++        let alreadyAttempted = pendingCreation != nil
++        let capabilities: UnifiedDocumentCapabilities
++        do { capabilities = try await client.capabilities() }
++        catch {
++            if alreadyAttempted { throw NotebookUnifiedEditorError.unresolvedCreation(request.operationID) }
++            throw error
++        }
++        try requireCurrent()
++        guard capabilities.supports(.create) else {
++            if alreadyAttempted { throw NotebookUnifiedEditorError.unresolvedCreation(request.operationID) }
++            throw NotebookEditorStorageError.permissionDenied
++        }
++        pendingCreation = request
++        let result: UnifiedCreationResult
++        do {
++            // Native managed creation v2 owns idempotency. The logical ID is the
++            // caller's original operation UUID; a retry never allocates another one.
++            result = try await client.create(.init(logicalID: request.operationID,
++                title: request.title, initialParagraph: request.source))
++        } catch UnifiedDocumentFailure.invalidInput(_) where !alreadyAttempted {
++            pendingCreation = nil
++            throw NotebookEditorStorageError.unsupportedProjection
++        } catch {
++            // The native create may already exist. Preserve the request, including if
++            // identity readback or host registration fails after its authored receipt.
++            if error is NotebookEditorStorageError {
++                throw NotebookUnifiedEditorError.unresolvedCreation(request.operationID)
++            }
++            throw error
++        }
++        let acknowledgement = result.acknowledgement
++        guard acknowledgement.operationID == request.operationID,
++              acknowledgement.document.logicalID == request.operationID,
++              acknowledgement.document.scope == client.scope,
++              acknowledgement.document == result.snapshot.reference,
++              acknowledgement.strength == .historicalCreation,
++              acknowledgement.observedEditorVersion == result.snapshot.nativeVersion,
++              !acknowledgement.nativeResponse.isEmpty else {
++            throw NotebookUnifiedEditorError.invalidAcknowledgement(request.operationID)
++        }
++        lastAcknowledgement = acknowledgement
++        try requireCurrent()
++        // A replayed creation can have newer content from another editor. It still
++        // opens the same authored identity; it never rewrites that content to the seed.
++        do {
++            let next = try await makeCapture(result.snapshot, capabilities: capabilities,
++                                       preferCreatedSingleBlock: true)
++            try await client.performHostOperation {
++                try await self.registerReference(result.snapshot.reference)
++            }
++            try requireCurrent()
++            capture = next
++            pendingCreation = nil
++            return next.document
++        } catch {
++            // A host registration/readback error follows a validated authored native ACK.
++            // Never reclassify that creation as a pre-dispatch refusal.
++            if error is NotebookEditorStorageError {
++                throw NotebookUnifiedEditorError.unresolvedCreation(request.operationID)
++            }
++            throw error
++        }
++    }
++
++    public func save(changes: NotebookEditorChanges,
++                     basedOn: NotebookEditorDocument) async throws -> NotebookEditorDocument {
++        try requireCurrent()
++        guard !isBusy else { throw NotebookUnifiedEditorError.busy }
++        if let pendingCreation { throw NotebookUnifiedEditorError.unresolvedCreation(pendingCreation.operationID) }
++        if let original = pending {
++            guard changes.operationID == original.changes.operationID,
++                  Self.sameChanges(changes, original.changes),
++                  Self.sameDocument(basedOn, original.baseline) else {
++                throw NotebookUnifiedEditorError.unresolvedWrite(original.changes.operationID)
++            }
++            guard let reconcile = client.reconcile else {
++                throw NotebookUnifiedEditorError.reconciliationUnavailable(original.changes.operationID)
++            }
++            isBusy = true
++            defer { isBusy = false }
++            // The original queue alone decides status reconciliation versus resume of
++            // a durable never-attempted capture. No original attempted write is replayed.
++            let result: NotebookUnifiedClient.SaveResult
++            do {
++                result = try await reconcile(original.edit)
++            } catch UnifiedDocumentFailure.conflict {
++                // A terminal original-queue conflict is definitive no-write evidence.
++                pending = nil
++                throw NotebookEditorStorageError.conflict(currentRevision: nil)
++            }
++            return try await accept(result, pending: original)
++        }
++
++        guard let capture, Self.sameDocument(basedOn, capture.document),
++              let projection = capture.projection,
++              basedOn.capabilities.contains(.editSource) else {
++            throw NotebookEditorStorageError.unsupportedProjection
++        }
++        guard changes.title == nil else { throw NotebookEditorStorageError.unsupportedProjection }
++        guard let source = changes.source else { return basedOn }
++        if Self.exact(source, basedOn.source) { return basedOn }
++
++        // Preparation now re-enters the original async owner. Retain admission
++        // throughout that await so a second save/load cannot replace its baseline.
++        isBusy = true
++        defer { isBusy = false }
++        let edit: UnifiedTextEdit
++        do {
++            edit = try await client.prepare(projection, source, changes.operationID)
++        } catch is CancellationError {
++            throw CancellationError()
++        } catch NotebookUnifiedEditorError.ownerRevoked {
++            throw NotebookUnifiedEditorError.ownerRevoked
++        } catch UnifiedDocumentFailure.wrongOwner {
++            throw NotebookEditorStorageError.permissionDenied
++        } catch {
++            // Preparing an intent has no side effects. These refusals release no
++            // uncertain native operation because none has been dispatched.
++            throw NotebookEditorStorageError.unsupportedProjection
++        }
++        try requireCurrent()
++        guard edit.operationID == changes.operationID,
++              edit.original.reference == capture.snapshot.reference,
++              Self.exact(edit.original.nativeVersion, basedOn.revision),
++              Self.exact(edit.blockID, basedOn.projectionID),
++              Self.exact(edit.text, source) else {
++            throw NotebookEditorStorageError.unsupportedProjection
++        }
++        let operation = Pending(changes: changes, baseline: basedOn,
++                                edit: edit, capabilities: capture.capabilities)
++        pending = operation
++        let result: NotebookUnifiedClient.SaveResult
++        do {
++            result = try await client.apply(edit)
++        } catch UnifiedDocumentFailure.conflict {
++            // On the first dispatch only, the owner defines this as a definitive
++            // CAS/native no-write refusal. Recovery errors above never clear pending.
++            pending = nil
++            throw NotebookEditorStorageError.conflict(currentRevision: nil)
++        }
++        return try await accept(result, pending: operation)
++    }
++
++    /// Recovers an ORIGINAL retained intention after reopening a storage/session.
++    /// The host then explicitly reloads the current document and presents the retained
++    /// draft if it differs. This method never creates a new edit from a fresh projection
++    /// under an old UUID, never replaces the current editor, and never serializes a body.
++    @discardableResult
++    public func recoverQueuedEdit(operationID: UUID) async throws -> UnifiedAcknowledgement {
++        try requireCurrent()
++        guard !isBusy else { throw NotebookUnifiedEditorError.busy }
++        if let pending { throw NotebookUnifiedEditorError.unresolvedWrite(pending.changes.operationID) }
++        if let pendingCreation { throw NotebookUnifiedEditorError.unresolvedCreation(pendingCreation.operationID) }
++        guard let capture,
++              let original = retainedNativeEdits.first(where: {
++                  $0.operationID == operationID && $0.document == capture.snapshot.reference
++              }) else { throw NotebookUnifiedEditorError.invalidReference }
++        isBusy = true
++        defer { isBusy = false }
++        let result: NotebookUnifiedClient.SaveResult
++        do {
++            result = try await client.recoverQueued(operationID, original.document)
++        } catch {
++            // Retain the exact original draft even when the native queue now records
++            // conflict or remains attempted. A host can show it without inventing a write.
++            retainedNativeEdits = (try? await client.retainedEdits(original.document)) ?? retainedNativeEdits
++            throw error
++        }
++        let acknowledgement = result.acknowledgement
++        guard acknowledgement.operationID == original.operationID,
++              acknowledgement.document == original.document,
++              [.historicalMutation, .nativeReadbackVerified].contains(acknowledgement.strength),
++              !(acknowledgement.nativeVersionID?.isEmpty ?? true),
++              !acknowledgement.nativeResponse.isEmpty,
++              result.currentSnapshot == nil || result.currentSnapshot?.reference == original.document else {
++            throw NotebookUnifiedEditorError.invalidAcknowledgement(operationID)
++        }
++        lastAcknowledgement = acknowledgement
++        try requireCurrent()
++        let retained = try await client.retainedEdits(original.document)
++        try requireCurrent()
++        latestObservedSnapshot = result.currentSnapshot
++        lastRecoveredNativeEdit = original
++        retainedNativeEdits = retained
++        return acknowledgement
++    }
++
++    private func beginReplacement() throws {
++        try requireCurrent()
++        guard !isBusy else { throw NotebookUnifiedEditorError.busy }
++        if let pending { throw NotebookUnifiedEditorError.unresolvedWrite(pending.changes.operationID) }
++        if let pendingCreation { throw NotebookUnifiedEditorError.unresolvedCreation(pendingCreation.operationID) }
++        isBusy = true
++    }
++
++    private func makeCapture(_ snapshot: UnifiedDocumentSnapshot,
++                             capabilities: UnifiedDocumentCapabilities,
++                             preferCreatedSingleBlock: Bool = false,
++                             requiredBlockID: String? = nil,
++                             forcingReadOnly: Bool = false) async throws -> Capture {
++        try requireCurrent()
++        guard snapshot.reference.scope == client.scope, !snapshot.nativeVersion.isEmpty else {
++            throw NotebookUnifiedEditorError.invalidReference
++        }
++        let onlyBlock = snapshot.blocks.count == 1 ? snapshot.editableTextBlocks.first : nil
++        let selected: String?
++        if let requiredBlockID {
++            selected = requiredBlockID
++        } else if selection == .readOnlyDocument {
++            selected = nil
++        } else if preferCreatedSingleBlock, let onlyBlock {
++            selected = onlyBlock.id
++        } else {
++            switch selection {
++            case .singleTextBlock: selected = onlyBlock?.id
++            case .block(let id): selected = id
++            case .readOnlyDocument: selected = nil
++            }
++        }
++        let block = selected.flatMap { id in
++            snapshot.editableTextBlocks.first(where: { Self.exact($0.id, id) })
++        }
++        let projection: UnifiedEditorProjection?
++        let document: NotebookEditorDocument
++        let baseURL = assetBaseURL(snapshot).flatMap { $0.isFileURL ? $0 : nil }
++        // AsciiDoc is preserved as an existing paragraph's exact source. This does
++        // not claim a rich native block conversion or flatten surrounding blocks.
++        if let block, syntax != .asciidoc || block.type == "paragraph" {
++            let value = try await client.project(snapshot, block.id)
++            try requireCurrent()
++            guard value.document == snapshot.reference,
++                  Self.exact(value.projectionID, block.id),
++                  Self.exact(value.revision, snapshot.nativeVersion),
++                  Self.exact(value.title, snapshot.title),
++                  Self.exact(value.source, block.text),
++                  !value.opaqueState.isEmpty else {
++                throw NotebookUnifiedEditorError.invalidProjection
++            }
++            projection = value
++            let writable = !forcingReadOnly && capabilities.supports(.editText) && capabilities.supports(.opaquePreservation)
++                && capabilities.supports(.durableOfflineQueue)
++                && capabilities.supports(.uncertainWriteReconciliation)
++            document = .init(documentID: Self.documentID(for: snapshot.reference.logicalID),
++                projectionID: value.projectionID, revision: value.revision, title: value.title,
++                source: value.source, syntax: syntax, assetBaseURL: baseURL,
++                opaqueState: value.opaqueState, capabilities: writable ? [.editSource] : .readOnly)
++        } else {
++            guard requiredBlockID == nil else { throw NotebookUnifiedEditorError.invalidProjection }
++            projection = nil
++            document = .init(documentID: Self.documentID(for: snapshot.reference.logicalID),
++                projectionID: "notebook.native-document.read-only", revision: snapshot.nativeVersion,
++                title: snapshot.title, source: snapshot.markdown, syntax: .markdown,
++                assetBaseURL: baseURL, opaqueState: snapshot.responses.blockQuery, capabilities: .readOnly)
++        }
++        try requireCurrent()
++        return Capture(snapshot: snapshot, projection: projection,
++                       document: document, capabilities: capabilities)
++    }
++
++    /// Explicit host reconciliation for a historical commit followed by a newer native
++    /// state. Both adapter and original editor are updated on the same main-actor turn.
++    /// No native write, retry, automatic merge or new operation is performed here.
++    public func resolveCommittedSave(in session: NotebookEditorSession,
++                                     draftPolicy: NotebookEditorCommittedDraftPolicy = .keepLocalDraft) throws {
++        try requireCurrent()
++        guard !isBusy else { throw NotebookUnifiedEditorError.busy }
++        guard let operation = pending, let next = committedResolution,
++              let acknowledgement = lastAcknowledgement,
++              acknowledgement.operationID == operation.changes.operationID,
++              acknowledgement.document == next.snapshot.reference,
++              next.snapshot.reference == operation.edit.original.reference else {
++            throw NotebookEditorError.invalidCommittedResolution
++        }
++        // Set the adapter first so the session's synchronous resolution event observes
++        // consistent state. Roll back if the session rejects an operation/scope/lifecycle.
++        let previous = capture
++        capture = next
++        pending = nil
++        committedResolution = nil
++        do {
++            try session.resolveCommittedSave(operationID: operation.changes.operationID,
++                currentDocument: next.document, draftPolicy: draftPolicy)
++        } catch {
++            capture = previous
++            pending = operation
++            committedResolution = next
++            throw error
++        }
++    }
++
++    private func accept(_ result: NotebookUnifiedClient.SaveResult, pending operation: Pending) async throws -> NotebookEditorDocument {
++        let acknowledgement = result.acknowledgement
++        guard acknowledgement.operationID == operation.changes.operationID,
++              acknowledgement.document == operation.edit.original.reference,
++              !(acknowledgement.nativeVersionID?.isEmpty ?? true),
++              !acknowledgement.nativeResponse.isEmpty else {
++            throw NotebookUnifiedEditorError.invalidAcknowledgement(operation.changes.operationID)
++        }
++        switch acknowledgement.strength {
++        case .historicalMutation, .nativeReadbackVerified: break
++        case .historicalCreation, .nativeAccepted, .remotePeerObserved:
++            throw NotebookUnifiedEditorError.unresolvedWrite(operation.changes.operationID)
++        }
++        lastAcknowledgement = acknowledgement
++        // Keep the valid historical receipt even when cancellation/revocation
++        // refuses delivery. Pending is cleared only after a current final capture.
++        try requireCurrent()
++        guard let snapshot = result.currentSnapshot else {
++            throw NotebookUnifiedEditorError.acknowledgedCurrentStateUnavailable(operation.changes.operationID)
++        }
++        guard snapshot.reference == acknowledgement.document, !snapshot.nativeVersion.isEmpty,
++              !Self.exact(snapshot.nativeVersion, operation.baseline.revision) else {
++            throw NotebookUnifiedEditorError.invalidAcknowledgement(operation.changes.operationID)
++        }
++        latestObservedSnapshot = snapshot
++        if acknowledgement.strength == .nativeReadbackVerified {
++            guard let observed = acknowledgement.observedEditorVersion, Self.exact(observed, snapshot.nativeVersion) else {
++                throw NotebookUnifiedEditorError.invalidAcknowledgement(operation.changes.operationID)
++            }
++        }
++        let next = try await makeCapture(snapshot, capabilities: operation.capabilities,
++                                   requiredBlockID: operation.baseline.projectionID)
++        guard Self.exact(next.document.source, operation.changes.source ?? operation.baseline.source),
++              Self.exact(next.document.title, operation.baseline.title),
++              next.document.syntax == operation.baseline.syntax else {
++            if acknowledgement.strength == .historicalMutation {
++                committedResolution = next
++                throw NotebookUnifiedEditorError.committedButAdvanced(
++                    operationID: operation.changes.operationID, currentRevision: snapshot.nativeVersion)
++            }
++            throw NotebookUnifiedEditorError.invalidAcknowledgement(operation.changes.operationID)
++        }
++        capture = next
++        pending = nil
++        committedResolution = nil
++        return next.document
++    }
++
++    private static func exact(_ lhs: String, _ rhs: String) -> Bool {
++        lhs.utf8.elementsEqual(rhs.utf8)
++    }
++    private static func sameDocument(_ lhs: NotebookEditorDocument, _ rhs: NotebookEditorDocument) -> Bool {
++        lhs == rhs && exact(lhs.source, rhs.source) && exact(lhs.title, rhs.title)
++            && exact(lhs.documentID, rhs.documentID) && exact(lhs.projectionID, rhs.projectionID)
++            && exact(lhs.revision, rhs.revision)
++    }
++    private static func sameChanges(_ lhs: NotebookEditorChanges, _ rhs: NotebookEditorChanges) -> Bool {
++        lhs == rhs && exact(lhs.source ?? "", rhs.source ?? "")
++            && exact(lhs.title ?? "", rhs.title ?? "")
++    }
++    private static func sameCreation(_ lhs: NotebookEditorCreateRequest, _ rhs: NotebookEditorCreateRequest) -> Bool {
++        let reservationMatches: Bool
++        switch (lhs.reservedDocumentID, rhs.reservedDocumentID) {
++        case (nil, nil): reservationMatches = true
++        case let (a?, b?): reservationMatches = exact(a, b)
++        default: reservationMatches = false
++        }
++        return reservationMatches && lhs == rhs && exact(lhs.title, rhs.title) && exact(lhs.source, rhs.source)
++    }
++}
+diff --git a/Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedOperationProvider.swift b/Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedOperationProvider.swift
+new file mode 100644
+index 0000000..17d67ee
+--- /dev/null
++++ b/Packages/NotebookUnifiedDocuments/Sources/NotebookUnifiedDocuments/NotebookUnifiedOperationProvider.swift
+@@ -0,0 +1,27 @@
++import Foundation
++import UnifiedDocumentsSDK
++
++/// A host-owned bridge to the ORIGINAL managed workspace operation API.
++///
++/// Implement this by retaining the original AnyNativeManagedWorkspace only.
++/// Inside each performEditorOperation(service, journal) callback construct the
++/// original ManagedDocumentsAdapter and ManagedDocumentsOfflineQueue over that
++/// same service/journal, await the supplied operation, then return only its value.
++/// Never retain or return those borrowed facades, create another journal/runtime,
++/// start escaping work, or translate a thrown owner error into a no-write result.
++///
++/// The original workspace owns cancellation and native drain. Before mounting,
++/// the host registers storage.revoke() with that workspace's synchronous revoke
++/// callback and revokes the original editor UI at the same time. The registered
++/// consumer drain must not await those same native operations. See
++/// SCOPED-OPERATIONS.md for the exact b849 producer composition and limits.
++@MainActor
++public protocol NotebookUnifiedOperationProvider: AnyObject {
++    var isCurrent: Bool { get }
++
++    func withOperation<Value: Sendable>(
++        _ operation: @escaping @Sendable (
++            ManagedDocumentsAdapter, ManagedDocumentsOfflineQueue
++        ) async throws -> Value
++    ) async throws -> Value
++}
+diff --git a/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/NotebookUnifiedEditorStorageTests.swift b/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/NotebookUnifiedEditorStorageTests.swift
+new file mode 100644
+index 0000000..4df0301
+--- /dev/null
++++ b/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/NotebookUnifiedEditorStorageTests.swift
+@@ -0,0 +1,371 @@
++import Foundation
++import AppKit
++import XCTest
++import NotebookKit
++import UnifiedDocumentsSDK
++@testable import NotebookUnifiedDocuments
++
++@MainActor
++final class NotebookUnifiedEditorStorageTests: XCTestCase {
++    private func load(_ storage: NotebookUnifiedEditorStorage,
++                      _ fixture: OriginalSDKFixtures) async throws -> NotebookEditorDocument {
++        try await storage.load(documentID: NotebookUnifiedEditorStorage.documentID(for: fixture.reference.logicalID))
++    }
++
++    func testExplicitBlockUsesOriginalOpaqueArchiveAndNarrowNativeEdit() async throws {
++        let fixture = try OriginalSDKFixtures()
++        let storage = fixture.storage()
++        let original = try await load(storage, fixture)
++        XCTAssertEqual(original.documentID, fixture.reference.logicalID.uuidString.lowercased())
++        XCTAssertEqual(original.projectionID, "paragraph")
++        XCTAssertEqual(original.opaqueState, fixture.opaqueState(fixture.readable, blockID: "paragraph"))
++        XCTAssertEqual(original.capabilities, [.editSource])
++        let text = "שָׁלוֹם 🌱 e\u{0301}"
++        let operation = UUID()
++        let next = try fixture.snapshot(version: "version-2", text: text, unknown: true)
++        fixture.applyResult = fixture.result(next, operationID: operation)
++        let saved = try await storage.save(changes: .init(operationID: operation, source: text), basedOn: original)
++        XCTAssertEqual(Array(saved.source.utf8), Array(text.utf8))
++        XCTAssertEqual(fixture.applyCalls.count, 1)
++        let edit = try XCTUnwrap(fixture.applyCalls.first)
++        XCTAssertEqual(edit.operationID, operation)
++        XCTAssertEqual(edit.original.reference, fixture.reference)
++        XCTAssertEqual(edit.original.responses.identity, fixture.readable.responses.identity)
++        XCTAssertEqual(edit.original.responses.object, fixture.readable.responses.object)
++        XCTAssertEqual(edit.original.responses.blockQuery, fixture.readable.responses.blockQuery)
++        XCTAssertEqual(edit.blockID, "paragraph")
++        XCTAssertEqual(Array(edit.text.utf8), Array(text.utf8))
++        XCTAssertEqual(fixture.prepareProjections.first?.opaqueState, original.opaqueState)
++        XCTAssertEqual(storage.currentSnapshot?.nativeObject, fixture.readable.nativeObject)
++        XCTAssertEqual(storage.currentSnapshot?.blocks[1].native, fixture.readable.blocks[1].native)
++        XCTAssertFalse(storage.hasUnresolvedSave)
++        XCTAssertEqual(storage.lastAcknowledgement?.strength, .nativeReadbackVerified)
++    }
++
++    func testUnknownOrUnselectedDocumentIsViewableAndCannotBeFlattened() async throws {
++        for unknownOnly in [false, true] {
++            let fixture = try OriginalSDKFixtures()
++            fixture.readable = try fixture.snapshot(version: "readonly", text: "native", unknown: true, unknownOnly: unknownOnly)
++            let storage = fixture.storage(selection: .singleTextBlock)
++            let document = try await load(storage, fixture)
++            XCTAssertEqual(document.capabilities, .readOnly)
++            XCTAssertEqual(document.source, fixture.readable.markdown)
++            XCTAssertEqual(document.opaqueState, fixture.readable.responses.blockQuery)
++            do {
++                _ = try await storage.save(changes: .init(source: "flatten everything"), basedOn: document)
++                XCTFail("A full read projection became writable")
++            } catch {
++                XCTAssertEqual(error as? NotebookEditorStorageError, .unsupportedProjection)
++            }
++            XCTAssertEqual(fixture.projectCalls, 0)
++            XCTAssertTrue(fixture.applyCalls.isEmpty)
++        }
++        let fixture = try OriginalSDKFixtures()
++        let hiddenChild = fixture.storage(selection: .block("hidden-child"))
++        let hidden = try await load(hiddenChild, fixture)
++        XCTAssertEqual(hidden.capabilities, .readOnly)
++    }
++
++    func testLostAcknowledgementReconcilesExactOriginalOperationWithoutSecondApply() async throws {
++        let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
++        let original = try await load(storage, fixture)
++        let operation = UUID(), text = "authored once"
++        let changes = NotebookEditorChanges(operationID: operation, source: text)
++        fixture.applyFailure = UnifiedDocumentFailure.unresolvedWrite(operation)
++        do { _ = try await storage.save(changes: changes, basedOn: original); XCTFail("lost ACK was success") } catch {}
++        XCTAssertTrue(storage.hasUnresolvedSave)
++        fixture.reconcileResult = fixture.result(try fixture.snapshot(version: "version-2", text: text, unknown: true),
++                                                 operationID: operation, strength: .historicalMutation)
++        let saved = try await storage.save(changes: changes, basedOn: original)
++        XCTAssertEqual(saved.source, text)
++        XCTAssertEqual(fixture.applyCalls.count, 1)
++        XCTAssertEqual(fixture.reconcileCalls.count, 1)
++        XCTAssertEqual(fixture.reconcileCalls.first?.operationID, operation)
++        XCTAssertEqual(fixture.reconcileCalls.first?.original.nativeVersion, original.revision)
++        XCTAssertEqual(fixture.reconcileCalls.first?.original.responses.blockQuery, fixture.readable.responses.blockQuery)
++        XCTAssertEqual(storage.lastAcknowledgement?.strength, .historicalMutation)
++        XCTAssertFalse(storage.hasUnresolvedSave)
++    }
++
++    func testMissingReconciliationNeverRedispatchesOrReplacesPendingDocument() async throws {
++        let fixture = try OriginalSDKFixtures(), storage = fixture.storage(reconciliation: false)
++        let original = try await load(storage, fixture)
++        let operation = UUID(), changes = NotebookEditorChanges(operationID: operation, source: "once")
++        fixture.applyFailure = OriginalSDKFixtures.FixtureError.transportUnavailable
++        do { _ = try await storage.save(changes: changes, basedOn: original); XCTFail("transport error was success") } catch {}
++        do { _ = try await storage.save(changes: changes, basedOn: original); XCTFail("retry dispatched") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .reconciliationUnavailable(operation)) }
++        do { _ = try await load(storage, fixture); XCTFail("replaced unresolved document") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .unresolvedWrite(operation)) }
++        do { _ = try await storage.save(changes: .init(source: "different operation"), basedOn: original); XCTFail("changed ID") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .unresolvedWrite(operation)) }
++        XCTAssertEqual(fixture.applyCalls.count, 1)
++        XCTAssertTrue(fixture.reconcileCalls.isEmpty)
++        XCTAssertEqual(storage.currentSnapshot?.nativeVersion, original.revision)
++    }
++
++    func testDefinitiveCASConflictReleasesOperationWithoutChangingBaseline() async throws {
++        let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
++        let original = try await load(storage, fixture)
++        fixture.applyFailure = UnifiedDocumentFailure.conflict
++        do { _ = try await storage.save(changes: .init(source: "mine"), basedOn: original); XCTFail("CAS conflict accepted") }
++        catch { XCTAssertEqual(error as? NotebookEditorStorageError, .conflict(currentRevision: nil)) }
++        XCTAssertFalse(storage.hasUnresolvedSave)
++        XCTAssertEqual(storage.currentSnapshot?.nativeVersion, original.revision)
++        XCTAssertEqual(fixture.applyCalls.count, 1)
++    }
++
++    func testMalformedWeakOrUnrelatedReceiptsNeverAdoptNewBaseline() async throws {
++        for variant in 0..<8 {
++            let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
++            let original = try await load(storage, fixture), operation = UUID()
++            let requested = "e\u{0301}"
++            let next = try fixture.snapshot(version: variant == 6 ? original.revision : "version-2",
++                text: variant == 7 ? "é" : requested, unknown: true)
++            let other = try UnifiedDocumentReference(scope: fixture.scope, logicalID: UUID(), nativeObjectID: "other")
++            switch variant {
++            case 0: fixture.applyResult = fixture.result(next, operationID: UUID())
++            case 1: fixture.applyResult = fixture.result(next, operationID: operation, document: other)
++            case 2: fixture.applyResult = fixture.result(next, operationID: operation, strength: .nativeAccepted)
++            case 3: fixture.applyResult = fixture.result(next, operationID: operation, includeSnapshot: false)
++            case 4: fixture.applyResult = fixture.result(next, operationID: operation, observedVersion: "unrelated-version")
++            case 5: fixture.applyResult = fixture.result(next, operationID: operation, strength: .historicalCreation)
++            default: fixture.applyResult = fixture.result(next, operationID: operation)
++            }
++            do {
++                _ = try await storage.save(changes: .init(operationID: operation, source: requested), basedOn: original)
++                XCTFail("Accepted invalid receipt variant \(variant)")
++            } catch {
++                XCTAssertFalse(error is NotebookEditorStorageError, "An invalid reply is not proof of no native commit")
++            }
++            XCTAssertTrue(storage.hasUnresolvedSave)
++            XCTAssertEqual(storage.currentSnapshot?.nativeVersion, original.revision)
++            XCTAssertEqual(fixture.applyCalls.count, 1)
++        }
++    }
++
++    func testReservedCreationIdentityIsRefusedBeforeDispatchAndRetainedOnRetry() async throws {
++        _ = NSApplication.shared
++        let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
++        let operation = try XCTUnwrap(UUID(uuidString: "12345678-abcd-4def-8abc-1234567890ab"))
++        let canonical = NotebookUnifiedEditorStorage.documentID(for: operation)
++        for identity in ["independent-host-reservation", operation.uuidString] {
++            let unsupported = NotebookEditorCreateRequest(operationID: operation, title: "Draft",
++                source: "body", reservedDocumentID: identity)
++            do { _ = try await storage.create(request: unsupported); XCTFail("Unsupported reservation dispatched") }
++            catch { XCTAssertEqual(error as? NotebookEditorStorageError, .unsupportedProjection) }
++        }
++        XCTAssertTrue(fixture.creationCalls.isEmpty)
++        XCTAssertTrue(fixture.registrationCalls.isEmpty)
++        XCTAssertFalse(storage.hasUnresolvedCreation)
++
++        let request = NotebookEditorCreateRequest(operationID: operation, title: "Draft", source: "body",
++            reservedDocumentID: canonical)
++        let reference = try UnifiedDocumentReference(scope: fixture.scope, logicalID: operation, nativeObjectID: "created-reservation")
++        fixture.createResult = fixture.creation(try fixture.snapshot(version: "created-version", text: request.source,
++            title: request.title, reference: reference, blockID: "created-paragraph"), operationID: operation)
++        fixture.registryFailures = 1
++        fixture.registryError = NotebookEditorStorageError.permissionDenied
++        let editor = NotebookEditorSession(storage: storage)
++        try editor.beginDraft(.init(documentID: canonical, operationID: operation, title: request.title, source: request.source))
++        do { _ = try await editor.save(); XCTFail("Post-native registration failure") }
++        catch {
++            XCTAssertFalse(error is NotebookEditorStorageError, "An authored commit cannot become a no-write refusal")
++            XCTAssertEqual(error as? NotebookUnifiedEditorError, .unresolvedCreation(operation))
++        }
++        XCTAssertTrue(storage.hasUnresolvedCreation)
++        XCTAssertEqual(storage.lastAcknowledgement?.operationID, operation)
++        XCTAssertTrue(editor.hasUnacknowledgedCreation)
++        XCTAssertThrowsError(try editor.cancelEditing())
++        XCTAssertEqual(editor.pendingCreateRequest?.reservedDocumentID, canonical)
++
++        let originalCapabilities = fixture.capabilities
++        fixture.capabilities = .init(contractVersion: UnifiedDocumentsContract.version, operations: [.read],
++            editableTextBlockKinds: [], maximumAssetBytes: 0, contentIsServerReadable: true,
++            preservedFormats: [], limitations: ["creation authority revoked"])
++        do { _ = try await editor.save(); XCTFail("Revoked capability retry") }
++        catch {
++            XCTAssertFalse(error is NotebookEditorStorageError)
++            XCTAssertEqual(error as? NotebookUnifiedEditorError, .unresolvedCreation(operation))
++        }
++        XCTAssertTrue(editor.hasUnacknowledgedCreation)
++        XCTAssertTrue(storage.hasUnresolvedCreation)
++        XCTAssertEqual(fixture.creationCalls.count, 1, "Revocation must not redispatch or retract an earlier commit")
++        fixture.capabilities = originalCapabilities
++
++        let strippedReservation = NotebookEditorCreateRequest(operationID: operation, title: request.title, source: request.source)
++        do { _ = try await storage.create(request: strippedReservation); XCTFail("Changed pending reservation") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .unresolvedCreation(operation)) }
++        XCTAssertEqual(fixture.creationCalls.count, 1)
++        let created = try await editor.save()
++        XCTAssertEqual(created.documentID, canonical)
++        XCTAssertEqual(fixture.creationCalls.count, 2)
++        XCTAssertTrue(fixture.creationCalls.allSatisfy { $0.logicalID == operation })
++        XCTAssertFalse(storage.hasUnresolvedCreation)
++        XCTAssertFalse(editor.hasUnacknowledgedCreation)
++    }
++
++    func testCreationKeepsRequestLogicalIDAndRegistersActualCreatedBlock() async throws {
++        let fixture = try OriginalSDKFixtures(), storage = fixture.storage(selection: .block("paragraph"))
++        _ = try await load(storage, fixture)
++        let request = NotebookEditorCreateRequest(title: "חדש", source: "initial source")
++        let createdReference = try UnifiedDocumentReference(scope: fixture.scope,
++            logicalID: request.operationID, nativeObjectID: "native-created")
++        let created = try fixture.snapshot(version: "creation-current", text: "later native edit",
++            title: "later native title", reference: createdReference, blockID: "native-created-paragraph")
++        fixture.createResult = fixture.creation(created, operationID: request.operationID)
++        let result = try await storage.create(request: request)
++        XCTAssertEqual(result.documentID, request.operationID.uuidString.lowercased())
++        XCTAssertEqual(result.projectionID, "native-created-paragraph")
++        XCTAssertEqual(result.source, "later native edit", "Historical creation must not overwrite later edits with its seed")
++        XCTAssertEqual(fixture.creationCalls.first?.logicalID, request.operationID)
++        XCTAssertEqual(fixture.creationCalls.first?.initialParagraph, request.source)
++        XCTAssertEqual(fixture.registrationCalls, [createdReference])
++        XCTAssertEqual(fixture.registry[request.operationID], createdReference)
++        XCTAssertFalse(storage.hasUnresolvedCreation)
++        XCTAssertTrue(fixture.applyCalls.isEmpty)
++    }
++
++    func testHostRegistrationFailureRetriesIdenticalNativeCreationIdentity() async throws {
++        let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
++        let original = try await load(storage, fixture)
++        let request = NotebookEditorCreateRequest(title: "one identity", source: "one source")
++        let reference = try UnifiedDocumentReference(scope: fixture.scope, logicalID: request.operationID, nativeObjectID: "created")
++        fixture.createResult = fixture.creation(try fixture.snapshot(version: "created-v1", text: request.source,
++            title: request.title, reference: reference, blockID: "created-paragraph"), operationID: request.operationID)
++        fixture.registryFailures = 1
++        do { _ = try await storage.create(request: request); XCTFail("registration failure hidden") } catch {}
++        XCTAssertTrue(storage.hasUnresolvedCreation)
++        XCTAssertEqual(storage.currentSnapshot?.nativeVersion, original.revision)
++        do { _ = try await storage.create(request: .init(title: "second identity")); XCTFail("replaced unknown creation") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .unresolvedCreation(request.operationID)) }
++        do { _ = try await load(storage, fixture); XCTFail("discarded pending creation") } catch {}
++        _ = try await storage.create(request: request)
++        XCTAssertEqual(fixture.creationCalls.count, 2)
++        XCTAssertTrue(fixture.creationCalls.allSatisfy { $0.logicalID == request.operationID && $0.initialParagraph == request.source })
++        XCTAssertEqual(fixture.registrationCalls, [reference, reference])
++        XCTAssertFalse(storage.hasUnresolvedCreation)
++    }
++
++    func testUnsupportedCreationMetadataAndTitleEditRefuseBeforeDispatch() async throws {
++        let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
++        let original = try await load(storage, fixture)
++        do {
++            _ = try await storage.create(request: .init(title: "native metadata unsupported",
++                opaqueContext: Data("must not be silently dropped".utf8)))
++            XCTFail("Dropped opaque creation context")
++        } catch { XCTAssertEqual(error as? NotebookEditorStorageError, .unsupportedProjection) }
++        do { _ = try await storage.save(changes: .init(source: "body", title: "title"), basedOn: original); XCTFail("Split atomic edit") }
++        catch { XCTAssertEqual(error as? NotebookEditorStorageError, .unsupportedProjection) }
++        XCTAssertTrue(fixture.creationCalls.isEmpty)
++        XCTAssertTrue(fixture.applyCalls.isEmpty)
++    }
++
++    func testLogicalScopeMismatchAndReadFailureKeepExistingCapture() async throws {
++        let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
++        let original = try await load(storage, fixture)
++        fixture.readFailure = OriginalSDKFixtures.FixtureError.transportUnavailable
++        do { _ = try await load(storage, fixture); XCTFail("failed load replaced document") } catch {}
++        XCTAssertEqual(storage.currentSnapshot?.nativeVersion, original.revision)
++        fixture.readFailure = nil
++        let foreign = try UnifiedDocumentScope(accountID: "other-account", workspaceID: "workspace", spaceID: "space")
++        fixture.registry[fixture.reference.logicalID] = try .init(scope: foreign,
++            logicalID: fixture.reference.logicalID, nativeObjectID: fixture.reference.nativeObjectID)
++        let readCalls = fixture.readCalls
++        do { _ = try await load(storage, fixture); XCTFail("accepted foreign owner") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .invalidReference) }
++        XCTAssertEqual(fixture.readCalls, readCalls)
++        XCTAssertEqual(storage.currentSnapshot?.reference, fixture.reference)
++    }
++
++    func testAsciiDocRemainsExactSourceAndReadOnlyPolicySurvivesCreation() async throws {
++        let fixture = try OriginalSDKFixtures()
++        fixture.readable = try fixture.snapshot(version: "ascii-v1", text: "= כותרת\n\n[cols=\"1,1\"]\n|===\n|א |e\u{0301}\n|===")
++        let storage = fixture.storage(selection: .singleTextBlock, syntax: .asciidoc)
++        let document = try await load(storage, fixture)
++        XCTAssertEqual(document.syntax, .asciidoc)
++        XCTAssertEqual(Array(document.source.utf8), Array(fixture.readable.blocks[0].text.utf8))
++        let readonly = fixture.storage(selection: .readOnlyDocument)
++        let request = NotebookEditorCreateRequest(title: "read only new", source: "source")
++        let reference = try UnifiedDocumentReference(scope: fixture.scope, logicalID: request.operationID, nativeObjectID: "readonly-created")
++        fixture.createResult = fixture.creation(try fixture.snapshot(version: "readonly-created-v1", text: "source",
++            title: request.title, reference: reference), operationID: request.operationID)
++        let created = try await readonly.create(request: request)
++        XCTAssertEqual(created.capabilities, .readOnly)
++        XCTAssertEqual(created.documentID, request.operationID.uuidString.lowercased())
++    }
++    func testHistoricalCommitAndAdvancedReadResolveBothAdapterAndOriginalEditorAtomically() async throws {
++        _ = NSApplication.shared
++        let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
++        let editor = NotebookEditorSession(storage: storage)
++        try await editor.open(documentID: NotebookUnifiedEditorStorage.documentID(for: fixture.reference.logicalID))
++        try editor.select(NSRange(location: 0, length: (editor.source as NSString).length))
++        try editor.replaceSelection(with: "local draft")
++        let current = try fixture.snapshot(version: "native-after-other-writer", text: "other writer", unknown: true)
++        fixture.resultForEdit = { fixture.result(current, operationID: $0.operationID, strength: .historicalMutation) }
++        do { _ = try await editor.save(); XCTFail("Historical receipt was treated as current input") }
++        catch {
++            guard case .committedButAdvanced? = error as? NotebookUnifiedEditorError else {
++                return XCTFail("Expected committed-but-advanced state, got \(error)")
++            }
++        }
++        let oldOperation = try XCTUnwrap(editor.pendingSaveOperationID)
++        XCTAssertEqual(storage.lastAcknowledgement?.operationID, oldOperation)
++        XCTAssertEqual(storage.latestObservedSnapshot?.nativeVersion, current.nativeVersion)
++        XCTAssertTrue(storage.hasUnresolvedSave)
++        let unrelated = NotebookEditorSession(storage: fixture.storage())
++        XCTAssertThrowsError(try storage.resolveCommittedSave(in: unrelated))
++        XCTAssertTrue(storage.hasUnresolvedSave, "Rejected resolution must roll the adapter back")
++        var sawConsistentResolution = false
++        editor.onEvent = {
++            if case .committedSaveResolved = $0 {
++                sawConsistentResolution = !storage.hasUnresolvedSave && editor.pendingSaveOperationID == nil
++            }
++        }
++        try storage.resolveCommittedSave(in: editor)
++        XCTAssertTrue(sawConsistentResolution)
++        XCTAssertFalse(storage.hasUnresolvedSave)
++        XCTAssertEqual(editor.source, "local draft")
++        XCTAssertEqual(editor.document?.revision, current.nativeVersion)
++        XCTAssertTrue(editor.hasUnsavedChanges)
++        XCTAssertEqual(fixture.applyCalls.count, 1)
++        let later = try fixture.snapshot(version: "next-explicit-save", text: "local draft", unknown: true)
++        fixture.resultForEdit = { fixture.result(later, operationID: $0.operationID) }
++        _ = try await editor.save()
++        XCTAssertEqual(fixture.applyCalls.count, 2)
++        XCTAssertNotEqual(fixture.applyCalls.last?.operationID, oldOperation)
++        XCTAssertEqual(fixture.applyCalls.last?.original.nativeVersion, current.nativeVersion)
++        XCTAssertFalse(editor.hasUnsavedChanges)
++    }
++
++    func testColdStartKeepsOriginalPendingDraftReadOnlyAndRecoversSameQueueIdentity() async throws {
++        let fixture = try OriginalSDKFixtures(), storage = fixture.storage()
++        let operation = UUID(), draft = "retained exact e\u{0301} שָׁלוֹם"
++        let entry = fixture.queued(operationID: operation, state: .attempted, text: draft)
++        fixture.retained = [entry]
++        let baseline = try await load(storage, fixture)
++        XCTAssertEqual(baseline.capabilities, .readOnly)
++        XCTAssertEqual(storage.retainedNativeEdits.first?.operationID, operation)
++        XCTAssertEqual(Array(try XCTUnwrap(storage.retainedNativeEdits.first?.text).utf8), Array(draft.utf8))
++        do { _ = try await storage.save(changes: .init(source: "new competing operation"), basedOn: baseline); XCTFail("competing write") }
++        catch { XCTAssertEqual(error as? NotebookEditorStorageError, .unsupportedProjection) }
++        let current = try fixture.snapshot(version: "recovered-current", text: draft, unknown: true)
++        fixture.reconcileResult = fixture.result(current, operationID: operation, strength: .historicalMutation)
++        let acknowledgement = try await storage.recoverQueuedEdit(operationID: operation)
++        XCTAssertEqual(acknowledgement.operationID, operation)
++        XCTAssertEqual(fixture.recoveredCalls.count, 1)
++        XCTAssertEqual(fixture.recoveredCalls.first?.0, operation)
++        XCTAssertEqual(fixture.recoveredCalls.first?.1, fixture.reference)
++        XCTAssertTrue(fixture.applyCalls.isEmpty, "Cold recovery must not regenerate an edit against a fresh snapshot")
++        XCTAssertTrue(fixture.prepareProjections.isEmpty)
++        XCTAssertEqual(storage.lastRecoveredNativeEdit?.originalNativeVersion, entry.originalNativeVersion)
++        XCTAssertEqual(storage.lastRecoveredNativeEdit?.originalResponses.blockQuery, entry.originalResponses.blockQuery)
++        fixture.retained = [fixture.queued(operationID: operation, state: .nativeAccepted, text: draft)]
++        fixture.readable = current
++        let reloaded = try await load(storage, fixture)
++        XCTAssertEqual(reloaded.capabilities, [.editSource])
++        XCTAssertEqual(reloaded.revision, current.nativeVersion)
++        XCTAssertEqual(reloaded.source, draft)
++    }
++
++}
+diff --git a/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/NotebookUnifiedScopedOperationTests.swift b/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/NotebookUnifiedScopedOperationTests.swift
+new file mode 100644
+index 0000000..70f5559
+--- /dev/null
++++ b/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/NotebookUnifiedScopedOperationTests.swift
+@@ -0,0 +1,227 @@
++import Foundation
++import XCTest
++import NotebookKit
++import UnifiedDocumentsSDK
++@testable import NotebookUnifiedDocuments
++
++/// Consumer controls only. OriginalSDKFixtures supply public original SDK values
++/// with explicit transport/registry probes. Native workspace/drain and persistence
++/// acceptance require the real host composition; these do not simulate an engine.
++@MainActor
++final class NotebookUnifiedScopedOperationTests: XCTestCase {
++    private func load(_ storage: NotebookUnifiedEditorStorage,
++                      _ fixture: OriginalSDKFixtures) async throws -> NotebookEditorDocument {
++        try await storage.load(documentID: NotebookUnifiedEditorStorage.documentID(for: fixture.reference.logicalID))
++    }
++
++    func testEverySDKAndRegistryEntryReentersTheOriginalOperationProvider() async throws {
++        let fixture = try OriginalSDKFixtures()
++        let provider = AdmissionProbe()
++        let client = NotebookUnifiedClient(scope: fixture.scope, operations: provider, drainPolicy: .hostManaged)
++        let snapshot = fixture.readable!
++        let projection = UnifiedEditorProjection(document: fixture.reference, projectionID: "paragraph",
++            revision: snapshot.nativeVersion, title: snapshot.title, source: "source", syntax: "markdown",
++            opaqueState: fixture.opaqueState(snapshot, blockID: "paragraph"))
++        let id = UUID()
++        let edit = UnifiedTextEdit(operationID: id, original: snapshot, blockID: "paragraph", text: "next")
++        typealias Attempt = @MainActor () async throws -> Void
++        let attempts: [(String, Attempt)] = [
++            ("capabilities", { _ = try await client.capabilities() }),
++            ("read", { _ = try await client.read(fixture.reference) }),
++            ("create", { _ = try await client.create(.init(logicalID: id, title: "title", initialParagraph: "source")) }),
++            ("projection", { _ = try await client.project(snapshot, "paragraph") }),
++            ("prepare", { _ = try await client.prepare(projection, "next", id) }),
++            ("apply", { _ = try await client.apply(edit) }),
++            ("reconcile", { _ = try await XCTUnwrap(client.reconcile)(edit) }),
++            ("retained", { _ = try await client.retainedEdits(fixture.reference) }),
++            ("recover", { _ = try await client.recoverQueued(id, fixture.reference) }),
++            ("host registry", { _ = try await client.performHostOperation { id } }),
++        ]
++        for (name, attempt) in attempts {
++            let previous = provider.admissions
++            do { try await attempt(); XCTFail("Unadmitted operation returned: \(name)") }
++            catch { XCTAssertEqual(error as? AdmissionProbe.Failure, .noNativeTransport, name) }
++            XCTAssertEqual(provider.admissions, previous + 1, name)
++        }
++        provider.isCurrent = false
++        do { _ = try await client.read(fixture.reference); XCTFail("Retired provider admitted a read") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .ownerRevoked) }
++        XCTAssertEqual(provider.admissions, attempts.count)
++    }
++
++    func testCancelledCallerDoesNotEnterANewBorrow() async throws {
++        let fixture = try OriginalSDKFixtures()
++        let provider = AdmissionProbe()
++        let client = NotebookUnifiedClient(scope: fixture.scope, operations: provider, drainPolicy: .hostManaged)
++        let task = Task { try await client.capabilities() }
++        task.cancel()
++        do { _ = try await task.value; XCTFail("Cancelled caller entered a borrow") }
++        catch { XCTAssertTrue(error is CancellationError) }
++        XCTAssertEqual(provider.admissions, 0)
++    }
++
++    func testAsyncPreparationRetainsAdmissionAndCancellationDoesNotDispatch() async throws {
++        let fixture = try OriginalSDKFixtures()
++        let storage = fixture.storage()
++        let baseline = try await load(storage, fixture)
++        let gate = SuspensionGate()
++        fixture.beforePrepare = { await gate.suspend() }
++        let changes = NotebookEditorChanges(source: "new source")
++        let first = Task { try await storage.save(changes: changes, basedOn: baseline) }
++        await gate.waitUntilEntered()
++        do {
++            _ = try await storage.save(changes: .init(source: "competing source"), basedOn: baseline)
++            XCTFail("Async preparation released admission")
++        } catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .busy) }
++        first.cancel()
++        gate.release()
++        do { _ = try await first.value; XCTFail("Cancelled preparation dispatched") }
++        catch { XCTAssertTrue(error is CancellationError) }
++        XCTAssertTrue(fixture.applyCalls.isEmpty)
++        XCTAssertFalse(storage.hasUnresolvedSave)
++        XCTAssertEqual(storage.currentSnapshot?.nativeVersion, baseline.revision)
++    }
++
++    func testRevocationDuringReadCannotPublishALateCapture() async throws {
++        let fixture = try OriginalSDKFixtures()
++        let storage = fixture.storage()
++        let gate = SuspensionGate()
++        fixture.beforeRead = { await gate.suspend() }
++        let task = Task { try await self.load(storage, fixture) }
++        await gate.waitUntilEntered()
++        storage.revoke()
++        gate.release()
++        do { _ = try await task.value; XCTFail("Revoked read published a capture") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .ownerRevoked) }
++        XCTAssertNil(storage.currentSnapshot)
++        XCTAssertEqual(fixture.projectCalls, 0)
++        XCTAssertTrue(storage.isRevoked)
++    }
++
++    func testCancellationKeepsInflightSaveOwnedUntilReturnAndReconcilesSameID() async throws {
++        let fixture = try OriginalSDKFixtures()
++        let storage = fixture.storage()
++        let baseline = try await load(storage, fixture)
++        let gate = SuspensionGate()
++        fixture.beforeApply = { await gate.suspend(); try Task.checkCancellation() }
++        let id = UUID()
++        let changes = NotebookEditorChanges(operationID: id, source: "נשמר e\u{0301}")
++        let task = Task { try await storage.save(changes: changes, basedOn: baseline) }
++        await gate.waitUntilEntered()
++        task.cancel()
++        do { _ = try await load(storage, fixture); XCTFail("Cancellation released in-flight work before return") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .busy) }
++        XCTAssertTrue(storage.hasUnresolvedSave)
++        gate.release()
++        do { _ = try await task.value; XCTFail("Unknown cancelled write was accepted") }
++        catch { XCTAssertTrue(error is CancellationError) }
++        XCTAssertTrue(storage.hasUnresolvedSave)
++        XCTAssertEqual(fixture.applyCalls.map(\.operationID), [id])
++        fixture.beforeApply = nil
++        let next = try fixture.snapshot(version: "version-2", text: changes.source!, unknown: true)
++        fixture.reconcileResult = fixture.result(next, operationID: id)
++        let accepted = try await storage.save(changes: changes, basedOn: baseline)
++        XCTAssertEqual(Array(accepted.source.utf8), Array(changes.source!.utf8))
++        XCTAssertEqual(fixture.applyCalls.map(\.operationID), [id])
++        XCTAssertEqual(fixture.reconcileCalls.map(\.operationID), [id])
++        let applied = try XCTUnwrap(fixture.applyCalls.first)
++        let reconciled = try XCTUnwrap(fixture.reconcileCalls.first)
++        XCTAssertEqual(reconciled.original.responses.blockQuery, applied.original.responses.blockQuery)
++        XCTAssertEqual(reconciled.original.nativeVersion, applied.original.nativeVersion)
++        XCTAssertEqual(Array(reconciled.text.utf8), Array(applied.text.utf8))
++        XCTAssertFalse(storage.hasUnresolvedSave)
++    }
++
++    func testRevocationAfterReturnedWriteReceiptRetainsPendingAndDoesNotPublishSave() async throws {
++        let fixture = try OriginalSDKFixtures()
++        let storage = fixture.storage()
++        let baseline = try await load(storage, fixture)
++        let id = UUID()
++        let next = try fixture.snapshot(version: "version-2", text: "written", unknown: true)
++        fixture.applyResult = fixture.result(next, operationID: id)
++        let gate = SuspensionGate()
++        fixture.beforeApply = { await gate.suspend() }
++        let task = Task {
++            try await storage.save(changes: .init(operationID: id, source: "written"), basedOn: baseline)
++        }
++        await gate.waitUntilEntered()
++        storage.revoke()
++        gate.release()
++        do { _ = try await task.value; XCTFail("Revoked owner reported a completed save") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .ownerRevoked) }
++        XCTAssertTrue(storage.hasUnresolvedSave)
++        XCTAssertEqual(storage.lastAcknowledgement?.operationID, id)
++        XCTAssertEqual(storage.currentSnapshot?.nativeVersion, baseline.revision)
++        XCTAssertEqual(fixture.applyCalls.map(\.operationID), [id])
++    }
++
++    func testRevocationDuringRegistryAwaitKeepsOriginalCreationAndReceipt() async throws {
++        let fixture = try OriginalSDKFixtures()
++        let request = NotebookEditorCreateRequest(title: "שלום", source: "new")
++        let reference = try UnifiedDocumentReference(scope: fixture.scope,
++            logicalID: request.operationID, nativeObjectID: "created-original")
++        let snapshot = try fixture.snapshot(version: "created-version", text: request.source,
++                                            title: request.title, reference: reference)
++        fixture.createResult = fixture.creation(snapshot, operationID: request.operationID)
++        let storage = fixture.storage()
++        let gate = SuspensionGate()
++        fixture.beforeRegister = { await gate.suspend() }
++        let task = Task { try await storage.create(request: request) }
++        await gate.waitUntilEntered()
++        storage.revoke()
++        gate.release()
++        do { _ = try await task.value; XCTFail("Late registry callback published creation") }
++        catch { XCTAssertEqual(error as? NotebookUnifiedEditorError, .ownerRevoked) }
++        XCTAssertTrue(storage.hasUnresolvedCreation)
++        XCTAssertEqual(storage.lastAcknowledgement?.operationID, request.operationID)
++        XCTAssertEqual(fixture.creationCalls.map(\.logicalID), [request.operationID])
++        XCTAssertEqual(fixture.registrationCalls, [reference])
++        XCTAssertNil(storage.currentSnapshot)
++    }
++}
++
++@MainActor
++private final class AdmissionProbe: NotebookUnifiedOperationProvider {
++    enum Failure: Error, Equatable { case noNativeTransport }
++    var isCurrent = true
++    var admissions = 0
++
++    // This probe deliberately refuses before the native body. It establishes
++    // consumer routing, not execution of a substitute SDK/store or native owner.
++    func withOperation<Value: Sendable>(
++        _ operation: @escaping @Sendable (
++            ManagedDocumentsAdapter, ManagedDocumentsOfflineQueue
++        ) async throws -> Value
++    ) async throws -> Value {
++        admissions += 1
++        throw Failure.noNativeTransport
++    }
++}
++
++@MainActor
++private final class SuspensionGate {
++    private var entered = false
++    private var entryWaiters: [CheckedContinuation<Void, Never>] = []
++    private var suspended: CheckedContinuation<Void, Never>?
++
++    func suspend() async {
++        precondition(!entered)
++        entered = true
++        let waiters = entryWaiters
++        entryWaiters.removeAll()
++        for waiter in waiters { waiter.resume() }
++        await withCheckedContinuation { suspended = $0 }
++    }
++
++    func waitUntilEntered() async {
++        if entered { return }
++        await withCheckedContinuation { entryWaiters.append($0) }
++    }
++
++    func release() {
++        precondition(suspended != nil)
++        let continuation = suspended
++        suspended = nil
++        continuation?.resume()
++    }
++}
+diff --git a/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/OriginalSDKFixtures.swift b/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/OriginalSDKFixtures.swift
+new file mode 100644
+index 0000000..dbd89b1
+--- /dev/null
++++ b/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/OriginalSDKFixtures.swift
+@@ -0,0 +1,195 @@
++import Foundation
++import NotebookKit
++import PinkhaAnyEngine
++import PinkhaAnyHost
++import UnifiedDocumentsSDK
++@testable import NotebookUnifiedDocuments
++
++/// Deterministic value fixtures for the consumer boundary. They do not implement or
++/// claim native durability, ACL, signing, peer convergence or a replacement runtime.
++@MainActor
++final class OriginalSDKFixtures {
++    let scope: UnifiedDocumentScope
++    let reference: UnifiedDocumentReference
++    let generation = UUID(uuidString: "1fffeeee-2222-4444-8888-000000000001")!
++    var capabilities: UnifiedDocumentCapabilities
++    var snapshots: [String: UnifiedDocumentSnapshot] = [:]
++    var readable: UnifiedDocumentSnapshot!
++    var applyResult: UnifiedEditResult?
++    var reconcileResult: UnifiedEditResult?
++    var createResult: UnifiedCreationResult?
++    var resultForEdit: ((UnifiedTextEdit) throws -> UnifiedEditResult)?
++    var retained: [UnifiedQueuedTextEdit] = []
++    var recoveredCalls: [(UUID, UnifiedDocumentReference)] = []
++    var applyFailure: (any Error)?
++    var readFailure: (any Error)?
++    var registryFailures = 0
++    var registryError: any Error = FixtureError.registryUnavailable
++    var beforeRead: (() async throws -> Void)?
++    var beforePrepare: (() async throws -> Void)?
++    var beforeApply: (() async throws -> Void)?
++    var beforeRegister: (() async throws -> Void)?
++    var readCalls = 0
++    var projectCalls = 0
++    var applyCalls: [UnifiedTextEdit] = []
++    var reconcileCalls: [UnifiedTextEdit] = []
++    var creationCalls: [UnifiedDocumentCreationIntent] = []
++    var registrationCalls: [UnifiedDocumentReference] = []
++    var prepareProjections: [UnifiedEditorProjection] = []
++    var registry: [UUID: UnifiedDocumentReference] = [:]
++
++    init() throws {
++        scope = try .init(accountID: "account", workspaceID: "workspace", spaceID: "space")
++        reference = try .init(scope: scope,
++            logicalID: UUID(uuidString: "2fffeeee-2222-4444-8888-000000000002")!,
++            nativeObjectID: "object-original")
++        capabilities = .init(contractVersion: UnifiedDocumentsContract.version,
++            operations: [.read, .create, .editText, .opaquePreservation, .uncertainWriteReconciliation, .durableOfflineQueue],
++            editableTextBlockKinds: ["paragraph", "heading"],
++            maximumAssetBytes: 4 * 1024 * 1024, contentIsServerReadable: true,
++            preservedFormats: ["native-blocks", "markdown", "asciidoc-source"], limitations: [])
++        registry[reference.logicalID] = reference
++        readable = try snapshot(version: "version-1", text: "בראשית e\u{0301}", unknown: true)
++    }
++
++    func snapshot(version: String, text: String, title: String = "שלום",
++                  reference: UnifiedDocumentReference? = nil, blockID: String = "paragraph",
++                  unknown: Bool = false, unknownOnly: Bool = false) throws -> UnifiedDocumentSnapshot {
++        let reference = reference ?? self.reference
++        var rows: [AnyJSON] = []
++        if !unknownOnly {
++            rows.append(Self.block(blockID, type: "paragraph", text: text, position: "a", version: version))
++        }
++        if unknown || unknownOnly {
++            rows.append(Self.block("future", type: "future-canvas", text: "opaque", position: "b",
++                version: "untouched",
++                extra: ["futurePayload": .object(["hanlin": .array([.string("original")]),
++                    "integer": .integer(9_007_199_254_740_993),
++                    "unicode": .string("א\u{05b8}")])]))
++            rows.append(Self.block("hidden-child", type: "paragraph", text: "keep original",
++                                   parent: "future", position: "a", version: "untouched"))
++        }
++        let query: AnyJSON = .object(["records": .array(rows), "total": .integer(Int64(rows.count)), "hasNext": .bool(false)])
++        let object: AnyJSON = .object(["id": .string(reference.nativeObjectID), "spaceId": .string(scope.spaceID),
++            "any": .object(["name": .string(title), "type": .string("page")]),
++            "unknownMetadata": .object(["integer": .integer(9_007_199_254_740_993),
++                "uncomposed": .string("e\u{0301}"), "attachment": .string("existing-pdf-id")])])
++        let identity: AnyJSON = .object(["logicalId": .string(reference.logicalID.uuidString.lowercased()),
++            "objectId": .string(reference.nativeObjectID)])
++        let markdown = unknownOnly ? "[unsupported native content]" : text + (unknown ? "\n[opaque native block]" : "")
++        let encoder = JSONEncoder()
++        let result = UnifiedDocumentSnapshot(reference: reference, nativeVersion: version,
++            engineStartedAt: "run-original", ownerGeneration: generation,
++            native: try .init(spaceID: scope.spaceID, objectID: reference.nativeObjectID, title: title, response: query),
++            nativeObject: object, markdown: markdown,
++            responses: .init(identity: try encoder.encode(identity), object: try encoder.encode(object),
++                blockQuery: try encoder.encode(query),
++                markdown: try encoder.encode(AnyJSON.object(["content": .string(markdown), "version": .string(version)]))))
++        if snapshots[version] == nil { snapshots[version] = result }
++        return result
++    }
++
++    static func block(_ id: String, type: String, text: String, parent: String = "",
++                      position: String, version: String, extra: [String: AnyJSON] = [:]) -> AnyJSON {
++        var value: [String: AnyJSON] = ["id": .string(id), "type": .string(type), "text": .string(text),
++            "nav": .object(["parentId": .string(parent), "pos": .string(position)]),
++            "_ver": .object(["*": .string(version)]),
++            "style": .object(["pinkhaWritingDirection": .string("rtl"), "unknownStyle": .string("retain")])]
++        value.merge(extra) { _, new in new }
++        return .object(value)
++    }
++
++    func opaqueState(_ snapshot: UnifiedDocumentSnapshot, blockID: String) -> Data {
++        // Deliberately includes non-JSON bytes: the consumer must never decode,
++        // normalize or serialize the owner's opaque archive.
++        Data([0x00, 0xff, 0xc3]) + Data((snapshot.nativeVersion + ":" + blockID).utf8)
++            + snapshot.responses.identity + snapshot.responses.object + snapshot.responses.blockQuery
++    }
++
++    func result(_ snapshot: UnifiedDocumentSnapshot, operationID: UUID,
++                strength: UnifiedAcknowledgementStrength = .nativeReadbackVerified,
++                document: UnifiedDocumentReference? = nil, observedVersion: String? = nil,
++                includeSnapshot: Bool = true) -> UnifiedEditResult {
++        .init(acknowledgement: .init(operationID: operationID, document: document ?? snapshot.reference,
++            strength: strength, nativeVersionID: "signed-native-change",
++            observedEditorVersion: observedVersion ?? snapshot.nativeVersion,
++            nativeResponse: Data("authored-native-receipt-fixture".utf8)),
++            currentSnapshot: includeSnapshot ? snapshot : nil)
++    }
++
++    func creation(_ snapshot: UnifiedDocumentSnapshot, operationID: UUID) -> UnifiedCreationResult {
++        .init(acknowledgement: .init(operationID: operationID, document: snapshot.reference,
++            strength: .historicalCreation, nativeVersionID: nil,
++            observedEditorVersion: snapshot.nativeVersion,
++            nativeResponse: snapshot.responses.identity), snapshot: snapshot)
++    }
++
++    func storage(selection: NotebookUnifiedProjectionSelection = .block("paragraph"),
++                 syntax: NoteSyntax = .markdown, reconciliation: Bool = true) -> NotebookUnifiedEditorStorage {
++        let recovery: ((UnifiedTextEdit) async throws -> NotebookUnifiedClient.SaveResult)? = reconciliation ? { edit in
++            self.reconcileCalls.append(edit)
++            guard let result = self.reconcileResult else { throw UnifiedDocumentFailure.unresolvedWrite(edit.operationID) }
++            return (result.acknowledgement, result.currentSnapshot)
++        } : nil
++        let client = NotebookUnifiedClient(scope: scope,
++            capabilities: { self.capabilities },
++            read: { reference in
++                self.readCalls += 1
++                try await self.beforeRead?()
++                if let failure = self.readFailure { throw failure }
++                guard reference == self.readable.reference else { throw UnifiedDocumentFailure.invalidReference }
++                return self.readable
++            },
++            create: { intent in
++                self.creationCalls.append(intent)
++                guard let result = self.createResult else { throw UnifiedDocumentFailure.unresolvedWrite(intent.logicalID) }
++                return result
++            },
++            project: { snapshot, blockID in
++                self.projectCalls += 1
++                guard let block = snapshot.editableTextBlocks.first(where: { $0.id == blockID }) else {
++                    throw UnifiedDocumentFailure.readOnlyBlock(blockID)
++                }
++                return .init(document: snapshot.reference, projectionID: blockID, revision: snapshot.nativeVersion,
++                    title: snapshot.title, source: block.text, syntax: "markdown",
++                    opaqueState: self.opaqueState(snapshot, blockID: blockID))
++            },
++            prepare: { projection, source, operationID in
++                try await self.beforePrepare?()
++                self.prepareProjections.append(projection)
++                guard let original = self.snapshots[projection.revision] else { throw UnifiedDocumentFailure.invalidReference }
++                return .init(operationID: operationID, original: original, blockID: projection.projectionID, text: source)
++            },
++            apply: { edit in
++                self.applyCalls.append(edit)
++                try await self.beforeApply?()
++                if let resultForEdit = self.resultForEdit {
++                    let value = try resultForEdit(edit)
++                    return (value.acknowledgement, value.currentSnapshot)
++                }
++                if let failure = self.applyFailure { throw failure }
++                guard let result = self.applyResult else { throw UnifiedDocumentFailure.unresolvedWrite(edit.operationID) }
++                return (result.acknowledgement, result.currentSnapshot)
++            },
++            reconcile: recovery,
++            retainedEdits: { reference in self.retained.filter { $0.document == reference } },
++            recoverQueued: { operationID, reference in
++                self.recoveredCalls.append((operationID, reference))
++                guard let result = self.reconcileResult else { throw UnifiedDocumentFailure.unresolvedWrite(operationID) }
++                return (result.acknowledgement, result.currentSnapshot)
++            })
++        return .init(client: client,
++            resolveReference: { id in
++                guard let value = self.registry[id] else { throw UnifiedDocumentFailure.invalidReference }
++                return value
++            },
++            registerReference: { value in
++                self.registrationCalls.append(value)
++                try await self.beforeRegister?()
++                if self.registryFailures > 0 { self.registryFailures -= 1; throw self.registryError }
++                self.registry[value.logicalID] = value
++            }, selection: selection, syntax: syntax)
++    }
++
++    enum FixtureError: Error { case registryUnavailable, transportUnavailable }
++}
+diff --git a/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/QueuedSDKFixture.swift b/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/QueuedSDKFixture.swift
+new file mode 100644
+index 0000000..8fa8c7a
+--- /dev/null
++++ b/Packages/NotebookUnifiedDocuments/Tests/NotebookUnifiedDocumentsTests/QueuedSDKFixture.swift
+@@ -0,0 +1,16 @@
++import Foundation
++import PinkhaAnyHost
++@testable import UnifiedDocumentsSDK
++
++// Only the original queued-entry value still lacks a public fixture initializer.
++// Production and the other external consumer fixtures use public SDK APIs only.
++@MainActor
++extension OriginalSDKFixtures {
++    func queued(operationID: UUID, state: AnyManagedDocumentOutboxState, text: String) -> UnifiedQueuedTextEdit {
++        .init(operationID: operationID, document: reference, blockID: "paragraph", text: text,
++              originalNativeVersion: readable.nativeVersion, originalResponses: readable.responses,
++              state: state, attemptedNativeRequest: state == .captured ? nil : Data("original retained request".utf8),
++              nativeReceipt: state == .nativeAccepted ? Data("original retained receipt".utf8) : nil)
++    }
++
++}

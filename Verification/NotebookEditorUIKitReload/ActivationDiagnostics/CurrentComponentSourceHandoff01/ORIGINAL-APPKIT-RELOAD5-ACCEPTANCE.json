@@ -1,0 +1,246 @@
+{
+  "schema": "notebook-original-editor-same-document-reload-acceptance-v1",
+  "createdUTC": "2026-12-11T18:07:17.199088+00:00",
+  "status": "ACCEPTED_APPKIT_COMPONENT",
+  "sourceSHA": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+  "sourceParent": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+  "originalRoute": "existing Notebook Editor AppKit/PDF4 route; same managed cache and original build/discovery/test commands",
+  "exactChangedProductAndTestPreimages": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+      "before": {
+        "revision": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+        "gitBlob": "d602992e82bd5b8e59aaff08147bd59419631ec0",
+        "sha256": "26b34b13be5c55ecdaed3872a0551abb20bfaf439ce8336651732c2edcfc7fc8",
+        "bytes": 72044,
+        "gitMode": "100644"
+      },
+      "after": {
+        "revision": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+        "gitBlob": "fc2d15bdd9aa3426926fdb429954177dc4ee839c",
+        "sha256": "e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d",
+        "bytes": 72581,
+        "gitMode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "before": {
+        "revision": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+        "gitBlob": "a254387984b1123b527ee089aa96dfb2a30ddc47",
+        "sha256": "63ec84b49e68ad2afe9ab2911d65f40f80f9fa8e2301238d8862c6accd5bbcd9",
+        "bytes": 68122,
+        "gitMode": "100644"
+      },
+      "after": {
+        "revision": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+        "gitBlob": "0befd8915891038cccfbf4996b8840d5e68a4c90",
+        "sha256": "81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419",
+        "bytes": 68635,
+        "gitMode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+      "before": {
+        "revision": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+        "gitBlob": "8e484770d8799ada22065adfe648e4e197a0a1c2",
+        "sha256": "b4e6cc62bea969439b0b3d0cd067600efe68ba25227997fa2ed1f6c3a57c93f4",
+        "bytes": 6910,
+        "gitMode": "100644"
+      },
+      "after": {
+        "revision": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+        "gitBlob": "85ad069dfb420cdc5ca9d1b9ed16307bd3ed2b0c",
+        "sha256": "867ece2cb2b708fda47ef8aeac848c886c4760b5da61f99042fb1d2985bb2351",
+        "bytes": 7244,
+        "gitMode": "100644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+      "before": {
+        "revision": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+        "gitBlob": "8bc5cffc6e89d781067ee8d335a5ae37c3908aef",
+        "sha256": "12b4380a672a77c9658e05ef448cf93cbd034aeae0922bf8b2ee407e19d2b351",
+        "bytes": 14423,
+        "gitMode": "100644"
+      },
+      "after": {
+        "revision": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+        "gitBlob": "cdaf5b80cdca866a5c55727a437b5ddc1eb0cfe9",
+        "sha256": "9dce8f918f4a3784ea8d300e77ca4ca80d00fd96eaa6fcd7d815f70e5a9f8a69",
+        "bytes": 24019,
+        "gitMode": "100644"
+      }
+    }
+  ],
+  "compiledSourceFiles": 420,
+  "selectedTests": [
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testDirectNativeSameByteReloadDismantlesContentWithoutSessionEditEvent",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testFailedSameDocumentReloadKeepsCurrentContentActivation",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testReentrantNativeLoadCompletionCannotRestorePreviousScrollMapping",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testSameDocumentReloadDismantlesPriorContentAndRequiresNewActivation",
+    "NotebookKitTests.EditorSDKPresentationRetirementTests/testSynchronousActivationCallbackSameDocumentReloadNeverMountsOldContent"
+  ],
+  "actualNative": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "eachSelectedOnce": true,
+    "oldFiveNotSelected": true,
+    "PDF4NotSelected": true,
+    "startedAt": "2026-12-11T17:53:24.404812+00:00",
+    "endedAt": "2026-12-11T17:55:24.323078+00:00",
+    "caseResults": {
+      "NotebookKitTests.EditorSDKPresentationRetirementTests/testDirectNativeSameByteReloadDismantlesContentWithoutSessionEditEvent": [
+        "passed"
+      ],
+      "NotebookKitTests.EditorSDKPresentationRetirementTests/testFailedSameDocumentReloadKeepsCurrentContentActivation": [
+        "passed"
+      ],
+      "NotebookKitTests.EditorSDKPresentationRetirementTests/testReentrantNativeLoadCompletionCannotRestorePreviousScrollMapping": [
+        "passed"
+      ],
+      "NotebookKitTests.EditorSDKPresentationRetirementTests/testSameDocumentReloadDismantlesPriorContentAndRequiresNewActivation": [
+        "passed"
+      ],
+      "NotebookKitTests.EditorSDKPresentationRetirementTests/testSynchronousActivationCallbackSameDocumentReloadNeverMountsOldContent": [
+        "passed"
+      ]
+    },
+    "summaries": [
+      "\t Executed 5 tests, with 0 failures (0 unexpected) in 1.297 (1.298) seconds",
+      "\t Executed 5 tests, with 0 failures (0 unexpected) in 1.297 (1.298) seconds",
+      "\t Executed 5 tests, with 0 failures (0 unexpected) in 1.297 (1.299) seconds"
+    ]
+  },
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "pid": 57699,
+      "processGroup": 57699,
+      "seconds": 101.028842084,
+      "sha256": "2479e40d38e7144e819bdcb940407662484036a6f2168d256aceb6eca6f74c28"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "pid": 58240,
+      "processGroup": 58240,
+      "seconds": 8.659977125000012,
+      "sha256": "3b9a12e457f2681c422951b2feaebcec3dd342fcf0ca12895485c01cabb17471"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/source/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/6ecdd3232e7b0b8a1185380d",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "EditorSDKPresentationRetirementTests/(testSameDocumentReloadDismantlesPriorContentAndRequiresNewActivation|testSynchronousActivationCallbackSameDocumentReloadNeverMountsOldContent|testFailedSameDocumentReloadKeepsCurrentContentActivation|testDirectNativeSameByteReloadDismantlesContentWithoutSessionEditEvent|testReentrantNativeLoadCompletionCannotRestorePreviousScrollMapping)$"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "pid": 58277,
+      "processGroup": 58277,
+      "seconds": 8.93599695799999,
+      "sha256": "04eb7429be44f15dffa8a89850f9b835f098504ad0d97f7aa004017c2f9f2e7a"
+    }
+  ],
+  "resources": {
+    "ownRAMGiB": 3,
+    "ownNewDiskGiB": 1,
+    "fullReturned": true,
+    "currentAllocation": 0
+  },
+  "fourPins": {
+    "SwiftMath": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+    "SwiftSoup": "8397a860c6955924b584c50c5265c6aac0970015",
+    "beautiful-mermaid-swift": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+    "elk-swift": "32f8042e3509a4819f00ff9cd46e829ec2b26da0"
+  },
+  "evidence": {
+    "result": {
+      "path": "actual-mac1/RESULT.json",
+      "sha256": "9d7903b397c4d6898fc8344f69042c1ba2cb41b5fc033d1beab85bd603c7289e"
+    },
+    "nativeLog": {
+      "path": "actual-mac1/native.log",
+      "sha256": "04eb7429be44f15dffa8a89850f9b835f098504ad0d97f7aa004017c2f9f2e7a"
+    },
+    "physicalClosure": {
+      "path": "actual-mac1/PHYSICAL-CLOSURE.json",
+      "sha256": "c6f65447b6fe8ddc740c50f4cfd80a8e73ddde8f64824220852c892c185abf68"
+    },
+    "rawPacket": {
+      "path": "SAME-DOCUMENT-RELOAD5-01-CLOSED-RAW.tar.gz",
+      "sha256": "2b4526a22f8493abdbf048a688a9c08ec9116405033a5081880d51e7e061cdaa"
+    },
+    "freshRestore": {
+      "path": "GCP-FRESH-RESTORE.json",
+      "sha256": "9d7de70daee3a41f42915f5947c4a370db64509c88f2ef02483469dce6eab3dd"
+    }
+  },
+  "acceptedBehavior": [
+    "Successful same-document reload retires old mounted content and requires new activation.",
+    "Synchronous host activation followed by reload cannot mount stale content.",
+    "Public controller load of the same bytes is observable through the exact controller load count without a storage edit event.",
+    "Reentrant load completion cannot restore a previous scroll mapping.",
+    "A refused provider reload preserves the current valid activation."
+  ],
+  "limitations": [
+    "AppKit component execution only; the changed UIKit callback path has not been compiled or executed by these five cases.",
+    "No shared-provider permissions, foreign receipt, authenticated owner/session, cross-app retained target, live shared write, runtime/Application or full-product acceptance is inferred.",
+    "Previous native31/21/7/24/10/11 and UIKit2/3 evidence remains scoped to its exact source and overlapping test identities; these five are not an aggregate recount.",
+    "Current product integration must verify the four exact Git preimages, retaining newer independent product contributions such as accepted PDF4."
+  ],
+  "preservedPreviousAcceptance": {
+    "PDF4Source": "b56cc7bc9fe3ac8c836c370cc6174f192e3ce539",
+    "physicalSHA256": "d24cdc17169a540e75f7b13276a0d3d29eba1b956b4cc7ae905b4fef1d97ab33",
+    "sourceBackupSHA256": "4d0c73643766638da08706c4ae2077b3752afe90d3fa35a8ce5ebdd1bf3c2881"
+  },
+  "noRerun": true
+}
