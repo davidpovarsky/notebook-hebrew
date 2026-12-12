@@ -1,0 +1,184 @@
+{
+  "schema": "NotebookDirect722aSourceProof.v1",
+  "sourceOnly": true,
+  "nativeExecution": false,
+  "GCPFilesystemWrites": 0,
+  "originalCommit": "722aec914f2b384386a91882ce9244fc02ea5df1",
+  "originalCaller": {
+    "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/execution-control-01/RUN-FILE-STAGE.prepared.py",
+    "sha256": "8481383f4169c67aabd9e2fea8b14ee1a23075e122e51e3a5750418cfcf0e28a"
+  },
+  "directRouteDistinctFromOriginalGCP": true,
+  "originalGCPRouteUnchanged": true,
+  "originalGCPGrantConsumed": false,
+  "onlyOriginalBindingLeafChanged": {
+    "path": "stageEvidencePath",
+    "before": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-control-stage-01",
+    "after": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-control-stage-direct-01-stage"
+  },
+  "originalStageAndIndependentPhysicalByteIdentical": true,
+  "originalPayload": {
+    "count": 6,
+    "bytes": 51701,
+    "hashes": {
+      "ADMISSION.archive.example.json": {
+        "GCPRelativePath": "../actual-binding-01/ADMISSION.archive.example.json",
+        "bytes": 691,
+        "sha256": "381cee0352300550b7b913ee0cf5973959fb2f3fb91317793f2619947b6c83a9"
+      },
+      "PLAN.archive.actual.json": {
+        "GCPRelativePath": "../actual-binding-01/PLAN.archive.actual.json",
+        "bytes": 10371,
+        "sha256": "0e22846755e093d70cab33a8f075dd98031bc1c6eb5ed2e4cc6d43c5e66b72f7"
+      },
+      "UNSIGNED-ARCHIVE.actual.json": {
+        "GCPRelativePath": "../actual-binding-01/UNSIGNED-ARCHIVE.actual.json",
+        "bytes": 8011,
+        "sha256": "f7a71d481d3c671af5e8737040759f6415e5c13463b0e87911a5f16595408280"
+      },
+      "archive_execution.py": {
+        "GCPRelativePath": "../actual-binding-01/archive_execution.py",
+        "bytes": 22324,
+        "sha256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002"
+      },
+      "archive_launcher.py": {
+        "GCPRelativePath": "../actual-binding-01/archive_launcher.py",
+        "bytes": 1993,
+        "sha256": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04"
+      },
+      "finite_observer.py": {
+        "GCPRelativePath": "../actual-binding-01/finite_observer.py",
+        "bytes": 8311,
+        "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+      }
+    }
+  },
+  "originalHelperBodies": {
+    "used": {
+      "sha256": "dcd2d8248ae411d7207480ed0f64da742138a63e5debe870f395889aca3af7eb",
+      "byteIdentical": true
+    },
+    "persist": {
+      "sha256": "026d149204e4c690866af68832c0beb8993337275ea1c59ee566a2bf7e7bddd8",
+      "byteIdentical": true
+    },
+    "remaining": {
+      "sha256": "24e98ae4dd6167ce2d6fd569a4982cf661bd68fa04332b93bd48e4b3bf730909",
+      "byteIdentical": true
+    },
+    "jsonlines": {
+      "sha256": "090e149c4959ff954cd0f3159ddc75764821316e735053a56562e245a3e5b620",
+      "byteIdentical": true
+    },
+    "stop_local": {
+      "sha256": "7d9f5be0c05b2e9fa48b3476b2fd4546821f6a6e6b3d9602cfa5e4fb8934fea4",
+      "byteIdentical": true
+    }
+  },
+  "identityPrimitive": {
+    "fullSourceSHA256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+    "retainedClassAndFunctionSHA256": "fd7050593792ce2f15716538370a61a73e82ad7c4e6517a5d214bfd84d50c76c",
+    "definitions": [
+      "ProcBSDInfo",
+      "process_identity"
+    ],
+    "byteIdentical": true,
+    "Mac1PathImportedOnMac2": false
+  },
+  "directPattern": {
+    "sourceCommit": "2ab9776295f81d24c0292c35de670ba855574323",
+    "actualCommit": "f045ec5d5594e4965e6dd115543c41497da8b0d8",
+    "reused": "Opaque direct bootstrap/ACTUAL_SOURCE, provider identity, complete-output diagnostic refusal and terminal/physical persistence discipline.",
+    "notImported": "Cold240/210/30 durations and run_owned20-second cleanup reserves; original848 timing remains."
+  },
+  "freshGuards": {
+    "hostUID": true,
+    "sourceHash": true,
+    "sixPayloadHashes": true,
+    "existingThreeLocks": true,
+    "priorCopyAndPhysical": true,
+    "originalNamedProducerVeto": true,
+    "OSDiskBytes": 6442450944,
+    "OSRAMBytes": 2684354560,
+    "ordinaryDiskAndRAMMinimumBytes": 536870912,
+    "ownNEWBytes": 33554432,
+    "ownRAMBytes": 268435456,
+    "whole": 120,
+    "active": 100,
+    "closure": 20,
+    "sourceManifestHash": true,
+    "full710FileScanAdded": false
+  },
+  "activeOwnershipCorrection": {
+    "reviewer": "/root/asana_quality_storage",
+    "why": "The unchanged root worker creates/writes/fsyncs then chowns. Active accounting does not treat transient ownership as final; exact final501:20 remains required.",
+    "noFollowTypeNlinkCountCapUnchanged": true,
+    "originalPayloadOwnershipGuardsUnchanged": true
+  },
+  "inverseChecks": {
+    "supervisorForwardExact": true,
+    "supervisorInverseRestores848": true,
+    "bindingForwardExact": true,
+    "bindingInverseRestoresDee1": true,
+    "activeOwnershipCorrectionExact": true,
+    "method": "In-memory deterministic unified diff reconstruction; no native or GCP source execution."
+  },
+  "operationalFiles": {
+    "DIRECT-SUPERVISOR.template.py": {
+      "bytes": 18247,
+      "sha256": "744de50d75be76f59c85fe4ba6e1dbe347843a8faf33dc5060afcd10359aa0a9"
+    },
+    "EXECUTION-BINDING.direct.json": {
+      "bytes": 15672,
+      "sha256": "b5afd6be67d6439346b7d499fdd044150819589e1b7c64d1ec206e55d8f79de4"
+    },
+    "PLAN.direct.json": {
+      "bytes": 3922,
+      "sha256": "491a51f4b5e50c3f41fc798bb12a5d9c9532e164b50ea8a7c9ed851d507fb6ef"
+    },
+    "FILE-STAGE-ENTRY.template.py": {
+      "bytes": 7343,
+      "sha256": "6f60498566aa7cfe23912f76e0e0183da15e976e9eebe6e4f6abe5b92d40f58e"
+    },
+    "PHYSICAL-ARCHIVE.template.py": {
+      "bytes": 6945,
+      "sha256": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a"
+    },
+    "DIRECT-DISPATCH.js": {
+      "bytes": 7453,
+      "sha256": "7b294adff1f99c24b87db12f1874159cf7e68ecb9b565f9570d09fbc56f5f166"
+    },
+    "SUPERVISOR-TRANSPORT.diff": {
+      "bytes": 18941,
+      "sha256": "d5d44c148bc48d5381c040dd86af61fa6182edbeaca18b9d329fd5e1acc911e0"
+    },
+    "SUPERVISOR-TRANSPORT.inverse.diff": {
+      "bytes": 19027,
+      "sha256": "d47493442b1d2957567597068a5b62a650fbf365a9f3f043890f4f291ff9f2b2"
+    },
+    "EXECUTION-BINDING.diff": {
+      "bytes": 701,
+      "sha256": "20f675fb1106910d1ecce0024ad70b6d473cc6ded5c94b101b27c72e994d111c"
+    },
+    "EXECUTION-BINDING.inverse.diff": {
+      "bytes": 701,
+      "sha256": "b941c9b9fcaa8dfd1006bb982835bdc2998741eafd709d7a46ba3c8f75f9c2de"
+    },
+    "ACTIVE-OWNERSHIP-CORRECTION.diff": {
+      "bytes": 2403,
+      "sha256": "f686bf2e7cadf3594b22842c13cf06bc0842243dec67bf62f0c52299eb883ce1"
+    },
+    "INPUT-CUSTODY.json": {
+      "bytes": 2876,
+      "sha256": "0474f0d9b3c428021a3703cc3eee8038e145a00c68c836757cfc418911091715"
+    },
+    "ADMISSION.direct.example.json": {
+      "bytes": 905,
+      "sha256": "8cc0d4d482e3fde7eca544eee847085364937c26b2ae0da69719dab9d1666d32"
+    }
+  },
+  "runtimeAdmission": null,
+  "actualStageResult": null,
+  "actualPhysical": null,
+  "actualProvider": null
+}
