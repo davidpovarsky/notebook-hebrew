@@ -1,0 +1,170 @@
+{
+  "schema": "NotebookCorrectiveCreateFolderOperationResult.v1",
+  "atUTC": "2026-12-12T16:06:41.350958+00:00",
+  "outcome": "OBSERVED_FOLDER_CREATED",
+  "folderCreationObserved": true,
+  "originalFolderResult": {
+    "scopeUUID": "283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+    "manifestSHA256": "4e261c35e4792f8707da58f643000d250dccac7ea185b0289143d7d5989ba65b",
+    "atUTC": "2026-12-12T16:06:36.001850+00:00",
+    "operation": "folder-main",
+    "status": "OBSERVED_SUCCESS",
+    "value": {
+      "name": "NSQ-20261210-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+      "folderID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICFolder/p68",
+      "accountID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICAccount/p6",
+      "noteCountAtCreation": 0
+    },
+    "correction": {
+      "schema": "NotebookCorrectiveFolderLineage.v1",
+      "sourceLineage": {
+        "originalProducerSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+        "correctiveProducerSHA256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+        "originalManifestSHA256": "4e261c35e4792f8707da58f643000d250dccac7ea185b0289143d7d5989ba65b",
+        "originalNativeSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+        "actualNativeSHA256": "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3",
+        "failureResultSHA256": "1b3067afc3e8f487f88a5263bc7791f0ad54dfaed420d1a19776c82cbc5a8210",
+        "absenceResultSHA256": "9cd72970a14c03216961b3f3f2119a302f6ff73df30feea656c82e3d6b79285b"
+      },
+      "attemptKey": "folder-main-corrective-02",
+      "attemptResultSHA256": "63f012f36d7eede43d4811ad830030954b655c6596674868b9495bf52d9b09a4",
+      "reconciliationLinkSHA256": "fa68b0719d2d728fc6c7c1985da0e9ac204f946e9b3a852b5e510c6661f05ef1",
+      "failedInvocation": "0631eea0c8354fcba8d19afe9c2482ad",
+      "executionPlanSHA256": "a6a19da2ae7e6ebeb4683cb9536d3a1ac832a6ba6aa3b36c65150c983f84eb53"
+    }
+  },
+  "invocation": "4391183a6d464f61985008709a17d8d8",
+  "permissionGrantedAtCheck": true,
+  "explicitAccountID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICAccount/p6",
+  "accountResultSHA256": "aa09645d60f0d92f7c89646b507d2e300cd003c0186aa1208eb5026916b65463",
+  "canonicalJournal": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+  "priorWriteResultSHA256": "1b3067afc3e8f487f88a5263bc7791f0ad54dfaed420d1a19776c82cbc5a8210",
+  "reconciliationResultSHA256": "9cd72970a14c03216961b3f3f2119a302f6ff73df30feea656c82e3d6b79285b",
+  "correctiveAttemptKey": "folder-main-corrective-02",
+  "correctiveProducerSHA256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+  "actualNativeSHA256": "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3",
+  "correctionPlanSHA256": "a6a19da2ae7e6ebeb4683cb9536d3a1ac832a6ba6aa3b36c65150c983f84eb53",
+  "priorFailedJournalPreserved": true,
+  "producerExecIntentPresent": true,
+  "producerNativeCalls": 1,
+  "nativeWriteDispatchAttempts": 1,
+  "permissionNativeCallAttempts": 1,
+  "maximumCombinedNativeCalls": 3,
+  "notesLowLevelAppleEventCount": null,
+  "sourceInputsUnchanged": true,
+  "protectedSnapshotUnchanged": true,
+  "originalNativeChildPIDRecorded": false,
+  "originalNativeChildInheritsPG": true,
+  "originalNativeChildPID": null,
+  "entryDirectChildExitCode": 0,
+  "entryWasStopped": false,
+  "evidence": [
+    {
+      "tag": "ENTRY.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-02/caller/ENTRY.json",
+      "bytes": 1843,
+      "sha256": "19005337ac06f112c73cf26d2bcc64fe94f4983833979eeeeecc66d43733180e"
+    },
+    {
+      "tag": "PERMISSION-CALL-CHILD.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-02/caller/PERMISSION-CALL-CHILD.json",
+      "bytes": 83,
+      "sha256": "960179134f3146388648976af969d3781c5e39780a472fa2972f322851726c63"
+    },
+    {
+      "tag": "PERMISSION-CALL-INTENT.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-02/caller/PERMISSION-CALL-INTENT.json",
+      "bytes": 393,
+      "sha256": "c9a0022364afd5512da12c1959877ee2069d9b778d42d5d6c0489a34748d9d53"
+    },
+    {
+      "tag": "PERMISSION-CALL-RESULT.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-02/caller/PERMISSION-CALL-RESULT.json",
+      "bytes": 944,
+      "sha256": "2f9aefe1b4624680b749996ab76856daf1ab0453e26747938f4b5d4c8cc1fe54"
+    },
+    {
+      "tag": "PERMISSION-RESULT.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-02/caller/PERMISSION-RESULT.json",
+      "bytes": 1554,
+      "sha256": "7109cdd475e43403472cfaeffccaeffe7b3090079235af0753ec829a9aee4a22"
+    },
+    {
+      "tag": "JOURNAL-BEFORE.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/JOURNAL-BEFORE.json",
+      "bytes": 996,
+      "sha256": "3fa0df5673eff4d4d9362a694bb259a4db81208452571df7c3f1ac23dd92ba0f"
+    },
+    {
+      "tag": "PRODUCER-EXEC-INTENT.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-02/caller/PRODUCER-EXEC-INTENT.json",
+      "bytes": 2381,
+      "sha256": "37ca41ecbac97a9600756e7e404c9fa7a48c29a13dfcef217b3dd63d86650322"
+    },
+    {
+      "tag": "INVOKE-4391183a6d464f61985008709a17d8d8.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c/INVOKE-4391183a6d464f61985008709a17d8d8.json",
+      "bytes": 1434,
+      "sha256": "eaaf0ace387df2121116de5cf151d56c1c2cd36fd0e5a384451823a72b52791e"
+    },
+    {
+      "tag": "CALL-4391183a6d464f61985008709a17d8d8-01-INTENT.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c/CALL-4391183a6d464f61985008709a17d8d8-01-INTENT.json",
+      "bytes": 555,
+      "sha256": "a9c7c2928909ae049ebcb34a1bf5a579b3fa1f3abb8467f8ef41d8f1475d4d5c"
+    },
+    {
+      "tag": "CALL-4391183a6d464f61985008709a17d8d8-01-RESULT.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c/CALL-4391183a6d464f61985008709a17d8d8-01-RESULT.json",
+      "bytes": 308,
+      "sha256": "b76f8415affb47c38dfcac52d1e57612f7a61b7256526bb8a4b995d388aa96c3"
+    },
+    {
+      "tag": "INVOCATION-4391183a6d464f61985008709a17d8d8-RESULT.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c/INVOCATION-4391183a6d464f61985008709a17d8d8-RESULT.json",
+      "bytes": 466,
+      "sha256": "5953732fc86abc8d8478f249524d60ee4954921b8b8ad14b7bfddbb0e2efe0c9"
+    },
+    {
+      "tag": "folder-main-RECONCILIATION-01.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-main-RECONCILIATION-01.json",
+      "bytes": 3229,
+      "sha256": "fa68b0719d2d728fc6c7c1985da0e9ac204f946e9b3a852b5e510c6661f05ef1"
+    },
+    {
+      "tag": "folder-main-RESULT.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-main-RESULT.json",
+      "bytes": 1722,
+      "sha256": "f61bd48e1d57cdcbf8cc4b049c8546f5ad10912dd4d82bc17034fa94f4558682"
+    },
+    {
+      "tag": "folder-main-corrective-02-INTENT.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-main-corrective-02-INTENT.json",
+      "bytes": 691,
+      "sha256": "290716e32ffd9cdf4325a0a65dca9879fb4fb89aa1aa14d614aad41af0f3816c"
+    },
+    {
+      "tag": "folder-main-corrective-02-RESULT.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-main-corrective-02-RESULT.json",
+      "bytes": 546,
+      "sha256": "63f012f36d7eede43d4811ad830030954b655c6596674868b9495bf52d9b09a4"
+    },
+    {
+      "tag": "PROTECTED-BEFORE.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/PROTECTED-BEFORE.json",
+      "bytes": 2955,
+      "sha256": "e71c9692a68d69367ee95e5fe8af485cbe3dbc3a4fa06fb83e53ac8dc8a76e00"
+    },
+    {
+      "tag": "PROTECTED-AFTER.json",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/PROTECTED-AFTER.json",
+      "bytes": 2955,
+      "sha256": "e71c9692a68d69367ee95e5fe8af485cbe3dbc3a4fa06fb83e53ac8dc8a76e00"
+    }
+  ],
+  "errors": [],
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "unknownWritePolicy": "UNCERTAIN_DO_NOT_RETRY_WRITE",
+  "absoluteDeadlineUTC": "2026-12-12T16:08:31.135+00:00"
+}
