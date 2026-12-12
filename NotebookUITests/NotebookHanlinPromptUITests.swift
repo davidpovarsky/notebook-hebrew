@@ -162,6 +162,137 @@ final class NotebookHanlinPromptUITests: XCTestCase {
         try assertOriginalNoteText(secondText)
     }
 
+    // MARK: - Original native MiniApps gallery
+
+    // These three cases enter MiniApps directly from the original note. They
+    // never open an AI conversation or supply a model, provider or runtime.
+    // The four prompt cases above retain their separate original prerequisites.
+
+    func testNativeGalleryInsertsBeforeAIAndPreservesCustomTitle() throws {
+        let originalText = try openAndSelectOriginalNote(folder: "Personal", title: "Weekend")
+        let title = "My inline app " + UUID().uuidString
+        try assertNoAIConversationVisible()
+        let composer = try openMiniAppComposer()
+        try setMiniAppTitle(title, in: composer)
+        try chooseNativeTextStudio(in: composer)
+        try assertNoAIConversationVisible()
+
+        let instance = try activateOnlyNativeMiniApp(title: title)
+        let savedText = "Before AI " + UUID().uuidString
+        try replaceNativeMiniAppText(with: savedText)
+        try closeNativeMiniApp(instance)
+
+        let reopened = try activateOnlyNativeMiniApp(title: title)
+        XCTAssertEqual(reopened.id, instance.id, "Closing and reopening must retain the actual native instance")
+        try assertNativeMiniAppText(savedText)
+        try closeNativeMiniApp(reopened)
+        try assertNoAIConversationVisible()
+        let note = try XCTUnwrap(try noteEditor().value as? String)
+        XCTAssertTrue(note.contains(originalText), "Native insertion must preserve the original note text")
+        attach("native-gallery-before-ai-custom-title", tree: true)
+    }
+
+    func testNativeGalleryBackAndCancelPreserveTitleAndRichDraft() throws {
+        let originalText = try openAndSelectOriginalNote(folder: "Inbox", title: "Errands")
+        let title = "Keep this title " + UUID().uuidString
+        let draft = "Keep this rich draft " + UUID().uuidString
+        let composer = try openMiniAppComposer()
+        try setMiniAppTitle(title, in: composer)
+        let library = try openMiniAppLibrary(in: composer)
+        try one(library.buttons.matching(identifier("notebook-miniapp-library-back")),
+                "Return through the original library presentation").tap()
+        try require("Back must remove only the library") {
+            self.app.buttons.matching(self.identifier("notebook-miniapp-library-back")).count == 0
+        }
+        let returned = try miniAppComposerWindow()
+        try assertMiniAppTitle(title, in: returned)
+
+        try one(returned.buttons.matching(identifier("hanlin-rich-document-add")),
+                "Use the original RichDocument authoring menu").tap()
+        try one(app.buttons.matching(identifier("hanlin-rich-template-text")),
+                "Choose the original text template").tap()
+        let input = try one(app.textViews.matching(identifier("hanlin-rich-insert-content")),
+                            "Enter a real RichDocument draft through its native control")
+        input.tap()
+        input.typeText(draft)
+        try one(app.buttons.matching(identifier("hanlin-rich-insert-confirm")),
+                "Apply the original authoring operation").tap()
+        try require("The original text-template sheet must complete") {
+            self.app.buttons.matching(self.identifier("hanlin-rich-insert-confirm")).count == 0
+        }
+
+        let withDraft = try miniAppComposerWindow()
+        try assertMiniAppTitle(title, in: withDraft)
+        try assertLibraryChoiceDisabled(in: withDraft)
+        try assertOriginalRichDraft(draft)
+        try cancelMiniAppComposer()
+        try one(app.buttons.matching(NSPredicate(format: "label == %@", "Keep Editing")),
+                "Keep the actual unsaved RichDocument draft").tap()
+        let kept = try miniAppComposerWindow()
+        try assertMiniAppTitle(title, in: kept)
+        try assertLibraryChoiceDisabled(in: kept)
+        try assertOriginalRichDraft(draft)
+        attach("native-gallery-back-keeps-rich-draft", tree: true)
+
+        // Discard only through the original user's confirmation. Nothing was
+        // inserted into the native note by opening/backing out of the library.
+        try cancelMiniAppComposer()
+        try one(app.buttons.matching(NSPredicate(format: "label == %@", "Discard")),
+                "Discard only this uninserted authoring draft").tap()
+        try require("The original authoring sheet must dismiss after explicit discard") {
+            self.app.textFields.matching(self.identifier("notebook-miniapp-title")).count == 0
+        }
+        try assertOriginalNoteText(originalText)
+        try assertNoAIConversationVisible()
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@",
+            "notebook-miniapp-close-")).count, 0)
+    }
+
+    func testNativeGalleryInstancesRemainDistinctAfterReopeningBothNotes() throws {
+        let suffix = UUID().uuidString
+        let firstTitle = "First native app " + suffix
+        let secondTitle = "Second native app " + suffix
+        let firstText = "First saved instance " + suffix
+        let secondText = "Second saved instance " + suffix
+
+        _ = try openAndSelectOriginalNote(folder: "Personal", title: "Weekend")
+        var composer = try openMiniAppComposer()
+        try setMiniAppTitle(firstTitle, in: composer)
+        try chooseNativeTextStudio(in: composer)
+        let first = try activateOnlyNativeMiniApp(title: firstTitle)
+        try replaceNativeMiniAppText(with: firstText)
+        try closeNativeMiniApp(first)
+
+        _ = try openAndSelectOriginalNote(folder: "Inbox", title: "Errands")
+        composer = try openMiniAppComposer()
+        try setMiniAppTitle(secondTitle, in: composer)
+        try chooseNativeTextStudio(in: composer)
+        let second = try activateOnlyNativeMiniApp(title: secondTitle)
+        XCTAssertNotEqual(first.id, second.id, "Independent native notes must not borrow one mounted instance")
+        try replaceNativeMiniAppText(with: secondText)
+        try closeNativeMiniApp(second)
+        try assertNoAIConversationVisible()
+
+        // Relaunch the SAME owned library without its first-launch demo seeding.
+        // The only successful persistence path above was each original Close.
+        try relaunchExistingMiniAppLibrary()
+        _ = try openAndSelectOriginalNote(folder: "Personal", title: "Weekend")
+        let firstAfterReopen = try activateOnlyNativeMiniApp(title: firstTitle)
+        XCTAssertEqual(firstAfterReopen.id, first.id)
+        XCTAssertNotEqual(firstAfterReopen.id, second.id)
+        try assertNativeMiniAppText(firstText)
+        try closeNativeMiniApp(firstAfterReopen)
+
+        _ = try openAndSelectOriginalNote(folder: "Inbox", title: "Errands")
+        let secondAfterReopen = try activateOnlyNativeMiniApp(title: secondTitle)
+        XCTAssertEqual(secondAfterReopen.id, second.id)
+        XCTAssertNotEqual(secondAfterReopen.id, first.id)
+        try assertNativeMiniAppText(secondText)
+        try closeNativeMiniApp(secondAfterReopen)
+        try assertNoAIConversationVisible()
+        attach("native-gallery-distinct-saved-instances", tree: true)
+    }
+
     // MARK: - Existing application and Kit UI
 
     private func openAndSelectOriginalNote(folder: String, title: String) throws -> String {
@@ -328,6 +459,178 @@ final class NotebookHanlinPromptUITests: XCTestCase {
                        "The explicit text action must leave the original transcript unchanged")
         // This is a native UI oracle, not a claim that an HTTP request counter
         // was observed. None of these tests taps Send or configures a provider.
+    }
+
+    // MARK: - Real gallery, native input and original authoring controls
+
+    private struct NativeMiniAppWitness {
+        let id: UUID
+        let closeIdentifier: String
+        let title: String
+    }
+
+    private func assertNoAIConversationVisible() throws {
+        XCTAssertEqual(app.buttons.matching(identifier(menuID)).count, 0)
+        XCTAssertEqual(app.textViews.matching(identifier(inputID)).count, 0)
+        XCTAssertEqual(app.buttons.matching(identifier("hanlin-chat-stop")).count, 0)
+        // No AI route or Send action is invoked. This observes native UI only;
+        // it is not a network-request counter or a fabricated provider proof.
+    }
+
+    private func openMiniAppComposer() throws -> XCUIElement {
+        _ = try noteEditor()
+        try one(app.buttons.matching(NSPredicate(format: "label == %@", "More")),
+                "The current native note owns its More menu").tap()
+        try one(app.buttons.matching(NSPredicate(format: "label == %@", "Add Mini App")),
+                "Invoke the actual scoped MiniApps extension").tap()
+        return try miniAppComposerWindow()
+    }
+
+    private func miniAppComposerWindow() throws -> XCUIElement {
+        let window = try one(app.windows.containing(identifier("notebook-miniapp-title")),
+                             "One actual window owns this authoring sheet", hittable: false)
+        _ = try one(window.textFields.matching(identifier("notebook-miniapp-title")),
+                    "The original title control must be editable")
+        return window
+    }
+
+    private func setMiniAppTitle(_ title: String, in window: XCUIElement) throws {
+        let field = try one(window.textFields.matching(identifier("notebook-miniapp-title")),
+                            "Use the existing native title field")
+        field.tap()
+        app.typeKey("a", modifierFlags: .command)
+        field.typeText(XCUIKeyboardKey.delete.rawValue)
+        field.typeText(title)
+        try assertMiniAppTitle(title, in: window)
+    }
+
+    private func assertMiniAppTitle(_ title: String, in window: XCUIElement) throws {
+        let field = try one(window.textFields.matching(identifier("notebook-miniapp-title")),
+                            "Read the same original title control")
+        try require("The custom title must remain unchanged") {
+            (field.value as? String)?.utf8.elementsEqual(title.utf8) == true
+        }
+    }
+
+    private func openMiniAppLibrary(in window: XCUIElement) throws -> XCUIElement {
+        try one(window.buttons.matching(identifier("notebook-miniapp-choose-library")),
+                "Choose from the original MiniApps library").tap()
+        let library = try one(app.windows.containing(identifier("notebook-miniapp-library-back")),
+                              "One actual window owns the original library", hittable: false)
+        let items = library.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "hanlin-miniapp-"))
+        try require("Only the supported original TextStudio item may be offered for native insertion", timeout: 30) {
+            items.count == 1 &&
+                items.element(boundBy: 0).identifier == "hanlin-miniapp-nativeapp.textstudio" &&
+                items.element(boundBy: 0).isHittable
+        }
+        return library
+    }
+
+    private func chooseNativeTextStudio(in window: XCUIElement) throws {
+        let library = try openMiniAppLibrary(in: window)
+        try one(library.buttons.matching(identifier("hanlin-miniapp-nativeapp.textstudio")),
+                "Select the actual canonical TextStudio item").tap()
+        try one(library.buttons.matching(identifier("hanlin-miniapps-open")),
+                "Invoke the original Library selection callback").tap()
+        try require("Only the original completed native save may dismiss authoring", timeout: 30) {
+            self.app.textFields.matching(self.identifier("notebook-miniapp-title")).count == 0 &&
+                self.app.buttons.matching(self.identifier("notebook-miniapp-library-back")).count == 0
+        }
+        _ = try noteEditor()
+    }
+
+    private func activateOnlyNativeMiniApp(title: String) throws -> NativeMiniAppWitness {
+        try one(app.buttons.matching(NSPredicate(format: "label == %@", "Open mini app")),
+                "Activate the sole original inline block in this note").tap()
+        _ = try nativeMiniAppEditor()
+        let prefix = "notebook-miniapp-close-"
+        let closes = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND value == %@",
+                                                      prefix, title))
+        let close = try one(closes, "The real inline block must expose its custom title and instance")
+        let suffix = String(close.identifier.dropFirst(prefix.count))
+        let id = try XCTUnwrap(UUID(uuidString: suffix), "Read the actual public instance identifier")
+        XCTAssertEqual(suffix, id.uuidString.lowercased())
+        XCTAssertEqual(close.value as? String, title)
+        return NativeMiniAppWitness(id: id, closeIdentifier: close.identifier, title: title)
+    }
+
+    private func nativeMiniAppEditor() throws -> XCUIElement {
+        try one(app.textViews.matching(identifier("miniapps.textstudio.editor")),
+                "Wait for the actual original TextStudio native input, not its pending/error shell", timeout: 30)
+    }
+
+    private func replaceNativeMiniAppText(with text: String) throws {
+        let editor = try nativeMiniAppEditor()
+        editor.tap()
+        app.typeKey("a", modifierFlags: .command)
+        editor.typeText(XCUIKeyboardKey.delete.rawValue)
+        editor.typeText(text)
+        try assertNativeMiniAppText(text)
+    }
+
+    private func assertNativeMiniAppText(_ text: String) throws {
+        let editor = try nativeMiniAppEditor()
+        try require("The original native TextStudio input must contain its own exact saved text") {
+            (editor.value as? String)?.utf8.elementsEqual(text.utf8) == true
+        }
+    }
+
+    private func closeNativeMiniApp(_ instance: NativeMiniAppWitness) throws {
+        let close = try one(app.buttons.matching(identifier(instance.closeIdentifier)),
+                            "Close only the captured actual native instance")
+        XCTAssertEqual(close.value as? String, instance.title)
+        close.tap()
+        try require("Original Close must drain input and finish the native save before retiring its view", timeout: 30) {
+            self.app.buttons.matching(self.identifier(instance.closeIdentifier)).count == 0 &&
+                self.app.textViews.matching(self.identifier("miniapps.textstudio.editor")).count == 0
+        }
+    }
+
+    private func assertLibraryChoiceDisabled(in window: XCUIElement) throws {
+        let query = window.buttons.matching(identifier("notebook-miniapp-choose-library"))
+        try require("A real RichDocument draft must disable the existing gallery choice") {
+            query.count == 1 && query.element(boundBy: 0).exists && !query.element(boundBy: 0).isEnabled
+        }
+        XCTAssertEqual(app.buttons.matching(identifier("notebook-miniapp-library-back")).count, 0)
+    }
+
+    private func assertOriginalRichDraft(_ text: String) throws {
+        let composer = try miniAppComposerWindow()
+        try one(composer.buttons.matching(identifier("hanlin-rich-document-edit-text")),
+                "Inspect the same draft through its original text editor").tap()
+        let query = app.textViews.matching(NSPredicate(format: "identifier BEGINSWITH %@",
+                                                       "hanlin-rich-document-text-"))
+        let editor = try one(query, "Exactly one original authored text part must remain")
+        try require("The original RichDocument text must survive library and cancel transitions") {
+            (editor.value as? String)?.utf8.elementsEqual(text.utf8) == true
+        }
+        try one(app.navigationBars.buttons.matching(NSPredicate(format: "label == %@", "Cancel")),
+                "Leave the existing text inspector without changing its draft").tap()
+        try require("The original text inspector must dismiss") { query.count == 0 }
+        _ = try miniAppComposerWindow()
+    }
+
+    private func cancelMiniAppComposer() throws {
+        let composer = try miniAppComposerWindow()
+        try one(composer.buttons.matching(NSPredicate(format: "label == %@", "Cancel")),
+                "Use the original authoring cancellation and draft confirmation").tap()
+    }
+
+    private func relaunchExistingMiniAppLibrary() throws {
+        var arguments = app.launchArguments
+        let demo = try XCTUnwrap(arguments.firstIndex(of: "-NotebookDemo"))
+        guard arguments.indices.contains(demo + 1), arguments[demo + 1] == "YES" else {
+            XCTFail("Preserve the actual original demo-library launch contract")
+            throw Failure.unmetNativeState
+        }
+        arguments.removeSubrange(demo...(demo + 1))
+        app.terminate()
+        app.launchArguments = arguments
+        app.launch()
+        try require("Reopen the same actual Notebook library without reseeding or an AI surface") {
+            self.app.state == .runningForeground
+        }
+        try assertNoAIConversationVisible()
     }
 
     private func identifier(_ value: String) -> NSPredicate {

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CLEAR",
+  "reviewer": "/root/editor_ud_recovery",
+  "scope": "Independent source/API/fixture review of the three new real NotebookUITests gallery cases only. No product edit, compiler, test invocation, simulator, Mac, or CI operation.",
+  "source": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "base": "4865dfb48e8311837b59f0d519ad08819304ab42",
+    "path": "NotebookUITests/NotebookHanlinPromptUITests.swift",
+    "sha256": "6ee8a7da871599c25beed7ca1c09d15caf6cb6057eb8a5e00882428b261e249a",
+    "bytes": 34951
+  },
+  "candidateProofs": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-ui-recovery-5d1c1ec6/original-library-gallery-xcui-01/SOURCE-CHECKS01.json",
+      "sha256": "72aaa71db359e8c4f7570fac7b327b81f10cae6c4ae8c1779c0c6e33c49faa85",
+      "bytes": 975
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-ui-recovery-5d1c1ec6/original-library-gallery-xcui-01/CANDIDATE01.diff",
+      "sha256": "8e0ecffa2186612f73446b58fea77ab1e485eb57f7735aeaa4d412980effa499",
+      "bytes": 17422
+    }
+  ],
+  "oldSourcePreservation": {
+    "originalSHA256": "a8385285a25579deea0e65b4149818a8c17eef97702b6e10aaeb95370d9487ad",
+    "completeInverseByteExact": true,
+    "oldPromptMethods": 4,
+    "oldHelpersAndSetupTeardownUnchanged": true,
+    "mechanism": "Removed only the two announced inserted sections and compared the complete result with the immutable base Git blob.",
+    "trackedSourceDelta": [
+      "NotebookUITests/NotebookHanlinPromptUITests.swift"
+    ],
+    "gitDiffCheck": "PASS"
+  },
+  "originalAPIInputs": [
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookMiniAppsHost/NotebookMiniAppsHost.swift",
+      "sha256": "eec9445684b4c69b86665d0e811064b63f1a72ad534fe0d37f6fb6597b6ff9a2",
+      "bytes": 28550
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+      "sha256": "f2d3e645ea2ec41e7685337595ea7798bf5ea8ecd20beb202e23d047f9b07302",
+      "bytes": 22087
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "sha256": "e530c1936227cbdda6126dcefa27991834ce1e6e7f76763c25d4d716736144a0",
+      "bytes": 45629
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "4865dfb48e8311837b59f0d519ad08819304ab42",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+      "sha256": "e7dcb9e4bcc7a985f46e562ba2a13073d1dc8d7812590b98c518c40021c21940",
+      "bytes": 173201,
+      "readScope": "Original NotebookLibrary/NotebookDemo startup and temporary-location handling, lines406–493."
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "file": "HanlinMiniAppsLibrary.swift",
+      "gitBlob": "643d6807e758855fbe3bc71078ffb7045002fda3",
+      "sha256": "fc6748fb30b8accc7290d7ed25bb3ae3bdd353af3ce03e9dce36122627930fd9",
+      "bytes": 8192,
+      "authentication": "Read existing canonical Git blob and recomputed Git blob SHA-1 from its complete bytes; no fetch or checkout expansion."
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "file": "HanlinRichDocumentView.swift",
+      "gitBlob": "de38227d2a0b8dc5f148664c43a55981039c4188",
+      "sha256": "e5b63070c07f031cf75a60d42f3fc4dfb761097247df3fd96390c54a613f5cd6",
+      "bytes": 27640,
+      "authentication": "Read existing canonical Git blob and recomputed Git blob SHA-1 from its complete bytes; no fetch or checkout expansion."
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+      "file": "NativeAppTextStudioViews.swift",
+      "gitBlob": "c610ea584169804628ad9a2b65370ef182fc96c9",
+      "sha256": "2da19ff3ff53e09a092294533b9cb811a7cf96be47cb34adfe9c28458bbb04f4",
+      "bytes": 36736,
+      "authentication": "Read existing canonical Git blob and recomputed Git blob SHA-1 from its complete bytes; no fetch or checkout expansion."
+    }
+  ],
+  "cases": [
+    {
+      "name": "testNativeGalleryInsertsBeforeAIAndPreservesCustomTitle",
+      "observedContract": "Actual More/Add Mini App, original title field and filtered native TextStudio Library item, then real Open callback. Original native TextStudio UITextView is edited with keyboard input; Close and reactivation preserve the actual public instance UUID, title and exact text. The underlying note still contains its original text.",
+      "qualification": "The native insertion source inserts at a zero-length line anchor and preserves untouched original note text; use of the existing select-all helper does not replace the selected note. No AI control or Send is invoked. UI absence is not an HTTP or conversation-row counter."
+    },
+    {
+      "name": "testNativeGalleryBackAndCancelPreserveTitleAndRichDraft",
+      "observedContract": "Actual Library Back retains custom title. Original RichDocument text-template menu/input/confirm creates one real markdown part. Original Edit text sheet exposes its exact text, and its real cancellation toolbar leaves the draft unchanged. Gallery choice must exist and be disabled after the draft. Original Cancel/Keep Editing preserves title and draft, then explicit Discard returns to the unchanged note.",
+      "qualification": "The disabled-button oracle intentionally does not use the old helper that requires enabled controls. Native source has the asserted disabled(hasDraft), confirmation dialog, original Edit text navigation stack and cancellation action. No synthetic draft or private action call is used."
+    },
+    {
+      "name": "testNativeGalleryInstancesRemainDistinctAfterReopeningBothNotes",
+      "observedContract": "Two different real demo notes acquire different public native instance UUIDs and retain their own exact typed text after original Close. The same application/library is relaunched after removing only the initial NotebookDemo pair. Each note is reopened and its UUID/text checked independently.",
+      "qualification": "This is two-note instance isolation, not a same-note multi-instance, multiwindow, account-switch or permission test. Original Workspace startup binds the same NotebookLibrary path and runs demo seeding only when its real NotebookDemo flag is set. Cross-process reopen still requires actual native execution."
+    }
+  ],
+  "queryAndActionReview": [
+    "Exact public identifiers use identifier == predicates; visible item selection requires the actual canonical nativeapp.textstudio item and the original Library Open button.",
+    "The generic one() helper retains exactly-one, exists, enabled, nonempty-frame and hittable checks. The disabled-choice observation has its own exact-one/exists/not-enabled predicate.",
+    "Composer and Library queries are tied to their actual window anchors. These new cases operate the one original app/note surface and do not manufacture a second window.",
+    "The parsed UUID comes from the shipping native Close accessibility identifier and is used only as an observation; no private generation token, grant, endpoint or instance is constructed.",
+    "Native Close source awaits the original input frontier and native persistence before clearing the presentation. A save failure leaves the view active, so the disappearance predicate cannot turn that normal failure path into a successful close.",
+    "Exact original RichDocument textEditorSheet contains the navigation cancellation Button that closes only editingText; the fixture reads then cancels rather than writing through an observation seam."
+  ],
+  "ownershipAndFailureCleanup": {
+    "setup": "The original iPad/English/landscape app route and per-test unique demo-library launch arguments remain byte-identical.",
+    "teardown": "The retained XCUIApplication is terminated regardless of foreground state. Failure screenshot/accessibility attachment behavior is unchanged. No additional task, process, file writer, context, store, provider or runtime is introduced by these new tests.",
+    "retainedData": "The existing UI route retains its uniquely named app-owned test library; this review does not claim deletion of fixture files or any shared app data.",
+    "failure": "Original require() captures evidence and fails; missing runtime, authority, controls or live source are not replaced or skipped."
+  },
+  "limitations": [
+    "SOURCE_CLEAR only: all three new cases are uncompiled and NOT_RUN.",
+    "Actual accessibility element exposure, keyboard delivery, installed coherent Application/SDK/runtime products and native persistence must be qualified by the real original UI route.",
+    "The three gallery cases do not invoke the original four prompt cases' AI/Sefaria route; old prompt readiness and live-source prerequisites are preserved for those old cases.",
+    "No provider/network counter, asset ACK, power-loss durability, physical iPad, account permission, pending acquisition race, or full product/release acceptance is claimed.",
+    "Production owner/service composition was not re-reviewed beyond the exact source contracts invoked by these tests."
+  ],
+  "findings": [],
+  "sourceEdits": 0,
+  "compilerRuns": 0,
+  "nativeRuns": 0,
+  "macActions": 0,
+  "ciActions": 0,
+  "sealedAt": "2026-12-12T13:11:18.179869+00:00"
+}
