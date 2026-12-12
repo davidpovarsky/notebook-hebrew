@@ -1,0 +1,110 @@
+{
+  "schema": "notebook.canonical-hanlin-factory-prerequisites.v1",
+  "status": "BLOCKED_MISSING_CANONICAL_HOST_SUPPLIER",
+  "notebookSource": "5a4424bcc6974643e8229cdf5fd3268e8f999ea2",
+  "producerSource": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+  "scope": "Immutable source inventory only. No provider installed, no new context, principal, conversation, runtime, store or permission.",
+  "availableContracts": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "sha256": "f31d3b1835d24c63e77ef28525deac9d901d0ad9f18f4a75f4252a44fb9219f9",
+      "contract": "HanlinApplicationHostServicesFactory receives the actual original HanlinHostSession and supplied original services; it can compose the host's existing authority or return original services. hostServices defaults nil, which preserves SDK original services."
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "sha256": "75843da438fd01a8a816a64c33f68efcb2164075b630c427359f33a48f6d9d88",
+      "contract": "Public context(configuration:modelContainer:) and conversation(id) operate on an explicitly supplied canonical original container. Internal registry is not a public cross-app context discovery or an existing Notebook record mapping."
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAppAgentSessionOwner.swift",
+      "sha256": "0eb4660a22c969c5f11f520be7d24c8ed3ea481ddb6a9b6459786515eeadd178",
+      "contract": "Primary composition around lines 1530-1537 and delegated composition around 1860 call configuration.hostServices only after binding actual session, conversation, storage and source generation; both retain original generation/owner checks."
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift",
+      "sha256": "fd308d1d583a0205fb1305677b87878d6e82396b21eb20082ddd335981be2f6f",
+      "contract": "Host-issued exact namespace, sceneID, generation and actual conversation ID. A source revision is not native atomic compare-and-swap authority."
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+      "sha256": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124",
+      "contract": "context/catalog/execute/cancel/open ports require original live authority, schema and permission checks at last dispatch. HanlinHostCancellationDrainSource provides original per-invocation worker completion, including after revocation; it grants no read/write/retry authority."
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+      "sha256": "727b64baf8cef11b5703bc62733de1dc6477377410668ce74bac711fbee67c53",
+      "contract": "cancelAndDrain fences exact run; drainOriginalWorkers waits original executing calls and optional retained native worker receipts at cancellation and normal EOF. Receipt IDs/context/output bounds remain checked."
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostInteraction.swift",
+      "sha256": "067a6e3e0a8099e14345d2d67ca24b706bd352f4e28ce84aea6caa8360f627c5",
+      "contract": "prepareInteraction validates original action/schema/current policy and performs no business mutation; resulting turn uses original engine/tool authority."
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+      "sha256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798",
+      "contract": "Same displayed owner: full active validateSource; optional explicit validateFinalWriteAuthority for genuine canonical captured-writer authority during final flush; nil preserves active validator. invalidate synchronously fences, invalidateAndDrain joins original tails."
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+      "sha256": "6ffff9df49a2103ac4fcac0f2ddf18dd1db12f562b027a63423afdb63707bd0d",
+      "contract": "InstallationFactory = @MainActor (NotebookHanlinSourceScope) async throws -> NotebookHanlinInstallation. install(_:) retires and drains old exact owners first. Installation consumes supplied lifetime plus validate/revoke/drainOriginalScope closures, requires genuine configured hostServices; no default supplier."
+    }
+  ],
+  "currentCallsites": {
+    "notebookBootstrap": {
+      "path": "Notebook/NotebookApp.swift",
+      "sha256": "716f67fba30c75eada1fca7f72ae7129860d772a359faf0a158dcd61bfe704c1",
+      "finding": "Initializes actual local web-link MiniApps and Sefaria with native binding checks, then passes NotebookHanlinWorkspace.makeAI. It supplies neither ApplicationContext nor RendererHost.install."
+    },
+    "notebookWorkspace": {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+      "sha256": "714993e5927f9d0bc91558e9120dfb80ddd415c62fe8c3b0601c10f1a0b3bc07",
+      "finding": "makeAI returns the existing RendererHost capability. Default bridge factory is nil. No canonical conversation factory is installed."
+    },
+    "producerBootstrap": {
+      "path": "AI_HLY/AI_HLY.swift",
+      "finding": "Only inspected production explicit ApplicationContext constructor uses configuration .hanlin for Hanlin's own app/container/account; .hanlin leaves hostServices nil. This cannot be borrowed as Notebook's canonical identity."
+    },
+    "searchBound": "Exact immutable Notebook component5a442 and producer64eb Swift callsites. No claim of absence in an undelivered branch or external application."
+  },
+  "requiredOwnerHandoff": [
+    "Exact existing Notebook-owned HanlinApplicationContext/modelContainer and original app/account/workspace/storage/credentials provenance, or an explicit approved original initialization owner. Do not derive authority from default namespace strings.",
+    "Actual existing canonical ChatRecords identity associated with this Notebook presentation and real native execution scene; provide original source-to-record mapping and record/account/native checks. No invented foreign UUID or temporary substitute conversation.",
+    "Actual nonnil HanlinApplicationHostServicesFactory installed at canonical configuration construction, receiving the SAME original session and composing existing approved ports, catalog, permission, conditional-write and reconciliation contracts. Returning original services does not by itself prove Notebook scope validation.",
+    "A supplied HanlinConversationLifetime with active validateSource retaining the captured Notebook binding plus Kit context. Any separate final validator must check real canonical account/record/native-writer authority; no empty closure or live-source omission.",
+    "Exact service owner callbacks: validate current original scope; synchronously close new admission on revoke; retain genuine already-owned final writer authority only while authorized; checked drain of the SAME original in-flight work and uncertain effects. Use existing lifetime/session/dispatcher/native-worker joins, not a parallel owner or new drain registry.",
+    "Original Application host/configuration that actually installs the supplier and can execute the seven consumer cases. Session15 and Workspace11/14 hosts do not compile AI_Hanlin and cannot accept this integration."
+  ],
+  "nonSubstitutes": [
+    "HanlinAssistantServices.makeConversationHost already retains the caller validator and original runtime, but requires actual session identity/catalog/consent and supplies no canonical ApplicationContext or Notebook record mapping.",
+    "HanlinAssistantConversationHost.revoke()/finishRequest() are synchronous requests; their return alone is not an asynchronous completion proof. Existing dispatcher/lifetime joins should be used where they own that same work.",
+    "SwiftMiniAppHostServicesAdapter is a local miniapp service adapter, not a conversation/context or displayed-owner supplier.",
+    "Local forms/checklists and explicitly wired web links already work independently. The missing integration is not a blanket external OAuth prerequisite."
+  ],
+  "evidence": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-lifetime-intake-5d1c1ec6/factory-intake-01/ORIGINAL-FACTORY-AND-BOOTSTRAP-SOURCE.json",
+      "sha256": "07937b3093d58f8bab833331a0841b9bb541b0a68f4aa0c7e5ea5c1f4db5ea02"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-lifetime-intake-5d1c1ec6/factory-intake-01/ORIGINAL-PROVIDER-CALLSITES-AND-CONTRACTS.json",
+      "sha256": "dfc7bce4c61c55dda56f935a7f6a2b8070a842e38324f1bf0da51b181c2556b9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-lifetime-intake-5d1c1ec6/factory-intake-01/ORIGINAL-SESSION-AND-HOST-SERVICE-BOUNDARIES.json",
+      "sha256": "c54ad3685f1f01629fcf9737f8adf77e255376dc91bb294bff20ec5c62f5ff9e"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-lifetime-intake-5d1c1ec6/factory-intake-01/ORIGINAL-HOST-PROTOCOLS.json",
+      "sha256": "55ea7ba127278c80d74b1ece3b4a3471d094957a216a03ca56f7d56129585292"
+    }
+  ],
+  "validation": {
+    "source": "published and independently reviewed",
+    "appleSyntax": "original parser02 PASS, full7a3dcca21731d4accf730d35d810c1acfaa515b7140998b57765eb6a49f9c69c; syntax only",
+    "consumerNative": "7 NOT_RUN",
+    "producerNative": "not accepted by this source inventory",
+    "macActions": 0
+  }
+}
