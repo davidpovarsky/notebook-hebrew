@@ -1,0 +1,26 @@
+--- a/DIRECT-DISPATCH.js
++++ b/DIRECT-DISPATCH.js
+@@ -20,11 +20,11 @@
+ }
+ function bindDirectUnsignedArchiveAttempt02(files,freshAdmission) {
+  const fixed={
+-  "DIRECT-SUPERVISOR.template.py": "70ca7b15bc4a3f3835ca607ecbae67556259f9b6b23c61b3da328d69750e9f0f",
++  "DIRECT-SUPERVISOR.template.py": "c9e57fbb32408627b9ef7d94986a45a7a4371810133fd9e62b76d0c309ae3196",
+   "EXECUTION-BINDING.direct.json": "b7ce690c52a04949b752d85a63c5a28ce61d4583fc6a0c5d921ceb3ecb3c0fb8",
+-  "PLAN.direct.json": "c43dc4b54959dce86f64f186b565cb969d3ca8f531b82dd8d4e382170cd430cb",
++  "PLAN.direct.json": "d9cf54f2644e721932b912d7440919c2c21c2ed1fd1edcddf5ee2fa01a2c30e1",
+   "ARCHIVE-ENTRY.template.py": "8d006f5fbbb301ecb2e1891677e1fde2941c83be8bc856780b5c6b58c927c203",
+-  "PHYSICAL-ARCHIVE.template.py": "91d9e1989a7d21939b423aa36d27de45edff885d2ad40a10be73523dff132672"
++  "PHYSICAL-ARCHIVE.template.py": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a"
+ };
+  for(const [name,digest]of Object.entries(fixed))if(hash256(files[name])!==digest)throw Error("Reviewed source mismatch "+name);
+  const plan=JSON.parse(files["PLAN.direct.json"]),cfg=JSON.parse(files["EXECUTION-BINDING.direct.json"]);
+@@ -47,7 +47,7 @@
+   if(fixed[name]!==plan.executionControls[name])throw Error("Original control mismatch");
+   templates[name]={bytes:files[name].length,base64:asciiBase64(files[name])};
+  }
+- if(Object.keys(templates).length!==2)throw Error("Only reviewed namespace entry and kernel closeout physical");
++ if(Object.keys(templates).length!==2)throw Error("Only reviewed namespace entry and unchanged original physical");
+  const replacements={
+   "AD=ROOT_DIRECT_FILL_ADMISSION":"AD=json.loads("+JSON.stringify(JSON.stringify(freshAdmission))+")",
+   "CFG_BYTES=ROOT_DIRECT_FILL_BINDING_BYTES":"CFG_BYTES=base64.b64decode("+JSON.stringify(asciiBase64(files["EXECUTION-BINDING.direct.json"]))+",validate=True)",

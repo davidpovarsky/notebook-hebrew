@@ -1,0 +1,171 @@
+{
+  "schema": "NotebookArchiveKernelCloseoutSourceProof.v1",
+  "sourceOnly": true,
+  "runtimeAuthorized": false,
+  "baseline": {
+    "commit": "2239f6a5b0120f7ea3e25e0d9de8974c959de4fd",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/direct-archive-02"
+  },
+  "actualFailure": {
+    "commit": "04a5327a93306b1f9c828856d595920ed12e6bc9",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/direct-archive-01/actual-01",
+    "providerSHA256": "316a51f36b5ce94d8ce70c4a28e2caa6844a653ca7ba25d176f6b783d5334697",
+    "independentPSTimeoutSeconds": 3,
+    "outerPSTimeoutSeconds": 1,
+    "noArchiveDispatched": true
+  },
+  "acceptedMethod": {
+    "sourceCommit": "a8c5197d1944b804ff69aa7b6c25b4ba21b1d321",
+    "actualCommit": "a612da04bec3ada4599144711b79807d2fdcad43",
+    "actualResultSHA256": "15b923767882c18e38d823ab10314706978025cc2022a7def4f5c9cd59647e0b",
+    "newPresenceHelperSHA256": "074227afbc533c106f0153085f752b14630ccd338c565091bbde31224cf71a53",
+    "newPresenceHelperBytes": 2688,
+    "sourceLabel": "New minimal binding of the accepted error-aware libproc method, not a byte-identical original helper"
+  },
+  "matchingSemantics": {
+    "independentOriginal": "pid in pids OR pgid in groups",
+    "outerOriginal": "pid in known OR pgid in known",
+    "new": "Query every exact member of the same sets; append any present numeric PID or group member. Empty rows require every PID absent with ESRCH and every positive-buffer group query empty with errno0.",
+    "descendantTraversalInOriginal": false,
+    "noTargetsDropped": true,
+    "nonemptyExecutableOrParentFields": "Unknown fields are null rather than invented; any nonempty row still prevents FULL.",
+    "noGlobalIdleRequirement": true
+  },
+  "protectedChecks": {
+    "independentInventoryUnchanged": true,
+    "independentLockLeaseSamplePredicatesUnchanged": true,
+    "independentPersistenceAndTerminalUnchanged": true,
+    "outerOriginalPredicateAndSampleTailUnchanged": true,
+    "outerTargetSetUnchanged": true,
+    "outerIndependentLaunchAndReceiptUnchanged": true,
+    "originalProducerMetadataFunctionUnchanged": true,
+    "exactIdentityDefinitionsInBoth": true,
+    "identicalNewPresenceHelper": true,
+    "queryChildrenIntroduced": false,
+    "querySignalsIntroduced": false,
+    "physicalOriginalSpacingPreserved": true,
+    "outerOriginalSpacingPreserved": true
+  },
+  "comparisons": {
+    "PHYSICAL-ARCHIVE.template.py": {
+      "baselineSHA256": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a",
+      "candidateSHA256": "91d9e1989a7d21939b423aa36d27de45edff885d2ad40a10be73523dff132672",
+      "forwardSHA256": "8a53350416655821261451f50e1a8186045020c39dd09bacccf99799dc95c40c",
+      "inverseSHA256": "cd8dc76d37ad6a8135c15d080db8e903f063cc1fbd7824c81af977fd02c567cb",
+      "byteExactBothDirections": true
+    },
+    "DIRECT-SUPERVISOR.template.py": {
+      "baselineSHA256": "c9e57fbb32408627b9ef7d94986a45a7a4371810133fd9e62b76d0c309ae3196",
+      "candidateSHA256": "70ca7b15bc4a3f3835ca607ecbae67556259f9b6b23c61b3da328d69750e9f0f",
+      "forwardSHA256": "d235f08ae51de30cd9102425662e87f2d3f949f514e0118f7737dc95178902de",
+      "inverseSHA256": "4eef54f039a6455b9243bc9b7214af967240cc3928f7fc6148cbc42a5b404fb8",
+      "byteExactBothDirections": true
+    },
+    "PLAN.direct.json": {
+      "baselineSHA256": "d9cf54f2644e721932b912d7440919c2c21c2ed1fd1edcddf5ee2fa01a2c30e1",
+      "candidateSHA256": "c43dc4b54959dce86f64f186b565cb969d3ca8f531b82dd8d4e382170cd430cb",
+      "forwardSHA256": "7e5084441c7820d447a354900526f700ce9dfb05df04d200f648d13080a9bf51",
+      "inverseSHA256": "f6db2ab9bd111f4bed751952b512d8af5e2f907072a0ee7fb0f0ad74624213cd",
+      "byteExactBothDirections": true
+    },
+    "DIRECT-DISPATCH.js": {
+      "baselineSHA256": "117daaa7024327743c5dafb0308f11d49f33aade98d8e7e09d3d9024981d7732",
+      "candidateSHA256": "3b7bed21044ea8c2d72f4ba015db0381bb812ec6987ac7733bb7a4a2d6c40560",
+      "forwardSHA256": "deec489ee8091115145f65a3347cfb7980e4f66df576c5b8d0684adc705cc86f",
+      "inverseSHA256": "52e478270c1ad67cfb38ddf9b7f2a711ec63774d2c6a3988164fb37b4e423185",
+      "byteExactBothDirections": true
+    }
+  },
+  "correctionContract": {
+    "baselineCommit": "2239f6a5b0120f7ea3e25e0d9de8974c959de4fd",
+    "originalPhysicalSHA256": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a",
+    "originalOuterSHA256": "c9e57fbb32408627b9ef7d94986a45a7a4371810133fd9e62b76d0c309ae3196",
+    "helperSHA256": "074227afbc533c106f0153085f752b14630ccd338c565091bbde31224cf71a53",
+    "method": "LIBPROC_EXACT_RECORDED_PID_OR_PGRP",
+    "pidFlavor": 3,
+    "pidArgument": 1,
+    "groupType": 2,
+    "groupBufferBytes": 1024,
+    "includesZombies": true,
+    "noNewQueryChildren": true,
+    "targetsUnchanged": true,
+    "physicalObservationAllowanceSeconds": 3,
+    "outerObservationAllowanceSeconds": 1,
+    "physicalSampleGapSeconds": 2,
+    "outerSampleGapSeconds": 0.5,
+    "originalFailedCustodyCommit": "04a5327a93306b1f9c828856d595920ed12e6bc9",
+    "lateUnsupportedSaturatedNonempty": "HANDOFF_REQUIRED",
+    "nonPreemptibleKernelCalls": "Elapsed and original whole deadlines cannot interrupt a blocked syscall; missing or delayed evidence cannot qualify.",
+    "noGlobalIdleGate": true,
+    "originalProducerMetadataChecksUnchanged": true
+  },
+  "originalIdentity": {
+    "sourceCommit": "b370c463eb3e424cd36b9b6272073e73033f49ea",
+    "sourcePath": "Documentation/QA/Outbox-Recovery-Refresh-Native-20261211-3ffe18bd/completed-output-inventory-01/archive-closed-intermediates-01/original/run_workspace14.py",
+    "fullSourceSHA256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+    "retainedDefinitions": [
+      "ProcBSDInfo",
+      "process_identity"
+    ],
+    "importMac1FilesystemPath": false,
+    "definitionSHA256": "2a9071f4022f84cb97498222c9afe6bc7bc80c8750b8f67c9db97295792a4d6c",
+    "definitionsByteExact": true
+  },
+  "unchangedSourceChain": {
+    "controller": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+    "launcher": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04",
+    "finiteObserver": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+    "namespaceEntry": "8d006f5fbbb301ecb2e1891677e1fde2941c83be8bc856780b5c6b58c927c203",
+    "executionBinding": "b7ce690c52a04949b752d85a63c5a28ce61d4583fc6a0c5d921ceb3ecb3c0fb8",
+    "archivePlan": "3099a751bafa67beab704e63c8d663230292244c72bbac43e8da02843fb2e5b5",
+    "recipe": "b2e937d83e8f2b5b2bf784bb05654914b0863a2b00822d4d77a7d27b8ce43d6e"
+  },
+  "static": {
+    "preparedAdmissionRefuses": true,
+    "expiredActualShapedADOnly": true,
+    "sourceBytes": 95484,
+    "bootstrapBytes": 127579,
+    "commandBytes": 127649,
+    "argumentCap": 131072,
+    "sourceSHA256": "3f1dd8102ef7f083bd3abe52d391d325ac6b48a4580fe69eb3e24808130c5a53",
+    "noPythonOrDarwinOrHostExecution": true
+  },
+  "primarySources": [
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "libsyscall/wrappers/libproc/libproc.h",
+      "sha256": "37c7629819a18c5ef10d19a9bea00eb7e0bd31e0b127ecd2ae108c74f47c39e2",
+      "bytes": 7580
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "libsyscall/wrappers/libproc/libproc.c",
+      "sha256": "5c8a771427e04c5e1d55c4cdf5a077f3b52c5be4a091683b970084bfdda76df2",
+      "bytes": 28996
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/proc_info.c",
+      "sha256": "557092f14fbad3341100f59e0391d2e812c54b79a7404c89b2af97471ad67082",
+      "bytes": 105375
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/sys/proc_info.h",
+      "sha256": "f898ba1f6acecf128f6bb960bf07c7029fdd936620e03b6206419834cf2941fa",
+      "bytes": 31682
+    }
+  ],
+  "limits": [
+    "Private libproc interface availability and ABI are checked at actual use; no new platform acceptance is claimed.",
+    "A blocked kernel syscall cannot be preempted by these elapsed checks. Late, missing, invalid, raced, saturated or nonempty evidence stays HANDOFF; no deadline is extended.",
+    "The independent query allowance remains3 seconds and outer allowance1 second for each whole observation, not per target. Original2s/.5s sample spacing and3180/3000/180 remain.",
+    "Original inventory completeness, source/custody, lease, lock, natural child terminal and genuine provider terminal predicates remain mandatory.",
+    "The original admission/producer metadata commands and c263/6b57 runtime observations remain unchanged; this repairs only the two demonstrated closeout paths.",
+    "No Archive, source repair, build, signing, cleanup or runtime is authorized by source publication."
+  ]
+}

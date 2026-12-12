@@ -1,0 +1,48 @@
+--- a/PLAN.direct.json
++++ b/PLAN.direct.json
+@@ -30,21 +30,21 @@
+     "entry": "8d006f5fbbb301ecb2e1891677e1fde2941c83be8bc856780b5c6b58c927c203",
+     "launcher": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04",
+     "observer": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+-    "physical": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a"
++    "physical": "91d9e1989a7d21939b423aa36d27de45edff885d2ad40a10be73523dff132672"
+   },
+   "attemptArchivePlanSHA256": "3099a751bafa67beab704e63c8d663230292244c72bbac43e8da02843fb2e5b5",
+   "attemptArchiveRecipeSHA256": "b2e937d83e8f2b5b2bf784bb05654914b0863a2b00822d4d77a7d27b8ce43d6e",
+   "automaticRetry": false,
+   "automaticSuccessor": false,
+-  "deadlineBehavior": "The unchanged c263 controller retains command <=3000 and whole-180 work deadline, then its original custody/internal closure. The fd729 outer retains active=end for that full controller and automatically invokes unchanged e38 on its actual terminal within the same3180. No deadline extension; missing terminal/insufficient remaining physical time stays HANDOFF.",
++  "deadlineBehavior": "Unchanged c263 command<=3000 and whole-180 work deadline; unchanged3180 whole, original independent3s observation allowance/two2s-spaced samples and outer1s allowance/two.5s-spaced samples. Only the two failed ps presence blocks become exact recorded PID/group kernel reads. No deadline extension; unsupported/late/missing evidence remains HANDOFF.",
+   "directProvider": true,
+   "directStageCallerSHA256": "744de50d75be76f59c85fe4ba6e1dbe347843a8faf33dc5060afcd10359aa0a9",
+   "directStagePatternPublication": "0801ab0daa9b7d989176a79c6da57b292ac01975",
+-  "directSupervisorSHA256": "c9e57fbb32408627b9ef7d94986a45a7a4371810133fd9e62b76d0c309ae3196",
++  "directSupervisorSHA256": "70ca7b15bc4a3f3835ca607ecbae67556259f9b6b23c61b3da328d69750e9f0f",
+   "executionBindingSHA256": "b7ce690c52a04949b752d85a63c5a28ce61d4583fc6a0c5d921ceb3ecb3c0fb8",
+   "executionControls": {
+     "ARCHIVE-ENTRY.template.py": "8d006f5fbbb301ecb2e1891677e1fde2941c83be8bc856780b5c6b58c927c203",
+-    "PHYSICAL-ARCHIVE.template.py": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a"
++    "PHYSICAL-ARCHIVE.template.py": "91d9e1989a7d21939b423aa36d27de45edff885d2ad40a10be73523dff132672"
+   },
+   "export": false,
+   "failedHistoryProtection": "Before/after complete membership, identity and SHA snapshot of original control7, worker3 and provider14 files.23 known/derived hashes are pinned; REMOTE.actual.py has current before/after preservation only, no invented historical raw hash.",
+@@ -150,10 +150,18 @@
+   "peerBudgetFieldsIncludeOrdinary": true,
+   "phaseIdentity": "unsigned-archive-direct-02",
+   "plannedStageEvidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-control-stage-direct-01-stage",
+-  "preservation": "Frozen57/source710, source manifest731751, all original five pins/private cache and managed keys, Xcode27.0/27A266a/SDK27.0, products, locks, live producer/resource guards and c263/6242/6b57/e38 are unchanged. Original six staged files, actual failed AD, worker/provider records are preserved. Only attempt02 control/evidence/provider namespace and resultBundle destination derive; no source repair.",
++  "preservation": "Frozen57/source710, manifest731751, original five pins/private cache/managed keys, Xcode27.0/27A266a/SDK27.0, products, locks, producer/resource guards and c263/6242/6b57 remain unchanged. Attempt02 namespace/entry/history guards remain2239. e38 target construction/custody/lease/lock/terminal/result predicates remain exact; only its process observation method and truthful schema differ.",
+   "priorFailureCustodyCommit": "04a5327a93306b1f9c828856d595920ed12e6bc9",
+   "priorKnownScopeCommit": "a612da04bec3ada4599144711b79807d2fdcad43",
+   "priorPhysicalFull": false,
++  "processCloseoutCorrection": {
++    "baselineCommit": "2239f6a5b0120f7ea3e25e0d9de8974c959de4fd",
++    "helperSHA256": "074227afbc533c106f0153085f752b14630ccd338c565091bbde31224cf71a53",
++    "method": "LIBPROC_EXACT_RECORDED_PID_OR_PGRP",
++    "nonPreemptibleKernelCalls": true,
++    "originalPhysicalSHA256": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a",
++    "originalTargetsAndAcceptancePreserved": true
++  },
+   "providerEvidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/unsigned-archive-direct-02-provider",
+   "psOutputCapBytes": 1048576,
+   "qualificationLimits": "Prepared transport only. No stage proof, actual Mac allocation, Archive build, native test, release, signing, transfer or delivery acceptance is inferred.",
