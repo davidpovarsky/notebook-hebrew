@@ -1,0 +1,42 @@
+{
+  "snapshotSHA256": "8146e68081abffd85cfce4cfc24a507e0ba586c1944523a74696e44881a0705a",
+  "expectedSHA256": "ef06a02ddaae7b4513e505409a9ed9081247e519f78b64a1e4d16f3f4f8c6aaa",
+  "expectedEntries": 3,
+  "actualEntries": 3,
+  "differences": [
+    {
+      "path": ".",
+      "field": "xattrs",
+      "expectedPresent": true,
+      "actualPresent": true,
+      "expected": {},
+      "actual": {
+        "com.apple.xcode.CreatedByBuildSystem": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+      }
+    },
+    {
+      "path": "PackageFrameworks",
+      "field": "xattrs",
+      "expectedPresent": true,
+      "actualPresent": true,
+      "expected": {},
+      "actual": {
+        "com.apple.xcode.CreatedByBuildSystem": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+      }
+    },
+    {
+      "path": ".",
+      "field": "rootXattrs",
+      "expected": [],
+      "actual": [
+        {
+          "name": "com.apple.xcode.CreatedByBuildSystem",
+          "valueBase64": "dHJ1ZQ==",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+        }
+      ]
+    }
+  ],
+  "matchesExpectedConstraints": false,
+  "nativeObservationOnly": true
+}

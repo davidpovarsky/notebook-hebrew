@@ -1,0 +1,167 @@
+{
+  "at": "2026-12-12T06:53:57.412771+00:00",
+  "state": "PHYSICAL_FULL_RETURN",
+  "closed": true,
+  "resultSHA256": "fa2a79f3c64bb8efa6bc68e69a99ce6ad8bf57091ec6018f0a34ccc823ff9858",
+  "operationStatus": "DEBUG_METADATA_SNAPSHOT_CAPTURED",
+  "captureSucceeded": true,
+  "retirementSucceeded": false,
+  "deletionInvoked": false,
+  "snapshot": {
+    "path": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-debug-metadata-diagnostic-01/DEBUG-METADATA-SNAPSHOT.json",
+    "exists": true,
+    "captureSucceeded": true,
+    "bytes": 1302,
+    "sha256": "8146e68081abffd85cfce4cfc24a507e0ba586c1944523a74696e44881a0705a",
+    "entries": 3,
+    "metadataMatchesExpectedConstraints": false
+  },
+  "actualTargetStates": [
+    {
+      "path": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug",
+      "exists": true,
+      "symlink": false,
+      "mutatedByOperation": false,
+      "rootIdentity": [
+        16777232,
+        148332894,
+        16877,
+        501,
+        20,
+        0,
+        128,
+        1796985788365632072,
+        1796985788365632072
+      ]
+    }
+  ],
+  "recordedPIDs": [
+    78015,
+    78016,
+    78017,
+    78018,
+    78019
+  ],
+  "recordedPrivatePGIDs": [
+    78015,
+    78016,
+    78017,
+    78018,
+    78019
+  ],
+  "absenceSamples": [
+    {
+      "at": "2026-12-12T06:53:56.293581+00:00",
+      "matched": []
+    },
+    {
+      "at": "2026-12-12T06:53:57.412351+00:00",
+      "matched": []
+    }
+  ],
+  "originalOwnedPhaseReceipts": [
+    {
+      "phase": "admission-process-census",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-debug-metadata-diagnostic-01/PROCESS-admission-process-census.json",
+      "processSHA256": "1ebec3b70276d3cbd96f9715ff9a1b28ff4078c450ece216491c1901026a088c",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-debug-metadata-diagnostic-01/OWNED-PHASE-EXIT-admission-process-census.json",
+      "exitSHA256": "b6be1cfbf9a7eea33e30e35a2ee802eeaca43d7e7b0e9272a6f5e95406fe749e",
+      "identity": {
+        "pid": 78016,
+        "ppid": 78015,
+        "pgid": 78016,
+        "birth": [
+          1797058435,
+          867040
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "debug-full-metadata",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-debug-metadata-diagnostic-01/PROCESS-debug-full-metadata.json",
+      "processSHA256": "28c5fb540af88e61c383d19562f187a9f91ec95a67203982d5b525ad80049d07",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-debug-metadata-diagnostic-01/OWNED-PHASE-EXIT-debug-full-metadata.json",
+      "exitSHA256": "e930edd67ffade4b2829571bd07b675be928391ac40ccc047b39012b7d9f0a24",
+      "identity": {
+        "pid": 78019,
+        "ppid": 78015,
+        "pgid": 78019,
+        "birth": [
+          1797058435,
+          976776
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "pressure",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-debug-metadata-diagnostic-01/PROCESS-pressure.json",
+      "processSHA256": "e75fc20af8f31455af66e25868d9b48bcda55fafad289d8dcf36cdac0781daf4",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-debug-metadata-diagnostic-01/OWNED-PHASE-EXIT-pressure.json",
+      "exitSHA256": "d912ba28565c710474ed841b97892c91f31c152c8425579a790cbfa36a9e393d",
+      "identity": {
+        "pid": 78017,
+        "ppid": 78015,
+        "pgid": 78017,
+        "birth": [
+          1797058435,
+          964433
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "vm-stat",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-debug-metadata-diagnostic-01/PROCESS-vm-stat.json",
+      "processSHA256": "1bec2624212df82325ab7bcca203cfe4764ce41791d713d8dc26c2e1d9061bca",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-debug-metadata-diagnostic-01/OWNED-PHASE-EXIT-vm-stat.json",
+      "exitSHA256": "d323054371f2f9056c3eb7af9c421223d602a3784ce709c42bbfa6cb1d7f5b2c",
+      "identity": {
+        "pid": 78018,
+        "ppid": 78015,
+        "pgid": 78018,
+        "birth": [
+          1797058435,
+          968655
+        ]
+      },
+      "exitOnlyStartedChild": false
+    }
+  ],
+  "originalNoChildSpawnRefusals": [],
+  "normalLocksFree": [
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/operation.lock",
+    "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/d31d589ce47bdf6e89138469.workspace.lock",
+    "/Users/m1/.local/state/mac-storage/locks/35bc46f414164281a2585ee3.lock",
+    "/Users/m1/.local/state/mac-storage/locks/384e31e70e439aa2cde56b91.packages.lock"
+  ],
+  "normalLocksReleased": true,
+  "allNormalLocksAvailable": true,
+  "sourceQualificationRepeated": false,
+  "codesignRepeated": false,
+  "sourceAcceptanceClaimed": false,
+  "twentyPinsUnchanged": true,
+  "current20CheckoutsValidated": false,
+  "workspaceStateUnchanged": true,
+  "currentFinishedLease": true,
+  "leaseComparedWithEntryUnchanged": true,
+  "priorFailedPhysicalSHA256": "e063680ed0832e6ef68ed5c8edd4b39e25db7c6b2fbf2c25f28cc5a154eeb932",
+  "allBoundInputsExact": true,
+  "descriptorPreservedAt": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/HanlinReviewedMediaPolicyNativeHost_iphonesimulator27.0-arm64.xctestrun",
+  "descriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "noMac2OrOtherTreeMutationClaimed": true,
+  "productMutationInvoked": false,
+  "noExclusiveReclaimOrDuGainClaim": true,
+  "futureAllocation": 0,
+  "nextPhaseAllocation": 0,
+  "returned": {
+    "RAMGiB": 0.25,
+    "NEWBytes": 33554432
+  },
+  "freeDiskBytes": 5687656448,
+  "wholeDeadlineEpoch": 1797058540.8143659,
+  "withinWholeDeadline": true,
+  "custodyScope": "Independent absent read-controller/private groups plus all recorded unchanged-original-helper child groups. Capture success does not imply metadata equality, retirement, or product acceptance."
+}

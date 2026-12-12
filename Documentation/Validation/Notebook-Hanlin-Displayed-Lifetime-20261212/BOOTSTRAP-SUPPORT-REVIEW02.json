@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent source-only review of root-owned canonical Notebook bootstrap support",
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "candidateWorktree": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6",
+  "notebookBase": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0",
+  "originalSDKBase": "1a380afd7f9e78bf5630af0043dad2e219da8c6a",
+  "disposition": "NATIVE_SOURCE02_SOURCE_CLEAR; SERVICE_SCOPES_NOT_READY_FOR_FULL_ACTIVATION",
+  "exactSources": {
+    "NotebookHanlinApplicationPolicy.swift": "c6878105504acca30499ea71afc66c4e823812690099e52bce08160b192e8abc",
+    "NotebookHanlinNativeSource.swift": "3b688b98dd57c6c573c7ab49e2b692f7ba807a1330c5debbadf21b17dd68d1db",
+    "NotebookHanlinServiceScopes.swift": "9430ff5cd7297924b334b78dc2ad2b27459640793686bad9d830cffa3d9970d6"
+  },
+  "resolvedFindings": [
+    "The native bookmark excludes its implicit ephemeral access scope. The metadata does not issue file-access authority.",
+    "A stale bookmark or changed last-known location returns a freshly captured renewal, with the same persistent document/volume identity required. The consumer must commit that renewal through the original association expected-data CAS.",
+    "Current fileResourceIdentifier is used only for a live race/alias comparison. Persisted matching uses the native documentIdentifier scoped to volumeUUIDString; unsupported native identity refuses.",
+    "The Swift URL bookmarkData resource-key parameter is Set<URLResourceKey>?. The separate NSURL API takes an array. No Array conversion is justified for the reviewed Swift URL call."
+  ],
+  "nativeSourceLimits": [
+    "Apple documents documentIdentifier continuity for safe-save and restart, recommending FileManager.replaceItem. The original Notebook preferred replaceItemAt path fits that stated contract.",
+    "No native test has established identity behavior of Notebook's actual Data.write(.atomic) fallback on supported volumes. This review does not infer it.",
+    "Root acknowledged that the pending association resolver will reject same-location identity mismatch, corrupt or duplicate association rather than silently create first-use history.",
+    "Reopen, rename with a different file placed at the old path, preferred safe-save, actual fallback, deletion/replacement, unsupported volume and association CAS conflicts remain real native qualification cases."
+  ],
+  "coherentServicePaths": [
+    "The original HanlinHostServices value is returned unchanged, retaining the concrete host and all optional protocols, capabilities, interactions and callbacks.",
+    "Original direct displayed Session and delegated-child Session namespace/scene relationships are checked against the registered source and the original host.context(for:) equality.",
+    "Service preparation tracks the actual existing async body without creating another task. Retirement revokes admission, joins the same cached original lifetime drain, then waits for every entered preparation to finish.",
+    "Final persistence checks the retained local application/context/record authority while original lifetime identity and captured writer permit/CAS remain authoritative. It does not authorize a retired native-note mutation.",
+    "A failed drain retains the registration and cannot falsely complete global application retirement."
+  ],
+  "concreteBlocker": {
+    "title": "Original workflow target is not the displayed root's Session key",
+    "reason": "HanlinWorkflowRunCenter.start creates an original target conversation and its existing HanlinConversationController. The controller's target conversation and private sceneID differ from the originating displayed lifetime. The same original application hostServices factory receives that target Session, so the reviewed namespace.space+scene registration lookup fails even when the source lifetime is valid.",
+    "callChain": [
+      {
+        "path": "AI_HLY/Downstream/Agents/HanlinWorkflowRunCenter.swift",
+        "sha256": "64e533e79c01f11d9d6fb796bb478d090fbe613492d18462de5cfca88771f869",
+        "symbols": [
+          "start",
+          "control",
+          "begin"
+        ],
+        "facts": "start creates the target via createAgentConversation; begin calls sendWorkflow(lifetime:). Historical control obtains the existing target controller."
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+        "sha256": "a90ffdd89f6b56edcfaa5f2bb5695f70c65238f6ff2ee9b12eaa2c166cf49278",
+        "facts": "The controller retains its own sceneID. Its original Request uses that target conversation and scene, while DisplayedRequest retains the originating lifetime."
+      },
+      {
+        "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+        "sha256": "0eb4660a22c969c5f11f520be7d24c8ed3ea481ddb6a9b6459786515eeadd178",
+        "facts": "prepareRun invokes the original hostServices factory after actual target Session identity issuance. makeDelegatedSession similarly invokes it for the actual child."
+      }
+    ],
+    "requiredCorrection": "Forward producer-authenticated originating displayed lifetime/request provenance through the original factory services value. Match the exact lifetime object while leaving the original target Session, namespace, conversation, scene and authority unchanged.",
+    "prohibitedSubstitutions": [
+      "No any-registration or same-scene fallback",
+      "No target UUID or scene rewriting",
+      "No namespace-inferred lineage",
+      "No substitute controller, Session, store, host wrapper or runtime"
+    ],
+    "rootDisposition": "Root acknowledged the blocker and left 9430 unactivated. Inspector proposes only; root/Main own any producer changes."
+  },
+  "originalAuthoritySources": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+      "sha256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "sha256": "f31d3b1835d24c63e77ef28525deac9d901d0ad9f18f4a75f4252a44fb9219f9"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "sha256": "75843da438fd01a8a816a64c33f68efcb2164075b630c427359f33a48f6d9d88"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+      "sha256": "029db30179906447fc10e591485d484f9a1b7a462613fada5dccd0a8391ffce3"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift",
+      "sha256": "fd308d1d583a0205fb1305677b87878d6e82396b21eb20082ddd335981be2f6f"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+      "sha256": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124"
+    }
+  ],
+  "primaryReferences": [
+    "https://developer.apple.com/documentation/foundation/urlresourcevalues/documentidentifier",
+    "https://developer.apple.com/documentation/foundation/urlresourcevalues/volumeuuidstring",
+    "https://developer.apple.com/documentation/foundation/nsurl/bookmarkcreationoptions/withoutimplicitsecurityscope",
+    "https://developer.apple.com/documentation/foundation/url/bookmarkdata(options:includingresourcevaluesforkeys:relativeto:)",
+    "https://developer.apple.com/documentation/foundation/nsurl/bookmarkdata(options:includingresourcevaluesforkeys:relativeto:)",
+    "https://developer.apple.com/documentation/foundation/url/init(resolvingbookmarkdata:options:relativeto:bookmarkdataisstale:)-3ic6f"
+  ],
+  "validation": {
+    "sourceReadOnly": true,
+    "productionEdits": false,
+    "compilerInvocations": 0,
+    "testsRun": 0,
+    "MacActions": 0,
+    "nativeAcceptance": "NOT_RUN"
+  },
+  "sealedAtUTC": "2026-12-12T07:19:11.715274+00:00"
+}

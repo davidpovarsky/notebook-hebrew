@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "sealedAtUTC": "2026-12-12T07:19:11.715274+00:00",
+  "status": "READ_ONLY_DIAGNOSTIC_CAPTURED_AND_PHYSICALLY_RETURNED",
+  "scope": "Exact three-entry original59 Debug metadata observation; no deletion",
+  "inspectorPublicationOnly": true,
+  "actualOperator": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "providerJob": "job_a1ea0fd84f5c",
+  "providerExitCode": 0,
+  "providerFinishedAt": "2026-12-12T06:53:57.555659+00:00",
+  "controller": {
+    "pid": 78015,
+    "pgid": 78015,
+    "startedAt": "2026-12-12T06:53:55.846883+00:00",
+    "finishedAt": "2026-12-12T06:53:56.069542+00:00",
+    "seconds": 0.22267891699448228
+  },
+  "receipts": {
+    "RESULT.json": "fa2a79f3c64bb8efa6bc68e69a99ce6ad8bf57091ec6018f0a34ccc823ff9858",
+    "PHYSICAL-CLOSURE.json": "18b34a3eba686643716933cde51f817a3b2b93a878595942416aa02f6516cccd",
+    "DEBUG-METADATA-SNAPSHOT.json": "8146e68081abffd85cfce4cfc24a507e0ba586c1944523a74696e44881a0705a",
+    "DEBUG-METADATA-DIFFERENCES.json": "79609141186d135af494c95fdd4cd4130e5ba14a9d0abacbd494c9066f9b3a3d",
+    "PROVIDER-RESULT.json": "b33e390dc17836465f7cf960c8464261f1e4833827d88ae894a1268ee561d4cf",
+    "DISPATCH-RESULT.json": "0f762278cae903f155ad7d5fbd0d2eab097655721090d4796afbe3768ac06835"
+  },
+  "independentGCPComparison": {
+    "expectedMetadataSHA256": "ef06a02ddaae7b4513e505409a9ed9081247e519f78b64a1e4d16f3f4f8c6aaa",
+    "exactEntryCount": 3,
+    "differenceCount": 3,
+    "differences": [
+      {
+        "path": ".",
+        "field": "xattrs",
+        "expectedPresent": true,
+        "actualPresent": true,
+        "expected": {},
+        "actual": {
+          "com.apple.xcode.CreatedByBuildSystem": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+        }
+      },
+      {
+        "path": "PackageFrameworks",
+        "field": "xattrs",
+        "expectedPresent": true,
+        "actualPresent": true,
+        "expected": {},
+        "actual": {
+          "com.apple.xcode.CreatedByBuildSystem": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+        }
+      },
+      {
+        "path": ".",
+        "field": "rootXattrs",
+        "expected": [],
+        "actual": [
+          {
+            "name": "com.apple.xcode.CreatedByBuildSystem",
+            "valueBase64": "dHJ1ZQ==",
+            "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+          }
+        ]
+      }
+    ],
+    "rootXattrDecodedValue": "true",
+    "allOtherDebugFieldsExact": true,
+    "largerDebugIPhoneSimulatorTreeComparedByThisDiagnostic": false
+  },
+  "cause": "The Debug root and PackageFrameworks directory carry com.apple.xcode.CreatedByBuildSystem=true. The earlier archive-derived native expectation required no xattrs. The root sidecar also records this same attribute. This proves the exact Debug refusal cause and does not normalize away metadata.",
+  "physical": {
+    "closedAt": "2026-12-12T06:53:57.412771+00:00",
+    "knownPIDs": [
+      78015,
+      78016,
+      78017,
+      78018,
+      78019
+    ],
+    "knownPrivatePGIDs": [
+      78015,
+      78016,
+      78017,
+      78018,
+      78019
+    ],
+    "absenceSamples": 2,
+    "normalLocksAvailable": 5,
+    "originalChildPhasesAllClosed": true,
+    "outerControllerAndCloserReaped": true,
+    "transportChildrenAllReaped": true,
+    "withinWholeDeadline": true,
+    "returned": {
+      "RAMGiB": 0.25,
+      "NEWBytes": 33554432
+    },
+    "nextPhaseAllocation": 0
+  },
+  "preservation": {
+    "deletionInvoked": false,
+    "retiredPaths": [],
+    "readDebugTreeRemains": true,
+    "productMutationInvoked": false,
+    "pinsStateDescriptorLeaseAndBoundInputsUnchanged": true,
+    "sourceQualificationRepeated": false,
+    "codesignRepeated": false,
+    "compilerInvocations": 0,
+    "GUIUsed": false,
+    "current20CheckoutAcceptanceClaimed": false,
+    "nativeTestsRun": 0
+  },
+  "capacity": {
+    "independentFreeDiskBytes": 5687656448,
+    "recoveredBytesClaimed": 0,
+    "exclusiveGainClaimed": false,
+    "inspectorMacAllocation": 0
+  },
+  "priorFailedRetirement": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "a3a69cc42d741b1975999a9eaee8f3e91ce41f67",
+    "resultSHA256": "84ae061afb24e485f9bf458459bc68b57819b1113ad1185edae800f0ac77101c",
+    "physicalSHA256": "e063680ed0832e6ef68ed5c8edd4b39e25db7c6b2fbf2c25f28cc5a154eeb932",
+    "stateUnchanged": "FAILED_BEFORE_DELETION"
+  },
+  "upstreamControlAndInputs": {
+    "repository": "davidpovarsky/Hanlin-AI",
+    "commit": "d2daa31ee1f9f775a1262952e3b596043aefc36c",
+    "path": "docs/qa/notebook-displayed-workspace-lifetime-20261212/original35bc-debug-metadata-diagnostic-01",
+    "reviewSHA256": "6f412ba8af1ac8f96211fd7cbdf0d3bb140339e9d4c5fbeeb6f1ed1f617c4f44",
+    "actualControllerOnlyChange": "One authenticated current-peer SHA literal. Complete diff is retained."
+  },
+  "acceptanceLimit": "Capture success is not metadata equality, archival restoration, retirement, product acceptance, or permission to delete. No native or source gate is inherited."
+}

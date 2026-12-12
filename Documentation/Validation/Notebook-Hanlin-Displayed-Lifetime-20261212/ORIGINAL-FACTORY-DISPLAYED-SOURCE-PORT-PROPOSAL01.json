@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_PROPOSAL_ONLY_NOT_IMPLEMENTED_OR_TYPECHECKED",
+  "proposer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "originalSDKBase": "1a380afd7f9e78bf5630af0043dad2e219da8c6a",
+  "purpose": "Preserve genuine originating displayed lifetime when the original controller executes a different target conversation/scene",
+  "existingWeakBinding": {
+    "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+    "sha256": "9a47e805f1f6b251b7da28add2effd3d33285c5909ca98b2b5818c53fa891f71",
+    "symbol": "HanlinWorkspaceLifetimeBinding",
+    "reuse": "Reuse unchanged weak lifetime + wasSupplied, requireCurrent(application:) and exact-object matches. No new lifetime owner or task registry."
+  },
+  "productionPaths": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "sha256": "f31d3b1835d24c63e77ef28525deac9d901d0ad9f18f4a75f4252a44fb9219f9",
+      "change": "Add private optional existing weak binding and exact issued HanlinHostSession to HanlinApplicationHostServices. Add internal actor-qualified value-copy binding and public @MainActor throwing readonly provenance accessor. Existing public initializer and factory typealias remain source-compatible and unchanged in purpose."
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "sha256": "0eb4660a22c969c5f11f520be7d24c8ed3ea481ddb6a9b6459786515eeadd178",
+      "change": "Carry existing weak binding through Request and RequestScope. Attach it at both original Services constructions after actual Session identity issuance. Validate/compare source identity in actual admission/data-access and Session reuse. A changed source uses the existing invalidation/replay path."
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+      "sha256": "a90ffdd89f6b56edcfaa5f2bb5695f70c65238f6ff2ee9b12eaa2c166cf49278",
+      "change": "Capture the actual retained DisplayedRequest lifetime/binding at originalRequest creation, preserving the distinction between no displayed source and a released supplied source. The target conversation/scene stay unchanged."
+    },
+    {
+      "path": "AI_HLY/ChatView.swift",
+      "sha256": "decb4a62a60e53f82f384eeaa94e3b5e40b4e90dd36436d909b0d7b59278ad18",
+      "change": "Forward the actual conversationLifetime when constructing originalSDKRequest; preserve nil legacy behavior, original owner identity and task/drain ordering."
+    }
+  ],
+  "publicAPISketch": [
+    "Private state: originalDisplayedSource: HanlinWorkspaceLifetimeBinding? = nil; originalDisplayedSession: HanlinHostSession? = nil.",
+    "@MainActor public func originalDisplayedLifetime(for session: HanlinHostSession) throws -> HanlinConversationLifetime?",
+    "If originalDisplayedSource is absent, return nil. Otherwise require the exact issued Session, then invoke the existing binding.requireCurrent(). A supplied expired lifetime throws; it never becomes the legacy nil route.",
+    "An internal @MainActor method returns a copy of these same services with only provenance metadata attached. Host, protocols, capabilities, interactions and callbacks are copied exactly. Public callers cannot populate the private provenance."
+  ],
+  "sendabilityAndRetention": [
+    "The public services struct is Sendable. The reused weak-binding type is @MainActor, so it is implicitly Sendable under the original Swift global-actor rules; HanlinHostSession is already Sendable.",
+    "All weak binding access and source validation remain MainActor-isolated. Do not add unchecked Sendable or transfer ChatRecords/ModelContext outside their original actor.",
+    "A strong lifetime field in services would add a cycle because the original Session callbacks capture the entire services value and lifetime retains its displayed owner. Reusing the original weak binding avoids that added retention.",
+    "No new Task, owner, engine, writer, queue, store, synthetic identifier or principal is needed."
+  ],
+  "sessionReuseConstraint": "Original prepareRun.matches currently tests target conversation/namespace/scene/model. It must also match the actual originating binding when provenance is supplied; otherwise a source replacement may reuse an older Session without running its factory again. Expired supplied weak binding must not match omitted origin.",
+  "rowlessHome": {
+    "facts": "Original HanlinApplicationAgentHome.prepare and APIManager.prepareAgentHome have no displayed-lifetime parameter. The current root/scene factory route can remain intact; do not label an omitted origin as an authenticated supplied one.",
+    "knownPaths": [
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationAgentHome.swift",
+        "sha256": "8adb07a753f2787c66af6412561459ea7ae096028cc620a08a8fbeadb045098c"
+      },
+      {
+        "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+        "sha256": "dd5b767af5b7051ad5f737c948c3ab75bc5dcba75bf84dc9c4f8db3f9f6cf033"
+      }
+    ],
+    "explicitOptionalExtension": "If every genuine Home callback must expose a supplied displayed origin, separately propagate the actual source through these existing calls and retained Home binding. Preserve original Home execution/preparation tracking and requireExternalPreparationDrain; no inherited namespace lookup or self-await."
+  },
+  "focusedOriginalQualification": [
+    "Genuine direct displayed root and delegated child retain identical original host/capability/interaction values.",
+    "Original workflow start in a different target conversation and original restored-target control expose the same actual originating lifetime without changing target Session identity.",
+    "Retired/expired supplied origin refuses while omitted legacy behavior remains unchanged.",
+    "Same controller reused with a replacement displayed source retires the exact old original Session and preserves the successor.",
+    "Terminal retirement joins original in-flight preparation, controller, child and writer work and retains actual failures without a reentrant self-join."
+  ],
+  "primarySwiftReference": "https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/dataracesafety/",
+  "ownership": "Root/Main must obtain the current original producer writer join before implementation. Inspector made no source edits.",
+  "sealedAtUTC": "2026-12-12T07:19:11.715274+00:00"
+}
