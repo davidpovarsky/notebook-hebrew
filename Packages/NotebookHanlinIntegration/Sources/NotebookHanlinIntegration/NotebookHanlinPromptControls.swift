@@ -9,6 +9,15 @@ import TorahInspectorUI
 enum NotebookHanlinPromptAction: CaseIterable, Hashable {
     case ask, explain, summarize, translate
 
+    var accessibilityComponent: String {
+        switch self {
+        case .ask: "ask"
+        case .explain: "explain"
+        case .summarize: "summarize"
+        case .translate: "translate"
+        }
+    }
+
     var title: String {
         switch self {
         case .ask: String(localized: "Ask about text", bundle: .module)
@@ -28,7 +37,16 @@ enum NotebookHanlinPromptAction: CaseIterable, Hashable {
     }
 }
 
-enum NotebookHanlinPromptSource { case noteSelection, passage }
+enum NotebookHanlinPromptSource {
+    case noteSelection, passage
+
+    var accessibilityComponent: String {
+        switch self {
+        case .noteSelection: "note-selection"
+        case .passage: "passage"
+        }
+    }
+}
 
 /// Created only by an explicit menu action. An Inspector activation, focus
 /// change, foreground event, or remount never creates or replays this intention.
@@ -131,6 +149,7 @@ struct NotebookHanlinPromptControls: View {
                 Label(String(localized: "Use text", bundle: .module), systemImage: "text.quote")
             }
             .buttonStyle(.borderless)
+            .accessibilityIdentifier("notebook.hanlin.prompt.menu")
             .disabled(isPreparing || !canUse)
             if isPreparing { ProgressView().controlSize(.small) }
             Spacer(minLength: 0)
@@ -150,6 +169,8 @@ struct NotebookHanlinPromptControls: View {
     private func actions(for source: NotebookHanlinPromptSource) -> some View {
         ForEach(NotebookHanlinPromptAction.allCases, id: \.self) { action in
             Button(action.title) { use(.init(action: action, source: source)) }
+                .accessibilityIdentifier("notebook.hanlin.prompt." + source.accessibilityComponent
+                    + "." + action.accessibilityComponent)
         }
     }
 }
