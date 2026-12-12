@@ -1,0 +1,48 @@
+{
+  "status": "SOURCE_CLEAR_NATIVE_PENDING",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "reviewedAtUTC": "2026-12-12T06:05:20.611528+00:00",
+  "sourceCommit": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0",
+  "bindingSHA256": "2ebf201ba5dc33ff81bba1638933e237b1db0228afdaa101a89f21545000bf13",
+  "files": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+      "bytes": 15610,
+      "sha256": "c5131722f986deca298ef8070f390fbf0ac1f6533ff8e52f96260a172dfdc810"
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+      "bytes": 5012,
+      "sha256": "13668dba4d88d09e04d294e4d45dab4e6277a0d6883f79fef893e497d860b24a"
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinExecutionScene.swift",
+      "bytes": 1453,
+      "sha256": "812d443d003118a7da71bf3864a478bf6760e58a284c7b5083fb7c9a8a8ef5ee"
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+      "bytes": 33754,
+      "sha256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0"
+    }
+  ],
+  "reviewScope": "Original production RendererHost, workspace decoration and retained execution-scene identity, including candidate01-to02 cross-window fix. Editor independently reviewed test fixtures.",
+  "findings": [
+    "Actual shared renderer candidate01 retired and joined all other contexts, so opening another window could terminate or block an unrelated window. Candidate02 filters predecessor retirement and captured task joins by the same original execution-scene ID.",
+    "Source-scope validation checks retained genuine native binding and inspector before and after awaiting, including retained preparation failure. Candidate lifetime is claimed before rejecting a wrong execution scene; cleanup never drains an unclaimed lifetime owned elsewhere.",
+    "The per-scene join includes retained failed-preparation IDs even when no retirement task exists. Same-scene replacement therefore remains fail closed; unrelated-window errors cannot prevent independent mounting.",
+    "Global factory replacement and retireAndDrain preserve all-scenes joining and retained errors. No account/service failure is silently discarded by the narrower preparation join.",
+    "The real workspace root retains a SwiftUI State UUID and forwards that identical identity to the Notebook scope and original Hanlin execution-scene modifier. Scene replacement explicitly retires the old context; ordinary child disappearance is not treated as terminal ownership.",
+    "The original claimed-owner barrier and late factory completion cleanup remain intact. No duplicate runtime, persistence owner, canonical context, conversation identifier or service authority was introduced."
+  ],
+  "independentTestReviewSHA256": "c6e34eea2cd4ff0880bcba3e04aa480861127f0ff843094718d9d1fdb51e0566",
+  "acceptance": {
+    "currentMethods": 15,
+    "originalMethods": 7,
+    "newMethods": 8,
+    "native": "NOT_RUN",
+    "compile": "NOT_RUN",
+    "MacAllocation": 0
+  },
+  "remaining": "Run in original full Application host with genuine canonical context/services policy from its owners. Current24 and earlier Session/Workspace receipts do not prove these AI_Hanlin consumer tests."
+}
