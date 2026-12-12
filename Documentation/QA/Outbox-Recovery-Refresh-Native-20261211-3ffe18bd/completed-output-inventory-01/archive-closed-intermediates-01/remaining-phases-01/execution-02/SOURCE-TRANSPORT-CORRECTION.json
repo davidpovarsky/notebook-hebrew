@@ -1,0 +1,37 @@
+{
+  "workerUnchangedSHA256": "5f6ee044afb421c997e038b82f2a6aad753369d110473c6f43259828740fecbd",
+  "planUnchangedSHA256": "7a2ac834c66657b9dd74a3d83636f5f77ae777201700370f5a2538701274e360",
+  "actualRefusedStagedSHA256": "718a50718988144aee3b2c810993a5dfa99cd57bbe24f1ca218ced8596c01fd3",
+  "stagedBodyRecoveredFromExactDispatchPayloadAndBoundToNativePhysical": true,
+  "physicalSHA256": "2666bc92cb31aa28408e7053e99de27c2a3c78756de75ee7ac7e16329fb2e75a",
+  "soleCause": "Outer label replacement changed the embedded worker PACK status precondition; prelaunch hash assertion refused. No launcher or PUT/GET.",
+  "correction": "Outer-only substitutions complete before opaque base64 payload insertion. Decoded bytes/size/SHA verified before control creation, after staging and before launch. Fresh control02 retains control01 and original absent transfer-only-01.",
+  "sourceReviewOnly": true,
+  "executionRequiresRenewedGrant": true,
+  "files": {
+    "ENTRY.template.py": {
+      "sha256": "ae28e892adbf0e1a756106531d398a0022e515df54259f34205f5c9e2a7bf1e8",
+      "bytes": 8681
+    },
+    "PHYSICAL-CLOSURE.py": {
+      "sha256": "d1a607de02604abb693fe4bdb92cca0a679ed67ffc1d0acecc439f855f3ffb5e",
+      "bytes": 6764
+    },
+    "REFUSED-STAGED-vs-APPROVED.diff": {
+      "sha256": "73038d9be8055ee7f2ce335fe4701f883be9d7d30e2824c44da7720201ded403",
+      "bytes": 759
+    },
+    "REFUSED-ENTRY.actual.py": {
+      "sha256": "3fcb0c5ed184275823182db1e1f8550d83e1f359c45aa0ade0417a78cfe185a7",
+      "bytes": 26413
+    },
+    "REFUSED-PROVIDER.json": {
+      "sha256": "f84b86451b63cb6ffc84e21e22d0f454ae320d25c1a4bb3b752a09335cc50704",
+      "bytes": 3468
+    },
+    "REFUSED-PHYSICAL-PROVIDER.json": {
+      "sha256": "cfcd6c616a3fcdc906ed116189394632cb1c2d65d334e67c5665e637176e862f",
+      "bytes": 5267
+    }
+  }
+}

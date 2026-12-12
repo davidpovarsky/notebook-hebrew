@@ -1,0 +1,46 @@
+{
+  "status": "READ_ONLY_RECONCILIATION_OF_COMPLETED_METADATA_PUT",
+  "originalResultUnchanged": "d32be58d4db8036660d0fd2f99b11123fa222124014183c41f00d6176ceb0486",
+  "originalWholePhaseAcceptance": "FAILED_NO_AUTOMATIC_RETRY",
+  "rawLogSHA256": "9526d7c24c4965ce0cfd7e56e72674012e2669f6135c9435058b67a5b7b25e6d",
+  "parserFailure": "Original first-brace decoder selected the Google quota diagnostic JSON before the final canonical helper record.",
+  "terminalCanonicalRecord": {
+    "schema": 1,
+    "at": "2026-12-12T02:34:42.589146+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/RESTORE-METADATA.json",
+    "remote": "dev_archive_crypt:evidence/Notebook/c8468208-3ffe18bd/closed-intermediates-01/RESTORE-METADATA.json",
+    "bytes": 2284744,
+    "sha256": "50ef74471b84ddd1508bc4d9c1e245678d297b73fc2fb1a746cf4a3236c1b7be",
+    "local_deleted": false
+  },
+  "processClosure": {
+    "at": "2026-12-12T02:34:42.666273+00:00",
+    "phase": "put-rootmetadata",
+    "identity": {
+      "pid": 9969,
+      "ppid": 9698,
+      "pgid": 9969,
+      "birth": [
+        1797042837,
+        744127
+      ]
+    },
+    "pid": 9969,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 44.922633875,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "9526d7c24c4965ce0cfd7e56e72674012e2669f6135c9435058b67a5b7b25e6d"
+  },
+  "metadataGETObserved": false,
+  "newNetworkOperations": 0,
+  "automaticRetry": false,
+  "filesystemRestoreOrRetirement": false
+}
