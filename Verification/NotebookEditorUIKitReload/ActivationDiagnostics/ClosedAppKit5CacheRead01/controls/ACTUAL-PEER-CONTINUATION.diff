@@ -1,0 +1,35 @@
+--- closed-refusal01
++++ remaining-read02-after-real-return
+@@ -1,7 +1,7 @@
+ import pathlib,json,hashlib,os,time,signal,datetime,fcntl,subprocess,stat,re
+ R=pathlib.Path('/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6')
+ A=R/'same-document-reload5-01'
+-E=R/'closed-appkit5-compiler-cache-qualification-01'
++E=R/'closed-appkit5-compiler-cache-qualification-02'
+ D=pathlib.Path('/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33')
+ assert os.getuid()==501 and not E.exists()
+ if os.getsid(0)!=os.getpid():os.setsid()
+@@ -26,6 +26,8 @@
+  p=subprocess.run(args,capture_output=True,text=True,timeout=min(limit,left));commands.append({'command':args,'exitCode':p.returncode,'endedAt':utc()});return p
+ def digest(p):return sha(p)
+ try:
++ assert sha(pathlib.Path('/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/retire-archived-producer20-out-01/PHYSICAL-CLOSURE.json'))=='4d0c085b03c0ea9d9ce0454c6bee025767b75593e338073327cf91e6ac9704a4'
++ assert sha(R/'closed-appkit5-compiler-cache-qualification-01/PHYSICAL-CLOSURE.json')=='338c398e29024774468bde9b4f0f9a70206122173e8daf08011a42072daf8da4'
+  assert sha(A/'RESULT.json')=='9d7903b397c4d6898fc8344f69042c1ba2cb41b5fc033d1beab85bd603c7289e'
+  assert sha(A/'PHYSICAL-CLOSURE.json')=='c6f65447b6fe8ddc740c50f4cfd80a8e73ddde8f64824220852c892c185abf68'
+  assert sha(A/'SOURCE.json')=='c533b1c523cf8e2ec1e927dd20012e2936bc7bdb6042016a3f05c3847822d297'
+@@ -42,10 +44,10 @@
+  percent=re.search(r'System-wide memory free percentage:\s*(\d+)%',avail.stdout);assert percent,avail.stdout
+  available=int(mem.stdout.strip())*int(percent.group(1))//100
+  st=os.statvfs('/System/Volumes/Data');free=st.f_bavail*st.f_frsize
+- peer_ram=.5;peer_new=.3125
+- assert int(pressure.stdout.strip())<4 and available>=(.25+peer_ram+.5+2.5)*1024**3
+- assert free>=32*1024**2+(peer_new+.5+4)*1024**3
+- result['admission']={'freeDiskBytes':free,'availableRAMBytes':available,'pressure':int(pressure.stdout.strip()),'rootJoinedArchiveUpperBoundRAMGiB':peer_ram,'rootJoinedArchiveUpperBoundNEWGiB':peer_new,'archiveUpperBoundIsNotClaimedActualEntry':True,'ownRAMGiB':.25,'ownNEWBytes':32*1024**2,'OSDiskGiB':4,'OSRAMGiB':2.5,'ordinaryGiB':.5,'peerEvidence':'Root reports actual producer20 pack PASS/FULL6c97 at00:19:11 and next finite transfer only; original donor locks are distinct. P2 metadata FULL7bd34, editor FULLd1b546 returned.'}
++ peer_ram=.25;peer_new=.0625
++ assert int(pressure.stdout.strip())<4 and available>=(.25+peer_ram+.5+2.5)*1024**3,('RAM/pressure admission',available,pressure.stdout)
++ assert free>=32*1024**2+(peer_new+.5+4)*1024**3,('Disk admission',free,32*1024**2+(peer_new+.5+4)*1024**3)
++ result['admission']={'freeDiskBytes':free,'availableRAMBytes':available,'pressure':int(pressure.stdout.strip()),'rootJoinedArchiveUpperBoundRAMGiB':peer_ram,'rootJoinedArchiveUpperBoundNEWGiB':peer_new,'archiveUpperBoundIsNotClaimedActualEntry':True,'ownRAMGiB':.25,'ownNEWBytes':32*1024**2,'OSDiskGiB':4,'OSRAMGiB':2.5,'ordinaryGiB':.5,'peerEvidence':'Producer20 original archive, full filesystem restore and exact retirement FULL4d0c085b at00:28:18 returns all prior archive allowances; only P2 prospective finite source snapshot .25RAM/64MiB is conservatively joined without claiming entry. Original donor locks are distinct. P2 earlier metadata FULL7bd34 and editor read01 FULL338c are closed.'}
+  save('ENTRY.json',dict(result,at=utc()))
+  print(json.dumps({'event':'ENTRY','at':utc(),'PID':os.getpid(),'PG':os.getpgrp(),'path':str(E)}),flush=True)
+  manifest=json.loads((A/'SOURCE.json').read_text());source=R/'source'

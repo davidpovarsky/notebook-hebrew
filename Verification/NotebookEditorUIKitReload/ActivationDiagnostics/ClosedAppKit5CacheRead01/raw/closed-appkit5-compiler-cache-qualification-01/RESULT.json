@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-12T00:25:28.509985+00:00",
+  "status": "FAILED",
+  "controllerPID": 71486,
+  "privatePG": 71486,
+  "ownRAMGiB": 0.25,
+  "ownNEWBytes": 33554432,
+  "workSeconds": 45,
+  "wholeSeconds": 60,
+  "deletionInvoked": false,
+  "pathsChanged": [],
+  "compilerInvoked": false,
+  "GUIUsed": false,
+  "normalLocks": [
+    "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/.workspace.lock",
+    "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/same-document-reload5-01/.run.lock",
+    "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/.lock"
+  ],
+  "error": "AssertionError()",
+  "commands": [
+    {
+      "command": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:25:28.516846+00:00"
+    },
+    {
+      "command": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:25:28.519671+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:25:28.523617+00:00"
+    }
+  ],
+  "endedAt": "2026-12-12T00:25:28.523948+00:00",
+  "seconds": 0.013990292000000001,
+  "freeDiskBytes": 5185175552
+}

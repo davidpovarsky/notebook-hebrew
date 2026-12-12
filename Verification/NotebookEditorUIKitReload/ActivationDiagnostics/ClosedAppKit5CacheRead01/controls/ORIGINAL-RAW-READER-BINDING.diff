@@ -1,0 +1,21 @@
+--- original-closed-raw-reader
++++ closed-appkit5-read-receipts
+@@ -1,15 +1,13 @@
+ import pathlib,json,hashlib,tarfile,io,sys,stat,os,fcntl,datetime
+-R=pathlib.Path('/Users/m1/builds/notebook-editor-uikit-5d1c1ec6')
+-pins={'native-uikit4-diagnostic-build-01':'d86f8b36bc1e23ef2e72a9db998aa242c2b6b88c4cd9e9fb1192407ac23ec1e7','native-uikit4-diagnostic-format02-source-stage-01':'8a858daa8666442e089dfe41faf98d39ad73c31086106650bb946305044c6b4e','native-uikit4-diagnostic-format02-source-stage-02':'a9f014985eefbc991e9931dedaf3072adad916bbdf62e4e69d6f8b0c6ca07e66','native-uikit4-diagnostic-build-02':'42af41abde8f883fb1343852451c929ba476aa09bfeed034232ca9ec7d9aad38'}
++R=pathlib.Path('/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6')
++pins={'closed-appkit5-compiler-cache-qualification-01':'338c398e29024774468bde9b4f0f9a70206122173e8daf08011a42072daf8da4','closed-appkit5-compiler-cache-qualification-02':'c635614dc3add240979fa81dc8ebe4ff1b9e388366878331c530597a201e9cd8'}
+ h=lambda b:hashlib.sha256(b).hexdigest()
+-f=(R/'native-operation.lock').open('r+');fcntl.flock(f,fcntl.LOCK_SH|fcntl.LOCK_NB)
++f=(R/'.workspace.lock').open('r+');fcntl.flock(f,fcntl.LOCK_SH|fcntl.LOCK_NB)
+ try:
+  rows=[];files=[]
+  for name,digest in pins.items():
+   assert h((R/name/'PHYSICAL-CLOSURE.json').read_bytes())==digest
+   files.extend(p for p in (R/name).rglob('*') if p.is_file())
+- files.extend(p for p in (R/'native-uikit4-diagnostic-format02').iterdir() if p.is_file())
+- files.extend([R/'SOURCE-MANIFEST-RELOAD4-DIAGNOSTIC.json',R/'SOURCE-MANIFEST-RELOAD4-FORMAT02.json'])
+  assert len({str(p) for p in files})==len(files)
+  total=sum(p.stat().st_size for p in files);assert total<64*1024**2,total
+  buf=io.BytesIO()
