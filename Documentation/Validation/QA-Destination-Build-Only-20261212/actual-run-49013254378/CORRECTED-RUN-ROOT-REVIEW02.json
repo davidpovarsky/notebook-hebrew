@@ -1,0 +1,46 @@
+{
+  "candidate": "2fd19539f43c9195f668d5d4a29b9b7c3a5c591a",
+  "tree": "0ac8d51d1b5f6e5719a4ff75ca0aa5150b06ecc4",
+  "parent": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+  "branch": "test/notebook-qa-destination-build-only-corrected-20261212-5d1c1ec6",
+  "changedPaths": [
+    ".github/workflows/notebook-qa-destination-build.yml",
+    "Tools/Validation/qa-destination-build/build_only.py",
+    "Tools/Validation/qa-destination-build/ci_support.py",
+    "Tools/Validation/qa-destination-build/coordinator.py",
+    "Tools/Validation/qa-destination-build/manifest.json",
+    "Tools/Validation/qa-destination-build/submit_gui_job.py"
+  ],
+  "invariantBlobs": [
+    {
+      "path": "Tools/Validation/qa-destination-build/coordinator.py",
+      "blob": "81d15311b64d9eeacb78d2f093cdfd569e343e5f"
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/manifest.json",
+      "blob": "14d75ea1ec95113a17918492ea4e4cc3061a2e2b"
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/submit_gui_job.py",
+      "blob": "fbaa06261f35f947cba025355eb4c2d6b680a298"
+    }
+  ],
+  "warning": "warning: '--skip-update' option is deprecated and will be removed in a future release",
+  "authorization": "ROOT-PR15-BUILD-ORACLE-A8C4-3ffe18bd",
+  "reviewedOracle": "a8c455c58292d64b18ff1a54c89ec186efd1fcb7",
+  "workerInverseByteEqual": true,
+  "supportInverseByteEqual": true,
+  "yamlInverseByteEqual": true,
+  "sourceFileCount": 395,
+  "expectedTests": 0,
+  "verifiedAt": "2026-12-12T18:57:56.350301+00:00",
+  "status": "SOURCE_REVIEW_CLEAR_SINGLE_AUTHORIZED_BUILD_ONLY",
+  "sha256": {
+    "worker": "ba3eae16f5e8bea84bd519aba1c90e1447e20e0e1ec2a7d5cd868ad10bb87b23",
+    "support": "c3963ee61a6805ddf28f14138be984565413b6983df69599399b1db29f3dcdbe",
+    "workflow": "d5d2140b631638cd887f6763b92f411ca2393fb2d25f0edac97bd9037e91f9cc",
+    "originalBuildLog": "4b90a2d782d6fc9c79e2ff1401561db15034446185ac74097c7f04877086fcb2"
+  },
+  "limits": "Original standard public runner, source, four pins, run_owned, 900/1020 deadlines, resource/custody/physical-closure controls preserved.",
+  "dispatch": "Sole UI operator must first deduplicate exact branch and workflow runs. No allocation or dispatch in this review; candidate33b remains unreferenced and unused."
+}

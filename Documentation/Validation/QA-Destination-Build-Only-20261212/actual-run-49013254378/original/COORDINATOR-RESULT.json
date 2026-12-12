@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "status": "BUILD_PASSED_PHYSICAL_HANDOFF_PENDING",
+  "nativeStatus": "NOT_RUN",
+  "phase": "submit-build",
+  "startedAt": "2026-12-12T19:07:27.248162+00:00",
+  "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49013254378-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.20423916700001143,
+      "sha256": "2961d49da0a5340338617f6f7a3580ff6e20735b9b4bc5f525a4dac508e8ffa3",
+      "pid": 1403,
+      "processGroup": 1403,
+      "error": null
+    }
+  ],
+  "executedTests": 0,
+  "buildOnly": true,
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "58641c24d74a7ae5ea83d607dee4ada5cc7f722e5412b6d0d9dd106c2ed8d9b0",
+    "outcome": "BUILD_PASSED_TESTS_NOT_RUN",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49013254378-1-build",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-12T19:14:33.911733+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-12T19:14:35.004922+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49013254378-1-build",
+        "absent": true,
+        "at": "2026-12-12T19:14:35.045682+00:00"
+      }
+    ]
+  },
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49013254378-1-build",
+      "absent": true,
+      "at": "2026-12-12T19:14:35.165684+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-12T19:14:35.288550+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-12T19:14:36.496532+00:00",
+      "matched": []
+    }
+  ],
+  "endedAt": "2026-12-12T19:14:36.496658+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}

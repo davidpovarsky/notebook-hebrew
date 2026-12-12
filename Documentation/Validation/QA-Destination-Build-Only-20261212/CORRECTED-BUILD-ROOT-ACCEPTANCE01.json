@@ -1,0 +1,247 @@
+{
+  "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+  "ciCommit": "2fd19539f43c9195f668d5d4a29b9b7c3a5c591a",
+  "runID": 49013254378,
+  "jobID": 150757335136,
+  "authorization": "ROOT-PR15-BUILD-ORACLE-A8C4-3ffe18bd",
+  "providerTerminal": {
+    "runs": [
+      {
+        "id": 49013254378,
+        "name": "Notebook QA destination DEBUG build only",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 2,
+        "jobs_url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/actions/runs/49013254378/jobs",
+        "logs_url": "https://api.github.com/repos/davidpovarsky/notebook-hebrew/actions/runs/49013254378/logs",
+        "workflow_id": 451369098
+      }
+    ],
+    "jobs": [
+      {
+        "id": 150757335136,
+        "name": "qa-destination-build",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49013254378,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out the immutable native source and CI controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Build the exact NotebookKit DEBUG product; no tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Close the owned GUI jobs and process groups; emit original logs and receipts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Check out the immutable native source and CI controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      }
+    ]
+  },
+  "sourceReviewSHA256": "18384b991226ce79e55c7c7c70b4b0bef33cdd5d40dcfb4d8ff9b96d12e5194a",
+  "status": "ACCEPTED_EXACT_REQUESTED_DEBUG_BUILD_ONLY",
+  "reviewedAt": "2026-12-12T19:17:15.772167+00:00",
+  "originalRawSHA256": "19a2fc74fd09cc8551c1d00897751b91f28f86b97e640d4bad4c261187715015",
+  "originalRawBytes": 156083,
+  "emittedFileCount": 23,
+  "originalFiles": [
+    {
+      "path": "BUILD-ADMISSION-1353.json",
+      "bytes": 2923,
+      "sha256": "45bd4a0bd37bb621b4a5a284b1e97e57e1c2d0a85c4d57d6b637f3e183bc9d80"
+    },
+    {
+      "path": "BUILD-ADMISSION-1408.json",
+      "bytes": 2924,
+      "sha256": "3fa82de71bc3e797378f225587547a7bf68df6df29f4f1503e28bb556adac12e"
+    },
+    {
+      "path": "BUILD-ADMISSION.json",
+      "bytes": 2923,
+      "sha256": "45bd4a0bd37bb621b4a5a284b1e97e57e1c2d0a85c4d57d6b637f3e183bc9d80"
+    },
+    {
+      "path": "BUILD-ALLOCATION.json",
+      "bytes": 803,
+      "sha256": "505a8dbe9aa8d6d4a7dc945ea46969ac8f804a0be2dfcce456a9b6cc150a94a7"
+    },
+    {
+      "path": "BUILD-DEPENDENCIES.json",
+      "bytes": 461,
+      "sha256": "df1ecc097a4da167d9f90e88df5a5c02da5dacc2dc05a72fa163fdca01283b1b"
+    },
+    {
+      "path": "BUILD-PROCESS.json",
+      "bytes": 1422,
+      "sha256": "531763a890c5503f2ebfb95d4f701c189ceb7b779a20ace3c7353fd2fe57cda0"
+    },
+    {
+      "path": "BUILD-RESULT.json",
+      "bytes": 15071,
+      "sha256": "58641c24d74a7ae5ea83d607dee4ada5cc7f722e5412b6d0d9dd106c2ed8d9b0"
+    },
+    {
+      "path": "BUILD-RETURN-1408.json",
+      "bytes": 2935,
+      "sha256": "d1590508b7dcd0b56177d2cf032e5e9e583e62fb2df5478baa9b90b7e45bd0c2"
+    },
+    {
+      "path": "BUILD-WORKER.json",
+      "bytes": 782,
+      "sha256": "c6af7cf892bca64827cde16e7a4f5248803d7310ea3386da09012d47c2de013d"
+    },
+    {
+      "path": "CI-CONTEXT.json",
+      "bytes": 2463,
+      "sha256": "fc5fbd1a7b9f6f5daa4b4bc5dba1093021e2acf0d6918e126ff1a6b56acb90fe"
+    },
+    {
+      "path": "CLOSED-SCOPES.json",
+      "bytes": 1157,
+      "sha256": "27f857885ca8dd073cd47e57a2318326ac35dcff941a52f742ae3495ebf484bc"
+    },
+    {
+      "path": "COORDINATOR-RESULT.json",
+      "bytes": 2370,
+      "sha256": "4b025f18afc9798c792de17e833a77f9d306a4325f4679da0d60755d09aa4136"
+    },
+    {
+      "path": "EXECUTION-ALLOCATION.json",
+      "bytes": 803,
+      "sha256": "505a8dbe9aa8d6d4a7dc945ea46969ac8f804a0be2dfcce456a9b6cc150a94a7"
+    },
+    {
+      "path": "GUI-JOBS.json",
+      "bytes": 227,
+      "sha256": "66e84e0f49784d151ae44defafa055181d1d5d0152d5180d558ff561d9d4f38a"
+    },
+    {
+      "path": "GUI/sabddfe0dd2c7-49013254378-1-build.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "GUI/sabddfe0dd2c7-49013254378-1-build.stdout",
+      "bytes": 14585,
+      "sha256": "71570c91372e109adc49790bba9b0da92bd1d76253c9f4ef7a72cc0f293f5b4d"
+    },
+    {
+      "path": "OWNED-CHILDREN.jsonl",
+      "bytes": 7492,
+      "sha256": "5430568fceea6aa7abb2066fedc2b839e8fe6475f69ee3b5561a8cf0ac75a727"
+    },
+    {
+      "path": "PHYSICAL-CLOSURE.json",
+      "bytes": 1031,
+      "sha256": "0056264b7bb016ea5bcd157af1f8b357581b091fff6bf3c6434bff14a98151dd"
+    },
+    {
+      "path": "SUBMIT-BUILD-PROCESS.json",
+      "bytes": 1103,
+      "sha256": "73d3dce70e7fafc2ca2c63359469f344368cb270dbd248fe08468c253df28b00"
+    },
+    {
+      "path": "build.log",
+      "bytes": 32263,
+      "sha256": "0b276818432f3ebc662ce9f5302e39d7d0efa3bb446afc4328d0137b3156a3b5"
+    },
+    {
+      "path": "show-bin-path.log",
+      "bytes": 195,
+      "sha256": "663f2ce0f1350714c7b0437e16668e38f1fac5aeda0fee333c3485589da768b7"
+    },
+    {
+      "path": "storage-plan.json",
+      "bytes": 406,
+      "sha256": "ed2900199ce28355a8007564ad144cd42b58da418baee79334f8aba75c3dbe62"
+    },
+    {
+      "path": "submit-build.log",
+      "bytes": 71,
+      "sha256": "2961d49da0a5340338617f6f7a3580ff6e20735b9b4bc5f525a4dac508e8ffa3"
+    }
+  ],
+  "buildResultSHA256": "58641c24d74a7ae5ea83d607dee4ada5cc7f722e5412b6d0d9dd106c2ed8d9b0",
+  "coordinatorResultSHA256": "4b025f18afc9798c792de17e833a77f9d306a4325f4679da0d60755d09aa4136",
+  "physicalClosureSHA256": "0056264b7bb016ea5bcd157af1f8b357581b091fff6bf3c6434bff14a98151dd",
+  "product": {
+    "kind": "dylib",
+    "path": "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49013254378-1/derived/out/Products/Debug/libNotebookKit.dylib",
+    "sha256": "39f7550cb3e231e00fb7bc1815f1bad3ef73af5201bbb3f9dd84b7289ea7d187",
+    "bytes": 51057104
+  },
+  "commands": [
+    {
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 403.857971541,
+      "sha256": "0b276818432f3ebc662ce9f5302e39d7d0efa3bb446afc4328d0137b3156a3b5"
+    },
+    {
+      "log": "show-bin-path.log",
+      "exitCode": 0,
+      "seconds": 5.126431957999898,
+      "sha256": "663f2ce0f1350714c7b0437e16668e38f1fac5aeda0fee333c3485589da768b7"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    {
+      "name": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    {
+      "name": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    {
+      "name": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    }
+  ],
+  "observedGrowth": {
+    "at": "2026-12-12T19:14:33.292084+00:00",
+    "allocatedOwnedBytes": 752898048,
+    "allowedOwnedBytes": 2684354560,
+    "peakGrowthMeasured": false,
+    "includesFreshDependencyCache": true
+  },
+  "nativeTestsExecuted": 0,
+  "finalAllocation": 0,
+  "scope": "Only exact PR15 NotebookKit DEBUG compilation/product identity. No UI, native, complete NotebookApp, archive, TestFlight or release acceptance. Original failed run49007347955 remains unchanged."
+}
