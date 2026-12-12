@@ -1,0 +1,118 @@
+{
+  "schema": "Notebook74bPacketActualCloseout.v1",
+  "sourceCommit": "0418c067e66fa848effb21ca53a2630a56643eff",
+  "workerSHA256": "376aeb68536ec73347d743608e243c036960256807cc18088e51ac0596414180",
+  "providerKind": "synchronous Sentinel script_run",
+  "providerReturncode": 0,
+  "providerDurationSeconds": 10.12,
+  "providerCommand": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7d445f9cc1a1446c8fcddded8c89d355/notebook74b_git_packet_01.py"
+  ],
+  "status": "VERIFIED_CURRENT74B_INCREMENTAL_GIT_PACKET",
+  "resultSHA256": "091118cd67cf17e45c68d10437d20389c549caece6a03e7efecec6e734004d09",
+  "resultBytes": 50256,
+  "sourceSHA": "74b455109a29949f260d3c1af485daa194cd7637",
+  "sourceManifestSHA256": "6b9795c6c421818147ce28155f15cc9a6d4c1d9a7f234622c2f46389794104be",
+  "sourceMembers": {
+    "count": 710,
+    "logicalBytes": 21052866,
+    "everySHA256AndGitBlobAndModeMatched": true,
+    "newPackMemberCount": 7,
+    "newPackMemberPaths": [
+      "Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift",
+      "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+      "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift",
+      "Packages/NotesSyncKit/Sources/NotesRichImport/NotesRichArchive.swift",
+      "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift",
+      "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTests.swift",
+      "Tools/Shortcuts/cherri-webarchive-legacy-20261130/Notebook Mac V7 Outbound QA.cherri"
+    ]
+  },
+  "finalBundle": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/current74b-git-packet-01/objects-74b45510-after-57f8ff69.self-contained.bundle",
+    "device": 2049,
+    "inode": 9447886,
+    "bytes": 9107325,
+    "allocatedBytes": 9109504,
+    "mode": "0600",
+    "uid": 999,
+    "gid": 1003,
+    "nlink": 1,
+    "mtimeNS": "1797113198673524410",
+    "ctimeNS": "1797113198702526863",
+    "regular": true,
+    "symlink": false,
+    "sha256": "a08335d895366aa3dbaa075238f8bded41e15e4d0289693bf5f41a6303b6b746",
+    "identityStable": true,
+    "header": "# v2 git bundle\n-57f8ff693807700e6dc9f177a845c5f1ebc38a91 build: prepare stable sync and attachment candidate 2026121102\n74b455109a29949f260d3c1af485daa194cd7637 refs/heads/qa/notebook-current74b-packet-20261212-3ffe18bd-01\n\n",
+    "prerequisites": [
+      "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+    ],
+    "advertisedRef": "refs/heads/qa/notebook-current74b-packet-20261212-3ffe18bd-01",
+    "advertisedSHA": "74b455109a29949f260d3c1af485daa194cd7637",
+    "prerequisitesAllReachableFromExactBase": true,
+    "baseIsAncestorOfTarget": true,
+    "sourceManifestSHA256": "6b9795c6c421818147ce28155f15cc9a6d4c1d9a7f234622c2f46389794104be",
+    "standaloneFixedPackVerified": true,
+    "bundleVerifyExit": 0,
+    "originalCompressedRecordsByteIdentical": true,
+    "packObjectCount": 4466
+  },
+  "oldBundlePreserved": true,
+  "newRef": {
+    "name": "refs/heads/qa/notebook-current74b-packet-20261212-3ffe18bd-01",
+    "value": "74b455109a29949f260d3c1af485daa194cd7637",
+    "expectedOld": "0000000000000000000000000000000000000000",
+    "createOnly": true
+  },
+  "allExistingRefsUnchanged": true,
+  "refsBeforeCount": 137,
+  "refsAfterCount": 138,
+  "ownReturned": true,
+  "old902Reservation": {
+    "status": "UNKNOWN_RETAINED",
+    "RAMBytes": 268435456,
+    "NEWBytes": 16777216
+  },
+  "allocation": {
+    "newRootFinalBytes": 28012544,
+    "includingProviderReserveBytes": 30109696,
+    "capBytes": 67108864,
+    "resultAllocationWasMeasuredBeforeResultPersistence": true
+  },
+  "RAM": {
+    "maximumSampledOwnRSSBytes": 60473344,
+    "selfMaxRSSBytes": 74067968,
+    "notContinuousPeak": true,
+    "capBytes": 536870912
+  },
+  "capacityAfter": {
+    "freeBytes": 5591011328,
+    "MemAvailable": 14923337728
+  },
+  "sourceStageAccepted": false,
+  "MacInvoked": false,
+  "buildInvoked": false,
+  "networkFetch": false,
+  "automaticSuccessor": false,
+  "files": {
+    "RESULT.json": {
+      "sha256": "091118cd67cf17e45c68d10437d20389c549caece6a03e7efecec6e734004d09",
+      "bytes": 50256
+    },
+    "PROVIDER-TERMINAL.json": {
+      "sha256": "d8bda279a229e0e0b8c2c6116cba87f5310125cc670261bdd07128d2d72c6558",
+      "bytes": 52273
+    },
+    "STDOUT.log": {
+      "sha256": "d9d34a7e70573ae0a6cfc6d61e3ffc38270a1cd14db134118009fe479bbbcb14",
+      "bytes": 21713
+    },
+    "TERMINAL.stdout-raw.json": {
+      "sha256": "9740edd4cb6acd47205f0544c06771a7a80551f995778c293fee27885f604f05",
+      "bytes": 2631
+    }
+  }
+}
