@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CANDIDATE_NOT_COMPILED_OR_RUN",
+  "base": "19aed235830f8241ba59ed18eb6bc50e183ef03a",
+  "worktree": "/mnt/development/projects/notebook-embedded-content-staging-5d1c1ec6",
+  "branch": "fix/notebook-embedded-content-staging-20261212-5d1c1ec6",
+  "changedFiles": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "sha256": "706c2601d16419cfc31e100ccdc7bfdd6dd16503cf975ea8d2fb5c75e945aa5f",
+      "bytes": 44083
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+      "sha256": "f2d3e645ea2ec41e7685337595ea7798bf5ea8ecd20beb202e23d047f9b07302",
+      "bytes": 22087
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift",
+      "sha256": "c36ba26af3bcc30df527c1108fee4bc41a18b1e53f279435f44eb6774a3f9d65",
+      "bytes": 24633
+    }
+  ],
+  "sourcePreimageSHA256": "5a0c6005811c7659989d236b1646af7f0420a9af258511ecff7504855a728508",
+  "diffSHA256": "f1bff03cf66c102f5ce0acfc78f6e6cef149fa5cd88a5c284ee78d50923bba8e",
+  "oldTestInputsUnchanged": 146,
+  "oldInputRoots": [
+    "Packages/NotebookKit/Tests",
+    "Packages/NotebookHanlinIntegration/Tests",
+    "NotebookUITests"
+  ],
+  "producer": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "capsuleBlob": "cb6b73a8e91bc06993b96777e3e3138b975af4e4",
+    "capsuleSHA256": "f8ea161f18e01ffde25a1b61e97ebb3c058e247f7fe8e304664fb6f428604d4c",
+    "authenticatedEvidenceCommit": "a7cf4acfe2593ab3fcd4083a5c5c0b820edf17ec",
+    "port": "2ba719e47315873e0de529e94330be796029a9287b53e2a8d076501285b5644d",
+    "presentation": "cdf328da93a3a7c667a21ea07304a63b1f31a28227591f3800fe3f336a9734f6",
+    "mapping": "b314f7f442841cefa77c7e3ffb9a48e8dc30a11d8d197a2b3eaf2efc575b65f0",
+    "compiled": false
+  },
+  "behavior": {
+    "legacyVoidCallback": "unchanged public type and no-op semantics",
+    "factory": "original type returned; native Undo/Workspace rebinding reissues exact generation capability",
+    "write": "original Format.replacing plus original restore/Undo only",
+    "receipt": "original commit recorded to existing binding.staged only when original TextKit scan observes exact reference, operationID and payload",
+    "reentrancy": "applied effect retained after host retirement/cancellation; later stage receipt not overwritten",
+    "durability": "all staging unconfirmed; no recursive flush and no NoteDocument/CAS/store changes",
+    "runtimeBridge": "typed native values only; no Hanlin import or invented producer types"
+  },
+  "originalRestorationFacts": {
+    "restore": "original d6fa5fb5 returns true after nested edit even when AppKit shouldChangeText refuses",
+    "textKitOrder": "original e9541242 refresh at540 precedes textChanged host callback; original AppKit/UIKit storage edit is synchronous",
+    "observation": "ephemeral synchronous restore observation; no replay/history/persistent store"
+  },
+  "methods": [
+    "testFullReferenceCASAndCurrentOperationReplayUseOriginalCommit",
+    "testAuthoritativeRestoreAndSameByteReloadRevokeCapturedAccess",
+    "testAppliedReceiptSurvivesSynchronousRetirementAndCancellation",
+    "testReentrantLaterStageRetainsBothEffectsWithoutOverwritingLatestReceipt",
+    "testOriginalAppKitEditRefusalDoesNotReturnPreparedCommitAsApplied",
+    "testInputFrontierStagesOnceAndOnlyOuterNativeFlushPersistsItsCommit",
+    "testFailedFactoryCannotRetainNativeStageAuthority",
+    "testWorkspaceFactoryBindsEachActualEditorWithTheSameNativeReference",
+    "testLegacyVoidCallbackPreservesNoOpAndUsesOriginalStaging"
+  ],
+  "remaining": {
+    "native": "NOT_RUN",
+    "compile": "NOT_RUN",
+    "producerIntegration": "not part of this native-only leaf",
+    "fullscreen": "original revoke/remount transition unchanged; M same-runtime retention needs explicit integration/adoption decision",
+    "assets": "existing opaque hanlin.rich-document envelope/immutable asset contract unchanged; no new joint transaction"
+  },
+  "candidate": 2,
+  "incrementalDiffSHA256": "ed532509fa57069386c7f61f04808a89560eb4f62af7b094ca07ba7c802c6c1e",
+  "workspacePreimageSHA256": "9d0a118a3e33c0b951055888fcd99842ac290276affcbb60c65e279a1c5b3953",
+  "priorEightMethodsByteExact": true,
+  "multiwindow": "The existing binding point constructs the factory with its actual target; original legacy factory is constant and existing install/drain body is shared."
+}

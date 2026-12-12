@@ -1,0 +1,110 @@
+--- Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift (19aed)
++++ Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift (candidate02)
+@@ -7,7 +7,7 @@
+ @MainActor
+ struct NotebookEmbeddedContentConfiguration {
+     let allowedAppIDs: Set<String>
+-    let factory: NotebookEmbeddedContentFactory
++    let factory: @MainActor (EditorController) -> NotebookEmbeddedContentFactory
+     let remapDuplicate: NotebookEmbeddedContentDuplicateRemapper?
+ }
+ 
+@@ -110,8 +110,24 @@
+     /// Replacing a live authority first joins its pending input and native writes; a failure keeps the old authority.
+     public func installEmbeddedContent(allowedAppIDs: Set<String>, factory: @escaping NotebookEmbeddedContentFactory,
+                                       remapDuplicate: NotebookEmbeddedContentDuplicateRemapper? = nil) {
+-        let next = NotebookEmbeddedContentConfiguration(allowedAppIDs: allowedAppIDs, factory: factory,
++        let next = NotebookEmbeddedContentConfiguration(allowedAppIDs: allowedAppIDs, factory: { _ in factory },
+                                                        remapDuplicate: remapDuplicate)
++        installEmbeddedContent(next)
++    }
++
++    /// Issues a capability from each actual native editor, including separate FileWindows.
++    /// A Workspace-wide factory must not capture the main editor on behalf of another window.
++    public func installBoundEmbeddedContent(allowedAppIDs: Set<String>,
++                                           factory: @escaping NotebookEmbeddedContentBoundFactory,
++                                           remapDuplicate: NotebookEmbeddedContentDuplicateRemapper? = nil) {
++        let next = NotebookEmbeddedContentConfiguration(
++            allowedAppIDs: allowedAppIDs,
++            factory: { target in target.makeBoundEmbeddedContentFactory(factory) },
++            remapDuplicate: remapDuplicate)
++        installEmbeddedContent(next)
++    }
++
++    private func installEmbeddedContent(_ next: NotebookEmbeddedContentConfiguration) {
+         guard embeddedContentLifecycle.configuration != nil || embeddedContentLifecycle.pending > 0 else {
+             embeddedContentLifecycle.configuration = next
+             bindOpenEmbeddedContent()
+@@ -192,7 +208,7 @@
+             // The original editor may have typed ahead of its note when configuration is first installed.
+             document.update(text: target.text)
+             try target.configureEmbeddedContent(document: document, allowedAppIDs: configuration.allowedAppIDs,
+-                                                factory: configuration.factory)
++                                                factory: configuration.factory(target))
+         } catch { reportEmbeddedContentFailure(error) }
+     }
+ 
+--- Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift (candidate01)
++++ Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift (candidate02)
+@@ -320,6 +320,61 @@
+         XCTAssertTrue(f.harness.editor.embeddedContentBinding?.staged.isEmpty == true)
+     }
+ 
++    func testWorkspaceFactoryBindsEachActualEditorWithTheSameNativeReference() throws {
++        let first = try fixture()
++        let second = Fixture(harness: EditorHarness(first.original), note: first.note, url: first.url,
++                             initial: first.initial, other: nil, original: first.original)
++        fixtures.append(second)
++        let workspace = Workspace()
++        var accesses: [NotebookEmbeddedContentAccess] = []
++        var failures: [any Error] = []
++        #if DEBUG
++        workspace.embeddedContentLifecycle.onFailure = { failures.append($0) }
++        #endif
++        workspace.installBoundEmbeddedContent(allowedAppIDs: ["notebook"]) { content, access in
++            XCTAssertEqual(content, first.initial)
++            accesses.append(access)
++            return NotebookEmbeddedContentPresentation(view: AnyView(EmptyView()),
++                commitPendingChanges: {}, replaceDocument: { _ in }, revoke: {})
++        }
++        // This is the original binding point used for main and separate native windows.
++        // Both editors deliberately show the very same note/reference, so IDs alone
++        // cannot distinguish the actual owner of the producer's write capability.
++        workspace.bindEmbeddedContent(first.note, editor: first.harness.editor)
++        workspace.bindEmbeddedContent(second.note, editor: second.harness.editor)
++        let id = first.initial.reference.instanceID
++        let firstBinding = try XCTUnwrap(first.harness.editor.embeddedContentBinding)
++        let secondBinding = try XCTUnwrap(second.harness.editor.embeddedContentBinding)
++        let firstSession = try XCTUnwrap(firstBinding.mounts[id]?.session)
++        let secondSession = try XCTUnwrap(secondBinding.mounts[id]?.session)
++        try first.harness.editor.activateEmbeddedContent(firstSession)
++        try second.harness.editor.activateEmbeddedContent(secondSession)
++        XCTAssertTrue(failures.isEmpty)
++        XCTAssertEqual(accesses.count, 2)
++        XCTAssertFalse(firstBinding === secondBinding)
++        XCTAssertFalse(firstSession === secondSession)
++        let firstAccess = try XCTUnwrap(accesses.first), secondAccess = try XCTUnwrap(accesses.last)
++        let firstID = UUID(), secondID = UUID()
++        let firstApplied = try applied(firstAccess.stage(expected: first.initial.reference,
++            payload: Data(#"{"window":"first"}"#.utf8), fallbackSummary: "first", operationID: firstID))
++        XCTAssertEqual(second.harness.text, second.original)
++        XCTAssertTrue(secondBinding.staged.isEmpty)
++        let secondApplied = try applied(secondAccess.stage(expected: second.initial.reference,
++            payload: Data(#"{"window":"second"}"#.utf8), fallbackSummary: "second", operationID: secondID))
++        XCTAssertEqual(firstBinding.staged[id], firstApplied.commit)
++        XCTAssertEqual(secondBinding.staged[id], secondApplied.commit)
++        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(first.harness.text).blocks.first?.content, firstApplied.content)
++        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(second.harness.text).blocks.first?.content, secondApplied.content)
++
++        first.harness.editor.retireEmbeddedContent()
++        refused(firstAccess.stage(expected: firstApplied.content.reference, payload: Data("{}".utf8),
++                                  fallbackSummary: "retired window", operationID: UUID()), .closed)
++        XCTAssertEqual(try secondAccess.readContent(), secondApplied.content)
++        XCTAssertEqual(secondBinding.staged[id], secondApplied.commit)
++        XCTAssertEqual(try String(contentsOf: first.url, encoding: .utf8), first.original,
++                       "Independent draft ownership is not a coordinated disk-write claim")
++    }
++
+     func testLegacyVoidCallbackPreservesNoOpAndUsesOriginalStaging() throws {
+         let f = try fixture()
+         var callback: NotebookEmbeddedContentChangeHandler?

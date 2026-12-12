@@ -11,6 +11,141 @@ public typealias NotebookEmbeddedContentFactory = @MainActor (
     NotebookEmbeddedContent, @escaping NotebookEmbeddedContentChangeHandler
 ) throws -> NotebookEmbeddedContentPresentation
 
+
+/// A result of the original native draft edit, never a disk durability ACK.
+/// An applied value survives later cancellation, retirement or native-save failure.
+/// Resolve an uncertain effect through the original note; do not replay it blindly.
+public enum NotebookEmbeddedContentStagingResult: Sendable {
+    case notApplied(error: any Error)
+    case applied(content: NotebookEmbeddedContent, commit: NotebookEmbeddedContentCommit)
+    case unresolved(error: any Error)
+}
+
+public typealias NotebookEmbeddedContentBoundFactory = @MainActor (
+    NotebookEmbeddedContent, NotebookEmbeddedContentAccess
+) throws -> NotebookEmbeddedContentPresentation
+
+/// A renderer-generation-bound capability issued by the existing native factory.
+/// It neither keeps the editor/note alive nor creates a second persistence boundary.
+@MainActor
+public final class NotebookEmbeddedContentAccess {
+    public let initialReference: NotebookEmbeddedContentReference
+    private weak var editor: EditorController?
+    private weak var binding: NotebookEmbeddedContentBinding?
+    private weak var note: NoteDocument?
+    private weak var session: NotebookEmbeddedContentSession?
+    private weak var presentation: NotebookEmbeddedContentPresentation?
+    private let generation: Int
+    private let rendererGeneration: UUID
+    private var constructing = true
+
+    fileprivate init(editor: EditorController, binding: NotebookEmbeddedContentBinding,
+                     note: NoteDocument, session: NotebookEmbeddedContentSession) {
+        initialReference = session.content.reference
+        self.editor = editor
+        self.binding = binding
+        self.note = note
+        self.session = session
+        generation = binding.generation
+        rendererGeneration = session.rendererGeneration
+    }
+
+    fileprivate func finishConstruction(_ presentation: NotebookEmbeddedContentPresentation?) {
+        self.presentation = presentation
+        constructing = false
+    }
+
+    private func currentOwner() throws -> (EditorController, NotebookEmbeddedContentSession) {
+        guard let editor, let binding, let note, let session,
+              editor.embeddedContentBinding === binding, binding.document === note,
+              binding.generation == generation, editor.loadCount == generation,
+              session.editor === editor, session.rendererGeneration == rendererGeneration,
+              binding.mounts[initialReference.instanceID]?.session === session,
+              binding.allowedAppIDs.contains(initialReference.appID),
+              note.isEmbeddedContentDraftEditable, !editor.isReadOnly, !editor.isWaitingForText,
+              (constructing && session.constructingRendererGeneration == rendererGeneration)
+                  || (!constructing && session.active && presentation != nil && session.presentation === presentation)
+        else { throw NotebookEmbeddedContentError.closed }
+        return (editor, session)
+    }
+
+    public func requireCurrent() throws {
+        try Task.checkCancellation()
+        _ = try currentOwner()
+    }
+
+    /// Reads the exact current native draft, including the opaque original payload.
+    public func readContent() throws -> NotebookEmbeddedContent {
+        try Task.checkCancellation()
+        let (editor, _) = try currentOwner()
+        guard !editor.embeddedContentScan.hasInvalidDocumentIdentity,
+              editor.embeddedContentScan.documentID == initialReference.documentID,
+              let block = editor.embeddedContentScan.blocks.first(where: {
+                  $0.content.reference.instanceID == initialReference.instanceID
+              }),
+              block.content.reference.appID.utf8.elementsEqual(initialReference.appID.utf8)
+        else { throw NotebookEmbeddedContentError.staleRevision }
+        return block.content
+    }
+
+    /// Mount/replacement validation is distinct from the original writer's replay rule.
+    public func requireSnapshot(reference: NotebookEmbeddedContentReference, payload: Data) throws {
+        let current = try readContent()
+        guard current.reference == reference, current.payload == payload else {
+            throw NotebookEmbeddedContentError.staleRevision
+        }
+    }
+
+    /// Uses the existing full-reference CAS and native Undo path. This is synchronous
+    /// staging, including when invoked by commitPendingChanges inside the outer flush.
+    /// Only that original outer persistence boundary can confirm durability.
+    public func stage(expected: NotebookEmbeddedContentReference, payload: Data,
+                      fallbackSummary: String, operationID: UUID) -> NotebookEmbeddedContentStagingResult {
+        do {
+            try Task.checkCancellation()
+            let (editor, session) = try currentOwner()
+            guard expected.documentID == initialReference.documentID,
+                  expected.instanceID == initialReference.instanceID,
+                  expected.appID.utf8.elementsEqual(initialReference.appID.utf8) else {
+                throw NotebookEmbeddedContentError.staleRevision
+            }
+            // No post-application throw: the returned native effect must survive
+            // synchronous host reentry, cancellation and renderer retirement.
+            return editor.stageEmbeddedContent(session, expected: expected, payload: payload,
+                                               summary: fallbackSummary, operationID: operationID)
+        } catch {
+            return .notApplied(error: error)
+        }
+    }
+}
+
+/// A synchronous observation of this one original restore, not a receipt/replay store.
+/// TextKit refresh observes the actual source before the host's text-change callback.
+@MainActor
+fileprivate final class NotebookEmbeddedContentStageObservation {
+    let commit: NotebookEmbeddedContentCommit
+    let payload: Data
+    var content: NotebookEmbeddedContent?
+
+    init(commit: NotebookEmbeddedContentCommit, payload: Data) {
+        self.commit = commit
+        self.payload = payload
+    }
+
+    @discardableResult
+    func observe(_ scan: NotebookEmbeddedContentScan) -> Bool {
+        guard content == nil, !scan.hasInvalidDocumentIdentity,
+              scan.documentID == commit.reference.documentID,
+              let block = scan.blocks.first(where: {
+                  $0.content.reference == commit.reference
+                      && $0.content.operationID == commit.operationID
+                      && $0.content.payload == payload
+              }) else { return false }
+        content = block.content
+        return true
+    }
+}
+
 /// The host supplies only original renderer UI and lifecycle operations. It receives no file,
 /// credential, other-note or network authority from Notebook's embedded editor seam.
 @MainActor
@@ -43,6 +178,7 @@ final class NotebookEmbeddedContentBinding {
     var mounts: [UUID: NotebookEmbeddedContentMount] = [:]
     var isFlushing = false
     var staged: [UUID: NotebookEmbeddedContentCommit] = [:]
+    fileprivate var stageObservation: NotebookEmbeddedContentStageObservation?
 
     init(document: NoteDocument, generation: Int, allowedAppIDs: Set<String>,
          factory: @escaping NotebookEmbeddedContentFactory) {
@@ -95,6 +231,7 @@ final class NotebookEmbeddedContentSession {
     @ObservationIgnored var presentation: NotebookEmbeddedContentPresentation?
     @ObservationIgnored var applyingRendererChange = false
     @ObservationIgnored var rendererGeneration = UUID()
+    @ObservationIgnored fileprivate var constructingRendererGeneration: UUID?
 
     init(content: NotebookEmbeddedContent, editor: EditorController) {
         self.content = content
@@ -321,6 +458,34 @@ final class NotebookEmbeddedContentMount {
 }
 
 extension EditorController {
+    /// Adapts the existing factory without changing Workspace or native Undo rebinding.
+    /// Creating this closure grants nothing: the original configure/activation gates
+    /// issue a fresh capability for the exact editor and renderer generation.
+    public func makeBoundEmbeddedContentFactory(
+        _ factory: @escaping NotebookEmbeddedContentBoundFactory
+    ) -> NotebookEmbeddedContentFactory {
+        { [weak self] content, _ in
+            guard let self, let binding = self.embeddedContentBinding,
+                  binding.generation == self.loadCount, let note = binding.document,
+                  let session = binding.mounts[content.reference.instanceID]?.session,
+                  session.editor === self, session.content == content,
+                  session.constructingRendererGeneration == session.rendererGeneration else {
+                throw NotebookEmbeddedContentError.closed
+            }
+            let access = NotebookEmbeddedContentAccess(editor: self, binding: binding,
+                                                       note: note, session: session)
+            do {
+                try access.requireSnapshot(reference: content.reference, payload: content.payload)
+                let presentation = try factory(content, access)
+                access.finishConstruction(presentation)
+                return presentation
+            } catch {
+                access.finishConstruction(nil)
+                throw error
+            }
+        }
+    }
+
     /// Binds a loaded native note. Call after loading its text, and await closeEmbeddedContent
     /// before navigation. A source marker alone never authorizes a renderer to run.
     public func configureEmbeddedContent(document note: NoteDocument, allowedAppIDs: Set<String>,
@@ -399,26 +564,81 @@ extension EditorController {
         return receipt
     }
 
-    /// An original renderer change only stages a native edit. This is NOT a durability ACK.
+    /// The existing Void callback keeps its no-op behavior and uses the same typed
+    /// staging path. It still cannot be interpreted as a durability ACK.
     func stageEmbeddedContent(_ session: NotebookEmbeddedContentSession, payload: Data, summary: String) throws {
         guard let binding = embeddedContentBinding, binding.generation == loadCount,
               binding.mounts[session.content.reference.instanceID]?.session === session,
               binding.document?.isEmbeddedContentDraftEditable == true, !isReadOnly else { throw NotebookEmbeddedContentError.closed }
         if session.content.payload == payload,
            session.content.reference.fallbackSummary.utf8.elementsEqual(summary.utf8) { return }
-        let updated = try NotebookEmbeddedContentFormat.replacing(in: text, expected: session.content.reference,
-                                                                  payload: payload, fallbackSummary: summary,
-                                                                  operationID: UUID(), syntax: syntax)
-        session.applyingRendererChange = true
-        defer { session.applyingRendererChange = false }
-        guard restore(text: updated.text, actionName: String(localized: "Edit Mini App", bundle: .module)) else {
-            throw NotebookEmbeddedContentError.readOnly
+        switch stageEmbeddedContent(session, expected: session.content.reference, payload: payload,
+                                    summary: summary, operationID: UUID()) {
+        case .applied:
+            return
+        case .notApplied(let error), .unresolved(let error):
+            throw error
         }
-        guard let authoritative = embeddedContentScan.blocks.first(where: {
-            $0.content.reference.instanceID == updated.commit.reference.instanceID
-        }) else { throw NotebookEmbeddedContentError.staleRevision }
-        session.content = authoritative.content
-        binding.staged[updated.commit.reference.instanceID] = updated.commit
+    }
+
+    fileprivate func stageEmbeddedContent(_ session: NotebookEmbeddedContentSession,
+                                          expected: NotebookEmbeddedContentReference,
+                                          payload: Data, summary: String,
+                                          operationID: UUID) -> NotebookEmbeddedContentStagingResult {
+        guard let binding = embeddedContentBinding, binding.generation == loadCount,
+              binding.mounts[session.content.reference.instanceID]?.session === session,
+              session.editor === self, binding.document?.isEmbeddedContentDraftEditable == true,
+              !isReadOnly, !isWaitingForText,
+              expected.documentID == session.content.reference.documentID,
+              expected.instanceID == session.content.reference.instanceID,
+              expected.appID.utf8.elementsEqual(session.content.reference.appID.utf8)
+        else { return .notApplied(error: NotebookEmbeddedContentError.closed) }
+
+        let before = text
+        let rendererGeneration = session.rendererGeneration
+        let updated: (text: String, commit: NotebookEmbeddedContentCommit)
+        do {
+            updated = try NotebookEmbeddedContentFormat.replacing(in: before, expected: expected,
+                payload: payload, fallbackSummary: summary, operationID: operationID, syntax: syntax)
+        } catch {
+            return .notApplied(error: error)
+        }
+
+        let observation = NotebookEmbeddedContentStageObservation(commit: updated.commit, payload: payload)
+        // The original current-operation replay returns the same commit without
+        // another edit, Undo registration or re-adding an already-flushed receipt.
+        if observation.observe(embeddedContentScan), let content = observation.content {
+            return .applied(content: content, commit: updated.commit)
+        }
+
+        let previousObservation = binding.stageObservation
+        let wasApplying = session.applyingRendererChange
+        binding.stageObservation = observation
+        session.applyingRendererChange = true
+        defer {
+            binding.stageObservation = previousObservation
+            session.applyingRendererChange = wasApplying
+        }
+        let accepted = restore(text: updated.text, actionName: String(localized: "Edit Mini App", bundle: .module))
+        if let content = observation.content {
+            // A synchronous delegate may already have applied a later operation or
+            // replaced this owner. Never overwrite its content or staged receipt.
+            if embeddedContentBinding === binding, binding.generation == loadCount,
+               binding.mounts[expected.instanceID]?.session === session,
+               session.editor === self, session.rendererGeneration == rendererGeneration,
+               embeddedContentScan.blocks.contains(where: { $0.content == content }) {
+                session.content = content
+            }
+            return .applied(content: content, commit: updated.commit)
+        }
+        // restore's Bool alone is not proof of application: the original AppKit
+        // shouldChangeText gate can refuse its nested edit. Unknown reentry remains
+        // unresolved rather than being represented as an applied prepared commit.
+        if !accepted || (embeddedContentBinding === binding && binding.generation == loadCount
+                         && before.utf8.elementsEqual(text.utf8)) {
+            return .notApplied(error: NotebookEmbeddedContentError.readOnly)
+        }
+        return .unresolved(error: NotebookEmbeddedContentError.staleRevision)
     }
 
     /// Waits for the original renderer's input frontier, then the native note's coordinated atomic
@@ -551,6 +771,12 @@ extension EditorController {
         }
         let generation = loadCount
         session.rendererGeneration = rendererGeneration
+        session.constructingRendererGeneration = rendererGeneration
+        defer {
+            if session.constructingRendererGeneration == rendererGeneration {
+                session.constructingRendererGeneration = nil
+            }
+        }
         let presentation = try binding.factory(session.content) { [weak self, weak session, weak binding] payload, summary in
             guard let self, let session, let binding, self.embeddedContentBinding === binding,
                   self.loadCount == generation, session.rendererGeneration == rendererGeneration
@@ -580,6 +806,12 @@ extension EditorController {
 
     func refreshEmbeddedContent() {
         embeddedContentScan = NotebookEmbeddedContentFormat.scan(nsText, document: document)
+        if let binding = embeddedContentBinding, binding.generation == loadCount,
+           let observation = binding.stageObservation, observation.observe(embeddedContentScan) {
+            // Record only the actual observed original edit, before any host callback
+            // can retire this binding or synchronously stage a newer operation.
+            binding.staged[observation.commit.reference.instanceID] = observation.commit
+        }
         var map: [Int: NotebookEmbeddedContentBlock] = [:]
         for block in embeddedContentScan.blocks {
             for line in block.lines { map[line] = block }

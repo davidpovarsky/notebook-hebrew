@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR",
+  "reviewer": "Inspector independent source review",
+  "base": "19aed235830f8241ba59ed18eb6bc50e183ef03a",
+  "candidate": 3,
+  "files": {
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift": "3cc450f1e6e2363b370fdb429b2a32d0e676ba90e894da53527ac312c9eb6a02",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift": "f2d3e645ea2ec41e7685337595ea7798bf5ea8ecd20beb202e23d047f9b07302",
+    "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift": "0a40591898d254aa02dfbc66047f0b881feb91df841951d47ecff55e9ba22be6"
+  },
+  "diffSHA256": "022d247eba43f547d036a56d20b4620b949b621d8e8a14c4648b6df26d2f0365",
+  "bindingSHA256": "e32969ff5f6afcdf09ac62d08ac8e75a2e7997cca307d0bccb298002c9a6403d",
+  "scope": "Two original native production files plus ten new macOS test methods. No source edits, compiler, test, Mac action or producer integration qualification.",
+  "findings": [
+    {
+      "area": "authority",
+      "finding": "The capability uses weak exact editor/binding/note/session/presentation identity and captured load plus renderer generation. The private construction marker is issued and cleared only inside original activation; public direct factory calls cannot issue capabilities before or after activation."
+    },
+    {
+      "area": "multiwindow",
+      "finding": "Workspace builds the original factory separately for each actual target editor. The existing legacy factory API remains constant per target; original common install/drain body is byte-identical. Same-editor native Undo rebind retains its original factory type."
+    },
+    {
+      "area": "native effect",
+      "finding": "Format.replacing performs the original full-reference CAS/current-operation replay. The ephemeral observation records actual TextKit scan content before the original delegate callback. Applied draft effects survive subsequent synchronous retirement/cancellation; a later nested operation retains its newer staged receipt."
+    },
+    {
+      "area": "failure",
+      "finding": "Original AppKit restore may return true when nested shouldChangeText refuses. The candidate does not accept that Boolean as an applied commit; unchanged native text is notApplied, and unobserved reentry remains unresolved."
+    },
+    {
+      "area": "persistence",
+      "finding": "Stage never invokes flush. Existing NoteDocument persistence still requires its original atomic write, generation, saved source operation identity and no pending frontier. A held native move is explicitly not a durability acknowledgment; replay does not create a second pending receipt."
+    }
+  ],
+  "tests": {
+    "methods": [
+      "testFullReferenceCASAndCurrentOperationReplayUseOriginalCommit",
+      "testAuthoritativeRestoreAndSameByteReloadRevokeCapturedAccess",
+      "testAppliedReceiptSurvivesSynchronousRetirementAndCancellation",
+      "testReentrantLaterStageRetainsBothEffectsWithoutOverwritingLatestReceipt",
+      "testOriginalAppKitEditRefusalDoesNotReturnPreparedCommitAsApplied",
+      "testInputFrontierStagesOnceAndOnlyOuterNativeFlushPersistsItsCommit",
+      "testFactoryCannotIssueAccessOutsideOriginalActivation",
+      "testFailedFactoryCannotRetainNativeStageAuthority",
+      "testWorkspaceFactoryBindsEachActualEditorWithTheSameNativeReference",
+      "testLegacyVoidCallbackPreservesNoOpAndUsesOriginalStaging"
+    ],
+    "count": 10,
+    "priorEightBodiesByteExact": true,
+    "old146GitInputsUnchanged": true,
+    "oldInputVerification": "All146 immutable base blobs equal current index; these old roots are intentionally sparse, so no claim that absent working-tree files were executed.",
+    "newSameReferenceTwoEditorCase": "Uses two real original EditorHarness AppKit windows and the original Workspace.bindEmbeddedContent point with the same NoteDocument/reference. It does not claim FileWindows menu flow or coordinated same-file disk conflict acceptance.",
+    "cleanup": "Original synchronous callbacks cleared, renderer authority retired, any held move released, original note close and allWritten joined before deleting only fixture folders.",
+    "compile": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "originalContracts": {
+    "EditorController+Editing.swift": "d6fa5fb5ad3312a92baff85cc3dbe32ecd5d1a30450bfe8a71c9a62c78e0222c",
+    "EditorController+AppKit.swift": "be2819c30f5899ca26b02499b5c05f8610f6f3b2db5d1a8b657bdf5d9e11271a",
+    "EditorController.swift": "e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d",
+    "NotebookEmbeddedContent.swift": "360474af4877099d682e19ceffa1655f341f0e81ecf3c9bd0e4efdf4105750b2",
+    "NoteDocument.swift": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95",
+    "EditorController+NativeUndo.swift": "dbae61109a04d4a34c66840f7b7381e2e20b0adda8619d15fb706402951eeb8b",
+    "EditorHarness.swift": "e78f524c6763cb920cc5111b276dcca84addb542f57be2731d45ca9a65a823b5"
+  },
+  "remaining": [
+    "Actual original compile/native ten-case execution remains unrun.",
+    "Hanlin producer payload/capsule/runtime integration is outside this native leaf.",
+    "Original fullscreen revoke/remount remains unchanged; same-runtime retention/adoption is an explicit separate integration obligation.",
+    "Existing source/payload assets and atomic persistence contracts remain unchanged; no joint transaction or disk durability acceptance is inferred."
+  ],
+  "macAllocation": 0
+}

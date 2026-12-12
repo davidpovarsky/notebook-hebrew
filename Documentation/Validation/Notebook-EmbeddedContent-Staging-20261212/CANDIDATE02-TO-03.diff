@@ -1,0 +1,78 @@
+--- Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift (candidate02)
++++ Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift (candidate03)
+@@ -63,7 +63,8 @@
+               binding.mounts[initialReference.instanceID]?.session === session,
+               binding.allowedAppIDs.contains(initialReference.appID),
+               note.isEmbeddedContentDraftEditable, !editor.isReadOnly, !editor.isWaitingForText,
+-              constructing || (session.active && presentation != nil && session.presentation === presentation)
++              (constructing && session.constructingRendererGeneration == rendererGeneration)
++                  || (!constructing && session.active && presentation != nil && session.presentation === presentation)
+         else { throw NotebookEmbeddedContentError.closed }
+         return (editor, session)
+     }
+@@ -230,6 +231,7 @@
+     @ObservationIgnored var presentation: NotebookEmbeddedContentPresentation?
+     @ObservationIgnored var applyingRendererChange = false
+     @ObservationIgnored var rendererGeneration = UUID()
++    @ObservationIgnored fileprivate var constructingRendererGeneration: UUID?
+ 
+     init(content: NotebookEmbeddedContent, editor: EditorController) {
+         self.content = content
+@@ -466,7 +468,8 @@
+             guard let self, let binding = self.embeddedContentBinding,
+                   binding.generation == self.loadCount, let note = binding.document,
+                   let session = binding.mounts[content.reference.instanceID]?.session,
+-                  session.editor === self, session.content == content else {
++                  session.editor === self, session.content == content,
++                  session.constructingRendererGeneration == session.rendererGeneration else {
+                 throw NotebookEmbeddedContentError.closed
+             }
+             let access = NotebookEmbeddedContentAccess(editor: self, binding: binding,
+@@ -768,6 +771,12 @@
+         }
+         let generation = loadCount
+         session.rendererGeneration = rendererGeneration
++        session.constructingRendererGeneration = rendererGeneration
++        defer {
++            if session.constructingRendererGeneration == rendererGeneration {
++                session.constructingRendererGeneration = nil
++            }
++        }
+         let presentation = try binding.factory(session.content) { [weak self, weak session, weak binding] payload, summary in
+             guard let self, let session, let binding, self.embeddedContentBinding === binding,
+                   self.loadCount == generation, session.rendererGeneration == rendererGeneration
+--- Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift (candidate02)
++++ Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift (candidate03)
+@@ -305,6 +305,32 @@
+         XCTAssertTrue(f.harness.editor.embeddedContentBinding?.staged.isEmpty == true,
+                       "Replaying the current saved operation must not create another pending receipt")
+         XCTAssertEqual(try String(contentsOf: f.url, encoding: .utf8), saved)
++    }
++
++    func testFactoryCannotIssueAccessOutsideOriginalActivation() throws {
++        let f = try fixture()
++        var issued: [NotebookEmbeddedContentAccess] = []
++        let factory = f.harness.editor.makeBoundEmbeddedContentFactory { _, access in
++            issued.append(access)
++            return NotebookEmbeddedContentPresentation(view: AnyView(EmptyView()),
++                commitPendingChanges: {}, replaceDocument: { _ in }, revoke: {})
++        }
++        try f.harness.editor.configureEmbeddedContent(document: f.note, allowedAppIDs: ["notebook"], factory: factory)
++        let session = try XCTUnwrap(f.harness.editor.embeddedContentBinding?.mounts[f.initial.reference.instanceID]?.session)
++        XCTAssertThrowsError(try factory(f.initial, { _, _ in })) {
++            XCTAssertEqual($0 as? NotebookEmbeddedContentError, .closed)
++        }
++        XCTAssertTrue(issued.isEmpty)
++        XCTAssertFalse(session.active)
++        try f.harness.editor.activateEmbeddedContent(session)
++        XCTAssertEqual(issued.count, 1)
++        XCTAssertEqual(try XCTUnwrap(issued.first).readContent(), f.initial)
++        XCTAssertThrowsError(try factory(f.initial, { _, _ in })) {
++            XCTAssertEqual($0 as? NotebookEmbeddedContentError, .closed)
++        }
++        XCTAssertEqual(issued.count, 1, "A live presentation does not grant another factory invocation")
++        XCTAssertEqual(f.harness.text, f.original)
++        XCTAssertTrue(f.harness.editor.embeddedContentBinding?.staged.isEmpty == true)
+     }
+ 
+     func testFailedFactoryCannotRetainNativeStageAuthority() throws {

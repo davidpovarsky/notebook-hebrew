@@ -7,7 +7,7 @@ public typealias NotebookEmbeddedContentDuplicateRemapper = @MainActor (String, 
 @MainActor
 struct NotebookEmbeddedContentConfiguration {
     let allowedAppIDs: Set<String>
-    let factory: NotebookEmbeddedContentFactory
+    let factory: @MainActor (EditorController) -> NotebookEmbeddedContentFactory
     let remapDuplicate: NotebookEmbeddedContentDuplicateRemapper?
 }
 
@@ -110,8 +110,24 @@ extension Workspace {
     /// Replacing a live authority first joins its pending input and native writes; a failure keeps the old authority.
     public func installEmbeddedContent(allowedAppIDs: Set<String>, factory: @escaping NotebookEmbeddedContentFactory,
                                       remapDuplicate: NotebookEmbeddedContentDuplicateRemapper? = nil) {
-        let next = NotebookEmbeddedContentConfiguration(allowedAppIDs: allowedAppIDs, factory: factory,
+        let next = NotebookEmbeddedContentConfiguration(allowedAppIDs: allowedAppIDs, factory: { _ in factory },
                                                        remapDuplicate: remapDuplicate)
+        installEmbeddedContent(next)
+    }
+
+    /// Issues a capability from each actual native editor, including separate FileWindows.
+    /// A Workspace-wide factory must not capture the main editor on behalf of another window.
+    public func installBoundEmbeddedContent(allowedAppIDs: Set<String>,
+                                           factory: @escaping NotebookEmbeddedContentBoundFactory,
+                                           remapDuplicate: NotebookEmbeddedContentDuplicateRemapper? = nil) {
+        let next = NotebookEmbeddedContentConfiguration(
+            allowedAppIDs: allowedAppIDs,
+            factory: { target in target.makeBoundEmbeddedContentFactory(factory) },
+            remapDuplicate: remapDuplicate)
+        installEmbeddedContent(next)
+    }
+
+    private func installEmbeddedContent(_ next: NotebookEmbeddedContentConfiguration) {
         guard embeddedContentLifecycle.configuration != nil || embeddedContentLifecycle.pending > 0 else {
             embeddedContentLifecycle.configuration = next
             bindOpenEmbeddedContent()
@@ -192,7 +208,7 @@ extension Workspace {
             // The original editor may have typed ahead of its note when configuration is first installed.
             document.update(text: target.text)
             try target.configureEmbeddedContent(document: document, allowedAppIDs: configuration.allowedAppIDs,
-                                                factory: configuration.factory)
+                                                factory: configuration.factory(target))
         } catch { reportEmbeddedContentFailure(error) }
     }
 

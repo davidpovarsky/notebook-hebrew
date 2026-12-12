@@ -1,0 +1,794 @@
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift
+index 9c34069..1616809 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift
+@@ -11,6 +11,140 @@ public typealias NotebookEmbeddedContentFactory = @MainActor (
+     NotebookEmbeddedContent, @escaping NotebookEmbeddedContentChangeHandler
+ ) throws -> NotebookEmbeddedContentPresentation
+ 
++
++/// A result of the original native draft edit, never a disk durability ACK.
++/// An applied value survives later cancellation, retirement or native-save failure.
++/// Resolve an uncertain effect through the original note; do not replay it blindly.
++public enum NotebookEmbeddedContentStagingResult: Sendable {
++    case notApplied(error: any Error)
++    case applied(content: NotebookEmbeddedContent, commit: NotebookEmbeddedContentCommit)
++    case unresolved(error: any Error)
++}
++
++public typealias NotebookEmbeddedContentBoundFactory = @MainActor (
++    NotebookEmbeddedContent, NotebookEmbeddedContentAccess
++) throws -> NotebookEmbeddedContentPresentation
++
++/// A renderer-generation-bound capability issued by the existing native factory.
++/// It neither keeps the editor/note alive nor creates a second persistence boundary.
++@MainActor
++public final class NotebookEmbeddedContentAccess {
++    public let initialReference: NotebookEmbeddedContentReference
++    private weak var editor: EditorController?
++    private weak var binding: NotebookEmbeddedContentBinding?
++    private weak var note: NoteDocument?
++    private weak var session: NotebookEmbeddedContentSession?
++    private weak var presentation: NotebookEmbeddedContentPresentation?
++    private let generation: Int
++    private let rendererGeneration: UUID
++    private var constructing = true
++
++    fileprivate init(editor: EditorController, binding: NotebookEmbeddedContentBinding,
++                     note: NoteDocument, session: NotebookEmbeddedContentSession) {
++        initialReference = session.content.reference
++        self.editor = editor
++        self.binding = binding
++        self.note = note
++        self.session = session
++        generation = binding.generation
++        rendererGeneration = session.rendererGeneration
++    }
++
++    fileprivate func finishConstruction(_ presentation: NotebookEmbeddedContentPresentation?) {
++        self.presentation = presentation
++        constructing = false
++    }
++
++    private func currentOwner() throws -> (EditorController, NotebookEmbeddedContentSession) {
++        guard let editor, let binding, let note, let session,
++              editor.embeddedContentBinding === binding, binding.document === note,
++              binding.generation == generation, editor.loadCount == generation,
++              session.editor === editor, session.rendererGeneration == rendererGeneration,
++              binding.mounts[initialReference.instanceID]?.session === session,
++              binding.allowedAppIDs.contains(initialReference.appID),
++              note.isEmbeddedContentDraftEditable, !editor.isReadOnly, !editor.isWaitingForText,
++              constructing || (session.active && presentation != nil && session.presentation === presentation)
++        else { throw NotebookEmbeddedContentError.closed }
++        return (editor, session)
++    }
++
++    public func requireCurrent() throws {
++        try Task.checkCancellation()
++        _ = try currentOwner()
++    }
++
++    /// Reads the exact current native draft, including the opaque original payload.
++    public func readContent() throws -> NotebookEmbeddedContent {
++        try Task.checkCancellation()
++        let (editor, _) = try currentOwner()
++        guard !editor.embeddedContentScan.hasInvalidDocumentIdentity,
++              editor.embeddedContentScan.documentID == initialReference.documentID,
++              let block = editor.embeddedContentScan.blocks.first(where: {
++                  $0.content.reference.instanceID == initialReference.instanceID
++              }),
++              block.content.reference.appID.utf8.elementsEqual(initialReference.appID.utf8)
++        else { throw NotebookEmbeddedContentError.staleRevision }
++        return block.content
++    }
++
++    /// Mount/replacement validation is distinct from the original writer's replay rule.
++    public func requireSnapshot(reference: NotebookEmbeddedContentReference, payload: Data) throws {
++        let current = try readContent()
++        guard current.reference == reference, current.payload == payload else {
++            throw NotebookEmbeddedContentError.staleRevision
++        }
++    }
++
++    /// Uses the existing full-reference CAS and native Undo path. This is synchronous
++    /// staging, including when invoked by commitPendingChanges inside the outer flush.
++    /// Only that original outer persistence boundary can confirm durability.
++    public func stage(expected: NotebookEmbeddedContentReference, payload: Data,
++                      fallbackSummary: String, operationID: UUID) -> NotebookEmbeddedContentStagingResult {
++        do {
++            try Task.checkCancellation()
++            let (editor, session) = try currentOwner()
++            guard expected.documentID == initialReference.documentID,
++                  expected.instanceID == initialReference.instanceID,
++                  expected.appID.utf8.elementsEqual(initialReference.appID.utf8) else {
++                throw NotebookEmbeddedContentError.staleRevision
++            }
++            // No post-application throw: the returned native effect must survive
++            // synchronous host reentry, cancellation and renderer retirement.
++            return editor.stageEmbeddedContent(session, expected: expected, payload: payload,
++                                               summary: fallbackSummary, operationID: operationID)
++        } catch {
++            return .notApplied(error: error)
++        }
++    }
++}
++
++/// A synchronous observation of this one original restore, not a receipt/replay store.
++/// TextKit refresh observes the actual source before the host's text-change callback.
++@MainActor
++fileprivate final class NotebookEmbeddedContentStageObservation {
++    let commit: NotebookEmbeddedContentCommit
++    let payload: Data
++    var content: NotebookEmbeddedContent?
++
++    init(commit: NotebookEmbeddedContentCommit, payload: Data) {
++        self.commit = commit
++        self.payload = payload
++    }
++
++    @discardableResult
++    func observe(_ scan: NotebookEmbeddedContentScan) -> Bool {
++        guard content == nil, !scan.hasInvalidDocumentIdentity,
++              scan.documentID == commit.reference.documentID,
++              let block = scan.blocks.first(where: {
++                  $0.content.reference == commit.reference
++                      && $0.content.operationID == commit.operationID
++                      && $0.content.payload == payload
++              }) else { return false }
++        content = block.content
++        return true
++    }
++}
++
+ /// The host supplies only original renderer UI and lifecycle operations. It receives no file,
+ /// credential, other-note or network authority from Notebook's embedded editor seam.
+ @MainActor
+@@ -43,6 +177,7 @@ final class NotebookEmbeddedContentBinding {
+     var mounts: [UUID: NotebookEmbeddedContentMount] = [:]
+     var isFlushing = false
+     var staged: [UUID: NotebookEmbeddedContentCommit] = [:]
++    fileprivate var stageObservation: NotebookEmbeddedContentStageObservation?
+ 
+     init(document: NoteDocument, generation: Int, allowedAppIDs: Set<String>,
+          factory: @escaping NotebookEmbeddedContentFactory) {
+@@ -321,6 +456,33 @@ final class NotebookEmbeddedContentMount {
+ }
+ 
+ extension EditorController {
++    /// Adapts the existing factory without changing Workspace or native Undo rebinding.
++    /// Creating this closure grants nothing: the original configure/activation gates
++    /// issue a fresh capability for the exact editor and renderer generation.
++    public func makeBoundEmbeddedContentFactory(
++        _ factory: @escaping NotebookEmbeddedContentBoundFactory
++    ) -> NotebookEmbeddedContentFactory {
++        { [weak self] content, _ in
++            guard let self, let binding = self.embeddedContentBinding,
++                  binding.generation == self.loadCount, let note = binding.document,
++                  let session = binding.mounts[content.reference.instanceID]?.session,
++                  session.editor === self, session.content == content else {
++                throw NotebookEmbeddedContentError.closed
++            }
++            let access = NotebookEmbeddedContentAccess(editor: self, binding: binding,
++                                                       note: note, session: session)
++            do {
++                try access.requireSnapshot(reference: content.reference, payload: content.payload)
++                let presentation = try factory(content, access)
++                access.finishConstruction(presentation)
++                return presentation
++            } catch {
++                access.finishConstruction(nil)
++                throw error
++            }
++        }
++    }
++
+     /// Binds a loaded native note. Call after loading its text, and await closeEmbeddedContent
+     /// before navigation. A source marker alone never authorizes a renderer to run.
+     public func configureEmbeddedContent(document note: NoteDocument, allowedAppIDs: Set<String>,
+@@ -399,26 +561,81 @@ extension EditorController {
+         return receipt
+     }
+ 
+-    /// An original renderer change only stages a native edit. This is NOT a durability ACK.
++    /// The existing Void callback keeps its no-op behavior and uses the same typed
++    /// staging path. It still cannot be interpreted as a durability ACK.
+     func stageEmbeddedContent(_ session: NotebookEmbeddedContentSession, payload: Data, summary: String) throws {
+         guard let binding = embeddedContentBinding, binding.generation == loadCount,
+               binding.mounts[session.content.reference.instanceID]?.session === session,
+               binding.document?.isEmbeddedContentDraftEditable == true, !isReadOnly else { throw NotebookEmbeddedContentError.closed }
+         if session.content.payload == payload,
+            session.content.reference.fallbackSummary.utf8.elementsEqual(summary.utf8) { return }
+-        let updated = try NotebookEmbeddedContentFormat.replacing(in: text, expected: session.content.reference,
+-                                                                  payload: payload, fallbackSummary: summary,
+-                                                                  operationID: UUID(), syntax: syntax)
++        switch stageEmbeddedContent(session, expected: session.content.reference, payload: payload,
++                                    summary: summary, operationID: UUID()) {
++        case .applied:
++            return
++        case .notApplied(let error), .unresolved(let error):
++            throw error
++        }
++    }
++
++    fileprivate func stageEmbeddedContent(_ session: NotebookEmbeddedContentSession,
++                                          expected: NotebookEmbeddedContentReference,
++                                          payload: Data, summary: String,
++                                          operationID: UUID) -> NotebookEmbeddedContentStagingResult {
++        guard let binding = embeddedContentBinding, binding.generation == loadCount,
++              binding.mounts[session.content.reference.instanceID]?.session === session,
++              session.editor === self, binding.document?.isEmbeddedContentDraftEditable == true,
++              !isReadOnly, !isWaitingForText,
++              expected.documentID == session.content.reference.documentID,
++              expected.instanceID == session.content.reference.instanceID,
++              expected.appID.utf8.elementsEqual(session.content.reference.appID.utf8)
++        else { return .notApplied(error: NotebookEmbeddedContentError.closed) }
++
++        let before = text
++        let rendererGeneration = session.rendererGeneration
++        let updated: (text: String, commit: NotebookEmbeddedContentCommit)
++        do {
++            updated = try NotebookEmbeddedContentFormat.replacing(in: before, expected: expected,
++                payload: payload, fallbackSummary: summary, operationID: operationID, syntax: syntax)
++        } catch {
++            return .notApplied(error: error)
++        }
++
++        let observation = NotebookEmbeddedContentStageObservation(commit: updated.commit, payload: payload)
++        // The original current-operation replay returns the same commit without
++        // another edit, Undo registration or re-adding an already-flushed receipt.
++        if observation.observe(embeddedContentScan), let content = observation.content {
++            return .applied(content: content, commit: updated.commit)
++        }
++
++        let previousObservation = binding.stageObservation
++        let wasApplying = session.applyingRendererChange
++        binding.stageObservation = observation
+         session.applyingRendererChange = true
+-        defer { session.applyingRendererChange = false }
+-        guard restore(text: updated.text, actionName: String(localized: "Edit Mini App", bundle: .module)) else {
+-            throw NotebookEmbeddedContentError.readOnly
++        defer {
++            binding.stageObservation = previousObservation
++            session.applyingRendererChange = wasApplying
++        }
++        let accepted = restore(text: updated.text, actionName: String(localized: "Edit Mini App", bundle: .module))
++        if let content = observation.content {
++            // A synchronous delegate may already have applied a later operation or
++            // replaced this owner. Never overwrite its content or staged receipt.
++            if embeddedContentBinding === binding, binding.generation == loadCount,
++               binding.mounts[expected.instanceID]?.session === session,
++               session.editor === self, session.rendererGeneration == rendererGeneration,
++               embeddedContentScan.blocks.contains(where: { $0.content == content }) {
++                session.content = content
++            }
++            return .applied(content: content, commit: updated.commit)
++        }
++        // restore's Bool alone is not proof of application: the original AppKit
++        // shouldChangeText gate can refuse its nested edit. Unknown reentry remains
++        // unresolved rather than being represented as an applied prepared commit.
++        if !accepted || (embeddedContentBinding === binding && binding.generation == loadCount
++                         && before.utf8.elementsEqual(text.utf8)) {
++            return .notApplied(error: NotebookEmbeddedContentError.readOnly)
+         }
+-        guard let authoritative = embeddedContentScan.blocks.first(where: {
+-            $0.content.reference.instanceID == updated.commit.reference.instanceID
+-        }) else { throw NotebookEmbeddedContentError.staleRevision }
+-        session.content = authoritative.content
+-        binding.staged[updated.commit.reference.instanceID] = updated.commit
++        return .unresolved(error: NotebookEmbeddedContentError.staleRevision)
+     }
+ 
+     /// Waits for the original renderer's input frontier, then the native note's coordinated atomic
+@@ -580,6 +797,12 @@ extension EditorController {
+ 
+     func refreshEmbeddedContent() {
+         embeddedContentScan = NotebookEmbeddedContentFormat.scan(nsText, document: document)
++        if let binding = embeddedContentBinding, binding.generation == loadCount,
++           let observation = binding.stageObservation, observation.observe(embeddedContentScan) {
++            // Record only the actual observed original edit, before any host callback
++            // can retire this binding or synchronously stage a newer operation.
++            binding.staged[observation.commit.reference.instanceID] = observation.commit
++        }
+         var map: [Int: NotebookEmbeddedContentBlock] = [:]
+         for block in embeddedContentScan.blocks {
+             for line in block.lines { map[line] = block }
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift b/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift
+index a960bad..e6f7be8 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift
+@@ -7,7 +7,7 @@ public typealias NotebookEmbeddedContentDuplicateRemapper = @MainActor (String,
+ @MainActor
+ struct NotebookEmbeddedContentConfiguration {
+     let allowedAppIDs: Set<String>
+-    let factory: NotebookEmbeddedContentFactory
++    let factory: @MainActor (EditorController) -> NotebookEmbeddedContentFactory
+     let remapDuplicate: NotebookEmbeddedContentDuplicateRemapper?
+ }
+ 
+@@ -110,8 +110,24 @@ extension Workspace {
+     /// Replacing a live authority first joins its pending input and native writes; a failure keeps the old authority.
+     public func installEmbeddedContent(allowedAppIDs: Set<String>, factory: @escaping NotebookEmbeddedContentFactory,
+                                       remapDuplicate: NotebookEmbeddedContentDuplicateRemapper? = nil) {
+-        let next = NotebookEmbeddedContentConfiguration(allowedAppIDs: allowedAppIDs, factory: factory,
++        let next = NotebookEmbeddedContentConfiguration(allowedAppIDs: allowedAppIDs, factory: { _ in factory },
+                                                        remapDuplicate: remapDuplicate)
++        installEmbeddedContent(next)
++    }
++
++    /// Issues a capability from each actual native editor, including separate FileWindows.
++    /// A Workspace-wide factory must not capture the main editor on behalf of another window.
++    public func installBoundEmbeddedContent(allowedAppIDs: Set<String>,
++                                           factory: @escaping NotebookEmbeddedContentBoundFactory,
++                                           remapDuplicate: NotebookEmbeddedContentDuplicateRemapper? = nil) {
++        let next = NotebookEmbeddedContentConfiguration(
++            allowedAppIDs: allowedAppIDs,
++            factory: { target in target.makeBoundEmbeddedContentFactory(factory) },
++            remapDuplicate: remapDuplicate)
++        installEmbeddedContent(next)
++    }
++
++    private func installEmbeddedContent(_ next: NotebookEmbeddedContentConfiguration) {
+         guard embeddedContentLifecycle.configuration != nil || embeddedContentLifecycle.pending > 0 else {
+             embeddedContentLifecycle.configuration = next
+             bindOpenEmbeddedContent()
+@@ -192,7 +208,7 @@ extension Workspace {
+             // The original editor may have typed ahead of its note when configuration is first installed.
+             document.update(text: target.text)
+             try target.configureEmbeddedContent(document: document, allowedAppIDs: configuration.allowedAppIDs,
+-                                                factory: configuration.factory)
++                                                factory: configuration.factory(target))
+         } catch { reportEmbeddedContentFailure(error) }
+     }
+ 
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift
+new file mode 100644
+index 0000000..80603d2
+--- /dev/null
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift
+@@ -0,0 +1,446 @@
++#if os(macOS)
++import AppKit
++import SwiftUI
++import XCTest
++@testable import NotebookKit
++
++/// Exercises the original native draft/CAS/Undo and persistence boundary.
++/// These fixtures do not qualify Hanlin's renderer, payload schema or asset retention.
++@MainActor
++final class NotebookEmbeddedContentStagingTests: XCTestCase {
++    private var fixtures: [Fixture] = []
++
++    override func tearDown() async throws {
++        for fixture in fixtures {
++            fixture.harness.onTextChange = nil
++            fixture.harness.editor.retireEmbeddedContent()
++            if fixture.held {
++                fixture.note.endMove(to: nil)
++                fixture.held = false
++            }
++            fixture.note.close()
++            fixture.harness.window.close()
++        }
++        await NoteDocument.allWritten()
++        for fixture in fixtures {
++            try FileManager.default.removeItem(at: fixture.harness.folder)
++        }
++        fixtures.removeAll()
++    }
++
++    private func fixture(twoInstances: Bool = false) throws -> Fixture {
++        let initial = try NotebookEmbeddedContent(documentID: UUID(), appID: "notebook",
++            title: "Original instance", fallbackSummary: "e\u{301}",
++            payload: Data(#"{"schemaVersion":1,"unknown":{"עברית":"e\u0301"},"value":1}"#.utf8))
++        let other = twoInstances
++            ? try NotebookEmbeddedContent(documentID: initial.reference.documentID, appID: "notebook",
++                title: "Independent instance", fallbackSummary: "untouched", payload: Data(#"{"value":99}"#.utf8))
++            : nil
++        let contents = [initial] + (other.map { [$0] } ?? [])
++        let source = "Before 👋\n\n"
++            + (try contents.map { try NotebookEmbeddedContentFormat.source($0, syntax: .markdown) }).joined(separator: "\n\nBetween\n\n")
++            + "\n\nAfter\n\n"
++            + NotebookEmbeddedContentFormat.documentMetadata(initial.reference.documentID, syntax: .markdown) + "\n"
++        let harness = EditorHarness(source)
++        let url = harness.folder.appendingPathComponent("Staging.md")
++        do {
++            try source.write(to: url, atomically: true, encoding: .utf8)
++        } catch {
++            harness.window.close()
++            try? FileManager.default.removeItem(at: harness.folder)
++            throw error
++        }
++        let result = Fixture(harness: harness, note: NoteDocument(url: url), url: url,
++                             initial: initial, other: other, original: source)
++        fixtures.append(result)
++        return result
++    }
++
++    private func mount(_ fixture: Fixture, failConstruction: Bool = false) throws {
++        let editor = fixture.harness.editor
++        let factory = editor.makeBoundEmbeddedContentFactory { [weak fixture] _, access in
++            guard let fixture else { throw FixtureError.missingOwner }
++            fixture.accesses.append(access)
++            if failConstruction { throw FixtureError.refusedFactory }
++            return NotebookEmbeddedContentPresentation(
++                view: AnyView(EmptyView()),
++                commitPendingChanges: { [weak fixture] in
++                    guard let fixture else { throw FixtureError.missingOwner }
++                    fixture.drains += 1
++                    try await fixture.drain()
++                },
++                replaceDocument: { [weak fixture] payload in fixture?.replacements.append(payload) },
++                revoke: { [weak fixture] in fixture?.revocations += 1 },
++                hasPendingChanges: { [weak fixture] in fixture?.pending ?? false })
++        }
++        try editor.configureEmbeddedContent(document: fixture.note, allowedAppIDs: ["notebook"], factory: factory)
++        let session = try XCTUnwrap(editor.embeddedContentBinding?.mounts[fixture.initial.reference.instanceID]?.session)
++        try editor.activateEmbeddedContent(session)
++    }
++
++    private func applied(_ result: NotebookEmbeddedContentStagingResult,
++                         file: StaticString = #filePath, line: UInt = #line)
++        throws -> (content: NotebookEmbeddedContent, commit: NotebookEmbeddedContentCommit) {
++        guard case let .applied(content, commit) = result else {
++            XCTFail("The original native edit was not observed as applied: \(result)", file: file, line: line)
++            throw FixtureError.notApplied
++        }
++        return (content, commit)
++    }
++
++    private func refused(_ result: NotebookEmbeddedContentStagingResult,
++                         _ expected: NotebookEmbeddedContentError,
++                         file: StaticString = #filePath, line: UInt = #line) {
++        guard case let .notApplied(error) = result else {
++            return XCTFail("A refused operation must not report an applied or unknown effect", file: file, line: line)
++        }
++        XCTAssertEqual(error as? NotebookEmbeddedContentError, expected, file: file, line: line)
++    }
++
++    func testFullReferenceCASAndCurrentOperationReplayUseOriginalCommit() throws {
++        let f = try fixture(twoInstances: true)
++        try mount(f)
++        let access = try XCTUnwrap(f.accesses.first)
++        let reference = f.initial.reference
++        let operation = UUID()
++        let payload = Data(#"{"schemaVersion":1,"unknown":{"עברית":"e\u0301"},"value":2}"#.utf8)
++        var editedEvents = 0
++        f.harness.onTextChange = { _ in editedEvents += 1 }
++        try access.requireSnapshot(reference: reference, payload: f.initial.payload)
++
++        // Even canonically equivalent summary text is a different full reference.
++        let wrongSummary = NotebookEmbeddedContentReference(documentID: reference.documentID,
++            instanceID: reference.instanceID, appID: reference.appID, revision: reference.revision,
++            payloadDigest: reference.payloadDigest, title: reference.title, fallbackSummary: "\u{e9}")
++        refused(access.stage(expected: wrongSummary, payload: payload,
++                             fallbackSummary: "two", operationID: operation), .staleRevision)
++        XCTAssertEqual(editedEvents, 0)
++        XCTAssertEqual(f.harness.text, f.original)
++
++        let first = try applied(access.stage(expected: reference, payload: payload,
++                                             fallbackSummary: "two", operationID: operation))
++        XCTAssertEqual(first.commit.operationID, operation)
++        XCTAssertEqual(first.commit.reference, first.content.reference)
++        XCTAssertEqual(first.content.reference.revision, reference.revision + 1)
++        XCTAssertEqual(first.content.parentDigest, reference.payloadDigest)
++        XCTAssertEqual(first.content.payload, payload)
++        XCTAssertEqual(editedEvents, 1)
++        let after = f.harness.text
++        let scan = NotebookEmbeddedContentFormat.scan(after)
++        XCTAssertEqual(scan.blocks.map(\.content), [first.content, try XCTUnwrap(f.other)])
++        XCTAssertTrue(after.hasPrefix("Before 👋\n\n"))
++        XCTAssertTrue(after.contains("\n\nBetween\n\n"))
++        XCTAssertTrue(after.contains("\n\nAfter\n\n"))
++        XCTAssertEqual(f.harness.editor.embeddedContentBinding?.staged[reference.instanceID], first.commit)
++
++        let replay = try applied(access.stage(expected: reference, payload: payload,
++                                              fallbackSummary: "two", operationID: operation))
++        XCTAssertEqual(replay.commit, first.commit)
++        XCTAssertEqual(replay.content, first.content)
++        XCTAssertEqual(Data(f.harness.text.utf8), Data(after.utf8))
++        XCTAssertEqual(editedEvents, 1, "A current-operation replay must not register another native edit")
++        refused(access.stage(expected: reference, payload: Data("{}".utf8),
++                             fallbackSummary: "two", operationID: operation), .operationMismatch)
++        refused(access.stage(expected: reference, payload: payload,
++                             fallbackSummary: "two", operationID: UUID()), .staleRevision)
++        refused(access.stage(expected: try XCTUnwrap(f.other).reference, payload: payload,
++                             fallbackSummary: "foreign instance", operationID: UUID()), .staleRevision)
++        XCTAssertEqual(f.harness.text, after)
++        XCTAssertEqual(f.harness.editor.embeddedContentBinding?.staged.count, 1)
++        XCTAssertThrowsError(try access.requireSnapshot(reference: reference, payload: f.initial.payload))
++        try access.requireSnapshot(reference: first.content.reference, payload: first.content.payload)
++        XCTAssertEqual(try access.readContent(), first.content)
++        XCTAssertEqual(try String(contentsOf: f.url, encoding: .utf8), f.original, "Staging is not a disk ACK")
++    }
++
++    func testAuthoritativeRestoreAndSameByteReloadRevokeCapturedAccess() throws {
++        let f = try fixture()
++        try mount(f)
++        let old = try XCTUnwrap(f.accesses.first)
++        _ = try applied(old.stage(expected: f.initial.reference, payload: Data(#"{"value":2}"#.utf8),
++                                  fallbackSummary: "two", operationID: UUID()))
++        XCTAssertTrue(f.harness.editor.restore(text: f.original, actionName: "Original authoritative restore"))
++        f.harness.editor.updateEmbeddedContentViews()
++        XCTAssertEqual(f.accesses.count, 2)
++        XCTAssertEqual(f.replacements, [f.initial.payload])
++        XCTAssertEqual(f.revocations, 1)
++        refused(old.stage(expected: f.initial.reference, payload: Data("{}".utf8),
++                          fallbackSummary: "late", operationID: UUID()), .closed)
++        XCTAssertThrowsError(try old.readContent())
++        let current = try XCTUnwrap(f.accesses.last)
++        XCTAssertEqual(try current.readContent(), f.initial)
++
++        let oldLoad = f.harness.editor.loadCount
++        f.harness.editor.load(text: f.original, folder: f.harness.folder, title: "Same bytes, new load", meta: "")
++        XCTAssertNotEqual(f.harness.editor.loadCount, oldLoad)
++        refused(current.stage(expected: f.initial.reference, payload: Data("{}".utf8),
++                              fallbackSummary: "old load", operationID: UUID()), .closed)
++        XCTAssertEqual(f.harness.text, f.original)
++        XCTAssertNil(f.harness.editor.embeddedContentBinding)
++    }
++
++    func testAppliedReceiptSurvivesSynchronousRetirementAndCancellation() async throws {
++        let f = try fixture()
++        try mount(f)
++        let access = try XCTUnwrap(f.accesses.first)
++        let binding = try XCTUnwrap(f.harness.editor.embeddedContentBinding)
++        let operation = UUID(), payload = Data(#"{"value":2,"unknown":"kept"}"#.utf8)
++        let task = Task { @MainActor in
++            f.harness.onTextChange = { editor in
++                f.harness.onTextChange = nil
++                editor.retireEmbeddedContent()
++                withUnsafeCurrentTask { $0?.cancel() }
++            }
++            return access.stage(expected: f.initial.reference, payload: payload,
++                                fallbackSummary: "two", operationID: operation)
++        }
++        let outcome = await task.value
++        let actual = try applied(outcome)
++        XCTAssertTrue(task.isCancelled)
++        XCTAssertEqual(actual.commit.operationID, operation)
++        XCTAssertEqual(actual.content.payload, payload)
++        XCTAssertEqual(binding.staged[f.initial.reference.instanceID], actual.commit)
++        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(f.harness.text).blocks.first?.content, actual.content)
++        XCTAssertNil(f.harness.editor.embeddedContentBinding)
++        XCTAssertEqual(f.revocations, 1)
++        refused(access.stage(expected: actual.content.reference, payload: Data("{}".utf8),
++                             fallbackSummary: "retired", operationID: UUID()), .closed)
++        XCTAssertEqual(try String(contentsOf: f.url, encoding: .utf8), f.original)
++    }
++
++    func testReentrantLaterStageRetainsBothEffectsWithoutOverwritingLatestReceipt() throws {
++        let f = try fixture()
++        try mount(f)
++        let access = try XCTUnwrap(f.accesses.first)
++        let firstID = UUID(), secondID = UUID()
++        var secondResult: NotebookEmbeddedContentStagingResult?
++        var callbackError: (any Error)?
++        f.harness.onTextChange = { _ in
++            f.harness.onTextChange = nil
++            do {
++                let current = try access.readContent()
++                secondResult = access.stage(expected: current.reference, payload: Data(#"{"value":3}"#.utf8),
++                                            fallbackSummary: "three", operationID: secondID)
++            } catch { callbackError = error }
++        }
++        let first = try applied(access.stage(expected: f.initial.reference, payload: Data(#"{"value":2}"#.utf8),
++                                             fallbackSummary: "two", operationID: firstID))
++        XCTAssertNil(callbackError)
++        let second = try applied(try XCTUnwrap(secondResult))
++        XCTAssertEqual(first.commit.operationID, firstID)
++        XCTAssertEqual(first.content.reference.revision, 1)
++        XCTAssertEqual(second.commit.operationID, secondID)
++        XCTAssertEqual(second.content.reference.revision, 2)
++        XCTAssertEqual(second.content.parentDigest, first.content.reference.payloadDigest)
++        XCTAssertEqual(try access.readContent(), second.content)
++        XCTAssertEqual(f.harness.editor.embeddedContentBinding?.staged[f.initial.reference.instanceID], second.commit)
++        let session = try XCTUnwrap(f.harness.editor.embeddedContentBinding?.mounts[f.initial.reference.instanceID]?.session)
++        XCTAssertEqual(session.content, second.content)
++        XCTAssertFalse(session.applyingRendererChange)
++        XCTAssertEqual(try String(contentsOf: f.url, encoding: .utf8), f.original)
++    }
++
++    func testOriginalAppKitEditRefusalDoesNotReturnPreparedCommitAsApplied() throws {
++        let f = try fixture()
++        try mount(f)
++        let access = try XCTUnwrap(f.accesses.first)
++        let originalDelegate = f.harness.textView.delegate
++        let refusingDelegate = RefusingTextDelegate()
++        f.harness.textView.delegate = refusingDelegate
++        defer { f.harness.textView.delegate = originalDelegate }
++        refused(access.stage(expected: f.initial.reference, payload: Data(#"{"value":2}"#.utf8),
++                             fallbackSummary: "two", operationID: UUID()), .readOnly)
++        XCTAssertEqual(refusingDelegate.refusals, 1)
++        XCTAssertEqual(f.harness.text, f.original)
++        XCTAssertTrue(f.harness.editor.embeddedContentBinding?.staged.isEmpty == true)
++        XCTAssertEqual(try access.readContent(), f.initial)
++        XCTAssertEqual(try String(contentsOf: f.url, encoding: .utf8), f.original)
++    }
++
++    func testInputFrontierStagesOnceAndOnlyOuterNativeFlushPersistsItsCommit() async throws {
++        let f = try fixture()
++        try mount(f)
++        let access = try XCTUnwrap(f.accesses.first)
++        let operation = UUID(), payload = Data(#"{"value":2,"unknown":["preserved"]}"#.utf8)
++        var staged: NotebookEmbeddedContentStagingResult?
++        f.pending = true
++        f.drain = { [weak f] in
++            guard let f else { throw FixtureError.missingOwner }
++            if f.pending {
++                XCTAssertTrue(f.harness.editor.embeddedContentBinding?.isFlushing == true)
++                staged = access.stage(expected: f.initial.reference, payload: payload,
++                                      fallbackSummary: "two", operationID: operation)
++                guard let staged, case .applied = staged else { throw FixtureError.notApplied }
++                f.pending = false
++            }
++        }
++        f.note.beginMove()
++        f.held = true
++        do {
++            try await f.harness.editor.flushEmbeddedContent()
++            XCTFail("A held native save cannot confirm the staged operation")
++        } catch {
++            XCTAssertEqual(error as? NotebookEmbeddedContentError, .notDurable)
++        }
++        let actual = try applied(try XCTUnwrap(staged))
++        XCTAssertEqual(f.drains, 1)
++        XCTAssertEqual(actual.commit.operationID, operation)
++        XCTAssertFalse(f.harness.editor.embeddedContentBinding?.isFlushing ?? true)
++        XCTAssertEqual(f.harness.editor.embeddedContentBinding?.staged[f.initial.reference.instanceID], actual.commit)
++        XCTAssertEqual(try String(contentsOf: f.url, encoding: .utf8), f.original)
++
++        f.note.endMove(to: nil)
++        f.held = false
++        try await f.harness.editor.flushEmbeddedContent()
++        XCTAssertEqual(f.drains, 2)
++        XCTAssertTrue(f.harness.editor.embeddedContentBinding?.staged.isEmpty == true)
++        let saved = try String(contentsOf: f.url, encoding: .utf8)
++        let savedContent = try XCTUnwrap(NotebookEmbeddedContentFormat.scan(saved).blocks.first?.content)
++        XCTAssertEqual(savedContent.reference, actual.commit.reference)
++        XCTAssertEqual(savedContent.operationID, actual.commit.operationID)
++        XCTAssertEqual(savedContent.payload, payload)
++        let replay = try applied(access.stage(expected: f.initial.reference, payload: payload,
++                                              fallbackSummary: "two", operationID: operation))
++        XCTAssertEqual(replay.commit, actual.commit)
++        XCTAssertTrue(f.harness.editor.embeddedContentBinding?.staged.isEmpty == true,
++                      "Replaying the current saved operation must not create another pending receipt")
++        XCTAssertEqual(try String(contentsOf: f.url, encoding: .utf8), saved)
++    }
++
++    func testFailedFactoryCannotRetainNativeStageAuthority() throws {
++        let f = try fixture()
++        XCTAssertThrowsError(try mount(f, failConstruction: true)) {
++            XCTAssertEqual($0 as? FixtureError, .refusedFactory)
++        }
++        let access = try XCTUnwrap(f.accesses.first)
++        XCTAssertThrowsError(try access.readContent())
++        refused(access.stage(expected: f.initial.reference, payload: Data("{}".utf8),
++                             fallbackSummary: "escaped factory", operationID: UUID()), .closed)
++        XCTAssertEqual(f.harness.text, f.original)
++        XCTAssertTrue(f.harness.editor.embeddedContentBinding?.staged.isEmpty == true)
++    }
++
++    func testWorkspaceFactoryBindsEachActualEditorWithTheSameNativeReference() throws {
++        let first = try fixture()
++        let second = Fixture(harness: EditorHarness(first.original), note: first.note, url: first.url,
++                             initial: first.initial, other: nil, original: first.original)
++        fixtures.append(second)
++        let workspace = Workspace()
++        var accesses: [NotebookEmbeddedContentAccess] = []
++        var failures: [any Error] = []
++        #if DEBUG
++        workspace.embeddedContentLifecycle.onFailure = { failures.append($0) }
++        #endif
++        workspace.installBoundEmbeddedContent(allowedAppIDs: ["notebook"]) { content, access in
++            XCTAssertEqual(content, first.initial)
++            accesses.append(access)
++            return NotebookEmbeddedContentPresentation(view: AnyView(EmptyView()),
++                commitPendingChanges: {}, replaceDocument: { _ in }, revoke: {})
++        }
++        // This is the original binding point used for main and separate native windows.
++        // Both editors deliberately show the very same note/reference, so IDs alone
++        // cannot distinguish the actual owner of the producer's write capability.
++        workspace.bindEmbeddedContent(first.note, editor: first.harness.editor)
++        workspace.bindEmbeddedContent(second.note, editor: second.harness.editor)
++        let id = first.initial.reference.instanceID
++        let firstBinding = try XCTUnwrap(first.harness.editor.embeddedContentBinding)
++        let secondBinding = try XCTUnwrap(second.harness.editor.embeddedContentBinding)
++        let firstSession = try XCTUnwrap(firstBinding.mounts[id]?.session)
++        let secondSession = try XCTUnwrap(secondBinding.mounts[id]?.session)
++        try first.harness.editor.activateEmbeddedContent(firstSession)
++        try second.harness.editor.activateEmbeddedContent(secondSession)
++        XCTAssertTrue(failures.isEmpty)
++        XCTAssertEqual(accesses.count, 2)
++        XCTAssertFalse(firstBinding === secondBinding)
++        XCTAssertFalse(firstSession === secondSession)
++        let firstAccess = try XCTUnwrap(accesses.first), secondAccess = try XCTUnwrap(accesses.last)
++        let firstID = UUID(), secondID = UUID()
++        let firstApplied = try applied(firstAccess.stage(expected: first.initial.reference,
++            payload: Data(#"{"window":"first"}"#.utf8), fallbackSummary: "first", operationID: firstID))
++        XCTAssertEqual(second.harness.text, second.original)
++        XCTAssertTrue(secondBinding.staged.isEmpty)
++        let secondApplied = try applied(secondAccess.stage(expected: second.initial.reference,
++            payload: Data(#"{"window":"second"}"#.utf8), fallbackSummary: "second", operationID: secondID))
++        XCTAssertEqual(firstBinding.staged[id], firstApplied.commit)
++        XCTAssertEqual(secondBinding.staged[id], secondApplied.commit)
++        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(first.harness.text).blocks.first?.content, firstApplied.content)
++        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(second.harness.text).blocks.first?.content, secondApplied.content)
++
++        first.harness.editor.retireEmbeddedContent()
++        refused(firstAccess.stage(expected: firstApplied.content.reference, payload: Data("{}".utf8),
++                                  fallbackSummary: "retired window", operationID: UUID()), .closed)
++        XCTAssertEqual(try secondAccess.readContent(), secondApplied.content)
++        XCTAssertEqual(secondBinding.staged[id], secondApplied.commit)
++        XCTAssertEqual(try String(contentsOf: first.url, encoding: .utf8), first.original,
++                       "Independent draft ownership is not a coordinated disk-write claim")
++    }
++
++    func testLegacyVoidCallbackPreservesNoOpAndUsesOriginalStaging() throws {
++        let f = try fixture()
++        var callback: NotebookEmbeddedContentChangeHandler?
++        var editedEvents = 0
++        f.harness.onTextChange = { _ in editedEvents += 1 }
++        try f.harness.editor.configureEmbeddedContent(document: f.note, allowedAppIDs: ["notebook"]) { _, changed in
++            callback = changed
++            return NotebookEmbeddedContentPresentation(view: AnyView(EmptyView()),
++                commitPendingChanges: {}, replaceDocument: { _ in }, revoke: {})
++        }
++        let session = try XCTUnwrap(f.harness.editor.embeddedContentBinding?.mounts[f.initial.reference.instanceID]?.session)
++        try f.harness.editor.activateEmbeddedContent(session)
++        let changed = try XCTUnwrap(callback)
++        try changed(f.initial.payload, f.initial.reference.fallbackSummary)
++        XCTAssertEqual(editedEvents, 0)
++        XCTAssertTrue(f.harness.editor.embeddedContentBinding?.staged.isEmpty == true)
++        let payload = Data(#"{"value":2}"#.utf8)
++        try changed(payload, "two")
++        XCTAssertEqual(editedEvents, 1)
++        let commit = try XCTUnwrap(f.harness.editor.embeddedContentBinding?.staged[f.initial.reference.instanceID])
++        XCTAssertNotNil(commit.operationID)
++        XCTAssertEqual(commit.reference, session.content.reference)
++        XCTAssertEqual(session.content.payload, payload)
++        XCTAssertEqual(try String(contentsOf: f.url, encoding: .utf8), f.original)
++    }
++
++    private enum FixtureError: Error, Equatable {
++        case missingOwner, refusedFactory, notApplied
++    }
++
++    @MainActor
++    private final class Fixture {
++        let harness: EditorHarness
++        let note: NoteDocument
++        let url: URL
++        let initial: NotebookEmbeddedContent
++        let other: NotebookEmbeddedContent?
++        let original: String
++        var accesses: [NotebookEmbeddedContentAccess] = []
++        var replacements: [Data] = []
++        var revocations = 0
++        var drains = 0
++        var pending = false
++        var held = false
++        var drain: @MainActor () async throws -> Void = {}
++
++        init(harness: EditorHarness, note: NoteDocument, url: URL, initial: NotebookEmbeddedContent,
++             other: NotebookEmbeddedContent?, original: String) {
++            self.harness = harness
++            self.note = note
++            self.url = url
++            self.initial = initial
++            self.other = other
++            self.original = original
++        }
++    }
++
++    @MainActor
++    private final class RefusingTextDelegate: NSObject, NSTextViewDelegate {
++        var refusals = 0
++
++        func textView(_ textView: NSTextView, shouldChangeTextIn affectedCharRange: NSRange,
++                      replacementString: String?) -> Bool {
++            refusals += 1
++            return false
++        }
++    }
++}
++#endif
