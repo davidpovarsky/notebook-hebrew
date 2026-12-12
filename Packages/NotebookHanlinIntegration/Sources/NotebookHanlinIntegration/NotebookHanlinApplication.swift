@@ -5,6 +5,10 @@ import Observation
 import SwiftUI
 #if canImport(AI_Hanlin)
 import AI_Hanlin
+#if canImport(UIKit)
+import HanlinMiniAppCore
+import HanlinMiniAppsUI
+#endif
 #endif
 
 /// The application's one retained original Hanlin context. Every Notebook
@@ -71,9 +75,87 @@ public final class NotebookHanlinApplication {
     public func workspaceExtension(torahHost: NotebookWorkspaceTorahHost) -> NotebookWorkspaceExtension {
         NotebookHanlinWorkspace.workspaceExtension(torahHost: torahHost)
             .decoratingRoot { [self] content, _ in
-                content.task { await activate() }
+                content.task { await activate(torahHost: torahHost) }
             }
     }
+
+    private func activate(torahHost: NotebookWorkspaceTorahHost) async {
+        #if canImport(AI_Hanlin)
+        guard let scopes else { return }
+        do { try scopes.bindTorahHost(torahHost) }
+        catch {
+            // A different root must not retarget a live source. Its services
+            // remain unavailable; an existing valid root is not retired here.
+            startupErrorDescription = error.localizedDescription
+            return
+        }
+        #endif
+        await activate()
+    }
+
+    #if canImport(AI_Hanlin) && canImport(UIKit)
+    /// Acquires the original configured services without creating a conversation
+    /// or borrowing a displayed AI Session. The native document owns a returned
+    /// mounted instance, including its original input drain and outer save.
+    /// Request fresh services for each acquisition. An issued value keeps the
+    /// SDK's registered-context checks; it is not rewritten to expire merely
+    /// because Notebook later retains a terminal context for recovery.
+    public func nativeMiniAppsServices() throws -> HanlinMiniAppsServices {
+        try requireNativeMiniAppsContext().miniAppsServices()
+    }
+
+    /// Uses the original library, transfer screen and live transfer lock. The
+    /// native host supplies its actual selection/insertion operation; the SDK
+    /// library retains that operation's busy state and error presentation.
+    public func nativeMiniAppsLibrary(
+        catalogFilter: @escaping @MainActor (HanlinMiniAppCatalogItem) -> Bool = { _ in true },
+        onSelect: @escaping @MainActor (HanlinMiniAppCatalogItem) async throws -> Void
+    ) throws -> AnyView {
+        let original = try requireNativeMiniAppsContext()
+        let services = try original.miniAppsServices()
+        // Presentation support only: this projects the same original catalog
+        // and forwards every operation to its unchanged original service.
+        let supported = HanlinMiniAppsServices(catalog: {
+            let items = try await services.catalog()
+            return items.filter { catalogFilter($0) }
+        }, launch: services.launch, packageManagement: services.packageManagement,
+           openInstance: services.openInstance)
+        return AnyView(HanlinMiniAppsLibrary(services: supported, onSelect: { [weak self, weak original] item in
+            guard let self, let original else {
+                throw NotebookHanlinProductionError.retiredApplication
+            }
+            guard catalogFilter(item) else {
+                throw NativeMiniAppsSelectionError.unsupportedItem
+            }
+            guard try self.requireNativeMiniAppsContext() === original else {
+                throw NotebookHanlinProductionError.retiredApplication
+            }
+            // The supplied native operation owns its source checks and any
+            // applied effect. A late UI check must not relabel that effect.
+            try await onSelect(item)
+        }))
+    }
+
+    private enum NativeMiniAppsSelectionError: LocalizedError, Sendable {
+        case unsupportedItem
+        nonisolated var errorDescription: String? {
+            String(localized: "This app cannot be inserted into the current note.", bundle: .module)
+        }
+    }
+
+    private func requireNativeMiniAppsContext() throws -> HanlinApplicationContext {
+        try Task.checkCancellation()
+        guard phase == .ready || phase == .starting || phase == .active,
+              let context, let scopes else {
+            throw NotebookHanlinProductionError.retiredApplication
+        }
+        // Original Context.init already installed this process configuration and
+        // registered this container. Native acquisition does not wait for an AI
+        // conversation, provider readiness, or the displayed-services callback.
+        try scopes.requireNativeApplication(context)
+        return context
+    }
+    #endif
 
     /// A transient window/sheet disappearance does not cancel the shared
     /// application preparation or retire another window's conversation.

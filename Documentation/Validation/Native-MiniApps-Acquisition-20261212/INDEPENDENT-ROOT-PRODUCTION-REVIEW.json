@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "at": "2026-12-12T12:49:25.721274+00:00",
+  "base": "04ff9b252d5102ab3c1ef347b150594d1cda548e",
+  "reviewedProductionDiffSHA256": "fbba7ebabe2198d99d2ddaabed4a3b402fa1c8ac9e3072b169c440cbb3fda312",
+  "sourceReview": "SOURCE_CLEAR",
+  "compiler": "NOT_RUN",
+  "native": "NOT_RUN",
+  "sourceFiles": {
+    "Packages/NotebookHanlinIntegration/Package.swift": {
+      "sha256": "a47261078127d9dac7aab8679906d68b5776eca2240fd39450ace42a399e81c8",
+      "bytes": 6148
+    },
+    "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift": {
+      "sha256": "2fbb2e48cb6e79b84c2c1b7e076a72581b06237aaa9fb691def145139dd76721",
+      "bytes": 10550
+    },
+    "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift": {
+      "sha256": "8e8e915d880d98b40af34f96b5cadc1bee1500898cfaf2dcbe21822e0dfa299e",
+      "bytes": 11967
+    },
+    "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/he.lproj/Localizable.strings": {
+      "sha256": "c0bf0ce8974106cb7ef1c16b3e07711c1dc9794c812258c4b5df344118d7ec7e",
+      "bytes": 1677,
+      "newKeyLine": [
+        "\"This app cannot be inserted into the current note.\" = \"לא ניתן להוסיף את היישומון הזה לפתק הנוכחי.\";"
+      ]
+    },
+    "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/en.lproj/Localizable.strings": {
+      "sha256": "d6b11244f0e2dcdc2cfb084e796daf6bd7c46658bf1fb822149e96bcd9764691",
+      "bytes": 1385,
+      "newKeyLine": [
+        "\"This app cannot be inserted into the current note.\" = \"This app cannot be inserted into the current note.\";"
+      ]
+    }
+  },
+  "observations": [
+    "Public methods acquire from the same retained original Application Context and require existing Application/Scopes identity; no fabricated conversation or Session.",
+    "Fresh acquisition accepts ready/starting/active only. Issued services keep original SDK Context checks; documentation does not claim retroactive expiry on Notebook terminal phase.",
+    "Catalog filter is presentation support only, defaults to all, and forwards the original launch/packageManagement/openInstance closures unchanged.",
+    "Selection checks current predicate and exact original Application context immediately before invoking the native operation. No post-await check relabels an applied native effect.",
+    "Root host must revalidate native note/selection before insertion and actual native access around instance acquisition; filter is no authority grant.",
+    "Original configured Library/transfer screen/live busy lock retained; no new runtime, registry, writer or store.",
+    "Original dependency products selected only for the Application iOS cut; installed product receipts fail explicitly if MiniApp Core/UI missing. No silent full SDK repin.",
+    "New unsupported-selection key is present in original English/Hebrew resources."
+  ]
+}

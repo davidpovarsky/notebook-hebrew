@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "scope": "Bounded Notebook consumer compatibility review of the material C1-to-C2 TextStudio correction and its exact native-adopter handoff. This is not a second producer peer review or CI/native acceptance.",
+  "reviewer": "/root/inspector_ai_recovery",
+  "disposition": "SOURCE_COMPATIBLE_NO_NOTEBOOK_CHANGE",
+  "sourceCapsule": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "261522ff3dfb334c917e39652e9b2ffe6bc5a5eb",
+    "bytes": 265455,
+    "sha256": "bfa204e6bd605ca91757b2fae7bde10461e44b7fef7cf81423a2f6ee8e264b18",
+    "status": "CANDIDATE02_FROZEN_AUTHORED_NOT_RUN",
+    "verifiedArtifactCount": 22,
+    "verifiedAggregateBytes": 246730
+  },
+  "correction": {
+    "path": "candidate/C1-TO-C2.patch",
+    "sha256": "4333359e2a1bc9f03eb39dc43c317a305b80adf4821a3f652d50a16fc96b80d0"
+  },
+  "nativeAdopterHandoff": {
+    "path": "interface/NATIVE-ADOPTER-HANDOFF.json",
+    "sha256": "e987449dd242d69d1bf9ce5c3ed7a815de42d4469107eb53af275359d1497641",
+    "bytes": 14213,
+    "historicalStatusRetained": "SOURCE_INTERFACE_READY_CANDIDATE01_INPUT_CORRECTION_PENDING"
+  },
+  "coherentFoundation": {
+    "commit": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+    "gitBlob": "2b8ace62bab048adeb72c1ae59df973ff0476750",
+    "sha256": "efb167a14c62fc07d59b3cd962fd862f7c0ff794255607ae942cf83e924b1c2a",
+    "bytes": 18183,
+    "comparison": "GitHub exact immutable source equals the complete previously authenticated C1 foundation bytes. This is not a whole-foundation or CI review."
+  },
+  "currentNotebook": {
+    "base": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+    "publishedAdapterLeafReportedByEditor": "47ca4ae37954901b3533c99eebbb6c2eeefb1377",
+    "adapterSHA256": "08c69b40246e71e0f989e7c5e64358d51006c2ce099108e4b6d548efcb03a3bf",
+    "packageSHA256": "ac4c9a5ce8e072879348607a98a51e0fb732ab50f655ae0d52783497181f2ac6",
+    "priorProductionReviewSHA256": "7ecd0866c4676857f05ed7018103a0def611b0437f6dc3900bc7744b0105213a"
+  },
+  "materialSource": [
+    {
+      "name": "TextStudioMiniApp.swift",
+      "c1SHA256": "976ee9850a13ab2d6addacdb51118246493af13941835bd9fe537a7c47ca08d8",
+      "c1GitBlob": "32de2d5a45d7cd3fd314f758d7c01136ab23807d",
+      "c1Bytes": 9191,
+      "c2SHA256": "976ee9850a13ab2d6addacdb51118246493af13941835bd9fe537a7c47ca08d8",
+      "c2Bytes": 9191,
+      "unchanged": true
+    },
+    {
+      "name": "NativeAppTextStudioStore.swift",
+      "c1SHA256": "1af1e2bc82dbc4e2f2142099648edfc88fd020cca1d46370bbc9c29789507f87",
+      "c1GitBlob": "a2627c4dd9769559d3645e3648814551032cd89c",
+      "c1Bytes": 22232,
+      "c2SHA256": "31b3b0594ce960c1eb19baedbbdb624f0b98e6bda6f5accf1ab60bab134a8bbd",
+      "c2Bytes": 24040,
+      "unchanged": false
+    },
+    {
+      "name": "NativeAppTextStudioViews.swift",
+      "c1SHA256": "897a5b1f40b05fbdf29cd3b334bdc2cc69aff2e5234800206586e66596cdc874",
+      "c1GitBlob": "c62a65016d1b1d378cb3bc4757074a25022fe650",
+      "c1Bytes": 34553,
+      "c2SHA256": "2da19ff3ff53e09a092294533b9cb811a7cf96be47cb34adfe9c28458bbb04f4",
+      "c2Bytes": 36736,
+      "unchanged": false
+    }
+  ],
+  "exactInterfaceChecks": {
+    "providerFileUnchanged": true,
+    "payloadAPIC1AndC2Exact": true,
+    "providerPublicAPIExact": true,
+    "coherentCoreAccessAPIExact": true,
+    "coherentCoreEntireFileEqualsReviewedFoundation": true
+  },
+  "findings": [
+    "TextStudioMiniApp.swift and its public makeInstancePresentation body are byte-identical to C1. The public initialState/validate payload API is exact in C1 and C2; schema/version/app ID/max size are unchanged. The published Core instance access/context/outcome contract is also byte-identical to the reviewed foundation.",
+    "C2 changes only original producer input coordination plus its regression fixture. performInputAction first completes actual native input, captures the finished draft A, performs the programmatic action producing B, then synchronizes the existing native endpoint from A to B before returning.",
+    "The UIKit/AppKit endpoint synchronization requires the same admitted input epoch, no active marked text or first responder, actual native text equal to the captured prior value, and the original store equal to the replacement. It rechecks native/store admission after setting the text. No SwiftUI render, sleep or Notebook callback is required.",
+    "If synchronization fails, the original instance session records the error, retains the selected local draft, requires recovery and closes editing. A subsequent commit cannot read stale native A over B or enter the native CAS while recovery is required. Existing native outcome retention is unchanged.",
+    "Notebook must continue forwarding the same mounted instance's original commitPendingChanges into its existing outer native flush. The adapter's stage-only CAS, complete reference, operation UUID and unconfirmed durability semantics do not change.",
+    "No Notebook adapter/Package/fixture migration is required by these C2 API changes. The existing adapter does not depend on the internal endpoint or bindInstanceInputFinisher symbols changed in C2.",
+    "The handoff's historical a602 non-Codable commit warning and old format/export gaps were not treated as current source facts: current731a has the actual Codable native commit, explicit textStudioState/app-ID admission and original Markdown-fragment export reviewed in7ecd. C2 introduces no new obligation there.",
+    "The synchronous native factory versus asynchronous original openInstance ownership remains the root mount/drain integration obligation. C2 does not add an Application/session connected-service accessor or authorize a new provider/runtime.",
+    "The two new producer regression methods target programmatic input followed immediately by drain without a render, and failure recovery. Their authored presence is not a native pass, and the eight separate Notebook adapter fixtures do not substitute for those producer/input cases."
+  ],
+  "constraints": {
+    "consumerFilesEdited": 0,
+    "macActions": 0,
+    "ciDispatches": 0,
+    "ciWatches": 0,
+    "compiler": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "remaining": [
+    "Actual original M C2 publication/composition into the coherent SDK.",
+    "Original producer-owned CI/native qualification, including the new programmatic-input behavior.",
+    "Root's genuine connected-service accessor and same-instance lifecycle integration.",
+    "Actual Notebook native acceptance on the coherent source vector."
+  ],
+  "reviewedAtUTC": "2026-12-12T11:27:47.815318+00:00"
+}

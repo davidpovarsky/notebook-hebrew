@@ -1,0 +1,64 @@
+--- candidate01/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift
++++ candidate02/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift
+@@ -108,19 +108,39 @@
+     /// native host supplies its actual selection/insertion operation; the SDK
+     /// library retains that operation's busy state and error presentation.
+     public func nativeMiniAppsLibrary(
++        catalogFilter: @escaping @MainActor (HanlinMiniAppCatalogItem) -> Bool = { _ in true },
+         onSelect: @escaping @MainActor (HanlinMiniAppCatalogItem) async throws -> Void
+     ) throws -> AnyView {
+         let original = try requireNativeMiniAppsContext()
+         let services = try original.miniAppsServices()
+-        return AnyView(HanlinMiniAppsLibrary(services: services, onSelect: { [weak self, weak original] item in
+-            guard let self, let original,
+-                  try self.requireNativeMiniAppsContext() === original else {
++        // Presentation support only: this projects the same original catalog
++        // and forwards every operation to its unchanged original service.
++        let supported = HanlinMiniAppsServices(catalog: {
++            let items = try await services.catalog()
++            return items.filter { catalogFilter($0) }
++        }, launch: services.launch, packageManagement: services.packageManagement,
++           openInstance: services.openInstance)
++        return AnyView(HanlinMiniAppsLibrary(services: supported, onSelect: { [weak self, weak original] item in
++            guard let self, let original else {
++                throw NotebookHanlinProductionError.retiredApplication
++            }
++            guard catalogFilter(item) else {
++                throw NativeMiniAppsSelectionError.unsupportedItem
++            }
++            guard try self.requireNativeMiniAppsContext() === original else {
+                 throw NotebookHanlinProductionError.retiredApplication
+             }
+             // The supplied native operation owns its source checks and any
+             // applied effect. A late UI check must not relabel that effect.
+             try await onSelect(item)
+         }))
++    }
++
++    private enum NativeMiniAppsSelectionError: LocalizedError, Sendable {
++        case unsupportedItem
++        nonisolated var errorDescription: String? {
++            String(localized: "This app cannot be inserted into the current note.", bundle: .module)
++        }
+     }
+ 
+     private func requireNativeMiniAppsContext() throws -> HanlinApplicationContext {
+--- candidate01/Documentation/Validation/Native-MiniApps-Acquisition-20261212/README.md
++++ candidate02/Documentation/Validation/Native-MiniApps-Acquisition-20261212/README.md
+@@ -10,6 +10,7 @@
+ public func nativeMiniAppsServices() throws -> HanlinMiniAppsServices
+ 
+ public func nativeMiniAppsLibrary(
++    catalogFilter: @escaping @MainActor (HanlinMiniAppCatalogItem) -> Bool = { _ in true },
+     onSelect: @escaping @MainActor (HanlinMiniAppCatalogItem) async throws -> Void
+ ) throws -> AnyView
+ ```
+@@ -18,7 +19,7 @@
+ 
+ The SDK still creates its own original MiniApps session through its configured producer. Notebook does not create another runtime, registry, store, credential scope or service implementation.
+ 
+-The library is the original `HanlinMiniAppsLibrary(services:onSelect:)`, including its real transfer screen, transfer lock, selection busy state and errors. Notebook supplies only the existing Application admission check and the caller's native selection operation. Host and NotebookApp composition belongs to Root's separate leaf.
++The library is the original `HanlinMiniAppsLibrary(services:onSelect:)`, including its real transfer screen, transfer lock, selection busy state and errors. Notebook supplies the existing Application admission check, an optional presentation-support filter, and the caller's native selection operation. The default filter keeps all original catalog items; the native document host supplies its exact supported app/runtime predicate. This projects the SAME services catalog and forwards original launch, package management and openInstance closures unchanged. The predicate is checked again when selection enters, before current Application admission is revalidated; it grants no authority. Host and NotebookApp composition belongs to Root's separate leaf.
+ 
+ ## Exact lifetime boundary
+ 
