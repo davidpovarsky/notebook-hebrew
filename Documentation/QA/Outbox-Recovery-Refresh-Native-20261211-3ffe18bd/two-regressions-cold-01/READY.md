@@ -9,3 +9,6 @@ This is a distinct cold scratch, required absent at entry.2GiB NEW and1.5GiB att
 The existing same-source manifest verifies before resolution, after resolution and after tests. The real four-pin workspace/clean checkout revisions are captured before/after tests. Original operation lock plus real managed workspace/package locks are held. No Package.resolved change, dependency upgrade, synthetic Git history, live Notes/claim/defaults/Shortcut interaction or automatic successor is allowed. Tests create only their existing isolated temporary fixtures.
 
 ENTRY and PHYSICAL templates retain the already accepted fresh host/capacity/ownership/source/absence admission and two-observation external closure pattern. Source-stage and native actual receipts are distinct. Native controls may be dispatched only after a fresh root grant; the prepared plan is not an allocation. All native tests remain NOT_RUN.
+
+
+Actual execution is now recorded separately in ACTUAL-TWO-REGRESSIONS.md and actual/native:2PASS/0FAIL/0SKIP with full physical return. The prepared plan/proof above remain their original pre-entry records.

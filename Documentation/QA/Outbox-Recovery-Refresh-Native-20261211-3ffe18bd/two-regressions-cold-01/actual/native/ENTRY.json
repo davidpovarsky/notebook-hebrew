@@ -1,0 +1,107 @@
+{
+  "at": "2026-12-12T00:40:18.431999+00:00",
+  "outerPID": 75744,
+  "outerPGID": 75743,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "absoluteDeadlineUTC": "2026-12-12T00:54:38.431999+00:00",
+  "bootstrap": "Aqua",
+  "uid": 501,
+  "freeBytes": 8143200256,
+  "requiredDiskBytes": 7012876288,
+  "memory": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 49%\n",
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 5087.81M  free = 544.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-12T00:40:18.491060+00:00",
+    "available": true,
+    "freePercent": 49,
+    "pressure": 1,
+    "swapUsedMiB": 5087.81,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "requiredRAMBytes": 5100273664,
+  "heavyRows": [],
+  "currentTargetReferences": [],
+  "matchingLeases": [],
+  "knownForeignScopes": [
+    {
+      "owner": "PRO01 UIKit bounded qualification",
+      "controllerPID": 75107,
+      "RAMBytes": 268435456,
+      "futureNEWBytes": 33554432,
+      "requiresAuthenticFullBeforeReturn": true
+    },
+    {
+      "owner": "ordinary shared allowance",
+      "RAMBytes": 536870912,
+      "futureNEWBytes": 536870912
+    }
+  ],
+  "authenticatedReturnedScopes": [
+    {
+      "owner": "native_quality source completion",
+      "physicalSHA256": "bfb8bc09767349941420f130b2e3d0dd4de6f9a5fe4711637356ed1f1752233c"
+    },
+    {
+      "owner": "root current peer reconciliation",
+      "reference": "msg-aebd7b4c2f2442f7b60d11e37c8b3776",
+      "coordinationReference": "msg-bab690cbc4a8483d81397d353c85eadf"
+    }
+  ],
+  "guardCommands": [
+    {
+      "pid": 75745,
+      "pgid": 75745,
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/bin/launchctl",
+        "managername"
+      ],
+      "exitCode": 0
+    },
+    {
+      "pid": 75747,
+      "pgid": 75747,
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/id",
+        "-u"
+      ],
+      "exitCode": 0
+    },
+    {
+      "pid": 75751,
+      "pgid": 75751,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exitCode": 0
+    },
+    {
+      "pid": 75752,
+      "pgid": 75752,
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,rss=,comm=,args="
+      ],
+      "exitCode": 0
+    }
+  ],
+  "filesWritten": 0
+}
