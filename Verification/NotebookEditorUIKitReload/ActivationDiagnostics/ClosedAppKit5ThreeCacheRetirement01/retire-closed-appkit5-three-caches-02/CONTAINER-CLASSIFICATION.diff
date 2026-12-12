@@ -1,0 +1,55 @@
+--- preserved-no-mutation01
++++ typed-object-container02
+@@ -2,7 +2,7 @@
+ R=pathlib.Path('/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6')
+ A=R/'same-document-reload5-01'
+ Q=R/'closed-appkit5-compiler-cache-qualification-02'
+-E=R/'retire-closed-appkit5-three-caches-01'
++E=R/'retire-closed-appkit5-three-caches-02'
+ D=pathlib.Path('/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33')
+ assert os.getuid()==501 and not E.exists()
+ if os.getsid(0)!=os.getpid():os.setsid()
+@@ -28,6 +28,7 @@
+ def digest(p):return sha(p)
+ try:
+  assert sha(pathlib.Path('/Users/m1/builds/notebook-authoring-e56-5d1c1ec6/retire-archived-producer20-out-01/PHYSICAL-CLOSURE.json'))=='4d0c085b03c0ea9d9ce0454c6bee025767b75593e338073327cf91e6ac9704a4'
++ assert sha(R/'retire-closed-appkit5-three-caches-01/PHYSICAL-CLOSURE.json')=='4e597af1782f8ff0adc37c0c268c2915c30884aadb901ae585564e6f9edbd3c1'
+  assert sha(Q/'PHYSICAL-CLOSURE.json')=='c635614dc3add240979fa81dc8ebe4ff1b9e388366878331c530597a201e9cd8'
+  assert sha(Q/'RESULT.json')=='d5fd7f3e048e2f328d9af5066db4f8054040c27422b5db9adba4f624b2523abd'
+  assert sha(Q/'PROTECTED-DERIVED-MANIFEST.json')=='bef4eb871a4b9e0154b4cd2a357c8200c2d63bd5819b56f53e6e5434234ae7c5'
+@@ -82,7 +83,7 @@
+   return paths
+  verify_rows(baseline_rows)
+  assert current_paths()=={x['path']for x in baseline_rows},'Complete original derived membership changed'
+- candidates=[];formats=collections.Counter()
++ candidates=[];formats=collections.Counter();object_containers=[]
+  for rel in candidate_rels:
+   p=D/rel;assert p.is_dir() and not p.is_symlink() and p.resolve()==p
+   st=p.stat();assert st.st_uid==501 and st.st_gid==20
+@@ -97,13 +98,24 @@
+     assert magic==expected,('Not original index record/unit',row['path'],magic.hex())
+     formats[expected.decode()]+=1
+    elif f.suffix=='.pcm':
+-    assert magic==b'CPCH',('Not compiled Clang module',row['path'],magic.hex())
+-    formats['CPCH']+=1
++    if magic==b'CPCH':formats['CPCH']+=1
++    else:
++     assert magic==bytes.fromhex('cffaedfe'),('Unsupported compiled module container',row['path'],magic.hex())
++     object_containers.append(str(f))
+    else:
+     assert f.suffix in('.modulevalidation','.timestamp'),('Unexpected cache file',row['path'])
+     formats['module-cache-marker']+=1
+   v=run(['/usr/bin/du','-sk',str(p)],5);assert v.returncode==0,v.stderr
+   candidates.append({'path':str(p),'relative':rel,'inode':st.st_ino,'UID':st.st_uid,'GID':st.st_gid,'mode':stat.S_IMODE(st.st_mode),'files':len(rows),'logicalBytes':sum(x['bytes']for x in rows),'duBytes':int(v.stdout.split()[0])*1024,'classification':'Public compiler-generated PCH modules or index records/units; actual per-file magic checked'})
++ if object_containers:
++  v=run(['/usr/bin/otool','-l']+object_containers,8);assert v.returncode==0,v.stderr
++  (E/'MACHO-PCH-SECTIONS.log').write_text(v.stdout)
++  for index,path in enumerate(object_containers):
++   marker=path+':';assert v.stdout.count(marker)==1,('Missing exact otool object record',path)
++   section=v.stdout.split(marker,1)[1]
++   if index+1<len(object_containers):section=section.split(object_containers[index+1]+':',1)[0]
++   assert re.search(r'^\s*sectname\s+__clangast\s*$',section,re.MULTILINE),('No compiler AST section',path)
++  formats['MachO_with___clangast']=len(object_containers)
+  protected=[x for x in baseline_rows if not selected(x['path'])]
+  assert len(protected)+sum(x['files']for x in candidates)==14565
+  assert any(x['path'].startswith('out/Products/')and'.xctest/'in x['path']for x in protected)

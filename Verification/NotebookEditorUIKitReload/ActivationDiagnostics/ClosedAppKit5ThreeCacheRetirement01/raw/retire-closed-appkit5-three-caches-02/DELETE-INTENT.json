@@ -1,0 +1,107 @@
+{
+  "at": "2026-12-12T00:39:50.135130+00:00",
+  "status": "FAILED",
+  "controllerPID": 75594,
+  "privatePG": 75594,
+  "ownRAMGiB": 0.25,
+  "ownNEWBytes": 33554432,
+  "workSeconds": 45,
+  "wholeSeconds": 60,
+  "deletionInvoked": false,
+  "pathsChanged": [],
+  "retiredPaths": [],
+  "compilerInvoked": false,
+  "GUIUsed": false,
+  "normalLocks": [
+    "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/.workspace.lock",
+    "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/same-document-reload5-01/.run.lock",
+    "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/.lock"
+  ],
+  "admission": {
+    "freeDiskBytes": 7699599360,
+    "availableRAMBytes": 8418135900,
+    "pressure": 1,
+    "joinedP2ColdUpperBoundRAMGiB": 1.5,
+    "joinedP2ColdUpperBoundNEWGiB": 2,
+    "peerUpperBoundIsNotClaimedActualEntry": true,
+    "ownRAMGiB": 0.25,
+    "ownNEWBytes": 33554432,
+    "OSDiskGiB": 4,
+    "OSRAMGiB": 2.5,
+    "ordinaryGiB": 0.5,
+    "peerEvidence": "Producer20 archive/restore/retirement FULL4d0c returned; own original read02 FULLc635 returned. P2 direct db100 and root4389 choose cold separate two-test route1.5RAM/2NEW and release any fadb compiled-cache claim; that entire prospective upper bound is joined without claiming entry. P2 metadata FULLbfb8 at00:30:47. Original normal EX locks refuse any actual shared-reader conflict; P2 tests retain release priority."
+  },
+  "candidateRows": [
+    {
+      "path": "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/out/ModuleCache.noindex",
+      "relative": "out/ModuleCache.noindex",
+      "inode": 145301277,
+      "UID": 501,
+      "GID": 20,
+      "mode": 493,
+      "files": 1156,
+      "logicalBytes": 109542908,
+      "duBytes": 111915008,
+      "classification": "Public compiler-generated PCH modules or index records/units; actual per-file magic checked"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/out/SDKExplicitPrecompiledModules",
+      "relative": "out/SDKExplicitPrecompiledModules",
+      "inode": 145293963,
+      "UID": 501,
+      "GID": 20,
+      "mode": 493,
+      "files": 285,
+      "logicalBytes": 277028328,
+      "duBytes": 277602304,
+      "classification": "Public compiler-generated PCH modules or index records/units; actual per-file magic checked"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/out/v5",
+      "relative": "out/v5",
+      "inode": 145294110,
+      "UID": 501,
+      "GID": 20,
+      "mode": 488,
+      "files": 5784,
+      "logicalBytes": 66924812,
+      "duBytes": 80236544,
+      "classification": "Public compiler-generated PCH modules or index records/units; actual per-file magic checked"
+    }
+  ],
+  "formatsVerified": {
+    "CPCH": 1154,
+    "module-cache-marker": 3,
+    "IDXR": 4486,
+    "IDXU": 1298,
+    "MachO_with___clangast": 284
+  },
+  "retainedManifestSHA256": "b6f6ee67a2e4b464be10f457bec10c1f7711001337e3e2814d068b94869079d5",
+  "retainedEntryCount": 7340,
+  "acceptedRawManifestSHA256": "fc72af131952ac3ce0a36718c9f5890e041519c65857cc3eb18ded1a1d6bc159",
+  "holders": [
+    {
+      "path": "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/out/ModuleCache.noindex",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "noOpenHandles": true
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/out/SDKExplicitPrecompiledModules",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "noOpenHandles": true
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/out/v5",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "noOpenHandles": true
+    }
+  ],
+  "allOriginalSourceAndNativePayloadsPreserved": false,
+  "freeBeforeBytes": 7695368192
+}

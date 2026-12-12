@@ -1,0 +1,10 @@
+--- actual-read02-reader
++++ two-closed-retirement-phases
+@@ -1,6 +1,6 @@
+ import pathlib,json,hashlib,tarfile,io,sys,stat,os,fcntl,datetime
+ R=pathlib.Path('/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6')
+-pins={'closed-appkit5-compiler-cache-qualification-01':'338c398e29024774468bde9b4f0f9a70206122173e8daf08011a42072daf8da4','closed-appkit5-compiler-cache-qualification-02':'c635614dc3add240979fa81dc8ebe4ff1b9e388366878331c530597a201e9cd8'}
++pins={'retire-closed-appkit5-three-caches-01':'4e597af1782f8ff0adc37c0c268c2915c30884aadb901ae585564e6f9edbd3c1','retire-closed-appkit5-three-caches-02':'3878e8303a27cef010ca6337d37ebfa517baa15a955416e957442a33660559f1'}
+ h=lambda b:hashlib.sha256(b).hexdigest()
+ f=(R/'.workspace.lock').open('r+');fcntl.flock(f,fcntl.LOCK_SH|fcntl.LOCK_NB)
+ try:
