@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "preparedOnly": true,
+  "directProvider": true,
+  "GCPWrites": false,
+  "sourceReviewPending": true,
+  "rootAuthority": "ROOT-MAC1-COLD-PACKS-20261212T1243Z",
+  "changedScope": "Direct existing Mac1 complete pack sources; no GCP payload staging or received copy",
+  "newFiles": {
+    "WORKER.py": {
+      "bytes": 8983,
+      "sha256": "ebfcbd9f5b7579aea569f3e56e7e0ca26b9e26aac5f7ae38c69b101f3902501e"
+    },
+    "PHYSICAL.py": {
+      "bytes": 5584,
+      "sha256": "719955860ec868b01e7a4024caf830101ada370e195b65cb16d55dbc00fb5b31"
+    },
+    "DIRECT-SUPERVISOR.template.py": {
+      "bytes": 9390,
+      "sha256": "9aeb0844e2d44505e8d514f9edea40d00708db9161382497facfc35d50892457"
+    },
+    "PLAN.json": {
+      "bytes": 2109,
+      "sha256": "f1d0e69d1e2bab1afb414cca15c972995f501273e41a70165a8201e9905e042d"
+    }
+  },
+  "authenticatedOriginals": {
+    "archiveHelper": {
+      "path": "/Users/m1/.local/bin/archive-object.py",
+      "bytes": 5010,
+      "sha256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+      "method": "One complete Sentinel read-only file API result",
+      "truncated": false,
+      "lines": 86,
+      "modifiedAt": "2026-11-30T13:47:15+0000"
+    },
+    "ownershipCore": {
+      "path": "/Users/m1/builds/notebook-torah-final-010da439/native-workspace14-b0f404c/run_workspace14.py",
+      "sha256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+      "GitCommit": "b370c463eb3e424cd36b9b6272073e73033f49ea",
+      "GitPath": "Documentation/QA/Outbox-Recovery-Refresh-Native-20261211-3ffe18bd/completed-output-inventory-01/archive-closed-intermediates-01/original/run_workspace14.py",
+      "method": "Imported unchanged, not rewritten or relabelled as new code",
+      "usedFunctions": [
+        "process_identity",
+        "same_process",
+        "group_exists",
+        "run_owned"
+      ]
+    },
+    "originalPhysicalPattern": {
+      "commit": "b370c463eb3e424cd36b9b6272073e73033f49ea",
+      "path": "Documentation/QA/Outbox-Recovery-Refresh-Native-20261211-3ffe18bd/completed-output-inventory-01/archive-closed-intermediates-01/remaining-phases-01/execution-02/PHYSICAL-CLOSURE.py",
+      "sha256": "d1a607de02604abb693fe4bdb92cca0a679ed67ffc1d0acecc439f855f3ffb5e"
+    },
+    "originalRootAquaEntry": {
+      "commit": "b370c463eb3e424cd36b9b6272073e73033f49ea",
+      "path": "Documentation/QA/Outbox-Recovery-Refresh-Native-20261211-3ffe18bd/completed-output-inventory-01/archive-closed-intermediates-01/remaining-phases-01/execution-02/ENTRY.template.py",
+      "sha256": "ae28e892adbf0e1a756106531d398a0022e515df54259f34205f5c9e2a7bf1e8"
+    },
+    "originalArchiveCommands": {
+      "path": "/mnt/development/projects/evidence/notebook-sdk-embedded-reload-5d1c1ec6/closed-appkit5-out-archive-01-control/continuation-02/TRANSFER-CONTROL.py",
+      "sha256": "d0e104f04880a23c74a6f16af3d5b4496a95d1522949bccbef0abbe29895c572"
+    },
+    "persistedPhysicalCaller": {
+      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/execution-control-01/RUN-FILE-STAGE.prepared.py",
+      "sha256": "8481383f4169c67aabd9e2fea8b14ee1a23075e122e51e3a5750418cfcf0e28a",
+      "reuse": "automatic terminal-to-independent-physical sequencing, not an invented SSH transport"
+    }
+  },
+  "retainedOldReceiptsUnmodified": true,
+  "originalDimensions": {
+    "wholeSeconds": 240,
+    "workSeconds": 210,
+    "closureSeconds": 30,
+    "RAMBytes": 536870912,
+    "NEWBytes": 67108864
+  },
+  "directMacSourceFacts": "Only historical paths and expected complete-container hashes/lengths are bound. Current identity must be observed inside the authorized phase.",
+  "footprint": {
+    "logicalExpectedRestores": 25141967,
+    "helperOneInodeRestore": true,
+    "PUTReadbackStreamed": true,
+    "perRestoreFileCeiling": 16777216,
+    "maxTwoRestoreFileCeilings": 33554432,
+    "controlledMetadataCeiling": 1048576,
+    "totalConservativeLogicalCeiling": 34603008,
+    "NEWBytes": 67108864,
+    "actualAllocatedFootprintMustStillBeChecked": true,
+    "hardlinkedTemporaryAndFinalNamesCountOnce": true
+  },
+  "sourceAndRuntimeDistinction": {
+    "sourceReadback": [
+      {
+        "name": "WORKER.py",
+        "bytes": 8983,
+        "sha256": "ebfcbd9f5b7579aea569f3e56e7e0ca26b9e26aac5f7ae38c69b101f3902501e",
+        "gitBlob": "558ff8ff545fbdd90a6ca873ca9ecb99b0da7c3f",
+        "exact": true
+      },
+      {
+        "name": "PHYSICAL.py",
+        "bytes": 5584,
+        "sha256": "719955860ec868b01e7a4024caf830101ada370e195b65cb16d55dbc00fb5b31",
+        "gitBlob": "19cbf14c9ef928f4f4565ad329d6bbca7ea58e9c",
+        "exact": true
+      },
+      {
+        "name": "DIRECT-SUPERVISOR.template.py",
+        "bytes": 9390,
+        "sha256": "9aeb0844e2d44505e8d514f9edea40d00708db9161382497facfc35d50892457",
+        "gitBlob": "529c203c70059da845e3b6104f231c6b56271eac",
+        "exact": true
+      },
+      {
+        "name": "PLAN.json",
+        "bytes": 2109,
+        "sha256": "f1d0e69d1e2bab1afb414cca15c972995f501273e41a70165a8201e9905e042d",
+        "gitBlob": "ed835c75b479edf422220ba5307ae8393031ca23",
+        "exact": true
+      },
+      {
+        "name": "README.md",
+        "bytes": 3370,
+        "sha256": "ed64db59a2d2540f00214be79495bc92177759acbe0d7d989dd8fc43413d66ee",
+        "gitBlob": "af415c4e10c5b0722bf90eda1badda79a1d8997b",
+        "exact": true
+      }
+    ],
+    "syntaxOrExecutionTestsRun": false,
+    "localExecutionToolUnavailable": true,
+    "noMacRuntimeEntry": true,
+    "noHelperStatusPUTGETCalled": true
+  },
+  "freshGrantPlaceholderFields": [
+    "createdAt",
+    "startByUTC",
+    "absoluteDeadlineUTC",
+    "rootAllocationConfirmed",
+    "peerJoinReference",
+    "peerAdditionalDiskBytes",
+    "peerAdditionalRAMBytes",
+    "sourceReviewReference"
+  ],
+  "downstreamDeletion": "NOT AUTHORIZED; requires actual durable complete object proof, full physical/provider closure, GitHub byte readback and separate Root instruction."
+}
