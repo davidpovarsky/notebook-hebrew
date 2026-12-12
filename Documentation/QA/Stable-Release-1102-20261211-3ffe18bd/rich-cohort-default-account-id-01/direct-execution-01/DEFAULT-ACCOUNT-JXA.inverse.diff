@@ -1,0 +1,72 @@
+--- default-account-id.js
++++ f09/permission-preflight.js
+@@ -1,15 +1,11 @@
+-// One default-account opaque-ID read after a fresh no-prompt permission check.
+-// The sole Notes getter is PID-addressed; no launch/activate, enumeration, or write.
++// Read-only permission query inside the same /usr/bin/osascript executable.
++// No Application object, Apple-event dispatch, launch, activation, or TCC mutation.
+ function run(argv) {
+     var out = {
+-        schema: "NotebookNotesDefaultAccountID.v1",
++        schema: "NotebookNotesPermissionPreflight.v1",
+         outcome: "BLOCKED_UNKNOWN", permissionGrantedAtCheck: false,
+-        rawOSStatus: null, nativePermissionCallAttempts: 0, permissionCheckReturned: false,
+-        notesReadCommandAttempts: 0, notesReadCommandReturned: false,
+-        notesLowLevelAppleEventCount: null, notesWrites: 0, askUserIfNeeded: false,
+-        defaultAccountID: null, defaultAccountIDReadCompleted: false,
+-        readCommand: "defaultAccount.id()", beforeRead: null, afterRead: null,
+-        expectedTarget: {"pid":80400,"bundleID":"com.apple.Notes","launchEpochSeconds":1796587448.8099608},
++        rawOSStatus: null, nativePermissionCallAttempts: 0, permissionCheckReturned: false, notesEventsSent: 0,
++        notesWrites: 0, askUserIfNeeded: false,
+         targetBundleID: "com.apple.Notes", eventClassHex: "0x2a2a2a2a",
+         eventIDHex: "0x2a2a2a2a", before: null, after: null,
+         caller: null, nonce: null, error: null
+@@ -52,10 +48,6 @@
+             out.outcome = "BLOCKED_AMBIGUOUS_TARGET";
+             return JSON.stringify(out);
+         }
+-        if (JSON.stringify(out.before.instance) !== JSON.stringify(out.expectedTarget)) {
+-            out.outcome = "BLOCKED_TARGET_IDENTITY_MISMATCH";
+-            return JSON.stringify(out);
+-        }
+         var descriptor = $.NSAppleEventDescriptor.descriptorWithProcessIdentifier(out.before.instance.pid);
+         if (descriptor.isNil()) throw Error("Missing target descriptor");
+         var address = descriptor.aeDesc;
+@@ -85,37 +77,9 @@
+         }
+         // descriptor remains strongly referenced until after the native call and target recheck.
+         if (descriptor.isNil()) throw Error("Descriptor lifetime check failed");
+-        if (!out.permissionGrantedAtCheck) return JSON.stringify(out);
+-        // Public JXA PID addressing: never a bundle/name target or launch/activate command.
+-        // Object-specifier construction precedes one property getter; low-level event count is unmeasured.
+-        var notes = Application(out.before.instance.pid);
+-        notes.includeStandardAdditions = false;
+-        out.beforeRead = currentTarget();
+-        if (JSON.stringify(out.beforeRead) !== JSON.stringify(out.before)) {
+-            out.outcome = "BLOCKED_TARGET_CHANGED_BEFORE_READ";
+-            out.permissionGrantedAtCheck = false;
+-            return JSON.stringify(out);
+-        }
+-        out.notesReadCommandAttempts = 1;
+-        var accountID = notes.defaultAccount.id({timeout: 20});
+-        out.notesReadCommandReturned = true;
+-        out.afterRead = currentTarget();
+-        if (JSON.stringify(out.afterRead) !== JSON.stringify(out.before)) {
+-            out.outcome = "BLOCKED_TARGET_CHANGED_AFTER_READ";
+-            out.permissionGrantedAtCheck = false;
+-            return JSON.stringify(out);
+-        }
+-        if (typeof accountID !== "string" || accountID.length === 0 || accountID.length > 1024 ||
+-                /[\u0000-\u001f\u007f]/.test(accountID))
+-            throw Error("Missing or invalid opaque default-account ID");
+-        out.defaultAccountID = accountID;
+-        out.defaultAccountIDReadCompleted = true;
+-        out.outcome = "QUALIFIED_DEFAULT_ACCOUNT_ID";
+     } catch (error) {
+         out.outcome = "BLOCKED_UNKNOWN";
+         out.permissionGrantedAtCheck = false;
+-        out.defaultAccountID = null;
+-        out.defaultAccountIDReadCompleted = false;
+         out.error = String(error).slice(0,2000);
+     }
+     return JSON.stringify(out);

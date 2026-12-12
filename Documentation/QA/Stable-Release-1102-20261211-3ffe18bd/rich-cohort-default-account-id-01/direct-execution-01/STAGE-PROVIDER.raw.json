@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_882b3cfa265f",
+    "type": "job_result",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797084858.5137322,
+    "started_at": "2026-12-12T14:14:18.672158+00:00",
+    "finished_at": "2026-12-12T14:14:25.387507+00:00",
+    "duration_s": 6.72,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"DIRECT_PROVIDER_ENTRY\", \"at\": \"2026-12-12T14:14:19.061585+00:00\", \"identity\": {\"pid\": 86634, \"ppid\": 86631, \"pgid\": 86634, \"birth\": [1797084858, 762877]}, \"wholeDeadlineUTC\": \"2026-12-12T14:16:16.000+00:00\", \"ownRAMBytes\": 268435456, \"ownNEWBytes\": 33554432, \"GCPWrites\": false, \"nativeAppLaunches\": 0, \"nativeNotesCalls\": 0}\n{\"phase\": \"OWNED_STAGE_ENTRY\", \"at\": \"2026-12-12T14:14:19.204542+00:00\", \"pid\": 86650, \"pgid\": 86650, \"mode\": \"stage\"}\n{\"phase\": \"DIRECT_PROVIDER_TERMINAL\", \"at\": \"2026-12-12T14:14:25.377667+00:00\", \"providerIdentity\": {\"pid\": 86634, \"ppid\": 86631, \"pgid\": 86634, \"birth\": [1797084858, 762877]}, \"status\": \"PASS\", \"mode\": \"stage\", \"physical\": {\"at\": \"2026-12-12T14:14:25.375038+00:00\", \"outcome\": \"FULL_RECORDED_CHILD_RETURN\", \"mode\": \"stage\", \"remote\": {\"externalReadPID\": 86660, \"externalReadPGID\": 86660, \"externalReadNaturalExit\": 0, \"receipt\": {\"phase\": \"PHYSICAL_TERMINAL\", \"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/file-stage-01/FILE-STAGE-PHYSICAL-CLOSURE.json\", \"outcome\": \"FULL_PHYSICAL_RETURN\", \"sha256\": \"d6275f85f241e52fd21c9d7709864dbaae5176551a2bbfc99040d7aa9a113b86\", \"resultSHA256\": \"5bf24365ae902929c5fe17936d757b78a38243fcd9e82c7d30f6ae3e1d561bee\", \"bytes\": 1029, \"atUTC\": \"2026-12-12T14:14:24.593128+00:00\", \"metadataObserverPID\": 86660, \"metadataObserverPGID\": 86660}}, \"directKnownChildObservations\": [{\"at\": \"2026-12-12T14:14:24.705837+00:00\", \"available\": true, \"remainingRecordedOwnedRows\": []}, {\"at\": \"2026-12-12T14:14:25.374989+00:00\", \"available\": true, \"remainingRecordedOwnedRows\": []}], \"directProviderNaturalTerminalRequired\": true, \"providerIdentity\": {\"pid\": 86634, \"ppid\": 86631, \"pgid\": 86634, \"birth\": [1797084858, 762877]}, \"futureBudgetsReleasedByRootOnly\": true, \"retainedBytesNotFreed\": true, \"withinOriginalWholeDeadline\": true}, \"physicalSHA256\": \"4302a4257c6f5354b087694a47463ed723ac1c0740cd9aa67479c104b18b54e0\", \"evidence\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01\", \"workerResultPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/RESULT.mac-raw.json\", \"workerResultSHA256\": \"5bf24365ae902929c5fe17936d757b78a38243fcd9e82c7d30f6ae3e1d561bee\", \"macPhysicalPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/PHYSICAL-CLOSURE.mac-raw.json\", \"macPhysicalSHA256\": \"d6275f85f241e52fd21c9d7709864dbaae5176551a2bbfc99040d7aa9a113b86\", \"providerNaturalTerminalRequired\": true, \"GCPWrites\": false, \"noAutomaticSuccessor\": true}"
+  }
+}

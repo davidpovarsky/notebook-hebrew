@@ -1,0 +1,60 @@
+--- DIRECT-DISPATCH.js
++++ f09/DIRECT-DISPATCH.js
+@@ -22,23 +22,21 @@
+  if(x!==null&&typeof x==="object")return Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]));
+  return x;
+ }
+-function bindDirectDefaultAccountID(files,freshAdmission) {
++function bindDirectPermissionPreflight(files,freshAdmission) {
+  const fixed={
+-  "default-account-id.js": "a2ec19b773b2b894f716765a798044a1b41a998a711956a04809a52c874ca565",
+-  "default_account_id.py": "3cb1285e776b7b2091e362a505d36f48c6c7dfdf8264b966270a0e026ad99662",
+-  "ACCOUNT-ID-PHYSICAL.template.py": "88c6e7ad839501dc8ac40e2e6a4b73a7af9bd2ed54504553b60d2d573a25450d",
+-  "DIRECT-SUPERVISOR.template.py": "5de9c5f679115d7d075d34dd7e74e9082ba07826a68cff141dcbbad07bb8f1fa",
+-  "PLAN.default-account.json": "3519702f64e713ecf1b5e6af663cc9c6ccf5d4a94d38632846ab68496d708b1f",
+-  "STAGE-PROVIDER.raw.json": "572b38c242a1fe40fc394d6ca689689f80ab26ee5cccf9ccfc20c793276c471c",
+-  "PERMISSION-PROVIDER.raw.json": "32eb3317e3db7907cdcf254c2b3d9533bf9495037e5cf9c5692cdda4d86c3f34"
++  "permission-preflight.js": "fbe496070cc7f0020c95e5d1e971bf170240ff96daa013763fc4409dcf0ef648",
++  "permission_preflight.py": "f3a0e90d139a5f0141846fb2c3d974569fac343c62bccce134dfa32ae76a1413",
++  "PERMISSION-PHYSICAL.template.py": "6a8ec7422bcda8a0b70b6f8aecc1e21ef5a2f87baca43f097e79e48e8ce8444a",
++  "DIRECT-SUPERVISOR.template.py": "73a251e49d5b1e0828405bae2a3fcd3685ea0e7149b7ea418d59615f2ff190ed",
++  "PLAN.permission.json": "eceaa8cef0c11d084f8d1eaa972a7e5fedaa1ff8dca02c1fa52f6ffcda0a8984",
++  "STAGE-PROVIDER.raw.json": "572b38c242a1fe40fc394d6ca689689f80ab26ee5cccf9ccfc20c793276c471c"
+ };
+- for(const [name,want]of Object.entries(fixed))if(hash256(files[name])!==want)throw Error("Reviewed default-account source mismatch "+name);
+- const plan=JSON.parse(files["PLAN.default-account.json"]);
++ for(const [name,want]of Object.entries(fixed))if(hash256(files[name])!==want)throw Error("Reviewed permission source mismatch "+name);
++ const plan=JSON.parse(files["PLAN.permission.json"]);
+  if(plan.runtimeAdmission!==false||plan.runtimeAuthority!==null)throw Error("Source-only plan required");
+- if(freshAdmission.rootAllocationConfirmed!==true||freshAdmission.owner!==plan.owner||freshAdmission.defaultAccountIDReadOnly!==true||freshAdmission.automaticSuccessor!==false)throw Error("Fresh separate default-account-read authority required");
+- if(freshAdmission.phase!=="rich-notes-default-account-id"||freshAdmission.transportPhase!=="default-account-id-direct-execution-01"||freshAdmission.directProvider!==true||freshAdmission.GCPWrites!==false)throw Error("Direct default-account-only scope");
+- if(freshAdmission.nativePermissionCallAttemptsMax!==1||freshAdmission.notesReadCommandsMax!==1||freshAdmission.notesWritesMax!==0)throw Error("One fresh nonprompting check, one opaque-ID getter, zero writes");
+- if(JSON.stringify(canonical(freshAdmission.expectedTarget))!==JSON.stringify(canonical(plan.expectedTarget)))throw Error("Exact historical target identity required");
++ if(freshAdmission.rootAllocationConfirmed!==true||freshAdmission.owner!==plan.owner||freshAdmission.permissionReadOnly!==true||freshAdmission.automaticSuccessor!==false)throw Error("Fresh separate permission-read authority required");
++ if(freshAdmission.phase!=="rich-notes-permission-preflight"||freshAdmission.transportPhase!=="permission-direct-execution-01"||freshAdmission.directProvider!==true||freshAdmission.GCPWrites!==false)throw Error("Direct permission-only scope");
++ if(freshAdmission.nativePermissionCallAttemptsMax!==1||freshAdmission.notesEventsMax!==0||freshAdmission.notesWritesMax!==0)throw Error("One nonprompting permission call and zero Notes events/writes");
+  if(freshAdmission.planCanonicalSHA256!==hash256(JSON.stringify(canonical(plan)))||JSON.stringify(canonical(freshAdmission.callerContract))!==JSON.stringify(canonical(plan.callerContract)))throw Error("Exact plan/caller contract");
+  for(const key of ["rootAdmissionReference","sourceReviewReference","peerJoinReference"])if(typeof freshAdmission[key]!=="string"||!freshAdmission[key].trim())throw Error("Missing current "+key);
+  if(!Array.isArray(freshAdmission.peerScopes))throw Error("Actual peer declaration required");
+@@ -48,9 +46,9 @@
+  const opaque={};
+  for(const name of Object.keys(plan.controls))opaque[name]={bytes:utf8Bytes(files[name]).length,base64:utf8Base64(files[name])};
+  const replacements={
+-  "PLAN=ROOT_FILL_ACCOUNT_ID_PLAN":"PLAN=json.loads("+JSON.stringify(JSON.stringify(plan))+")",
+-  "AD=ROOT_FILL_ACCOUNT_ID_ADMISSION":"AD=json.loads("+JSON.stringify(JSON.stringify(freshAdmission))+")",
+-  "OPAQUE=ROOT_FILL_ACCOUNT_ID_CONTROLS":"OPAQUE=json.loads("+JSON.stringify(JSON.stringify(opaque))+")",
++  "PLAN=ROOT_FILL_PERMISSION_PLAN":"PLAN=json.loads("+JSON.stringify(JSON.stringify(plan))+")",
++  "AD=ROOT_FILL_PERMISSION_ADMISSION":"AD=json.loads("+JSON.stringify(JSON.stringify(freshAdmission))+")",
++  "OPAQUE=ROOT_FILL_PERMISSION_CONTROLS":"OPAQUE=json.loads("+JSON.stringify(JSON.stringify(opaque))+")",
+   "PROVIDER_RAW=ROOT_FILL_STAGE_PROVIDER_BYTES":"PROVIDER_RAW=base64.b64decode("+JSON.stringify(utf8Base64(files["STAGE-PROVIDER.raw.json"]))+",validate=True)"
+  };
+  let source=files["DIRECT-SUPERVISOR.template.py"];
+@@ -61,7 +59,7 @@
+  const bytes=utf8Bytes(source).length;
+  if(source.split("\n").some(line=>/^(PLAN|AD|OPAQUE|PROVIDER_RAW)=ROOT_FILL_/.test(line))||bytes>=131072)throw Error("Unbound or oversized source");
+  const digest=hash256(source),encoded=utf8Base64(source);
+- const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook default-account-only direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
++ const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook permission-only direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
+  const command="sudo -n /usr/bin/python3 -c '"+bootstrap.replaceAll("'","'\"'\"'")+"'";
+  if(utf8Bytes(command).length>=250000)throw Error("Original bounded direct command");
+  return {command,executionSource:source,executionSHA256:digest,executionBytes:bytes,bootstrap,filesSHA256:fixed,admission:freshAdmission,provider:{host_id:plan.hostID,link_id:plan.linkID,background:true,timeout:120},GCPFilesystemWrites:false,automaticSuccessor:false};

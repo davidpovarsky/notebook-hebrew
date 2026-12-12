@@ -1,0 +1,272 @@
+{
+  "schema": "NotebookDefaultAccountIDSourceProof.v1",
+  "sourceOnly": true,
+  "runtimeAdmission": false,
+  "noMacOrGCPFilesystemOperation": true,
+  "baselineCommit": "f09cb4dec834e8f5ef1e30134cfe136f8c85ccdb",
+  "baselineDirectory": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/rich-cohort-permission-preflight-01/direct-execution-01",
+  "currentTaskAuthority": "Root source-only default-account-ID qualification after actual f09; Apple sole runtime operator",
+  "missingRetainedAccountFinding": {
+    "owner": "/root/apple_notes_sync",
+    "result": "No authenticated explicit account ID recovered in bounded retained-source/API read",
+    "heldReceiptSHA256": "862b7b47207b1917e67254ae65f9df91bdfd47793baf16704e4e39cc1453da94",
+    "scope": "This receipt contains folder/note IDs only; folder-main-RESULT.json authority not recovered. No default-account mutation fallback."
+  },
+  "priorActual": {
+    "commit": "cfda8bef41af2ae50f67dba0a62bb7f64b04b5fe",
+    "completeCustodyCommit": "4a66f57f28afe26b6376550040c6ba3fb86c83a6",
+    "files": {
+      "RESULT.mac-raw.json": {
+        "sha256": "0bfc822a1b9f2aecde902683e6bc30d5cc66ee404c2a21cc49ca0434aa132092",
+        "bytes": 1556
+      },
+      "PHYSICAL-CLOSURE.mac-raw.json": {
+        "sha256": "6cace61d437b0be00353bc5fd83b712da819cf956e23c72ff5ad747a626bce18",
+        "bytes": 3288
+      },
+      "PHYSICAL-CLOSURE.json": {
+        "sha256": "e3cb5b811456748c909faf15ec90f78e7776a4f283cbe12b4e3153debbed8efd",
+        "bytes": 1390
+      },
+      "PROVIDER-TERMINAL.json": {
+        "sha256": "32eb3317e3db7907cdcf254c2b3d9533bf9495037e5cf9c5692cdda4d86c3f34",
+        "bytes": 5203
+      }
+    },
+    "status": "PERMITTED_AT_CHECK/FULL/provider succeeded0; historical only",
+    "target": {
+      "pid": 80400,
+      "bundleID": "com.apple.Notes",
+      "launchEpochSeconds": 1796587448.8099608
+    }
+  },
+  "unchangedHelpers": {
+    "default_account_id.py": {
+      "unchanged": [
+        "stamp",
+        "digest",
+        "record",
+        "left"
+      ],
+      "changed": []
+    },
+    "ACCOUNT-ID-PHYSICAL.template.py": {
+      "unchanged": [
+        "read_raw"
+      ],
+      "changed": []
+    },
+    "DIRECT-SUPERVISOR.template.py": {
+      "unchanged": [
+        "used",
+        "save",
+        "persist",
+        "remaining",
+        "ownedargv",
+        "jsonlines",
+        "stop_local",
+        "allocated",
+        "md",
+        "read_raw"
+      ],
+      "changed": []
+    }
+  },
+  "publicPermissionGateByteExact": true,
+  "diffProofs": [
+    {
+      "name": "DEFAULT-ACCOUNT-JXA",
+      "oldName": "permission-preflight.js",
+      "newName": "default-account-id.js",
+      "baseSHA256": "fbe496070cc7f0020c95e5d1e971bf170240ff96daa013763fc4409dcf0ef648",
+      "candidateSHA256": "a2ec19b773b2b894f716765a798044a1b41a998a711956a04809a52c874ca565",
+      "diffSHA256": "89756e1ff22b2a0fa65db0d0362f5f6a4a911bd535e283718621e5e10e31a63c",
+      "inverseSHA256": "25a939c2f3404932a5e47874805e900cc21cf4e87c0320bf010da4badb873671",
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "name": "DEFAULT-ACCOUNT-CALLER",
+      "oldName": "permission_preflight.py",
+      "newName": "default_account_id.py",
+      "baseSHA256": "f3a0e90d139a5f0141846fb2c3d974569fac343c62bccce134dfa32ae76a1413",
+      "candidateSHA256": "3cb1285e776b7b2091e362a505d36f48c6c7dfdf8264b966270a0e026ad99662",
+      "diffSHA256": "b4375959fcd8881f521bc678b2c9abe3f807122ff69b30a50d6cae9f3d16dcf6",
+      "inverseSHA256": "136e1773a7dd25902d9a01b55480195ed42a508e7c4cdf2d71e36395c2e9fb3e",
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "name": "DIRECT-EXECUTION",
+      "oldName": "DIRECT-SUPERVISOR.template.py",
+      "newName": "DIRECT-SUPERVISOR.template.py",
+      "baseSHA256": "73a251e49d5b1e0828405bae2a3fcd3685ea0e7149b7ea418d59615f2ff190ed",
+      "candidateSHA256": "5de9c5f679115d7d075d34dd7e74e9082ba07826a68cff141dcbbad07bb8f1fa",
+      "diffSHA256": "bf4a93290295bc56c45f7e4663b00fdea40eb90897e5f75f73517cf108736594",
+      "inverseSHA256": "b4774b13487a7ad65c81efafa2b9b21bd799a74511485a426e93d69b14e6b832",
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "name": "DEFAULT-ACCOUNT-PHYSICAL",
+      "oldName": "PERMISSION-PHYSICAL.template.py",
+      "newName": "ACCOUNT-ID-PHYSICAL.template.py",
+      "baseSHA256": "6a8ec7422bcda8a0b70b6f8aecc1e21ef5a2f87baca43f097e79e48e8ce8444a",
+      "candidateSHA256": "88c6e7ad839501dc8ac40e2e6a4b73a7af9bd2ed54504553b60d2d573a25450d",
+      "diffSHA256": "538f227151aba37612dfe7a68c04cdad1fcd027eb6e66c1a3d51587e000fde63",
+      "inverseSHA256": "453ab2df108043d380603c8ea73d2b5c75c968207df78c8e0f9277bd86a6824e",
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    {
+      "name": "DIRECT-BINDER",
+      "oldName": "DIRECT-DISPATCH.js",
+      "newName": "DIRECT-DISPATCH.js",
+      "baseSHA256": "f0105ebcefd06178ec5def14ac3041d24b5bfe5e933b271800226a926d304642",
+      "candidateSHA256": "f1bce780fe86abc10553098d27eb1ad039e759f9983b49df2e4f0a445eda9647",
+      "diffSHA256": "b177854832fbed365d3babd6abbee0d4d63debf63252862e9451e4e798eda66b",
+      "inverseSHA256": "35daf23edce02ccc7fc661253e8b6774834c3c77cf4de33b58db6858323cd4e4",
+      "forwardExact": true,
+      "inverseExact": true
+    }
+  ],
+  "schemaChecks": {
+    "missingAD": [],
+    "missingPLAN": []
+  },
+  "staticSerialization": {
+    "description": "Pure JavaScript binder formatting only, with an expired clearly-labelled non-authority object. No provider, Python, osascript or source helper invoked; prepared admission stays false.",
+    "sourceBytes": 78404,
+    "commandBytes": 104890,
+    "sourceCapBytes": 131072,
+    "commandCapBytes": 250000
+  },
+  "syntaxChecks": {
+    "JXAFunctionDefinitionParsedInV8": true,
+    "PythonExecuted": false,
+    "PythonSyntaxRuntimeClaim": false,
+    "MacJXARuntimeClaim": false
+  },
+  "exactScope": {
+    "permissionCallMax": 1,
+    "highLevelReadCommandMax": 1,
+    "read": "Application(alreadyObservedPID).defaultAccount.id({timeout:20})",
+    "lowLevelAppleEventCount": null,
+    "lowLevelCountReason": "Not instrumented; no exact event-count claim",
+    "namesOrFolderOrNoteOrContentEnumeration": false,
+    "writes": false,
+    "launchOrActivationCommands": false,
+    "TCCMutation": false,
+    "GUI": false,
+    "automaticRetry": false,
+    "automaticSuccessor": false,
+    "unknownOrTargetRace": "blocked; no usable account ID"
+  },
+  "originalBounds": {
+    "wholeSeconds": 120,
+    "activeSeconds": 100,
+    "closureSeconds": 20,
+    "nativeChildTimeoutSeconds": 25,
+    "subprocessAllowanceSeconds": 32,
+    "ownRAMBytes": 268435456,
+    "ownNEWBytes": 33554432,
+    "osDiskBytes": 4294967296,
+    "osRAMBytes": 2684354560,
+    "ordinaryDiskBytes": 536870912,
+    "ordinaryRAMBytes": 536870912
+  },
+  "preservedProducerInputHashes": {
+    "synthetic_notes.py": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+    "native-notes.applescript": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+    "FIXTURE-MANIFEST.json": "4e261c35e4792f8707da58f643000d250dccac7ea185b0289143d7d5989ba65b"
+  },
+  "canonicalProducerAndJournals": "No rewrite or invocation. ID output is for a separately admitted original inspect-folder; no default-account substitution inside a write.",
+  "primaryDocumentation": [
+    {
+      "url": "https://developer.apple.com/library/archive/releasenotes/InterapplicationCommunication/RN-JavaScriptForAutomation/Articles/OSX10-10.html",
+      "support": "Public JXA Application(processID), deferred property specifiers, getter function semantics and per-call timeout modifier."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/coreservices/3025784-aedeterminepermissiontoautomatet",
+      "support": "Existing public no-prompt permission check, askUserIfNeeded=false; exact already-reviewed ABI retained."
+    }
+  ],
+  "artifacts": {
+    "default-account-id.js": {
+      "bytes": 6736,
+      "sha256": "a2ec19b773b2b894f716765a798044a1b41a998a711956a04809a52c874ca565"
+    },
+    "default_account_id.py": {
+      "bytes": 8740,
+      "sha256": "3cb1285e776b7b2091e362a505d36f48c6c7dfdf8264b966270a0e026ad99662"
+    },
+    "ACCOUNT-ID-PHYSICAL.template.py": {
+      "bytes": 7924,
+      "sha256": "88c6e7ad839501dc8ac40e2e6a4b73a7af9bd2ed54504553b60d2d573a25450d"
+    },
+    "DIRECT-SUPERVISOR.template.py": {
+      "bytes": 21367,
+      "sha256": "5de9c5f679115d7d075d34dd7e74e9082ba07826a68cff141dcbbad07bb8f1fa"
+    },
+    "PLAN.default-account.json": {
+      "bytes": 12235,
+      "sha256": "3519702f64e713ecf1b5e6af663cc9c6ccf5d4a94d38632846ab68496d708b1f"
+    },
+    "ADMISSION.default-account.example.json": {
+      "bytes": 2573,
+      "sha256": "23e68686fd185461e71c3cd307744b484384d2f2526da4d717a887ceb4224d99"
+    },
+    "STAGE-PROVIDER.raw.json": {
+      "bytes": 3551,
+      "sha256": "572b38c242a1fe40fc394d6ca689689f80ab26ee5cccf9ccfc20c793276c471c"
+    },
+    "PERMISSION-PROVIDER.raw.json": {
+      "bytes": 5203,
+      "sha256": "32eb3317e3db7907cdcf254c2b3d9533bf9495037e5cf9c5692cdda4d86c3f34"
+    },
+    "DIRECT-DISPATCH.js": {
+      "bytes": 7817,
+      "sha256": "f1bce780fe86abc10553098d27eb1ad039e759f9983b49df2e4f0a445eda9647"
+    },
+    "DEFAULT-ACCOUNT-JXA.diff": {
+      "bytes": 4033,
+      "sha256": "89756e1ff22b2a0fa65db0d0362f5f6a4a911bd535e283718621e5e10e31a63c"
+    },
+    "DEFAULT-ACCOUNT-JXA.inverse.diff": {
+      "bytes": 4033,
+      "sha256": "25a939c2f3404932a5e47874805e900cc21cf4e87c0320bf010da4badb873671"
+    },
+    "DEFAULT-ACCOUNT-CALLER.diff": {
+      "bytes": 9937,
+      "sha256": "b4375959fcd8881f521bc678b2c9abe3f807122ff69b30a50d6cae9f3d16dcf6"
+    },
+    "DEFAULT-ACCOUNT-CALLER.inverse.diff": {
+      "bytes": 9937,
+      "sha256": "136e1773a7dd25902d9a01b55480195ed42a508e7c4cdf2d71e36395c2e9fb3e"
+    },
+    "DIRECT-EXECUTION.diff": {
+      "bytes": 13717,
+      "sha256": "bf4a93290295bc56c45f7e4663b00fdea40eb90897e5f75f73517cf108736594"
+    },
+    "DIRECT-EXECUTION.inverse.diff": {
+      "bytes": 13717,
+      "sha256": "b4774b13487a7ad65c81efafa2b9b21bd799a74511485a426e93d69b14e6b832"
+    },
+    "DEFAULT-ACCOUNT-PHYSICAL.diff": {
+      "bytes": 8101,
+      "sha256": "538f227151aba37612dfe7a68c04cdad1fcd027eb6e66c1a3d51587e000fde63"
+    },
+    "DEFAULT-ACCOUNT-PHYSICAL.inverse.diff": {
+      "bytes": 8101,
+      "sha256": "453ab2df108043d380603c8ea73d2b5c75c968207df78c8e0f9277bd86a6824e"
+    },
+    "DIRECT-BINDER.diff": {
+      "bytes": 6566,
+      "sha256": "b177854832fbed365d3babd6abbee0d4d63debf63252862e9451e4e798eda66b"
+    },
+    "DIRECT-BINDER.inverse.diff": {
+      "bytes": 6566,
+      "sha256": "35daf23edce02ccc7fc661253e8b6774834c3c77cf4de33b58db6858323cd4e4"
+    }
+  }
+}

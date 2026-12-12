@@ -1,0 +1,116 @@
+--- DIRECT-SUPERVISOR.template.py
++++ f09/DIRECT-SUPERVISOR.template.py
+@@ -1,10 +1,10 @@
+-"""Separate direct Mac1 default-account-ID qualification; original staged producer remains unchanged."""
++"""Direct Mac1 permission-only binding; original preflight helpers remain byte-identical."""
+ from pathlib import Path
+ import os,sys,json,hashlib,time,datetime,subprocess,select,base64,signal,shutil,stat,socket,importlib.util,re,fcntl
+ sys.dont_write_bytecode=True
+-PLAN=ROOT_FILL_ACCOUNT_ID_PLAN
+-AD=ROOT_FILL_ACCOUNT_ID_ADMISSION
+-OPAQUE=ROOT_FILL_ACCOUNT_ID_CONTROLS
++PLAN=ROOT_FILL_PERMISSION_PLAN
++AD=ROOT_FILL_PERMISSION_ADMISSION
++OPAQUE=ROOT_FILL_PERMISSION_CONTROLS
+ PROVIDER_RAW=ROOT_FILL_STAGE_PROVIDER_BYTES
+ ad=AD
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -12,10 +12,9 @@
+ assert os.getuid()==0 and sys.platform=="darwin" and socket.gethostname()==PLAN["hostname"]
+ assert PLAN["runtimeAdmission"] is False and PLAN["runtimeAuthority"] is None
+ assert ad["rootAllocationConfirmed"] is True and ad["owner"]==PLAN["owner"]=="/root/apple_notes_sync"
+-assert ad["phase"]=="rich-notes-default-account-id" and ad["transportPhase"]=="default-account-id-direct-execution-01"
+-assert ad["defaultAccountIDReadOnly"] is True and ad["automaticSuccessor"] is False
+-assert ad["nativePermissionCallAttemptsMax"]==1 and ad["notesReadCommandsMax"]==1 and ad["notesWritesMax"]==0
+-assert ad["expectedTarget"]==PLAN["expectedTarget"]
++assert ad["phase"]=="rich-notes-permission-preflight" and ad["transportPhase"]=="permission-direct-execution-01"
++assert ad["permissionReadOnly"] is True and ad["automaticSuccessor"] is False
++assert ad["nativePermissionCallAttemptsMax"]==1 and ad["notesEventsMax"]==ad["notesWritesMax"]==0
+ assert ad["directProvider"] is True and ad["GCPWrites"] is False and ad["rootAdmissionReference"] and ad["sourceReviewReference"] and ad["peerJoinReference"]
+ assert isinstance(ad["peerScopes"],list)
+ assert ad["callerContract"]==PLAN["callerContract"]
+@@ -35,7 +34,7 @@
+ spec=importlib.util.spec_from_file_location("original_permission_identity",PLAN["identityModulePath"]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ if os.getpgrp()!=os.getpid():os.setsid()
+ provider=m.process_identity(os.getpid());assert provider and provider["pid"]==provider["pgid"]==os.getpid()
+-print(json.dumps({"phase":"DIRECT_PROVIDER_ENTRY","at":now(),"identity":provider,"wholeDeadlineUTC":ad["absoluteDeadlineUTC"],"defaultAccountIDReadOnly":True,"GCPWrites":False}),flush=True)
++print(json.dumps({"phase":"DIRECT_PROVIDER_ENTRY","at":now(),"identity":provider,"wholeDeadlineUTC":ad["absoluteDeadlineUTC"],"permissionReadOnly":True,"GCPWrites":False}),flush=True)
+ CAP=16*1024**2;RESERVE=64*1024
+ procs=[];handles=[];local=[];mac_closure={}
+ def used():return sum(p.stat().st_size for p in ev.iterdir() if p.is_file())
+@@ -131,23 +130,6 @@
+     b=base64.b64decode(row["base64"],validate=True)
+     assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==PLAN["controls"][name]
+     decoded[name]=b
+-# Bind the completed permission observation as historical custody only; the new JXA checks permission afresh.
+-previous={}
+-for name,row in PLAN["permissionReceipts"].items():
+-    b=read_raw(row["path"],65536);assert hashlib.sha256(b).hexdigest()==row["sha256"];previous[name]=json.loads(b)
+-pp=json.loads(decoded["PERMISSION-PROVIDER.raw.json"]);pj=pp["job"]
+-assert pp["ok"] is True and pj["id"]==PLAN["permissionProviderJobID"] and pj["status"]=="succeeded" and pj["exit_code"]==0 and pj["error"] is None and pj["output_truncated"] is False
+-pr=previous["result"];pf=previous["physical"];pa=previous["aggregate"]
+-assert pr["outcome"]=="PERMITTED_AT_CHECK" and pr["permissionGrantedAtCheck"] is True and pr["producerInputsUnchanged"] is True and pr["notesEvents"]==pr["notesWrites"]==0
+-assert pr["nativeResult"]["rawOSStatus"]==0 and pr["nativeResult"]["before"]==pr["nativeResult"]["after"] and pr["nativeResult"]["before"]["instance"]==PLAN["expectedTarget"]
+-assert pf["outcome"]=="FULL_PHYSICAL_RETURN" and pf["resultSHA256"]==PLAN["permissionReceipts"]["result"]["sha256"] and pf["sourceAndProducerInputsUnchanged"] is True and pf["ledgerReadOnlyLockFree"] is True
+-assert pf["callerContract"]["prefix"]==PLAN["callerContract"]["prefix"] and pf["callerContract"]["pythonPath"]==PLAN["callerContract"]["pythonPath"] and pf["callerContract"]["osascriptPath"]==PLAN["callerContract"]["osascriptPath"]
+-assert len(pf["samples"])==2 and all(not x["remaining"] for x in pf["samples"])
+-assert pa["outcome"]=="FULL_RECORDED_CHILD_RETURN" and pa["remote"]["externalReadNaturalExit"]==0 and pa["remote"]["receipt"]["sha256"]==PLAN["permissionReceipts"]["physical"]["sha256"]
+-assert len(pa["directKnownChildObservations"])==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in pa["directKnownChildObservations"])
+-pt=json.loads(pj["output"].splitlines()[-1])
+-assert pt["status"]=="COMPLETED_PERMISSION_READ" and pt["permissionGrantedAtCheck"] is True and pt["physicalSHA256"]==PLAN["permissionReceipts"]["aggregate"]["sha256"] and pt["workerResultSHA256"]==PLAN["permissionReceipts"]["result"]["sha256"] and pt["macPhysicalSHA256"]==PLAN["permissionReceipts"]["physical"]["sha256"]
+-assert datetime.datetime.fromisoformat(pj["finished_at"])<datetime.datetime.fromisoformat(pf["absoluteDeadlineUTC"])
+ pre=PLAN["callerContract"]["prefix"]
+ assert pre==["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-u","m1"]
+ assert md(pre+["/bin/launchctl","managername"]).strip()=="Aqua"
+@@ -176,9 +158,9 @@
+ assert isinstance(ACTUAL_SOURCE,bytes) and len(ACTUAL_SOURCE)<131072
+ save("DIRECT-SUPERVISOR.actual.py",ACTUAL_SOURCE)
+ pythonDeadline=datetime.datetime.fromtimestamp(active,datetime.timezone.utc).isoformat()
+-command=pre+["/usr/bin/python3",str(Q/"default_account_id.py"),"--fixtures",str(I),"--evidence",str(C),"--deadline-utc",pythonDeadline,"--admission",str(Q/"ADMISSION.actual.json"),"--admission-sha256",adsha]
+-persist("DIRECT-ADMISSION.json",{"at":now(),"providerIdentity":provider,"sourceControls":PLAN["controls"],"callerContract":PLAN["callerContract"],"command":command,"admissionSHA256":adsha,"capacity":{"freeBytes":free,"requiredDiskBytes":needDisk,"availableRAMBytes":available,"requiredRAMBytes":needRAM,"pressure":pressure},"stageAuthority":PLAN["stageReceipts"],"permissionPredecessor":PLAN["permissionReceipts"],"nativePermissionCallAttemptsMax":1,"notesReadCommandsMax":1,"notesWritesMax":0,"GCPWrites":False})
+-result={"outcome":"FAILED_OR_UNKNOWN","mode":"default-account-id","at":now(),"automaticRetry":False,"automaticSuccessor":False,"defaultAccountIDReadOnly":True,"physicalClosureRequired":True}
++command=pre+["/usr/bin/python3",str(Q/"permission_preflight.py"),"--fixtures",str(I),"--evidence",str(C),"--deadline-utc",pythonDeadline,"--admission",str(Q/"ADMISSION.actual.json"),"--admission-sha256",adsha]
++persist("DIRECT-ADMISSION.json",{"at":now(),"providerIdentity":provider,"sourceControls":PLAN["controls"],"callerContract":PLAN["callerContract"],"command":command,"admissionSHA256":adsha,"capacity":{"freeBytes":free,"requiredDiskBytes":needDisk,"availableRAMBytes":available,"requiredRAMBytes":needRAM,"pressure":pressure},"stageAuthority":PLAN["stageReceipts"],"nativePermissionCallAttemptsMax":1,"notesEventsMax":0,"notesWritesMax":0,"GCPWrites":False})
++result={"outcome":"FAILED_OR_UNKNOWN","mode":"permission","at":now(),"automaticRetry":False,"automaticSuccessor":False,"permissionReadOnly":True,"physicalClosureRequired":True}
+ p=None;stopped=False;start=time.monotonic()
+ try:
+     out=(ev/"STDOUT.log").open("xb",buffering=0);err=(ev/"STDERR.log").open("xb",buffering=0);handles.extend((out,err))
+@@ -187,7 +169,7 @@
+     p=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(p)
+     identity=m.process_identity(p.pid);assert identity and identity["pid"]==identity["pgid"]==p.pid and identity["ppid"]==os.getpid()
+     persist("CALLER-LAUNCH.json",{"at":now(),"identity":identity,"command":command})
+-    print(json.dumps({"phase":"DEFAULT_ACCOUNT_CALLER_ENTRY","at":now(),"identity":identity,"defaultAccountIDReadOnly":True}),flush=True)
++    print(json.dumps({"phase":"PERMISSION_CALLER_ENTRY","at":now(),"identity":identity,"permissionReadOnly":True}),flush=True)
+     for pipe in (p.stdout,p.stderr):os.set_blocking(pipe.fileno(),False)
+     streams={p.stdout.fileno():out,p.stderr.fileno():err}
+     while streams or p.poll() is None:
+@@ -217,9 +199,9 @@
+ try:
+     assert p is not None and p.poll() is not None
+     raw=read_raw(C/"RESULT.json",65536)
+-    request={"mode":"default-account-id","deadlineEpoch":end-2,"entryPID":p.pid,"entryPGID":p.pid,"entryTerminalObserved":True,"entryDirectChildExitCode":p.returncode,"entryWasStopped":stopped,"admissionSHA256":adsha,"resultSHA256":hashlib.sha256(raw).hexdigest()}
+-    physical=decoded["ACCOUNT-ID-PHYSICAL.template.py"].decode()
+-    replacements={"REQUEST=ROOT_FILL_PHYSICAL_REQUEST":"REQUEST="+repr(request),"PLAN=ROOT_FILL_ACCOUNT_ID_PLAN":"PLAN="+repr(PLAN)}
++    request={"mode":"permission","deadlineEpoch":end-2,"entryPID":p.pid,"entryPGID":p.pid,"entryTerminalObserved":True,"entryDirectChildExitCode":p.returncode,"entryWasStopped":stopped,"admissionSHA256":adsha,"resultSHA256":hashlib.sha256(raw).hexdigest()}
++    physical=decoded["PERMISSION-PHYSICAL.template.py"].decode()
++    replacements={"REQUEST=ROOT_FILL_PHYSICAL_REQUEST":"REQUEST="+repr(request),"PLAN=ROOT_FILL_PERMISSION_PLAN":"PLAN="+repr(PLAN)}
+     for key,value in replacements.items():
+         assert physical.splitlines().count(key)==1;physical=physical.replace("\n"+key+"\n","\n"+value+"\n")
+     allowance=end-time.time()-2;assert allowance>6
+@@ -248,7 +230,7 @@
+         if iteration==0:assert remaining(1)>.5;time.sleep(.5)
+ except BaseException as exc:local.append({"at":now(),"available":False,"error":type(exc).__name__+": "+str(exc)[:2000]})
+ full=mac_closure.get("externalReadNaturalExit")==0 and mac_closure.get("outcome")!="HANDOFF_REQUIRED" and "error" not in mac_closure and mac_closure.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" and len(local)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local) and time.time()<=end
+-physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","mode":"default-account-id","remote":mac_closure,"directKnownChildObservations":local,"providerIdentity":provider,"directProviderNaturalTerminalRequired":True,"withinOriginalWholeDeadline":time.time()<=end,"automaticSuccessor":False,"retainedBytesNotFreed":True}
++physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","mode":"permission","remote":mac_closure,"directKnownChildObservations":local,"providerIdentity":provider,"directProviderNaturalTerminalRequired":True,"withinOriginalWholeDeadline":time.time()<=end,"automaticSuccessor":False,"retainedBytesNotFreed":True}
+ try:physical_sha=persist("PHYSICAL-CLOSURE.json",physical,physical=True)
+ except BaseException as exc:
+     physical_sha=None;full=False
+@@ -256,6 +238,5 @@
+ caller=json.loads((ev/"RESULT.mac-raw.json").read_bytes()) if (ev/"RESULT.mac-raw.json").is_file() else {}
+ completed=full and p is not None and p.returncode==0 and not stopped and result.get("outcome")=="CALLER_TERMINAL" and "transportPersistenceError" not in result
+ permitted=completed and caller.get("permissionGrantedAtCheck") is True
+-qualified=completed and caller.get("defaultAccountIDReadCompleted") is True and caller.get("outcome")=="QUALIFIED_DEFAULT_ACCOUNT_ID"
+-print(json.dumps({"phase":"DIRECT_PROVIDER_TERMINAL","at":now(),"providerIdentity":provider,"status":"COMPLETED_DEFAULT_ACCOUNT_READ" if completed else "FAILED_OR_HANDOFF_REQUIRED","qualificationOutcome":caller.get("outcome"),"permissionGrantedAtCheck":permitted,"defaultAccountIDReadCompleted":qualified,"defaultAccountID":caller.get("defaultAccountID") if qualified else None,"notesReadCommandAttempts":caller.get("notesReadCommandAttempts"),"notesLowLevelAppleEventCount":None,"permissionPortableToDifferentCaller":False,"callerContract":PLAN["callerContract"],"physical":physical,"physicalSHA256":physical_sha,"evidence":str(ev),"workerResultPath":str(ev/"RESULT.mac-raw.json") if (ev/"RESULT.mac-raw.json").is_file() else None,"workerResultSHA256":sha(ev/"RESULT.mac-raw.json") if (ev/"RESULT.mac-raw.json").is_file() else None,"macPhysicalPath":str(ev/"PHYSICAL-CLOSURE.mac-raw.json") if (ev/"PHYSICAL-CLOSURE.mac-raw.json").is_file() else None,"macPhysicalSHA256":sha(ev/"PHYSICAL-CLOSURE.mac-raw.json") if (ev/"PHYSICAL-CLOSURE.mac-raw.json").is_file() else None,"GCPWrites":False,"noAutomaticSuccessor":True}),flush=True)
++print(json.dumps({"phase":"DIRECT_PROVIDER_TERMINAL","at":now(),"providerIdentity":provider,"status":"COMPLETED_PERMISSION_READ" if completed else "FAILED_OR_HANDOFF_REQUIRED","permissionOutcome":caller.get("outcome"),"permissionGrantedAtCheck":permitted,"permissionPortableToDifferentCaller":False,"callerContract":PLAN["callerContract"],"physical":physical,"physicalSHA256":physical_sha,"evidence":str(ev),"workerResultPath":str(ev/"RESULT.mac-raw.json") if (ev/"RESULT.mac-raw.json").is_file() else None,"workerResultSHA256":sha(ev/"RESULT.mac-raw.json") if (ev/"RESULT.mac-raw.json").is_file() else None,"macPhysicalPath":str(ev/"PHYSICAL-CLOSURE.mac-raw.json") if (ev/"PHYSICAL-CLOSURE.mac-raw.json").is_file() else None,"macPhysicalSHA256":sha(ev/"PHYSICAL-CLOSURE.mac-raw.json") if (ev/"PHYSICAL-CLOSURE.mac-raw.json").is_file() else None,"GCPWrites":False,"noAutomaticSuccessor":True}),flush=True)
+ sys.exit(0 if completed else 1)
