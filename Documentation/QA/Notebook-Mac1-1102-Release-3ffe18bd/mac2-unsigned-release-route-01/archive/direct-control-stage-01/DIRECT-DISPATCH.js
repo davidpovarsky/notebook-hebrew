@@ -20,7 +20,7 @@ function asciiBase64(s) {
 }
 function bindDirectArchiveControlStage(files,freshAdmission) {
  const fixed={
-  "DIRECT-SUPERVISOR.template.py": "afcaddca77073fce8856fc096b1a12f52aa5d928dda470cbbe140c1e9af1b332",
+  "DIRECT-SUPERVISOR.template.py": "744de50d75be76f59c85fe4ba6e1dbe347843a8faf33dc5060afcd10359aa0a9",
   "EXECUTION-BINDING.direct.json": "b5afd6be67d6439346b7d499fdd044150819589e1b7c64d1ec206e55d8f79de4",
   "PLAN.direct.json": "491a51f4b5e50c3f41fc798bb12a5d9c9532e164b50ea8a7c9ed851d507fb6ef",
   "FILE-STAGE-ENTRY.template.py": "6f60498566aa7cfe23912f76e0e0183da15e976e9eebe6e4f6abe5b92d40f58e",
