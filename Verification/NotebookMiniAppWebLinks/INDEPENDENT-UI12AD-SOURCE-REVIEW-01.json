@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "verdict": "SOURCE_CLEAR",
+  "scope": "Independent read-only review of actual staged6-path app web-link supplier derivative; no source edits, compilation, test run or Mac operation.",
+  "sourceBase": "7fce2d093d0596d3c016c7aeaecb40bc642e7717",
+  "patchSHA256": "24f3f6f092ad2af488700d21d7da07da64c6ac161398fb1b220766bb19343079",
+  "helperSHA256": "fca535dd59a92b36a81b8d1bf01a885955f36b51b9d83a9b8bd2871bb5e6b8a9",
+  "testsSHA256": "e9ae005829c569365828faa59deca5d6cae06ef98208ef0a6d93c67fbec05b00",
+  "independentInvariants": {
+    "base": "7fce2d093d0596d3c016c7aeaecb40bc642e7717",
+    "patchSHA256": "24f3f6f092ad2af488700d21d7da07da64c6ac161398fb1b220766bb19343079",
+    "paths": [
+      {
+        "path": "CHANGELOG.md",
+        "sha256": "c69bb2d12c9be8ff6327692a481c1ac991fc8c555a02796692e7d6b2d8e997e8",
+        "bytes": 96259
+      },
+      {
+        "path": "Documentation/Inline-MiniApp-Web-Links-20261212.md",
+        "sha256": "e3e6df72d6c08c08787b952d4c648bea06f3648d86b67f621a4838dcb5fa0796",
+        "bytes": 3054
+      },
+      {
+        "path": "Notebook/NotebookApp.swift",
+        "sha256": "716f67fba30c75eada1fca7f72ae7129860d772a359faf0a158dcd61bfe704c1",
+        "bytes": 2095
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookMiniAppsHost/NotebookMiniAppWebLinks.swift",
+        "sha256": "fca535dd59a92b36a81b8d1bf01a885955f36b51b9d83a9b8bd2871bb5e6b8a9",
+        "bytes": 1672
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppWebLinkTests.swift",
+        "sha256": "e9ae005829c569365828faa59deca5d6cae06ef98208ef0a6d93c67fbec05b00",
+        "bytes": 5817,
+        "methods": [
+          "testOriginalWebURLDispatchPreservesAddressAndValidatesBeforeEffect",
+          "testRelativeOpaqueMissingAndOtherSchemeURLsCannotDispatch",
+          "testOtherOriginalEventsAndSavedActionIDsDoNotGrantWebDispatch",
+          "testEachInvocationRevalidatesAndAStaleContextHasNoEffect",
+          "testDispatchFailureIsPreserved"
+        ]
+      },
+      {
+        "path": "README.md",
+        "sha256": "e3a73f3a73df5f967b4de2c01a2bd5a6be9c47f8141ace0400512aea99672a29",
+        "bytes": 110204
+      }
+    ],
+    "unchangedOriginalPaths": [
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookMiniAppsHost/NotebookMiniAppsHost.swift",
+        "sha256": "11099109cd8ffdb5ea8541fee5e80f6e3e6af8af3b7c9b35d5fecb21d0ccdbe6",
+        "byteIdentical": true
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookMiniAppsHost/NotebookMiniAppActionRoute.swift",
+        "sha256": "9502ece1b1101a21c29475b5dae19d86ea6322bd83ff64881646dc08f678f470",
+        "byteIdentical": true
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift",
+        "sha256": "2b99810f446135a3c3bde1eb90003407385c6de97c6ccbea350ce857896964da",
+        "byteIdentical": true
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+        "sha256": "97f6c973a48159cfda33466bdda4d8d5c66cf3b7762799e6bd674037406e7312",
+        "byteIdentical": true
+      },
+      {
+        "path": "Notebook.xcodeproj/project.pbxproj",
+        "sha256": "1bf233ef0ac34ab53b5cfc2f7af32bff7295ddb084b03997af0b5f8132e8d490",
+        "byteIdentical": true
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineMiniAppsTests.swift",
+        "sha256": "74b9a706a670759b6aa4eb3dbbe2acf7e0c9e07e33a16bc56a2022c0415cf0e6",
+        "byteIdentical": true
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppActionOwnershipTests.swift",
+        "sha256": "85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5",
+        "byteIdentical": true
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift",
+        "sha256": "99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c",
+        "byteIdentical": true
+      },
+      {
+        "path": "Verification/NotebookInlineMiniAppsNativeHost/prepare.py",
+        "sha256": "fe45611b99e2d211af35c6c9eeac14c3e51cddb79cb2580401309786f50db352",
+        "byteIdentical": true
+      }
+    ],
+    "unstagedChanges": false
+  },
+  "findings": [
+    "The new method is in an extension of the existing MainActor-isolated Host; its public factory signature uses already-public types in the existing target. The target already declares NotebookKit, NotebookInlineMiniApps and HanlinPresentationKit; app initialization uses its existing Host import. No new direct app module/product or exported Platform API is needed.",
+    "The public wrapper captures only weak Workspace in the dispatch closure. The app supplies actual Workspace.shared, which is the original production scene owner. Factory construction does not capture or fabricate a native selection, window, session or principal.",
+    "The implementation decodes the existing original PresentationAction.richDocumentURL shape, rejects a base URL, requires case-normalized http/https and a nonempty host, and does not interpret generic saved action IDs. There is no .file/.note or native text-write route.",
+    "The per-invocation native validator runs immediately before the synchronous throwing dispatch port, with no await or renderer-barrier join between them. The original public Workspace URL callback receives the decoded URL.absoluteString without a custom rewrite.",
+    "The helper returns null only after the dispatch port returns. The original Workspace callback returns no browser success value, so the documentation correctly limits this to dispatch acknowledgement.",
+    "Original route9502 retains identity, mounted-root/window, captured note/load/generation, cancellation, configuration and post-await/error validation. External activation may make that original validator fail after an effect; no stale-result suppression, forced success or automatic retry is added.",
+    "All nine protected originals are byte-identical to7fce in the candidate index: Host, Route, Inline, Package, Xcode project, original14 fixture, action-ownership5 fixture, native binding and original19 generator. The six changed paths are exactly the supplied patch and there are no unstaged changes.",
+    "The five focused tests call the same supplier implementation through a synchronous recorded dispatch port. They assert preserved parsed addresses and validate-before-effect order; zero dispatch for missing/relative/opaque/other-scheme URLs and unsupported original event shapes/saved IDs; repeated invocation validation with stale denial and no extra effect; exact dispatch failure propagation."
+  ],
+  "syntaxReview": "Actual Swift source and closure/type/actor use were read. No compiler was invoked, so this is not a compile result.",
+  "testOracleLimits": [
+    "Five distinct new methods are present, not executed. Foundation URL normalization and actual compiler behavior require the declared real validation.",
+    "These unit methods use the internal dispatch overload and do not execute browser opening, the weak Workspace public-wrapper deallocation path, actual app construction, or real multi-window lifecycle.",
+    "The original19 real-window ownership suite is separate and byte-identical. Its accepted or future results cannot silently become native acceptance of this follow-on supplier."
+  ],
+  "blockers": [],
+  "requiredSourceChanges": [],
+  "nativeAcceptance": "NOT_RUN",
+  "MacAllocation": 0,
+  "rootWriter": "/root",
+  "reviewerProductMutation": false,
+  "priorMap": {
+    "commit": "a5f512ff09e6b08828d60d3a281f58c9fc65ed65",
+    "sha256": "77cfaf98af44efbe6c226c1279fe97c382e9c6e38f1aec0a4ae177c262d2677f"
+  },
+  "releaseBoundary": "Component derivative only; frozen57f8 remains untouched and PRO02 retains final integration/release ownership.",
+  "reviewedAtUTC": "2026-12-12T00:52:20.683020+00:00"
+}
