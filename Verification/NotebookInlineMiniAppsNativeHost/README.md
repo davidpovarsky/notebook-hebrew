@@ -9,11 +9,20 @@ NotebookKit resource and CodeSignOnCopy framework embedding.
 
 ## Current immutable inputs
 
-Notebook implementation and the whole original consumer fixture are from
-`84a06cd1d44e75c6f48f0c16995b9842f663443f`. The fixture has fourteen methods:
+Notebook implementation is from immutable
+`ed4688881a3b6cf889ce349eea2b065fe09173fe`. The original consumer fixture is
+unchanged from `84a06cd1d44e75c6f48f0c16995b9842f663443f`: fourteen methods,
 the eleven retained controls plus three authoring ownership methods.
 Its SHA-256 is
 `74b9a706a670759b6aa4eb3dbbe2acf7e0c9e07e33a16bc56a2022c0415cf0e6`.
+
+The same native target additionally compiles the separate five-method
+`NotebookMiniAppActionOwnershipTests.swift`, SHA-256
+`85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5`,
+and links the existing `NotebookMiniAppsHost` local product. The original native
+binding remains byte-identical (`99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c`).
+Both suites must execute in the same original whole-target run; neither is a
+substitute for the other.
 
 The exact raw Hanlin checkout is
 `e56f8ef72f94cf532d12acf0b8f0256c279bad22`, tree
@@ -33,17 +42,22 @@ runtime, storage, provider authority or document save behavior.
 The original historical consumer lock `819ab3a6...` had twenty-four pins
 for raw Hanlin439. The current producer-only natural lock `47e5c7f4...`
 has twenty pins. Neither is current consumer dependency acceptance. This
-successor deliberately writes no synthetic or historical lock. The original
-resolver must resolve the exact changed consumer graph once and preserve its
-natural lock, complete checkout identities, clean state and any discrepancy.
-Only that qualified receipt may bind the original strict BFT/native controllers.
+successor deliberately writes no synthetic or historical lock. The genuine
+current consumer resolution already produced twenty-three pins, lock
+`769399b30af3c74e3ae595b6f219f32b03235e72bc18e7e47e419aac2abc1ee4`.
+This successor adds one existing local test product, without changing remote
+package requirements or raw e56. Reuse of that actual receipt requires exact
+closure comparison and fresh clean lock/checkouts; a changed remote input still
+requires original resolution. The same condition applies to the accepted
+original A2UI outputs: revalidate every input, compiler and output hash. Neither
+prerequisite establishes BFT or native acceptance.
 
 Use the existing Mac storage plan/lease and original finite controller custody,
 Xcode27.2, the whole `NotebookInlineMiniAppsNativeTests` target, and a genuinely
 owned iOS27 simulator. Preserve original BFT900/resolve600 bounds, actual source
 and dependency checks, TEST_HOST/BUNDLE_LOADER, all signature checks and the
-unchanged generated xctestrun. Native acceptance requires fourteen actual method
-passes with no failed, skipped, substituted or excluded assertion. Source
+unchanged generated xctestrun. Native acceptance requires nineteen actual method
+passes (the unchanged original fourteen and the separate five) with no failed, skipped, substituted or excluded assertion. Source
 generation and successful compilation do not satisfy that gate.
 
 The prior native runner SHA-256
@@ -51,13 +65,19 @@ The prior native runner SHA-256
 has been restored byte-for-byte from the original retained file and authenticated
 against its original archive index. Bind that original control before native
 execution; do not substitute the different mounted14 target/ledger. No C11 or
-current consumer14 pass is claimed.
+current consumer19 pass is claimed.
 
 ## Scope
 
 These controls cover original identity, opaque/profile preservation, staging
 failure/retry, public presentation revocation and the captured authoring binding
-across Undo/Redo, same-value replacement and close. They do not prove mounted
+across Undo/Redo, same-value replacement and close. The five additional cases
+cover default denial, exact nonconsuming supplier/error forwarding, late native
+attachment, retired root/generation/configuration, and in-flight precommit
+validation. No genuine supplier is configured by these controls, and a
+post-await check cannot undo an already performed provider effect. Native
+text-consuming writes require the original completion contract and remain
+unsupported by this seam. These cases do not prove mounted
 rich-editor interaction, real NoteDocument durable save, gallery/picker UX,
 whole-app integration, two physical UIWindowScenes, shared writers, external
 AI services or release acceptance. Those retain their own original gates.
