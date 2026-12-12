@@ -1,0 +1,37 @@
+{
+  "schema": "NotebookP69ImportObservedTiming.v1",
+  "admissionCreatedUTC": "2026-12-12T20:10:59.239+00:00",
+  "startByUTC": "2026-12-12T20:11:09.239+00:00",
+  "operationDeadlineUTC": "2026-12-12T20:11:39.239+00:00",
+  "absoluteDeadlineUTC": "2026-12-12T20:11:59.239+00:00",
+  "latestOriginalAddEntryUTC": "2026-12-12T20:11:21.239+00:00",
+  "dispatchCallRecordedUTC": "2026-12-12T20:10:59.718Z",
+  "providerStartedUTC": "2026-12-12T20:11:01.906165+00:00",
+  "preloadedSourceBoundUTC": "2026-12-12T20:11:02.120903+00:00",
+  "providerEntryUTC": "2026-12-12T20:11:02.206696+00:00",
+  "nativePreviewReadyUTC": "2026-12-12T20:11:05.224182+00:00",
+  "nativeWorkerResultUTC": "2026-12-12T20:11:05.953705+00:00",
+  "independentPhysicalUTC": "2026-12-12T20:11:06.413372+00:00",
+  "aggregateTerminalUTC": "2026-12-12T20:11:07.093016+00:00",
+  "providerFinishedUTC": "2026-12-12T20:11:07.100504+00:00",
+  "providerReceiptAvailabilityRecordedUTC": "2026-12-12T20:11:13.078+00:00",
+  "mediaReturnedAndImageEmittedRecordedUTC": "2026-12-12T20:11:20.963+00:00",
+  "visualReviewRecordedUTC": "2026-12-12T20:11:29.758+00:00",
+  "remainingOperationMsWhenMediaReturned": 18276,
+  "remainingOperationMsAtReview": 9481,
+  "requiredAddRemainingMs": 18000,
+  "addDispatched": false,
+  "deadlineReset": false,
+  "timestampProvenance": {
+    "nativeAndProvider": "Exact actual raw records",
+    "receiptAvailabilityAndMediaReturn": "In-session functions.exec Date().toISOString() values printed by the respective completed calls; receipt/render milestones, not new host timestamps",
+    "visualReview": "Exact stored operator review record"
+  },
+  "measuredGapsMilliseconds": {
+    "providerFinishedToReceiptAvailabilityRounded": 5978,
+    "receiptAvailabilityToMediaReturned": 7885,
+    "mediaReturnedToReviewRecorded": 8795
+  },
+  "orchestrationFinding": "The provider retrieval printed full provider output and parsed events redundantly before the media call. Future source-only orchestration can preserve full bytes in memory while immediately rendering the qualified exact image; no new runtime or deadline change follows.",
+  "unknown": "Exact network/model/platform scheduling shares within these gaps were not measured."
+}
