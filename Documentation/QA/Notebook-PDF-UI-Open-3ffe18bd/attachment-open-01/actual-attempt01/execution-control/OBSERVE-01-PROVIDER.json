@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6a4eff029411459b9b5bca75748ef0d6/script.py"
+  ],
+  "output": "{\"observedAppPID\": 82423, \"observedAppPGID\": 82423, \"operatorPID\": 82705, \"operatorPGID\": 82702}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6a4eff029411459b9b5bca75748ef0d6/script.py\", line 8, in <module>\n    exec(compile(p.read_text(),str(p),\"exec\"),globals(),globals())\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-pdf-open-1102-01/UI-CALL.py\", line 18, in <module>\n    exec(compile(source.read_text(),str(source),'exec'),ns,ns);ok=True\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-pdf-open-1102-01/OBSERVE-OWN-UI.py\", line 266, in <module>\n    out.append({'CG':w,'AX':scan(ax,matches[0])})\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-pdf-open-1102-01/OBSERVE-OWN-UI.py\", line 60, in scan\n    for i,x in enumerate(xs):scan(ax,x,path+(i,),rows)\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-pdf-open-1102-01/OBSERVE-OWN-UI.py\", line 60, in scan\n    for i,x in enumerate(xs):scan(ax,x,path+(i,),rows)\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-pdf-open-1102-01/OBSERVE-OWN-UI.py\", line 48, in scan\n    row={'path':list(path),'role':role,'subrole':pdf_subrole(ax,node),'title':txt(ax,node,'AXTitle'),'description':txt(ax,node,'AXDescription'),'identifier':txt(ax,node,'AXIdentifier')}\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-pdf-open-1102-01/OBSERVE-OWN-UI.py\", line 109, in pdf_subrole\n    assert code==0 and value,{'attribute':'AXSubrole','AXError':code}\nAssertionError: {'attribute': 'AXSubrole', 'AXError': -25200}",
+  "duration": 0.41,
+  "returncode": 1,
+  "hub_request_id": "hreq_d08121ba06b64044"
+}
