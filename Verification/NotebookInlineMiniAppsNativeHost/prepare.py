@@ -19,7 +19,7 @@ raw_root = os.environ.get("NOTEBOOK_HANLIN_RAW_ROOT")
 assert raw_root and Path(raw_root).is_absolute(), "Bind the exact original raw Hanlin checkout explicitly."
 HANLIN = Path(raw_root).resolve(strict=True)
 assert not os.environ.get("NOTEBOOK_HANLIN_SDK_ROOT"), "This original consumer route uses the raw nested packages."
-BASE = "3030bc06d1a5ff23dabd8fc3c8f4fd3a09397c57"
+BASE = "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a"
 HANLIN_PIN = "e56f8ef72f94cf532d12acf0b8f0256c279bad22"
 HANLIN_TREE = "add071786418a4d55d6ed8be11dc2d08c82b78a2"
 RAW_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1")

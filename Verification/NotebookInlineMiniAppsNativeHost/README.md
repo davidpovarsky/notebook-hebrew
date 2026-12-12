@@ -10,7 +10,7 @@ NotebookKit resource and CodeSignOnCopy framework embedding.
 ## Current immutable inputs
 
 Notebook implementation is from immutable
-`3030bc06d1a5ff23dabd8fc3c8f4fd3a09397c57`. The original consumer fixture is
+`5c9ef1b1ec572cd53ea239c7183e68776d74ca7a`. The original consumer fixture is
 unchanged from `84a06cd1d44e75c6f48f0c16995b9842f663443f`: fourteen methods,
 the eleven retained controls plus three authoring ownership methods.
 Its SHA-256 is
@@ -109,3 +109,19 @@ Source `3030bc06d1a5ff23dabd8fc3c8f4fd3a09397c57` adds the original app-configur
 The five new methods observe an injected dispatch port. They validate supported intent, HTTP(S)/host admission, last-moment validation, stale/error forwarding and dispatch-only acknowledgement. They do not prove the public Workspace wrapper, actual browser completion, or the original real-window ownership cohort. Native consuming writes, arbitrary saved actions, shared conversations and external AI remain separate contracts.
 
 No application graph or package declaration changes are made by this preparation. Preserve the actually issued natural23 lock only through the reviewed exact current-closure and same-file custody route; the generator itself creates no lock. The original cold BFT6GiB NEW/4GiB OS, 900-second build, unchanged generated descriptor/signatures and original whole-target native420/case300 remain required. Current24 BFT and native execution are NOT_RUN.
+
+
+## Accepted SDK reload composition source binding
+
+The current immutable implementation is `5c9ef1b1ec572cd53ea239c7183e68776d74ca7a`, a direct
+current24 successor containing the exact three accepted original SDK reload-retirement
+production leaves and their original companion SDK fixture from `2a3ad789`.
+The companion SDK fixture is separate and is not added to this 24-method selector.
+All three consumer suites, native binding, package declarations, product pins,
+graph construction, resource phases and signing requirements remain unchanged.
+This change rebinds only source provenance; it does not create new native acceptance.
+Retain the actual generated current24 graph, scheme and expected ledger unchanged,
+and explicitly rebind only the original input metadata to this source. This is
+not a newly generated project. The original c9 input bytes remain in prior evidence.
+The actually issued natural23 lock and original A2UI result retain their exact
+input/ownership checks and are not resolved or generated again for this source-only change.
