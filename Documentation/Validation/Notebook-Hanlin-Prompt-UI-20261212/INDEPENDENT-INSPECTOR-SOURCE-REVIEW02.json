@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR",
+  "scope": "Independent source/API/UI-query/cleanup review only; no compilation, execution, Mac or credential operations.",
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "at": "2026-12-12T09:25:37.866661+00:00",
+  "baseNotebook": "668c4b543f75a8598d28ed288d49fba06bcc8860",
+  "producer": "f91adaddd263c096e7deab79b2c1ff407a9cd98e",
+  "kit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "candidate": {
+    "path": "/mnt/development/projects/notebook-hanlin-prompt-acceptance-5d1c1ec6/NotebookUITests/NotebookHanlinPromptUITests.swift",
+    "sha256": "a8385285a25579deea0e65b4149818a8c17eef97702b6e10aaeb95370d9487ad",
+    "bytes": 18659,
+    "tests": [
+      "testActivationDoesNotSeedAndExplicitNoteActionDoesNotReplayOnReopen",
+      "testExistingNativeTypingIsPreservedAndRefusedIntentDoesNotReplay",
+      "testPassageActionUsesTheActualKitSegmentInsteadOfTheNoteSelection",
+      "testAnotherNativeNoteGetsItsOwnExplicitSelectionWithoutOldIntentReplay"
+    ],
+    "priorCandidateSHA256": "ecde271666a0f5d2f7b91be076e159d89a4169e59122df1a47d8680ec120bc27",
+    "reversingOnlyAnnouncedTwoChangesReproducesPriorExactly": true
+  },
+  "checks": [
+    "All four full test bodies and helper flow read against the original source contracts. New file enters existing synchronized NotebookUITests target, not an invented host.",
+    "Original PadKeyboard/PadSidebar files confirm fresh demo-library launch, UIDevice iPad query, native keyboard command modifiers, folder expanded/collapsed state and unique note More action.",
+    "Original NotebookWorkspaceTorahHost3282 resets lookupQuery to empty on each real open, so typing Genesis1 does not append to selected note text or an earlier lookup.",
+    "Original fc4 reader NavigationLink label is segment.text and its exact ID uses segment.id; the independent pre-action note and segment witnesses do not derive expected text from the resulting composer.",
+    "Original root PromptControls41c466 source has matching menu/action IDs and exact localized prompt/refusal text; explicit action is the only requested composer mutation.",
+    "Original Hanlin input/model-picker/stop/transcript controls and actual model-picker close ID verified at f91. UIKit exposure/containment still requires runtime qualification.",
+    "Actual project settings retain Swift5.0. XCTest UI APIs follow the existing target's real supported route; no compile success is inferred.",
+    "Candidate02 now always terminates its retained app even after a background/foreground failure. Failure screenshot remains foreground-gated. No foreign app is targeted."
+  ],
+  "resolvedFinding": {
+    "candidate01": "Foreground-only tearDown could leave the owned XCUIApplication running after a failed foreground assertion.",
+    "candidate02": "Retained app is terminated regardless of foreground; original four assertions remain exact."
+  },
+  "coverage": [
+    {
+      "case": "testActivationDoesNotSeedAndExplicitNoteActionDoesNotReplayOnReopen",
+      "witness": "Empty actual composer before an explicit note action; exact independent native-note UTF8 after action; close/reopen does not replay."
+    },
+    {
+      "case": "testExistingNativeTypingIsPreservedAndRefusedIntentDoesNotReplay",
+      "witness": "Native typing retained on real existing-draft refusal, clear plus actual model-popover transition does not replay; only new explicit action inserts."
+    },
+    {
+      "case": "testPassageActionUsesTheActualKitSegmentInsteadOfTheNoteSelection",
+      "witness": "Actual original Kit segment label and canonical reference, distinct from selected note text, produce exact passage prompt; original note unchanged."
+    },
+    {
+      "case": "testAnotherNativeNoteGetsItsOwnExplicitSelectionWithoutOldIntentReplay",
+      "witness": "Different real note has different independent text; new context starts empty and only its explicit selection is used."
+    }
+  ],
+  "originalAPIEvidence": [
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookWorkspaceTorahHost.swift",
+      "sha256": "3282aebc49c643f1985caa67cc5189f5b5472d5fa0bd0bfed584bc9a226fb81e"
+    },
+    {
+      "path": "AI_HLY/Views/Components/ChatViewBottom.swift",
+      "sha256": "e202d949d2952a77352c47dba5023512a643e16fadae1f0caa3059fc0cd6d1ea"
+    },
+    {
+      "path": "AI_HLY/ChatView.swift",
+      "sha256": "cd03bed652dda52940cf897036eb41d7f448c7e505e2da43d5c08c84bba94dae"
+    },
+    {
+      "path": "Sources/TorahInspectorUI/TorahInspectorAICapability.swift",
+      "sha256": "21c26c035b2c9fc10c95a6251f2b375f31c0ec4e10bb6790f5034d57f09754ff"
+    }
+  ],
+  "protectedOriginalTests": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+      "sha256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0",
+      "indexEqualsImmutableBase": true
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeSourceAssociationTests.swift",
+      "sha256": "09773a2a013e497f27517de6ee87c841fa6c5647c49ed9871c0b0d6cfb5e03ef",
+      "indexEqualsImmutableBase": true
+    }
+  ],
+  "limits": [
+    "All four new cases NOT_RUN and not typechecked/compiled by this review.",
+    "Requires genuine original Application model/provider readiness through actual settings, real original full SDK/runtime inputs, original iPad/UI-automation authority and live Sefaria availability. The tests supply none of those authorities.",
+    "No private UI invocation, fabricated UUID/principal/provider/token, replacement runtime/store or direct model mutation.",
+    "Transcript plus absence of Stop is a UI observation, not a zero-HTTP claim.",
+    "No deterministic pending repository read or terminal-drain race is claimed.",
+    "Original15 and7 in-process cases remain unchanged; this UI cohort does not qualify them."
+  ],
+  "compilerInvocations": 0,
+  "nativeInvocations": 0,
+  "MacAllocation": 0
+}
