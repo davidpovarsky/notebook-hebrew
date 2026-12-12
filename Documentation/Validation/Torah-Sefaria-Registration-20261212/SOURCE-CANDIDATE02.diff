@@ -1,0 +1,270 @@
+diff --git a/Packages/NotebookTorahIntegration/Package.swift b/Packages/NotebookTorahIntegration/Package.swift
+index 20c3aea..2b25e32 100644
+--- a/Packages/NotebookTorahIntegration/Package.swift
++++ b/Packages/NotebookTorahIntegration/Package.swift
+@@ -47,6 +47,7 @@ let package = Package(
+         .testTarget(name: "NotebookTorahIntegrationTests", dependencies: [
+             "NotebookTorahIntegration",
+             .product(name: "NotebookKit", package: "NotebookKit"),
++            .product(name: "PinkhaKit", package: "PinkhaKit"),
+             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
+         ]),
+     ]
+diff --git a/Packages/NotebookTorahIntegration/README.md b/Packages/NotebookTorahIntegration/README.md
+index a099f57..d5cd740 100644
+--- a/Packages/NotebookTorahIntegration/README.md
++++ b/Packages/NotebookTorahIntegration/README.md
+@@ -12,7 +12,12 @@ and iOS More menu expose each original action separately. Each invocation
+ captures its own native selection; no binding is shared between consumers.
+ 
+ The app installs the original Sefaria source owner without issuing a request.
+-Only an explicit typed reference lookup reaches the original PinkhaKit transport.
++The owner uses the pinned original PinkhaSharedTorahService with no local runtime.
++An explicit typed reference lookup prepares only its original Sefaria registration,
++and the existing Inspector then receives that same registry for explicit search.
++Only those user actions reach the original PinkhaKit transport. Original source
++identity and live transfer verification remain attached to the selected edition;
++this does not enable an Otzaria corpus, Zayit binary, shared writes or an AI grant.
+ The original Inspector Insert gesture is authorized against a fresh capture of
+ the same current note, saved modification, selection range and exact selected
+ text. The host independently revalidates its retained original binding before
+@@ -107,3 +112,23 @@ host/factory and shared conversation identity; Unified Documents file mapping;
+ persisted source relation; the signed App Group/profile and native artifact
+ admission; native/device acceptance and PRO-03 release.
+ No unqualified test or product completion is claimed by adding this package.
++
++## Sefaria registration correction (2026-12-12)
++
++The original online-only owner previously omitted `sourceRegistry` when creating
++its Inspector repository. The existing Sheet therefore could not project its
++original search capability. The correction supplies the original Sefaria
++registration through the already-pinned shared-source composition, keeps its
++local-runtime factory absent, and retires/drains that same original registration.
++No provider, transport implementation, database or native engine is copied.
++
++Two focused `NotebookSefariaSourceOwnerTests` cases use the actual original
++provider/registry and stop delivery at the original HTTP transport boundary.
++They cover lazy registration, an explicit original search dispatch through its
++HTTP POST boundary, default write denial, original registration retirement and
++refusal of reads from a retired owner. The registration join is not an in-flight
++HTTP-drain receipt: those calls remain owned by the unchanged lookup/Sheet tasks. They are source-only and
++**NOT_RUN**. The existing 15 Session and 14 Workspace fixture bodies remain
++unchanged; their historical native receipts do not qualify this changed owner or
++the full current application graph. Online source/UI, installed corpus and full
++Hanlin integration acceptance remain separate.
+diff --git a/Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift b/Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift
+index 8171002..d063755 100644
+--- a/Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift
++++ b/Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift
+@@ -1,18 +1,20 @@
+ import Foundation
+ import NotebookKit
+ import PinkhaKit
++import PinkhaSharedTorah
+ import TorahInspectorCore
+ import TorahInspectorUI
+ 
+-/// Retains the original PinkhaKit public-source workspace for the app. This is
+-/// application composition, not another HTTP client, engine or document store.
++/// Retains the original public-source composition for the app. This owns no
++/// local corpus engine, document store or additional HTTP implementation.
+ @MainActor
+ public final class NotebookSefariaSourceOwner {
+-    private let workspace: AnytypeTorahWorkspace
++    private let sources: PinkhaSharedTorahService
+     private var isRetired = false
++    private var draining: Task<Void, Never>?
+ 
+     public init(transport: any TorahHTTPTransport = URLSessionTorahTransport()) throws {
+-        workspace = try AnytypeTorahWorkspace.sefaria(transport: transport)
++        sources = try PinkhaSharedTorahService(localRuntime: nil, transport: transport)
+     }
+ 
+     /// Public source browsing is the default. No write or AI capability is
+@@ -22,22 +24,60 @@ public final class NotebookSefariaSourceOwner {
+                         authorizeInsertion: NotebookWorkspaceTorahRuntime.AuthorizeInsertion? = nil,
+                         makeAI: @escaping NotebookWorkspaceTorahRuntime.MakeAI = { _ in nil },
+                         onDraftInsertion: @escaping NotebookWorkspaceTorahRuntime.OnDraftInsertion = { _, _, _ in }) -> NotebookWorkspaceTorahRuntime {
+-        let workspace = workspace
+-        let repository = TorahInspectorRepositoryFactory.make(workspace: workspace)
++        let sources = sources
++        let workspace = sources.workspace
++        let repository = TorahInspectorRepositoryFactory.make(workspace: workspace,
++            sourceRegistry: sources.registry, allowNetwork: true)
+         return NotebookWorkspaceTorahRuntime(repository: repository, configuration: configuration,
+             onlineSourceName: String(localized: "Sefaria", bundle: .module),
+             resolveSource: { [weak self] query in
+-                try await NotebookSourceResolver.resolve(query, providerID: "sefaria", workspace: workspace,
+-                    repository: repository, validate: { try NotebookSefariaSourceOwner.requireCurrent(self) })
++                try NotebookSefariaSourceOwner.requireCurrent(self)
++                // Only the existing explicit lookup reaches preparation/read.
++                // nil localRuntime registers the original Sefaria provider only.
++                _ = try await sources.prepare()
++                try NotebookSefariaSourceOwner.requireCurrent(self)
++                let selection = try await NotebookSourceResolver.resolve(query, providerID: "sefaria",
++                    workspace: workspace, repository: repository,
++                    validate: { try NotebookSefariaSourceOwner.requireCurrent(self) })
++                let resolved = try await sources.registry.read(.init(reference: selection.relationshipRef),
++                    providerID: "sefaria", allowNetwork: true)
++                try NotebookSefariaSourceOwner.requireCurrent(self)
++                return TorahInspectorSelection(providerID: resolved.source.providerID,
++                    canonicalRef: resolved.source.canonicalRef,
++                    preferredSegmentRef: selection.scope == .segment ? resolved.source.canonicalRef : nil,
++                    scope: selection.scope, displayMetadata: selection.displayMetadata,
++                    expectedSource: resolved.source)
+             }, validateHost: { [weak self] in
+                 guard let self else { throw NotebookTorahFailure.unavailable }
+                 try self.validate()
+                 try additionalAuthority?()
+                 try self.validate()
+-            }, authorizeInsertion: authorizeInsertion, makeAI: makeAI, onDraftInsertion: onDraftInsertion)
++            }, authorizeInsertion: authorizeInsertion, makeAI: makeAI, onDraftInsertion: onDraftInsertion,
++            verifyTransfer: { [weak self] transfer in
++                try NotebookSefariaSourceOwner.requireCurrent(self)
++                guard transfer.providerID.utf8.elementsEqual("sefaria".utf8) else {
++                    throw NotebookTorahFailure.sourceMismatch
++                }
++                let verified = try await workspace.verifySourceTransfer(transfer)
++                try NotebookSefariaSourceOwner.requireCurrent(self)
++                return verified
++            }, sourceSearchAllowsNetwork: true)
+     }
+ 
+-    public func invalidate() { isRetired = true }
++    public func invalidate() {
++        guard !isRetired else { return }
++        isRetired = true
++        let sources = sources
++        draining = Task { await sources.retire() }
++    }
++
++    /// Joins the original preparation and registration retirement only.
++    /// Source/HTTP calls remain owned by the existing lookup or Sheet task;
++    /// this is not a receipt that an in-flight network request has drained.
++    public func invalidateAndDrainRegistration() async {
++        invalidate()
++        await draining?.value
++    }
+ 
+     private static func requireCurrent(_ owner: NotebookSefariaSourceOwner?) throws {
+         guard let owner else { throw NotebookTorahFailure.unavailable }
+diff --git a/Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift b/Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift
+new file mode 100644
+index 0000000..c99f068
+--- /dev/null
++++ b/Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift
+@@ -0,0 +1,114 @@
++import Foundation
++#if canImport(FoundationNetworking)
++import FoundationNetworking
++#endif
++import PinkhaKit
++import TorahInspectorCore
++import XCTest
++@testable import NotebookTorahIntegration
++
++/// Exercises the original provider and registry. Only HTTP delivery is stopped
++/// at the original transport boundary; no replacement provider is registered.
++@MainActor
++final class NotebookSefariaSourceOwnerTests: XCTestCase {
++    func testOriginalSefariaSearchRegistrationIsLazyAndRetires() async throws {
++        let transport = SefariaReadWitness()
++        let owner = try NotebookSefariaSourceOwner(transport: transport)
++        do {
++            let runtime = owner.runtime()
++            let registry = try XCTUnwrap(runtime.repository.sourceRegistry)
++            XCTAssertTrue(runtime.sourceSearchAllowsNetwork)
++            XCTAssertNotNil(runtime.verifyTransfer)
++            XCTAssertNil(runtime.authorizeInsertion)
++            XCTAssertNil(runtime.corpus)
++            try runtime.validateHost()
++            let before = await registry.descriptors()
++            let readsBefore = await transport.requests
++            XCTAssertTrue(before.isEmpty)
++            XCTAssertTrue(readsBefore.isEmpty)
++
++            do {
++                _ = try await runtime.resolveSource("Genesis 1:1")
++                XCTFail("The original source read must reach the refusing HTTP witness.")
++            } catch TorahError.network(let message) {
++                XCTAssertEqual(message, SefariaReadWitness.refusal)
++            }
++
++            let registered = await registry.descriptors()
++            XCTAssertEqual(registered.map(\.id), ["sefaria"])
++            let sefaria = try XCTUnwrap(registered.first)
++            XCTAssertEqual(sefaria.connectivity, .online)
++            XCTAssertTrue(sefaria.capabilities.contains(.search))
++            let reads = await transport.requests
++            XCTAssertEqual(reads.count, 1)
++            XCTAssertEqual(reads.first?.url.host, "www.sefaria.org")
++            XCTAssertEqual(reads.first?.method, "GET")
++
++            // Dispatch the newly exposed capability through the ORIGINAL
++            // registry/provider, stopping only at its real HTTP boundary.
++            let search = try await registry.search(.init(query: "בראשית",
++                providerIDs: ["sefaria"], limitPerProvider: 5,
++                allowNetwork: runtime.sourceSearchAllowsNetwork))
++            XCTAssertEqual(search.searchedProviderIDs, ["sefaria"])
++            XCTAssertEqual(search.failures, [
++                .init(providerID: "sefaria", error: .providerFailure("sefaria")),
++            ])
++            XCTAssertTrue(search.hits.isEmpty)
++            XCTAssertTrue(search.nextCursors.isEmpty)
++            let searchReads = await transport.requests
++            XCTAssertEqual(searchReads.count, 2)
++            XCTAssertEqual(searchReads.last?.url.host, "www.sefaria.org")
++            XCTAssertEqual(searchReads.last?.url.path, "/api/search-wrapper")
++            XCTAssertEqual(searchReads.last?.method, "POST")
++
++            await owner.invalidateAndDrainRegistration()
++            let remaining = await registry.descriptors()
++            XCTAssertTrue(remaining.isEmpty)
++            XCTAssertThrowsError(try runtime.validateHost()) {
++                XCTAssertEqual($0 as? NotebookTorahFailure, .unavailable)
++            }
++        } catch {
++            await owner.invalidateAndDrainRegistration()
++            throw error
++        }
++    }
++
++    func testRetiredSefariaOwnerCannotRegisterOrBeginLookup() async throws {
++        let transport = SefariaReadWitness()
++        let owner = try NotebookSefariaSourceOwner(transport: transport)
++        do {
++            let runtime = owner.runtime()
++            let registry = try XCTUnwrap(runtime.repository.sourceRegistry)
++            await owner.invalidateAndDrainRegistration()
++            do {
++                _ = try await runtime.resolveSource("Genesis 1:1")
++                XCTFail("A retired source must not register or issue a lookup.")
++            } catch {
++                XCTAssertEqual(error as? NotebookTorahFailure, .unavailable)
++            }
++            let remaining = await registry.descriptors()
++            let reads = await transport.requests
++            XCTAssertTrue(remaining.isEmpty)
++            XCTAssertTrue(reads.isEmpty)
++        } catch {
++            await owner.invalidateAndDrainRegistration()
++            throw error
++        }
++    }
++}
++
++private actor SefariaReadWitness: TorahHTTPTransport {
++    static let refusal = "Stopped at the original Sefaria HTTP boundary."
++    struct Request: Sendable {
++        let url: URL
++        let method: String?
++    }
++    private(set) var requests: [Request] = []
++
++    func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
++        if let url = request.url {
++            requests.append(Request(url: url, method: request.httpMethod))
++        }
++        throw TorahError.network(Self.refusal)
++    }
++}

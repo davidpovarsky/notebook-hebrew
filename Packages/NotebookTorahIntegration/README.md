@@ -12,7 +12,12 @@ and iOS More menu expose each original action separately. Each invocation
 captures its own native selection; no binding is shared between consumers.
 
 The app installs the original Sefaria source owner without issuing a request.
-Only an explicit typed reference lookup reaches the original PinkhaKit transport.
+The owner uses the pinned original PinkhaSharedTorahService with no local runtime.
+An explicit typed reference lookup prepares only its original Sefaria registration,
+and the existing Inspector then receives that same registry for explicit search.
+Only those user actions reach the original PinkhaKit transport. Original source
+identity and live transfer verification remain attached to the selected edition;
+this does not enable an Otzaria corpus, Zayit binary, shared writes or an AI grant.
 The original Inspector Insert gesture is authorized against a fresh capture of
 the same current note, saved modification, selection range and exact selected
 text. The host independently revalidates its retained original binding before
@@ -107,3 +112,23 @@ host/factory and shared conversation identity; Unified Documents file mapping;
 persisted source relation; the signed App Group/profile and native artifact
 admission; native/device acceptance and PRO-03 release.
 No unqualified test or product completion is claimed by adding this package.
+
+## Sefaria registration correction (2026-12-12)
+
+The original online-only owner previously omitted `sourceRegistry` when creating
+its Inspector repository. The existing Sheet therefore could not project its
+original search capability. The correction supplies the original Sefaria
+registration through the already-pinned shared-source composition, keeps its
+local-runtime factory absent, and retires/drains that same original registration.
+No provider, transport implementation, database or native engine is copied.
+
+Two focused `NotebookSefariaSourceOwnerTests` cases use the actual original
+provider/registry and stop delivery at the original HTTP transport boundary.
+They cover lazy registration, an explicit original search dispatch through its
+HTTP POST boundary, default write denial, original registration retirement and
+refusal of reads from a retired owner. The registration join is not an in-flight
+HTTP-drain receipt: those calls remain owned by the unchanged lookup/Sheet tasks. They are source-only and
+**NOT_RUN**. The existing 15 Session and 14 Workspace fixture bodies remain
+unchanged; their historical native receipts do not qualify this changed owner or
+the full current application graph. Online source/UI, installed corpus and full
+Hanlin integration acceptance remain separate.

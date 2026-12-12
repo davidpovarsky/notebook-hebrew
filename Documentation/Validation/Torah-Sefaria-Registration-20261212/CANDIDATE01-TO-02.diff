@@ -1,0 +1,112 @@
+diff --git a/Packages/NotebookTorahIntegration/README.md b/Packages/NotebookTorahIntegration/README.md
+index 0e2c161..d5cd740 100644
+--- a/Packages/NotebookTorahIntegration/README.md
++++ b/Packages/NotebookTorahIntegration/README.md
+@@ -124,8 +124,10 @@ No provider, transport implementation, database or native engine is copied.
+ 
+ Two focused `NotebookSefariaSourceOwnerTests` cases use the actual original
+ provider/registry and stop delivery at the original HTTP transport boundary.
+-They cover lazy registration, search capability, default write denial, original
+-retirement and refusal of reads from a retired owner. They are source-only and
++They cover lazy registration, an explicit original search dispatch through its
++HTTP POST boundary, default write denial, original registration retirement and
++refusal of reads from a retired owner. The registration join is not an in-flight
++HTTP-drain receipt: those calls remain owned by the unchanged lookup/Sheet tasks. They are source-only and
+ **NOT_RUN**. The existing 15 Session and 14 Workspace fixture bodies remain
+ unchanged; their historical native receipts do not qualify this changed owner or
+ the full current application graph. Online source/UI, installed corpus and full
+diff --git a/Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift b/Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift
+index 7baa679..d063755 100644
+--- a/Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift
++++ b/Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift
+@@ -71,7 +71,10 @@ public final class NotebookSefariaSourceOwner {
+         draining = Task { await sources.retire() }
+     }
+ 
+-    public func invalidateAndDrain() async {
++    /// Joins the original preparation and registration retirement only.
++    /// Source/HTTP calls remain owned by the existing lookup or Sheet task;
++    /// this is not a receipt that an in-flight network request has drained.
++    public func invalidateAndDrainRegistration() async {
+         invalidate()
+         await draining?.value
+     }
+diff --git a/Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift b/Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift
+index a4ff44b..c99f068 100644
+--- a/Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift
++++ b/Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift
+@@ -41,16 +41,34 @@ final class NotebookSefariaSourceOwnerTests: XCTestCase {
+             XCTAssertTrue(sefaria.capabilities.contains(.search))
+             let reads = await transport.requests
+             XCTAssertEqual(reads.count, 1)
+-            XCTAssertEqual(reads.first?.host, "www.sefaria.org")
++            XCTAssertEqual(reads.first?.url.host, "www.sefaria.org")
++            XCTAssertEqual(reads.first?.method, "GET")
+ 
+-            await owner.invalidateAndDrain()
++            // Dispatch the newly exposed capability through the ORIGINAL
++            // registry/provider, stopping only at its real HTTP boundary.
++            let search = try await registry.search(.init(query: "בראשית",
++                providerIDs: ["sefaria"], limitPerProvider: 5,
++                allowNetwork: runtime.sourceSearchAllowsNetwork))
++            XCTAssertEqual(search.searchedProviderIDs, ["sefaria"])
++            XCTAssertEqual(search.failures, [
++                .init(providerID: "sefaria", error: .providerFailure("sefaria")),
++            ])
++            XCTAssertTrue(search.hits.isEmpty)
++            XCTAssertTrue(search.nextCursors.isEmpty)
++            let searchReads = await transport.requests
++            XCTAssertEqual(searchReads.count, 2)
++            XCTAssertEqual(searchReads.last?.url.host, "www.sefaria.org")
++            XCTAssertEqual(searchReads.last?.url.path, "/api/search-wrapper")
++            XCTAssertEqual(searchReads.last?.method, "POST")
++
++            await owner.invalidateAndDrainRegistration()
+             let remaining = await registry.descriptors()
+             XCTAssertTrue(remaining.isEmpty)
+             XCTAssertThrowsError(try runtime.validateHost()) {
+                 XCTAssertEqual($0 as? NotebookTorahFailure, .unavailable)
+             }
+         } catch {
+-            await owner.invalidateAndDrain()
++            await owner.invalidateAndDrainRegistration()
+             throw error
+         }
+     }
+@@ -61,7 +79,7 @@ final class NotebookSefariaSourceOwnerTests: XCTestCase {
+         do {
+             let runtime = owner.runtime()
+             let registry = try XCTUnwrap(runtime.repository.sourceRegistry)
+-            await owner.invalidateAndDrain()
++            await owner.invalidateAndDrainRegistration()
+             do {
+                 _ = try await runtime.resolveSource("Genesis 1:1")
+                 XCTFail("A retired source must not register or issue a lookup.")
+@@ -73,7 +91,7 @@ final class NotebookSefariaSourceOwnerTests: XCTestCase {
+             XCTAssertTrue(remaining.isEmpty)
+             XCTAssertTrue(reads.isEmpty)
+         } catch {
+-            await owner.invalidateAndDrain()
++            await owner.invalidateAndDrainRegistration()
+             throw error
+         }
+     }
+@@ -81,10 +99,16 @@ final class NotebookSefariaSourceOwnerTests: XCTestCase {
+ 
+ private actor SefariaReadWitness: TorahHTTPTransport {
+     static let refusal = "Stopped at the original Sefaria HTTP boundary."
+-    private(set) var requests: [URL] = []
++    struct Request: Sendable {
++        let url: URL
++        let method: String?
++    }
++    private(set) var requests: [Request] = []
+ 
+     func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+-        if let url = request.url { requests.append(url) }
++        if let url = request.url {
++            requests.append(Request(url: url, method: request.httpMethod))
++        }
+         throw TorahError.network(Self.refusal)
+     }
+ }

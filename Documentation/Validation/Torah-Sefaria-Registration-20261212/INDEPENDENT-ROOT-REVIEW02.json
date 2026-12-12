@@ -1,0 +1,85 @@
+{
+  "schema": "notebook-independent-source-review/v1",
+  "status": "SOURCE_CLEAR",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "createdUTC": "2026-12-12T08:08:59.023804+00:00",
+  "base": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0",
+  "worktree": "/mnt/development/projects/notebook-torah-sefaria-registration-5d1c1ec6",
+  "candidateDiffSHA256": "ce91f219800c1e55f510ef32c76fc4c7f87aed41dda8a697c59a92ef29742a48",
+  "files": [
+    {
+      "path": "Packages/NotebookTorahIntegration/Package.swift",
+      "bytes": 3099,
+      "sha256": "fbc6df6bacc76b4cb92c982d2259b8fbd7c9d07696c68f2069f738e11dddf7dc",
+      "gitBlob": "2b25e32b96148fba3e20318ce8470ac9ef6e6e79"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/README.md",
+      "bytes": 8687,
+      "sha256": "ac9f8e99846266f2ce516cc0960ed646829212f8ab98f44fede137ed80fa8de1",
+      "gitBlob": "d5cd7406efa3ae2661961457442353711be44d30"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift",
+      "bytes": 4764,
+      "sha256": "d23c62a5affd074697b651c4dfed132ae657e36dcdb205c94934ced77e553b7c",
+      "gitBlob": "d063755ccfe857153eccf7335dc46122627052c6"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift",
+      "bytes": 4924,
+      "sha256": "433b12096fcb1532812a79245bc32e4e3f4638768f880bbfbd196bde0e69f5f2",
+      "gitBlob": "c99f068e519f56c40c949ddaab57d6e0d9da8c65"
+    }
+  ],
+  "preserved": [
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookTorahSessionTests.swift",
+      "sha256": "adc9c477d72fbea9e9a6f3c082ebcc97c9c045327ffc2415feff9d289d3dc200",
+      "exactBase": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+      "sha256": "b448183101777b8c19781ef04f4a5b5ab3b72b4f21c6c7d36b8ac5b11aa5162e",
+      "exactBase": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookWorkspaceTorahHost.swift",
+      "sha256": "3282aebc49c643f1985caa67cc5189f5b5472d5fa0bd0bfed584bc9a226fb81e",
+      "exactBase": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahSession.swift",
+      "sha256": "655ea2d9db47d5cf14d5d6fdc57bde35addfd6d99bce7fa9df0189c94af0cdb8",
+      "exactBase": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSharedTorahSourceOwner.swift",
+      "sha256": "7602f8324ad86ffe6002043f579e581e42944f82e8c3791a3597e1517aa01de3",
+      "exactBase": true
+    }
+  ],
+  "scope": [
+    "Original PinkhaSharedTorahService(localRuntime:nil) supplies its one Sefaria client/workspace and original provider registry. Construction does not request network or open local corpus.",
+    "Registry is prepared only by existing explicit lookup. Existing original Sheet search retains empty initial query and explicit typing/submit flow; no selected note text is prefilled.",
+    "Repository receives the same sourceRegistry and explicit online search flag. Native source/selection/generation validation and additionalAuthority are unchanged.",
+    "Source selection is read through the original registry with original expected-source identity; native insertion remains denied by default and live transfer verification uses the original workspace verifier.",
+    "No copied provider, HTTP implementation, store, local runtime, entitlement, shared-write permission or AI grant.",
+    "invalidateAndDrainRegistration explicitly joins original preparation/registration retirement only. Core unregister removes registration and fences later publication, not in-flight HTTP completion. Existing host/Sheet tasks retain that work.",
+    "The existing first new test now dispatches original registry.search with the runtime flag and proves the original search-wrapper POST boundary after one GET. The HTTP witness refuses delivery; this is not online-source success.",
+    "Editor independently reviewed exact fc4 search/failure API types and client non-retry behavior; both new tests remain unexecuted."
+  ],
+  "validation": {
+    "diffCheck": true,
+    "compiler": "NOT_RUN",
+    "nativeNewCases": "NOT_RUN",
+    "oldSession15AndWorkspace14": "bodies preserved; historical acceptance not extended to changed owner",
+    "macOperations": 0
+  },
+  "pending": [
+    "Source publication and coherent original package input binding",
+    "Original current resource/host/toolchain admission and native two-case execution",
+    "Online source/UI acceptance and full application integration remain separate"
+  ],
+  "gitStatus": "M  Packages/NotebookTorahIntegration/Package.swift\nM  Packages/NotebookTorahIntegration/README.md\nM  Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift\nA  Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift\n"
+}
