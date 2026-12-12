@@ -1,0 +1,73 @@
+{
+  "schema": "NotebookASCLateObserverSourceProof.v1",
+  "state": "SOURCE_ONLY_NOT_ADMITTED",
+  "baselineCommit": "c3d576bbb0133f52b364e7497eb2b91ddc79dab5",
+  "baselineDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/xcode-cloud-ciproduct-read-02/actual-01",
+  "baselineObserverSHA256": "2fedcc405452aacc665fa9253a07d6e7e9dea49a01a24d62ae76e586c7793d01",
+  "baselineRequestSHA256": "3201ba51e854b3247fc0e08f77229bb1e7193fa51752631aee16951d82c15d1e",
+  "sourceChanges": [
+    "Fixed60-second whole transport; one observation deadline min(confirmed entry+20,whole) set exactly once",
+    "Exact prior5PIDs/4PGs plus late21010/20953/PG21010; no invented births",
+    "No signals: timed-out owned ps is recorded as HANDOFF, streams close and no kill/wait is attempted",
+    "Provider natural0 only for two complete empty known-scope samples; original/late missed deadlines stay preserved"
+  ],
+  "unchanged": [
+    "Pinned original cc0d31 identity module and host/root identity",
+    "Original complete ps argv,1MiB output admission,4-second per-probe bound and5-second separation",
+    "No namespace writes, no Aqua/HTTP/Notes/UI operation",
+    "Known-scope only, unrecorded/escaped/global unknown remains"
+  ],
+  "bounds": {
+    "wholeSeconds": 60,
+    "observationSeconds": 20,
+    "probeSeconds": 4,
+    "sampleIntervalSeconds": 5,
+    "ownRAMBytes": 268435456,
+    "ownNEWBytes": 16777216,
+    "MacFilesystemWrites": false,
+    "GCPFilesystemWrites": false
+  },
+  "checks": {
+    "unsetRequestRefused": true,
+    "onlyExpiredStaticExampleBound": true,
+    "staticSourceBytes": 7255,
+    "staticBootstrapBytes": 9933,
+    "staticCommandBytes": 9995,
+    "noHostOrPythonExecution": true,
+    "fullRuntimeGrantStillNull": true,
+    "forward": true,
+    "inverse": true,
+    "requestForward": true,
+    "requestInverse": true
+  },
+  "files": {
+    "OBSERVE.template.py": {
+      "sha256": "2b2bb7e2db447cc05dde7a68ff1953e403affb2575454709527df62cdcf95353",
+      "bytes": 5187
+    },
+    "REQUEST.prepared.json": {
+      "sha256": "289a1dd7859e5e22224b8ca929d6ae476f45e67b76fc38f022e72fcade133524",
+      "bytes": 2235
+    },
+    "DISPATCH.js": {
+      "sha256": "f9539560bdbfa0fe810e6bfc31537b1f9c328e70549d9acd595a072e80932fdf",
+      "bytes": 5390
+    },
+    "PROFILE.diff": {
+      "sha256": "64d499b3048f45076d643e44154d4e70abbe2412e3277f9dee48544e52a477a8",
+      "bytes": 6280
+    },
+    "PROFILE.inverse.diff": {
+      "sha256": "58c3134cc2e269b58ee2102e2fc8c420b4704f6b1a196f731e857b9f2763a873",
+      "bytes": 6280
+    },
+    "REQUEST.diff": {
+      "sha256": "bfb932812bc69341d2f64066e5c2bb07c97bf8552c852b2a7781deba2a9f429f",
+      "bytes": 2432
+    },
+    "REQUEST.inverse.diff": {
+      "sha256": "852ccd14280c5bbf429768b6d01f6aed4044226d0fa0b4bc2e6984f139ab97f6",
+      "bytes": 2432
+    }
+  }
+}

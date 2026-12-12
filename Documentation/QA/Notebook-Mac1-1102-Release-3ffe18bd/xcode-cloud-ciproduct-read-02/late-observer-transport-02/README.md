@@ -1,0 +1,9 @@
+# ASC02 late known-scope observation: transport profile02
+
+This is an unentered read-only source candidate responding to the actual c3d576 evidence. The previous late observer reached confirmed entry only after its fixed20-second window and produced zero censuses. Neither failed ASC attempt is qualified or retried here.
+
+The new fixed whole transport deadline is60 seconds from a fresh authorized dispatch. After the original pinned identity module confirms the observer’s own private group, the observation deadline is set exactly once to min(entry time+20 seconds, fixed whole deadline). It is never reset. The original two complete ps observations remain bounded by4 seconds each and separated by5 seconds. Output is admitted only in full within the original1MiB census cap. The fixed scope is the recorded7 PIDs and5 groups, with only the four genuinely recorded birth identities retained. Both missed deadlines19:01:52.968 and19:04:38.420 remain explicit.
+
+No API, Aqua, UI, Notes, GET, file write, signal, or cleanup action exists. A timed-out metadata ps is recorded and no kill is sent; unknown or partial output cannot establish return. On a successful path each ps has returned naturally. Only a new LATE_KNOWN_SCOPE_RETURN can be accepted after the genuine external provider terminal; it cannot become an original timely FULL, ASC result or all-host closure.
+
+Load OBSERVE.template.py and REQUEST.prepared.json into the same-named string map, then use bindLateASC02Observer from DISPATCH.js. The prepared request is false/null and refuses binding. A later Root authority may fill only authorized, rootAuthority, createdAtUTC and absoluteDeadlineUTC. The binder verifies immutable bytes and only replaces the unique request assignment. No runtime grant is contained in this packet. Maximum allocation remains .25GiB RAM/16MiB NEW; this profile itself writes no host files. Source/API publication is outside the Mac observation and requires no GCP filesystem.
