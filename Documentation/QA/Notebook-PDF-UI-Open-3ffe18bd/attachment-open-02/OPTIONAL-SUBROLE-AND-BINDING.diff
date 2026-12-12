@@ -1,0 +1,364 @@
+--- attachment-open-01/RUNNER.py
++++ attachment-open-02/RUNNER.py
+@@ -3,7 +3,7 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-managed-notes-pdf-open-1102-01'
++E=B/'notes-evidence/qa-managed-notes-pdf-open-1102-02'
+ A=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+@@ -52,7 +52,7 @@
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-managed-notes-pdf-open-1102-01' and admission['authorizedByRoot'] is True
++assert admission['phase']=='qa-managed-notes-pdf-open-1102-02' and admission['authorizedByRoot'] is True
+ assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+--- attachment-open-01/OBSERVE-OWN-UI.py
++++ attachment-open-02/OBSERVE-OWN-UI.py
+@@ -1,7 +1,7 @@
+ # Existing trusted NativeAX/CG observation recipe, bound to one normal QA UI phase.
+ import pathlib,json,hashlib,datetime,time,os,subprocess,signal
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name=='qa-managed-notes-pdf-open-1102-01'
++assert E.name=='qa-managed-notes-pdf-open-1102-02'
+ P=json.loads((E/'UI-PLAN.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ ad=json.loads((E/'PHASE-ADMISSION.json').read_text())
+ assert ad['phase']==E.name and ad['exclusiveNativeGUI'] is True and ad['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+@@ -45,15 +45,17 @@
+  if rows is None:rows=[]
+  assert len(rows)<256 and len(path)<=10,'Owned window tree limit; no completeness or absent-control claim'
+  role=ax.text(node,'AXRole')
+- row={'path':list(path),'role':role,'subrole':pdf_subrole(ax,node),'title':txt(ax,node,'AXTitle'),'description':txt(ax,node,'AXDescription'),'identifier':txt(ax,node,'AXIdentifier')}
+- if role!='AXSecureTextField' and row['subrole']!='AXSecureTextField':
++ subrole=pdf_subrole(ax,node,role)
++ row={'path':list(path),'role':role,'subrole':subrole['value'],'subroleObservation':subrole,'title':txt(ax,node,'AXTitle'),'description':txt(ax,node,'AXDescription'),'identifier':txt(ax,node,'AXIdentifier')}
++ if subrole['contentAllowed']:
+   if role in ('AXStaticText','AXTextField','AXTextArea','AXButton','AXRow'):row['value']=txt(ax,node,'AXValue')
+   row['document']=txt(ax,node,'AXDocument')
++ else:row['contentAndChildrenOmitted']='Secure or unproved text-input/unknown role; no value or descendant content read'
+  for k in ['AXEnabled','AXSelected','AXExpanded','AXDisclosing']:row[k]=boolean(ax,node,k)
+  try:row['bounds']=ax.geometry(node)
+  except AssertionError:pass
+  rows.append(row)
+- if role=='AXSecureTextField' or row['subrole']=='AXSecureTextField':return rows
++ if not subrole['contentAllowed']:return rows
+  if len(path)<10:
+   try:xs=ax.array(node,'AXChildren')
+   except AssertionError as ex:row['childrenObservationError']=str(ex);xs=[]
+@@ -103,11 +105,52 @@
+     ax.limit(node);out=C.c_void_p();code=fn(node,*args,C.byref(out))
+     return code,ax.hold(out.value) if code==0 and out.value else None
+ 
+-def pdf_subrole(ax,node):
+-    code,value=pdf_copy(ax,node,ax.a.AXUIElementCopyAttributeValue,ax.string('AXSubrole'))
+-    if code in (-25205,-25212):return None  # AttributeUnsupported / NoValue, recorded role still required.
+-    assert code==0 and value,{'attribute':'AXSubrole','AXError':code}
+-    return pdf_string(ax,value)
++PDF_NON_TEXT_ROLES=frozenset(('AXWindow','AXGroup','AXSplitGroup','AXScrollArea','AXOutline','AXRow','AXCell','AXColumn','AXToolbar','AXButton','AXCheckBox','AXDisclosureTriangle','AXHeading','AXImage','AXLink','AXScrollBar','AXSplitter','AXStaticText','AXValueIndicator'))
++
++def pdf_subrole(ax,node,role):
++    # Optional metadata is not proof that an unknown text input is nonsecure.
++    result={'role':role,'value':None,'status':'UNKNOWN','attributeQueryAttempted':False,'contentAllowed':False,'securityBasis':'UNKNOWN_ROLE'}
++    if role=='AXSecureTextField':
++        result.update(status='SECURE_ROLE',securityBasis='SECURE');return result
++    fn=ax.a.AXUIElementCopyAttributeNames
++    fn.argtypes=[C.c_void_p,C.POINTER(C.c_void_p)];fn.restype=C.c_int
++    code,values=pdf_copy(ax,node,fn);result['attributeNamesAXError']=code;names=None
++    if code!=0:result['status']='ATTRIBUTE_NAMES_ERROR'
++    else:
++        try:
++            assert values and ax.f.CFGetTypeID(values)==ax.f.CFArrayGetTypeID(),'Attribute names are not a CFArray'
++            count=ax.f.CFArrayGetCount(values);assert 0<=count<=64,'Attribute-name bound'
++            names=[pdf_string(ax,ax.f.CFArrayGetValueAtIndex(values,i)) for i in range(count)]
++            assert len(set(names))==len(names),'Duplicate attribute names'
++        except (AssertionError,UnicodeError) as ex:
++            result.update(status='ATTRIBUTE_NAMES_ERROR',error=str(ex));names=None
++    if names is not None:
++        result['advertised']='AXSubrole' in names
++        if not result['advertised']:result['status']='NOT_ADVERTISED'
++        else:
++            code,value=pdf_copy(ax,node,ax.a.AXUIElementCopyAttributeValue,ax.string('AXSubrole'))
++            result.update(attributeQueryAttempted=True,AXError=code)
++            if code!=0:result['status']='ATTRIBUTE_QUERY_ERROR'
++            elif not value:result['status']='NO_VALUE'
++            else:
++                try:result['value']=pdf_string(ax,value);result['status']='OBSERVED'
++                except (AssertionError,UnicodeError) as ex:result.update(status='VALUE_ERROR',error=str(ex))
++    if result['value']=='AXSecureTextField':result['securityBasis']='SECURE'
++    elif role in PDF_NON_TEXT_ROLES:result.update(contentAllowed=True,securityBasis='EXPLICIT_NON_TEXT_ROLE')
++    elif role in ('AXTextField','AXTextArea'):
++        result['securityBasis']='UNKNOWN_TEXT_SUBROLE'
++        if result['status']=='OBSERVED':result.update(contentAllowed=True,securityBasis='OBSERVED_NONSECURE_TEXT_SUBROLE')
++    return result
++
++def pdf_exact_note_identity(ax,root,node,path,subrole):
++    # This permits only the already-authorized transient fixture equality, not a nonsecure inference.
++    assert subrole['role']=='AXTextArea' and subrole['securityBasis']!='SECURE',subrole
++    assert path==P['sourceOnlyWitness']['textareaPath'],'Not the exact preauthorized Note path'
++    assert pdf_pid(ax,root)==pdf_pid(ax,node)==PID
++    assert ax.text(root,'AXRole')=='AXWindow' and ax.text(root,'AXTitle')==P['pdfTarget']['noteTitle']
++    assert ax.text(node,'AXRole')=='AXTextArea' and ax.text(node,'AXDescription')=='Note'
++    assert ax.f.CFEqual(ax.copy(node,'AXWindow'),root),'Note is in a different own window'
++    return {'path':list(path),'identityMatched':True,'nonsecureNotInferred':True,'requiresProtectedValueEquality':True}
+ 
+ def pdf_names(ax,node,fn):
+     code,value=pdf_copy(ax,node,fn)
+@@ -141,14 +184,18 @@
+     pdf_bytes(base/asset['name'],asset)
+     return pdf_bytes(base/note['name'],note).decode('utf-8')
+ 
+-def pdf_owned_node(ax,root,path):
+-    node=root
++def pdf_owned_node(ax,root,path,allowExactNote=False):
++    node=root;prefix=[];trail=[]
+     for index in [None,*path]:
+         if index is not None:
+-            children=ax.array(node,'AXChildren');assert type(index) is int and 0<=index<len(children);node=children[index]
++            children=ax.array(node,'AXChildren');assert type(index) is int and 0<=index<len(children);node=children[index];prefix.append(index)
+         assert pdf_pid(ax,node)==PID
+-        assert ax.text(node,'AXRole')!='AXSecureTextField' and pdf_subrole(ax,node)!='AXSecureTextField'
+-    return node
++        role=ax.text(node,'AXRole');subrole=pdf_subrole(ax,node,role)
++        entry={'path':list(prefix),'role':role,'subroleObservation':subrole};trail.append(entry)
++        if not subrole['contentAllowed']:
++            assert allowExactNote and prefix==path and role=='AXTextArea',{'ownedPath':trail}
++            entry['exactNoteIdentity']=pdf_exact_note_identity(ax,root,node,path,subrole)
++    return node,trail
+ 
+ def pdf_contains(outer,inner):
+     return inner['Width']>0 and inner['Height']>0 and outer['X']<=inner['X'] and outer['Y']<=inner['Y'] and inner['X']+inner['Width']<=outer['X']+outer['Width'] and inner['Y']+inner['Height']<=outer['Y']+outer['Height']
+@@ -166,8 +213,11 @@
+         assert all(math.isfinite(v) for v in displayBounds.values()) and pdf_contains(displayBounds,w['bounds']),'Whole own window must be inside the observed main display'
+         report['mainDisplayBounds']=displayBounds
+         assert ax.text(root,'AXTitle')==target['noteTitle']
+-        assert ax.text(node,'AXRole')=='AXTextArea' and pdf_subrole(ax,node)!='AXSecureTextField' and ax.text(node,'AXDescription')=='Note'
++        assert ax.text(node,'AXRole')=='AXTextArea' and ax.text(node,'AXDescription')=='Note'
++        noteSubrole=pdf_subrole(ax,node,'AXTextArea');report['noteSubroleObservation']=noteSubrole
++        report['exactNoteIdentity']=pdf_exact_note_identity(ax,root,node,path,noteSubrole)
+         text=pdf_target_bytes();assert ax.text(node,'AXValue')==text
++        report['protectedNoteValueMatched']=True  # Mismatched actual text is never logged.
+         noteBounds=ax.geometry(node);assert pdf_contains(w['bounds'],noteBounds)
+         report.update(noteBounds=noteBounds,noteSHA256=hashlib.sha256(text.encode()).hexdigest(),textAreaActions=pdf_names(ax,node,ax.a.AXUIElementCopyActionNames))
+         parameterized=pdf_names(ax,node,ax.a.AXUIElementCopyParameterizedAttributeNames);report['parameterizedAttributes']=parameterized
+@@ -217,8 +267,9 @@
+         for obj,entry in zip(refs,report['candidates']):
+             try:
+                 entry['pid']=pdf_pid(ax,obj);assert entry['pid']==PID,'Foreign link object; no further attributes read'
+-                entry['role']=ax.text(obj,'AXRole');entry['subrole']=pdf_subrole(ax,obj)
+-                assert entry['role']!='AXSecureTextField' and entry['subrole']!='AXSecureTextField'
++                entry['role']=ax.text(obj,'AXRole');subrole=pdf_subrole(ax,obj,entry['role'])
++                entry['subrole']=subrole['value'];entry['subroleObservation']=subrole
++                assert subrole['contentAllowed'],subrole
+                 entry['actions']=pdf_names(ax,obj,ax.a.AXUIElementCopyActionNames)
+                 assert entry['actions']['AXError']==0 and 'AXPress' in entry['actions']['names'],'No advertised AXPress'
+                 entry['enabled']=ax.boolean(obj,'AXEnabled');assert entry['enabled']
+@@ -232,9 +283,12 @@
+                 ancestor=obj;chain=[];found=False
+                 for _ in range(12):
+                     assert pdf_pid(ax,ancestor)==PID
+-                    role=ax.text(ancestor,'AXRole');subrole=pdf_subrole(ax,ancestor);assert role!='AXSecureTextField' and subrole!='AXSecureTextField'
+-                    chain.append({'role':role,'subrole':subrole})
+-                    if ax.f.CFEqual(ancestor,node):found=True;break
++                    role=ax.text(ancestor,'AXRole');subrole=pdf_subrole(ax,ancestor,role)
++                    chain.append({'role':role,'subrole':subrole['value'],'subroleObservation':subrole})
++                    if ax.f.CFEqual(ancestor,node):
++                        assert report['protectedNoteValueMatched'] and subrole['securityBasis']!='SECURE'
++                        chain[-1]['previouslyMatchedProtectedNote']=True;found=True;break
++                    assert subrole['contentAllowed'],subrole
+                     if ax.f.CFEqual(ancestor,root):break
+                     ancestor=ax.copy(ancestor,'AXParent')
+                 entry['ancestorChain']=chain;assert found,'No proven ancestry to this exact Note AXTextArea'
+@@ -278,7 +332,8 @@
+      item['PDFInspection']={'status':'EXACT_NOTE_TEXTAREA_NOT_UNIQUE','count':len(targets),'noInput':True}
+     else:
+      try:
+-      target=pdf_owned_node(ax,matches[0],targets[0]['path'])
++      target,ownedPath=pdf_owned_node(ax,matches[0],targets[0]['path'],allowExactNote=True)
++      item['PDFOwnedPath']=ownedPath
+       report,_=pdf_inspect(ax,matches[0],w,target,targets[0]['path'])
+       assert len(json.dumps(report).encode())<=65536,'Targeted PDF metadata limit; no absent-link claim'
+       item['PDFInspection']=report
+--- attachment-open-01/UI-INPUT.py
++++ attachment-open-02/UI-INPUT.py
+@@ -2,7 +2,7 @@
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='c007ba408e6d16bb52b1f06a4329700c4df96417b696bbb13890b5c71c7cd70b'
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='9bffb4649fd994b93a95a24013a7daeeedbba4d3ebdd34289ffb499f8e3276c4'
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+ assert req['action'] in ('expandFolder','selectNote','openPDFLink')
+@@ -35,7 +35,7 @@
+   except AssertionError:pass
+  assert len(wins)==1 and ax.text(wins[0],'AXRole')=='AXWindow'
+  root=wins[0];assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root)
+- node=pdf_owned_node(ax,root,req.get('path',[]))
++ node,ownedPath=pdf_owned_node(ax,root,req.get('path',[]),allowExactNote=req['action']=='openPDFLink')
+  current=scan(ax,node)[0]
+  for key in ['role','subrole','title','description','identifier','value','bounds']:
+   assert current.get(key)==reviewed[0].get(key),(key,current,reviewed[0])
+@@ -69,7 +69,7 @@
+   ax.a.AXUIElementIsAttributeSettable.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_bool)];ax.a.AXUIElementIsAttributeSettable.restype=C.c_int
+   settable=C.c_bool();ax.limit(node);assert ax.a.AXUIElementIsAttributeSettable(node,ax.string(attr),C.byref(settable))==0 and settable.value
+  assert axleft()>0.1 and left()>5
+- intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'PDFLink':linkMetadata,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'noContentEditOrSDKAction':True,'noAutomaticRetry':True})
++ intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'ownedPath':ownedPath,'PDFLink':linkMetadata,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'noContentEditOrSDKAction':True,'noAutomaticRetry':True})
+  if link is not None:
+   save('PDF-OPEN-INTENT.json',{'atUTC':now(),'inputIntent':intent,'actualAdvertisedAction':'AXPress','target':linkMetadata,'maximumPDFPresses':1,'uncertainOrNonzeroResultStopsAllInput':True})
+   assert ax.boolean(app,'AXFrontmost') and ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root)
+--- attachment-open-01/UI-CALL.py
++++ attachment-open-02/UI-CALL.py
+@@ -1,11 +1,11 @@
+ # Finite trusted in-process call wrapper; records custody even if observation/input refuses.
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name=='qa-managed-notes-pdf-open-1102-01'
++assert E.name=='qa-managed-notes-pdf-open-1102-02'
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'c007ba408e6d16bb52b1f06a4329700c4df96417b696bbb13890b5c71c7cd70b','UI-INPUT.py':'66f7dc2288b58062c58e22f3095a19679b52053fde02d9ee7f29c10f9ee26cd8'}
++expected={'OBSERVE-OWN-UI.py':'9bffb4649fd994b93a95a24013a7daeeedbba4d3ebdd34289ffb499f8e3276c4','UI-INPUT.py':'d3c4ca4af5d5593c0807eb43a7b8c20fe215f698931676b1ac358884dd51ca14'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- attachment-open-01/UI-PLAN.json
++++ attachment-open-02/UI-PLAN.json
+@@ -87,10 +87,10 @@
+     "sha256": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0"
+   },
+   "route": [
+-    "Consume latest exact04b FULL/locked preservation; future fresh root admission joins actual peers, original producer/GUI veto and full capacity. This packet creates no admission.",
++    "Consume exact attempt01 failure, FULL7b18/locked99e6 and zero-input evidence. A new fresh root admission is required; this source packet creates no reservation or permission to run.",
+     "Use original exact signed1102 open -n with private NotebookLibrary arguments, one launch and no existing QA BID process. Original state/config/eight-file/private97-byte preservation runs before and after.",
+-    "Capture actual main window. Use only original public AX row expansion if necessary and selection of the exact existing PDF note. No Settings, typing, menu or global event.",
+-    "Call original observer with UI_REQUEST={\"inspectPDF\":true}. Only the unique own Note AXTextArea with exact1343-byte Markdown is inspected. Enumerate action names, AXLinks and parameterized attribute names; query attributed-string and screen bounds for the four exact UTF-16 fixture.pdf label ranges.",
++    "Capture actual main window. Use only original public AX row expansion if necessary and selection of the exact existing PDF note. No Settings, typing, menu or global event. One shared role-aware optional Subrole observer records advertisement/raw errors. Explicit non-text roles remain identified by Role; generic unknown text/roles omit value and descendants.",
++    "Call original observer with UI_REQUEST={\"inspectPDF\":true}. Only the unique own Note AXTextArea at recorded path[0,0,0,0,2,0,0], exact title/description/PID/AXWindow may make the original transient, nonlogged AXValue equality against freshly hash-verified1343B Markdown. Missing/failed Subrole stays UNKNOWN, never nonsecure proof. Explicit secure role/subrole blocks before this read; mismatch stops without logging actual text or querying links. After equality, enumerate original action/link/parameterized attributes for the four exact UTF-16 label ranges.",
+     "A candidate must be a returned AXUIElement. Require current QA PID, advertised AXPress, enabled status, exact677-byte asset URL, same own window, proven ancestry to this Note and matching visible label bounds. Unsupported/malformed/incomplete results are retained as such.",
+     "Review actual observation/screenshot, then request at most one openPDFLink using its exact observation hash/candidate index. Re-resolve all metadata and require equality, own frontmost/focused window, secure-role/subrole exclusion and no higher visible CG window of any layer intersecting the entire owning window. No foreign-window exemption or geometry change. The whole window must fit within the observed main display; no relocation is included.",
+     "Fsync exclusive PDF-OPEN-INTENT and original input intent before one AXPress. A missing/nonzero result freezes further input. A zero return also permits observations only: no retry or second attachment action.",
+@@ -100,18 +100,18 @@
+   "limits": [
+     "No Notes/Shortcut/AppIntent/sync/outbox/claim/recovery/ACK operation, content creation/edit/save, or direct ledger/defaults/model mutation.",
+     "No Workspace/NSWorkspace/shell/direct PDF display. Protected file reads are hash custody only. The only PDF action is an advertised action on a live app-owned link.",
+-    "No global keyboard/mouse/scroll event or SystemWide query. Existing scoped selection/expansion remains bounded; all Settings routes are excluded. Uncertain subrole reads fail closed; role/subrole secure fields are never read for content.",
++    "No global keyboard/mouse/scroll event or SystemWide query. Settings routes are excluded. Optional Subrole failure on an explicit non-text role is recorded, never promoted to a subrole value. Generic text with unproved security and unknown roles omit value/descendants and cannot be action targets. Only the exact preauthorized Note identity may reach the required transient fixture equality; it is not a generic text exemption. Explicit secure roles/subroles always block. The exception is recomputed at action-time and can terminate link ancestry only by CFEqual to the exact already-matched Note.",
+     "Foreign authentication, Force Quit, NotificationCentre and Dock windows remain untouched. Every positive-alpha on-screen CG layer participates in obstruction checks; no transparency is inferred from names or ownership.",
+     "Original16 inputs/24 observations/48 calls,8s local AX messaging,270 active+30 close=300 whole,1GiB RAM/128MiB NEW remain. Planned use is at most4 inputs and4 observations; tool/model delay does not extend deadlines.",
+     "Only existing677-byte fixture.pdf and its four preserved source references. No F-PDF3,ATTACH24,physical-device or general PDF acceptance.",
+     "Protected state1e092/session2f26, DC2C generation268CA, BOTH/autoFalse/batch1, all8 managed files and sole97-byte private note remain exact."
+   ],
+   "noAutomaticSuccessor": true,
+-  "phase": "qa-managed-notes-pdf-open-1102-01",
+-  "runnerSHA256": "9c8c36f70bec9821508adae2f7ea4a3169046d7a9b72a999d63b8927ebe769b1",
++  "phase": "qa-managed-notes-pdf-open-1102-02",
++  "runnerSHA256": "2571065f795dd18c757dff4ff67373b4816d329c588f48cafa0032161a00416f",
+   "runner": {
+-    "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-PDF-UI-Open-3ffe18bd/attachment-open-01/RUNNER.py",
+-    "sha256": "9c8c36f70bec9821508adae2f7ea4a3169046d7a9b72a999d63b8927ebe769b1",
++    "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-PDF-UI-Open-3ffe18bd/attachment-open-02/RUNNER.py",
++    "sha256": "2571065f795dd18c757dff4ff67373b4816d329c588f48cafa0032161a00416f",
+     "bindingRequired": false
+   },
+   "appIdentity": {
+@@ -170,10 +170,10 @@
+     "title": "NBQ S07 edd324e7 20261211 copy 01"
+   },
+   "currentProtectionReceipt": {
+-    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery04b-actual/native/LOCKED-OUTGOING-RECOVERY.json",
+-    "sha256": "3b730068513772b18332352c9766b23fac74953ef369c84b70deb36e302db8ee",
+-    "physicalSHA256": "c702de96713f8ca9bf11cd3ad86ec857390160ecbec0c6e8f3d7f2a5af4209f7",
+-    "externalFullSHA256": "1adef141999276d49396ed9a7a8de785c71c7164b6d68b033f0d0648bd47136c",
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-pdf-open-01/native/LOCKED-AFTER-PHYSICAL.json",
++    "sha256": "99e6e2ed5a8c48836467056fec2b91ee14b1b83447b3b8049041e1f50239fca6",
++    "physicalPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-pdf-open-01/native/PHYSICAL-CLOSURE.json",
++    "physicalSHA256": "7b18e426f0bcb66dc47cc7716d7a393e7670b92d64c861463e3dddd2a8d8e548",
+     "samePreparedProtectedBytes": true,
+     "freshOwnerHandoffRequired": true,
+     "onLegitimateLaterStateChange": "Stop and bind an actual owner receipt; never restore historical state."
+@@ -186,29 +186,29 @@
+     "physicalIPad": "NOT_RUN"
+   },
+   "latestOwnerPreservationReceipt": {
+-    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery04b-actual/native/LOCKED-OUTGOING-RECOVERY.json",
+-    "sha256": "3b730068513772b18332352c9766b23fac74953ef369c84b70deb36e302db8ee",
+-    "physicalSHA256": "c702de96713f8ca9bf11cd3ad86ec857390160ecbec0c6e8f3d7f2a5af4209f7",
+-    "externalFullSHA256": "1adef141999276d49396ed9a7a8de785c71c7164b6d68b033f0d0648bd47136c",
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-pdf-open-01/native/LOCKED-AFTER-PHYSICAL.json",
++    "sha256": "99e6e2ed5a8c48836467056fec2b91ee14b1b83447b3b8049041e1f50239fca6",
++    "physicalPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-pdf-open-01/native/PHYSICAL-CLOSURE.json",
++    "physicalSHA256": "7b18e426f0bcb66dc47cc7716d7a393e7670b92d64c861463e3dddd2a8d8e548",
+     "samePreparedProtectedBytes": true,
+     "freshOwnerHandoffRequired": true,
+     "onLegitimateLaterStateChange": "Stop and bind an actual owner receipt; never restore historical state."
+   },
+   "uiHelpers": {
+     "OBSERVE-OWN-UI.py": {
+-      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-PDF-UI-Open-3ffe18bd/attachment-open-01/OBSERVE-OWN-UI.py",
+-      "sha256": "c007ba408e6d16bb52b1f06a4329700c4df96417b696bbb13890b5c71c7cd70b"
++      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-PDF-UI-Open-3ffe18bd/attachment-open-02/OBSERVE-OWN-UI.py",
++      "sha256": "9bffb4649fd994b93a95a24013a7daeeedbba4d3ebdd34289ffb499f8e3276c4"
+     },
+     "UI-INPUT.py": {
+-      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-PDF-UI-Open-3ffe18bd/attachment-open-01/UI-INPUT.py",
+-      "sha256": "66f7dc2288b58062c58e22f3095a19679b52053fde02d9ee7f29c10f9ee26cd8"
++      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-PDF-UI-Open-3ffe18bd/attachment-open-02/UI-INPUT.py",
++      "sha256": "d3c4ca4af5d5593c0807eb43a7b8c20fe215f698931676b1ac358884dd51ca14"
+     },
+     "UI-CALL.py": {
+-      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-PDF-UI-Open-3ffe18bd/attachment-open-01/UI-CALL.py",
+-      "sha256": "5e6996163a5a95a5819a665f8455ae4f13b437b475f76492d92e3e1e3b7f7a20"
+-    }
+-  },
+-  "singlePhaseProposal": "One distinct existing677-byte PDF attachment-opening phase. No warm/cold repeat or automatic successor.",
++      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-PDF-UI-Open-3ffe18bd/attachment-open-02/UI-CALL.py",
++      "sha256": "e5a84ce93c40028c25605dafffa49daf67c29af9e5f43591bcc6db18568ea775"
++    }
++  },
++  "singlePhaseProposal": "One new separately admitted attempt after preserved zero-input observer failure01; the same existing677-byte PDF only. No new action route, warm/cold repeat, state reset or automatic successor.",
+   "pdfTarget": {
+     "noteTitle": "NBQ edd324e7 03 PDF",
+     "managedRoot": "/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes",
+@@ -286,5 +286,35 @@
+       }
+     ],
+     "interpretation": "Historical observation did not query action/link/parameterized attributes; their runtime availability remains unknown."
++  },
++  "previousFailedAttempt": {
++    "phase": "qa-managed-notes-pdf-open-1102-01",
++    "publication": "045256e33ebeac46a277dc2df949f6a6357a9819",
++    "functionalOutcome": "OBSERVATION_REFUSED_AXSUBROLE_FAILURE",
++    "phaseResult": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-pdf-open-01/native/PHASE-RESULT.json",
++      "sha256": "c005c2ca18362f884b7bbc1c898bb86a09b999c273f23451c3430297af16cfc8"
++    },
++    "full": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-pdf-open-01/native/PHYSICAL-CLOSURE.json",
++      "sha256": "7b18e426f0bcb66dc47cc7716d7a393e7670b92d64c861463e3dddd2a8d8e548"
++    },
++    "locked": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-pdf-open-01/native/LOCKED-AFTER-PHYSICAL.json",
++      "sha256": "99e6e2ed5a8c48836467056fec2b91ee14b1b83447b3b8049041e1f50239fca6"
++    },
++    "providerTrace": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-pdf-open-01/execution-control/OBSERVE-01-PROVIDER.json",
++      "sha256": "826afa918af8a36b38b65272c6e60615e9b65fcb0e5422cb454b87c8f7c5a0c2"
++    },
++    "completedUIInputs": 0,
++    "PDFPresses": 0,
++    "targetedPDFInspectionCompleted": false,
++    "freshRootGrantRequired": true
++  },
++  "sourceCorrection": {
++    "bindingOnly": false,
++    "scope": "Shared role-aware optional AXSubrole observation across scan/owned path/link/ancestor sites; exact preauthorized Note identity followed by unchanged nonlogged fixture equality; namespace, dependent hashes and actual failed-attempt receipts. All essential PDF byte/role/PID/title/description/path/window/URL/ancestry/bounds/AXPress/occlusion/one-intent predicates remain.",
++    "noRuntimePass": true
+   }
+ }

@@ -1,0 +1,121 @@
+{
+  "schema": "NotebookPDFOptionalSubroleCorrection.v1",
+  "sourceOnly": true,
+  "originalCommit": "397c0e5c089c89dfc95e941625a7f229f23d494b",
+  "actualAttemptCommit": "045256e33ebeac46a277dc2df949f6a6357a9819",
+  "before": {
+    "RUNNER.py": {
+      "bytes": 13789,
+      "sha256": "9c8c36f70bec9821508adae2f7ea4a3169046d7a9b72a999d63b8927ebe769b1"
+    },
+    "OBSERVE-OWN-UI.py": {
+      "bytes": 20411,
+      "sha256": "c007ba408e6d16bb52b1f06a4329700c4df96417b696bbb13890b5c71c7cd70b"
+    },
+    "UI-INPUT.py": {
+      "bytes": 6498,
+      "sha256": "66f7dc2288b58062c58e22f3095a19679b52053fde02d9ee7f29c10f9ee26cd8"
+    },
+    "UI-CALL.py": {
+      "bytes": 1417,
+      "sha256": "5e6996163a5a95a5819a665f8455ae4f13b437b475f76492d92e3e1e3b7f7a20"
+    },
+    "UI-PLAN.json": {
+      "bytes": 17382,
+      "sha256": "21c4eb8da0635521707841788ad54f43ceaa8dc0ad7389222d95da633b61aae1"
+    }
+  },
+  "after": {
+    "RUNNER.py": {
+      "bytes": 13789,
+      "sha256": "2571065f795dd18c757dff4ff67373b4816d329c588f48cafa0032161a00416f"
+    },
+    "OBSERVE-OWN-UI.py": {
+      "bytes": 21861,
+      "sha256": "1d8d11774b4b21b3378c24eb1b492695f189eeaec1da95ffe6557d2bedc19640"
+    },
+    "UI-INPUT.py": {
+      "bytes": 6498,
+      "sha256": "8b59cf34f2a435dbf0915a346797c84f9f3d509d6011d4a078619553bd1c25cb"
+    },
+    "UI-CALL.py": {
+      "bytes": 1417,
+      "sha256": "c63199fce50990e62f8d91f565b8a46745e678a666903fa4e51b63c63345f606"
+    },
+    "UI-PLAN.json": {
+      "bytes": 19643,
+      "sha256": "b9460024dc5b9a4ad83bff81953fa8f71a7a4bd5a41cd01635370a734fee58c3"
+    }
+  },
+  "inverseExecutables": {
+    "RUNNER.py": {
+      "sha256": "9c8c36f70bec9821508adae2f7ea4a3169046d7a9b72a999d63b8927ebe769b1",
+      "equalsOriginalBytes": true
+    },
+    "OBSERVE-OWN-UI.py": {
+      "sha256": "c007ba408e6d16bb52b1f06a4329700c4df96417b696bbb13890b5c71c7cd70b",
+      "equalsOriginalBytes": true
+    },
+    "UI-INPUT.py": {
+      "sha256": "66f7dc2288b58062c58e22f3095a19679b52053fde02d9ee7f29c10f9ee26cd8",
+      "equalsOriginalBytes": true
+    },
+    "UI-CALL.py": {
+      "sha256": "5e6996163a5a95a5819a665f8455ae4f13b437b475f76492d92e3e1e3b7f7a20",
+      "equalsOriginalBytes": true
+    }
+  },
+  "unchangedStrictFunctions": {
+    "pdf_subrole": "7e0170102eda3ff969c0241c1de32970523b0e39f1f320cfdc4cf1d340961f65",
+    "pdf_owned_node": "fd1e5434973f3d8a7d0e93235a41e17216220c9d26591791efb8dfdafdc9d1ba",
+    "pdf_inspect": "67977f73b963a574e5a8e950ace51abacb6b0bdbf3211f50001355ff80b338cf",
+    "pdf_pid": "6b8f7f16da71a672356bebc09079244fc81b95e697cac6e7818995ad5d705e49",
+    "pdf_contains": "b51b0479be5d2f4b1b890ae8b6ba39c7f8d9e70841b692f6b8709d794208256c",
+    "pdf_intersects": "0047b3a8f75c59c67c021ba59d7ac9eee7bc0b4357d54bd212981b8f70479440",
+    "pdf_bytes": "1132120acf4696af53933d02752da6992fa54651416bd36ab6f1f89bf9f31ae8",
+    "pdf_target_bytes": "45849e22e50e9917f8d36adf74e4ef2ce928a028005d1beb515b6fef3c3c12b7",
+    "pdf_bind": "9849c8da5444628cbea2fc2def47707b58ee8f4070d9eab993fa06158c1f93ec",
+    "pdf_copy": "d2baec34249a7ccd6f1a137f1a39b2079d185eeae1fa4682f587136d88cc5192",
+    "pdf_names": "6ff5f065b8b58ccc803fec14d558d3d7c996732079cd30cbc4dcb313a241a46f",
+    "pdf_string": "a8df3bc0ae69a3bf76a508c0b7e4d4f956ceba7e9513d6836800b2d38d811705"
+  },
+  "unchangedPlanFields": [
+    "appSourceSHA",
+    "appPath",
+    "normalLaunchArguments",
+    "ownMaxRSSBytes",
+    "ownMaxNewDiskBytes",
+    "perPhaseSeconds",
+    "perPhaseObservationSeconds",
+    "perPhaseNormalClosureSeconds",
+    "protectedState",
+    "protectedAcceptance",
+    "managedFiles",
+    "configuration",
+    "nativeHelper",
+    "protectedLocalFiles",
+    "protectedCurrentClaim",
+    "protectedQueueOperation",
+    "appIdentity",
+    "pdfTarget",
+    "resourceEstimate",
+    "noAutomaticSuccessor"
+  ],
+  "changedPlanKeys": [
+    "currentProtectionReceipt",
+    "latestOwnerPreservationReceipt",
+    "limits",
+    "phase",
+    "previousFailedAttempt",
+    "route",
+    "runner",
+    "runnerSHA256",
+    "singlePhaseProposal",
+    "sourceCorrection",
+    "uiHelpers"
+  ],
+  "diffSHA256": "3a5aca42fb1e572976dc5da42f5bbb635d8473373bb18e0321cbe1407c6468c6",
+  "syntaxParseOnly": true,
+  "nativeTestOrExecution": false,
+  "appProductSourceOrPermissionChange": false
+}
