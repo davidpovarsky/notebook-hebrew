@@ -1,0 +1,783 @@
+--- original036f/retire_exact_ef97.py
++++ object-only-retirement-01/retire_ef97_objects.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""New, exact ef97 retirement helper. This is not the missing 11:57 executable."""
++"""Object-only derivative of prepared036f; neither this nor036f is the missing 11:57 executable."""
+ import datetime as dt
+ import fcntl
+ import hashlib
+@@ -14,6 +14,8 @@
+ import subprocess
+ import sys
+ import time
++
++sys.dont_write_bytecode = True
+ 
+ ROOT = Path("/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040")
+ SOURCE = "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+@@ -32,9 +34,6 @@
+             "SDKStatCaches.noindex", "CompilationCache.noindex"]
+ PRESERVED_PRODUCTS = Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/"
+                           "ios-callback-bft-07-qualification-01/preserved-products")
+-SIGNER_FREE_FLOOR = 8791261184
+-BUILD_NEW_FORECAST = 3556769792
+-NEED_BEFORE_BUILD = SIGNER_FREE_FLOOR + BUILD_NEW_FORECAST
+ OWN_NEW = 16 * 1024 * 1024
+ OWN_RSS = 256 * 1024 * 1024
+ started = time.monotonic()
+@@ -44,11 +43,16 @@
+ journal = None
+ evidence = None
+ evidence_owned = False
+-result = {"schema": "NotebookExactEf97Retirement1102.v1", "producer": "new helper",
++result = {"schema": "NotebookEf97ObjectOnlyRetirement.v1", "producer": "explicit object-only derivative of prepared 036f",
+           "controllerPID": os.getpid(), "controllerPGID": os.getpgrp(),
+           "outcome": "REFUSED", "deletedFiles": 0, "deletedDirectories": 0,
+-          "requiresExternalPhysicalClosure": True, "budgetsReleased": False,
+-          "protectedRetentionVerified": False, "optionalA58Authorized": False}
++          "deletionAuthorized": True, "archiveAuthorized": False, "deletionStarted": False,
++          "retirementCompleted": False, "protectedWrites": 0, "excludedCacheWrites": 0,
++          "encryptedCustodyClaimed": False, "actualReclaimClaimed": False,
++          "futureOperationFitClaimed": False, "requiresExternalPhysicalClosure": True,
++          "budgetsReleased": False, "protectedRetentionVerified": False,
++          "optionalA58Authorized": False, "locks": []}
++
+ 
+ def now():
+     return dt.datetime.now(dt.timezone.utc)
+@@ -233,45 +237,31 @@
+             "noSelectedCacheInodeAlias": True}
+ 
+ def candidate_snapshot(inv):
++    """Only the exact recorded .o leaves are eligible; five cache roots stay local and unselected."""
+     assert len(inv["candidates"]) == 16
+     assert [Path(c["path"]).name for c in inv["candidates"][:5]] == CHILDREN
+-    dirs, files = [], []
++    cache_roots, files = [], []
+     for c in inv["candidates"][:5]:
+         p = Path(c["path"])
+         assert p == ROOT / p.name
+         a = metadata(p)
+         assert a["type"] == "directory"
+         assert all(a[k] == c[k] for k in ("device", "inode", "uid", "gid"))
+-        count, logical, allocated, newest = 0, 0, 0, 0
+-        for dr, ds, fs in os.walk(p, followlinks=False):
+-            require_time()
+-            d = metadata(dr)
+-            assert d["type"] == "directory" and d["uid"] == 501 and d["gid"] == 20
+-            assert d["device"] == c["device"]
+-            dirs.append(d)
+-            for n in ds:
+-                m = metadata(Path(dr) / n)
+-                assert m["type"] == "directory"
+-            for n in fs:
+-                m = metadata(Path(dr) / n)
+-                assert m["type"] == "file" and m["nlink"] == 1
+-                assert m["uid"] == 501 and m["gid"] == 20 and m["device"] == c["device"]
+-                files.append(m)
+-                count += 1; logical += m["logicalBytes"]; allocated += m["allocatedBytes"]
+-                newest = max(newest, m["mtimeNS"])
+-        assert (count, logical, allocated, newest) == (
+-            c["files"], c["logicalBytes"], c["allocatedFileBytes"], c["newestMtimeNS"])
++        cache_roots.append(a)
+     objects = [o for c in inv["candidates"] for o in c["objectFiles"]]
+     assert len(objects) == 1872
++    assert sum(o["allocatedBytes"] for o in objects) == 543199232
++    assert sum(o["logicalBytes"] for o in objects) == 539377952
+     for o in objects:
++        require_time()
+         p = Path(o["path"])
+         assert p.is_relative_to(ROOT / "Build/Intermediates.noindex")
+         assert "Objects-normal" in p.parts and p.suffix == ".o"
+         files.append(same_file(p, o))
+-    assert len(files) == 9816 and sum(f["allocatedBytes"] for f in files) == 920354816
++    assert len(files) == 1872 and sum(f["allocatedBytes"] for f in files) == 543199232
+     assert len({f["path"] for f in files}) == len(files)
+-    return dirs, files
+-
++    assert len({(f["device"], f["inode"]) for f in files}) == len(files)
++    return cache_roots, files
+ def unlink_exact(row):
+     p = Path(row["path"])
+     same_file(p, row)
+@@ -285,30 +275,91 @@
+     finally:
+         os.close(fd)
+ 
++
++def pin_check():
++    """Read the same five pinned checkouts recorded by the qualified source stage."""
++    base = Path(P["currentPins"]["root"])
++    assert str(base) == "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3"
++    rows = []
++    for pin in P["currentPins"]["pins"]:
++        require_time()
++        path = base / pin["path"]
++        m = metadata(path)
++        assert m["type"] == "directory" and (m["uid"], m["gid"]) == (501, 20)
++        rc, head, err = run(["/usr/bin/git", "-C", str(path), "rev-parse", "HEAD"], 3)
++        assert rc == 0 and head.strip() == pin["HEAD"] and err == "", str(path)
++        rc, status, err = run(["/usr/bin/git", "-C", str(path), "status", "--porcelain", "--untracked-files=all"], 3)
++        assert rc == 0 and status == "" and err == "", str(path)
++        alt = path / ".git/objects/info/alternates"
++        a = metadata(alt)
++        assert a["type"] == "file" and a["nlink"] == 1 and (a["uid"], a["gid"]) == (501, 20)
++        target = base / "repositories" / P["currentPins"]["alternateMap"][path.name] / "objects"
++        assert alt.read_text() == str(target) + "\n"
++        assert not os.path.lexists(target / "info/alternates")
++        rows.append({"path": str(path), "HEAD": head.strip(), "trackedAndUntrackedClean": True,
++                     "alternates": a, "alternatesSHA256": sha_file(alt), "target": str(target)})
++    assert len(rows) == 5
++    return rows
++
++
++def source_and_modes(manifest, selected_inodes):
++    checked = source_check(Path(P["currentSource"]["root"]), manifest, selected_inodes)
++    for ent in manifest["files"]:
++        require_time()
++        actual = metadata(Path(P["currentSource"]["root"]) / ent["path"])
++        assert actual["mode"] == int(ent["mode"], 8) & 0o7777, ent["path"]
++    rc, head, err = run(["/usr/bin/git", "-C", P["currentSource"]["root"], "rev-parse", "HEAD"], 3)
++    assert rc == 0 and head.strip() == SOURCE and err == ""
++    rc, status, err = run(["/usr/bin/git", "-C", P["currentSource"]["root"], "status", "--porcelain", "--untracked-files=no"], 3)
++    assert rc == 0 and status == "" and err == ""
++    checked.update(modesExact=True, genuineGitHEAD=head.strip(), trackedClean=True)
++    return checked
++
++
++def bound_receipt(binding):
++    require_time()
++    p = Path(binding["path"])
++    m = metadata(p)
++    assert m["type"] == "file" and (m["uid"], m["gid"]) == (501, 20)
++    raw = p.read_bytes()
++    assert len(raw) <= OWN_NEW and sha_bytes(raw) == binding["sha256"]
++    return json.loads(raw)
++
++
+ try:
+-    assert len(sys.argv) == 4, "helper INPUTS.json ADMISSION.json ADMISSION_SHA256"
+-    inputs_path, admission_path = Path(sys.argv[1]), Path(sys.argv[2])
+-    assert sha_file(admission_path) == sys.argv[3]
++    assert len(sys.argv) == 5, "worker INPUTS.json PLAN.json ADMISSION.json ADMISSION_SHA256"
++    inputs_path, plan_path, admission_path = map(Path, sys.argv[1:4])
++    assert sha_file(admission_path) == sys.argv[4]
+     A = json.loads(admission_path.read_text())
++    assert sha_file(plan_path) == A["planSHA256"]
++    P = json.loads(plan_path.read_text())
++    assert P["schema"] == "NotebookEf97ObjectOnlyRetirementPlan.v1"
+     assert A["rootConversation"] == "conv-3ffe18bd91cf4ed6903e9176b701739a"
+     assert A["authorizedByRoot"] is True and A["authorizeExactEf97Retirement"] is True
+-    assert A["helperSHA256"] == sha_file(Path(__file__))
+-    assert A["inputsSHA256"] == sha_file(inputs_path)
+-    assert A["auditSHA256"] == AUDIT_SHA and A["auditPhysicalClosureSHA256"] == AUDIT_CLOSURE_SHA
+-    assert A["rootConfirmsNoCurrentOrFutureEf97Consumer"] is True
+-    assert A["optionalA58Authorized"] is False
+-    assert (A["maxWholeSeconds"], A["activeSeconds"], A["closureSeconds"]) == (60, 40, 20)
+-    assert A["ownNewDiskBytes"] == OWN_NEW and A["ownRSSBytes"] == OWN_RSS
+-    assert A["osDiskReserveBytes"] >= 4 * 1073741824
+-    assert A["osRAMReserveBytes"] >= 2684354560
++    assert A["authorizeRetirement"] is True and A["authorizeArchive"] is False
++    assert A["rootConfirmsNoCurrentOrFutureEf97Consumer"] is True and A["currentConsumerEvidence"]
++    assert A["optionalA58Authorized"] is False and P["selection"]["cacheRootsAuthorized"] is False
++    assert P["helperSHA256"] == sha_file(Path(__file__))
++    assert P["inputsSHA256"] == sha_file(inputs_path)
++    assert P["priorAudit"]["resultSHA256"] == AUDIT_SHA
++    assert P["priorAudit"]["physicalSHA256"] == AUDIT_CLOSURE_SHA
++    assert (P["wholeSeconds"], P["activeSeconds"], P["closureSeconds"]) == (60, 40, 20)
++    assert P["ownNewDiskBytes"] == OWN_NEW and P["ownRSSBytes"] == OWN_RSS
++    assert A["osDiskReserveBytes"] >= 4 * 1073741824 and A["osRAMReserveBytes"] >= 2684354560
++    assert type(A["peerNewDiskBytes"]) is int and A["peerNewDiskBytes"] >= 536870912
++    assert type(A["peerRAMBytes"]) is int and A["peerRAMBytes"] >= 536870912
++    assert A["currentPeerEvidence"] and A["rootAdmissionReference"]
+     assert 0 <= (now() - dt.datetime.fromisoformat(A["atUTC"])).total_seconds() <= 120
+     assert now() < dt.datetime.fromisoformat(A["startByUTC"])
+     hard = dt.datetime.fromisoformat(A["hardDeadlineUTC"])
+-    active_deadline = min(active_deadline, time.monotonic() + (hard - now()).total_seconds() - 20)
++    remaining = (hard - now()).total_seconds()
++    assert 20 < remaining <= 60
++    active_deadline = min(active_deadline, time.monotonic() + remaining - 20)
+     require_time(25)
+     assert os.getuid() == 501 and os.getgid() == 20
+     assert socket.gethostname() == "109bcd84-6a7a-475f-9c53-0cf427912d04"
+     assert run(["/bin/launchctl", "print", "gui/501"])[0] == 0
++    os.environ.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+     D = json.loads(inputs_path.read_text())
+     for key, expected in [("inventoryJSON", INVENTORY_SHA), ("productsJSON", PRODUCTS_SHA),
+                           ("sourceManifestJSON", SOURCE_MANIFEST_SHA)]:
+@@ -316,119 +367,122 @@
+     inv = json.loads(D["inventoryJSON"])
+     products = json.loads(D["productsJSON"])
+     source_manifest = json.loads(D["sourceManifestJSON"])
++    assert inv["root"] == str(ROOT) and inv["leaseSHA256"] == LEASE_SHA
++    assert len(products["entries"]) == 260
++    assert sum(len(c["preserveMetadataFiles"]) for c in inv["candidates"][5:]) == 3894
+     for key, digest in [("qualificationClosureJSON", "e5ad4faee82db582e7fd7f534c852cef570942cb1dd84210f35dc12a72677ec6"),
+                         ("nativeClosureJSON", "a3ac1e2c0069c650fa6ebb4b55c094c30197f36ffb3407c033784e3bc0254dcc")]:
+         assert sha_bytes(D[key].encode()) == digest and json.loads(D[key])["physicalClosureConfirmed"] is True
+-    evidence = Path(A["evidenceRoot"])
+-    assert str(evidence).startswith("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/")
+-    assert evidence.name == "owned-ef97-retirement-01" and not os.path.lexists(evidence)
+-    parent_meta = metadata(evidence.parent)
+-    assert parent_meta["uid"] == 501 and parent_meta["gid"] == 20
+-    evidence.mkdir(mode=0o700)
+-    evidence_owned = True
+-    journal = (evidence / "PATH-OUTCOMES.jsonl").open("x")
+-    result["startedUTC"] = now().isoformat()
+-    result["sourceManifestSHA256"] = SOURCE_MANIFEST_SHA
+-    result["needMetric"] = {"signerLiteralFloor": SIGNER_FREE_FLOOR,
+-                            "nextMacBuildMaxNewForecast": BUILD_NEW_FORECAST,
+-                            "requiredFreeBeforeBuild": NEED_BEFORE_BUILD,
+-                            "historicalSkipThresholdNotUsed": True}
+     result["entryResources"] = resources()
+     r = result["entryResources"]
+     assert r["pressure"] < 4 and r["ownPeakRSSBytes"] <= OWN_RSS
+     assert r["availableRAMBytes"] >= A["osRAMReserveBytes"] + A["peerRAMBytes"] + OWN_RSS
+     assert r["freeDiskBytes"] >= A["osDiskReserveBytes"] + A["peerNewDiskBytes"] + OWN_NEW
+-    result["producerCensus"] = producer_census()
+-    if r["freeDiskBytes"] >= NEED_BEFORE_BUILD:
+-        result["outcome"] = "SKIPPED_NEW_BUILD_AND_SIGN_NEED_ALREADY_MET"
+-    else:
+-        for p, inode in LOCKS:
+-            s = metadata(p)
+-            assert s["type"] == "file" and s["inode"] == inode
+-            assert s["device"] == 16777232 and s["uid"] == 501 and s["gid"] == 20
+-            fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
++    result["producerCensusBefore"] = producer_census()
++    evidence = Path(P["evidenceRoot"])
++    assert evidence == Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-object-only-retirement-01")
++    assert not os.path.lexists(evidence)
++    parent = metadata(evidence.parent)
++    assert parent["type"] == "directory" and (parent["uid"], parent["gid"]) == (501, 20)
++    evidence.mkdir(mode=0o700)
++    evidence_owned = True
++    journal = (evidence / "PATH-OUTCOMES.jsonl").open("x")
++    result.update(startedUTC=now().isoformat(), planSHA256=A["planSHA256"],
++                  admissionSHA256=sys.argv[4], sourceManifestSHA256=SOURCE_MANIFEST_SHA,
++                  decision="Root-requested exact reproducible-object retirement; no future build/sign/native fit claim")
++    for p, inode in LOCKS:
++        s = metadata(p)
++        assert s["type"] == "file" and s["inode"] == inode
++        assert s["device"] == 16777232 and s["uid"] == 501 and s["gid"] == 20
++        fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
++        try:
++            held = os.fstat(fd)
++            assert (held.st_dev, held.st_ino) == (s["device"], s["inode"])
+             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+-            locks.append(fd)
+-        assert sha_file(LEASE) == LEASE_SHA
+-        result["leaseSHA256"] = LEASE_SHA
+-        result["openHandlesBefore"] = no_handles()
+-        dirs, files = candidate_snapshot(inv)
+-        protected_before = metadata_check(inv)
+-        result["protectedNonObjectFiles"] = len(protected_before)
+-        result["productsBefore"] = [
+-            product_check(ROOT / "Build/Products", products),
+-            product_check(PRESERVED_PRODUCTS, products)]
+-        result["currentSource710"] = source_check(
+-            Path(A["currentQualifiedSourceRoot"]), source_manifest,
+-            {(f["device"], f["inode"]) for f in files})
+-        stage_bytes = Path(A["currentSourceStageResultPath"]).read_bytes()
+-        assert sha_bytes(stage_bytes) == A["currentSourceStageResultSHA256"]
+-        stage = json.loads(stage_bytes)
+-        assert stage["outcome"] == "PASS" and stage["sourceSHA"] == stage["genuineGitHEAD"] == SOURCE
+-        assert stage["trackedClean"] is True and stage["inputCount"] == 710
+-        assert stage["sourceManifestSHA256"] == SOURCE_MANIFEST_SHA
+-        full_bytes = Path(A["currentSourceFullPhysicalPath"]).read_bytes()
+-        assert sha_bytes(full_bytes) == A["currentSourceFullPhysicalSHA256"]
+-        full = json.loads(full_bytes)
+-        assert full["sourceSHA"] == SOURCE and full["resultSHA256"] == A["currentSourceStageResultSHA256"]
+-        assert (full.get("physicalClosureConfirmed") is True
+-                or full.get("outcome") == "FULL_PHYSICAL_RETURN"
+-                or (full.get("outcome") == "PASS"
+-                    and full.get("phase") == "SOURCE_STAGE03_FULL_PHYSICAL_RETURN")), "Source physical closure is not FULL"
+-        result["sourcePassAndFullPhysical"] = {
+-            "resultSHA256": A["currentSourceStageResultSHA256"],
+-            "physicalSHA256": A["currentSourceFullPhysicalSHA256"],
+-            "sourceSHA": SOURCE, "genuine710SourcePassAndFullBound": True}
+-        result["preservationBefore"] = write_json("PRESERVATION-BEFORE.json", protected_before)
+-        # Recheck every selected stat and the stopped ownership immediately before the first unlink.
+-        assert sha_file(LEASE) == LEASE_SHA
+-        result["producerCensusAtMutation"] = producer_census()
+-        result["openHandlesAtMutation"] = no_handles()
+-        for f in files:
+-            require_time(12)
+-            same_file(f["path"], f)
+-        checkpoint("EXACT-SELECTION-INTENT", {"fileCount": len(files),
+-                    "directoryCount": len(dirs), "allocatedBytesNotReclaim": 920354816,
+-                    "preservation": result["preservationBefore"]}, True)
+-        for i, f in enumerate(files):
+-            require_time(12)
+-            unlink_exact(f)
+-            result["deletedFiles"] += 1
+-            checkpoint("FILE-UNLINKED", {"path": f["path"], "inode": f["inode"]},
+-                       durable=(i % 64 == 63))
+-        # Remove only the now-empty five selected cache trees; never an Objects-normal directory.
+-        for d in sorted(dirs, key=lambda x: len(Path(x["path"]).parts), reverse=True):
+-            require_time(12)
+-            p = Path(d["path"])
+-            a = metadata(p)
+-            assert a["type"] == "directory" and all(a[k] == d[k] for k in ("device", "inode", "uid", "gid"))
+-            parent = metadata(p.parent)
+-            fd = os.open(p.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+-            try:
+-                s = os.fstat(fd)
+-                assert (s.st_dev, s.st_ino) == (parent["device"], parent["inode"])
+-                os.rmdir(p.name, dir_fd=fd)
+-            finally:
+-                os.close(fd)
+-            result["deletedDirectories"] += 1
+-            checkpoint("EMPTY-SELECTED-DIRECTORY-REMOVED", {"path": str(p), "inode": d["inode"]})
+-        os.fsync(journal.fileno())
+-        protected_after = metadata_check(inv)
+-        assert protected_after == protected_before, "Non-.o retention changed"
+-        result["productsAfter"] = [
+-            product_check(ROOT / "Build/Products", products),
+-            product_check(PRESERVED_PRODUCTS, products)]
+-        assert sha_file(LEASE) == LEASE_SHA
+-        assert all(not os.path.lexists(f["path"]) for f in files)
+-        assert all(not os.path.lexists(ROOT / n) for n in CHILDREN)
+-        result["protectedRetentionVerified"] = True
+-        result["outcome"] = "EXACT_PRIMARY_SCOPE_RETIRED"
++        except BaseException:
++            os.close(fd)
++            raise
++        locks.append(fd)
++        result["locks"].append(s)
++    lease_bytes = LEASE.read_bytes()
++    assert sha_bytes(lease_bytes) == LEASE_SHA and json.loads(lease_bytes) == inv["lease"]
++    assert inv["lease"]["state"] == "finished" and inv["lease"]["exit_code"] == 0
++    result["leaseSHA256"] = LEASE_SHA
++    stage = bound_receipt(P["currentSource"]["result"])
++    full = bound_receipt(P["currentSource"]["physical"])
++    assert stage["outcome"] == "PASS" and stage["sourceSHA"] == stage["genuineGitHEAD"] == SOURCE
++    assert stage["trackedClean"] is True and stage["inputCount"] == 710
++    assert stage["sourceManifestSHA256"] == SOURCE_MANIFEST_SHA
++    assert full["sourceSHA"] == SOURCE and full["resultSHA256"] == P["currentSource"]["result"]["sha256"]
++    assert full["outcome"] == "FULL_PHYSICAL_RETURN"
++    result["currentSourcePredecessor"] = P["currentSource"]
++    for label in ("priorFailedRead", "priorCandidateDiagnostic"):
++        prior = bound_receipt(P[label]["result"])
++        closed = bound_receipt(P[label]["physical"])
++        assert prior["outcome"] == "INCOMPLETE" and prior["eligibility"] == "NOT_QUALIFIED"
++        assert closed["physicalClosureConfirmed"] is True
++        assert closed["resultSHA256"] == P[label]["result"]["sha256"]
++    result["openHandlesBefore"] = no_handles()
++    cache_roots_before, files = candidate_snapshot(inv)
++    selected_inodes = {(f["device"], f["inode"]) for f in files}
++    result["excludedCacheRootsBefore"] = cache_roots_before
++    result["selectedFiles"] = len(files)
++    result["selectedAllocatedBytesNotReclaim"] = sum(f["allocatedBytes"] for f in files)
++    result["selectedMetadataSHA256"] = sha_bytes(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
++    protected_before = metadata_check(inv)
++    assert len(protected_before) == 3894
++    result["protectedNonObjectFiles"] = len(protected_before)
++    result["productsBefore"] = [product_check(ROOT / "Build/Products", products),
++                                product_check(PRESERVED_PRODUCTS, products)]
++    result["sourceBefore"] = source_and_modes(source_manifest, selected_inodes)
++    result["pinsBefore"] = pin_check()
++    result["preservationBefore"] = write_json("PRESERVATION-BEFORE.json", protected_before)
++    # Original stopped-ownership and every selected identity check immediately before the first unlink.
++    assert LEASE.read_bytes() == lease_bytes
++    result["producerCensusAtMutation"] = producer_census()
++    result["openHandlesAtMutation"] = no_handles()
++    for f in files:
++        require_time(12)
++        same_file(f["path"], f)
++    checkpoint("EXACT-SELECTION-INTENT", {"fileCount": len(files),
++                "directoryCount": 0, "allocatedBytesNotReclaim": 543199232,
++                "excludedCacheRoots": CHILDREN, "selectedMetadataSHA256": result["selectedMetadataSHA256"],
++                "preservation": result["preservationBefore"]}, True)
++    result["deletionStarted"] = True
++    for i, f in enumerate(files):
++        require_time(12)
++        unlink_exact(f)
++        result["deletedFiles"] += 1
++        checkpoint("FILE-UNLINKED", {"path": f["path"], "inode": f["inode"]},
++                   durable=(i % 64 == 63))
++    # No directory removal: all five cache trees and every Objects-normal directory remain local.
++    os.fsync(journal.fileno())
++    protected_after = metadata_check(inv)
++    assert protected_after == protected_before, "Non-.o retention changed"
++    result["productsAfter"] = [product_check(ROOT / "Build/Products", products),
++                               product_check(PRESERVED_PRODUCTS, products)]
++    assert result["productsAfter"] == result["productsBefore"]
++    result["sourceAfter"] = source_and_modes(source_manifest, selected_inodes)
++    assert result["sourceAfter"] == result["sourceBefore"]
++    result["pinsAfter"] = pin_check()
++    assert result["pinsAfter"] == result["pinsBefore"]
++    assert LEASE.read_bytes() == lease_bytes
++    assert all(not os.path.lexists(f["path"]) for f in files)
++    result["excludedCacheRootsAfter"] = [metadata(ROOT / name) for name in CHILDREN]
++    assert result["excludedCacheRootsAfter"] == cache_roots_before, "Excluded cache roots changed"
++    result["producerCensusAfter"] = producer_census()
++    result["openHandlesAfter"] = no_handles()
++    require_time()
++    result.update(outcome="EXACT_OBJECT_ONLY_SCOPE_RETIRED", retirementCompleted=True,
++                  protectedRetentionVerified=True, finishedLeaseUnchanged=True,
++                  selectedFilesAbsent=1872, selectedDirectories=0, excludedCacheRootsRetained=5)
+     result["finalResources"] = resources()
+     result["actualVolumeDeltaBytes"] = result["finalResources"]["freeDiskBytes"] - r["freeDiskBytes"]
+-    result["newBuildAndSignNeedMet"] = result["finalResources"]["freeDiskBytes"] >= NEED_BEFORE_BUILD
++    result["actualVolumeDeltaIsExclusiveReclaim"] = False
+ except BaseException as ex:
+     result["error"] = {"type": type(ex).__name__, "message": str(ex)}
+-    if result["deletedFiles"] or result["deletedDirectories"]:
++    result["retirementCompleted"] = False
++    if result["deletedFiles"] or result["deletionStarted"]:
+         result["outcome"] = "PARTIAL_REQUIRES_ROOT_RECONCILIATION"
+ finally:
+     if journal is not None:
+@@ -438,10 +492,8 @@
+     for fd in reversed(locks):
+         fcntl.flock(fd, fcntl.LOCK_UN)
+         os.close(fd)
+-    result["ownLocksReleased"] = True
+-    result["children"] = children
+-    result["endedUTC"] = now().isoformat()
+-    result["elapsedSeconds"] = time.monotonic() - started
++    result.update(ownLocksReleased=True, children=children, endedUTC=now().isoformat(),
++                  elapsedSeconds=time.monotonic() - started)
+     if evidence_owned:
+         p = evidence / "RESULT.json"
+         with p.open("x") as f:
+@@ -450,5 +502,4 @@
+             f.flush()
+             os.fsync(f.fileno())
+     print(json.dumps(result, ensure_ascii=False, sort_keys=True), flush=True)
+-sys.exit(0 if result["outcome"] in ("EXACT_PRIMARY_SCOPE_RETIRED",
+-                                  "SKIPPED_NEW_BUILD_AND_SIGN_NEED_ALREADY_MET") else 1)
++sys.exit(0 if result["outcome"] == "EXACT_OBJECT_ONLY_SCOPE_RETIRED" and result["retirementCompleted"] else 1)
+--- readonly0f2a/ENTRY-ENVELOPE.prepared.py
++++ object-only-retirement-01/ENTRY-ENVELOPE.prepared.py
+@@ -1,4 +1,4 @@
+-"""ef97 read-only entry derived from executed0392; original finite observer and launcher supervision."""
++"""Exact1872-object retirement entry; retains original3e2 finite guards and5d0 supervision."""
+ import os,sys,json,hashlib,datetime as dt,time,socket,subprocess,types,pathlib,shutil,stat,base64
+ sys.dont_write_bytecode=True
+ BOUND=json.loads("__BOUND_INPUTS_JSON__")
+@@ -8,8 +8,9 @@
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ assert AUTH["rootAllocationConfirmed"] is True and AUTH["rootAdmissionReference"]
+-assert AUTH["authorizedByRoot"] is True and AUTH["authorizeReadOnlyQualification"] is True
+-assert AUTH["authorizeRetirement"] is False and AUTH["authorizeArchive"] is False
++assert AUTH["authorizedByRoot"] is True and AUTH["authorizeExactEf97Retirement"] is True
++assert AUTH["authorizeRetirement"] is True and AUTH["authorizeArchive"] is False
++assert AUTH["optionalA58Authorized"] is False
+ assert AUTH["rootConfirmsNoCurrentOrFutureEf97Consumer"] is True and AUTH["currentConsumerEvidence"]
+ assert AUTH["owner"]=="/root/native_quality" and AUTH["currentPeerEvidence"]
+ assert START<=dt.datetime.fromisoformat(AUTH["startByUTC"])
+@@ -19,7 +20,7 @@
+  assert sha(b)==BOUND["files"][n]["sha256"] and len(b)==BOUND["files"][n]["bytes"]
+ P=json.loads(FILES["PLAN.prepared.json"])
+ assert sha(FILES["PLAN.prepared.json"])==AUTH["planSHA256"]
+-assert set(FILES)=={"PLAN.prepared.json","qualify_ef97_readonly.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
++assert set(FILES)=={"PLAN.prepared.json","retire_ef97_objects.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
+ assert P["controllerSHA256"]==P["helperSHA256"]==sha(FILES[P["controllerFile"]])
+ assert sha(FILES["INPUTS.json"])==P["inputsSHA256"] and len(FILES["INPUTS.json"])==P["inputsBytes"]
+ assert sum(map(len,FILES.values()))==BOUND["totalBytes"]<P["newDiskForecastBytes"]
+@@ -27,9 +28,9 @@
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==60 and P["closureReserveSeconds"]==20
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-ef97-readonly-completion-01"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-ef97-object-only-retirement-01"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+-assert not os.path.lexists(BASE),"ef97 read-control namespace must be absent"
++assert not os.path.lexists(BASE),"ef97 object-retirement control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+ for p in ROOT.parent.parents:assert not p.is_symlink(),str(p)
+ H=types.ModuleType("original_finite_observer");exec(compile(FILES["finite_observer.py"],"finite_observer.py","exec"),H.__dict__)
+@@ -102,5 +103,5 @@
+  p=BASE/n
+  with p.open("x") as f:f.write(json.dumps(value,indent=2)+"\n")
+  os.chown(p,501,20);os.chmod(p,0o644)
+-print(json.dumps({"state":"ENTERED_EF97_READ_ONLY_COMPLETION","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
++print(json.dumps({"state":"ENTERED_EF97_OBJECT_ONLY_RETIREMENT","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
+ os.execv("/usr/bin/python3",["/usr/bin/python3",str(BASE/"small_phase_launcher.py"),str(BASE/"PLAN.prepared.json"),str(BASE/"ADMISSION.actual.json")])
+--- readonly0f2a/PHYSICAL.prepared.py
++++ object-only-retirement-01/PHYSICAL.prepared.py
+@@ -1,10 +1,10 @@
+-"""Observe only ef97 read processes and its two original exact locks; no retirement."""
++"""Close the exact object-retirement processes/locks; partial retirement never gains success credit."""
+ from pathlib import Path
+ import os,sys,json,time,datetime as dt,hashlib,fcntl,subprocess,importlib.util,stat
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+ ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-ef97-readonly-completion-01";E=ROOT/"evidence/ef97-readonly-completion-01"
++C=ROOT/"control-ef97-object-only-retirement-01";E=ROOT/"evidence/ef97-object-only-retirement-01"
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert ACTUAL["providerNaturalTerminal"] is True and ACTUAL["providerFinishedAt"]
+ RESULT_PATH=E/"RESULT.json"
+@@ -13,12 +13,30 @@
+  R=json.loads(RESULT_PATH.read_bytes());RESULT_ORIGIN="worker evidence file"
+ else:
+  raw=ACTUAL["workerResultRaw"].encode();assert len(raw)<16*1024**2 and hashlib.sha256(raw).hexdigest()==ACTUAL["resultSHA256"]
+- R=json.loads(raw);assert R["outcome"]=="INCOMPLETE" and R["eligibility"]=="NOT_QUALIFIED"
++ R=json.loads(raw);assert R["outcome"] in ("REFUSED","PARTIAL_REQUIRES_ROOT_RECONCILIATION") and R["retirementCompleted"] is False
+  RESULT_ORIGIN="actual final worker stdout after natural terminal; worker result file absent"
+ A=json.loads((C/"ADMISSION.actual.json").read_bytes());ENTRY=json.loads((C/"ENTRY.json").read_bytes());P=json.loads((C/"PLAN.prepared.json").read_bytes())
+ assert sha(C/"PLAN.prepared.json")==A["planSHA256"]
+ assert R["controllerPID"]==ACTUAL["actualWorkerPID"] and R["controllerPGID"]==ACTUAL["actualWorkerPGID"]
+-assert R["deletionAuthorized"] is False and R["archiveAuthorized"] is False and R["protectedWrites"]==0
++assert R["deletionAuthorized"] is True and R["archiveAuthorized"] is False
++assert R["protectedWrites"]==R["excludedCacheWrites"]==R["deletedDirectories"]==0
++assert R["futureOperationFitClaimed"] is False and R["encryptedCustodyClaimed"] is False
++assert A["authorizeExactEf97Retirement"] is True and A["authorizeRetirement"] is True
++assert R["outcome"] in ("REFUSED","PARTIAL_REQUIRES_ROOT_RECONCILIATION","EXACT_OBJECT_ONLY_SCOPE_RETIRED")
++SUCCESS=R["outcome"]=="EXACT_OBJECT_ONLY_SCOPE_RETIRED"
++if SUCCESS:
++ assert R["retirementCompleted"] is True and R["protectedRetentionVerified"] is True
++ assert R["deletedFiles"]==R["selectedFiles"]==R["selectedFilesAbsent"]==1872
++ assert R["protectedNonObjectFiles"]==3894 and R["excludedCacheRootsRetained"]==5
++ assert R["productsBefore"]==R["productsAfter"] and all(x["entriesChecked"]==260 for x in R["productsAfter"])
++ assert R["sourceBefore"]==R["sourceAfter"] and R["sourceAfter"]["filesExact"]==710
++ assert R["pinsBefore"]==R["pinsAfter"] and len(R["pinsAfter"])==5
++ assert R["excludedCacheRootsBefore"]==R["excludedCacheRootsAfter"] and R["finishedLeaseUnchanged"] is True
++else:
++ assert R["retirementCompleted"] is False
++assert 0<=R["deletedFiles"]<=1872
++# On a partial stop, the closed process/result/journal is custody; missing selected files
++# cannot be required to match their pre-unlink metadata. No retry or retirement credit follows.
+ assert sha(C/"finite_observer.py")=="6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+ spec=importlib.util.spec_from_file_location("original_finite",C/"finite_observer.py");H=importlib.util.module_from_spec(spec);spec.loader.exec_module(H)
+ deadline=time.monotonic()+(dt.datetime.fromisoformat(A["absoluteDeadlineUTC"])-dt.datetime.now(dt.timezone.utc)).total_seconds()
+@@ -48,7 +66,7 @@
+  finally:fcntl.flock(fd,fcntl.LOCK_UN);os.close(fd)
+ if RESULT_PATH.is_file():assert sha(RESULT_PATH)==ACTUAL["resultSHA256"]
+ s=os.statvfs("/System/Volumes/Data")
+-F={"at":H.now(),"owner":"/root/native_quality","status":"PHYSICALLY_CLOSED","outcome":R["outcome"],"resultSHA256":ACTUAL["resultSHA256"],"resultOrigin":RESULT_ORIGIN,"readOnlyQualificationPassed":R["outcome"]=="READ_ONLY_QUALIFICATION_PASS","physicalClosureConfirmed":True,"providerNaturalTerminal":True,"providerFinishedAt":ACTUAL["providerFinishedAt"],"planSHA256":sha(C/"PLAN.prepared.json"),"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"samples":samples,"locks":lock_rows,"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=deadline,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticSuccessor":True,"budgetReturned":{"RAMBytes":268435456,"futureNEWBytes":16777216},"physicalObserverPID":os.getpid(),"physicalObserverProviderTerminalStillRequired":True}
++F={"at":H.now(),"owner":"/root/native_quality","status":"PHYSICALLY_CLOSED","outcome":R["outcome"],"resultSHA256":ACTUAL["resultSHA256"],"resultOrigin":RESULT_ORIGIN,"retirementCompleted":SUCCESS,"protectedRetentionVerified":R["protectedRetentionVerified"],"deletedFilesReportedByWorker":R["deletedFiles"],"deletedDirectories":R["deletedDirectories"],"partialRequiresRootReconciliation":R["outcome"]=="PARTIAL_REQUIRES_ROOT_RECONCILIATION","futureOperationFitClaimed":False,"excludedCacheRootsRetained":R.get("excludedCacheRootsRetained"),"journalRetained":str(E/"PATH-OUTCOMES.jsonl"),"physicalClosureConfirmed":True,"providerNaturalTerminal":True,"providerFinishedAt":ACTUAL["providerFinishedAt"],"planSHA256":sha(C/"PLAN.prepared.json"),"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"samples":samples,"locks":lock_rows,"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=deadline,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticSuccessor":True,"budgetReturned":{"RAMBytes":268435456,"futureNEWBytes":16777216},"physicalObserverPID":os.getpid(),"physicalObserverProviderTerminalStillRequired":True}
+ p=C/"PHYSICAL-CLOSURE.json"
+ with p.open("x") as f:f.write(json.dumps(F,indent=2)+"\n")
+ os.chown(p,501,20);os.chmod(p,0o644)
+@@ -56,4 +74,4 @@
+ for n in ("ENTRY.json","ADMISSION.actual.json","PHYSICAL-CLOSURE.json"):
+  p=C/n
+  if p.is_file():files[n]={"bytes":p.stat().st_size,"sha256":sha(p)}
+-print(json.dumps({"files":files,"physicalSHA256":sha(C/"PHYSICAL-CLOSURE.json"),"physicalPath":str(C/"PHYSICAL-CLOSURE.json"),"freeBytes":F["freeBytes"],"metadataOnly":True,"deletionAuthorized":False}))
++print(json.dumps({"files":files,"physicalSHA256":sha(C/"PHYSICAL-CLOSURE.json"),"physicalPath":str(C/"PHYSICAL-CLOSURE.json"),"freeBytes":F["freeBytes"],"physicalObserverReadOnly":True,"retirementCompleted":SUCCESS,"partialRequiresRootReconciliation":R["outcome"]=="PARTIAL_REQUIRES_ROOT_RECONCILIATION"}))
+--- readonly0f2a/PLAN.prepared.json
++++ object-only-retirement-01/PLAN.prepared.json
+@@ -2,9 +2,9 @@
+   "activeSeconds": 40,
+   "closureReserveSeconds": 20,
+   "closureSeconds": 20,
+-  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01",
+-  "controllerFile": "qualify_ef97_readonly.py",
+-  "controllerSHA256": "fb8ef57c39800ac2fc784edb84597f639168da5bd4260113741cf3fd53478410",
++  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-object-only-retirement-01",
++  "controllerFile": "retire_ef97_objects.py",
++  "controllerSHA256": "2afed51c0d12a9d116f0ed646177c567b89b2e33f083a5248d8ec35b18e875b2",
+   "currentPins": {
+     "alternateMap": {
+       "SwiftMath": "SwiftMath-843ed1ef",
+@@ -56,9 +56,9 @@
+     "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+     "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+   },
+-  "entryContract": "Complete0392-derived entry +6c01 argv-only supervisor + exact6b57 observer, with7dfa-derived independent closure. Whole60/work40/closure20, fresh actual root grant/census/peers/consumer disposition. Controls and hashed2455542B INPUTS are exclusively staged in the absent owned control namespace. Worker fb8 remains byte-exact. No automatic successor.",
+-  "entrySHA256": "3e2ae1125d9b469aa833a1c1ae24ec28bdbad462ed0cf7c15477daacb13b5cb4",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01",
++  "entryContract": "Original3e2 finite entry/5d0 supervisor/exact6b57 observer; authorization and fresh namespaces rebound for exactly1872 object-only conditional retirement. One full qualification immediately followed by conditional unlink; no separate repeated qualification. Whole60/work40/closure20, fresh root grant/census/peer/consumer disposition. No automatic successor.",
++  "entrySHA256": "b3e22624e4faa91037a288aa95eec36b83cf4686d8d1cdf6c1be9221f7ec178e",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-object-only-retirement-01",
+   "finishedLease": {
+     "fullBytesEqualInventory": true,
+     "path": "/Users/m1/.local/state/mac-storage/leases/ef97e46173f1b841d8f5e040.json",
+@@ -67,13 +67,15 @@
+     "sha256": "b6ba4d754f9f532cfd00d9f4d2faa3f4ba014b1ace29f18e0c97cfcc730938bf"
+   },
+   "freshFields": {
++    "actualVolumeDelta": null,
+     "currentOwnerAndConsumerDisposition": null,
+     "externalPhysical": null,
+     "peerEvidence": null,
++    "retirementResult": null,
+     "rootAdmissionReference": null,
+     "workerResult": null
+   },
+-  "helperSHA256": "fb8ef57c39800ac2fc784edb84597f639168da5bd4260113741cf3fd53478410",
++  "helperSHA256": "2afed51c0d12a9d116f0ed646177c567b89b2e33f083a5248d8ec35b18e875b2",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "immutableReceipts": {
+     "currentSourcePhysical": {
+@@ -83,6 +85,22 @@
+     "currentSourceResult": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
+       "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
++    },
++    "priorCandidateDiagnosticPhysical": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-candidate-diagnostic-01/PHYSICAL-CLOSURE.json",
++      "sha256": "65fc4b86d8197e822093066f4f031d7a8340e913e7d0f7ad5c651dffa6f36d2b"
++    },
++    "priorCandidateDiagnosticResult": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-candidate-diagnostic-01/RESULT.json",
++      "sha256": "e555685c6117e1f2a6ceab148407deadf549389f21360b7c9931483173d713e9"
++    },
++    "priorFailedReadPhysical": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json",
++      "sha256": "106cb06fe58c4d8395f45b62a5fe1830fa6538cce2886262837e948088bac3ea"
++    },
++    "priorFailedReadResult": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01/RESULT.json",
++      "sha256": "ffadd7f49851ee1ac88e1525535fecf663b84766ea00647e0de68bb7114caaf6"
+     }
+   },
+   "inputsBytes": 2455542,
+@@ -111,17 +129,27 @@
+   ],
+   "newDiskForecastBytes": 16777216,
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
++  "obsoleteFutureNeedMetric": {
++    "historicalCombinedMacBuildAndSignerBytes": 12348030976,
++    "reason": "Both historical Macbuild and signer completed; no future native or Archive fit is inferred from this retirement",
++    "usedByThisPhase": false
++  },
+   "operatingMarginBytes": 4294967296,
+   "operatingRAMBytes": 2684354560,
++  "originalPreparedMutation": {
++    "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/owned-cache-retirement-1102/retire_exact_ef97.py",
++    "sha256": "036f30740ad65efcb99627a11e8f02386d0cae10f827fad6a88a1562cbc22d6c",
++    "status": "Prepared newer helper, not authenticated missing11:57 executable"
++  },
+   "osDiskReserveBytes": 4294967296,
+   "osRAMReserveBytes": 2684354560,
+   "ownNewDiskBytes": 16777216,
+   "ownRAMForecastBytes": 268435456,
+   "ownRSSBytes": 268435456,
+   "owner": "/root/native_quality",
+-  "phase": "read-only-ef97-retention-completion",
+-  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json",
+-  "physicalSHA256": "27bf1f3a47d95c11cebe5bac92b291032d4e083eeb7e543f97abe7be051c287f",
++  "phase": "conditional-ef97-object-only-retirement",
++  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-object-only-retirement-01/PHYSICAL-CLOSURE.json",
++  "physicalSHA256": "b523d9594de1626269d89a93bf33992d6b4093e869ccf451c7ce97dd05fa6123",
+   "priorAudit": {
+     "physicalSHA256": "7ab0e518d94f97a197ed9a8fe6653605efa2ef87d0d25a738c796f372daf22d9",
+     "resultSHA256": "b4e8078237a4a72b23f4a058ce5c11e04a97e1faa2fb5e7c45917fb56541e99d",
+@@ -129,28 +157,56 @@
+     "sourceSHA256": "a849bcd51e7b5d4ac6d09cf93ff46da282e047b8e67b11ea307a3f50f9cec886",
+     "status": "INCOMPLETE; products/handles/nonobjects/current710 unqualified"
+   },
++  "priorCandidateDiagnostic": {
++    "disposition": "Index aggregate timestamp mismatch; caches excluded, no tolerance or altered comparison for any selected object",
++    "physical": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-candidate-diagnostic-01/PHYSICAL-CLOSURE.json",
++      "sha256": "65fc4b86d8197e822093066f4f031d7a8340e913e7d0f7ad5c651dffa6f36d2b"
++    },
++    "result": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-candidate-diagnostic-01/RESULT.json",
++      "sha256": "e555685c6117e1f2a6ceab148407deadf549389f21360b7c9931483173d713e9"
++    }
++  },
++  "priorFailedRead": {
++    "disposition": "INCOMPLETE/NOT_QUALIFIED; immutable and not replayed",
++    "physical": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json",
++      "sha256": "106cb06fe58c4d8395f45b62a5fe1830fa6538cce2886262837e948088bac3ea"
++    },
++    "result": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01/RESULT.json",
++      "sha256": "ffadd7f49851ee1ac88e1525535fecf663b84766ea00647e0de68bb7114caaf6"
++    }
++  },
+   "retention": {
+     "archiveAuthorized": false,
+     "deletionAuthorized": false,
+     "encryptedArchiveVerified": false,
+     "freshFilesystemRestoreVerified": false,
+     "noAutomaticSuccessor": true,
+-    "originalContract": "Exact disposable .o and five generated cache roots only; both complete Products trees, all3894 nonobjects, source/pins/raw evidence remain local. The original reproducible-cache retirement plan does not assert encrypted backup of these selected leaves."
++    "originalContract": "Narrowed original036f conditional retirement: only exact1872 reproducible .o leaves. Allfive cache trees stay local/outside eligibility; all3894 nonobjects,both260-entry Products copies,current710/fivepins,lease/raw remain local. No encrypted-archive claim or added prerequisite.",
++    "partialPolicy": "Any mismatch/deadline stops unlink; preserve intent/journal/raw/partial; retirementCompleted=false; physical resource closure independent of retirement success; no automatic retry",
++    "phasePermitsRetirementOnlyAfterFreshRootGrant": true,
++    "successRequires": "All1872 selected leaves absent; no directory/cache writes; protected before/after exact; finishedlease; external physical closure"
+   },
+   "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03",
+   "rootAllocationConfirmed": false,
+-  "schema": "NotebookEf97ReadOnlyCompletionPlan.v1",
++  "schema": "NotebookEf97ObjectOnlyRetirementPlan.v1",
+   "scratch": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040",
+   "selection": {
+-    "cacheRootCount": 5,
+-    "cacheRoots": [
++    "cacheRootCount": 0,
++    "cacheRoots": [],
++    "cacheRootsAuthorized": false,
++    "excludedCacheRoots": [
+       "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/Index.noindex",
+       "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/SDKExplicitPrecompiledModules",
+       "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/ModuleCache.noindex",
+       "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/SDKStatCaches.noindex",
+       "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/CompilationCache.noindex"
+     ],
+-    "historicalAllocatedBytesNotCurrentReclaim": 920354816,
++    "historicalAllocatedBytesNotCurrentReclaim": 543199232,
++    "historicalLogicalBytes": 539377952,
+     "inventorySHA256": "9996df4f55ef3353eb2f9ffb5ab40c19e36df878dc72d0ded2445f8eae700087",
+     "objectFiles": 1872,
+     "objectPathManifestSHA256": "f954cfc3c727d37f2175fce4e58055cc764c9cb29d37359f67018a396c7f4adb",
+@@ -159,11 +215,13 @@
+     "productsSHA256": "81907ef7a4880e934d04c041c5849e27190ef09bdfd4cc93c4783caea71915bf",
+     "protectedNonObjectFiles": 3894,
+     "root": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040",
+-    "selectedRegularFiles": 9816,
++    "selectedDirectories": 0,
++    "selectedRegularFiles": 1872,
++    "selectionBasis": "Only the1872 exact objectFiles rows in original9996 inventory; no cache descendant is selected or enumerated",
+     "wholeIntermediatesAuthorized": false
+   },
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+-  "sourcePreparationHEAD": "ed5bf17d7f88b08a9b182c5e3f2a424b9ac0226c",
++  "sourcePreparationHEAD": "db9c672f47f548604da14a254501bfba475b4aa2",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+   "wallSeconds": 60,
+@@ -172,7 +230,7 @@
+   "workerArgv": [
+     "/usr/bin/python3",
+     "-B",
+-    "<owned staged>/qualify_ef97_readonly.py",
++    "<owned staged>/retire_ef97_objects.py",
+     "<owned staged>/INPUTS.json",
+     "<owned staged>/PLAN.prepared.json",
+     "<owned staged>/ADMISSION.actual.json",
+--- readonly0f2a/ADMISSION.prepared.json
++++ object-only-retirement-01/ADMISSION.prepared.json
+@@ -3,6 +3,7 @@
+   "atUTC": null,
+   "authenticatedReturnedScopes": null,
+   "authorizeArchive": false,
++  "authorizeExactEf97Retirement": false,
+   "authorizeReadOnlyQualification": false,
+   "authorizeRetirement": false,
+   "authorizedByRoot": false,
+@@ -11,6 +12,7 @@
+   "hardDeadlineUTC": null,
+   "joinedProducerPIDs": null,
+   "knownForeignScopes": null,
++  "optionalA58Authorized": false,
+   "osDiskReserveBytes": 4294967296,
+   "osRAMReserveBytes": 2684354560,
+   "owner": "/root/native_quality",
+@@ -18,13 +20,13 @@
+   "peerAdditionalRAMBytes": null,
+   "peerNewDiskBytes": null,
+   "peerRAMBytes": null,
+-  "phase": "read-only-ef97-retention-completion",
+-  "planSHA256": "abdbb70b5dae064c3ad4bc649ff6cfc0c6b96d0acf7e6a51f19cdbcdfdde4c9a",
++  "phase": "conditional-ef97-object-only-retirement",
++  "planSHA256": "fed1813d369f06dc54ca23bcdb0ab3fc37cc5078b9526fd7ae9c336abc2b676d",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootConfirmsNoCurrentOrFutureEf97Consumer": false,
+   "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "schema": "NotebookEf97ReadOnlyAdmission.v1",
++  "schema": "NotebookEf97ObjectOnlyRetirementAdmission.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "startByUTC": null
+ }
