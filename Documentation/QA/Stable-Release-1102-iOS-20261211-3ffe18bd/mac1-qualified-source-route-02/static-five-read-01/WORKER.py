@@ -23,13 +23,15 @@ assert not os.path.lexists(ev)
 ev.mkdir(mode=0o755)
 records=[];held=[]
 entry={"at":now(),"owner":"/root/asana_quality_storage","host":"Mac1","pid":os.getpid(),"pgid":os.getpgrp(),"scope":"NEW collector: original five static-link read commands on actual0721, fresh710/four-pin custody","workSeconds":90,"wholeSeconds":120,"closureReserveSeconds":30,"readOnlyInputs":True,"absoluteDeadlineUTC":datetime.datetime.fromtimestamp(absolute,datetime.timezone.utc).isoformat(),"rootGrant":grant}
-def budget():
+EVIDENCE_LIMIT=16*1024**2;TERMINAL_RESERVE=1024**2
+def budget(reserve=TERMINAL_RESERVE):
  size=sum(p.stat().st_blocks*512 for p in ev.iterdir() if p.is_file())
- assert size<16*1024**2,"Owned evidence budget exceeded"
+ assert size+reserve<EVIDENCE_LIMIT,"Owned evidence budget exceeded"
  return size
-def write(name,x):
+def write(name,x,terminal=False):
  b=(json.dumps(x,indent=2)+"\n").encode();assert len(b)<256*1024
- assert budget()+len(b)+4096<16*1024**2
+ reserve=0 if terminal else TERMINAL_RESERVE
+ assert budget(reserve)+len(b)+65536+reserve<EVIDENCE_LIMIT
  with (ev/name).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
 write("ENTRY.json",entry);print(json.dumps({"state":"ENTRY",**entry}),flush=True)
 env=dict(os.environ,GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0",PYTHONDONTWRITEBYTECODE="1")
@@ -56,6 +58,7 @@ def run(name,argv,allowed=(0,),cap=6,static=False):
  left=work_end-time.monotonic();assert left>.1
  op=ev/(name+".stdout");ep=ev/(name+".stderr")
  limit=7*1024**2 if name=="testBinaryDefinedSymbols" else 65536
+ assert budget()+2*(limit+65536)+TERMINAL_RESERVE<EVIDENCE_LIMIT,"Two complete command streams and terminal receipts must fit before spawn"
  def child_limits():resource.setrlimit(resource.RLIMIT_FSIZE,(limit,limit))
  with op.open("xb") as of,ep.open("xb") as ef:
   p=subprocess.Popen(argv,stdout=of,stderr=ef,env=env,start_new_session=True,preexec_fn=child_limits)
@@ -189,6 +192,6 @@ except BaseException as e:out.update(error=str(e),traceback=traceback.format_exc
 finally:
  for f in held:fcntl.flock(f,fcntl.LOCK_UN);f.close()
  out.update(endedAt=now(),elapsedSeconds=time.monotonic()-begin,peakRSSBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,requiresExternalPhysicalClosure=True)
- write("RESULT.json",out);write("OWNERSHIP.json",{"workerPID":os.getpid(),"workerPGID":os.getpgrp(),"commandPIDs":[x["pid"] for x in records],"commandPGIDs":[x["pgid"] for x in records],"at":now()})
+ write("RESULT.json",out,terminal=True);write("OWNERSHIP.json",{"workerPID":os.getpid(),"workerPGID":os.getpgrp(),"commandPIDs":[x["pid"] for x in records],"commandPGIDs":[x["pgid"] for x in records],"at":now()},terminal=True)
  print(json.dumps({"state":out["outcome"],"pid":os.getpid(),"pgid":os.getpgrp(),"resultSHA256":hashlib.sha256((ev/"RESULT.json").read_bytes()).hexdigest(),"proof":out.get("proof"),"error":out.get("error"),"endedAt":out["endedAt"]}),flush=True)
 sys.exit(0 if out["outcome"]=="STATIC_LINK_READ_COMPLETE" else 1)

@@ -9,3 +9,5 @@ STATIC_LINK_READ_COMPLETE means the read finished. It does not qualify the descr
 The source packet is unadmitted. The operator accepts only the actual root grant JSON in its one marked assignment; its unchanged sentinel assertion remains. The physical helper accepts only the actual result/provider/PID/deadline bindings after the original provider terminates. Whole time is capped at120 seconds from supervisor entry and by the grant, with90 active and30 closure reserved. Any failure is retained without retry.
 
 Full command output stays in bounded native files. Only small proof, hash and closure metadata is mirrored to GCP. Original16MiB NEW/.25GiB RAM, OS4GiB disk/2.5GiB RAM, ordinary.5/.5 and actual additional peers apply. The GCP96MiB reserve is unchanged.
+
+One MiB of the unchanged16MiB allowance is reserved for terminal RESULT, OWNERSHIP and physical-closure metadata. Before each command starts, both complete capped output streams must fit outside that reserve. Only the small terminal receipts may consume it; output refusal can therefore retain its exact process inventory and failure result. d501 preserves the pre-correction source.
