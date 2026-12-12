@@ -1,0 +1,35 @@
+{
+  "changes": [
+    "Only bulk ps producer preflight replaced with exact same five bounded pgrep -x checks",
+    "Only outer GCP evidence namespace01->02"
+  ],
+  "producerNames": [
+    "xcodebuild",
+    "swift-frontend",
+    "swiftc",
+    "clang",
+    "xctest"
+  ],
+  "pgrepExitCodes": [
+    0,
+    1
+  ],
+  "otherExitCodesFailClosed": true,
+  "allMatchesRetained": true,
+  "partialOutputAccepted": false,
+  "originalOperatorSHA256": "3daad756378b3ae0381e94f3c86982a1e0e4b362c80cd23bc83e765a100d6f9d",
+  "newOperatorSHA256": "f09e3444d9cfd0f88ba11031ef73809b90082083453b64fba043e6731d973836",
+  "originalRemoteSHA256": "80ffccd74ebb87538124c62c0da8d2aab2c7682ba468c0d1192ad31cb0d5903f",
+  "newRemoteSHA256": "5fa3eb74eea0d843f8329cc054e0fe5b096c9ea48a1cf06e51ac958f253ac75e",
+  "diffSHA256": "9e6d5e5f69a090cf4d85af924bf94eacaaf67861a4906703ab47786b762977b5",
+  "exactInverse": true,
+  "workerAndPhysicalSourceUnchanged": true,
+  "wholeActiveClosureSeconds": [
+    60,
+    40,
+    20
+  ],
+  "metadataCapBytes": 262144,
+  "RAMCapBytes": 268435456,
+  "nativeExecution": false
+}

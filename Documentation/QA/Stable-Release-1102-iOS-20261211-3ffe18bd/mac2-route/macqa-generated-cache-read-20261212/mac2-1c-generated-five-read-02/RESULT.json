@@ -1,0 +1,179 @@
+{
+  "phase": "AUDIT_RESULT",
+  "outcome": "INCOMPLETE",
+  "startedAt": "2026-12-12T01:08:04.871477+00:00",
+  "PID": 87277,
+  "PGID": 87270,
+  "groups": [
+    {
+      "pid": 87278,
+      "pgid": 87278,
+      "executable": "/usr/sbin/sysctl"
+    },
+    {
+      "pid": 87279,
+      "pgid": 87279,
+      "executable": "/usr/bin/pgrep"
+    },
+    {
+      "pid": 87280,
+      "pgid": 87280,
+      "executable": "/usr/bin/pgrep"
+    },
+    {
+      "pid": 87281,
+      "pgid": 87281,
+      "executable": "/usr/bin/pgrep"
+    },
+    {
+      "pid": 87282,
+      "pgid": 87282,
+      "executable": "/usr/bin/pgrep"
+    },
+    {
+      "pid": 87283,
+      "pgid": 87283,
+      "executable": "/usr/bin/pgrep"
+    },
+    {
+      "pid": 87284,
+      "pgid": 87284,
+      "executable": "/bin/launchctl"
+    },
+    {
+      "pid": 87285,
+      "pgid": 87284,
+      "executable": "python3-metadata"
+    },
+    {
+      "pid": 87286,
+      "pgid": 87284,
+      "executable": "launchctl-managername"
+    }
+  ],
+  "lockPaths": [
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/notebookkit.operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock",
+    "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock"
+  ],
+  "noMacEvidenceWritten": true,
+  "readOnly": true,
+  "deletionCalls": 0,
+  "pressure": 1,
+  "producerCensus": [],
+  "finishedLeaseSHA256": "0a8d89c8462fe4ca847c3204d9c484046f18b6c352f29d2fe44afed69152485d",
+  "worker": {
+    "phase": "METADATA_RESULT",
+    "outcome": "INCOMPLETE",
+    "startedAt": "2026-12-12T01:08:05.136192+00:00",
+    "PID": 87285,
+    "PGID": 87284,
+    "UID": 501,
+    "GID": 20,
+    "candidates": [
+      {
+        "path": "/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a/CompilationCache.noindex",
+        "present": true,
+        "regularFiles": 7,
+        "directories": 3,
+        "symlinks": 0,
+        "specialFiles": 0,
+        "logicalBytes": 16736,
+        "allocatedBytes": 28672,
+        "hardlinkLeaves": 0,
+        "crossDeviceLeaves": 0,
+        "duplicateInodes": 0,
+        "ownerMismatches": 0,
+        "issues": [],
+        "rootBefore": {
+          "dev": 16777233,
+          "ino": 63514600,
+          "mode": "0o750",
+          "uid": 501,
+          "gid": 20,
+          "nlink": 3,
+          "bytes": 96,
+          "allocatedBytes": 0,
+          "mtimeNs": 1797021665879460821,
+          "ctimeNs": 1797021665879460821
+        },
+        "rootAfter": {
+          "dev": 16777233,
+          "ino": 63514600,
+          "mode": "0o750",
+          "uid": 501,
+          "gid": 20,
+          "nlink": 3,
+          "bytes": 96,
+          "allocatedBytes": 0,
+          "mtimeNs": 1797021665879460821,
+          "ctimeNs": 1797021665879460821
+        },
+        "rootIdentityStable": true,
+        "metadataComplete": true,
+        "noObservedExternalAlias": true
+      },
+      {
+        "path": "/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a/Index.noindex",
+        "present": true,
+        "regularFiles": 3423,
+        "directories": 704,
+        "symlinks": 0,
+        "specialFiles": 0,
+        "logicalBytes": 32190996,
+        "allocatedBytes": 39993344,
+        "hardlinkLeaves": 0,
+        "crossDeviceLeaves": 0,
+        "duplicateInodes": 0,
+        "ownerMismatches": 0,
+        "issues": [],
+        "rootBefore": {
+          "dev": 16777233,
+          "ino": 63515042,
+          "mode": "0o750",
+          "uid": 501,
+          "gid": 20,
+          "nlink": 3,
+          "bytes": 96,
+          "allocatedBytes": 0,
+          "mtimeNs": 1797021673747327225,
+          "ctimeNs": 1797021673747327225
+        }
+      }
+    ],
+    "probePIDs": [
+      87286
+    ],
+    "contentReads": 0,
+    "deletionCalls": 0,
+    "baseIdentity": {
+      "dev": 16777233,
+      "ino": 63512389,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "nlink": 8,
+      "bytes": 256,
+      "allocatedBytes": 0,
+      "mtimeNs": 1797023983006111107,
+      "ctimeNs": 1797023983006111107
+    },
+    "error": "Compressed manifest exceeded cap; no payload emitted",
+    "endedAt": "2026-12-12T01:08:05.388071+00:00",
+    "peakRSSBytes": 15171584,
+    "manifestRecords": 4137,
+    "rawManifestBytes": 1099387,
+    "rawManifestSHA256": "235dba2fce7ad117edc7fee17c13ac862cc43f3f46e7484eb8d1b138426d41a1",
+    "manifestEncoding": "gzip-jsonl",
+    "manifestCompressedBytes": 183007,
+    "manifestCompressedSHA256": "6523e4e811881658fe8d5483fcef4937596a9ffce7bd672eee8794f9a206c4a9"
+  },
+  "error": "AssertionError: Compressed manifest exceeded cap; no payload emitted",
+  "endedAt": "2026-12-12T01:08:05.392825+00:00",
+  "peakRSSBytes": 14090240,
+  "freeBytes": 4129951744,
+  "remoteSSHExit": 1,
+  "rawStdoutSHA256": "e2506bc1f37f1f60c8abea0a201b89fb606caeef54fb43a7f79726aad3277f70",
+  "rawCompressedSHA256": "c84b337acce7ce6a31baf7896c06d3cb6e124d3088edc8074fa49d411d8800d9",
+  "originalRemoteResultSHA256": "acdf6b236dabc1c939eb420ec305f6f94a6eebe4dd19c3eae98a9a63dadf2943"
+}

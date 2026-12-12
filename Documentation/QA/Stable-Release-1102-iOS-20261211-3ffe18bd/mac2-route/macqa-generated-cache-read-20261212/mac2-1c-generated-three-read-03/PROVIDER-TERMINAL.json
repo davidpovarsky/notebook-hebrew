@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_a47be9cb66f6",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797037935.3150234,
+    "started_at": "2026-12-12T01:12:15.339664+00:00",
+    "finished_at": "2026-12-12T01:12:20.652541+00:00",
+    "duration_s": 5.31,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 65,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"ROOT_GRANT_RECORDED\", \"path\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/mac2-1c-generated-three-read-03-preparation/ROOT-GRANT.actual.json\", \"sha256\": \"088e975e5c241110a452f68cdfb79d8a4099b1080f31c565fd20d158d7f13431\", \"at\": \"2026-12-12T01:12:15.417068+00:00\"}\n{\"phase\": \"GCP_ENTRY\", \"at\": \"2026-12-12T01:12:15.485185+00:00\", \"PID\": 1516698, \"PGID\": 1516697, \"deadlineEpoch\": 1797037995.485165, \"authority\": \"Root authorized one <=60s metadata-only five-child assessment; no build/transfer floor altered\", \"newMetadataCapBytes\": 262144, \"RAMCapBytes\": 268435456}\n{\"phase\": \"ACTUAL_RESULT\", \"entry\": {\"phase\": \"MAC_ENTRY\", \"at\": \"2026-12-12T01:12:16.876914+00:00\", \"PID\": 87878, \"PGID\": 87871, \"deadlineEpoch\": 1797037995.485165}, \"outcome\": \"READ_ONLY_METADATA_COMPLETE\", \"error\": null, \"candidates\": [{\"path\": \"/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a/ModuleCache.noindex\", \"present\": false, \"regularFiles\": 0, \"directories\": 0, \"symlinks\": 0, \"specialFiles\": 0, \"logicalBytes\": 0, \"allocatedBytes\": 0, \"hardlinkLeaves\": 0, \"crossDeviceLeaves\": 0, \"duplicateInodes\": 0, \"ownerMismatches\": 0, \"issues\": [], \"metadataComplete\": true}, {\"path\": \"/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a/SDKExplicitPrecompiledModules\", \"present\": false, \"regularFiles\": 0, \"directories\": 0, \"symlinks\": 0, \"specialFiles\": 0, \"logicalBytes\": 0, \"allocatedBytes\": 0, \"hardlinkLeaves\": 0, \"crossDeviceLeaves\": 0, \"duplicateInodes\": 0, \"ownerMismatches\": 0, \"issues\": [], \"metadataComplete\": true}, {\"path\": \"/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a/SDKStatCaches.noindex\", \"present\": true, \"regularFiles\": 1, \"directories\": 1, \"symlinks\": 0, \"specialFiles\": 0, \"logicalBytes\": 15290384, \"allocatedBytes\": 15294464, \"hardlinkLeaves\": 0, \"crossDeviceLeaves\": 0, \"duplicateInodes\": 0, \"ownerMismatches\": 0, \"issues\": [], \"rootBefore\": {\"dev\": 16777233, \"ino\": 63514618, \"mode\": \"0o755\", \"uid\": 501, \"gid\": 20, \"nlink\": 3, \"bytes\": 96, \"allocatedBytes\": 0, \"mtimeNs\": 1797021668169658708, \"ctimeNs\": 1797021668169658708}, \"rootAfter\": {\"dev\": 16777233, \"ino\": 63514618, \"mode\": \"0o755\", \"uid\": 501, \"gid\": 20, \"nlink\": 3, \"bytes\": 96, \"allocatedBytes\": 0, \"mtimeNs\": 1797021668169658708, \"ctimeNs\": 1797021668169658708}, \"rootIdentityStable\": true, \"metadataComplete\": true, \"noObservedExternalAlias\": true}], \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/mac2-1c-generated-three-read-03\"}\n{\"phase\": \"COMPLETE\", \"outcome\": \"READ_ONLY_METADATA_COMPLETE\", \"physical\": \"FULL_PHYSICAL_RETURN\", \"handoff\": \"FULL_RECORDED_CHILD_RETURN\", \"resultSHA256\": \"64b0bc1ea6396d8277ce2c3a072fa1094eb41288f14819a09904591d5d78199e\", \"physicalSHA256\": \"cc412441a27ce3fd1087af5d4a2eb950959db3fdb00a7bee5a6b6f8a4f3f4e87\", \"handoffSHA256\": \"d8fc9f5e90aacfadd1a577aff438ca45dd5ae97ce9dd5e853e1213d38b88019c\", \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/mac2-1c-generated-three-read-03\", \"metadataBytes\": 28990}"
+  }
+}

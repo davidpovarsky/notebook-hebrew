@@ -1,0 +1,23 @@
+--- remote-before.py
++++ remote-after.py
+@@ -33,10 +33,14 @@
+  assert os.getuid()==0 and socket.gethostname()=="b9c3396a-d75c-4700-870e-9cb7387c97ae"
+  assert 20<end-time.time()<=60
+  a,_,_=run(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"]);result["pressure"]=int(a);assert result["pressure"]<4
+- a,_,_=run(["/bin/ps","-axo","pid=,comm="]);producers=[]
+- for line in a.decode().splitlines():
+-  f=line.split(None,1)
+-  if len(f)==2 and Path(f[1]).name in {"xcodebuild","swift-frontend","swiftc","clang","xctest"}:producers.append({"pid":int(f[0]),"executable":f[1]})
++ producers=[]
++ for name in ("xcodebuild","swift-frontend","swiftc","clang","xctest"):
++  a,b,rc=run(["/usr/bin/pgrep","-x",name],allowed=(0,1))
++  assert not b and ((rc==0 and bool(a.strip())) or (rc==1 and not a)),("Uncertain exact-name producer census",name,rc)
++  if rc==0:
++   for token in a.splitlines():
++    assert token.strip().isdigit(),"Malformed producer PID; no partial census acceptance"
++    producers.append({"pid":int(token),"executable":name})
+  result["producerCensus"]=producers;assert not producers,"Fresh compiler/test producer veto"
+  for name in lockpaths:
+   p=Path(name)
+
+# GCP evidence namespace only: mac2-1c-generated-five-read-01 -> mac2-1c-generated-five-read-02

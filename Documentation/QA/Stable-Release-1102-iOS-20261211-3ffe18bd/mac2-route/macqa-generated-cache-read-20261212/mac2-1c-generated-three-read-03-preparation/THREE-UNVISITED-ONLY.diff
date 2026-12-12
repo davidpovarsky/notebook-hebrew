@@ -1,0 +1,13 @@
+--- worker02.py
++++ worker03.py
+@@ -2,7 +2,7 @@
+ import os,sys,stat,time,datetime,json,hashlib,zlib,base64,resource,subprocess,signal
+ sys.dont_write_bytecode=True
+ active=float(sys.argv[1]);base=Path("/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a")
+-names=["CompilationCache.noindex","Index.noindex","ModuleCache.noindex","SDKExplicitPrecompiledModules","SDKStatCaches.noindex"]
++names=["ModuleCache.noindex","SDKExplicitPrecompiledModules","SDKStatCaches.noindex"]
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ result={"phase":"METADATA_RESULT","outcome":"INCOMPLETE","startedAt":now(),"PID":os.getpid(),"PGID":os.getpgrp(),"UID":os.getuid(),"GID":os.getgid(),"candidates":[],"probePIDs":[],"contentReads":0,"deletionCalls":0}
+ compressor=zlib.compressobj(6,zlib.DEFLATED,31);compressed=bytearray();digest=hashlib.sha256();rawbytes=0;recordcount=0;seen={};issues=[]
+
+# GCP evidence namespace only: mac2-1c-generated-five-read-02 -> mac2-1c-generated-three-read-03

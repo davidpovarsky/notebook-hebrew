@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_7d66cc56299c",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797037492.5495462,
+    "started_at": "2026-12-12T01:04:52.576968+00:00",
+    "finished_at": "2026-12-12T01:04:57.364950+00:00",
+    "duration_s": 4.79,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 65,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"GCP_ENTRY\", \"at\": \"2026-12-12T01:04:52.662727+00:00\", \"PID\": 1513866, \"PGID\": 1513865, \"deadlineEpoch\": 1797037552.66271, \"authority\": \"Root authorized one <=60s metadata-only five-child assessment; no build/transfer floor altered\", \"newMetadataCapBytes\": 262144, \"RAMCapBytes\": 268435456}\n{\"phase\": \"ACTUAL_RESULT\", \"entry\": {\"phase\": \"MAC_ENTRY\", \"at\": \"2026-12-12T01:04:54.070389+00:00\", \"PID\": 86761, \"PGID\": 86754, \"deadlineEpoch\": 1797037552.66271}, \"outcome\": \"INCOMPLETE\", \"error\": \"AssertionError: Metadata output cap\", \"candidates\": null, \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/mac2-1c-generated-five-read-01\"}\n{\"phase\": \"COMPLETE\", \"outcome\": \"INCOMPLETE\", \"physical\": \"FULL_PHYSICAL_RETURN\", \"handoff\": \"FULL_RECORDED_CHILD_RETURN\", \"resultSHA256\": \"59f12207006cc9686ef65d2875237546b9cfcf09d0cacac4fe50dd3468d10971\", \"physicalSHA256\": \"ab01607ba39d6ade581b44a4fc4742c41608255efa8b8c0ab729e5d02791f3a3\", \"handoffSHA256\": \"4a6ca9cc3cf9c9ef554391221f17f2fcd4ddb3012496a13d4159f60252cf9a73\", \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/mac2-1c-generated-five-read-01\", \"metadataBytes\": 22816}"
+  }
+}
