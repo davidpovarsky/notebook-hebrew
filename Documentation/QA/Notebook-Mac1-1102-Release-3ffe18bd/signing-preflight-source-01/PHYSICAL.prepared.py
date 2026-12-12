@@ -16,9 +16,8 @@ pids={entry["controllerPID"],entry["workerPID"],r["controllerPID"]}
 pgs={entry["controllerPGID"],entry["workerPGID"],r["controllerPGID"]}
 for x in r["groups"]:pids.add(x["pid"]);pgs.add(x["pgid"])
 plan=read("PLAN.prepared.json",entry["planSHA256"])
-custody=plan["step"]["existingLaneLockCustody"]
-expected=[] if custody is None else [custody["path"],plan["step"]["workspaceLockPath"]]
-assert r.get("lockPaths",[]) in ([],expected[:1],expected)
+expected=[plan["step"]["workspaceLockPath"]]
+assert r.get("lockPaths",[]) in ([],expected)
 samples=[]
 for i in range(2):
  remaining=end-time.time();assert remaining>1

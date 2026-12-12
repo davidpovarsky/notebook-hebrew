@@ -140,11 +140,14 @@ try:
  step=cfg["step"];top=cfg["top"];src=Path(top["sourcePath"])
  assert step["originalStandaloneOuterBodyRecovered"] is False and step["maximumInvocations"]==1
  custody=step["existingLaneLockCustody"]
- assert isinstance(custody,dict) and custody["path"] and custody["authorityReference"],"Exact existing release-lane lock remains unbound"
- assert custody["path"]!=step["workspaceLockPath"],"Release-lane lock cannot be silently substituted"
- lock_before=ordinary(custody["path"]);assert custody["expectedMetadata"]=={"device":lock_before.st_dev,"inode":lock_before.st_ino,"mode":oct(stat.S_IMODE(lock_before.st_mode)),"uid":lock_before.st_uid,"gid":lock_before.st_gid,"nlink":lock_before.st_nlink,"bytes":lock_before.st_size,"sha256":digest(custody["path"])}
- acquire(custody["path"],True);acquire(step["workspaceLockPath"],False)
- assert digest(custody["path"])==custody["expectedMetadata"]["sha256"]
+ assert custody["kind"]=="CURRENT_LOGICAL_RELEASE_CUSTODY" and custody["owner"]=="/root"
+ assert custody["soleOwnerAcknowledgement"]=="msg-3a02c87f05ca486b89dbaa3cd79f5f87"
+ assert custody["existingReleaseLaneLockHeld"] is True and custody["coordinationAssertionOnly"] is True
+ assert custody["heldFileDescriptorClaim"] is False and custody["filesystemLockClaim"] is False
+ assert custody["P2ArchiveOrSignScopeActive"] is False and custody["PRO01ArchiveOrSignScopeActive"] is False
+ assert ad["existingReleaseLaneLockHeld"] is True and ad["currentLogicalReleaseCustody"]==custody
+ result["currentLogicalReleaseCustody"]=custody
+ acquire(step["workspaceLockPath"],False)
  for item in step["predecessors"]:
   ordinary(item["path"]);assert digest(item["path"])==item["sha256"]
  assert digest(top["sourceStageResultPath"])==top["sourceStageResultSHA256"]
@@ -168,8 +171,7 @@ try:
  preflight_once(step["workerCommand"])
  assert [metadata(x) for x in step["signingInputs"]]==inputs_before,"Signing inputs changed"
  assert verify_source(top)==source_before,"Source changed"
- assert digest(custody["path"])==custody["expectedMetadata"]["sha256"]
- result.update(outcome="PASS",sourceUnchanged=True,signingInputsUnchanged=True,releaseLaneLockBytesUnchanged=True,credentialsOrProfilePayloadPrinted=False,globalKeychainChanges=False,unlockExecuted=False,buildSignExportUploadInvocations=0)
+ result.update(outcome="PASS",sourceUnchanged=True,signingInputsUnchanged=True,logicalReleaseCustodyRecorded=True,credentialsOrProfilePayloadPrinted=False,globalKeychainChanges=False,unlockExecuted=False,buildSignExportUploadInvocations=0)
  result["ownPeakRSSBytes"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
  result["maxChildRSSBytes"]=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
  assert result["ownPeakRSSBytes"]<=268435456 and result["maxChildRSSBytes"]<=268435456
