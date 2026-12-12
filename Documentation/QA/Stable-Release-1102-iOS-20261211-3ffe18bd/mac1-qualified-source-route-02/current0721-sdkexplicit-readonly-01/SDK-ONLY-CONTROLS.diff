@@ -1,0 +1,480 @@
+--- original/ENTRY-ENVELOPE.prepared.py
++++ sdkexplicit/ENTRY-ENVELOPE.prepared.py
+@@ -27,7 +27,7 @@
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==60 and P["closureReserveSeconds"]==20
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-current0721-readonly-inventory-01"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-current0721-sdkexplicit-readonly-01"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+ assert not os.path.lexists(BASE),"current0721 read-control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+@@ -102,5 +102,5 @@
+  p=BASE/n
+  with p.open("x") as f:f.write(json.dumps(value,indent=2)+"\n")
+  os.chown(p,501,20);os.chmod(p,0o644)
+-print(json.dumps({"state":"ENTERED_EF97_READ_ONLY_COMPLETION","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
++print(json.dumps({"state":"ENTERED_CURRENT0721_SDKEXPLICIT_READ_ONLY","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
+ os.execv("/usr/bin/python3",["/usr/bin/python3",str(BASE/"small_phase_launcher.py"),str(BASE/"PLAN.prepared.json"),str(BASE/"ADMISSION.actual.json")])
+--- original/PHYSICAL.prepared.py
++++ sdkexplicit/PHYSICAL.prepared.py
+@@ -4,7 +4,7 @@
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+ ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-current0721-readonly-inventory-01";E=ROOT/"evidence/current0721-readonly-inventory-01"
++C=ROOT/"control-current0721-sdkexplicit-readonly-01";E=ROOT/"evidence/current0721-sdkexplicit-readonly-01"
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert ACTUAL["providerNaturalTerminal"] is True and ACTUAL["providerFinishedAt"]
+ RESULT_PATH=E/"RESULT.json"
+@@ -15,6 +15,8 @@
+  raw=ACTUAL["workerResultRaw"].encode();assert len(raw)<16*1024**2 and hashlib.sha256(raw).hexdigest()==ACTUAL["resultSHA256"]
+  R=json.loads(raw);assert R["outcome"]=="INCOMPLETE" and R["eligibility"]=="NOT_QUALIFIED"
+  RESULT_ORIGIN="actual final worker stdout after natural terminal; worker result file absent"
++RESULT_RAW=RESULT_PATH.read_bytes() if RESULT_PATH.is_file() else raw
++assert hashlib.sha256(RESULT_RAW).hexdigest()==ACTUAL["resultSHA256"]
+ A=json.loads((C/"ADMISSION.actual.json").read_bytes());ENTRY=json.loads((C/"ENTRY.json").read_bytes());P=json.loads((C/"PLAN.prepared.json").read_bytes())
+ assert sha(C/"PLAN.prepared.json")==A["planSHA256"]
+ assert R["controllerPID"]==ACTUAL["actualWorkerPID"] and R["controllerPGID"]==ACTUAL["actualWorkerPGID"]
+@@ -51,8 +53,32 @@
+  finally:fcntl.flock(fd,fcntl.LOCK_UN);os.close(fd)
+ if RESULT_PATH.is_file():assert sha(RESULT_PATH)==ACTUAL["resultSHA256"]
+ assert sha(lease)==P["finishedLease"]["sha256"]
++# Recover this one bounded candidate manifest in the same physical phase.
++# Metadata custody failure cannot suppress process/lock return or create inventory credit.
++manifest=None;manifest_error=None
++try:
++ if R["outcome"]=="READ_ONLY_CURRENT_INVENTORY_COMPLETE":
++  assert len(R["candidates"])==1
++  b=R["candidates"][0]["manifest"];mp=Path(b["path"])
++  assert mp==E/"CANDIDATE-00.json"
++  ms=mp.lstat();assert stat.S_ISREG(ms.st_mode) and not mp.is_symlink()
++  assert (ms.st_uid,ms.st_gid,ms.st_nlink)==(501,20,1) and ms.st_size<=1024**2
++  ident=lambda z:(z.st_dev,z.st_ino,z.st_uid,z.st_gid,stat.S_IMODE(z.st_mode),z.st_size,z.st_nlink,z.st_mtime_ns)
++  H.bounded_timeout(deadline,1)
++  fd=os.open(mp,os.O_RDONLY|os.O_NOFOLLOW)
++  with os.fdopen(fd,"rb") as f:
++   assert ident(os.fstat(f.fileno()))==ident(ms)
++   mr=f.read(1024**2+1)
++   assert ident(os.fstat(f.fileno()))==ident(ms)
++  assert ident(mp.lstat())==ident(ms) and len(mr)==ms.st_size==b["bytes"]
++  assert hashlib.sha256(mr).hexdigest()==b["sha256"]
++  mj=json.loads(mr);assert mj["path"]==P["inventoryScope"]["typedCacheRoots"][0] and mj["objectOnly"] is False
++  manifest={"path":str(mp),"bytes":len(mr),"sha256":b["sha256"],"raw":mr.decode()}
++except BaseException as ex:
++ manifest_error={"type":type(ex).__name__,"message":str(ex)[:1024]}
+ s=os.statvfs("/System/Volumes/Data")
+ F={"at":H.now(),"owner":"/root/asana_quality_storage","status":"PHYSICALLY_CLOSED","outcome":R["outcome"],"resultSHA256":ACTUAL["resultSHA256"],"resultOrigin":RESULT_ORIGIN,"readOnlyInventoryComplete":R["outcome"]=="READ_ONLY_CURRENT_INVENTORY_COMPLETE","eligibility":"NOT_QUALIFIED","finishedLeaseSHA256":P["finishedLease"]["sha256"],"physicalClosureConfirmed":True,"providerNaturalTerminal":True,"providerFinishedAt":ACTUAL["providerFinishedAt"],"planSHA256":sha(C/"PLAN.prepared.json"),"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"samples":samples,"locks":lock_rows,"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=deadline,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticSuccessor":True,"budgetReturned":{"RAMBytes":268435456,"futureNEWBytes":16777216},"physicalObserverPID":os.getpid(),"physicalObserverProviderTerminalStillRequired":True}
++F.update(candidateMetadataCustodyComplete=manifest is not None,candidateMetadataError=manifest_error)
+ p=C/"PHYSICAL-CLOSURE.json"
+ with p.open("x") as f:f.write(json.dumps(F,indent=2)+"\n")
+ os.chown(p,501,20);os.chmod(p,0o644)
+@@ -60,4 +86,4 @@
+ for n in ("ENTRY.json","ADMISSION.actual.json","PHYSICAL-CLOSURE.json"):
+  p=C/n
+  if p.is_file():files[n]={"bytes":p.stat().st_size,"sha256":sha(p)}
+-print(json.dumps({"files":files,"physicalSHA256":sha(C/"PHYSICAL-CLOSURE.json"),"physicalPath":str(C/"PHYSICAL-CLOSURE.json"),"freeBytes":F["freeBytes"],"metadataOnly":True,"deletionAuthorized":False}))
++print(json.dumps({"files":files,"physicalSHA256":sha(C/"PHYSICAL-CLOSURE.json"),"physicalPath":str(C/"PHYSICAL-CLOSURE.json"),"freeBytes":F["freeBytes"],"metadataOnly":True,"deletionAuthorized":False,"physicalRaw":(C/"PHYSICAL-CLOSURE.json").read_text(),"workerResultRaw":RESULT_RAW.decode(),"candidateManifest":manifest}))
+--- original/RUN-SDK-READ.prepared.py
++++ sdkexplicit/RUN-SDK-READ.prepared.py
+@@ -11,8 +11,8 @@
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert sha(raw_ad)==sys.argv[2]
+ A=json.loads(raw_ad);P=json.loads((Q/"PLAN.prepared.json").read_bytes())
+-assert A["authorizedByRoot"] is True and A["authorizeRetirement"] is True
+-assert A["authorizeExactCurrent0721Retirement"] is True and A["rootAdmissionReference"]
++assert A["authorizedByRoot"] is True and A["authorizeReadOnlyQualification"] is True
++assert A["authorizeRetirement"] is False and A["authorizeArchive"] is False and A["rootAdmissionReference"]
+ assert A["owner"]==P["owner"]=="/root/asana_quality_storage"
+ assert sha((Q/"PLAN.prepared.json").read_bytes())==A["planSHA256"]
+ assert sha((Q/"ENTRY-ENVELOPE.prepared.py").read_bytes())==P["entrySHA256"]
+@@ -25,7 +25,7 @@
+ end=start+remaining
+ ev=Path(sys.argv[3])
+ allowed=Path("/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd")
+-assert ev.parent==allowed and ev.name.startswith("stable-release-1102-current0721-retirement-")
++assert ev.parent==allowed and ev.name.startswith("stable-release-1102-current0721-sdkexplicit-readonly-")
+ assert not os.path.lexists(ev)
+ assert type(A["gcpPeerAdditionalBudgetBytes"]) is int and A["gcpPeerAdditionalBudgetBytes"]>=16*1024**2
+ v=os.statvfs(str(allowed));assert v.f_bavail*v.f_frsize>=96*1024**2+16*1024**2+A["gcpPeerAdditionalBudgetBytes"]
+@@ -82,7 +82,7 @@
+  b=outpath.read_bytes();e=errpath.read_bytes()
+  assert len(b)<=2*1024**2 and len(e)<=65536
+  return row,b,e
+-R={"schema":"NotebookCurrent472PersistedDispatch.v1","startedUTC":start_utc.isoformat(),
++R={"schema":"NotebookCurrent0721SDKReadPersistedDispatch.v1","startedUTC":start_utc.isoformat(),
+    "outcome":"HANDOFF_REQUIRED","retirementCompleted":False,"physicalClosureConfirmed":False,
+    "originalWholeSeconds":60,"originalActiveSeconds":40,"originalClosureSeconds":20,
+    "noAutomaticRetry":True,"noAutomaticSuccessor":True,"outerProviderNaturalTerminalStillRequired":True}
+@@ -102,14 +102,15 @@
+  for line in stdout.splitlines():
+   try:decoded.append(json.loads(line))
+   except (ValueError,UnicodeDecodeError):pass
+- fact=next(x for x in decoded if x.get("state")=="ENTERED_CURRENT0721_OBJECT_ONLY_RETIREMENT")
++ fact=next(x for x in decoded if x.get("state")=="ENTERED_CURRENT0721_SDKEXPLICIT_READ_ONLY")
+  launch=next(x for x in decoded if "launcherPID" in x and "childPID" in x)
+- result=next(x for x in decoded if x.get("schema")=="NotebookCurrent0721ObjectRetirement.v1")
++ result=next(x for x in decoded if x.get("schema")=="NotebookCurrent0721ReadOnlyInventory.v1")
+  terminal=next(x for x in decoded if "outerDeadlineExceeded" in x)
+  assert terminal["outerDeadlineExceeded"] is False and terminal["childExitCode"] in (0,1)
+- result_raw=(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode()
++ result_raw=(json.dumps(result,indent=2,sort_keys=True)+"\n").encode()
+  result_ref=persist("RESULT.worker.json",result_raw,terminal=True)
+  persist("ENTRY.mac.json",fact["entry"],terminal=True)
++ assert result["deletionAuthorized"] is False and result["retirementCompleted"] is False
+  actual={"providerNaturalTerminal":True,"providerFinishedAt":entry_terminal["finishedAt"],
+          "providerKind":"natural SSH entry transport; outer GCP provider terminal remains separate",
+          "resultSHA256":result_ref["sha256"],"actualWorkerPID":result["controllerPID"],
+@@ -123,8 +124,24 @@
+  assert closed["naturalTerminal"] and closed["exitCode"]==0
+  physical_result=json.loads(out)
+  assert physical_result["physicalSHA256"] and physical_result["physicalPath"]==P["physicalReceiptPath"]
+- R.update(outcome="WORKER_AND_PHYSICAL_RETURNED",retirementCompleted=result["retirementCompleted"],
++ physical_raw=physical_result.pop("physicalRaw").encode()
++ assert sha(physical_raw)==physical_result["physicalSHA256"]
++ f=json.loads(physical_raw)
++ assert f["physicalClosureConfirmed"] is True and f["withinOriginalWholeDeadline"] is True
++ assert f["resultSHA256"]==result_ref["sha256"]
++ persist("PHYSICAL.mac-raw.json",physical_raw,terminal=True)
++ exact_result=physical_result.pop("workerResultRaw").encode()
++ assert exact_result==result_raw
++ manifest=physical_result.pop("candidateManifest")
++ if manifest is not None:
++  candidate_raw=manifest.pop("raw").encode()
++  assert len(candidate_raw)==manifest["bytes"]<=1024**2 and sha(candidate_raw)==manifest["sha256"]
++  assert json.loads(candidate_raw)["path"]==P["inventoryScope"]["typedCacheRoots"][0]
++  manifest["GCP"]=persist("CANDIDATE-00.mac-raw.json",candidate_raw,terminal=True)
++ R.update(outcome="WORKER_AND_PHYSICAL_RETURNED",retirementCompleted=False,
+           workerOutcome=result["outcome"],resultSHA256=result_ref["sha256"],physical=physical_result,
++          readOnlyInventoryComplete=f["readOnlyInventoryComplete"] and f["candidateMetadataCustodyComplete"],
++          candidateManifest=manifest,eligibility="NOT_QUALIFIED",actualReclaimClaimed=False,
+           physicalClosureConfirmed=True,providerKind="natural SSH entry and physical transports; outer provider still required")
+ except BaseException as exc:
+  R["error"]={"type":type(exc).__name__,"message":str(exc)}
+--- original/PLAN.prepared.json
++++ sdkexplicit/PLAN.prepared.json
+@@ -4,11 +4,24 @@
+     "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02/build.log",
+     "sha256": "0a2a6e601350afe315e5d9e325ac6795cbb5f00166a1e204c206d8a5920ce5ab"
+   },
++  "candidateManifestMaxBytes": 1048576,
+   "closureReserveSeconds": 20,
+   "closureSeconds": 20,
+-  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-readonly-inventory-01",
++  "consumerProvenance": {
++    "analysisCommit": "4b3c0feaff449d8b7a118a92a8ddd53a48a144ae",
++    "analysisPath": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/current0721-post-native-capacity-analysis-01/ANALYSIS.json",
++    "analysisSHA256": "9d54069e12f49e488a2f583b11967bae277b4bfb464c2972264f932b9c006617",
++    "completedNativeNoPendingReplay": true,
++    "currentFreshConsumerDisposition": null,
++    "currentNativeFinishedLeaseSHA256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
++    "laterDirectConsumers": "Existing Archive/sign/publication consume separate shipping Archive, source/signing inputs and immutable native proof; no direct SDKExplicit path.",
++    "nativeControllerSHA256": "9952534c942ad4466e23d81d87d8e2d089300b10a9cb06c9519ccddd68d93f39",
++    "noFutureFitClaim": true,
++    "opaqueMaintenanceCaveat": "612cb post-command maintain/pressure_v4 may access caches incidentally; no universal no-access claim. Actual native FULL66cec and current f645 are required, and fresh no-writer/holder/peer checks remain mandatory."
++  },
++  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-sdkexplicit-readonly-01",
+   "controllerFile": "inventory_current0721_readonly.py",
+-  "controllerSHA256": "3e45b04bebf8be9a50228817a48a3e2545379073a5c603a292db193684dcad34",
++  "controllerSHA256": "ddd099d84123eee48195080c5001c1f8c268d0e0e81c4cae59bad5b6260a8ce6",
+   "currentPins": {
+     "alternateMap": {
+       "SwiftMath": "SwiftMath-843ed1ef",
+@@ -59,13 +72,15 @@
+     "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/NotebookKit-Package_NotebookKit-Package_iphonesimulator27.0-undefined_arch.xctestrun",
+     "sha256": "7d7c6ca5ab3cc2f828cff2073d74de05dcbfee5b4d5706b22ac93961c21c2b07"
+   },
+-  "entryContract": "Read-only fb8/3e2/27bf derivative for current0721 scope; original5d0/6b57 exact. One bounded60/40/20 inventory, .25GiB RAM/16MiB NEW. No build/copy/resolve/retirement/native. Fresh grant, current peers, stopped lease and three existing locks required.",
+-  "entrySHA256": "376d94a12dce8259336f5271be1d025e6e22d2fafdbc7d484d2e1e2cfc38f725",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-readonly-inventory-01",
++  "dispatcherFile": "RUN-SDK-READ.prepared.py",
++  "dispatcherSHA256": "ec618b8c0b32a970aa918913c2a875fc7b99a920570f09049f5d8e8d555db417",
++  "entryContract": "Original376d/36f0 read entry/physical narrowed to one current0721 SDK root with currentf645 and completed-native guards; original5d0/6b57 exact. Persisted RUN90ffd sequencing derivative, original60/40/20,.25GiB RAM/16MiB NEW; no retirement/build/native or automatic successor.",
++  "entrySHA256": "e27cf9ea8abf5407261b88ee309302186cafd5b784335509a0cc48126d7a606b",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-sdkexplicit-readonly-01",
+   "finishedLease": {
+     "maxBytes": 1048576,
+     "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+-    "sha256": "765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136"
++    "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
+   },
+   "freshFields": {
+     "currentOwnerAndConsumerDisposition": null,
+@@ -74,7 +89,33 @@
+     "rootAdmissionReference": null,
+     "workerResult": null
+   },
+-  "helperSHA256": "3e45b04bebf8be9a50228817a48a3e2545379073a5c603a292db193684dcad34",
++  "helperSHA256": "ddd099d84123eee48195080c5001c1f8c268d0e0e81c4cae59bad5b6260a8ce6",
++  "historicalCandidate": {
++    "GCPPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-readonly-inventory-01/CANDIDATE-14.json",
++    "bytes": 93146,
++    "candidateAllocatedBytesNotReclaim": 211652608,
++    "candidateLogicalBytes": 211071456,
++    "directoryCountIncludingRoot": 1,
++    "fileCount": 267,
++    "historicalMtimeSizeAndCountAreNotFreshEligibility": true,
++    "index": 14,
++    "isCurrentQualification": false,
++    "originalReadPhysicalTruth": "Original read4f291 missed timely physical; fbf97 is a separate late reconciliation, preserved unchanged.",
++    "root": {
++      "allocatedBytes": 0,
++      "device": 16777232,
++      "gid": 20,
++      "inode": 149870022,
++      "logicalBytes": 8608,
++      "mode": 493,
++      "mtimeNS": 1797047291459189318,
++      "nlink": 269,
++      "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules",
++      "type": "directory",
++      "uid": 501
++    },
++    "sha256": "ea0a5bbf6e7719ae60670251f70be2a0a2abb3f2079fea16051b01a760f592ec"
++  },
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "immutableReceipts": {
+     "bftPhysical": {
+@@ -93,6 +134,22 @@
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
+       "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+     },
++    "lastCapacityPhysical": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-03/PHYSICAL-CLOSURE.json",
++      "sha256": "fc31a62b38fa9cf21252ada398d98a9044962b101902f03d543a697a06489506"
++    },
++    "lastCapacityResult": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-03/RESULT.json",
++      "sha256": "bc92cc6e7772540b4f7881686353374b1b68e9b5d70cd48cf2fa594a845cbb4a"
++    },
++    "nativePhysical": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/PHYSICAL-CLOSURE.json",
++      "sha256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332"
++    },
++    "nativeResult": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/RESULT.json",
++      "sha256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda"
++    },
+     "products": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02/PRODUCT-FILES.json",
+       "sha256": "74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d"
+@@ -110,34 +167,19 @@
+       "sha256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007"
+     }
+   },
+-  "inputsBytes": 2724,
+-  "inputsPathGCP": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/current0721-readonly-inventory-01/INPUTS.json",
+-  "inputsSHA256": "09eda3817f10f0b053c9b01581c0d2a01ce84aed1639477fe6598d6d2f7ae94f",
++  "inputsBytes": 587,
++  "inputsPathGCP": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/current0721-sdkexplicit-readonly-01/INPUTS.json",
++  "inputsSHA256": "cadd603597cfaf07c728393bb201c914ef3b03d0c079644d3d3e575fea486533",
+   "inventoryScope": {
+     "buildLogSHA256": "0a2a6e601350afe315e5d9e325ac6795cbb5f00166a1e204c206d8a5920ce5ab",
+     "deletionAuthorized": false,
+     "inventoryNotEligibility": true,
+-    "objectRoots": [
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/BeautifulMermaidSwift.build/Debug-iphonesimulator/BeautifulMermaid-t.build/Objects-normal",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/ElkSwift.build/Debug-iphonesimulator/ElkSwift-t.build/Objects-normal",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookCapture-t.build/Objects-normal",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKit-product-t.build/Objects-normal",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKit-t.build/Objects-normal",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookTestSupport-t.build/Objects-normal",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotesSyncKit.build/Debug-iphonesimulator/NotesRichImport-t.build/Objects-normal",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotesSyncKit.build/Debug-iphonesimulator/NotesSyncKit-t.build/Objects-normal",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/SwiftMath.build/Debug-iphonesimulator/SwiftMath-t.build/Objects-normal",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/SwiftSoup.build/Debug-iphonesimulator/SwiftSoup-t.build/Objects-normal"
+-    ],
+-    "objectSelection": ".o regular files only under the eleven current build-log Objects-normal roots; all other files retained.",
++    "objectRoots": [],
++    "objectSelection": "No object inventory or selection. Prior object retirements are immutable and excluded.",
+     "root": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750",
++    "scope": "Only exact current0721 SDKExplicitPrecompiledModules metadata; no cache sibling discovery.",
+     "typedCacheRoots": [
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/CompilationCache.noindex",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Index.noindex",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/ModuleCache.noindex",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules",
+-      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKStatCaches.noindex"
++      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules"
+     ]
+   },
+   "launcherSHA256": "5d0c0e480c1645118b7a44b13e30d71984aeddd46976d8aa07c5aebe2ccb1d41",
+@@ -172,6 +214,7 @@
+       "uid": 501
+     }
+   ],
++  "nativeEvidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02",
+   "newDiskForecastBytes": 16777216,
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+   "operatingMarginBytes": 4294967296,
+@@ -183,9 +226,13 @@
+   "ownRSSBytes": 268435456,
+   "owner": "/root/asana_quality_storage",
+   "packageRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit",
+-  "phase": "current0721-readonly-inventory",
+-  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-readonly-inventory-01/PHYSICAL-CLOSURE.json",
+-  "physicalSHA256": "36f007f57979dba93cea297985da64776831d15dba18c95743aa683c1d1b79c4",
++  "phase": "current0721-sdkexplicit-readonly",
++  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-sdkexplicit-readonly-01/PHYSICAL-CLOSURE.json",
++  "physicalSHA256": "038dec2d5848a32676218d71bab16ab7d92e5558d10ba8eb9c78368f6016a738",
++  "productRoots": [
++    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02/preserved-products"
++  ],
+   "protectedExactFiles": [
+     {
+       "maxBytes": 1048576,
+@@ -196,23 +243,94 @@
+       "maxBytes": 1048576,
+       "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests.LinkFileList",
+       "sha256": "1dbf92c14bb3d132fda006263adf5bd19fd64644c6d41abdec39c1d78fb14e74"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/RESULT.json",
++      "sha256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/PHYSICAL-CLOSURE.json",
++      "sha256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/ADMISSION.json",
++      "sha256": "fc26e1b1b772e912464bf38d9ace9ae9e2c0b9a2a642659fa866647d91149d8b"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/DEVICE-CREATE-DISPATCH.json",
++      "sha256": "61d36f564c5a4070b5d0008a0f2bd07f42f8923019d39bf18c5fd4955bdf53b3"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/DEVICE-OWNERSHIP.json",
++      "sha256": "d1e250ae18781e4a43cff2e085cb6b402762b072ce9a900b26e30f186d341278"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/DEVICE-SHUTDOWN.json",
++      "sha256": "403ae6e1d81f72afc331097400d7dfbeef0ddd9225c77a81504f60a5605e8f44"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/OWNERSHIP.json",
++      "sha256": "3d4473830acb7af345daf0c2a9795096466399d4b6e4c4b9510c1f8953dc1e07"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/PREFLIGHT.json",
++      "sha256": "c899f6db6171b2432b64d2f7600b5e0c6b678a53f7c0246addd5c3c12f087c20"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/PRE-NATIVE-PINS.json",
++      "sha256": "2287d0243cf6fdd1ac27c8f30a737436b4a94ccc76c2500c18bb4865740aa84e"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/POST-NATIVE-PINS.json",
++      "sha256": "2287d0243cf6fdd1ac27c8f30a737436b4a94ccc76c2500c18bb4865740aa84e"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/TEST-RUN.json",
++      "sha256": "50e78c3ee6aebd1e7d3c3e229ce1f2b14e11bc2ceccbf90bb99a6238cb8acf31"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/TEST-SUMMARY.json",
++      "sha256": "aeaf6ced3b5b7281fa6513a0005436526298611801106a6dabea176ad9ec082b"
++    },
++    {
++      "maxBytes": 1048576,
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/test.log",
++      "sha256": "b4a49b02010df4f64fa1e263179bcd0fbc47251de7f3d0edcaa139e74b0e744c"
+     }
++  ],
++  "protectedTopRoots": [
++    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/ProfileData",
++    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Logs",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-03/retained-device-logs"
+   ],
+   "retention": {
+     "archiveAuthorized": false,
+-    "currentProductsVerification": "Current membership/modes/sizes/identity before and after; content hashes are prior qualified custody, not newly rehashed by this inventory.",
++    "currentProductsVerification": "Both260-entry Products trees: exact existing membership/modes/sizes and current metadata stability; original content hashes remain prior custody, not newly rehashed.",
+     "deletionAuthorized": false,
+     "eligibility": "NOT_QUALIFIED",
++    "nativePreservation": "All167 native evidence entries including xcresult are metadata-stable; all13 exact native receipt/log bytes rehashed; ProfileData, Logs and retained-device-logs root metadata stable. No evidence or data mutation.",
+     "noAutomaticSuccessor": true,
+-    "rawCustody": "Read and retain exact hash-bound mac_storage.py and full xctestrun once, never execute either.",
+-    "scope": "Only metadata under the eleven actual current build-log Objects-normal roots and five typed compiler-cache roots. .o and typed-cache regular files are inventory candidates only. All nonobjects, Products including NotebookKit.o, descriptor, LinkFileLists, ProfileData, Logs, source/pins/shared packages, original historical Products, raw receipts and all devices stay protected."
++    "rawCustody": "Unchanged original exact612cb and full7d7 read custody; not executed. The single candidate manifest is returned bounded through automatic physical to GCP.",
++    "scope": "Only the exact single current0721 SDKExplicitPrecompiledModules subtree is inventoried. All other compiler roots and prior .o scopes are excluded. No ef97 traversal."
+   },
+   "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03",
+   "rootAllocationConfirmed": false,
+   "schema": "NotebookCurrent0721ReadOnlyInventoryPlan.v1",
+   "scratch": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750",
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+-  "sourcePreparationHEAD": "546662a8be7a33b4635b2a59060d43ce4539ad0a",
++  "sourcePreparationHEAD": "b3d91e0aa58da4f37468cf5a081579e18f72fa9a",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+   "toolSource": {
+--- original/INPUTS.json
++++ sdkexplicit/INPUTS.json
+@@ -2,26 +2,11 @@
+   "buildLogSHA256": "0a2a6e601350afe315e5d9e325ac6795cbb5f00166a1e204c206d8a5920ce5ab",
+   "deletionAuthorized": false,
+   "inventoryNotEligibility": true,
+-  "objectRoots": [
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/BeautifulMermaidSwift.build/Debug-iphonesimulator/BeautifulMermaid-t.build/Objects-normal",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/ElkSwift.build/Debug-iphonesimulator/ElkSwift-t.build/Objects-normal",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookCapture-t.build/Objects-normal",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKit-product-t.build/Objects-normal",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKit-t.build/Objects-normal",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookTestSupport-t.build/Objects-normal",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotesSyncKit.build/Debug-iphonesimulator/NotesRichImport-t.build/Objects-normal",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotesSyncKit.build/Debug-iphonesimulator/NotesSyncKit-t.build/Objects-normal",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/SwiftMath.build/Debug-iphonesimulator/SwiftMath-t.build/Objects-normal",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/SwiftSoup.build/Debug-iphonesimulator/SwiftSoup-t.build/Objects-normal"
+-  ],
+-  "objectSelection": ".o regular files only under the eleven current build-log Objects-normal roots; all other files retained.",
++  "objectRoots": [],
++  "objectSelection": "No object inventory or selection. Prior object retirements are immutable and excluded.",
+   "root": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750",
++  "scope": "Only exact current0721 SDKExplicitPrecompiledModules metadata; no cache sibling discovery.",
+   "typedCacheRoots": [
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/CompilationCache.noindex",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Index.noindex",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/ModuleCache.noindex",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules",
+-    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKStatCaches.noindex"
++    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules"
+   ]
+ }
+--- original/ADMISSION.prepared.json
++++ sdkexplicit/ADMISSION.prepared.json
+@@ -8,6 +8,7 @@
+   "authorizedByRoot": false,
+   "currentConsumerEvidence": null,
+   "currentPeerEvidence": null,
++  "gcpPeerAdditionalBudgetBytes": null,
+   "hardDeadlineUTC": null,
+   "joinedProducerPIDs": null,
+   "knownForeignScopes": null,
+@@ -18,8 +19,8 @@
+   "peerAdditionalRAMBytes": null,
+   "peerNewDiskBytes": null,
+   "peerRAMBytes": null,
+-  "phase": "current0721-readonly-inventory",
+-  "planSHA256": "df9577fc0756bf8e703350f9ed16e98b9216a29b4585296bccbab94f4f2c4501",
++  "phase": "current0721-sdkexplicit-readonly",
++  "planSHA256": "939b74dee68146dbbfa8a20f9f6da559b91430c12ce3c49146d9d1bfd378b30b",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootConfirmsNoCurrent0721Writer": false,
