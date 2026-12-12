@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "kind": "READ_ONLY_CONCRETE_UPSTREAM_HUNK_PRESERVATION",
+  "frozenProduct": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "acceptedUpstreamMain": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+  "evidenceMapsCommit": "de6eb824742868d7d1d576a734480fa8363b5464",
+  "ancestryReceiptSHA256": "1e5b3dce3fe0af7b7d6973820c0552d4c8ba9120c37a66bd3ec0b507ca23b851",
+  "verdict": "SCOPED_SOURCE_PRESERVED_NO_CONCRETE_OVERRIDE_REGRESSION",
+  "scope": "Only original upstream #422/#423/#424 concrete source/test hunks, their exact frozen paths and the immediate InlineRenderer plain/imported style input. Existing canonical Git objects; no fetch, build, test, Mac action or product change.",
+  "originalPatchReceipts": [
+    {
+      "commit": "a62364771ed9502213a1cee5ce1df78855517e48",
+      "patchSHA256": "4c3a76400ded6a25f6291968ecad9f286588ae449f8222428b8718a7d25f7838",
+      "bytes": 6227
+    },
+    {
+      "commit": "5f08b2bd40a37c4e2706ca683af9cd2c1893d012",
+      "patchSHA256": "84c85cd09f4a0a849917104f96f0613781af0047c48902328da25e77021d2c63",
+      "bytes": 16217
+    },
+    {
+      "commit": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+      "patchSHA256": "1a4b246e8d8991156c5d845c8cfd7291f2a761dbe20953032b59a30831009f1d",
+      "bytes": 4508
+    }
+  ],
+  "files": [
+    {
+      "pr": "422",
+      "upstream": "a62364771ed9502213a1cee5ce1df78855517e48",
+      "frozen": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/DocumentPanels.swift",
+      "upstreamSHA256": "e03e6dcbf49cc676385248a4343b6dd6ddd2026cb8d8e8f80c5cb731be547eb9",
+      "frozenSHA256": "5dcaed7deb6e14313c7edb2c131665b4638d00a2278e50a84ac73a49b08b9a43",
+      "upstreamBytes": 10330,
+      "frozenBytes": 11731,
+      "byteIdentical": false,
+      "diffSHA256": "624b7b067edf842dbf1891852be8a7793e1d842a50303bb75fa1a72ddea821b0",
+      "diffBytes": 10480
+    },
+    {
+      "pr": "422",
+      "upstream": "a62364771ed9502213a1cee5ce1df78855517e48",
+      "frozen": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/OutlineTextDirection.swift",
+      "upstreamSHA256": "03c278eefd34d9834748244b3be3978edd96d5c2517aee5632bc4510cc99bf08",
+      "frozenSHA256": "03c278eefd34d9834748244b3be3978edd96d5c2517aee5632bc4510cc99bf08",
+      "upstreamBytes": 606,
+      "frozenBytes": 606,
+      "byteIdentical": true,
+      "diffSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diffBytes": 0
+    },
+    {
+      "pr": "422",
+      "upstream": "a62364771ed9502213a1cee5ce1df78855517e48",
+      "frozen": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/OutlineTextDirectionTests.swift",
+      "upstreamSHA256": "7cb62e3fd962c8603763645d16a55d250116af937b374dc6a1101128b646e9f0",
+      "frozenSHA256": "7cb62e3fd962c8603763645d16a55d250116af937b374dc6a1101128b646e9f0",
+      "upstreamBytes": 756,
+      "frozenBytes": 756,
+      "byteIdentical": true,
+      "diffSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diffBytes": 0
+    },
+    {
+      "pr": "423",
+      "upstream": "5f08b2bd40a37c4e2706ca683af9cd2c1893d012",
+      "frozen": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Render/TableModel.swift",
+      "upstreamSHA256": "e8bfe1c6a4e50cac22635a5e622806da9290d7569b8c237d2f7f58b84b4d0bea",
+      "frozenSHA256": "3886161ca7a720c756def907d844d383e654211fab03492fc3e34b081f027279",
+      "upstreamBytes": 36537,
+      "frozenBytes": 39897,
+      "byteIdentical": false,
+      "diffSHA256": "fe149f2ff0fb43ac3f44d37233afdb22a2a38aa1a95521ed3b03d449eccf17ac",
+      "diffBytes": 7320
+    },
+    {
+      "pr": "423",
+      "upstream": "5f08b2bd40a37c4e2706ca683af9cd2c1893d012",
+      "frozen": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/TableGridTests.swift",
+      "upstreamSHA256": "3c6e5dc9709376115032fa2d5b4cd9e8c366dab6e5889b026bf0f28e2bbed772",
+      "frozenSHA256": "6e197ebd09619fbd9fd000a28c265e156437c80b21932d85ee504f352449b685",
+      "upstreamBytes": 14480,
+      "frozenBytes": 14722,
+      "byteIdentical": false,
+      "diffSHA256": "d4b0081a285ccfb62c07dcc35b01b9a9e41a0ca31d49b92c5a02a1623e7e9b3f",
+      "diffBytes": 1490
+    },
+    {
+      "pr": "424",
+      "upstream": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+      "frozen": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "path": "NotebookUITests/ReminderPresentationUITests.swift",
+      "upstreamSHA256": "598dd473b5ef8045a7cad1d501ec7e8c8c9fe59f135c886140fc634fdc15f340",
+      "frozenSHA256": "cee922607f2b1ae65a9ea89265714134710bc9137c7a7d52c01f75bef54c0834",
+      "upstreamBytes": 8157,
+      "frozenBytes": 12585,
+      "byteIdentical": false,
+      "diffSHA256": "4c5fb28cce80fdacc4f7283e9b9f196ca8543650450323c96c5ef9d975f7743b",
+      "diffBytes": 10960
+    }
+  ],
+  "exactMethodComparisons": [
+    {
+      "pr": "423",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Render/TableModel.swift",
+      "methodComparisons": [
+        {
+          "signature": "private static func aligned(_ rows: [[NSAttributedString]], columns: [TableAlignment]) -> [[NSAttributedString]] {",
+          "present": true,
+          "byteIdentical": false,
+          "upstreamSHA256": "e585d129acf1e3b7727f0c9c13ef0d65a81f6eb011b36e3171a4590f5d2b0e57",
+          "frozenSHA256": "49df04be0f4c480a3b73f54f9527d2fb645678206b152858df6abfbd03df8466",
+          "bytes": 835
+        },
+        {
+          "signature": "func draw(in rect: CGRect, overlay: Overlay = Overlay()) {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "4a4eb8cf0f9cd2f617b40e852dcef1bfe7a4aae4e8fd65a4472f4538d2e64671",
+          "frozenSHA256": "4a4eb8cf0f9cd2f617b40e852dcef1bfe7a4aae4e8fd65a4472f4538d2e64671",
+          "bytes": 4783
+        },
+        {
+          "signature": "func textFrame(row: Int, column: Int, in rect: CGRect) -> CGRect? {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "9c399171eacc6991e0f5900596c7df59a51b2b85e34aa6dddb82d85f2970d0d5",
+          "frozenSHA256": "9c399171eacc6991e0f5900596c7df59a51b2b85e34aa6dddb82d85f2970d0d5",
+          "bytes": 388
+        },
+        {
+          "signature": "func caretRect(row: Int, column: Int, at offset: Int, in rect: CGRect) -> CGRect? {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "0382f96222f8f5c9da10380a988464796ceefcf4db44041cb5d1bb39c7112375",
+          "frozenSHA256": "0382f96222f8f5c9da10380a988464796ceefcf4db44041cb5d1bb39c7112375",
+          "bytes": 1897
+        },
+        {
+          "signature": "func offset(row: Int, column: Int, at point: CGPoint, in rect: CGRect) -> Int {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "aa1ad5088f27a25fdba0cc1de9d88444a5ca1ef4fb1bb58731026aa4fa408f4b",
+          "frozenSHA256": "aa1ad5088f27a25fdba0cc1de9d88444a5ca1ef4fb1bb58731026aa4fa408f4b",
+          "bytes": 1067
+        },
+        {
+          "signature": "static func measure<T>(_ text: NSAttributedString, width: CGFloat, _ body: (NSLayoutManager, NSTextContainer) -> T) -> T {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "a9f2ecf3ed2645232cfe6969ed08767bd7f585c9f9b3538cf173055186846bed",
+          "frozenSHA256": "a9f2ecf3ed2645232cfe6969ed08767bd7f585c9f9b3538cf173055186846bed",
+          "bytes": 457
+        },
+        {
+          "signature": "func insertionPoints(forCharacterAt index: Int) -> [(index: Int, x: CGFloat)] {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "0dbadfef2bc96773ffc926a5331a4d8d3d7b62cd8854b3a33dff2d8406b37788",
+          "frozenSHA256": "0dbadfef2bc96773ffc926a5331a4d8d3d7b62cd8854b3a33dff2d8406b37788",
+          "bytes": 647
+        }
+      ]
+    },
+    {
+      "pr": "423",
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/TableGridTests.swift",
+      "methodComparisons": [
+        {
+          "signature": "func testRightToLeftCellEdgesMapToLogicalOffsets() throws {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "649ad18311bb9aefbca31a206f32c600827988faa8ceb1ba5bceda522d04381d",
+          "frozenSHA256": "649ad18311bb9aefbca31a206f32c600827988faa8ceb1ba5bceda522d04381d",
+          "bytes": 907
+        },
+        {
+          "signature": "func testCentredAndRightColumnsKeepTheirWidthsAndCarets() throws {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "24499e5ea214ae1e407133d4ae05164c2da3fa3406600082452c53e7d6cd0d09",
+          "frozenSHA256": "24499e5ea214ae1e407133d4ae05164c2da3fa3406600082452c53e7d6cd0d09",
+          "bytes": 3144
+        }
+      ]
+    },
+    {
+      "pr": "424",
+      "path": "NotebookUITests/ReminderPresentationUITests.swift",
+      "methodComparisons": [
+        {
+          "signature": "private func waitForReady(timeout: TimeInterval) {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "e43cfa327aaae269e3bfa06e353d9ae10259a29b5b24a612038bcace4737f3af",
+          "frozenSHA256": "e43cfa327aaae269e3bfa06e353d9ae10259a29b5b24a612038bcace4737f3af",
+          "bytes": 651
+        },
+        {
+          "signature": "private func captureDiagnostics(_ name: String, waitingFor marker: String) {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "137dc47c31d8737accf5213644c87fb0090c523971bac9fb229cd640dbe167d0",
+          "frozenSHA256": "137dc47c31d8737accf5213644c87fb0090c523971bac9fb229cd640dbe167d0",
+          "bytes": 663
+        },
+        {
+          "signature": "private func capture(_ name: String) {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "b336a22681c2e819ebe8b81005d87e24c32c9bdd5dbfeb9a0449a14caf941920",
+          "frozenSHA256": "b336a22681c2e819ebe8b81005d87e24c32c9bdd5dbfeb9a0449a14caf941920",
+          "bytes": 227
+        },
+        {
+          "signature": "private func remote(_ command: String, file: StaticString = #filePath, line: UInt = #line) -> String {",
+          "present": true,
+          "byteIdentical": true,
+          "upstreamSHA256": "7592c34a62366220104803b5542c2f9a4ea8c37dc817acda14a418f1b255d97f",
+          "frozenSHA256": "7592c34a62366220104803b5542c2f9a4ea8c37dc817acda14a418f1b255d97f",
+          "bytes": 1175
+        }
+      ]
+    }
+  ],
+  "immediateStyleInput": {
+    "path": "Packages/NotebookKit/Sources/NotebookKit/Render/InlineRenderer.swift",
+    "sha256": "0978cf34d4e2c4c15a27f275071494af6ff14dfc587e13e44aaaaa3bd51d7290",
+    "findings": [
+      "render and renderMapped initialize attributed text with only font and foregroundColor.",
+      "Only explicit richStyle rendering supplies imported paragraph style along this inspected input path.",
+      "For ordinary original table inputs, imported is nil and the original natural writing direction / natural-center-right column policy remains active."
+    ]
+  },
+  "findings": [
+    {
+      "pr": 422,
+      "verdict": "PRESERVED",
+      "details": [
+        "OutlineTextDirection.swift and its entire original test file are byte-identical.",
+        "OutlinePanel still reads environment layoutDirection; title and heading retain leading max-width frame, leading multiline alignment, first-strong direction with environment fallback, and original heading indentation.",
+        "Later changes in this file localize UI strings and add accessibility identifiers; they do not remove or replace the reviewed outline-direction operations."
+      ]
+    },
+    {
+      "pr": 423,
+      "verdict": "PRESERVED_WITH_EXPLICIT_FORK_STYLE_EXTENSION",
+      "details": [
+        "Both Markdown and AsciiDoc constructors still call Self.aligned.",
+        "Drawing, textFrame, caretRect, point-to-offset, CellText.measure and NSLayoutManager.insertionPoints method bodies are byte-identical to upstream.",
+        "The full-width drawing/caret container and TextKit insertion-point mapping for bidi/composed characters remain intact.",
+        "aligned now copies an explicit imported paragraph style when one is present. Without imported style, the original natural writing direction and natural/center/right alignment are retained. The immediate input source was read to distinguish this intentional extension from a default-style override.",
+        "The fork adds headerless rich tables and horizontal visual navigation; it does not replace the reviewed upstream drawing/caret methods.",
+        "The two original bidi/alignment regression methods are byte-identical. Later test-file edits add a macOS compilation guard to an AppKit fixture and strengthen a different pasteboard test's setup/readback/cleanup."
+      ]
+    },
+    {
+      "pr": 424,
+      "verdict": "PRESERVED",
+      "details": [
+        "This upstream commit changes ReminderPresentationUITests startup, not product reminder implementation.",
+        "The current launch still performs throwing Data().write, creates and terminates XCUIApplication, launches its isolated library/debug channel, waits for ready with the original 45-second budget, then sends the note-open/wait commands.",
+        "waitForReady, captureDiagnostics, capture and remote are byte-identical; startup and command-timeout diagnostics are preserved.",
+        "The fork parameterizes English/Hebrew launch and adds isolated reminder cleanup and tests; throwing calls and readiness-before-command ordering remain."
+      ]
+    }
+  ],
+  "limits": [
+    "Source preservation is not new native or UI acceptance.",
+    "No current test was executed, and no previously accepted test was repeated.",
+    "PR425 is outside these three merged fixes; its open/unmerged status and fork-only feature separation remain unchanged.",
+    "No final product merge, P2 branch movement, or release action."
+  ],
+  "nextAction": "No source correction required for these three hunks. Stop redundant inspection; retain native59 attempt11 staged/unentered pending authentic current peer FULL and admission.",
+  "reviewedAtUTC": "2026-12-12T00:34:54.900929+00:00"
+}
