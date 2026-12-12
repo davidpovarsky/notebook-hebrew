@@ -1,7 +1,7 @@
 """Run the original native16 phases once, then independently close their owned scope."""
 from pathlib import Path
 import datetime, fcntl, json, os, platform, re, signal, subprocess, sys, time, traceback
-from ci_support import (SOURCE_SHA, MANIFEST_SHA, BRANCH, DEVELOPER, GIB,
+from ci_support import (SOURCE_SHA, MANIFEST_SHA, BRANCH, DEVELOPER, GIB, PRIOR_CI_SHA, CI_RAM_PROFILE,
                         now, sha, save, context, verify_ci, capacity, run_owned,
                         process_rows, process_identity, same_process, qualified_group)
 
@@ -183,11 +183,13 @@ def prepare(root):
     assert HERE == source / "Tools/Validation/native16"
     head = output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip()
     assert head == os.environ["GITHUB_SHA"]
-    assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^"]).strip() == SOURCE_SHA
+    assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^"]).strip() == PRIOR_CI_SHA
+    assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^^"]).strip() == SOURCE_SHA
     changed = output(["/usr/bin/git", "-C", str(source), "diff", "--name-only", SOURCE_SHA, "HEAD"]).splitlines()
     assert changed and all(p == ".github/workflows/notebook-native16.yml" or
                            p.startswith("Tools/Validation/native16/") for p in changed)
     c = {"schema": 1, "sourceSHA": SOURCE_SHA, "ciCommit": head,
+         "ciParentSHA": PRIOR_CI_SHA, "resourceProfile": CI_RAM_PROFILE,
          "source": str(source), "runnerTemp": str(root.parent), "evidenceDirectory": str(root),
          "host": os.uname().nodename, "uid": os.getuid(), "gid": os.getgid(),
          "coordinatorPID": os.getpid(), "coordinatorPGID": os.getpgrp(),
@@ -217,7 +219,9 @@ def allocation(root, phase):
            "ownTransientBytes": 402653184 if build else 134217728,
            "freshDependencyFetchBytes": GIB if build else 0,
            "operatingSystemMarginBytes": 4 * GIB, "ordinaryMarginBytes": GIB // 2,
-           "peerRemainingBytes": 0, "workRAMBytes": 2 * GIB, "osRAMMarginBytes": 2 * GIB,
+           "peerRemainingBytes": 0, "workRAMBytes": 2 * GIB, "osRAMMarginBytes": GIB // 2,
+           "resourceProfile": CI_RAM_PROFILE, "swiftJobs": 1,
+           "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
            "cacheState": "fresh, empty, no warm claim" if build else "this run's authenticated build",
            "dependencyBudgetBasis": "Additional 1 GiB reserved for fresh four-pin mirrors/checkouts; budget, not a measured peak",
            "standardUniqueVM": True, "phase": phase}

@@ -41,12 +41,12 @@ try:
  age=time.time()-allocation["coordinatedAtEpoch"]
  assert 0<=age<180,("Stale capacity coordination",age)
  result["capacityBudget"]=allocation
+ result["actualCapacity"]=capacity(ev,allocation)
  result["freeBytesBefore"]=free()
  assert result["freeBytesBefore"]>sum(allocation[k] for k in ["ownIncrementalBytes","ownTransientBytes","freshDependencyFetchBytes","peerRemainingBytes","operatingSystemMarginBytes","ordinaryMarginBytes"]),"Actual capacity does not fit coordinated remaining growth"
  result["memoryPressure"]=subprocess.check_output(["/usr/sbin/sysctl","kern.memorystatus_vm_pressure_level","vm.swapusage"],text=True,timeout=20)
- result["actualCapacity"]=capacity(ev,allocation)
  result["ciIdentity"]=ci
- common=["--jobs","2","--package-path",str(source/"Packages/NotebookKit"),"--scratch-path",plan["derived"],"--cache-path",plan["packages"],"--disable-automatic-resolution","--skip-update"]
+ common=["--jobs","1","--package-path",str(source/"Packages/NotebookKit"),"--scratch-path",plan["derived"],"--cache-path",plan["packages"],"--disable-automatic-resolution","--skip-update"]
  result["outcome"]="FAILED";result["phase"]="reuse-verified-build"
  buildPath=ev/"BUILD-RESULT.json"
  build=json.loads(buildPath.read_text())
@@ -101,6 +101,12 @@ try:
 except BaseException as error:
  result["error"]=str(error);(ev/"EXCEPTION.txt").write_text(traceback.format_exc())
 finally:
+ if "capacityBudget" in result:
+  try:
+   result["resourceReturnObservation"]=capacity(ev,result["capacityBudget"],enforce=False)
+   assert result["resourceReturnObservation"]["pressure"]==1,"Non-normal memory pressure at phase return"
+  except BaseException as error:
+   result["resourceReturnObservationError"]=repr(error);result["outcome"]="FAILED"
  result["sourceMismatches"]=verify()
  if result["sourceMismatches"]:result["outcome"]="FAILED"
  result["endedAt"]=datetime.datetime.now(datetime.timezone.utc).isoformat();result["freeBytesAfter"]=free()

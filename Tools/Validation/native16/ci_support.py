@@ -7,6 +7,8 @@ MANIFEST_SHA = "b566491bca542fa51ad3ed2927922f757aa9e3eb98dc5b4924c828e72f910a8f
 BRANCH = "refs/heads/fix/notebook-native16-ci-20261212-5d1c1ec6"
 DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
 GIB = 1024 ** 3
+PRIOR_CI_SHA = "ddc95e39c6326e1a25a09ae04cbd1aac47848cb6"
+CI_RAM_PROFILE = "isolated-github-vm-serial-2gib-work-512mib-reserve"
 
 def now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -81,25 +83,54 @@ def verify_ci(root):
         assert (path.stat().st_mode & 0o777) == int(row["mode"], 8), row["path"]
     return manifest
 
-def capacity(root, allocation):
-    pressure = checked_output(["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"])
-    assert pressure.strip() == "1", ("Memory pressure", pressure)
-    vm = checked_output(["/usr/bin/vm_stat"])
-    page = int(re.search(r"page size of (\d+) bytes", vm).group(1))
-    pages = {m.group(1): int(m.group(2))
-             for m in re.finditer(r"(?m)^([^:]+):\s+(\d+)\.", vm)}
-    available = page * sum(pages[k] for k in ("Pages free", "Pages inactive", "Pages speculative"))
-    required_ram = 2 * GIB + 2 * GIB
-    fs = os.statvfs("/System/Volumes/Data")
-    free = fs.f_bavail * fs.f_frsize
-    required_disk = sum(allocation[k] for k in (
-        "ownIncrementalBytes", "ownTransientBytes", "freshDependencyFetchBytes",
-        "peerRemainingBytes", "operatingSystemMarginBytes", "ordinaryMarginBytes"))
-    fact = {"at": now(), "availableRAMBytes": available, "RAMRequiredBytes": required_ram,
-            "freeBytes": free, "diskRequiredBytes": required_disk, "pressure": 1,
-            "hostKind": "standard unique GitHub-hosted VM", "sharedMacScope": False}
-    assert available >= required_ram, fact
-    assert free > required_disk, fact
+def capacity(root, allocation, *, enforce=True):
+    c = context(root)
+    assert c["runnerEnvironment"] == "github-hosted" and c["resourceProfile"] == CI_RAM_PROFILE
+    assert c["ciParentSHA"] == PRIOR_CI_SHA and c["host"] == os.uname().nodename
+    assert allocation["standardUniqueVM"] and allocation["resourceProfile"] == CI_RAM_PROFILE
+    assert allocation["workRAMBytes"] == 2 * GIB and allocation["osRAMMarginBytes"] == GIB // 2
+    assert allocation["swiftJobs"] == 1 and allocation["peerRemainingBytes"] == 0
+    fact = {"at": now(), "resourceProfile": CI_RAM_PROFILE,
+            "hostKind": "standard unique GitHub-hosted VM", "sharedMacScope": False,
+            "observation": "admission" if enforce else "phase return",
+            "raw": {}, "measurementComplete": False,
+            "workRAMBytes": allocation["workRAMBytes"],
+            "additionalRAMReserveBytes": allocation["osRAMMarginBytes"],
+            "swiftJobs": 1, "hardRSSCapEnforced": False, "processPeakMeasured": False}
+    try:
+        fact["raw"]["sysctl"] = checked_output([
+            "/usr/sbin/sysctl", "kern.memorystatus_vm_pressure_level", "hw.memsize", "vm.swapusage"])
+        fact["raw"]["vmStat"] = checked_output(["/usr/bin/vm_stat"])
+        system = dict(line.split(": ", 1) for line in fact["raw"]["sysctl"].splitlines())
+        vm = fact["raw"]["vmStat"]
+        page = int(re.search(r"page size of (\d+) bytes", vm).group(1))
+        pages = {m.group(1): int(m.group(2))
+                 for m in re.finditer(r"(?m)^([^:]+):\s+(\d+)\.", vm)}
+        queues = ("Pages free", "Pages inactive", "Pages speculative")
+        available = page * sum(pages[k] for k in queues)
+        fs = os.statvfs("/System/Volumes/Data")
+        fact.update(pageSizeBytes=page, vmStatCounters=pages,
+                    availabilityQueues=list(queues), availableRAMBytes=available,
+                    physicalMemoryBytes=int(system["hw.memsize"]),
+                    RAMRequiredBytes=allocation["workRAMBytes"] + allocation["osRAMMarginBytes"],
+                    pressure=int(system["kern.memorystatus_vm_pressure_level"]),
+                    swapUsage=system["vm.swapusage"],
+                    freeBytes=fs.f_bavail * fs.f_frsize,
+                    diskRequiredBytes=sum(allocation[k] for k in (
+                        "ownIncrementalBytes", "ownTransientBytes", "freshDependencyFetchBytes",
+                        "peerRemainingBytes", "operatingSystemMarginBytes", "ordinaryMarginBytes")),
+                    measurementComplete=True)
+    except BaseException as error:
+        fact["measurementError"] = repr(error)
+        raise
+    finally:
+        # Both coordinator and GUI child persist their own raw sample before any refusal.
+        kind = "-ADMISSION-" if enforce else "-RETURN-"
+        save(root, allocation["phase"].upper() + kind + str(os.getpid()) + ".json", fact)
+    if enforce:
+        assert fact["pressure"] == 1, fact
+        assert fact["availableRAMBytes"] >= fact["RAMRequiredBytes"], fact
+        assert fact["freeBytes"] > fact["diskRequiredBytes"], fact
     return fact
 
 def journal(root, row):
