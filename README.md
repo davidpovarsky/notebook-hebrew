@@ -1035,6 +1035,12 @@ Replace; otherwise ⌥⌘F searches. On iPhone and iPad:
 | Touch and hold the bar above the keyboard | Choose its tools and their order |
 | Drag down over a note | Put the keyboard away |
 
+## Inline MiniApps integration (development)
+
+The in-progress inline MiniApps component can dispatch web-link buttons through the same system link opener as ordinary note links. The button must still belong to the current note and window when it is used. Only absolute HTTP and HTTPS web addresses are enabled by this supplier. This component is awaiting native acceptance and is separate from the current frozen TestFlight release.
+
+See [the integration and validation record](Documentation/Inline-MiniApp-Web-Links-20261212.md).
+
 ## Not there yet
 
 Planned, and not built yet:

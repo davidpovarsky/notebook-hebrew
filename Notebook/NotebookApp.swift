@@ -7,7 +7,8 @@ import SwiftUI
 
 @main
 struct NotebookApp: App {
-    @State private var miniApps = NotebookMiniAppsHost()
+    @State private var miniApps = NotebookMiniAppsHost(
+        makeActionHandler: NotebookMiniAppsHost.webLinkActions(in: Workspace.shared))
     @State private var torah: NotebookWorkspaceTorahHost
     #if os(macOS)
     @NSApplicationDelegateAdaptor(NotebookAppDelegate.self) private var appDelegate

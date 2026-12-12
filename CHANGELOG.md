@@ -14,6 +14,8 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Added
 
+- In the development inline MiniApps integration, web-link buttons use Notebook's existing system link opener and recheck the current note and window before dispatch. Native acceptance is pending.
+
 - Incremental Apple Notes import through a completed Shortcuts export or a selected export folder, with persistent identity, conflict copies and recovery after interruptions. A supported outbox sends new notes and explicit appends back through Shortcuts.
 - Optional HTTPS Nextcloud/WebDAV synchronization with Keychain credentials, conditional ETag writes, a managed local folder and explicit conflict resolution. Both sides preserve deletions for review instead of propagating them automatically.
 - Hebrew localization throughout Notebook and its extensions, including menus, settings, errors, accessibility, Shortcuts, permission prompts, emoji labels and sample notes. English remains available.
