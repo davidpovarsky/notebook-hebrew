@@ -1,0 +1,107 @@
+{
+  "actualMacInvocations": 1,
+  "coordination": {
+    "MainAWindow": "msg-080b87d1566c4c318ff53d0478250edb",
+    "actualFullHandoff": "msg-ca10e1b3b29b44118adc0667f9ee3703",
+    "noArchiveSuccessor": true,
+    "project": "Hanlin AI",
+    "validThroughUTC": "2026-12-12T05:40:52.752+00:00"
+  },
+  "custody": "Raw Mac RESULT and PHYSICAL were read through the existing file API as complete untruncated UTF-8 files and saved from their exact returned content bytes. They were not reconstructed from a parsed wrapper.",
+  "earlierLocalPreDispatchFailure": {
+    "MacEntry": false,
+    "correctedOnly": "one local prepared-plan basename",
+    "originalOperatorInvoked": false,
+    "preservedDirectory": "pre-dispatch-01",
+    "providerJob": "job_331e7424df2b",
+    "reason": "GCP dispatch wrapper referenced absent PLAN.json instead of the sealed PLAN.archive-cache-copy.prepared.json. Failure preceded the original operator, AD creation, SSH and every Mac action."
+  },
+  "largeManifest": {
+    "GCPMirrored": false,
+    "entryCount": 1633,
+    "futureConsumer": "The original Archive controller reads and hashes this exact native manifest before build.",
+    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-02/CACHE-FILES.json",
+    "retainedOn": "Mac2",
+    "sha256": "ebc5d5fcc23a9013f23ad83ca1cd210d3e2cd71fb1b84d9ba839be8abd9d86e3"
+  },
+  "physical": {
+    "aggregatePath": "native/PHYSICAL-CLOSURE.json",
+    "aggregateSHA256": "89ac937f17d9e7a7faa1c05c3dbb487ef9389453243c25a83632e62e580020a1",
+    "atUTC": "2026-12-12T05:36:56.255458+00:00",
+    "copiedBytesRemainAllocated": true,
+    "existingLocksFree": 3,
+    "freeIncreaseAttributedToCopy": false,
+    "futureNEWBytes": 0,
+    "futureRAMBytes": 0,
+    "noForeignSignals": true,
+    "observations": 2,
+    "observedMacFreeBytes": 12885508096,
+    "rawPath": "native/PHYSICAL-CLOSURE.mac-raw.json",
+    "rawSHA256": "1c862b14e48a4bef128cf2db5f27be6983207ab2dd39d7ca2dda82b060481392",
+    "recordedMacPIDs": 40,
+    "recordedMacPrivateGroups": 39
+  },
+  "provider": {
+    "endedAtUTC": "2026-12-12T05:36:56.870872+00:00",
+    "job": "job_1eb0f57960ca",
+    "naturalExitCode": 0,
+    "startedAtUTC": "2026-12-12T05:36:48.544740+00:00"
+  },
+  "recordedAtUTC": "2026-12-12T05:44:34.097989+00:00",
+  "result": {
+    "allocatedBytes": 51093504,
+    "alternateTargetsOwned": true,
+    "destination": "/Users/m1/caches/managed/sources/b6d05440205f2e8c330f237e",
+    "entryCount": 1633,
+    "forecastAllocatedBytes": 67801088,
+    "independentFileInodes": true,
+    "outcome": "PASS",
+    "packageCacheUnchanged": true,
+    "path": "native/RESULT.mac-raw.json",
+    "peakRSSBytes": 28278784,
+    "pins": [
+      {
+        "identity": "beautiful-mermaid-swift",
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "trackedDirty": false
+      },
+      {
+        "identity": "elk-swift",
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "trackedDirty": false
+      },
+      {
+        "identity": "itorahshortcutskit",
+        "revision": "927141c25475f99a0f2a5e1b4e2318005bc99fa1",
+        "trackedDirty": false
+      },
+      {
+        "identity": "swiftmath",
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "trackedDirty": false
+      },
+      {
+        "identity": "swiftsoup",
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "trackedDirty": false
+      }
+    ],
+    "sha256": "7825293b8223e52bf4d0d5ae7ad6d33dbf1586eff8447abdf7ec986a4bb98e1f",
+    "source": "/Users/m1/caches/managed/sources/1c27976098a9f84a2c9d9f4a",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "sourceUnchanged": true
+  },
+  "schema": "NotebookMac2ArchiveCacheCopyActual.v1",
+  "scope": {
+    "NotesOrLedgerActions": 0,
+    "automaticSuccessor": false,
+    "cacheCopy": "PASS",
+    "compilation": "NOT_RUN",
+    "export": "NOT_RUN",
+    "nativeAcceptanceCredit": false,
+    "signing": "NOT_RUN",
+    "unsignedArchive": "NOT_RUN",
+    "upload": "NOT_RUN"
+  },
+  "sourcePreparationCommit": "7bc80c73772d8dc6fe24d18f4251f8f084cde2d1"
+}
