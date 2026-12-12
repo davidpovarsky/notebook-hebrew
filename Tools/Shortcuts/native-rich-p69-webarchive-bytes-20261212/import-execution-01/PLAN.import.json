@@ -414,9 +414,9 @@
   "originalOpenOperatorSHA256": "40328de4d76f111f4dc99150e00094fbce78e7012baa997f888747eccb7fba05",
   "originalAddOperatorSHA256": "760b3d8cae6584253b6d9fa62c23ce0b4df4c146b17eecdd564e5b2fed7136bd",
   "originalPhysicalSHA256": "0a5f12ed663b310a4ffd4774dd5ed142590ab6282fec1e75c6d267002faff22c",
-  "operatorSHA256": "96524cdcabce702bd66ede845b1a785b5ce9d86e52513432699d5f7555df7dd9",
-  "physicalSHA256": "bbd5f636a5c6d84945bdab6aec878e431e0c8a0ed33ce8307c774d70cef7bc1d",
-  "directSupervisorSHA256": null,
+  "operatorSHA256": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3",
+  "physicalSHA256": "da1dd57f222f40d7ca73b462f46caad6c6853a7a27143c51a5581e2473067ef1",
+  "directSupervisorSHA256": "5ea27c199a78af6096d3aa96207f501f28fb24017b3cc1075ea5472bd1bba542",
   "runtimeAuthority": null,
   "runtimeAdmission": false,
   "actualPreview": null,
@@ -426,5 +426,64 @@
   "automaticSuccessor": false,
   "metadataPSCapBytes": 1048576,
   "maximumChildRecords": 128,
-  "maximumTotalMetadataBytes": 1048576
+  "maximumTotalMetadataBytes": 1048576,
+  "identityModulePath": "/Users/m1/builds/notebook-torah-final-010da439/native-workspace14-b0f404c/run_workspace14.py",
+  "identityModuleSHA256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+  "callerContract": {
+    "provider": "Authorized direct Mac1 root Python provider; original no-H Aqua501 child calls",
+    "prefix": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-u",
+      "m1"
+    ],
+    "rootPythonPath": "/usr/bin/python3",
+    "userUID": 501,
+    "userName": "m1",
+    "bootstrap": "Aqua",
+    "homeOverride": false,
+    "AXTrust": "AXIsProcessTrusted() only, no prompt",
+    "operatorUID": 0
+  },
+  "maximumBoundSourceBytes": 131072,
+  "maximumIndividualArgumentBytes": 131072,
+  "maximumWorkerLogBytes": 262144,
+  "metadataCapBytes": 16777216,
+  "minimumBeforeAddSeconds": 18,
+  "producerVeto": [
+    "xcodebuild",
+    "swift-frontend",
+    "xcbuildservice",
+    "xctest",
+    "notebook.app",
+    "clang",
+    "mac-storage"
+  ],
+  "protectedRuntimeAllowlist": [],
+  "newStageMode": 448,
+  "stagedFiles": {
+    "IMPORT.template.py": {
+      "bytes": 18795,
+      "sha256": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3"
+    },
+    "PHYSICAL.template.py": {
+      "bytes": 5485,
+      "sha256": "da1dd57f222f40d7ca73b462f46caad6c6853a7a27143c51a5581e2473067ef1"
+    },
+    "NATIVE-AX-ORIGINAL.py": {
+      "bytes": 7089,
+      "sha256": "291745fe18050ab5b00b12f39c467448e09077e8c129246c08a8a8f86b970e89"
+    },
+    "EXACT-FILE-SIGNING.json": {
+      "bytes": 904,
+      "sha256": "b5c14ea6353a9bb1cb9dc4e7b2c403863756899d6ffeca2ff03937e3e42457df"
+    },
+    "Notebook QA 283615b0 F-RICH WebArchive bytes v1.shortcut": {
+      "bytes": 26383,
+      "sha256": "c1435752259ccf2f7e5c55601ef8a75d0c0a70d99e4e5af6ddc601226df20003"
+    }
+  }
 }

@@ -65,8 +65,10 @@ try:
  signed=read_raw(Q/PLAN["signedFilename"],PLAN["signedBytes"])
  assert len(signed)==PLAN["signedBytes"] and hashlib.sha256(signed).hexdigest()==PLAN["signedSHA256"]
  assert hashlib.sha256(read_raw(Q/"EXACT-FILE-SIGNING.json",16384)).hexdigest()==PLAN["signingManifestSHA256"]
+ for name,want in PLAN["stagedFiles"].items():
+  b=read_raw(Q/name,max(131072,want["bytes"]));assert len(b)==want["bytes"] and hashlib.sha256(b).hexdigest()==want["sha256"]
  full=len(record["checks"])==2 and all(not x["remainingRecordedOwnedRows"] for x in record["checks"]) and time.time()<end
- record.update(outcome="FULL_IMPORT_HELPER_RETURN" if full else "HANDOFF_REQUIRED",atUTC=now(),knownPIDs=sorted(known),knownPGIDs=sorted(groups),workerResultSHA256=hashlib.sha256(resultRaw).hexdigest(),workerOutcome=r["outcome"],workerNaturalExit=REQ["workerNaturalExit"],ledgerReadOnlyLockFree=True,originalInputsAndJournalUnchanged=True,preservedOperationPlansUnchanged=True,signedFileUnchanged=True,protectedRetentionVerifiedFromWorker=r.get("protectedPreservationVerified") is True,payloadQualified=REQ["workerNaturalExit"]==0 and r["outcome"] in ("PREVIEW_READY_FOR_REVIEW","IMPORTED_EXACT_NAME_AND_ACTION_COUNT") and r.get("protectedPreservationVerified") is True)
+ record.update(outcome="FULL_IMPORT_HELPER_RETURN" if full else "HANDOFF_REQUIRED",atUTC=now(),knownPIDs=sorted(known),knownPGIDs=sorted(groups),workerResultSHA256=hashlib.sha256(resultRaw).hexdigest(),workerOutcome=r["outcome"],workerNaturalExit=REQ["workerNaturalExit"],ledgerReadOnlyLockFree=True,originalInputsAndJournalUnchanged=True,preservedOperationPlansUnchanged=True,signedFileUnchanged=True,stagedControlHashesUnchanged=True,protectedRetentionVerifiedFromWorker=r.get("protectedPreservationVerified") is True,payloadQualified=REQ["workerNaturalExit"]==0 and r["outcome"] in ("PREVIEW_READY_FOR_REVIEW","IMPORTED_EXACT_NAME_AND_ACTION_COUNT") and r.get("protectedPreservationVerified") is True)
 except BaseException as exc:
  record["error"]=type(exc).__name__+": "+str(exc)[:2000]
 print(json.dumps(record,sort_keys=True),flush=True)

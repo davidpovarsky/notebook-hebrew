@@ -1,0 +1,562 @@
+--- DIRECT-SUPERVISOR.template.py
++++ before/58f8-DIRECT-SUPERVISOR.template.py
+@@ -1,72 +1,58 @@
+-"""Finite direct p69 import transport; observe and reviewed Add share one original 60-second admission."""
++"""NEW finite read-only reconciliation of exact F-RICH native-response candidate; uncertain note history remains immutable."""
+ from pathlib import Path
+-import os,sys,json,hashlib,time,datetime,subprocess,select,base64,signal,shutil,stat,socket,importlib.util,re
++import os,sys,json,hashlib,time,datetime,subprocess,select,base64,signal,shutil,stat,socket,importlib.util,re,fcntl,pathlib,plistlib
+ sys.dont_write_bytecode=True
+-PLAN=ROOT_FILL_P69_IMPORT_PLAN
+-AD=ROOT_FILL_P69_IMPORT_ADMISSION
+-PAYLOAD=ROOT_FILL_P69_IMPORT_PAYLOAD
+-MODE=ROOT_FILL_P69_IMPORT_MODE
+-REVIEW=ROOT_FILL_P69_IMPORT_REVIEW
++PLAN=ROOT_FILL_NOTE_RECONCILE_PLAN
++AD=ROOT_FILL_NOTE_RECONCILE_ADMISSION
++PAYLOAD=ROOT_FILL_NOTE_RECONCILE_CONTROL_PAYLOADS
+ ad=AD
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert os.getuid()==0 and sys.platform=="darwin" and socket.gethostname()==PLAN["hostname"]
+ assert PLAN["runtimeAdmission"] is False and PLAN["runtimeAuthority"] is None
+-assert MODE in ("observe","add") and ad["rootAllocationConfirmed"] is True
+-assert ad["owner"]==PLAN["owner"]=="/root/apple_notes_sync" and ad["phase"]==PLAN["phase"]
+-assert ad["exclusiveNativeGUI"] is True and ad["directProvider"] is True and ad["GCPWrites"] is False
+-assert ad["automaticRetry"] is False and ad["automaticSuccessor"] is False and ad["maximumOpen"]==ad["maximumAddShortcut"]==1
+-assert ad["maximumWorkflowRun"]==ad["NotesCalls"]==ad["NotebookActions"]==ad["maximumCopy"]==ad["maximumView"]==0
+-assert ad["rootAdmissionReference"] and ad["sourceReviewReference"] and ad["peerJoinReference"] and isinstance(ad["peerScopes"],list)
+-assert ad["planSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+-assert ad["signedSHA256"]==PLAN["signedSHA256"] and ad["name"]==PLAN["name"] and ad["actionCount"]==41
++assert ad["rootAllocationConfirmed"] is True and ad["owner"]==PLAN["owner"]=="/root/apple_notes_sync"
++assert ad["phase"]=="rich-notes-f-rich-note-reconciliation" and ad["transportPhase"]=="note-reconcile-direct-execution-01"
++assert ad["mode"]=="reconcile-note" and ad["fixtureID"]=="F-RICH" and ad["automaticSuccessor"] is False and ad["automaticRetry"] is False
++assert ad["nativePermissionCallAttemptsMax"]==1 and ad["nativeCallsMax"]==3 and ad["notesWritesMax"]==0 and ad["combinedNativeCallsMax"]==4
++assert ad["explicitAccountID"]==PLAN["explicitAccountID"] and ad["accountResultSHA256"]==PLAN["accountReceipts"]["result"]["sha256"]
++assert ad["canonicalJournal"]==PLAN["canonicalJournal"] and ad["priorWriteResultSHA256"]==PLAN["priorWriteReceipts"]["result"]["sha256"]
++assert ad["expectedTarget"]==PLAN["expectedTarget"]
++assert ad["candidateNoteID"]==PLAN["candidateNoteID"] and ad["folderID"]==PLAN["folderID"] and ad["nativeCreateCallSHA256"]==PLAN["nativeCreateCall"]["sha256"]
++assert ad["directProvider"] is True and ad["GCPWrites"] is False and ad["rootAdmissionReference"] and ad["sourceReviewReference"] and ad["peerJoinReference"]
++assert isinstance(ad["peerScopes"],list)
+ assert ad["callerContract"]==PLAN["callerContract"]
+-for k in ("peerFutureNewDiskBytes","peerFutureRAMBytes"):assert type(ad[k]) is int and ad[k]>=536870912
+-end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+-active=datetime.datetime.fromisoformat(ad["operationDeadlineUTC"]).timestamp()
+-created=datetime.datetime.fromisoformat(ad["createdAtUTC"]).timestamp()
+-assert end-created==60 and active-created==40 and end-active==20 and time.time()>=created and time.time()<active
+-assert PLAN["wholeSeconds"]==60 and PLAN["operationSeconds"]==40 and PLAN["closureReserveSeconds"]==20
+-assert PLAN["ownMaxNewDiskBytes"]==33554432 and PLAN["ownMaxRSSBytes"]==268435456
+-assert PLAN["osDiskReserveBytes"]==4294967296 and PLAN["osRAMReserveBytes"]==2684354560
+-Q=Path(PLAN["controlRoot"]);E=Path(PLAN["evidenceRoot"]);ev=E;I=Path(PLAN["inputRoot"]);J=Path(PLAN["canonicalJournal"])
+-assert Q.parent==E.parent==I.parent==J.parent==Path(PLAN["cohortRoot"]) and len({Q,E,I,J})==4
+-for p in (Q.parent,*Q.parent.parents):assert p.is_dir() and not p.is_symlink()
+-assert (Q.parent.stat().st_uid,Q.parent.stat().st_gid)==(501,20) and os.stat("/dev/console").st_uid==501
+-if MODE=="observe":
+- assert REVIEW is None and not os.path.lexists(Q) and not os.path.lexists(E)
+- assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"])
+-else:
+- assert REVIEW and Q.is_dir() and E.is_dir() and not Q.is_symlink() and not E.is_symlink()
+- assert active-time.time()>=18
++assert ad["planCanonicalSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
++end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp();active=end-20
++assert 118<end-time.time()<=140 and end-datetime.datetime.fromisoformat(ad["at"]).timestamp()==140
++assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"])
++assert PLAN["wholeSeconds"]==140 and PLAN["activeSeconds"]==120 and PLAN["closureReserveSeconds"]==20 and PLAN["producerReadReserveSeconds"]==98
++assert PLAN["ownRAMBytes"]==268435456 and PLAN["ownNEWBytes"]==33554432 and PLAN["osDiskBytes"]==4294967296 and PLAN["osRAMBytes"]==2684354560
++for key in ("peerAdditionalBudgetBytes","peerAdditionalRAMBytes"):assert type(ad[key]) is int and ad[key]>=536870912
++Q=Path(PLAN["controlRoot"]);ev=Q;N=Path(PLAN["evidenceRoot"]);C=N/"caller";I=Path(PLAN["inputRoot"]);J=Path(PLAN["canonicalJournal"])
++assert Q.parent==N.parent==I.parent==J.parent and len({Q,N,I,J})==4 and not os.path.lexists(Q) and not os.path.lexists(N)
++assert J.name=="rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c"
++assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(PLAN["priorJournalFiles"]) and not os.path.lexists(J/"note-F-RICH-RESULT.json")
++for p in (I,*I.parents):assert p.is_dir() and not p.is_symlink()
++assert I.stat().st_uid==I.parent.stat().st_uid==501 and I.stat().st_gid==I.parent.stat().st_gid==20
++assert os.stat("/dev/console").st_uid==501
+ assert sha(PLAN["identityModulePath"])==PLAN["identityModuleSHA256"]
+-spec=importlib.util.spec_from_file_location("original_import_identity",PLAN["identityModulePath"]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
++spec=importlib.util.spec_from_file_location("original_permission_identity",PLAN["identityModulePath"]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ if os.getpgrp()!=os.getpid():os.setsid()
+ provider=m.process_identity(os.getpid());assert provider and provider["pid"]==provider["pgid"]==os.getpid()
+-print(json.dumps({"phase":"DIRECT_PROVIDER_ENTRY","mode":MODE,"atUTC":now(),"identity":provider,"wholeDeadlineUTC":ad["absoluteDeadlineUTC"],"operationDeadlineUTC":ad["operationDeadlineUTC"],"GCPWrites":False}),flush=True)
+-CAP=PLAN["metadataCapBytes"];RESERVE=65536;procs=[];handles=[];samples=[];mac={};worker=None;stopped=False
+-def used():
+- return sum(p.lstat().st_size for root in (Q,E) if root.is_dir() for p in root.iterdir() if p.is_file())
+-
+-def allocated(final=False):
+- total=0
+- for root in (Q,E):
+-  if os.path.lexists(root):
+-   s=root.lstat();assert stat.S_ISDIR(s.st_mode) and not root.is_symlink() and (s.st_uid,s.st_gid)==(501,20)
+-   total+=s.st_blocks*512
+-   for p in root.iterdir():
+-    x=p.lstat();assert stat.S_ISREG(x.st_mode) and not p.is_symlink() and x.st_nlink==1
+-    assert (x.st_uid,x.st_gid)==(501,20) if final else x.st_uid in (0,501)
+-    total+=x.st_blocks*512
+- return total
++print(json.dumps({"phase":"DIRECT_PROVIDER_ENTRY","at":now(),"identity":provider,"wholeDeadlineUTC":ad["absoluteDeadlineUTC"],"readOnlyNoteReconciliation":True,"GCPWrites":False}),flush=True)
++CAP=16*1024**2;RESERVE=64*1024
++procs=[];handles=[];local=[];mac_closure={}
++def used():return sum(p.stat().st_size for p in ev.iterdir() if p.is_file())
+ 
+ def save(name,b,terminal=False,physical=False):
+- assert Path(name).name==name and len(b)<=CAP
+- limit=CAP if physical else (CAP-32768 if terminal else CAP-RESERVE)
+- assert used()+len(b)<=limit and allocated()+len(b)+4096<=PLAN["ownMaxNewDiskBytes"]
+- with (ev/name).open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
++ limit=CAP if physical else (CAP-32*1024 if terminal else CAP-RESERVE)
++ if terminal:assert len(b)<=16*1024
++ if physical:assert len(b)<=32*1024
++ assert used()+len(b)<=limit,"Original metadata cap, now inside the unchanged Mac forecast"
++ assert allocated()+len(b)+4096<=PLAN["ownNEWBytes"],"Original combined Mac NEW cap"
++ with (ev/name).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+  os.chown(ev/name,501,20);os.chmod(ev/name,0o600)
+- assert allocated()<=PLAN["ownMaxNewDiskBytes"]
++ assert allocated()<=PLAN["ownNEWBytes"],"Original combined Mac NEW cap"
+  return hashlib.sha256(b).hexdigest()
+ 
+ def persist(name,obj,terminal=False,physical=False):
+@@ -78,6 +64,13 @@
+ def ownedargv(code):
+  return ["/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","/usr/bin/python3","-c",code]
+ 
++def jsonlines(path):
++ found=[]
++ for b in path.read_bytes().splitlines():
++  try:found.append(json.loads(b))
++  except (UnicodeDecodeError,json.JSONDecodeError):pass
++ return found
++
+ def stop_local(p):
+  for sig,seconds in ((signal.SIGTERM,1),(signal.SIGKILL,.5)):
+   if p.poll() is not None:break
+@@ -86,6 +79,17 @@
+   try:p.wait(timeout=max(.01,min(seconds,end-time.time())))
+   except subprocess.TimeoutExpired:pass
+ 
++def allocated():
++ total=0
++ for root in (ev,N,J):
++  if os.path.lexists(root):
++   assert root.is_dir() and not root.is_symlink()
++   total+=root.lstat().st_blocks*512
++   for p in root.rglob("*"):
++    assert not p.is_symlink()
++    total+=p.lstat().st_blocks*512
++ return total
++
+ def md(args,t=4,work=True):
+  timeout=remaining(t,work);q=subprocess.run(args,capture_output=True,text=True,timeout=timeout)
+  stdout=q.stdout.encode();stderr=q.stderr.encode()
+@@ -106,161 +110,261 @@
+         assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns) and len(b)==s.st_size
+         return b
+     finally:os.close(fd)
+-
+-def live_guard(initial=False):
+- pressure=int(md(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"]))
+- total=int(md(["/usr/sbin/sysctl","-n","hw.memsize"]))
+- q=md(["/usr/bin/memory_pressure","-Q"]);mt=re.search(r"free percentage:\s*(\d+)%",q);assert mt
+- available=total*int(mt.group(1))//100;free=shutil.disk_usage("/System/Volumes/Data").free
+- need_disk=PLAN["osDiskReserveBytes"]+ad["peerFutureNewDiskBytes"]+(PLAN["ownMaxNewDiskBytes"] if initial else 0)
+- need_ram=PLAN["osRAMReserveBytes"]+ad["peerFutureRAMBytes"]+(PLAN["ownMaxRSSBytes"] if initial else 0)
+- assert pressure==1 and free>=need_disk and available>=need_ram,{"pressure":pressure,"free":free,"requiredDisk":need_disk,"availableRAM":available,"requiredRAM":need_ram}
+- assert allocated()<=PLAN["ownMaxNewDiskBytes"]
+- return {"pressure":pressure,"freeBytes":free,"requiredDiskBytes":need_disk,"availableRAMBytes":available,"requiredRAMBytes":need_ram}
+-
+-def census(work=True):
+- rows=[]
+- for line in md(["/bin/ps","-axo","pid=,ppid=,pgid=,rss=,comm="],t=3,work=work).splitlines():
+-  x=line.strip().split(None,4);assert len(x)==5 and all(v.isdigit() for v in x[:4])
+-  rows.append({"pid":int(x[0]),"ppid":int(x[1]),"pgid":int(x[2]),"rss":int(x[3])*1024,"comm":x[4]})
+- return rows
+-
+-def monitor():
+- rows=census()
+- owned={os.getpid(),*(p.pid for p in procs)}
+- changed=True
+- while changed:
+-  more={x["pid"] for x in rows if x["ppid"] in owned or x["pgid"] in owned}
+-  changed=not more.issubset(owned);owned.update(more)
+- rss=sum(x["rss"] for x in rows if x["pid"] in owned)
+- assert rss<=PLAN["ownMaxRSSBytes"],{"ownedRSSBytes":rss}
+- # Only identities/counts are retained; unrelated argv are never published.
+- veto=[{"pid":x["pid"],"pgid":x["pgid"],"comm":Path(x["comm"]).name} for x in rows if x["pid"] not in owned and any(k in x["comm"].lower() for k in PLAN["producerVeto"])]
+- assert not veto,{"unexpectedProducerRows":veto}
+- return rss
+-
+-assert PLAN["callerContract"]["prefix"]==["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-u","m1"]
+-assert md(PLAN["callerContract"]["prefix"]+["/bin/launchctl","managername"]).strip()=="Aqua"
+-capacity=live_guard(initial=True);monitor()
++B=pathlib.Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7")
++ledger=pathlib.Path(PLAN["ledgerLock"]).parent
++managed=pathlib.Path("/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes")
++plan=PLAN["protectedExistingCohort"]
++h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
++call=lambda argv:md(argv,t=4,work=False)
++def snapshot():
++    out={}
++    for n,expected in plan["protectedState"].items():
++        p=ledger/n;assert not p.is_symlink() and h(p)==expected,n;out[n]=expected
++    current=[]
++    for p in sorted(managed.rglob("*")):
++        assert not p.is_symlink(),str(p)
++        if p.is_file():current.append({"name":str(p.relative_to(managed)),"bytes":p.stat().st_size,"sha256":h(p)})
++    assert current==plan["managedFiles"],"Managed files changed"
++    for v in plan["protectedLocalFiles"]:
++        p=B/"library"
++        for part in pathlib.PurePosixPath(v["name"]).parts:p=p/part;assert not p.is_symlink()
++        assert p.stat().st_size==v["bytes"] and h(p)==v["sha256"]
++    assert all(not os.path.lexists(ledger/n) for n in ["pending.json","entry-window.json"])
++    pre=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-u","m1"]
++    pref=plistlib.loads(call(pre+["/usr/bin/defaults","export","com.davidpovarsky.NotebookHebrew.QA.d2f85ca0","-"]).encode())
++    config={"configuration":json.loads(pref["AppleNotesSync.configuration.v1"]),"direction":pref["AppleNotesSync.direction.v2"],"batchSize":pref["AppleNotesSync.batchSize.v2"]}
++    assert config==plan["configuration"]
++    return {"protectedState":out,"managedFiles":current,"protectedLocalFiles":plan["protectedLocalFiles"],"configuration":config}
++PROVIDER_RAW=read_raw(PLAN["retainedStageProviderPath"],65536)
++proof={}
++for name,row in PLAN["stageReceipts"].items():
++    b=read_raw(row["path"],65536);assert hashlib.sha256(b).hexdigest()==row["sha256"];proof[name]=json.loads(b)
++assert hashlib.sha256(PROVIDER_RAW).hexdigest()==PLAN["stageProviderSHA256"]
++pv=json.loads(PROVIDER_RAW);j=pv["job"]
++assert pv["ok"] is True and j["id"]==PLAN["stageProviderJobID"] and j["status"]=="succeeded" and j["exit_code"]==0 and j["error"] is None and j["output_truncated"] is False
++r=proof["result"];ph=proof["physical"];ag=proof["aggregate"]
++assert r["outcome"]=="PASS_RICH_INPUT_STAGE" and r["fileCount"]==30 and r["payloadBytes"]==42161 and r["unchanged"] is True and r["protectedBefore"]==r["protectedAfter"]
++assert {x["name"]:{"bytes":x["bytes"],"sha256":x["sha256"]} for x in r["files"]}==PLAN["originalInputFiles"]
++assert r["nativeAppLaunches"]==r["nativeNotesCalls"]==r["syntaxCalls"]==0
++assert ph["outcome"]=="FULL_PHYSICAL_RETURN" and ph["stageResultSHA256"]==PLAN["stageReceipts"]["result"]["sha256"] and ph["completeStageFilesVerified"] is True and ph["ledgerReadOnlyLockFree"] is True
++assert len(ph["samples"])==2 and all(not x["remaining"] for x in ph["samples"])
++assert ag["outcome"]=="FULL_RECORDED_CHILD_RETURN" and ag["remote"]["externalReadNaturalExit"]==0 and ag["remote"]["receipt"]["sha256"]==PLAN["stageReceipts"]["physical"]["sha256"]
++assert len(ag["directKnownChildObservations"])==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in ag["directKnownChildObservations"])
++last=json.loads(j["output"].splitlines()[-1])
++assert last["status"]=="PASS" and last["physicalSHA256"]==PLAN["stageReceipts"]["aggregate"]["sha256"] and last["workerResultSHA256"]==PLAN["stageReceipts"]["result"]["sha256"] and last["macPhysicalSHA256"]==PLAN["stageReceipts"]["physical"]["sha256"]
++assert datetime.datetime.fromisoformat(j["finished_at"])<datetime.datetime.fromisoformat(r["phaseDeadlineUTC"])
++for name,want in PLAN["originalInputFiles"].items():
++    b=read_raw(I/name,65536);assert hashlib.sha256(b).hexdigest()==want["sha256"] and len(b)==want["bytes"]
+ decoded={}
+-if MODE=="observe":
+- assert set(PAYLOAD)==set(PLAN["stagedFiles"])
+- for name,row in PAYLOAD.items():
+-  assert Path(name).name==name
+-  b=base64.b64decode(row["base64"],validate=True);want=PLAN["stagedFiles"][name]
+-  assert len(b)==row["bytes"]==want["bytes"] and hashlib.sha256(b).hexdigest()==want["sha256"]
+-  decoded[name]=b
+- assert decoded[PLAN["signedFilename"]][:4]==b"AEA1"
+- assert active-time.time()>18
+- for p in (Q,E):p.mkdir(mode=0o700);os.chown(p,501,20)
+- oldev=ev;ev=Q
+- try:
+-  for name,b in decoded.items():save(name,b)
+-  save("PLAN.import.json",(json.dumps(PLAN,ensure_ascii=False,indent=2)+"\n").encode())
+-  save("ADMISSION.actual.json",(json.dumps(ad,ensure_ascii=False,indent=2)+"\n").encode())
+- finally:ev=oldev
+-else:
+- assert not PAYLOAD
+- assert json.loads(read_raw(Q/"PLAN.import.json",65536))==PLAN and json.loads(read_raw(Q/"ADMISSION.actual.json",16384))==ad
+- for name,want in PLAN["stagedFiles"].items():
+-  b=read_raw(Q/name,max(131072,want["bytes"]));assert len(b)==want["bytes"] and hashlib.sha256(b).hexdigest()==want["sha256"]
+- assert not os.path.lexists(E/"ADD-PROVIDER-ENTRY.json") and not os.path.lexists(E/"ADD-INTENT.json")
+- assert REVIEW["visualReviewCompleted"] is True and REVIEW["reviewedBy"]==PLAN["owner"] and REVIEW["securityDialogObserved"] is False
+- review_at=datetime.datetime.fromisoformat(REVIEW["reviewedAtUTC"]).timestamp();assert created<=review_at<=time.time()<active and active-time.time()>=18
+- obsraw=read_raw(E/"IMPORT-OBSERVATION.json",131072);obs=json.loads(obsraw)
+- assert hashlib.sha256(obsraw).hexdigest()==REVIEW["observationSHA256"] and obs["screenshot"]["sha256"]==REVIEW["reviewedImageSHA256"]
+- assert obs["window"]==REVIEW["window"] and obs["name"]==PLAN["name"] and obs["signedSHA256"]==PLAN["signedSHA256"]
+- b=read_raw(obs["screenshot"]["path"],PLAN["ownMaxNewDiskBytes"]);assert hashlib.sha256(b).hexdigest()==REVIEW["reviewedImageSHA256"] and obs["screenshot"]["path"]==str(E/"BEFORE-ADD.png")
+- priorraw=read_raw(E/"OBSERVE-PROVIDER-CLOSURE.json",65536);prior=json.loads(priorraw)
+- assert hashlib.sha256(priorraw).hexdigest()==REVIEW["observeClosureSHA256"] and prior["outcome"]=="FULL_RECORDED_CHILD_RETURN" and prior["payloadOutcome"]=="PREVIEW_READY_FOR_REVIEW"
+- assert prior["workerNaturalExit"]==prior["independentPhysicalNaturalExit"]==0 and prior["withinOriginalWholeDeadline"] is True
+- assert len(prior["observations"])==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in prior["observations"])
+- providerraw=REVIEW["observeProviderRaw"].encode();assert len(providerraw)<=65536 and hashlib.sha256(providerraw).hexdigest()==REVIEW["observeProviderSHA256"]
+- pv=json.loads(providerraw);job=pv["job"]
+- assert pv["ok"] is True and job["id"]==REVIEW["observeProviderJobID"] and job["status"]=="succeeded" and job["exit_code"]==0 and job["error"] is None and job["output_truncated"] is False
+- assert created<=datetime.datetime.fromisoformat(job["started_at"]).timestamp()<=datetime.datetime.fromisoformat(job["finished_at"]).timestamp()<=review_at
+- terminal=json.loads(job["output"].splitlines()[-1])
+- assert terminal["phase"]=="DIRECT_PROVIDER_TERMINAL" and terminal["mode"]=="observe" and terminal["status"]=="PASS"
+- assert terminal["physicalSHA256"]==REVIEW["observeClosureSHA256"] and terminal["preview"]["screenshot"]["sha256"]==REVIEW["reviewedImageSHA256"]
+- save("OBSERVE-PROVIDER.raw.json",providerraw)
+- persist("VISUAL-REVIEW.json",{k:v for k,v in REVIEW.items() if k!="observeProviderRaw"})
+-assert isinstance(ACTUAL_SOURCE,bytes) and len(ACTUAL_SOURCE)<PLAN["maximumBoundSourceBytes"]
+-save(MODE.upper()+"-DIRECT-SUPERVISOR.actual.py",ACTUAL_SOURCE)
+-persist(MODE.upper()+"-PROVIDER-ENTRY.json",{"atUTC":now(),"mode":MODE,"identity":provider,"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"],"operationDeadlineUTC":ad["operationDeadlineUTC"],"admissionSHA256":sha(Q/"ADMISSION.actual.json"),"capacity":capacity})
+-command=["/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","/usr/bin/python3",str(Q/"IMPORT.template.py"),MODE]
+-if MODE=="add":command.append(REVIEW["reviewedImageSHA256"])
+-transport={"schema":"NotebookP69ImportTransport.v1","mode":MODE,"atUTC":now(),"outcome":"FAILED_OR_UNKNOWN","automaticRetry":False,"automaticSuccessor":False}
++assert set(PAYLOAD)==set(PLAN["transportPayloads"])
++for name,row in PAYLOAD.items():
++    assert Path(name).name==name
++    b=base64.b64decode(row["base64"],validate=True)
++    assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==PLAN["controls"][name]
++    decoded[name]=b
++for name,row in PLAN["retainedControls"].items():
++    b=read_raw(row["path"],65536)
++    assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]==PLAN["controls"][name]
++    decoded[name]=b
++assert set(decoded)==set(PLAN["controls"])
++# The completed account getter supplies only this explicit ID; permission is checked afresh before exec.
++previous={}
++for name,row in PLAN["accountReceipts"].items():
++    b=read_raw(row["path"],65536);assert hashlib.sha256(b).hexdigest()==row["sha256"];previous[name]=json.loads(b)
++pp=json.loads(decoded["ACCOUNT-PROVIDER.raw.json"]);pj=pp["job"]
++assert pp["ok"] is True and pj["id"]==PLAN["accountProviderJobID"] and pj["status"]=="succeeded" and pj["exit_code"]==0 and pj["error"] is None and pj["output_truncated"] is False
++pr=previous["result"];pf=previous["physical"];pa=previous["aggregate"];nr=pr["nativeResult"]
++assert pr["outcome"]=="QUALIFIED_DEFAULT_ACCOUNT_ID" and pr["defaultAccountIDReadCompleted"] is True and pr["producerInputsUnchanged"] is True and pr["notesWrites"]==0
++assert pr["defaultAccountID"]==nr["defaultAccountID"]==PLAN["explicitAccountID"] and pr["notesReadCommandAttempts"]==nr["notesReadCommandAttempts"]==1
++assert nr["defaultAccountIDReadCompleted"] is True and nr["rawOSStatus"]==0 and nr["permissionGrantedAtCheck"] is True and nr["permissionCheckReturned"] is True and nr["askUserIfNeeded"] is False
++assert nr["beforeRead"]==nr["afterRead"]==nr["before"]==nr["after"] and nr["before"]["count"]==1 and nr["before"]["instance"]==PLAN["expectedTarget"]
++assert pf["outcome"]=="FULL_PHYSICAL_RETURN" and pf["resultSHA256"]==PLAN["accountReceipts"]["result"]["sha256"] and pf["sourceAndProducerInputsUnchanged"] is True and pf["ledgerReadOnlyLockFree"] is True
++assert pf["defaultAccountIDReadCompletedFromCaller"] is True and pf["defaultAccountID"]==PLAN["explicitAccountID"]
++assert pf["callerContract"]["prefix"]==PLAN["callerContract"]["prefix"] and pf["callerContract"]["pythonPath"]==PLAN["callerContract"]["pythonPath"] and pf["callerContract"]["osascriptPath"]==PLAN["callerContract"]["osascriptPath"]
++assert len(pf["samples"])==2 and all(not x["remaining"] for x in pf["samples"])
++assert pa["outcome"]=="FULL_RECORDED_CHILD_RETURN" and pa["remote"]["externalReadNaturalExit"]==0 and pa["remote"]["receipt"]["sha256"]==PLAN["accountReceipts"]["physical"]["sha256"]
++assert len(pa["directKnownChildObservations"])==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in pa["directKnownChildObservations"])
++pt=json.loads(pj["output"].splitlines()[-1])
++assert pt["status"]=="COMPLETED_DEFAULT_ACCOUNT_READ" and pt["defaultAccountIDReadCompleted"] is True and pt["defaultAccountID"]==PLAN["explicitAccountID"] and pt["physicalSHA256"]==PLAN["accountReceipts"]["aggregate"]["sha256"] and pt["workerResultSHA256"]==PLAN["accountReceipts"]["result"]["sha256"] and pt["macPhysicalSHA256"]==PLAN["accountReceipts"]["physical"]["sha256"]
++assert datetime.datetime.fromisoformat(pj["finished_at"])<datetime.datetime.fromisoformat(pf["absoluteDeadlineUTC"])
++# Preserve the failed canonical attempt and its real physical/provider return.
++failed={}
++for name,row in PLAN["priorWriteReceipts"].items():
++    b=read_raw(row["path"],65536);assert hashlib.sha256(b).hexdigest()==row["sha256"];failed[name]=json.loads(b)
++wp=json.loads(decoded["PRIOR-WRITE-PROVIDER.raw.json"]);wj=wp["job"]
++assert wp["ok"] is True and wj["id"]==PLAN["priorWriteProviderJobID"] and wj["status"]=="succeeded" and wj["exit_code"]==0 and wj["error"] is None and wj["output_truncated"] is False
++wr=failed["result"];wf=failed["physical"];wa=failed["aggregate"]
++assert wr["outcome"]=="UNCERTAIN_DO_NOT_RETRY_WRITE" and wr["noteCreationObserved"] is False and wr["originalNoteResult"] is None
++assert wr["invocation"]==PLAN["priorWriteInvocation"] and wr["explicitAccountID"]==PLAN["explicitAccountID"] and wr["canonicalJournal"]==str(J)
++assert wr["entryDirectChildExitCode"]==1 and wr["entryWasStopped"] is False and wr["nativeWriteDispatchAttempts"]==1 and wr["errors"]==[]
++assert wr["sourceInputsUnchanged"] is True and wr["protectedSnapshotUnchanged"] is True
++assert wf["outcome"]=="FULL_PHYSICAL_RETURN" and wf["resultSHA256"]==PLAN["priorWriteReceipts"]["result"]["sha256"] and wf["noteCreationObservedFromBoundEvidence"] is False
++assert wf["sourceAndProducerInputsUnchanged"] is True and wf["protectedRetentionVerified"] is True and wf["ledgerReadOnlyLockFree"] is True and wf["originalNativePIDNotRecorded"] is True
++assert len(wf["samples"])==2 and all(not x["remaining"] for x in wf["samples"])
++assert wa["outcome"]=="FULL_RECORDED_CHILD_RETURN" and wa["remote"]["externalReadNaturalExit"]==0 and wa["remote"]["receipt"]["sha256"]==PLAN["priorWriteReceipts"]["physical"]["sha256"]
++assert len(wa["directKnownChildObservations"])==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in wa["directKnownChildObservations"])
++wt=json.loads(wj["output"].splitlines()[-1])
++assert wt["status"]=="COMPLETED_WITHOUT_ACCEPTED_F_RICH_NOTE" and wt["noteCreationObserved"] is False and wt["physicalSHA256"]==PLAN["priorWriteReceipts"]["aggregate"]["sha256"] and wt["workerResultSHA256"]==PLAN["priorWriteReceipts"]["result"]["sha256"] and wt["macPhysicalSHA256"]==PLAN["priorWriteReceipts"]["physical"]["sha256"]
++assert datetime.datetime.fromisoformat(wj["finished_at"])<datetime.datetime.fromisoformat(wr["absoluteDeadlineUTC"])
++assert wr["parentJournalPreserved"] is True and wr["folderID"]==PLAN["folderID"] and wr["richInputSHA256"]==PLAN["noteFixture"]["sha256"] and wr["richInputBytes"]==966
++assert {v["tag"]:{"bytes":v["bytes"],"sha256":v["sha256"]} for v in wr["evidence"] if v["path"].startswith(str(J)+"/")}==PLAN["failedNoteFiles"]
++assert all(PLAN["priorJournalFiles"][name]==row for name,row in PLAN["failedNoteFiles"].items()) and len(PLAN["priorJournalFiles"])==18
++original=read_raw(I/"native-notes.applescript",65536)
++assert original.count(b"repeat with offset from 1 to expectedCount")==1 and original.count(b"item (8 + offset) of argv")==1
++corrected=original.replace(b"repeat with offset from 1 to expectedCount",b"repeat with attachmentIndex from 1 to expectedCount").replace(b"item (8 + offset) of argv",b"item (8 + attachmentIndex) of argv")
++assert hashlib.sha256(corrected).hexdigest()==PLAN["correctedNativeSHA256"] and read_raw(PLAN["correctedNativePath"],65536)==corrected
++assert hashlib.sha256(read_raw(PLAN["correctiveProducerPath"],65536)).hexdigest()==PLAN["correctiveProducerSHA256"]
++for row in PLAN["preservedOperationPlans"]:
++    assert hashlib.sha256(read_raw(row["path"],65536)).hexdigest()==row["sha256"]
++nativeRaw=read_raw(PLAN["nativeCreateCall"]["path"],65536)
++assert len(nativeRaw)==PLAN["nativeCreateCall"]["bytes"] and hashlib.sha256(nativeRaw).hexdigest()==PLAN["nativeCreateCall"]["sha256"]
++nc=json.loads(nativeRaw)
++assert nc["scopeUUID"]==PLAN["scopeUUID"] and nc["mode"]=="create-note" and nc["exit"]==0 and nc["stderr"]==""
++assert nc["stdout"]==PLAN["candidateNoteID"]+"\t"+PLAN["noteFixture"]["title"]+"\t1\n"
++intentRaw=read_raw(PLAN["nativeCreateCallIntent"]["path"],65536)
++assert len(intentRaw)==PLAN["nativeCreateCallIntent"]["bytes"] and hashlib.sha256(intentRaw).hexdigest()==PLAN["nativeCreateCallIntent"]["sha256"]
++ni=json.loads(intentRaw)
++assert ni["write"] is True and ni["mode"]=="create-note" and ni["scopeUUID"]==PLAN["scopeUUID"]
++assert ni["argv"]==["/usr/bin/osascript",PLAN["correctedNativePath"],"create-note",PLAN["explicitAccountID"],PLAN["folderName"],PLAN["folderID"],PLAN["noteFixture"]["title"],str(I/PLAN["noteFixture"]["inputPath"])]
++folderRaw=read_raw(J/"folder-main-RESULT.json",65536)
++assert hashlib.sha256(folderRaw).hexdigest()==PLAN["parentFolderCanonicalSHA256"] and json.loads(folderRaw)["value"]==PLAN["parentFolderValue"]
++pre=PLAN["callerContract"]["prefix"]
++assert pre==["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-u","m1"]
++assert md(pre+["/bin/launchctl","managername"]).strip()=="Aqua"
++pressure=int(md(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"]))
++total=int(md(["/usr/sbin/sysctl","-n","hw.memsize"]))
++report=md(["/usr/bin/memory_pressure","-Q"]);match=re.search(r"free percentage:\s*(\d+)%",report);assert match
++available=total*int(match.group(1))//100;free=shutil.disk_usage("/System/Volumes/Data").free
++needDisk=PLAN["osDiskBytes"]+ad["peerAdditionalBudgetBytes"]+PLAN["ownNEWBytes"];needRAM=PLAN["osRAMBytes"]+ad["peerAdditionalRAMBytes"]+PLAN["ownRAMBytes"]
++assert pressure==1 and free>=needDisk and available>=needRAM,{"free":free,"needDisk":needDisk,"freeRAM":available,"needRAM":needRAM,"pressure":pressure}
++rows=[]
++for line in md(["/bin/ps","-axo","pid=,ppid=,pgid=,rss=,comm="]).splitlines():
++    x=line.strip().split(None,4)
++    if len(x)==5 and any(k in x[4].lower() for k in ["xcodebuild","swift-frontend","xcbuildservice","xctest","notebook.app","clang","mac-storage"]):rows.append(x)
++assert not rows,{"unexpectedProducerRows":rows}
++ledgerLock=Path(PLAN["ledgerLock"])
++assert all(not p.is_symlink() for p in (ledgerLock,*ledgerLock.parents))
++lockfd=os.open(ledgerLock,os.O_RDONLY|os.O_NOFOLLOW)
+ try:
+- out=(E/(MODE.upper()+"-STDOUT.log")).open("xb",buffering=0);err=(E/(MODE.upper()+"-STDERR.log")).open("xb",buffering=0);handles.extend((out,err))
+- for handle in handles:os.fchown(handle.fileno(),501,20);os.fchmod(handle.fileno(),0o600)
+- assert remaining(40,work=True)>(18 if MODE=="add" else 1)
+- worker=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(worker)
+- identity=m.process_identity(worker.pid);assert identity and identity["pid"]==identity["pgid"]==worker.pid and identity["ppid"]==os.getpid()
+- persist(MODE.upper()+"-WORKER-LAUNCH.json",{"atUTC":now(),"identity":identity,"argv":command})
+- for pipe in (worker.stdout,worker.stderr):os.set_blocking(pipe.fileno(),False)
+- streams={worker.stdout.fileno():out,worker.stderr.fileno():err};logged=0;next_guard=time.monotonic()
+- while streams or worker.poll() is None:
+-  allowance=remaining(work=True)
+-  if time.monotonic()>=next_guard:
+-   live_guard();monitor();next_guard=time.monotonic()+1
+-  ready,_,_=select.select(list(streams),[],[],min(.1,allowance))
+-  for fileno in ready:
+-   b=os.read(fileno,65536)
+-   if b:
+-    logged+=len(b);assert logged<=PLAN["maximumWorkerLogBytes"] and used()+len(b)<=CAP-RESERVE
+-    streams[fileno].write(b)
+-   else:del streams[fileno]
+- transport.update(outcome="WORKER_TERMINAL",workerNaturalExit=worker.returncode)
+-except BaseException as exc:transport["error"]=type(exc).__name__+": "+str(exc)[:2000]
+-finally:
+- if worker is not None and worker.poll() is None:stopped=True;stop_local(worker)
+- for handle in handles:handle.close()
+- transport.update(atUTC=now(),workerNaturalExit=worker.poll() if worker else None,workerWasStopped=stopped)
+- try:persist(MODE.upper()+"-TRANSPORT-RESULT.json",transport,terminal=True)
+- except BaseException as exc:
+-  transport["persistenceError"]=type(exc).__name__+": "+str(exc)[:1000]
+-  print(json.dumps({"phase":"TRANSPORT_PERSISTENCE_FAILED","mode":MODE,"error":transport["persistenceError"]}),flush=True)
+-# This attempt follows terminal/stop regardless of payload success.
++    fcntl.flock(lockfd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    protectedBefore=snapshot();assert protectedBefore==PLAN["protectedSnapshotExpected"]
++    journalBefore={"path":str(J),"existed":os.path.lexists(J),"files":{}}
++    if os.path.lexists(J):
++        assert J.is_dir() and not J.is_symlink() and J.stat().st_uid==501 and J.stat().st_gid==20
++        names=sorted(p.name for p in J.iterdir());assert len(names)<=64
++        totalPrior=0
++        for name in names:
++            b=read_raw(J/name,65536);totalPrior+=len(b);assert totalPrior<=131072
++            journalBefore["files"][name]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
++    assert journalBefore["existed"] is True and journalBefore["files"]==PLAN["priorJournalFiles"],"Prior canonical intent/error and complete failed journal must remain exact"
++except BaseException:
++    os.close(lockfd);lockfd=None;raise
++assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"]) and active-time.time()>98
++for p in (Q,N):p.mkdir(mode=0o700);os.chown(p,501,20)
++for name,b in decoded.items():save(name,b);os.chmod(Q/name,0o644)
++adraw=(json.dumps(ad,ensure_ascii=False,indent=2)+"\n").encode();adsha=save("ADMISSION.actual.json",adraw)
++save("PLAN.actual.json",(json.dumps(PLAN,ensure_ascii=False,indent=2)+"\n").encode())
++save("STAGE-PROVIDER.raw.json",PROVIDER_RAW)
++persist("PROTECTED-BEFORE.json",protectedBefore)
++persist("JOURNAL-BEFORE.json",journalBefore)
++assert isinstance(ACTUAL_SOURCE,bytes) and len(ACTUAL_SOURCE)<131072
++save("DIRECT-SUPERVISOR.actual.py",ACTUAL_SOURCE)
++pythonDeadline=datetime.datetime.fromtimestamp(active,datetime.timezone.utc).isoformat()
++command=pre+["/usr/bin/python3",str(Q/"reconcile_f_rich_entry.py"),"--fixtures",str(I),"--evidence",str(C),"--deadline-utc",pythonDeadline,"--admission",str(Q/"ADMISSION.actual.json"),"--admission-sha256",adsha]
++persist("DIRECT-ADMISSION.json",{"at":now(),"providerIdentity":provider,"sourceControls":PLAN["controls"],"callerContract":PLAN["callerContract"],"command":command,"admissionSHA256":adsha,"capacity":{"freeBytes":free,"requiredDiskBytes":needDisk,"availableRAMBytes":available,"requiredRAMBytes":needRAM,"pressure":pressure},"stageAuthority":PLAN["stageReceipts"],"accountPredecessor":PLAN["accountReceipts"],"nativePermissionCallAttemptsMax":1,"nativeCallsMax":3,"notesWritesMax":0,"combinedNativeCallsMax":4,"canonicalJournal":str(J),"GCPWrites":False})
++result={"outcome":"FAILED_OR_UNKNOWN","mode":"reconcile-note","fixtureID":"F-RICH","at":now(),"automaticRetry":False,"automaticSuccessor":False,"readOnlyNoteReconciliation":True,"physicalClosureRequired":True}
++p=None;stopped=False;start=time.monotonic()
+ try:
+- assert worker is not None and worker.poll() is not None
+- req={"mode":MODE,"deadlineEpoch":end-2,"workerPID":worker.pid,"workerPGID":worker.pid,"workerNaturalExit":worker.returncode}
+- allowance=end-time.time()-2;assert allowance>3
+- cp=subprocess.Popen(["/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","/usr/bin/python3",str(Q/"PHYSICAL.template.py"),json.dumps(req)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(cp)
+- try:
+-  persist(MODE.upper()+"-PHYSICAL-LAUNCH.json",{"atUTC":now(),"pid":cp.pid,"pgid":cp.pid})
+-  a,b=cp.communicate(timeout=allowance)
+- except BaseException:stop_local(cp);raise
+- assert len(a)<=131072 and len(b)<=32768
+- save(MODE.upper()+"-PHYSICAL-STDERR.log",b)
+- raw=json.loads(a);macsha=save(MODE.upper()+"-PHYSICAL.mac-raw.json",a)
+- mac={"naturalExit":cp.returncode,"sha256":macsha,"record":raw,"pid":cp.pid,"pgid":cp.pid}
+- assert cp.returncode==0 and raw["outcome"]=="FULL_IMPORT_HELPER_RETURN"
+-except BaseException as exc:mac.update(error=type(exc).__name__+": "+str(exc)[:2000])
+-known={p.pid for p in procs}
++    out=(ev/"STDOUT.log").open("xb",buffering=0);err=(ev/"STDERR.log").open("xb",buffering=0);handles.extend((out,err))
++    for f in handles:os.fchown(f.fileno(),501,20);os.fchmod(f.fileno(),0o600)
++    assert remaining(120,work=True)>98
++    p=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(p)
++    identity=m.process_identity(p.pid);assert identity and identity["pid"]==identity["pgid"]==p.pid and identity["ppid"]==os.getpid()
++    persist("CALLER-LAUNCH.json",{"at":now(),"identity":identity,"command":command})
++    print(json.dumps({"phase":"NOTE_RECONCILE_CALLER_ENTRY","at":now(),"identity":identity,"readOnlyNoteReconciliation":True}),flush=True)
++    for pipe in (p.stdout,p.stderr):os.set_blocking(pipe.fileno(),False)
++    streams={p.stdout.fileno():out,p.stderr.fileno():err}
++    while streams or p.poll() is None:
++        allowance=remaining(work=True)
++        assert shutil.disk_usage("/System/Volumes/Data").free>=PLAN["osDiskBytes"]+ad["peerAdditionalBudgetBytes"]
++        assert allocated()<=PLAN["ownNEWBytes"]
++        rd,_,_=select.select(list(streams),[],[],allowance)
++        for fileno in rd:
++            b=os.read(fileno,65536)
++            if b:
++                assert used()+len(b)<=CAP-RESERVE
++                streams[fileno].write(b)
++            else:del streams[fileno]
++    result.update(outcome="CALLER_TERMINAL",entryDirectChildExitCode=p.returncode,inspectIntentPresent=os.path.lexists(C/"READ-01-INTENT.json"))
++    # Only this separate inspection result is new; the failed canonical journal is immutable.
++except BaseException as exc:result.update(error=type(exc).__name__+": "+str(exc)[:2000],callerOutcomeUncertain=p is not None)
++finally:
++    if p is not None and p.poll() is None:stopped=True;stop_local(p)
++    for f in handles:f.close()
++    try:
++        protectedAfter=snapshot();assert protectedAfter==protectedBefore
++        persist("PROTECTED-AFTER.json",protectedAfter)
++        journalAfter={"path":str(J),"existed":os.path.lexists(J),"files":{}}
++        assert J.is_dir() and not J.is_symlink()
++        names=sorted(p.name for p in J.iterdir());assert names==sorted(PLAN["priorJournalFiles"])
++        for name in names:
++            b=read_raw(J/name,65536);journalAfter["files"][name]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
++        assert journalAfter==journalBefore
++        persist("JOURNAL-AFTER.json",journalAfter)
++    except BaseException as exc:result["protectedPreservationError"]=type(exc).__name__+": "+str(exc)[:2000]
++    finally:
++        if lockfd is not None:os.close(lockfd);lockfd=None
++    result.update(at=now(),elapsedSeconds=time.monotonic()-start,entryDirectChildExitCode=p.poll() if p is not None else None,entryWasStopped=stopped)
++    try:persist("TRANSPORT-RESULT.json",result,terminal=True)
++    except BaseException as exc:
++        result["transportPersistenceError"]=type(exc).__name__+": "+str(exc)[:2000]
++        print(json.dumps({"phase":"TRANSPORT_PERSISTENCE_FAILED","error":result["transportPersistenceError"]}),flush=True)
++# A transport failure never skips the independent physical attempt.
+ try:
+- for index in range(2):
+-  rows=census(work=False)
+-  remaining_rows=[{"pid":x["pid"],"pgid":x["pgid"]} for x in rows if x["pid"] in known or x["pgid"] in known]
+-  samples.append({"atUTC":now(),"available":True,"remainingRecordedOwnedRows":remaining_rows})
+-  if index==0:assert remaining(1)>.5;time.sleep(.5)
+-except BaseException as exc:samples.append({"atUTC":now(),"available":False,"error":type(exc).__name__+": "+str(exc)[:2000]})
+-full=mac.get("naturalExit")==0 and mac.get("record",{}).get("outcome")=="FULL_IMPORT_HELPER_RETURN" and "error" not in mac and len(samples)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in samples) and time.time()<end
+-operation={}
+-try:operation=json.loads(read_raw(E/(MODE.upper()+"-RESULT.json"),131072))
+-except BaseException as exc:transport["workerResultError"]=type(exc).__name__+": "+str(exc)[:1000]
+-closure={"schema":"NotebookP69ImportProviderClosure.v1","atUTC":now(),"mode":MODE,"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","workerNaturalExit":worker.returncode if worker else None,"workerWasStopped":stopped,"independentPhysicalNaturalExit":mac.get("naturalExit"),"macPhysicalSHA256":mac.get("sha256"),"payloadOutcome":operation.get("outcome"),"observations":samples,"withinOriginalWholeDeadline":time.time()<end,"providerIdentity":provider,"providerNaturalTerminalRequired":True}
++    assert p is not None and p.poll() is not None
++    request={"mode":"reconcile-note","fixtureID":"F-RICH","deadlineEpoch":end-2,"entryPID":p.pid,"entryPGID":p.pid,"entryTerminalObserved":True,"entryDirectChildExitCode":p.returncode,"entryWasStopped":stopped,"admissionSHA256":adsha}
++    physical=decoded["NOTE-RECONCILE-PHYSICAL.template.py"].decode()
++    replacements={"REQUEST=ROOT_FILL_PHYSICAL_REQUEST":"REQUEST="+repr(request),"PLAN=ROOT_FILL_NOTE_RECONCILE_PLAN":"PLAN="+repr(PLAN)}
++    for key,value in replacements.items():
++        assert physical.splitlines().count(key)==1;physical=physical.replace("\n"+key+"\n","\n"+value+"\n")
++    allowance=end-time.time()-2;assert allowance>6
++    cp=subprocess.Popen(ownedargv(physical),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(cp)
++    try:
++        persist("PHYSICAL-LAUNCH.json",{"at":now(),"pid":cp.pid,"pgid":cp.pid})
++        a,b=cp.communicate(timeout=allowance)
++    except BaseException:stop_local(cp);raise
++    assert len(a)<=256*1024 and len(b)<=128*1024
++    save("PHYSICAL-STDERR.log",b);j=json.loads(a);assert j["phase"]=="PHYSICAL_TERMINAL"
++    rawp=base64.b64decode(j.pop("rawPhysicalBase64"),validate=True);rawr=base64.b64decode(j.pop("rawResultBase64"),validate=True)
++    assert hashlib.sha256(rawp).hexdigest()==j["sha256"] and hashlib.sha256(rawr).hexdigest()==j["resultSHA256"]
++    evidence=j.pop("rawEvidenceBase64")
++    assert isinstance(evidence,dict) and sum(len(base64.b64decode(v,validate=True)) for v in evidence.values())<=98304
++    for name,value in evidence.items():
++        assert re.fullmatch("[A-Za-z0-9_.-]+",name)
++        save("CUSTODY-"+name,base64.b64decode(value,validate=True))
++    save("PHYSICAL-CLOSURE.mac-raw.json",rawp);save("RESULT.mac-raw.json",rawr)
++    mac_closure={"externalReadPID":cp.pid,"externalReadPGID":cp.pid,"externalReadNaturalExit":cp.returncode,"receipt":j}
++    assert cp.returncode==0 and j["outcome"]=="FULL_PHYSICAL_RETURN"
++except BaseException as exc:mac_closure.update(outcome="HANDOFF_REQUIRED",error=type(exc).__name__+": "+str(exc)[:2000])
++known={x.pid for x in procs}
+ try:
+- final_bytes=allocated(final=True);assert final_bytes<=PLAN["ownMaxNewDiskBytes"]
+- closure["combinedAllocatedBytesBeforeFinalReceipt"]=final_bytes
+- closure_sha=persist(MODE.upper()+"-PROVIDER-CLOSURE.json",closure,physical=True)
+- assert allocated(final=True)<=PLAN["ownMaxNewDiskBytes"]
++    for iteration in range(2):
++        q=md(["/bin/ps","-axo","pid=,ppid=,pgid=,comm="],t=remaining(1),work=False)
++        rows=[]
++        for line in q.splitlines():
++            f=line.split(None,3)
++            if len(f)==4 and (int(f[0]) in known or int(f[2]) in known):rows.append(line.strip())
++        local.append({"at":now(),"available":True,"remainingRecordedOwnedRows":rows})
++        if iteration==0:assert remaining(1)>.5;time.sleep(.5)
++except BaseException as exc:local.append({"at":now(),"available":False,"error":type(exc).__name__+": "+str(exc)[:2000]})
++full=mac_closure.get("externalReadNaturalExit")==0 and mac_closure.get("outcome")!="HANDOFF_REQUIRED" and "error" not in mac_closure and mac_closure.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" and len(local)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local) and time.time()<=end
++physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","mode":"reconcile-note","fixtureID":"F-RICH","remote":mac_closure,"directKnownChildObservations":local,"providerIdentity":provider,"directProviderNaturalTerminalRequired":True,"withinOriginalWholeDeadline":time.time()<=end,"automaticSuccessor":False,"retainedBytesNotFreed":True}
++try:physical_sha=persist("PHYSICAL-CLOSURE.json",physical,physical=True)
+ except BaseException as exc:
+- full=False;closure_sha=None
+- print(json.dumps({"phase":"PHYSICAL_PERSISTENCE_FAILED","mode":MODE,"error":type(exc).__name__+": "+str(exc)[:1000],"closure":closure}),flush=True)
+-qualified=full and not stopped and worker is not None and worker.returncode==0 and operation.get("protectedPreservationVerified") is True and "error" not in transport and "persistenceError" not in transport and "workerResultError" not in transport and operation.get("outcome") in ("PREVIEW_READY_FOR_REVIEW","IMPORTED_EXACT_NAME_AND_ACTION_COUNT")
+-summary={"phase":"DIRECT_PROVIDER_TERMINAL","atUTC":now(),"mode":MODE,"status":"PASS" if qualified else ("FULL_WITHOUT_PAYLOAD_ACCEPTANCE" if full else "HANDOFF_REQUIRED"),"physicalSHA256":closure_sha,"macPhysicalSHA256":mac.get("sha256"),"workerResultSHA256":sha(E/(MODE.upper()+"-RESULT.json")) if (E/(MODE.upper()+"-RESULT.json")).is_file() else None,"payloadOutcome":operation.get("outcome"),"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"],"operationDeadlineUTC":ad["operationDeadlineUTC"],"evidenceRoot":str(E),"noWorkflowRun":True,"NotesCalls":0,"NotebookActions":0,"automaticRetry":False,"automaticSuccessor":False,"providerNaturalTerminalRequired":True}
+-if qualified and MODE=="observe":
+- preview=operation["preview"];summary["preview"]={"window":preview["window"],"screenshot":preview["screenshot"],"name":preview["name"],"observationSHA256":sha(E/"IMPORT-OBSERVATION.json")}
+-if qualified and MODE=="add":summary["nativeShortcut"]=operation["nativeShortcut"]
+-print(json.dumps(summary,ensure_ascii=False),flush=True)
+-sys.exit(0 if full else 1)
++    physical_sha=None;full=False
++    print(json.dumps({"phase":"PHYSICAL_PERSISTENCE_FAILED","error":type(exc).__name__+": "+str(exc)[:2000],"record":physical}),flush=True)
++operation=json.loads((ev/"RESULT.mac-raw.json").read_bytes()) if (ev/"RESULT.mac-raw.json").is_file() else {}
++completed=full and p is not None and p.poll() is not None and "transportPersistenceError" not in result
++qualified=completed and not stopped and p.returncode==0 and operation.get("inspectionQualified") is True
++print(json.dumps({"phase":"DIRECT_PROVIDER_TERMINAL","at":now(),"providerIdentity":provider,"status":"COMPLETED_NOTE_RECONCILIATION" if qualified else ("COMPLETED_WITHOUT_QUALIFIED_INSPECTION" if completed else "FAILED_OR_HANDOFF_REQUIRED"),"inspectionQualified":qualified,"inspectionOutcome":operation.get("outcome"),"candidateNoteID":PLAN["candidateNoteID"],"observedNoteID":operation.get("observedNoteID") if qualified else None,"folderID":PLAN["folderID"],"attachmentCount":operation.get("attachmentCount") if qualified else None,"bodySHA256":operation.get("bodySHA256") if qualified else None,"plaintextSHA256":operation.get("plaintextSHA256") if qualified else None,"canonicalSuccessAdopted":False,"explicitAccountID":PLAN["explicitAccountID"],"canonicalJournal":str(J),"priorIntentDisposition":"RETAINED_NO_RETRY_AUTHORITY","nativeReadCommandAttempts":operation.get("nativeReadCommandAttempts"),"notesLowLevelAppleEventCount":None,"notesWrites":0,"producerInvoked":False,"callerContract":PLAN["callerContract"],"physical":physical,"physicalSHA256":physical_sha,"evidence":str(ev),"workerResultPath":str(ev/"RESULT.mac-raw.json") if (ev/"RESULT.mac-raw.json").is_file() else None,"workerResultSHA256":sha(ev/"RESULT.mac-raw.json") if (ev/"RESULT.mac-raw.json").is_file() else None,"macPhysicalPath":str(ev/"PHYSICAL-CLOSURE.mac-raw.json") if (ev/"PHYSICAL-CLOSURE.mac-raw.json").is_file() else None,"macPhysicalSHA256":sha(ev/"PHYSICAL-CLOSURE.mac-raw.json") if (ev/"PHYSICAL-CLOSURE.mac-raw.json").is_file() else None,"GCPWrites":False,"automaticRetry":False,"noAutomaticSuccessor":True}),flush=True)
++sys.exit(0 if completed else 1)

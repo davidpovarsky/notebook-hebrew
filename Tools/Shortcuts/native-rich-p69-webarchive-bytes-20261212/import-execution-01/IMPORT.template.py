@@ -15,6 +15,7 @@ auth=json.loads((Q/"ADMISSION.actual.json").read_text())
 assert auth["rootAllocationConfirmed"] is True and auth["owner"]==PLAN["owner"] and auth["phase"]==PHASE and auth["exclusiveNativeGUI"] is True
 assert auth["planSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
 assert auth["rootAdmissionReference"] and auth["peerJoinReference"]
+assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==PLAN["operatorSHA256"]
 deadline=datetime.datetime.fromisoformat(auth["operationDeadlineUTC"])
 whole_deadline=datetime.datetime.fromisoformat(auth["absoluteDeadlineUTC"])
 assert (whole_deadline-datetime.datetime.fromisoformat(auth["createdAtUTC"])).total_seconds()==60 and (whole_deadline-deadline).total_seconds()==20

@@ -1,0 +1,94 @@
+function hash256(str) {
+ const u=[];
+ for(const ch of str){const c=ch.codePointAt(0);if(c<128)u.push(c);else if(c<2048)u.push(192|(c>>6),128|(c&63));else if(c<65536)u.push(224|(c>>12),128|((c>>6)&63),128|(c&63));else u.push(240|(c>>18),128|((c>>12)&63),128|((c>>6)&63),128|(c&63));}
+ const n=u.length,bit=n*8;u.push(128);while(u.length%64!==56)u.push(0);for(let i=7;i>=0;i--)u.push(i<4?(bit>>>((i%4)*8))&255:0);
+ const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],r=(x,n)=>(x>>>n)|(x<<(32-n));
+ for(let o=0;o<u.length;o+=64){const w=[];for(let i=0;i<16;i++)w[i]=((u[o+i*4]<<24)|(u[o+i*4+1]<<16)|(u[o+i*4+2]<<8)|u[o+i*4+3])>>>0;for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}let[a,b,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const S1=r(e,6)^r(e,11)^r(e,25),ch=(e&f)^((~e)&g),t1=(h+S1+ch+K[i]+w[i])>>>0,S0=r(a,2)^r(a,13)^r(a,22),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}[a,b,c,d,e,f,g,h].forEach((x,i)=>H[i]=(H[i]+x)>>>0);}
+ return H.map(x=>x.toString(16).padStart(8,"0")).join("");
+}
+function utf8Bytes(s) {
+ const u=[];
+ for(const ch of s){const c=ch.codePointAt(0);if(c<128)u.push(c);else if(c<2048)u.push(192|(c>>6),128|(c&63));else if(c<65536)u.push(224|(c>>12),128|((c>>6)&63),128|(c&63));else u.push(240|(c>>18),128|((c>>12)&63),128|((c>>6)&63),128|(c&63));}
+ return u;
+}
+function utf8Base64(s) {
+ const bytes=utf8Bytes(s),t="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";let out="";
+ for(let i=0;i<bytes.length;i+=3){const a=bytes[i],b=i+1<bytes.length?bytes[i+1]:0,c=i+2<bytes.length?bytes[i+2]:0,n=(a<<16)|(b<<8)|c;out+=t[(n>>>18)&63]+t[(n>>>12)&63]+(i+1<bytes.length?t[(n>>>6)&63]:"=")+(i+2<bytes.length?t[n&63]:"=");}
+ return out;
+}
+function canonical(x) {
+ if(Array.isArray(x))return x.map(canonical);
+ if(x!==null&&typeof x==="object")return Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]));
+ return x;
+}
+
+function bindP69Import(files,freshAdmission,mode,review=null) {
+ const fixed={
+  "IMPORT.template.py": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3",
+  "PHYSICAL.template.py": "da1dd57f222f40d7ca73b462f46caad6c6853a7a27143c51a5581e2473067ef1",
+  "NATIVE-AX-ORIGINAL.py": "291745fe18050ab5b00b12f39c467448e09077e8c129246c08a8a8f86b970e89",
+  "EXACT-FILE-SIGNING.json": "b5c14ea6353a9bb1cb9dc4e7b2c403863756899d6ffeca2ff03937e3e42457df",
+  "SIGNED.base64.json": "c5871613144a4c0742c2b4be2d3955fd16206511954d6847fb80bf0d0c58987e",
+  "DIRECT-SUPERVISOR.template.py": "5ea27c199a78af6096d3aa96207f501f28fb24017b3cc1075ea5472bd1bba542",
+  "PLAN.import.json": "2118bec6c53bf773a43c87ad213d0b4f25a0444b5ebe1ee3800301f06d3ff5c7"
+};
+ for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Reviewed source/input mismatch "+name);
+ const plan=JSON.parse(files["PLAN.import.json"]);
+ if(plan.runtimeAdmission!==false||plan.runtimeAuthority!==null||!["observe","add"].includes(mode))throw Error("Source-only plan and exact import mode required");
+ const ad=JSON.parse(JSON.stringify(freshAdmission));
+ if(ad.rootAllocationConfirmed!==true||ad.owner!==plan.owner||ad.phase!==plan.phase||ad.exclusiveNativeGUI!==true||ad.directProvider!==true||ad.GCPWrites!==false)throw Error("Fresh Root import authority required");
+ for(const key of ["rootAdmissionReference","sourceReviewReference","peerJoinReference"])if(typeof ad[key]!=="string"||!ad[key].trim())throw Error("Missing "+key);
+ if(ad.automaticRetry!==false||ad.automaticSuccessor!==false||ad.maximumOpen!==1||ad.maximumAddShortcut!==1)throw Error("One Open and one reviewed Add only");
+ for(const key of ["maximumWorkflowRun","NotesCalls","NotebookActions","maximumCopy","maximumView"])if(ad[key]!==0)throw Error("Forbidden action "+key);
+ if(ad.planSHA256!==hash256(JSON.stringify(canonical(plan)))||ad.signedSHA256!==plan.signedSHA256||ad.name!==plan.name||ad.actionCount!==41)throw Error("Exact plan/signed/name/41 binding");
+ if(JSON.stringify(canonical(ad.callerContract))!==JSON.stringify(canonical(plan.callerContract)))throw Error("Original caller contract");
+ if(!Array.isArray(ad.peerScopes))throw Error("Actual peer declaration required");
+ for(const key of ["peerFutureNewDiskBytes","peerFutureRAMBytes"])if(!Number.isSafeInteger(ad[key])||ad[key]<536870912)throw Error("Original ordinary plus actual peer budgets required");
+ for(const key of ["createdAtUTC","startByUTC","operationDeadlineUTC","absoluteDeadlineUTC"])if(typeof ad[key]!=="string"||!ad[key].endsWith("+00:00")||!Number.isFinite(Date.parse(ad[key])))throw Error("Explicit UTC required");
+ if(Date.parse(ad.absoluteDeadlineUTC)-Date.parse(ad.createdAtUTC)!==60000||Date.parse(ad.operationDeadlineUTC)-Date.parse(ad.createdAtUTC)!==40000||Date.parse(ad.startByUTC)-Date.parse(ad.createdAtUTC)!==10000)throw Error("One shared original60s with40/20, no reset");
+ if(mode==="observe"&&review!==null)throw Error("No pre-authorized image");
+ if(mode==="add"){
+  if(!review||review.visualReviewCompleted!==true||review.reviewedBy!==plan.owner||review.securityDialogObserved!==false)throw Error("Actual Apple visual review required");
+  for(const key of ["observationSHA256","reviewedImageSHA256","observeClosureSHA256","observeProviderSHA256"])if(!/^[0-9a-f]{64}$/.test(review[key]))throw Error("Actual observation custody "+key);
+  if(typeof review.observeProviderRaw!=="string"||utf8Bytes(review.observeProviderRaw).length>65536||hash256(review.observeProviderRaw)!==review.observeProviderSHA256)throw Error("Exact natural observe provider required");
+  if(!review.window||!Number.isInteger(review.window.pid)||!Number.isInteger(review.window.number)||!review.window.bounds)throw Error("Actual preview window required");
+  if(typeof review.reviewedAtUTC!=="string"||!review.reviewedAtUTC.endsWith("+00:00")||!(Date.parse(review.reviewedAtUTC)>=Date.parse(ad.createdAtUTC)&&Date.parse(review.reviewedAtUTC)<Date.parse(ad.operationDeadlineUTC)))throw Error("Review inside shared window");
+  const pv=JSON.parse(review.observeProviderRaw),job=pv.job;
+  if(pv.ok!==true||!job||job.id!==review.observeProviderJobID||job.status!=="succeeded"||job.exit_code!==0||job.error!==null||job.output_truncated!==false)throw Error("Natural successful observe provider required");
+  const lines=job.output.trimEnd().split("\n"),terminal=JSON.parse(lines[lines.length-1]);
+  if(terminal.phase!=="DIRECT_PROVIDER_TERMINAL"||terminal.mode!=="observe"||terminal.status!=="PASS"||terminal.physicalSHA256!==review.observeClosureSHA256||terminal.preview.screenshot.sha256!==review.reviewedImageSHA256||terminal.preview.observationSHA256!==review.observationSHA256||terminal.absoluteDeadlineUTC!==ad.absoluteDeadlineUTC||terminal.operationDeadlineUTC!==ad.operationDeadlineUTC)throw Error("Actual completed preview must match this same admission");
+ }
+ const payload={};
+ if(mode==="observe"){
+  for(const name of ["IMPORT.template.py","PHYSICAL.template.py","NATIVE-AX-ORIGINAL.py","EXACT-FILE-SIGNING.json"]){
+   const raw=files[name],want=plan.stagedFiles[name];
+   if(utf8Bytes(raw).length!==want.bytes||hash256(raw)!==want.sha256)throw Error("Native staged text "+name);
+   payload[name]={bytes:want.bytes,base64:utf8Base64(raw)};
+  }
+  const signed=JSON.parse(files["SIGNED.base64.json"]);
+  if(signed.bytes!==plan.signedBytes||signed.sha256!==plan.signedSHA256||typeof signed.base64!=="string")throw Error("Accepted signed binary custody");
+  payload[plan.signedFilename]={bytes:signed.bytes,base64:signed.base64};
+ }
+ const slots={
+  "PLAN=ROOT_FILL_P69_IMPORT_PLAN":"PLAN=json.loads("+JSON.stringify(JSON.stringify(plan))+")",
+  "AD=ROOT_FILL_P69_IMPORT_ADMISSION":"AD=json.loads("+JSON.stringify(JSON.stringify(ad))+")",
+  "PAYLOAD=ROOT_FILL_P69_IMPORT_PAYLOAD":"PAYLOAD=json.loads("+JSON.stringify(JSON.stringify(payload))+")",
+  "MODE=ROOT_FILL_P69_IMPORT_MODE":"MODE="+JSON.stringify(mode),
+  "REVIEW=ROOT_FILL_P69_IMPORT_REVIEW":"REVIEW=json.loads("+JSON.stringify(JSON.stringify(review))+")"
+ };
+ let source=files["DIRECT-SUPERVISOR.template.py"];
+ for(const [from,to]of Object.entries(slots)){
+  if(source.split("\n").filter(line=>line===from).length!==1)throw Error("Unique full-line binding required");
+  source=source.replace("\n"+from+"\n","\n"+to+"\n");
+ }
+ const bytes=utf8Bytes(source).length,digest=hash256(source);
+ if(bytes>=plan.maximumBoundSourceBytes||source.split("\n").some(line=>/^(PLAN|AD|PAYLOAD|MODE|REVIEW)=ROOT_FILL_/.test(line)))throw Error("Unbound or oversized source");
+ // Literal UTF-8 source avoids a second base64 copy while preserving exact ACTUAL_SOURCE custody.
+ const bootstrap="import hashlib\nb="+JSON.stringify(source)+".encode('utf-8')\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook p69 import direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
+ const command="sudo -n /usr/bin/python3 -c '"+bootstrap.replaceAll("'","'\"'\"'")+"'";
+ const counts={sourceBytes:bytes,rootPythonCodeBytes:utf8Bytes(bootstrap).length,shellCommandBytes:utf8Bytes(command).length};
+ if(counts.rootPythonCodeBytes>=plan.maximumIndividualArgumentBytes||counts.shellCommandBytes>=plan.maximumIndividualArgumentBytes)throw Error("Bounded individual Python/shell argument exceeded");
+ const seconds=Math.max(1,Math.min(60,Math.floor((Date.parse(ad.absoluteDeadlineUTC)-Date.now())/1000)));
+ return {command,bootstrap,executionSource:source,executionSHA256:digest,executionBytes:bytes,byteCounts:counts,admission:ad,mode,filesSHA256:fixed,provider:{host_id:plan.hostID,link_id:plan.linkID,background:true,timeout:seconds},GCPFilesystemWrites:false,automaticRetry:false,automaticSuccessor:false};
+}

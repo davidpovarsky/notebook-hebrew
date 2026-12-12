@@ -1,6 +1,6 @@
 --- IMPORT.template.py
 +++ before/RECOVERY-CONTROL-IMPORT.py
-@@ -1,47 +1,55 @@
+@@ -1,48 +1,55 @@
 -"""P69 exact signed import only. Original public-AX/Aqua operations; no Shortcut run."""
 -import pathlib,json,hashlib,datetime,time,os,sys,subprocess,signal,socket,resource,ctypes as C,base64,plistlib,fcntl,re,stat
 -from pathlib import Path
@@ -32,6 +32,7 @@
 -assert auth["rootAllocationConfirmed"] is True and auth["owner"]==PLAN["owner"] and auth["phase"]==PHASE and auth["exclusiveNativeGUI"] is True
 -assert auth["planSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
 -assert auth["rootAdmissionReference"] and auth["peerJoinReference"]
+-assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==PLAN["operatorSHA256"]
 -deadline=datetime.datetime.fromisoformat(auth["operationDeadlineUTC"])
 -whole_deadline=datetime.datetime.fromisoformat(auth["absoluteDeadlineUTC"])
 -assert (whole_deadline-datetime.datetime.fromisoformat(auth["createdAtUTC"])).total_seconds()==60 and (whole_deadline-deadline).total_seconds()==20
@@ -90,7 +91,7 @@
  def call(argv,limit=3):
   global counter
   timeout=min(limit,left()-1);assert timeout>0;counter+=1
-@@ -59,35 +67,34 @@
+@@ -60,35 +67,34 @@
    raise RuntimeError({'ownHelper':p.pid,'timeout':timeout,'exit':p.returncode})
   assert p.returncode==0,{'ownHelper':p.pid,'exit':p.returncode,'stderr':e[:2000]}
   budget();return o
@@ -138,7 +139,7 @@
  def target(ax,w):
   app=ax.application(w['pid']);wins=[]
   for win in ax.array(app,'AXWindows'):
-@@ -96,7 +103,6 @@
+@@ -97,7 +103,6 @@
    except AssertionError:pass
   assert len(wins)==1,{'window':w,'matches':len(wins)}
   return app,wins[0]
@@ -146,7 +147,7 @@
  def scan(ax,node,rows=None,nodes=None,depth=0):
   if rows is None:rows=[];nodes=[]
   assert len(rows)<320 and depth<=12
-@@ -110,14 +116,27 @@
+@@ -111,14 +116,27 @@
    except AssertionError:xs=[]
    for x in xs:scan(ax,x,rows,nodes,depth+1)
   return rows,nodes
@@ -177,7 +178,7 @@
  def exact_window(w):
   state=cg();matches=[v for v in state['windows'] if v['number']==w['number'] and v['pid']==w['pid'] and v['bounds']==w['bounds'] and v['onScreen']]
   assert len(matches)==1 and state['frontmostPID']==w['pid'] and state['qaAppCount']==0
-@@ -126,166 +145,117 @@
+@@ -127,166 +145,117 @@
   blockers=[v for v in state['windows'] if v['onScreen'] and v['name']=='Force Quit Applications' and intersects(v['bounds'],w['bounds'])]
   assert not blockers,{'actualTargetOverlap':blockers}
   return state
