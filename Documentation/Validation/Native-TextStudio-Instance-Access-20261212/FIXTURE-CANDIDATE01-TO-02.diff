@@ -1,0 +1,17 @@
+--- candidate01
++++ candidate02
+@@ -387,10 +387,10 @@
+         XCTAssertEqual(f.editor.text, f.original)
+         XCTAssertTrue(f.editor.embeddedContentBinding?.staged.isEmpty == true)
+         f.editor.textView.delegate = originalDelegate
+-        let applied = try applied(await access.compareAndSwapState(mutation))
+-        XCTAssertEqual(applied.commit.operationID, mutation.operationID)
+-        XCTAssertEqual(applied.snapshot.payload, mutation.replacementPayload)
+-        XCTAssertEqual(f.editor.embeddedContentBinding?.staged[f.initial.reference.instanceID], applied.commit)
++        let actual = try applied(await access.compareAndSwapState(mutation))
++        XCTAssertEqual(actual.commit.operationID, mutation.operationID)
++        XCTAssertEqual(actual.snapshot.payload, mutation.replacementPayload)
++        XCTAssertEqual(f.editor.embeddedContentBinding?.staged[f.initial.reference.instanceID], actual.commit)
+     }
+ 
+     private enum FixtureError: Error { case invalidState, missingOwner, nativeRefusal }

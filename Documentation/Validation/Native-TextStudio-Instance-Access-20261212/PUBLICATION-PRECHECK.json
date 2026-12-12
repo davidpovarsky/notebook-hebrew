@@ -1,0 +1,26 @@
+{
+  "allStagedCheck": {
+    "exitCode": 2,
+    "interpretation": "Only three immutable diff artifacts contain a context-space line. They are preserved byte-for-byte; no source whitespace issue was reported.",
+    "stderr": "",
+    "stdout": "Documentation/Validation/Native-TextStudio-Instance-Access-20261212/FIXTURE-CANDIDATE01-TO-02.diff:16: trailing whitespace.\n+ \nDocumentation/Validation/Native-TextStudio-Instance-Access-20261212/SOURCE-CANDIDATE01.diff:50: trailing whitespace.\n+ \nDocumentation/Validation/Native-TextStudio-Instance-Access-20261212/SOURCE-CANDIDATE02.diff:50: trailing whitespace.\n+ \n"
+  },
+  "runtimeAcceptance": "No parser/compiler/native operation",
+  "schemaVersion": 1,
+  "scope": "Publication whitespace checks only",
+  "sourceCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "Packages/NotebookHanlinMiniApps/Package.swift",
+      "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookTextStudioInstanceAccess.swift",
+      "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookTextStudioInstanceAccessTests.swift"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": ""
+  }
+}

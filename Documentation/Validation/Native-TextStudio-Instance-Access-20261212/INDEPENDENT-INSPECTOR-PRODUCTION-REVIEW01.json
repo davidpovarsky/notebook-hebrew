@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/inspector_ai_recovery",
+  "disposition": "SOURCE_CLEAR",
+  "scope": "Read-only review of the new NotebookTextStudioInstanceAccess production adapter and its Package dependency delta. No new fixture, compiler, test, Mac action or source edit.",
+  "worktree": "/mnt/development/projects/notebook-textstudio-native-access-5d1c1ec6",
+  "sourceBase": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+  "reviewedFiles": [
+    {
+      "path": "/mnt/development/projects/notebook-textstudio-native-access-5d1c1ec6/Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookTextStudioInstanceAccess.swift",
+      "sha256": "08c69b40246e71e0f989e7c5e64358d51006c2ce099108e4b6d548efcb03a3bf",
+      "bytes": 8912
+    },
+    {
+      "path": "/mnt/development/projects/notebook-textstudio-native-access-5d1c1ec6/Packages/NotebookHanlinMiniApps/Package.swift",
+      "sha256": "ac4c9a5ce8e072879348607a98a51e0fb732ab50f655ae0d52783497181f2ac6",
+      "bytes": 7393
+    }
+  ],
+  "producerInputs": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/textstudio-native-adopter-01/candidate/after/Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/TextStudioMiniApp.swift",
+      "sha256": "976ee9850a13ab2d6addacdb51118246493af13941835bd9fe537a7c47ca08d8",
+      "bytes": 9191
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/textstudio-native-adopter-01/candidate/after/Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift",
+      "sha256": "1af1e2bc82dbc4e2f2142099648edfc88fd020cca1d46370bbc9c29789507f87",
+      "bytes": 22232
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/textstudio-native-adopter-01/foundation/after/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "sha256": "efb167a14c62fc07d59b3cd962fd862f7c0ff794255607ae942cf83e924b1c2a",
+      "bytes": 18183
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/textstudio-native-adopter-01/candidate/PAYLOAD-SCHEMA.json",
+      "sha256": "febb802d244c0a427252f9b1d49ae39aa416c9e3eb88fd517fe1019e68b769bc",
+      "bytes": 1327
+    }
+  ],
+  "originalNativeInputs": [
+    {
+      "commit": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent.swift",
+      "sha256": "866a45b40d8ee1c121a40d243bf176bf639d0b3c4264b1f97e201b10f4c888c0",
+      "bytes": 19923
+    },
+    {
+      "commit": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "sha256": "3cc450f1e6e2363b370fdb429b2a32d0e676ba90e894da53527ac312c9eb6a02",
+      "bytes": 44597
+    }
+  ],
+  "originalManifests": [
+    {
+      "commit": "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7",
+      "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+      "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+      "bytes": 812
+    },
+    {
+      "commit": "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7",
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "bytes": 11187
+    }
+  ],
+  "findings": [
+    "The adapter conforms to the actual original HanlinMiniAppInstanceAccess protocol and retains only the issued native access. It constructs no document, provider, runtime, store, task or writer.",
+    "The exact original payload validator and initial-state producer remain the schema authority. Notebook's original textStudioState envelope validation requires the canonical nativeapp.textstudio app ID. Native IDs are taken from the real reference, and duplicate payload bytes remain unchanged.",
+    "Snapshot decoding requires the complete owner encoding to round-trip byte-for-byte, matching document/instance/app identity and the actual SHA256 payload digest. Unknown native reference fields and alternate encodings are rejected; original app payload unknown fields remain under the producer's canonical validation.",
+    "requireSnapshot validates the actual current full native reference and payload. compareAndSwapState deliberately sends the issued expected reference to the original stage writer instead of rejecting the older expected reference before an exact current-operation replay. Original Format.replacing retains revision, parent digest, operation UUID, payload, title and summary checks.",
+    "The original native stage result is captured before fallible encoding. Applied delivery uses the observed content and actual commit without rereading an editor that may have retired or changed in a synchronous callback. Encoding/reconciliation failure returns unresolved and retains the original native result; it is never mislabeled notApplied.",
+    "An applied outcome reports only unconfirmed durability. The adapter performs no recursive flush and emits no native disk/asset ACK. The original Core context separately reports cancellation, retirement or inconsistent delivery without discarding the actual native outcome.",
+    "The single lastNativeResult property is transient diagnostic state, not a new replay journal or authority. Original unresolved outcomes carry no fabricated commit; already-returned original commits are retained when available.",
+    "Export is the original native Markdown fragment plus its original document marker, with no unrelated note text. It does not claim original-file syntax, durable persistence or asset retention.",
+    "The package delta exposes the original Core/contracts/TextStudio products from the same unified SDK, or verifies a common physical nested-package root and uses its original sibling packages. The actual original manifests declare those products and existing dependencies. No alternate module owner or external pin is introduced."
+  ],
+  "limitations": [
+    "Source acceptance is conditional on the exact reviewed M/Core producer contract being composed into the genuine original SDK; this receipt does not authenticate a new published producer commit or installed binary.",
+    "The selected original SDK installation must actually include the newly declared products. Source review is not a package-resolution or whole-application graph acceptance.",
+    "The genuine connected MiniApps/session accessor and root mount/drain integration remain separate product obligations.",
+    "New native fixtures are still authored by Editor and are outside this review. Compiler, native execution, actual save/Undo/reentry and application integration remain NOT_RUN.",
+    "No real application, filesystem save, provider registration, simulator or Mac allocation was performed."
+  ],
+  "native": "NOT_RUN",
+  "compiler": "NOT_RUN",
+  "macActions": 0,
+  "reviewedAtUTC": "2026-12-12T11:17:44.422880+00:00"
+}

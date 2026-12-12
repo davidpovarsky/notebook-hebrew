@@ -1,0 +1,181 @@
+{
+  "baseNotebookCommit": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+  "branch": "fix/notebook-textstudio-native-access-20261212-5d1c1ec6",
+  "cases": [
+    {
+      "method": "testReadPreservesTheFullNativeReferenceAndOpaqueOriginalState",
+      "obligation": "Real activation, full native reference including exact title bytes, genuine payload validation and unknown-field preservation without staging."
+    },
+    {
+      "method": "testCurrentOperationReplayUsesTheOriginalOldReferenceWithoutAnotherEdit",
+      "obligation": "Same old expected plus same current operation returns the original native commit and no second edit; stale new operation or different bytes refuse."
+    },
+    {
+      "method": "testCompleteReferenceIdentityAndExpectedPayloadSubstitutionsDoNotWrite",
+      "obligation": "Unknown reference fields, substituted full reference/title, mismatched expected payload digest, foreign identity and invalid Text Studio state refuse without write."
+    },
+    {
+      "method": "testActualAppliedOutcomeSurvivesSynchronousRetirementAndCancellation",
+      "obligation": "Genuine producer Context retains applied native commit alongside requestCancelled delivery after the actual text-change callback retires/cancels its owner."
+    },
+    {
+      "method": "testOriginalOuterFlushStagesOnceAndHeldSaveRetainsItsUnconfirmedReceipt",
+      "obligation": "Original renderer frontier stages while the outer flush owns its guard; held original writer fails durability without losing receipt, then the released original writer persists once."
+    },
+    {
+      "method": "testAuthoritativeNativeRestoreRevokesOldAccessAndIssuesANewGeneration",
+      "obligation": "Original restore remounts a new native generation; old access cannot write the restored snapshot."
+    },
+    {
+      "method": "testOriginalDuplicateAndInstanceExportKeepOpaqueBytesAndActualNativeIdentity",
+      "obligation": "Original native duplication owns new native IDs while exact v1 state remains opaque; export retains actual source identity and excludes unrelated note text."
+    },
+    {
+      "method": "testActualAppKitEditRefusalAllowsOnlyTheOriginalNativeRetry",
+      "obligation": "Actual AppKit shouldChangeText refusal produces original notApplied/readOnly with no receipt; removing that refusal allows the same native operation."
+    }
+  ],
+  "fixture": {
+    "cleanup": "Own partial-init folder cleanup; retain fixture before mount; cancel/join real task, retire native editor, balance held move, close note/window, await NoteDocument.allWritten, remove only owned successful fixture data using totalFailureCount; preserve failed fixture evidence.",
+    "originalFixture": {
+      "commit": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineNativeStagingTests.swift",
+      "sha256": "01bd40bf4f5fdb3f7d9f633b529b46fd3f9c3c71a24f1d6817be22717da5d015"
+    },
+    "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookTextStudioInstanceAccessTests.swift",
+    "runtimeBoundary": "The test-only presentation exercises the actual native port and genuine producer Context. It does not create a TextStudio provider/session, permission, catalog, runtime, model, credential, or fake native receipt.",
+    "sourceSHA256": "710d68e80e2f7a030421e10ad2ba457ba0e3d63168659d984ead45109d26884a"
+  },
+  "fixtureReview": "Independent eight-case SOURCE_CLEAR reported for90d638; exact final local-name-only successor710d68 seal follows separately.",
+  "nativeAuthority": {
+    "construction": "Only from a genuine NotebookEmbeddedContentAccess issued inside original native activation",
+    "deliveryFailure": "A failed encoding or reconciliation returns unresolved, optionally retaining the encoded genuine commit. lastNativeResult retains the genuine raw native effect as one transient diagnostic observation, not a replay source, durable receipt or authority.",
+    "durability": "The existing outer native flush alone can confirm persistence; this adapter never recursively flushes, writes NoteDocument, or returns confirmed durability.",
+    "expectedSnapshot": "Decode the complete original Codable reference, require canonical original encoding, exact instance identity and digest of expected payload bytes; do not require old expected == current before original CAS/replay",
+    "export": "Original native Markdown fragment plus original document marker, retaining actual IDs and opaque payload; no unrelated note text, asset closure or disk ACK.",
+    "mutation": "Original stage(expected:payload:fallbackSummary:operationID:) owns full-reference CAS, current-operation replay, restore/Undo and binding.staged",
+    "payload": "Original NativeAppTextStudioInstancePayload.initialState/validate; exact opaque v1 bytes retained by duplication",
+    "returnedEffect": "Record actual NotebookEmbeddedContentStagingResult before any delivery encoding. Applied returns original full commit/operation plus unconfirmed durability; no post-application current-state/cancellation read can erase it.",
+    "source": "731a includes the original bound Editor access 3cc450 and explicit Text Studio payload format 866a"
+  },
+  "originalProducer": {
+    "capsule": {
+      "artifactCount": 76,
+      "author": "/root/miniapps_release",
+      "bytes": 1311187,
+      "gitBlob": "67a5d99bff9f36e86c4f7d9d698cdae19216c9bd",
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/textstudio-native-adopter-01/ORIGINAL-TEXTSTUDIO-CANDIDATE01.json",
+      "sha256": "c5c28f238331d573bbe9840ea61af54b571762127526162dda365554af53fddf",
+      "status": "CANDIDATE01_AUTHORED_NOT_RUN_PENDING_INDEPENDENT_PEER"
+    },
+    "dependencyRule": "Select the same original unified HanlinSDK root with all three products, or the existing original nested sibling packages under one physical root. The old default Vendor/Hanlin pin does not supply these new candidate APIs. No automatic fallback, new producer, duplicate module owner, or lock edit is included.",
+    "originalProductManifests": [
+      {
+        "commit": "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7",
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "products": [
+          "HanlinMiniAppCore",
+          "HanlinPlatformContracts"
+        ],
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+      },
+      {
+        "commit": "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7",
+        "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+        "products": [
+          "HanlinTextStudioMiniApp"
+        ],
+        "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d"
+      }
+    ],
+    "repository": "davidpovarsky/hanlin-ai",
+    "selectedOriginalSources": [
+      {
+        "bytes": 18183,
+        "path": "foundation/after/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+        "sha256": "efb167a14c62fc07d59b3cd962fd862f7c0ff794255607ae942cf83e924b1c2a"
+      },
+      {
+        "bytes": 2852,
+        "path": "foundation/after/Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+        "sha256": "9e3ab9abc5092953eb3ad7581f978cbe56c5b84eb28252e3927034e0e70dad0c"
+      },
+      {
+        "bytes": 9191,
+        "path": "candidate/after/Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/TextStudioMiniApp.swift",
+        "sha256": "976ee9850a13ab2d6addacdb51118246493af13941835bd9fe537a7c47ca08d8"
+      },
+      {
+        "bytes": 22232,
+        "path": "candidate/after/Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift",
+        "sha256": "1af1e2bc82dbc4e2f2142099648edfc88fd020cca1d46370bbc9c29789507f87"
+      },
+      {
+        "bytes": 1327,
+        "path": "candidate/PAYLOAD-SCHEMA.json",
+        "sha256": "febb802d244c0a427252f9b1d49ae39aa416c9e3eb88fd517fe1019e68b769bc"
+      }
+    ],
+    "sourceBase": "d502231ca302a2b2ce83fc4fc0eafab2918dc4b7",
+    "sourceStatus": "Authenticated author source capsule; not a published producer commit or native acceptance"
+  },
+  "producerAuthentication": "Exact retained capsule size/SHA256/Git blob SHA1 and selected source bytes rechecked; no fetch or producer execution.",
+  "productionReview": {
+    "path": "INDEPENDENT-INSPECTOR-PRODUCTION-REVIEW01.json",
+    "result": "SOURCE_CLEAR; fixtures excluded",
+    "sha256": "7ecd0866c4676857f05ed7018103a0def611b0437f6dc3900bc7744b0105213a"
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "rootOwns": [
+      "Host/catalog/mount composition",
+      "Original session-bound MiniApp services/catalog accessor",
+      "Coherent producer source adoption and native admission"
+    ],
+    "sourcePaths": [
+      "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookTextStudioInstanceAccess.swift",
+      "Packages/NotebookHanlinMiniApps/Package.swift",
+      "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookTextStudioInstanceAccessTests.swift"
+    ]
+  },
+  "source": [
+    {
+      "bytes": 8912,
+      "mode": "0o644",
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookTextStudioInstanceAccess.swift",
+      "sha256": "08c69b40246e71e0f989e7c5e64358d51006c2ce099108e4b6d548efcb03a3bf"
+    },
+    {
+      "bytes": 7393,
+      "mode": "0o644",
+      "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+      "sha256": "ac4c9a5ce8e072879348607a98a51e0fb732ab50f655ae0d52783497181f2ac6"
+    },
+    {
+      "bytes": 25370,
+      "mode": "0o644",
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookTextStudioInstanceAccessTests.swift",
+      "sha256": "710d68e80e2f7a030421e10ad2ba457ba0e3d63168659d984ead45109d26884a"
+    }
+  ],
+  "sourceDiff": {
+    "bytes": 40014,
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/textstudio-native-access-01/SOURCE-CANDIDATE02.diff",
+    "sha256": "5c431393fa9981f567e3c85fe7474393bf0441ef62cf94cf61202d4236345f13"
+  },
+  "title": "Original native Text Studio instance access: source candidate",
+  "validation": {
+    "compiler": "NOT_RUN",
+    "native": "NOT_RUN",
+    "newNativeCases": 8,
+    "oldAcceptedCohorts": "Not rerun or relabeled; source cohort boundaries retained.",
+    "parser": "NOT_RUN",
+    "remaining": [
+      "Coherent original M/Core source publication and product inclusion",
+      "Root-owned original session/services/catalog integration and native permission path",
+      "Actual package typecheck/build and eight native cases under original admitted route",
+      "Mounted Text Studio runtime, fullscreen reuse, cold reopen and asset/disk acceptance are outside this leaf"
+    ],
+    "sourceOnly": true
+  }
+}

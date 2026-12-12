@@ -20,6 +20,8 @@ func originalPackage(_ name: String, environment: String) -> String {
 let hanlinDependencies: [Package.Dependency]
 let bridgeProductPackage: String
 let presentationProductPackage: String
+let platformProductPackage: String
+let textStudioProductPackage: String
 if let suppliedRoot = ProcessInfo.processInfo.environment["NOTEBOOK_HANLIN_SDK_ROOT"] {
     let root = URL(fileURLWithPath: suppliedRoot).standardizedFileURL.resolvingSymlinksInPath()
     guard suppliedRoot.hasPrefix("/"),
@@ -41,15 +43,37 @@ if let suppliedRoot = ProcessInfo.processInfo.environment["NOTEBOOK_HANLIN_SDK_R
     hanlinDependencies = [.package(name: "HanlinSDK", path: root.path)]
     bridgeProductPackage = "HanlinSDK"
     presentationProductPackage = "HanlinSDK"
+    platformProductPackage = "HanlinSDK"
+    textStudioProductPackage = "HanlinSDK"
 } else {
     let bridge = originalPackage("HanlinMiniAppsBridge", environment: "NOTEBOOK_HANLIN_BRIDGE_PACKAGE")
     let presentation = originalPackage("HanlinPresentationSDK", environment: "NOTEBOOK_HANLIN_PRESENTATION_PACKAGE")
+    // Both existing nested packages already depend on sibling original modules.
+    // Use that SAME physical package root for Core and Text Studio.
+    let bridgeRoot = URL(fileURLWithPath: bridge).standardizedFileURL
+        .resolvingSymlinksInPath().deletingLastPathComponent()
+    let presentationRoot = URL(fileURLWithPath: presentation).standardizedFileURL
+        .resolvingSymlinksInPath().deletingLastPathComponent()
+    guard bridgeRoot == presentationRoot else {
+        fatalError("The original nested Hanlin packages must share one verified package root.")
+    }
+    let platform = presentationRoot.appendingPathComponent("HanlinPlatform")
+    let textStudio = presentationRoot.appendingPathComponent("HanlinTextStudioMiniApp")
+    for original in [platform, textStudio] {
+        guard FileManager.default.fileExists(atPath: original.appendingPathComponent("Package.swift").path) else {
+            fatalError("The original HanlinMiniAppCore and HanlinTextStudioMiniApp products are required.")
+        }
+    }
     hanlinDependencies = [
+        .package(name: "HanlinPlatform", path: platform.path),
+        .package(name: "HanlinTextStudioMiniApp", path: textStudio.path),
         .package(name: "HanlinMiniAppsBridge", path: bridge),
         .package(name: "HanlinPresentationSDK", path: presentation),
     ]
     bridgeProductPackage = "HanlinMiniAppsBridge"
     presentationProductPackage = "HanlinPresentationSDK"
+    platformProductPackage = "HanlinPlatform"
+    textStudioProductPackage = "HanlinTextStudioMiniApp"
 }
 
 let package = Package(
@@ -73,6 +97,9 @@ let package = Package(
             .product(name: "HanlinMiniAppsPicker", package: bridgeProductPackage),
         ]),
         .target(name: "NotebookInlineMiniApps", dependencies: [
+            .product(name: "HanlinMiniAppCore", package: platformProductPackage),
+            .product(name: "HanlinPlatformContracts", package: platformProductPackage),
+            .product(name: "HanlinTextStudioMiniApp", package: textStudioProductPackage),
             .product(name: "NotebookKit", package: "NotebookKit"),
             .product(name: "HanlinPresentationKit", package: presentationProductPackage),
             .product(name: "HanlinRichUI", package: presentationProductPackage),
@@ -90,6 +117,9 @@ let package = Package(
             .product(name: "HanlinMiniAppsBridge", package: bridgeProductPackage),
         ]),
         .testTarget(name: "NotebookInlineMiniAppsTests", dependencies: [
+            .product(name: "HanlinMiniAppCore", package: platformProductPackage),
+            .product(name: "HanlinPlatformContracts", package: platformProductPackage),
+            .product(name: "HanlinTextStudioMiniApp", package: textStudioProductPackage),
             "NotebookInlineMiniApps",
             "NotebookMiniAppsHost",
             .product(name: "NotebookKit", package: "NotebookKit"),

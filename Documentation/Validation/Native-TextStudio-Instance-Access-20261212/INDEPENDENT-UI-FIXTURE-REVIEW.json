@@ -1,0 +1,98 @@
+{
+  "schema": "notebook.textstudio-native-access.independent-fixture-review.v1",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "disposition": "SOURCE_CLEAR_CONDITIONAL_ON_ACTUAL_COMPILATION_AND_NATIVE_EXECUTION",
+  "scope": "Only the new eight-case macOS fixture and the original APIs/fixture lifetime it invokes. Adapter/Package production review belongs to Inspector; no duplicate production review.",
+  "candidate": {
+    "worktree": "/mnt/development/projects/notebook-textstudio-native-access-5d1c1ec6",
+    "base": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+    "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookTextStudioInstanceAccessTests.swift",
+    "sha256": "710d68e80e2f7a030421e10ad2ba457ba0e3d63168659d984ead45109d26884a",
+    "bytes": 25370
+  },
+  "originalInputs": [
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineNativeStagingTests.swift",
+      "commit": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+      "sha256": "01bd40bf4f5fdb3f7d9f633b529b46fd3f9c3c71a24f1d6817be22717da5d015",
+      "readScope": "complete original fixture"
+    },
+    {
+      "path": "foundation/after/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "sha256": "efb167a14c62fc07d59b3cd962fd862f7c0ff794255607ae942cf83e924b1c2a",
+      "readScope": "complete Identity/Snapshot/Mutation/Commit/Outcome/Result/Access/Context declarations and actual Context compareAndSwapState"
+    },
+    {
+      "path": "candidate/after/Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift",
+      "sha256": "1af1e2bc82dbc4e2f2142099648edfc88fd020cca1d46370bbc9c29789507f87",
+      "readScope": "original initialState/validate/document state canonical validation and unknown-member retention"
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookTextStudioInstanceAccess.swift",
+      "sha256": "08c69b40246e71e0f989e7c5e64358d51006c2ce099108e4b6d548efcb03a3bf",
+      "readScope": "public signatures and retained lastNativeResult type only"
+    }
+  ],
+  "findings": [
+    "The fixture is explicitly macOS guarded and uses real EditorController, NSWindow and NoteDocument rather than a fabricated writer.",
+    "Identity/Snapshot/Mutation original initializers are nonthrowing; the throwing Context(access:) and payload/canonical operations are invoked with try.",
+    "The mutable original HanlinObject retains unknown payload members and decomposed text bytes; validation uses the original Text Studio state schema.",
+    "Fixture initializer cleans its own partial folder on directory/write failure; all later throwing mount/test paths occur after fixture registration.",
+    "The sole retained original mutation Task is cancelled and joined before retiring its native editor. It stages native state and does not await a held persistence save.",
+    "Teardown balances any remaining move hold, retires embedded content, closes NoteDocument and NSWindow, awaits original NoteDocument.allWritten, then removes only successful fixture folders using totalFailureCount. Failed fixture evidence is retained.",
+    "The synchronous retirement/cancellation case uses the genuine original Context and native edit callback. Original Context returns its actual native outcome and reports requestCancelled before checking retired delivery; this matches the tested precedence.",
+    "Replay and rejection cases inspect real native staged receipts, edit count and unchanged disk bytes; no replacement native callback or selector relaxation is introduced.",
+    "No concrete Swift call-shape, fixture lifecycle or required correction was found in this bounded source read."
+  ],
+  "coverage": [
+    {
+      "case": "testReadPreservesTheFullNativeReferenceAndOpaqueOriginalState",
+      "oracles": "Full native reference/identity, opaque payload and UTF-8 title, original schema and empty native staging."
+    },
+    {
+      "case": "testCurrentOperationReplayUsesTheOriginalOldReferenceWithoutAnotherEdit",
+      "oracles": "Actual current-operation replay returns same commit without another text edit; stale new operation and mismatched same-operation bytes refuse."
+    },
+    {
+      "case": "testCompleteReferenceIdentityAndExpectedPayloadSubstitutionsDoNotWrite",
+      "oracles": "Unknown reference field, changed title, changed expected payload, foreign document identity and invalid state refuse without native edit."
+    },
+    {
+      "case": "testActualAppliedOutcomeSurvivesSynchronousRetirementAndCancellation",
+      "oracles": "Actual applied native receipt persists alongside requestCancelled delivery, retired access and unchanged disk."
+    },
+    {
+      "case": "testOriginalOuterFlushStagesOnceAndHeldSaveRetainsItsUnconfirmedReceipt",
+      "oracles": "Real pending frontier stages once; held writer refuses durability, then original outer flush persists exactly after balanced release."
+    },
+    {
+      "case": "testAuthoritativeNativeRestoreRevokesOldAccessAndIssuesANewGeneration",
+      "oracles": "Original native restore retires old access and produces a distinct current generation from the authoritative note snapshot."
+    },
+    {
+      "case": "testOriginalDuplicateAndInstanceExportKeepOpaqueBytesAndActualNativeIdentity",
+      "oracles": "Original single-instance export excludes unrelated note text; duplicate changes document/instance identity while preserving opaque payload/format."
+    },
+    {
+      "case": "testActualAppKitEditRefusalAllowsOnlyTheOriginalNativeRetry",
+      "oracles": "Real NSTextViewDelegate refusal produces notApplied/readOnly; restored original delegate permits the same original operation."
+    }
+  ],
+  "limits": [
+    "All eight cases remain NOT_RUN. No Swift compiler, Apple test runner, Mac probe or native action was used for this review.",
+    "This fixture qualifies the native document access boundary only when executed; it does not qualify a mounted Text Studio provider/runtime/session/catalog or permissions.",
+    "The restore case is authoritative native restore, not an actual UI Undo/Redo gesture test. There is no cold-note-reopen, fullscreen or asset/disk ACK acceptance claim.",
+    "Production adapter08c69 and Packageac4c retain Inspector's separate independent review attribution."
+  ],
+  "changesMade": false,
+  "sourceOnlySuccessor": {
+    "originalReviewedSHA256": "90d638332a8a0af96cbaeecbf1f1de9d33d95fd1c81afd197a8e57082d45d115",
+    "deltaPath": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/textstudio-native-access-01/FIXTURE-CANDIDATE01-TO-02.diff",
+    "deltaSHA256": "e1ab79a0792f2582ec6c7346c4da1e7f699096ae8bf185eb47a35f603f51490a",
+    "onlyChange": "Final test local result is named actual instead of applied, plus its three uses; helper name, assertions and behavior unchanged.",
+    "completeInverseByteExact": true
+  },
+  "recordedAtUTC": "2026-12-12T11:23:38.717017+00:00",
+  "exactMethodCount": 8,
+  "earlierSealAttempt": "The final source hash guard detected the owner-announced rename before any receipt write; no stale90d receipt was sealed."
+}
