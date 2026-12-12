@@ -1,0 +1,196 @@
+{
+  "schema": "NotebookFrozen57OneLeafRepairActualCustody.v1",
+  "sourceCommit": "b95457e386a611e05c7cd789dbe726596d0c6a73",
+  "rootAuthority": "ROOT-MAC2-FROZEN57-MISSING-REPAIR-02",
+  "sourceReview": "ROOT-B954-REPAIR02-DELTA-GO",
+  "priorDiagnosticCommit": "d70fc9c3cee4a7a4aa2359c739dc1c0350999e8c",
+  "priorUnenteredRepairCommit": "283a364c4e8803e313d3e04c4c333ebc00ee8521",
+  "jobID": "job_6b7c2263ed92",
+  "dispatchRequestedAtUTC": "2026-12-12T23:00:36.114Z",
+  "dispatchReturnedAtUTC": "2026-12-12T23:00:38.307Z",
+  "providerReceivedAtUTC": "2026-12-12T23:01:19.269Z",
+  "providerStartedAtUTC": "2026-12-12T23:00:38.125558+00:00",
+  "providerFinishedAtUTC": "2026-12-12T23:01:03.276978+00:00",
+  "outcome": "MISSING_ONLY_RESTORED_AND_ALL710_VERIFIED",
+  "sourceWrites": 1,
+  "all710VerifiedAfterRepair": true,
+  "materializationPass": true,
+  "originalArchiveFull": false,
+  "globalClosure": false,
+  "rootProspectiveAllocationReleaseAccepted": true,
+  "retainedFilesFreed": false,
+  "summary": {
+    "sha256": "a98395b96337238bea996d7ca5820104e162b86095badf37146ca3c90993dd58",
+    "bytes": 1407378,
+    "before": {
+      "files": 710,
+      "complete": true,
+      "allMatch": false,
+      "conflicts": [],
+      "missingPaths": [
+        "Tools/Localization/ui-he.json"
+      ],
+      "missingParentPaths": [],
+      "rows": 710,
+      "counts": {
+        "MATCH": 709,
+        "MISSING": 1
+      }
+    },
+    "after": {
+      "files": 710,
+      "complete": true,
+      "allMatch": true,
+      "conflicts": [],
+      "missingPaths": [],
+      "missingParentPaths": [],
+      "rows": 710,
+      "counts": {
+        "MATCH": 710
+      }
+    },
+    "all710VerifiedAfterRepair": true,
+    "sourceWrites": 1,
+    "createdPaths": [
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Tools/Localization/ui-he.json"
+    ],
+    "materializationPass": true,
+    "leaseBefore": {
+      "exists": false
+    },
+    "leaseAfter": {
+      "exists": false
+    },
+    "locksReleased": [
+      {
+        "identity": {
+          "bytes": 0,
+          "ctimeNS": "1796924182146519373",
+          "device": 16777233,
+          "gid": 20,
+          "inode": 50568784,
+          "mode": 420,
+          "mtimeNS": "1796924182146435040",
+          "nlink": 1,
+          "uid": 501
+        },
+        "path": "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock",
+        "released": true
+      },
+      {
+        "identity": {
+          "bytes": 0,
+          "ctimeNS": "1797019459985157057",
+          "device": 16777233,
+          "gid": 20,
+          "inode": 63505570,
+          "mode": 420,
+          "mtimeNS": "1797019459985157057",
+          "nlink": 1,
+          "uid": 501
+        },
+        "path": "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock",
+        "released": true
+      },
+      {
+        "identity": {
+          "bytes": 0,
+          "ctimeNS": "1797021651221733602",
+          "device": 16777233,
+          "gid": 20,
+          "inode": 63512379,
+          "mode": 420,
+          "mtimeNS": "1797021651221733602",
+          "nlink": 1,
+          "uid": 501
+        },
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/notebookkit.operation.lock",
+        "released": true
+      },
+      {
+        "identity": {
+          "bytes": 0,
+          "ctimeNS": "1797112930716566473",
+          "device": 16777233,
+          "gid": 20,
+          "inode": 68522953,
+          "mode": 420,
+          "mtimeNS": "1797112930716566473",
+          "nlink": 1,
+          "uid": 501
+        },
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/archive.operation.lock",
+        "released": true
+      }
+    ],
+    "freshCapacity": {
+      "atUTC": "2026-12-12T23:00:44.023038+00:00",
+      "availableRAMRoundedBytes": 8589934592,
+      "freeBytes": 38253600768,
+      "pressure": 1,
+      "requiredDiskBytes": 4907335680,
+      "requiredRAMBytes": 3489660928
+    },
+    "preserved": {
+      "git": true,
+      "manifest": true,
+      "originalFailure": true
+    }
+  },
+  "restoredLeaf": {
+    "actualGitBlob": "554cc544f0a4a169a298d4ef85b9100e1a3021c6",
+    "actualSHA256": "fe7bee9b3f228662e8f62edc9b7758820d22affb7ee5e22a8304c4e96692082c",
+    "checks": {
+      "bytes": true,
+      "gitBlob": true,
+      "mode": true,
+      "sha256": true
+    },
+    "expected": {
+      "bytes": 349474,
+      "gitBlob": "554cc544f0a4a169a298d4ef85b9100e1a3021c6",
+      "mode": "100644",
+      "sha256": "fe7bee9b3f228662e8f62edc9b7758820d22affb7ee5e22a8304c4e96692082c"
+    },
+    "identity": {
+      "bytes": 349474,
+      "ctimeNS": "1797116453680173092",
+      "device": 16777233,
+      "gid": 20,
+      "inode": 68977996,
+      "mode": 420,
+      "mtimeNS": "1797116453680110634",
+      "nlink": 1,
+      "uid": 501
+    },
+    "path": "Tools/Localization/ui-he.json",
+    "repairEligible": false,
+    "status": "MATCH"
+  },
+  "verification": {
+    "resultDigest": true,
+    "resultLength": true,
+    "before710": true,
+    "after710": true,
+    "oneSourceWrite": true,
+    "exactRestoredLeaf": true,
+    "other709Unchanged": true,
+    "sourceControlPreserved": true,
+    "leaseAbsent": true,
+    "fourLocksReleased": true,
+    "independentFull": true,
+    "aggregateFull": true,
+    "genuineProvider": true,
+    "executedSource": true,
+    "noArchiveOrSuccessor": true,
+    "noOldFull": true
+  },
+  "executionSHA256": "9bb5122e29748958924fe3b92b4e24e896694bc3c9467eb1bccf95c8ee7be4fb",
+  "executionBytes": 64780,
+  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/source-materialization-repair-01",
+  "notes": [
+    "Only the absent pinned localization file was restored; no existing source file was overwritten.",
+    "The full result was recovered through nonoverlapping reads of the existing immutable receipt and verified against its original full size and SHA256.",
+    "No Archive/build/sign/UI/Notes operation or automatic successor was invoked."
+  ]
+}
