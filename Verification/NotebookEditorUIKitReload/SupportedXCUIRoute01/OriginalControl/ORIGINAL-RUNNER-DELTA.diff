@@ -1,0 +1,356 @@
+--- original98332/run_uikit4.py
++++ supported-xcui/run_uikit4.py
+@@ -25,14 +25,14 @@
+ import traceback
+ 
+ ROOT = Path('/Users/m1/builds/notebook-editor-uikit-5d1c1ec6')
+-CONTROL = ROOT / 'native-uikit4-automation01'
+-SOURCE_SHA = 'd2ee3e5d2551456a9737f31f5397073d60a223e8'
++CONTROL = ROOT / 'native-uikit-reload-ui01'
++SOURCE_SHA = 'eb82569db542cf09a3d13f8a9c8bb273481dc12d'
+ RESOLVER_SOURCE_SHA = 'b217c10a4acd15872ddae4498ef7e54b213fdf63'
+-RESOLVER_COMPATIBILITY_SHA = 'd6de37c5e6751020b003cdc5568a2f60452ae2f7359cd347867236df6f7df179'
++RESOLVER_COMPATIBILITY_SHA = 'ef2d5391b287ffca25444b79f7abb47d7da83b24bf5d7372737682dfbcf147fc'
+ PROVIDER_SHA = None  # This SDK-only target has no external managed-provider dependency.
+-MANIFEST_SHA = 'eb5b4f9277582176fe90ac5a7bbda8e3795109733e42281fa2c7f5b07886645e'
++MANIFEST_SHA = '0e565b4159339c565f9db78282c13876e002328afca71a963945c66f0ce9a49e'
+ LOCK_SHA = '35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660'
+-EXPECTED_SHA = '50e59326ef88e5fd83878711b4e8d702c97275387e84076f942dcda0162aab0f'
++EXPECTED_SHA = '67b0888bf90a18cd0f0f98686fb80b7a3915386c12541502dd148b1d88db15e1'
+ ROOT_AGENT = 'agent-be124d18093f4c47ba0bcb1781de807a'
+ PROFILE = 'ios27-Debug-EditorSDKUIKit2-5d1c1ec6'
+ PACKAGE_KEY = 'e4c21eb7ee12213e52f381db'
+@@ -44,8 +44,8 @@
+ BASELINE = ROOT / 'source/Packages/NotebookKit/Package.resolved'
+ PROJECT = ROOT / 'source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj'
+ PROJECT_LOCK = PROJECT / 'project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+-TEST_TARGET = 'NotebookEditorSDKNativeTests'
+-TEST_CLASS = 'EditorSDKUIKitHostIdentityTests'
++TEST_TARGET = 'NotebookEditorSDKReloadUITests'
++TEST_CLASS = 'EditorSDKUIKitReloadUITests'
+ 
+ 
+ def utc():
+@@ -292,7 +292,9 @@
+ 
+ def phase_path(phase, attempt):
+     assert phase in {'resolve', 'build', 'test'} and 1 <= attempt <= 99
+-    return ROOT / ('native-uikit4-diagnostic-%s-%02d' % (phase, attempt))
++    if phase == 'resolve':
++        return ROOT / ('native-uikit4-diagnostic-resolve-%02d' % attempt)
++    return ROOT / ('native-uikit-reload-ui01-%s-%02d' % (phase, attempt))
+ 
+ 
+ def original_environment():
+@@ -306,27 +308,31 @@
+ 
+ 
+ def verify_source():
+-    assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json') == MANIFEST_SHA
++    assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD-XCUI01.json') == MANIFEST_SHA
+     value = source_snapshot(ROOT, MANIFEST)
+-    assert value['entryCount'] == 436 and not value['mismatches'], value['mismatches']
++    assert value['entryCount'] == 440 and not value['mismatches'], value['mismatches']
+     assert sha(BASELINE) == sha(PROJECT_LOCK) == LOCK_SHA
+     return value
+ 
+ 
+ def expected_ledger():
+-    path = CONTROL / 'EXPECTED-UIKIT4.json'
++    path = CONTROL / 'EXPECTED-UIKIT-RELOAD3.json'
+     assert sha(path) == EXPECTED_SHA
+     expected = json.loads(path.read_text())
+-    assert expected['sourceSHA'] == SOURCE_SHA and expected['count'] == 4
++    assert expected['sourceSHA'] == SOURCE_SHA and expected['count'] == 3
+     names = expected['methods']
+-    assert len(names) == len(set(names)) == 4
+-    test_path = ROOT / 'source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift'
++    assert len(names) == len(set(names)) == 3
++    test_path = ROOT / 'source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift'
+     assert sha(test_path) == expected['testSourceSHA256']
+     declared = re.findall(r'^\s*func (test\w+)\(\)', test_path.read_text(), re.MULTILINE)
+-    assert declared == expected['allDeclaredMethods'] == names + expected['preservedAcceptedMethods']
+-    assert len(expected['preservedAcceptedMethods']) == 5
+-    assert expected['historicalAcceptedResultSHA256'] == '85296a3779c7176e8d1657de8268530bd4b9342787dc764a7163513fe6f5fe0a'
++    assert declared == expected['allDeclaredMethods'] == names
++    preserved = expected['preservedUnitFixture']
++    old_path = ROOT / preserved['path']
++    assert sha(old_path) == preserved['sha256'] == 'f92e943c98b0448b3333d5aea4d089ea056f7999d6812209ba1c265910594df1'
++    assert re.findall(r'^\s*func (test\w+)\(\)', old_path.read_text(), re.MULTILINE) == preserved['allDeclaredMethods']
++    assert len(preserved['allDeclaredMethods']) == 9
+     assert expected['target'] == TEST_TARGET and expected['class'] == TEST_CLASS
++    assert expected['invocations'] == ['%s/%s/%s' % (TEST_TARGET, TEST_CLASS, name) for name in names]
+     return expected
+ 
+ 
+@@ -366,6 +372,14 @@
+         assert compatibility['currentManifestSHA256'] == MANIFEST_SHA
+         for row in compatibility['unchangedGraphInputs']:
+             assert sha(ROOT / row['path']) == row['sha256']
++        extension = compatibility['projectTargetExtension']
++        proof_path = CONTROL / 'PROJECT-GRAPH-COMPATIBILITY.json'
++        assert sha(proof_path) == extension['proofSHA256']
++        proof = json.loads(proof_path.read_text())
++        assert proof['currentSource'] == SOURCE_SHA
++        assert proof['oldProjectSHA256'] == extension['oldProjectSHA256'] == '196edabc6957c5da33d6ecf391838e1dde7fd947947a8372cd4de051a566ee2b'
++        assert proof['currentProjectSHA256'] == extension['currentProjectSHA256'] == sha(ROOT / extension['projectPath'])
++        assert proof['newUITargetNoPackageProducts'] is True
+         expected_source = RESOLVER_SOURCE_SHA
+     assert result['sourceSHA'] == expected_source and result['phase'] == phase
+     assert result['status'] == accepted_status
+@@ -397,7 +411,7 @@
+                          '-disableAutomaticPackageResolution', '-onlyUsePackageVersionsFromResolvedFile',
+                          '-skipPackageUpdates']
+     assert action == 'build'
+-    return prefix + ['-project', str(PROJECT), '-scheme', 'NotebookEditorSDKNativeHost',
++    return prefix + ['-project', str(PROJECT), '-scheme', 'NotebookEditorSDKReloadUI',
+                      '-configuration', 'Debug', '-destination', 'generic/platform=iOS Simulator',
+                      'ARCHS=arm64', '-jobs', '2', '-disableAutomaticPackageResolution',
+                      '-onlyUsePackageVersionsFromResolvedFile', '-skipPackageUpdates',
+@@ -418,17 +432,53 @@
+     return entries
+ 
+ 
++def ui_descriptor_layout(products, target):
++    # Read the genuine generated UI descriptor. It is never rewritten.
++    assert target['BlueprintName'] == TEST_TARGET
++    assert target['IsUITestBundle'] is True
++    assert not target.get('UseDestinationArtifacts', False)
++    app = products / 'Debug-iphonesimulator/NotebookEditorSDKNativeHost.app'
++    runner = products / 'Debug-iphonesimulator/NotebookEditorSDKReloadUITests-Runner.app'
++    def expand(value, host):
++        assert isinstance(value, str)
++        path = value.replace('__TESTROOT__', str(products)).replace('__TESTHOST__', str(host))
++        assert '__' not in path
++        result = Path(path).resolve()
++        assert result.is_relative_to(products.resolve())
++        return result
++    assert expand(target['TestHostPath'], runner) == runner.resolve()
++    assert expand(target['UITargetAppPath'], runner) == app.resolve()
++    test_bundle = expand(target['TestBundlePath'], runner)
++    assert test_bundle == runner.resolve() / 'PlugIns/NotebookEditorSDKReloadUITests.xctest'
++    assert app.is_dir() and runner.is_dir() and test_bundle.is_dir()
++    return app, runner, test_bundle
++
++
+ def verify_built_host(plan, env):
+     # This is the original iOS6 BFT validation, including unchanged signatures,
+     # generated AppIntents, original resource bundles and unmodified descriptor.
+     signatures, artifacts = [], []
+     products = Path(plan['derived']) / 'Build/Products'
+     built = products / 'Debug-iphonesimulator'
+-    app = built / 'NotebookEditorSDKNativeHost.app'
++    descriptors = []
++    retained_descriptors = []
++    for candidate in sorted(products.glob('*.xctestrun')):
++        value = plistlib.loads(candidate.read_bytes())
++        targets = [target for config in value.get('TestConfigurations', []) for target in config.get('TestTargets', [])]
++        if not targets:
++            targets = [target for key, target in value.items()
++                       if key != '__xctestrun_metadata__' and isinstance(target, dict) and 'TestBundlePath' in target]
++        if len(targets) == 1 and targets[0].get('BlueprintName') == TEST_TARGET:
++            descriptors.append((candidate, value, targets))
++        else:
++            assert sha(candidate) == '511d9646acc26a29f5435ef3eb4fba0db622a6eac839e1b8a7be0de1adac01d5'
++            retained_descriptors.append({'path': str(candidate), 'sha256': sha(candidate), 'selected': False})
++    assert len(descriptors) == 1
++    descriptor_path, value, targets = descriptors[0]
++    app, runner, test_bundle = ui_descriptor_layout(products, targets[0])
+     framework = app / 'Frameworks/NotebookKit.framework'
+-    tests = list(app.rglob('NotebookEditorSDKNativeTests.xctest'))
+-    assert app.is_dir() and framework.is_dir() and len(tests) == 1
+-    for item in [app, framework, tests[0]]:
++    assert framework.is_dir()
++    for item in [app, framework, runner, test_bundle]:
+         command = ['/usr/bin/codesign', '--verify', '--strict', '--verbose=3', str(item)]
+         completed = subprocess.run(command, env=env, capture_output=True, text=True, timeout=30)
+         signatures.append({'path': str(item), 'kind': 'strict', 'exitCode': completed.returncode,
+@@ -441,11 +491,12 @@
+         artifacts.append({'path': str(item), 'bundleID': info['CFBundleIdentifier'],
+                           'executable': str(binary), 'executableSHA256': sha(binary),
+                           'infoSHA256': sha(item / 'Info.plist'), 'architecture': arch})
+-    completed = subprocess.run(['/usr/bin/codesign', '--verify', '--deep', '--strict', '--verbose=3', str(app)],
+-                               env=env, capture_output=True, text=True, timeout=30)
+-    signatures.append({'path': str(app), 'kind': 'deep-strict', 'exitCode': completed.returncode,
+-                       'stdout': completed.stdout, 'stderr': completed.stderr})
+-    assert completed.returncode == 0
++    for signed_app in [app, runner]:
++        completed = subprocess.run(['/usr/bin/codesign', '--verify', '--deep', '--strict', '--verbose=3', str(signed_app)],
++                                   env=env, capture_output=True, text=True, timeout=30)
++        signatures.append({'path': str(signed_app), 'kind': 'deep-strict', 'exitCode': completed.returncode,
++                           'stdout': completed.stdout, 'stderr': completed.stderr})
++        assert completed.returncode == 0
+     generated = built / 'NotebookKit.appintents/Metadata.appintents'
+     embedded = framework / 'Metadata.appintents'
+     metadata_files = []
+@@ -467,31 +518,27 @@
+     assert script_sha == 'fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971'
+     resources = {'originalScriptSHA256': script_sha, 'appIntents': metadata_files,
+                  'privacySHA256': sha(privacy), 'bundles': bundles}
+-    descriptors = list(products.glob('*.xctestrun'))
+-    assert len(descriptors) == 1
+-    descriptor_path = descriptors[0]
+-    value = plistlib.loads(descriptor_path.read_bytes())
+-    targets = [target for config in value.get('TestConfigurations', []) for target in config.get('TestTargets', [])]
+-    if not targets:
+-        targets = [target for key, target in value.items()
+-                   if key != '__xctestrun_metadata__' and isinstance(target, dict) and 'TestBundlePath' in target]
+     assert len(targets) == 1
+     descriptor = {'path': str(descriptor_path), 'sha256': sha(descriptor_path),
+                   'format': value.get('__xctestrun_metadata__'), 'targets': targets, 'modified': False}
+     manifest = {'app': str(app), 'sourceSHA': SOURCE_SHA, 'files': bundle_manifest(app)}
+     save('APP-BUNDLE-MANIFEST.json', manifest)
++    runner_manifest = {'app': str(runner), 'sourceSHA': SOURCE_SHA, 'files': bundle_manifest(runner)}
++    save('UI-RUNNER-BUNDLE-MANIFEST.json', runner_manifest)
++    save('RETAINED-UNIT-DESCRIPTORS.json', retained_descriptors)
+     save('SIGNATURES.json', signatures)
+     save('FRAMEWORK-RESOURCES.json', resources)
+     save('GENERATED-DESCRIPTOR.json', descriptor)
+     return {'artifacts': artifacts, 'descriptor': descriptor, 'app': str(app),
+             'appBundleManifestSHA256': sha(EV / 'APP-BUNDLE-MANIFEST.json'),
++            'uiRunner': str(runner), 'uiRunnerBundleManifestSHA256': sha(EV / 'UI-RUNNER-BUNDLE-MANIFEST.json'),
+             'signatureCount': len(signatures), 'frameworkResourcesVerified': True}
+ 
+ 
+ def case_method(identifier):
+     assert isinstance(identifier, str)
+     value = identifier.removesuffix('()')
+-    match = re.fullmatch(r'(?:(?:NotebookEditorSDKNativeTests[./])?EditorSDKUIKitHostIdentityTests/)(test\w+)', value)
++    match = re.fullmatch(r'(?:(?:NotebookEditorSDKReloadUITests[./])?EditorSDKUIKitReloadUITests/)(test\w+)', value)
+     if not match:
+         raise ValueError('Unknown or foreign XCTest identity: ' + value)
+     return match.group(1)
+@@ -500,10 +547,10 @@
+ def qualify_xcresult(summary, tree, log_text, methods):
+     """Fail closed on unfamiliar schema; preserve raw output for readback."""
+     expected = Counter(methods)
+-    assert len(expected) == len(methods) == 4 and all(count == 1 for count in expected.values())
+-    assert summary['passedTests'] == 4 and summary['failedTests'] == summary['skippedTests'] == 0
++    assert len(expected) == len(methods) == 3 and all(count == 1 for count in expected.values())
++    assert summary['passedTests'] == 3 and summary['failedTests'] == summary['skippedTests'] == 0
+     if 'totalTestCount' in summary:
+-        assert summary['totalTestCount'] == 4
++        assert summary['totalTestCount'] == 3
+     cases = []
+     def walk(node):
+         if isinstance(node, dict):
+@@ -537,47 +584,41 @@
+         else:
+             rejected.append({'method': method, 'outcome': outcome})
+     assert not rejected and Counter(started) == expected and Counter(passed) == expected
+-    return {'exactCaseCount': 4, 'cases': cases, 'startedExactlyOnce': True,
++    return {'exactCaseCount': 3, 'cases': cases, 'startedExactlyOnce': True,
+             'passedExactlyOnce': True, 'skipped': 0, 'unexpectedCases': [],
+             'testCaseLines': observed_lines}
+ 
+ 
+ def test_host_admission(plan, bft, bft_folder, env):
+-    assert bft['frameworkResourcesVerified'] and bft['signatureCount'] == 4
+-    app = Path(bft['app'])
+-    assert app == Path(plan['derived']) / 'Build/Products/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app'
++    assert bft['frameworkResourcesVerified'] and bft['signatureCount'] == 6
++    products = Path(plan['derived']) / 'Build/Products'
++    descriptor = bft['descriptor']
++    descriptor_path = Path(descriptor['path'])
++    assert sha(descriptor_path) == descriptor['sha256'] and descriptor['modified'] is False
++    assert descriptor_path.parent == products and len(descriptor['targets']) == 1
++    app, runner, test_bundle = ui_descriptor_layout(products, descriptor['targets'][0])
++    assert app == Path(bft['app']) and runner == Path(bft['uiRunner'])
+     manifest_path = bft_folder / 'APP-BUNDLE-MANIFEST.json'
+     assert sha(manifest_path) == bft['appBundleManifestSHA256']
+     manifest = json.loads(manifest_path.read_text())
+     assert manifest['sourceSHA'] == SOURCE_SHA and manifest['app'] == str(app)
+     assert bundle_manifest(app) == manifest['files']
+-    descriptor = bft['descriptor']
+-    descriptor_path = Path(descriptor['path'])
+-    assert sha(descriptor_path) == descriptor['sha256'] and descriptor['modified'] is False
+-    products = Path(plan['derived']) / 'Build/Products'
+-    assert descriptor_path.parent == products
+-    assert len(descriptor['targets']) == 1
+-    target = descriptor['targets'][0]
+-    def expand(value):
+-        assert isinstance(value, str)
+-        result = value.replace('__TESTROOT__', str(products)).replace('__TESTHOST__', str(app))
+-        assert '__' not in result
+-        return Path(result).resolve()
+-    assert expand(target['TestHostPath']) == app.resolve()
+-    test_bundle = expand(target['TestBundlePath'])
+-    assert test_bundle.is_dir() and test_bundle.is_relative_to(app.resolve())
+-    assert test_bundle.name == 'NotebookEditorSDKNativeTests.xctest'
+-    assert not target.get('IsUITestBundle', False)
+-    info = plistlib.loads((app / 'Info.plist').read_bytes())
+-    assert (app / info['CFBundleExecutable']).is_file()
++    runner_path = bft_folder / 'UI-RUNNER-BUNDLE-MANIFEST.json'
++    assert sha(runner_path) == bft['uiRunnerBundleManifestSHA256']
++    runner_manifest = json.loads(runner_path.read_text())
++    assert runner_manifest['sourceSHA'] == SOURCE_SHA and runner_manifest['app'] == str(runner)
++    assert bundle_manifest(runner) == runner_manifest['files']
+     signatures = []
+-    for item in [app, app / 'Frameworks/NotebookKit.framework', test_bundle]:
++    for item in [app, app / 'Frameworks/NotebookKit.framework', runner, test_bundle]:
++        info = plistlib.loads((item / 'Info.plist').read_bytes())
++        assert (item / info['CFBundleExecutable']).is_file()
+         completed = subprocess.run(['/usr/bin/codesign', '--verify', '--strict', str(item)],
+                                    env=env, capture_output=True, text=True, timeout=30)
+         signatures.append({'path': str(item), 'exitCode': completed.returncode, 'stderr': completed.stderr})
+         assert completed.returncode == 0
+     save('HOST-ADMISSION.json', {'descriptorSHA256': sha(descriptor_path), 'descriptorModified': False,
+-                                'appBundleManifestSHA256': sha(manifest_path), 'signatures': signatures})
++                                'appBundleManifestSHA256': sha(manifest_path),
++                                'uiRunnerBundleManifestSHA256': sha(runner_path), 'signatures': signatures})
+     return app, descriptor_path, manifest
+ 
+ 
+@@ -626,7 +667,7 @@
+                    '-resultBundlePath', str(EV / 'Tests.xcresult')]
+         command += ['-only-testing:%s/%s/%s' % (TEST_TARGET, TEST_CLASS, name) for name in expected['methods']]
+         save('TEST-COMMAND.json', {'sourceSHA': SOURCE_SHA, 'command': command, 'exactInvocations': expected['invocations'],
+-                                   'expectedTests': 4, 'actualSceneGate': 'Original unchanged UIKit fixture assertions'})
++                                   'expectedTests': 3, 'actualSceneGate': 'Original owned UIKit window and exact supported UI Button assertions'})
+         code, closure = run_owned(command, ROOT / 'source', env, 360, phase='test')
+         result.update(exitCode=code, ownTestPhaseClosure=closure)
+         for kind in ['summary', 'tests']:
+@@ -645,8 +686,8 @@
+             summary = json.loads((EV / 'XCRESULT-summary.json').read_text())
+             tree = json.loads((EV / 'XCRESULT-tests.json').read_text())
+             qualification = qualify_xcresult(summary, tree, text, expected['methods'])
+-            save('EXACT4-QUALIFICATION.json', qualification)
+-            result.update(status='NATIVE4_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE', qualification=qualification)
++            save('EXACT3-QUALIFICATION.json', qualification)
++            result.update(status='NATIVE3_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE', qualification=qualification)
+         elif result['executedCases'] > 0:
+             result['status'] = 'FAIL'
+     finally:
+@@ -669,6 +710,9 @@
+             save('TEST-OBSERVATION.json', result)
+         assert sha(descriptor_path) == bft['descriptor']['sha256']
+         assert bundle_manifest(app) == manifest['files']
++        runner_manifest_path = bft_folder / 'UI-RUNNER-BUNDLE-MANIFEST.json'
++        assert sha(runner_manifest_path) == bft['uiRunnerBundleManifestSHA256']
++        assert bundle_manifest(Path(bft['uiRunner'])) == json.loads(runner_manifest_path.read_text())['files']
+     return result
+ 
+ 
+@@ -703,10 +747,10 @@
+         assert result['xcode'] == 'Xcode 27.0\nBuild version 27A266a'
+         contract = json.loads((CONTROL / 'CONTRACT.json').read_text())
+         assert contract['runnerSHA256'] == sha(__file__) and contract['sourceSHA'] == SOURCE_SHA
+-        assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json') == MANIFEST_SHA
+-        MANIFEST = json.loads((ROOT / 'SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json').read_text())
++        assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD-XCUI01.json') == MANIFEST_SHA
++        MANIFEST = json.loads((ROOT / 'SOURCE-MANIFEST-RELOAD-XCUI01.json').read_text())
+         assert MANIFEST['notebookSHA'] == SOURCE_SHA and MANIFEST['providerSHA'] == PROVIDER_SHA
+-        assert len(MANIFEST['files']) == len({entry['path'] for entry in MANIFEST['files']}) == 436
++        assert len(MANIFEST['files']) == len({entry['path'] for entry in MANIFEST['files']}) == 440
+         save('SOURCE-BEFORE.json', verify_source())
+         expected = expected_ledger()
+         save('EXPECTED-TESTS.json', expected)
+@@ -781,7 +825,7 @@
+             signal.signal(sig, handler)
+         lock.close()
+     return 0 if result['status'] in {'PASS_STRICT_GRAPH', 'PASS_BFT_SIGNATURES_RESOURCES',
+-                                    'NATIVE4_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE'} else 1
++                                    'NATIVE3_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE'} else 1
+ 
+ 
+ if __name__ == '__main__':

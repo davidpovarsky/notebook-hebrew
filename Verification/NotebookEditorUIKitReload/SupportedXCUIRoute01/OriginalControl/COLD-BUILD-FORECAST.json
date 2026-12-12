@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "state": "CONSERVATIVE_COLD_FORECAST_NOT_ENTRY",
+  "sourceSHA": "eb82569db542cf09a3d13f8a9c8bb273481dc12d",
+  "oldProductManifestSHA256": "4af6d8fd403d1ed11ef8d10d8c1461711d08d96bc2a9609ac3c86868e3bf2ff5",
+  "oldProductMembers": 301,
+  "oldProductLogicalBytes": 246385027,
+  "currentProductPreservationReservationBytes": 247111680,
+  "totalOwnNEWBytes": 3221225472,
+  "remainingOwnNEWBytesAfterExactRetention": 2974113792,
+  "ownRAMGiB": 3,
+  "OSDiskGiB": 4,
+  "OSRAMGiB": 2.5,
+  "ordinaryDiskGiB": 0.5,
+  "ordinaryRAMGiB": 0.5,
+  "buildSeconds": 900,
+  "jobs": 2,
+  "basis": [
+    "The original six reproducible compiler caches were retired after accepted BFT03. This is not the former .5GiB warm changed-target forecast.",
+    "Entire prior derived tree measured848740352B, including current products; charge its full rewrite plus exact old Products retention247111680B and original128MiB transient/log allowance.",
+    "The remaining1991155712B of the declared3GiB covers the new generated UI runner/bundle, restored compiler caches and uncertainty. It is forecast headroom, not a measured new peak or a guarantee.",
+    "Original hard OS/RAM/peer/source/ownership/signature/deadline gates remain. No prospective APFS credit.",
+    "A completed verified retention may debit only247111680B; no prior historical retention is recharged or debited."
+  ],
+  "measuredPriorWholeDerivedBytes": 848740352,
+  "originalTransientBytes": 134217728,
+  "unallocatedHeadroomBytes": 1991155712,
+  "measuredNewPeakClaim": false
+}

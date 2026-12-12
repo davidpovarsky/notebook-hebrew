@@ -1,0 +1,152 @@
+--- original-d515/source-stage.py
++++ supported-xcui/source-stage-draft.py
+@@ -7,19 +7,19 @@
+ signal.signal(signal.SIGALRM,alarm);signal.alarm(105)
+ R=pathlib.Path("/Users/m1/builds/notebook-editor-uikit-5d1c1ec6")
+ D=pathlib.Path("/Users/m1/caches/managed/derived/40468b72adab42877bc28607")
+-E=R/"native-uikit4-automation01-source-stage-01"
++E=R/"native-uikit-reload-ui01-source-stage-01"
+ assert R.is_dir() and not R.is_symlink() and not E.exists()
+ E.mkdir()
+ def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+ def save(n,j): (E/n).write_text(json.dumps(j,indent=2)+"\n")
+ def remaining(limit): return min(limit,max(.01,105-(time.monotonic()-started)))
+ def cmd(a,t=10): return subprocess.check_output(a,text=True,timeout=remaining(t)).strip()
+-result={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"phase":"original-uikit4-automation01-source-stage","sourceSHA":"d2ee3e5d2551456a9737f31f5397073d60a223e8","productionSourceSHA":"2a3ad789e022124a1b7ff75d588f42dbda95638d","oldSourceSHA":"5e87016656bd9c9bd7e0825cd4ed1e0d576c3d1b","controllerPID":os.getpid(),"privatePG":os.getpgrp(),"ownRAMGiB":.25,"ownNEWBytes":16*1024**2,"wholeSeconds":120,"sourceMutated":False,"stagedPaths":[],"nativeExecuted":0,"status":"FAILED"}
++result={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"phase":"original-uikit-reload-ui01-source-stage","sourceSHA":"eb82569db542cf09a3d13f8a9c8bb273481dc12d","productionSourceSHA":"2a3ad789e022124a1b7ff75d588f42dbda95638d","oldSourceSHA":"d2ee3e5d2551456a9737f31f5397073d60a223e8","controllerPID":os.getpid(),"privatePG":os.getpgrp(),"ownRAMGiB":.25,"ownNEWBytes":16*1024**2,"wholeSeconds":120,"sourceMutated":False,"stagedPaths":[],"nativeExecuted":0,"status":"FAILED"}
+ locks=[]
+ try:
+- peer_closure_pins=[('/Users/m1/builds/notebook-hanlin-application473-5d1c1ec6/original-application747-install-02/PHYSICAL-INDEPENDENT-01.json', '99171a6bac898f3ef88d912cdf83b25bce216628492d240759b3fa0f3d06ef86'), ('/Users/m1/builds/notebook-inline-authoring14-5d1c1ec6/original-a2ui-prerequisite-01/PHYSICAL-CLOSURE.json', 'f194b0134dc8f6285b757aaa362435023c2a969bcc2b35acf2fee107a88612a2'), ('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/ios-products-export-03/evidence/products-transfer-01/PHYSICAL-CLOSURE.json', '1861c8eed6dfde0ce8682eb04581b97b83ed081a75fbee87c89847f06bbbf03b')]
++ peer_closure_pins=[('__CURRENT_P2_PHYSICAL_PATH__','__CURRENT_P2_PHYSICAL_SHA__'),(str(R/'retire-closed-uikit4-1785-01/PHYSICAL-CLOSURE.json'),'0fb88579ac1547719b38fbd0bb3f5feb4556402a76f96f8a1e7bfbf12361f110')]
+  for peer_path,peer_sha in peer_closure_pins:assert sha(peer_path)==peer_sha
+- save("CURRENT-PEER-CLOSURES.json",{"verified":peer_closure_pins,"authority":'Root747 original11 install/check PASS3c9d/FULL99171a at23:49:26, all1RAM and remainingNEW returned; root current0, only ordinary metadata .25RAM16MiB explicitly within ordinary margin. Inspector original A2UI PASS/FULLf194 at23:31:02 returned3RAM1NEW, current0. P2 actual transfer03 natural0/FULL6cf554 with Mac1 exporterFULL1861 at23:43:05, all13PIDs12PG absenttwice/three normal locksfree; no Mac1 successor reported in root GO. Same-script heavy/resource/own-lock checks remain; no compiler/GUI/device/resolve/native action in this one-file stage.'})
++ save("CURRENT-PEER-CLOSURES.json",{"verified":peer_closure_pins,"authority":"__CURRENT_PEER_AUTHORITY__"})
+  mem=int(cmd(["/usr/sbin/sysctl","-n","hw.memsize"]));pressure=int(cmd(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"]))
+  report=cmd(["/usr/bin/memory_pressure","-Q"]);pct=int(re.search(r"System-wide memory free percentage:\s*(\d+)%",report).group(1))
+  st=os.statvfs("/System/Volumes/Data");free=st.f_bavail*st.f_frsize
+@@ -30,7 +30,7 @@
+   if len(f)==4 and pathlib.Path(f[3]).name in ["xcodebuild","swift-test","swift-frontend","swiftc","clang","xctest"]:heavy.append(line)
+  requiredDisk=(2+.5+16/1024)*1024**3
+  requiredRAM=(2.5+.5+.25)*1024**3
+- admission={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"own":{"RAMGiB":.25,"NEWBytes":16*1024**2},"OS":{"RAMGiB":2.5,"diskGiB":2},"ordinary":{"RAMGiB":.5,"NEWGiB":.5},"compatibleMinorReadAllowance":[],"peerAuthority":"Root747 original11 install/check PASS3c9d/FULL99171a at23:49:26, all1RAM and remainingNEW returned; root current0, only ordinary metadata .25RAM16MiB explicitly within ordinary margin. Inspector original A2UI PASS/FULLf194 at23:31:02 returned3RAM1NEW, current0. P2 actual transfer03 natural0/FULL6cf554 with Mac1 exporterFULL1861 at23:43:05, all13PIDs12PG absenttwice/three normal locksfree; no Mac1 successor reported in root GO. Same-script heavy/resource/own-lock checks remain; no compiler/GUI/device/resolve/native action in this one-file stage.","returnedProducer20":{"physicalSHA256":"847a5c8ceebc93227267120c9e85e1939af1c5de291db1d011a7be59d22024aa","currentHold":0},"availableRAMBytes":mem*pct//100,"requiredRAMBytes":requiredRAM,"freeBytes":free,"requiredDiskBytes":requiredDisk,"pressure":pressure,"unjoinedHeavy":heavy,"GUIUsed":False,"smallMetadataAdmissionAuthority":"Root explicitly directs small source bind/read-only capacity separately from4GiB build floor; no compiler/test or heavy autochain."}
++ admission={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"own":{"RAMGiB":.25,"NEWBytes":16*1024**2},"OS":{"RAMGiB":2.5,"diskGiB":2},"ordinary":{"RAMGiB":.5,"NEWGiB":.5},"compatibleMinorReadAllowance":[],"peerAuthority":"__CURRENT_PEER_AUTHORITY__","returnedProducer20":{"physicalSHA256":"847a5c8ceebc93227267120c9e85e1939af1c5de291db1d011a7be59d22024aa","currentHold":0},"availableRAMBytes":mem*pct//100,"requiredRAMBytes":requiredRAM,"freeBytes":free,"requiredDiskBytes":requiredDisk,"pressure":pressure,"unjoinedHeavy":heavy,"GUIUsed":False,"smallMetadataAdmissionAuthority":"Root explicitly directs small source bind/read-only capacity separately from4GiB build floor; no compiler/test or heavy autochain."}
+  save("ADMISSION.json",admission)
+  assert not heavy,heavy
+  assert pressure<4 and mem*pct//100>=requiredRAM and free>=requiredDisk,admission
+@@ -39,13 +39,13 @@
+   assert p.is_file() and not p.is_symlink(),str(p)
+   f=p.open("r+");fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f)
+  result["normalLocks"]=[f.name for f in locks]
+- oldrunner=R/"native-uikit4-diagnostic-format02/run_uikit4.py"
+- assert sha(oldrunner)=="e217794b91a5baca94f6f522b1f11329239d6647fd14b26cf21a74952576c60a"
++ oldrunner=R/"native-uikit4-automation01/run_uikit4.py"
++ assert sha(oldrunner)=="98332beb9c7230a11bcc5131ba555f378f4a0526434acadefe7ce013eac96b3e"
+  spec=importlib.util.spec_from_file_location("original_uikit4",oldrunner);original=importlib.util.module_from_spec(spec);spec.loader.exec_module(original);original.EV=E
+  env=original.original_environment();env["GIT_OPTIONAL_LOCKS"]="0";env["GIT_NO_LAZY_FETCH"]="1"
+  assert original.metadata(["/usr/bin/xcodebuild","-version"],env)=="Xcode 27.0\nBuild version 27A266a"
+- oldmanifest=R/"SOURCE-MANIFEST-RELOAD4-FORMAT02.json"
+- assert sha(oldmanifest)=="c8878d8f40c8812b01d26ee02f9ded76f1f18b80a21724aae9af2be0165639ce"
++ oldmanifest=R/"SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json"
++ assert sha(oldmanifest)=="eb5b4f9277582176fe90ac5a7bbda8e3795109733e42281fa2c7f5b07886645e"
+  om=json.loads(oldmanifest.read_text());snap=original.source_snapshot(R,om)
+  assert snap["entryCount"]==436 and not snap["mismatches"],snap["mismatches"];save("OLD-SOURCE-436.json",snap)
+  baseline=R/"source/Packages/NotebookKit/Package.resolved"
+@@ -57,9 +57,9 @@
+  assert plan==json.loads(original.metadata([original.HELPER,"plan",*original.allocation()],env))
+  cache=original.cache_snapshot(plan,pins,env);checkouts=original.checkout_snapshot(plan,pins,env,True)
+  save("ORIGINAL-GRAPH.json",{"plan":plan,"pins":list(pins.values()),"bare":cache,"checkouts":checkouts})
+- prior=R/"native-uikit4-diagnostic-build-02/PHYSICAL-CLOSURE.json"
+- assert sha(prior)=="42af41abde8f883fb1343852451c929ba476aa09bfeed034232ca9ec7d9aad38" and json.loads(prior.read_text())["closed"] is True
+- assert sha(R/"native-uikit4-diagnostic-build-02/RESULT.json")=="6bd3fe8034871a2bdd7274ba899a9a676e8f1a7c8c7fa88dd887f0b713264f12"
++ prior=R/"native-uikit4-diagnostic-build-03/PHYSICAL-CLOSURE.json"
++ assert sha(prior)=="849eab8662457e3c0957f654b9479130db5aef7e7f854866508b27d6b2550df1" and json.loads(prior.read_text())["closed"] is True
++ assert sha(R/"native-uikit4-diagnostic-build-03/RESULT.json")=="65bdec2ee237305ccb999a3338cd48c0b09382b9bfd8742fd635f734c96a1469"
+  assert sha(R/"native-uikit4-diagnostic-resolve-01/RESULT.json")=="4ebd4e903da297c436a527c06e7f85143094f081a48ce83bc27eebb61b32a61e"
+  assert sha(R/"native-uikit4-diagnostic-resolve-01/PHYSICAL-CLOSURE.json")=="c7875d534db42dc619471d2780326179d2e681dd727037e9410ee238e6ee4216"
+  inspector=pathlib.Path("/Users/m1/builds/notebook-inline-authoring14-5d1c1ec6/original-natural-resolve-05/PHYSICAL-CLOSURE.json")
+@@ -68,14 +68,14 @@
+  assert inspector_full["allNormalLocksAvailable"] is True and inspector_full["normalLocksReleased"] is True and inspector_full["nextPhaseAllocation"]==0
+  assert len(inspector_full["samples"])==2 and all(row["matched"]==[] for row in inspector_full["samples"])
+  product_before=original.bundle_manifest(D/"Build/Products")
+- assert sha(R/"native-uikit4-diagnostic-test-01/PHYSICAL-CLOSURE.json")=="b3ace790a913ca480e6750dac0f57b555c8f1e9072508239eaa8c110cbc4ec56"
+- assert sha(R/"retire-closed-uikit4-2982-01/PHYSICAL-CLOSURE.json")=="21d969e2ea0ac4f3cd67c7e98bc0b15cbe3d752ce9590911582e4f1b7aa6b94f"
+- current_manifest=R/"retire-closed-uikit4-2982-01/CURRENT-PRODUCTS-BEFORE.json"
+- assert sha(current_manifest)=="9150a39f2a13689e116e86c0cf3a35f526619e79d090e34c37a1b694ec703db3"
+- assert len(product_before)==301 and product_before==json.loads(current_manifest.read_text())
+- save("PRESERVED-CURRENT-PRODUCTS.json",{"files":product_before,"status":"Retained original5e BFT02 Products; native1PASS3FAIL preserved, no component acceptance","priorBFTResultSHA256":sha(R/"native-uikit4-diagnostic-build-02/RESULT.json"),"physicalSHA256":sha(prior)})
++ assert sha(R/"native-uikit4-diagnostic-test-02/PHYSICAL-CLOSURE.json")=="14e05c71d687463de77419464ef225d59e564650cce3afaab5bd755ea2ba8a77"
++ assert sha(R/"retire-closed-uikit4-1785-01/PHYSICAL-CLOSURE.json")=="0fb88579ac1547719b38fbd0bb3f5feb4556402a76f96f8a1e7bfbf12361f110"
++ current_manifest=R/"native-uikit4-diagnostic-build-03/CURRENT-PRODUCTS-MANIFEST.json"
++ assert sha(current_manifest)=="4af6d8fd403d1ed11ef8d10d8c1461711d08d96bc2a9609ac3c86868e3bf2ff5"
++ assert len(product_before)==301 and product_before==json.loads(current_manifest.read_text())["files"]
++ save("PRESERVED-CURRENT-PRODUCTS.json",{"files":product_before,"status":"Retained originald2 BFT03 Products; native1PASS3FAIL preserved, no component acceptance","priorBFTResultSHA256":sha(R/"native-uikit4-diagnostic-build-03/RESULT.json"),"physicalSHA256":sha(prior)})
+  histories=[]
+- for dirname in ["historical-uikit3-accepted-49242","historical-uikit4-8a06-native01"]:
++ for dirname in ["historical-uikit3-accepted-49242","historical-uikit4-8a06-native01","historical-uikit4-5e-diagnostic-native01"]:
+   historical=R/dirname;hm=json.loads((historical/"PRODUCTS-MANIFEST.json").read_text());bad=[]
+   assert len(hm["files"])==301
+   for row in hm["files"]:
+@@ -84,39 +84,46 @@
+   assert not bad,bad
+   histories.append({"path":str(historical),"members":301,"manifestSHA256":sha(historical/"PRODUCTS-MANIFEST.json")})
+  assert sha(R/"native-uikit4-diagnostic-build-01/HISTORICAL-PRODUCT-RETENTION.json")=="0374fbcee52bf449bbb3589f3019cd581684bb0bfa4eacc4238d2cf1b79a90a1"
+- save("HISTORICAL-PRODUCTS-VERIFIED.json",{"rows":histories,"noRecopy":True,"historicalRetentionBytesNotDebitedForNew5eRetention":247042048})
+- packed=base64.b64decode(<exact sealed packet>);assert hashlib.sha256(packed).hexdigest()=="03d0f0a47d3a2ad08cc95a4764dfe4bcb85c2214b819d4ebcf4bd3a215cd9125"
++ save("HISTORICAL-PRODUCTS-VERIFIED.json",{"rows":histories,"noRecopy":True,"historicalRetentionBytesNotDebitedForNewD2Retention":0})
++ packed=base64.b64decode(<exact sealed packet>);assert hashlib.sha256(packed).hexdigest()=='405ecff98323796b54ad7b1cab84888276ed5e4068fc711a54d57edaa66f1c50'
+  with tarfile.open(fileobj=io.BytesIO(packed),mode="r:gz")as tar:
+   payload={}
+   for item in tar.getmembers():
+    q=pathlib.Path(item.name);assert item.isfile() and not q.is_absolute() and ".." not in q.parts and item.name not in payload
+    payload[item.name]=(tar.extractfile(item).read(),item.mode)
+- delta=json.loads(payload["native-uikit4-automation01/SOURCE-DELTA.json"][0]);nm=json.loads(payload["SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json"][0])
+- assert len(delta["changes"])==1 and delta["removedPaths"]==[] and len(nm["files"])==436
+- assert hashlib.sha256(payload["SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json"][0]).hexdigest()=="eb5b4f9277582176fe90ac5a7bbda8e3795109733e42281fa2c7f5b07886645e"
+- assert set(payload)=={x["path"] for x in delta["changes"]}|{"SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json",*{"native-uikit4-automation01/"+n for n in ["run_uikit4.py","EXPECTED-UIKIT4.json","CONTRACT.json","SOURCE-DELTA.json","RESOLVER-COMPATIBILITY.json","STORAGE-PLAN.json","submit_gui_job.py"]}}
+- assert not (R/"native-uikit4-automation01").exists() and not (R/"SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json").exists()
+- assert hashlib.sha256(payload["native-uikit4-automation01/run_uikit4.py"][0]).hexdigest()=="98332beb9c7230a11bcc5131ba555f378f4a0526434acadefe7ce013eac96b3e"
+- assert hashlib.sha256(payload["native-uikit4-automation01/submit_gui_job.py"][0]).hexdigest()=="14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca"
+- assert payload["native-uikit4-automation01/STORAGE-PLAN.json"][0]==(R/"native-uikit4-diagnostic/STORAGE-PLAN.json").read_bytes()
++ delta=json.loads(payload["native-uikit-reload-ui01/SOURCE-DELTA.json"][0]);nm=json.loads(payload["SOURCE-MANIFEST-RELOAD-XCUI01.json"][0])
++ assert len(delta["changes"])==6 and delta["removedPaths"]==[] and len(nm["files"])==440
++ assert sum(row["before"] is None for row in delta["changes"])==4
++ assert hashlib.sha256(payload["SOURCE-MANIFEST-RELOAD-XCUI01.json"][0]).hexdigest()=='0e565b4159339c565f9db78282c13876e002328afca71a963945c66f0ce9a49e'
++ assert set(payload)=={x["path"] for x in delta["changes"]}|{"SOURCE-MANIFEST-RELOAD-XCUI01.json",*{"native-uikit-reload-ui01/"+n for n in ["run_uikit4.py","EXPECTED-UIKIT-RELOAD3.json","CONTRACT.json","SOURCE-DELTA.json","RESOLVER-COMPATIBILITY.json","PROJECT-GRAPH-COMPATIBILITY.json","STORAGE-PLAN.json","submit_gui_job.py"]}}
++ assert not (R/"native-uikit-reload-ui01").exists() and not (R/"SOURCE-MANIFEST-RELOAD-XCUI01.json").exists()
++ assert hashlib.sha256(payload["native-uikit-reload-ui01/run_uikit4.py"][0]).hexdigest()=='b06485698cf0274ebe5705e14379e099e972cc08f2a169b04c5785132746f5fa'
++ assert hashlib.sha256(payload["native-uikit-reload-ui01/submit_gui_job.py"][0]).hexdigest()=="14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca"
++ assert payload["native-uikit-reload-ui01/STORAGE-PLAN.json"][0]==(R/"native-uikit4-diagnostic/STORAGE-PLAN.json").read_bytes()
+  for item in delta["changes"]:
+   target=R/item["path"];assert target.resolve().is_relative_to(R);before=item["before"]
+-  assert target.is_file() and not target.is_symlink() and sha(target)==before["sha256"] and (target.stat().st_mode&0o777)==int(before["gitMode"][-3:],8)
+-  backup=E/"old-preimages"/item["path"];backup.parent.mkdir(parents=True,exist_ok=True);backup.write_bytes(target.read_bytes());os.chmod(backup,int(before["gitMode"][-3:],8));assert sha(backup)==before["sha256"]
+- (E/"OLD-SOURCE-MANIFEST-RELOAD4-FORMAT02.json").write_bytes(oldmanifest.read_bytes());save("SOURCE-DELTA.json",delta)
+- save("OLD-ACCEPTANCE-RETENTION.json",{"sourceSHA":om["notebookSHA"],"oldSourceManifestSHA256":sha(oldmanifest),"priorBFTResultSHA256":sha(R/"native-uikit4-diagnostic-build-02/RESULT.json"),"priorBFTPhysicalSHA256":sha(prior),"bothHistoricalProductsMembersVerified":602,"currentProductMembersVerified":len(product_before),"oldChangedFilesPreserved":1,"oldProofDirectoriesUntouched":True})
++  if before is None:
++   assert not target.exists() and not target.is_symlink(),str(target)
++  else:
++   assert target.is_file() and not target.is_symlink() and sha(target)==before["sha256"] and (target.stat().st_mode&0o777)==int(before["gitMode"][-3:],8)
++   backup=E/"old-preimages"/item["path"];backup.parent.mkdir(parents=True,exist_ok=True);backup.write_bytes(target.read_bytes());os.chmod(backup,int(before["gitMode"][-3:],8));assert sha(backup)==before["sha256"]
++ (E/"OLD-SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json").write_bytes(oldmanifest.read_bytes());save("SOURCE-DELTA.json",delta)
++ save("OLD-ACCEPTANCE-RETENTION.json",{"sourceSHA":om["notebookSHA"],"oldSourceManifestSHA256":sha(oldmanifest),"priorBFTResultSHA256":sha(R/"native-uikit4-diagnostic-build-03/RESULT.json"),"priorBFTPhysicalSHA256":sha(prior),"historicalProductsMembersVerified":903,"currentProductMembersVerified":len(product_before),"oldChangedFilesPreserved":2,"oldProofDirectoriesUntouched":True})
+  assert time.monotonic()-started<90
+  for name,(body,mode) in payload.items():
+   target=R/name;assert target.resolve().is_relative_to(R);target.parent.mkdir(parents=True,exist_ok=True)
+   temp=target.with_name(target.name+".uikit4-diagnostic-part");assert not temp.exists();temp.write_bytes(body);os.chmod(temp,mode);os.replace(temp,target)
+   result["stagedPaths"].append(name)
+   if name.startswith("source/"):result["sourceMutated"]=True
+- after=original.source_snapshot(R,nm);assert after["entryCount"]==436 and not after["mismatches"],after["mismatches"];save("CURRENT-SOURCE-436.json",after)
++ after=original.source_snapshot(R,nm);assert after["entryCount"]==440 and not after["mismatches"],after["mismatches"];save("CURRENT-SOURCE-440.json",after)
+  assert original.bundle_manifest(D/"Build/Products")==product_before
+  assert sha(baseline)==sha(proj)=="35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
+  assert original.checkout_snapshot(plan,pins,env,True)==checkouts and original.cache_snapshot(plan,pins,env)==cache
+- assert sha(oldmanifest)=="c8878d8f40c8812b01d26ee02f9ded76f1f18b80a21724aae9af2be0165639ce"
+- result.update(status="SOURCE_STAGE_PASS",oldSourceEntriesVerified=436,currentSourceEntriesVerified=436,changedEntries=1,addedEntries=0,removedEntries=0,currentProductMembersUnchanged=len(product_before),historicalProductMembersPreserved=602,originalFourPinsUnchanged=True,runnerSHA256=sha(R/"native-uikit4-automation01/run_uikit4.py"),manifestSHA256=sha(R/"SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json"),noResolveBuildTestAutochain=True)
++ assert sha(oldmanifest)=="eb5b4f9277582176fe90ac5a7bbda8e3795109733e42281fa2c7f5b07886645e"
++ manpage=pathlib.Path("/Applications/Xcode.app/Contents/Developer/usr/share/man/man5/xcodebuild.xctestrun.5")
++ if manpage.is_file():
++  public_text=manpage.read_bytes();(E/"ORIGINAL-XCTESTRUN-MANPAGE.txt").write_bytes(public_text);save("ORIGINAL-XCTESTRUN-MANPAGE.json",{"path":str(manpage),"sha256":hashlib.sha256(public_text).hexdigest(),"bytes":len(public_text),"readOnly":True})
++ result.update(status="SOURCE_STAGE_PASS",oldSourceEntriesVerified=436,currentSourceEntriesVerified=440,changedEntries=2,addedEntries=4,removedEntries=0,currentProductMembersUnchanged=len(product_before),historicalProductMembersPreserved=903,originalFourPinsUnchanged=True,runnerSHA256=sha(R/"native-uikit-reload-ui01/run_uikit4.py"),manifestSHA256=sha(R/"SOURCE-MANIFEST-RELOAD-XCUI01.json"),noResolveBuildTestAutochain=True)
+ except BaseException as ex:
+  result["error"]=repr(ex);(E/"EXCEPTION.txt").write_text(traceback.format_exc())
+ finally:

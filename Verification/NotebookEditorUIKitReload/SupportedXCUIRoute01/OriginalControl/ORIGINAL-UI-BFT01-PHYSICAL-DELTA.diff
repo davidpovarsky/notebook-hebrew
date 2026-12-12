@@ -1,0 +1,43 @@
+--- original-BFT03-physical-c806
++++ supported-XCUI-BFT01-physical-template
+@@ -1,14 +1,14 @@
+ import pathlib,json,hashlib,os,stat,time,fcntl,subprocess,importlib.util
+-root=pathlib.Path('/Users/m1/builds/notebook-editor-uikit-5d1c1ec6');ev=root/'native-uikit4-diagnostic-build-03';control=root/'native-uikit4-automation01'
++root=pathlib.Path('/Users/m1/builds/notebook-editor-uikit-5d1c1ec6');ev=root/'native-uikit-reload-ui01-build-01';control=root/'native-uikit-reload-ui01'
+ def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+ assert not (ev/'PHYSICAL-CLOSURE.json').exists()
+-assert sha(control/'run_uikit4.py')=='98332beb9c7230a11bcc5131ba555f378f4a0526434acadefe7ce013eac96b3e'
+-spec=importlib.util.spec_from_file_location('original_uikit4',control/'run_uikit4.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.PHASE='build';m.EV=ev;m.MANIFEST=json.loads((root/'SOURCE-MANIFEST-RELOAD4-AUTOMATION01.json').read_text());env=m.original_environment()
++assert sha(control/'run_uikit4.py')=='b06485698cf0274ebe5705e14379e099e972cc08f2a169b04c5785132746f5fa'
++spec=importlib.util.spec_from_file_location('original_uikit4',control/'run_uikit4.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.PHASE='build';m.EV=ev;m.MANIFEST=json.loads((root/'SOURCE-MANIFEST-RELOAD-XCUI01.json').read_text());env=m.original_environment()
+ locks=[root/'native-operation.lock',pathlib.Path('/Users/m1/.local/state/mac-storage/locks/f7bdb7b3b59d19a81d4d1cfe.workspace.lock'),pathlib.Path('/Users/m1/.local/state/mac-storage/locks/40468b72adab42877bc28607.lock'),pathlib.Path('/Users/m1/.local/state/mac-storage/locks/e4c21eb7ee12213e52f381db.packages.lock')];handles=[]
+ try:
+  for path in locks:
+   h=path.open('a');fcntl.flock(h,fcntl.LOCK_EX|fcntl.LOCK_NB);handles.append(h)
+- result=json.loads((ev/'RESULT.json').read_text());assert sha(ev/'RESULT.json')=='65bdec2ee237305ccb999a3338cd48c0b09382b9bfd8742fd635f734c96a1469' and result['status']=='PASS_BFT_SIGNATURES_RESOURCES' and result['exitCode']==0 and result['ownedPhaseClosure']['ownedGroupClosed']
++ result=json.loads((ev/'RESULT.json').read_text());assert sha(ev/'RESULT.json')=='__ACTUAL_BFT_RESULT_SHA__' and result['status']=='PASS_BFT_SIGNATURES_RESOURCES' and result['exitCode']==0 and result['ownedPhaseClosure']['ownedGroupClosed']
+  dispatch=json.loads((ev/'DISPATCH.json').read_text());lease_path=pathlib.Path('/Users/m1/.local/state/mac-storage/leases/40468b72adab42877bc28607.json');lease=json.loads(lease_path.read_text());assert lease['state']=='finished' and lease['exit_code']==0
+  pids={dispatch['pid'],lease['pid'],lease['child_pid']};groups={dispatch['runnerIdentity']['pgid']}
+  phases=[]
+@@ -25,10 +25,11 @@
+   if n==0:time.sleep(1.2)
+  source=m.verify_source();pins={x['identity']:x for x in json.loads(m.BASELINE.read_text())['pins']};plan=result['plan'];checkouts=m.checkout_snapshot(plan,pins,env,True);cache=m.cache_snapshot(plan,pins,env)
+  app,descriptor,app_manifest=m.test_host_admission(plan,result,ev,env)
++ runner_manifest=json.loads((ev/'UI-RUNNER-BUNDLE-MANIFEST.json').read_text());assert sha(ev/'UI-RUNNER-BUNDLE-MANIFEST.json')==result['uiRunnerBundleManifestSHA256'] and m.bundle_manifest(pathlib.Path(result['uiRunner']))==runner_manifest['files']
+  current_products=m.bundle_manifest(pathlib.Path(plan['derived'])/'Build/Products')
+  (ev/'CURRENT-PRODUCTS-MANIFEST.json').write_text(json.dumps({'sourceSHA':m.SOURCE_SHA,'files':current_products,'BFTResultSHA256':sha(ev/'RESULT.json')},indent=2)+'\n')
+  preserved_roots=[]
+- for name in ['historical-uikit3-accepted-49242','historical-uikit4-8a06-native01','historical-uikit4-5e-diagnostic-native01']:
++ for name in ['historical-uikit3-accepted-49242','historical-uikit4-8a06-native01','historical-uikit4-5e-diagnostic-native01','historical-uikit4-d2-automation-native02']:
+   oldroot=root/name;preserved=json.loads((oldroot/'PRODUCTS-MANIFEST.json').read_text());bad=[]
+   for row in preserved['files']:
+    p=oldroot/'Products'/row['path']
+@@ -39,6 +40,6 @@
+  for name,value in [('CLOSURE-SOURCE.json',source),('CLOSURE-CHECKOUTS.json',checkouts),('CLOSURE-CACHE.json',cache),('CLOSURE-LEASE.json',lease)]:(ev/name).write_text(json.dumps(value,indent=2)+'\n')
+ finally:
+  for h in reversed(handles):h.close()
+-receipt={'at':m.utc(),'closed':True,'rootAgentID':m.ROOT_AGENT,'sourceSHA':m.SOURCE_SHA,'phase':'build','resultSHA256':sha(ev/'RESULT.json'),'actualStatus':'PASS_BFT_SIGNATURES_RESOURCES; original Xcode natural0 for published public automationElements fixture','knownPIDs':pids,'knownGroups':groups,'absenceSamples':samples,'originalOwnedPhases':phases,'originalLocksFree':[str(p)for p in locks],'sourceFiles':source['entryCount'],'sourceMismatches':source['mismatches'],'checkoutsSHA256':sha(ev/'CLOSURE-CHECKOUTS.json'),'cacheSHA256':sha(ev/'CLOSURE-CACHE.json'),'leaseState':lease['state'],'leaseSHA256':sha(ev/'CLOSURE-LEASE.json'),'historicalProductsPreserved':preserved_roots,'currentDerivedProducts':{'members':len(current_products),'appMembers':len(app_manifest['files']),'manifestSHA256':sha(ev/'CURRENT-PRODUCTS-MANIFEST.json'),'descriptorSHA256':sha(descriptor),'nativeAcceptanceClaim':False},'originalFourPinsUnchanged':True,'nativeCasesExecuted':0,'returnedForecast':{'remainingOwnNEWBytes':289779712,'ownRAMNeedGiB':3.0,'newVerifiedRetentionReservationBytes':247091200,'totalEntryOwnNEWBytes':536870912},'custodyScope':'Recorded original BFT runner/child PIDs and recorded private groups, plus lease Xcode child PID. New current5e retention ran through the original recorded retain-uikit4-products phase before build; historical0374 was not reused as completion. No invented unrecorded group or global descendant claim.','noAutomaticSuccessor':True,'freeDiskBytes':os.statvfs('/System/Volumes/Data').f_bavail*os.statvfs('/System/Volumes/Data').f_frsize}
++receipt={'at':m.utc(),'closed':True,'rootAgentID':m.ROOT_AGENT,'sourceSHA':m.SOURCE_SHA,'phase':'build','resultSHA256':sha(ev/'RESULT.json'),'actualStatus':'PASS_BFT_SIGNATURES_RESOURCES; original Xcode natural0 for published supported XCUI target; native NOT_RUN','knownPIDs':pids,'knownGroups':groups,'absenceSamples':samples,'originalOwnedPhases':phases,'originalLocksFree':[str(p)for p in locks],'sourceFiles':source['entryCount'],'sourceMismatches':source['mismatches'],'checkoutsSHA256':sha(ev/'CLOSURE-CHECKOUTS.json'),'cacheSHA256':sha(ev/'CLOSURE-CACHE.json'),'leaseState':lease['state'],'leaseSHA256':sha(ev/'CLOSURE-LEASE.json'),'historicalProductsPreserved':preserved_roots,'currentDerivedProducts':{'members':len(current_products),'appMembers':len(app_manifest['files']),'uiRunnerMembers':len(runner_manifest['files']),'uiRunnerManifestSHA256':sha(ev/'UI-RUNNER-BUNDLE-MANIFEST.json'),'manifestSHA256':sha(ev/'CURRENT-PRODUCTS-MANIFEST.json'),'descriptorSHA256':sha(descriptor),'nativeAcceptanceClaim':False},'originalFourPinsUnchanged':True,'nativeCasesExecuted':0,'returnedForecast':{'remainingOwnNEWBytes':2974113792,'ownRAMNeedGiB':3.0,'newVerifiedRetentionReservationBytes':247111680,'totalEntryOwnNEWBytes':3221225472},'custodyScope':'Recorded original BFT runner/child PIDs and recorded private groups, plus lease Xcode child PID. New currentd2 retention ran through the original recorded retain-uikit4-products phase before build; historical0374 was not reused as completion. No invented unrecorded group or global descendant claim.','noAutomaticSuccessor':True,'freeDiskBytes':os.statvfs('/System/Volumes/Data').f_bavail*os.statvfs('/System/Volumes/Data').f_frsize}
+ with (ev/'PHYSICAL-CLOSURE.json').open('x')as h:h.write(json.dumps(receipt,indent=2)+'\n')
+-print(json.dumps({'path':str(ev/'PHYSICAL-CLOSURE.json'),'sha256':sha(ev/'PHYSICAL-CLOSURE.json'),'at':receipt['at'],'PIDs':len(pids),'PGs':len(groups),'sourceFiles':source['entryCount'],'historicalProducts':301*3,'freeDiskBytes':receipt['freeDiskBytes'],'returned':receipt['returnedForecast'],'nativeCasesExecuted':0}))
++print(json.dumps({'path':str(ev/'PHYSICAL-CLOSURE.json'),'sha256':sha(ev/'PHYSICAL-CLOSURE.json'),'at':receipt['at'],'PIDs':len(pids),'PGs':len(groups),'sourceFiles':source['entryCount'],'historicalProducts':301*4,'freeDiskBytes':receipt['freeDiskBytes'],'returned':receipt['returnedForecast'],'nativeCasesExecuted':0}))

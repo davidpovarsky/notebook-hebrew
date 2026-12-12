@@ -1,0 +1,248 @@
+{
+  "addedDefinitions": [
+    "ui_descriptor_layout"
+  ],
+  "candidateFiles": [
+    {
+      "bytes": 21382,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/ORIGINAL-RUNNER-DELTA.diff",
+      "sha256": "5bad8b5a6739513c37cf27059d0187dbea15628e96e8dd9c7eb17074b28426c3"
+    },
+    {
+      "bytes": 1615,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/CONTROL-SOURCE-BINDING.json",
+      "sha256": "5c4468d3bc1afc925e991d1b63663acfb9b386f06cdc12802f651323bec6a4f1"
+    },
+    {
+      "bytes": 46463,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/payload/native-uikit-reload-ui01/run_uikit4.py",
+      "sha256": "b06485698cf0274ebe5705e14379e099e972cc08f2a169b04c5785132746f5fa"
+    }
+  ],
+  "changedDefinitions": [
+    "case_method",
+    "execute_test",
+    "expected_ledger",
+    "main",
+    "phase_path",
+    "prerequisite",
+    "qualify_xcresult",
+    "strict_command",
+    "test_host_admission",
+    "verify_built_host",
+    "verify_source"
+  ],
+  "currentMacAllocation": 0,
+  "exactDiffRecomputed": true,
+  "findings": [
+    "Exact diff recomputed from authenticated original98332 and candidateb064. All19 claimed unchanged definitions are byte-identical, including run_owned, capacity, allocation, source/cache/checkouts snapshots, process identity and simulator admission. Eleven changed definitions and one added layout reader are fully accounted for.",
+    "Reviewed all changed control functions. The generated UI descriptor is never rewritten. Exactly one selected UI target must match the exact blueprint; IsUITestBundle must be true and destination-artifact substitution is rejected.",
+    "Resolved TestHostPath, UITargetAppPath and TestBundlePath must stay under genuine Products and match the exact UI runner, original host app and contained original UI test bundle. No unit bundle location is relabeled as UI.",
+    "BFT performs four original strict signature checks and two deep-strict app checks, each exact arm64 executable/Info binding, original framework resources/AppIntents/privacy checks, and complete manifests for both target app and UI runner.",
+    "Native admission reauthenticates the genuine descriptor SHA, both manifest SHAs and all content, plus four strict signatures. Native postflight rechecks unchanged descriptor and both bundle manifests.",
+    "The historical unit descriptor may remain only if its SHA is exactly511d and it is unselected. Any other descriptor schema/identity fails closed rather than being rewritten or silently ignored.",
+    "The exact three selectors are bound to current UI source. Summary, tree identities/results and raw XCTest starts/passes must each reconcile exactly once with3PASS/0FAIL/0SKIP. Old nine unit declarations and prior actual fourth mapping pass remain separately scoped.",
+    "Independent immutable Git reads prove all five dependency graph inputs unchanged between b217 and eb825. Exact project object comparison confirms31 of35 old objects unchanged, four declared project/group/source-list extensions, fifteen new UI-only objects, no removals and no new package products.",
+    "Original436→440 source manifest is exactly four reviewed new files and two reviewed source/project modifications. All other prior rows remain identical.",
+    "Original900 build,360 test,60 boot/extract/shutdown,180 bootstatus,240 resolve, jobs2, Aqua501/Xcode27 and unchanged resource/custody checks remain. Actual phase forecasts/peers and fresh physical closure are not supplied or inferred by this source review."
+  ],
+  "graphReuse": {
+    "addedObjects": [
+      "139724AB2058A29B8AAE0EED",
+      "17C497A65E78D7896B11812E",
+      "1B5F9A7C11E5CD93AC8502C3",
+      "1FE6C2AE2DFBB78F288E9DE5",
+      "388073100ABDE621988484FA",
+      "54D29F66F17E9F8BB4FA4919",
+      "7DA01FCEC74D0C8DC6E5F75D",
+      "8243955A4BEE4CA8F4C738C8",
+      "855B690D86714C91398839AD",
+      "9E49A10083A974F721D3D275",
+      "A82877EB9609C9A4D8C85A37",
+      "BA68AAFDD423D4A336C29FA2",
+      "DAA537DCF04214FF0DCBC28B",
+      "E087FCBC4E77A4EC0711B0FC",
+      "E83B7F82C65F7AA3D4015AF6"
+    ],
+    "changedOriginalObjects": [
+      "1B95E45243183D63CA4ACED3",
+      "7640C3398B9A6AF0A0B62881",
+      "DC92538B766F6BE8EDEB7EF9",
+      "F8F5B1395117330778574DA4"
+    ],
+    "currentObjects": 50,
+    "inputs": [
+      {
+        "equalAtBothCommits": true,
+        "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
+      },
+      {
+        "equalAtBothCommits": true,
+        "path": "Packages/NotebookKit/Package.resolved",
+        "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
+      },
+      {
+        "equalAtBothCommits": true,
+        "path": "Packages/NotebookKit/Package.swift",
+        "sha256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b"
+      },
+      {
+        "equalAtBothCommits": true,
+        "path": "Packages/NotesSyncKit/Package.resolved",
+        "sha256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77"
+      },
+      {
+        "equalAtBothCommits": true,
+        "path": "Packages/NotesSyncKit/Package.swift",
+        "sha256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483"
+      }
+    ],
+    "newUITargetNoPackageProducts": true,
+    "originalObjects": 35,
+    "projectNew": "472a9992cabe41c6c09da89bffc5483d748e85f3071d6c84dd8661b5a663485e",
+    "projectOld": "196edabc6957c5da33d6ecf391838e1dde7fd947947a8372cd4de051a566ee2b",
+    "removedObjects": [],
+    "scope": "Only original strict four-pin resolve4ebd/FULLc787, no BFT/native reuse",
+    "unchangedOriginalObjects": 31
+  },
+  "limits": [
+    "No Mac staging, compiler, native invocation, simulator, cleanup or test execution by reviewer.",
+    "AST/source equality checks are source verification, not native acceptance.",
+    "Current generated UI descriptor schema/signatures must pass actual BFT; source review cannot establish that Xcode will produce the required layout.",
+    "Fresh authentic peer/resource/normal-lock and actual GUI authorization gates remain; no permission workaround or repeated valid dependency resolution.",
+    "Current consumer24 source/control, original23-pin lock and A2UI acceptance remain unchanged."
+  ],
+  "manifest": {
+    "added": [
+      {
+        "bytes": 1565,
+        "gitBlob": "d55c27507699d0faa2c8930ae6ec0ea33fdafe6f",
+        "gitMode": "100644",
+        "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadObservation.swift",
+        "sha256": "0e78cc8520c9693016d7fa4b62db2bac9ea5033c0c228e7cc6f3f80d7046f5b0"
+      },
+      {
+        "bytes": 14758,
+        "gitBlob": "23d4fd5b55626a3ce9a4d2d08e27438aebb806d8",
+        "gitMode": "100644",
+        "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadScenario.swift",
+        "sha256": "669ce63ad1c3479cb6b3a6e5536060abcf379c662a29abe90285e77574dbb5dc"
+      },
+      {
+        "bytes": 14827,
+        "gitBlob": "b198d60d400ab7f5cd68f0c0e10c3f03ef668dc2",
+        "gitMode": "100644",
+        "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift",
+        "sha256": "2e95a8d8be17e440440c8d05bc0a97596d2ace05aaecf6a8375061a600130783"
+      },
+      {
+        "bytes": 2880,
+        "gitBlob": "b918dcce507c8b37e0e1925fe1bdbfdc36135519",
+        "gitMode": "100644",
+        "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKReloadUI.xcscheme",
+        "sha256": "a338a9108cd2913eb3c3cd3764693cd500dd362d0637e83f4135f1383007ef88"
+      }
+    ],
+    "changed": [
+      {
+        "after": {
+          "bytes": 530,
+          "gitBlob": "6a8c2dd7d7d8ed079b4f1c6e4df4f1b85ed54370",
+          "gitMode": "100644",
+          "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift",
+          "sha256": "36fea5935e185b76b454d32863f3b591a8bc2b0e30d85131816943a8b25b1ab4"
+        },
+        "before": {
+          "bytes": 390,
+          "gitBlob": "b9348721fdd7722cdc404452da43f148dfd8092f",
+          "gitMode": "100644",
+          "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift",
+          "sha256": "efad1f35e7760a8712eb36582f50d3326930c4a56f5dd89631853702cdea83b5"
+        },
+        "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift"
+      },
+      {
+        "after": {
+          "bytes": 16850,
+          "gitBlob": "2e7fe4341439acc677c66589d0bc807316cabc64",
+          "gitMode": "100644",
+          "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj",
+          "sha256": "472a9992cabe41c6c09da89bffc5483d748e85f3071d6c84dd8661b5a663485e"
+        },
+        "before": {
+          "bytes": 12417,
+          "gitBlob": "4dc4b7d5744cbc3913b376ebec7c5461016cb749",
+          "gitMode": "100644",
+          "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj",
+          "sha256": "196edabc6957c5da33d6ecf391838e1dde7fd947947a8372cd4de051a566ee2b"
+        },
+        "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj"
+      }
+    ],
+    "newCount": 440,
+    "newSHA256": "0e565b4159339c565f9db78282c13876e002328afca71a963945c66f0ce9a49e",
+    "oldCount": 436,
+    "oldSHA256": "eb5b4f9277582176fe90ac5a7bbda8e3795109733e42281fa2c7f5b07886645e",
+    "removed": []
+  },
+  "originalRunner": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-automation-control-01/payload/native-uikit4-automation01/run_uikit4.py",
+    "sha256": "98332beb9c7230a11bcc5131ba555f378f4a0526434acadefe7ce013eac96b3e"
+  },
+  "pythonSyntaxASTValid": true,
+  "reviewedAtUTC": "2026-12-12T02:52:28.139425+00:00",
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "schema": 1,
+  "source": "eb82569db542cf09a3d13f8a9c8bb273481dc12d",
+  "sourceReview": "e11a6aff76f83eea18e1289d3ac93360bb1be107be8df532eba49b6b20ee6aee",
+  "status": "SOURCE_CLEAR_ACTUAL_BFT_AND_NATIVE_PENDING",
+  "unchangedOriginalDefinitions": [
+    "ProcBSDInfo",
+    "allocation",
+    "bundle_manifest",
+    "cache_snapshot",
+    "capacity",
+    "checkout_snapshot",
+    "group_exists",
+    "location_key",
+    "metadata",
+    "original_environment",
+    "process_identity",
+    "read_plan",
+    "run_owned",
+    "same_process",
+    "save",
+    "sha",
+    "simulator_admission",
+    "source_snapshot",
+    "utc"
+  ],
+  "verifiedControls": [
+    {
+      "bytes": 2030,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/payload/native-uikit-reload-ui01/PROJECT-GRAPH-COMPATIBILITY.json",
+      "sha256": "16d305e718e4e09d0cad87507e0e2fe574b554a70505f6e73f309c8d83f9984e"
+    },
+    {
+      "bytes": 2789,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/payload/native-uikit-reload-ui01/RESOLVER-COMPATIBILITY.json",
+      "sha256": "ef2d5391b287ffca25444b79f7abb47d7da83b24bf5d7372737682dfbcf147fc"
+    },
+    {
+      "bytes": 540,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/payload/native-uikit-reload-ui01/STORAGE-PLAN.json",
+      "sha256": "9dcddda47fe47e689c2080ac74a30a9ec4db78d2ade6248408bd00017c7ce9c2"
+    },
+    {
+      "bytes": 2187,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/payload/native-uikit-reload-ui01/CONTRACT.json",
+      "sha256": "0dfb55edd6a0a316210de2078cc8008e58d21072a0ccaf0fc28567457f0d1bc4"
+    },
+    {
+      "bytes": 2529,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/original-control/payload/native-uikit-reload-ui01/EXPECTED-UIKIT-RELOAD3.json",
+      "sha256": "67b0888bf90a18cd0f0f98686fb80b7a3915386c12541502dd148b1d88db15e1"
+    }
+  ]
+}

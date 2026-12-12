@@ -1,0 +1,474 @@
+.Dd July 1, 2019
+.Dt xcodebuild.xctestrun 5
+.Os "macOS"
+.Sh NAME
+.Nm xcodebuild.xctestrun
+.Nd Test run parameters files for 
+.Nm xcodebuild
+.Sh DESCRIPTION
+This document details the parameters contained in an xctestrun file. During the
+.Ar build-for-testing
+action,
+.Nm xcodebuild
+extracts parameters from the scheme provided to the
+.Ar build-for-testing
+action and writes the parameters to an xctestrun file in the built products directory. A developer can edit the parameters in the xctestrun file and then provide the file to the
+.Nm xcodebuild
+.Ar test-without-building
+action with the
+.Fl xctestrun
+option.
+.Pp
+.Sh VERSION
+This document describes version 2 of the xctestrun file format, which is supported by Xcode 11 and later and includes support for running a set of test targets multiple times using test configurations.
+.Pp
+.Sh PROPERTY LIST STRUCTURE
+An xctestrun file is formatted as a property list organized using the following top-level structure:
+.Pp
+.Bl -bullet -offset indent
+.It
+TestPlan <dictionary>
+.Bl -bullet -offset indent -compact
+.It
+Name <string>
+.It
+IsDefault <bool>
+.El
+.It
+TestConfigurations <array>
+.Bl -bullet -offset indent -compact
+.It
+Item 0 <dictionary>
+.Bl -bullet -offset indent -compact
+.It
+Name <string>
+.It
+IsEnabled <bool>
+.It
+TestTargets <array>
+.Bl -bullet -offset indent -compact
+.It
+Item 0 <dictionary>
+.Bl -bullet -offset indent -compact
+.It
+(Test target keys...)
+.El
+.It
+\&...
+.It
+Item N <dictionary>
+.El
+.El
+.Pp
+.It
+\&...
+.It
+Item N <dictionary>
+.El
+.It
+CodeCoverageBuildableInfos <array>
+.Bl -bullet -offset indent -compact
+.It
+Item 0 <dictionary>
+.Bl -bullet -offset indent -compact
+.It
+(Code coverage buildable info keys...)
+.El
+.It
+\&...
+.It
+Item N <dictionary>
+.El
+.It
+__xctestrun_metadata__ <dictionary>
+.Bl -bullet -offset indent -compact
+.It
+FormatVersion = 2 <number>
+.El
+.El
+.Pp
+See the sections below for information about each top-level item.
+.Sh TEST PLAN SECTION
+The top-level
+.Nm TestPlan
+dictionary contains metadata about the test plan which was used to construct this xctestrun file. It is provided for informational purposes and to allow distinguishing between xctestrun files if multiple were generated from a single scheme. The keys in this dictionary are not used when performing tests.
+.Pp
+.Ss Name
+The name of the test plan this xctestrun file was generated from.
+.Pp
+.Ss IsDefault
+Whether the test plan this xctestrun file was generated from is the default in the scheme.
+.Sh TEST CONFIGURATIONS SECTION
+The top-level
+.Nm TestConfigurations
+array contains the list of test configurations to use when testing. Each entry is a dictionary containing metadata and a list of test targets to include.
+.Pp
+.Ss Name
+The name of the configuration. This name should be unique among the dictionaries in the
+.Nm TestConfigurations
+array.
+.Pp
+.Ss IsEnabled
+Whether or not this configuration is enabled. Defaults to true if omitted.
+.Pp
+.Ss TestTargets
+An array containing the list of test targets to include in the test configuration. Each test target is a dictionary containing information about how to test a particular test bundle, and can contain many different parameters, as described below.
+.Pp
+The following parameters are mandatory during basic commands:
+.Pp
+.Bl -ohang -offset indent
+.It Sy BlueprintName <string>
+The name of the test target, without the file extension of its build product.
+.It Sy TestBundlePath <string>
+A path to the test bundle to be tested. The
+.Nm xcodebuild
+tool will expand the following placeholder strings in the path:
+.Pp
+.Bl -ohang -offset indent -compact
+.It Sy __TESTROOT__
+.It Sy __TESTHOST__
+.El
+.Pp
+.It Sy TestHostPath <string>
+A path to the test host. For framework tests, this should be a path to the xctest command line tool. For application hosted tests, this should be a path the application host. For UI tests, this should be a path to the test runner application that the UI test target produces. The
+.Nm xcodebuild
+tool will expand the following placeholder strings in the path:
+.Pp
+.Bl -ohang -offset indent -compact
+.It Sy __TESTROOT__
+.It Sy __PLATFORMS__
+.El
+.Pp
+.It Sy UITargetAppPath <string>
+A path to the target application for UI tests. The parameter is mandatory for UI tests only. The
+.Nm xcodebuild
+tool will expand the following placeholder strings in the path:
+.Bl -ohang -offset indent
+.It Sy __TESTROOT__
+.El
+.El
+.Pp
+These parameters are optional for all commands:
+.Bl -ohang -offset indent
+.It Sy EnvironmentVariables <dictionary of string keys and values>
+The environment variables from the scheme test action that
+.Nm xcodebuild
+will provide to the test host process.
+.It Sy CommandLineArguments <array of string values>
+The command line arguments from the scheme test action that
+.Nm xcodebuild
+will provide to the test host process.
+.It Sy UITargetAppEnvironmentVariables <dictionary of string keys and values>
+The environment variables that
+.Nm xcodebuild
+will provide to the target application during UI tests.
+.It Sy UITargetAppCommandLineArguments <array of string values>
+The command line arguments that
+.Nm xcodebuild
+will provide to the target application during UI tests.
+.It Sy BaselinePath <string>
+A path to a performance test baseline that xcodebuild will provide to the tests. The
+.Nm xcodebuild
+tool will expand the following placeholder strings in the path:
+.Bl -ohang -offset indent
+.It Sy __TESTBUNDLE__
+.El
+.It Sy TreatMissingBaselinesAsFailures <bool>
+Whether or not a test failure should be reported for performance test cases which do not have a baseline.
+.It Sy SkipTestIdentifiers <array of strings>
+An array of test identifiers that
+.Nm xcodebuild
+should exclude from the test run.
+.Bl -ohang -offset indent
+.It Sy Test Identifier Format
+Identifiers for both Swift and Objective-C tests are:
+.Bl -ohang -offset indent
+.It Test-Class-Name[/Test-Method-Name]
+.El
+.Pp
+To exclude all the tests in a class Example.m, the identifier is just "Example". To exclude one specific test in the class, the identifier is "Example/testExample".
+.El
+.It Sy OnlyTestIdentifiers <array of strings>
+An array of test identifiers that
+.Nm xcodebuild
+should include in the test run. All other tests will be excluded from the test run. The format for the identifiers is described above.
+.It Sy UITargetAppMainThreadCheckerEnabled <bool>
+Whether or not the Main Thread Checker should be enabled for apps launched during UI tests.
+.It Sy GatherLocalizableStringsData <bool>
+Whether or not localizable strings data should be gathered for apps launched during UI tests.
+.It Sy DependentProductPaths <array of string values>
+List of paths to the build products of this target and all of its dependencies. Used to determine the bundle identifiers for apps during UI tests.
+.It Sy ProductModuleName <string>
+The module name of this test target, as specified by the target's
+.Ar PRODUCT_MODULE_NAME
+build setting in Xcode.
+.It Sy SystemAttachmentLifetime <string>
+How long automatic UI testing screenshots should be kept. Should be one of the following string values:
+.Bl -ohang -offset indent
+.It Sy keepAlways
+Always keep attachments, even for tests that succeed.
+.It Sy deleteOnSuccess
+Keep attachments for tests that fail, and discard them for tests that succeed.
+.It Sy keepNever
+Always discard attachments, regardless of whether the test succeeds or fails.
+.El
+.It Sy UserAttachmentLifetime <string>
+How long custom file attachments should be kept. Should be one of the string values specified in the
+.Ar SystemAttachmentLifetime
+section.
+.It Sy ParallelizationEnabled <bool>
+Whether or not the tests in this test target should be run in parallel using multiple test runner processes.
+.It Sy TestExecutionOrdering <string>
+The order in which tests should be run. By default, tests are run in alphabetical order and this field may be omitted, but tests may be run in a randomized order by specifying this setting with the string value "random".
+.It Sy TestLanguage <string>
+Language identifier code for the language which tests should be run using.
+.It Sy TestRegion <string>
+Region identifier code for the region which tests should be run using.
+.El
+.Pp
+The following are for advanced commands that control how
+.Nm xcodebuild
+installs test artifacts onto test destinations:
+.Bl -ohang -offset indent
+.It Sy UseDestinationArtifacts <bool>
+An optional flag to indicate that
+.Nm xcodebuild
+should look on the destination for test artifacts. When this flag is set,
+.Nm xcodebuild
+will not install test artifacts to the destination during testing.
+.Ar TestBundlePath,
+.Ar TestHostPath,
+and
+.Ar UITargetAppPath
+should be excluded when this flag is set. Instead,
+.Nm xcodebuild
+requires the following parameters.
+.It Sy TestHostBundleIdentifier <string>
+A bundle identifier for the test host on the destination. This parameter is mandatory when
+.Ar UseDestinationArtifacts
+is set.
+.It Sy TestBundleDestinationRelativePath <string>
+A path to the test bundle on the destination. This parameter is mandatory when
+.Ar UseDestinationArtifacts
+is set. The
+.Nm xcodebuild
+tool will expand the following placeholder strings in the path:
+.Bl -ohang -offset indent
+.It Sy __TESTHOST__
+.El
+.It Sy UITargetAppBundleIdentifier <string>
+A bundle identifier for the UI target application on the destination. This parameter is mandatory when
+.Ar UseDestinationArtifacts
+is set.
+.El
+.Pp
+This last parameter is mandatory for all commands and is needed to configure the test host environment:
+.Bl -ohang -offset indent
+.It Sy TestingEnvironmentVariables <dictionary of string keys and values>
+Additional testing environment variables that
+.Nm xcodebuild
+will provide to the
+.Ar TestHostPath
+process. The 
+.Nm xcodebuild
+tool will expand the following placeholder strings in the dictionary values:
+.Pp
+.Bl -ohang -offset indent -compact
+.It Sy __TESTBUNDLE__
+.It Sy __TESTHOST__
+.It Sy __TESTROOT__
+.It Sy __PLATFORMS__
+.It Sy __SHAREDFRAMEWORKS__
+.El
+.Pp
+.El
+.Sh CODE COVERAGE TARGETS SECTION
+The top-level
+.Nm CodeCoverageBuildableInfos
+array contains the list of targets for which code coverage information should be gathered while testing. Each entry is a dictionary containing metadata about the target. See the description of each field in the dictionary below.
+.Pp
+.Bl -ohang -offset indent
+.It Sy Name <string>
+The name of the target's product, including any file extension. For example, "AppTests.xctest".
+.It Sy BuildableIdentifier <string>
+The buildable identifier of the target from the project, formatted as:
+.Bl -ohang -offset indent
+.It <Target-Identifier>:<Buildable-Identifier>
+.El
+.Pp
+For example, "123456ABCDEF:primary".
+.It Sy IncludeInReport <bool>
+Whether or not the target should be included in the code coverage report.
+.It Sy IsStatic <bool>
+Whether or not the target is a static archive library.
+.It Sy ProductPaths <array of string values>
+List of file paths to the variants of this target's build product. The
+.Nm xcodebuild
+tool will expand the following placeholder strings in the path:
+.Pp
+.Bl -ohang -offset indent -compact
+.It Sy __TESTROOT__
+.El
+.Pp
+Although each target for code coverage only has a single binary build product, this list may contain multiple entries because there may be multiple test configurations in the xctestrun file (per the top-level
+.Ar TestConfigurations
+array) and those configurations may have resulted in multiple build variants. Thus, each entry in this list represents a unique variant of the target's build product.
+.It Sy Architectures <array of string values>
+List of architectures for the variants of this target's build product.
+.Pp
+Each architecture entry in this list describes the binary build product at the corresponding index of the
+.Ar ProductPaths
+array. There may be multiple entries in this list if the specified test configurations resulted in multiple build variants, see
+.Ar ProductPaths
+for more details.
+.It Sy SourceFiles <array of string values>
+List of file paths of the source files in the target whose code coverage should be measured. Any prefix which is common to all entries in this list should be removed from each entry and specified in the
+.Ar SourceFilesCommonPathPrefix
+field, so that the entries consist of only the portion of the file path after the common path prefix.
+.It Sy SourceFilesCommonPathPrefix <string>
+A file path prefix which all the source file entries in
+.Ar SourceFiles
+have in common. This prefix is applied to each entry in
+.Ar SourceFiles
+to determine the full path of each source file when generating the code coverage report.
+.It Sy Toolchains <array of string values>
+List of identifiers of Xcode toolchains to use when generating the code coverage report.
+.El
+.Sh METADATA SECTION
+The top-level
+.Nm __xctestrun_metadata__
+dictionary contains special metadata about the format of the xctestrun file. It currently contains only one field:
+.Bl -ohang -offset indent
+.It Sy FormatVersion <number>
+The version of the xctestrun file format. Currently equal to 2. This must be specified in order for
+.Nm xcodebuild
+to interpret the xctestrun file correctly for the version indicated.
+.El
+.Pp
+If the
+.Nm __xctestrun_metadata__
+section is not present,
+.Nm xcodebuild
+will interpret the xctestrun file using an earlier format (version 1).
+.Pp
+.Sh PLACEHOLDER STRINGS
+This section describes the various placeholder strings which may be used within certain settings' values in an xctestrun file. See the description of each setting to see which of these placeholders, if any, it supports.
+.Bl -ohang -offset indent
+.It Sy __TESTBUNDLE__
+The path to the test bundle. This is expanded to a device path when
+.Ar UseDestinationArtifacts
+is set.
+.It Sy __TESTHOST__
+The test host directory provided by TestHostPath.
+.It Sy __TESTROOT__
+The directory containing the xctestrun file.
+.It Sy __PLATFORMS__
+The platforms directory in the active Xcode.app.
+.It Sy __SHAREDFRAMEWORKS__
+The shared frameworks directory in the active Xcode.app.
+.El
+.Pp
+.Sh EXAMPLE PROPERTY LIST
+This example will run tests from one test target called
+.Ar MyAppTests.xctest
+using one test configuration called
+.Ar Configuration 1
+:
+.Pp
+.Dl <?xml version=\(dq1.0\(dq encoding=\(dqUTF-8\(dq?>
+.Dl <!DOCTYPE plist PUBLIC \(dq-//Apple//DTD PLIST 1.0//EN\(dq \(dqhttp://www.apple.com/DTDs/PropertyList-1.0.dtd\(dq>
+.Dl <plist version=\(dq1.0\(dq>
+.Dl <dict>
+.Dl 	<key>TestPlan</key>
+.Dl 	<dict>
+.Dl 		<key>Name</key>
+.Dl 		<string>MyTestPlan</string>
+.Dl 		<key>IsDefault</key>
+.Dl 		<true/>
+.Dl 	</dict>
+.Dl 	<key>TestConfigurations</key>
+.Dl 	<array>
+.Dl 		<dict>
+.Dl 			<key>Name</key>
+.Dl 			<string>Configuration 1</string>
+.Dl 			<key>IsEnabled</key>
+.Dl 			<true/>
+.Dl 			<key>TestTargets</key>
+.Dl 			<array>
+.Dl 				<dict>
+.Dl 					<key>BlueprintName</key>
+.Dl 					<string>MyAppTests</string>
+.Dl 					<key>TestBundlePath</key>
+.Dl 					<string>__TESTHOST__/PlugIns/MyAppTests.xctest</string>
+.Dl 					<key>TestHostPath</key>
+.Dl 					<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app</string>
+.Dl 					<key>UITargetAppPath</key>
+.Dl 					<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app</string>
+.Dl 					<key>TestHostBundleIdentifier</key>
+.Dl 					<string>com.example.MyApp</string>
+.Dl 					<key>DependentProductPaths</key>
+.Dl 					<array>
+.Dl 						<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app</string>
+.Dl 						<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app/PlugIns/MyAppTests.xctest</string>
+.Dl 					</array>
+.Dl 					<key>TestingEnvironmentVariables</key>
+.Dl 					<dict>
+.Dl 						<key>DYLD_FRAMEWORK_PATH</key>
+.Dl 						<string>__TESTROOT__/Debug-iphonesimulator</string>
+.Dl 						<key>DYLD_LIBRARY_PATH</key>
+.Dl 						<string>__TESTROOT__/Debug-iphonesimulator</string>
+.Dl 					</dict>
+.Dl 					<key>ProductModuleName</key>
+.Dl 					<string>MyAppTests</string>
+.Dl 					<key>SystemAttachmentLifetime</key>
+.Dl 					<string>deleteOnSuccess</string>
+.Dl 					<key>UserAttachmentLifetime</key>
+.Dl 					<string>deleteOnSuccess</string>
+.Dl 				</dict>
+.Dl 			</array>
+.Dl 		</dict>
+.Dl 	</array>
+.Dl 	<key>CodeCoverageBuildableInfos</key>
+.Dl 	<array>
+.Dl 		<dict>
+.Dl 			<key>Architectures</key>
+.Dl 			<array>
+.Dl 				<string>x86_64</string>
+.Dl 			</array>
+.Dl 			<key>BuildableIdentifier</key>
+.Dl 			<string>1234567890ABCDEF:primary</string>
+.Dl 			<key>IncludeInReport</key>
+.Dl 			<true/>
+.Dl 			<key>IsStatic</key>
+.Dl 			<false/>
+.Dl 			<key>Name</key>
+.Dl 			<string>MyApp.app</string>
+.Dl 			<key>ProductPaths</key>
+.Dl 			<array>
+.Dl 				<string>__TESTROOT__/Debug-iphonesimulator/MyApp.app/MyApp</string>
+.Dl 			</array>
+.Dl 			<key>SourceFiles</key>
+.Dl 			<array>
+.Dl 				<string>ViewController.swift</string>
+.Dl 				<string>AppDelegate.swift</string>
+.Dl 			</array>
+.Dl 			<key>SourceFilesCommonPathPrefix</key>
+.Dl 			<string>/Users/johnappleseed/MyApp/MyApp/</string>
+.Dl 			<key>Toolchains</key>
+.Dl 			<array>
+.Dl 				<string>com.apple.dt.toolchain.XcodeDefault</string>
+.Dl 			</array>
+.Dl 		</dict>
+.Dl 	</array>
+.Dl 	<key>__xctestrun_metadata__</key>
+.Dl 	<dict>
+.Dl 		<key>FormatVersion</key>
+.Dl 		<integer>2</integer>
+.Dl 	</dict>
+.Dl </dict>
+.Dl </plist>
+.Pp
+.Sh SEE ALSO
+.Bl -tag -width 4n
+.Xr xcodebuild 1
+.El
