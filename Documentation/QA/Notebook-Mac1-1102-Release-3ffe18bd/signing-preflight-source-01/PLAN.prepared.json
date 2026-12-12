@@ -13,16 +13,16 @@
   "operatorSHA256": "6771a01a0ef0446d74df01ae136edeee557b3fb163b54dee034e9a82c92b76ad",
   "ownRAMForecastBytes": 268435456,
   "owner": "/root/apple_notes_sync",
-  "physicalSHA256": "56aa451a2f64bec9b14b43a5ad3b7b70ae9de101da759a3d2aa6e22bbdd2ed7d",
+  "physicalSHA256": "9659221dfab5ef0181fae5a166a9bc3bdaf3b15a47f6175d471144d60d918138",
   "provenance": {
-    "existingLaneLock": "Historical AD records held=true without a path. This candidate refuses before invoking preflight until actual original custody is bound. No substitute lock is inferred.",
+    "existingLaneLock": "Original AD899b contains only a coordination boolean; PREPARED2c1f88 requires the root release execution join. No distinct filesystem lock is evidenced. Current logical custody is explicitly bound to sole-owner ACK3a02c87 and must be reaffirmed by fresh admission; no held FD/path/inode is claimed.",
     "historicalAdmissionSHA256": "899b2454f7b74ecd2bfb9c906eb89dffe96bb1c993f996460161220c8cb5f794",
     "historicalResultSHA256": "1ba5b3860d84fb937e984114e957b08926719929558c793f50b75ab4c32ced1a",
     "source": "Derived use of existing02ec/eac3/2fd8 finite metadata controls; invokes unchanged original release_preflight bdebc2 once. Historical standalone outer body is not recovered."
   },
   "rootAllocationConfirmed": false,
   "schema": "NotebookOriginalSigningPreflightAdapter.v1",
-  "status": "SOURCE_PREPARED_LOCK_UNBOUND_NOT_ADMITTED_NOT_RUN",
+  "status": "SOURCE_PREPARED_NOT_ADMITTED_NOT_RUN",
   "step": {
     "archiveCacheManifest": {
       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/ios-cache-source-stage-mac1-01/CACHE-FILES.json",
@@ -37,7 +37,18 @@
       "com.davidpovarsky.NotebookHebrew.Widgets"
     ],
     "environmentLoader": "/Users/m1/.config/apple-signing/env.sh",
-    "existingLaneLockCustody": null,
+    "existingLaneLockCustody": {
+      "P2ArchiveOrSignScopeActive": false,
+      "PRO01ArchiveOrSignScopeActive": false,
+      "admissionMustReaffirmCurrentCustody": true,
+      "coordinationAssertionOnly": true,
+      "existingReleaseLaneLockHeld": true,
+      "filesystemLockClaim": false,
+      "heldFileDescriptorClaim": false,
+      "kind": "CURRENT_LOGICAL_RELEASE_CUSTODY",
+      "owner": "/root",
+      "soleOwnerAcknowledgement": "msg-3a02c87f05ca486b89dbaa3cd79f5f87"
+    },
     "id": "original-signing-preflight-mac1-01",
     "installedInputWritesAllowed": false,
     "installedKeychain": "/Users/m1/Library/Keychains/apple-signing.keychain-db",
@@ -283,5 +294,5 @@
     "sourceStageResultSHA256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
   },
   "wholeSeconds": 120,
-  "workerSHA256": "cd2693991be6caf71ede0c6472a2aa4c32c571962ef8318b28340203c919cebb"
+  "workerSHA256": "dd848d23e3532d172c3374f44eab98a8725e858979afc3c9d83aab17ae22228e"
 }
