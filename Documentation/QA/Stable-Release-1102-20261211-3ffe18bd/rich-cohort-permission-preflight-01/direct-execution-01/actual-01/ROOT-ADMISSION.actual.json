@@ -1,0 +1,92 @@
+{
+  "schema": "NotebookPermissionDirectAdmission.v1",
+  "state": "ADMITTED_ONE_PERMISSION_READ_ONLY",
+  "owner": "/root/apple_notes_sync",
+  "phase": "rich-notes-permission-preflight",
+  "transportPhase": "permission-direct-execution-01",
+  "permissionReadOnly": true,
+  "nativePermissionCallAttemptsMax": 1,
+  "notesEventsMax": 0,
+  "notesWritesMax": 0,
+  "automaticSuccessor": false,
+  "directProvider": true,
+  "GCPWrites": false,
+  "rootAllocationConfirmed": true,
+  "rootAdmissionReference": "ROOT-MAC1-PERMISSION-READ-F09C-3ffe18bd",
+  "sourceReviewReference": "Storage final20-file API readback and Native focused SOURCE_GO for immutable f09cb4dec834e8f5ef1e30134cfe136f8c85ccdb; unchanged73a251e4/6a8ec742/eceaa8ce/f0105ebc/4dd0c8b2",
+  "rootDispatcher": "agent-e6f2288e8ca740e481a2369c4de28709",
+  "at": "2026-12-12T14:38:10.000+00:00",
+  "startByUTC": "2026-12-12T14:38:40.000+00:00",
+  "absoluteDeadlineUTC": "2026-12-12T14:40:10.000+00:00",
+  "peerAdditionalBudgetBytes": 536870912,
+  "peerAdditionalRAMBytes": 536870912,
+  "peerScopes": [
+    {
+      "owner": "ordinary background allowance",
+      "RAMBytes": 536870912,
+      "NEWBytes": 536870912
+    },
+    {
+      "owner": "UI12ad native31/native7 qualification",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "msg-4c5f87a4b06f4e57b9cf45bd27b1540d at14:35:33: both exact roots absent; no worker/allocation/hold"
+    },
+    {
+      "owner": "UIKit3 read",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "msg-ad4917011dca406fa41eaae89ae625d4; FULL e0a211c2 at14:28:00.794668; original BFT/native not entered"
+    },
+    {
+      "owner": "PRO01 Mac1",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "msg-9f51eeddb3934fd0940ad4bba66144aa; shared Mac allocation0, separate public CI only"
+    },
+    {
+      "owner": "MainA Mac1",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "Current Main703 scope is Mac2; retained Mac1 no-hold and fresh inbox14:37 has no new Mac1 entry"
+    },
+    {
+      "owner": "Notebook Root/Native/Storage",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "Root current0, Native and Storage source-only F09C review; previous direct rich stage fully returned14:14:25"
+    }
+  ],
+  "peerJoinReference": "Fresh canonical inbox2026-12-12T14:37:03.482566+00:00; exact UI12ad no-entry4c5f87a4 supersedes proposed .25/32 read, UIKit FULLe0a211c2 and P1 current0; original live same-script census/floors remain decisive",
+  "planCanonicalSHA256": "34b5dd4743741255a7f1df42b6d080a149d0ff0ad7c937487141eb75fdd4af0d",
+  "callerContract": {
+    "provider": "Same authorized Sentinel direct Mac1 provider and root Python bootstrap",
+    "hostID": "host_4b47bdb65d00e49d",
+    "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+    "userUID": 501,
+    "userName": "m1",
+    "bootstrap": "Aqua",
+    "prefix": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-u",
+      "m1"
+    ],
+    "pythonPath": "/usr/bin/python3",
+    "osascriptPath": "/usr/bin/osascript",
+    "homeOverride": false,
+    "preflightPythonPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission_preflight.py",
+    "preflightJXAPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission-preflight.js",
+    "futureProducerPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py",
+    "futureProducerSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+    "futureAppleScriptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/native-notes.applescript",
+    "futureAppleScriptSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+    "requiresSameFutureExecutableUIDBootstrapChain": true,
+    "permissionPortableToDifferentCaller": false,
+    "permissionIsTimeLocalOnly": true,
+    "futureProducerInvoked": false
+  }
+}
