@@ -1,0 +1,269 @@
+--- synthetic_notes.original.py
++++ synthetic_notes_reconciled.py
+@@ -1,9 +1,22 @@
+ #!/usr/bin/env python3
++"""Explicit corrective derivative of 8d12 after one pinned compiler failure and genuine absence reconciliation.
++Original staged inputs and failed canonical journals remain untouched. A separate fresh Root grant is required.
++One fixed append-only corrective folder attempt; original write_once and native25s/32s bounds retained.
+-"""Scoped derivative of 1871's native synthetic Notes producer.
+-One explicitly selected Notes write per invocation; original 25s/32s calls.
+-Interrupted or mismatched writes are journaled and never automatically replayed.
+ """
++import argparse, datetime, hashlib, json, os, pathlib, stat, subprocess, sys, time, uuid
++
++# Explicit correction lineage; the original input manifest and files are never overridden.
++COHORT_ROOT = pathlib.Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c")
++CORRECTION_ROOT = COHORT_ROOT / "create-folder-corrective-control-02"
++ATTEMPT_KEY = "folder-main-corrective-02"
++RECONCILIATION_KEY = "folder-main-RECONCILIATION-01.json"
++FAILED_INVOCATION = "0631eea0c8354fcba8d19afe9c2482ad"
++ORIGINAL_PRODUCER_SHA256 = "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace"
++ORIGINAL_NATIVE_SHA256 = "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2"
++CORRECTED_NATIVE_SHA256 = "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3"
++FAILED_FILES = json.loads("{\"INVOKE-0631eea0c8354fcba8d19afe9c2482ad.json\":{\"bytes\":628,\"sha256\":\"9db9f5e1551420592b715a05d86578b5b6f24e2576d68eebb4a3cadbcddb8dcc\"},\"CALL-0631eea0c8354fcba8d19afe9c2482ad-01-INTENT.json\":{\"bytes\":524,\"sha256\":\"9d7fc81bf26a245fbd1f56038cfeb9fc2f3f3612cca07aa6ef85917f11b50809\"},\"CALL-0631eea0c8354fcba8d19afe9c2482ad-01-RESULT.json\":{\"bytes\":404,\"sha256\":\"de815e7e5778227b90606dd11d1fb4667988a4632f5c906daf9570add75ea1c2\"},\"folder-main-ERROR.json\":{\"bytes\":536,\"sha256\":\"b6d7ffedb6e804150094e191ea50228b74bc4cede44f4ddbad0b0ccbfe9a1ac9\"},\"folder-main-INTENT.json\":{\"bytes\":423,\"sha256\":\"911cb6cfe3db7b13b2540906105605bd3dc991dde0c0112f5ab9500b2d29efaf\"}}")
++PROOFS = json.loads("{\"failure\":{\"result\":{\"path\":\"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/RESULT.mac-raw.json\",\"sha256\":\"1b3067afc3e8f487f88a5263bc7791f0ad54dfaed420d1a19776c82cbc5a8210\",\"bytes\":6126},\"physical\":{\"path\":\"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/PHYSICAL-CLOSURE.mac-raw.json\",\"sha256\":\"d605e08b6fe626efb5357d955833a95bcba56154fd12128e1f61794d4ede8e09\",\"bytes\":1002},\"aggregate\":{\"path\":\"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/PHYSICAL-CLOSURE.json\",\"sha256\":\"8b8caad9758c0f86ba7582e01c17b934a9e1dee69cef5a0aeafd30a639c477d7\",\"bytes\":1379},\"provider\":{\"sha256\":\"640d66aef8f2f9006e90ee953ff4ac97b8e1d61deef29da78c39ee3d844e26f2\",\"bytes\":5927,\"jobID\":\"job_a27cfac714ed\"}},\"absence\":{\"result\":{\"path\":\"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/RESULT.mac-raw.json\",\"sha256\":\"9cd72970a14c03216961b3f3f2119a302f6ff73df30feea656c82e3d6b79285b\",\"bytes\":7490},\"physical\":{\"path\":\"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/PHYSICAL-CLOSURE.mac-raw.json\",\"sha256\":\"d0a23dab0a47914185da32f4611fcafbc4c985267d0cacd8201e5abaebc9185e\",\"bytes\":918},\"aggregate\":{\"path\":\"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/PHYSICAL-CLOSURE.json\",\"sha256\":\"9dffd997639dc0ea7faa57efbf1a3582de0b946a0d073284761b28dd9e206716\",\"bytes\":1382},\"provider\":{\"sha256\":\"25218c30513101337e522e921991bb14fec2f872d4bb9df598df67ec8f4bbeba\",\"bytes\":5720,\"jobID\":\"job_4fdf1f1e0f66\"}}}")
++
+-import argparse, datetime, hashlib, json, os, pathlib, subprocess, sys, time, uuid
+ 
+ def stamp():
+     return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -24,6 +37,119 @@
+     finally:
+         os.close(parent_fd)
+ 
++
++def correction_raw(path, expected=None):
++    path = pathlib.Path(path)
++    assert path.is_absolute() and all(not p.is_symlink() for p in (path, *path.parents))
++    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
++    try:
++        before = os.fstat(fd)
++        assert stat.S_ISREG(before.st_mode) and before.st_uid == 501 and before.st_gid == 20
++        assert before.st_nlink == 1 and 0 <= before.st_size <= 65536
++        with os.fdopen(os.dup(fd), "rb") as f:
++            raw = f.read(65537)
++        after = os.fstat(fd)
++        assert (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns) == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns)
++        assert len(raw) == before.st_size
++        if expected is not None:
++            assert len(raw) == expected["bytes"] and digest(raw) == expected["sha256"]
++        return raw
++    finally:
++        os.close(fd)
++
++def failed_journal():
++    return {name: json.loads(correction_raw(evidence / name, expected))
++            for name, expected in FAILED_FILES.items()}
++
++def proof_set(kind, provider_text):
++    expected = PROOFS[kind]
++    values = {name: json.loads(correction_raw(row["path"], row))
++              for name, row in expected.items() if name != "provider"}
++    raw = provider_text.encode("utf-8")
++    assert len(raw) == expected["provider"]["bytes"] and digest(raw) == expected["provider"]["sha256"]
++    envelope = json.loads(raw)
++    job = envelope["job"]
++    assert envelope["ok"] is True and job["id"] == expected["provider"]["jobID"]
++    assert job["status"] == "succeeded" and job["exit_code"] == 0 and job["error"] is None and job["output_truncated"] is False
++    terminal = json.loads(job["output"].splitlines()[-1])
++    physical, aggregate = values["physical"], values["aggregate"]
++    assert physical["outcome"] == "FULL_PHYSICAL_RETURN" and physical["resultSHA256"] == expected["result"]["sha256"]
++    assert len(physical["samples"]) == 2 and all(not item["remaining"] for item in physical["samples"])
++    assert physical["ledgerReadOnlyLockFree"] is True
++    assert aggregate["outcome"] == "FULL_RECORDED_CHILD_RETURN" and aggregate["withinOriginalWholeDeadline"] is True
++    assert aggregate["remote"]["externalReadNaturalExit"] == 0 and aggregate["remote"]["receipt"]["sha256"] == expected["physical"]["sha256"]
++    assert len(aggregate["directKnownChildObservations"]) == 2 and all(item["available"] and not item["remainingRecordedOwnedRows"] for item in aggregate["directKnownChildObservations"])
++    assert terminal["physicalSHA256"] == expected["aggregate"]["sha256"] and terminal["workerResultSHA256"] == expected["result"]["sha256"] and terminal["macPhysicalSHA256"] == expected["physical"]["sha256"]
++    assert datetime.datetime.fromisoformat(job["finished_at"]) < datetime.datetime.fromisoformat(physical["absoluteDeadlineUTC"])
++    values["terminal"] = terminal
++    return values
++
++def original_inputs_unchanged():
++    for name, expected in original_input_records.items():
++        correction_raw(fixtures / name, expected)
++    correction_raw(script, {"bytes": 7725, "sha256": CORRECTED_NATIVE_SHA256})
++    failed_journal()
++
++def corrected_folder_result():
++    raw = correction_raw(evidence / "folder-main-RESULT.json")
++    canonical = json.loads(raw)
++    attempt_raw = correction_raw(evidence / (ATTEMPT_KEY + "-RESULT.json"))
++    attempt = json.loads(attempt_raw)
++    link_raw = correction_raw(evidence / RECONCILIATION_KEY)
++    link = json.loads(link_raw)
++    lineage = canonical["correction"]
++    assert link["schema"] == "NotebookRichFolderReconciliationLink.v1" and link["sourceLineage"] == source_lineage
++    assert link["failedFiles"] == FAILED_FILES and link["attemptKey"] == ATTEMPT_KEY and link["failedInvocation"] == FAILED_INVOCATION
++    assert link["absenceResultSHA256"] == PROOFS["absence"]["result"]["sha256"]
++    assert lineage["schema"] == "NotebookCorrectiveFolderLineage.v1" and lineage["sourceLineage"] == source_lineage
++    assert lineage["attemptKey"] == ATTEMPT_KEY and lineage["attemptResultSHA256"] == digest(attempt_raw)
++    assert lineage["reconciliationLinkSHA256"] == digest(link_raw) and lineage["failedInvocation"] == FAILED_INVOCATION
++    assert canonical["scopeUUID"] == attempt["scopeUUID"] == scope
++    assert canonical["manifestSHA256"] == attempt["manifestSHA256"] == manifest_hash
++    assert canonical["operation"] == "folder-main" and attempt["operation"] == ATTEMPT_KEY
++    assert canonical["status"] == attempt["status"] == "OBSERVED_SUCCESS" and canonical["value"] == attempt["value"]
++    value = canonical["value"]
++    assert value["accountID"] == args.account_id and value["name"] == manifest["folderName"]
++    assert value["folderID"] and value["noteCountAtCreation"] == 0
++    return value
++
++def create_reconciled_folder(details, operation):
++    assert args.mode == "create-folder" and args.fixture is None and args.asset is None
++    assert sorted(p.name for p in evidence.iterdir()) == sorted([*FAILED_FILES, "INVOKE-" + invocation + ".json"])
++    assert all(not os.path.lexists(evidence / name) for name in (
++        RECONCILIATION_KEY, ATTEMPT_KEY + "-INTENT.json", ATTEMPT_KEY + "-RESULT.json",
++        ATTEMPT_KEY + "-ERROR.json", "folder-main-RESULT.json"))
++    original_inputs_unchanged()
++    assert left() >= 34
++    link = {"schema": "NotebookRichFolderReconciliationLink.v1", "atUTC": stamp(),
++            "scopeUUID": scope, "failedInvocation": FAILED_INVOCATION, "failedFiles": FAILED_FILES,
++            "sourceLineage": source_lineage, "absenceResultSHA256": PROOFS["absence"]["result"]["sha256"],
++            "reconciliationProofs": PROOFS["absence"], "attemptKey": ATTEMPT_KEY,
++            "invocation": invocation, "executionPlanSHA256": correction_plan_hash,
++            "rootAuthority": correction_plan["rootAuthority"], "deadlineUTC": deadline.isoformat()}
++    record(evidence / RECONCILIATION_KEY, link)
++    link_hash = digest(correction_raw(evidence / RECONCILIATION_KEY))
++    linked_details = dict(details, reconciliationLinkSHA256=link_hash,
++                          failedInvocation=FAILED_INVOCATION, actualNativeSHA256=CORRECTED_NATIVE_SHA256)
++    try:
++        value = write_once(ATTEMPT_KEY, linked_details, operation)
++    finally:
++        original_inputs_unchanged()
++    attempt_raw = correction_raw(evidence / (ATTEMPT_KEY + "-RESULT.json"))
++    attempt = json.loads(attempt_raw)
++    assert attempt["status"] == "OBSERVED_SUCCESS" and attempt["operation"] == ATTEMPT_KEY and attempt["value"] == value
++    assert not os.path.lexists(evidence / "folder-main-RESULT.json")
++    record(evidence / "folder-main-RESULT.json", {
++        "scopeUUID": scope, "manifestSHA256": manifest_hash, "atUTC": stamp(),
++        "operation": "folder-main", "status": "OBSERVED_SUCCESS", "value": value,
++        "correction": {"schema": "NotebookCorrectiveFolderLineage.v1", "sourceLineage": source_lineage,
++                       "attemptKey": ATTEMPT_KEY, "attemptResultSHA256": digest(attempt_raw),
++                       "reconciliationLinkSHA256": link_hash, "failedInvocation": FAILED_INVOCATION,
++                       "executionPlanSHA256": correction_plan_hash}})
++    assert corrected_folder_result() == value
++    return value
++
++
+ parser = argparse.ArgumentParser()
+ parser.add_argument("mode", choices=["create-folder", "inspect-folder", "create-note", "attach-one", "readback-one", "snapshot-one"])
+ parser.add_argument("--fixtures", type=pathlib.Path, required=True)
+@@ -32,6 +158,8 @@
+ parser.add_argument("--fixture", choices=["F-RICH", "F-PNG", "F-PDF3", "F-ATTACH24"])
+ parser.add_argument("--asset")
+ parser.add_argument("--deadline-utc", required=True)
++parser.add_argument("--correction-plan", type=pathlib.Path, required=True)
++parser.add_argument("--correction-plan-sha256", required=True)
+ args = parser.parse_args()
+ started = datetime.datetime.now(datetime.timezone.utc)
+ deadline = datetime.datetime.fromisoformat(args.deadline_utc.replace("Z", "+00:00"))
+@@ -72,6 +200,83 @@
+ script = fixtures / "native-notes.applescript"
+ assert script.is_file() and not script.is_symlink()
+ assert digest(script.read_bytes()) == manifest["nativeScriptSHA256"]
++
++# The original manifest remains 4e26 and still authenticates the untouched 06bb input.
++assert fixtures == COHORT_ROOT / "inputs" and evidence == COHORT_ROOT / ("rich-native-" + scope)
++assert pathlib.Path(__file__).resolve() == CORRECTION_ROOT / "synthetic_notes_reconciled.py"
++assert args.correction_plan == CORRECTION_ROOT / "CORRECTION-PLAN.actual.json"
++correction_plan_raw = correction_raw(args.correction_plan)
++assert digest(correction_plan_raw) == args.correction_plan_sha256
++correction_plan_hash = digest(correction_plan_raw)
++correction_plan = json.loads(correction_plan_raw)
++assert correction_plan["schema"] == "NotebookRichProducerCorrectionPlan.v1"
++assert correction_plan["runtimeAdmission"] is True, "Prepared source is not a write grant"
++assert correction_plan["owner"] == "/root/apple_notes_sync"
++assert isinstance(correction_plan["rootAuthority"], str) and correction_plan["rootAuthority"].strip()
++assert correction_plan["operation"] == {"mode": args.mode, "fixture": args.fixture, "asset": args.asset, "deadlineUTC": deadline.isoformat()}
++assert correction_plan["canonicalJournal"] == str(evidence) and correction_plan["explicitAccountID"] == args.account_id
++assert correction_plan["attemptKey"] == ATTEMPT_KEY and correction_plan["reconciliationKey"] == RECONCILIATION_KEY
++assert correction_plan["knownFailureInvocation"] == FAILED_INVOCATION
++assert correction_plan["proofs"] == PROOFS and correction_plan["failedFiles"] == FAILED_FILES
++assert correction_plan["reconciliationSourceCommit"] == "974c4367452294561959f8a7e1756a0097df6940"
++assert correction_plan["reconciliationActualCommit"] == "0b443f71a1e041a2e30c067a6a31aa6b2ae4cd0b"
++assert correction_plan["producerSHA256"] == digest(pathlib.Path(__file__).read_bytes())
++assert evidence.is_dir()
++old_script_raw = correction_raw(script, {"bytes": 7707, "sha256": ORIGINAL_NATIVE_SHA256})
++assert manifest["nativeScriptSHA256"] == ORIGINAL_NATIVE_SHA256
++assert old_script_raw.count(b"repeat with offset from 1 to expectedCount") == 1
++assert old_script_raw.count(b"item (8 + offset) of argv") == 1
++script = COHORT_ROOT / "folder-reconcile-control-01" / "native-notes.corrected.applescript"
++corrected_raw = correction_raw(script, {"bytes": 7725, "sha256": CORRECTED_NATIVE_SHA256})
++assert corrected_raw == old_script_raw.replace(b"repeat with offset from 1 to expectedCount", b"repeat with attachmentIndex from 1 to expectedCount").replace(b"item (8 + offset) of argv", b"item (8 + attachmentIndex) of argv")
++original_input_records = {item["inputPath"]: {"bytes": item["bytes"], "sha256": item["sha256"]}
++                          for item in [notes["F-RICH"], *manifest["assets"]]}
++original_input_records.update({
++    "FIXTURE-MANIFEST.json": {"bytes": 12316, "sha256": manifest_hash},
++    "native-notes.applescript": {"bytes": 7707, "sha256": ORIGINAL_NATIVE_SHA256},
++    "synthetic_notes.py": {"bytes": 15275, "sha256": ORIGINAL_PRODUCER_SHA256}})
++assert len(original_input_records) == 30 and sum(item["bytes"] for item in original_input_records.values()) == 42161
++original_inputs_unchanged()
++old = failed_journal()
++assert old["folder-main-INTENT.json"]["status"] == "DISPATCHING"
++assert old["folder-main-ERROR.json"]["status"] == "UNCERTAIN_DO_NOT_RETRY_WRITE" and old["folder-main-ERROR.json"]["nativeWriteDispatchAttempts"] == 1
++failed_call = old["CALL-" + FAILED_INVOCATION + "-01-RESULT.json"]
++assert failed_call["exit"] == 1 and failed_call["stdout"] == ""
++assert ":5343:5349: script error: Expected variable name or property but found command name. (-2741)\n" in failed_call["stderr"]
++failure = proof_set("failure", correction_plan["failureProviderRaw"])
++fr = failure["result"]
++assert fr["outcome"] == "UNCERTAIN_DO_NOT_RETRY_WRITE" and fr["invocation"] == FAILED_INVOCATION
++assert fr["folderCreationObserved"] is False and fr["originalFolderResult"] is None
++assert fr["entryDirectChildExitCode"] == 1 and fr["entryWasStopped"] is False and fr["nativeWriteDispatchAttempts"] == 1
++assert fr["sourceInputsUnchanged"] is True and fr["protectedSnapshotUnchanged"] is True and fr["errors"] == []
++assert failure["terminal"]["status"] == "COMPLETED_WITHOUT_ACCEPTED_FOLDER"
++absence = proof_set("absence", correction_plan["absenceProviderRaw"])
++ar = absence["result"]
++assert ar["schema"] == "NotebookExactFolderReconciliationResult.v1"
++assert ar["outcome"] == "OBSERVED_EXACT_FOLDER_ABSENT" and ar["inspectionQualified"] is True
++assert ar["folderMultiplicity"] == "zero" and ar["folderID"] is None and ar["noteCount"] == 0
++assert ar["explicitAccountID"] == args.account_id and ar["folderName"] == manifest["folderName"] and ar["canonicalJournal"] == str(evidence)
++assert ar["priorWriteResultSHA256"] == PROOFS["failure"]["result"]["sha256"] and ar["priorIntentDisposition"] == "RETAINED_NO_RETRY_AUTHORITY"
++assert ar["permissionGrantedAtCheck"] is True and ar["nativeReadCommandAttempts"] == 1 and ar["notesWrites"] == 0 and ar["producerInvoked"] is False
++assert ar["originalInputsUnchanged"] is True and ar["priorJournalUnchanged"] is True and ar["protectedSnapshotUnchanged"] is True
++assert ar["correctedScriptSHA256"] == CORRECTED_NATIVE_SHA256 and ar["entryDirectChildExitCode"] == 0 and ar["entryWasStopped"] is False and ar["errors"] == []
++assert absence["physical"]["inspectionQualifiedFromBoundEvidence"] is True and absence["physical"]["priorCanonicalJournalPreserved"] is True
++assert absence["physical"]["sourceAndOriginalInputsUnchanged"] is True and absence["physical"]["protectedRetentionVerified"] is True
++assert absence["terminal"]["status"] == "COMPLETED_FOLDER_RECONCILIATION" and absence["terminal"]["inspectionOutcome"] == "OBSERVED_EXACT_FOLDER_ABSENT"
++source_lineage = {"originalProducerSHA256": ORIGINAL_PRODUCER_SHA256,
++                  "correctiveProducerSHA256": digest(pathlib.Path(__file__).read_bytes()),
++                  "originalManifestSHA256": manifest_hash, "originalNativeSHA256": ORIGINAL_NATIVE_SHA256,
++                  "actualNativeSHA256": CORRECTED_NATIVE_SHA256,
++                  "failureResultSHA256": PROOFS["failure"]["result"]["sha256"],
++                  "absenceResultSHA256": PROOFS["absence"]["result"]["sha256"]}
++if args.mode == "create-folder":
++    assert args.fixture is None and args.asset is None
++    assert sorted(p.name for p in evidence.iterdir()) == sorted(FAILED_FILES), "Only exact original failed journal; no corrective attempt or unknown file"
++    assert not os.path.lexists(evidence / "folder-main-RESULT.json")
++else:
++    corrected_folder_result()
++assert left() > 0
++
+ evidence.mkdir(parents=True, exist_ok=True)
+ invocation = uuid.uuid4().hex
+ calls = 0
+@@ -80,7 +285,8 @@
+     "scopeUUID": scope, "atUTC": stamp(), "deadlineUTC": deadline.isoformat(),
+     "mode": args.mode, "fixture": args.fixture, "asset": args.asset,
+     "accountID": args.account_id, "manifestSHA256": manifest_hash,
++    "nativeScriptSHA256": CORRECTED_NATIVE_SHA256,
++    "originalNativeScriptSHA256": manifest["nativeScriptSHA256"], "sourceCorrection": source_lineage,
+-    "nativeScriptSHA256": manifest["nativeScriptSHA256"],
+     "producerSHA256": digest(pathlib.Path(__file__).read_bytes()),
+     "pid": os.getpid(), "pgid": os.getpgrp(), "maximumNotesWrites": 1})
+ 
+@@ -219,7 +425,7 @@
+             value = call("create-folder", args.account_id, name).split("\t")
+             assert len(value) == 3 and value[0] and value[1] == args.account_id and value[2] == "0"
+             return {"name": name, "folderID": value[0], "accountID": value[1], "noteCountAtCreation": 0}
++        result = create_reconciled_folder({"accountID": args.account_id, "folderName": name}, create)
+-        result = write_once("folder-main", {"accountID": args.account_id, "folderName": name}, create)
+     else:
+         result = {"native": call("inspect-folder", args.account_id, name).split("\t"), "readOnly": True}
+ elif args.mode == "create-note":
+@@ -265,6 +471,7 @@
+               "attachments": items, "bodyHTML": body, "plaintext": plain,
+               "bodySHA256": digest(body.encode("utf-8")), "plaintextSHA256": digest(plain.encode("utf-8")),
+               "readOnly": True, "richFidelityAccepted": False}
++original_inputs_unchanged()
+ record(evidence / ("INVOCATION-" + invocation + "-RESULT.json"),
+        {"scopeUUID": scope, "atUTC": stamp(), "mode": args.mode, "nativeCalls": calls,
+         "nativeWriteDispatchAttempts": write_dispatch_attempts, "result": result})
