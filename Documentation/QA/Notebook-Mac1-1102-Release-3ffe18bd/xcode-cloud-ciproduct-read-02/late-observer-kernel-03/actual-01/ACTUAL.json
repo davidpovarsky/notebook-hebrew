@@ -1,0 +1,112 @@
+{
+  "schema": "NotebookASCLateKernelActual.v1",
+  "outcome": "LATE_KNOWN_SCOPE_RETURN",
+  "acceptedScope": "Exactly ten recorded numeric PIDs and six observed process groups at two kernel samples; no other-group, escaped-descendant or global closure",
+  "sourceCommit": "0d0c9e62220bfb2f5ac252af79c60686ea07f3b4",
+  "sourceDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/xcode-cloud-ciproduct-read-02/late-observer-kernel-03",
+  "authority": "ROOT-MAC1-ASC02-KERNEL-0D0C-3ffe18bd",
+  "authorityConsumed": true,
+  "dispatchCount": 1,
+  "provider": {
+    "jobID": "job_0a4f4195e21d",
+    "status": "succeeded",
+    "exitCode": 0,
+    "startedAt": "2026-12-12T19:45:19.384265+00:00",
+    "finishedAt": "2026-12-12T19:45:24.668727+00:00",
+    "durationSeconds": 5.28,
+    "error": null,
+    "outputTruncated": false,
+    "timeoutSeconds": 60
+  },
+  "source": {
+    "sha256": "9730ba708a9785a317cf66060f8df103392fc4c5dd1e1e2d40d8a2e8d9fa0a74",
+    "bytes": 12573,
+    "custody": "Exact dispatched in-session source; no Mac filesystem source reread"
+  },
+  "requestSHA256": "7505dc37b45100c93ba98594e36ddcdf80080449ba27939614044f204f4de603",
+  "providerSHA256": "88314d18833fb04c7f48dfe5da9d9ab83ae61325d3ef38eb68cb7602c0a535cc",
+  "terminalSHA256": "df73f4417cef205da6531b0b33ee2698f8a1b0ffe1942704e94ae04329c7429a",
+  "observer": {
+    "birth": [
+      1797104719,
+      474075
+    ],
+    "pgid": 51506,
+    "pid": 51506,
+    "ppid": 51498
+  },
+  "observationDeadlineUTC": "2026-12-12T19:45:39.600933+00:00",
+  "transportDeadlineUTC": "2026-12-12T19:46:17.044+00:00",
+  "observationWindowStartsOnce": true,
+  "samples": [
+    {
+      "index": 0,
+      "sha256": "235b4259fad0113c5b80faac4559df2604b2f52903911a7b84fd2233c3db8344",
+      "bytes": 2881,
+      "startedAtUTC": "2026-12-12T19:45:19.601092+00:00",
+      "finishedAtUTC": "2026-12-12T19:45:19.601757+00:00",
+      "complete": true,
+      "empty": true
+    },
+    {
+      "index": 1,
+      "sha256": "deb78795b87fe81e12b4ba514efbc42c62c2e56ca3adf87f7d2c3287961f3fb9",
+      "bytes": 2880,
+      "startedAtUTC": "2026-12-12T19:45:24.619156+00:00",
+      "finishedAtUTC": "2026-12-12T19:45:24.621314+00:00",
+      "complete": true,
+      "empty": true
+    }
+  ],
+  "exactRecordedPIDs": [
+    18930,
+    18911,
+    18974,
+    19003,
+    19400,
+    21010,
+    20953,
+    29611,
+    29607,
+    29630
+  ],
+  "exactRecordedPGIDs": [
+    18930,
+    18974,
+    19003,
+    19400,
+    21010,
+    29611
+  ],
+  "expectedButUnobservedPriorPGIDs": {
+    "29630": 29611
+  },
+  "knownTupleReturned": true,
+  "newLateKnownScopeReturn": true,
+  "originalTimelyFULL": false,
+  "originalASCProviderNaturalSuccess": false,
+  "GETQualified": false,
+  "globalClosureQualified": false,
+  "escapedOrOtherGroupDescendantClosure": "UNKNOWN_NOT_CLAIMED",
+  "originalFailuresPreserved": {
+    "ASC02": "c3d576bbb0133f52b364e7497eb2b91ddc79dab5",
+    "lateTransport02": "3a67ff1e0fce2d0f20ed2982ad95b9dd5db348bd",
+    "originalDeadlineUTC": "2026-12-12T19:01:52.968+00:00",
+    "firstLateDeadlineUTC": "2026-12-12T19:04:38.420+00:00"
+  },
+  "ownMaxRSSBytes": 18989056,
+  "ownRAMLimitBytes": 268435456,
+  "ownNEWLimitBytes": 16777216,
+  "newChildren": 0,
+  "MacFilesystemWrites": false,
+  "GCPFilesystemWrites": false,
+  "signalsSent": false,
+  "GETCalls": 0,
+  "NotesCalls": 0,
+  "UICalls": 0,
+  "noOtherP2MacOperation": true,
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "foreignUnknownReservationsUnchanged": true,
+  "custody": "Provider output only; this observer deliberately wrote no Mac receipt directory. Raw observation objects were extracted losslessly from the complete terminal line and hash-match its original per-sample events."
+}

@@ -1,0 +1,11 @@
+# ASC02 targeted kernel observer: new late known-scope return
+
+The single authorized immutable 0d0c observer completed successfully. Its provider job_0a4f4195e21d exited naturally with code 0 at 2026-12-12T19:45:24.668727+00:00, with complete untruncated output. Observer PID/PG 51506 (parent 51498, birth [1797104719,474075]) passed the pinned original identity and direct kernel ABI comparison.
+
+Two complete kernel observations, at 19:45:19.601757 and 19:45:24.621314 UTC, found all ten recorded numeric PIDs absent including zombies and all six recorded process groups empty. The observations were separated by at least five seconds, stayed inside the once-set 20-second observation window and fixed 60-second transport deadline, and launched no children. Maximum observed own RSS was 18,989,056 bytes, below the unchanged 0.25 GiB bound. No filesystem write, signal, HTTP GET, UI, or Notes operation occurred.
+
+This establishes only a new late known-scope return. Both failed ASC attempts and the failed late observers remain unchanged; no original timely FULL, successful ASC request, global host closure, escaped/other-group descendant closure, new capacity fit, or automatic next phase is claimed. Foreign unknown reservations remain unchanged. The prior child PID 29630 was directly queried as a numeric PID and was absent; its historical inherited PG remains expected-only, never fabricated as a sampled identity.
+
+All custody is from the complete provider output and the exact in-session dispatched request/source/bootstrap/command. No Mac receipt file was written or re-read. The two OBSERVATION raw JSON files contain exact substrings from the terminal line with no added newline; their bytes and SHA-256 exactly match the original observation-complete events. Other event files preserve their original complete JSON line plus a newline. Provider stdout, including all numeric precision, is preserved in full.
+
+Fourteen joined checks passed using only these held bytes: exact source, genuine natural successful provider, complete exact target sets, error-aware absence, two empty groups samples, lossless sample digests, sample separation, deadlines, RSS, no extra actions, identity ABI agreement, and explicit acceptance limits. These checks create no additional host observation.
