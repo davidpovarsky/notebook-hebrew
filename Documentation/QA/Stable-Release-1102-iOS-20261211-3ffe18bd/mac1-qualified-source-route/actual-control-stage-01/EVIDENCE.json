@@ -1,0 +1,59 @@
+{
+  "allocatedBytes": 323584,
+  "bftAdmitted": false,
+  "callbackInvocations": 0,
+  "fileCount": 22,
+  "files": [
+    {
+      "bytes": 621,
+      "path": "GCP-ENTRY.json",
+      "sha256": "6c3e5f95c52dacdaf03e234e3c9ada69d6a0744976b3768642126df7cd363620"
+    },
+    {
+      "bytes": 7941,
+      "path": "RESULT.json",
+      "sha256": "82df7b08eb3c7bca8f3b4d1248e8e2cb0323c88626cbfebeb73f4cc0f833c386"
+    },
+    {
+      "bytes": 1225,
+      "path": "PHYSICAL-CLOSURE.json",
+      "sha256": "8a5e3fbe2a38cac84aaf9b74855969a74744362f31d9e964f68b49a69ad7f0d3"
+    },
+    {
+      "bytes": 9649,
+      "path": "TRANSPORT-RESULT.json",
+      "sha256": "f11ad152998ff911109ad15178f6dc8aaf9be4991597f56fecd1e1637864446f"
+    },
+    {
+      "bytes": 1791,
+      "path": "PROVIDER-TERMINAL.json",
+      "sha256": "ae7e9e43f9e4209b863dbd78880f5c68b24ee984457cdf3f1b37af181e5b576f"
+    }
+  ],
+  "lastFreeBytes": 6037774336,
+  "logicalBytes": 269140,
+  "macEntryAt": "2026-12-12T02:21:01.016550+00:00",
+  "macSupervisorPGID": 6276,
+  "macSupervisorPID": 6285,
+  "nativeAdmitted": false,
+  "normalUser": 501,
+  "normalUserChildPID": 6286,
+  "operator": {
+    "bytes": 12791,
+    "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-control-stage-01/OPERATOR.actual.py",
+    "retainedOriginalExecutedContent": true,
+    "sha256": "a808b089aa0ca7dc584e37214b2440b3807df31ac5959d928dd725956b64b458"
+  },
+  "originalBFTDiskMinimumBytes": 8053063680,
+  "peakWorkerRSSBytes": 16400384,
+  "physicalBytesCustody": "Exact original Mac physical-file bytes recovered by canonical serialization of its directly returned fields, excluding only the transport-added physicalFileSHA256; resulting SHA matches the original on-host digest8a5e3fbe.",
+  "processClosureScope": "Two independent supervisor observations show the normal501 child/worker and their group absent; both existing locks free. Separate GCP observations show the SSH child/group absent twice. SSH and provider then returned naturally0. The supervisor itself is covered by the completed SSH/provider chain, not a separately sampled Mac supervisor PID census.",
+  "providerExitCode": 0,
+  "providerFinishedAt": "2026-12-12T02:21:02.478126+00:00",
+  "providerJob": "job_ff7da00b9dcc",
+  "schema": "NotebookOriginalMac1CallbackControlStageActual.v1",
+  "sourceCommit": "1c1cf666844bb4a5ad1d1257437841b6aaf56958",
+  "target": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-callback-mac1-01",
+  "workerPGID": 6286,
+  "workerPID": 6287
+}
