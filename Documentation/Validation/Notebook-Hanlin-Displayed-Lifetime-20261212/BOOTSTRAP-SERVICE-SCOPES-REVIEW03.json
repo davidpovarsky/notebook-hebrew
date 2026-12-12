@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "notebookProductBase": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0",
+  "originalSDKBase": "1a380afd7f9e78bf5630af0043dad2e219da8c6a",
+  "status": "SOURCE_CLEAR_CONDITIONAL_ON_ACTUAL_PRODUCER_API_AND_NATIVE_VALIDATION",
+  "scope": "Independent full-file review of root-owned NotebookHanlinServiceScopes successor",
+  "candidate": {
+    "path": "/mnt/development/projects/notebook-hanlin-production-bootstrap-5d1c1ec6/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift",
+    "sha256": "7c6ecf1515954155cae57cc17a3d424ae719c02dfdb21406c905c5d6a858da0a",
+    "bytes": 10332
+  },
+  "previousReview": {
+    "sha256": "e8961aa2c2dc6d5f32d3e94a101b3c014377e3374c546eb61d96f03a522b6a66",
+    "previousSource": "9430ff5cd7297924b334b78dc2ad2b27459640793686bad9d830cffa3d9970d6"
+  },
+  "reviewMethod": "Read the complete current 10332-byte candidate. Previous 9430 bytes are absent from root worktree HEAD/index, so no byte-exact old-to-new diff certification is claimed.",
+  "producerContract": {
+    "proposalMessage": "msg-bb3e9fadf6bd410d9efb76713f1e79e8",
+    "reviewReply": "msg-d3c65037833e4e32aa5b4c40e0f60b9a",
+    "implementationEntryReportedByRoot": "ff43db60071c41e2a2cb34069515ba93",
+    "actualPublishedImplementation": "PENDING",
+    "publicSignature": "@MainActor func originalDisplayedLifetime(for session: HanlinHostSession) throws -> HanlinConversationLifetime?",
+    "originalWeakBindingSHA": "9a47e805f1f6b251b7da28add2effd3d33285c5909ca98b2b5818c53fa891f71"
+  },
+  "findings": [
+    "The supplied-origin branch requires the exact original lifetime object in the registered original context, keyed by that lifetime's own conversation and execution scene.",
+    "The actual workflow/delegated target session, namespace, conversation and scene are not rewritten to the displayed parent.",
+    "Omitted legacy/Home provenance accepts only the exact registered namespace-space and scene key; no same-scene lookup or inferred lineage exists.",
+    "The original host must return context exactly equal to the actual supplied Session context. Registration/source authority is checked again after that await.",
+    "The same original services value is returned without replacing its concrete host or optional protocols/callbacks/capabilities/interactions.",
+    "Actual service preparation is counted across the existing awaited body. Retirement revokes admission, joins the same cached original lifetime drain and then joins outstanding preparations.",
+    "Final local conversation persistence retains real application/context/record authority and original captured writer checks. This does not grant native-note writes after source retirement.",
+    "Failed native drain retains its registration and prevents successful application finishRetirement."
+  ],
+  "requiredProducerImplementationChecks": [
+    "Capture the existing weak binding before dispatch; supplied-and-expired must throw rather than become omitted.",
+    "Bind exact original Session provenance before both root and delegated-child service factory calls; preserve target identity.",
+    "Include binding identity in admission/data-access and original Session reuse; retain source validation across awaited factories.",
+    "Explicitly initialize the separate rowless Home RequestScope to an omitted original binding.",
+    "Preserve the original public Services initializer and Sendable/actor contract without unchecked Sendable, new task or owner."
+  ],
+  "validation": {
+    "sourceReadOnly": true,
+    "sourceEdits": 0,
+    "compilerRuns": 0,
+    "nativeTests": "NOT_RUN",
+    "macActions": 0,
+    "activation": false
+  },
+  "sealedAtUTC": "2026-12-12T07:40:53.821819+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "notebookProductBase": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0",
+  "originalSDKBase": "1a380afd7f9e78bf5630af0043dad2e219da8c6a",
+  "status": "SOURCE_REVIEW_COMPLETE_WITH_FIXTURE_SCOPE_CAUTION",
+  "scope": "Original producer6c493 source-association test setup and cleanup, requested by Editor",
+  "producerCommit": "6c49390196cda636b3f14498ab6e059b1b9566ce",
+  "inputs": {
+    "intake": "7c7842c7a21d1e8abc8879287b8ad7501401977b229c805fabaa45d0bcb53da2",
+    "test": "367b05139990b9a76362da193c49cfc2b0f3b53ed57babd2ffe076e900815455",
+    "context": "a653b5171b0dc71754846b107cc9783fa96d0774debc712334db6ad64d07c5a7",
+    "model": "bbd11f0c7a9f9500ade06deaf4bd30b83ae309ed5a1d171dd1c90dd9b1306da0",
+    "runtime": "3f99953ec857cd7209a1532f1dcb8e54b15e832fc2eacfa611f2e272b5eec897",
+    "existingNotebookFixture": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0"
+  },
+  "findings": [
+    "Original producer helper tests use isolated four-model ModelContainers and do not install HanlinApplicationContext or the process runtime.",
+    "Original full ApplicationContext requires the complete schema. The process runtime retains its first actual ModelContainer and rejects a different container; per-test helper containers cannot be substituted for an Application fixture.",
+    "Full Notebook consumer tests must reuse the genuine registered Application context and its original hostServices. The existing displayed-lifetime fixture supplies that pattern.",
+    "Producer credential fixtures own a unique Keychain service and remove only that service; the readiness placeholder and invalid endpoint do not perform a provider request.",
+    "Reopen helper tests release the writer/container before reopening, and durability checks use a separate ModelContext on the same original container.",
+    "Original association CAS is an owner-local synchronous comparison/save contract; this source review does not turn it into cross-process/global shared-writer acceptance.",
+    "Cleanup of full mounted consumers must join real lifetime/renderer retirement before deleting owned rows/files and must wait for NoteDocument writes. Preserve failures rather than hiding them with cleanup."
+  ],
+  "validation": {
+    "allOriginalTestBodiesRead": true,
+    "testEdits": 0,
+    "testsExecuted": 0,
+    "macActions": 0
+  },
+  "sealedAtUTC": "2026-12-12T07:40:53.821819+00:00"
+}

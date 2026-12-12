@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "notebookProductBase": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0",
+  "originalSDKBase": "1a380afd7f9e78bf5630af0043dad2e219da8c6a",
+  "status": "EXISTING_BRIDGE_PORTS_IDENTIFIED_PRODUCTION_AUTHORITY_AND_DEPLOYMENT_HANDOFF_MISSING",
+  "scope": "Bounded original-source and current coordination-task intake; no current fleet or secret inventory",
+  "availableFactoryChain": [
+    {
+      "step": "Notebook root ownership",
+      "contract": "Current Workspace factory is optional and receives the actual Workspace; root retains the same HanlinBridgeHostScene, sync retirement and checked drain. Nil supplies original unconfigured UI."
+    },
+    {
+      "step": "Original Application UI",
+      "contract": "HanlinApplicationBridgeConfiguration receives a host-supplied installation factory with actual receivingWindowID. It is not an ApplicationContext external-session issuer; .client does not mount inbound hosting."
+    },
+    {
+      "step": "Original native bridge",
+      "contract": "HanlinExternalHostBridge(host: originalHost, dispatcher: sameOriginalDispatcher), then original HTTPS transport and client, then HanlinBridgeHostInstallation."
+    },
+    {
+      "step": "Actual connection",
+      "contract": "Only explicit Connect invokes installation/authorization. Retry does not silently reopen OAuth; actual published host snapshot decides permission state."
+    },
+    {
+      "step": "Retirement",
+      "contract": "Synchronous native revocation followed by the same actual checked native-effect drain; disconnect/suspend/transport cancellation alone is not that drain."
+    }
+  ],
+  "concreteDependencies": [
+    {
+      "id": "original-external-session-issuer",
+      "owner": "Original Application/native-host producer coordinated through Main/P3",
+      "evidence": "AgentSession.dispatcher is public, but the actual AppAgentSessionOwner Session is internal and HostServices has no external-session/dispatcher accessor. The original app host only accepts its exact issued Session identity. P3 requires a new dedicated external SessionID on reconnect while preserving the canonical conversation and same dispatcher.",
+      "required": "A real original owner issuance/accessor contract authorizing the external Session against the actual note/window/account and returning synchronous invalidation plus checked native-effect drain. Constructing a HostSession value or reusing embedded SessionID is insufficient."
+    },
+    {
+      "id": "production-oauth-deployment",
+      "owner": "P3-02 plus original NET02/NET04 deployment/account owner; current Asana tasks unassigned",
+      "evidence": "Current gateway task and linked deployment tasks contain no accepted production configuration. Prior domain registration alone is not endpoint/TLS/issuer acceptance.",
+      "required": "Authenticated HTTPS gateway origin and exact /mcp resource, issuer/authorization/token/revocation endpoints, registered public client and HTTPS return contract, trusted identity verifier, issuer-bound device/account/tenant-to-native namespace mapping, and references to protected configuration rather than credentials in evidence."
+    },
+    {
+      "id": "native-window-input",
+      "owner": "Notebook integration after original producer contract",
+      "evidence": "Notebook MakeBridgeInstallation currently takes Workspace; original ApplicationBridge factory takes receivingWindowID. A shared Workspace singleton cannot stand in for a particular native window.",
+      "required": "Carry the actual root receiving-window/source identity through the agreed existing Notebook seam if the original producer issuer requires it. No capture UUID or file URL substitution."
+    },
+    {
+      "id": "shared-conversation-write-authority",
+      "owner": "Original shared-history factory/cutover owner task1221080523101007",
+      "evidence": "Original shared store/session/writer primitives exist, but current source and task do not establish accepted shared factory/principal/container/cutover composition.",
+      "required": "Keep shared writes closed until original authentic account/container/session and old-writer cutover are supplied. Root's local bootstrap is a separate authorized local storage composition."
+    }
+  ],
+  "coordination": {
+    "tasks": [
+      {
+        "gid": "1221075810967698",
+        "name": "PRO-03 — External AI Bridge, MCP Gateway, Chief Integration & Release",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221075810967698",
+        "modifiedAt": "2026-12-11T06:26:36.732Z",
+        "completed": false,
+        "assignee": null,
+        "fullNotesRead": true,
+        "returnedCommentsRead": 50,
+        "commentLimit": 50,
+        "commentCoverage": "Tool maximum reached; no claim about comments beyond returned page"
+      },
+      {
+        "gid": "1221075880840442",
+        "name": "MASTER — Hanlin × iTorah: Unified AI, TorahInspector, Shared Conversations & External MCP",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1221075880840442",
+        "modifiedAt": "2026-12-04T01:58:10.977Z",
+        "completed": false,
+        "assignee": null,
+        "fullNotesRead": true,
+        "returnedCommentsRead": 19,
+        "commentLimit": 50,
+        "commentCoverage": "All returned comments read"
+      },
+      {
+        "gid": "1221075720873249",
+        "name": "P3-02 — Authenticated gateway and external client connection",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221075720873249",
+        "modifiedAt": "2026-12-10T15:22:42.549Z",
+        "completed": false,
+        "assignee": null,
+        "fullNotesRead": true,
+        "returnedCommentsRead": 9,
+        "commentLimit": 50,
+        "commentCoverage": "All returned comments read"
+      },
+      {
+        "gid": "1221075787600857",
+        "name": "P3-01 — Shared host tool boundary",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221075787600857",
+        "modifiedAt": "2026-12-02T11:01:21.186Z",
+        "completed": false,
+        "assignee": null,
+        "fullNotesRead": true,
+        "returnedCommentsRead": 0,
+        "commentLimit": 50,
+        "commentCoverage": "All returned comments read"
+      },
+      {
+        "gid": "1221075880939837",
+        "name": "P3-05 — Coordinated integration, security, native acceptance & TestFlight",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221075880939837",
+        "modifiedAt": "2026-12-10T17:01:54.285Z",
+        "completed": false,
+        "assignee": null,
+        "fullNotesRead": true,
+        "returnedCommentsRead": 39,
+        "commentLimit": 50,
+        "commentCoverage": "All returned comments read"
+      },
+      {
+        "gid": "1221142834624357",
+        "name": "NET-02 — inventory, routing, TLS ו-staging",
+        "url": "https://app.asana.com/1/1219597879016953/project/1221094685409741/task/1221142834624357",
+        "modifiedAt": "2026-12-03T16:59:55.319Z",
+        "completed": false,
+        "assignee": null,
+        "fullNotesRead": true,
+        "returnedCommentsRead": 0,
+        "commentLimit": 50,
+        "commentCoverage": "All returned comments read"
+      },
+      {
+        "gid": "1221142834130528",
+        "name": "NET-04 — OAuth/MCP migration & full fleet acceptance",
+        "url": "https://app.asana.com/1/1219597879016953/project/1221094685409741/task/1221142834130528",
+        "modifiedAt": "2026-12-03T16:59:55.293Z",
+        "completed": false,
+        "assignee": null,
+        "fullNotesRead": true,
+        "returnedCommentsRead": 0,
+        "commentLimit": 50,
+        "commentCoverage": "All returned comments read"
+      },
+      {
+        "gid": "1221080523101007",
+        "name": "[HANDOFF][Unified PRO-01] Shared conversation factory and durable original-writer cutover",
+        "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221080523101007",
+        "modifiedAt": "2026-12-11T10:22:57.071Z",
+        "completed": false,
+        "assignee": null,
+        "fullNotesRead": true,
+        "returnedCommentsRead": 50,
+        "commentLimit": 50,
+        "commentCoverage": "Tool maximum reached; no claim about comments beyond returned page"
+      }
+    ],
+    "dependencyComment": "1221075881251944",
+    "dependencyReason": "Asana Free rejected native dependency fields; the parent comment map remains the actual dependency record.",
+    "latestGatewayHandoffComment": "1221380751482152",
+    "historicalOriginalP3OwnerConversation": "conv-80005acccef14dd4b3fda5d735ec00a1",
+    "oneTargetedOwnerRequest": {
+      "message": "msg-a4c39f5e275c4028bb8d08a5f4be3b61",
+      "target": "agent-2ce29d90badc4a2c8c90b62fdf24379f",
+      "project": "Hanlin AI",
+      "request": "Deliver current original session/dispatcher/revoke/drain and production issuer/deployment handoff, or name the exact owned implementation/deployment prerequisite."
+    }
+  },
+  "sources": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+      "sha256": "13668dba4d88d09e04d294e4d45dab4e6277a0d6883f79fef893e497d860b24a",
+      "bytes": 5012,
+      "commit": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0"
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookBridgeRootOwner.swift",
+      "sha256": "e913a60ce253f5667d784f1650f7599012a86847f578c3601bf1a8c582c4c67e",
+      "bytes": 5829,
+      "commit": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationBridge.swift",
+      "sha256": "355f9be4e494a2a95e9b5614d899b6032d61bf7c3f1ee16a86ed5e54a7ede0d4",
+      "bytes": 7049,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "sha256": "f31d3b1835d24c63e77ef28525deac9d901d0ad9f18f4a75f4252a44fb9219f9",
+      "bytes": 12683,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI/HanlinBridgeHostScene.swift",
+      "sha256": "5d0127a3b1a3e5d1e78d920f9c45a725d3d0508e6d17ea29d496d2bf81e53c85",
+      "bytes": 19926,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/HanlinBridgeWire.swift",
+      "sha256": "2f99d7385a4a3c257516f03d870caa26cad46ad087265f75e9a0329dc6c0d141",
+      "bytes": 6172,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/HanlinExternalHostBridge.swift",
+      "sha256": "28dd8404958a52881130f35fbc3bf21380b9c71a27d09ad534cd809216253579",
+      "bytes": 17044,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/HanlinExternalBridgeClient.swift",
+      "sha256": "82dce7765f23b8eb3c28ac68fe5358784ff425d5983f027f5c7cd4e4db53c1ca",
+      "bytes": 16443,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/HanlinBridgeOAuthConfiguration.swift",
+      "sha256": "7c8c1576a034934226acc5fd4f909d5f75d04986b8b17b15a5d199fe72c0023f",
+      "bytes": 5912,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/HanlinBridgeHTTPTransport.swift",
+      "sha256": "eec5dbd465ef85b165b5ec64406d190880d73deae1fd0517ebb168b11241a9d6",
+      "bytes": 5016,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/HanlinBridgeOAuthClient.swift",
+      "sha256": "2ebbe857d21408a993aa3107d6fae29d7158846c4fa80afac593855e92c4e9eb",
+      "bytes": 10041,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/HanlinBridgeKeychainTokenStore.swift",
+      "sha256": "145a599f67934e570b378ceb9661593361af4e6ad70f10599e661c7de6ac7f81",
+      "bytes": 5454,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "Services/HanlinExternalGateway/README.md",
+      "sha256": "f28f7c613d11ba12d79ac00a28d95aac659951b6cebf17f27da6d1934cc86816",
+      "bytes": 13259,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "Services/HanlinExternalGateway/src/main.mjs",
+      "sha256": "c6ed255d62aa850f88c575d3349416ddd587e97ee62a516b2d8f91de71e7004d",
+      "bytes": 1868,
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a"
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/PRO-03-CONTRACTS.md",
+      "sha256": "35cbe6cbdd6632d19ad9cc2766c8e9f28ab69c1d412550078a9a539c2227ca60",
+      "bytes": 2873,
+      "commit": "80399bf4c932fe1ed864e93f4a82f6c874f1e530"
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/PRO-03-INTEGRATION.md",
+      "sha256": "ef7925218956618e1db02690ca3497b15dc9d0649aa7489de9974544c977f553",
+      "bytes": 29163,
+      "commit": "80399bf4c932fe1ed864e93f4a82f6c874f1e530"
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/PRO-03-BRIDGE.md",
+      "sha256": "0898812be7d77852ffcbc0a3206c223f35c74a9e76672cf8d08cc5a4453776a4",
+      "bytes": 7673,
+      "commit": "eb528c6e76ffda524f2a879a6c1d8ac280d4188d"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+      "sha256": "c8d9fe61f0258c304f2c81e83b0420e3fdc035157339143ea01e5abff95969d8",
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a",
+      "inspection": "Targeted public dispatcher/constructor excerpts"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+      "sha256": "029db30179906447fc10e591485d484f9a1b7a462613fada5dccd0a8391ffce3",
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a",
+      "inspection": "Targeted exact issued-session validation"
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "sha256": "0eb4660a22c969c5f11f520be7d24c8ed3ea481ddb6a9b6459786515eeadd178",
+      "commit": "1a380afd7f9e78bf5630af0043dad2e219da8c6a",
+      "inspection": "Targeted internal Session ownership and original service construction"
+    }
+  ],
+  "searchLimits": [
+    "Constructor/reference search was confined to immutable Hanlin1a AI_HLY/Packages and Notebook0b7 Notebook/Packages/retained validation docs.",
+    "Inspected production constructors were absent in that source scope; test constructions are not an authenticated installation.",
+    "The actual public AgentSession dispatcher was positively identified; this report does not claim that primitive is missing.",
+    "No gateway probe, remote secret/configuration read, server change, OAuth attempt, external session issuance or native run occurred."
+  ],
+  "validation": {
+    "sourceChanges": 0,
+    "macActions": 0,
+    "testsExecuted": 0,
+    "liveChatGPTOrHanlinAcceptance": "NOT_RUN",
+    "canonicalBootstrapReplaced": false,
+    "defaultBridgeFactoryActivated": false
+  },
+  "sealedAtUTC": "2026-12-12T07:40:53.821819+00:00"
+}
