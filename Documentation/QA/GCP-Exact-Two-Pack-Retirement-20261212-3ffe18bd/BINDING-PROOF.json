@@ -1,0 +1,71 @@
+{
+  "schema": "NotebookExactTwoPackFinalBinding.v1",
+  "status": "AUTHORIZED_NOT_EXECUTED_PENDING_FINAL_SOURCE_GO_AND_FRESH_INLINE_GUARDS",
+  "authorityReference": "ROOT-GCP-EXACT2-ARCHIVED-PACKS-3ffe18bd",
+  "baseline": {
+    "commit": "a376d877c1ab06a269ebc009603795c67a0be4e2",
+    "path": "RETIRE-EXACT2.prepared.py",
+    "sha256": "4f0de13b7347b9b1ee5c127061dcbb77df8d08d38e43c63a1928c82edeb2f45d"
+  },
+  "authorizedPlan": {
+    "commit": "951cbc00d49371733e49cb981837404a5e14d38c",
+    "path": "Documentation/QA/GCP-Exact-Two-Pack-Retirement-20261212-3ffe18bd/PLAN.authorized.json",
+    "gitBlob": "40c27a148586faa75c7ddbae950bf98b29517181",
+    "bytes": 26120,
+    "sha256": "38ffd7311aff0c96ce888f695e2dcfcf7746b204e3d156fa4eeba9629d2ebb66",
+    "exact": true
+  },
+  "boundSource": {
+    "path": "RETIRE-EXACT2.bound.py",
+    "bytes": 43536,
+    "sha256": "36796df1c22c1645d7d8da716ff21ab187f59c85e0363d85ade7f0d68ee4ce3e"
+  },
+  "forward": {
+    "path": "ACTUAL-AUTHORITY-BINDING.diff",
+    "bytes": 38774,
+    "sha256": "058e5d936eeddefe4729fed4dbca6bae274c462f789383f949141a178f7eab46"
+  },
+  "inverse": {
+    "path": "ACTUAL-AUTHORITY-BINDING.inverse.diff",
+    "bytes": 38774,
+    "sha256": "1b28ca5a468c79a03d1958caa7daa5d63c3553778d2c94057fd6cda74264758d"
+  },
+  "exactChangedLineNumbers": [
+    2,
+    3,
+    4,
+    7
+  ],
+  "allOtherSourceBytesUnchanged": true,
+  "helperBodiesByteExact": {
+    "bounded": true,
+    "diskfree": true,
+    "ident": true,
+    "check": true,
+    "parentfd": true,
+    "fresh": true,
+    "census": true,
+    "archive_check": true
+  },
+  "exactForwardInverse": true,
+  "rawReceiptStringBytesPreserved": true,
+  "targetMetadataRowsUnchangedFromPreparedB5": true,
+  "planFitsOriginalFixedRead": true,
+  "originalLimits": {
+    "wholeSeconds": 40,
+    "planGETSeconds": 8,
+    "planFixedReadBytes": 65537
+  },
+  "archiveCustody": {
+    "actualCommit": "4e839062955cca46e636f3373a0e8f812e2e297a",
+    "reviewedProducerCommit": "2ab9776295f81d24c0292c35de670ba855574323",
+    "executedSourceSHA256": "a27420d962f0e70bef5c8f9554882d420c50e142f83d48e13e4b7d8ab921b86f",
+    "acceptedBy": "/root",
+    "independentActualReview": "/root/asana_quality_storage"
+  },
+  "runtime": "NOT_RUN",
+  "pythonExecutionForValidation": "NOT_RUN",
+  "gcpFilesystemWrites": false,
+  "macCalls": 0,
+  "deletedFiles": 0
+}
