@@ -1,0 +1,14 @@
+--- WORKER.before-terminal-reserve.py
++++ WORKER.py
+@@ -15,7 +15,10 @@
+  b=(json.dumps(j,indent=2)+"\n").encode();assert len(b)<14*1024**2
+  p=ev/n;old=p.stat().st_size if p.exists() else 0
+  used=sum(x.stat().st_size for x in ev.iterdir() if x.is_file())
+- assert used-old+len(b)<14*1024**2,"Aggregate worker evidence bound across all five roots"
++ terminal=n=="RESULT.json"
++ if terminal:assert len(b)<64*1024,"Bounded worker terminal"
++ limit=14*1024**2 if terminal else 14*1024**2-64*1024
++ assert used-old+len(b)<limit,"Aggregate worker evidence bound with terminal reserve across all five roots"
+  with p.open("wb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+  return hashlib.sha256(b).hexdigest()
+ def run(argv,timeout=3,allowed=(0,)):
