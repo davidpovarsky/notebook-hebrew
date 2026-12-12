@@ -47,7 +47,7 @@ def metadata(args,cap=4):
  summary={"command":args[0],"returncode":q.returncode,"stdoutBytes":len(a),"stderrBytes":len(b),"stdoutRowCount":len(q.stdout.splitlines()),"stdoutSHA256":hashlib.sha256(a).hexdigest(),"stderrSHA256":hashlib.sha256(b).hexdigest(),"limitBytes":limit}
  assert q.returncode==0 and len(a)+len(b)<=limit,summary
  return q.stdout
-def footprint():
+def footprint(final=False):
  total=0;count=0
  for root in (ev,Path(cfg["stageEvidencePath"]),Path(cfg["controlRoot"])):
   if not os.path.lexists(root):continue
@@ -56,7 +56,7 @@ def footprint():
    p=pending.pop();s=p.lstat();count+=1
    assert count<=1000 and not stat.S_ISLNK(s.st_mode)
    assert stat.S_ISREG(s.st_mode) or stat.S_ISDIR(s.st_mode)
-   assert s.st_uid==501 and s.st_gid==20
+   if final:assert s.st_uid==501 and s.st_gid==20
    if stat.S_ISREG(s.st_mode):assert s.st_nlink==1
    total+=s.st_blocks*512
    if stat.S_ISDIR(s.st_mode):pending.extend(p.iterdir())
@@ -258,7 +258,7 @@ try:
 except BaseException as exc:local.append({"at":now(),"available":False,"error":type(exc).__name__+": "+str(exc)[:2000]})
 allocation={"limitBytes":cfg["stage"]["newDiskForecastBytes"],"withinLimit":False}
 try:
- allocation["observedAllocatedBytes"]=footprint();allocation["withinLimit"]=allocation["observedAllocatedBytes"]<=allocation["limitBytes"]
+ allocation["observedAllocatedBytes"]=footprint(final=True);allocation["withinLimit"]=allocation["observedAllocatedBytes"]<=allocation["limitBytes"]
 except BaseException as exc:allocation["error"]=type(exc).__name__+": "+str(exc)[:1000]
 full=allocation["withinLimit"] and mac_closure.get("externalReadNaturalExit")==0 and mac_closure.get("outcome")!="HANDOFF_REQUIRED" and "error" not in mac_closure and mac_closure.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" and len(local)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local) and time.time()<=end
 physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","mode":MODE,"phaseIdentity":PLAN["phaseIdentity"],"providerIdentity":provider_identity,"allocation":allocation,"remote":mac_closure,"DirectKnownChildObservations":local,"DirectProviderNaturalTerminalRequired":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True,"withinOriginalWholeDeadline":time.time()<=end}
