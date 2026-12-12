@@ -1,0 +1,93 @@
+{
+  "schema": "NotebookNotesPermissionPhysicalClosure.v1",
+  "atUTC": "2026-12-12T14:38:19.435096+00:00",
+  "outcome": "FULL_PHYSICAL_RETURN",
+  "resultSHA256": "0bfc822a1b9f2aecde902683e6bc30d5cc66ee404c2a21cc49ca0434aa132092",
+  "callerOutcome": "PERMITTED_AT_CHECK",
+  "permissionGrantedAtCheckFromCaller": true,
+  "callerContract": {
+    "provider": "Same authorized Sentinel direct Mac1 provider and root Python bootstrap",
+    "hostID": "host_4b47bdb65d00e49d",
+    "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+    "userUID": 501,
+    "userName": "m1",
+    "bootstrap": "Aqua",
+    "prefix": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-u",
+      "m1"
+    ],
+    "pythonPath": "/usr/bin/python3",
+    "osascriptPath": "/usr/bin/osascript",
+    "homeOverride": false,
+    "preflightPythonPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission_preflight.py",
+    "preflightJXAPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission-preflight.js",
+    "futureProducerPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py",
+    "futureProducerSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+    "futureAppleScriptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/native-notes.applescript",
+    "futureAppleScriptSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+    "requiresSameFutureExecutableUIDBootstrapChain": true,
+    "permissionPortableToDifferentCaller": false,
+    "permissionIsTimeLocalOnly": true,
+    "futureProducerInvoked": false
+  },
+  "pids": [
+    93022,
+    93023,
+    93024
+  ],
+  "pgids": [
+    93022
+  ],
+  "samples": [
+    {
+      "atUTC": "2026-12-12T14:38:14.253502+00:00",
+      "remaining": []
+    },
+    {
+      "atUTC": "2026-12-12T14:38:19.433211+00:00",
+      "remaining": []
+    }
+  ],
+  "entryDirectChildExitCode": 0,
+  "entryWasStopped": false,
+  "sourceAndProducerInputsUnchanged": true,
+  "ledgerReadOnlyLockFree": true,
+  "notesEvents": 0,
+  "notesWrites": 0,
+  "nativeCallAttempts": 1,
+  "callerEvidence": [
+    {
+      "name": "ENTRY.json",
+      "bytes": 1390,
+      "sha256": "3081087533b8fd2d4a29d73ed5f84be4cda48e58fbfced25528768385ba50d6a"
+    },
+    {
+      "name": "CALL-INTENT.json",
+      "bytes": 415,
+      "sha256": "66e6311a26aa1f32e0d29d80b004286e7c49498bdd3cc2e60a4f65f9da53c5f7"
+    },
+    {
+      "name": "CALL-CHILD.json",
+      "bytes": 83,
+      "sha256": "f79b170e012ced3ebeb66926e75394c4e0e89511610f6c9d9a9426b44c80e4aa"
+    },
+    {
+      "name": "CALL-RESULT.json",
+      "bytes": 944,
+      "sha256": "e275defef5a72f743c4d822897eb9bed6124cc3fff27a7ebdd6d314b7f3b19fe"
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 1556,
+      "sha256": "0bfc822a1b9f2aecde902683e6bc30d5cc66ee404c2a21cc49ca0434aa132092"
+    }
+  ],
+  "permissionPortableToDifferentCaller": false,
+  "automaticSuccessor": false,
+  "absoluteDeadlineUTC": "2026-12-12T14:40:10.000+00:00"
+}
