@@ -1,0 +1,117 @@
+{
+  "schema": "NotebookOriginalFullApplicationCompileRoute.v1",
+  "source": "9a493e64835e64425c8b07375e7a237127692d5b",
+  "candidateIndexTree": "bef5d0c602688736b55312a7ea3cac46d614ead3",
+  "repository": "https://github.com/davidpovarsky/notebook-hebrew",
+  "status": "ORIGINAL_SOURCE_ROUTE_IDENTIFIED_NOT_EXECUTED",
+  "project": {
+    "path": "Notebook.xcodeproj/project.pbxproj",
+    "sha256": "cabde830d0585c2ee4491caaae31f6838d474baa98b085e915ac8ccbebcbd06b",
+    "bytes": 55950,
+    "localPackage": "Packages/NotebookKit",
+    "remotePackage": "https://github.com/davidpovarsky/iTorahShortcutsKit"
+  },
+  "originalRecipe": {
+    "path": "Tools/readme-images.sh",
+    "sha256": "4d68207b11f75c82d8fab4432aa96d230095d78566cb3cd8839d263f6913a14e",
+    "bytes": 12450,
+    "sourceExcerpts": "31:# start of a line.)\n32:if [ \"$only\" != devices ]; then\n33:echo \"Building…\"\n34:xcodebuild -project Notebook.xcodeproj -scheme Notebook -configuration Debug -destination 'platform=macOS,arch=arm64' \\\n35:  -derivedDataPath \"$work/DerivedData\" NOTEBOOK_BUNDLE_IDENTIFIER=$bundle_id build -quiet\n36:mkdir -p \"$raw\"\n37:swiftc -O Tools/readme-images/capture.swift -o \"$work/capture\" 2>/dev/null\n38:\n39:pid=\"\"\n40:finish() {\n41:  [ -n \"$pid\" ] && kill \"$pid\" 2>/dev/null || true\n42:}\n43:trap finish EXIT\n168:if [ \"$only\" != mac ]; then\n169:echo \"Building for iPhone and iPad…\"\n170:ios_app=$work/DerivedData-iOS/Build/Products/Debug-iphonesimulator/Notebook.app\n171:xcodebuild -project Notebook.xcodeproj -scheme Notebook -configuration Debug -destination 'generic/platform=iOS Simulator' \\\n172:  -derivedDataPath \"$work/DerivedData-iOS\" NOTEBOOK_BUNDLE_IDENTIFIER=$bundle_id build -quiet\n173:\n174:# simulator <name> <device type>: a simulator of the script's own, made the first time and booted, by its UDID.\n175:simulator() {\n176:  local udid runtime\n177:  udid=$(xcrun simctl list devices available -j | python3 -c \"import json, sys\n178:devices = json.load(sys.stdin)['devices'].values()\n179:print(next((d['udid'] for group in devices for d in group if d['name'] == '$1'), ''))\")\n180:  if [ -z \"$udid\" ]; then"
+  },
+  "originalScheme": {
+    "path": "Notebook.xcodeproj/xcshareddata/xcschemes/Notebook.xcscheme",
+    "sha256": "3fbbc90d2ad1c083f05d7fac0e295f9aa033ab313ca6ce007be941deb58aa876",
+    "bytes": 2433,
+    "buildTarget": "Notebook",
+    "configuration": "Debug",
+    "implicitDependencies": true,
+    "lastUpgradeVersion": "2700"
+  },
+  "originalLock": {
+    "path": "Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "sha256": "b72ff2f3099c6b4b8ace60565deaa68753fa6a30a8449c8c474a549f9ca56732",
+    "bytes": 1427,
+    "lock": {
+      "originHash": "4ef0ac911779c90b2dcae47af5680d0e0a75febc1193087b8ed69fe1e1ce38f9",
+      "pins": [
+        {
+          "identity": "beautiful-mermaid-swift",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+          "state": {
+            "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+            "version": "1.0.4"
+          }
+        },
+        {
+          "identity": "elk-swift",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/lukilabs/elk-swift",
+          "state": {
+            "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+            "version": "1.0.2"
+          }
+        },
+        {
+          "identity": "itorahshortcutskit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+          "state": {
+            "revision": "927141c25475f99a0f2a5e1b4e2318005bc99fa1"
+          }
+        },
+        {
+          "identity": "swiftmath",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/mgriebling/SwiftMath",
+          "state": {
+            "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+            "version": "1.7.3"
+          }
+        },
+        {
+          "identity": "swiftsoup",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/scinfu/SwiftSoup.git",
+          "state": {
+            "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+            "version": "2.14.4"
+          }
+        }
+      ],
+      "version": 3
+    }
+  },
+  "privateDependency": {
+    "repository": {
+      "full_name": "davidpovarsky/iTorahShortcutsKit",
+      "html_url": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+      "private": true,
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "disabled": false
+    },
+    "pinnedCommit": {
+      "sha": "927141c25475f99a0f2a5e1b4e2318005bc99fa1",
+      "tree": "11ac0a44aa7e7313c8d73576b5f99a586348aa78",
+      "parents": [
+        "d363561c7c4bbfee8eda49ff8e9f1abf9a502f6a"
+      ]
+    },
+    "metadataReadOnly": true,
+    "privateSourceFetched": false,
+    "credentialReadOrCopied": false,
+    "currentQualifiedCacheOrArtifactCustody": "NOT_ESTABLISHED in this bounded read; requires the original P2 source/delivery owner",
+    "crossRepositoryPublicCIAuthentication": "NOT_ESTABLISHED; the public Notebook repository token must not be assumed to read a different private repository"
+  },
+  "fullApplicationResourceEvidence": "No original full-Notebook application per-phase RAM/disk/peak or current source-keyed admission receipt is held in this bounded route intake.",
+  "limits": [
+    "The source project selects local NotebookKit and iTorahShortcutsKit; it does not require the separate Hanlin779/full-SDK composition.",
+    "The five listed lock pins are actual original file contents, not a claim of a fresh natural resolution or inspected private transitive manifest.",
+    "The original macOS arm64 and iOS Simulator Debug build command shapes are preserved. Do not execute the whole screenshot script as a compile-only job.",
+    "Normal original target/resource/signing/testability obligations remain. The original notebookkit-resources build phase must not be skipped.",
+    "The original source documents Xcode27. No new application compile or exact host/toolchain acceptance is claimed.",
+    "Package native16/preservation10 and native59 forecasts cannot substitute for the original full-application resource admission.",
+    "No new harness, manifests, dependency pin, credentials, source, private publication, CI or Mac execution was created."
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CLEAR",
+  "reviewer": "ui_upstream_recovery",
+  "reviewedAt": "2026-12-12T19:10:07Z",
+  "worktree": "/mnt/development/projects/notebook-editor-sdk-release-intake-5d1c1ec6",
+  "base": "9a493e64835e64425c8b07375e7a237127692d5b",
+  "originalIntake": "a9123dc1e41cc1429c2976aa7429b8d75c6f5692",
+  "originalPreimage": "b6469d3937d213eafa5618fd9180812e746b6ccc",
+  "scope": "Read-only semantic and byte-preservation review of exactly four original UI integration paths. Editor owns source composition.",
+  "sourceFiles": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Reading.swift",
+      "sha256": "9d23282702c6ec022ddf173a9e68bd305086d158f445c814fe93cbc3442acc3d",
+      "bytes": 25929,
+      "mode": "0o664",
+      "cleanThreeWayEqualsCandidate": true,
+      "indexEqualsWorktree": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift",
+      "sha256": "958b3644c8a23cb4cb57bbcfc393e6c46a369bf768283fa3f89cdd91fc24ee06",
+      "bytes": 57619,
+      "mode": "0o664",
+      "cleanThreeWayEqualsCandidate": true,
+      "indexEqualsWorktree": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+      "sha256": "503fd7ce9de362fe9f12f9106ebbd8d9241952ef1e113b0fe96ce7dcdf14157d",
+      "bytes": 28716,
+      "mode": "0o664",
+      "cleanThreeWayEqualsCandidate": true,
+      "indexEqualsWorktree": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+      "sha256": "df48b145202102640b55625bdff0dfcf7d2da46385ac66e6f30f5d8f6382afe7",
+      "bytes": 97055,
+      "mode": "0o664",
+      "cleanThreeWayEqualsCandidate": true,
+      "indexEqualsWorktree": true
+    }
+  ],
+  "sourceInputs": {
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Reading.swift": {
+      "intake": {
+        "bytes": 25319,
+        "sha256": "056b3ab4ed3bdd406dc91d51d93cb243c5e0b3ede1542281650cf61c802b1659",
+        "gitBlob": "45be1334e2bbfea04bb6415f761c667c0a49db2c"
+      },
+      "preimage": {
+        "bytes": 25114,
+        "sha256": "19637727cfb0633e1637b60ebe90ad8fc0a88ecc9ebc0323b1bb13ef03446321",
+        "gitBlob": "466ae9e1f98fa7de5569fee0f039e4f21d4130a6"
+      },
+      "current": {
+        "bytes": 25724,
+        "sha256": "05e7fdbd8ed7bd02db264538c607ccdc3378e310cf399eb950dc19a725dbd5d4",
+        "gitBlob": "3bda4112575c6a82f979263fbe6e75c284ec8f02"
+      }
+    },
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift": {
+      "intake": {
+        "bytes": 56738,
+        "sha256": "e988888576b67b04451c6e2bc6e63f408a96b3884f098e2fe32c4e0e94202c98",
+        "gitBlob": "bd6ffc61a47aeca99e848f936e5838629fd43b62"
+      },
+      "preimage": {
+        "bytes": 55604,
+        "sha256": "69afa7693b2475b12aa671dc115b3b0428bf7fbc4f19b8cb67351a34851f35d8",
+        "gitBlob": "4d3a55259ddb2252d4d89c3cfdba8592789775fd"
+      },
+      "current": {
+        "bytes": 56485,
+        "sha256": "395c6f9fef0bc63b33d225b5fe3b0cb4fd8d72575dd8183925685a1ef1450737",
+        "gitBlob": "e2ffb5c18b03cc22f6c8ecc59de693faba5be1a3"
+      }
+    },
+    "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift": {
+      "intake": {
+        "bytes": 28643,
+        "sha256": "78698c1b2992612ece9d658316829615d8a5cb497bdc2839f30aad5fd5cc3a2a",
+        "gitBlob": "637685165e145c045e6f3cebc59e15aac75e31c4"
+      },
+      "preimage": {
+        "bytes": 28044,
+        "sha256": "d83b5252d722be3d03974e556f81641d3bc23cdcbb90a01d49c85bd4187b2afb",
+        "gitBlob": "a8981158790139a7c6e52b082fa244ef99d2a266"
+      },
+      "current": {
+        "bytes": 28117,
+        "sha256": "94c3debbdf89c46cced0ef2e44a66e1bbd746ac6c52677016f830d1d939931fb",
+        "gitBlob": "34cdc73d8eba112f9f38f94c9bab6b06ca80fa07"
+      }
+    },
+    "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift": {
+      "intake": {
+        "bytes": 96084,
+        "sha256": "9faf5f33f023ed3257d003d7e5a6d24b27b1d4811c992ceafd51951c17798f67",
+        "gitBlob": "04f8366324af856026fb66e29e66e1c5db291df6"
+      },
+      "preimage": {
+        "bytes": 94612,
+        "sha256": "e5cb1039e022b59b175bfd0fe0f56c57c3a5d761f811df2924f5d299409a7130",
+        "gitBlob": "32d8fe99b25b0ee5070ce5a3c28711b34b87ec8b"
+      },
+      "current": {
+        "bytes": 95583,
+        "sha256": "0d2adc03cc4757434c7567002ccc11bf008abeadac1b6dee37c73a9260e3177e",
+        "gitBlob": "2b881c2caf11d684ee2c78cddd86d45c46ce2e4c"
+      }
+    }
+  },
+  "combinedDiffSHA256": "7472e2a4d18d55b31f86adfa231b6392f37284f9ea8b11a9b25bb53bc0dd22e6",
+  "mechanicalChecks": [
+    "Read complete original b646-to-a912 and b646-to-current9a diffs for all four paths.",
+    "Independently ran git merge-file -p with current9a, b646 preimage, and a912 source bytes in disposable /dev/shm files; each clean result exactly equals the frozen candidate.",
+    "Compared each frozen worktree file with its staged index blob and announced SHA256; all four match.",
+    "All four file changes retain Git mode100644. No source, index, branch, release, PR, Mac or CI mutation was performed by this review."
+  ],
+  "findings": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Reading.swift",
+      "result": "Original interactive reading item is additive. Current filename-backed file-chip accessibility case and local-file hit target are preserved."
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift",
+      "result": "Original embedded-content maps and early embedded-block styling remain separate from current file-chip refresh/navigation logic. Current ordinary image and attachment handling are preserved."
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+      "result": "Original default-empty workspace-extension initializers/modifier compose with the existing AppleNotesSyncLifecycle modifier; original workspace start, reminder activation and settings/menu bodies are preserved."
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+      "result": "Original native Undo/Redo routing uses the same captured workspace and UndoManager identity check. The complete current rename generation, field/node/URL ownership guards, held refresh and original Workspace.rename outcome handling remain unchanged. Candidate matches accepted df48b145 source hash."
+    }
+  ],
+  "conclusion": "No concrete semantic conflict or manual merge correction found in the four reviewed paths.",
+  "limits": [
+    "No compiler, test, visual or runtime execution occurred.",
+    "Clearance does not qualify the two separately held shared dependencies or the full SDK intake.",
+    "Historical accepted Sidebar/native cohorts are not relabeled as acceptance of the full new composition.",
+    "The sole already-dispatched P2 BUILD_ONLY run remains separate from this source review."
+  ]
+}
