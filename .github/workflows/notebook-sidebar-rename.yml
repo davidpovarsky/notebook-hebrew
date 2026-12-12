@@ -1,0 +1,42 @@
+name: Notebook Sidebar rename ownership (5)
+
+on:
+  push:
+    branches:
+      - test/notebook-sidebar-rename5-ci-20261212-5d1c1ec6
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebook-sidebar-rename-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sidebar-rename:
+    if: github.ref == 'refs/heads/test/notebook-sidebar-rename5-ci-20261212-5d1c1ec6' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the immutable native source and CI controls
+        id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/NotebookKit/
+            /Packages/NotesSyncKit/
+            /Tools/Validation/sidebar-rename/
+            /.github/workflows/notebook-sidebar-rename.yml
+
+      - name: Build, discover and execute the exact 5 Sidebar rename cases
+        run: python3 -B Tools/Validation/sidebar-rename/coordinator.py run
+
+      - name: Close the owned GUI jobs and process groups; emit original logs and receipts
+        if: always() && steps.checkout.outcome == 'success'
+        run: python3 -B Tools/Validation/sidebar-rename/coordinator.py close
