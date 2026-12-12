@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "SOURCE_REVIEWED_NATIVE_NOT_RUN",
+  "nativeProducerCommit": "6140096e2846ee76b83d97e2f717e43ba7574c79",
+  "files": {
+    "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift": "159f4579d9f79d8990fe9de4ae5c96d5eac3a16f71a503fcda7d44bfa56118ee",
+    "Packages/NotebookHanlinMiniApps/Sources/NotebookMiniAppsHost/NotebookMiniAppsHost.swift": "591b5255ee42e26ee054e28890690995819e9caed152934638a0f4c2f202a0be",
+    "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineNativeStagingTests.swift": "01bd40bf4f5fdb3f7d9f633b529b46fd3f9c3c71a24f1d6817be22717da5d015"
+  },
+  "reviews": {
+    "production": "488acb2d56e6493306872b2f71bbd24bc55276a0793e0a0493591948cb31b33b",
+    "newFixtures": "58443bc448839761fc53abaf129a14d85e407927aefb08a054a690c3b7f6e93d"
+  },
+  "testMethods": [
+    "NotebookInlineNativeStagingTests.testOriginalAuthoringStagesConsecutiveRevisionsAndOnlyOuterFlushPersists",
+    "NotebookInlineNativeStagingTests.testAuthoritativeNativeRestoreRetiresOriginalAuthoringAndMountsCurrentSnapshot",
+    "NotebookInlineNativeStagingTests.testAppliedNativeEffectSurvivesSynchronousCloseAndTaskCancellation",
+    "NotebookInlineNativeStagingTests.testActualAppKitRefusalRetainsDraftAndAllowsExactOwnerRetry",
+    "NotebookInlineNativeStagingTests.testPublicBoundFactoryRequiresActualNativeSnapshotAndRevokesWithItsOwner"
+  ],
+  "compiler": "NOT_RUN",
+  "native": "NOT_RUN",
+  "limits": [
+    "Source-level acceptance only; original native staging10 cases are a separate NOT_RUN dependency.",
+    "Existing native59/mounted14/fullscreen/media/instance-platform acceptance is not established by these fixtures.",
+    "No alternate Hanlin runtime, local state store, native receipt journal, product merge or TestFlight operation."
+  ]
+}

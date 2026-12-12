@@ -85,14 +85,14 @@ public final class NotebookMiniAppsHost {
     }
 
     private func presentation(_ content: NotebookEmbeddedContent,
-                              changed: @escaping NotebookEmbeddedContentChangeHandler,
+                              access: NotebookEmbeddedContentAccess,
                               in workspace: Workspace) throws -> NotebookEmbeddedContentPresentation {
         let identity = PresentationMessageIdentity(appID: content.reference.appID,
             conversationID: content.reference.documentID, messageID: content.reference.instanceID)
         let route = NotebookMiniAppActionRoute(host: self, workspace: workspace,
             identity: identity, scope: actionScope(for: workspace))
-        return try NotebookInlineMiniApps.factory(perform: route.perform,
-            invalidateActions: route.invalidate)(content, changed)
+        return try NotebookInlineMiniApps.boundFactory(perform: route.perform,
+            invalidateActions: route.invalidate)(content, access)
     }
 
     public var workspaceExtension: NotebookWorkspaceExtension {
@@ -119,11 +119,11 @@ public final class NotebookMiniAppsHost {
         actionRoots[ObjectIdentifier(scope)] = NotebookMiniAppActionRoot(workspace: workspace, scope: scope, mount: mount)
         guard attachedWorkspace !== workspace else { return }
         attachedWorkspace = workspace
-        workspace.installEmbeddedContent(
+        workspace.installBoundEmbeddedContent(
             allowedAppIDs: [NotebookInlineMiniApps.appID],
-            factory: { [weak self, weak workspace] content, changed in
+            factory: { [weak self, weak workspace] content, access in
                 guard let self, let workspace else { throw NotebookInlineMiniAppError.revoked }
-                return try self.presentation(content, changed: changed, in: workspace)
+                return try self.presentation(content, access: access, in: workspace)
             },
             remapDuplicate: { source, syntax in
                 try NotebookEmbeddedContentFormat.duplicating(source, syntax: syntax) { content, documentID, instanceID in

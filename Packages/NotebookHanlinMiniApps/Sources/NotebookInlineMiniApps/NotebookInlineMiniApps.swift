@@ -16,6 +16,18 @@ public enum NotebookInlineMiniAppError: Error, Equatable, Sendable {
     case revoked, actionNotAuthorized, invalidActionTarget
 }
 
+/// The native draft effect remains available if its renderer was retired while that edit
+/// was being delivered. This is not a durable-save receipt or a second replay store.
+public struct NotebookInlineMiniAppNativeStagingError: Error {
+    public let nativeResult: NotebookEmbeddedContentStagingResult
+    public let deliveryError: any Error
+
+    public init(nativeResult: NotebookEmbeddedContentStagingResult, deliveryError: any Error) {
+        self.nativeResult = nativeResult
+        self.deliveryError = deliveryError
+    }
+}
+
 /// A consumer of the original published Hanlin declarative document components.
 /// No alternate renderer, interpreter, authoring language, state store or network bridge.
 @MainActor
@@ -70,8 +82,19 @@ public enum NotebookInlineMiniApps {
         }
     }
 
-    /// The original UI/lifecycle adapter used by the public factory. Its session validates
-    /// the document/profile/identity and stages only through the native editor callback.
+    /// Uses the exact native editor, note and renderer-generation capability issued by
+    /// Workspace. The original RichDocument editor and lifecycle remain the renderer.
+    public static func boundFactory(perform: NotebookInlineMiniAppActionHandler? = nil,
+                                    onStagingError: (@MainActor (any Error) -> Void)? = nil,
+                                    invalidateActions: (@MainActor () -> Void)? = nil) -> NotebookEmbeddedContentBoundFactory {
+        { content, access in
+            let session = try NotebookInlineMiniAppSession(content: content, access: access,
+                handler: perform, onStagingError: onStagingError)
+            return presentation(session: session, invalidateActions: invalidateActions)
+        }
+    }
+
+    /// The original UI/lifecycle adapter used by the legacy callback factory.
     static func presentation(content: NotebookEmbeddedContent,
                              changed: @escaping NotebookEmbeddedContentChangeHandler,
                              perform: NotebookInlineMiniAppActionHandler?,
@@ -79,7 +102,13 @@ public enum NotebookInlineMiniApps {
                              invalidateActions: (@MainActor () -> Void)? = nil) throws -> NotebookEmbeddedContentPresentation {
         let session = try NotebookInlineMiniAppSession(content: content, changed: changed,
                                                        handler: perform, onStagingError: onStagingError)
-        return NotebookEmbeddedContentPresentation(
+        return presentation(session: session, invalidateActions: invalidateActions)
+    }
+
+    /// Both factories share one original controller, editor and retirement lifecycle.
+    static func presentation(session: NotebookInlineMiniAppSession,
+                             invalidateActions: (@MainActor () -> Void)? = nil) -> NotebookEmbeddedContentPresentation {
+        NotebookEmbeddedContentPresentation(
             view: AnyView(NotebookOriginalInlineMiniAppView(session: session)),
             commitPendingChanges: { try await session.commitPendingChanges() },
             replaceDocument: { invalidateActions?(); try session.replaceDocument($0) },
@@ -160,7 +189,9 @@ final class NotebookInlineMiniAppSession {
     @ObservationIgnored private(set) var stagingError: (any Error)?
     private(set) var generation = UUID()
     @ObservationIgnored private let identity: PresentationMessageIdentity
-    @ObservationIgnored private let changed: NotebookEmbeddedContentChangeHandler
+    @ObservationIgnored private let changed: NotebookEmbeddedContentChangeHandler?
+    @ObservationIgnored private let nativeAccess: NotebookEmbeddedContentAccess?
+    @ObservationIgnored private var nativeReference: NotebookEmbeddedContentReference
     @ObservationIgnored private let handler: NotebookInlineMiniAppActionHandler?
     @ObservationIgnored private let onStagingError: (@MainActor (any Error) -> Void)?
 
@@ -171,6 +202,22 @@ final class NotebookInlineMiniAppSession {
         self.document = document
         identity = document.identity
         self.changed = changed
+        nativeAccess = nil
+        nativeReference = content.reference
+        self.handler = handler
+        self.onStagingError = onStagingError
+    }
+
+    init(content: NotebookEmbeddedContent, access: NotebookEmbeddedContentAccess,
+         handler: NotebookInlineMiniAppActionHandler?,
+         onStagingError: (@MainActor (any Error) -> Void)? = nil) throws {
+        let document = try NotebookInlineMiniApps.validatedDocument(content)
+        try access.requireSnapshot(reference: content.reference, payload: content.payload)
+        self.document = document
+        identity = document.identity
+        changed = nil
+        nativeAccess = access
+        nativeReference = content.reference
         self.handler = handler
         self.onStagingError = onStagingError
     }
@@ -195,24 +242,58 @@ final class NotebookInlineMiniAppSession {
     /// The returned result belongs to this exact native stage, even if reporting
     /// its error reenters the host. It is never a durable persistence receipt.
     private func stage(_ next: HanlinRichDocument, expected: UUID) -> Result<Void, any Error> {
+        var nativeResult: NotebookEmbeddedContentStagingResult?
         do {
             try requireLive(expected)
             try next.validate(expectedIdentity: identity)
             try NotebookInlineMiniApps.validateLiveProfile(next)
             let payload = Data(try next.encodedJSON().utf8)
-            try changed(payload, NotebookInlineMiniApps.summary(next.plainText))
-            // The native staging callback can synchronously Undo, replace or close
-            // its document. An old original emission must not overwrite that result.
+            let summary = NotebookInlineMiniApps.summary(next.plainText)
+            if let nativeAccess {
+                let current = try nativeAccess.readContent()
+                // Preserve the legacy no-op behavior without adopting a newer native revision.
+                if current.reference == nativeReference, current.payload == payload,
+                   current.reference.fallbackSummary.utf8.elementsEqual(summary.utf8) {
+                    try nativeAccess.requireSnapshot(reference: nativeReference, payload: payload)
+                } else {
+                    let result = nativeAccess.stage(expected: nativeReference, payload: payload,
+                                                    fallbackSummary: summary, operationID: UUID())
+                    nativeResult = result
+                    switch result {
+                    case .notApplied(let error), .unresolved(let error):
+                        throw error
+                    case .applied(let content, _):
+                        // Native TextKit may synchronously Undo, replace, close or apply a
+                        // newer edit. Keep that actual effect; publish only to this generation.
+                        try requireLive(expected)
+                        try nativeAccess.requireSnapshot(reference: content.reference, payload: content.payload)
+                        nativeReference = content.reference
+                    }
+                }
+            } else if let changed {
+                try changed(payload, summary)
+            } else {
+                throw NotebookInlineMiniAppError.revoked
+            }
+            // A legacy callback can also synchronously retire this original emission.
             try requireLive(expected)
             document = next
             stagingError = nil
             return .success(())
         } catch {
-            // Keep errors for this generation. An authoritative replacement owns
-            // a new generation and must not inherit the retired callback's error.
-            if generation == expected { stagingError = error }
-            onStagingError?(error)
-            return .failure(error)
+            // This transient delivery error preserves the actual native result. The
+            // original editor alone retains its staged commit and performs the disk save.
+            let deliveredError: any Error
+            if let nativeResult {
+                deliveredError = NotebookInlineMiniAppNativeStagingError(
+                    nativeResult: nativeResult, deliveryError: error)
+            } else {
+                deliveredError = error
+            }
+            // A successor generation must not inherit the retired callback's error.
+            if generation == expected { stagingError = deliveredError }
+            onStagingError?(deliveredError)
+            return .failure(deliveredError)
         }
     }
 
@@ -228,7 +309,10 @@ final class NotebookInlineMiniAppSession {
     func replaceDocument(_ payload: Data) throws {
         try requireLive(generation)
         let next = try NotebookInlineMiniApps.decodePreserving(payload, expected: identity)
+        let current = try nativeAccess?.readContent()
+        if let current, current.payload != payload { throw NotebookEmbeddedContentError.staleRevision }
         try controller.replaceDocument(next)
+        if let current { nativeReference = current.reference }
         generation = UUID()
         document = next
         stagingError = nil
@@ -256,6 +340,7 @@ final class NotebookInlineMiniAppSession {
 
     private func requireLive(_ expected: UUID) throws {
         guard !isRevoked, generation == expected else { throw NotebookInlineMiniAppError.revoked }
+        try nativeAccess?.requireCurrent()
     }
 }
 

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CLEAR",
+  "reviewer": "Inspector independent source review",
+  "base": "6140096e2846ee76b83d97e2f717e43ba7574c79",
+  "files": {
+    "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift": "159f4579d9f79d8990fe9de4ae5c96d5eac3a16f71a503fcda7d44bfa56118ee",
+    "Packages/NotebookHanlinMiniApps/Sources/NotebookMiniAppsHost/NotebookMiniAppsHost.swift": "591b5255ee42e26ee054e28890690995819e9caed152934638a0f4c2f202a0be"
+  },
+  "diffSHA256": "4a2389306f9d961ca97bf2ba6b293966d798b8ea8380e34cf2f35fe1f92905a1",
+  "scope": "Exact two production files only. Parent owns new consumer fixtures; they are not reviewed or accepted by this receipt.",
+  "checks": [
+    {
+      "topic": "same original owner",
+      "finding": "Exactly one original HanlinRichDocumentController remains per NotebookInlineMiniAppSession. Legacy and bound factories share the byte-identical presentation view/commit/replace/revoke/dirty lifecycle body."
+    },
+    {
+      "topic": "native capability",
+      "finding": "Bound initialization requires the current original native reference and payload. Every live path also requires current native access; nativeReference changes only from an applied result whose actual readback still matches, or from an original authoritative native replacement with matching payload."
+    },
+    {
+      "topic": "no-op and CAS",
+      "finding": "No-op requires the stored full native reference plus exact payload and UTF-8 summary; it cannot silently adopt a newer native revision. Otherwise one UUID is passed into original native staging, preserving that operation result and original native full-reference CAS."
+    },
+    {
+      "topic": "applied effect and delivery failure",
+      "finding": "If native staging returns applied/unresolved/notApplied and later source or generation delivery fails, NotebookInlineMiniAppNativeStagingError retains the exact nativeResult and distinct delivery error. Successor generations do not inherit the old stagingError. No native durable-save acknowledgment is manufactured."
+    },
+    {
+      "topic": "retirement and authoring",
+      "finding": "Original controller.replaceDocument is documented and implemented without onChange/new native undo/persistence emission. The new readback before replacement is from the exact issued native access. Authoring and current commit validators keep original generation/source checks; no flush is invoked from stage."
+    },
+    {
+      "topic": "host composition",
+      "finding": "The genuine host switches its existing Workspace installation to installBoundEmbeddedContent, producing access per actual target editor. Original default-denied action handler, captured route authority, remapper and existing runtime ownership are unchanged."
+    }
+  ],
+  "originalController": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "source": "5eed67a87e2c3cc3cc38794fb1009497dd415ff4",
+    "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift",
+    "sha256": "b9fbbfdacecc6afc76bd987b0d17a9af9f8f7756b49ab3521acfef74e5f3b803",
+    "read": "Complete original controller source, including original commitPendingChanges/applyAuthoredDocument/replaceDocument and session tracking; no execution."
+  },
+  "nativeDependency": {
+    "source": "6140096e2846ee76b83d97e2f717e43ba7574c79",
+    "editorSHA256": "3cc450f1e6e2363b370fdb429b2a32d0e676ba90e894da53527ac312c9eb6a02",
+    "workspaceSHA256": "f2d3e645ea2ec41e7685337595ea7798bf5ea8ecd20beb202e23d047f9b07302",
+    "reviewSHA256": "f888c9bf4b69a677b82abf5ff368efa6b6a1c397409901740d3e20329294b3ba"
+  },
+  "remaining": [
+    "Compile and native acceptance NOT_RUN.",
+    "Fresh consumer fixtures are a separate pending review/execution scope.",
+    "This receipt does not validate original fullscreen same-runtime retention or M capsule/asset integration.",
+    "Current24 historical staged source and its original native NOT_RUN status are not changed by this source review."
+  ],
+  "actions": {
+    "sourceEdits": false,
+    "compiler": false,
+    "tests": false,
+    "MacOperations": false,
+    "MacAllocation": 0
+  }
+}
