@@ -30,8 +30,8 @@ function bindP69Import(files,freshAdmission,mode,review=null) {
   "NATIVE-AX-ORIGINAL.py": "291745fe18050ab5b00b12f39c467448e09077e8c129246c08a8a8f86b970e89",
   "EXACT-FILE-SIGNING.json": "b5c14ea6353a9bb1cb9dc4e7b2c403863756899d6ffeca2ff03937e3e42457df",
   "SIGNED.base64.json": "c5871613144a4c0742c2b4be2d3955fd16206511954d6847fb80bf0d0c58987e",
-  "DIRECT-SUPERVISOR.template.py": "5ea27c199a78af6096d3aa96207f501f28fb24017b3cc1075ea5472bd1bba542",
-  "PLAN.import.json": "2118bec6c53bf773a43c87ad213d0b4f25a0444b5ebe1ee3800301f06d3ff5c7"
+  "DIRECT-SUPERVISOR.template.py": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+  "PLAN.import.json": "e4570cd00664cc00933a0c0c38cfa753092f617b9460ba04b7d532f635116f57"
 };
  for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Reviewed source/input mismatch "+name);
  const plan=JSON.parse(files["PLAN.import.json"]);

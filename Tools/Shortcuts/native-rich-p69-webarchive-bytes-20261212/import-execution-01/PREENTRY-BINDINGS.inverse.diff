@@ -1,0 +1,53 @@
+--- preentry-closure/PLAN.import.json
++++ 23c947/PLAN.import.json
+@@ -416,7 +416,7 @@
+   "originalPhysicalSHA256": "0a5f12ed663b310a4ffd4774dd5ed142590ab6282fec1e75c6d267002faff22c",
+   "operatorSHA256": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3",
+   "physicalSHA256": "da1dd57f222f40d7ca73b462f46caad6c6853a7a27143c51a5581e2473067ef1",
+-  "directSupervisorSHA256": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
++  "directSupervisorSHA256": "5ea27c199a78af6096d3aa96207f501f28fb24017b3cc1075ea5472bd1bba542",
+   "runtimeAuthority": null,
+   "runtimeAdmission": false,
+   "actualPreview": null,
+--- preentry-closure/DIRECT-DISPATCH.js
++++ 23c947/DIRECT-DISPATCH.js
+@@ -30,8 +30,8 @@
+   "NATIVE-AX-ORIGINAL.py": "291745fe18050ab5b00b12f39c467448e09077e8c129246c08a8a8f86b970e89",
+   "EXACT-FILE-SIGNING.json": "b5c14ea6353a9bb1cb9dc4e7b2c403863756899d6ffeca2ff03937e3e42457df",
+   "SIGNED.base64.json": "c5871613144a4c0742c2b4be2d3955fd16206511954d6847fb80bf0d0c58987e",
+-  "DIRECT-SUPERVISOR.template.py": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+-  "PLAN.import.json": "e4570cd00664cc00933a0c0c38cfa753092f617b9460ba04b7d532f635116f57"
++  "DIRECT-SUPERVISOR.template.py": "5ea27c199a78af6096d3aa96207f501f28fb24017b3cc1075ea5472bd1bba542",
++  "PLAN.import.json": "2118bec6c53bf773a43c87ad213d0b4f25a0444b5ebe1ee3800301f06d3ff5c7"
+ };
+  for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Reviewed source/input mismatch "+name);
+  const plan=JSON.parse(files["PLAN.import.json"]);
+--- preentry-closure/ADMISSION.import.example.json
++++ 23c947/ADMISSION.import.example.json
+@@ -18,7 +18,7 @@
+   "NotebookActions": 0,
+   "maximumCopy": 0,
+   "maximumView": 0,
+-  "planSHA256": "4021dd41ee50fb5e9fd233d2caaf3090e610da242ee8841829b38cb009287da2",
++  "planSHA256": "03cdb915b83f28c08cb5e84e8b9b2bc64d84f2c361b0b6b8a38d53ae3dc09053",
+   "signedSHA256": "c1435752259ccf2f7e5c55601ef8a75d0c0a70d99e4e5af6ddc601226df20003",
+   "name": "Notebook QA 283615b0 F-RICH WebArchive bytes v1",
+   "actionCount": 41,
+--- preentry-closure/INPUTS.json
++++ 23c947/INPUTS.json
+@@ -20,12 +20,12 @@
+     },
+     "DIRECT-SUPERVISOR.template.py": {
+       "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-01/DIRECT-SUPERVISOR.template.py",
+-      "sha256": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+-      "bytes": 24662
++      "sha256": "5ea27c199a78af6096d3aa96207f501f28fb24017b3cc1075ea5472bd1bba542",
++      "bytes": 19525
+     },
+     "PLAN.import.json": {
+       "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-01/PLAN.import.json",
+-      "sha256": "e4570cd00664cc00933a0c0c38cfa753092f617b9460ba04b7d532f635116f57",
++      "sha256": "2118bec6c53bf773a43c87ad213d0b4f25a0444b5ebe1ee3800301f06d3ff5c7",
+       "bytes": 20448
+     },
+     "EXACT-FILE-SIGNING.json": {
