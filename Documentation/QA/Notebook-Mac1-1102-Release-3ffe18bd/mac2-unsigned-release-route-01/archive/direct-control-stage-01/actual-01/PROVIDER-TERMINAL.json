@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_a72c8b216202",
+    "type": "job_result",
+    "source": "exec@host_a7a5c99a2800101b",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_a7a5c99a2800101b",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797092761.060316,
+    "started_at": "2026-12-12T16:26:01.147803+00:00",
+    "finished_at": "2026-12-12T16:26:04.715106+00:00",
+    "duration_s": 3.57,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"DIRECT_PROVIDER_ENTRY\", \"at\": \"2026-12-12T16:26:01.277648+00:00\", \"identity\": {\"pid\": 43628, \"ppid\": 43621, \"pgid\": 43628, \"birth\": [1797092761, 192008]}, \"wholeDeadlineUTC\": \"2026-12-12T16:27:58.766+00:00\", \"phaseIdentity\": \"archive-control-stage-direct-01\"}\n{\"phase\": \"DIRECT_STAGE_CHILD_ENTRY\", \"at\": \"2026-12-12T16:26:01.375097+00:00\", \"pid\": 43650, \"pgid\": 43650, \"mode\": \"stage\"}\n{\"outcome\": \"PASS\", \"mode\": \"stage\", \"physical\": \"FULL_RECORDED_CHILD_RETURN\", \"physicalSHA256\": \"b14a5f1ed398db48403a18a7c50154a28446caaa04602da6f6ac8f98ffb6b033\", \"evidence\": \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-control-stage-direct-01-provider\", \"noAutomaticSuccessor\": true}"
+  }
+}
