@@ -7,7 +7,6 @@ from pathlib import Path
 import os,sys,json,hashlib,time,datetime,subprocess,select,signal,shutil,stat,base64,plistlib,resource
 AD=ROOT_FILL_AD
 PLAN=ROOT_FILL_PLAN
-SOURCE=ROOT_FILL_SOURCE
 CONTRACT=ROOT_FILL_CONTRACT
 PHYSICAL=ROOT_FILL_PHYSICAL
 COMPILE=ROOT_FILL_COMPILE
@@ -31,7 +30,6 @@ assert ad["compileResultSHA256"]==COMPILE["resultSHA256"] and ad["compilePhysica
 assert str(ev.parent)==PLAN["bootstrapParent"] and not os.path.lexists(ev) and ev.parent.is_dir() and not ev.parent.is_symlink()
 parent=os.lstat(ev.parent)
 assert (parent.st_uid,parent.st_gid,stat.S_IMODE(parent.st_mode))==(999,1003,0o2700) and not any(ev.parent.iterdir())
-assert hashlib.sha256(SOURCE.encode()).hexdigest()==PLAN["sourceSHA256"] and len(SOURCE.encode())==35865
 assert hashlib.sha256(CONTRACT.encode()).hexdigest()==PLAN["contractSHA256"]
 assert hashlib.sha256(PHYSICAL.encode()).hexdigest()==PLAN["physicalSHA256"]
 assert shutil.disk_usage(ev.parent).free>=PLAN["operatingDiskReserveBytes"]+CAP+ad["peerAdditionalBudgetBytes"]
@@ -108,6 +106,23 @@ def compile_custody():
  return source,unsigned,r["graph"],job["id"]
 source_before,unsigned_before,compile_graph,compile_job=compile_custody()
 source_path=Path(COMPILE["sourcePath"]);unsigned_path=Path(COMPILE["unsignedPath"])
+# Reuse the exact completed compile source; do not duplicate it in the transport.
+source_identity=tuple(source_before[k] for k in ("device","inode","bytes","mode","uid","gid","nlink","mtimeNS"))
+source_fd=os.open(source_path,os.O_RDONLY|os.O_NOFOLLOW)
+try:
+ source_stat=os.fstat(source_fd)
+ assert (source_stat.st_dev,source_stat.st_ino,source_stat.st_size,stat.S_IMODE(source_stat.st_mode),source_stat.st_uid,source_stat.st_gid,source_stat.st_nlink,source_stat.st_mtime_ns)==source_identity
+ source_raw=b""
+ while len(source_raw)<PLAN["sourceBytes"]+1:
+  chunk=os.read(source_fd,min(65536,PLAN["sourceBytes"]+1-len(source_raw)))
+  if not chunk:break
+  source_raw+=chunk
+ source_stat=os.fstat(source_fd)
+ assert (source_stat.st_dev,source_stat.st_ino,source_stat.st_size,stat.S_IMODE(source_stat.st_mode),source_stat.st_uid,source_stat.st_gid,source_stat.st_nlink,source_stat.st_mtime_ns)==source_identity
+finally:os.close(source_fd)
+assert len(source_raw)==PLAN["sourceBytes"]==35865 and hashlib.sha256(source_raw).hexdigest()==PLAN["sourceSHA256"]
+assert leaf(source_path,PLAN["sourceSHA256"],PLAN["sourceBytes"])==source_before
+SOURCE=source_raw.decode("utf-8","strict")
 ev.mkdir(mode=0o700);procs=[];handles=[]
 def used():return sum(p.stat().st_size for p in ev.iterdir() if p.is_file())
 def save(name,b,terminal=False,physical=False):
@@ -189,6 +204,7 @@ p=None;checks=[];physical={};physical_sha=None;output=ev/PLAN["signedFilename"];
 print(json.dumps({"phase":"P69_SIGN_PROVIDER_ENTRY","at":now(),"pid":os.getpid(),"pgid":os.getpgrp(),"deadlineUTC":ad["absoluteDeadlineUTC"],"evidence":str(ev)}),flush=True)
 try:
  argv=[str(compiler),"sign",str(unsigned_path),"--output="+str(output),"--source-file="+str(source_path),"--compiler-sha="+PLAN["compilerSourceSHA"],"--manifest-out="+str(manifest_path),"--hubsign","--share=anyone","--no-ansi"]
+ assert all(len(a.encode("utf-8"))<131072 for a in argv),"Signer argument exceeds Linux single-argument bound"
  assert not os.path.lexists(output) and not os.path.lexists(manifest_path) and active-time.time()>32
  assert leaf(unsigned_path,unsigned_before["sha256"],PLAN["unsignedMaximumBytes"])==unsigned_before and leaf(source_path,PLAN["sourceSHA256"])==source_before and leaf(compiler,PLAN["compilerBinarySHA256"],PLAN["compilerBytes"])==compiler_before
  persist("SIGN-INTENT.json",{"at":now(),"argv":argv,"oneInvocation":True,"sourceBefore":source_before,"unsignedBefore":unsigned_before,"compilerBefore":compiler_before,"compilePredecessor":result["compilePredecessor"]})

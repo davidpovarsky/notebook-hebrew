@@ -49,7 +49,7 @@
 -  "physicalSHA256": "c7a1f7ce2e8eaf506b6341dff41f361630d578d90ff5bd4e0331bda6d919b020",
 -  "workerSHA256": "3d8dc384a273c028f6c67a888f646c0d84c3a2099540edcb0b48b576307b208d",
 +  "physicalSHA256": "aa4a9301bfbe0534a39dd308bb9d6b2c698c5b9bce64aeff7e54785017383f0c",
-+  "workerSHA256": "ee58e4ba3eea012e491d3af10f0cdd2fa65a5ebe71076b969a5f14c0fcdf5c10",
++  "workerSHA256": "78c3225a4b945c99ae63b0a364963b9539e93251422668412470c11c38c042c2",
    "currentPeerJoinReference": null,
    "runtimeAuthority": null,
 -  "compileResult": null,
@@ -60,7 +60,7 @@
    "MacCalls": 0,
    "NotesCalls": 0,
    "automaticRetry": false,
-@@ -63,13 +58,57 @@
+@@ -63,13 +58,64 @@
    "sourceAndCompilerBeforeAfterRequired": true,
    "wholeGraphEqualityRequired": true,
    "providerNaturalTerminalRequired": true,
@@ -119,5 +119,12 @@
 +  "maximumSignCalls": 1,
 +  "compileCalls": 0,
 +  "unsignedBeforeAfterRequired": true,
-+  "signatureVerificationTier": "AEA1_HEADER_PASS"
++  "signatureVerificationTier": "AEA1_HEADER_PASS",
++  "transportCorrection": {
++    "previousCommit": "501e3cae35a9957de74847f0a1cfa7ad7810e337",
++    "previousStatus": "UNENTERED_STATIC_ARGUMENT_SIZE_FAILURE",
++    "sourceFromQualifiedCompilePath": true,
++    "originalSourceInputPinRetained": true,
++    "maximumIndividualArgumentBytesExclusive": 131072
++  }
  }

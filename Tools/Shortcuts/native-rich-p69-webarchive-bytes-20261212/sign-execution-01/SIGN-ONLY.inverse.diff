@@ -1,6 +1,6 @@
 --- SIGN.template.py
 +++ before/COMPILE.template.py
-@@ -1,7 +1,6 @@
+@@ -1,15 +1,14 @@
 -"""NEW bounded GCP exact-file HUBSIGN binding; one sign command, no compile.
 -The authenticated original sign CLI and manifest are reused with new declared bounds.
 -Five finite persistence/deadline/stop helpers remain exact from original40151.
@@ -11,15 +11,16 @@
  """
  from pathlib import Path
  import os,sys,json,hashlib,time,datetime,subprocess,select,signal,shutil,stat,base64,plistlib,resource
-@@ -10,7 +9,6 @@
- SOURCE=ROOT_FILL_SOURCE
+ AD=ROOT_FILL_AD
+ PLAN=ROOT_FILL_PLAN
++SOURCE=ROOT_FILL_SOURCE
  CONTRACT=ROOT_FILL_CONTRACT
  PHYSICAL=ROOT_FILL_PHYSICAL
 -COMPILE=ROOT_FILL_COMPILE
  ACTUAL_SOURCE=globals().get("ACTUAL_SOURCE")
  assert isinstance(ACTUAL_SOURCE,bytes)
  ad=AD;ev=Path(PLAN["evidenceRoot"]);CAP=PLAN["aggregateNewBytes"];RESERVE=64*1024
-@@ -26,8 +24,6 @@
+@@ -25,11 +24,10 @@
  assert type(ad["peerAdditionalBudgetBytes"]) is int and ad["peerAdditionalBudgetBytes"]>=0
  assert type(ad["peerAdditionalRAMBytes"]) is int and ad["peerAdditionalRAMBytes"]>=536870912
  assert isinstance(ad["peerScopes"],list) and os.geteuid()==999 and os.getegid()==991 and 1003 in os.getgroups()
@@ -28,7 +29,11 @@
  assert str(ev.parent)==PLAN["bootstrapParent"] and not os.path.lexists(ev) and ev.parent.is_dir() and not ev.parent.is_symlink()
  parent=os.lstat(ev.parent)
  assert (parent.st_uid,parent.st_gid,stat.S_IMODE(parent.st_mode))==(999,1003,0o2700) and not any(ev.parent.iterdir())
-@@ -59,55 +55,6 @@
++assert hashlib.sha256(SOURCE.encode()).hexdigest()==PLAN["sourceSHA256"] and len(SOURCE.encode())==35865
+ assert hashlib.sha256(CONTRACT.encode()).hexdigest()==PLAN["contractSHA256"]
+ assert hashlib.sha256(PHYSICAL.encode()).hexdigest()==PLAN["physicalSHA256"]
+ assert shutil.disk_usage(ev.parent).free>=PLAN["operatingDiskReserveBytes"]+CAP+ad["peerAdditionalBudgetBytes"]
+@@ -57,72 +55,6 @@
   return row
  compiler=Path(PLAN["compilerPath"]);compiler_before=leaf(compiler,PLAN["compilerBinarySHA256"],PLAN["compilerBytes"])
  assert compiler_before["bytes"]==PLAN["compilerBytes"] and os.access(compiler,os.X_OK)
@@ -81,10 +86,27 @@
 - return source,unsigned,r["graph"],job["id"]
 -source_before,unsigned_before,compile_graph,compile_job=compile_custody()
 -source_path=Path(COMPILE["sourcePath"]);unsigned_path=Path(COMPILE["unsignedPath"])
+-# Reuse the exact completed compile source; do not duplicate it in the transport.
+-source_identity=tuple(source_before[k] for k in ("device","inode","bytes","mode","uid","gid","nlink","mtimeNS"))
+-source_fd=os.open(source_path,os.O_RDONLY|os.O_NOFOLLOW)
+-try:
+- source_stat=os.fstat(source_fd)
+- assert (source_stat.st_dev,source_stat.st_ino,source_stat.st_size,stat.S_IMODE(source_stat.st_mode),source_stat.st_uid,source_stat.st_gid,source_stat.st_nlink,source_stat.st_mtime_ns)==source_identity
+- source_raw=b""
+- while len(source_raw)<PLAN["sourceBytes"]+1:
+-  chunk=os.read(source_fd,min(65536,PLAN["sourceBytes"]+1-len(source_raw)))
+-  if not chunk:break
+-  source_raw+=chunk
+- source_stat=os.fstat(source_fd)
+- assert (source_stat.st_dev,source_stat.st_ino,source_stat.st_size,stat.S_IMODE(source_stat.st_mode),source_stat.st_uid,source_stat.st_gid,source_stat.st_nlink,source_stat.st_mtime_ns)==source_identity
+-finally:os.close(source_fd)
+-assert len(source_raw)==PLAN["sourceBytes"]==35865 and hashlib.sha256(source_raw).hexdigest()==PLAN["sourceSHA256"]
+-assert leaf(source_path,PLAN["sourceSHA256"],PLAN["sourceBytes"])==source_before
+-SOURCE=source_raw.decode("utf-8","strict")
  ev.mkdir(mode=0o700);procs=[];handles=[]
  def used():return sum(p.stat().st_size for p in ev.iterdir() if p.is_file())
  def save(name,b,terminal=False,physical=False):
-@@ -151,7 +98,7 @@
+@@ -166,7 +98,7 @@
    except (FileNotFoundError,ProcessLookupError):continue
   return rows
  def limit_child():
@@ -93,7 +115,7 @@
   resource.setrlimit(resource.RLIMIT_CORE,(0,0))
  def graph_from_source(text):
   lines=text.splitlines();prefix="native.workflow(native.plist(";suffix="), exact: true)"
-@@ -172,38 +119,28 @@
+@@ -187,39 +119,28 @@
  save("EXECUTED.py",ACTUAL_SOURCE)
  save("SOURCE-CONTRACT.json",CONTRACT.encode())
  save("PHYSICAL.py",PHYSICAL.encode())
@@ -120,6 +142,7 @@
 +print(json.dumps({"phase":"P69_COMPILE_PROVIDER_ENTRY","at":now(),"pid":os.getpid(),"pgid":os.getpgrp(),"deadlineUTC":ad["absoluteDeadlineUTC"],"evidence":str(ev)}),flush=True)
  try:
 - argv=[str(compiler),"sign",str(unsigned_path),"--output="+str(output),"--source-file="+str(source_path),"--compiler-sha="+PLAN["compilerSourceSHA"],"--manifest-out="+str(manifest_path),"--hubsign","--share=anyone","--no-ansi"]
+- assert all(len(a.encode("utf-8"))<131072 for a in argv),"Signer argument exceeds Linux single-argument bound"
 - assert not os.path.lexists(output) and not os.path.lexists(manifest_path) and active-time.time()>32
 - assert leaf(unsigned_path,unsigned_before["sha256"],PLAN["unsignedMaximumBytes"])==unsigned_before and leaf(source_path,PLAN["sourceSHA256"])==source_before and leaf(compiler,PLAN["compilerBinarySHA256"],PLAN["compilerBytes"])==compiler_before
 - persist("SIGN-INTENT.json",{"at":now(),"argv":argv,"oneInvocation":True,"sourceBefore":source_before,"unsignedBefore":unsigned_before,"compilerBefore":compiler_before,"compilePredecessor":result["compilePredecessor"]})
@@ -146,7 +169,7 @@
    owned=census({os.getpid(),p.pid},{p.pid});rss=sum(x["rssBytes"] for x in owned);maxrss=max(maxrss,rss)
    assert rss<=PLAN["ownRAMBytes"],"Own RSS cap"
    assert footprint()<=CAP-RESERVE,"Aggregate NEW cap"
-@@ -214,39 +151,36 @@
+@@ -230,39 +151,36 @@
      logged+=len(b);assert logged<=PLAN["logMaximumBytes"],"Complete log cap"
      streams[fd].write(b)
     else:del streams[fd]
@@ -208,7 +231,7 @@
  cp=None
  try:
   assert p is None or p.poll() is not None
-@@ -256,7 +190,7 @@
+@@ -272,7 +190,7 @@
   try:a,b=cp.communicate(timeout=allowance)
   except BaseException:stop_local(cp);raise
   assert len(a)<=16384 and len(b)<=4096 and cp.returncode==0
@@ -217,7 +240,7 @@
   physical["observerPID"]=cp.pid;physical["observerPGID"]=cp.pid;physical["observerExitCode"]=cp.returncode
  except BaseException as exc:physical.update(outcome="HANDOFF_REQUIRED",error=type(exc).__name__+": "+str(exc)[:2000])
  known={x.pid for x in procs}
-@@ -266,13 +200,13 @@
+@@ -282,13 +200,13 @@
    checks.append({"at":now(),"remaining":census(known,known)})
    if i==0:time.sleep(.5)
  except BaseException as exc:checks.append({"error":type(exc).__name__+": "+str(exc)[:1000]})

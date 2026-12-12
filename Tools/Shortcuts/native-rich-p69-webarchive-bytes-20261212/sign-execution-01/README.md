@@ -42,3 +42,9 @@ The five original40151 finite helpers,11 complete compile02 helper bodies and th
 A pre-admission refusal dispatches no signer and is not signing acceptance. Partial/failed output is retained; there is no retry, output overwrite, namespace substitution or automatic import/run.
 
 Full forward/inverse source deltas and SOURCE-PROOF.json document the exact derivation. No Python, compiler, signer, Mac or host operation was executed while preparing this source.
+
+## Static transport correction after501e
+
+Commit501e3cae was never dispatched. Static binder review found its root Python argument exceeded Linux's131072-byte single-argument ceiling even though the inner source fit. The redundant SOURCE literal is now omitted from the transport. After compile_custody qualifies the exact existing source path/hash/identity, the worker opens it with O_NOFOLLOW, verifies stable FD metadata, reads at most35865+1bytes, rechecks exact hash/length/path identity and decodes UTF-8 strictly. The same original whole41-action graph comparison follows. The binder still authenticates the immutable .cherri source input; no source is replaced or recompiled.
+
+Each actual worker/root Python code argument and shell command is checked in UTF-8 bytes below131072. Signer argv components are also explicitly checked. With an expired, explicitly non-runtime static AD the corrected worker source is47613B, worker argument63747B, root argument73926B and shell command73996B; an oversized metadata example is refused at the root argument. Prepared admission remains false. No returned example command was executed or published. TRANSPORT-* forward/inverse pairs and UNDISPATCHED-501E.json preserve the exact correction and the original source failure.

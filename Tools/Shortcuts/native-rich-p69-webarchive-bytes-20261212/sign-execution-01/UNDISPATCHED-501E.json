@@ -1,0 +1,46 @@
+{
+  "schema": "NotebookP69SigningUndispatchedSource.v1",
+  "commit": "501e3cae35a9957de74847f0a1cfa7ad7810e337",
+  "status": "UNENTERED_STATIC_ARGUMENT_SIZE_FAILURE",
+  "hostInvocations": 0,
+  "signInvocations": 0,
+  "compilerInvocations": 0,
+  "rootReportedExample": {
+    "executionSourceBytes": 93978,
+    "workerBootstrapBytes": 125567,
+    "rootBootstrapBytes": 135426,
+    "shellCommandBytes": 135496
+  },
+  "independentStaticCheck": {
+    "method": "Pure JavaScript binder only; expired2000-01-01 synthetic AD, no runtime authority or host execution. Returned commands/source were not executed or published.",
+    "previous501e": {
+      "executionSourceBytes": 94015,
+      "workerPythonArgumentBytes": 125619,
+      "rootPythonArgumentBytes": 135515,
+      "shellCommandArgumentBytes": 135585,
+      "original250000GuardIncorrectlyAccepted": true
+    },
+    "corrected": {
+      "executionSourceBytes": 47613,
+      "argumentBytes": {
+        "workerPythonCode": 63747,
+        "rootPythonCode": 73926,
+        "shellCommand": 73996,
+        "pythonExecutable": 16,
+        "sudoExecutable": 13,
+        "codeFlag": 2,
+        "noninteractiveFlag": 2,
+        "userFlag": 2,
+        "workerUser": 9
+      },
+      "allActualArgumentBytesBelow131072": true
+    },
+    "unsetAdmissionRefusal": "Error: Fresh separate sign-only authority required",
+    "overcapRefusal": "Error: Linux single-argument byte bound: rootPythonCode",
+    "maximumIndividualArgumentBytesExclusive": 131072,
+    "sourcePinStillAuthenticated": true,
+    "physicalAndRawCompileProofsUnchanged": true
+  },
+  "historyRetained": true,
+  "scopeChanged": false
+}
