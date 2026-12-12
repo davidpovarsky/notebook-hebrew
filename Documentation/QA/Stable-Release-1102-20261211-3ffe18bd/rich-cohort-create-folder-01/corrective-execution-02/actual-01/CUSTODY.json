@@ -1,0 +1,338 @@
+{
+  "schema": "NotebookCorrectiveFolderActualCustody.v1",
+  "sourceCommit": "7464c0452eac6de2847c755381f56ba5ba402916",
+  "sourceDirectory": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/rich-cohort-create-folder-01/corrective-execution-02",
+  "principalPublication": "52bfb4acf0a0ab40c3f28dab05bda3f1b4705096",
+  "journalPublication": "1078e8abcdcf4fd6ae42363bedce6c6e46bef7fe",
+  "authority": "ROOT-MAC1-CORRECTIVE-FOLDER-7464-3ffe18bd",
+  "authorityConsumed": true,
+  "invocations": 1,
+  "outcome": "OBSERVED_FOLDER_CREATED",
+  "accountID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICAccount/p6",
+  "folderID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICFolder/p68",
+  "folderName": "NSQ-20261210-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+  "noteCountAtCreation": 0,
+  "notesCreated": 0,
+  "attachmentsCreated": 0,
+  "provider": {
+    "jobID": "job_0adc32e22e15",
+    "status": "succeeded",
+    "exitCode": 0,
+    "error": null,
+    "outputTruncated": false,
+    "startedAt": "2026-12-12T16:06:33.879282+00:00",
+    "finishedAt": "2026-12-12T16:06:42.448048+00:00",
+    "rawFile": "PROVIDER-TERMINAL.json"
+  },
+  "processCustody": {
+    "providerPID": 16803,
+    "providerPGID": 16803,
+    "providerPPID": 16800,
+    "providerBirth": [
+      1797091593,
+      979541
+    ],
+    "callerPID": 16814,
+    "callerPGID": 16814,
+    "samePIDExecPython": 16815,
+    "permissionChild": 16816,
+    "originalNativeChildPIDRecorded": false,
+    "originalNativeInheritedPrivateGroup": true,
+    "independentObserverPID": 16826,
+    "independentObserverPGID": 16826,
+    "knownChildGroupAbsenceObservedTwice": true,
+    "independentPhysicalNaturalExit": 0
+  },
+  "closure": {
+    "independentFile": "PHYSICAL-CLOSURE.mac-raw.json",
+    "independentAt": "2026-12-12T16:06:41.351659+00:00",
+    "aggregateFile": "PHYSICAL-CLOSURE.json",
+    "aggregateAt": "2026-12-12T16:06:42.405749+00:00",
+    "withinOriginalWholeDeadline": true,
+    "allOwnMacScopes": 0,
+    "retainedBytesNotFreed": true
+  },
+  "priorFailure": {
+    "commit": "b8d8a2adc4540e68b5917d62f7efc284bd222edc",
+    "invocation": "0631eea0c8354fcba8d19afe9c2482ad",
+    "originalStatusPreserved": "UNCERTAIN_DO_NOT_RETRY_WRITE",
+    "fiveJournalFilesUnchanged": true
+  },
+  "readOnlyReconciliation": {
+    "commit": "f7b9184d60207a01d4f29b3a2bf2d7e7b6f70716",
+    "outcome": "OBSERVED_EXACT_FOLDER_ABSENT",
+    "resultSHA256": "9cd72970a14c03216961b3f3f2119a302f6ff73df30feea656c82e3d6b79285b",
+    "newWriteAuthoritySeparate": true
+  },
+  "journal": {
+    "canonicalRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+    "originalInvocation": "0631eea0c8354fcba8d19afe9c2482ad",
+    "correctiveInvocation": "4391183a6d464f61985008709a17d8d8",
+    "fileCount": 13,
+    "priorFiles": 5,
+    "newFiles": 8,
+    "membershipFile": "JOURNAL-MEMBERSHIP.from-physical.json",
+    "membershipSource": "Executed physical complete-membership checks and exact raw record union; no new scan",
+    "futureFreshMembershipRequired": true,
+    "priorRawReuseCommit": "b8d8a2adc4540e68b5917d62f7efc284bd222edc"
+  },
+  "preservation": {
+    "originalStagedInputCount": 30,
+    "originalInputBytes": 42161,
+    "priorFailedJournalPreserved": true,
+    "protectedBeforeSHA256": "e71c9692a68d69367ee95e5fe8af485cbe3dbc3a4fa06fb83e53ac8dc8a76e00",
+    "protectedAfterSHA256": "e71c9692a68d69367ee95e5fe8af485cbe3dbc3a4fa06fb83e53ac8dc8a76e00",
+    "ledgerReadOnlyLockFree": true
+  },
+  "executionSource": {
+    "file": "DIRECT-SUPERVISOR.dispatched.py",
+    "sha256": "e5bfc022ee2c408288ac91b83a5431c5ad1d2e60bb6e800de874911d63340f88",
+    "bytes": 124993,
+    "maxUTF8LineBytes": 67255,
+    "origin": "Exact in-session binder output dispatched in the single Sentinel command; provider and original durable controls bind the execution. This file is not represented as an independent complete Mac source-file readback.",
+    "completeNativeSourceFileReadback": false,
+    "existingReadAPICapBytes": 65536,
+    "noAdditionalMacCommandForReadback": true
+  },
+  "actualAdmissionMatchesDispatchedStructurally": true,
+  "actualCorrectionPlanMatchesBinderBytes": true,
+  "correctionPlanSHA256": "a6a19da2ae7e6ebeb4683cb9536d3a1ac832a6ba6aa3b36c65150c983f84eb53",
+  "bounds": {
+    "wholeSeconds": 120,
+    "activeSeconds": 100,
+    "closureSeconds": 20,
+    "prewriteSeconds": 34,
+    "nativeSubprocessSeconds": 32,
+    "nativeCommandSeconds": 25,
+    "maxNativeCalls": 3,
+    "maxNotesWrites": 1,
+    "ramBytes": 268435456,
+    "newDiskBytes": 33554432,
+    "OSDiskMarginBytes": 4294967296,
+    "OSRAMMarginBytes": 2684354560,
+    "sourceBytesCap": 131072,
+    "commandBytesCap": 250000,
+    "actualPeerAdditionalRAMBytes": 0,
+    "actualPeerAdditionalNEWBytes": 0
+  },
+  "permission": {
+    "freshSameChainCheck": true,
+    "noPrompt": true,
+    "homeOverride": false,
+    "lowLevelAppleEventCount": null,
+    "notPortableToDifferentCaller": true
+  },
+  "publication": {
+    "mechanism": "GitHub API",
+    "GCPFilesystemWrites": false,
+    "completeMacFileReadsForReceiptCompanions": true,
+    "dispatchedSourceCompleteMacReadback": false
+  },
+  "noAutomaticRetry": true,
+  "noAutomaticSuccessor": true,
+  "nextFRICHAuthorityGrantedByThisPacket": false,
+  "files": [
+    {
+      "file": "ADMISSION.actual.json",
+      "bytes": 5304,
+      "sha256": "7831e2306c5896e47dc579623098e62b052923233d221fa15c228c780fe07b64"
+    },
+    {
+      "file": "CALLER-LAUNCH.json",
+      "bytes": 1138,
+      "sha256": "13a9bc3815acd39c5ccb864d1ca0f69fcd3c431419797ee8f726671a7e58d02d"
+    },
+    {
+      "file": "caller/ENTRY.json",
+      "bytes": 1843,
+      "sha256": "19005337ac06f112c73cf26d2bcc64fe94f4983833979eeeeecc66d43733180e"
+    },
+    {
+      "file": "caller/PERMISSION-CALL-CHILD.json",
+      "bytes": 83,
+      "sha256": "960179134f3146388648976af969d3781c5e39780a472fa2972f322851726c63"
+    },
+    {
+      "file": "caller/PERMISSION-CALL-INTENT.json",
+      "bytes": 393,
+      "sha256": "c9a0022364afd5512da12c1959877ee2069d9b778d42d5d6c0489a34748d9d53"
+    },
+    {
+      "file": "caller/PERMISSION-CALL-RESULT.json",
+      "bytes": 944,
+      "sha256": "2f9aefe1b4624680b749996ab76856daf1ab0453e26747938f4b5d4c8cc1fe54"
+    },
+    {
+      "file": "caller/PERMISSION-RESULT.json",
+      "bytes": 1554,
+      "sha256": "7109cdd475e43403472cfaeffccaeffe7b3090079235af0753ec829a9aee4a22"
+    },
+    {
+      "file": "caller/PRODUCER-EXEC-INTENT.json",
+      "bytes": 2381,
+      "sha256": "37ca41ecbac97a9600756e7e404c9fa7a48c29a13dfcef217b3dd63d86650322"
+    },
+    {
+      "file": "CORRECTION-PLAN.actual.json",
+      "bytes": 17202,
+      "sha256": "a6a19da2ae7e6ebeb4683cb9536d3a1ac832a6ba6aa3b36c65150c983f84eb53"
+    },
+    {
+      "file": "DIRECT-ADMISSION.json",
+      "bytes": 7672,
+      "sha256": "e3b1b24b03e4b6d332a382464b39ffa4fc503b8d80ea668be0a89e93bb5f2c09"
+    },
+    {
+      "file": "DIRECT-SUPERVISOR.dispatched.py",
+      "bytes": 124993,
+      "sha256": "e5bfc022ee2c408288ac91b83a5431c5ad1d2e60bb6e800de874911d63340f88"
+    },
+    {
+      "file": "JOURNAL-BEFORE.json",
+      "bytes": 996,
+      "sha256": "3fa0df5673eff4d4d9362a694bb259a4db81208452571df7c3f1ac23dd92ba0f"
+    },
+    {
+      "file": "JOURNAL-MEMBERSHIP.from-physical.json",
+      "bytes": 4216,
+      "sha256": "c531d64ae52866d4a2c5d3116ab847536d48814734b8138a97a13f862facee2d"
+    },
+    {
+      "file": "journal/CALL-0631eea0c8354fcba8d19afe9c2482ad-01-INTENT.json",
+      "bytes": 524,
+      "sha256": "9d7fc81bf26a245fbd1f56038cfeb9fc2f3f3612cca07aa6ef85917f11b50809"
+    },
+    {
+      "file": "journal/CALL-0631eea0c8354fcba8d19afe9c2482ad-01-RESULT.json",
+      "bytes": 404,
+      "sha256": "de815e7e5778227b90606dd11d1fb4667988a4632f5c906daf9570add75ea1c2"
+    },
+    {
+      "file": "journal/CALL-4391183a6d464f61985008709a17d8d8-01-INTENT.json",
+      "bytes": 555,
+      "sha256": "a9c7c2928909ae049ebcb34a1bf5a579b3fa1f3abb8467f8ef41d8f1475d4d5c"
+    },
+    {
+      "file": "journal/CALL-4391183a6d464f61985008709a17d8d8-01-RESULT.json",
+      "bytes": 308,
+      "sha256": "b76f8415affb47c38dfcac52d1e57612f7a61b7256526bb8a4b995d388aa96c3"
+    },
+    {
+      "file": "journal/folder-main-corrective-02-INTENT.json",
+      "bytes": 691,
+      "sha256": "290716e32ffd9cdf4325a0a65dca9879fb4fb89aa1aa14d614aad41af0f3816c"
+    },
+    {
+      "file": "journal/folder-main-corrective-02-RESULT.json",
+      "bytes": 546,
+      "sha256": "63f012f36d7eede43d4811ad830030954b655c6596674868b9495bf52d9b09a4"
+    },
+    {
+      "file": "journal/folder-main-ERROR.json",
+      "bytes": 536,
+      "sha256": "b6d7ffedb6e804150094e191ea50228b74bc4cede44f4ddbad0b0ccbfe9a1ac9"
+    },
+    {
+      "file": "journal/folder-main-INTENT.json",
+      "bytes": 423,
+      "sha256": "911cb6cfe3db7b13b2540906105605bd3dc991dde0c0112f5ab9500b2d29efaf"
+    },
+    {
+      "file": "journal/folder-main-RECONCILIATION-01.json",
+      "bytes": 3229,
+      "sha256": "fa68b0719d2d728fc6c7c1985da0e9ac204f946e9b3a852b5e510c6661f05ef1"
+    },
+    {
+      "file": "journal/folder-main-RESULT.json",
+      "bytes": 1722,
+      "sha256": "f61bd48e1d57cdcbf8cc4b049c8546f5ad10912dd4d82bc17034fa94f4558682"
+    },
+    {
+      "file": "journal/INVOCATION-4391183a6d464f61985008709a17d8d8-RESULT.json",
+      "bytes": 466,
+      "sha256": "5953732fc86abc8d8478f249524d60ee4954921b8b8ad14b7bfddbb0e2efe0c9"
+    },
+    {
+      "file": "journal/INVOKE-0631eea0c8354fcba8d19afe9c2482ad.json",
+      "bytes": 628,
+      "sha256": "9db9f5e1551420592b715a05d86578b5b6f24e2576d68eebb4a3cadbcddb8dcc"
+    },
+    {
+      "file": "journal/INVOKE-4391183a6d464f61985008709a17d8d8.json",
+      "bytes": 1434,
+      "sha256": "eaaf0ace387df2121116de5cf151d56c1c2cd36fd0e5a384451823a72b52791e"
+    },
+    {
+      "file": "PHYSICAL-CLOSURE.json",
+      "bytes": 1397,
+      "sha256": "3c699afad736bdc15abc3074060478adafb3db0292266197c09dd58188592b05"
+    },
+    {
+      "file": "PHYSICAL-CLOSURE.mac-raw.json",
+      "bytes": 1049,
+      "sha256": "d2b815541149a7d47f80952605df3b42547c02b7261ce625b6327697d7bd262d"
+    },
+    {
+      "file": "PHYSICAL-LAUNCH.json",
+      "bytes": 80,
+      "sha256": "79462564e0afa895bcfa5f3db0a1723393839161f3c3731c3eb74837375177fd"
+    },
+    {
+      "file": "PHYSICAL-STDERR.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "PLAN.actual.json",
+      "bytes": 23815,
+      "sha256": "1151642e2eed6ecfdc4d6ee7b437af3e862b51ba1c46563611fdf59e94f75e98"
+    },
+    {
+      "file": "PROTECTED-AFTER.json",
+      "bytes": 2955,
+      "sha256": "e71c9692a68d69367ee95e5fe8af485cbe3dbc3a4fa06fb83e53ac8dc8a76e00"
+    },
+    {
+      "file": "PROTECTED-BEFORE.json",
+      "bytes": 2955,
+      "sha256": "e71c9692a68d69367ee95e5fe8af485cbe3dbc3a4fa06fb83e53ac8dc8a76e00"
+    },
+    {
+      "file": "PROVIDER-TERMINAL.json",
+      "bytes": 8042,
+      "sha256": "2d77a2a1f8476fe3919aac440a48226cd1aabdf6c17a26cbe3ea4df6ab4095ab"
+    },
+    {
+      "file": "README.md",
+      "bytes": 4708,
+      "sha256": "8149544c6762d91962245b2b127d5d52543b6e3cf32196eeaeab31ba389ec63a"
+    },
+    {
+      "file": "RESULT.mac-raw.json",
+      "bytes": 9766,
+      "sha256": "12dc3c9045547c6a18cd0dcb5aa7352d8461e81c3de0d664796a22d83eae5c8c"
+    },
+    {
+      "file": "ROOT-ADMISSION.dispatched.json",
+      "bytes": 5304,
+      "sha256": "7831e2306c5896e47dc579623098e62b052923233d221fa15c228c780fe07b64"
+    },
+    {
+      "file": "STDERR.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "STDOUT.log",
+      "bytes": 437,
+      "sha256": "ace2bfc663f5793be2e51a0128d3e0d8348b01ed2bb5ab4f27059cfd06a56e8c"
+    },
+    {
+      "file": "TRANSPORT-RESULT.json",
+      "bytes": 355,
+      "sha256": "dac308bf552cd176fb139fd5f43d95cee2beb8ac5d96abdb3909686b94ca6594"
+    }
+  ],
+  "totalCompanionBytes": 241048,
+  "excludesSelf": true
+}
