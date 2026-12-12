@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-12T03:13:44.591483+00:00",
+  "owner": "/root/asana_quality_storage",
+  "phase": "callback-bft",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "admissionSHA256": "c4937ec87af0fde8f616c83e2a286c7ff016b38391bf7c5a0c22e73f036bd4fe",
+  "controllerSHA256": "12c9cea2fa5f318192a934d2df479a7e797c18ee726f300ee4da784a97e07d26",
+  "planSHA256": "4cc51af077f858b6d0e97929c38ccb983f833f5fbd40d72a59a8df8276262e73",
+  "command": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+    "/usr/bin/python3",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-callback-mac1-01/callback-build/callback_recovery.py",
+    "bft"
+  ],
+  "cwd": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit",
+  "launcherPID": 21152,
+  "launcherPGID": 21151,
+  "rootReference": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/root-control-recovery-2312/MAC1-1102-BFT-ADMISSION-20261212T031228Z.json",
+  "oneInvocationOnly": true,
+  "noAutomaticSuccessor": true
+}
