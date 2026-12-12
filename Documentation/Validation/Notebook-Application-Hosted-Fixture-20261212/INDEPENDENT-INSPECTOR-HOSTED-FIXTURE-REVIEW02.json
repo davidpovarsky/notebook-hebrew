@@ -1,0 +1,100 @@
+{
+  "schema": "NOTEBOOK_APPLICATION_HOSTED_FIXTURE_INDEPENDENT_SOURCE_REVIEW_V2",
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "status": "SOURCE_CLEAR_NOT_COMPILED_NOT_RUN",
+  "base": "e293020302f8d1baedbba1174626ccd6ea845207",
+  "scope": "Only the original Application prepared-context accessor, noncreating initialized-owner witness, and three hosted fixture cases. Project/target/scheme review belongs to Root.",
+  "reviewedFiles": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift",
+      "sha256": "02652ca3823f0a921e0b0c9aa424275d7ea216af28d693219c51930be1c15144",
+      "bytes": 11468
+    },
+    {
+      "path": "NotebookApplicationTests/NotebookHanlinConfiguredApplicationTests.swift",
+      "sha256": "d44af4e9e41f259572e5faff7ec98985c2d7079bad7b24dac30a9b3197fa86a8",
+      "bytes": 5751
+    }
+  ],
+  "binding": {
+    "path": "SOURCE-BINDING02.json",
+    "sha256": "b9680075b40ccc3e392d7d7ab0e6427200aa546c427da0198dbb918d38035b61"
+  },
+  "incrementalDiff": {
+    "path": "CANDIDATE01-TO-02.diff",
+    "sha256": "6851c3adfaf177870516741f9bc8aee40872f6bffbb57791c765e76c95b33510"
+  },
+  "originalAPI": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "gitBlob": "63298b881b4985231547e1300e2e054b7d6d2183",
+      "sha256": "a653b5171b0dc71754846b107cc9783fa96d0774debc712334db6ad64d07c5a7",
+      "read": "Public MainActor Context/configuration/modelContainer; conversations() returns [HanlinConversationSummary]; original summary is Identifiable, Hashable, Sendable with UUID/String/Date/Bool fields."
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "sha256": "25d38439b5473d3736c678950abee5965142f8a55c66bf5972c2537351f7bac7",
+      "read": "Original optional hostServices/toolPreparation and internal MainActor Registry soleContext()/context(for:) definitions."
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "e293020302f8d1baedbba1174626ccd6ea845207",
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift",
+      "sha256": "8e8e915d880d98b40af34f96b5cadc1bee1500898cfaf2dcbe21822e0dfa299e",
+      "read": "requireNativeApplication retains admission state, actual current bundle validation and exact same Context identity."
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "e293020302f8d1baedbba1174626ccd6ea845207",
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplicationPolicy.swift",
+      "sha256": "1e2bd50f1926355516e8984e44f15d923e324a213fce70c1694b39ffff5693eb",
+      "read": "Actual Bundle app identifier, local-native-library/native-notebook, required host service factory and original nonnil Torah toolPreparation."
+    }
+  ],
+  "findings": [
+    "Candidate01's Registry-only prerequisite did not prove that Notebook.shared had already initialized. The Root-identified side effect is resolved in02: both fixture precondition reads are noncreating; reading initializedApplication cannot call the lazy shared initializer.",
+    "The weak private(set) witness is assigned only by the original private initializer after its existing configuration work. It neither creates nor retains an alternate Application owner, Context, ModelContainer or runtime.",
+    "The internal MainActor accessor checks caller cancellation before and after joining original activate()/retained startup; it then requires active phase, original retained context/scopes and unchanged same-context/current-host admission.",
+    "The original activate(), startup task, factory installation and retirement bodies remain unchanged. The added accessor does not transfer startup ownership to an awaiting caller.",
+    "The first case requires the actual Notebook.app/executable and prior genuine owner/Registry state, then compares actual Context, ModelContainer/mainContext, Registry mapping and original configuration fields.",
+    "The second case captures summaries only after original preparation; both owned caller Task.result values are awaited before either failure is propagated. Returned identities/container and unchanged real conversation summaries are checked.",
+    "The third case cancels its actual current Task after the app is prepared, joins the result, requires CancellationError and then reacquires the same live owner/context/container with unchanged conversation summaries.",
+    "There are no fixture Context/model/provider/credential/conversation creations, synthetic scope/permission issuance, native source writes, global registry reset or application retirement. Owned caller tasks are joined; the existing app continues to own its state.",
+    "Actual Hashable original summary declarations support the array equality assertions. All inspected labels, visibility and MainActor use match the published original APIs."
+  ],
+  "exactComparison": {
+    "status": "SOURCE_CLEAR",
+    "candidate02": {
+      "applicationSHA256": "02652ca3823f0a921e0b0c9aa424275d7ea216af28d693219c51930be1c15144",
+      "testsSHA256": "d44af4e9e41f259572e5faff7ec98985c2d7079bad7b24dac30a9b3197fa86a8"
+    },
+    "witnessInverseExactlyRecovers01": true,
+    "allThreeBodiesByteIdentical": true,
+    "accessorByteIdenticalToReviewed01": true,
+    "noLazySharedReadInFixture": true,
+    "methods": [
+      "testHostedBootstrapReturnsTheAppOwnedContextAndOriginalContainer",
+      "testConcurrentPreparedReadsKeepOneOwnerAndDoNotCreateConversations",
+      "testCancelledPreparedReadDoesNotRetireTheSharedApplication"
+    ]
+  },
+  "limitations": [
+    "Source/API review only. Swift compilation, actual native target linking and all three XCTest cases remain NOT_RUN.",
+    "The genuine iOS Notebook Application host and testable full AI_Hanlin/NotebookHanlinIntegration composition are mandatory; reduced package-only or macOS tests do not substitute.",
+    "A current coherent Main producer composition with H preparation/controller/getter remains required; source inspection at6c224 is not dependency adoption or producer acceptance.",
+    "The cases do not establish model/provider readiness, positive onAdmission, provider request counts, suspended-bootstrap cancellation, real mounted gallery selection or external/shared write authority.",
+    "No Xcode project or scheme clearance is inferred from this separate bounded review."
+  ],
+  "allocations": {
+    "Mac1": 0,
+    "Mac2": 0,
+    "CI": 0
+  },
+  "sourceEditsByReviewer": false,
+  "executedTests": false,
+  "sealedAtUTC": "2026-12-12T17:51:16.863335+00:00"
+}

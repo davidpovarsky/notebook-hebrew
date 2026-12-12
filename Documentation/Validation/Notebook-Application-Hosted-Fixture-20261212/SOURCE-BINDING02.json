@@ -1,0 +1,160 @@
+{
+  "schema": "NOTEBOOK_ORIGINAL_APPLICATION_HOSTED_FIXTURE_SOURCE_V2",
+  "atUTC": "2026-12-12T17:49:32.068022+00:00",
+  "state": "SOURCE_CANDIDATE_ONLY_NOT_COMPILED_OR_RUN",
+  "repository": "davidpovarsky/notebook-hebrew",
+  "base": "e293020302f8d1baedbba1174626ccd6ea845207",
+  "worktree": "/mnt/development/projects/notebook-application-hosted-fixture-5d1c1ec6",
+  "branch": "feat/notebook-application-hosted-fixture-20261212-5d1c1ec6",
+  "files": [
+    {
+      "path": "Notebook.xcodeproj/project.pbxproj",
+      "bytes": 62844,
+      "sha256": "42f2063dc4b1700afa64a44275343fbd3da9793813585b8d381887cb45cfca55",
+      "gitBlob": "af2f2dabcfcef3979548aa5475e1dc13feb567da",
+      "mode": "100644"
+    },
+    {
+      "path": "Notebook.xcodeproj/xcshareddata/xcschemes/NotebookHanlinApplicationTests.xcscheme",
+      "bytes": 2622,
+      "sha256": "d0593e149d9ed6a892395c521abb6e6c54e6a95669922349e6d6299c4fe5d224",
+      "gitBlob": "bde95591eda9bf3976f4849ef3bd5a36fa9add9f",
+      "mode": "100644"
+    },
+    {
+      "path": "NotebookApplicationTests/NotebookHanlinConfiguredApplicationTests.swift",
+      "bytes": 5751,
+      "sha256": "d44af4e9e41f259572e5faff7ec98985c2d7079bad7b24dac30a9b3197fa86a8",
+      "gitBlob": "969ea71399da2594888b483b8b09f1a7043d9642",
+      "mode": "100644"
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift",
+      "bytes": 11468,
+      "sha256": "02652ca3823f0a921e0b0c9aa424275d7ea216af28d693219c51930be1c15144",
+      "gitBlob": "e753bf78786d03e59af97303af2f487aead32dcf",
+      "mode": "100644"
+    }
+  ],
+  "diffSHA256": "71688dbe2600e5ccf61d2982461b48c04c05035e7104ea6d3fa172618e5e8891",
+  "onlyExistingInsertions": {
+    "NotebookHanlinApplication.swift": 19,
+    "project.pbxproj": 110
+  },
+  "preserved": [
+    "All original singleton/init statements and activate/startup/retirement bodies retained; the existing private init adds only assignment of the nonowning initializedApplication witness at its end.",
+    "All existing targets, schemes, source/test files, packages and locks unchanged except the announced Application seam and additive new hosted target; no original statement is removed.",
+    "The same existing NotebookHanlinIntegration product reference is used; no second SDK package or runtime implementation."
+  ],
+  "host": {
+    "target": "NotebookApplicationTests",
+    "scheme": "NotebookHanlinApplicationTests",
+    "productType": "com.apple.product-type.bundle.unit-test",
+    "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/Notebook.app/Notebook",
+    "BUNDLE_LOADER": "$(TEST_HOST)",
+    "sourceRoot": "NotebookApplicationTests",
+    "configuration": "Debug",
+    "platforms": [
+      "iphoneos",
+      "iphonesimulator"
+    ],
+    "minimumIOS": "27.0",
+    "swift": "6.0",
+    "CXXInterop": "objcxx/gnu++20",
+    "parallelizable": false
+  },
+  "accessor": {
+    "symbol": "NotebookHanlinApplication.preparedApplicationContext() async throws -> HanlinApplicationContext",
+    "scope": "internal, MainActor, original canImport(AI_Hanlin) conditional",
+    "sequence": [
+      "Check caller cancellation.",
+      "Join existing activate()/retained startup task; no new constructor or configuration.",
+      "Recheck caller cancellation and require original active phase/retained context/scopes.",
+      "Call unchanged scopes.requireNativeApplication(context) for same-context and actual current Bundle identity validation.",
+      "Return that exact Context; its original modelContainer remains app-owned."
+    ]
+  },
+  "cases": [
+    "testHostedBootstrapReturnsTheAppOwnedContextAndOriginalContainer",
+    "testConcurrentPreparedReadsKeepOneOwnerAndDoNotCreateConversations",
+    "testCancelledPreparedReadDoesNotRetireTheSharedApplication"
+  ],
+  "fixture": [
+    "Requires real Notebook.app Bundle/executable, then a noncreating already-initialized Notebook owner witness and the already-registered sole Context. The fixture never reads Application.shared.",
+    "Compares exact Context, ModelContainer/mainContext and registry container mapping plus actual original configuration.",
+    "Joins both concurrent caller Tasks before propagating either error; queries only existing conversation summaries.",
+    "Uses the original actual Task cancellation pattern after preparation; proves shared owner remains obtainable; does not claim a suspended-bootstrap frontier.",
+    "Creates no Context/container/model/provider/credential/conversation, calls no global retire/reset, installs no test runtime and performs no test source writes."
+  ],
+  "publishedAPIRead": {
+    "hanlinPin": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+    "ContextSHA256": "a653b5171b0dc71754846b107cc9783fa96d0774debc712334db6ad64d07c5a7",
+    "ConfigurationSHA256": "25d38439b5473d3736c678950abee5965142f8a55c66bf5972c2537351f7bac7",
+    "NotebookScopesSHA256": "8e8e915d880d98b40af34f96b5cadc1bee1500898cfaf2dcbe21822e0dfa299e",
+    "NotebookPolicySHA256": "1e2bd50f1926355516e8984e44f15d923e324a213fce70c1694b39ffff5693eb",
+    "typeReadOnlyNotDependencyAdoption": true,
+    "conversationEquality": {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "gitBlob": "63298b881b4985231547e1300e2e054b7d6d2183",
+      "function": "public func conversations() throws -> [HanlinConversationSummary]",
+      "declaration": "public struct HanlinConversationSummary: Identifiable, Hashable, Sendable",
+      "fields": [
+        "id: UUID",
+        "title: String",
+        "lastEdited: Date",
+        "isPinned: Bool"
+      ],
+      "contract": "Original declared Hashable inherits Equatable; synthesized value equality supports the unchanged array comparisons. No custom comparison shim is added."
+    }
+  },
+  "coordination": {
+    "P2ExactPathNotice": "msg-0076690a1cd84b4cab3cce949e1ee115",
+    "HCurrentSignatureRequest": "msg-20374134b5d54bb5ad7fc0d3113f1a7c",
+    "firstHostReportGitObjectType": "blob",
+    "firstHostReportBlob": "ee7c46ad9055969144717616306f163c80c67b2d",
+    "firstHostReportSHA256": "f1042f2e56aa5978daab4eaa3cf1b175049f58c0de979d33415a13165e4fb9c7",
+    "P2ExactPathReply": "msg-ffe84fbef1e34d9faadd83270b10f10d",
+    "HCurrentSignatureReply": "msg-21eaccd8f996442e8962f5e0a9453da8",
+    "authenticOwnerRepliesSHA256": "2fd4d84529275c2527b9a0f0b75cdabb43209158c2151f86ac5f9de3f992ee7d"
+  },
+  "checks": {
+    "onlyFourStagedPaths": true,
+    "existingFilesExactAfterRemovingInsertions": true,
+    "newSchemeXMLParsed": true,
+    "newObjectIDsDistinct": true,
+    "gitDiffCheck": 0,
+    "nativeProjectParser": "NOT_RUN; plutil absent on GCP",
+    "swiftCompiler": "NOT_RUN",
+    "native": "NOT_RUN",
+    "caseBodiesUnchangedFrom01": true,
+    "witnessDeltaInverseExact": true,
+    "testNeverReadsLazyShared": true
+  },
+  "remaining": [
+    "Original coherent full Application SDK and real native host admission; no package-only/macOS substitution.",
+    "Actual original model/profile/catalog/readiness and current composed Main H Controller/getter/preparation source.",
+    "Real onAdmission/actual admitted IDs/unique typed stop before selected dispatch and awaited owned temporary-conversation cleanup, to be added only against H actual published signatures.",
+    "No provider/request-count or positive admission acceptance is inferred from these identity/lifetime cases."
+  ],
+  "allocations": {
+    "Mac1": 0,
+    "Mac2": 0,
+    "CI": 0
+  },
+  "ownerWitness": {
+    "symbol": "NotebookHanlinApplication.initializedApplication",
+    "declaration": "private(set) static weak var initializedApplication: NotebookHanlinApplication?",
+    "scope": "internal getter, private setter, MainActor",
+    "writer": "Only at the end of the original private init.",
+    "retention": "Weak only; no new lifetime authority, constructor, configuration, reset or runtime.",
+    "missingOwner": "XCTUnwrap fails before any lazy Application.shared access or context creation."
+  },
+  "correction": {
+    "finding": "Candidate01 could initialize the lazy Notebook singleton after observing an unrelated Context, causing a second construction before its identity assertion failed.",
+    "candidate01Preserved": true,
+    "priorBindingSHA256": "a2bc14ba673898823423f59715572d41a0317829187d0a666175d25308b4e55f",
+    "incrementalDiffSHA256": "6851c3adfaf177870516741f9bc8aee40872f6bffbb57791c765e76c95b33510",
+    "caseBodiesByteIdentical": true,
+    "targetAndSchemeByteIdentical": true
+  }
+}

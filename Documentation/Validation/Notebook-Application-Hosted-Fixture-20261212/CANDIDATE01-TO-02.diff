@@ -1,0 +1,39 @@
+--- candidate01/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift
++++ candidate02/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift
+@@ -17,6 +17,10 @@
+ @MainActor @Observable
+ public final class NotebookHanlinApplication {
+     public static let shared = NotebookHanlinApplication()
++
++    /// A nonowning witness of the owner already initialized by the app.
++    /// Reading it never initializes the lazy shared application.
++    private(set) static weak var initializedApplication: NotebookHanlinApplication?
+ 
+     #if canImport(AI_Hanlin)
+     private enum Phase { case unavailable, ready, starting, active, failed, retiring, retired }
+@@ -48,6 +52,7 @@
+             phase = .unavailable
+         }
+         #endif
++        Self.initializedApplication = self
+     }
+ 
+     /// Settings remain available without an open note. Model/provider editors,
+--- candidate01/NotebookApplicationTests/NotebookHanlinConfiguredApplicationTests.swift
++++ candidate02/NotebookApplicationTests/NotebookHanlinConfiguredApplicationTests.swift
+@@ -23,11 +23,12 @@
+             XCTFail("Run this bundle inside the original Notebook.app, not a standalone package or UI-test process.")
+             throw FixtureError.wrongHost
+         }
+-        // Read before accessing the lazy singleton: a missing real app bootstrap
+-        // must fail here, never be repaired by this fixture creating its owner.
++        // Both reads are noncreating. An unrelated registered Context cannot
++        // cause this fixture to initialize Notebook's lazy application owner.
++        let owner = try XCTUnwrap(NotebookHanlinApplication.initializedApplication,
++            "The actual NotebookApp must already have initialized its application owner.")
+         let context = try XCTUnwrap(HanlinApplicationContextRegistry.soleContext(),
+             "The actual NotebookApp must already have registered its configured Context.")
+-        let owner = NotebookHanlinApplication.shared
+         return (owner, context)
+     }
+ 
