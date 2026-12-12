@@ -1,0 +1,46 @@
+1: """Finite direct p69 import transport; observe and reviewed Add share one original 60-second admission."""
+2: from pathlib import Path
+3: import os,sys,json,hashlib,time,datetime,subprocess,select,base64,signal,shutil,stat,socket,importlib.util,re
+4: sys.dont_write_bytecode=True
+5: PLAN=ROOT_FILL_P69_IMPORT_PLAN
+6: AD=ROOT_FILL_P69_IMPORT_ADMISSION
+7: PAYLOAD=ROOT_FILL_P69_IMPORT_PAYLOAD
+8: MODE=ROOT_FILL_P69_IMPORT_MODE
+9: REVIEW=ROOT_FILL_P69_IMPORT_REVIEW
+10: ad=AD
+11: now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+12: sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+13: assert os.getuid()==0 and sys.platform=="darwin" and socket.gethostname()==PLAN["hostname"]
+14: assert PLAN["runtimeAdmission"] is False and PLAN["runtimeAuthority"] is None
+15: assert MODE in ("observe","add") and ad["rootAllocationConfirmed"] is True
+16: assert ad["owner"]==PLAN["owner"]=="/root/apple_notes_sync" and ad["phase"]==PLAN["phase"]
+17: assert ad["exclusiveNativeGUI"] is True and ad["directProvider"] is True and ad["GCPWrites"] is False
+18: assert ad["automaticRetry"] is False and ad["automaticSuccessor"] is False and ad["maximumOpen"]==ad["maximumAddShortcut"]==1
+19: assert ad["maximumWorkflowRun"]==ad["NotesCalls"]==ad["NotebookActions"]==ad["maximumCopy"]==ad["maximumView"]==0
+20: assert ad["rootAdmissionReference"] and ad["sourceReviewReference"] and ad["peerJoinReference"] and isinstance(ad["peerScopes"],list)
+21: assert ad["planSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+22: assert ad["signedSHA256"]==PLAN["signedSHA256"] and ad["name"]==PLAN["name"] and ad["actionCount"]==41
+23: assert ad["callerContract"]==PLAN["callerContract"]
+24: for k in ("peerFutureNewDiskBytes","peerFutureRAMBytes"):assert type(ad[k]) is int and ad[k]>=536870912
+25: end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+26: active=datetime.datetime.fromisoformat(ad["operationDeadlineUTC"]).timestamp()
+27: created=datetime.datetime.fromisoformat(ad["createdAtUTC"]).timestamp()
+28: assert end-created==60 and active-created==40 and end-active==20 and time.time()>=created and time.time()<active
+29: assert PLAN["wholeSeconds"]==60 and PLAN["operationSeconds"]==40 and PLAN["closureReserveSeconds"]==20
+30: assert PLAN["ownMaxNewDiskBytes"]==33554432 and PLAN["ownMaxRSSBytes"]==268435456
+31: assert PLAN["osDiskReserveBytes"]==4294967296 and PLAN["osRAMReserveBytes"]==2684354560
+32: Q=Path(PLAN["controlRoot"]);E=Path(PLAN["evidenceRoot"]);ev=E;I=Path(PLAN["inputRoot"]);J=Path(PLAN["canonicalJournal"])
+33: assert Q.parent==E.parent==I.parent==J.parent==Path(PLAN["cohortRoot"]) and len({Q,E,I,J})==4
+34: for p in (Q.parent,*Q.parent.parents):assert p.is_dir() and not p.is_symlink()
+35: assert (Q.parent.stat().st_uid,Q.parent.stat().st_gid)==(501,20) and os.stat("/dev/console").st_uid==501
+36: if MODE=="observe":
+37:  assert REVIEW is None and not os.path.lexists(Q) and not os.path.lexists(E)
+38:  assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"])
+39: else:
+40:  assert REVIEW and Q.is_dir() and E.is_dir() and not Q.is_symlink() and not E.is_symlink()
+41:  assert active-time.time()>=18
+42: assert sha(PLAN["identityModulePath"])==PLAN["identityModuleSHA256"]
+43: spec=importlib.util.spec_from_file_location("original_import_identity",PLAN["identityModulePath"]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+44: if os.getpgrp()!=os.getpid():os.setsid()
+45: provider=m.process_identity(os.getpid());assert provider and provider["pid"]==provider["pgid"]==os.getpid()
+46: print(json.dumps({"phase":"DIRECT_PROVIDER_ENTRY","mode":MODE,"atUTC":now(),"identity":provider,"wholeDeadlineUTC":ad["absoluteDeadlineUTC"],"operationDeadlineUTC":ad["operationDeadlineUTC"],"GCPWrites":False}),flush=True)
