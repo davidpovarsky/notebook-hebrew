@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_3b58ce7c8280491c9fa580fcf1305e3a/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_3b58ce7c8280491c9fa580fcf1305e3a/script.py\", line 7, in <module>\n    exec(compile(p.read_text(),str(p),\"exec\"),globals(),globals())\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-pdf-open-1102-02/UI-CALL.py\", line 18, in <module>\n    exec(compile(source.read_text(),str(source),'exec'),ns,ns);ok=True\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-pdf-open-1102-02/UI-INPUT.py\", line 66, in <module>\n    assert found and not blockers,{'targetObscuredBy':blockers}\nAssertionError: {'targetObscuredBy': [{'number': 51, 'pid': 34292, 'owner': 'Notification Centre', 'name': '', 'layer': 21, 'alpha': 1, 'bounds': {'X': 0, 'Height': 1080, 'Y': 0, 'Width': 1920}}, {'number': 37, 'pid': 34225, 'owner': 'Dock', 'name': '', 'layer': 20, 'alpha': 1, 'bounds': {'X': 0, 'Height': 1080, 'Y': 0, 'Width': 1920}}, {'number': 2991, 'pid': 171, 'owner': 'loginwindow', 'name': '', 'layer': 8, 'alpha': 1, 'bounds': {'X': 299, 'Height': 458, 'Y': 408, 'Width': 392}}]}",
+  "duration": 0.35,
+  "returncode": 1,
+  "hub_request_id": "hreq_4a85dcf80ec94ae7"
+}
