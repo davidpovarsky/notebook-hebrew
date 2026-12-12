@@ -93,7 +93,7 @@ for n,b in FILES.items():
  with p.open("xb") as f:f.write(b)
  os.chmod(p,0o644);os.chown(p,501,20)
  assert sha(p.read_bytes())==BOUND["files"][n]["sha256"] and p.stat().st_uid==501
-AD=dict(AUTH,at=START.isoformat(),absoluteDeadlineUTC=END.isoformat(),phase=P["phase"],owner=P["owner"],ownRAMForecastBytes=P["ownRAMForecastBytes"],newDiskForecastBytes=P["newDiskEstimateBytes"],operatingRAMBytes=P["operatingRAMBytes"],operatingMarginBytes=P["operatingMarginBytes"])
+AD=dict(AUTH,at=START.isoformat(),absoluteDeadlineUTC=END.isoformat(),phase=P["phase"],owner=P["owner"],ownRAMForecastBytes=P["additionalRAMPlanningBytes"],newDiskForecastBytes=P["newDiskEstimateBytes"],operatingRAMBytes=P["operatingRAMBytes"],operatingMarginBytes=P["operatingMarginBytes"])
 for n,value in [("ENTRY.json",FACT),("ADMISSION.actual.json",AD)]:
  p=BASE/n
  with p.open("x") as f:f.write(json.dumps(value,indent=2)+"\n")
