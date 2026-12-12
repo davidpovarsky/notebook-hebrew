@@ -1,0 +1,138 @@
+--- after/PLAN.import.json
++++ before/PLAN.import.json
+@@ -1,14 +1,14 @@
+ {
+   "schema": "NotebookP69ImportOnly.v1",
+   "state": "SOURCE_ONLY_NOT_ADMITTED",
+-  "phase": "p69-carrier-import-02",
++  "phase": "p69-carrier-import-01",
+   "owner": "/root/apple_notes_sync",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "hostID": "host_4b47bdb65d00e49d",
+   "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+   "cohortRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+-  "controlRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-control-02",
+-  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-02",
++  "controlRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-control-01",
++  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-01",
+   "name": "Notebook QA 283615b0 F-RICH WebArchive bytes v1",
+   "actionCount": 41,
+   "signedFilename": "Notebook QA 283615b0 F-RICH WebArchive bytes v1.shortcut",
+--- after/ADMISSION.import.example.json
++++ before/ADMISSION.import.example.json
+@@ -5,7 +5,7 @@
+   "sourceReviewReference": null,
+   "peerJoinReference": null,
+   "owner": "/root/apple_notes_sync",
+-  "phase": "p69-carrier-import-02",
++  "phase": "p69-carrier-import-01",
+   "exclusiveNativeGUI": false,
+   "directProvider": true,
+   "GCPWrites": false,
+@@ -18,7 +18,7 @@
+   "NotebookActions": 0,
+   "maximumCopy": 0,
+   "maximumView": 0,
+-  "planSHA256": "3d180d758c1a740c8a4b8e079c969ef975d0c8521c25cb457badec1eb7b317a2",
++  "planSHA256": "4021dd41ee50fb5e9fd233d2caaf3090e610da242ee8841829b38cb009287da2",
+   "signedSHA256": "c1435752259ccf2f7e5c55601ef8a75d0c0a70d99e4e5af6ddc601226df20003",
+   "name": "Notebook QA 283615b0 F-RICH WebArchive bytes v1",
+   "actionCount": 41,
+--- after/PRELOAD-PLAN.json
++++ before/PRELOAD-PLAN.json
+@@ -7,16 +7,16 @@
+   "originalSupervisorSHA256": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+   "originalPlanSHA256": "e4570cd00664cc00933a0c0c38cfa753092f617b9460ba04b7d532f635116f57",
+   "failureCommit": "19f175e1ecbc60d301aa0b41548f3b3d17b2f579",
+-  "payloadPath": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/OBSERVE-PREPARED.expired.py",
+-  "payloadSHA256": "8828447207fce267a2afa29237ff0b36120c09f26fa6a3e44664b41651fe1ef7",
+-  "payloadBytes": 122873,
+-  "payloadADLineSHA256": "28be9971014d12dc23171ca75f35c65ea89ff4c9f2299ed74e39c841d1c9174a",
+-  "payloadADLineBytes": 1485,
+-  "payloadExpiredAtUTC": "2026-12-12T20:11:59.239+00:00",
++  "payloadPath": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-01/actual-observe-01/OBSERVE-DIRECT-SUPERVISOR.dispatched.py",
++  "payloadSHA256": "f7357fff252eb860b78890de73bd9b76980da552bef262b5484405ba6a268858",
++  "payloadBytes": 123467,
++  "payloadADLineSHA256": "d545752aa305cacb7d92b83adf0731e284000d18a4340b1876d2d371fe4d1552",
++  "payloadADLineBytes": 2079,
++  "payloadExpiredAtUTC": "2026-12-12T19:51:45.593+00:00",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "hostID": "host_4b47bdb65d00e49d",
+   "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+-  "targetRelativePath": "notebook-p69-import02-3ffe18bd-8828447207fce267a2afa29237ff0b36120c09f26fa6a3e44664b41651fe1ef7.expired.py",
++  "targetRelativePath": "notebook-p69-import-54c-3ffe18bd-f7357fff252eb860b78890de73bd9b76980da552bef262b5484405ba6a268858.expired.py",
+   "expectedExistingUploadBase": "/Users/m1/sentinelx/uploads",
+   "uploadOverwrite": false,
+   "actualUploadPath": null,
+@@ -48,24 +48,17 @@
+     "originalSupervisor": true,
+     "originalOperator": true,
+     "originalPhysical": true,
+-    "originalPlan": false,
+-    "originalBindP69Import": false,
+-    "QEPathsUnchanged": false,
++    "originalPlan": true,
++    "originalBindP69Import": true,
++    "QEPathsUnchanged": true,
+     "originalInputs30": true,
+     "priorJournal18": true,
+-    "originalFailurePreserved": true,
+-    "originalPlanOnlyPhaseAndQENamespaceChanged": true,
+-    "originalBindP69ImportOnlyPlanSHAChanged": true,
+-    "completed01NamespaceUnmodified": true
++    "originalFailurePreserved": true
+   },
+   "unknownUpload": "Read/reconcile only the exact target under separate authority; never replay an unknown upload or set overwrite true",
+   "noAutomaticRetry": true,
+   "noAutomaticSuccessor": true,
+   "GCPFilesystemWrites": false,
+   "sourceOnly": true,
+-  "readerSHA256": "961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624",
+-  "preparedBinderSHA256": "faa580aa4ac3cda0569c1adee40149cc3a5b4d92a3daba19d209e31f025c6a31",
+-  "preparedPlanSHA256": "1ac6b6b81be8257d44de1a7c734df2a230df4c3df4a30376ffc0c01cfe264c91",
+-  "completedObserveCommit": "dd81faba51a451dee90a6aff1d460e691f134e55",
+-  "payloadKind": "NEW_NAMESPACE02_EXPIRED_FALSE_AD_CODE_DATA"
++  "readerSHA256": "961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624"
+ }
+--- after/PRELOADED-DISPATCH.js
++++ before/PRELOADED-DISPATCH.js
+@@ -31,7 +31,7 @@
+   "EXACT-FILE-SIGNING.json": "b5c14ea6353a9bb1cb9dc4e7b2c403863756899d6ffeca2ff03937e3e42457df",
+   "SIGNED.base64.json": "c5871613144a4c0742c2b4be2d3955fd16206511954d6847fb80bf0d0c58987e",
+   "DIRECT-SUPERVISOR.template.py": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+-  "PLAN.import.json": "1ac6b6b81be8257d44de1a7c734df2a230df4c3df4a30376ffc0c01cfe264c91"
++  "PLAN.import.json": "e4570cd00664cc00933a0c0c38cfa753092f617b9460ba04b7d532f635116f57"
+ };
+  for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Reviewed source/input mismatch "+name);
+  const plan=JSON.parse(files["PLAN.import.json"]);
+@@ -94,7 +94,7 @@
+ }
+ 
+ function p69PreloadInputs(files) {
+- const fixed={"PRELOAD-PLAN.json":"2323b564ee21f92e8b8e82aa98454a22bc084d96e09e256367dda882ac9308e7","PRELOAD-READER.py":"961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624","OBSERVE-PREPARED.expired.py":"8828447207fce267a2afa29237ff0b36120c09f26fa6a3e44664b41651fe1ef7"};
++ const fixed={"PRELOAD-PLAN.json":"8e493e23dfe9d86d65656f8fb531c63b15ca15f7292313bce386735dc6f3e3dc","PRELOAD-READER.py":"961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624","OBSERVE-DIRECT-SUPERVISOR.dispatched.py":"f7357fff252eb860b78890de73bd9b76980da552bef262b5484405ba6a268858"};
+  for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Exact preload input required "+name);
+  const p=JSON.parse(files["PRELOAD-PLAN.json"]);
+  if(p.sourceOnly!==true||p.actualUploadPath!==null||p.actualStageVerification!==null||p.uploadRuntimeAuthority!==null||p.importRuntimeAuthority!==null)throw Error("Prepared transport only");
+@@ -107,7 +107,7 @@
+  return {command,executionSource:source,executionSHA256:hash256(source),byteCounts:counts};
+ }
+ function prepareP69ImportUpload(files) {
+- const p=p69PreloadInputs(files),source=files["OBSERVE-PREPARED.expired.py"];
++ const p=p69PreloadInputs(files),source=files["OBSERVE-DIRECT-SUPERVISOR.dispatched.py"];
+  if(utf8Bytes(source).length!==p.payloadBytes)throw Error("Exact expired payload bytes");
+  return {tool:"sentinel_upload_file",arguments:{host_id:p.hostID,link_id:p.linkID,target_path:p.targetRelativePath,content_base64:utf8Base64(source),overwrite:false},bytes:p.payloadBytes,sha256:p.payloadSHA256,expiresAtUTC:p.payloadExpiredAtUTC,executesPayload:false,importAdmission:null,automaticRetry:false,GCPFilesystemWrites:false};
+ }
+@@ -134,10 +134,10 @@
+  for(const key of ["device","inode","mtimeNS","ctimeNS"])if(typeof meta?.[key]!=="string"||!/^\d+$/.test(meta[key]))throw Error("Lossless actual metadata "+key);
+  for(const key of ["mode","uid","gid","nlink","bytes","allocatedBytes"])if(!Number.isSafeInteger(meta?.[key])||meta[key]<0)throw Error("Actual metadata "+key);
+  if(meta.nlink!==1||meta.bytes!==p.payloadBytes||meta.allocatedBytes>p.originalNEWBytes)throw Error("Single exact payload footprint");
+- const oldSource=files["OBSERVE-PREPARED.expired.py"],oldLines=oldSource.split("\n"),newLines=out.executionSource.split("\n");
++ const oldSource=files["OBSERVE-DIRECT-SUPERVISOR.dispatched.py"],oldLines=oldSource.split("\n"),newLines=out.executionSource.split("\n");
+  const oldAD=oldLines.filter(x=>x.startsWith("AD=json.loads(")),newAD=newLines.filter(x=>x.startsWith("AD=json.loads("));
+  if(oldAD.length!==1||newAD.length!==1||hash256(oldAD[0])!==p.payloadADLineSHA256||utf8Bytes(oldAD[0]).length!==p.payloadADLineBytes)throw Error("Unique old/new AD line required");
+- if(oldSource.replace("\n"+oldAD[0]+"\n","\n"+newAD[0]+"\n")!==out.executionSource)throw Error("Only the AD line may differ from the prepared02 payload");
++ if(oldSource.replace("\n"+oldAD[0]+"\n","\n"+newAD[0]+"\n")!==out.executionSource)throw Error("Only the AD line may differ from exact54c payload");
+  const cfg={path:stage.preload.path,plan:p,expectedPreload:stage.preload,newADLineBase64:utf8Base64(newAD[0]),expectedExecutionSHA256:out.executionSHA256,expectedExecutionBytes:out.executionBytes,stageProviderSHA256:hash256(stageVerificationProviderRaw)};
+  const source=files["PRELOAD-READER.py"]+"\nimport base64\nCFG=json.loads("+JSON.stringify(JSON.stringify(cfg))+")\nb,item=read_p69_preload(CFG['path'],CFG['plan'])\nassert item==CFG['expectedPreload'],'Preloaded identity differs from actual completed stage'\nlines=b.split(b'\\n');indexes=[i for i,line in enumerate(lines) if line.startswith(b'AD=json.loads(')]\nassert len(indexes)==1\nlines[indexes[0]]=base64.b64decode(CFG['newADLineBase64'],validate=True)\nactual=b'\\n'.join(lines)\nassert len(actual)==CFG['expectedExecutionBytes']<CFG['plan']['maximumSourceBytes'] and hashlib.sha256(actual).hexdigest()==CFG['expectedExecutionSHA256']\nprint(json.dumps({'phase':'P69_PRELOADED_SOURCE_BOUND','atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'preloadSHA256':CFG['plan']['payloadSHA256'],'actualSourceSHA256':CFG['expectedExecutionSHA256'],'stageProviderSHA256':CFG['stageProviderSHA256'],'payloadFileChanged':False},sort_keys=True,separators=(',',':')),flush=True)\nexec(compile(actual,'<Notebook p69 import direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':actual})\n";
+  const short=p69PreloadCommand(source,p);
