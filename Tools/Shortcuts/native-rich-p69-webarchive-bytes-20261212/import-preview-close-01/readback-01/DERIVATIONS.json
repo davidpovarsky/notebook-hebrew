@@ -1,0 +1,57 @@
+{
+  "schema": "NotebookPreviewReadbackHelperDerivations.v1",
+  "originalCommit": "7d3e02e22aef4430b29e76b8c712fa728e80d437",
+  "originalWorkerSHA256": "83c5633a6a3a89cb0cdfef4fe74d5fe74c844d8efd32d546bd82ca1d17a1f68a",
+  "readbackWorkerSHA256": "ec7a892f27d8aba0aa5376638fc8acf775241e1fa97b087f01e9688f68e69572",
+  "originalFunctionBodies": {
+    "remaining": {
+      "bytes": 380,
+      "sha256": "8d493d2531335079f6e5d7bed245d48bf068775f75e0ce425db96bc8fe832be6",
+      "exactOldAndNew": true
+    },
+    "identity": {
+      "bytes": 1090,
+      "sha256": "2a19262ab08ea3624eefc063be55d32a1a7799b435032a30209faf78d61faba3",
+      "exactOldAndNew": true
+    },
+    "same_identity": {
+      "bytes": 100,
+      "sha256": "09d7c8798745d8f0dd1068c1af7b42d30258a4a822b1273448f3373826772df6",
+      "exactOldAndNew": true
+    },
+    "read_observation": {
+      "bytes": 1337,
+      "sha256": "0bca96517b87c200855d6d6be553a0c814d4a7db63cbc976f169736d9c3e87d4",
+      "exactOldAndNew": true
+    },
+    "exact_window": {
+      "bytes": 2031,
+      "sha256": "b87d6f24a6eae43848954702ed84bc008430027363a573ed84708d070208901e",
+      "exactOldAndNew": true
+    },
+    "assert_target_sample": {
+      "bytes": 307,
+      "sha256": "dc6073e587dfb7384325f7011d551300547829bca991338be2c50eca61a84811",
+      "exactOldAndNew": true
+    },
+    "disk_and_rss": {
+      "bytes": 712,
+      "sha256": "fad9c9212415c48c7333ded2d09d7e2007f1cb351bf507f99ff5bdb60b639e68",
+      "exactOldAndNew": true
+    }
+  },
+  "BSDInfoSHA256": "b8a4298c7d3c11136bb78264074438f9223d73977c927bf20ee2135b9a6c6a20",
+  "removed": "All five AX traversal/action helpers, opaque NativeAX source/import, AX qualification and the single AXPress dispatch block",
+  "retained": "Exact bounded CG/CF query, PID/path identity, observation reading, resource/time helper bodies",
+  "new": "CGOnly supplies four original CF function signatures without loading ApplicationServices. Read-only entry binds the actual prior target birth and records two whole exact-ID samples. It never calls AX.",
+  "checks": {
+    "unsetAdmissionRejected": true,
+    "sevenOriginalHelpersExact": true,
+    "BSDInfoExact": true,
+    "noAXActionSymbols": true,
+    "noSubprocessSymbols": true,
+    "sameRootPrefix": true,
+    "allArgumentBytesWithinCaps": true,
+    "noHostExecution": true
+  }
+}
