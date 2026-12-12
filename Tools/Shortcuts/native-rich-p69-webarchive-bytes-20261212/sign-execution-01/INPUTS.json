@@ -1,0 +1,30 @@
+{
+  "repository": "davidpovarsky/notebook-hebrew",
+  "baseCommit": "d5d5d922d56747ec41a44ee2fd852d5f6d9d08e7",
+  "inputs": [
+    {
+      "name": "Notebook QA 283615b0 F-RICH WebArchive bytes v1.cherri",
+      "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/Notebook QA 283615b0 F-RICH WebArchive bytes v1.cherri",
+      "sha256": "790aba7e575d2af15ed3a6f5d98b9720d05dcf04142f9c5f5d24aa29caf1456a",
+      "bytes": 35865
+    },
+    {
+      "name": "SOURCE-CONTRACT.json",
+      "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/SOURCE-CONTRACT.json",
+      "sha256": "01ae47dfda6cce65655111452dc4517c63a1103278cef8b99f5fa3b9901519a2",
+      "bytes": 3073
+    }
+  ],
+  "runtimeInputMechanism": "bindP69Sign(files, admission, compileCustody); raw compile proof JSON strings must remain exact, including nanosecond integers. The binder never reserializes parsed compile receipts.",
+  "actualCompileCustody": {
+    "path": "COMPILE-CUSTODY.qualified.json",
+    "bytes": 9625,
+    "sha256": "11a41bce6b52cc99f85f95b7a001a533b980c8458116c4ec04f3c94be4a10205",
+    "sourceCommit": "0b1308e320ba9e2fb767cc3590d546c6cf7463fa",
+    "sourceDirectory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/compile-execution-02/actual-01",
+    "resultSHA256": "19bea3d494965dfccbd7abffd795b67d79922bd1ffe078b5a1ab9db5a0a33ae4",
+    "physicalSHA256": "f10500d802c4ef330155797a3af65d018c4ddd42c33d3888e4bd1c2d31ec9ca2",
+    "providerSHA256": "b8a60d9b10f73ece0802aa6de7bb1f29fcea2968207822b4f2c51f0e9f84fd7f"
+  },
+  "runtimeAuthority": null
+}

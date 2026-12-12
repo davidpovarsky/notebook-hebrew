@@ -28,12 +28,14 @@
  assert str(ev.parent)==PLAN["bootstrapParent"] and not os.path.lexists(ev) and ev.parent.is_dir() and not ev.parent.is_symlink()
  parent=os.lstat(ev.parent)
  assert (parent.st_uid,parent.st_gid,stat.S_IMODE(parent.st_mode))==(999,1003,0o2700) and not any(ev.parent.iterdir())
-@@ -59,52 +55,6 @@
+@@ -59,55 +55,6 @@
   return row
  compiler=Path(PLAN["compilerPath"]);compiler_before=leaf(compiler,PLAN["compilerBinarySHA256"],PLAN["compilerBytes"])
  assert compiler_before["bytes"]==PLAN["compilerBytes"] and os.access(compiler,os.X_OK)
 -# Validate completed compile custody before creating any sign output or dispatching.
 -def compile_custody():
+- assert all(COMPILE[k+"SHA256"]==PLAN["actualCompileCustody"][k+"SHA256"] for k in ("result","physical","provider"))
+- assert COMPILE["sourcePath"]==PLAN["actualSourcePath"] and COMPILE["unsignedPath"]==PLAN["actualUnsigned"]["path"]
 - raw={}
 - for kind,limit in (("result",16384),("physical",32768),("provider",65536)):
 -  s=COMPILE[kind+"Raw"];assert isinstance(s,str) and 0<len(s.encode())<=limit
@@ -72,7 +74,8 @@
 - source=leaf(COMPILE["sourcePath"],PLAN["sourceSHA256"],PLAN["sourceBytes"])
 - unsigned=leaf(COMPILE["unsignedPath"],r["unsigned"]["sha256"],PLAN["unsignedMaximumBytes"])
 - assert source["uid"]==unsigned["uid"]==999 and source["gid"]==unsigned["gid"]==1003 and source["bytes"]==PLAN["sourceBytes"]
-- assert unsigned==r["unsigned"]==r["graph"]["unsigned"] and r["graph"]["wholeGraphEqual"] is True and r["graph"]["actionCount"]==41
+- assert unsigned==r["unsigned"]==r["graph"]["unsigned"] and unsigned["sha256"]==PLAN["actualUnsigned"]["sha256"] and unsigned["bytes"]==PLAN["actualUnsigned"]["bytes"] and r["graph"]["wholeGraphEqual"] is True and r["graph"]["actionCount"]==41
+- assert str(unsigned["mtimeNS"])==PLAN["actualUnsigned"]["mtimeNS"]
 - assert r["graph"]["sourceUnchanged"] is True and r["graph"]["compilerUnchanged"] is True
 - assert r["graph"]["currentCompilerOwnerAcceptanceReference"] and r["graph"]["nativeRun"] is False
 - return source,unsigned,r["graph"],job["id"]
@@ -81,7 +84,7 @@
  ev.mkdir(mode=0o700);procs=[];handles=[]
  def used():return sum(p.stat().st_size for p in ev.iterdir() if p.is_file())
  def save(name,b,terminal=False,physical=False):
-@@ -148,7 +98,7 @@
+@@ -151,7 +98,7 @@
    except (FileNotFoundError,ProcessLookupError):continue
   return rows
  def limit_child():
@@ -90,7 +93,7 @@
   resource.setrlimit(resource.RLIMIT_CORE,(0,0))
  def graph_from_source(text):
   lines=text.splitlines();prefix="native.workflow(native.plist(";suffix="), exact: true)"
-@@ -169,38 +119,28 @@
+@@ -172,38 +119,28 @@
  save("EXECUTED.py",ACTUAL_SOURCE)
  save("SOURCE-CONTRACT.json",CONTRACT.encode())
  save("PHYSICAL.py",PHYSICAL.encode())
@@ -143,7 +146,7 @@
    owned=census({os.getpid(),p.pid},{p.pid});rss=sum(x["rssBytes"] for x in owned);maxrss=max(maxrss,rss)
    assert rss<=PLAN["ownRAMBytes"],"Own RSS cap"
    assert footprint()<=CAP-RESERVE,"Aggregate NEW cap"
-@@ -211,39 +151,36 @@
+@@ -214,39 +151,36 @@
      logged+=len(b);assert logged<=PLAN["logMaximumBytes"],"Complete log cap"
      streams[fd].write(b)
     else:del streams[fd]
@@ -205,7 +208,7 @@
  cp=None
  try:
   assert p is None or p.poll() is not None
-@@ -253,7 +190,7 @@
+@@ -256,7 +190,7 @@
   try:a,b=cp.communicate(timeout=allowance)
   except BaseException:stop_local(cp);raise
   assert len(a)<=16384 and len(b)<=4096 and cp.returncode==0
@@ -214,7 +217,7 @@
   physical["observerPID"]=cp.pid;physical["observerPGID"]=cp.pid;physical["observerExitCode"]=cp.returncode
  except BaseException as exc:physical.update(outcome="HANDOFF_REQUIRED",error=type(exc).__name__+": "+str(exc)[:2000])
  known={x.pid for x in procs}
-@@ -263,13 +200,13 @@
+@@ -266,13 +200,13 @@
    checks.append({"at":now(),"remaining":census(known,known)})
    if i==0:time.sleep(.5)
  except BaseException as exc:checks.append({"error":type(exc).__name__+": "+str(exc)[:1000]})

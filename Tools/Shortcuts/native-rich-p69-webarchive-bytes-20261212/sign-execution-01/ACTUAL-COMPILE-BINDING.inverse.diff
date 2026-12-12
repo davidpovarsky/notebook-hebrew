@@ -1,0 +1,21 @@
+--- SIGN.template.py
++++ unbound/SIGN.template.py
+@@ -61,8 +61,6 @@
+ assert compiler_before["bytes"]==PLAN["compilerBytes"] and os.access(compiler,os.X_OK)
+ # Validate completed compile custody before creating any sign output or dispatching.
+ def compile_custody():
+- assert all(COMPILE[k+"SHA256"]==PLAN["actualCompileCustody"][k+"SHA256"] for k in ("result","physical","provider"))
+- assert COMPILE["sourcePath"]==PLAN["actualSourcePath"] and COMPILE["unsignedPath"]==PLAN["actualUnsigned"]["path"]
+  raw={}
+  for kind,limit in (("result",16384),("physical",32768),("provider",65536)):
+   s=COMPILE[kind+"Raw"];assert isinstance(s,str) and 0<len(s.encode())<=limit
+@@ -101,8 +99,7 @@
+  source=leaf(COMPILE["sourcePath"],PLAN["sourceSHA256"],PLAN["sourceBytes"])
+  unsigned=leaf(COMPILE["unsignedPath"],r["unsigned"]["sha256"],PLAN["unsignedMaximumBytes"])
+  assert source["uid"]==unsigned["uid"]==999 and source["gid"]==unsigned["gid"]==1003 and source["bytes"]==PLAN["sourceBytes"]
+- assert unsigned==r["unsigned"]==r["graph"]["unsigned"] and unsigned["sha256"]==PLAN["actualUnsigned"]["sha256"] and unsigned["bytes"]==PLAN["actualUnsigned"]["bytes"] and r["graph"]["wholeGraphEqual"] is True and r["graph"]["actionCount"]==41
+- assert str(unsigned["mtimeNS"])==PLAN["actualUnsigned"]["mtimeNS"]
++ assert unsigned==r["unsigned"]==r["graph"]["unsigned"] and r["graph"]["wholeGraphEqual"] is True and r["graph"]["actionCount"]==41
+  assert r["graph"]["sourceUnchanged"] is True and r["graph"]["compilerUnchanged"] is True
+  assert r["graph"]["currentCompilerOwnerAcceptanceReference"] and r["graph"]["nativeRun"] is False
+  return source,unsigned,r["graph"],job["id"]
