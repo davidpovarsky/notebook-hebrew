@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_09f29b5b6ca6",
+    "type": "job_result",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797086292.6935189,
+    "started_at": "2026-12-12T14:38:12.759255+00:00",
+    "finished_at": "2026-12-12T14:38:20.214922+00:00",
+    "duration_s": 7.46,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"DIRECT_PROVIDER_ENTRY\", \"at\": \"2026-12-12T14:38:12.961553+00:00\", \"identity\": {\"pid\": 93015, \"ppid\": 93012, \"pgid\": 93015, \"birth\": [1797086292, 867288]}, \"wholeDeadlineUTC\": \"2026-12-12T14:40:10.000+00:00\", \"permissionReadOnly\": true, \"GCPWrites\": false}\n{\"phase\": \"PERMISSION_CALLER_ENTRY\", \"at\": \"2026-12-12T14:38:13.111240+00:00\", \"identity\": {\"pid\": 93022, \"ppid\": 93015, \"pgid\": 93022, \"birth\": [1797086293, 108403]}, \"permissionReadOnly\": true}\n{\"phase\": \"DIRECT_PROVIDER_TERMINAL\", \"at\": \"2026-12-12T14:38:20.205787+00:00\", \"providerIdentity\": {\"pid\": 93015, \"ppid\": 93012, \"pgid\": 93015, \"birth\": [1797086292, 867288]}, \"status\": \"COMPLETED_PERMISSION_READ\", \"permissionOutcome\": \"PERMITTED_AT_CHECK\", \"permissionGrantedAtCheck\": true, \"permissionPortableToDifferentCaller\": false, \"callerContract\": {\"provider\": \"Same authorized Sentinel direct Mac1 provider and root Python bootstrap\", \"hostID\": \"host_4b47bdb65d00e49d\", \"linkID\": \"link_6b05f2866b80819186b74f8c85154eac\", \"userUID\": 501, \"userName\": \"m1\", \"bootstrap\": \"Aqua\", \"prefix\": [\"/bin/launchctl\", \"asuser\", \"501\", \"/usr/bin/sudo\", \"-n\", \"-u\", \"m1\"], \"pythonPath\": \"/usr/bin/python3\", \"osascriptPath\": \"/usr/bin/osascript\", \"homeOverride\": false, \"preflightPythonPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission_preflight.py\", \"preflightJXAPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission-preflight.js\", \"futureProducerPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py\", \"futureProducerSHA256\": \"8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace\", \"futureAppleScriptPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/native-notes.applescript\", \"futureAppleScriptSHA256\": \"06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2\", \"requiresSameFutureExecutableUIDBootstrapChain\": true, \"permissionPortableToDifferentCaller\": false, \"permissionIsTimeLocalOnly\": true, \"futureProducerInvoked\": false}, \"physical\": {\"at\": \"2026-12-12T14:38:20.203518+00:00\", \"outcome\": \"FULL_RECORDED_CHILD_RETURN\", \"mode\": \"permission\", \"remote\": {\"externalReadPID\": 93026, \"externalReadPGID\": 93026, \"externalReadNaturalExit\": 0, \"receipt\": {\"phase\": \"PHYSICAL_TERMINAL\", \"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-01/PHYSICAL-CLOSURE.json\", \"outcome\": \"FULL_PHYSICAL_RETURN\", \"sha256\": \"6cace61d437b0be00353bc5fd83b712da819cf956e23c72ff5ad747a626bce18\", \"resultSHA256\": \"0bfc822a1b9f2aecde902683e6bc30d5cc66ee404c2a21cc49ca0434aa132092\", \"bytes\": 3288, \"atUTC\": \"2026-12-12T14:38:19.435096+00:00\", \"metadataObserverPID\": 93026, \"metadataObserverPGID\": 93026}}, \"directKnownChildObservations\": [{\"at\": \"2026-12-12T14:38:19.549751+00:00\", \"available\": true, \"remainingRecordedOwnedRows\": []}, {\"at\": \"2026-12-12T14:38:20.203463+00:00\", \"available\": true, \"remainingRecordedOwnedRows\": []}], \"providerIdentity\": {\"pid\": 93015, \"ppid\": 93012, \"pgid\": 93015, \"birth\": [1797086292, 867288]}, \"directProviderNaturalTerminalRequired\": true, \"withinOriginalWholeDeadline\": true, \"automaticSuccessor\": false, \"retainedBytesNotFreed\": true}, \"physicalSHA256\": \"e3cb5b811456748c909faf15ec90f78e7776a4f283cbe12b4e3153debbed8efd\", \"evidence\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01\", \"workerResultPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/RESULT.mac-raw.json\", \"workerResultSHA256\": \"0bfc822a1b9f2aecde902683e6bc30d5cc66ee404c2a21cc49ca0434aa132092\", \"macPhysicalPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/PHYSICAL-CLOSURE.mac-raw.json\", \"macPhysicalSHA256\": \"6cace61d437b0be00353bc5fd83b712da819cf956e23c72ff5ad747a626bce18\", \"GCPWrites\": false, \"noAutomaticSuccessor\": true}"
+  }
+}
