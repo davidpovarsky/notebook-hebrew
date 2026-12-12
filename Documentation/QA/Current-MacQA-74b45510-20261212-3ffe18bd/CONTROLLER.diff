@@ -1,0 +1,111 @@
+--- original/mac_qa_build_1102.py
++++ mac_qa_build_current.py
+@@ -1,7 +1,9 @@
+ from pathlib import Path
+ import os,json,hashlib,stat,subprocess,time,datetime,signal,fcntl,traceback,contextlib,plistlib,sys
+ from finite_observer import memory_observation, bounded_timeout
++from process_identity import process_identity
++# NEW source binding of the original full Mac QA controller. No app runtime or successor.
++root=Path("/Users/m1/builds/notebook-current-macqa-74b45510-3ffe18bd-mac2/candidate-source-01")
+-root=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03")
+ src=root/"source";ev=root/"evidence/app-macos-qa-build-01"
+ plan_path=Path(sys.argv[1]); admission_path=Path(sys.argv[2])
+ plan=json.loads(plan_path.read_text())
+@@ -81,10 +83,20 @@
+   elif p.is_file():files.append({"path":str(p.relative_to(base)),"bytes":p.stat().st_size,"sha256":sha(p)})
+  return {"path":str(base),"files":files,"symlinks":links}
+ operation_deadline=time.monotonic()+1500
++result={"host":os.uname().nodename,"hostRole":"Mac2","sourceSHA":manifest["sourceSHA"],"manifestSHA256":sha(manifest_path),"runnerPID":os.getpid(),"owner":"/root/apple_notes_sync","startedAt":now(),"outcome":"NOT_RUN","scope":"Actual original Notebook app and four extensions for macOS arm64, isolated QA bundle; not runtime UI or distribution signing","command":plan["command"]}
++lock=None;package_lock=None;proc=None;phase_group=None;samples=[]
++result.update(externalPhysicalClosureRequired=True,budgetsReleased=False,automaticSuccessor=False)
+-result={"host":os.uname().nodename,"hostRole":"Mac2","sourceSHA":manifest["sourceSHA"],"manifestSHA256":sha(manifest_path),"runnerPID":os.getpid(),"owner":"/root/native_quality","startedAt":now(),"outcome":"NOT_RUN","scope":"Actual original Notebook app and four extensions for macOS arm64, isolated QA bundle; not runtime UI or distribution signing","command":plan["command"]}
+-lock=None;package_lock=None;proc=None;phase_group=None
+ try:
+  assert os.getuid()==501 and os.uname().nodename==plan["hostname"]
++ assert plan["runtimeAdmission"] is True and plan["sourceTree"]=="fc6fadfb7ec156cda50e00e70d5be288d059cf86"
++ assert plan["root"]==str(root) and plan["evidenceRoot"]==str(ev)
++ assert sha(plan_path.parent/"process_identity.py")==plan["identitySHA256"]
++ entry={"atUTC":now(),"identity":process_identity(os.getpid()),"sourceSHA":manifest["sourceSHA"],"planSHA256":sha(plan_path),"controllerSHA256":sha(Path(__file__))}
++ assert entry["identity"] and entry["identity"]["pid"]==os.getpid()
++ write("CONTROLLER-ENTRY.json",entry)
++ launcher_entry=json.loads((ev/"LAUNCHER-ENTRY.json").read_text())
++ assert launcher_entry["sourceSHA"]==manifest["sourceSHA"] and launcher_entry["planSHA256"]==sha(plan_path)
++ assert launcher_entry["childPID"]==launcher_entry["childPGID"]==entry["identity"]["pgid"]
+  assert not (ev/"RESULT.json").exists()
+  admission=json.loads(admission_path.read_text())
+  assert sha(plan_path)==admission["planSHA256"] and sha(Path(__file__))==plan["controllerSHA256"]
+@@ -92,16 +104,33 @@
+  assert plan["state"]=="READY_ACTUAL_SOURCE_AND_MANAGED_PLAN_BOUND"
+  assert plan["cachePlan"] and plan["sourceStageReceiptSHA256"] and plan["sourceStageClosureSHA256"]
+  assert plan["cacheSourceCopySHA256"] and sha(Path(plan["cacheSourceCopyPath"]))==plan["cacheSourceCopySHA256"]
++ assert plan["managedPlanReceiptSHA256"] and sha(Path(plan["managedPlanReceiptPath"]))==plan["managedPlanReceiptSHA256"]
++ assert plan["managedPlanActualJSON"] is not None and json.loads(Path(plan["managedPlanReceiptPath"]).read_text())==plan["managedPlanActualJSON"]
++ assert plan["managedLeaseExpected"] and plan["managedLeasePath"]
++ assert plan["cachePlan"]=={k:plan["managedLeaseExpected"][k] for k in ("derived","sources","packages","workspace_lock_key")}
++ assert plan["managedLeaseExpected"]["workspace"]==str(src) and plan["managedLeaseExpected"]["project"]=="Notebook" and plan["managedLeaseExpected"]["profile"]==plan["profile"]
++ assert plan["packageWriterLock"]=="/Users/m1/.local/state/mac-storage/locks/"+plan["managedLeaseExpected"]["package_key"]+".package.lock"
++ assert plan["managedLeasePath"]=="/Users/m1/.local/state/mac-storage/leases/"+plan["managedLeaseExpected"]["job_key"]+".json"
+  assert plan["ASCObservationSHA256"] and sha(Path(plan["ASCObservationPath"]))==plan["ASCObservationSHA256"]
+  asc=json.loads(Path(plan["ASCObservationPath"]).read_text())
+  assert asc["sourceSHA"]==manifest["sourceSHA"] and asc["builds"]==[] and asc["uploads"]==[], "Build1102 is already present or upload state is not clear"
++ assert admission["sourceSHA"]==manifest["sourceSHA"]=="74b455109a29949f260d3c1af485daa194cd7637"
++ assert admission["owner"]==plan["owner"]=="/root/apple_notes_sync" and admission["rootAllocationConfirmed"] is True
++ assert admission["runtimeAdmission"] is True and admission["rootAdmissionReference"]
++ assert admission["sourceCompletionSHA256"]==plan["sourceStageReceiptSHA256"] and admission["sourceCompletionFULLSHA256"]==plan["sourceStageClosureSHA256"]
++ assert admission["managedPlanReceiptSHA256"]==plan["managedPlanReceiptSHA256"]
++ expected_command=["/Users/m1/.local/bin/mac-storage","build","--workspace",str(src),"--project","Notebook","--profile",plan["profile"],"--dependency-file",str(src/"Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"),"--need-gib","3.3125","--margin-gib","4","--","-project",str(src/"Notebook.xcodeproj"),"-scheme","Notebook","-configuration","Debug","-destination","platform=macOS","-onlyUsePackageVersionsFromResolvedFile","-skipPackageUpdates","-jobs","1","-resultBundlePath",str(ev/"result.xcresult"),"-showBuildTimingSummary","NOTEBOOK_BUNDLE_IDENTIFIER=com.davidpovarsky.NotebookHebrew.QA.d2f85ca0","build"]
++ assert plan["command"]==expected_command
++ assert (plan["commandLimitSeconds"],plan["closureReserveSeconds"],plan["wallSeconds"])==(1500,60,1560)
++ assert (plan["newDiskEstimateBytes"],plan["operatingMarginBytes"],plan["additionalRAMPlanningBytes"],plan["monitoredOwnedRSSLimitBytes"])==(3556769792,4294967296,1610612736,1610612736)
+- assert admission["sourceSHA"]==manifest["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+- assert admission["owner"]=="/root/native_quality" and admission["rootAllocationConfirmed"] is True
+  assert not verify(),"Chosen source mismatch"
+  assert subprocess.check_output(["/usr/bin/git","-C",str(src),"rev-parse","HEAD"],text=True,timeout=5).strip()==manifest["sourceSHA"]
+  assert not subprocess.check_output(["/usr/bin/git","-C",str(src),"status","--porcelain","--untracked-files=no"],text=True,timeout=5).strip()
+  remaining=datetime.datetime.fromisoformat(admission["absoluteDeadlineUTC"]).timestamp()-time.time()
+  assert 60<remaining<=1560
++ assert datetime.datetime.fromisoformat(admission["at"]).timestamp()<=time.time()<=datetime.datetime.fromisoformat(admission["startByUTC"]).timestamp()
++ assert datetime.datetime.fromisoformat(admission["absoluteDeadlineUTC"]).timestamp()-datetime.datetime.fromisoformat(admission["at"]).timestamp()==1560
++ assert all(type(admission[k]) is int and admission[k]>=0 for k in ("peerAdditionalBudgetBytes","peerAdditionalRAMBytes"))
+  operation_deadline=min(operation_deadline,time.monotonic()+remaining-60)
+  lock=(root/"notebookkit.operation.lock").open("a+");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  package_lock=Path(plan["packageWriterLock"]).open("a+");fcntl.flock(package_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+@@ -129,7 +158,7 @@
+   bounded_timeout(operation_deadline,1)
+   proc=subprocess.Popen(plan["command"],cwd=src,env=env,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
+   phase_group=proc.pid
++  write("BUILD-RUN.json",{"startedAt":started,"pid":proc.pid,"pgid":proc.pid,"command":plan["command"],"identity":process_identity(proc.pid)})
+-  write("BUILD-RUN.json",{"startedAt":started,"pid":proc.pid,"pgid":proc.pid,"command":plan["command"]})
+   deadline=operation_deadline
+   while proc.poll() is None:
+    snapshot=rows(phase_group);owned=None if snapshot is None else [x for x in snapshot if x["pgid"]==phase_group]
+@@ -225,7 +254,28 @@
+  if any(not x["processObservationAvailable"] or x["remainingOwnGroup"] for x in closure):result["outcome"]="FAILED";result["closureError"]="Own group remains or closure observation unavailable"
+  if package_lock:fcntl.flock(package_lock,fcntl.LOCK_UN);package_lock.close()
+  if lock:fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
++ result["endedAt"]=now();result["freeBytesAfter"]=free()
++ # Complete union of the recorded scope; never a claim about unrecorded or escaped work.
++ try:
++  launcher=json.loads((ev/"LAUNCHER-ENTRY.json").read_text());controller=json.loads((ev/"CONTROLLER-ENTRY.json").read_text())
++  pids={launcher["identity"]["pid"],launcher["childPID"],controller["identity"]["pid"]};groups={launcher["identity"]["pgid"],launcher["childPGID"],controller["identity"]["pgid"]};shared=set();births={}
++  assert launcher["identity"]["pid"]==launcher["identity"]["pgid"] and launcher["childPID"]==launcher["childPGID"]
++  assert controller["identity"]["pgid"]==launcher["childPGID"]
++  for identity in (launcher["identity"],controller["identity"]):births[str(identity["pid"])]=identity
++  if (ev/"BUILD-RUN.json").exists():
++   build_run=json.loads((ev/"BUILD-RUN.json").read_text());pids.add(build_run["pid"]);groups.add(build_run["pgid"])
++   if build_run.get("identity"):births[str(build_run["pid"])]=build_run["identity"]
++  for sample in samples:
++   for key in ("processes","attributedProcesses"):
++    for row in sample.get(key) or []:
++     assert all(type(row[k]) is int and row[k]>0 for k in ("pid","pgid"))
++     pids.add(row["pid"])
++     if row["pgid"] not in groups:shared.add(row["pgid"])
++  inventory={"schema":1,"sourceSHA":manifest["sourceSHA"],"recordedPIDs":sorted(pids),"privateGroups":sorted(groups),"sharedServiceGroupsNotClaimedOwned":sorted(shared-groups),"birthIdentities":births,"completeRecordedSources":["LAUNCHER-ENTRY.json","CONTROLLER-ENTRY.json","BUILD-RUN.json" if proc is not None else None,"BUILD-RESULT.json" if (ev/"BUILD-RESULT.json").exists() else None],"monitoringGapCount":len(monitoring_gaps),"unrecordedOrEscapedScope":"UNKNOWN_NOT_CLAIMED","buildDispatched":proc is not None,"complete":True}
++  write("RECORDED-PROCESS-INVENTORY.json",inventory);result["processInventorySHA256"]=sha(ev/"RECORDED-PROCESS-INVENTORY.json")
++ except Exception as inventory_error:
++  result.update(outcome="FAILED",processInventoryError=str(inventory_error),processInventorySHA256=None)
++ write("RESULT.json",result)
+- result["endedAt"]=now();result["freeBytesAfter"]=free();write("RESULT.json",result)
+  print(json.dumps(result))
+ 
+ sys.exit(0 if result["outcome"]=="PASS" else 1)
