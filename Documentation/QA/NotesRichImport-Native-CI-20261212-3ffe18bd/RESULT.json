@@ -1,0 +1,150 @@
+{
+  "schema": "notebook-native-component-ci-acceptance-v1",
+  "status": "PASS_NATIVE_COMPONENT_ONLY",
+  "candidate": "3254b6369bccb7efe11a190d274d7faedf5f2bbf",
+  "workflowCommit": "b8d84ae983416f320f68a284b530f93e2027e9cc",
+  "run": {
+    "id": 48973795686,
+    "url": "https://github.com/davidpovarsky/notebook-hebrew/actions/runs/48973795686",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "event": "push",
+    "createdAt": "2026-12-12T12:23:39Z",
+    "completedAt": "2026-12-12T12:26:37Z"
+  },
+  "jobID": 150630422047,
+  "sourceReceipt": {
+    "candidate": "3254b6369bccb7efe11a190d274d7faedf5f2bbf",
+    "expectedCases": [
+      "NotesRichArchiveTableTests.testMaximumSupportedTableRetainsEveryCellAndSourceArchive",
+      "NotesRichArchiveTableTests.testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection",
+      "NotesRichArchiveTableTests.testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns",
+      "NotesRichArchiveTableTests.testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes",
+      "NotesRichArchiveTableTests.testRowStylesReachCellsWithOverridesAndRetainedAssets",
+      "NotesRichArchiveTests.testAppleMarkdownDirectionWrapperRetainsMarkdownAndLiteralCode",
+      "NotesRichArchiveTests.testBoundedDataOnlyMarker",
+      "NotesRichArchiveTests.testConcatenatedFontTokenPreservesPriorLonghands",
+      "NotesRichArchiveTests.testFontLineHeightMustBeValidBeforeTraitsReset",
+      "NotesRichArchiveTests.testFontShorthandMatchesLonghandsAndRetainsSource",
+      "NotesRichArchiveTests.testFontShorthandResetsInheritedTraitsAndHonorsDeclarationOrder",
+      "NotesRichArchiveTests.testRejectsCorruptAndConflictingResources",
+      "NotesRichArchiveTests.testUnsafeHTMLAndResourceURLsNeverBecomeActive",
+      "NotesRichArchiveTests.testWholeArchivePreservesRichRunsAndEmbeddedBytes"
+    ],
+    "runnerImage": {
+      "os": "macos27",
+      "version": "20261123.0387.2"
+    },
+    "scope": "Native macOS NotesRichImport component tests; not application, UI or physical-device acceptance",
+    "sourceHashes": {
+      "Packages/NotesSyncKit/Evidence/sdk-stress-10000-r1-sources.json": "c2b6436feaa6d2e8e12ab3ef79c06b57c0faadb5af1633a0f61838a8f2a20014",
+      "Packages/NotesSyncKit/Evidence/sdk-stress-10000-r1-timeout.json": "5a83637c3aba8536a12ff5c65a1a05a1b7e21a13eefa1bde65aafff0e536457e",
+      "Packages/NotesSyncKit/Evidence/sdk-stress-10000-r1.exit": "6affdae3b3c1aa6aa7689e9b6a7b3225a636aa1ac0025f490cca1285ceaf1487",
+      "Packages/NotesSyncKit/Evidence/sdk-stress-10000-r1.log": "0ed23c1682de64f0f37a74fae0f5e7f37242e1794d317dfa5235100da8637ed5",
+      "Packages/NotesSyncKit/Evidence/sdk-stress-10000-verification-r1-metrics.json": "cceb6bce6ef56d59f8995997b17daf3db3944b331cfcffaa08fc5dc69ac96af2",
+      "Packages/NotesSyncKit/Evidence/sdk-stress-10000-verification-r1-receipt.json": "0b8d123e539b35c9b8b62a73a04db64d05f3a5c3b43320312eec7d4f73caf6ec",
+      "Packages/NotesSyncKit/Evidence/sdk-stress-10000-verification-r1.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "Packages/NotesSyncKit/Evidence/sdk-stress-10000-verification-r1.log": "35f67f5715ec0ad44f127d8fbe8e00e3baa0b21d7114cf2a1275b25e8b00bab9",
+      "Packages/NotesSyncKit/Evidence/sdk-tests-r1.log": "70f866c7918f4915fd2712b53184116e90718a9d066cb79d7087e4f6d12354ac",
+      "Packages/NotesSyncKit/Evidence/sdk-tests-r2.log": "c00eb631dbcc1945ccb4418a0fd6a713f29a47d223d75d235b15fbc8c39ac526",
+      "Packages/NotesSyncKit/Evidence/sdk-tests-r3-receipt.json": "6168fe38b84423b3bf2fdddc99ecf0e738bb46a1736aa5b7710603c36fe38511",
+      "Packages/NotesSyncKit/Evidence/sdk-tests-r3.log": "94f67f8319bdf5f4cb2c94024ff1172e728b9e9d6677658eaa685bc3622b6477",
+      "Packages/NotesSyncKit/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "Packages/NotesSyncKit/NOTICE": "09ef6347dff4fc657738e2ee08e24543a398ad64b06c1c9e8ef65db1c3bd1506",
+      "Packages/NotesSyncKit/Package.resolved": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+      "Packages/NotesSyncKit/Package.swift": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483",
+      "Packages/NotesSyncKit/README.md": "254568ebfde59cdc7cc3953819b6733b3421076e207c41f7a21b028d71f11273",
+      "Packages/NotesSyncKit/Sources/NotesRichImport/NotesRichArchive.swift": "6e207707822038a03cad677dddd6adaba8d42953fdcc9cc5163d2dc9b50b5696",
+      "Packages/NotesSyncKit/Sources/NotesRichImport/RichMarkdownStyle.swift": "18b661afa3f924aecb640c55c677004cbec3f922b3b8b0cbbd9f854a2024d114",
+      "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift": "e537b2979c5bab22dcff069fddb27ccc0f4f13d2c304d2d9a32dd2a74911d970",
+      "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncEngine.swift": "352de45ef28ba1add98841fddc96bacd6575caf8baf0a9493324963eed659086",
+      "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncModels.swift": "4d3da63ff45374dcd2715b5f6f5bc45d83850d524b451205897868d9a95b18e5",
+      "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncStorage.swift": "ad2d741ba9e7e3bd0d70f18071f85e4292cfbc322479c85d1c2c35c0ff05c6fa",
+      "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncTimestamp.swift": "120b0e7ba232bf29deaac45745fbcaaefb10d4271afefb6ab8f03625bc7369d2",
+      "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncWebArchive.swift": "781d6e6e309f9837beecb426e52a192623ed9e5cf54531436211277b72f6ac5e",
+      "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift": "bf100fe18fcd7e87dc1829f7a4d918829c76d99ad11ec3789e67c7410a690ef6",
+      "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTests.swift": "fd7e36916250f71d15a20beb5571d7b4c1e92a477e0faf8e6b16fe1773e9aa81",
+      "Packages/NotesSyncKit/Tests/NotesSyncKitTests/Fixtures/Captured-Exact-PDF-Note.webarchive": "d850b98167ff06f1fbeeaffb855dc7de8cfa9705a7fdc1c9028a871150480b58",
+      "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncBatchTests.swift": "ae148a38f072403ed99ba68e8e4b849176835221ef9a3fe6289aebfea0b186f1",
+      "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncCancellationTests.swift": "66682c41a69f6c7409b739d8cd084debf975b78b94a795cd24cafbd479f52e15",
+      "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncControlTests.swift": "aff93cb55643ff6e64c61e50e0a471944ae12c5cfb1e92759dea6a41f260d42b",
+      "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncEntryWindowTests.swift": "cc2d091e7889e867fb4b0686fb101fa9de892163ffa6cb2d49664bbef7990169",
+      "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncLargeInventoryTests.swift": "959c2a4ca44d7f0dec129d7657e01dad74806521bf6b55e568185e8df8563036",
+      "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncStressVerificationTests.swift": "e787bc3ebc610f5a861ed0844648af924c0c59cd26a696a6511b4d4f873199e7",
+      "Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncWebArchiveTests.swift": "63c4728b9216f88affb885428e78905557b7a8355bfa4f26ed70feacd970fef9"
+    }
+  },
+  "nativeReceipt": {
+    "attempt": "1",
+    "candidate": "3254b6369bccb7efe11a190d274d7faedf5f2bbf",
+    "executed": [
+      "NotesRichArchiveTableTests.testMaximumSupportedTableRetainsEveryCellAndSourceArchive",
+      "NotesRichArchiveTableTests.testOversizedTableFailsExplicitlyInsteadOfReturningAnEmptyProjection",
+      "NotesRichArchiveTableTests.testParagraphsInCellKeepBoundariesWithoutSplittingInlineRuns",
+      "NotesRichArchiveTableTests.testRTLParagraphsAndCellAttachmentKeepTheirOriginalBytes",
+      "NotesRichArchiveTableTests.testRowStylesReachCellsWithOverridesAndRetainedAssets",
+      "NotesRichArchiveTests.testAppleMarkdownDirectionWrapperRetainsMarkdownAndLiteralCode",
+      "NotesRichArchiveTests.testBoundedDataOnlyMarker",
+      "NotesRichArchiveTests.testConcatenatedFontTokenPreservesPriorLonghands",
+      "NotesRichArchiveTests.testFontLineHeightMustBeValidBeforeTraitsReset",
+      "NotesRichArchiveTests.testFontShorthandMatchesLonghandsAndRetainsSource",
+      "NotesRichArchiveTests.testFontShorthandResetsInheritedTraitsAndHonorsDeclarationOrder",
+      "NotesRichArchiveTests.testRejectsCorruptAndConflictingResources",
+      "NotesRichArchiveTests.testUnsafeHTMLAndResourceURLsNeverBecomeActive",
+      "NotesRichArchiveTests.testWholeArchivePreservesRichRunsAndEmbeddedBytes"
+    ],
+    "failed": 0,
+    "logSHA256": "545d03169354765d58d8a4a876754b2ed2e799ead61d92688a7fc851f67a59c2",
+    "originalInputsUnchanged": true,
+    "passed": 14,
+    "requiredRegressions": [
+      "NotesRichArchiveTableTests.testRowStylesReachCellsWithOverridesAndRetainedAssets",
+      "NotesRichArchiveTests.testConcatenatedFontTokenPreservesPriorLonghands",
+      "NotesRichArchiveTests.testFontLineHeightMustBeValidBeforeTraitsReset",
+      "NotesRichArchiveTests.testFontShorthandMatchesLonghandsAndRetainsSource",
+      "NotesRichArchiveTests.testFontShorthandResetsInheritedTraitsAndHonorsDeclarationOrder"
+    ],
+    "runID": "48973795686",
+    "runnerImage": {
+      "os": "macos27",
+      "version": "20261123.0387.2"
+    },
+    "scope": "Native macOS NotesRichImport component tests; not application, UI or physical-device acceptance",
+    "skipped": 0,
+    "swiftSoupRevision": "8397a860c6955924b584c50c5265c6aac0970015",
+    "tests": 14,
+    "workflowSHA": "b8d84ae983416f320f68a284b530f93e2027e9cc",
+    "xunitSHA256": "2b37f5116b4841939e9a8956a156edce49a578a662d09db4e6ff958d989c0452"
+  },
+  "fullJobLog": {
+    "file": "JOB.log",
+    "sha256": "603f5155aea97979e2fefdf696811bdcde54aeedc166cc641cf9d936667cf780",
+    "bytes": 242269,
+    "commit": "58682c55a19e1a7355a29eb23943d11f5dc6b134"
+  },
+  "originalXUnit": {
+    "file": "XUNIT.xml",
+    "sha256": "2b37f5116b4841939e9a8956a156edce49a578a662d09db4e6ff958d989c0452",
+    "bytes": 2381,
+    "recovery": "Exact native XML bytes recovered from timestamped complete GitHub job log and matched native xunitSHA256",
+    "commit": "b561786c4fec1dee67929246ce84eecf8d8de576"
+  },
+  "scope": "All 14 original NotesRichImport XCTest cases, including five new PR12 regressions. Real macOS ARM64 / Xcode27.0 build27A266a. No source/test/Package/lock changes. No application, UI, physical-device, full sync or release acceptance claim.",
+  "dispatchHistory": {
+    "initialWorkflow": "5873791c4b4d4404574cdcdfb7fbdc078087a428",
+    "initialRuns": 0,
+    "cause": "Repository Actions disabled",
+    "enabledAt": "2026-12-12T12:23:27.276558Z",
+    "policy": {
+      "enabled": true,
+      "allowed_actions": "selected",
+      "github_owned_allowed": true,
+      "verified_allowed": false,
+      "patterns_allowed": []
+    },
+    "testflightWorkflow": "disabled_manually",
+    "actualTrigger": "One comment-only push b8d84ae983416f320f68a284b530f93e2027e9cc; one run attempt"
+  },
+  "costAndAccess": "Standard xcode-27 runner in public repository. No paid/larger runner, uploaded Actions artifacts/cache, signing, private credentials, product/default branch mutation or TestFlight upload."
+}
