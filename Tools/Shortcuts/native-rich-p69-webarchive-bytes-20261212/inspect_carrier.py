@@ -199,10 +199,10 @@ def main():
                 result['errors'].append({'originalSourceID': source_id, 'error': repr(exc)})
         assert seen == set(EXPECTED)
         result['totalDecodedBytes'] = total
-        if not result['errors']:
-            result['status'] = 'NATIVE_RAW_WEBARCHIVE_BYTES_PARSED'
         result['inputOriginalStillSHA256'] = sha(original_path.read_bytes())
         assert result['inputOriginalStillSHA256'] == result['carrier']['sha256']
+        if not result['errors']:
+            result['status'] = 'NATIVE_RAW_WEBARCHIVE_BYTES_PARSED'
     except Exception as exc:
         result['errors'].append({'error': repr(exc)})
     path = destination / 'INSPECTION.json'

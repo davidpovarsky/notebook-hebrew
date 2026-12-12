@@ -1,0 +1,46 @@
+{
+  "schema": "P69DecoderSourceRegression.v1",
+  "scope": "source-only simulated fixtures; zero native invocation, no app/import/ACK acceptance",
+  "sourceSHA256": {
+    "old": "9ef55d1ceaa733646fc7cd0767ca190620144f7bf1b9a542d175b2b89f5e269e",
+    "fixed": "2207a45bfa2bee626c61d67e8fa14288202b7018e498302e6c008e49e2abd749"
+  },
+  "allThreeChecksPassed": true,
+  "cases": [
+    {
+      "source": "old",
+      "mutationSimulated": true,
+      "returnCode": 0,
+      "status": "NATIVE_RAW_WEBARCHIVE_BYTES_PARSED",
+      "errors": [
+        {
+          "error": "AssertionError()"
+        }
+      ],
+      "originalReads": 2,
+      "originalBytesUntouched": true
+    },
+    {
+      "source": "fixed",
+      "mutationSimulated": true,
+      "returnCode": 1,
+      "status": "FAILED_OR_INCOMPLETE",
+      "errors": [
+        {
+          "error": "AssertionError()"
+        }
+      ],
+      "originalReads": 2,
+      "originalBytesUntouched": true
+    },
+    {
+      "source": "fixed",
+      "mutationSimulated": false,
+      "returnCode": 0,
+      "status": "NATIVE_RAW_WEBARCHIVE_BYTES_PARSED",
+      "errors": [],
+      "originalReads": 2,
+      "originalBytesUntouched": true
+    }
+  ]
+}
