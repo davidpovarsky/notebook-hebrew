@@ -1,0 +1,46 @@
+--- current472/ENTRY-ENVELOPE.prepared.py
++++ reviewed/ENTRY-ENVELOPE.prepared.py
+@@ -1,4 +1,4 @@
+-"""Current472 exact-leaf entry; same finite identity/resource/namespace/launcher gates as current inventory."""
++"""current0721 read-only entry derived from executed0392; original finite observer and launcher supervision."""
+ import os,sys,json,hashlib,datetime as dt,time,socket,subprocess,types,pathlib,shutil,stat,base64
+ sys.dont_write_bytecode=True
+ BOUND=json.loads("__BOUND_INPUTS_JSON__")
+@@ -8,9 +8,9 @@
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ assert AUTH["rootAllocationConfirmed"] is True and AUTH["rootAdmissionReference"]
+-assert AUTH["authorizedByRoot"] is True and AUTH["authorizeExactCurrent0721Retirement"] is True
+-assert AUTH["authorizeRetirement"] is True and AUTH["authorizeArchive"] is False
+-assert AUTH["rootConfirmsNoCurrent0721Writer"] is True and AUTH["rootConfirmsNoSelectedObjectConsumer"] is True and AUTH["currentConsumerEvidence"]
++assert AUTH["authorizedByRoot"] is True and AUTH["authorizeReadOnlyQualification"] is True
++assert AUTH["authorizeRetirement"] is False and AUTH["authorizeArchive"] is False
++assert AUTH["rootConfirmsNoCurrent0721Writer"] is True and AUTH["currentConsumerEvidence"]
+ assert AUTH["owner"]=="/root/asana_quality_storage" and AUTH["currentPeerEvidence"]
+ assert START<=dt.datetime.fromisoformat(AUTH["startByUTC"])
+ FILES={n:base64.b64decode(v["base64"],validate=True) for n,v in BOUND["files"].items()}
+@@ -19,7 +19,7 @@
+  assert sha(b)==BOUND["files"][n]["sha256"] and len(b)==BOUND["files"][n]["bytes"]
+ P=json.loads(FILES["PLAN.prepared.json"])
+ assert sha(FILES["PLAN.prepared.json"])==AUTH["planSHA256"]
+-assert set(FILES)=={"PLAN.prepared.json","retire_current0721_objects.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
++assert set(FILES)=={"PLAN.prepared.json","inventory_current0721_readonly.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
+ assert P["controllerSHA256"]==P["helperSHA256"]==sha(FILES[P["controllerFile"]])
+ assert sha(FILES["INPUTS.json"])==P["inputsSHA256"] and len(FILES["INPUTS.json"])==P["inputsBytes"]
+ assert sum(map(len,FILES.values()))==BOUND["totalBytes"]<P["newDiskForecastBytes"]
+@@ -27,7 +27,7 @@
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==60 and P["closureReserveSeconds"]==20
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-current0721-object-only-retirement-01"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-current0721-readonly-inventory-01"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+ assert not os.path.lexists(BASE),"current0721 read-control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+@@ -102,5 +102,5 @@
+  p=BASE/n
+  with p.open("x") as f:f.write(json.dumps(value,indent=2)+"\n")
+  os.chown(p,501,20);os.chmod(p,0o644)
+-print(json.dumps({"state":"ENTERED_CURRENT0721_OBJECT_ONLY_RETIREMENT","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
++print(json.dumps({"state":"ENTERED_EF97_READ_ONLY_COMPLETION","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
+ os.execv("/usr/bin/python3",["/usr/bin/python3",str(BASE/"small_phase_launcher.py"),str(BASE/"PLAN.prepared.json"),str(BASE/"ADMISSION.actual.json")])
