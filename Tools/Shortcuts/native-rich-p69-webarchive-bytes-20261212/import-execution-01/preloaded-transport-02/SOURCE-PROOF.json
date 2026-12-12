@@ -1,0 +1,110 @@
+{
+  "schema": "NotebookP69PreloadedImportSourceProof.v1",
+  "sourceOnly": true,
+  "runtimeAuthorized": false,
+  "uploadInvoked": false,
+  "hostInvoked": false,
+  "original": {
+    "commit": "54c01c45f6b91fdd0b5e212c866608239297444d",
+    "directory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-01",
+    "binderSHA256": "bc76a1d212c9959814e1750aa5fc6ad2c4c306a3bd22578395fa069ce41000bd",
+    "supervisorSHA256": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+    "planSHA256": "e4570cd00664cc00933a0c0c38cfa753092f617b9460ba04b7d532f635116f57",
+    "operatorSHA256": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3",
+    "physicalSHA256": "da1dd57f222f40d7ca73b462f46caad6c6853a7a27143c51a5581e2473067ef1"
+  },
+  "failure": {
+    "commit": "19f175e1ecbc60d301aa0b41548f3b3d17b2f579",
+    "directory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-01/actual-observe-01",
+    "payload": {
+      "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-01/actual-observe-01/OBSERVE-DIRECT-SUPERVISOR.dispatched.py",
+      "sha256": "f7357fff252eb860b78890de73bd9b76980da552bef262b5484405ba6a268858",
+      "bytes": 123467
+    },
+    "admissionSHA256": "add3eaa7bd0122e8de2d1e655b6b6ec6eb8e92679f5bdf78305b4fa8f3e02bf6",
+    "boundarySHA256": "52b8d7630351a1c9d8e18730e212fe277d5a21e2f4b53f3265d07acc2d99e225",
+    "actualSHA256": "65dc4cf859105c01ec8cd62ed0b9b775188dc17578d91e78e8cdd08a95a7958a",
+    "originalExpiredGrantNotReused": true,
+    "latencyCauseNotAssigned": true
+  },
+  "files": {
+    "PRELOAD-PLAN.json": {
+      "sha256": "c40ebf3135b11746556aedd813103adbfbb5edbac132cc7334e5aaadecd486e8",
+      "bytes": 2935
+    },
+    "PRELOAD-READER.py": {
+      "sha256": "39c87e993c4497eca4edcd9a486b80de42d5b9d95a7f78a5e51c41dc4ee9394e",
+      "bytes": 2390
+    },
+    "PRELOADED-DISPATCH.js": {
+      "sha256": "051d73a78ca4b41eae5b2679a420cadf57475506ce4de5c312d2e1c8505926b2",
+      "bytes": 18139
+    },
+    "PRELOAD-DISPATCH.diff": {
+      "sha256": "1eaf64487a02997e26aa603bd39806f57a8c4071515a53ae6a1fabf60df745b1",
+      "bytes": 8154
+    }
+  },
+  "static": {
+    "noHostOrPythonExecution": true,
+    "syntheticExpiredSerializationOnly": true,
+    "originalBinderPrefixByteExact": true,
+    "originalActual19fSourceReproduced": true,
+    "onlyADLineReplacement": true,
+    "supervisorActualSourceByteEqualToUnchangedBinder": true,
+    "upload": {
+      "targetRelativePath": "notebook-p69-import-54c-3ffe18bd-f7357fff252eb860b78890de73bd9b76980da552bef262b5484405ba6a268858.expired.py",
+      "overwrite": false,
+      "bytes": 123467,
+      "sha256": "f7357fff252eb860b78890de73bd9b76980da552bef262b5484405ba6a268858",
+      "base64Characters": 164624
+    },
+    "readback": {
+      "rootPythonCodeBytes": 6111,
+      "shellCommandBytes": 6333
+    },
+    "shortDispatch": {
+      "sourceBytes": 123459,
+      "rootPythonCodeBytes": 10021,
+      "shellCommandBytes": 10291
+    },
+    "originalInline": {
+      "sourceBytes": 123459,
+      "rootPythonCodeBytes": 127668,
+      "shellCommandBytes": 127746
+    },
+    "preloadReaderSHA256": "39c87e993c4497eca4edcd9a486b80de42d5b9d95a7f78a5e51c41dc4ee9394e",
+    "wrapperSHA256": "051d73a78ca4b41eae5b2679a420cadf57475506ce4de5c312d2e1c8505926b2",
+    "wrapperBytes": 18139
+  },
+  "noAdditionalSimulationSuite": true,
+  "transport": {
+    "documentedUploadTool": "sentinel_upload_file",
+    "inlineBase64": true,
+    "relativeTaskHashFilename": true,
+    "overwrite": false,
+    "toolResponseFieldsNotInvented": true,
+    "actualReturnedPathRequired": true,
+    "noParentExclusivityClaim": true,
+    "existingUploadBasePathEvidenceOnly": true,
+    "configuredBaseNotProbed": true,
+    "actualMetadataInitiallyNull": true,
+    "noFollowReadbackBeforeFreshAD": true,
+    "shortBootstrapRechecksExactMetadata": true,
+    "singleADLineInMemoryOnly": true,
+    "completeOriginalBindSourceSHARequired": true,
+    "ACTUAL_SOURCEIsFullFreshSupervisor": true
+  },
+  "custody": {
+    "uploadResponse": "Retain the actual original tool response even on error/unknown; do not infer a result shape.",
+    "stageReadback": "Retain exact generated verification source and direct natural successful untruncated provider raw; emitted metadata is the only actual file identity bound.",
+    "import": "Fresh AD only after completed stage verification; retain short bootstrap and full original generated supervisor separately. Add uses the unchanged original binder with the same admission and actual reviewed preview."
+  },
+  "validationLimits": [
+    "No Python syntax/native/host execution was performed.",
+    "Static sample provider and metadata were serialization inputs only, never actual evidence or admission.",
+    "A new upload and readback need Root authority; import needs its separate fresh authority and all unchanged original guards.",
+    "The HTTP/agent upload completion and ownership are not presumed. Unknown upload is reconciled at the exact target without replay.",
+    "Stage bytes occupy existing disk before fresh admission; subsequent original free-space/RAM/peer guards are unchanged. No reclaimed-space or fit credit is claimed."
+  ]
+}

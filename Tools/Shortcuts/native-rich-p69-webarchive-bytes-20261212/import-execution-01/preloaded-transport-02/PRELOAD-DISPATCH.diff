@@ -1,0 +1,57 @@
+--- before/DIRECT-DISPATCH.js
++++ after/PRELOADED-DISPATCH.js
+@@ -92,3 +92,54 @@
+  const seconds=Math.max(1,Math.min(60,Math.floor((Date.parse(ad.absoluteDeadlineUTC)-Date.now())/1000)));
+  return {command,bootstrap,executionSource:source,executionSHA256:digest,executionBytes:bytes,byteCounts:counts,admission:ad,mode,filesSHA256:fixed,provider:{host_id:plan.hostID,link_id:plan.linkID,background:true,timeout:seconds},GCPFilesystemWrites:false,automaticRetry:false,automaticSuccessor:false};
+ }
++
++function p69PreloadInputs(files) {
++ const fixed={"PRELOAD-PLAN.json":"c40ebf3135b11746556aedd813103adbfbb5edbac132cc7334e5aaadecd486e8","PRELOAD-READER.py":"39c87e993c4497eca4edcd9a486b80de42d5b9d95a7f78a5e51c41dc4ee9394e","OBSERVE-DIRECT-SUPERVISOR.dispatched.py":"f7357fff252eb860b78890de73bd9b76980da552bef262b5484405ba6a268858"};
++ for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Exact preload input required "+name);
++ const p=JSON.parse(files["PRELOAD-PLAN.json"]);
++ if(p.sourceOnly!==true||p.actualUploadPath!==null||p.actualStageVerification!==null||p.uploadRuntimeAuthority!==null||p.importRuntimeAuthority!==null)throw Error("Prepared transport only");
++ return p;
++}
++function p69PreloadCommand(source,p) {
++ const command="sudo -n /usr/bin/python3 -c '"+source.replaceAll("'","'\"'\"'")+"'";
++ const counts={rootPythonCodeBytes:utf8Bytes(source).length,shellCommandBytes:utf8Bytes(command).length};
++ if(counts.rootPythonCodeBytes>=p.maximumIndividualArgumentBytes||counts.shellCommandBytes>=p.maximumIndividualArgumentBytes)throw Error("Original argument bound");
++ return {command,executionSource:source,executionSHA256:hash256(source),byteCounts:counts};
++}
++function prepareP69ImportUpload(files) {
++ const p=p69PreloadInputs(files),source=files["OBSERVE-DIRECT-SUPERVISOR.dispatched.py"];
++ if(utf8Bytes(source).length!==p.payloadBytes)throw Error("Exact expired payload bytes");
++ return {tool:"sentinel_upload_file",arguments:{host_id:p.hostID,link_id:p.linkID,target_path:p.targetRelativePath,content_base64:utf8Base64(source),overwrite:false},bytes:p.payloadBytes,sha256:p.payloadSHA256,expiresAtUTC:p.payloadExpiredAtUTC,executesPayload:false,importAdmission:null,automaticRetry:false,GCPFilesystemWrites:false};
++}
++function bindP69PreloadVerification(files,actualUploadPath,uploadReceiptRaw) {
++ const p=p69PreloadInputs(files);
++ if(actualUploadPath!==p.expectedExistingUploadBase+"/"+p.targetRelativePath)throw Error("Actual returned exact upload path required");
++ if(typeof uploadReceiptRaw!=="string"||!uploadReceiptRaw)throw Error("Preserve actual upload/unknown receipt");
++ const cfg={path:actualUploadPath,plan:p,uploadReceiptSHA256:hash256(uploadReceiptRaw),preloadPlanSHA256:hash256(files["PRELOAD-PLAN.json"])};
++ const source=files["PRELOAD-READER.py"]+"\nCFG=json.loads("+JSON.stringify(JSON.stringify(cfg))+")\nraw,item=read_p69_preload(CFG['path'],CFG['plan'])\nprint(json.dumps({'phase':'P69_IMPORT_PRELOAD_VERIFIED','atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'identity':{'pid':os.getpid(),'ppid':os.getppid(),'pgid':os.getpgrp()},'preload':item,'preloadPlanSHA256':CFG['preloadPlanSHA256'],'readerSHA256':CFG['plan']['readerSHA256'],'uploadReceiptSHA256':CFG['uploadReceiptSHA256'],'newChildren':0,'filesystemWrites':False,'payloadExecuted':False,'UICalls':0,'NotesCalls':0},sort_keys=True,separators=(',',':')),flush=True)\n";
++ const out=p69PreloadCommand(source,p);
++ return {...out,provider:{host_id:p.hostID,link_id:p.linkID,background:true,timeout:60},purpose:"INERT_STAGE_READBACK_ONLY",importAdmission:null,automaticRetry:false,GCPFilesystemWrites:false};
++}
++function bindPreloadedP69Import(files,freshAdmission,stageVerificationProviderRaw) {
++ const p=p69PreloadInputs(files);
++ if(typeof stageVerificationProviderRaw!=="string"||utf8Bytes(stageVerificationProviderRaw).length>65536)throw Error("Exact bounded stage provider receipt");
++ const pv=JSON.parse(stageVerificationProviderRaw),job=pv.job;
++ if(pv.ok!==true||!job||typeof job.id!=="string"||job.status!=="succeeded"||job.exit_code!==0||job.error!==null||job.output_truncated!==false||typeof job.output!=="string")throw Error("Stage readback must return naturally");
++ const out=bindP69Import(files,freshAdmission,"observe"),ad=out.admission;
++ if(!Number.isFinite(Date.parse(job.finished_at))||Date.parse(job.finished_at)>Date.parse(ad.createdAtUTC))throw Error("Fresh AD must follow completed stage custody");
++ const rows=job.output.trimEnd().split("\n"),stage=JSON.parse(rows[rows.length-1]);
++ if(stage.phase!=="P69_IMPORT_PRELOAD_VERIFIED"||stage.payloadExecuted!==false||stage.filesystemWrites!==false||stage.newChildren!==0||stage.UICalls!==0||stage.NotesCalls!==0)throw Error("Actual inert stage record required");
++ if(stage.preloadPlanSHA256!==hash256(files["PRELOAD-PLAN.json"])||stage.readerSHA256!==p.readerSHA256||!stage.preload||stage.preload.path!==p.expectedExistingUploadBase+"/"+p.targetRelativePath||stage.preload.sha256!==p.payloadSHA256||stage.preload.bytes!==p.payloadBytes||stage.preload.adLineSHA256!==p.payloadADLineSHA256||stage.preload.parentWalkNoFollow!==true||stage.preload.regularFile!==true||stage.preload.singleLink!==true||stage.preload.expiredPayload!==true)throw Error("Exact preload custody");
++ const meta=stage.preload.identity;
++ for(const key of ["device","inode","mtimeNS","ctimeNS"])if(typeof meta?.[key]!=="string"||!/^\d+$/.test(meta[key]))throw Error("Lossless actual metadata "+key);
++ for(const key of ["mode","uid","gid","nlink","bytes","allocatedBytes"])if(!Number.isSafeInteger(meta?.[key])||meta[key]<0)throw Error("Actual metadata "+key);
++ if(meta.nlink!==1||meta.bytes!==p.payloadBytes||meta.allocatedBytes>p.originalNEWBytes)throw Error("Single exact payload footprint");
++ const oldSource=files["OBSERVE-DIRECT-SUPERVISOR.dispatched.py"],oldLines=oldSource.split("\n"),newLines=out.executionSource.split("\n");
++ const oldAD=oldLines.filter(x=>x.startsWith("AD=json.loads(")),newAD=newLines.filter(x=>x.startsWith("AD=json.loads("));
++ if(oldAD.length!==1||newAD.length!==1||hash256(oldAD[0])!==p.payloadADLineSHA256||utf8Bytes(oldAD[0]).length!==p.payloadADLineBytes)throw Error("Unique old/new AD line required");
++ if(oldSource.replace("\n"+oldAD[0]+"\n","\n"+newAD[0]+"\n")!==out.executionSource)throw Error("Only the AD line may differ from exact54c payload");
++ const cfg={path:stage.preload.path,plan:p,expectedPreload:stage.preload,newADLineBase64:utf8Base64(newAD[0]),expectedExecutionSHA256:out.executionSHA256,expectedExecutionBytes:out.executionBytes,stageProviderSHA256:hash256(stageVerificationProviderRaw)};
++ const source=files["PRELOAD-READER.py"]+"\nimport base64\nCFG=json.loads("+JSON.stringify(JSON.stringify(cfg))+")\nb,item=read_p69_preload(CFG['path'],CFG['plan'])\nassert item==CFG['expectedPreload'],'Preloaded identity differs from actual completed stage'\nlines=b.split(b'\\n');indexes=[i for i,line in enumerate(lines) if line.startswith(b'AD=json.loads(')]\nassert len(indexes)==1\nlines[indexes[0]]=base64.b64decode(CFG['newADLineBase64'],validate=True)\nactual=b'\\n'.join(lines)\nassert len(actual)==CFG['expectedExecutionBytes']<CFG['plan']['maximumSourceBytes'] and hashlib.sha256(actual).hexdigest()==CFG['expectedExecutionSHA256']\nprint(json.dumps({'phase':'P69_PRELOADED_SOURCE_BOUND','atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'preloadSHA256':CFG['plan']['payloadSHA256'],'actualSourceSHA256':CFG['expectedExecutionSHA256'],'stageProviderSHA256':CFG['stageProviderSHA256'],'payloadFileChanged':False},sort_keys=True,separators=(',',':')),flush=True)\nexec(compile(actual,'<Notebook p69 import direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':actual})\n";
++ const short=p69PreloadCommand(source,p);
++ return {...out,command:short.command,bootstrap:short.executionSource,bootstrapSHA256:short.executionSHA256,byteCounts:{sourceBytes:out.executionBytes,...short.byteCounts},originalInlineCommandNotDispatched:true,preloadedPath:stage.preload.path,stageProviderSHA256:hash256(stageVerificationProviderRaw)};
++}
