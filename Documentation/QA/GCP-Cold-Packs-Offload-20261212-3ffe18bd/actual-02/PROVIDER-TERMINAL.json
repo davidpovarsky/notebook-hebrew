@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_ad395d4d8a37",
+    "type": "job_result",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797082295.951862,
+    "started_at": "2026-12-12T13:31:36.021635+00:00",
+    "finished_at": "2026-12-12T13:32:56.555427+00:00",
+    "duration_s": 80.53,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 240,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"DIRECT_PROVIDER_ENTRY\", \"at\": \"2026-12-12T13:31:36.197189+00:00\", \"identity\": {\"pid\": 76428, \"ppid\": 76425, \"pgid\": 76428, \"birth\": [1797082296, 84952]}, \"wholeDeadlineUTC\": \"2026-12-12T13:35:33.000+00:00\", \"ownRAMBytes\": 536870912, \"ownNEWBytes\": 67108864}\n{\"phase\": \"ACTUAL_ADMISSION\", \"at\": \"2026-12-12T13:31:36.345195+00:00\", \"providerIdentity\": {\"pid\": 76428, \"ppid\": 76425, \"pgid\": 76428, \"birth\": [1797082296, 84952]}, \"runRoot\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/gcp-cold-packs-20261212-3ffe18bd-02\", \"admissionSHA256\": \"b88c4c4f3a6489ae11b56541dd1cbc29bf026b2d778e1db7fdd34c1d3bf6f7de\", \"freeBytes\": 7128317952, \"availableRAMBytes\": 7559142440, \"wholeDeadlineUTC\": \"2026-12-12T13:35:33.000+00:00\"}\n{\"phase\": \"DIRECT_PROVIDER_TERMINAL\", \"at\": \"2026-12-12T13:32:56.548780+00:00\", \"status\": \"PASS\", \"physical\": {\"at\": \"2026-12-12T13:32:56.546580+00:00\", \"outcome\": \"FULL_RECORDED_CHILD_RETURN_PENDING_PROVIDER\", \"providerIdentity\": {\"pid\": 76428, \"ppid\": 76425, \"pgid\": 76428, \"birth\": [1797082296, 84952]}, \"providerNaturalTerminalRequired\": true, \"workerNaturalExit\": 0, \"independentPhysicalNaturalExit\": 0, \"macPhysicalSHA256\": \"f91d41dd421b7ef746b3d8fd0d3f779932ab274aeb4139cfd2e4d859b9f030ce\", \"independentAndWorkerObservations\": [{\"at\": \"2026-12-12T13:32:55.788210+00:00\", \"remainingOwnedRows\": []}, {\"at\": \"2026-12-12T13:32:56.546546+00:00\", \"remainingOwnedRows\": []}], \"withinOriginalWholeDeadline\": true, \"elapsedSeconds\": 80.368851083, \"error\": null, \"sourceDeleted\": false, \"GCPWrites\": false, \"automaticRetry\": false, \"automaticSuccessor\": false}, \"physicalSHA256\": \"6cd37287e46e715f910b59338affe8d6f0afa5b7ae7fc90f0eaf6e2dfef417b8\", \"runRoot\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/gcp-cold-packs-20261212-3ffe18bd-02\", \"workerResultPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/gcp-cold-packs-20261212-3ffe18bd-02/work/RESULT.json\"}"
+  }
+}
