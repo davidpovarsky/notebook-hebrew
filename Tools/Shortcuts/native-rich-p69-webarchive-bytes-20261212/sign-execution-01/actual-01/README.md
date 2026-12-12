@@ -1,0 +1,11 @@
+# Actual p69 carrier signing — one invocation, complete return
+
+The exact reviewed source `1425926bca07ef7caf74d7bb3cc3073ad2aa3126` ran once under `ROOT-GCP-P69-SIGN-1425-3ffe18bd`. Job `job_db696cee15a3` naturally succeeded with exit 0 at **2026-12-12 18:13:12.661625 UTC**. The original sign command returned 0; both independent and outer process observations were empty twice, before the unchanged 18:14:04.389 UTC deadline. No retry or successor was dispatched.
+
+The signed carrier is **26,383 bytes**, SHA256 `c1435752259ccf2f7e5c55601ef8a75d0c0a70d99e4e5af6ddc601226df20003`. The complete binary is preserved losslessly in `SIGNED.base64.json`. Manifest 1.4 binds the exact source790aba7e, compiled unsigned3f2dd582 (32,357 bytes), compiler174bd/a30, name and 41 actions. The signed header is AEA1; this is the original **AEA1_HEADER_PASS** tier. No native import, signature decryption, Shortcut run, rich-body fidelity or Notebook acceptance is claimed.
+
+The source, unsigned and compiler before/after files are byte-identical. The completed compile predecessor RESULT19bea/FULLf105/providerb8a6 is preserved verbatim. The execution worker read back from the exact output directory matches the dispatched SHA `4a6b9884f0a08177db3fa1af119ef778ed359d8fc75021fccaa41783da54389b`. The root-bootstrap file in this packet is dispatched-source custody; the provider's original output records the actual new parent identity. All 21 native text/base64 files are retained without reconstructing their nanosecond integers.
+
+The new exclusive sign parent and outputs stayed within the declared 2 MiB combined new-allocation cap; own observed peak RSS was 42,479,616 bytes under 0.25 GiB. The physical receipt records 196,608 allocated bytes before its own final write. Its final allocation guard passed; no retained bytes are claimed freed. The signer PID/PG1784534 and independent observer PID/PG1784653 returned, and the original provider ended naturally. All execution scopes are now 0.
+
+This was GCP-only. Mac1, Mac2, Notes, the existing uncertain p69 canonical journal, all private notes and the frozen1102 release stayed untouched. The earlier501e oversized-argument candidate remains undispatched source history; only corrected1425 ran.
