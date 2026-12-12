@@ -1,0 +1,79 @@
+--- 41a80b3/observe_sidebar.py
++++ candidate/observe_sidebar.py
+@@ -820,7 +820,7 @@
+ 
+ 
+ def wheel_child(path):
+-    """One owned, already-authorized native wheel event; no AX reader here."""
++    """One PID-bound mouse-move prelude and the original wheel; still an experiment."""
+     request = json.loads(Path(path).read_text())
+     pid = request["pid"]
+     assert type(pid) is int and pid > 1
+@@ -833,6 +833,14 @@
+         _fields_ = [("x", ctypes.c_double), ("y", ctypes.c_double)]
+     cg = ctypes.CDLL("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")
+     cf = ctypes.CDLL("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")
++    cg.CGPreflightPostEventAccess.argtypes = []
++    cg.CGPreflightPostEventAccess.restype = ctypes.c_bool
++    cg.CGEventCreate.argtypes = [ctypes.c_void_p]
++    cg.CGEventCreate.restype = ctypes.c_void_p
++    cg.CGEventGetLocation.argtypes = [ctypes.c_void_p]
++    cg.CGEventGetLocation.restype = CGPoint
++    cg.CGEventCreateMouseEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint32, CGPoint, ctypes.c_uint32]
++    cg.CGEventCreateMouseEvent.restype = ctypes.c_void_p
+     cg.CGEventCreateScrollWheelEvent2.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32,
+                                                 ctypes.c_int32, ctypes.c_int32, ctypes.c_int32]
+     cg.CGEventCreateScrollWheelEvent2.restype = ctypes.c_void_p
+@@ -842,17 +850,46 @@
+     cg.CGEventPostToPid.restype = None
+     cf.CFRelease.argtypes = [ctypes.c_void_p]
+     cf.CFRelease.restype = None
+-    event = cg.CGEventCreateScrollWheelEvent2(None, 1, 1, amount, 0, 0)
+-    assert event, "Native wheel allocation failed"
++
++    def cursor_position():
++        sample = cg.CGEventCreate(None)
++        assert sample, "Native cursor sample allocation failed"
++        try:
++            location = cg.CGEventGetLocation(sample)
++            assert math.isfinite(location.x) and math.isfinite(location.y)
++            return {"x": location.x, "y": location.y}
++        finally:
++            cf.CFRelease(sample)
++
++    receipt = {"status": "REFUSED_OR_PARTIAL_DISPATCH", "pid": pid, "amount": amount,
++               "point": point, "returnedPosts": [], "acceptanceClaim": False,
++               "source": "Public PID-bound mouse-move prelude plus original native wheel"}
++    move = event = None
+     try:
++        assert cg.CGPreflightPostEventAccess(), "Posting permission absent; no permission request"
++        receipt["cursorBefore"] = cursor_position()
++        move = cg.CGEventCreateMouseEvent(None, 5, CGPoint(point["x"], point["y"]), 0)
++        event = cg.CGEventCreateScrollWheelEvent2(None, 1, 1, amount, 0, 0)
++        assert move and event, "Native mouse-move or wheel allocation failed"
+         cg.CGEventSetLocation(event, CGPoint(point["x"], point["y"]))
+         assert birth(process_identity(pid)) == request["processBirth"]
++        cg.CGEventPostToPid(pid, move)
++        receipt["returnedPosts"].append("mouseMoved")
++        receipt["cursorAfterPrelude"] = cursor_position()
++        assert receipt["cursorBefore"] == receipt["cursorAfterPrelude"], "Cursor changed; wheel refused"
++        assert birth(process_identity(pid)) == request["processBirth"]
+         cg.CGEventPostToPid(pid, event)
++        receipt["returnedPosts"].append("wheel")
++        receipt["cursorAfterWheel"] = cursor_position()
++        assert receipt["cursorBefore"] == receipt["cursorAfterWheel"], "Cursor changed during wheel"
++        assert birth(process_identity(pid)) == request["processBirth"]
++        receipt["status"] = "DISPATCHED_NOT_YET_OBSERVED"
+     finally:
+-        cf.CFRelease(event)
+-    assert birth(process_identity(pid)) == request["processBirth"]
+-    print(json.dumps({"status": "DISPATCHED_NOT_YET_OBSERVED", "pid": pid,
+-                      "amount": amount, "point": point, "source": "Public CoreGraphics native wheel event"}))
++        if event:
++            cf.CFRelease(event)
++        if move:
++            cf.CFRelease(move)
++        print(json.dumps(receipt), flush=True)
+     return 0
+ 
+ 
