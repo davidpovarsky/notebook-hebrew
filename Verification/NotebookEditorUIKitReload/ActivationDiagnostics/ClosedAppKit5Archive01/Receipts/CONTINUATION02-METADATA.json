@@ -1,0 +1,81 @@
+{
+  "status": "VERIFIED_ENCRYPTED_OBJECTS_AND_FRESH_BYTE_RESTORE",
+  "archiveObjects": [
+    {
+      "kind": "products",
+      "source": "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-closed-appkit5-out-01/APPKIT5-2A3-OUT.zip",
+      "remote": "dev_archive_crypt:evidence/Notebook/AppKit5-2a3-5d1c1ec6-20261212/APPKIT5-2A3-OUT.zip",
+      "restored": "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-closed-appkit5-out-01/FreshArchiveRestore/APPKIT5-2A3-OUT.zip",
+      "bytes": 188025817,
+      "sha256": "b283ffbe0c9dcb0fc29fd8288af5b22be83f5e12cf8bebe091cf77044da38977",
+      "put": {
+        "status": "ORIGINAL_PUT_TIMED_OUT",
+        "resultSHA256": "81273769827058b58468302e867c116ddcf84cbc0653fc8910d8a33887505cb9",
+        "physicalSHA256": "3dbaf2fa17baa4af8b77ff62c26b3bffdc4531bffa4ad5792f4596fe1773b941",
+        "originalPutSuccessClaim": false
+      },
+      "get": {
+        "schema": 1,
+        "at": "2026-12-12T01:27:39.139413+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:evidence/Notebook/AppKit5-2a3-5d1c1ec6-20261212/APPKIT5-2A3-OUT.zip",
+        "destination": "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-closed-appkit5-out-01/FreshArchiveRestore/APPKIT5-2A3-OUT.zip",
+        "bytes": 188025817,
+        "sha256": "b283ffbe0c9dcb0fc29fd8288af5b22be83f5e12cf8bebe091cf77044da38977"
+      },
+      "freshRestoreByteIdentical": true,
+      "remoteCompletionReconciledByFreshGET": true
+    },
+    {
+      "kind": "rootmetadata",
+      "source": "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-closed-appkit5-out-01/OUT-ROOT-RESTORE-METADATA.json",
+      "remote": "dev_archive_crypt:evidence/Notebook/AppKit5-2a3-5d1c1ec6-20261212/OUT-ROOT-RESTORE-METADATA.json",
+      "restored": "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-closed-appkit5-out-01/FreshArchiveRestore/OUT-ROOT-RESTORE-METADATA.json",
+      "bytes": 2462727,
+      "sha256": "1764caa8ad44406b0958930e100a08136f74529b57e53127c44d97e0eb695944",
+      "put": {
+        "schema": 1,
+        "at": "2026-12-12T01:35:42.224228+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-closed-appkit5-out-01/OUT-ROOT-RESTORE-METADATA.json",
+        "remote": "dev_archive_crypt:evidence/Notebook/AppKit5-2a3-5d1c1ec6-20261212/OUT-ROOT-RESTORE-METADATA.json",
+        "bytes": 2462727,
+        "sha256": "1764caa8ad44406b0958930e100a08136f74529b57e53127c44d97e0eb695944",
+        "local_deleted": false
+      },
+      "get": {
+        "schema": 1,
+        "at": "2026-12-12T01:35:45.834410+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:evidence/Notebook/AppKit5-2a3-5d1c1ec6-20261212/OUT-ROOT-RESTORE-METADATA.json",
+        "destination": "/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-closed-appkit5-out-01/FreshArchiveRestore/OUT-ROOT-RESTORE-METADATA.json",
+        "bytes": 2462727,
+        "sha256": "1764caa8ad44406b0958930e100a08136f74529b57e53127c44d97e0eb695944"
+      },
+      "freshRestoreByteIdentical": true
+    }
+  ],
+  "originalWholeArchiveDeadlineEpoch": 1797038949.955592,
+  "productsRemoteCompletionReconciledByFreshGET": true,
+  "originalProductsPutSuccessClaim": false,
+  "nativeCases": 0,
+  "sourceOrProductsDeleted": false,
+  "wholeArchiveDeadlineEpoch": 1797039929.322814,
+  "preservedAppKitContract": {
+    "sourceFiles": 420,
+    "retainedDerivedEntries": 7340,
+    "rawFiles": 27,
+    "leaseEvidenceUnchanged": true
+  },
+  "collectorSHA256": "aa8fdf782bff43f51951d39bf5d23b57435e36639f21739e6c2e84109dcf0995",
+  "sourceMetadataSHA256": "a7d1e8486afe6b16cdd5bdb3f32510f279f5f3391f42d9e4b55973f3403e8020",
+  "normalLocksReleased": true,
+  "finishedAt": "2026-12-12T01:35:46.776378+00:00",
+  "nextPhaseAllocation": 0,
+  "ownRAMGiB": 0.5,
+  "ownFutureNEWGiB": 0.3125,
+  "freeBytesAfter": 6733606912
+}

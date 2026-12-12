@@ -1,0 +1,15 @@
+{
+  "status": "FAILED_NO_AUTOMATIC_RETRY",
+  "archiveObjects": [],
+  "nativeCases": 0,
+  "sourceOrProductsDeleted": false,
+  "wholeArchiveDeadlineEpoch": 1797038949.955592,
+  "error": "TimeoutExpired(['/usr/bin/python3', '/Users/m1/.local/bin/archive-object.py', 'put', '--category', 'evidence', '--subpath', 'Notebook/AppKit5-2a3-5d1c1ec6-20261212', '--source', '/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-closed-appkit5-out-01/APPKIT5-2A3-OUT.zip'], 54.997119292)",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f3e3983b521d454b9cabb11346e22f40/script.py\", line 108, in <module>\n    owned(['/usr/bin/python3',str(HELPER),'put','--category','evidence','--subpath',REMOTE[len('evidence/'):],'--source',str(source)],'put-'+kind,55)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f3e3983b521d454b9cabb11346e22f40/script.py\", line 35, in owned\n    rc,c=m.run_owned(cmd,ROOT,env,timeout=min(limit,remaining),phase=phase);assert rc==0,(phase,rc)\n  File \"/Users/m1/builds/notebook-torah-final-010da439/native-workspace14-b0f404c/run_workspace14.py\", line 253, in run_owned\n    raise failure\n  File \"/Users/m1/builds/notebook-torah-final-010da439/native-workspace14-b0f404c/run_workspace14.py\", line 201, in run_owned\n    child.wait(timeout=max(0.001, timeout - (time.monotonic() - started)))\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1189, in wait\n    return self._wait(timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1909, in _wait\n    raise TimeoutExpired(self.args, timeout)\nsubprocess.TimeoutExpired: Command '['/usr/bin/python3', '/Users/m1/.local/bin/archive-object.py', 'put', '--category', 'evidence', '--subpath', 'Notebook/AppKit5-2a3-5d1c1ec6-20261212', '--source', '/Users/m1/builds/notebook-editor-checkpoint-5d1c1ec6/archive-closed-appkit5-out-01/APPKIT5-2A3-OUT.zip']' timed out after 54.997119292 seconds\n",
+  "normalLocksReleased": true,
+  "finishedAt": "2026-12-12T01:21:47.448249+00:00",
+  "nextPhaseAllocation": 0,
+  "ownRAMGiB": 0.5,
+  "ownFutureNEWGiB": 0.3125,
+  "freeBytesAfter": 7027261440
+}

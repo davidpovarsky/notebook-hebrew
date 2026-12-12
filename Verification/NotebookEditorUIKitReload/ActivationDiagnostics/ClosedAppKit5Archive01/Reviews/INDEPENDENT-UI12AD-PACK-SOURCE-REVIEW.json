@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "task": "/root/ui_upstream_recovery",
+  "status": "SOURCE_CLEAR_FOR_ORIGINAL_PACK_PHASE_WITH_CURRENT_PEER_BINDING",
+  "scope": "Bounded source review of exact original AppKit5 out archive binding. No Mac operation, test, archive upload/download, restoration or deletion by reviewer.",
+  "candidateSHA256": "53bb69c762588d708ad8f83daf79d32c5faa9040e1a4144a0a9a98cc30441fac",
+  "diffSHA256": "252e3e80c0dda49f7a619a0e14009c0ada06a438168d5a63d661add2336ae211",
+  "bindingSHA256": "338dd5daf9ed030c02a6e5781e9403123fc6ccd963caf6c9b9caf1c15dd6ad7e",
+  "independentIdentityProof": {
+    "candidateSHA256": "53bb69c762588d708ad8f83daf79d32c5faa9040e1a4144a0a9a98cc30441fac",
+    "reconstructedOriginalSHA256": "57692464dda8a180a78d7cefa1fd641d9842996891b4d8004e19594028bd23e2",
+    "collectorSHA256": "aa8fdf782bff43f51951d39bf5d23b57435e36639f21739e6c2e84109dcf0995",
+    "collectorByteExact": true,
+    "originalFunctionsByteExact": {
+      "sha": true,
+      "write": true,
+      "md": true
+    },
+    "addedFunctions": [
+      "current_paths",
+      "lease_snapshot",
+      "verify_raw",
+      "verify_rows"
+    ],
+    "ownedArchiveCalls": [
+      "m.run_owned(['/usr/bin/python3',str(HELPER),'status'],ROOT,env,timeout=45,phase='archive-status')",
+      "m.run_owned(['/usr/bin/python3',str(collector),str(PRODUCTS),str(EV/'OUT-SOURCE-METADATA.json')],ROOT,env,timeout=60,phase='source-out-metadata')",
+      "m.run_owned(['/usr/bin/ditto','-c','-k','--sequesterRsrc','--keepParent',str(PRODUCTS),str(out)],ROOT,env,timeout=60,phase='pack-products')"
+    ]
+  },
+  "findings": [
+    "Reverse application of all five exact supplied delta hunks reconstructs original producer20 PACK-CONTROL bytes57692464. The existing collector literal remains byte-identical aa8f; original sha/write/md functions are byte-identical. Original archive helper349dde and child custody modulecc0d remain hash-pinned.",
+    "Binding changes select only the original closed AppKit fadb/out and exact source2a3 manifest420. Original accepted native5/result/physical/raw/storage-plan/Package.resolved/workspace-state plus completed prior three-cache retirement/remaining manifest are hash-pinned.",
+    "All7340 retained regular/symlink members are verified and their current complete membership set compared before and after packing. Exactly6123 out members/674568023 file bytes are selected; remaining1217 derived members and accepted raw remain preserved. The collector separately captures the entire out directory graph including root metadata.",
+    "Three original normal AppKit locks are acquired nonblocking under exact ordinary ownership. Canonical out path/uid, current process holders/open files, genuine source and raw preservation are checked. No foreign lock is released, no product/source path is deleted, and an existing attempt directory is refused.",
+    "Absent managed lease remains genuinely absent; no lease is created. If present, the real lease must be regular/nonsymlink, finished and byte-unchanged across the pack interval. The original AppKit source manifest is used rather than manufacturing a Git checkout or managed lease.",
+    "Original45s archive status,60s full metadata collector and60s ditto child calls are unchanged. Original55/115 remaining-room checks,180 first-pack threshold,600 whole-archive deadline provenance, exact child custody and0 next-phase allocation are retained. No continuous RSS enforcement is falsely claimed.",
+    "First-pack NEW1.125GiB/RAM.5 and original OSdisk4/RAM2.5/ordinary.5 are retained. Fresh uncompressed logical/member metadata upper bound is checked; later projected scratch is reported, not silently admitted from assumed compression.",
+    "PACKED_ORIGINAL_PRODUCTS_NOT_YET_UPLOADED is correctly distinct from archive durability, fresh restore/signature verification, physical return or permission to retire original out. Those later original phases remain mandatory before any deletion or disk-return credit."
+  ],
+  "currentPeerBinding": {
+    "recordedCandidatePeer": "P2 original PDF01 controller82402/app82423 at01:01:16 charged1GiB RAM/.125GiB NEW pending return.",
+    "newerAuthenticOwnerEvidence": "P2 inbox83ee482c8a454e4d8ea48d43b6bcda09 at01:08:35 reports PDF01 FULL7b18e426f0bcb66dc47cc7716d7a393e7670b92d64c861463e3dddd2a8d8e548 at01:03:51.112716, inputs0; separate metadata job918d72ffae59 .25GiB RAM/16MiB NEW was then dispatched.",
+    "requiredAtActualEntry": "Consume authentic current P2/root/Inspector entry or FULL and update only the existing peer binding; never retain the old returned PDF01 as an asserted live phase or drop a genuinely newer phase. Reviewer has performed no Mac capacity observation.",
+    "notNewResourceApproval": true
+  },
+  "remainingConcreteSourceBlockers": [],
+  "reviewerTests": 0,
+  "reviewerMacActions": 0,
+  "limits": [
+    "Source clearance is not an actual fit/entry/pack result.",
+    "Hash-pinned receipts, complete current membership, absent/finished lease, all original guards and ordinary owner physical closure must pass in the real operation.",
+    "No archive service retry, alternative account or metadata relaxation is authorized by this review."
+  ],
+  "reviewedAtUTC": "2026-12-12T01:16:16.476537+00:00"
+}

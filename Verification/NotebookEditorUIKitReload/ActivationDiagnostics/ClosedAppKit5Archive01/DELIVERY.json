@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "status": "ARCHIVE_FRESH_RESTORE_AND_OWNED_RETIREMENT_COMPLETE",
+  "acceptedComponent": {
+    "source": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+    "originalNativePassed": 5,
+    "originalNativeFailed": 0,
+    "originalNativeSkipped": 0,
+    "originalNativeResultSHA256": "9d7903b397c4d6898fc8344f69042c1ba2cb41b5fc033d1beab85bd603c7289e",
+    "originalFullSHA256": "c6f65447b6fe8ddc740c50f4cfd80a8e73ddde8f64824220852c892c185abf68"
+  },
+  "closedOut": {
+    "path": "/Users/m1/caches/managed/derived/fadb149066d08aeb65eafe33/out",
+    "logicalBytes": 674568023,
+    "fullFilesystemEntries": 6271,
+    "allEntriesMatchedAfterFreshRestore": true,
+    "verifiedFields": [
+      "bytes",
+      "sha256",
+      "mode",
+      "uid",
+      "gid",
+      "flags",
+      "acl",
+      "xattrs",
+      "symlinkTarget"
+    ],
+    "originalAndRestoredTestBundleCodesignVerified": true
+  },
+  "durableObjects": [
+    {
+      "remote": "dev_archive_crypt:evidence/Notebook/AppKit5-2a3-5d1c1ec6-20261212/APPKIT5-2A3-OUT.zip",
+      "bytes": 188025817,
+      "sha256": "b283ffbe0c9dcb0fc29fd8288af5b22be83f5e12cf8bebe091cf77044da38977",
+      "freshGetReconcilesRemoteBytes": true,
+      "originalPutStatus": "TIMED_OUT",
+      "originalPutSuccessClaim": false
+    },
+    {
+      "remote": "dev_archive_crypt:evidence/Notebook/AppKit5-2a3-5d1c1ec6-20261212/OUT-ROOT-RESTORE-METADATA.json",
+      "bytes": 2462727,
+      "sha256": "1764caa8ad44406b0958930e100a08136f74529b57e53127c44d97e0eb695944",
+      "putAndFreshGetVerified": true
+    }
+  ],
+  "lifecycles": [
+    {
+      "name": "original600",
+      "deadlineUTC": "2026-12-12T01:29:09.955592+00:00",
+      "outcome": "PACK_PASS_PUT_TIMEOUT_THEN_AUTHENTIC_FRESH_GET",
+      "deadlineExtended": false
+    },
+    {
+      "name": "continuation02",
+      "deadlineUTC": "2026-12-12T01:45:29.322814+00:00",
+      "outcome": "METADATA_PUT_GET_PASS_RESTORE_NOT_ENTERED_140_SECOND_RESERVE_NOT_AVAILABLE_AFTER_INTERRUPTION",
+      "deadlineExtended": false
+    },
+    {
+      "name": "restoreOnly03",
+      "admittedUTC": "2026-12-12T01:46:14.943871+00:00",
+      "deadlineUTC": "2026-12-12T01:56:14.943738+00:00",
+      "outcome": "FULL_FILESYSTEM_AND_SIGNATURE_RESTORE_PASS",
+      "originalEntryReserveSeconds": 140,
+      "zipOrMetadataTransferRepeated": false
+    },
+    {
+      "name": "ownedRetirement",
+      "admittedUTC": "2026-12-12T01:47:58.748684+00:00",
+      "wholeSeconds": 120,
+      "outcome": "EXACT_OWNED_OUT_AND_VERIFIED_LOCAL_SCRATCH_RETIRED"
+    }
+  ],
+  "preservation": {
+    "sourceFiles": 420,
+    "acceptedRawFiles": 27,
+    "outsideOutEntries": 1217,
+    "fourRepositoriesAndCheckoutsRetained": true,
+    "leaseGenuinelyAbsentAndUnchanged": true,
+    "allCurrentAndHistoricalUIKitProductsRetainedLocally": true,
+    "sourceFilesDeleted": false,
+    "rawEvidenceDeleted": false,
+    "compiledOutAndItsProductsRetired": true,
+    "legacyPhysicalFlagClarifiedWithoutRawRewrite": true
+  },
+  "observedCapacity": {
+    "beforeRetirementBytes": 6011293696,
+    "immediateAfterBytes": 7778717696,
+    "observedDeltaBytes": 1767424000,
+    "deltaIncludesFreshRestoreAndLocalArchiveScratch": true,
+    "exclusiveNetGainClaim": false,
+    "physicalFreeBytes": 7777013760,
+    "originalUIKitFreshRequirementBytes": 8053063680,
+    "observedGapBytes": 276049920,
+    "futureAdmissionClaim": false
+  },
+  "raw": {
+    "files": 83,
+    "bytes": 9941513,
+    "archiveBytes": 975495,
+    "archiveSHA256": "a6b5c0cebf345021971c4c34c617a0ecd4942a8adfaa782f0b973da27d07da24",
+    "manifestSHA256": "353266634c519b1f83acd124c52f59111008c328e57cc86cc57350022df44229",
+    "freshRestoreExact": true,
+    "captureAndReaderFullSHA256": "cb10b5c3c509dbad573d3c1a21645bebb1b9b85c3cd077f1870a4670698a1e41"
+  },
+  "current": {
+    "macAllocation": 0,
+    "newNativeTestsExecuted": 0,
+    "nativeAcceptanceChanged": false,
+    "uikitSource": "d2ee3e5d2551456a9737f31f5397073d60a223e8",
+    "uikitBFT": "PASS",
+    "uikitNative4": "NOT_RUN",
+    "earlierDiagnosticNative": "1_PASS_3_FAIL_PRESERVED",
+    "integrationTarget": null
+  },
+  "recordedAt": "2026-12-12T01:58:36.392136+00:00",
+  "evidenceIndex": {
+    "PACK": {
+      "rawPath": "archive-closed-appkit5-out-01/PACKAGING.json",
+      "sha256": "08797486bdb5b752fd2f00a38b819d55429f3414c0d81709521f1210bc3df21a",
+      "bytes": 754
+    },
+    "PACK-FULL": {
+      "rawPath": "archive-closed-appkit5-out-01/PACK-PHYSICAL-CLOSURE.json",
+      "sha256": "5e5ff04fa7ff98501c20ebf98cce6d77693613e8e975267d1e0458bc207a77b3",
+      "bytes": 1117
+    },
+    "ORIGINAL-PUT-TIMED-OUT": {
+      "rawPath": "archive-closed-appkit5-out-01/OFFLOAD-AND-FRESH-RESTORE.json",
+      "sha256": "81273769827058b58468302e867c116ddcf84cbc0653fc8910d8a33887505cb9",
+      "bytes": 2344
+    },
+    "ORIGINAL-PUT-FULL": {
+      "rawPath": "archive-closed-appkit5-out-01/TRANSFER-PHYSICAL-CLOSURE.json",
+      "sha256": "3dbaf2fa17baa4af8b77ff62c26b3bffdc4531bffa4ad5792f4596fe1773b941",
+      "bytes": 1077
+    },
+    "FRESH-ZIP-GET": {
+      "rawPath": "archive-closed-appkit5-out-01/get-reconciliation-01/OFFLOAD-AND-FRESH-RESTORE.json",
+      "sha256": "b6727c2a900092fbfb51abd11034ed8bcda4204901cd27d5519ecb174e6a495a",
+      "bytes": 2197
+    },
+    "FRESH-ZIP-GET-FULL": {
+      "rawPath": "archive-closed-appkit5-out-01/get-reconciliation-01/PHYSICAL-CLOSURE.json",
+      "sha256": "5409d1547b271292f4117d633938d53ad590b21fe1f27a5a4e75f79fd371c1b0",
+      "bytes": 1109
+    },
+    "CONTINUATION02-METADATA": {
+      "rawPath": "archive-closed-appkit5-out-01/continuation-02/OFFLOAD-AND-FRESH-RESTORE.json",
+      "sha256": "0f9d961cedb0f9ceee3366310edd3bc12836d971aafed7b7bb5b47cc177f56f0",
+      "bytes": 4116
+    },
+    "CONTINUATION02-FULL": {
+      "rawPath": "archive-closed-appkit5-out-01/continuation-02/TRANSFER-PHYSICAL-CLOSURE.json",
+      "sha256": "ef6a8fd9853fc00cf529d305284ab5ac42798b3527e709f25f8687d36ec1cd5c",
+      "bytes": 794
+    },
+    "FULL-FILESYSTEM-RESTORE": {
+      "rawPath": "archive-closed-appkit5-out-01/restore-only-03/FILESYSTEM-FRESH-RESTORE.json",
+      "sha256": "cd4032b315a8b2d56f536b09dc24bb0fac5c5ed0b0034e8c6d975200211e6681",
+      "bytes": 1314
+    },
+    "FULL-FILESYSTEM-RESTORE-FULL": {
+      "rawPath": "archive-closed-appkit5-out-01/restore-only-03/RESTORE-PHYSICAL-CLOSURE.json",
+      "sha256": "8d6ac37a2103ac9a50acddd65112fbc59e04f77b0a93e9b55d5d4c25e8cecf0e",
+      "bytes": 1140
+    },
+    "OWNED-RETIREMENT": {
+      "rawPath": "retire-archived-appkit5-out-01/RETIREMENT-RESULT.json",
+      "sha256": "99ab158b804b6ed13aac64bd117204aab20926f498fd82ccbf754e7c232cbf97",
+      "bytes": 1812
+    },
+    "OWNED-RETIREMENT-FULL": {
+      "rawPath": "retire-archived-appkit5-out-01/PHYSICAL-CLOSURE.json",
+      "sha256": "948928e60c24db8a22b662449248633df0c26195877d988dde5474b2d166b93c",
+      "bytes": 1118
+    },
+    "PHYSICAL-FIELD-CLARIFICATION": {
+      "rawPath": "retire-archived-appkit5-out-01/PHYSICAL-FIELD-CLARIFICATION.json",
+      "sha256": "4c533def3dc3a15d10eb759fbdb05da65b31a27990e6bb21808406476cd0e875",
+      "bytes": 1269
+    }
+  }
+}
