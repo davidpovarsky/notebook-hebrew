@@ -1,0 +1,275 @@
+{
+  "actualRefusalCommit": "8a876c845927874225afb8eafc495df013258f0b",
+  "allExistingWorkerHelperBodiesByteExact": [
+    "acquire_locks",
+    "file",
+    "identity",
+    "inventory",
+    "meta",
+    "no_current_use",
+    "no_handles_path",
+    "ordinary",
+    "pin_check",
+    "require_time",
+    "resources",
+    "retained",
+    "run",
+    "semantic",
+    "snapshot",
+    "storage",
+    "successful",
+    "write"
+  ],
+  "baseCommit": "4f95eba0d67cc5a19823dbf686f28a0a530c8912",
+  "boundedFdRelativeNoFollowTraversal": true,
+  "diagnosisLimits": {
+    "entries": 100000,
+    "linkRecords": 128,
+    "maximumDirectoryDepth": 64,
+    "maximumReadlinkBytes": 4096,
+    "outputBytes": 262144
+  },
+  "diagnosticNoTargetContentReadsOrResolve": true,
+  "existingSequencerHelpersByteExact": [
+    "budget",
+    "invoke",
+    "left",
+    "persist",
+    "sshargv"
+  ],
+  "files": {
+    "ADMISSION.prepared.json": {
+      "bytes": 1493,
+      "sha256": "0658d83faec0d5d76286dd4dc8c79b2bb236c2015173fddbcd86c1cb0f48d40a"
+    },
+    "ENTRY-ENVELOPE.prepared.py": {
+      "bytes": 8269,
+      "sha256": "b5f1fa9f940f94d35b3efdea3abc04a67ee9b449a57a8d3f9e445c0bb859fdb6"
+    },
+    "EXACT-SERIALIZED-CAP.diff": {
+      "bytes": 857,
+      "sha256": "7167a59d8b85c0e9958446bc642422e58585e8c91cf353d1f01ca6560dc7c00a"
+    },
+    "INPUTS.json": {
+      "bytes": 1310,
+      "sha256": "28c5df0d2c98fcec40bf15cb502355c3428dee377fb73f787fa4dff458a7c66c"
+    },
+    "PHYSICAL.prepared.py": {
+      "bytes": 10964,
+      "sha256": "ee84ed7bee1906f7c9911162cad135111c6624fc886a7505e4eb19a728bf0076"
+    },
+    "PLAN.prepared.json": {
+      "bytes": 15517,
+      "sha256": "bc6f816b4b9d9fa8dd3dbfd5660f40bf6fd42615a9991e506e08f40212913be2"
+    },
+    "READONLY-DIAGNOSIS.diff": {
+      "bytes": 48266,
+      "sha256": "22920412a6c1b007ebcbbb04100daa9e86f48182c1da198409eaf33d713c15e3"
+    },
+    "READONLY-DIAGNOSIS.inverse.diff": {
+      "bytes": 48266,
+      "sha256": "0336e41e11c5eabf3013e3b0884c5bedb49abe420945fd5230ec625822abac55"
+    },
+    "RUN-DEVICE-LINK-DIAGNOSIS.prepared.py": {
+      "bytes": 12709,
+      "sha256": "90b2cb9ef902e2160f2eef706b511851bc3626118aa6b403f24b18928ec5b1d4"
+    },
+    "SAME-PHASE-METADATA-CUSTODY.diff": {
+      "bytes": 9002,
+      "sha256": "dfd8c379ced1d0f29f863a4dd3afa2c9d17bebec1a44bb11d5f4b537ec9f5e4e"
+    },
+    "diagnose_completed_device_links.py": {
+      "bytes": 21582,
+      "sha256": "b7a1fd41876c915ef7dd9dc81ac12fe93066f0bdb0fa6ec4d3037e1341888e7f"
+    },
+    "finite_observer.py": {
+      "bytes": 8311,
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+    },
+    "small_phase_launcher.py": {
+      "bytes": 2028,
+      "sha256": "5d0c0e480c1645118b7a44b13e30d71984aeddd46976d8aa07c5aebe2ccb1d41"
+    }
+  },
+  "launcherObserverByteExact": true,
+  "literalFields": {
+    "ENTRY-ENVELOPE.prepared.py": {
+      "AUTH": [
+        "authenticatedReturnedScopes",
+        "authorizeArchive",
+        "authorizeExactCompletedDeviceDiagnosis",
+        "authorizeRetirement",
+        "authorizedByRoot",
+        "currentConsumerEvidence",
+        "currentPeerEvidence",
+        "hardDeadlineUTC",
+        "joinedProducerPIDs",
+        "knownForeignScopes",
+        "owner",
+        "peerAdditionalBudgetBytes",
+        "peerAdditionalRAMBytes",
+        "planSHA256",
+        "rootAdmissionReference",
+        "rootAllocationConfirmed",
+        "rootConfirmsNoCurrent0721Writer",
+        "rootConfirmsNoLaterDeviceConsumer",
+        "sourceSHA",
+        "startByUTC"
+      ],
+      "P": [
+        "closureReserveSeconds",
+        "controllerFile",
+        "controllerSHA256",
+        "currentPins",
+        "helperSHA256",
+        "hostname",
+        "immutableReceipts",
+        "inputsBytes",
+        "inputsSHA256",
+        "launcherSHA256",
+        "newDiskForecastBytes",
+        "observerSHA256",
+        "operatingMarginBytes",
+        "operatingRAMBytes",
+        "ownRAMForecastBytes",
+        "owner",
+        "phase",
+        "root",
+        "scratch",
+        "sourcePath",
+        "sourceSHA",
+        "wallSeconds"
+      ]
+    },
+    "PHYSICAL.prepared.py": {
+      "A": [
+        "absoluteDeadlineUTC",
+        "authorizeExactCompletedDeviceDiagnosis",
+        "authorizeRetirement",
+        "planSHA256"
+      ],
+      "ACTUAL": [
+        "launcherChildPGID",
+        "launcherChildPID",
+        "physicalTemplateSHA256",
+        "providerNaturalTerminal",
+        "resultSHA256",
+        "workerResultRaw"
+      ],
+      "P": [
+        "closureSHA256",
+        "devicePath",
+        "diagnosisLimits",
+        "finishedLease",
+        "immutableReceipts",
+        "locks",
+        "newDiskForecastBytes",
+        "ownRAMForecastBytes",
+        "owner",
+        "passSHA256",
+        "physicalSHA256",
+        "udid"
+      ]
+    },
+    "RUN-DEVICE-LINK-DIAGNOSIS.prepared.py": {
+      "A": [
+        "authorizeExactCompletedDeviceDiagnosis",
+        "authorizeRetirement",
+        "authorizedByRoot",
+        "gcpPeerAdditionalBudgetBytes",
+        "hardDeadlineUTC",
+        "owner",
+        "planSHA256",
+        "rootAdmissionReference",
+        "startByUTC"
+      ],
+      "P": [
+        "controllerFile",
+        "diagnosisLimits",
+        "entrySHA256",
+        "owner",
+        "physicalReceiptPath",
+        "physicalSHA256",
+        "priorRetirement"
+      ]
+    },
+    "diagnose_completed_device_links.py": {
+      "A": [
+        "absoluteDeadlineUTC",
+        "authorizeExactCompletedDeviceDiagnosis",
+        "authorizeRetirement",
+        "authorizedByRoot",
+        "currentPeerEvidence",
+        "joinedProducerPIDs",
+        "peerAdditionalBudgetBytes",
+        "peerAdditionalRAMBytes",
+        "planSHA256",
+        "rootConfirmsNoCurrent0721Writer"
+      ],
+      "P": [
+        "closureReserveSeconds",
+        "closureSHA256",
+        "currentPins",
+        "descriptor",
+        "deviceLogPath",
+        "devicePath",
+        "diagnosisLimits",
+        "evidenceRoot",
+        "finishedLease",
+        "immutableReceipts",
+        "locks",
+        "nativeReceipts",
+        "newDiskForecastBytes",
+        "operatingMarginBytes",
+        "operatingRAMBytes",
+        "originalEvidence",
+        "ownRAMForecastBytes",
+        "owner",
+        "passSHA256",
+        "priorRetirement",
+        "productManifest",
+        "productRoots",
+        "protectedExactFiles",
+        "protectedTopRoots",
+        "sourceManifestPath",
+        "sourceManifestSHA256",
+        "sourcePath",
+        "toolSource",
+        "udid"
+      ]
+    },
+    "small_phase_launcher.py": {
+      "admission": [
+        "absoluteDeadlineUTC",
+        "planSHA256",
+        "rootAllocationConfirmed"
+      ],
+      "plan": [
+        "controllerFile",
+        "controllerSHA256",
+        "observerSHA256"
+      ]
+    }
+  },
+  "mainNoRetainedSnapshotPinRehashCalls": true,
+  "metadataCustodyIndependentFromProcessClosure": true,
+  "newFunctionOnly": "diagnose_device_links",
+  "noDeleteIntentOrCommand": true,
+  "noMacCallTestOrMutation": true,
+  "partialMetadataExplicit": true,
+  "priorActualPredicatesEvaluated": true,
+  "priorFullSHA256": "050965654daaf5dace4bfc1e006d0b1b93b57072568b5e6b3d3a02f8f35ac28a",
+  "priorProviderSHA256": "8763f1ab5bbbdcfd1ce5513156ad7f4ef6f95af76a0e1bafcfac1ccf3735c8f5",
+  "priorResultSHA256": "1d0a94daf458c178bf52fccb1096afeb565d083e81cf659fb317f7548bc27900",
+  "samePhaseExactMetadataMirrorRequired": true,
+  "schema": "NotebookExactDeviceLinkDiagnosisSourceProof.v1",
+  "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+  "unchangedBounds": {
+    "GCPMetadataBytes": 16777216,
+    "NEWBytes": 134217728,
+    "RAMBytes": 536870912,
+    "active": 90,
+    "closure": 30,
+    "whole": 120
+  }
+}
