@@ -1,0 +1,48 @@
+--- a/archive_execution.verify_source.py
++++ b/MATERIALIZE.scan.py
+@@ -1,14 +1,31 @@
+-def verify_source(deadline):
+-    assert digest(Path(plan["sourceManifestPath"]), deadline) == plan["sourceManifestSHA256"]
+-    m = json.loads(Path(plan["sourceManifestPath"]).read_text())
+-    assert m["sourceSHA"] == plan["sourceSHA"] and len(m["files"]) == 710
+-    bad = []
+-    for item in m["files"]:
+-        bounded_timeout(deadline, 1)
+-        p = src / item["path"]
+-        s = p.lstat()
+-        if not stat.S_ISREG(s.st_mode) or s.st_size != item["bytes"] or stat.S_IMODE(s.st_mode) != int(item["mode"][-3:], 8) or digest(p, deadline) != item["sha256"]:
+-            bad.append(item["path"])
+-    assert not bad, "Candidate source inputs changed: %r" % bad
+-    return {"manifestSHA256":plan["sourceManifestSHA256"],"files":710,"mismatches":bad,
+-            "sourceSHA":plan["sourceSHA"],"sourceMirrorHasGitIdentity":False}
++def scan():
++ rows=[]
++ for item in manifest["files"]:
++  alive();row={"path":item["path"],"expected":{k:item[k] for k in ("bytes","sha256","gitBlob","mode")},"status":"UNKNOWN"}
++  rows.append(row);pfd=None;fd=None
++  try:
++   try:pfd,leaf=parent_fd(item["path"])
++   except FileNotFoundError:row.update(status="MISSING_PARENT",repairEligible=False);continue
++   except OSError as exc:row.update(status="PARENT_CONFLICT",error=type(exc).__name__,errno=exc.errno,repairEligible=False);continue
++   try:s=os.stat(leaf,dir_fd=pfd,follow_symlinks=False)
++   except FileNotFoundError:row.update(status="MISSING",repairEligible=True);continue
++   row["identity"]=ident(s)
++   if stat.S_ISLNK(s.st_mode):row.update(status="SYMLINK_CONFLICT",repairEligible=False);continue
++   if not stat.S_ISREG(s.st_mode):row.update(status="TYPE_CONFLICT",repairEligible=False);continue
++   fd=os.open(leaf,os.O_RDONLY|os.O_NOFOLLOW,dir_fd=pfd);assert same(s,os.fstat(fd)),"Leaf changed before read"
++   h=hashlib.sha256();g=hashlib.sha1(("blob %d\0"%s.st_size).encode());n=0
++   while True:
++    alive();b=os.read(fd,1024*1024)
++    if not b:break
++    h.update(b);g.update(b);n+=len(b)
++   assert same(s,os.fstat(fd)) and same(s,os.stat(leaf,dir_fd=pfd,follow_symlinks=False)) and n==s.st_size,"Leaf changed during read"
++   row.update(actualSHA256=h.hexdigest(),actualGitBlob=g.hexdigest())
++   checks={"bytes":n==item["bytes"],"mode":stat.S_IMODE(s.st_mode)==int(item["mode"][-3:],8),"sha256":h.hexdigest()==item["sha256"],"gitBlob":g.hexdigest()==item["gitBlob"]}
++   row.update(status="MATCH" if all(checks.values()) else "EXISTING_MISMATCH",checks=checks,repairEligible=False)
++  except (OSError,AssertionError) as exc:
++   row.update(status="READ_OR_IDENTITY_CONFLICT",error=type(exc).__name__+": "+str(exc)[:300],repairEligible=False)
++  finally:
++   if fd is not None:os.close(fd)
++   if pfd is not None:os.close(pfd)
++ assert len(rows)==710
++ return {"complete":True,"files":710,"rows":rows,"missingPaths":[x["path"] for x in rows if x["status"]=="MISSING"],"missingParentPaths":[x["path"] for x in rows if x["status"]=="MISSING_PARENT"],"conflicts":[x["path"] for x in rows if x["status"] not in ("MATCH","MISSING")],"allMatch":all(x["status"]=="MATCH" for x in rows)}
