@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "status": "FAILED",
+  "nativeStatus": "NOT_RUN",
+  "phase": "submit-build",
+  "startedAt": "2026-12-12T15:08:06.673279+00:00",
+  "sourceSHA": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/native15/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-native15-3cf412b02909-48989512349-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.35557212500003743,
+      "sha256": "c4611bd2435e914379fc823b13a0f2927e07af7f62e52f968a846c13db1c7692",
+      "pid": 9337,
+      "processGroup": 9337,
+      "error": null
+    }
+  ],
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "20c975966cb31063fdb9d24eaa10dd9d48192b9a506a813e44b38d4c9df78943",
+    "outcome": "FAILED",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.native15.s3cf412b02909-48989512349-1-build",
+      "pid": null,
+      "lastExitCode": 1
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-12T15:09:19.628871+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-12T15:09:20.840255+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.native15.s3cf412b02909-48989512349-1-build",
+        "absent": true,
+        "at": "2026-12-12T15:09:20.867042+00:00"
+      }
+    ]
+  },
+  "error": "AssertionError({'receipt': 'BUILD-RESULT.json', 'sha256': '20c975966cb31063fdb9d24eaa10dd9d48192b9a506a813e44b38d4c9df78943', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.native15.s3cf412b02909-48989512349-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-12T15:09:19.628871+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-12T15:09:20.840255+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.native15.s3cf412b02909-48989512349-1-build', 'absent': True, 'at': '2026-12-12T15:09:20.867042+00:00'}]})",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/native15/coordinator.py\", line 289, in run\n    launch_phase(root, \"build\", 1260, result)  # One natural resolve240, original build900, return reserve120.\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/native15/coordinator.py\", line 273, in launch_phase\n    assert actual[\"outcome\"] == expected and state[\"lastExitCode\"] == 0, result[phase]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'receipt': 'BUILD-RESULT.json', 'sha256': '20c975966cb31063fdb9d24eaa10dd9d48192b9a506a813e44b38d4c9df78943', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.native15.s3cf412b02909-48989512349-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-12T15:09:19.628871+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-12T15:09:20.840255+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.native15.s3cf412b02909-48989512349-1-build', 'absent': True, 'at': '2026-12-12T15:09:20.867042+00:00'}]}\n",
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.native15.s3cf412b02909-48989512349-1-build",
+      "absent": true,
+      "at": "2026-12-12T15:09:20.948066+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-12T15:09:20.986388+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-12T15:09:22.052911+00:00",
+      "matched": []
+    }
+  ],
+  "endedAt": "2026-12-12T15:09:22.052958+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}
