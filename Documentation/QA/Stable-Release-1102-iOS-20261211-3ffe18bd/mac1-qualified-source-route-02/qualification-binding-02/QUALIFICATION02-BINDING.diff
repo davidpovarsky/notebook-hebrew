@@ -1,0 +1,187 @@
+--- original/ADMISSION.callback-bft.example.json
++++ qualification02/ADMISSION.callback-bft.example.json
+@@ -10,8 +10,8 @@
+   "peerAdditionalBudgetBytes": 3758096384,
+   "peerAdditionalRAMBytes": 2147483648,
+   "phase": "callback-bft",
+-  "planSHA256": "f4d35a2d48f295eab90f1963698dc237f913cbc62d964f08141f374133624161",
+-  "preparedPlanSHA256": "b3e102d393556d6b60acc18a8ee865e9a2c2fc72fd0f1c6d9c69625a561e9e56",
++  "planSHA256": "cb8d0bdbf391831314565cbef02d33535e8c2fb527957421cd315e8ef0573d0d",
++  "preparedPlanSHA256": "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+--- original/ADMISSION.callback-native.example.json
++++ qualification02/ADMISSION.callback-native.example.json
+@@ -15,8 +15,8 @@
+   "peerAdditionalBudgetBytes": 3758096384,
+   "peerAdditionalRAMBytes": 2147483648,
+   "phase": "callback-native",
+-  "planSHA256": "5bd2b26d6c56570d1f5a81a6824578827bcce648b6baa3621aa602c9f033b5c1",
+-  "preparedPlanSHA256": "b3e102d393556d6b60acc18a8ee865e9a2c2fc72fd0f1c6d9c69625a561e9e56",
++  "planSHA256": "3172f2e836a2168a50cfd4c430044e49a2c69a0244e0989d872bcf15f3583af2",
++  "preparedPlanSHA256": "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootNativeGranted": false,
+--- original/PLAN.callback-bft.execution.json
++++ qualification02/PLAN.callback-bft.execution.json
+@@ -1,16 +1,16 @@
+ {
+   "closureReserveSeconds": 45,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "80faae3bdab31b2275627916a4851efd7db3e02d2b489045e1c60a5d1b4f4678",
++  "controllerSHA256": "f052e0cf372c2e1aaa33cd5afc5379a151feb4012b90789ad337663e328a7b66",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-01",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02",
+   "newDiskEstimateBytes": 1073741824,
+   "observerSHA256": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
+   "operatingMarginBytes": 1073741824,
+   "ownRAMForecastBytes": 536870912,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-bft",
+-  "preparedPlanSHA256": "b3e102d393556d6b60acc18a8ee865e9a2c2fc72fd0f1c6d9c69625a561e9e56",
++  "preparedPlanSHA256": "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238",
+   "qualificationOnly": true,
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+--- original/PLAN.callback-native.execution.json
++++ qualification02/PLAN.callback-native.execution.json
+@@ -1,16 +1,16 @@
+ {
+   "closureReserveSeconds": 60,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "80faae3bdab31b2275627916a4851efd7db3e02d2b489045e1c60a5d1b4f4678",
++  "controllerSHA256": "f052e0cf372c2e1aaa33cd5afc5379a151feb4012b90789ad337663e328a7b66",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-01",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02",
+   "newDiskEstimateBytes": 2147483648,
+   "observerSHA256": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
+   "operatingMarginBytes": 1073741824,
+   "ownRAMForecastBytes": 3221225472,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-native",
+-  "preparedPlanSHA256": "b3e102d393556d6b60acc18a8ee865e9a2c2fc72fd0f1c6d9c69625a561e9e56",
++  "preparedPlanSHA256": "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238",
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_BOUND_TO_EXISTING_MAC1_INPUTS_NOT_ADMITTED_NOT_RUN",
+--- original/PLAN.callbacks.prepared.json
++++ qualification02/PLAN.callbacks.prepared.json
+@@ -69,14 +69,14 @@
+       "-jobs",
+       "2",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01/result.xcresult",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02/result.xcresult",
+       "-showBuildTimingSummary",
+       "build-for-testing"
+     ],
+     "commandLimitSeconds": 180,
+-    "compiledProductsReusedFrom": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01",
++    "compiledProductsReusedFrom": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02",
+     "diskOperatingMarginBytes": 1073741824,
+-    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-01",
++    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02",
+     "newDiskForecastBytes": 1073741824,
+     "phase": "callback-bft",
+     "products": "actual managed-plan derived path / Build/Products; fresh scoped xctestrun containing actual NotebookKitTests target",
+@@ -166,17 +166,17 @@
+       "-jobs",
+       "2",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01/result.xcresult",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02/result.xcresult",
+       "-showBuildTimingSummary",
+       "build-for-testing"
+     ],
+-    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01",
++    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02",
+     "qualification": "Original compiler exit0 is reused only after exact failed artifact RESULT, actual physical closure, source/pin/cache and log bindings; no compilation/cache copy/device action in this continuation.",
+     "receiptSHA256": {
+-      "BUILD-RESULT.json": null,
+-      "BUILD.log": null,
+-      "PHYSICAL-CLOSURE.json": null,
+-      "RESULT.json": null
++      "BUILD-RESULT.json": "ea272be89aee89fea2183df315bf14a4bc27adedb74690ce0dfc6c45239432c4",
++      "PHYSICAL-CLOSURE.json": "07b464b96245bf3af418aa284b1f564183e8bb78941b526e62830c33b0c987ca",
++      "RESULT.json": "b0f5583fa9ea222c6c359a533f1dabc892969efa719245eedeaea5d82df2eb1b",
++      "build.log": "0a2a6e601350afe315e5d9e325ac6795cbb5f00166a1e204c206d8a5920ce5ab"
+     },
+     "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+   },
+@@ -233,14 +233,14 @@
+       "-maximum-test-execution-time-allowance",
+       "300",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-01/result.xcresult",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/result.xcresult",
+       "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+       "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence",
+       "test-without-building"
+     ],
+     "commandLimitSeconds": 1080,
+     "defaultTestTimeoutSeconds": 240,
+-    "deviceName": "Notebook-1102-Callbacks-iPhone-Mac1-source03-3ffe18bd-01",
++    "deviceName": "Notebook-1102-Callbacks-iPhone-Mac1-source03-3ffe18bd-02",
+     "devicePolicy": "One fresh uniquely named owned device; no borrowed/erased device, data retained after shutdown. Existing same-name device or uncertain creation requires reconciliation, no replay.",
+     "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+     "diskOperatingMarginBytes": 1073741824,
+@@ -251,7 +251,7 @@
+       "The original four app UI cases",
+       "TestFlight release"
+     ],
+-    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-01",
++    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02",
+     "maximumTestTimeoutSeconds": 300,
+     "newDiskForecastBytes": 2147483648,
+     "phase": "callback-native",
+@@ -346,7 +346,7 @@
+   "state": "PREPARED_BOUND_TO_EXISTING_MAC1_INPUTS_NOT_ADMITTED_NOT_RUN",
+   "staticNotebookKitDependency": {
+     "descriptorValue": "__TESTROOT__/Debug-iphonesimulator/NotebookKit",
+-    "proofPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01/STATIC-LINK-READONLY.json",
++    "proofPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02/STATIC-LINK-READONLY.json",
+     "proofSHA256": null,
+     "scope": "Only an actual new1102 non-UI NotebookKitTests target with newly proved direct NotebookKit.o linkage may qualify. Old600606/2f90 evidence is not an admission. The shipping dynamic declaration and original xctestrun bytes remain unchanged.",
+     "shippingPackageLibraryType": "dynamic unchanged",
+--- original/callback_launcher.prepared.py
++++ qualification02/callback_launcher.prepared.py
+@@ -3,12 +3,12 @@
+ mode="ROOT_FILL_CALLBACK_MODE"
+ admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"
+ assert mode in ("bft","native")
+-stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-callback-mac1-01/callback-qualification")
++stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-callback-qualification-mac1-02/callback-qualification")
+ source=stage/"callback_recovery.py"
+ plan_path=stage/("PLAN.callback-"+mode+".execution.json")
+-expected_plans={"bft":"f4d35a2d48f295eab90f1963698dc237f913cbc62d964f08141f374133624161","native":"5bd2b26d6c56570d1f5a81a6824578827bcce648b6baa3621aa602c9f033b5c1"}
++expected_plans={"bft":"cb8d0bdbf391831314565cbef02d33535e8c2fb527957421cd315e8ef0573d0d","native":"3172f2e836a2168a50cfd4c430044e49a2c69a0244e0989d872bcf15f3583af2"}
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-assert hashlib.sha256(source.read_bytes()).hexdigest()=="80faae3bdab31b2275627916a4851efd7db3e02d2b489045e1c60a5d1b4f4678"
++assert hashlib.sha256(source.read_bytes()).hexdigest()=="f052e0cf372c2e1aaa33cd5afc5379a151feb4012b90789ad337663e328a7b66"
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
+ plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
+ assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
+--- original/callback_recovery.py
++++ qualification02/callback_recovery.py
+@@ -7,7 +7,7 @@
+ mode = sys.argv[1]
+ stage = Path(__file__).parent
+ prepared_path = stage / "PLAN.callbacks.prepared.json"
+-prepared_sha = "b3e102d393556d6b60acc18a8ee865e9a2c2fc72fd0f1c6d9c69625a561e9e56"
++prepared_sha = "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238"
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert sha(prepared_path) == prepared_sha
+ prepared = json.loads(prepared_path.read_text())
+@@ -467,7 +467,7 @@
+         assert not prior_result["sourceMismatchesAfter"] and not prior_result["appProductMismatchesAfter"]
+         assert prior_closure["physicalClosureConfirmed"] is True and prior_closure["sourceSHA"] == prepared["sourceSHA"]
+         assert build["exitCode"] == 0 and build["stopReason"] is None and build["command"] == reuse["buildCommand"]
+-        assert sha(built / "BUILD.log") == build["logSHA256"]
++        assert sha(built / "build.log") == build["logSHA256"]
+         result.update(compilationReusedFrom=str(built), compilerRanThisPhase=False, priorBuildResultSHA256=reuse["receiptSHA256"]["BUILD-RESULT.json"])
+         write("COMPLETED-COMPILATION-REUSED.json", reuse)
+         result["build"] = {k: v for k, v in build.items() if k != "samples"}
