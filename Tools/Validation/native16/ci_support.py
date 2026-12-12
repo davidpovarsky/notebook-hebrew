@@ -1,0 +1,241 @@
+"""Small CI binding for the original close11 build/list/test drivers."""
+from pathlib import Path
+import datetime, hashlib, json, os, re, signal, subprocess, time
+
+SOURCE_SHA = "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036"
+MANIFEST_SHA = "b566491bca542fa51ad3ed2927922f757aa9e3eb98dc5b4924c828e72f910a8f"
+BRANCH = "refs/heads/fix/notebook-native16-ci-20261212-5d1c1ec6"
+DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+GIB = 1024 ** 3
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def save(root, name, value):
+    target = Path(root) / name
+    temporary = target.with_name(target.name + ".writing-" + str(os.getpid()))
+    temporary.write_text(json.dumps(value, indent=2) + "\n")
+    os.replace(temporary, target)
+
+def context(root):
+    root = Path(root).resolve(strict=True)
+    value = json.loads((root / "CI-CONTEXT.json").read_text())
+    assert value["evidenceDirectory"] == str(root)
+    assert root.stat().st_uid == os.getuid() == value["uid"]
+    assert value["sourceSHA"] == SOURCE_SHA and value["githubRef"] == BRANCH
+    assert value["developerDir"] == DEVELOPER
+    assert root.parent == Path(value["runnerTemp"])
+    return value
+
+def checked_output(command, timeout=20):
+    return subprocess.check_output(command, text=True, timeout=timeout)
+
+def process_rows():
+    text = checked_output(["/bin/ps", "-axo", "pid=,ppid=,pgid=,uid=,lstart=,command="], timeout=8)
+    rows = []
+    for line in text.splitlines():
+        fields = line.strip().split(None, 9)
+        if len(fields) == 10:
+            rows.append({"pid": int(fields[0]), "ppid": int(fields[1]),
+                         "pgid": int(fields[2]), "uid": int(fields[3]),
+                         "lstart": " ".join(fields[4:9]), "command": fields[9]})
+    return rows
+
+def same_process(left, right):
+    # lstart binds a process lifetime; retain command as evidence because exec can change it.
+    return all(left.get(k) == right.get(k) for k in ("pid", "pgid", "uid", "lstart"))
+
+def process_identity(pid):
+    rows = [r for r in process_rows() if r["pid"] == pid]
+    assert len(rows) == 1, ("Started process identity unavailable", pid)
+    return rows[0]
+
+def group_members(pgid):
+    return [r for r in process_rows() if r["pgid"] == pgid]
+
+def qualified_group(rows, witnesses):
+    return not rows or any(same_process(row, witness) for row in rows for witness in witnesses)
+
+def verify_ci(root):
+    c = context(root)
+    source = Path(c["source"])
+    manifest_path = source / "Tools/Validation/native16/manifest.json"
+    assert sha(manifest_path) == MANIFEST_SHA
+    manifest = json.loads(manifest_path.read_text())
+    assert manifest["sourceSHA"] == SOURCE_SHA
+    assert manifest["sourceFileCount"] == len(manifest["files"]) == 424
+    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 16
+    assert checked_output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip() == c["ciCommit"]
+    for name, expected in c["controlFiles"].items():
+        assert sha(source / name) == expected, ("CI control changed", name)
+    changed = checked_output(["/usr/bin/git", "-C", str(source), "diff", "--name-only",
+                              SOURCE_SHA, "HEAD", "--", *manifest["sourceRoots"]]).splitlines()
+    assert not changed, ("CI commit changed product or tests", changed)
+    for row in manifest["files"]:
+        path = source / row["path"]
+        assert path.is_file() and not path.is_symlink(), row["path"]
+        assert sha(path) == row["sha256"], row["path"]
+        assert (path.stat().st_mode & 0o777) == int(row["mode"], 8), row["path"]
+    return manifest
+
+def capacity(root, allocation):
+    pressure = checked_output(["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"])
+    assert pressure.strip() == "1", ("Memory pressure", pressure)
+    vm = checked_output(["/usr/bin/vm_stat"])
+    page = int(re.search(r"page size of (\d+) bytes", vm).group(1))
+    pages = {m.group(1): int(m.group(2))
+             for m in re.finditer(r"(?m)^([^:]+):\s+(\d+)\.", vm)}
+    available = page * sum(pages[k] for k in ("Pages free", "Pages inactive", "Pages speculative"))
+    required_ram = 2 * GIB + 2 * GIB
+    fs = os.statvfs("/System/Volumes/Data")
+    free = fs.f_bavail * fs.f_frsize
+    required_disk = sum(allocation[k] for k in (
+        "ownIncrementalBytes", "ownTransientBytes", "freshDependencyFetchBytes",
+        "peerRemainingBytes", "operatingSystemMarginBytes", "ordinaryMarginBytes"))
+    fact = {"at": now(), "availableRAMBytes": available, "RAMRequiredBytes": required_ram,
+            "freeBytes": free, "diskRequiredBytes": required_disk, "pressure": 1,
+            "hostKind": "standard unique GitHub-hosted VM", "sharedMacScope": False}
+    assert available >= required_ram, fact
+    assert free > required_disk, fact
+    return fact
+
+def journal(root, row):
+    data = (json.dumps(row, separators=(",", ":")) + "\n").encode()
+    fd = os.open(str(Path(root) / "OWNED-CHILDREN.jsonl"), os.O_CREAT | os.O_WRONLY | os.O_APPEND, 0o600)
+    try:
+        assert os.write(fd, data) == len(data)
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+def terminate_group(child, witnesses):
+    # One TERM10/KILL10 interval. Reused numeric IDs cannot authorize a signal.
+    previous = {q: signal.getsignal(q) for q in (signal.SIGINT, signal.SIGTERM)}
+    for q in previous:
+        signal.signal(q, signal.SIG_IGN)
+    try:
+        for sig in (signal.SIGTERM, signal.SIGKILL):
+            rows = group_members(child.pid)
+            if not rows:
+                child.wait(timeout=10)
+                return
+            direct = child.returncode is None and any(
+                r["pid"] == child.pid and r["ppid"] == os.getpid() and r["uid"] == os.getuid()
+                for r in rows)
+            assert direct or qualified_group(rows, witnesses), ("Unqualified live group", rows)
+            witnesses = rows
+            try:
+                os.killpg(child.pid, sig)
+            except ProcessLookupError:
+                child.wait(timeout=10)
+                return
+            deadline = time.monotonic() + 10
+            while time.monotonic() < deadline:
+                current = group_members(child.pid)
+                if not current:
+                    child.wait(timeout=max(0.1, deadline-time.monotonic()))
+                    return
+                assert qualified_group(current, witnesses), ("Private group identity changed", current)
+                witnesses = current
+                child.poll()
+                time.sleep(0.1)
+        raise RuntimeError("Owned private group did not return: " + str(child.pid))
+    finally:
+        for q, handler in previous.items():
+            signal.signal(q, handler)
+
+def run_owned(root, source, command, name, timeout, result, process_file):
+    log = Path(root) / name
+    started = time.monotonic()
+    child = None
+    failure = None
+    row = None
+    witnesses = []
+    try:
+        with log.open("wb") as output:
+            child = subprocess.Popen(command, cwd=source, stdout=output,
+                                     stderr=subprocess.STDOUT, start_new_session=True)
+            started_at = now()
+            row = {"kind": "started", "pid": child.pid, "pgid": child.pid,
+                   "privateSession": True, "phase": result["phase"],
+                   "command": command, "startedAt": started_at,
+                   "scopeID": result["phase"] + ":" + str(child.pid) + ":" + started_at,
+                   "parentPID": os.getpid(), "leaderIdentity": None, "identityQualified": False}
+            leader = process_identity(child.pid)
+            assert leader["pgid"] == child.pid and leader["uid"] == os.getuid()
+            assert leader["ppid"] == os.getpid()
+            row["leaderIdentity"] = leader
+            row["identityQualified"] = True
+            witnesses = group_members(child.pid)
+            assert qualified_group(witnesses, [leader])
+            # Print first as well: a receipt-write failure must not hide a live child.
+            print("NATIVE16_CHILD_STARTED " + json.dumps(row), flush=True)
+            journal(root, row)
+            save(root, process_file, row)
+            rc = child.wait(timeout=timeout)
+    except BaseException as error:
+        failure = failure or repr(error)
+        if child is not None:
+            # Covers cancellation and receipt failures after the successful spawn.
+            terminate_group(child, witnesses)
+        raise
+    finally:
+        if child is not None:
+            remaining = group_members(child.pid)
+            known = remaining if qualified_group(remaining, witnesses) else []
+            exited = dict(row or {
+                "pid": child.pid, "pgid": child.pid, "privateSession": True,
+                "phase": result["phase"], "command": command,
+                "scopeID": "unqualified:" + str(child.pid),
+                "identityQualified": False, "leaderIdentity": None})
+            exited.update(kind="exited", returnCode=child.poll(),
+                          reaped=child.returncode is not None, error=failure, at=now(),
+                          remainingGroupIdentities=known,
+                          unqualifiedRemainingGroup=remaining if remaining and not known else [])
+            journal(root, exited)
+            result.setdefault("commands", []).append({
+                "command": command, "log": name, "exitCode": child.returncode,
+                "seconds": time.monotonic() - started, "sha256": sha(log),
+                "pid": child.pid, "processGroup": child.pid, "error": failure})
+    return rc, log.read_text(errors="replace")
+
+def worker_entry(root, phase):
+    if os.getpgrp() != os.getpid():
+        os.setsid()
+    assert os.getpgrp() == os.getpid()
+    c = context(root)
+    save(root, phase.upper() + "-WORKER.json",
+         {"phase": phase, "pid": os.getpid(), "pgid": os.getpgrp(),
+          "uid": os.getuid(), "host": os.uname().nodename, "startedAt": now(),
+          "leaderIdentity": process_identity(os.getpid()),
+          "sourceSHA": SOURCE_SHA, "ciCommit": c["ciCommit"]})
+    def stopped(signum, frame):
+        raise InterruptedError("Owned CI phase interrupted by signal " + str(signum))
+    signal.signal(signal.SIGINT, stopped)
+    signal.signal(signal.SIGTERM, stopped)
+    return c
+
+def verify_dependencies(root, source, plan):
+    pins = json.loads((Path(source) / "Packages/NotebookKit/Package.resolved").read_text())["pins"]
+    dependencies = []
+    for directory in sorted((Path(plan["derived"]) / "checkouts").iterdir()):
+        if not directory.is_dir():
+            continue
+        revision = checked_output(["/usr/bin/git", "-C", str(directory), "rev-parse", "HEAD"]).strip()
+        status = checked_output(["/usr/bin/git", "-C", str(directory), "status", "--porcelain"])
+        dependencies.append({"name": directory.name, "revision": revision, "status": status})
+    assert len(dependencies) == len(pins) == 4
+    assert {item["revision"] for item in dependencies} == {pin["state"]["revision"] for pin in pins}
+    assert all(not item["status"] for item in dependencies)
+    return dependencies
+
+def growth(root, limit):
+    text = checked_output(["/usr/bin/du", "-sk", str(root)], timeout=30)
+    allocated = int(text.split()[0]) * 1024
+    fact = {"at": now(), "allocatedOwnedBytes": allocated, "allowedOwnedBytes": limit,
+            "peakGrowthMeasured": False, "includesFreshDependencyCache": True}
+    assert allocated <= limit, fact
+    return fact
