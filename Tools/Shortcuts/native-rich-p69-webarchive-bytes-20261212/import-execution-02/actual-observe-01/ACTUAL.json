@@ -1,0 +1,134 @@
+{
+  "schema": "NotebookP69Import02Actual.v1",
+  "status": "REFUSED_BEFORE_OPERATOR_KNOWN_SCOPE_RETURNED",
+  "sourcePublication": "0ba54ebff68dda0ec3604549c2d120cd57769d9e",
+  "sourceDirectory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02",
+  "authority": "ROOT-MAC1-P69-IMPORT02-0BA5-3ffe18bd",
+  "authorityConsumed": true,
+  "dispatchCount": 1,
+  "jobID": "job_7f66d8df6689",
+  "hostID": "host_4b47bdb65d00e49d",
+  "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+  "admissionSHA256": "0f9d743f5370c03e137e0f2d2b941a844ef1bdcc8537239d9825ebc31ffe461e",
+  "executedSourceSHA256": "4c09d6fa9126db98994232e461ab0b51a2d6d4ad6663f22bb24dc8d41ff2f176",
+  "executedSourceBytes": 123597,
+  "bootstrapSHA256": "dd51df3df8e0c899f02052e7ce52435fb1e8dae35490c5f8e3d3d0e392ff4985",
+  "commandSHA256": "b489148f13acc3f64900b12d9d944a1d853e29e86a742184f9d2af8523d7ff96",
+  "provider": {
+    "file": "PROVIDER-TERMINAL.raw.json",
+    "sha256": "adf799f396d1afcdb6a8d73afd528e7b354d006600e4ba2461d05fe956f24669",
+    "status": "succeeded",
+    "exitCode": 0,
+    "finishedAtUTC": "2026-12-12T20:59:11.739904+00:00",
+    "error": null,
+    "outputTruncated": false
+  },
+  "result": {
+    "file": "TRANSPORT-PERSISTENCE.from-stdout.raw.json",
+    "sha256": "dd0b166c3fda4709de82f41d5d36059ef6257d45077daea59d9c8d2d7ee7b16e",
+    "outcome": "FAILED_OR_UNKNOWN",
+    "error": "AssertionError: {'unexpectedProducerRows': [{'pid': 47523, 'pgid': 47523, 'comm': 'xcodebuild'}, {'pid': 48201, 'pgid': 29830, 'comm': 'xcodebuild'}, {'pid': 48210, 'pgid': 48210, 'comm': '(clang)'}, {'pid': 48218, 'pgid': 48218, 'comm': '(clang)'}, {'pid': 48226, 'pgid': 48226, 'comm': '(clang)'}]}",
+    "operatorDispatched": false
+  },
+  "physical": {
+    "independentFile": "PHYSICAL-KNOWN-SCOPE.raw.json",
+    "independentSHA256": "a9e716eacfd04368be80be79badf10dcb9ed8d5f693964e1c94752a3b282324a",
+    "independentNaturalExit": 0,
+    "aggregateFile": "PHYSICAL-CLOSURE.stdout.raw.json",
+    "aggregateSHA256": "8d4700361464f9a51ede7525c4e46f3535b77b3e62d03ed81d8c6dc3fbca5518",
+    "aggregateOutcome": "FULL_PREOPERATOR_KNOWN_SCOPE",
+    "normalMacPhysicalPersisted": false,
+    "normalMacPhysicalSHA256": null,
+    "resourceScopeClosed": true
+  },
+  "providerIdentity": {
+    "pid": 48207,
+    "ppid": 48203,
+    "pgid": 48207,
+    "birth": [
+      1797109148,
+      452759
+    ]
+  },
+  "actualProducerRowsObserved": [
+    {
+      "pid": 47523,
+      "pgid": 47523,
+      "comm": "xcodebuild"
+    },
+    {
+      "pid": 48201,
+      "pgid": 29830,
+      "comm": "xcodebuild"
+    },
+    {
+      "pid": 48210,
+      "pgid": 48210,
+      "comm": "(clang)"
+    },
+    {
+      "pid": 48218,
+      "pgid": 48218,
+      "comm": "(clang)"
+    },
+    {
+      "pid": 48226,
+      "pgid": 48226,
+      "comm": "(clang)"
+    }
+  ],
+  "producerOwnerAttribution": null,
+  "foreignProcessAction": "NONE",
+  "inputPreload": {
+    "commit": "6d47ebf011e602eda3ef9fd0c35ccd6794309646",
+    "directory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/actual-preload-01",
+    "providerSHA256": "d67ea6bdef69269bd1282ace4c525f05c7cbb416452b997887774cd34d2ab0a2",
+    "notReuploaded": true
+  },
+  "previousOwnedPreviewAbsence": {
+    "commit": "485a83542ac4c06aec70807e65f3a6a6354ed45e",
+    "readbackStatus": "EXACT_WINDOW_ABSENT_CONFIRMED",
+    "noRepeatedClose": true
+  },
+  "payload": {
+    "operatorDispatched": false,
+    "Open": 0,
+    "Add": 0,
+    "workflowRun": 0,
+    "NotesCalls": 0,
+    "NotebookActions": 0,
+    "image": null,
+    "visualReview": false,
+    "assignedUUID": null,
+    "importAccepted": false
+  },
+  "custodyLimit": "Independent pre-entry known-scope return and final outer observations plus genuine natural provider terminal only. No normal payload result, normal Mac physical receipt, GUI acceptance, global process closure, or protection postflight is claimed.",
+  "noAutomaticRetry": true,
+  "noAutomaticSuccessor": true,
+  "ownMacExecutionScopeAfterReturn": 0,
+  "persistenceFallback": {
+    "expectedPreNamespaceBranch": true,
+    "rawError": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-02/OBSERVE-TRANSPORT-RESULT.json'",
+    "claim": "The retained source and stdout show refusal before namespace creation; no separate filesystem probe was performed."
+  },
+  "checks": {
+    "providerComplete": true,
+    "withinWhole": true,
+    "noOperator": true,
+    "terminalScopeReturned": true,
+    "noMacReceiptClaim": true,
+    "independentSHA": true,
+    "independentEmpty": true,
+    "aggregateSHA": true,
+    "aggregateEmpty": true,
+    "noPayload": true,
+    "sourceSHA": true,
+    "bootstrapSHA": true,
+    "noAdd": true,
+    "noMedia": true,
+    "noReset": true,
+    "completeProviderPending": true
+  },
+  "originalIntentMutationByThisInvocation": false,
+  "additionalHostReconciliationAfterThisInvocation": false
+}
