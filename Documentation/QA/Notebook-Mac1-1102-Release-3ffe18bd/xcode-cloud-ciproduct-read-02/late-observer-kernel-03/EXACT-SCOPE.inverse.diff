@@ -1,0 +1,67 @@
+--- after/REQUEST.prepared.json
++++ before/REQUEST.prepared.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "NotebookASCLateKernelObservationProfile.v1",
+-  "phase": "asc02-late-known-scope-kernel-03",
++  "schema": "NotebookASCLateObservationProfile.v1",
++  "phase": "asc02-late-known-scope-transport-02",
+   "authorized": false,
+   "rootAuthority": null,
+   "createdAtUTC": null,
+@@ -50,18 +50,14 @@
+     19003,
+     19400,
+     21010,
+-    20953,
+-    29611,
+-    29607,
+-    29630
++    20953
+   ],
+   "recordedPGIDs": [
+     18930,
+     18974,
+     19003,
+     19400,
+-    21010,
+-    29611
++    21010
+   ],
+   "recordedOtherBirths": {
+     "18974": [
+@@ -75,32 +71,12 @@
+     "21010": [
+       1797102271,
+       938327
+-    ],
+-    "29611": [
+-      1797103553,
+-      754128
+     ]
+   },
+   "unrecordedBirthsRemainUnknown": [
+     18911,
+     19003,
+-    20953,
+-    29607,
+-    29630
++    20953
+   ],
+-  "acceptanceScope": "New late observations of exactly the ten recorded numeric PIDs and six observed process groups; no original timely FULL, GET, global or escaped/other-group-descendant closure",
+-  "lastLateActualCommit": "3a67ff1e0fce2d0f20ed2982ad95b9dd5db348bd",
+-  "lastLateActualSHA256": "e44eb5d597e414a6b27a6401a2edb6c8a08cc37e8a1589f6925890c28a503e63",
+-  "lastLateProviderJobID": "job_1bc06421cb6c",
+-  "lastLateProviderReceiptSHA256": "14a1e42eb98f2ef1136406d20c60a40d4c94a54a987e78455ae4ddc32ff0b40a",
+-  "expectedButUnobservedPGIDs": {
+-    "29630": 29611
+-  },
+-  "observationMethod": "LIBPROC_EXACT_PIDS_AND_PGRPS",
+-  "procPIDInfoFlavor": 3,
+-  "procPIDInfoArgument": 1,
+-  "procListPIDsType": 2,
+-  "groupBufferBytes": 1024,
+-  "maximumOutputBytes": 32768,
+-  "maximumNewChildren": 0
++  "acceptanceScope": "Late known-scope observations only; never original timely FULL, ASC qualification or global closure"
+ }

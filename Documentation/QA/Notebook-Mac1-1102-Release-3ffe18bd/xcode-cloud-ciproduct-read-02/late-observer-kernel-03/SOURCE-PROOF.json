@@ -1,0 +1,159 @@
+{
+  "schema": "NotebookASCLateKernelSourceProof.v1",
+  "sourceOnly": true,
+  "runtimeAuthorized": false,
+  "baseline": {
+    "commit": "020fcca867462c99d795d0263d7864085639f584",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/xcode-cloud-ciproduct-read-02/late-observer-transport-02"
+  },
+  "latestFailure": {
+    "commit": "3a67ff1e0fce2d0f20ed2982ad95b9dd5db348bd",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/xcode-cloud-ciproduct-read-02/late-observer-transport-02/actual-01",
+    "verifiedRawSHA256": {
+      "OBSERVER-ENTRY.raw.json": "415b6caa1fbd1858f087eb4cb6a3859cbf0680c70904758ca86bb34ebd50dcc4",
+      "PROBE-ENTRY.raw.json": "9818f4c6d389c29ce3da622010050ec93934f47ee53dd39a1a3a47ce0aed6b4c",
+      "PROBE-HANDOFF.raw.json": "a12bff0ec9f3d882397d36fc5ebcc9f7ed9e999528f5576907e9ce8ad1823988",
+      "REQUEST.actual.json": "cfbd67f0ea78894587c9ed890acae79d82f2ec67b7e5b45e4124c44ae576cb1a",
+      "ACTUAL.json": "e44eb5d597e414a6b27a6401a2edb6c8a08cc37e8a1589f6925890c28a503e63"
+    },
+    "provider": {
+      "file": "PROVIDER.raw.json",
+      "sha256": "14a1e42eb98f2ef1136406d20c60a40d4c94a54a987e78455ae4ddc32ff0b40a",
+      "bytes": 4514,
+      "qualification": "Root/Apple verified failure; not counted as closure"
+    }
+  },
+  "comparisons": {
+    "OBSERVE.template.py": {
+      "originalSHA256": "2b2bb7e2db447cc05dde7a68ff1953e403affb2575454709527df62cdcf95353",
+      "candidateSHA256": "fca0ff69c6c0d9a00b7aa770f1524baa3bf1d2fafd1ccda6bfbec8ea566045f8",
+      "forwardSHA256": "dd385dd0b0997e0400c61168d98cee410b517b5b817fb64da3b23cf69becc3f6",
+      "inverseSHA256": "5cd8893773273f345941ca14d2aaeeac980f7d8a91eea70c3c58ed3e15eea55a",
+      "byteExactBothDirections": true
+    },
+    "REQUEST.prepared.json": {
+      "originalSHA256": "289a1dd7859e5e22224b8ca929d6ae476f45e67b76fc38f022e72fcade133524",
+      "candidateSHA256": "35e4f8cd774565822c290aecddd410ad753dd589f5014aa3744aebe9f61db3cb",
+      "forwardSHA256": "724db8492d519b1db26ec78cb08477b322e46c7bfe5011f151f232baaec065a1",
+      "inverseSHA256": "d4b05505123abc5ee3c607a99b418ab87d97703df42c8ffa60f3b08adeb9ec19",
+      "byteExactBothDirections": true
+    },
+    "DISPATCH.js": {
+      "originalSHA256": "f9539560bdbfa0fe810e6bfc31537b1f9c328e70549d9acd595a072e80932fdf",
+      "candidateSHA256": "406b3882918f56cb8c68fccb03dcd3c45c7ffef010c84adf0af954c24a83ef18",
+      "forwardSHA256": "98a7950633cfdc7d1185771f2b38a25f1a5500686b86c94699a918a9d1f77b84",
+      "inverseSHA256": "ddfcc418e083558f57c3625732c652fbcce8838ee5f7bcfc4f25d9e1170cfe6e",
+      "byteExactBothDirections": true
+    }
+  },
+  "staticBinding": {
+    "source": {
+      "sha256": "fca0ff69c6c0d9a00b7aa770f1524baa3bf1d2fafd1ccda6bfbec8ea566045f8",
+      "bytes": 9772
+    },
+    "request": {
+      "sha256": "35e4f8cd774565822c290aecddd410ad753dd589f5014aa3744aebe9f61db3cb",
+      "bytes": 3024
+    },
+    "binder": {
+      "sha256": "406b3882918f56cb8c68fccb03dcd3c45c7ffef010c84adf0af954c24a83ef18",
+      "bytes": 5390
+    },
+    "staticExpiredSerialization": {
+      "pythonSourceBytes": 12568,
+      "bootstrapBytes": 17017,
+      "shellBytes": 17079,
+      "provider": {
+        "host_id": "host_4b47bdb65d00e49d",
+        "link_id": "link_6b05f2866b80819186b74f8c85154eac",
+        "background": true,
+        "timeout": 60
+      }
+    },
+    "refusalChecks": {
+      "falseAdmission": true,
+      "changedScope": true,
+      "changedMethod": true,
+      "extendedDeadline": true,
+      "extraField": true
+    },
+    "noPythonOrNativeExecution": true
+  },
+  "scopeBinding": {
+    "exactActualTenPIDs": true,
+    "exactActualSixPGIDs": true,
+    "knownBirths": 5,
+    "unknownBirthsRemain": 5,
+    "expectedProbeGroupNotPromotedToObserved": true
+  },
+  "originalIdentity": {
+    "path": "/Users/m1/builds/notebook-torah-final-010da439/native-workspace14-b0f404c/run_workspace14.py",
+    "sha256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+    "usage": "Original process_identity, pinned before import; Python bytecode writes disabled; host/root contract preserved",
+    "copiedOrReconstructed": false
+  },
+  "primarySources": [
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "libsyscall/wrappers/libproc/libproc.h",
+      "sha256": "37c7629819a18c5ef10d19a9bea00eb7e0bd31e0b127ecd2ae108c74f47c39e2",
+      "bytes": 7580
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "libsyscall/wrappers/libproc/libproc.c",
+      "sha256": "5c8a771427e04c5e1d55c4cdf5a077f3b52c5be4a091683b970084bfdda76df2",
+      "bytes": 28996
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/proc_info.c",
+      "sha256": "557092f14fbad3341100f59e0391d2e812c54b79a7404c89b2af97471ad67082",
+      "bytes": 105375
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/sys/proc_info.h",
+      "sha256": "f898ba1f6acecf128f6bb960bf07c7029fdd936620e03b6206419834cf2941fa",
+      "bytes": 31682
+    }
+  ],
+  "kernelContract": {
+    "pid": "proc_pidinfo(pid, PROC_PIDTBSDINFO=3, arg=1, 136-byte proc_bsdinfo); arg=1 includes zombies; absent only when original identity is None and return=0 with errno ESRCH",
+    "group": "proc_listpids(PROC_PGRP_ONLY=2, exact recorded pgid, positive 1024-byte buffer); kernel includes allproc and zombproc; empty only return=0 and errno=0",
+    "invalid": "Unavailable symbol, ABI/self mismatch, error, saturation, malformed data, race or deadline miss refuses",
+    "positiveMembership": "Any current numeric PID or group member blocks return, even a reused PID with a different birth",
+    "noNullBufferQuery": true,
+    "groupBufferDoesNotScaleWithHost": true
+  },
+  "bounds": {
+    "transportSeconds": 60,
+    "observationSecondsAtMost": 20,
+    "observationDeadlineSetOnce": true,
+    "eachQueryElapsedAllowanceSeconds": 4,
+    "sampleGapSeconds": 5,
+    "RAMBytes": 268435456,
+    "NEWMaximumBytes": 16777216,
+    "plannedFilesystemWrites": 0,
+    "spawnedChildren": 0,
+    "stdoutMaximumBytes": 32768
+  },
+  "validation": {
+    "PythonSyntaxExecution": "NOT_RUN",
+    "DarwinABIExecution": "NOT_RUN",
+    "kernelQueries": "NOT_RUN",
+    "hostOrFilesystemOperations": 0,
+    "staticOnly": true
+  },
+  "limits": [
+    "Apple publishes these libproc interfaces as private and subject to change; target ABI/function availability is not claimed before execution.",
+    "The four-second elapsed check cannot preempt a blocking kernel call without a signal or child. A delayed/nonreturning call cannot qualify; fixed provider deadline remains the outer limit.",
+    "Only new late recorded-scope return can qualify. Original failed FULL/GET deadlines and five unknown births remain unchanged.",
+    "No global idle state, escaped or other-group descendants, or filesystem namespace absence is established.",
+    "Complete natural provider return and untruncated raw stdout must be retained separately before accepting the new late result."
+  ]
+}

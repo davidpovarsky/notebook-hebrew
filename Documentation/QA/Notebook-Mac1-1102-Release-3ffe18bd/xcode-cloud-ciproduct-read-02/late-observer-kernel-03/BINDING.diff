@@ -1,0 +1,11 @@
+--- before/DISPATCH.js
++++ after/DISPATCH.js
+@@ -23,7 +23,7 @@
+  return x;
+ }
+ function bindLateASC02Observer(files,request) {
+- const fixed={"OBSERVE.template.py":"2b2bb7e2db447cc05dde7a68ff1953e403affb2575454709527df62cdcf95353","REQUEST.prepared.json":"289a1dd7859e5e22224b8ca929d6ae476f45e67b76fc38f022e72fcade133524"};
++ const fixed={"OBSERVE.template.py":"fca0ff69c6c0d9a00b7aa770f1524baa3bf1d2fafd1ccda6bfbec8ea566045f8","REQUEST.prepared.json":"35e4f8cd774565822c290aecddd410ad753dd589f5014aa3744aebe9f61db3cb"};
+  for(const [n,h] of Object.entries(fixed))if(typeof files[n]!=="string"||hash256(files[n])!==h)throw Error("Exact reviewed file required "+n);
+  const baseline=JSON.parse(files["REQUEST.prepared.json"]),actual=JSON.parse(JSON.stringify(request));
+  if(baseline.authorized!==false||actual.authorized!==true||typeof actual.rootAuthority!=="string"||!actual.rootAuthority.trim())throw Error("Fresh separate Root observation authority required");
