@@ -1,0 +1,155 @@
+{
+  "actualReclaimClaimed": false,
+  "admissionSHA256": "287a0fc38e659d4c18914cfce4356aca3b4bf229b62bdb5bb286de83a37c8539",
+  "archiveAuthorized": false,
+  "budgetsReleased": false,
+  "children": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501"
+      ],
+      "pgid": 45515,
+      "pid": 45515,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "pgid": 45516,
+      "pid": 45516,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pgid": 45517,
+      "pid": 45517,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "pgid": 45518,
+      "pid": 45518,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,uid=,comm="
+      ],
+      "pgid": 45519,
+      "pid": 45519,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/lsof",
+        "-n",
+        "-P",
+        "+D",
+        "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040"
+      ],
+      "pgid": 45520,
+      "pid": 45520,
+      "returncode": 1
+    }
+  ],
+  "controllerPGID": 45513,
+  "controllerPID": 45514,
+  "currentSourcePredecessor": {
+    "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "physical": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/PHYSICAL-CLOSURE.json",
+      "sha256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628"
+    },
+    "result": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
+      "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+    },
+    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+  },
+  "deletionAuthorized": false,
+  "elapsedSeconds": 1.899284125,
+  "eligibility": "NOT_QUALIFIED",
+  "encryptedCustodyClaimed": false,
+  "endedUTC": "2026-12-12T04:46:42.069831+00:00",
+  "entryResources": {
+    "availableRAMBytes": 8246337208,
+    "freeDiskBytes": 6435913728,
+    "ownPeakRSSBytes": 26476544,
+    "pressure": 1
+  },
+  "error": {
+    "message": "",
+    "type": "AssertionError"
+  },
+  "leaseSHA256": "b6ba4d754f9f532cfd00d9f4d2faa3f4ba014b1ace29f18e0c97cfcc730938bf",
+  "locks": [
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 143041510,
+      "logicalBytes": 0,
+      "mode": 420,
+      "mtimeNS": 1796916265658518504,
+      "nlink": 1,
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 147588118,
+      "logicalBytes": 0,
+      "mode": 420,
+      "mtimeNS": 1796975171437659557,
+      "nlink": 1,
+      "path": "/Users/m1/.local/state/mac-storage/locks/9aa15dc172618ae274839644.workspace.lock",
+      "type": "file",
+      "uid": 501
+    }
+  ],
+  "openHandlesBefore": {
+    "argv": [
+      "/usr/sbin/lsof",
+      "-n",
+      "-P",
+      "+D",
+      "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040"
+    ],
+    "exit": 1,
+    "stderr": "",
+    "stdout": ""
+  },
+  "outcome": "INCOMPLETE",
+  "ownLocksReleased": true,
+  "planSHA256": "abdbb70b5dae064c3ad4bc649ff6cfc0c6b96d0acf7e6a51f19cdbcdfdde4c9a",
+  "producer": "explicit new read-only derivative",
+  "producerCensusBefore": {
+    "exit": 0,
+    "matchingProducers": []
+  },
+  "protectedRetentionVerified": false,
+  "protectedWrites": 0,
+  "requiresExternalPhysicalClosure": true,
+  "retirementCompleted": false,
+  "schema": "NotebookEf97ReadOnlyCompletion.v1",
+  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "startedUTC": "2026-12-12T04:46:40.282229+00:00"
+}
