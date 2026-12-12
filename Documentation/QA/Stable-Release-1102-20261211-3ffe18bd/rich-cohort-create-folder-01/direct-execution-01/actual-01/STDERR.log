@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py", line 222, in <module>
+    result = write_once("folder-main", {"accountID": args.account_id, "folderName": name}, create)
+  File "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py", line 120, in write_once
+    value = operation()
+  File "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py", line 219, in create
+    value = call("create-folder", args.account_id, name).split("\t")
+  File "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py", line 109, in call
+    raise RuntimeError(json.dumps({"mode": mode, "exit": result.returncode, "stderr": result.stderr}, ensure_ascii=False))
+RuntimeError: {"mode": "create-folder", "exit": 1, "stderr": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/native-notes.applescript:5343:5349: script error: Expected variable name or property but found command name. (-2741)\n"}
