@@ -1,0 +1,279 @@
+--- accepted/Tools/Validation/sidebar-rename/ci_support.py
++++ candidate/Tools/Validation/qa-destination-build/ci_support.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import datetime, hashlib, json, os, re, signal, subprocess, time
+ 
+-SOURCE_SHA = "6cb65d7d70bb8aeca235afa1932c117d862cbc3c"
+-MANIFEST_SHA = "8cede1fb1b3373f89a679a67d76542ce1e78fc279bef7493ef935a67351454fc"
+-BRANCH = "refs/heads/test/notebook-sidebar-release5-ci-20261212-5d1c1ec6"
++SOURCE_SHA = "abddfe0dd2c734a9b769dda48efe0137ec776f78"
++MANIFEST_SHA = "2ff21139bf34c6d1885ce4754ce12c2cda40e36300aff0db7521449722e7e9ad"
++BRANCH = "refs/heads/test/notebook-qa-destination-build-only-20261212-5d1c1ec6"
+ DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+ GIB = 1024 ** 3
+-SOURCE_PARENT_SHA = "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f"
++SOURCE_PARENT_SHA = "9ce5592d82d6078b305095f630feb9f75f7dfabb"
+ CI_RAM_PROFILE = "isolated-github-vm-serial-2gib-work-512mib-reserve"
+ 
+ def now():
+@@ -64,12 +64,12 @@
+ def verify_ci(root):
+     c = context(root)
+     source = Path(c["source"])
+-    manifest_path = source / "Tools/Validation/sidebar-rename/manifest.json"
++    manifest_path = source / "Tools/Validation/qa-destination-build/manifest.json"
+     assert sha(manifest_path) == MANIFEST_SHA
+     manifest = json.loads(manifest_path.read_text())
+     assert manifest["sourceSHA"] == SOURCE_SHA
+     assert manifest["sourceFileCount"] == len(manifest["files"]) == 395
+-    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 5
++    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 0
+     assert checked_output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip() == c["ciCommit"]
+     for name, expected in c["controlFiles"].items():
+         assert sha(source / name) == expected, ("CI control changed", name)
+@@ -203,7 +203,7 @@
+             witnesses = group_members(child.pid)
+             assert qualified_group(witnesses, [leader])
+             # Print first as well: a receipt-write failure must not hide a live child.
+-            print("SIDEBAR_RENAME_CHILD_STARTED " + json.dumps(row), flush=True)
++            print("QA_DESTINATION_BUILD_CHILD_STARTED " + json.dumps(row), flush=True)
+             journal(root, row)
+             save(root, process_file, row)
+             rc = child.wait(timeout=timeout)
+--- accepted/Tools/Validation/sidebar-rename/submit_gui_job.py
++++ candidate/Tools/Validation/qa-destination-build/submit_gui_job.py
+@@ -6,15 +6,15 @@
+ root = Path(sys.argv[1]).resolve(strict=True)
+ c = context(root)
+ phase = sys.argv[2]
+-assert phase in ("build", "test")
++assert phase == "build"
+ d = root / "GUI"
+ d.mkdir(exist_ok=True)
+ name = c["runKey"] + "-" + phase
+ assert re.fullmatch(r"[a-z0-9-]+", name)
+ q = d / (name + ".plist")
+ assert not q.exists()
+-label = "com.notebook.qa.sidebar-rename." + name
+-program = [c["python"], "-B", str(Path(c["source"]) / "Tools/Validation/sidebar-rename" /
++label = "com.notebook.qa.qa-destination-build." + name
++program = [c["python"], "-B", str(Path(c["source"]) / "Tools/Validation/qa-destination-build" /
+                                     (phase + "_only.py")), str(root)]
+ q.write_bytes(plistlib.dumps({
+     "Label": label, "ProgramArguments": program, "RunAtLoad": True,
+--- accepted/Tools/Validation/sidebar-rename/build_only.py
++++ candidate/Tools/Validation/qa-destination-build/build_only.py
+@@ -5,10 +5,10 @@
+ root=Path(sys.argv[1]).resolve(strict=True)
+ ci=worker_entry(root,"build")
+ ev=root;source=Path(ci["source"])
+-manifestPath=source/"Tools/Validation/sidebar-rename/manifest.json"
++manifestPath=source/"Tools/Validation/qa-destination-build/manifest.json"
+ manifest=json.loads(manifestPath.read_text())
+ plan=json.loads((ev/"storage-plan.json").read_text())
+-result={"executedTests":0,"testOutcome":"NOT_RUN","derivedPath":plan["derived"],"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":5}
++result={"executedTests":0,"testOutcome":"NOT_RUN","derivedPath":plan["derived"],"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":0,"buildConfiguration":"debug","buildProduct":"NotebookKit"}
+ lock=(ev/".run.lock").open("a")
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+@@ -21,9 +21,9 @@
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+- assert digest(manifestPath)=="8cede1fb1b3373f89a679a67d76542ce1e78fc279bef7493ef935a67351454fc","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="6cb65d7d70bb8aeca235afa1932c117d862cbc3c"
+- assert manifest["expectedTests"]==5 and len(manifest["files"])==395
++ assert digest(manifestPath)=="2ff21139bf34c6d1885ce4754ce12c2cda40e36300aff0db7521449722e7e9ad","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="abddfe0dd2c734a9b769dda48efe0137ec776f78"
++ assert manifest["expectedTests"]==0 and len(manifest["files"])==395
+  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
+  assert plan["owner"]==ci["runKey"]
+  verify_ci(ev)
+@@ -50,8 +50,8 @@
+  assert list((ev/"derived").iterdir())==[] and list((ev/"packages").iterdir())==[],"Fresh CI caches were not empty"
+  result["dependenciesBefore"]={"state":"ABSENT_FRESH_OWNED_CACHE","pins":json.loads((source/"Packages/NotebookKit/Package.resolved").read_text())["pins"]}
+  result["outcome"]="FAILED";result["phase"]="build"
+- rc,_=run(["/usr/bin/swift","build",*common,"--build-tests"],"build.log",900)
+- if rc:raise RuntimeError("Original native test build failed")
++ rc,_=run(["/usr/bin/swift","build",*common,"--configuration","debug","--product","NotebookKit"],"build.log",900)
++ if rc:raise RuntimeError("Original NotebookKit DEBUG build failed")
+  dependencies=[]
+  for directory in sorted((Path(plan["derived"])/"checkouts").iterdir()):
+   if not directory.is_dir():continue
+@@ -63,11 +63,11 @@
+  assert all(not item["status"] for item in dependencies)
+  (ev/"BUILD-DEPENDENCIES.json").write_text(json.dumps(dependencies,indent=2)+"\n")
+  result["dependencies"]=dependencies
+- result["builtTestExecutables"]=[]
+- for bundle in Path(plan["derived"]).glob("**/*.xctest"):
+-  executable=bundle/"Contents/MacOS"/bundle.stem
+-  if executable.is_file():result["builtTestExecutables"].append({"path":str(executable),"sha256":digest(executable),"bytes":executable.stat().st_size})
+- assert result["builtTestExecutables"],"No compiled original native test executable"
++ result["builtProducts"]=[]
++ for product in Path(plan["derived"]).glob("*/debug/libNotebookKit.dylib"):
++  assert product.is_file() and not product.is_symlink(),product
++  result["builtProducts"].append({"path":str(product),"sha256":digest(product),"bytes":product.stat().st_size})
++ assert len(result["builtProducts"])==1,"No unique compiled NotebookKit DEBUG dynamic library"
+  assert not verify(),"Frozen source changed during build"
+  verify_ci(ev)
+  result["observedGrowth"]=growth(ev,int(2.5*1024**3))
+--- accepted/Tools/Validation/sidebar-rename/coordinator.py
++++ candidate/Tools/Validation/qa-destination-build/coordinator.py
+@@ -1,4 +1,4 @@
+-"""Run the original sidebar-rename phases once, then independently close their owned scope."""
++"""Run the original qa-destination-build phases once, then independently close their owned scope."""
+ from pathlib import Path
+ import datetime, fcntl, json, os, platform, re, signal, subprocess, sys, time, traceback
+ from ci_support import (SOURCE_SHA, MANIFEST_SHA, BRANCH, DEVELOPER, GIB, SOURCE_PARENT_SHA, CI_RAM_PROFILE,
+@@ -7,7 +7,7 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ CONTROL_NAMES = ("manifest.json", "ci_support.py", "submit_gui_job.py",
+-                 "build_only.py", "test_only.py", "coordinator.py")
++                 "build_only.py", "coordinator.py")
+ 
+ def output(command, timeout=20):
+     return subprocess.check_output(command, text=True, timeout=timeout)
+@@ -20,7 +20,7 @@
+     run_id, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
+     assert re.fullmatch(r"[0-9]+", run_id) and re.fullmatch(r"[0-9]+", attempt)
+     temp = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+-    return temp / ("notebook-sidebar-rename-" + SOURCE_SHA[:12] + "-" + run_id + "-" + attempt)
++    return temp / ("notebook-qa-destination-build-" + SOURCE_SHA[:12] + "-" + run_id + "-" + attempt)
+ 
+ def ps_rows():
+     return process_rows()
+@@ -180,14 +180,14 @@
+     for name in ("derived", "packages", "tmp", "GUI"):
+         (root / name).mkdir(mode=0o700)
+     source = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+-    assert HERE == source / "Tools/Validation/sidebar-rename"
++    assert HERE == source / "Tools/Validation/qa-destination-build"
+     head = output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip()
+     assert head == os.environ["GITHUB_SHA"]
+     assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^"]).strip() == SOURCE_SHA
+     assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^^"]).strip() == SOURCE_PARENT_SHA
+     changed = output(["/usr/bin/git", "-C", str(source), "diff", "--name-only", SOURCE_SHA, "HEAD"]).splitlines()
+-    assert changed and all(p == ".github/workflows/notebook-sidebar-rename.yml" or
+-                           p.startswith("Tools/Validation/sidebar-rename/") for p in changed)
++    assert changed and all(p == ".github/workflows/notebook-qa-destination-build.yml" or
++                           p.startswith("Tools/Validation/qa-destination-build/") for p in changed)
+     c = {"schema": 1, "sourceSHA": SOURCE_SHA, "ciCommit": head,
+          "ciParentSHA": SOURCE_SHA, "sourceParentSHA": SOURCE_PARENT_SHA, "resourceProfile": CI_RAM_PROFILE,
+          "source": str(source), "runnerTemp": str(root.parent), "evidenceDirectory": str(root),
+@@ -199,9 +199,9 @@
+          "githubRef": os.environ["GITHUB_REF"], "githubRepository": os.environ["GITHUB_REPOSITORY"],
+          "runnerName": os.environ.get("RUNNER_NAME"), "runnerEnvironment": os.environ["RUNNER_ENVIRONMENT"],
+          "developerDir": DEVELOPER, "python": str(Path(sys.executable).resolve(strict=True)),
+-         "controlFiles": {"Tools/Validation/sidebar-rename/" + n: sha(HERE / n) for n in CONTROL_NAMES},
++         "controlFiles": {"Tools/Validation/qa-destination-build/" + n: sha(HERE / n) for n in CONTROL_NAMES},
+          "createdAt": now(), "canonicalMacCacheOrLeaseUsed": False}
+-    c["controlFiles"][".github/workflows/notebook-sidebar-rename.yml"] = sha(source / ".github/workflows/notebook-sidebar-rename.yml")
++    c["controlFiles"][".github/workflows/notebook-qa-destination-build.yml"] = sha(source / ".github/workflows/notebook-qa-destination-build.yml")
+     save(root, "CI-CONTEXT.json", c)
+     verify_ci(root)
+     plan = {"workspace": str(source), "derived": str(root / "derived"),
+@@ -234,7 +234,7 @@
+     allocation(root, phase)
+     path = root / "GUI-JOBS.json"
+     items = json.loads(path.read_text()) if path.exists() else []
+-    item = {"phase": phase, "label": "com.notebook.qa.sidebar-rename." + c["runKey"] + "-" + phase,
++    item = {"phase": phase, "label": "com.notebook.qa.qa-destination-build." + c["runKey"] + "-" + phase,
+             "absenceVerified": False, "submitted": False}
+     items.append(item); save(root, "GUI-JOBS.json", items)
+     assert not gui_state(root, item)["present"], "Owned GUI label already exists"
+@@ -272,18 +272,16 @@
+         os.setsid()
+     assert os.getpgrp() == os.getpid()
+     result = {"schema": 1, "status": "FAILED", "nativeStatus": "NOT_RUN", "phase": "admission",
+-              "startedAt": now(), "sourceSHA": SOURCE_SHA, "commands": []}
++              "startedAt": now(), "sourceSHA": SOURCE_SHA, "commands": [], "executedTests": 0, "buildOnly": True}
+     entered = False
+     def interrupted(signum, frame):
+         raise InterruptedError("CI coordinator interrupted by signal " + str(signum))
+     signal.signal(signal.SIGINT, interrupted); signal.signal(signal.SIGTERM, interrupted)
+     try:
+         prepare(root); entered = True
+-        launch_phase(root, "build", 1020, result)
+-        native = launch_phase(root, "test", 480, result)
+-        assert native["testCountPassed"] == 5 and not native["missingOrFailed"] and not native["unexpectedCases"]
+-        result["nativeStatus"] = "PASSED"
+-        result["status"] = "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING"
++        build = launch_phase(root, "build", 1020, result)
++        assert build["executedTests"] == 0 and build["testOutcome"] == "NOT_RUN"
++        result["status"] = "BUILD_PASSED_PHYSICAL_HANDOFF_PENDING"
+     except BaseException as error:
+         result["error"] = repr(error)
+         result["traceback"] = traceback.format_exc()
+@@ -302,21 +300,21 @@
+             result["coordinatorExitMustBeObservedByFollowingStep"] = True
+             save(root, "COORDINATOR-RESULT.json", result)
+         print(json.dumps(result, indent=2), flush=True)
+-    return 0 if result["status"] == "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING" else 1
++    return 0 if result["status"] == "BUILD_PASSED_PHYSICAL_HANDOFF_PENDING" else 1
+ 
+ def emit(root):
+     # Existing Actions logs are the transport; no external artifact or storage upload.
+     allowed_suffixes = {".json", ".jsonl", ".log", ".txt", ".stdout", ".stderr"}
+     for p in sorted(root.iterdir()):
+         if p.is_file() and p.suffix in allowed_suffixes:
+-            print("::group::sidebar-rename/" + p.name, flush=True)
++            print("::group::qa-destination-build/" + p.name, flush=True)
+             print(p.read_text(errors="replace"), flush=True)
+             print("::endgroup::", flush=True)
+     gui = root / "GUI"
+     if gui.exists():
+         for p in sorted(gui.iterdir()):
+             if p.suffix in {".stdout", ".stderr"}:
+-                print("::group::sidebar-rename/GUI/" + p.name, flush=True)
++                print("::group::qa-destination-build/GUI/" + p.name, flush=True)
+                 print(p.read_text(errors="replace"), flush=True)
+                 print("::endgroup::", flush=True)
+ 
+--- accepted/.github/workflows/notebook-sidebar-rename.yml
++++ candidate/.github/workflows/notebook-qa-destination-build.yml
+@@ -1,20 +1,20 @@
+-name: Notebook Sidebar rename ownership (5)
++name: Notebook QA destination DEBUG build only
+ 
+ on:
+   push:
+     branches:
+-      - test/notebook-sidebar-release5-ci-20261212-5d1c1ec6
++      - test/notebook-qa-destination-build-only-20261212-5d1c1ec6
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: notebook-sidebar-rename-${{ github.ref }}
++  group: notebook-qa-destination-build-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:
+-  sidebar-rename:
+-    if: github.ref == 'refs/heads/test/notebook-sidebar-release5-ci-20261212-5d1c1ec6' && github.event.repository.private == false
++  qa-destination-build:
++    if: github.ref == 'refs/heads/test/notebook-qa-destination-build-only-20261212-5d1c1ec6' && github.event.repository.private == false
+     runs-on: xcode-27
+     timeout-minutes: 35
+     env:
+@@ -31,12 +31,12 @@
+           sparse-checkout: |
+             /Packages/NotebookKit/
+             /Packages/NotesSyncKit/
+-            /Tools/Validation/sidebar-rename/
+-            /.github/workflows/notebook-sidebar-rename.yml
++            /Tools/Validation/qa-destination-build/
++            /.github/workflows/notebook-qa-destination-build.yml
+ 
+-      - name: Build, discover and execute the exact 5 Sidebar rename cases
+-        run: python3 -B Tools/Validation/sidebar-rename/coordinator.py run
++      - name: Build the exact NotebookKit DEBUG product; no tests
++        run: python3 -B Tools/Validation/qa-destination-build/coordinator.py run
+ 
+       - name: Close the owned GUI jobs and process groups; emit original logs and receipts
+         if: always() && steps.checkout.outcome == 'success'
+-        run: python3 -B Tools/Validation/sidebar-rename/coordinator.py close
++        run: python3 -B Tools/Validation/qa-destination-build/coordinator.py close

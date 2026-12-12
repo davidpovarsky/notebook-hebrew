@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "status": "FAILED",
+  "nativeStatus": "NOT_RUN",
+  "phase": "submit-build",
+  "startedAt": "2026-12-12T18:01:43.439120+00:00",
+  "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.1774015830000053,
+      "sha256": "29ac0649c34364050136362eface15184b96f63f65a46d113f943855a00ebfb3",
+      "pid": 1856,
+      "processGroup": 1856,
+      "error": null
+    }
+  ],
+  "executedTests": 0,
+  "buildOnly": true,
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "0d5f5ae1e3be5bc8beab7bb8c8120208141f91a6807bf001b5be29559d6092bf",
+    "outcome": "FAILED",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+      "pid": null,
+      "lastExitCode": 1
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-12T18:09:19.450614+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-12T18:09:20.576229+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+        "absent": true,
+        "at": "2026-12-12T18:09:20.605362+00:00"
+      }
+    ]
+  },
+  "error": "AssertionError({'receipt': 'BUILD-RESULT.json', 'sha256': '0d5f5ae1e3be5bc8beab7bb8c8120208141f91a6807bf001b5be29559d6092bf', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-12T18:09:19.450614+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-12T18:09:20.576229+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'absent': True, 'at': '2026-12-12T18:09:20.605362+00:00'}]})",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/coordinator.py\", line 282, in run\n    build = launch_phase(root, \"build\", 1020, result)\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/coordinator.py\", line 266, in launch_phase\n    assert actual[\"outcome\"] == expected and state[\"lastExitCode\"] == 0, result[phase]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'receipt': 'BUILD-RESULT.json', 'sha256': '0d5f5ae1e3be5bc8beab7bb8c8120208141f91a6807bf001b5be29559d6092bf', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-12T18:09:19.450614+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-12T18:09:20.576229+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'absent': True, 'at': '2026-12-12T18:09:20.605362+00:00'}]}\n",
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+      "absent": true,
+      "at": "2026-12-12T18:09:20.747158+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-12T18:09:20.857981+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-12T18:09:22.094177+00:00",
+      "matched": []
+    }
+  ],
+  "endedAt": "2026-12-12T18:09:22.094262+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}

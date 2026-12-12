@@ -1,0 +1,1634 @@
+﻿2026-12-12T18:01:37.6541700Z Current runner version: '2.338.2'
+2026-12-12T18:01:37.6577230Z ##[group]Runner Image Provisioner
+2026-12-12T18:01:37.6579030Z Hosted Compute Agent
+2026-12-12T18:01:37.6580020Z Version: 20261111.635
+2026-12-12T18:01:37.6581090Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T18:01:37.6582340Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T18:01:37.6583580Z Worker ID: {c75c9651-4a23-49a9-a86d-ba9e30d5f19a}
+2026-12-12T18:01:37.6584880Z Region: westus
+2026-12-12T18:01:37.6585830Z Cloud: MacCloud
+2026-12-12T18:01:37.6586750Z ##[endgroup]
+2026-12-12T18:01:37.6590440Z ##[group]Operating System
+2026-12-12T18:01:37.6591530Z macOS
+2026-12-12T18:01:37.6592380Z 27.0.1
+2026-12-12T18:01:37.6593350Z 26A434
+2026-12-12T18:01:37.6594220Z ##[endgroup]
+2026-12-12T18:01:37.6595150Z ##[group]Runner Image
+2026-12-12T18:01:37.6596170Z Image: xcode-27-arm64
+2026-12-12T18:01:37.6597160Z Version: 20261123.0387.2
+2026-12-12T18:01:37.6599530Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261123.0387/images/macos/xcode-27-arm64-Readme.md
+2026-12-12T18:01:37.6602420Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387
+2026-12-12T18:01:37.6604210Z ##[endgroup]
+2026-12-12T18:01:37.6606540Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T18:01:37.6611920Z Contents: read
+2026-12-12T18:01:37.6612950Z Metadata: read
+2026-12-12T18:01:37.6613900Z ##[endgroup]
+2026-12-12T18:01:37.6618220Z Secret source: Actions
+2026-12-12T18:01:37.6619870Z Cache mode: write
+2026-12-12T18:01:37.6621140Z Prepare workflow directory
+2026-12-12T18:01:37.7235640Z Prepare all required actions
+2026-12-12T18:01:37.7314370Z Getting action download info
+2026-12-12T18:01:38.2306270Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-12T18:01:38.7281100Z Complete job name: qa-destination-build
+2026-12-12T18:01:38.8202150Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-12T18:01:38.8202990Z with:
+2026-12-12T18:01:38.8203320Z   fetch-depth: 3
+2026-12-12T18:01:38.8203670Z   persist-credentials: false
+2026-12-12T18:01:38.8204060Z   sparse-checkout-cone-mode: false
+2026-12-12T18:01:38.8204970Z   sparse-checkout: /Packages/NotebookKit/
+/Packages/NotesSyncKit/
+/Tools/Validation/qa-destination-build/
+/.github/workflows/notebook-qa-destination-build.yml
+
+2026-12-12T18:01:38.8205910Z   repository: davidpovarsky/notebook-hebrew
+2026-12-12T18:01:38.8208630Z   token: ***
+2026-12-12T18:01:38.8208960Z   ssh-strict: true
+2026-12-12T18:01:38.8209320Z   ssh-user: git
+2026-12-12T18:01:38.8209630Z   clean: true
+2026-12-12T18:01:38.8209970Z   fetch-tags: false
+2026-12-12T18:01:38.8210310Z   show-progress: true
+2026-12-12T18:01:38.8210640Z   lfs: false
+2026-12-12T18:01:38.8210960Z   submodules: false
+2026-12-12T18:01:38.8211360Z   set-safe-directory: true
+2026-12-12T18:01:38.8211820Z   allow-unsafe-pr-checkout: false
+2026-12-12T18:01:38.8212490Z env:
+2026-12-12T18:01:38.8213140Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-12T18:01:38.8213740Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T18:01:38.8214120Z ##[endgroup]
+2026-12-12T18:01:39.7958790Z Syncing repository: davidpovarsky/notebook-hebrew
+2026-12-12T18:01:39.7961080Z ##[group]Getting Git version info
+2026-12-12T18:01:39.7961860Z Working directory is '/Users/runner/work/notebook-hebrew/notebook-hebrew'
+2026-12-12T18:01:39.7962930Z [command]/opt/homebrew/bin/git version
+2026-12-12T18:01:39.7963480Z git version 2.56.1
+2026-12-12T18:01:39.7989030Z ##[endgroup]
+2026-12-12T18:01:39.7993760Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/cdcf0ce2-a35b-47b7-9692-6938f7251c1b/.gitconfig'
+2026-12-12T18:01:39.7996490Z Temporarily overriding HOME='/Users/runner/work/_temp/cdcf0ce2-a35b-47b7-9692-6938f7251c1b' before making global git config changes
+2026-12-12T18:01:39.7997900Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T18:01:39.7999050Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/notebook-hebrew/notebook-hebrew
+2026-12-12T18:01:39.8002050Z Deleting the contents of '/Users/runner/work/notebook-hebrew/notebook-hebrew'
+2026-12-12T18:01:39.8003220Z ##[group]Initializing the repository
+2026-12-12T18:01:39.8003950Z [command]/opt/homebrew/bin/git init /Users/runner/work/notebook-hebrew/notebook-hebrew
+2026-12-12T18:01:39.8413010Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T18:01:39.8419000Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T18:01:39.8422130Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T18:01:39.8424700Z hint: call:
+2026-12-12T18:01:39.8427650Z hint:
+2026-12-12T18:01:39.8510180Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T18:01:39.8511530Z hint:
+2026-12-12T18:01:39.8514740Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T18:01:39.8517820Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T18:01:39.8519940Z hint:
+2026-12-12T18:01:39.8521270Z hint: 	git branch -m <name>
+2026-12-12T18:01:39.8522940Z hint:
+2026-12-12T18:01:39.8524790Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T18:01:39.8527690Z Initialized empty Git repository in /Users/runner/work/notebook-hebrew/notebook-hebrew/.git/
+2026-12-12T18:01:39.8534470Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/notebook-hebrew
+2026-12-12T18:01:39.8579040Z ##[endgroup]
+2026-12-12T18:01:39.8579850Z ##[group]Disabling automatic garbage collection
+2026-12-12T18:01:39.8583170Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-12T18:01:39.8686780Z ##[endgroup]
+2026-12-12T18:01:39.8692260Z ##[group]Setting up auth
+2026-12-12T18:01:39.8701510Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T18:01:39.8863290Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T18:01:40.1410090Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T18:01:40.1577050Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T18:01:40.2959340Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T18:01:40.3047660Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T18:01:40.4388270Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T18:01:40.4702730Z ##[endgroup]
+2026-12-12T18:01:40.4805910Z ##[group]Fetching the repository
+2026-12-12T18:01:40.4878630Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=3 origin +99d816af9a661b6cfa8547404277ee2daf38e21e:refs/remotes/origin/test/notebook-qa-destination-build-only-20261212-5d1c1ec6
+2026-12-12T18:01:40.9952450Z From https://github.com/davidpovarsky/notebook-hebrew
+2026-12-12T18:01:40.9961140Z  * [new ref]         99d816af9a661b6cfa8547404277ee2daf38e21e -> origin/test/notebook-qa-destination-build-only-20261212-5d1c1ec6
+2026-12-12T18:01:40.9971280Z ##[endgroup]
+2026-12-12T18:01:40.9972540Z ##[group]Determining the checkout info
+2026-12-12T18:01:40.9973600Z ##[endgroup]
+2026-12-12T18:01:40.9974710Z ##[group]Setting up sparse checkout
+2026-12-12T18:01:40.9976030Z [command]/opt/homebrew/bin/git config core.sparseCheckout true
+2026-12-12T18:01:41.0081970Z [command]/opt/homebrew/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-12T18:01:41.0191290Z .git/info/sparse-checkout
+2026-12-12T18:01:41.0215360Z ##[endgroup]
+2026-12-12T18:01:41.0218210Z ##[group]Checking out the ref
+2026-12-12T18:01:41.0223920Z [command]/opt/homebrew/bin/git checkout --progress --force -B test/notebook-qa-destination-build-only-20261212-5d1c1ec6 refs/remotes/origin/test/notebook-qa-destination-build-only-20261212-5d1c1ec6
+2026-12-12T18:01:42.0217870Z Switched to a new branch 'test/notebook-qa-destination-build-only-20261212-5d1c1ec6'
+2026-12-12T18:01:42.0230680Z branch 'test/notebook-qa-destination-build-only-20261212-5d1c1ec6' set up to track 'origin/test/notebook-qa-destination-build-only-20261212-5d1c1ec6'.
+2026-12-12T18:01:42.0296750Z ##[endgroup]
+2026-12-12T18:01:42.0417420Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-12T18:01:42.0570520Z 99d816af9a661b6cfa8547404277ee2daf38e21e
+2026-12-12T18:01:42.0585890Z ##[group]Removing auth
+2026-12-12T18:01:42.0591400Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T18:01:42.0751530Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T18:01:42.2828710Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T18:01:42.2889730Z http.https://github.com/.extraheader
+2026-12-12T18:01:42.3034500Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T18:01:42.3044340Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T18:01:42.6235340Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T18:01:42.6510820Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T18:01:42.8879280Z ##[endgroup]
+2026-12-12T18:01:42.9310530Z ##[group]Run python3 -B Tools/Validation/qa-destination-build/coordinator.py run
+2026-12-12T18:01:42.9311370Z [36;1mpython3 -B Tools/Validation/qa-destination-build/coordinator.py run[0m
+2026-12-12T18:01:42.9409800Z shell: /bin/bash -e {0}
+2026-12-12T18:01:42.9410100Z env:
+2026-12-12T18:01:42.9410430Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-12T18:01:42.9410820Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T18:01:42.9411080Z ##[endgroup]
+2026-12-12T18:01:48.6002460Z QA_DESTINATION_BUILD_CHILD_STARTED {"kind": "started", "pid": 1856, "pgid": 1856, "privateSession": true, "phase": "submit-build", "command": ["/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15", "-B", "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py", "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1", "build"], "startedAt": "2026-12-12T18:01:48.499871+00:00", "scopeID": "submit-build:1856:2026-12-12T18:01:48.499871+00:00", "parentPID": 1814, "leaderIdentity": {"pid": 1856, "ppid": 1814, "pgid": 1856, "uid": 501, "lstart": "Sat Dec 12 18:01:48 2026", "command": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B /Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1 build"}, "identityQualified": true}
+2026-12-12T18:09:22.1048930Z {
+2026-12-12T18:09:22.1159380Z   "schema": 1,
+2026-12-12T18:09:22.1292470Z   "status": "FAILED",
+2026-12-12T18:09:22.1694330Z   "nativeStatus": "NOT_RUN",
+2026-12-12T18:09:22.1709380Z   "phase": "submit-build",
+2026-12-12T18:09:22.1813770Z   "startedAt": "2026-12-12T18:01:43.439120+00:00",
+2026-12-12T18:09:22.1924590Z   "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+2026-12-12T18:09:22.2027450Z   "commands": [
+2026-12-12T18:09:22.2128090Z     {
+2026-12-12T18:09:22.2145580Z       "command": [
+2026-12-12T18:09:22.2155530Z         "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+2026-12-12T18:09:22.2257770Z         "-B",
+2026-12-12T18:09:22.2331730Z         "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py",
+2026-12-12T18:09:22.2332950Z         "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1",
+2026-12-12T18:09:22.2335170Z         "build"
+2026-12-12T18:09:22.2335580Z       ],
+2026-12-12T18:09:22.2336160Z       "log": "submit-build.log",
+2026-12-12T18:09:22.2336800Z       "exitCode": 0,
+2026-12-12T18:09:22.2338460Z       "seconds": 0.1774015830000053,
+2026-12-12T18:09:22.2338980Z       "sha256": "29ac0649c34364050136362eface15184b96f63f65a46d113f943855a00ebfb3",
+2026-12-12T18:09:22.2339450Z       "pid": 1856,
+2026-12-12T18:09:22.2339720Z       "processGroup": 1856,
+2026-12-12T18:09:22.2340010Z       "error": null
+2026-12-12T18:09:22.2340260Z     }
+2026-12-12T18:09:22.2340490Z   ],
+2026-12-12T18:09:22.2340880Z   "executedTests": 0,
+2026-12-12T18:09:22.2341160Z   "buildOnly": true,
+2026-12-12T18:09:22.2341440Z   "build": {
+2026-12-12T18:09:22.2377750Z     "receipt": "BUILD-RESULT.json",
+2026-12-12T18:09:22.2379390Z     "sha256": "0d5f5ae1e3be5bc8beab7bb8c8120208141f91a6807bf001b5be29559d6092bf",
+2026-12-12T18:09:22.2386000Z     "outcome": "FAILED",
+2026-12-12T18:09:22.2386760Z     "guiTerminal": {
+2026-12-12T18:09:22.2392750Z       "present": true,
+2026-12-12T18:09:22.2394910Z       "target": "gui/501/com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+2026-12-12T18:09:22.2396550Z       "pid": null,
+2026-12-12T18:09:22.2400620Z       "lastExitCode": 1
+2026-12-12T18:09:22.2401680Z     },
+2026-12-12T18:09:22.2415820Z     "absenceSamples": [
+2026-12-12T18:09:22.2417460Z       {
+2026-12-12T18:09:22.2428980Z         "sample": 1,
+2026-12-12T18:09:22.2434280Z         "at": "2026-12-12T18:09:19.450614+00:00",
+2026-12-12T18:09:22.2440410Z         "matched": []
+2026-12-12T18:09:22.2541930Z       },
+2026-12-12T18:09:22.2644220Z       {
+2026-12-12T18:09:22.2645700Z         "sample": 2,
+2026-12-12T18:09:22.2646090Z         "at": "2026-12-12T18:09:20.576229+00:00",
+2026-12-12T18:09:22.2646510Z         "matched": []
+2026-12-12T18:09:22.2646920Z       }
+2026-12-12T18:09:22.2647490Z     ],
+2026-12-12T18:09:22.2647730Z     "guiClosure": [
+2026-12-12T18:09:22.2647980Z       {
+2026-12-12T18:09:22.2648380Z         "phase": "build",
+2026-12-12T18:09:22.2648830Z         "label": "com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+2026-12-12T18:09:22.2649280Z         "absent": true,
+2026-12-12T18:09:22.2649630Z         "at": "2026-12-12T18:09:20.605362+00:00"
+2026-12-12T18:09:22.2650200Z       }
+2026-12-12T18:09:22.2650770Z     ]
+2026-12-12T18:09:22.2652370Z   },
+2026-12-12T18:09:22.2659420Z   "error": "AssertionError({'receipt': 'BUILD-RESULT.json', 'sha256': '0d5f5ae1e3be5bc8beab7bb8c8120208141f91a6807bf001b5be29559d6092bf', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-12T18:09:19.450614+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-12T18:09:20.576229+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'absent': True, 'at': '2026-12-12T18:09:20.605362+00:00'}]})",
+2026-12-12T18:09:22.2692060Z   "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/coordinator.py\", line 282, in run\n    build = launch_phase(root, \"build\", 1020, result)\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/coordinator.py\", line 266, in launch_phase\n    assert actual[\"outcome\"] == expected and state[\"lastExitCode\"] == 0, result[phase]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'receipt': 'BUILD-RESULT.json', 'sha256': '0d5f5ae1e3be5bc8beab7bb8c8120208141f91a6807bf001b5be29559d6092bf', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-12T18:09:19.450614+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-12T18:09:20.576229+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'absent': True, 'at': '2026-12-12T18:09:20.605362+00:00'}]}\n",
+2026-12-12T18:09:22.2727470Z   "cleanupSignals": [],
+2026-12-12T18:09:22.2727890Z   "guiClosure": [
+2026-12-12T18:09:22.2728430Z     {
+2026-12-12T18:09:22.2728570Z       "phase": "build",
+2026-12-12T18:09:22.2728910Z       "label": "com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+2026-12-12T18:09:22.2731330Z       "absent": true,
+2026-12-12T18:09:22.2732060Z       "at": "2026-12-12T18:09:20.747158+00:00"
+2026-12-12T18:09:22.2732260Z     }
+2026-12-12T18:09:22.2732670Z   ],
+2026-12-12T18:09:22.2732950Z   "ownedPhaseAbsenceSamples": [
+2026-12-12T18:09:22.2733400Z     {
+2026-12-12T18:09:22.2733700Z       "sample": 1,
+2026-12-12T18:09:22.2734010Z       "at": "2026-12-12T18:09:20.857981+00:00",
+2026-12-12T18:09:22.2734510Z       "matched": []
+2026-12-12T18:09:22.2734680Z     },
+2026-12-12T18:09:22.2735010Z     {
+2026-12-12T18:09:22.2735140Z       "sample": 2,
+2026-12-12T18:09:22.2735300Z       "at": "2026-12-12T18:09:22.094177+00:00",
+2026-12-12T18:09:22.2735660Z       "matched": []
+2026-12-12T18:09:22.2736150Z     }
+2026-12-12T18:09:22.2736860Z   ],
+2026-12-12T18:09:22.2737850Z   "endedAt": "2026-12-12T18:09:22.094262+00:00",
+2026-12-12T18:09:22.2738290Z   "coordinatorExitMustBeObservedByFollowingStep": true
+2026-12-12T18:09:22.2739400Z }
+2026-12-12T18:09:22.2967550Z ##[error]Process completed with exit code 1.
+2026-12-12T18:09:22.4166170Z ##[group]Run python3 -B Tools/Validation/qa-destination-build/coordinator.py close
+2026-12-12T18:09:22.4167200Z [36;1mpython3 -B Tools/Validation/qa-destination-build/coordinator.py close[0m
+2026-12-12T18:09:26.1318460Z shell: /bin/bash -e {0}
+2026-12-12T18:09:26.1319970Z env:
+2026-12-12T18:09:26.1320620Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-12T18:09:26.1321430Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-12T18:09:26.1322400Z ##[endgroup]
+2026-12-12T18:09:28.6650750Z ##[group]qa-destination-build/BUILD-ADMISSION-1814.json
+2026-12-12T18:09:28.6683740Z {
+2026-12-12T18:09:28.6686570Z   "at": "2026-12-12T18:01:48.467026+00:00",
+2026-12-12T18:09:28.6699970Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.6702340Z   "hostKind": "standard unique GitHub-hosted VM",
+2026-12-12T18:09:28.6703170Z   "sharedMacScope": false,
+2026-12-12T18:09:28.6703930Z   "observation": "admission",
+2026-12-12T18:09:28.6709380Z   "raw": {
+2026-12-12T18:09:28.6711280Z     "sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+2026-12-12T18:09:28.6727230Z     "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     6400.\nPages active:                                 186476.\nPages inactive:                               179749.\nPages speculative:                              6291.\nPages throttled:                                   0.\nPages wired down:                              61343.\nPages purgeable:                                 621.\n\"Translation faults\":                        2381316.\nPages copy-on-write:                          190729.\nPages zero filled:                            741675.\nPages reactivated:                             78960.\nPages purged:                                   5118.\nFile-backed pages:                            217304.\nAnonymous pages:                              155212.\nPages stored in compressor:                    61285.\nPages occupied by compressor:                  17803.\nDecompressions:                                11574.\nCompressions:                                  80488.\nPageins:                                      301181.\nPageouts:                                         60.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+2026-12-12T18:09:28.6733300Z   },
+2026-12-12T18:09:28.6734200Z   "measurementComplete": true,
+2026-12-12T18:09:28.6734580Z   "workRAMBytes": 2147483648,
+2026-12-12T18:09:28.6735400Z   "additionalRAMReserveBytes": 536870912,
+2026-12-12T18:09:28.6735710Z   "swiftJobs": 1,
+2026-12-12T18:09:28.6736140Z   "hardRSSCapEnforced": false,
+2026-12-12T18:09:28.6736700Z   "processPeakMeasured": false,
+2026-12-12T18:09:28.6737070Z   "pageSizeBytes": 16384,
+2026-12-12T18:09:28.6738080Z   "vmStatCounters": {
+2026-12-12T18:09:28.6738470Z     "Pages free": 6400,
+2026-12-12T18:09:28.6738840Z     "Pages active": 186476,
+2026-12-12T18:09:28.6739100Z     "Pages inactive": 179749,
+2026-12-12T18:09:28.6739460Z     "Pages speculative": 6291,
+2026-12-12T18:09:28.6739720Z     "Pages throttled": 0,
+2026-12-12T18:09:28.6740090Z     "Pages wired down": 61343,
+2026-12-12T18:09:28.6740360Z     "Pages purgeable": 621,
+2026-12-12T18:09:28.6740730Z     "\"Translation faults\"": 2381316,
+2026-12-12T18:09:28.6741020Z     "Pages copy-on-write": 190729,
+2026-12-12T18:09:28.6741350Z     "Pages zero filled": 741675,
+2026-12-12T18:09:28.6741720Z     "Pages reactivated": 78960,
+2026-12-12T18:09:28.6741930Z     "Pages purged": 5118,
+2026-12-12T18:09:28.6742120Z     "File-backed pages": 217304,
+2026-12-12T18:09:28.6742360Z     "Anonymous pages": 155212,
+2026-12-12T18:09:28.6742630Z     "Pages stored in compressor": 61285,
+2026-12-12T18:09:28.6742910Z     "Pages occupied by compressor": 17803,
+2026-12-12T18:09:28.6743200Z     "Decompressions": 11574,
+2026-12-12T18:09:28.6751870Z     "Compressions": 80488,
+2026-12-12T18:09:28.6752870Z     "Pageins": 301181,
+2026-12-12T18:09:28.7053580Z     "Pageouts": 60,
+2026-12-12T18:09:28.7054160Z     "Swapins": 0,
+2026-12-12T18:09:28.7054880Z     "Swapouts": 0
+2026-12-12T18:09:28.7055790Z   },
+2026-12-12T18:09:28.7056570Z   "availabilityQueues": [
+2026-12-12T18:09:28.7057220Z     "Pages free",
+2026-12-12T18:09:28.7057680Z     "Pages inactive",
+2026-12-12T18:09:28.7058180Z     "Pages speculative"
+2026-12-12T18:09:28.7059120Z   ],
+2026-12-12T18:09:28.7059580Z   "availableRAMBytes": 3152936960,
+2026-12-12T18:09:28.7060320Z   "physicalMemoryBytes": 7516192768,
+2026-12-12T18:09:28.7061080Z   "RAMRequiredBytes": 2684354560,
+2026-12-12T18:09:28.7061760Z   "pressure": 1,
+2026-12-12T18:09:28.7062560Z   "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+2026-12-12T18:09:28.7063410Z   "freeBytes": 48681697280,
+2026-12-12T18:09:28.7064090Z   "diskRequiredBytes": 7516192768
+2026-12-12T18:09:28.7064770Z }
+2026-12-12T18:09:28.7065120Z 
+2026-12-12T18:09:28.7066130Z ##[endgroup]
+2026-12-12T18:09:28.7067340Z ##[group]qa-destination-build/BUILD-ADMISSION-1860.json
+2026-12-12T18:09:28.7068120Z {
+2026-12-12T18:09:28.7068710Z   "at": "2026-12-12T18:01:53.052917+00:00",
+2026-12-12T18:09:28.7069670Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.7070880Z   "hostKind": "standard unique GitHub-hosted VM",
+2026-12-12T18:09:28.7071650Z   "sharedMacScope": false,
+2026-12-12T18:09:28.7072370Z   "observation": "admission",
+2026-12-12T18:09:28.7072970Z   "raw": {
+2026-12-12T18:09:28.7074300Z     "sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+2026-12-12T18:09:28.7083230Z     "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4571.\nPages active:                                 186982.\nPages inactive:                               184089.\nPages speculative:                              2660.\nPages throttled:                                   0.\nPages wired down:                              61697.\nPages purgeable:                                 611.\n\"Translation faults\":                        2541119.\nPages copy-on-write:                          215001.\nPages zero filled:                            774045.\nPages reactivated:                             79723.\nPages purged:                                   5182.\nFile-backed pages:                            218563.\nAnonymous pages:                              155168.\nPages stored in compressor:                    62027.\nPages occupied by compressor:                  18063.\nDecompressions:                                11825.\nCompressions:                                  81642.\nPageins:                                      310738.\nPageouts:                                         63.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+2026-12-12T18:09:28.7093070Z   },
+2026-12-12T18:09:28.7093800Z   "measurementComplete": true,
+2026-12-12T18:09:28.7094480Z   "workRAMBytes": 2147483648,
+2026-12-12T18:09:28.7095290Z   "additionalRAMReserveBytes": 536870912,
+2026-12-12T18:09:28.7095980Z   "swiftJobs": 1,
+2026-12-12T18:09:28.7096680Z   "hardRSSCapEnforced": false,
+2026-12-12T18:09:28.7097350Z   "processPeakMeasured": false,
+2026-12-12T18:09:28.7098130Z   "pageSizeBytes": 16384,
+2026-12-12T18:09:28.7098750Z   "vmStatCounters": {
+2026-12-12T18:09:28.7099430Z     "Pages free": 4571,
+2026-12-12T18:09:28.7100000Z     "Pages active": 186982,
+2026-12-12T18:09:28.7100750Z     "Pages inactive": 184089,
+2026-12-12T18:09:28.7101520Z     "Pages speculative": 2660,
+2026-12-12T18:09:28.7102150Z     "Pages throttled": 0,
+2026-12-12T18:09:28.7102930Z     "Pages wired down": 61697,
+2026-12-12T18:09:28.7103560Z     "Pages purgeable": 611,
+2026-12-12T18:09:28.7104520Z     "\"Translation faults\"": 2541119,
+2026-12-12T18:09:28.7106580Z     "Pages copy-on-write": 215001,
+2026-12-12T18:09:28.7107540Z     "Pages zero filled": 774045,
+2026-12-12T18:09:28.7108190Z     "Pages reactivated": 79723,
+2026-12-12T18:09:28.7112230Z     "Pages purged": 5182,
+2026-12-12T18:09:28.7113110Z     "File-backed pages": 218563,
+2026-12-12T18:09:28.7113890Z     "Anonymous pages": 155168,
+2026-12-12T18:09:28.7115060Z     "Pages stored in compressor": 62027,
+2026-12-12T18:09:28.7115860Z     "Pages occupied by compressor": 18063,
+2026-12-12T18:09:28.7116690Z     "Decompressions": 11825,
+2026-12-12T18:09:28.7117330Z     "Compressions": 81642,
+2026-12-12T18:09:28.7118030Z     "Pageins": 310738,
+2026-12-12T18:09:28.7118690Z     "Pageouts": 63,
+2026-12-12T18:09:28.7119230Z     "Swapins": 0,
+2026-12-12T18:09:28.7119840Z     "Swapouts": 0
+2026-12-12T18:09:28.7120380Z   },
+2026-12-12T18:09:28.7121040Z   "availabilityQueues": [
+2026-12-12T18:09:28.7121630Z     "Pages free",
+2026-12-12T18:09:28.7122280Z     "Pages inactive",
+2026-12-12T18:09:28.7122850Z     "Pages speculative"
+2026-12-12T18:09:28.7123600Z   ],
+2026-12-12T18:09:28.7124240Z   "availableRAMBytes": 3134586880,
+2026-12-12T18:09:28.7124790Z   "physicalMemoryBytes": 7516192768,
+2026-12-12T18:09:28.7125500Z   "RAMRequiredBytes": 2684354560,
+2026-12-12T18:09:28.7126000Z   "pressure": 1,
+2026-12-12T18:09:28.7126910Z   "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+2026-12-12T18:09:28.7127830Z   "freeBytes": 48674578432,
+2026-12-12T18:09:28.7128590Z   "diskRequiredBytes": 7516192768
+2026-12-12T18:09:28.7129230Z }
+2026-12-12T18:09:28.7129600Z 
+2026-12-12T18:09:28.7130690Z ##[endgroup]
+2026-12-12T18:09:28.7131760Z ##[group]qa-destination-build/BUILD-ADMISSION.json
+2026-12-12T18:09:28.7132850Z {
+2026-12-12T18:09:28.7133420Z   "at": "2026-12-12T18:01:48.467026+00:00",
+2026-12-12T18:09:28.7134490Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.7137010Z   "hostKind": "standard unique GitHub-hosted VM",
+2026-12-12T18:09:28.7137930Z   "sharedMacScope": false,
+2026-12-12T18:09:28.7138570Z   "observation": "admission",
+2026-12-12T18:09:28.7139290Z   "raw": {
+2026-12-12T18:09:28.7140730Z     "sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+2026-12-12T18:09:28.7145670Z     "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     6400.\nPages active:                                 186476.\nPages inactive:                               179749.\nPages speculative:                              6291.\nPages throttled:                                   0.\nPages wired down:                              61343.\nPages purgeable:                                 621.\n\"Translation faults\":                        2381316.\nPages copy-on-write:                          190729.\nPages zero filled:                            741675.\nPages reactivated:                             78960.\nPages purged:                                   5118.\nFile-backed pages:                            217304.\nAnonymous pages:                              155212.\nPages stored in compressor:                    61285.\nPages occupied by compressor:                  17803.\nDecompressions:                                11574.\nCompressions:                                  80488.\nPageins:                                      301181.\nPageouts:                                         60.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+2026-12-12T18:09:28.7148690Z   },
+2026-12-12T18:09:28.7148940Z   "measurementComplete": true,
+2026-12-12T18:09:28.7149320Z   "workRAMBytes": 2147483648,
+2026-12-12T18:09:28.7149680Z   "additionalRAMReserveBytes": 536870912,
+2026-12-12T18:09:28.7149990Z   "swiftJobs": 1,
+2026-12-12T18:09:28.7150340Z   "hardRSSCapEnforced": false,
+2026-12-12T18:09:28.7150660Z   "processPeakMeasured": false,
+2026-12-12T18:09:28.7151050Z   "pageSizeBytes": 16384,
+2026-12-12T18:09:28.7152010Z   "vmStatCounters": {
+2026-12-12T18:09:28.7152270Z     "Pages free": 6400,
+2026-12-12T18:09:28.7152580Z     "Pages active": 186476,
+2026-12-12T18:09:28.7152880Z     "Pages inactive": 179749,
+2026-12-12T18:09:28.7153180Z     "Pages speculative": 6291,
+2026-12-12T18:09:28.7153480Z     "Pages throttled": 0,
+2026-12-12T18:09:28.7153930Z     "Pages wired down": 61343,
+2026-12-12T18:09:28.7154210Z     "Pages purgeable": 621,
+2026-12-12T18:09:28.7154410Z     "\"Translation faults\"": 2381316,
+2026-12-12T18:09:28.7154760Z     "Pages copy-on-write": 190729,
+2026-12-12T18:09:28.7155040Z     "Pages zero filled": 741675,
+2026-12-12T18:09:28.7155310Z     "Pages reactivated": 78960,
+2026-12-12T18:09:28.7156610Z     "Pages purged": 5118,
+2026-12-12T18:09:28.7157480Z     "File-backed pages": 217304,
+2026-12-12T18:09:28.7158210Z     "Anonymous pages": 155212,
+2026-12-12T18:09:28.7158860Z     "Pages stored in compressor": 61285,
+2026-12-12T18:09:28.7159710Z     "Pages occupied by compressor": 17803,
+2026-12-12T18:09:28.7160430Z     "Decompressions": 11574,
+2026-12-12T18:09:28.7161170Z     "Compressions": 80488,
+2026-12-12T18:09:28.7161750Z     "Pageins": 301181,
+2026-12-12T18:09:28.7162420Z     "Pageouts": 60,
+2026-12-12T18:09:28.7163080Z     "Swapins": 0,
+2026-12-12T18:09:28.7163600Z     "Swapouts": 0
+2026-12-12T18:09:28.7164210Z   },
+2026-12-12T18:09:28.7164710Z   "availabilityQueues": [
+2026-12-12T18:09:28.7165420Z     "Pages free",
+2026-12-12T18:09:28.7165950Z     "Pages inactive",
+2026-12-12T18:09:28.7166530Z     "Pages speculative"
+2026-12-12T18:09:28.7167080Z   ],
+2026-12-12T18:09:28.7167670Z   "availableRAMBytes": 3152936960,
+2026-12-12T18:09:28.7168550Z   "physicalMemoryBytes": 7516192768,
+2026-12-12T18:09:28.7169000Z   "RAMRequiredBytes": 2684354560,
+2026-12-12T18:09:28.7169320Z   "pressure": 1,
+2026-12-12T18:09:28.7170720Z   "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+2026-12-12T18:09:28.7171060Z   "freeBytes": 48681697280,
+2026-12-12T18:09:28.7171420Z   "diskRequiredBytes": 7516192768
+2026-12-12T18:09:28.7171770Z }
+2026-12-12T18:09:28.7171850Z 
+2026-12-12T18:09:28.7172490Z ##[endgroup]
+2026-12-12T18:09:28.7173000Z ##[group]qa-destination-build/BUILD-ALLOCATION.json
+2026-12-12T18:09:28.7173300Z {
+2026-12-12T18:09:28.7173590Z   "coordinatedAtEpoch": 1797098508.4663732,
+2026-12-12T18:09:28.7173950Z   "ownIncrementalBytes": 1207959552,
+2026-12-12T18:09:28.7174150Z   "ownTransientBytes": 402653184,
+2026-12-12T18:09:28.7174560Z   "freshDependencyFetchBytes": 1073741824,
+2026-12-12T18:09:28.7174980Z   "operatingSystemMarginBytes": 4294967296,
+2026-12-12T18:09:28.7175280Z   "ordinaryMarginBytes": 536870912,
+2026-12-12T18:09:28.7175740Z   "peerRemainingBytes": 0,
+2026-12-12T18:09:28.7175930Z   "workRAMBytes": 2147483648,
+2026-12-12T18:09:28.7176340Z   "osRAMMarginBytes": 536870912,
+2026-12-12T18:09:28.7176810Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.7177270Z   "swiftJobs": 1,
+2026-12-12T18:09:28.7177870Z   "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
+2026-12-12T18:09:28.7178570Z   "cacheState": "fresh, empty, no warm claim",
+2026-12-12T18:09:28.7179120Z   "dependencyBudgetBasis": "Additional 1 GiB reserved for fresh four-pin mirrors/checkouts; budget, not a measured peak",
+2026-12-12T18:09:28.7179630Z   "standardUniqueVM": true,
+2026-12-12T18:09:28.7179860Z   "phase": "build"
+2026-12-12T18:09:28.7181250Z }
+2026-12-12T18:09:28.7181490Z 
+2026-12-12T18:09:28.7182260Z ##[endgroup]
+2026-12-12T18:09:28.7183250Z ##[group]qa-destination-build/BUILD-DEPENDENCIES.json
+2026-12-12T18:09:28.7183890Z [
+2026-12-12T18:09:28.7184230Z   {
+2026-12-12T18:09:28.7184590Z     "name": "SwiftMath",
+2026-12-12T18:09:28.7185170Z     "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+2026-12-12T18:09:28.7185860Z     "status": ""
+2026-12-12T18:09:28.7186250Z   },
+2026-12-12T18:09:28.7186670Z   {
+2026-12-12T18:09:28.7187070Z     "name": "SwiftSoup",
+2026-12-12T18:09:28.7189070Z     "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+2026-12-12T18:09:28.7190050Z     "status": ""
+2026-12-12T18:09:28.7190440Z   },
+2026-12-12T18:09:28.7190910Z   {
+2026-12-12T18:09:28.7191440Z     "name": "beautiful-mermaid-swift",
+2026-12-12T18:09:28.7192140Z     "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+2026-12-12T18:09:28.7192970Z     "status": ""
+2026-12-12T18:09:28.7193620Z   },
+2026-12-12T18:09:28.7194110Z   {
+2026-12-12T18:09:28.7194620Z     "name": "elk-swift",
+2026-12-12T18:09:28.7195180Z     "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+2026-12-12T18:09:28.7195810Z     "status": ""
+2026-12-12T18:09:28.7196190Z   }
+2026-12-12T18:09:28.7196560Z ]
+2026-12-12T18:09:28.7196770Z 
+2026-12-12T18:09:28.7197430Z ##[endgroup]
+2026-12-12T18:09:28.7198260Z ##[group]qa-destination-build/BUILD-EXCEPTION.txt
+2026-12-12T18:09:28.7199130Z Traceback (most recent call last):
+2026-12-12T18:09:28.7200490Z   File "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/build_only.py", line 70, in <module>
+2026-12-12T18:09:28.7202190Z     assert len(result["builtProducts"])==1,"No unique compiled NotebookKit DEBUG dynamic library"
+2026-12-12T18:09:28.7203190Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-12T18:09:28.7203950Z AssertionError: No unique compiled NotebookKit DEBUG dynamic library
+2026-12-12T18:09:28.7204590Z 
+2026-12-12T18:09:28.7205180Z ##[endgroup]
+2026-12-12T18:09:28.7206710Z ##[group]qa-destination-build/BUILD-PROCESS.json
+2026-12-12T18:09:28.7207870Z {
+2026-12-12T18:09:28.7208330Z   "kind": "started",
+2026-12-12T18:09:28.7208780Z   "pid": 2042,
+2026-12-12T18:09:28.7209210Z   "pgid": 2042,
+2026-12-12T18:09:28.7209630Z   "privateSession": true,
+2026-12-12T18:09:28.7210330Z   "phase": "build",
+2026-12-12T18:09:28.7212340Z   "command": [
+2026-12-12T18:09:28.7213020Z     "/usr/bin/swift",
+2026-12-12T18:09:28.7213480Z     "build",
+2026-12-12T18:09:28.7213890Z     "--jobs",
+2026-12-12T18:09:28.7214270Z     "1",
+2026-12-12T18:09:28.7214730Z     "--package-path",
+2026-12-12T18:09:28.7215480Z     "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit",
+2026-12-12T18:09:28.7216380Z     "--scratch-path",
+2026-12-12T18:09:28.7217560Z     "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived",
+2026-12-12T18:09:28.7218560Z     "--cache-path",
+2026-12-12T18:09:28.7219420Z     "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages",
+2026-12-12T18:09:28.7220460Z     "--disable-automatic-resolution",
+2026-12-12T18:09:28.7220990Z     "--skip-update",
+2026-12-12T18:09:28.7221420Z     "--configuration",
+2026-12-12T18:09:28.7221830Z     "debug",
+2026-12-12T18:09:28.7222440Z     "--product",
+2026-12-12T18:09:28.7222830Z     "NotebookKit"
+2026-12-12T18:09:28.7223330Z   ],
+2026-12-12T18:09:28.7223760Z   "startedAt": "2026-12-12T18:01:53.106148+00:00",
+2026-12-12T18:09:28.7224460Z   "scopeID": "build:2042:2026-12-12T18:01:53.106148+00:00",
+2026-12-12T18:09:28.7225160Z   "parentPID": 1860,
+2026-12-12T18:09:28.7225590Z   "leaderIdentity": {
+2026-12-12T18:09:28.7226020Z     "pid": 2042,
+2026-12-12T18:09:28.7226400Z     "ppid": 1860,
+2026-12-12T18:09:28.7227080Z     "pgid": 2042,
+2026-12-12T18:09:28.7227480Z     "uid": 501,
+2026-12-12T18:09:28.7227890Z     "lstart": "Sat Dec 12 18:01:53 2026",
+2026-12-12T18:09:28.7232700Z     "command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift build --jobs 1 --package-path /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit --scratch-path /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived --cache-path /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages --disable-automatic-resolution --skip-update --configuration debug --product NotebookKit"
+2026-12-12T18:09:28.7237660Z   },
+2026-12-12T18:09:28.7238090Z   "identityQualified": true
+2026-12-12T18:09:28.7238590Z }
+2026-12-12T18:09:28.7240340Z 
+2026-12-12T18:09:28.7241180Z ##[endgroup]
+2026-12-12T18:09:28.7242370Z ##[group]qa-destination-build/BUILD-RESULT.json
+2026-12-12T18:09:28.7243030Z {
+2026-12-12T18:09:28.7243390Z   "executedTests": 0,
+2026-12-12T18:09:28.7243840Z   "testOutcome": "NOT_RUN",
+2026-12-12T18:09:28.7244850Z   "derivedPath": "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived",
+2026-12-12T18:09:28.7246200Z   "schema": 1,
+2026-12-12T18:09:28.7246950Z   "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+2026-12-12T18:09:28.7247620Z   "outcome": "FAILED",
+2026-12-12T18:09:28.7271420Z   "phase": "build",
+2026-12-12T18:09:28.7271960Z   "startedAt": "2026-12-12T18:01:48.747398+00:00",
+2026-12-12T18:09:28.7272580Z   "sourceFileCount": 395,
+2026-12-12T18:09:28.7273060Z   "expectedTests": 0,
+2026-12-12T18:09:28.7279950Z   "buildConfiguration": "debug",
+2026-12-12T18:09:28.7280220Z   "buildProduct": "NotebookKit",
+2026-12-12T18:09:28.7280470Z   "bootstrap": {
+2026-12-12T18:09:28.7280670Z     "manager": "Aqua",
+2026-12-12T18:09:28.7280840Z     "managerUID": "501",
+2026-12-12T18:09:28.7281010Z     "uid": 501
+2026-12-12T18:09:28.7281140Z   },
+2026-12-12T18:09:28.7281520Z   "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+2026-12-12T18:09:28.7282070Z   "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+2026-12-12T18:09:28.7282370Z   "capacityBudget": {
+2026-12-12T18:09:28.7282610Z     "coordinatedAtEpoch": 1797098508.4663732,
+2026-12-12T18:09:28.7282890Z     "ownIncrementalBytes": 1207959552,
+2026-12-12T18:09:28.7283170Z     "ownTransientBytes": 402653184,
+2026-12-12T18:09:28.7283400Z     "freshDependencyFetchBytes": 1073741824,
+2026-12-12T18:09:28.7283650Z     "operatingSystemMarginBytes": 4294967296,
+2026-12-12T18:09:28.7285010Z     "ordinaryMarginBytes": 536870912,
+2026-12-12T18:09:28.7285230Z     "peerRemainingBytes": 0,
+2026-12-12T18:09:28.7285430Z     "workRAMBytes": 2147483648,
+2026-12-12T18:09:28.7285630Z     "osRAMMarginBytes": 536870912,
+2026-12-12T18:09:28.7286010Z     "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.7286380Z     "swiftJobs": 1,
+2026-12-12T18:09:28.7287120Z     "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
+2026-12-12T18:09:28.7287870Z     "cacheState": "fresh, empty, no warm claim",
+2026-12-12T18:09:28.7288440Z     "dependencyBudgetBasis": "Additional 1 GiB reserved for fresh four-pin mirrors/checkouts; budget, not a measured peak",
+2026-12-12T18:09:28.7289310Z     "standardUniqueVM": true,
+2026-12-12T18:09:28.7289580Z     "phase": "build"
+2026-12-12T18:09:28.7289770Z   },
+2026-12-12T18:09:28.7289910Z   "actualCapacity": {
+2026-12-12T18:09:28.7290250Z     "at": "2026-12-12T18:01:53.052917+00:00",
+2026-12-12T18:09:28.7290650Z     "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.7291230Z     "hostKind": "standard unique GitHub-hosted VM",
+2026-12-12T18:09:28.7291520Z     "sharedMacScope": false,
+2026-12-12T18:09:28.7291860Z     "observation": "admission",
+2026-12-12T18:09:28.7292050Z     "raw": {
+2026-12-12T18:09:28.7292600Z       "sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+2026-12-12T18:09:28.7300400Z       "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4571.\nPages active:                                 186982.\nPages inactive:                               184089.\nPages speculative:                              2660.\nPages throttled:                                   0.\nPages wired down:                              61697.\nPages purgeable:                                 611.\n\"Translation faults\":                        2541119.\nPages copy-on-write:                          215001.\nPages zero filled:                            774045.\nPages reactivated:                             79723.\nPages purged:                                   5182.\nFile-backed pages:                            218563.\nAnonymous pages:                              155168.\nPages stored in compressor:                    62027.\nPages occupied by compressor:                  18063.\nDecompressions:                                11825.\nCompressions:                                  81642.\nPageins:                                      310738.\nPageouts:                                         63.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+2026-12-12T18:09:28.7307570Z     },
+2026-12-12T18:09:28.7308140Z     "measurementComplete": true,
+2026-12-12T18:09:28.7308790Z     "workRAMBytes": 2147483648,
+2026-12-12T18:09:28.7309790Z     "additionalRAMReserveBytes": 536870912,
+2026-12-12T18:09:28.7310760Z     "swiftJobs": 1,
+2026-12-12T18:09:28.7311360Z     "hardRSSCapEnforced": false,
+2026-12-12T18:09:28.7312360Z     "processPeakMeasured": false,
+2026-12-12T18:09:28.7314150Z     "pageSizeBytes": 16384,
+2026-12-12T18:09:28.7314710Z     "vmStatCounters": {
+2026-12-12T18:09:28.7315270Z       "Pages free": 4571,
+2026-12-12T18:09:28.7315870Z       "Pages active": 186982,
+2026-12-12T18:09:28.7317690Z       "Pages inactive": 184089,
+2026-12-12T18:09:28.7318200Z       "Pages speculative": 2660,
+2026-12-12T18:09:28.7319000Z       "Pages throttled": 0,
+2026-12-12T18:09:28.7319260Z       "Pages wired down": 61697,
+2026-12-12T18:09:28.7319510Z       "Pages purgeable": 611,
+2026-12-12T18:09:28.7321110Z       "\"Translation faults\"": 2541119,
+2026-12-12T18:09:28.7321420Z       "Pages copy-on-write": 215001,
+2026-12-12T18:09:28.7321700Z       "Pages zero filled": 774045,
+2026-12-12T18:09:28.7321980Z       "Pages reactivated": 79723,
+2026-12-12T18:09:28.7323000Z       "Pages purged": 5182,
+2026-12-12T18:09:28.7323200Z       "File-backed pages": 218563,
+2026-12-12T18:09:28.7323450Z       "Anonymous pages": 155168,
+2026-12-12T18:09:28.7323730Z       "Pages stored in compressor": 62027,
+2026-12-12T18:09:28.7324020Z       "Pages occupied by compressor": 18063,
+2026-12-12T18:09:28.7324290Z       "Decompressions": 11825,
+2026-12-12T18:09:28.7324490Z       "Compressions": 81642,
+2026-12-12T18:09:28.7324710Z       "Pageins": 310738,
+2026-12-12T18:09:28.7324910Z       "Pageouts": 63,
+2026-12-12T18:09:28.7325080Z       "Swapins": 0,
+2026-12-12T18:09:28.7325260Z       "Swapouts": 0
+2026-12-12T18:09:28.7325460Z     },
+2026-12-12T18:09:28.7325630Z     "availabilityQueues": [
+2026-12-12T18:09:28.7325810Z       "Pages free",
+2026-12-12T18:09:28.7325990Z       "Pages inactive",
+2026-12-12T18:09:28.7326200Z       "Pages speculative"
+2026-12-12T18:09:28.7326390Z     ],
+2026-12-12T18:09:28.7326640Z     "availableRAMBytes": 3134586880,
+2026-12-12T18:09:28.7327720Z     "physicalMemoryBytes": 7516192768,
+2026-12-12T18:09:28.7328330Z     "RAMRequiredBytes": 2684354560,
+2026-12-12T18:09:28.7328840Z     "pressure": 1,
+2026-12-12T18:09:28.7329530Z     "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+2026-12-12T18:09:28.7331220Z     "freeBytes": 48674578432,
+2026-12-12T18:09:28.7331840Z     "diskRequiredBytes": 7516192768
+2026-12-12T18:09:28.7332340Z   },
+2026-12-12T18:09:28.7332740Z   "freeBytesBefore": 48674574336,
+2026-12-12T18:09:28.7334860Z   "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+2026-12-12T18:09:28.7335520Z   "ciIdentity": {
+2026-12-12T18:09:28.7335660Z     "schema": 1,
+2026-12-12T18:09:28.7335910Z     "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+2026-12-12T18:09:28.7336290Z     "ciCommit": "99d816af9a661b6cfa8547404277ee2daf38e21e",
+2026-12-12T18:09:28.7336750Z     "ciParentSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+2026-12-12T18:09:28.7337150Z     "sourceParentSHA": "9ce5592d82d6078b305095f630feb9f75f7dfabb",
+2026-12-12T18:09:28.7337680Z     "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.7338660Z     "source": "/Users/runner/work/notebook-hebrew/notebook-hebrew",
+2026-12-12T18:09:28.7339050Z     "runnerTemp": "/Users/runner/work/_temp",
+2026-12-12T18:09:28.7339630Z     "evidenceDirectory": "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1",
+2026-12-12T18:09:28.7341600Z     "host": "sjc22-bt143-fc087130-e782-4e1b-b82b-909103263711-2A523F2E48AB.local",
+2026-12-12T18:09:28.7343190Z     "uid": 501,
+2026-12-12T18:09:28.7343860Z     "gid": 20,
+2026-12-12T18:09:28.7344660Z     "coordinatorPID": 1814,
+2026-12-12T18:09:28.7345250Z     "coordinatorPGID": 1814,
+2026-12-12T18:09:28.7345830Z     "coordinatorIdentity": {
+2026-12-12T18:09:28.7346390Z       "pid": 1814,
+2026-12-12T18:09:28.7347120Z       "ppid": 1813,
+2026-12-12T18:09:28.7347640Z       "pgid": 1814,
+2026-12-12T18:09:28.7348120Z       "uid": 501,
+2026-12-12T18:09:28.7348670Z       "lstart": "Sat Dec 12 18:01:43 2026",
+2026-12-12T18:09:28.7351320Z       "command": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B Tools/Validation/qa-destination-build/coordinator.py run"
+2026-12-12T18:09:28.7353800Z     },
+2026-12-12T18:09:28.7354280Z     "runKey": "sabddfe0dd2c7-49007347955-1",
+2026-12-12T18:09:28.7354950Z     "githubRunID": "49007347955",
+2026-12-12T18:09:28.7355600Z     "githubRunAttempt": "1",
+2026-12-12T18:09:28.7356510Z     "githubRef": "refs/heads/test/notebook-qa-destination-build-only-20261212-5d1c1ec6",
+2026-12-12T18:09:28.7357590Z     "githubRepository": "davidpovarsky/notebook-hebrew",
+2026-12-12T18:09:28.7358340Z     "runnerName": "GitHub Actions 1000032773",
+2026-12-12T18:09:28.7358970Z     "runnerEnvironment": "github-hosted",
+2026-12-12T18:09:28.7360260Z     "developerDir": "/Applications/Xcode_27.0.app/Contents/Developer",
+2026-12-12T18:09:28.7361450Z     "python": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+2026-12-12T18:09:28.7362090Z     "controlFiles": {
+2026-12-12T18:09:28.7362650Z       "Tools/Validation/qa-destination-build/manifest.json": "2ff21139bf34c6d1885ce4754ce12c2cda40e36300aff0db7521449722e7e9ad",
+2026-12-12T18:09:28.7363580Z       "Tools/Validation/qa-destination-build/ci_support.py": "a677a4b52cfd2b32dd10728eeff23b7873cfb48a01f6f29b3e2188716b18ad8d",
+2026-12-12T18:09:28.7364610Z       "Tools/Validation/qa-destination-build/submit_gui_job.py": "61add278a8bf86ace1d72133586bedda53dcd9b1944ecc55c5d07931c87a46c2",
+2026-12-12T18:09:28.7366980Z       "Tools/Validation/qa-destination-build/build_only.py": "1c5b81f5dbf17f37788919bc16d9a56d772b3504ae279eb8bf26baa29031f5b3",
+2026-12-12T18:09:28.7367990Z       "Tools/Validation/qa-destination-build/coordinator.py": "f5089e52cfa73ad71e6f832b83b3171bed9d2cc26c4b108c401e5bad3b80a1a6",
+2026-12-12T18:09:28.7369380Z       ".github/workflows/notebook-qa-destination-build.yml": "87f267d57af7f57490b4ae689a7cf14da7631ba55d58d65ec2a9a179ab92a26a"
+2026-12-12T18:09:28.7371270Z     },
+2026-12-12T18:09:28.7371990Z     "createdAt": "2026-12-12T18:01:48.343043+00:00",
+2026-12-12T18:09:28.7372500Z     "canonicalMacCacheOrLeaseUsed": false
+2026-12-12T18:09:28.7373020Z   },
+2026-12-12T18:09:28.7373520Z   "dependenciesBefore": {
+2026-12-12T18:09:28.7373800Z     "state": "ABSENT_FRESH_OWNED_CACHE",
+2026-12-12T18:09:28.7374110Z     "pins": [
+2026-12-12T18:09:28.7374300Z       {
+2026-12-12T18:09:28.7374490Z         "identity": "beautiful-mermaid-swift",
+2026-12-12T18:09:28.7375380Z         "kind": "remoteSourceControl",
+2026-12-12T18:09:28.7375840Z         "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+2026-12-12T18:09:28.7376200Z         "state": {
+2026-12-12T18:09:28.7376490Z           "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+2026-12-12T18:09:28.7376840Z           "version": "1.0.4"
+2026-12-12T18:09:28.7377080Z         }
+2026-12-12T18:09:28.7377200Z       },
+2026-12-12T18:09:28.7377330Z       {
+2026-12-12T18:09:28.7377540Z         "identity": "elk-swift",
+2026-12-12T18:09:28.7379910Z         "kind": "remoteSourceControl",
+2026-12-12T18:09:28.7381280Z         "location": "https://github.com/lukilabs/elk-swift",
+2026-12-12T18:09:28.7383880Z         "state": {
+2026-12-12T18:09:28.7384760Z           "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+2026-12-12T18:09:28.7385210Z           "version": "1.0.2"
+2026-12-12T18:09:28.7385390Z         }
+2026-12-12T18:09:28.7385550Z       },
+2026-12-12T18:09:28.7385770Z       {
+2026-12-12T18:09:28.7385990Z         "identity": "swiftmath",
+2026-12-12T18:09:28.7386330Z         "kind": "remoteSourceControl",
+2026-12-12T18:09:28.7386640Z         "location": "https://github.com/mgriebling/SwiftMath",
+2026-12-12T18:09:28.7386960Z         "state": {
+2026-12-12T18:09:28.7387250Z           "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+2026-12-12T18:09:28.7387640Z           "version": "1.7.3"
+2026-12-12T18:09:28.7387870Z         }
+2026-12-12T18:09:28.7388020Z       },
+2026-12-12T18:09:28.7388190Z       {
+2026-12-12T18:09:28.7388400Z         "identity": "swiftsoup",
+2026-12-12T18:09:28.7388660Z         "kind": "remoteSourceControl",
+2026-12-12T18:09:28.7389030Z         "location": "https://github.com/scinfu/SwiftSoup.git",
+2026-12-12T18:09:28.7389360Z         "state": {
+2026-12-12T18:09:28.7390870Z           "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+2026-12-12T18:09:28.7391610Z           "version": "2.14.4"
+2026-12-12T18:09:28.7392190Z         }
+2026-12-12T18:09:28.7392560Z       }
+2026-12-12T18:09:28.7392980Z     ]
+2026-12-12T18:09:28.7393680Z   },
+2026-12-12T18:09:28.7394460Z   "commands": [
+2026-12-12T18:09:28.7394730Z     {
+2026-12-12T18:09:28.7394890Z       "command": [
+2026-12-12T18:09:28.7395090Z         "/usr/bin/swift",
+2026-12-12T18:09:28.7395260Z         "build",
+2026-12-12T18:09:28.7395420Z         "--jobs",
+2026-12-12T18:09:28.7396370Z         "1",
+2026-12-12T18:09:28.7396520Z         "--package-path",
+2026-12-12T18:09:28.7396850Z         "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit",
+2026-12-12T18:09:28.7397230Z         "--scratch-path",
+2026-12-12T18:09:28.7397700Z         "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived",
+2026-12-12T18:09:28.7398240Z         "--cache-path",
+2026-12-12T18:09:28.7398620Z         "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages",
+2026-12-12T18:09:28.7399090Z         "--disable-automatic-resolution",
+2026-12-12T18:09:28.7399380Z         "--skip-update",
+2026-12-12T18:09:28.7399580Z         "--configuration",
+2026-12-12T18:09:28.7399790Z         "debug",
+2026-12-12T18:09:28.7399990Z         "--product",
+2026-12-12T18:09:28.7400190Z         "NotebookKit"
+2026-12-12T18:09:28.7400360Z       ],
+2026-12-12T18:09:28.7400500Z       "log": "build.log",
+2026-12-12T18:09:28.7400710Z       "exitCode": 0,
+2026-12-12T18:09:28.7400950Z       "seconds": 439.929886292,
+2026-12-12T18:09:28.7401280Z       "sha256": "4b90a2d782d6fc9c79e2ff1401561db15034446185ac74097c7f04877086fcb2",
+2026-12-12T18:09:28.7401710Z       "pid": 2042,
+2026-12-12T18:09:28.7401870Z       "processGroup": 2042,
+2026-12-12T18:09:28.7402030Z       "error": null
+2026-12-12T18:09:28.7402220Z     }
+2026-12-12T18:09:28.7402390Z   ],
+2026-12-12T18:09:28.7402560Z   "dependencies": [
+2026-12-12T18:09:28.7402740Z     {
+2026-12-12T18:09:28.7402910Z       "name": "SwiftMath",
+2026-12-12T18:09:28.7403240Z       "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+2026-12-12T18:09:28.7403540Z       "status": ""
+2026-12-12T18:09:28.7403690Z     },
+2026-12-12T18:09:28.7403830Z     {
+2026-12-12T18:09:28.7404000Z       "name": "SwiftSoup",
+2026-12-12T18:09:28.7404230Z       "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+2026-12-12T18:09:28.7404520Z       "status": ""
+2026-12-12T18:09:28.7404690Z     },
+2026-12-12T18:09:28.7404850Z     {
+2026-12-12T18:09:28.7405030Z       "name": "beautiful-mermaid-swift",
+2026-12-12T18:09:28.7405380Z       "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+2026-12-12T18:09:28.7405660Z       "status": ""
+2026-12-12T18:09:28.7406300Z     },
+2026-12-12T18:09:28.7406470Z     {
+2026-12-12T18:09:28.7406790Z       "name": "elk-swift",
+2026-12-12T18:09:28.7407120Z       "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+2026-12-12T18:09:28.7407400Z       "status": ""
+2026-12-12T18:09:28.7407600Z     }
+2026-12-12T18:09:28.7407750Z   ],
+2026-12-12T18:09:28.7407940Z   "builtProducts": [],
+2026-12-12T18:09:28.7408790Z   "error": "No unique compiled NotebookKit DEBUG dynamic library",
+2026-12-12T18:09:28.7409820Z   "resourceReturnObservation": {
+2026-12-12T18:09:28.7410500Z     "at": "2026-12-12T18:09:18.989204+00:00",
+2026-12-12T18:09:28.7411880Z     "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.7412370Z     "hostKind": "standard unique GitHub-hosted VM",
+2026-12-12T18:09:28.7412670Z     "sharedMacScope": false,
+2026-12-12T18:09:28.7412940Z     "observation": "phase return",
+2026-12-12T18:09:28.7413140Z     "raw": {
+2026-12-12T18:09:28.7413890Z       "sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+2026-12-12T18:09:28.7422070Z       "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    40143.\nPages active:                                 138731.\nPages inactive:                               139482.\nPages speculative:                              4034.\nPages throttled:                                   0.\nPages wired down:                              85751.\nPages purgeable:                                 334.\n\"Translation faults\":                       14712846.\nPages copy-on-write:                         1845653.\nPages zero filled:                           3913291.\nPages reactivated:                            279039.\nPages purged:                                  12826.\nFile-backed pages:                            218912.\nAnonymous pages:                               63335.\nPages stored in compressor:                   153027.\nPages occupied by compressor:                  49921.\nDecompressions:                               125237.\nCompressions:                                 311699.\nPageins:                                      614615.\nPageouts:                                        609.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+2026-12-12T18:09:28.7432230Z     },
+2026-12-12T18:09:28.7432540Z     "measurementComplete": true,
+2026-12-12T18:09:28.7432820Z     "workRAMBytes": 2147483648,
+2026-12-12T18:09:28.7433100Z     "additionalRAMReserveBytes": 536870912,
+2026-12-12T18:09:28.7433410Z     "swiftJobs": 1,
+2026-12-12T18:09:28.7433660Z     "hardRSSCapEnforced": false,
+2026-12-12T18:09:28.7433970Z     "processPeakMeasured": false,
+2026-12-12T18:09:28.7434200Z     "pageSizeBytes": 16384,
+2026-12-12T18:09:28.7434430Z     "vmStatCounters": {
+2026-12-12T18:09:28.7436600Z       "Pages free": 40143,
+2026-12-12T18:09:28.7437300Z       "Pages active": 138731,
+2026-12-12T18:09:28.7438000Z       "Pages inactive": 139482,
+2026-12-12T18:09:28.7460080Z       "Pages speculative": 4034,
+2026-12-12T18:09:28.7460760Z       "Pages throttled": 0,
+2026-12-12T18:09:28.7461410Z       "Pages wired down": 85751,
+2026-12-12T18:09:28.7461980Z       "Pages purgeable": 334,
+2026-12-12T18:09:28.7462510Z       "\"Translation faults\"": 14712846,
+2026-12-12T18:09:28.7463100Z       "Pages copy-on-write": 1845653,
+2026-12-12T18:09:28.7463660Z       "Pages zero filled": 3913291,
+2026-12-12T18:09:28.7464200Z       "Pages reactivated": 279039,
+2026-12-12T18:09:28.7464720Z       "Pages purged": 12826,
+2026-12-12T18:09:28.7465230Z       "File-backed pages": 218912,
+2026-12-12T18:09:28.7465750Z       "Anonymous pages": 63335,
+2026-12-12T18:09:28.7466330Z       "Pages stored in compressor": 153027,
+2026-12-12T18:09:28.7466950Z       "Pages occupied by compressor": 49921,
+2026-12-12T18:09:28.7467530Z       "Decompressions": 125237,
+2026-12-12T18:09:28.7469690Z       "Compressions": 311699,
+2026-12-12T18:09:28.7470260Z       "Pageins": 614615,
+2026-12-12T18:09:28.7470710Z       "Pageouts": 609,
+2026-12-12T18:09:28.7471140Z       "Swapins": 0,
+2026-12-12T18:09:28.7471550Z       "Swapouts": 0
+2026-12-12T18:09:28.7471940Z     },
+2026-12-12T18:09:28.7472330Z     "availabilityQueues": [
+2026-12-12T18:09:28.7472790Z       "Pages free",
+2026-12-12T18:09:28.7473210Z       "Pages inactive",
+2026-12-12T18:09:28.7473660Z       "Pages speculative"
+2026-12-12T18:09:28.7474380Z     ],
+2026-12-12T18:09:28.7474780Z     "availableRAMBytes": 3009069056,
+2026-12-12T18:09:28.7475340Z     "physicalMemoryBytes": 7516192768,
+2026-12-12T18:09:28.7475900Z     "RAMRequiredBytes": 2684354560,
+2026-12-12T18:09:28.7477120Z     "pressure": 1,
+2026-12-12T18:09:28.7477790Z     "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+2026-12-12T18:09:28.7478740Z     "freeBytes": 47057051648,
+2026-12-12T18:09:28.7479280Z     "diskRequiredBytes": 7516192768
+2026-12-12T18:09:28.7479780Z   },
+2026-12-12T18:09:28.7480170Z   "sourceMismatches": [],
+2026-12-12T18:09:28.7480690Z   "endedAt": "2026-12-12T18:09:19.190297+00:00",
+2026-12-12T18:09:28.7481670Z   "freeBytesAfter": 47057039360
+2026-12-12T18:09:28.7482150Z }
+2026-12-12T18:09:28.7482340Z 
+2026-12-12T18:09:28.7483440Z ##[endgroup]
+2026-12-12T18:09:28.7484290Z ##[group]qa-destination-build/BUILD-RETURN-1860.json
+2026-12-12T18:09:28.7484910Z {
+2026-12-12T18:09:28.7485280Z   "at": "2026-12-12T18:09:18.989204+00:00",
+2026-12-12T18:09:28.7486100Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.7487220Z   "hostKind": "standard unique GitHub-hosted VM",
+2026-12-12T18:09:28.7487860Z   "sharedMacScope": false,
+2026-12-12T18:09:28.7488360Z   "observation": "phase return",
+2026-12-12T18:09:28.7490610Z   "raw": {
+2026-12-12T18:09:28.7491760Z     "sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+2026-12-12T18:09:28.7496240Z     "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    40143.\nPages active:                                 138731.\nPages inactive:                               139482.\nPages speculative:                              4034.\nPages throttled:                                   0.\nPages wired down:                              85751.\nPages purgeable:                                 334.\n\"Translation faults\":                       14712846.\nPages copy-on-write:                         1845653.\nPages zero filled:                           3913291.\nPages reactivated:                            279039.\nPages purged:                                  12826.\nFile-backed pages:                            218912.\nAnonymous pages:                               63335.\nPages stored in compressor:                   153027.\nPages occupied by compressor:                  49921.\nDecompressions:                               125237.\nCompressions:                                 311699.\nPageins:                                      614615.\nPageouts:                                        609.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+2026-12-12T18:09:28.7499110Z   },
+2026-12-12T18:09:28.7499290Z   "measurementComplete": true,
+2026-12-12T18:09:28.7499530Z   "workRAMBytes": 2147483648,
+2026-12-12T18:09:28.7499720Z   "additionalRAMReserveBytes": 536870912,
+2026-12-12T18:09:28.7500420Z   "swiftJobs": 1,
+2026-12-12T18:09:28.7500580Z   "hardRSSCapEnforced": false,
+2026-12-12T18:09:28.7500790Z   "processPeakMeasured": false,
+2026-12-12T18:09:28.7501020Z   "pageSizeBytes": 16384,
+2026-12-12T18:09:28.7501220Z   "vmStatCounters": {
+2026-12-12T18:09:28.7501380Z     "Pages free": 40143,
+2026-12-12T18:09:28.7501550Z     "Pages active": 138731,
+2026-12-12T18:09:28.7501720Z     "Pages inactive": 139482,
+2026-12-12T18:09:28.7501900Z     "Pages speculative": 4034,
+2026-12-12T18:09:28.7503090Z     "Pages throttled": 0,
+2026-12-12T18:09:28.7503320Z     "Pages wired down": 85751,
+2026-12-12T18:09:28.7503550Z     "Pages purgeable": 334,
+2026-12-12T18:09:28.7503770Z     "\"Translation faults\"": 14712846,
+2026-12-12T18:09:28.7504020Z     "Pages copy-on-write": 1845653,
+2026-12-12T18:09:28.7504270Z     "Pages zero filled": 3913291,
+2026-12-12T18:09:28.7504470Z     "Pages reactivated": 279039,
+2026-12-12T18:09:28.7504650Z     "Pages purged": 12826,
+2026-12-12T18:09:28.7504820Z     "File-backed pages": 218912,
+2026-12-12T18:09:28.7505010Z     "Anonymous pages": 63335,
+2026-12-12T18:09:28.7505240Z     "Pages stored in compressor": 153027,
+2026-12-12T18:09:28.7505510Z     "Pages occupied by compressor": 49921,
+2026-12-12T18:09:28.7505720Z     "Decompressions": 125237,
+2026-12-12T18:09:28.7505900Z     "Compressions": 311699,
+2026-12-12T18:09:28.7506080Z     "Pageins": 614615,
+2026-12-12T18:09:28.7506260Z     "Pageouts": 609,
+2026-12-12T18:09:28.7506450Z     "Swapins": 0,
+2026-12-12T18:09:28.7506590Z     "Swapouts": 0
+2026-12-12T18:09:28.7506740Z   },
+2026-12-12T18:09:28.7506900Z   "availabilityQueues": [
+2026-12-12T18:09:28.7507110Z     "Pages free",
+2026-12-12T18:09:28.7507250Z     "Pages inactive",
+2026-12-12T18:09:28.7507400Z     "Pages speculative"
+2026-12-12T18:09:28.7507550Z   ],
+2026-12-12T18:09:28.7507690Z   "availableRAMBytes": 3009069056,
+2026-12-12T18:09:28.7507880Z   "physicalMemoryBytes": 7516192768,
+2026-12-12T18:09:28.7508080Z   "RAMRequiredBytes": 2684354560,
+2026-12-12T18:09:28.7508260Z   "pressure": 1,
+2026-12-12T18:09:28.7508480Z   "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+2026-12-12T18:09:28.7508770Z   "freeBytes": 47057051648,
+2026-12-12T18:09:28.7508950Z   "diskRequiredBytes": 7516192768
+2026-12-12T18:09:28.7509110Z }
+2026-12-12T18:09:28.7509470Z 
+2026-12-12T18:09:28.7509850Z ##[endgroup]
+2026-12-12T18:09:28.7510410Z ##[group]qa-destination-build/BUILD-WORKER.json
+2026-12-12T18:09:28.7510640Z {
+2026-12-12T18:09:28.7510760Z   "phase": "build",
+2026-12-12T18:09:28.7510910Z   "pid": 1860,
+2026-12-12T18:09:28.7511040Z   "pgid": 1860,
+2026-12-12T18:09:28.7511170Z   "uid": 501,
+2026-12-12T18:09:28.7511420Z   "host": "sjc22-bt143-fc087130-e782-4e1b-b82b-909103263711-2A523F2E48AB.local",
+2026-12-12T18:09:28.7511750Z   "startedAt": "2026-12-12T18:01:48.708784+00:00",
+2026-12-12T18:09:28.7511970Z   "leaderIdentity": {
+2026-12-12T18:09:28.7512120Z     "pid": 1860,
+2026-12-12T18:09:28.7512250Z     "ppid": 1,
+2026-12-12T18:09:28.7512380Z     "pgid": 1860,
+2026-12-12T18:09:28.7512520Z     "uid": 501,
+2026-12-12T18:09:28.7512710Z     "lstart": "Sat Dec 12 18:01:48 2026",
+2026-12-12T18:09:28.7513800Z     "command": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B /Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/build_only.py /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1"
+2026-12-12T18:09:28.7515040Z   },
+2026-12-12T18:09:28.7515240Z   "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+2026-12-12T18:09:28.7515540Z   "ciCommit": "99d816af9a661b6cfa8547404277ee2daf38e21e"
+2026-12-12T18:09:28.7515810Z }
+2026-12-12T18:09:28.7515890Z 
+2026-12-12T18:09:28.7516070Z ##[endgroup]
+2026-12-12T18:09:28.7516420Z ##[group]qa-destination-build/CI-CONTEXT.json
+2026-12-12T18:09:28.7516640Z {
+2026-12-12T18:09:28.7516780Z   "schema": 1,
+2026-12-12T18:09:28.7517020Z   "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+2026-12-12T18:09:28.7517360Z   "ciCommit": "99d816af9a661b6cfa8547404277ee2daf38e21e",
+2026-12-12T18:09:28.7517710Z   "ciParentSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+2026-12-12T18:09:28.7518040Z   "sourceParentSHA": "9ce5592d82d6078b305095f630feb9f75f7dfabb",
+2026-12-12T18:09:28.7518410Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.7518800Z   "source": "/Users/runner/work/notebook-hebrew/notebook-hebrew",
+2026-12-12T18:09:28.7519560Z   "runnerTemp": "/Users/runner/work/_temp",
+2026-12-12T18:09:28.7520000Z   "evidenceDirectory": "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1",
+2026-12-12T18:09:28.7520520Z   "host": "sjc22-bt143-fc087130-e782-4e1b-b82b-909103263711-2A523F2E48AB.local",
+2026-12-12T18:09:28.7520820Z   "uid": 501,
+2026-12-12T18:09:28.7520940Z   "gid": 20,
+2026-12-12T18:09:28.7521090Z   "coordinatorPID": 1814,
+2026-12-12T18:09:28.7521300Z   "coordinatorPGID": 1814,
+2026-12-12T18:09:28.7521510Z   "coordinatorIdentity": {
+2026-12-12T18:09:28.7521680Z     "pid": 1814,
+2026-12-12T18:09:28.7521820Z     "ppid": 1813,
+2026-12-12T18:09:28.7521950Z     "pgid": 1814,
+2026-12-12T18:09:28.7522080Z     "uid": 501,
+2026-12-12T18:09:28.7522230Z     "lstart": "Sat Dec 12 18:01:43 2026",
+2026-12-12T18:09:28.7522980Z     "command": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B Tools/Validation/qa-destination-build/coordinator.py run"
+2026-12-12T18:09:28.7523650Z   },
+2026-12-12T18:09:28.7523820Z   "runKey": "sabddfe0dd2c7-49007347955-1",
+2026-12-12T18:09:28.7524050Z   "githubRunID": "49007347955",
+2026-12-12T18:09:28.7524230Z   "githubRunAttempt": "1",
+2026-12-12T18:09:28.7524540Z   "githubRef": "refs/heads/test/notebook-qa-destination-build-only-20261212-5d1c1ec6",
+2026-12-12T18:09:28.7524930Z   "githubRepository": "davidpovarsky/notebook-hebrew",
+2026-12-12T18:09:28.7525180Z   "runnerName": "GitHub Actions 1000032773",
+2026-12-12T18:09:28.7525440Z   "runnerEnvironment": "github-hosted",
+2026-12-12T18:09:28.7525780Z   "developerDir": "/Applications/Xcode_27.0.app/Contents/Developer",
+2026-12-12T18:09:28.7526250Z   "python": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+2026-12-12T18:09:28.7527310Z   "controlFiles": {
+2026-12-12T18:09:28.7527780Z     "Tools/Validation/qa-destination-build/manifest.json": "2ff21139bf34c6d1885ce4754ce12c2cda40e36300aff0db7521449722e7e9ad",
+2026-12-12T18:09:28.7528630Z     "Tools/Validation/qa-destination-build/ci_support.py": "a677a4b52cfd2b32dd10728eeff23b7873cfb48a01f6f29b3e2188716b18ad8d",
+2026-12-12T18:09:28.7529340Z     "Tools/Validation/qa-destination-build/submit_gui_job.py": "61add278a8bf86ace1d72133586bedda53dcd9b1944ecc55c5d07931c87a46c2",
+2026-12-12T18:09:28.7530190Z     "Tools/Validation/qa-destination-build/build_only.py": "1c5b81f5dbf17f37788919bc16d9a56d772b3504ae279eb8bf26baa29031f5b3",
+2026-12-12T18:09:28.7531340Z     "Tools/Validation/qa-destination-build/coordinator.py": "f5089e52cfa73ad71e6f832b83b3171bed9d2cc26c4b108c401e5bad3b80a1a6",
+2026-12-12T18:09:28.7532300Z     ".github/workflows/notebook-qa-destination-build.yml": "87f267d57af7f57490b4ae689a7cf14da7631ba55d58d65ec2a9a179ab92a26a"
+2026-12-12T18:09:28.7532740Z   },
+2026-12-12T18:09:28.7532930Z   "createdAt": "2026-12-12T18:01:48.343043+00:00",
+2026-12-12T18:09:28.7533230Z   "canonicalMacCacheOrLeaseUsed": false
+2026-12-12T18:09:28.7533460Z }
+2026-12-12T18:09:28.7533530Z 
+2026-12-12T18:09:28.7533930Z ##[endgroup]
+2026-12-12T18:09:28.7534240Z ##[group]qa-destination-build/CLOSED-SCOPES.json
+2026-12-12T18:09:28.7534450Z [
+2026-12-12T18:09:28.7534560Z   {
+2026-12-12T18:09:28.7534770Z     "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+2026-12-12T18:09:28.7535150Z     "ciCommit": "99d816af9a661b6cfa8547404277ee2daf38e21e",
+2026-12-12T18:09:28.7535390Z     "scopeIDs": [
+2026-12-12T18:09:28.7535560Z       "build:2042:2026-12-12T18:01:53.106148+00:00",
+2026-12-12T18:09:28.7535810Z       "submit-build:1856:2026-12-12T18:01:48.499871+00:00",
+2026-12-12T18:09:28.7536060Z       "worker:BUILD:1860:Sat Dec 12 18:01:48 2026"
+2026-12-12T18:09:28.7536270Z     ],
+2026-12-12T18:09:28.7536390Z     "samples": [
+2026-12-12T18:09:28.7536520Z       {
+2026-12-12T18:09:28.7537170Z         "sample": 1,
+2026-12-12T18:09:28.7537900Z         "at": "2026-12-12T18:09:19.450614+00:00",
+2026-12-12T18:09:28.7538470Z         "matched": []
+2026-12-12T18:09:28.7538890Z       },
+2026-12-12T18:09:28.7539240Z       {
+2026-12-12T18:09:28.7541170Z         "sample": 2,
+2026-12-12T18:09:28.7541700Z         "at": "2026-12-12T18:09:20.576229+00:00",
+2026-12-12T18:09:28.7542260Z         "matched": []
+2026-12-12T18:09:28.7542670Z       }
+2026-12-12T18:09:28.7543010Z     ],
+2026-12-12T18:09:28.7543390Z     "at": "2026-12-12T18:09:20.577252+00:00"
+2026-12-12T18:09:28.7543920Z   },
+2026-12-12T18:09:28.7544250Z   {
+2026-12-12T18:09:28.7544750Z     "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+2026-12-12T18:09:28.7545540Z     "ciCommit": "99d816af9a661b6cfa8547404277ee2daf38e21e",
+2026-12-12T18:09:28.7546180Z     "scopeIDs": [
+2026-12-12T18:09:28.7546640Z       "coordinator:1814:Sat Dec 12 18:01:43 2026"
+2026-12-12T18:09:28.7547200Z     ],
+2026-12-12T18:09:28.7547550Z     "samples": [
+2026-12-12T18:09:28.7547940Z       {
+2026-12-12T18:09:28.7548320Z         "sample": 1,
+2026-12-12T18:09:28.7548770Z         "at": "2026-12-12T18:09:27.350514+00:00",
+2026-12-12T18:09:28.7549330Z         "matched": []
+2026-12-12T18:09:28.7549740Z       },
+2026-12-12T18:09:28.7550290Z       {
+2026-12-12T18:09:28.7550480Z         "sample": 2,
+2026-12-12T18:09:28.7550690Z         "at": "2026-12-12T18:09:28.526889+00:00",
+2026-12-12T18:09:28.7550930Z         "matched": []
+2026-12-12T18:09:28.7551070Z       }
+2026-12-12T18:09:28.7551180Z     ],
+2026-12-12T18:09:28.7551350Z     "at": "2026-12-12T18:09:28.527509+00:00"
+2026-12-12T18:09:28.7551590Z   }
+2026-12-12T18:09:28.7551730Z ]
+2026-12-12T18:09:28.7551810Z 
+2026-12-12T18:09:28.7552150Z ##[endgroup]
+2026-12-12T18:09:28.7552560Z ##[group]qa-destination-build/COORDINATOR-RESULT.json
+2026-12-12T18:09:28.7552820Z {
+2026-12-12T18:09:28.7552960Z   "schema": 1,
+2026-12-12T18:09:28.7553130Z   "status": "FAILED",
+2026-12-12T18:09:28.7553300Z   "nativeStatus": "NOT_RUN",
+2026-12-12T18:09:28.7553510Z   "phase": "submit-build",
+2026-12-12T18:09:28.7554150Z   "startedAt": "2026-12-12T18:01:43.439120+00:00",
+2026-12-12T18:09:28.7554500Z   "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+2026-12-12T18:09:28.7554770Z   "commands": [
+2026-12-12T18:09:28.7554940Z     {
+2026-12-12T18:09:28.7555090Z       "command": [
+2026-12-12T18:09:28.7555470Z         "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+2026-12-12T18:09:28.7555880Z         "-B",
+2026-12-12T18:09:28.7556240Z         "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py",
+2026-12-12T18:09:28.7556910Z         "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1",
+2026-12-12T18:09:28.7557330Z         "build"
+2026-12-12T18:09:28.7557490Z       ],
+2026-12-12T18:09:28.7557650Z       "log": "submit-build.log",
+2026-12-12T18:09:28.7557870Z       "exitCode": 0,
+2026-12-12T18:09:28.7558030Z       "seconds": 0.1774015830000053,
+2026-12-12T18:09:28.7558400Z       "sha256": "29ac0649c34364050136362eface15184b96f63f65a46d113f943855a00ebfb3",
+2026-12-12T18:09:28.7558740Z       "pid": 1856,
+2026-12-12T18:09:28.7558900Z       "processGroup": 1856,
+2026-12-12T18:09:28.7559090Z       "error": null
+2026-12-12T18:09:28.7559260Z     }
+2026-12-12T18:09:28.7559400Z   ],
+2026-12-12T18:09:28.7559540Z   "executedTests": 0,
+2026-12-12T18:09:28.7559730Z   "buildOnly": true,
+2026-12-12T18:09:28.7559910Z   "build": {
+2026-12-12T18:09:28.7560070Z     "receipt": "BUILD-RESULT.json",
+2026-12-12T18:09:28.7560440Z     "sha256": "0d5f5ae1e3be5bc8beab7bb8c8120208141f91a6807bf001b5be29559d6092bf",
+2026-12-12T18:09:28.7560810Z     "outcome": "FAILED",
+2026-12-12T18:09:28.7561000Z     "guiTerminal": {
+2026-12-12T18:09:28.7561180Z       "present": true,
+2026-12-12T18:09:28.7561560Z       "target": "gui/501/com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+2026-12-12T18:09:28.7562000Z       "pid": null,
+2026-12-12T18:09:28.7568950Z       "lastExitCode": 1
+2026-12-12T18:09:28.7569150Z     },
+2026-12-12T18:09:28.7569300Z     "absenceSamples": [
+2026-12-12T18:09:28.7569480Z       {
+2026-12-12T18:09:28.7569630Z         "sample": 1,
+2026-12-12T18:09:28.7570190Z         "at": "2026-12-12T18:09:19.450614+00:00",
+2026-12-12T18:09:28.7570420Z         "matched": []
+2026-12-12T18:09:28.7570570Z       },
+2026-12-12T18:09:28.7570680Z       {
+2026-12-12T18:09:28.7570800Z         "sample": 2,
+2026-12-12T18:09:28.7571000Z         "at": "2026-12-12T18:09:20.576229+00:00",
+2026-12-12T18:09:28.7571250Z         "matched": []
+2026-12-12T18:09:28.7571400Z       }
+2026-12-12T18:09:28.7571530Z     ],
+2026-12-12T18:09:28.7571680Z     "guiClosure": [
+2026-12-12T18:09:28.7571850Z       {
+2026-12-12T18:09:28.7571970Z         "phase": "build",
+2026-12-12T18:09:28.7572320Z         "label": "com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+2026-12-12T18:09:28.7572730Z         "absent": true,
+2026-12-12T18:09:28.7572890Z         "at": "2026-12-12T18:09:20.605362+00:00"
+2026-12-12T18:09:28.7573130Z       }
+2026-12-12T18:09:28.7573270Z     ]
+2026-12-12T18:09:28.7573410Z   },
+2026-12-12T18:09:28.7575400Z   "error": "AssertionError({'receipt': 'BUILD-RESULT.json', 'sha256': '0d5f5ae1e3be5bc8beab7bb8c8120208141f91a6807bf001b5be29559d6092bf', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-12T18:09:19.450614+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-12T18:09:20.576229+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'absent': True, 'at': '2026-12-12T18:09:20.605362+00:00'}]})",
+2026-12-12T18:09:28.7580680Z   "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/coordinator.py\", line 282, in run\n    build = launch_phase(root, \"build\", 1020, result)\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/coordinator.py\", line 266, in launch_phase\n    assert actual[\"outcome\"] == expected and state[\"lastExitCode\"] == 0, result[phase]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'receipt': 'BUILD-RESULT.json', 'sha256': '0d5f5ae1e3be5bc8beab7bb8c8120208141f91a6807bf001b5be29559d6092bf', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-12T18:09:19.450614+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-12T18:09:20.576229+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build', 'absent': True, 'at': '2026-12-12T18:09:20.605362+00:00'}]}\n",
+2026-12-12T18:09:28.7584430Z   "cleanupSignals": [],
+2026-12-12T18:09:28.7584590Z   "guiClosure": [
+2026-12-12T18:09:28.7584720Z     {
+2026-12-12T18:09:28.7584870Z       "phase": "build",
+2026-12-12T18:09:28.7585240Z       "label": "com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+2026-12-12T18:09:28.7585570Z       "absent": true,
+2026-12-12T18:09:28.7585740Z       "at": "2026-12-12T18:09:20.747158+00:00"
+2026-12-12T18:09:28.7585970Z     }
+2026-12-12T18:09:28.7586110Z   ],
+2026-12-12T18:09:28.7586260Z   "ownedPhaseAbsenceSamples": [
+2026-12-12T18:09:28.7586470Z     {
+2026-12-12T18:09:28.7586620Z       "sample": 1,
+2026-12-12T18:09:28.7586800Z       "at": "2026-12-12T18:09:20.857981+00:00",
+2026-12-12T18:09:28.7587030Z       "matched": []
+2026-12-12T18:09:28.7587190Z     },
+2026-12-12T18:09:28.7587330Z     {
+2026-12-12T18:09:28.7587450Z       "sample": 2,
+2026-12-12T18:09:28.7587600Z       "at": "2026-12-12T18:09:22.094177+00:00",
+2026-12-12T18:09:28.7587800Z       "matched": []
+2026-12-12T18:09:28.7587930Z     }
+2026-12-12T18:09:28.7588040Z   ],
+2026-12-12T18:09:28.7588190Z   "endedAt": "2026-12-12T18:09:22.094262+00:00",
+2026-12-12T18:09:28.7588470Z   "coordinatorExitMustBeObservedByFollowingStep": true
+2026-12-12T18:09:28.7588840Z }
+2026-12-12T18:09:28.7588930Z 
+2026-12-12T18:09:28.7589230Z ##[endgroup]
+2026-12-12T18:09:28.7589560Z ##[group]qa-destination-build/EXECUTION-ALLOCATION.json
+2026-12-12T18:09:28.7589790Z {
+2026-12-12T18:09:28.7589930Z   "coordinatedAtEpoch": 1797098508.4663732,
+2026-12-12T18:09:28.7590160Z   "ownIncrementalBytes": 1207959552,
+2026-12-12T18:09:28.7590350Z   "ownTransientBytes": 402653184,
+2026-12-12T18:09:28.7590550Z   "freshDependencyFetchBytes": 1073741824,
+2026-12-12T18:09:28.7590780Z   "operatingSystemMarginBytes": 4294967296,
+2026-12-12T18:09:28.7591000Z   "ordinaryMarginBytes": 536870912,
+2026-12-12T18:09:28.7591210Z   "peerRemainingBytes": 0,
+2026-12-12T18:09:28.7591420Z   "workRAMBytes": 2147483648,
+2026-12-12T18:09:28.7591650Z   "osRAMMarginBytes": 536870912,
+2026-12-12T18:09:28.7591950Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-12T18:09:28.7592250Z   "swiftJobs": 1,
+2026-12-12T18:09:28.7592740Z   "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
+2026-12-12T18:09:28.7593380Z   "cacheState": "fresh, empty, no warm claim",
+2026-12-12T18:09:28.7593830Z   "dependencyBudgetBasis": "Additional 1 GiB reserved for fresh four-pin mirrors/checkouts; budget, not a measured peak",
+2026-12-12T18:09:28.7594270Z   "standardUniqueVM": true,
+2026-12-12T18:09:28.7594480Z   "phase": "build"
+2026-12-12T18:09:28.7594640Z }
+2026-12-12T18:09:28.7594710Z 
+2026-12-12T18:09:28.7594930Z ##[endgroup]
+2026-12-12T18:09:28.7595230Z ##[group]qa-destination-build/GUI-JOBS.json
+2026-12-12T18:09:28.7595480Z [
+2026-12-12T18:09:28.7595590Z   {
+2026-12-12T18:09:28.7595710Z     "phase": "build",
+2026-12-12T18:09:28.7596050Z     "label": "com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+2026-12-12T18:09:28.7596690Z     "absenceVerified": true,
+2026-12-12T18:09:28.7596880Z     "submitted": true,
+2026-12-12T18:09:28.7597080Z     "submittedAt": "2026-12-12T18:01:48.675909+00:00"
+2026-12-12T18:09:28.7597290Z   }
+2026-12-12T18:09:28.7597410Z ]
+2026-12-12T18:09:28.7597490Z 
+2026-12-12T18:09:28.7597830Z ##[endgroup]
+2026-12-12T18:09:28.7598170Z ##[group]qa-destination-build/OWNED-CHILDREN.jsonl
+2026-12-12T18:09:28.7601530Z {"kind":"started","pid":1856,"pgid":1856,"privateSession":true,"phase":"submit-build","command":["/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15","-B","/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py","/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1","build"],"startedAt":"2026-12-12T18:01:48.499871+00:00","scopeID":"submit-build:1856:2026-12-12T18:01:48.499871+00:00","parentPID":1814,"leaderIdentity":{"pid":1856,"ppid":1814,"pgid":1856,"uid":501,"lstart":"Sat Dec 12 18:01:48 2026","command":"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B /Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1 build"},"identityQualified":true}
+2026-12-12T18:09:28.7608440Z {"kind":"exited","pid":1856,"pgid":1856,"privateSession":true,"phase":"submit-build","command":["/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15","-B","/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py","/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1","build"],"startedAt":"2026-12-12T18:01:48.499871+00:00","scopeID":"submit-build:1856:2026-12-12T18:01:48.499871+00:00","parentPID":1814,"leaderIdentity":{"pid":1856,"ppid":1814,"pgid":1856,"uid":501,"lstart":"Sat Dec 12 18:01:48 2026","command":"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B /Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1 build"},"identityQualified":true,"returnCode":0,"reaped":true,"error":null,"at":"2026-12-12T18:01:48.674907+00:00","remainingGroupIdentities":[],"unqualifiedRemainingGroup":[]}
+2026-12-12T18:09:28.7616590Z {"kind":"started","pid":2042,"pgid":2042,"privateSession":true,"phase":"build","command":["/usr/bin/swift","build","--jobs","1","--package-path","/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit","--scratch-path","/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived","--cache-path","/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages","--disable-automatic-resolution","--skip-update","--configuration","debug","--product","NotebookKit"],"startedAt":"2026-12-12T18:01:53.106148+00:00","scopeID":"build:2042:2026-12-12T18:01:53.106148+00:00","parentPID":1860,"leaderIdentity":{"pid":2042,"ppid":1860,"pgid":2042,"uid":501,"lstart":"Sat Dec 12 18:01:53 2026","command":"/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift build --jobs 1 --package-path /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit --scratch-path /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived --cache-path /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages --disable-automatic-resolution --skip-update --configuration debug --product NotebookKit"},"identityQualified":true}
+2026-12-12T18:09:28.7625320Z {"kind":"exited","pid":2042,"pgid":2042,"privateSession":true,"phase":"build","command":["/usr/bin/swift","build","--jobs","1","--package-path","/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit","--scratch-path","/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived","--cache-path","/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages","--disable-automatic-resolution","--skip-update","--configuration","debug","--product","NotebookKit"],"startedAt":"2026-12-12T18:01:53.106148+00:00","scopeID":"build:2042:2026-12-12T18:01:53.106148+00:00","parentPID":1860,"leaderIdentity":{"pid":2042,"ppid":1860,"pgid":2042,"uid":501,"lstart":"Sat Dec 12 18:01:53 2026","command":"/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift build --jobs 1 --package-path /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit --scratch-path /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived --cache-path /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages --disable-automatic-resolution --skip-update --configuration debug --product NotebookKit"},"identityQualified":true,"returnCode":0,"reaped":true,"error":null,"at":"2026-12-12T18:09:13.021616+00:00","remainingGroupIdentities":[],"unqualifiedRemainingGroup":[]}
+2026-12-12T18:09:28.7630410Z 
+2026-12-12T18:09:28.7630660Z ##[endgroup]
+2026-12-12T18:09:28.7630980Z ##[group]qa-destination-build/PHYSICAL-CLOSURE.json
+2026-12-12T18:09:28.7631210Z {
+2026-12-12T18:09:28.7631320Z   "schema": 1,
+2026-12-12T18:09:28.7631480Z   "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+2026-12-12T18:09:28.7631700Z   "nativeStatus": "NOT_RUN",
+2026-12-12T18:09:28.7631900Z   "observerPID": 17455,
+2026-12-12T18:09:28.7632140Z   "observerPGID": 1046,
+2026-12-12T18:09:28.7632360Z   "startedAt": "2026-12-12T18:09:27.137202+00:00",
+2026-12-12T18:09:28.7632630Z   "cleanupSignals": [],
+2026-12-12T18:09:28.7632830Z   "guiClosure": [
+2026-12-12T18:09:28.7632950Z     {
+2026-12-12T18:09:28.7633080Z       "phase": "build",
+2026-12-12T18:09:28.7633380Z       "label": "com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build",
+2026-12-12T18:09:28.7633730Z       "absent": true,
+2026-12-12T18:09:28.7634320Z       "at": "2026-12-12T18:09:27.300454+00:00"
+2026-12-12T18:09:28.7634530Z     }
+2026-12-12T18:09:28.7634650Z   ],
+2026-12-12T18:09:28.7634790Z   "samples": [
+2026-12-12T18:09:28.7634950Z     {
+2026-12-12T18:09:28.7635090Z       "sample": 1,
+2026-12-12T18:09:28.7635750Z       "at": "2026-12-12T18:09:27.350514+00:00",
+2026-12-12T18:09:28.7636390Z       "matched": []
+2026-12-12T18:09:28.7636520Z     },
+2026-12-12T18:09:28.7636640Z     {
+2026-12-12T18:09:28.7636750Z       "sample": 2,
+2026-12-12T18:09:28.7636910Z       "at": "2026-12-12T18:09:28.526889+00:00",
+2026-12-12T18:09:28.7637150Z       "matched": []
+2026-12-12T18:09:28.7637320Z     }
+2026-12-12T18:09:28.7637440Z   ],
+2026-12-12T18:09:28.7637580Z   "originalLocalLockAvailable": true,
+2026-12-12T18:09:28.7637800Z   "processesAndGUIPhysicallyClosed": true,
+2026-12-12T18:09:28.7638030Z   "nextPhaseAllocation": 0,
+2026-12-12T18:09:28.7638370Z   "coordinatorResultSHA256": "87df7116d4ca84ec1476b78b27e8f460c89f5f3d3e835c568912075791f0e7e1",
+2026-12-12T18:09:28.7638740Z   "sourceUnchanged": true,
+2026-12-12T18:09:28.7638940Z   "coordinatorAndPrivateGroupsAbsent": true,
+2026-12-12T18:09:28.7639210Z   "closureObserverReturnsWithThisActionsStep": true,
+2026-12-12T18:09:28.7639470Z   "endedAt": "2026-12-12T18:09:28.662179+00:00"
+2026-12-12T18:09:28.7639660Z }
+2026-12-12T18:09:28.7639720Z 
+2026-12-12T18:09:28.7639900Z ##[endgroup]
+2026-12-12T18:09:28.7640190Z ##[group]qa-destination-build/SUBMIT-BUILD-PROCESS.json
+2026-12-12T18:09:28.7640430Z {
+2026-12-12T18:09:28.7640550Z   "kind": "started",
+2026-12-12T18:09:28.7640690Z   "pid": 1856,
+2026-12-12T18:09:28.7640820Z   "pgid": 1856,
+2026-12-12T18:09:28.7640990Z   "privateSession": true,
+2026-12-12T18:09:28.7641200Z   "phase": "submit-build",
+2026-12-12T18:09:28.7641370Z   "command": [
+2026-12-12T18:09:28.7642000Z     "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+2026-12-12T18:09:28.7642350Z     "-B",
+2026-12-12T18:09:28.7642700Z     "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py",
+2026-12-12T18:09:28.7643260Z     "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1",
+2026-12-12T18:09:28.7643600Z     "build"
+2026-12-12T18:09:28.7643720Z   ],
+2026-12-12T18:09:28.7643870Z   "startedAt": "2026-12-12T18:01:48.499871+00:00",
+2026-12-12T18:09:28.7644140Z   "scopeID": "submit-build:1856:2026-12-12T18:01:48.499871+00:00",
+2026-12-12T18:09:28.7644390Z   "parentPID": 1814,
+2026-12-12T18:09:28.7644540Z   "leaderIdentity": {
+2026-12-12T18:09:28.7644680Z     "pid": 1856,
+2026-12-12T18:09:28.7644860Z     "ppid": 1814,
+2026-12-12T18:09:28.7644990Z     "pgid": 1856,
+2026-12-12T18:09:28.7645200Z     "uid": 501,
+2026-12-12T18:09:28.7645380Z     "lstart": "Sat Dec 12 18:01:48 2026",
+2026-12-12T18:09:28.7646550Z     "command": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B /Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/qa-destination-build/submit_gui_job.py /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1 build"
+2026-12-12T18:09:28.7647780Z   },
+2026-12-12T18:09:28.7647910Z   "identityQualified": true
+2026-12-12T18:09:28.7648070Z }
+2026-12-12T18:09:28.7648140Z 
+2026-12-12T18:09:28.7648290Z ##[endgroup]
+2026-12-12T18:09:28.7648540Z ##[group]qa-destination-build/build.log
+2026-12-12T18:09:28.7648930Z warning: '--skip-update' option is deprecated and will be removed in a future release
+2026-12-12T18:09:28.7649450Z Fetching https://github.com/lukilabs/beautiful-mermaid-swift
+2026-12-12T18:09:28.7649760Z Fetching https://github.com/scinfu/SwiftSoup.git
+2026-12-12T18:09:28.7650000Z [1/521] Fetching beautiful-mermaid-swift
+2026-12-12T18:09:28.7650250Z [241/8457] Fetching beautiful-mermaid-swift, swiftsoup
+2026-12-12T18:09:28.7650600Z Fetched https://github.com/lukilabs/beautiful-mermaid-swift (0.89s)
+2026-12-12T18:09:28.7650950Z [7857/7936] Fetching swiftsoup
+2026-12-12T18:09:28.7651430Z Fetching https://github.com/lukilabs/elk-swift
+2026-12-12T18:09:28.7651790Z Fetched https://github.com/scinfu/SwiftSoup.git (1.35s)
+2026-12-12T18:09:28.7652130Z Fetching https://github.com/mgriebling/SwiftMath
+2026-12-12T18:09:28.7652390Z [1/673] Fetching elk-swift
+2026-12-12T18:09:28.7652650Z Fetched https://github.com/lukilabs/elk-swift (0.61s)
+2026-12-12T18:09:28.7652930Z [1/2787] Fetching swiftmath
+2026-12-12T18:09:28.7653140Z Fetched https://github.com/mgriebling/SwiftMath (0.88s)
+2026-12-12T18:09:28.7653460Z Creating working copy for https://github.com/scinfu/SwiftSoup.git
+2026-12-12T18:09:28.7653840Z Creating working copy for https://github.com/lukilabs/beautiful-mermaid-swift
+2026-12-12T18:09:28.7654280Z Creating working copy for https://github.com/mgriebling/SwiftMath
+2026-12-12T18:09:28.7654790Z Working copy of https://github.com/lukilabs/beautiful-mermaid-swift resolved at 1.0.4
+2026-12-12T18:09:28.7655280Z Creating working copy for https://github.com/lukilabs/elk-swift
+2026-12-12T18:09:28.7655650Z Working copy of https://github.com/scinfu/SwiftSoup.git resolved at 2.14.4
+2026-12-12T18:09:28.7656110Z Working copy of https://github.com/mgriebling/SwiftMath resolved at 1.7.3
+2026-12-12T18:09:28.7656540Z Working copy of https://github.com/lukilabs/elk-swift resolved at 1.0.2
+2026-12-12T18:09:28.7656890Z Building for debugging...
+2026-12-12T18:09:28.7657100Z [Computing dependencies]
+2026-12-12T18:09:28.7664500Z [Provisioning 4 / 18]
+2026-12-12T18:09:28.7664790Z [Pre-planning 1 / 361]
+2026-12-12T18:09:28.7664960Z [Planning deferred tasks]
+2026-12-12T18:09:28.7665160Z [7 / 173]
+2026-12-12T18:09:28.7665330Z [37 / 173] NotesRichImport
+2026-12-12T18:09:28.7665500Z [86 / 173]
+2026-12-12T18:09:28.7665640Z [87 / 174]
+2026-12-12T18:09:28.7665780Z [89 / 212]
+2026-12-12T18:09:28.7665910Z [90 / 212]
+2026-12-12T18:09:28.7666620Z [92 / 212]
+2026-12-12T18:09:28.7666780Z [94 / 212]
+2026-12-12T18:09:28.7666940Z [95 / 212]
+2026-12-12T18:09:28.7667090Z [96 / 212]
+2026-12-12T18:09:28.7667220Z [97 / 212]
+2026-12-12T18:09:28.7667610Z [100 / 212] SwiftMath_SwiftMath
+2026-12-12T18:09:28.7667790Z [102 / 212]
+2026-12-12T18:09:28.7667930Z [105 / 212]
+2026-12-12T18:09:28.7668080Z [106 / 212] SwiftMath_SwiftMath
+2026-12-12T18:09:28.7668270Z [107 / 212]
+2026-12-12T18:09:28.7668400Z [108 / 212]
+2026-12-12T18:09:28.7668530Z [111 / 212]
+2026-12-12T18:09:28.7668660Z [112 / 212]
+2026-12-12T18:09:28.7668790Z [114 / 212]
+2026-12-12T18:09:28.7668920Z [117 / 212]
+2026-12-12T18:09:28.7669050Z [119 / 212]
+2026-12-12T18:09:28.7669180Z [120 / 212]
+2026-12-12T18:09:28.7669320Z [121 / 212]
+2026-12-12T18:09:28.7669440Z [122 / 212]
+2026-12-12T18:09:28.7669580Z [123 / 212]
+2026-12-12T18:09:28.7669720Z [124 / 212] SwiftSoup
+2026-12-12T18:09:28.7669880Z [125 / 212] SwiftSoup
+2026-12-12T18:09:28.7670050Z [127 / 212] SwiftSoup
+2026-12-12T18:09:28.7670230Z [133 / 212] SwiftSoup
+2026-12-12T18:09:28.7671860Z [136 / 213] SwiftMath
+2026-12-12T18:09:28.7672390Z [136 / 213] SwiftSoup-product
+2026-12-12T18:09:28.7672960Z [138 / 284] NotesSyncKit
+2026-12-12T18:09:28.7673530Z [139 / 284]
+2026-12-12T18:09:28.7673980Z [141 / 324]
+2026-12-12T18:09:28.7674420Z [142 / 324]
+2026-12-12T18:09:28.7674950Z [145 / 324]
+2026-12-12T18:09:28.7675330Z [147 / 324]
+2026-12-12T18:09:28.7675710Z [149 / 324]
+2026-12-12T18:09:28.7676100Z [150 / 324]
+2026-12-12T18:09:28.7676510Z [153 / 324]
+2026-12-12T18:09:28.7676890Z [155 / 324]
+2026-12-12T18:09:28.7677280Z [157 / 324]
+2026-12-12T18:09:28.7677660Z [159 / 324]
+2026-12-12T18:09:28.7678050Z [161 / 324]
+2026-12-12T18:09:28.7678430Z [163 / 324]
+2026-12-12T18:09:28.7679310Z [165 / 324]
+2026-12-12T18:09:28.7679510Z [166 / 324]
+2026-12-12T18:09:28.7679650Z [167 / 324]
+2026-12-12T18:09:28.7679800Z [169 / 324]
+2026-12-12T18:09:28.7679930Z [170 / 324]
+2026-12-12T18:09:28.7680090Z [172 / 324]
+2026-12-12T18:09:28.7680260Z [173 / 324]
+2026-12-12T18:09:28.7680470Z [175 / 324]
+2026-12-12T18:09:28.7688590Z [177 / 324]
+2026-12-12T18:09:28.7689510Z [178 / 324]
+2026-12-12T18:09:28.7689780Z [180 / 324]
+2026-12-12T18:09:28.7689930Z [181 / 324]
+2026-12-12T18:09:28.7690920Z [182 / 324]
+2026-12-12T18:09:28.7691200Z [184 / 324]
+2026-12-12T18:09:28.7691440Z [185 / 324]
+2026-12-12T18:09:28.7691580Z [186 / 324]
+2026-12-12T18:09:28.7691770Z [188 / 324]
+2026-12-12T18:09:28.7691960Z [189 / 324]
+2026-12-12T18:09:28.7692150Z [190 / 324]
+2026-12-12T18:09:28.7692360Z [191 / 324]
+2026-12-12T18:09:28.7692540Z [192 / 324]
+2026-12-12T18:09:28.7692740Z [193 / 324]
+2026-12-12T18:09:28.7692910Z [194 / 324]
+2026-12-12T18:09:28.7693100Z [195 / 324]
+2026-12-12T18:09:28.7693310Z [198 / 324]
+2026-12-12T18:09:28.7693490Z [199 / 324]
+2026-12-12T18:09:28.7693630Z [200 / 324]
+2026-12-12T18:09:28.7693760Z [203 / 324]
+2026-12-12T18:09:28.7693900Z [205 / 324]
+2026-12-12T18:09:28.7694030Z [206 / 324]
+2026-12-12T18:09:28.7694160Z [208 / 324]
+2026-12-12T18:09:28.7694290Z [210 / 324]
+2026-12-12T18:09:28.7694440Z [211 / 324]
+2026-12-12T18:09:28.7694580Z [214 / 324]
+2026-12-12T18:09:28.7694710Z [216 / 324]
+2026-12-12T18:09:28.7694850Z [218 / 324]
+2026-12-12T18:09:28.7694990Z [219 / 324]
+2026-12-12T18:09:28.7695140Z [221 / 324]
+2026-12-12T18:09:28.7695280Z [223 / 324]
+2026-12-12T18:09:28.7695410Z [224 / 324]
+2026-12-12T18:09:28.7695530Z [225 / 324]
+2026-12-12T18:09:28.7695660Z [227 / 324]
+2026-12-12T18:09:28.7695800Z [229 / 324]
+2026-12-12T18:09:28.7695930Z [230 / 324]
+2026-12-12T18:09:28.7696060Z [231 / 324]
+2026-12-12T18:09:28.7696110Z [233 / 324]
+2026-12-12T18:09:28.7696180Z [234 / 324]
+2026-12-12T18:09:28.7696240Z [235 / 324]
+2026-12-12T18:09:28.7696310Z [236 / 324] SwiftMath
+2026-12-12T18:09:28.7696390Z [237 / 324]
+2026-12-12T18:09:28.7696460Z [239 / 324]
+2026-12-12T18:09:28.7696540Z [246 / 324]
+2026-12-12T18:09:28.7696660Z [247 / 324] SwiftMath_SwiftMath
+2026-12-12T18:09:28.7696770Z [249 / 324] NotesSyncKit
+2026-12-12T18:09:28.7696880Z [251 / 324] NotesSyncKit
+2026-12-12T18:09:28.7697670Z [256 / 324] SwiftMath-product
+2026-12-12T18:09:28.7697780Z [257 / 324] SwiftMath-product
+2026-12-12T18:09:28.7697870Z [259 / 324] NotesSyncKit
+2026-12-12T18:09:28.7697960Z [260 / 324] NotesSyncKit
+2026-12-12T18:09:28.7698040Z [266 / 324]
+2026-12-12T18:09:28.7698130Z [267 / 324]
+2026-12-12T18:09:28.7698190Z [268 / 324]
+2026-12-12T18:09:28.7698270Z [272 / 327] NotebookCapture
+2026-12-12T18:09:28.7698340Z [273 / 330] NotesRichImport
+2026-12-12T18:09:28.7698410Z [274 / 344] ElkSwift
+2026-12-12T18:09:28.7698490Z [276 / 362]
+2026-12-12T18:09:28.7698570Z [282 / 362] ElkSwift
+2026-12-12T18:09:28.7698660Z [283 / 362]
+2026-12-12T18:09:28.7698750Z [286 / 362] ElkSwift
+2026-12-12T18:09:28.7698840Z [293 / 362]
+2026-12-12T18:09:28.7698910Z [294 / 362]
+2026-12-12T18:09:28.7698970Z [295 / 362]
+2026-12-12T18:09:28.7699050Z [297 / 362] NotesRichImport
+2026-12-12T18:09:28.7699150Z [298 / 362] NotesRichImport-product
+2026-12-12T18:09:28.7699220Z [300 / 362] NotebookCapture
+2026-12-12T18:09:28.7699310Z [301 / 362] NotesRichImport
+2026-12-12T18:09:28.7699400Z [312 / 362] NotebookCapture
+2026-12-12T18:09:28.7699470Z [313 / 362] NotebookCapture
+2026-12-12T18:09:28.7699540Z [314 / 362] ElkSwift
+2026-12-12T18:09:28.7699600Z [317 / 362] ElkSwift
+2026-12-12T18:09:28.7699680Z [318 / 362] ElkSwift
+2026-12-12T18:09:28.7699760Z [319 / 362] ElkSwift-product
+2026-12-12T18:09:28.7699840Z [320 / 362] ElkSwift-product
+2026-12-12T18:09:28.7699900Z [321 / 362] ElkSwift
+2026-12-12T18:09:28.7701030Z [323 / 362] ElkSwift
+2026-12-12T18:09:28.7701570Z [324 / 362] ElkSwift
+2026-12-12T18:09:28.7701770Z [325 / 362] ElkSwift
+2026-12-12T18:09:28.7702010Z [327 / 362] ElkSwift
+2026-12-12T18:09:28.7702210Z [328 / 362] ElkSwift
+2026-12-12T18:09:28.7702410Z [330 / 362] ElkSwift
+2026-12-12T18:09:28.7702610Z [331 / 362] ElkSwift
+2026-12-12T18:09:28.7703400Z [331 / 362] BeautifulMermaid
+2026-12-12T18:09:28.7703580Z [334 / 362] ElkSwift
+2026-12-12T18:09:28.7703660Z [334 / 362] NotesSyncKit
+2026-12-12T18:09:28.7703730Z [336 / 362]
+2026-12-12T18:09:28.7703810Z [341 / 363] NotebookCapture
+2026-12-12T18:09:28.7703920Z [343 / 368] NotebookCapture
+2026-12-12T18:09:28.7703990Z [344 / 368] NotebookCapture
+2026-12-12T18:09:28.7704080Z [346 / 368] BeautifulMermaid
+2026-12-12T18:09:28.7704630Z [351 / 368] BeautifulMermaid
+2026-12-12T18:09:28.7704740Z [352 / 368] BeautifulMermaid
+2026-12-12T18:09:28.7704840Z [353 / 368] BeautifulMermaid
+2026-12-12T18:09:28.7704930Z [356 / 369] NotebookKit
+2026-12-12T18:09:28.7705030Z [356 / 369] BeautifulMermaid
+2026-12-12T18:09:28.7705100Z [358 / 411]
+2026-12-12T18:09:28.7705170Z [359 / 411]
+2026-12-12T18:09:28.7705230Z [360 / 411]
+2026-12-12T18:09:28.7705290Z [361 / 411]
+2026-12-12T18:09:28.7705350Z [362 / 411]
+2026-12-12T18:09:28.7705410Z [364 / 411]
+2026-12-12T18:09:28.7705470Z [366 / 411]
+2026-12-12T18:09:28.7705530Z [368 / 411]
+2026-12-12T18:09:28.7705590Z [369 / 411]
+2026-12-12T18:09:28.7705650Z [371 / 411]
+2026-12-12T18:09:28.7705710Z [373 / 411]
+2026-12-12T18:09:28.7705770Z [375 / 411]
+2026-12-12T18:09:28.7705830Z [376 / 411]
+2026-12-12T18:09:28.7705900Z [377 / 411]
+2026-12-12T18:09:28.7705960Z [378 / 411]
+2026-12-12T18:09:28.7706010Z [380 / 411]
+2026-12-12T18:09:28.7706070Z [381 / 411]
+2026-12-12T18:09:28.7706130Z [382 / 411]
+2026-12-12T18:09:28.7706200Z [384 / 411]
+2026-12-12T18:09:28.7706260Z [385 / 411]
+2026-12-12T18:09:28.7706320Z [387 / 411]
+2026-12-12T18:09:28.7706390Z [388 / 411] NotebookKit
+2026-12-12T18:09:28.7707210Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:149:18: [1;33mwarning: [1;39mconstant 'patched' inferred to have type 'AnyClass' (aka 'any AnyObject.Type'), which may be unexpected[0;0m
+2026-12-12T18:09:28.7707830Z  [0;36m147 |[0;0m                 patches.append((sheetClass, #selector(getter: NSWindow.isKeyWindow)))
+2026-12-12T18:09:28.7707930Z  [0;36m148 |[0;0m             }
+2026-12-12T18:09:28.7708220Z  [0;36m149 |[0;0m             for (patched, selector) in patches {
+2026-12-12T18:09:28.7708770Z      [0;36m|[0;0m                  |- [1;33mwarning: [1;39mconstant 'patched' inferred to have type 'AnyClass' (aka 'any AnyObject.Type'), which may be unexpected[0;0m
+2026-12-12T18:09:28.7709790Z      [0;36m|[0;0m                  `- [1;39mnote: [1;39madd an explicit type annotation to silence this warning[0;0m
+2026-12-12T18:09:28.7710070Z  [0;36m150 |[0;0m                 guard let method = class_getInstanceMethod(patched, selector) else { continue }
+2026-12-12T18:09:28.7710330Z  [0;36m151 |[0;0m                 typealias Getter = @convention(c) (AnyObject, Selector) -> Bool
+2026-12-12T18:09:28.7710340Z 
+2026-12-12T18:09:28.7711180Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:616:69: [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+2026-12-12T18:09:28.7711540Z  [0;36m614 |[0;0m                 guard let first = search.results.first else { return }
+2026-12-12T18:09:28.7711760Z  [0;36m615 |[0;0m                 let place = await search.place(for: first)
+2026-12-12T18:09:28.7712450Z  [0;36m616 |[0;0m                 log("placesearch place: \(place.map { "\($0.name) \([4;39m$0.latitude[0;0m) \($0.longitude)" } ?? "none")")
+2026-12-12T18:09:28.7712810Z      [0;36m|[0;0m                                                                     |  |- [1;39mnote: [1;39muse a default value parameter to avoid this warning[0;0m
+2026-12-12T18:09:28.7713110Z      [0;36m|[0;0m                                                                     |  |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+2026-12-12T18:09:28.7713430Z      [0;36m|[0;0m                                                                     |  `- [1;39mnote: [1;39muse 'String(describing:)' to silence this warning[0;0m
+2026-12-12T18:09:28.7714030Z      [0;36m|[0;0m                                                                     `- [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+2026-12-12T18:09:28.7714130Z  [0;36m617 |[0;0m             }
+2026-12-12T18:09:28.7714450Z  [0;36m618 |[0;0m         case "mapsnapshot":
+2026-12-12T18:09:28.7714660Z 
+2026-12-12T18:09:28.7715440Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:616:84: [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+2026-12-12T18:09:28.7715660Z  [0;36m614 |[0;0m                 guard let first = search.results.first else { return }
+2026-12-12T18:09:28.7715860Z  [0;36m615 |[0;0m                 let place = await search.place(for: first)
+2026-12-12T18:09:28.7716260Z  [0;36m616 |[0;0m                 log("placesearch place: \(place.map { "\($0.name) \($0.latitude) \([4;39m$0.longitude[0;0m)" } ?? "none")")
+2026-12-12T18:09:28.7716820Z      [0;36m|[0;0m                                                                                    |  |- [1;39mnote: [1;39muse a default value parameter to avoid this warning[0;0m
+2026-12-12T18:09:28.7717180Z      [0;36m|[0;0m                                                                                    |  |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+2026-12-12T18:09:28.7717510Z      [0;36m|[0;0m                                                                                    |  `- [1;39mnote: [1;39muse 'String(describing:)' to silence this warning[0;0m
+2026-12-12T18:09:28.7718030Z      [0;36m|[0;0m                                                                                    `- [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+2026-12-12T18:09:28.7718110Z  [0;36m617 |[0;0m             }
+2026-12-12T18:09:28.7718230Z  [0;36m618 |[0;0m         case "mapsnapshot":
+2026-12-12T18:09:28.7718230Z 
+2026-12-12T18:09:28.7719900Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:942:113: [1;33mwarning: [1;39mcapture of 'shown' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+2026-12-12T18:09:28.7720570Z  [0;36m940 |[0;0m             let observer = NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: shown, queue: nil) { _ in
+2026-12-12T18:09:28.7720790Z  [0;36m941 |[0;0m                 MainActor.assumeIsolated { log("mainmenu: open") }
+2026-12-12T18:09:28.7721390Z  [0;36m942 |[0;0m                 let close = Timer(timeInterval: seconds ?? 3, repeats: false) { _ in MainActor.assumeIsolated { shown.cancelTracking() } }
+2026-12-12T18:09:28.7722420Z      [0;36m|[0;0m                                                                                                                 `- [1;33mwarning: [1;39mcapture of 'shown' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+2026-12-12T18:09:28.7722590Z  [0;36m943 |[0;0m                 RunLoop.main.add(close, forMode: .common)
+2026-12-12T18:09:28.7722680Z  [0;36m944 |[0;0m             }
+2026-12-12T18:09:28.7722680Z 
+2026-12-12T18:09:28.7723440Z /Applications/Xcode_27.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSMenu.h:56:12: [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+2026-12-12T18:09:28.7723700Z  [0;36m54 |[0;0m @protocol NSMenuDelegate;
+2026-12-12T18:09:28.7723780Z  [0;36m55 |[0;0m 
+2026-12-12T18:09:28.7725030Z  [0;36m56 |[0;0m @interface NSMenu : NSObject <NSCopying, NSCoding, NSUserInterfaceItemIdentification, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+2026-12-12T18:09:28.7725350Z     [0;36m|[0;0m            `- [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+2026-12-12T18:09:28.7725420Z  [0;36m57 |[0;0m 
+2026-12-12T18:09:28.7726580Z  [0;36m58 |[0;0m /* Designated initializer.  If this menu is used as a submenu of an item in the application's main menu, then the title is what appears in the menu bar.  Otherwise, the title is ignored.  Do not pass nil (an exception will result), but you may pass an empty string.
+2026-12-12T18:09:28.7726590Z 
+2026-12-12T18:09:28.7728310Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:1018:102: [1;33mwarning: [1;39mcapture of 'menu' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+2026-12-12T18:09:28.7728790Z [0;36m1016 |[0;0m                   let menu = button.menu else { log("defaultfoldermenu: no pop-up; open Settings first"); break }
+2026-12-12T18:09:28.7729120Z [0;36m1017 |[0;0m             if argument == "open" {
+2026-12-12T18:09:28.7729730Z [0;36m1018 |[0;0m                 let timer = Timer(timeInterval: 2, repeats: false) { _ in MainActor.assumeIsolated { menu.cancelTracking() } }
+2026-12-12T18:09:28.7730770Z      [0;36m|[0;0m                                                                                                      `- [1;33mwarning: [1;39mcapture of 'menu' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+2026-12-12T18:09:28.7731100Z [0;36m1019 |[0;0m                 RunLoop.main.add(timer, forMode: .common)
+2026-12-12T18:09:28.7731360Z [0;36m1020 |[0;0m                 DispatchQueue.main.async { button.performClick(nil) }
+2026-12-12T18:09:28.7731370Z 
+2026-12-12T18:09:28.7732230Z /Applications/Xcode_27.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSMenu.h:56:12: [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+2026-12-12T18:09:28.7732740Z  [0;36m54 |[0;0m @protocol NSMenuDelegate;
+2026-12-12T18:09:28.7732820Z  [0;36m55 |[0;0m 
+2026-12-12T18:09:28.7733460Z  [0;36m56 |[0;0m @interface NSMenu : NSObject <NSCopying, NSCoding, NSUserInterfaceItemIdentification, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+2026-12-12T18:09:28.7733920Z     [0;36m|[0;0m            `- [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+2026-12-12T18:09:28.7734080Z  [0;36m57 |[0;0m 
+2026-12-12T18:09:28.7734930Z  [0;36m58 |[0;0m /* Designated initializer.  If this menu is used as a submenu of an item in the application's main menu, then the title is what appears in the menu bar.  Otherwise, the title is ignored.  Do not pass nil (an exception will result), but you may pass an empty string.
+2026-12-12T18:09:28.7734950Z 
+2026-12-12T18:09:28.7736610Z [#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+2026-12-12T18:09:28.7737090Z [389 / 411] NotebookKit
+2026-12-12T18:09:28.7738200Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:63:41: [1;33mwarning: [1;39mresult of call to function returning 'Unmanaged<AnyObject>?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-12T18:09:28.7738410Z   [0;36m61 |[0;0m     /// been handled, which it does for events it handles itself only.
+2026-12-12T18:09:28.7738530Z   [0;36m62 |[0;0m     static func endEvent() {
+2026-12-12T18:09:28.7738820Z   [0;36m63 |[0;0m         (UndoManager.self as AnyObject).perform(NSSelectorFromString("_endTopLevelGroupings"))
+2026-12-12T18:09:28.7739450Z      [0;36m|[0;0m                                         `- [1;33mwarning: [1;39mresult of call to function returning 'Unmanaged<AnyObject>?' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+2026-12-12T18:09:28.7740270Z   [0;36m64 |[0;0m     }
+2026-12-12T18:09:28.7740850Z   [0;36m65 |[0;0m 
+2026-12-12T18:09:28.7740860Z 
+2026-12-12T18:09:28.7742950Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:149:18: [1;33mwarning: [1;39mconstant 'patched' inferred to have type 'AnyClass' (aka 'any AnyObject.Type'), which may be unexpected[0;0m
+2026-12-12T18:09:28.7743270Z  [0;36m147 |[0;0m                 patches.append((sheetClass, #selector(getter: NSWindow.isKeyWindow)))
+2026-12-12T18:09:28.7743360Z  [0;36m148 |[0;0m             }
+2026-12-12T18:09:28.7743510Z  [0;36m149 |[0;0m             for (patched, selector) in patches {
+2026-12-12T18:09:28.7743940Z      [0;36m|[0;0m                  |- [1;33mwarning: [1;39mconstant 'patched' inferred to have type 'AnyClass' (aka 'any AnyObject.Type'), which may be unexpected[0;0m
+2026-12-12T18:09:28.7744220Z      [0;36m|[0;0m                  `- [1;39mnote: [1;39madd an explicit type annotation to silence this warning[0;0m
+2026-12-12T18:09:28.7744490Z  [0;36m150 |[0;0m                 guard let method = class_getInstanceMethod(patched, selector) else { continue }
+2026-12-12T18:09:28.7744720Z  [0;36m151 |[0;0m                 typealias Getter = @convention(c) (AnyObject, Selector) -> Bool
+2026-12-12T18:09:28.7744730Z 
+2026-12-12T18:09:28.7745700Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:616:69: [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+2026-12-12T18:09:28.7745970Z  [0;36m614 |[0;0m                 guard let first = search.results.first else { return }
+2026-12-12T18:09:28.7746180Z  [0;36m615 |[0;0m                 let place = await search.place(for: first)
+2026-12-12T18:09:28.7746970Z  [0;36m616 |[0;0m                 log("placesearch place: \(place.map { "\($0.name) \([4;39m$0.latitude[0;0m) \($0.longitude)" } ?? "none")")
+2026-12-12T18:09:28.7747370Z      [0;36m|[0;0m                                                                     |  |- [1;39mnote: [1;39muse a default value parameter to avoid this warning[0;0m
+2026-12-12T18:09:28.7747870Z      [0;36m|[0;0m                                                                     |  |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+2026-12-12T18:09:28.7748250Z      [0;36m|[0;0m                                                                     |  `- [1;39mnote: [1;39muse 'String(describing:)' to silence this warning[0;0m
+2026-12-12T18:09:28.7748950Z      [0;36m|[0;0m                                                                     `- [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+2026-12-12T18:09:28.7749070Z  [0;36m617 |[0;0m             }
+2026-12-12T18:09:28.7749200Z  [0;36m618 |[0;0m         case "mapsnapshot":
+2026-12-12T18:09:28.7749210Z 
+2026-12-12T18:09:28.7750390Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:616:84: [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+2026-12-12T18:09:28.7750690Z  [0;36m614 |[0;0m                 guard let first = search.results.first else { return }
+2026-12-12T18:09:28.7750940Z  [0;36m615 |[0;0m                 let place = await search.place(for: first)
+2026-12-12T18:09:28.7751370Z  [0;36m616 |[0;0m                 log("placesearch place: \(place.map { "\($0.name) \($0.latitude) \([4;39m$0.longitude[0;0m)" } ?? "none")")
+2026-12-12T18:09:28.7751830Z      [0;36m|[0;0m                                                                                    |  |- [1;39mnote: [1;39muse a default value parameter to avoid this warning[0;0m
+2026-12-12T18:09:28.7752450Z      [0;36m|[0;0m                                                                                    |  |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+2026-12-12T18:09:28.7752850Z      [0;36m|[0;0m                                                                                    |  `- [1;39mnote: [1;39muse 'String(describing:)' to silence this warning[0;0m
+2026-12-12T18:09:28.7753530Z      [0;36m|[0;0m                                                                                    `- [1;33mwarning: [1;39mstring interpolation produces a debug description for an optional value; did you mean to make this explicit?[0;0m
+2026-12-12T18:09:28.7753640Z  [0;36m617 |[0;0m             }
+2026-12-12T18:09:28.7753770Z  [0;36m618 |[0;0m         case "mapsnapshot":
+2026-12-12T18:09:28.7753770Z 
+2026-12-12T18:09:28.7754650Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:798:90: [1;33mwarning: [1;39mconverting non-Sendable function value to '@MainActor @Sendable @convention(block) () -> Void' may introduce data races[0;0m
+2026-12-12T18:09:28.7754790Z  [0;36m796 |[0;0m                 func report() {
+2026-12-12T18:09:28.7754950Z  [0;36m797 |[0;0m                     guard !session.isSearching else {
+2026-12-12T18:09:28.7755400Z  [0;36m798 |[0;0m                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.005, execute: report)
+2026-12-12T18:09:28.7756030Z      [0;36m|[0;0m                                                                                          `- [1;33mwarning: [1;39mconverting non-Sendable function value to '@MainActor @Sendable @convention(block) () -> Void' may introduce data races[0;0m
+2026-12-12T18:09:28.7756260Z  [0;36m799 |[0;0m                         return
+2026-12-12T18:09:28.7756370Z  [0;36m800 |[0;0m                     }
+2026-12-12T18:09:28.7756600Z 
+2026-12-12T18:09:28.7757930Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:942:113: [1;33mwarning: [1;39mcapture of 'shown' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+2026-12-12T18:09:28.7758400Z  [0;36m940 |[0;0m             let observer = NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: shown, queue: nil) { _ in
+2026-12-12T18:09:28.7758590Z  [0;36m941 |[0;0m                 MainActor.assumeIsolated { log("mainmenu: open") }
+2026-12-12T18:09:28.7758980Z  [0;36m942 |[0;0m                 let close = Timer(timeInterval: seconds ?? 3, repeats: false) { _ in MainActor.assumeIsolated { shown.cancelTracking() } }
+2026-12-12T18:09:28.7760050Z      [0;36m|[0;0m                                                                                                                 `- [1;33mwarning: [1;39mcapture of 'shown' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+2026-12-12T18:09:28.7760270Z  [0;36m943 |[0;0m                 RunLoop.main.add(close, forMode: .common)
+2026-12-12T18:09:28.7760370Z  [0;36m944 |[0;0m             }
+2026-12-12T18:09:28.7760370Z 
+2026-12-12T18:09:28.7761450Z /Applications/Xcode_27.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSMenu.h:56:12: [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+2026-12-12T18:09:28.7761580Z  [0;36m54 |[0;0m @protocol NSMenuDelegate;
+2026-12-12T18:09:28.7761650Z  [0;36m55 |[0;0m 
+2026-12-12T18:09:28.7766730Z  [0;36m56 |[0;0m @interface NSMenu : NSObject <NSCopying, NSCoding, NSUserInterfaceItemIdentification, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+2026-12-12T18:09:28.7769010Z     [0;36m|[0;0m            `- [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+2026-12-12T18:09:28.7769310Z  [0;36m57 |[0;0m 
+2026-12-12T18:09:28.7771540Z  [0;36m58 |[0;0m /* Designated initializer.  If this menu is used as a submenu of an item in the application's main menu, then the title is what appears in the menu bar.  Otherwise, the title is ignored.  Do not pass nil (an exception will result), but you may pass an empty string.
+2026-12-12T18:09:28.7771570Z 
+2026-12-12T18:09:28.7773530Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift:1018:102: [1;33mwarning: [1;39mcapture of 'menu' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+2026-12-12T18:09:28.7774720Z [0;36m1016 |[0;0m                   let menu = button.menu else { log("defaultfoldermenu: no pop-up; open Settings first"); break }
+2026-12-12T18:09:28.7774970Z [0;36m1017 |[0;0m             if argument == "open" {
+2026-12-12T18:09:28.7775420Z [0;36m1018 |[0;0m                 let timer = Timer(timeInterval: 2, repeats: false) { _ in MainActor.assumeIsolated { menu.cancelTracking() } }
+2026-12-12T18:09:28.7776480Z      [0;36m|[0;0m                                                                                                      `- [1;33mwarning: [1;39mcapture of 'menu' with non-Sendable type 'NSMenu' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+2026-12-12T18:09:28.7776680Z [0;36m1019 |[0;0m                 RunLoop.main.add(timer, forMode: .common)
+2026-12-12T18:09:28.7777490Z [0;36m1020 |[0;0m                 DispatchQueue.main.async { button.performClick(nil) }
+2026-12-12T18:09:28.7777880Z 
+2026-12-12T18:09:28.7778670Z /Applications/Xcode_27.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSMenu.h:56:12: [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+2026-12-12T18:09:28.7778790Z  [0;36m54 |[0;0m @protocol NSMenuDelegate;
+2026-12-12T18:09:28.7778860Z  [0;36m55 |[0;0m 
+2026-12-12T18:09:28.7780590Z  [0;36m56 |[0;0m @interface NSMenu : NSObject <NSCopying, NSCoding, NSUserInterfaceItemIdentification, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+2026-12-12T18:09:28.7782420Z     [0;36m|[0;0m            `- [1;39mnote: [1;39mclass 'NSMenu' does not conform to the 'Sendable' protocol[0;0m
+2026-12-12T18:09:28.7782620Z  [0;36m57 |[0;0m 
+2026-12-12T18:09:28.7783610Z  [0;36m58 |[0;0m /* Designated initializer.  If this menu is used as a submenu of an item in the application's main menu, then the title is what appears in the menu bar.  Otherwise, the title is ignored.  Do not pass nil (an exception will result), but you may pass an empty string.
+2026-12-12T18:09:28.7783640Z 
+2026-12-12T18:09:28.7783910Z [#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+2026-12-12T18:09:28.7784200Z [#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+2026-12-12T18:09:28.7784300Z [391 / 411] NotebookKit
+2026-12-12T18:09:28.7785300Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/UI/Menus/GlassMenu+AppKit.swift:519:54: [1;33mwarning: [1;39mmain actor-isolated static property 'space' can not be referenced from a Sendable closure[0;0m
+2026-12-12T18:09:28.7785410Z [0;36m382 |[0;0m @MainActor
+2026-12-12T18:09:28.7785580Z [0;36m383 |[0;0m private final class SubmenuFrames {
+2026-12-12T18:09:28.7785810Z [0;36m384 |[0;0m     static let space = "glassMenu"
+2026-12-12T18:09:28.7786060Z     [0;36m|[0;0m                `- [1;39mnote: [1;39mstatic property declared here[0;0m
+2026-12-12T18:09:28.7786220Z [0;36m385 |[0;0m     var rects: [Int: CGRect] = [:]
+2026-12-12T18:09:28.7786300Z [0;36m386 |[0;0m }
+2026-12-12T18:09:28.7787020Z     [0;36m:[0;0m
+2026-12-12T18:09:28.7787220Z [0;36m517 |[0;0m         if row.entry.hasSubmenu {
+2026-12-12T18:09:28.7787450Z [0;36m518 |[0;0m             label.onGeometryChange(for: CGRect.self) { proxy in
+2026-12-12T18:09:28.7787660Z [0;36m519 |[0;0m                 proxy.frame(in: .named(SubmenuFrames.space))
+2026-12-12T18:09:28.7788270Z     [0;36m|[0;0m                                                      `- [1;33mwarning: [1;39mmain actor-isolated static property 'space' can not be referenced from a Sendable closure[0;0m
+2026-12-12T18:09:28.7788400Z [0;36m520 |[0;0m             } action: { frame in
+2026-12-12T18:09:28.7788570Z [0;36m521 |[0;0m                 frames.rects[row.id] = frame
+2026-12-12T18:09:28.7788660Z [397 / 411] NotebookKit
+2026-12-12T18:09:28.7788750Z [398 / 411] NotebookKit
+2026-12-12T18:09:28.7788850Z [399 / 411] NotebookKit
+2026-12-12T18:09:28.7790510Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/UI/Dropdown.swift:45:47: [1;33mwarning: [1;39mpassing non-Sendable parameter 'onClose' to function expecting a '@Sendable' closure[0;0m
+2026-12-12T18:09:28.7790660Z  [0;36m37 |[0;0m     @discardableResult
+2026-12-12T18:09:28.7791180Z  [0;36m38 |[0;0m     static func show<Content: View>(below rect: NSRect, in view: NSView, placement: DropdownPlacement = .below, takesKey: Bool = true,
+2026-12-12T18:09:28.7791510Z  [0;36m39 |[0;0m                                     onClose: @escaping () -> Void = {},
+2026-12-12T18:09:28.7791850Z     [0;36m|[0;0m                                     `- [1;39mnote: [1;39mparameter 'onClose' is implicitly non-Sendable[0;0m
+2026-12-12T18:09:28.7792630Z  [0;36m40 |[0;0m                                     @ViewBuilder content: (_ close: @escaping () -> Void) -> Content) -> DropdownPanel? {
+2026-12-12T18:09:28.7795230Z  [0;36m41 |[0;0m         guard let window = view.window else { return nil }
+2026-12-12T18:09:28.7795480Z     [0;36m:[0;0m
+2026-12-12T18:09:28.7796080Z  [0;36m43 |[0;0m         if isSecondClick(on: anchor, from: window) {
+2026-12-12T18:09:28.7796610Z  [0;36m44 |[0;0m             trace?("show: a second click on what opened it; it closes")
+2026-12-12T18:09:28.7797020Z  [0;36m45 |[0;0m             DispatchQueue.main.async(execute: onClose)
+2026-12-12T18:09:28.7798380Z     [0;36m|[0;0m                                               `- [1;33mwarning: [1;39mpassing non-Sendable parameter 'onClose' to function expecting a '@Sendable' closure[0;0m
+2026-12-12T18:09:28.7798680Z  [0;36m46 |[0;0m             return nil
+2026-12-12T18:09:28.7798780Z  [0;36m47 |[0;0m         }
+2026-12-12T18:09:28.7798790Z 
+2026-12-12T18:09:28.7799570Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/UI/Dropdown.swift:51:51: [1;33mwarning: [1;39mpassing non-Sendable parameter 'onClose' to function expecting a '@Sendable' closure[0;0m
+2026-12-12T18:09:28.7799910Z  [0;36m37 |[0;0m     @discardableResult
+2026-12-12T18:09:28.7800420Z  [0;36m38 |[0;0m     static func show<Content: View>(below rect: NSRect, in view: NSView, placement: DropdownPlacement = .below, takesKey: Bool = true,
+2026-12-12T18:09:28.7800620Z  [0;36m39 |[0;0m                                     onClose: @escaping () -> Void = {},
+2026-12-12T18:09:28.7800930Z     [0;36m|[0;0m                                     `- [1;39mnote: [1;39mparameter 'onClose' is implicitly non-Sendable[0;0m
+2026-12-12T18:09:28.7801290Z  [0;36m40 |[0;0m                                     @ViewBuilder content: (_ close: @escaping () -> Void) -> Content) -> DropdownPanel? {
+2026-12-12T18:09:28.7801460Z  [0;36m41 |[0;0m         guard let window = view.window else { return nil }
+2026-12-12T18:09:28.7801530Z     [0;36m:[0;0m
+2026-12-12T18:09:28.7801880Z  [0;36m49 |[0;0m             // A closed dropdown's content lives on until its panel is used again; nothing opens from it meanwhile.
+2026-12-12T18:09:28.7802110Z  [0;36m50 |[0;0m             guard let index = panels.firstIndex(where: { $0 === host }) else {
+2026-12-12T18:09:28.7802840Z  [0;36m51 |[0;0m                 DispatchQueue.main.async(execute: onClose)
+2026-12-12T18:09:28.7803350Z     [0;36m|[0;0m                                                   `- [1;33mwarning: [1;39mpassing non-Sendable parameter 'onClose' to function expecting a '@Sendable' closure[0;0m
+2026-12-12T18:09:28.7803480Z  [0;36m52 |[0;0m                 return nil
+2026-12-12T18:09:28.7803590Z  [0;36m53 |[0;0m             }
+2026-12-12T18:09:28.7803690Z [400 / 411] NotebookKit
+2026-12-12T18:09:28.7805100Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/Files/NoteHistory.swift:314:25: [1;33mwarning: [1;39mcapture of 'defaults' with non-Sendable type 'UserDefaults' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+2026-12-12T18:09:28.7805800Z [0;36m312 |[0;0m             let seen = locations.map(\.standardizedFileURL).filter { (try? FileManager.default.contentsOfDirectory(atPath: $0.path)) != nil }
+2026-12-12T18:09:28.7806290Z [0;36m313 |[0;0m                 .map { (place: Self.place(of: $0, iCloudDrive: iCloudDrive).path, url: $0) }
+2026-12-12T18:09:28.7806640Z [0;36m314 |[0;0m             goneSince = defaults.dictionary(forKey: Self.goneKey) as? [String: Date] ?? [:]
+2026-12-12T18:09:28.7807660Z     [0;36m|[0;0m                         `- [1;33mwarning: [1;39mcapture of 'defaults' with non-Sendable type 'UserDefaults' in a '@Sendable' closure[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures\SendableClosureCaptures]8;;\]
+2026-12-12T18:09:28.7807810Z [0;36m315 |[0;0m             stillGone = [:]
+2026-12-12T18:09:28.7808140Z [0;36m316 |[0;0m             for root in roots() { tidyUp(root, in: root, now: now, device: device, seen: seen) }
+2026-12-12T18:09:28.7808640Z 
+2026-12-12T18:09:28.7809680Z /Applications/Xcode_27.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/Foundation.framework/Headers/NSUserDefaults.h:144:12: [1;39mnote: [1;39mclass 'UserDefaults' does not conform to the 'Sendable' protocol[0;0m
+2026-12-12T18:09:28.7809970Z [0;36m142 |[0;0m /// - An app can modify settings for one of its app extensions.
+2026-12-12T18:09:28.7810220Z [0;36m143 |[0;0m /// - An app can modify settings for an app group to which it belongs.
+2026-12-12T18:09:28.7810380Z [0;36m144 |[0;0m @interface NSUserDefaults : NSObject {
+2026-12-12T18:09:28.7810870Z     [0;36m|[0;0m            `- [1;39mnote: [1;39mclass 'UserDefaults' does not conform to the 'Sendable' protocol[0;0m
+2026-12-12T18:09:28.7810970Z [0;36m145 |[0;0m @private
+2026-12-12T18:09:28.7811080Z [0;36m146 |[0;0m     id _kvo_;
+2026-12-12T18:09:28.7811090Z 
+2026-12-12T18:09:28.7811550Z [#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+2026-12-12T18:09:28.7811650Z [402 / 411] NotebookKit
+2026-12-12T18:09:28.7811750Z [403 / 411] NotebookKit
+2026-12-12T18:09:28.7812390Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Undo.swift:297:97: [1;33mwarning: [1;39mwill never be executed[0;0m
+2026-12-12T18:09:28.7812640Z [0;36m295 |[0;0m                 let drawnOn = false
+2026-12-12T18:09:28.7812750Z [0;36m296 |[0;0m                 #endif
+2026-12-12T18:09:28.7813160Z [0;36m297 |[0;0m                 result = await throwAwayNow(source, asking: remembered, unlessAsMade: drawnOn ? nil : change.made)
+2026-12-12T18:09:28.7813600Z     [0;36m|[0;0m                                                                                       |         `- [1;33mwarning: [1;39mwill never be executed[0;0m
+2026-12-12T18:09:28.7813970Z     [0;36m|[0;0m                                                                                       `- [1;39mnote: [1;39mcondition always evaluates to false[0;0m
+2026-12-12T18:09:28.7814080Z [0;36m298 |[0;0m             }
+2026-12-12T18:09:28.7814720Z [0;36m299 |[0;0m             if result != nil { NoteHistory.shared.trash(source, as: remembered.history) }
+2026-12-12T18:09:28.7817620Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/UI/VersionViews.swift:118:76: [1;33mwarning: [1;39m'+' was deprecated in macOS 26.0: Use string interpolation on `Text` instead: `Text("Hello \(name)")`[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-12T18:09:28.7817900Z [0;36m116 |[0;0m             Group {
+2026-12-12T18:09:28.7818080Z [0;36m117 |[0;0m                 if isShort, !changes.isEmpty {
+2026-12-12T18:09:28.7818660Z [0;36m118 |[0;0m                     Text("+\(changes.addedLines)").foregroundStyle(.green) + Text("  −\(changes.removedLines)").foregroundStyle(.red)
+2026-12-12T18:09:28.7819710Z     [0;36m|[0;0m                                                                            `- [1;33mwarning: [1;39m'+' was deprecated in macOS 26.0: Use string interpolation on `Text` instead: `Text("Hello \(name)")`[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-12T18:09:28.7819820Z [0;36m119 |[0;0m                 } else {
+2026-12-12T18:09:28.7820020Z [0;36m120 |[0;0m                     Text(summary(changes)).foregroundStyle(.secondary)
+2026-12-12T18:09:28.7820020Z 
+2026-12-12T18:09:28.7821390Z /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Sources/NotebookKit/UI/VersionViews.swift:146:13: [1;33mwarning: [1;39m'+' was deprecated in macOS 26.0: Use string interpolation on `Text` instead: `Text("Hello \(name)")`[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-12T18:09:28.7822470Z [0;36m144 |[0;0m             Text(version.date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)))
+2026-12-12T18:09:28.7822600Z [0;36m145 |[0;0m                 .monospacedDigit()
+2026-12-12T18:09:28.7829200Z [0;36m146 |[0;0m             + Text(" · " + version.device).foregroundStyle(.secondary)
+2026-12-12T18:09:28.7830280Z     [0;36m|[0;0m             `- [1;33mwarning: [1;39m'+' was deprecated in macOS 26.0: Use string interpolation on `Text` instead: `Text("Hello \(name)")`[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+2026-12-12T18:09:28.7830400Z [0;36m147 |[0;0m         } icon: {
+2026-12-12T18:09:28.7830670Z [0;36m148 |[0;0m             Image(systemName: Self.symbol(for: version.device))
+2026-12-12T18:09:28.7830680Z 
+2026-12-12T18:09:28.7831120Z [#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+2026-12-12T18:09:28.7831270Z [404 / 411] NotebookKit
+2026-12-12T18:09:28.7831370Z [405 / 411] NotebookKit
+2026-12-12T18:09:28.7831480Z [406 / 411] NotebookKit-product
+2026-12-12T18:09:28.7831570Z [408 / 411] NotebookKit
+2026-12-12T18:09:28.7831770Z [409 / 411] NotebookKit-product
+2026-12-12T18:09:28.7831880Z [410 / 411] NotebookKit-product
+2026-12-12T18:09:28.7831960Z Build complete! (403.04 sec)
+2026-12-12T18:09:28.7831970Z 
+2026-12-12T18:09:28.7832400Z ##[endgroup]
+2026-12-12T18:09:28.7832690Z ##[group]qa-destination-build/storage-plan.json
+2026-12-12T18:09:28.7832740Z {
+2026-12-12T18:09:28.7832890Z   "workspace": "/Users/runner/work/notebook-hebrew/notebook-hebrew",
+2026-12-12T18:09:28.7833360Z   "derived": "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived",
+2026-12-12T18:09:28.7833770Z   "packages": "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages",
+2026-12-12T18:09:28.7833880Z   "owner": "sabddfe0dd2c7-49007347955-1",
+2026-12-12T18:09:28.7834040Z   "identity": "isolated GitHub run paths; not an original managed Mac lease"
+2026-12-12T18:09:28.7834090Z }
+2026-12-12T18:09:28.7834690Z 
+2026-12-12T18:09:28.7834900Z ##[endgroup]
+2026-12-12T18:09:28.7835090Z ##[group]qa-destination-build/submit-build.log
+2026-12-12T18:09:28.7835270Z com.notebook.qa.qa-destination-build.sabddfe0dd2c7-49007347955-1-build
+2026-12-12T18:09:28.7835270Z 
+2026-12-12T18:09:28.7835580Z ##[endgroup]
+2026-12-12T18:09:28.7835880Z ##[group]qa-destination-build/GUI/sabddfe0dd2c7-49007347955-1-build.stderr
+2026-12-12T18:09:28.7835950Z swift-driver version: 1.168.6 
+2026-12-12T18:09:28.7836100Z ##[endgroup]
+2026-12-12T18:09:28.7836370Z ##[group]qa-destination-build/GUI/sabddfe0dd2c7-49007347955-1-build.stdout
+2026-12-12T18:09:28.7849030Z QA_DESTINATION_BUILD_CHILD_STARTED {"kind": "started", "pid": 2042, "pgid": 2042, "privateSession": true, "phase": "build", "command": ["/usr/bin/swift", "build", "--jobs", "1", "--package-path", "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit", "--scratch-path", "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived", "--cache-path", "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages", "--disable-automatic-resolution", "--skip-update", "--configuration", "debug", "--product", "NotebookKit"], "startedAt": "2026-12-12T18:01:53.106148+00:00", "scopeID": "build:2042:2026-12-12T18:01:53.106148+00:00", "parentPID": 1860, "leaderIdentity": {"pid": 2042, "ppid": 1860, "pgid": 2042, "uid": 501, "lstart": "Sat Dec 12 18:01:53 2026", "command": "/Applications/Xcode_27.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift build --jobs 1 --package-path /Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit --scratch-path /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived --cache-path /Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages --disable-automatic-resolution --skip-update --configuration debug --product NotebookKit"}, "identityQualified": true}
+2026-12-12T18:09:28.7924160Z {"executedTests": 0, "testOutcome": "NOT_RUN", "derivedPath": "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived", "schema": 1, "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78", "outcome": "FAILED", "phase": "build", "startedAt": "2026-12-12T18:01:48.747398+00:00", "sourceFileCount": 395, "expectedTests": 0, "buildConfiguration": "debug", "buildProduct": "NotebookKit", "bootstrap": {"manager": "Aqua", "managerUID": "501", "uid": 501}, "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n", "xcode": "Xcode 27.0\nBuild version 27A266a\n", "capacityBudget": {"coordinatedAtEpoch": 1797098508.4663732, "ownIncrementalBytes": 1207959552, "ownTransientBytes": 402653184, "freshDependencyFetchBytes": 1073741824, "operatingSystemMarginBytes": 4294967296, "ordinaryMarginBytes": 536870912, "peerRemainingBytes": 0, "workRAMBytes": 2147483648, "osRAMMarginBytes": 536870912, "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve", "swiftJobs": 1, "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim", "cacheState": "fresh, empty, no warm claim", "dependencyBudgetBasis": "Additional 1 GiB reserved for fresh four-pin mirrors/checkouts; budget, not a measured peak", "standardUniqueVM": true, "phase": "build"}, "actualCapacity": {"at": "2026-12-12T18:01:53.052917+00:00", "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve", "hostKind": "standard unique GitHub-hosted VM", "sharedMacScope": false, "observation": "admission", "raw": {"sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n", "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4571.\nPages active:                                 186982.\nPages inactive:                               184089.\nPages speculative:                              2660.\nPages throttled:                                   0.\nPages wired down:                              61697.\nPages purgeable:                                 611.\n\"Translation faults\":                        2541119.\nPages copy-on-write:                          215001.\nPages zero filled:                            774045.\nPages reactivated:                             79723.\nPages purged:                                   5182.\nFile-backed pages:                            218563.\nAnonymous pages:                              155168.\nPages stored in compressor:                    62027.\nPages occupied by compressor:                  18063.\nDecompressions:                                11825.\nCompressions:                                  81642.\nPageins:                                      310738.\nPageouts:                                         63.\nSwapins:                                           0.\nSwapouts:                                          0.\n"}, "measurementComplete": true, "workRAMBytes": 2147483648, "additionalRAMReserveBytes": 536870912, "swiftJobs": 1, "hardRSSCapEnforced": false, "processPeakMeasured": false, "pageSizeBytes": 16384, "vmStatCounters": {"Pages free": 4571, "Pages active": 186982, "Pages inactive": 184089, "Pages speculative": 2660, "Pages throttled": 0, "Pages wired down": 61697, "Pages purgeable": 611, "\"Translation faults\"": 2541119, "Pages copy-on-write": 215001, "Pages zero filled": 774045, "Pages reactivated": 79723, "Pages purged": 5182, "File-backed pages": 218563, "Anonymous pages": 155168, "Pages stored in compressor": 62027, "Pages occupied by compressor": 18063, "Decompressions": 11825, "Compressions": 81642, "Pageins": 310738, "Pageouts": 63, "Swapins": 0, "Swapouts": 0}, "availabilityQueues": ["Pages free", "Pages inactive", "Pages speculative"], "availableRAMBytes": 3134586880, "physicalMemoryBytes": 7516192768, "RAMRequiredBytes": 2684354560, "pressure": 1, "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)", "freeBytes": 48674578432, "diskRequiredBytes": 7516192768}, "freeBytesBefore": 48674574336, "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n", "ciIdentity": {"schema": 1, "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78", "ciCommit": "99d816af9a661b6cfa8547404277ee2daf38e21e", "ciParentSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78", "sourceParentSHA": "9ce5592d82d6078b305095f630feb9f75f7dfabb", "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve", "source": "/Users/runner/work/notebook-hebrew/notebook-hebrew", "runnerTemp": "/Users/runner/work/_temp", "evidenceDirectory": "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1", "host": "sjc22-bt143-fc087130-e782-4e1b-b82b-909103263711-2A523F2E48AB.local", "uid": 501, "gid": 20, "coordinatorPID": 1814, "coordinatorPGID": 1814, "coordinatorIdentity": {"pid": 1814, "ppid": 1813, "pgid": 1814, "uid": 501, "lstart": "Sat Dec 12 18:01:43 2026", "command": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B Tools/Validation/qa-destination-build/coordinator.py run"}, "runKey": "sabddfe0dd2c7-49007347955-1", "githubRunID": "49007347955", "githubRunAttempt": "1", "githubRef": "refs/heads/test/notebook-qa-destination-build-only-20261212-5d1c1ec6", "githubRepository": "davidpovarsky/notebook-hebrew", "runnerName": "GitHub Actions 1000032773", "runnerEnvironment": "github-hosted", "developerDir": "/Applications/Xcode_27.0.app/Contents/Developer", "python": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15", "controlFiles": {"Tools/Validation/qa-destination-build/manifest.json": "2ff21139bf34c6d1885ce4754ce12c2cda40e36300aff0db7521449722e7e9ad", "Tools/Validation/qa-destination-build/ci_support.py": "a677a4b52cfd2b32dd10728eeff23b7873cfb48a01f6f29b3e2188716b18ad8d", "Tools/Validation/qa-destination-build/submit_gui_job.py": "61add278a8bf86ace1d72133586bedda53dcd9b1944ecc55c5d07931c87a46c2", "Tools/Validation/qa-destination-build/build_only.py": "1c5b81f5dbf17f37788919bc16d9a56d772b3504ae279eb8bf26baa29031f5b3", "Tools/Validation/qa-destination-build/coordinator.py": "f5089e52cfa73ad71e6f832b83b3171bed9d2cc26c4b108c401e5bad3b80a1a6", ".github/workflows/notebook-qa-destination-build.yml": "87f267d57af7f57490b4ae689a7cf14da7631ba55d58d65ec2a9a179ab92a26a"}, "createdAt": "2026-12-12T18:01:48.343043+00:00", "canonicalMacCacheOrLeaseUsed": false}, "dependenciesBefore": {"state": "ABSENT_FRESH_OWNED_CACHE", "pins": [{"identity": "beautiful-mermaid-swift", "kind": "remoteSourceControl", "location": "https://github.com/lukilabs/beautiful-mermaid-swift", "state": {"revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec", "version": "1.0.4"}}, {"identity": "elk-swift", "kind": "remoteSourceControl", "location": "https://github.com/lukilabs/elk-swift", "state": {"revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0", "version": "1.0.2"}}, {"identity": "swiftmath", "kind": "remoteSourceControl", "location": "https://github.com/mgriebling/SwiftMath", "state": {"revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7", "version": "1.7.3"}}, {"identity": "swiftsoup", "kind": "remoteSourceControl", "location": "https://github.com/scinfu/SwiftSoup.git", "state": {"revision": "8397a860c6955924b584c50c5265c6aac0970015", "version": "2.14.4"}}]}, "dependencies": [{"name": "SwiftMath", "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7", "status": ""}, {"name": "SwiftSoup", "revision": "8397a860c6955924b584c50c5265c6aac0970015", "status": ""}, {"name": "beautiful-mermaid-swift", "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec", "status": ""}, {"name": "elk-swift", "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0", "status": ""}], "builtProducts": [], "error": "No unique compiled NotebookKit DEBUG dynamic library", "resourceReturnObservation": {"at": "2026-12-12T18:09:18.989204+00:00", "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve", "hostKind": "standard unique GitHub-hosted VM", "sharedMacScope": false, "observation": "phase return", "raw": {"sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n", "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    40143.\nPages active:                                 138731.\nPages inactive:                               139482.\nPages speculative:                              4034.\nPages throttled:                                   0.\nPages wired down:                              85751.\nPages purgeable:                                 334.\n\"Translation faults\":                       14712846.\nPages copy-on-write:                         1845653.\nPages zero filled:                           3913291.\nPages reactivated:                            279039.\nPages purged:                                  12826.\nFile-backed pages:                            218912.\nAnonymous pages:                               63335.\nPages stored in compressor:                   153027.\nPages occupied by compressor:                  49921.\nDecompressions:                               125237.\nCompressions:                                 311699.\nPageins:                                      614615.\nPageouts:                                        609.\nSwapins:                                           0.\nSwapouts:                                          0.\n"}, "measurementComplete": true, "workRAMBytes": 2147483648, "additionalRAMReserveBytes": 536870912, "swiftJobs": 1, "hardRSSCapEnforced": false, "processPeakMeasured": false, "pageSizeBytes": 16384, "vmStatCounters": {"Pages free": 40143, "Pages active": 138731, "Pages inactive": 139482, "Pages speculative": 4034, "Pages throttled": 0, "Pages wired down": 85751, "Pages purgeable": 334, "\"Translation faults\"": 14712846, "Pages copy-on-write": 1845653, "Pages zero filled": 3913291, "Pages reactivated": 279039, "Pages purged": 12826, "File-backed pages": 218912, "Anonymous pages": 63335, "Pages stored in compressor": 153027, "Pages occupied by compressor": 49921, "Decompressions": 125237, "Compressions": 311699, "Pageins": 614615, "Pageouts": 609, "Swapins": 0, "Swapouts": 0}, "availabilityQueues": ["Pages free", "Pages inactive", "Pages speculative"], "availableRAMBytes": 3009069056, "physicalMemoryBytes": 7516192768, "RAMRequiredBytes": 2684354560, "pressure": 1, "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)", "freeBytes": 47057051648, "diskRequiredBytes": 7516192768}, "sourceMismatches": [], "endedAt": "2026-12-12T18:09:19.190297+00:00", "freeBytesAfter": 47057039360}
+2026-12-12T18:09:28.7925010Z 
+2026-12-12T18:09:28.7925950Z ##[endgroup]
+2026-12-12T18:09:28.8232590Z Post job cleanup.
+2026-12-12T18:09:29.3742930Z [command]/opt/homebrew/bin/git version
+2026-12-12T18:09:29.5156130Z git version 2.56.1
+2026-12-12T18:09:29.5194310Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/8495ae60-241b-445b-b9da-7fd1cf2fba97/.gitconfig'
+2026-12-12T18:09:29.5223150Z Temporarily overriding HOME='/Users/runner/work/_temp/8495ae60-241b-445b-b9da-7fd1cf2fba97' before making global git config changes
+2026-12-12T18:09:29.5232160Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T18:09:29.5236650Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/notebook-hebrew/notebook-hebrew
+2026-12-12T18:09:29.5881450Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T18:09:29.5932440Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T18:09:29.8711340Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T18:09:29.8859440Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T18:09:30.1215140Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T18:09:30.1344860Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T18:09:30.3535090Z Cleaning up orphan processes

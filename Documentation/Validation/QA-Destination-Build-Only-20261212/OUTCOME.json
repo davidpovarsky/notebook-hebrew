@@ -1,0 +1,135 @@
+{
+  "schema": "notebook-debug-build-only-observation-v1",
+  "repository": "davidpovarsky/notebook-hebrew",
+  "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+  "sourceParentSHA": "9ce5592d82d6078b305095f630feb9f75f7dfabb",
+  "ciSHA": "99d816af9a661b6cfa8547404277ee2daf38e21e",
+  "workflowID": 451369098,
+  "runID": 49007347955,
+  "jobID": 150737931693,
+  "attempt": 1,
+  "url": "https://github.com/davidpovarsky/notebook-hebrew/actions/runs/49007347955",
+  "workflowConclusion": "failure",
+  "observedOutcome": "COMPILER_EXIT_ZERO_POSTBUILD_ARTIFACT_GUARD_FAILED",
+  "sourceFileCount": 395,
+  "sourceMismatches": [],
+  "dependencies": [
+    {
+      "name": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    {
+      "name": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    {
+      "name": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    {
+      "name": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    }
+  ],
+  "compiler": {
+    "command": [
+      "/usr/bin/swift",
+      "build",
+      "--jobs",
+      "1",
+      "--package-path",
+      "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit",
+      "--scratch-path",
+      "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived",
+      "--cache-path",
+      "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages",
+      "--disable-automatic-resolution",
+      "--skip-update",
+      "--configuration",
+      "debug",
+      "--product",
+      "NotebookKit"
+    ],
+    "log": "build.log",
+    "exitCode": 0,
+    "seconds": 439.929886292,
+    "sha256": "4b90a2d782d6fc9c79e2ff1401561db15034446185ac74097c7f04877086fcb2",
+    "pid": 2042,
+    "processGroup": 2042,
+    "error": null
+  },
+  "originalResult": {
+    "file": "actual-run-49007347955/BUILD-RESULT.json",
+    "sha256": "0d5f5ae1e3be5bc8beab7bb8c8120208141f91a6807bf001b5be29559d6092bf",
+    "outcome": "FAILED",
+    "error": "No unique compiled NotebookKit DEBUG dynamic library"
+  },
+  "artifactGuard": {
+    "pattern": "*/debug/libNotebookKit.dylib",
+    "matches": 0,
+    "currentProductPath": null,
+    "currentProductHash": null,
+    "qualification": "NOT_ESTABLISHED",
+    "unexecutedFollowingPostchecks": [
+      "observedGrowth and its budget comparison",
+      "build-worker post-artifact verify_ci call"
+    ],
+    "independentlyCompletedChecks": [
+      "original finally source comparison",
+      "original independent physical closer verify_ci"
+    ]
+  },
+  "executedTests": 0,
+  "nativeStatus": "NOT_RUN",
+  "physicalClosure": {
+    "file": "actual-run-49007347955/PHYSICAL-CLOSURE.json",
+    "sha256": "67037075a9c10f1cb2f8d14b4cdb205099e85c5ff571790cbaf1b02182405780",
+    "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+    "endedAt": "2026-12-12T18:09:28.662179+00:00",
+    "cleanupSignals": [],
+    "emptySamples": 2,
+    "guiReturned": true,
+    "localLockAvailable": true,
+    "sourceUnchanged": true,
+    "nextPhaseAllocation": 0
+  },
+  "actualLogProductLines": [
+    {
+      "line": 440,
+      "text": "[406 / 411] NotebookKit-product"
+    },
+    {
+      "line": 442,
+      "text": "[409 / 411] NotebookKit-product"
+    },
+    {
+      "line": 443,
+      "text": "[410 / 411] NotebookKit-product"
+    },
+    {
+      "line": 444,
+      "text": "Build complete! (403.04 sec)"
+    }
+  ],
+  "pathEvidence": {
+    "currentLogRecordsArtifactPath": false,
+    "heldDonorResultSHA256": "0f337cf8918abdbb5103269c915aae0fe1d3aeeea390203b5af90c8fdd3a581d",
+    "heldDonorExecutablePath": "/Users/runner/work/_temp/notebook-sidebar-rename-6cb65d7d70bb-49000389041-1/derived/out/Products/Debug/NotebookKitTests.xctest/Contents/MacOS/NotebookKitTests",
+    "limit": "The accepted donor proves the original route used derived/out/Products/Debug. It does not prove this run's dynamic-library path or bytes."
+  },
+  "rawJobLog": {
+    "path": "GITHUB-JOB-150737931693.log",
+    "bytes": 153182,
+    "sha256": "b206cc198877152864e18ebfa529be6b6f5f76411503c10950d9adfcf0248138"
+  },
+  "rawEvidenceIndex": {
+    "path": "actual-run-49007347955/RAW-EVIDENCE-INDEX.json",
+    "sha256": "147f81b40a18829a693cd41360cded3f8a29a6c73d5eaf71838fb08b2475c292"
+  },
+  "automaticRetryAuthorized": false,
+  "sourceModifiedDuringRun": false
+}

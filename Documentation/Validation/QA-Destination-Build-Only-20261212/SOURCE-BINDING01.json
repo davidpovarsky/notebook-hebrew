@@ -1,0 +1,119 @@
+{
+  "createdAtUTC": "2026-12-12T17:58:49.508689+00:00",
+  "scope": "ONE NotebookKit DEBUG macOS BUILD_ONLY",
+  "worktree": "/mnt/development/projects/notebook-p2-qa-destination-build-only-ci-5d1c1ec6",
+  "branch": "test/notebook-qa-destination-build-only-20261212-5d1c1ec6",
+  "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+  "sourceParentSHA": "9ce5592d82d6078b305095f630feb9f75f7dfabb",
+  "donorCI": "5a9d599edbacbfa8d7d5b7c050e45d9d035a8b3d",
+  "donorAcceptedRun": 49000389041,
+  "donorResultSHA256": "4217d1e06981f0dfbb17acfee7a2aee45a22afc13d9e4cec539f0632ef72473b",
+  "donorPhysicalSHA256": "97d6c33ade7259e41fad28522eba7b21c4e560fea175040b04e96dc80fba8618",
+  "sourceFileCount": 395,
+  "sourceBytes": 8239176,
+  "sourceDeltaFromDonor": [
+    "Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift"
+  ],
+  "settingsPath": "Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift",
+  "settingsSHA256": "87220b395c9f275b824f4760052fc96a0b755be2c81a96a0d15e410d5bed630a",
+  "fourPinLockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+  "manifestSHA256": "2ff21139bf34c6d1885ce4754ce12c2cda40e36300aff0db7521449722e7e9ad",
+  "adaptationSHA256": "d0a33b5bd1ff2cc49b266b88ac333969f913d2bc11fa13729f612758e2a2a9b1",
+  "controls": [
+    {
+      "path": ".github/workflows/notebook-qa-destination-build.yml",
+      "sha256": "87f267d57af7f57490b4ae689a7cf14da7631ba55d58d65ec2a9a179ab92a26a",
+      "bytes": 1488
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/ci_support.py",
+      "sha256": "a677a4b52cfd2b32dd10728eeff23b7873cfb48a01f6f29b3e2188716b18ad8d",
+      "bytes": 13631
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/submit_gui_job.py",
+      "sha256": "61add278a8bf86ace1d72133586bedda53dcd9b1944ecc55c5d07931c87a46c2",
+      "bytes": 1265
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/build_only.py",
+      "sha256": "1c5b81f5dbf17f37788919bc16d9a56d772b3504ae279eb8bf26baa29031f5b3",
+      "bytes": 6581
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/coordinator.py",
+      "sha256": "f5089e52cfa73ad71e6f832b83b3171bed9d2cc26c4b108c401e5bad3b80a1a6",
+      "bytes": 20453
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/manifest.json",
+      "sha256": "2ff21139bf34c6d1885ce4754ce12c2cda40e36300aff0db7521449722e7e9ad",
+      "bytes": 124470
+    }
+  ],
+  "preservedDefinitionsAfterImmutableRouteBinding": {
+    "ci_support.py": [
+      "now",
+      "sha",
+      "save",
+      "context",
+      "checked_output",
+      "process_rows",
+      "same_process",
+      "process_identity",
+      "group_members",
+      "qualified_group",
+      "capacity",
+      "journal",
+      "terminate_group",
+      "run_owned",
+      "worker_entry",
+      "verify_dependencies",
+      "growth"
+    ],
+    "submit_gui_job.py": [],
+    "build_only.py": [
+      "digest",
+      "free",
+      "verify",
+      "run"
+    ],
+    "coordinator.py": [
+      "output",
+      "run_root",
+      "ps_rows",
+      "scopes",
+      "targets",
+      "matched",
+      "absence",
+      "gui_state",
+      "stop_owned_groups",
+      "close_gui",
+      "prepare",
+      "allocation",
+      "launch_phase",
+      "emit",
+      "close"
+    ]
+  },
+  "resourceProfileUnchanged": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+  "originalBuildSeconds": 900,
+  "originalWholeBuildSeconds": 1020,
+  "nativeTests": 0,
+  "testDiscovery": false,
+  "testTargetsRequested": false,
+  "mac1Allocation": 0,
+  "mac2Allocation": 0,
+  "ciDispatched": false,
+  "buildOutcome": "NOT_RUN",
+  "physicalReturn": "NOT_ENTERED",
+  "changes": [
+    "Immutable source/parent/manifest/branch/path bindings",
+    "Expected tests zero; no test-only driver or coordinator test launch",
+    "Original swift build selects configuration debug and product NotebookKit instead of build-tests",
+    "Original build-result executable oracle becomes one real debug libNotebookKit.dylib",
+    "All original resource, Aqua, current-UID, process ownership, deadlines, source, dependency, growth and independent physical closure checks retained"
+  ]
+}

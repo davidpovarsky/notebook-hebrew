@@ -1,0 +1,88 @@
+{
+  "reviewedAtUTC": "2026-12-12T18:00:57.691181+00:00",
+  "status": "SOURCE_CLEAR_FOR_ONE_PUBLIC_STANDARD_EXISTING_BUILD_ONLY_RUN",
+  "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+  "sourceParentSHA": "9ce5592d82d6078b305095f630feb9f75f7dfabb",
+  "sourceBindingSHA256": "4cf4784d6a84bc575f03a97001ade1c5b9a49003c29426ffd9423c0e5673e5f1",
+  "adaptationSHA256": "d0a33b5bd1ff2cc49b266b88ac333969f913d2bc11fa13729f612758e2a2a9b1",
+  "controls": [
+    {
+      "path": ".github/workflows/notebook-qa-destination-build.yml",
+      "sha256": "87f267d57af7f57490b4ae689a7cf14da7631ba55d58d65ec2a9a179ab92a26a",
+      "bytes": 1488
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/ci_support.py",
+      "sha256": "a677a4b52cfd2b32dd10728eeff23b7873cfb48a01f6f29b3e2188716b18ad8d",
+      "bytes": 13631
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/submit_gui_job.py",
+      "sha256": "61add278a8bf86ace1d72133586bedda53dcd9b1944ecc55c5d07931c87a46c2",
+      "bytes": 1265
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/build_only.py",
+      "sha256": "1c5b81f5dbf17f37788919bc16d9a56d772b3504ae279eb8bf26baa29031f5b3",
+      "bytes": 6581
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/coordinator.py",
+      "sha256": "f5089e52cfa73ad71e6f832b83b3171bed9d2cc26c4b108c401e5bad3b80a1a6",
+      "bytes": 20453
+    },
+    {
+      "path": "Tools/Validation/qa-destination-build/manifest.json",
+      "sha256": "2ff21139bf34c6d1885ce4754ce12c2cda40e36300aff0db7521449722e7e9ad",
+      "bytes": 124470
+    }
+  ],
+  "originalDynamicProductConfirmed": true,
+  "preservedOriginalDefinitions": [
+    "ci_support.py:now",
+    "ci_support.py:sha",
+    "ci_support.py:save",
+    "ci_support.py:context",
+    "ci_support.py:checked_output",
+    "ci_support.py:process_rows",
+    "ci_support.py:same_process",
+    "ci_support.py:process_identity",
+    "ci_support.py:group_members",
+    "ci_support.py:qualified_group",
+    "ci_support.py:capacity",
+    "ci_support.py:journal",
+    "ci_support.py:terminate_group",
+    "ci_support.py:run_owned",
+    "ci_support.py:worker_entry",
+    "ci_support.py:verify_dependencies",
+    "ci_support.py:growth",
+    "build_only.py:digest",
+    "build_only.py:free",
+    "build_only.py:verify",
+    "build_only.py:run",
+    "coordinator.py:output",
+    "coordinator.py:run_root",
+    "coordinator.py:ps_rows",
+    "coordinator.py:scopes",
+    "coordinator.py:targets",
+    "coordinator.py:matched",
+    "coordinator.py:absence",
+    "coordinator.py:gui_state",
+    "coordinator.py:stop_owned_groups",
+    "coordinator.py:close_gui",
+    "coordinator.py:prepare",
+    "coordinator.py:allocation",
+    "coordinator.py:launch_phase",
+    "coordinator.py:emit",
+    "coordinator.py:close"
+  ],
+  "sourceFiles": 395,
+  "sourceBytes": 8239176,
+  "fourPinLockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+  "expectedTests": 0,
+  "nativeStatus": "NOT_RUN",
+  "scope": "Original DEBUG NotebookKit product build, no discovery/test invocation; original independent close retained",
+  "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+  "sourceAcceptanceOnly": true,
+  "dispatched": false
+}
