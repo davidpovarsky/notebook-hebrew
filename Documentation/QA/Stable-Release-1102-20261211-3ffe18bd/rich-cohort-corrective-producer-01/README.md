@@ -14,9 +14,10 @@ Only an observed successful corrective attempt can append a previously absent `f
 
 ## Files and reproducibility
 
-- `synthetic_notes_reconciled.py`: separate derivative, SHA-256 `9150d944e6151a1fef55876ca7ed6b347d1737d55557d45019db1a86bfa92ce8`.
+- `synthetic_notes_reconciled.py`: separate derivative, SHA-256 `ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248`.
 - `CORRECTION-PLAN.prepared.json`: actual failure and absence proofs are bound; execution fields are unset.
 - `CORRECTIVE-PRODUCER.diff` and its inverse: exact transformations from and back to original 8d12.
+- `OPERATION-PLAN-PATH.diff` and its inverse: the isolated pre-execution immutable-plan-path correction against the first reviewed derivative.
 - `LITERAL-DELTA.json`: eight ordered replacements, each requiring exactly one occurrence. This permits the execution owner to construct only the new control copy from the pinned original producer without resending or modifying the original input.
 - `SOURCE-PROOF.json`: exact source, receipt, helper and readback checks. Python and native execution are explicitly NOT_RUN.
 
@@ -35,6 +36,8 @@ The future invocation is the original Python command with two additional require
 ```
 
 `cohortRoot` is the existing fixed UUID cohort root. `Q` is its new `create-folder-corrective-control-02` directory. The native script is reused at the verified `folder-reconcile-control-01/native-notes.corrected.applescript` path. The original `inputs/native-notes.applescript` remains 06bb, and the original manifest remains 4e26; neither is overridden.
+
+The current create-folder plan keeps the exact `CORRECTION-PLAN.actual.json` path. Later original operations use a separate immutable filename in the same Q, for example `CORRECTION-PLAN.create-note-F-RICH.actual.json`. The mode and fixture are CLI-enumerated; an asset must be in the pinned manifest, and simultaneous fixture/asset identifiers refuse. The 62 valid original operation identifiers map to distinct leaf paths. The actual create-folder plan is never overwritten for a later command. A later command still needs complete matching operation/deadline fields and its own authority.
 
 At a later authorized dispatch, only `runtimeAdmission`, `rootAuthority` and `operation` are filled in the correction plan. `operation` must exactly match the command's mode, fixture, asset and Python-normalized active deadline. The execution owner supplies a fresh no-prompt permission check in the same no-H Aqua 501 Python chain, then same-PID execs this derivative. It also owns the unchanged resource, producer, protected-state, private-process-group and independent closure controls.
 

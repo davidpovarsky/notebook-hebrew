@@ -156,7 +156,7 @@
  args = parser.parse_args()
  started = datetime.datetime.now(datetime.timezone.utc)
  deadline = datetime.datetime.fromisoformat(args.deadline_utc.replace("Z", "+00:00"))
-@@ -72,6 +200,83 @@
+@@ -72,6 +200,87 @@
  script = fixtures / "native-notes.applescript"
  assert script.is_file() and not script.is_symlink()
  assert digest(script.read_bytes()) == manifest["nativeScriptSHA256"]
@@ -164,7 +164,11 @@
 +# The original manifest remains 4e26 and still authenticates the untouched 06bb input.
 +assert fixtures == COHORT_ROOT / "inputs" and evidence == COHORT_ROOT / ("rich-native-" + scope)
 +assert pathlib.Path(__file__).resolve() == CORRECTION_ROOT / "synthetic_notes_reconciled.py"
-+assert args.correction_plan == CORRECTION_ROOT / "CORRECTION-PLAN.actual.json"
++assert args.fixture is None or args.asset is None, "Only one original operation identifier may name a plan"
++assert args.asset is None or args.asset in assets, "Unknown asset cannot name an operation plan"
++operation_plan_key = args.mode + ("-" + args.fixture if args.fixture is not None else "-" + args.asset if args.asset is not None else "")
++plan_name = "CORRECTION-PLAN.actual.json" if args.mode == "create-folder" else "CORRECTION-PLAN." + operation_plan_key + ".actual.json"
++assert args.correction_plan == CORRECTION_ROOT / plan_name
 +correction_plan_raw = correction_raw(args.correction_plan)
 +assert digest(correction_plan_raw) == args.correction_plan_sha256
 +correction_plan_hash = digest(correction_plan_raw)
@@ -240,7 +244,7 @@
  evidence.mkdir(parents=True, exist_ok=True)
  invocation = uuid.uuid4().hex
  calls = 0
-@@ -80,7 +285,8 @@
+@@ -80,7 +289,8 @@
      "scopeUUID": scope, "atUTC": stamp(), "deadlineUTC": deadline.isoformat(),
      "mode": args.mode, "fixture": args.fixture, "asset": args.asset,
      "accountID": args.account_id, "manifestSHA256": manifest_hash,
@@ -250,7 +254,7 @@
      "producerSHA256": digest(pathlib.Path(__file__).read_bytes()),
      "pid": os.getpid(), "pgid": os.getpgrp(), "maximumNotesWrites": 1})
  
-@@ -219,7 +425,7 @@
+@@ -219,7 +429,7 @@
              value = call("create-folder", args.account_id, name).split("\t")
              assert len(value) == 3 and value[0] and value[1] == args.account_id and value[2] == "0"
              return {"name": name, "folderID": value[0], "accountID": value[1], "noteCountAtCreation": 0}
@@ -259,7 +263,7 @@
      else:
          result = {"native": call("inspect-folder", args.account_id, name).split("\t"), "readOnly": True}
  elif args.mode == "create-note":
-@@ -265,6 +471,7 @@
+@@ -265,6 +475,7 @@
                "attachments": items, "bodyHTML": body, "plaintext": plain,
                "bodySHA256": digest(body.encode("utf-8")), "plaintextSHA256": digest(plain.encode("utf-8")),
                "readOnly": True, "richFidelityAccepted": False}

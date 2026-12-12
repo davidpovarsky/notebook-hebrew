@@ -1,7 +1,6 @@
 {
   "schema": "NotebookRichProducerCorrectionSourceProof.v1",
   "status": "SOURCE_ONLY_NOT_EXECUTED",
-  "coreCommit": "995982a5a8eca1407f666ca87fa3c56067a75990",
   "originalProducer": {
     "repository": "davidpovarsky/notebook-hebrew",
     "commit": "52184057cf59bced8f377ed0740d2681de1fe5a3",
@@ -104,38 +103,38 @@
   "coreFiles": [
     {
       "name": "synthetic_notes_reconciled.py",
-      "gitBlob": "7992fb71344efb8ae6f00551d497450c2a8e1f18",
-      "bytes": 32818,
-      "sha256": "9150d944e6151a1fef55876ca7ed6b347d1737d55557d45019db1a86bfa92ce8",
-      "exact": true
+      "bytes": 33277,
+      "sha256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248"
     },
     {
       "name": "CORRECTION-PLAN.prepared.json",
-      "gitBlob": "4043da3556d6fce09082d83430baa163bd3b6be1",
       "bytes": 17123,
-      "sha256": "b4c3110719e800b0798356b8864b3c697b513491de97e1c4281e8938af235844",
-      "exact": true
+      "sha256": "31147d0f7eb82f70268a1b402e61411487f6e83b6a685cb75655fdd54bd328f8"
     },
     {
       "name": "CORRECTIVE-PRODUCER.diff",
-      "gitBlob": "8120790d385a738ef4acaaf28f5743c8e7aa7faa",
-      "bytes": 21176,
-      "sha256": "1f6aaa5308c6098cbe2e6348bbefe2c99ea70d9d5a22887486d7d54ebd318230",
-      "exact": true
+      "bytes": 21639,
+      "sha256": "278ce7ce998b6998c6cf8f527cd655acba28c7aeffa7f3b1f8e09dfae14a8a52"
     },
     {
       "name": "CORRECTIVE-PRODUCER.inverse.diff",
-      "gitBlob": "4257979803985f13ffaa2067b8458722b7d8898a",
-      "bytes": 21179,
-      "sha256": "66b5fa10db156a57e84e6b94ad7996e66b281649248e2af860166c2244ce5bbe",
-      "exact": true
+      "bytes": 21642,
+      "sha256": "a44f7c3e8628094921b162080b3878fc06c23e9e2493baec0480d6884be6e86b"
     },
     {
       "name": "LITERAL-DELTA.json",
-      "gitBlob": "96e6702f614e06bcd99b42016d9ef4fa89781408",
-      "bytes": 21713,
-      "sha256": "bf98af4791c4cc3a2859fe5919c0674b752dccf54bbd2b3d0b551629ad223057",
-      "exact": true
+      "bytes": 22192,
+      "sha256": "2887bfece33f12079dea6a47c76636f3c3cc7cfc6db6c25110733c82496333c4"
+    },
+    {
+      "name": "OPERATION-PLAN-PATH.diff",
+      "bytes": 1188,
+      "sha256": "189b31bdb5f91d3a3ea6c6c468c92a9c6d41633687226e7982ae2cb8c0a9909d"
+    },
+    {
+      "name": "OPERATION-PLAN-PATH.inverse.diff",
+      "bytes": 1188,
+      "sha256": "ba579a4450e85a894c57bd2ce1833cd612124f624d78abccfd41a31a28e6dc45"
     }
   ],
   "unchangedOriginalFunctions": [
@@ -424,5 +423,76 @@
     "automaticRetry": false,
     "automaticSuccessor": false
   },
-  "interpretation": "The qualified historical absence permits preparation of this fixed append-only correction. It is not fresh write authority. Exact current native zero-folder guarding remains inside the unchanged create-folder native branch."
+  "interpretation": "The qualified historical absence permits preparation of this fixed append-only correction. It is not fresh write authority. Exact current native zero-folder guarding remains inside the unchanged create-folder native branch.",
+  "reviewedBaseCoreCommit": "995982a5a8eca1407f666ca87fa3c56067a75990",
+  "previousPublication": "fb4af32097b0896686b8a4de79dcfce42085a7f1",
+  "reviewedBaseCoreReadback": [
+    {
+      "name": "synthetic_notes_reconciled.py",
+      "gitBlob": "7992fb71344efb8ae6f00551d497450c2a8e1f18",
+      "bytes": 32818,
+      "sha256": "9150d944e6151a1fef55876ca7ed6b347d1737d55557d45019db1a86bfa92ce8",
+      "exact": true
+    },
+    {
+      "name": "CORRECTION-PLAN.prepared.json",
+      "gitBlob": "4043da3556d6fce09082d83430baa163bd3b6be1",
+      "bytes": 17123,
+      "sha256": "b4c3110719e800b0798356b8864b3c697b513491de97e1c4281e8938af235844",
+      "exact": true
+    },
+    {
+      "name": "CORRECTIVE-PRODUCER.diff",
+      "gitBlob": "8120790d385a738ef4acaaf28f5743c8e7aa7faa",
+      "bytes": 21176,
+      "sha256": "1f6aaa5308c6098cbe2e6348bbefe2c99ea70d9d5a22887486d7d54ebd318230",
+      "exact": true
+    },
+    {
+      "name": "CORRECTIVE-PRODUCER.inverse.diff",
+      "gitBlob": "4257979803985f13ffaa2067b8458722b7d8898a",
+      "bytes": 21179,
+      "sha256": "66b5fa10db156a57e84e6b94ad7996e66b281649248e2af860166c2244ce5bbe",
+      "exact": true
+    },
+    {
+      "name": "LITERAL-DELTA.json",
+      "gitBlob": "96e6702f614e06bcd99b42016d9ef4fa89781408",
+      "bytes": 21713,
+      "sha256": "bf98af4791c4cc3a2859fe5919c0674b752dccf54bbd2b3d0b551629ad223057",
+      "exact": true
+    }
+  ],
+  "preExecutionOperationPlanCorrection": {
+    "beforeSHA256": "9150d944e6151a1fef55876ca7ed6b347d1737d55557d45019db1a86bfa92ce8",
+    "afterSHA256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+    "forwardSHA256": "189b31bdb5f91d3a3ea6c6c468c92a9c6d41633687226e7982ae2cb8c0a9909d",
+    "inverseSHA256": "ba579a4450e85a894c57bd2ce1833cd612124f624d78abccfd41a31a28e6dc45",
+    "paths": 62,
+    "unique": true,
+    "forward": "OPERATION-PLAN-PATH.diff",
+    "inverse": "OPERATION-PLAN-PATH.inverse.diff",
+    "change": "Current create-folder plan path unchanged. Future original operations use a distinct fixed-Q mode plus validated fixture-or-asset leaf; both identifiers together refuse. CLI modes/fixtures and manifest asset IDs are fixed. No current grant or future operation is admitted.",
+    "examples": [
+      {
+        "mode": "create-folder",
+        "fixture": null,
+        "asset": null,
+        "leaf": "CORRECTION-PLAN.actual.json"
+      },
+      {
+        "mode": "inspect-folder",
+        "fixture": null,
+        "asset": null,
+        "leaf": "CORRECTION-PLAN.inspect-folder.actual.json"
+      },
+      {
+        "mode": "create-note",
+        "fixture": "F-RICH",
+        "asset": null,
+        "leaf": "CORRECTION-PLAN.create-note-F-RICH.actual.json"
+      }
+    ],
+    "wholeOriginalOperationFilenameInventory": 62
+  }
 }

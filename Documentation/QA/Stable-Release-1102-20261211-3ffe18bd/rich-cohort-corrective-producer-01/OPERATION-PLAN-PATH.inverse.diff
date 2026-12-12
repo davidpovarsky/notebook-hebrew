@@ -1,0 +1,15 @@
+--- synthetic_notes_reconciled.py
++++ synthetic_notes_reconciled.before-plan-path.py
+@@ -204,11 +204,7 @@
+ # The original manifest remains 4e26 and still authenticates the untouched 06bb input.
+ assert fixtures == COHORT_ROOT / "inputs" and evidence == COHORT_ROOT / ("rich-native-" + scope)
+ assert pathlib.Path(__file__).resolve() == CORRECTION_ROOT / "synthetic_notes_reconciled.py"
++assert args.correction_plan == CORRECTION_ROOT / "CORRECTION-PLAN.actual.json"
+-assert args.fixture is None or args.asset is None, "Only one original operation identifier may name a plan"
+-assert args.asset is None or args.asset in assets, "Unknown asset cannot name an operation plan"
+-operation_plan_key = args.mode + ("-" + args.fixture if args.fixture is not None else "-" + args.asset if args.asset is not None else "")
+-plan_name = "CORRECTION-PLAN.actual.json" if args.mode == "create-folder" else "CORRECTION-PLAN." + operation_plan_key + ".actual.json"
+-assert args.correction_plan == CORRECTION_ROOT / plan_name
+ correction_plan_raw = correction_raw(args.correction_plan)
+ assert digest(correction_plan_raw) == args.correction_plan_sha256
+ correction_plan_hash = digest(correction_plan_raw)
