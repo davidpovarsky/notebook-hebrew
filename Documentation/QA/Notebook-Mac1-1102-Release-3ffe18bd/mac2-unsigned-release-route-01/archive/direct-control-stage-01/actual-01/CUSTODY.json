@@ -1,0 +1,210 @@
+{
+  "schema": "NotebookDirectArchiveControlStageCustody.v1",
+  "atUTC": "2026-12-12T16:54:52.295Z",
+  "sourceCommit": "0801ab0daa9b7d989176a79c6da57b292ac01975",
+  "rootAuthority": "ROOT-MAC2-DIRECT-CONTROL-STAGE-0801-3ffe18bd",
+  "principalPublication": "2c6c30689bf2847677d96b0f44d3687d160fbb2f",
+  "actualOutcome": "PASS_ARCHIVE_CONTROL_STAGE",
+  "originalSixPayloadFiles": {
+    "ADMISSION.archive.example.json": {
+      "GCPRelativePath": "../actual-binding-01/ADMISSION.archive.example.json",
+      "bytes": 691,
+      "sha256": "381cee0352300550b7b913ee0cf5973959fb2f3fb91317793f2619947b6c83a9"
+    },
+    "PLAN.archive.actual.json": {
+      "GCPRelativePath": "../actual-binding-01/PLAN.archive.actual.json",
+      "bytes": 10371,
+      "sha256": "0e22846755e093d70cab33a8f075dd98031bc1c6eb5ed2e4cc6d43c5e66b72f7"
+    },
+    "UNSIGNED-ARCHIVE.actual.json": {
+      "GCPRelativePath": "../actual-binding-01/UNSIGNED-ARCHIVE.actual.json",
+      "bytes": 8011,
+      "sha256": "f7a71d481d3c671af5e8737040759f6415e5c13463b0e87911a5f16595408280"
+    },
+    "archive_execution.py": {
+      "GCPRelativePath": "../actual-binding-01/archive_execution.py",
+      "bytes": 22324,
+      "sha256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002"
+    },
+    "archive_launcher.py": {
+      "GCPRelativePath": "../actual-binding-01/archive_launcher.py",
+      "bytes": 1993,
+      "sha256": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04"
+    },
+    "finite_observer.py": {
+      "GCPRelativePath": "../actual-binding-01/finite_observer.py",
+      "bytes": 8311,
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+    }
+  },
+  "originalControlBytes": 51701,
+  "originalPayloadsRetransmittedAfterStage": false,
+  "archiveDispatched": false,
+  "mainCompatibilityReference": "msg-a0ceb703eddd4731ad9379493dc5fb07; actual entry16:26:01 before16:26:31.873541 start limit",
+  "actualFullPeerJoin": {
+    "MainWindowReference": "MainA msg-a0ceb703eddd4731ad9379493dc5fb07; f995 scalar16:21:31.873 and decision064cbcb492c81898e986a9007fef508da5a7fb231ba0671581e5c85cefb1b1cb; entry before16:26:31.873, end before16:28:31.873.",
+    "absoluteDeadlineUTC": "2026-12-12T16:27:58.766+00:00",
+    "at": "2026-12-12T16:25:58.766+00:00",
+    "executionBindingSHA256": "b5afd6be67d6439346b7d499fdd044150819589e1b7c64d1ec206e55d8f79de4",
+    "owner": "/root/apple_notes_sync",
+    "peerAdditionalBudgetBytes": 824180736,
+    "peerAdditionalRAMBytes": 2818572288,
+    "peerJoinReference": "Current MainA a0ceb703 finite interval; Main lock FULL9817 and SDK18 FULL15e9 returned. All seven declared peer scopes retained including ordinary; own stage separately adds268435456RAM/33554432NEW. No P2Mac1 entry. Original live census/floors/locks/source/absence decide.",
+    "peerScopes": [
+      {
+        "owner": "ordinary",
+        "RAMBytes": 536870912,
+        "NEWBytes": 536870912
+      },
+      {
+        "owner": "Main root read-only sizing60s",
+        "RAMBytes": 536870912,
+        "NEWBytes": 4194304
+      },
+      {
+        "owner": "Mini30",
+        "RAMBytes": 134217728,
+        "NEWBytes": 2097152
+      },
+      {
+        "owner": "UI220",
+        "RAMBytes": 805306368,
+        "NEWBytes": 268435456
+      },
+      {
+        "owner": "historical Mini unknown",
+        "RAMBytes": 268435456,
+        "NEWBytes": 4194304
+      },
+      {
+        "owner": "historical SDK unknown",
+        "RAMBytes": 268435456,
+        "NEWBytes": 4194304
+      },
+      {
+        "owner": "Main A scalar until B physical",
+        "RAMBytes": 268435456,
+        "NEWBytes": 4194304
+      }
+    ],
+    "phase": "archive-control-stage",
+    "planSHA256": "0e22846755e093d70cab33a8f075dd98031bc1c6eb5ed2e4cc6d43c5e66b72f7",
+    "rootAdmissionReference": "ROOT-MAC2-DIRECT-CONTROL-STAGE-0801-3ffe18bd",
+    "rootAllocationConfirmed": true,
+    "rootDispatcher": "agent-e6f2288e8ca740e481a2369c4de28709",
+    "schema": "NotebookOriginalArchiveRouteAdmission.v1",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "startByUTC": "2026-12-12T16:26:28.766+00:00",
+    "state": "ADMITTED_ONE_DIRECT_CONTROL_STAGE",
+    "directPhaseIdentity": "archive-control-stage-direct-01",
+    "directProvider": true,
+    "GCPWrites": false,
+    "sourceReviewReference": "0801 immutable; Root and Storage final SOURCE_GO for744de50d/7b294adf/b5afd6be/491a51f4."
+  },
+  "closure": {
+    "providerJobID": "job_a72c8b216202",
+    "providerStatus": "succeeded",
+    "providerExitCode": 0,
+    "providerFinishedAt": "2026-12-12T16:26:04.715106+00:00",
+    "resultSHA256": "b4e1a6ad67e87439e53d54a64e52348747cf45fa77d19459f996ff3f73748fd3",
+    "independentPhysicalSHA256": "d2816fab20cc236d4f328ba5c465ce1a1910b5ca60bd8974a62964d90b7afade",
+    "aggregatePhysicalSHA256": "b14a5f1ed398db48403a18a7c50154a28446caaa04602da6f6ac8f98ffb6b033",
+    "providerSHA256": "b5616c60973ba926b0ad5e1a7b8da028932992c1d69de539b1021e17427e034f",
+    "withinOriginal120Seconds": true,
+    "retainedAllocationBytes": 393216,
+    "retainedBytesNotReclaim": true,
+    "ownMacScopes": 0
+  },
+  "sourceCustody": {
+    "file": "DIRECT-SUPERVISOR.dispatched.py",
+    "sha256": "306486a627b15f46e6ace6ca277b8d6239a37ae98fd929d2dc3b218004fa0f5a",
+    "bytes": 133386,
+    "provenance": "Exact original bound source supplied in the one provider command; no claim of a separate complete native source-file reread.",
+    "completeIndependentNativeSourceReadback": false,
+    "actualAdmissionStructurallyMatchesBinder": true,
+    "actualPlanSemanticallyMatchesImmutableReviewedPlan": true,
+    "actualExecutionBindingByteExact": true
+  },
+  "acceptance": {
+    "stageOnly": true,
+    "archive": false,
+    "build": false,
+    "sign": false,
+    "export": false,
+    "Notes": false,
+    "appOrSimulator": false,
+    "automaticSuccessor": false,
+    "automaticRetry": false,
+    "originalGCP722aGrantConsumed": false
+  },
+  "files": {
+    "control/ADMISSION.actual.json": {
+      "bytes": 2330,
+      "sha256": "60bbfa9f83809e6b6887b079073eef3e9c1da2a13dcd89b279a874c8b7b9e25b"
+    },
+    "control/EXECUTION-BINDING.direct.json": {
+      "bytes": 15672,
+      "sha256": "b5afd6be67d6439346b7d499fdd044150819589e1b7c64d1ec206e55d8f79de4"
+    },
+    "control/PHYSICAL-PROCESS.json": {
+      "bytes": 176,
+      "sha256": "26bc1a27399e6e3f3f13a8c5fb3bac74384851134ecd07b599fdc3c992c67886"
+    },
+    "control/PHYSICAL-STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control/PHYSICAL-STDOUT.log": {
+      "bytes": 11906,
+      "sha256": "e16374c22a2c7a272ac75772e63aba5112f2900363e5bb7bef43daeb0ff999d8"
+    },
+    "control/PLAN.direct.json": {
+      "bytes": 3922,
+      "sha256": "8cc368fa802023c23c18428d1581614bd4aa5c11b853b808cbb7954d336dcf36"
+    },
+    "control/PROVIDER-ENTRY.json": {
+      "bytes": 349,
+      "sha256": "3367bc288daddfe4eebe5de8b4279af3486a4bb36d88d60f5076ea7135eec940"
+    },
+    "control/STAGE-PROCESS.json": {
+      "bytes": 195,
+      "sha256": "f3f4911e3ef8e30720708a6dd847c7a48115390a3c3f25348b9d4cd7ed5a4724"
+    },
+    "control/STDERR.log": {
+      "bytes": 470,
+      "sha256": "e214cffc4d33cca09dfdcaa1a86048111c6d2a86727523852bf0bdfafd181b27"
+    },
+    "control/STDOUT.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control/TRANSPORT-RESULT.json": {
+      "bytes": 1006,
+      "sha256": "d085631cc12d495d9c4f6736b88cc2612deefe562c341da7790ecb603799768f"
+    },
+    "DIRECT-SUPERVISOR.dispatched.py": {
+      "bytes": 133386,
+      "sha256": "306486a627b15f46e6ace6ca277b8d6239a37ae98fd929d2dc3b218004fa0f5a"
+    },
+    "FRESH-ADMISSION.json": {
+      "bytes": 955,
+      "sha256": "90ac016b6722f1096e13feee22860509be548ba800116badc63cce8797c7e7df"
+    },
+    "PHYSICAL-CLOSURE.json": {
+      "bytes": 1648,
+      "sha256": "b14a5f1ed398db48403a18a7c50154a28446caaa04602da6f6ac8f98ffb6b033"
+    },
+    "PHYSICAL-CLOSURE.mac-raw.json": {
+      "bytes": 5077,
+      "sha256": "d2816fab20cc236d4f328ba5c465ce1a1910b5ca60bd8974a62964d90b7afade"
+    },
+    "PROVIDER-TERMINAL.json": {
+      "bytes": 1441,
+      "sha256": "b5616c60973ba926b0ad5e1a7b8da028932992c1d69de539b1021e17427e034f"
+    },
+    "RESULT.mac-raw.json": {
+      "bytes": 3365,
+      "sha256": "b4e1a6ad67e87439e53d54a64e52348747cf45fa77d19459f996ff3f73748fd3"
+    }
+  }
+}
