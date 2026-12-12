@@ -1,0 +1,101 @@
+--- snapshot_f_rich_entry.py
++++ c8bd/create_f_rich_entry.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""NEW read-only F-RICH snapshot binding: fresh permission, then unchanged three-read producer branch."""
++"""NEW one-operation F-RICH binding: fresh permission, then unchanged producer create-note in the completed folder."""
+ import argparse,datetime,hashlib,json,os,pathlib,socket,subprocess,sys,time,uuid
+ JXA_SHA256='fbe496070cc7f0020c95e5d1e971bf170240ff96daa013763fc4409dcf0ef648'
+ def stamp():
+@@ -29,25 +29,25 @@
+ assert os.getuid()==os.geteuid()==501 and os.stat("/dev/console").st_uid==501
+ started=datetime.datetime.now(datetime.timezone.utc)
+ deadline=datetime.datetime.fromisoformat(args.deadline_utc)
+-assert deadline.tzinfo is not None and 98<(deadline-started).total_seconds()<=120
++assert deadline.tzinfo is not None and 34<(deadline-started).total_seconds()<=120
+ stop=time.monotonic()+(deadline-started).total_seconds()
+ def left():return stop-time.monotonic()
+ raw_ad=args.admission.read_bytes();assert digest(raw_ad)==args.admission_sha256
+ ad=json.loads(raw_ad)
+ root=pathlib.Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c")
+-Q=root/"snapshot-f-rich-control-01";J=root/"rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c"
+-assert pathlib.Path(__file__).resolve()==Q/"snapshot_f_rich_entry.py"
++Q=root/"create-note-f-rich-control-01";J=root/"rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c"
++assert pathlib.Path(__file__).resolve()==Q/"create_f_rich_entry.py"
+ assert args.admission==Q/"ADMISSION.actual.json"
+ plan=json.loads((Q/"PLAN.actual.json").read_bytes())
+ assert digest(json.dumps(plan,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode())==ad["planCanonicalSHA256"]
+ assert ad["rootAllocationConfirmed"] is True and ad["owner"]=="/root/apple_notes_sync"
+-assert ad["phase"]=="rich-notes-snapshot-f-rich" and ad["rootAdmissionReference"]
+-assert ad["mode"]=="snapshot-one" and ad["fixtureID"]=="F-RICH" and ad["automaticSuccessor"] is False and ad["automaticRetry"] is False
+-assert ad["nativePermissionCallAttemptsMax"]==1 and ad["nativeCallsMax"]==3 and ad["notesWritesMax"]==0 and ad["combinedNativeCallsMax"]==4
++assert ad["phase"]=="rich-notes-create-note-f-rich" and ad["rootAdmissionReference"]
++assert ad["mode"]=="create-note" and ad["fixtureID"]=="F-RICH" and ad["automaticSuccessor"] is False and ad["automaticRetry"] is False
++assert ad["nativePermissionCallAttemptsMax"]==1 and ad["nativeCallsMax"]==3 and ad["notesWritesMax"]==1
+ assert ad["canonicalJournal"]==str(J)==plan["canonicalJournal"]
+ assert ad["explicitAccountID"]==plan["explicitAccountID"] and ad["accountResultSHA256"]==plan["accountReceipts"]["result"]["sha256"]
+ assert ad["expectedTarget"]==plan["expectedTarget"]
+-assert args.fixtures==root/"inputs" and args.evidence==root/"snapshot-f-rich-01"/"caller"
++assert args.fixtures==root/"inputs" and args.evidence==root/"create-note-f-rich-01"/"caller"
+ assert all(not p.is_symlink() for p in (args.fixtures,*args.fixtures.parents))
+ expected=plan["producerInputHashes"]
+ before={}
+@@ -55,9 +55,8 @@
+     p=args.fixtures/name;assert not p.is_symlink();before[name]=digest(p.read_bytes());assert before[name]==expected_hash
+ producer=pathlib.Path(plan["correctiveProducerPath"]);corrected=pathlib.Path(plan["correctedNativePath"]);cp=pathlib.Path(plan["correctionPlanActualPath"])
+ assert producer==root/"create-folder-corrective-control-02"/"synthetic_notes_reconciled.py"
+-assert cp==producer.parent/"CORRECTION-PLAN.snapshot-one-F-RICH.actual.json"
++assert cp==producer.parent/"CORRECTION-PLAN.create-note-F-RICH.actual.json"
+ assert ad["folderCreationResultSHA256"]==plan["folderCreationReceipts"]["result"]["sha256"] and ad["folderID"]==plan["folderID"]
+-assert ad["noteCreationResultSHA256"]==plan["noteCreationReceipts"]["result"]["sha256"] and ad["noteID"]==plan["noteID"]
+ assert all(not q.is_symlink() for p in (producer,corrected,cp) for q in (p,*p.parents))
+ assert digest(producer.read_bytes())==plan["correctiveProducerSHA256"] and digest(corrected.read_bytes())==plan["correctedNativeSHA256"]
+ assert digest(cp.read_bytes())==ad["correctionPlanSHA256"]
+@@ -68,15 +67,15 @@
+ args.evidence.mkdir(mode=0o755)
+ nonce=uuid.uuid4().hex
+ cmd=["/usr/bin/osascript","-l","JavaScript",str(script),nonce,str(os.getpid())]
+-entry={"schema":"NotebookFRichSnapshotEntry.v1","atUTC":stamp(),"deadlineUTC":deadline.isoformat(),"pid":os.getpid(),"pgid":os.getpgrp(),"uid":os.getuid(),"euid":os.geteuid(),"pythonInvocationPath":"/usr/bin/python3","pythonResolvedExecutable":sys.executable,"osascriptPath":"/usr/bin/osascript","osascriptSHA256":digest(pathlib.Path("/usr/bin/osascript").read_bytes()),"nonce":nonce,"argv":cmd,"producerInputs":before,"jxaSHA256":JXA_SHA256,"admissionSHA256":args.admission_sha256,"canonicalJournal":str(J),"explicitAccountID":plan["explicitAccountID"],"expectedTarget":plan["expectedTarget"],"maximumNativeCalls":3,"maximumNotesWrites":0,"maximumCombinedNativeCalls":4,"originalNativeChildPIDRecorded":False,"originalNativeChildInheritsPG":True}
++entry={"schema":"NotebookFRichNoteEntry.v1","atUTC":stamp(),"deadlineUTC":deadline.isoformat(),"pid":os.getpid(),"pgid":os.getpgrp(),"uid":os.getuid(),"euid":os.geteuid(),"pythonInvocationPath":"/usr/bin/python3","pythonResolvedExecutable":sys.executable,"osascriptPath":"/usr/bin/osascript","osascriptSHA256":digest(pathlib.Path("/usr/bin/osascript").read_bytes()),"nonce":nonce,"argv":cmd,"producerInputs":before,"jxaSHA256":JXA_SHA256,"admissionSHA256":args.admission_sha256,"canonicalJournal":str(J),"explicitAccountID":plan["explicitAccountID"],"expectedTarget":plan["expectedTarget"],"maximumNativeCalls":3,"maximumNotesWrites":1,"originalNativeChildPIDRecorded":False,"originalNativeChildInheritsPG":True}
+ record(args.evidence/"ENTRY.json",entry)
+ p=None
+-out={"schema":"NotebookFRichSnapshotPermissionResult.v1","outcome":"REFUSED_BEFORE_PRODUCER","permissionGrantedAtCheck":False,"atUTC":stamp(),"pid":os.getpid(),"pgid":os.getpgrp(),"nativeChild":None,"nativeResult":None,"notesEvents":0,"notesWrites":0,"producerInvoked":False,"automaticSuccessor":False,"retry":False,"nonce":nonce}
++out={"schema":"NotebookFRichNotePermissionResult.v1","outcome":"REFUSED_BEFORE_PRODUCER","permissionGrantedAtCheck":False,"atUTC":stamp(),"pid":os.getpid(),"pgid":os.getpgrp(),"nativeChild":None,"nativeResult":None,"notesEvents":0,"notesWrites":0,"producerInvoked":False,"automaticSuccessor":False,"retry":False,"nonce":nonce}
+ try:
+-    assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(plan["priorJournalFiles"]),"Canonical journal membership changed; no snapshot replay"
++    assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(plan["priorJournalFiles"]),"Canonical journal membership changed; no note retry"
+     for name,want in plan["priorJournalFiles"].items():
+         raw=(J/name).read_bytes();assert not (J/name).is_symlink() and len(raw)==want["bytes"] and digest(raw)==want["sha256"]
+-    assert all(not os.path.lexists(J/name) for name in plan["operationAbsentNames"]),"Snapshot evidence already exists; no replay"
++    assert all(not os.path.lexists(J/name) for name in plan["operationAbsentNames"]),"F-RICH note intent/result/error already exists; no retry"
+     if os.path.lexists(J):assert J.is_dir() and not J.is_symlink() and J.stat().st_uid==501 and J.stat().st_gid==20
+     record(args.evidence/"PERMISSION-CALL-INTENT.json",{"atUTC":stamp(),"argv":cmd,"notesWrite":False,"askUserIfNeeded":False})
+     assert left()>=34
+@@ -119,18 +118,18 @@
+ if out["permissionGrantedAtCheck"] is not True:
+     print(json.dumps(out,ensure_ascii=False),flush=True)
+     sys.exit(0)
+-# The permission is time-local. The unchanged snapshot branch still requires
+-# 98 seconds before its three scoped reads; no deadline is reset or extended.
+-assert left()>=98
+-assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(plan["priorJournalFiles"]),"Canonical journal membership changed; no snapshot replay"
++# The permission is time-local. The unchanged producer consumes the completed
++# folder receipt, checks zero exact-title notes, and retains34/32-second guards.
++assert left()>=34
++assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(plan["priorJournalFiles"]),"Canonical journal membership changed; no note retry"
+ for name,want in plan["priorJournalFiles"].items():
+     raw=(J/name).read_bytes();assert not (J/name).is_symlink() and len(raw)==want["bytes"] and digest(raw)==want["sha256"]
+-assert all(not os.path.lexists(J/name) for name in plan["operationAbsentNames"]),"Snapshot evidence already exists; no replay"
+-argv=["/usr/bin/python3",str(producer),"snapshot-one","--fixture","F-RICH","--fixtures",str(args.fixtures),"--evidence",str(J),"--account-id",plan["explicitAccountID"],"--deadline-utc",deadline.isoformat(),"--correction-plan",str(cp),"--correction-plan-sha256",ad["correctionPlanSHA256"]]
+-record(args.evidence/"PRODUCER-EXEC-INTENT.json",{"schema":"NotebookFRichSnapshotExecIntent.v1","atUTC":stamp(),"pid":os.getpid(),"pgid":os.getpgrp(),"argv":argv,"canonicalJournal":str(J),"accountResultSHA256":plan["accountReceipts"]["result"]["sha256"],"explicitAccountID":plan["explicitAccountID"],"producerSHA256":plan["correctiveProducerSHA256"],"nativeSHA256":plan["correctedNativeSHA256"],"originalProducerSHA256":before["synthetic_notes.py"],"originalNativeSHA256":before["native-notes.applescript"],"correctionPlanSHA256":ad["correctionPlanSHA256"],"reconciliationResultSHA256":plan["reconciliationReceipts"]["result"]["sha256"],"operationKey":"snapshot-F-RICH","fixtureID":"F-RICH","folderCreationResultSHA256":plan["folderCreationReceipts"]["result"]["sha256"],"noteCreationResultSHA256":plan["noteCreationReceipts"]["result"]["sha256"],"folderID":plan["folderID"],"noteID":plan["noteID"],"minimumProducerReadReserveSeconds":98,"manifestSHA256":before["FIXTURE-MANIFEST.json"],"maximumNativeCalls":3,"maximumNotesWrites":0,"maximumCombinedNativeCalls":4,"unknownOutcomePolicy":"READ_INCOMPLETE_NO_AUTOMATIC_RETRY","nativeChildPIDRecorded":False,"nativeChildInheritsPG":True})
+-assert left()>=98
++assert all(not os.path.lexists(J/name) for name in plan["operationAbsentNames"]),"F-RICH note intent/result/error already exists; no retry"
++argv=["/usr/bin/python3",str(producer),"create-note","--fixture","F-RICH","--fixtures",str(args.fixtures),"--evidence",str(J),"--account-id",plan["explicitAccountID"],"--deadline-utc",deadline.isoformat(),"--correction-plan",str(cp),"--correction-plan-sha256",ad["correctionPlanSHA256"]]
++record(args.evidence/"PRODUCER-EXEC-INTENT.json",{"schema":"NotebookFRichNoteExecIntent.v1","atUTC":stamp(),"pid":os.getpid(),"pgid":os.getpgrp(),"argv":argv,"canonicalJournal":str(J),"accountResultSHA256":plan["accountReceipts"]["result"]["sha256"],"explicitAccountID":plan["explicitAccountID"],"producerSHA256":plan["correctiveProducerSHA256"],"nativeSHA256":plan["correctedNativeSHA256"],"originalProducerSHA256":before["synthetic_notes.py"],"originalNativeSHA256":before["native-notes.applescript"],"correctionPlanSHA256":ad["correctionPlanSHA256"],"reconciliationResultSHA256":plan["reconciliationReceipts"]["result"]["sha256"],"operationKey":"note-F-RICH","fixtureID":"F-RICH","folderCreationResultSHA256":plan["folderCreationReceipts"]["result"]["sha256"],"folderID":plan["folderID"],"manifestSHA256":before["FIXTURE-MANIFEST.json"],"maximumNativeCalls":3,"maximumNotesWrites":1,"unknownOutcomePolicy":"UNCERTAIN_DO_NOT_RETRY_WRITE","nativeChildPIDRecorded":False,"nativeChildInheritsPG":True})
++assert left()>=34
+ try:
+     os.execv("/usr/bin/python3",argv)
+ except BaseException as error:
+-    record(args.evidence/"PRODUCER-EXEC-ERROR.json",{"atUTC":stamp(),"error":type(error).__name__+": "+str(error)[:2000],"producerExecReturned":True,"unknownOutcomePolicy":"READ_INCOMPLETE_NO_AUTOMATIC_RETRY"})
++    record(args.evidence/"PRODUCER-EXEC-ERROR.json",{"atUTC":stamp(),"error":type(error).__name__+": "+str(error)[:2000],"producerExecReturned":True,"unknownOutcomePolicy":"UNCERTAIN_DO_NOT_RETRY_WRITE"})
+     raise

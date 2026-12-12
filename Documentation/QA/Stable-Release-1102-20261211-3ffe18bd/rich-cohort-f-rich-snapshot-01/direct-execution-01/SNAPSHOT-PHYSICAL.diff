@@ -1,0 +1,172 @@
+--- c8bd/CREATE-F-RICH-PHYSICAL.template.py
++++ SNAPSHOT-F-RICH-PHYSICAL.template.py
+@@ -1,7 +1,7 @@
+-"""NEW F-RICH receipt binding; complete parent journal retained, same independent two-observation closure."""
++"""NEW original F-RICH snapshot receipt binding; complete parent journal and same independent closure retained."""
+ import base64,datetime,fcntl,hashlib,json,os,pathlib,re,socket,stat,subprocess,time
+ REQUEST=ROOT_FILL_PHYSICAL_REQUEST
+-PLAN=ROOT_FILL_F_RICH_PLAN
++PLAN=ROOT_FILL_F_RICH_SNAPSHOT_PLAN
+ P=pathlib.Path
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ h=lambda b:hashlib.sha256(b).hexdigest()
+@@ -18,18 +18,18 @@
+         return b
+     finally:os.close(fd)
+ assert os.getuid()==0 and socket.gethostname()==PLAN["hostname"]
+-assert REQUEST["mode"]=="create-note" and REQUEST["fixtureID"]=="F-RICH" and REQUEST["entryTerminalObserved"] is True
++assert REQUEST["mode"]=="snapshot-one" and REQUEST["fixtureID"]=="F-RICH" and REQUEST["entryTerminalObserved"] is True
+ Q=P(PLAN["controlRoot"]);E=P(PLAN["evidenceRoot"]);C=E/"caller";J=P(PLAN["canonicalJournal"])
+ adraw=read_raw(Q/"ADMISSION.actual.json",32768);assert h(adraw)==REQUEST["admissionSHA256"]
+ ad=json.loads(adraw)
+-assert ad["rootAllocationConfirmed"] is True and ad["phase"]=="rich-notes-create-note-f-rich"
++assert ad["rootAllocationConfirmed"] is True and ad["phase"]=="rich-notes-snapshot-f-rich"
+ assert ad["explicitAccountID"]==PLAN["explicitAccountID"] and ad["canonicalJournal"]==str(J)
+-assert ad["expectedTarget"]==PLAN["expectedTarget"] and ad["notesWritesMax"]==1 and ad["nativeCallsMax"]==3
++assert ad["expectedTarget"]==PLAN["expectedTarget"] and ad["notesWritesMax"]==0 and ad["combinedNativeCallsMax"]==4 and ad["nativeCallsMax"]==3
+ pids={REQUEST["entryPID"]};pgs={REQUEST["entryPGID"]}
+ assert all(type(v) is int and v>1 for v in pids|pgs)
+ raws={};custody=[];errors=[];entry=None;permission=None;exec_intent=None;invocation=None
+ ownership=False;permitted=False;accepted=False;original_result=None;producer_calls=None;write_attempts=None
+-disposition="UNCERTAIN_DO_NOT_RETRY_WRITE"
++disposition="READ_INCOMPLETE_NO_AUTOMATIC_RETRY"
+ def capture(tag,path,limit=65536):
+     assert re.fullmatch("[A-Za-z0-9_.-]+",tag) and tag not in raws
+     b=read_raw(path,limit)
+@@ -41,7 +41,7 @@
+ try:
+     if os.path.lexists(C/"ENTRY.json"):
+         entry=capture("ENTRY.json",C/"ENTRY.json")
+-        assert entry["schema"]=="NotebookFRichNoteEntry.v1" and entry["admissionSHA256"]==REQUEST["admissionSHA256"]
++        assert entry["schema"]=="NotebookFRichSnapshotEntry.v1" and entry["admissionSHA256"]==REQUEST["admissionSHA256"]
+         assert entry["uid"]==entry["euid"]==501 and entry["pgid"]==REQUEST["entryPGID"]
+         assert type(entry["pid"]) is int and entry["pid"]>1
+         pids.add(entry["pid"]);ownership=True
+@@ -66,7 +66,7 @@
+         assert cr["pid"] in pids and cr["pgid"]==entry["pgid"]
+     if os.path.lexists(C/"PERMISSION-RESULT.json"):
+         permission=capture("PERMISSION-RESULT.json",C/"PERMISSION-RESULT.json")
+-        assert permission["schema"]=="NotebookFRichNotePermissionResult.v1" and permission["pid"]==entry["pid"] and permission["pgid"]==entry["pgid"] and permission["nonce"]==entry["nonce"]
++        assert permission["schema"]=="NotebookFRichSnapshotPermissionResult.v1" and permission["pid"]==entry["pid"] and permission["pgid"]==entry["pgid"] and permission["nonce"]==entry["nonce"]
+         assert permission["notesEvents"]==permission["notesWrites"]==0 and permission["producerInvoked"] is False and permission["producerInputsUnchanged"] is True
+         native=permission["nativeResult"]
+         if native is not None:
+@@ -89,16 +89,16 @@
+     new=sorted(set(names)-set(before["files"]))
+     if os.path.lexists(C/"PRODUCER-EXEC-INTENT.json"):
+         exec_intent=capture("PRODUCER-EXEC-INTENT.json",C/"PRODUCER-EXEC-INTENT.json",16384)
+-        expected_argv=["/usr/bin/python3",PLAN["correctiveProducerPath"],"create-note","--fixture","F-RICH","--fixtures",PLAN["inputRoot"],"--evidence",str(J),"--account-id",PLAN["explicitAccountID"],"--deadline-utc",entry["deadlineUTC"],"--correction-plan",PLAN["correctionPlanActualPath"],"--correction-plan-sha256",ad["correctionPlanSHA256"]]
++        expected_argv=["/usr/bin/python3",PLAN["correctiveProducerPath"],"snapshot-one","--fixture","F-RICH","--fixtures",PLAN["inputRoot"],"--evidence",str(J),"--account-id",PLAN["explicitAccountID"],"--deadline-utc",entry["deadlineUTC"],"--correction-plan",PLAN["correctionPlanActualPath"],"--correction-plan-sha256",ad["correctionPlanSHA256"]]
+         assert exec_intent["argv"]==expected_argv and exec_intent["pid"]==entry["pid"] and exec_intent["pgid"]==entry["pgid"]
+         assert exec_intent["accountResultSHA256"]==PLAN["accountReceipts"]["result"]["sha256"] and exec_intent["explicitAccountID"]==PLAN["explicitAccountID"] and exec_intent["canonicalJournal"]==str(J)
+         assert exec_intent["producerSHA256"]==PLAN["correctiveProducerSHA256"] and exec_intent["nativeSHA256"]==PLAN["correctedNativeSHA256"] and exec_intent["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"]
+         assert exec_intent["originalProducerSHA256"]==PLAN["producerInputHashes"]["synthetic_notes.py"] and exec_intent["originalNativeSHA256"]==PLAN["producerInputHashes"]["native-notes.applescript"]
+-        assert exec_intent["schema"]=="NotebookFRichNoteExecIntent.v1" and exec_intent["operationKey"]=="note-F-RICH" and exec_intent["fixtureID"]=="F-RICH" and exec_intent["folderCreationResultSHA256"]==PLAN["folderCreationReceipts"]["result"]["sha256"] and exec_intent["folderID"]==PLAN["folderID"] and exec_intent["reconciliationResultSHA256"]==PLAN["reconciliationReceipts"]["result"]["sha256"]
++        assert exec_intent["schema"]=="NotebookFRichSnapshotExecIntent.v1" and exec_intent["operationKey"]=="snapshot-F-RICH" and exec_intent["fixtureID"]=="F-RICH" and exec_intent["folderCreationResultSHA256"]==PLAN["folderCreationReceipts"]["result"]["sha256"] and exec_intent["folderID"]==PLAN["folderID"] and exec_intent["noteID"]==PLAN["noteID"] and exec_intent["noteCreationResultSHA256"]==PLAN["noteCreationReceipts"]["result"]["sha256"] and exec_intent["minimumProducerReadReserveSeconds"]==98 and exec_intent["maximumNotesWrites"]==0 and exec_intent["maximumCombinedNativeCalls"]==4 and exec_intent["reconciliationResultSHA256"]==PLAN["reconciliationReceipts"]["result"]["sha256"]
+         assert exec_intent["correctionPlanSHA256"]==ad["correctionPlanSHA256"]
+         cpraw=read_raw(PLAN["correctionPlanActualPath"],65536);assert h(cpraw)==ad["correctionPlanSHA256"]
+         cp=json.loads(cpraw);expected_cp=json.loads(read_raw(Q/"CORRECTION-PLAN.prepared.json",65536))
+-        expected_cp.update(runtimeAdmission=True,rootAuthority=ad["rootAdmissionReference"],operation={"mode":"create-note","fixture":"F-RICH","asset":None,"deadlineUTC":entry["deadlineUTC"]})
++        expected_cp.update(runtimeAdmission=True,rootAuthority=ad["rootAdmissionReference"],operation={"mode":"snapshot-one","fixture":"F-RICH","asset":None,"deadlineUTC":entry["deadlineUTC"]})
+         assert cp==expected_cp
+         lineage={"originalProducerSHA256":PLAN["producerInputHashes"]["synthetic_notes.py"],"correctiveProducerSHA256":PLAN["correctiveProducerSHA256"],"originalManifestSHA256":PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"],"originalNativeSHA256":PLAN["producerInputHashes"]["native-notes.applescript"],"actualNativeSHA256":PLAN["correctedNativeSHA256"],"failureResultSHA256":PLAN["priorWriteReceipts"]["result"]["sha256"],"absenceResultSHA256":PLAN["reconciliationReceipts"]["result"]["sha256"]}
+         assert exec_intent["nativeChildPIDRecorded"] is False and exec_intent["nativeChildInheritsPG"] is True and permitted
+@@ -108,42 +108,47 @@
+         if invokes:
+             invocation=invokes[0][7:-5]
+             iv=capture(invokes[0],J/invokes[0],16384)
+-            assert iv["scopeUUID"]==PLAN["scopeUUID"] and iv["mode"]=="create-note" and iv["fixture"]=="F-RICH" and iv["asset"] is None
++            assert iv["scopeUUID"]==PLAN["scopeUUID"] and iv["mode"]=="snapshot-one" and iv["fixture"]=="F-RICH" and iv["asset"] is None
+             assert iv["accountID"]==PLAN["explicitAccountID"] and iv["deadlineUTC"]==entry["deadlineUTC"] and iv["pid"]==entry["pid"] and iv["pgid"]==entry["pgid"] and iv["maximumNotesWrites"]==1
+             assert iv["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"] and iv["nativeScriptSHA256"]==PLAN["correctedNativeSHA256"] and iv["producerSHA256"]==PLAN["correctiveProducerSHA256"]
+             assert iv["originalNativeScriptSHA256"]==PLAN["producerInputHashes"]["native-notes.applescript"] and iv["sourceCorrection"]==lineage
+-            key="note-F-RICH"
+-            allowed={invokes[0],key+"-INTENT.json",key+"-RESULT.json",key+"-ERROR.json","CALL-"+invocation+"-01-INTENT.json","CALL-"+invocation+"-01-RESULT.json","INVOCATION-"+invocation+"-RESULT.json"}
++            modes=["inspect-attachments","body","plaintext"]
++            allowed={invokes[0],"INVOCATION-"+invocation+"-RESULT.json"}
++            for index in range(1,4):
++                allowed.update({"CALL-"+invocation+"-%02d-INTENT.json"%index,"CALL-"+invocation+"-%02d-RESULT.json"%index})
+             assert set(new)<=allowed,"Unknown canonical journal file"
+             journal={}
+             for name in new:
+                 if name!=invokes[0]:journal[name]=capture(name,J/name)
+-            fi=journal.get(key+"-INTENT.json")
+-            if fi is not None:
+-                assert fi["scopeUUID"]==PLAN["scopeUUID"] and fi["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"] and fi["operation"]==key and fi["status"]=="DISPATCHING"
+-                assert fi["details"]=={"fixtureID":"F-RICH","input":PLAN["noteFixture"],"folder":PLAN["parentFolderValue"]}
+-            ci=journal.get("CALL-"+invocation+"-01-INTENT.json");cr=journal.get("CALL-"+invocation+"-01-RESULT.json")
+-            if ci is not None:
+-                assert fi is not None and ci["scopeUUID"]==PLAN["scopeUUID"] and ci["mode"]=="create-note" and ci["write"] is True and ci["remainingSeconds"]>=32
+-                assert ci["argv"]==["/usr/bin/osascript",PLAN["correctedNativePath"],"create-note",PLAN["explicitAccountID"],PLAN["folderName"],PLAN["folderID"],PLAN["noteFixture"]["title"],str(P(PLAN["inputRoot"])/PLAN["noteFixture"]["inputPath"])]
+-            if cr is not None:assert ci is not None and cr["scopeUUID"]==PLAN["scopeUUID"] and cr["mode"]=="create-note"
+-            er=journal.get(key+"-ERROR.json")
+-            if er is not None:
+-                assert er["scopeUUID"]==PLAN["scopeUUID"] and er["operation"]==key and er["nativeWriteDispatchAttempts"] in (0,1)
+-                assert er["status"]==("UNCERTAIN_DO_NOT_RETRY_WRITE" if er["nativeWriteDispatchAttempts"] else "REFUSED_BEFORE_NATIVE_WRITE")
+-                write_attempts=er["nativeWriteDispatchAttempts"];disposition=er["status"]
+-            final=journal.get("INVOCATION-"+invocation+"-RESULT.json");note=journal.get(key+"-RESULT.json")
+-            if final is not None and note is not None:
+-                assert er is None and ci is not None and cr is not None and cr["exit"]==0 and fi is not None
+-                assert note["scopeUUID"]==PLAN["scopeUUID"] and note["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"] and note["operation"]==key and note["status"]=="OBSERVED_SUCCESS"
+-                value=note["value"]
+-                assert value["fixtureID"]=="F-RICH" and value["title"]==PLAN["noteFixture"]["title"] and value["accountID"]==PLAN["explicitAccountID"] and value["folderID"]==PLAN["folderID"] and value["attachmentCountAtCreation"]==0 and isinstance(value["noteID"],str) and value["noteID"]
+-                assert cr["stdout"].strip().split("\t")==[value["noteID"],PLAN["noteFixture"]["title"],"0"]
+-                assert final["scopeUUID"]==PLAN["scopeUUID"] and final["mode"]=="create-note" and final["nativeCalls"]==final["nativeWriteDispatchAttempts"]==1 and final["result"]==value
++            observed=[];producer_calls=0;write_attempts=0
++            for index,mode in enumerate(modes,1):
++                stem="CALL-"+invocation+"-%02d"%index
++                ci=journal.get(stem+"-INTENT.json");cr=journal.get(stem+"-RESULT.json")
++                if ci is not None:
++                    assert producer_calls==index-1 and (index==1 or observed[-1] is not None and observed[-1]["exit"]==0),"Read calls are not sequential"
++                    assert ci["scopeUUID"]==PLAN["scopeUUID"] and ci["mode"]==mode and ci["write"] is False and 0<ci["remainingSeconds"]<=120
++                    assert ci["argv"]==["/usr/bin/osascript",PLAN["correctedNativePath"],mode,PLAN["explicitAccountID"],PLAN["folderName"],PLAN["folderID"],PLAN["noteFixture"]["title"],PLAN["noteID"]]
++                    producer_calls+=1
++                if cr is not None:
++                    assert ci is not None and cr["scopeUUID"]==PLAN["scopeUUID"] and cr["mode"]==mode
++                observed.append(cr)
++            final=journal.get("INVOCATION-"+invocation+"-RESULT.json")
++            if final is not None:
++                assert producer_calls==3 and all(c is not None and c["exit"]==0 for c in observed)
++                assert final["scopeUUID"]==PLAN["scopeUUID"] and final["mode"]=="snapshot-one" and final["nativeCalls"]==3 and final["nativeWriteDispatchAttempts"]==0
++                value=final["result"]
++                assert value["fixtureID"]=="F-RICH" and value["nativeNoteID"]==PLAN["noteID"] and value["title"]==PLAN["noteFixture"]["title"] and value["readOnly"] is True and value["richFidelityAccepted"] is False
++                inventory=observed[0]["stdout"].rstrip("\n").splitlines()
++                assert inventory and inventory[0].split("\t")[:2]==[PLAN["noteID"],PLAN["noteFixture"]["title"]]
++                items=[line.split("\t") for line in inventory[1:]]
++                assert all(len(x)==2 for x in items) and len(items)==int(inventory[0].split("\t")[2])==len({x[0] for x in items})
++                assert value["attachments"]==items
++                assert value["bodyHTML"]==observed[1]["stdout"].rstrip("\n") and value["plaintext"]==observed[2]["stdout"].rstrip("\n")
++                assert value["bodySHA256"]==h(value["bodyHTML"].encode("utf-8")) and value["plaintextSHA256"]==h(value["plaintext"].encode("utf-8"))
+                 terminal=json.loads(read_raw(Q/"STDOUT.log",65536))
+-                assert terminal=={"scopeUUID":PLAN["scopeUUID"],"mode":"create-note","invocation":invocation,"nativeCalls":1,"nativeWriteDispatchAttempts":1,"result":value}
++                assert terminal=={"scopeUUID":PLAN["scopeUUID"],"mode":"snapshot-one","invocation":invocation,"nativeCalls":3,"nativeWriteDispatchAttempts":0,"result":value}
+                 assert REQUEST["entryDirectChildExitCode"]==0 and REQUEST["entryWasStopped"] is False
+-                original_result=note;producer_calls=1;write_attempts=1;accepted=True;disposition="OBSERVED_F_RICH_NOTE_CREATED"
++                original_result=final;accepted=True;disposition="OBSERVED_F_RICH_SNAPSHOT"
+         else:assert not new
+     else:
+         assert not new,"Journal changed without owned exec intent"
+@@ -173,6 +178,7 @@
+     assert h(read_raw(PLAN["correctedNativePath"],65536))==PLAN["correctedNativeSHA256"]
+     assert h(read_raw(PLAN["correctiveProducerPath"],65536))==PLAN["correctiveProducerSHA256"]
+     assert h(read_raw(PLAN["preservedFolderPlan"]["path"],65536))==PLAN["preservedFolderPlan"]["sha256"]
++    assert h(read_raw(PLAN["preservedNotePlan"]["path"],65536))==PLAN["preservedNotePlan"]["sha256"]
+     for name,want in PLAN["priorJournalFiles"].items():
+         b=read_raw(J/name,65536);assert h(b)==want["sha256"] and len(b)==want["bytes"]
+     source_ok=True
+@@ -190,12 +196,12 @@
+     ledger_free=True
+ except BaseException as error:errors.append("Ledger closure: "+type(error).__name__+": "+str(error)[:2000])
+ accepted=accepted and source_ok and protected_ok and ledger_free and not errors
+-if errors and disposition=="OBSERVED_F_RICH_NOTE_CREATED":disposition="OBSERVED_RESULT_WITH_UNRESOLVED_CUSTODY_NO_RETRY"
++if errors and disposition=="OBSERVED_F_RICH_SNAPSHOT":disposition="OBSERVED_RESULT_WITH_UNRESOLVED_CUSTODY_NO_RETRY"
+ assert time.time()<REQUEST["deadlineEpoch"]
+-result={"schema":"NotebookFRichCreateNoteOperationResult.v1","atUTC":now(),"outcome":disposition,"noteCreationObserved":accepted,"originalNoteResult":original_result,"invocation":invocation,"permissionGrantedAtCheck":permitted,"explicitAccountID":PLAN["explicitAccountID"],"accountResultSHA256":PLAN["accountReceipts"]["result"]["sha256"],"canonicalJournal":str(J),"priorWriteResultSHA256":PLAN["priorWriteReceipts"]["result"]["sha256"],"reconciliationResultSHA256":PLAN["reconciliationReceipts"]["result"]["sha256"],"operationKey":"note-F-RICH","fixtureID":"F-RICH","folderID":PLAN["folderID"],"folderCreationResultSHA256":PLAN["folderCreationReceipts"]["result"]["sha256"],"richInputSHA256":PLAN["noteFixture"]["sha256"],"richInputBytes":PLAN["noteFixture"]["bytes"],"richBodyFidelityAccepted":False,"notebookAcceptance":False,"correctiveProducerSHA256":PLAN["correctiveProducerSHA256"],"actualNativeSHA256":PLAN["correctedNativeSHA256"],"correctionPlanSHA256":ad["correctionPlanSHA256"],"parentJournalPreserved":source_ok,"producerExecIntentPresent":exec_intent is not None,"producerNativeCalls":producer_calls,"nativeWriteDispatchAttempts":write_attempts,"permissionNativeCallAttempts":permission["nativeResult"]["nativePermissionCallAttempts"] if permission is not None and permission.get("nativeResult") else None,"maximumCombinedNativeCalls":3,"notesLowLevelAppleEventCount":None,"sourceInputsUnchanged":source_ok,"protectedSnapshotUnchanged":protected_ok,"originalNativeChildPIDRecorded":False,"originalNativeChildInheritsPG":True,"originalNativeChildPID":None,"entryDirectChildExitCode":REQUEST["entryDirectChildExitCode"],"entryWasStopped":REQUEST["entryWasStopped"],"evidence":custody,"errors":errors,"automaticRetry":False,"automaticSuccessor":False,"unknownWritePolicy":"UNCERTAIN_DO_NOT_RETRY_WRITE","absoluteDeadlineUTC":ad["absoluteDeadlineUTC"]}
++result={"schema":"NotebookFRichSnapshotOperationResult.v1","atUTC":now(),"outcome":disposition,"snapshotObserved":accepted,"originalSnapshotResult":original_result,"invocation":invocation,"permissionGrantedAtCheck":permitted,"explicitAccountID":PLAN["explicitAccountID"],"accountResultSHA256":PLAN["accountReceipts"]["result"]["sha256"],"canonicalJournal":str(J),"priorWriteResultSHA256":PLAN["priorWriteReceipts"]["result"]["sha256"],"reconciliationResultSHA256":PLAN["reconciliationReceipts"]["result"]["sha256"],"operationKey":"snapshot-F-RICH","fixtureID":"F-RICH","folderID":PLAN["folderID"],"folderCreationResultSHA256":PLAN["folderCreationReceipts"]["result"]["sha256"],"noteCreationResultSHA256":PLAN["noteCreationReceipts"]["result"]["sha256"],"noteID":PLAN["noteID"],"producerReadReserveSeconds":98,"richInputSHA256":PLAN["noteFixture"]["sha256"],"richInputBytes":PLAN["noteFixture"]["bytes"],"richBodyFidelityAccepted":False,"notebookAcceptance":False,"correctiveProducerSHA256":PLAN["correctiveProducerSHA256"],"actualNativeSHA256":PLAN["correctedNativeSHA256"],"correctionPlanSHA256":ad["correctionPlanSHA256"],"parentJournalPreserved":source_ok,"producerExecIntentPresent":exec_intent is not None,"producerNativeCalls":producer_calls,"nativeWriteDispatchAttempts":write_attempts,"permissionNativeCallAttempts":permission["nativeResult"]["nativePermissionCallAttempts"] if permission is not None and permission.get("nativeResult") else None,"maximumCombinedNativeCalls":4,"notesLowLevelAppleEventCount":None,"sourceInputsUnchanged":source_ok,"protectedSnapshotUnchanged":protected_ok,"originalNativeChildPIDRecorded":False,"originalNativeChildInheritsPG":True,"originalNativeChildPID":None,"entryDirectChildExitCode":REQUEST["entryDirectChildExitCode"],"entryWasStopped":REQUEST["entryWasStopped"],"evidence":custody,"errors":errors,"automaticRetry":False,"automaticSuccessor":False,"unknownOutcomePolicy":"READ_INCOMPLETE_NO_AUTOMATIC_RETRY","absoluteDeadlineUTC":ad["absoluteDeadlineUTC"]}
+ rawr=(json.dumps(result,ensure_ascii=False,indent=2)+"\n").encode();assert len(rawr)<=32768
+ full=ownership and source_ok and ledger_free
+-out={"schema":"NotebookFRichCreateNotePhysicalClosure.v1","atUTC":now(),"outcome":"FULL_PHYSICAL_RETURN" if full else "HANDOFF_REQUIRED","resultSHA256":h(rawr),"noteCreationObservedFromBoundEvidence":accepted,"operationOutcome":disposition,"pids":sorted(pids),"pgids":sorted(pgs),"samples":samples,"ownershipCompleteForRecordedPrivateGroup":ownership,"originalNativePIDNotRecorded":True,"originalNativeInheritedGroupChecked":ownership,"entryDirectChildExitCode":REQUEST["entryDirectChildExitCode"],"entryWasStopped":REQUEST["entryWasStopped"],"sourceAndProducerInputsUnchanged":source_ok,"parentJournalPreserved":source_ok,"protectedRetentionVerified":protected_ok,"ledgerReadOnlyLockFree":ledger_free,"automaticSuccessor":False,"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"]}
++out={"schema":"NotebookFRichSnapshotPhysicalClosure.v1","atUTC":now(),"outcome":"FULL_PHYSICAL_RETURN" if full else "HANDOFF_REQUIRED","resultSHA256":h(rawr),"snapshotObservedFromBoundEvidence":accepted,"operationOutcome":disposition,"pids":sorted(pids),"pgids":sorted(pgs),"samples":samples,"ownershipCompleteForRecordedPrivateGroup":ownership,"originalNativePIDNotRecorded":True,"originalNativeInheritedGroupChecked":ownership,"entryDirectChildExitCode":REQUEST["entryDirectChildExitCode"],"entryWasStopped":REQUEST["entryWasStopped"],"sourceAndProducerInputsUnchanged":source_ok,"parentJournalPreserved":source_ok,"protectedRetentionVerified":protected_ok,"ledgerReadOnlyLockFree":ledger_free,"automaticSuccessor":False,"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"]}
+ rawp=(json.dumps(out,ensure_ascii=False,indent=2)+"\n").encode();assert len(rawp)<=32768
+ for name,data in [("OPERATION-RESULT.json",rawr),("PHYSICAL-CLOSURE.json",rawp)]:
+     path=E/name
