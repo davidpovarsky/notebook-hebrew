@@ -1,0 +1,170 @@
+{
+  "base": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+  "worktree": "/mnt/development/projects/notebook-torah-tool-preparation-5d1c1ec6",
+  "branch": "fix/notebook-torah-tool-preparation-20261212-5d1c1ec6",
+  "files": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplicationPolicy.swift",
+      "gitBlob": "e1b3d3f7a949efb8d4802b8c631325b42298b00d",
+      "sha256": "1e2bd50f1926355516e8984e44f15d923e324a213fce70c1694b39ffff5693eb",
+      "bytes": 2250
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinTorahContribution.swift",
+      "gitBlob": "f5d11f9d0e6bbf0d6df94d4e64a5960ba4f83bac",
+      "sha256": "5bbfa2a82d4229a7f2d7d46f21e248042886d4611f7c1f3c6fc9cd2dfaa9b2a9",
+      "bytes": 6517
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinToolPreparationTests.swift",
+      "gitBlob": "5f65cb89b41b7dbcb966d1ea03307c3939991b64",
+      "sha256": "b0b362fa77f59e16a1966f6a703ed346789eead59587b38fd3b80b41c903be40",
+      "bytes": 4896
+    }
+  ],
+  "diff": {
+    "path": "SOURCE-CANDIDATE01.diff",
+    "sha256": "df72a2ec51bf97bfe7dedbe3fc03077b490214d8e5fe6265270b31672f62d865",
+    "bytes": 9137
+  },
+  "sourceContract": {
+    "producerCandidate": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+    "requiredPublicAPIs": [
+      "HanlinApplicationConfiguration.toolPreparation",
+      "HanlinApplicationToolPreparation.init(declarations:replacingNativeToolIDs:)",
+      "HanlinTorahToolSchema.declaration(for:)"
+    ],
+    "preparationOnly": true,
+    "runtimeContributionBytesPreservedAfterExactInsertionRemoval": true,
+    "nativeReplacementIDs": [
+      "native.system/torah_get_section",
+      "native.system/torah_search_text"
+    ],
+    "declarationOperations": [
+      "read",
+      "search",
+      "cite"
+    ],
+    "noQuoteAuthority": true,
+    "requiresCoherentProducerComposition": true,
+    "notEquivalentToSDK6f1Or206d": true
+  },
+  "preservedPackageInputs": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Package.swift",
+      "sha256": "a47261078127d9dac7aab8679906d68b5776eca2240fd39450ace42a399e81c8",
+      "bytes": 6148
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/README.md",
+      "sha256": "3b2a15c321bd022abba05f8ccb79b615a9b31bcbcc491b28be76127912a6ae2e",
+      "bytes": 12191
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookBridgeRootOwner.swift",
+      "sha256": "e913a60ce253f5667d784f1650f7599012a86847f578c3601bf1a8c582c4c67e",
+      "bytes": 5829
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift",
+      "sha256": "2fbb2e48cb6e79b84c2c1b7e076a72581b06237aaa9fb691def145139dd76721",
+      "bytes": 10550
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinConversationAssociation.swift",
+      "sha256": "4cabff8d409dfb28c015b47285db702b1c3f1bd4eb635c642e68315a865e5a87",
+      "bytes": 4701
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinExecutionScene.swift",
+      "sha256": "812d443d003118a7da71bf3864a478bf6760e58a284c7b5083fb7c9a8a8ef5ee",
+      "bytes": 1453
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinNativeSource.swift",
+      "sha256": "68412dff14d90f4afff7d464bded4575e119a7e62e91faf892c4b73cbfd46cd6",
+      "bytes": 6504
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinPromptControls.swift",
+      "sha256": "41c4666ddee57668f92997930b7935aec04d2b33cffdabd8a0d03235ed01ed71",
+      "bytes": 7083
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+      "sha256": "31c28687a9fe53727a847750d6e84746db38d582fe623d9800ffb1a68ff151a7",
+      "bytes": 20141
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift",
+      "sha256": "8e8e915d880d98b40af34f96b5cadc1bee1500898cfaf2dcbe21822e0dfa299e",
+      "bytes": 11967
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+      "sha256": "13668dba4d88d09e04d294e4d45dab4e6277a0d6883f79fef893e497d860b24a",
+      "bytes": 5012
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/en.lproj/Localizable.strings",
+      "sha256": "d6b11244f0e2dcdc2cfb084e796daf6bd7c46658bf1fb822149e96bcd9764691",
+      "bytes": 1385
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/he.lproj/Localizable.strings",
+      "sha256": "c0bf0ce8974106cb7ef1c16b3e07711c1dc9794c812258c4b5df344118d7ec7e",
+      "bytes": 1677
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookBridgeRootReplacementTests.swift",
+      "sha256": "bc8f4d489f848cf6e6fa979cc0f6fa712fb7d80c9b54b4c0537c510cadd8570e",
+      "bytes": 13729
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+      "sha256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0",
+      "bytes": 33754
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeMiniAppsTests.swift",
+      "sha256": "3b4fe2e4b946389b50b73ca9c37795961d84a3e2ab6af09d572e11c1820eb4e9",
+      "bytes": 5709
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeSourceAssociationTests.swift",
+      "sha256": "09773a2a013e497f27517de6ee87c841fa6c5647c49ed9871c0b0d6cfb5e03ef",
+      "bytes": 31301
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinTorahContributionTests.swift",
+      "sha256": "9a9a5dce578df451ac33952eb4fd8e756ce31ac5c52af35e0ea5c77d0c436ccc",
+      "bytes": 23947
+    }
+  ],
+  "callsites": [
+    "3cf412b029096683e97e4bf7f0fb6e935770941d:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift:35:            let policy = try NotebookHanlinApplicationPolicy(bundleIdentifier: Bundle.main.bundleIdentifier)",
+    "3cf412b029096683e97e4bf7f0fb6e935770941d:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift:38:            let context = try HanlinApplicationContext(configuration: policy.configuration {",
+    "3cf412b029096683e97e4bf7f0fb6e935770941d:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplicationPolicy.swift:8:struct NotebookHanlinApplicationPolicy: Hashable, Sendable {",
+    "3cf412b029096683e97e4bf7f0fb6e935770941d:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift:19:    private let policy: NotebookHanlinApplicationPolicy",
+    "3cf412b029096683e97e4bf7f0fb6e935770941d:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift:26:    init(policy: NotebookHanlinApplicationPolicy,",
+    "3cf412b029096683e97e4bf7f0fb6e935770941d:Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeMiniAppsTests.swift:33:        let policy = try NotebookHanlinApplicationPolicy(bundleIdentifier: Bundle.main.bundleIdentifier)",
+    "3cf412b029096683e97e4bf7f0fb6e935770941d:Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinTorahContributionTests.swift:215:        let policy = try NotebookHanlinApplicationPolicy(bundleIdentifier: Bundle.main.bundleIdentifier)"
+  ],
+  "newTestSelectors": [
+    "NotebookHanlinIntegrationTests.NotebookHanlinToolPreparationTests/testProductionPolicySelectsOriginalTorahContributorBeforeCatalogFreeze"
+  ],
+  "testScope": "Actual original Policy and canonical builder with genuine native Torah tools; no Context/store/Session/provider creation or execution. Requires full original testable AI_Hanlin on iOS.",
+  "verification": {
+    "gitDiffCheck": 0,
+    "unchangedExistingPackageInputCount": 18,
+    "parse": "NOT_RUN",
+    "build": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "coordination": {
+    "coreRequest": "msg-6347b3477b35465e8f43a8d464dabdd0",
+    "productionReviewer": "root",
+    "testReviewer": "ui_upstream_recovery"
+  },
+  "releaseEligible": false
+}

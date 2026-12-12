@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "disposition": "SOURCE_CLEAR",
+  "scope": "Only new one-method fixture and original invoked API calls; root owns production review.",
+  "fixture": {
+    "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinToolPreparationTests.swift",
+    "sha256": "b0b362fa77f59e16a1966f6a703ed346789eead59587b38fd3b80b41c903be40",
+    "bytes": 4896,
+    "method": "testProductionPolicySelectsOriginalTorahContributorBeforeCatalogFreeze"
+  },
+  "producerCommit": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+  "producerInputIndexSHA256": "f81169e8246c0ec3ea4d745116955156ddd0d7d149a7aa33f3e790828dffdbf1",
+  "sourceBindingSHA256": "e52b479cdefc043d1641a99919be1f7fe50c075731819dc58d23816cc82262a2",
+  "authenticatedProducerFiles": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift",
+      "sha256": "25d38439b5473d3736c678950abee5965142f8a55c66bf5972c2537351f7bac7",
+      "gitBlob": "c368c00f29e3a00fe19d46a599cac00e193083d7",
+      "bytes": 18950
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift",
+      "sha256": "92fd387ceb81fb3d42fae9117ca3cc12bd4c34d65642f492eae86abe391951f9",
+      "gitBlob": "c44caa31c97249b41bfb4ad038ae7d220ad54b00",
+      "bytes": 6468
+    },
+    {
+      "path": "AI_HLY/Downstream/CanonicalAdapters/NativeToolCanonicalShadowAdapter.swift",
+      "sha256": "707c6e936cf15db03aabd4493e70544636ab7f235856c1e8a7695806b142bf34",
+      "gitBlob": "757e29e139ec925ddf75ece4e384215adedbf38b",
+      "bytes": 5016
+    },
+    {
+      "path": "AI_HLY/Downstream/TorahStudy/TorahStudyNativeTools.swift",
+      "sha256": "752fe7354c33d3401ab1eee9e1be38ac50fd56ba9c455a6cf993edbce6110893",
+      "gitBlob": "b2fd779e98926f09a7f37c5a4c9f4cc175f2dfdd",
+      "bytes": 38172
+    },
+    {
+      "path": "AI_HLY/NativeAgentExtensions/ToolCatalog/NativeToolCatalogEntry.swift",
+      "sha256": "ab2bc97dc154f65f38ed09b1d886a008622b94b9427c1103f5bad1a759910e1a",
+      "gitBlob": "1b7e9d01a7c2c40114bfaaa89c43b722becf2897",
+      "bytes": 2194
+    },
+    {
+      "path": "AI_HLY/NativeAgentExtensions/ToolCatalog/NativeToolCatalog.swift",
+      "sha256": "0777d3c975c5ec7603450a3ab0feb76cbbad0002320cbc87ff6f9f73702d678a",
+      "gitBlob": "8a881b04d6ed13ad0a7bd8f1c9d67284969693b6",
+      "bytes": 13450
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahHostAuthority.swift",
+      "sha256": "0c692364c905ad69aebd1ab1567a09d400d7df579c48d48a1e585da2ed273a90",
+      "gitBlob": "cd16f97ab161baec2879abee767dfcbe6675d02a",
+      "bytes": 4109
+    },
+    {
+      "path": "AI_HLY/Downstream/CanonicalTools/HanlinCanonicalToolAuthority.swift",
+      "sha256": "ac5ae380b5105e41a39fd79b7fce5a476e0f32dacecb695b762d59ac7dbda5ef",
+      "gitBlob": "b4c3c7832e87a8a50a35f878966b190afc0b2a10",
+      "bytes": 24599
+    },
+    {
+      "path": "AI_HLYTests/HanlinApplicationToolPreparationTests.swift",
+      "sha256": "4ce00d6a8c49b9ea01fd271b1ccc4c0ce47a9f6b6bd9d10a37792bbf9394718c",
+      "gitBlob": "37f88bf2bf34f4eae94d091fc355fbc4775831ef",
+      "bytes": 27438
+    }
+  ],
+  "apiFindings": [
+    "The actual preparation type is Hashable with explicit declaration/effect/schema identity equality; the test uses its real initializer and replacement Set.",
+    "The actual @MainActor async throwing host-services factory is accepted by policy.configuration. The test's XCTFail closure detects unexpected factory invocation during synchronous metadata preparation.",
+    "Original read/search/links tool structs have default construction, original catalogEntry/schema methods and nil sourceAppID, projected to native.system by the canonical adapter.",
+    "The original builder excludes only exact replacingNativeToolIDs, retains the unrelated links backend, adds declaredContribution backends and stores original schema bytes by alias.",
+    "Without the replacement Set, original declared-contribution alias allocation throws the asserted routeInvariant collision. No renamed alias or swallowed failure is substituted."
+  ],
+  "oracles": [
+    "Policy app/account/workspace identity and retained factory/toolPreparation.",
+    "Exact two original read/search native logical IDs, three actual read/search/cite declarations, declaration equality.",
+    "Every contributed route/provider/schema/readOnly guarantee.",
+    "Original links route/backend retained, total route count plus one, replaced IDs absent.",
+    "Native insertQuote route absent.",
+    "Missing native replacement Set throws original routeInvariant."
+  ],
+  "lifecycle": "Synchronous metadata-only test. No task, provider execute call, Context, Session, model container or runtime is created; no asynchronous owner or new resource cleanup is introduced.",
+  "limits": [
+    "Compile and native execution NOT_RUN.",
+    "Requires os(iOS), AI_Hanlin and its full testable target. Reduced NotebookKit/macOS package CI cannot qualify this case.",
+    "No runtime catalog admission, permission, provider execution, quote persistence, SDK adoption or full Application acceptance inferred."
+  ],
+  "actions": {
+    "sourceEdits": false,
+    "testsExecuted": 0,
+    "Mac1Allocation": 0,
+    "Mac2Allocation": 0,
+    "CIAllocation": 0
+  },
+  "atUTC": "2026-12-12T15:20:39.216555+00:00"
+}

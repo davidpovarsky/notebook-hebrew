@@ -10,6 +10,23 @@ import TorahInspectorCore
 /// This value neither grants a native write nor creates a tool dispatcher.
 @MainActor
 final class NotebookHanlinTorahContribution: HanlinApplicationToolContributor {
+    /// Select the original source-scoped contribution before the SDK freezes
+    /// its request/catalog. These declarations grant no tool or write access.
+    static func applicationToolPreparation() throws -> HanlinApplicationToolPreparation {
+        let declarations = try [HanlinTorahOperation.read, .search, .cite].map {
+            try HanlinTorahToolSchema.declaration(for: $0)
+        }
+        // Original TorahStudyNativeTools register these two aliases without an
+        // app owner; NativeToolCanonicalShadowAdapter identifies native.system.
+        // Other native tools and the contributor's duplicate checks stay intact.
+        return try .init(declarations: declarations, replacingNativeToolIDs: [
+            .init(providerInstanceID: .init(validating: "native.system"),
+                  localToolID: .init(validating: HanlinTorahOperation.read.rawValue)),
+            .init(providerInstanceID: .init(validating: "native.system"),
+                  localToolID: .init(validating: HanlinTorahOperation.search.rawValue)),
+        ])
+    }
+
     private typealias SourceAccess = @MainActor @Sendable (HanlinHostContext) throws -> HanlinTorahAccess
 
     private let session: HanlinHostSession

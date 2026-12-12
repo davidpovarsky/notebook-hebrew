@@ -1,0 +1,143 @@
+diff --git a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplicationPolicy.swift b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplicationPolicy.swift
+index 071546d963f4d0b1cdf89d0acb3de219d0f8257f..e1b3d3f7a949efb8d4802b8c631325b42298b00d 100644
+--- a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplicationPolicy.swift
++++ b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplicationPolicy.swift
+@@ -27,12 +27,13 @@ struct NotebookHanlinApplicationPolicy: Hashable, Sendable {
+     @MainActor
+     func configuration(
+         hostServices: @escaping HanlinApplicationHostServicesFactory
+-    ) -> HanlinApplicationConfiguration {
+-        .init(appIdentifier: appIdentifier, accountIdentifier: accountIdentifier,
++    ) throws -> HanlinApplicationConfiguration {
++        let preparation = try NotebookHanlinTorahContribution.applicationToolPreparation()
++        return .init(appIdentifier: appIdentifier, accountIdentifier: accountIdentifier,
+               workspaceIdentifier: workspaceIdentifier, storage: .applicationSupport,
+               externalAIRole: .host,
+               runtime: .applicationSupport(appIdentifier: appIdentifier),
+-              hostServices: hostServices)
++              hostServices: hostServices, toolPreparation: preparation)
+         // The ORIGINAL configuration chooses its app/account/workspace-scoped
+         // credentials and one original SwiftData store. No Keychain group,
+         // CloudKit container, shared-runtime owner, or second model container.
+diff --git a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinTorahContribution.swift b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinTorahContribution.swift
+index f9e2f03c9d091d9f03078b5f6e084352fe552899..f5d11f9d0e6bbf0d6df94d4e64a5960ba4f83bac 100644
+--- a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinTorahContribution.swift
++++ b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinTorahContribution.swift
+@@ -10,6 +10,23 @@ import TorahInspectorCore
+ /// This value neither grants a native write nor creates a tool dispatcher.
+ @MainActor
+ final class NotebookHanlinTorahContribution: HanlinApplicationToolContributor {
++    /// Select the original source-scoped contribution before the SDK freezes
++    /// its request/catalog. These declarations grant no tool or write access.
++    static func applicationToolPreparation() throws -> HanlinApplicationToolPreparation {
++        let declarations = try [HanlinTorahOperation.read, .search, .cite].map {
++            try HanlinTorahToolSchema.declaration(for: $0)
++        }
++        // Original TorahStudyNativeTools register these two aliases without an
++        // app owner; NativeToolCanonicalShadowAdapter identifies native.system.
++        // Other native tools and the contributor's duplicate checks stay intact.
++        return try .init(declarations: declarations, replacingNativeToolIDs: [
++            .init(providerInstanceID: .init(validating: "native.system"),
++                  localToolID: .init(validating: HanlinTorahOperation.read.rawValue)),
++            .init(providerInstanceID: .init(validating: "native.system"),
++                  localToolID: .init(validating: HanlinTorahOperation.search.rawValue)),
++        ])
++    }
++
+     private typealias SourceAccess = @MainActor @Sendable (HanlinHostContext) throws -> HanlinTorahAccess
+ 
+     private let session: HanlinHostSession
+diff --git a/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinToolPreparationTests.swift b/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinToolPreparationTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..5f65cb89b41b7dbcb966d1ea03307c3939991b64
+--- /dev/null
++++ b/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinToolPreparationTests.swift
+@@ -0,0 +1,88 @@
++#if os(iOS) && canImport(AI_Hanlin)
++import Foundation
++import HanlinPlatformContracts
++import HanlinTorahTools
++import XCTest
++@testable import AI_Hanlin
++@testable import NotebookHanlinIntegration
++
++/// Uses the original Application configuration and canonical catalog builder.
++/// It creates no context, model container, session, provider, or permission.
++/// The full original AI_Hanlin testable target is required; a reduced SDK
++/// package build cannot qualify this case.
++@MainActor
++final class NotebookHanlinToolPreparationTests: XCTestCase {
++    func testProductionPolicySelectsOriginalTorahContributorBeforeCatalogFreeze() throws {
++        let policy = try NotebookHanlinApplicationPolicy(
++            bundleIdentifier: Bundle.main.bundleIdentifier)
++        let configuration = try policy.configuration { _, original in
++            XCTFail("Preparing catalog metadata must not invoke the host-services factory")
++            return original
++        }
++        XCTAssertEqual(configuration.appIdentifier, policy.appIdentifier)
++        XCTAssertEqual(configuration.accountIdentifier, policy.accountIdentifier)
++        XCTAssertEqual(configuration.workspaceIdentifier, policy.workspaceIdentifier)
++        XCTAssertNotNil(configuration.hostServices)
++        let preparation = try XCTUnwrap(configuration.toolPreparation)
++
++        // These are the genuine original native tools, including an unrelated
++        // Torah route which this app must not remove or retarget.
++        let read = TorahGetSectionTool()
++        let search = TorahSearchTextTool()
++        let links = TorahGetLinksTool()
++        let nativeSources = [source(read), source(search), source(links)]
++        let original = try HanlinCanonicalToolAuthority.build(
++            nativeSources: nativeSources, mcpTools: [])
++        let originalRead = try XCTUnwrap(original.resolution(alias: read.name))
++        let originalSearch = try XCTUnwrap(original.resolution(alias: search.name))
++        let originalLinks = try XCTUnwrap(original.resolution(alias: links.name))
++        let replaced = Set([originalRead.route.logicalToolID, originalSearch.route.logicalToolID])
++        XCTAssertEqual(preparation.replacingNativeToolIDs, replaced)
++
++        let declarations = try [HanlinTorahOperation.read, .search, .cite].map {
++            try HanlinTorahToolSchema.declaration(for: $0)
++        }
++        XCTAssertEqual(preparation, try HanlinApplicationToolPreparation(
++            declarations: declarations, replacingNativeToolIDs: replaced))
++        let selected = try HanlinCanonicalToolAuthority.build(
++            nativeSources: nativeSources, mcpTools: [], toolPreparation: preparation)
++        for declaration in declarations {
++            let route = try XCTUnwrap(selected.resolution(alias: declaration.route.alias))
++            XCTAssertEqual(route.route, declaration.route)
++            guard case let .declaredContribution(provider, _) = route.backend else {
++                XCTFail("Configured Torah tools must retain the original contribution backend")
++                return
++            }
++            XCTAssertEqual(provider, declaration.route.logicalToolID.providerInstanceID)
++            XCTAssertEqual(selected.originalInputSchemasByAlias[declaration.route.alias],
++                           declaration.originalInputSchemaJSON)
++            XCTAssertEqual(declaration.writeGuarantee, .readOnly)
++        }
++        XCTAssertEqual(selected.resolution(alias: links.name)?.route, originalLinks.route)
++        XCTAssertEqual(selected.resolution(alias: links.name)?.backend, originalLinks.backend)
++        XCTAssertEqual(selected.routingTable.routes.count, original.routingTable.routes.count + 1)
++        XCTAssertFalse(selected.routingTable.routes.contains {
++            replaced.contains($0.logicalToolID)
++        })
++        let quote = try HanlinTorahToolSchema.declaration(for: .insertQuote)
++        XCTAssertNil(selected.resolution(alias: quote.route.alias),
++                     "Metadata wiring cannot supply a native quote writer")
++
++        // Omitting the exact native replacement remains the original collision,
++        // not an alias rename or a consumer-side runtime filter.
++        let missingReplacement = try HanlinApplicationToolPreparation(declarations: declarations)
++        XCTAssertThrowsError(try HanlinCanonicalToolAuthority.build(
++            nativeSources: nativeSources, mcpTools: [], toolPreparation: missingReplacement)) { error in
++            guard case HanlinCanonicalToolAuthorityError.routeInvariant(_) = error else {
++                XCTFail("Expected the original alias collision, received \(error)")
++                return
++            }
++        }
++    }
++
++    private func source(_ tool: any NativeTool) -> HanlinCanonicalToolAuthority.NativeSource {
++        let schema = tool.openAIToolSchema()
++        return .init(entry: tool.catalogEntry, canonicalSchema: schema, modelSchema: schema)
++    }
++}
++#endif

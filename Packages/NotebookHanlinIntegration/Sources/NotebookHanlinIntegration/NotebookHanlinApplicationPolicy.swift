@@ -27,12 +27,13 @@ struct NotebookHanlinApplicationPolicy: Hashable, Sendable {
     @MainActor
     func configuration(
         hostServices: @escaping HanlinApplicationHostServicesFactory
-    ) -> HanlinApplicationConfiguration {
-        .init(appIdentifier: appIdentifier, accountIdentifier: accountIdentifier,
+    ) throws -> HanlinApplicationConfiguration {
+        let preparation = try NotebookHanlinTorahContribution.applicationToolPreparation()
+        return .init(appIdentifier: appIdentifier, accountIdentifier: accountIdentifier,
               workspaceIdentifier: workspaceIdentifier, storage: .applicationSupport,
               externalAIRole: .host,
               runtime: .applicationSupport(appIdentifier: appIdentifier),
-              hostServices: hostServices)
+              hostServices: hostServices, toolPreparation: preparation)
         // The ORIGINAL configuration chooses its app/account/workspace-scoped
         // credentials and one original SwiftData store. No Keychain group,
         // CloudKit container, shared-runtime owner, or second model container.
