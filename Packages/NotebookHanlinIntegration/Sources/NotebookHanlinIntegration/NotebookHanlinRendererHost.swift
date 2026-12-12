@@ -18,6 +18,7 @@ public enum NotebookHanlinEmbeddingError: Error, Sendable {
 @MainActor
 public final class NotebookHanlinInstallation {
     public let lifetime: HanlinConversationLifetime
+    let presentation: HanlinConversationPresentation
     public var context: HanlinApplicationContext { lifetime.context }
     public var conversationID: UUID { lifetime.conversationID }
 
@@ -49,6 +50,8 @@ public final class NotebookHanlinInstallation {
         }
         _ = try lifetime.context.conversation(lifetime.conversationID)
         self.lifetime = lifetime
+        self.presentation = try HanlinConversationPresentation(context: lifetime.context,
+            conversationID: lifetime.conversationID)
         self.validateOriginalScope = validateOriginalScope
         self.revokeOriginalScope = revokeOriginalScope
         self.drainOriginalScope = drainOriginalScope
@@ -74,6 +77,12 @@ public final class NotebookHanlinInstallation {
         try lifetime.validateSource()
         guard !retired else { throw NotebookHanlinEmbeddingError.staleSource }
         _ = try context.conversation(conversationID)
+    }
+
+    @discardableResult
+    func seedDraftIfEmpty(_ text: String) throws -> Bool {
+        try validate()
+        return try presentation.seedDraftIfEmpty(text, for: lifetime)
     }
 
     /// Revoke the same displayed owner and host services synchronously, then
@@ -135,6 +144,10 @@ public final class NotebookHanlinRendererHost {
     @ObservationIgnored private var drainFailures: [UUID: any Error] = [:]
     private var installed: [UUID: NotebookHanlinInstallation] = [:]
     private var failures = Set<UUID>()
+    @ObservationIgnored private var seedTasks: [UUID: Task<Void, Never>] = [:]
+    @ObservationIgnored private var seedIntentIDs: [UUID: UUID] = [:]
+    private var seeding = Set<UUID>()
+    private var seedFailures: [UUID: NotebookHanlinPromptFailure] = [:]
 
     public init() {}
 
@@ -241,15 +254,67 @@ public final class NotebookHanlinRendererHost {
         preparing[id] = nil
     }
 
+    /// Admission comes only from a user's captured menu action. In particular,
+    /// prepare(), appearance, and source reactivation never call this method.
+    func useText(_ intention: NotebookHanlinPromptIntent,
+                 source scope: NotebookHanlinSourceScope, generation ticket: UUID) {
+        let id = scope.inspector.id
+        guard seedTasks[id] == nil, !retired.contains(id),
+              let original = installed[id] else { return }
+        seedFailures[id] = nil
+        seeding.insert(id)
+        seedIntentIDs[id] = intention.id
+        let task = Task { @MainActor [self, original] in
+            defer {
+                if seedIntentIDs[id] == intention.id {
+                    seedIntentIDs[id] = nil
+                    seedTasks[id] = nil
+                    seeding.remove(id)
+                }
+            }
+            do {
+                try validate(scope, generation: ticket)
+                try original.validate()
+                // Reject a pre-mount click before beginning a source read.
+                try original.lifetime.validateMountedSource()
+                let prompt = try await intention.prompt(for: scope)
+                try validate(scope, generation: ticket)
+                try original.validate()
+                guard installed[id] === original, seedIntentIDs[id] == intention.id else {
+                    throw NotebookHanlinEmbeddingError.staleSource
+                }
+                // The original endpoint rechecks its actual native getter,
+                // busy state, registration and lifetime immediately before set.
+                guard try original.seedDraftIfEmpty(prompt) else {
+                    throw NotebookHanlinPromptFailure.existingDraft
+                }
+            } catch is CancellationError {
+                // Retirement joins this exact task; no seed is queued to replay.
+            } catch {
+                if generation == ticket, !retired.contains(id),
+                   installed[id] === original, seedIntentIDs[id] == intention.id {
+                    seedFailures[id] = (error as? NotebookHanlinPromptFailure) ?? .unavailable
+                }
+            }
+        }
+        seedTasks[id] = task
+    }
+
     @discardableResult
     fileprivate func retire(_ id: UUID) -> Task<Void, any Error> {
         if let existing = retirement[id] { return existing }
         retired.insert(id)
         let pending = preparing[id]
         pending?.cancel()
+        let seed = seedTasks.removeValue(forKey: id)
+        seed?.cancel()
+        seedIntentIDs[id] = nil
+        seeding.remove(id)
+        seedFailures[id] = nil
         let original = installed.removeValue(forKey: id)
         // Install the checked join before invoking any reentrant native revoker.
         let task = Task<Void, any Error> { [self] in
+            if let seed { await seed.value }
             if let pending { await pending.value }
             if let original { try await original.retire().value }
             if let error = drainFailures[id] { throw error }
@@ -260,7 +325,7 @@ public final class NotebookHanlinRendererHost {
     }
 
     private func retireAll() {
-        for id in Set(installed.keys).union(preparing.keys) { _ = retire(id) }
+        for id in Set(installed.keys).union(preparing.keys).union(seedTasks.keys) { _ = retire(id) }
     }
 
     private func drainRetired(_ predecessors: [UUID: Task<Void, any Error>]? = nil,
@@ -300,8 +365,26 @@ public final class NotebookHanlinRendererHost {
                 if let executionSceneID {
                     if let installation = owner.installed[inspector.id] {
                         if installation.lifetime.executionSceneID == executionSceneID {
-                            HanlinConversationView(lifetime: installation.lifetime)
+                            if let conversation = try? HanlinConversationView(
+                                lifetime: installation.lifetime, presentation: installation.presentation) {
+                                VStack(spacing: 0) {
+                                    NotebookHanlinPromptControls(
+                                        hasNoteSelection: !binding.selection.selectedText
+                                            .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                                        isPreparing: owner.seeding.contains(inspector.id),
+                                        canUse: installation.lifetime.isBound &&
+                                            !installation.lifetime.isInvalidated &&
+                                            !installation.presentation.isRunning,
+                                        failure: owner.seedFailures[inspector.id],
+                                        use: { intention in
+                                            owner.useText(intention, source: sourceScope(executionSceneID),
+                                                generation: generation)
+                                        },
+                                        dismissFailure: { owner.seedFailures[inspector.id] = nil })
+                                    conversation
+                                }
                                 .hanlinAIExecutionScene(executionSceneID)
+                            } else { OriginalConversationUnavailable() }
                         } else { OriginalConversationUnavailable() }
                     } else if owner.failures.contains(inspector.id) {
                         OriginalConversationUnavailable()
@@ -310,15 +393,7 @@ public final class NotebookHanlinRendererHost {
             }
             .task(id: SourceIdentity(inspectorID: inspector.id, executionSceneID: executionSceneID)) {
                 guard let executionSceneID else { return }
-                let scope = NotebookHanlinSourceScope(binding: binding, inspector: inspector,
-                    executionSceneID: executionSceneID, validateExecutionScene: { [weak owner, inspectorID = inspector.id, generation] in
-                        try Task.checkCancellation()
-                        guard let owner, owner.generation == generation, owner.factory != nil,
-                              !owner.retired.contains(inspectorID), !owner.failures.contains(inspectorID),
-                              owner.sourceScenes[inspectorID].map({ $0 == executionSceneID }) ?? true
-                        else { throw NotebookHanlinEmbeddingError.staleSource }
-                    })
-                await owner.prepare(scope, generation: generation)
+                await owner.prepare(sourceScope(executionSceneID), generation: generation)
             }
             .onChange(of: executionSceneID) { previous, current in
                 // A different root cannot adopt this context or a pending
@@ -327,6 +402,18 @@ public final class NotebookHanlinRendererHost {
             }
             // Kit's terminal onContextRetired callback and actual factory/source
             // retirement own this boundary. Child sheets may disappear transiently.
+        }
+
+        private func sourceScope(_ executionSceneID: UUID) -> NotebookHanlinSourceScope {
+            .init(binding: binding, inspector: inspector,
+                executionSceneID: executionSceneID,
+                validateExecutionScene: { [weak owner, inspectorID = inspector.id, generation] in
+                    try Task.checkCancellation()
+                    guard let owner, owner.generation == generation, owner.factory != nil,
+                          !owner.retired.contains(inspectorID), !owner.failures.contains(inspectorID),
+                          owner.sourceScenes[inspectorID].map({ $0 == executionSceneID }) ?? true
+                    else { throw NotebookHanlinEmbeddingError.staleSource }
+                })
         }
     }
 }
