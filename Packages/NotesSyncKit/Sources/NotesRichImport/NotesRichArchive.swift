@@ -193,7 +193,7 @@ public enum NotesRichArchive {
         /// Read weight/style only from the supported px/pt shorthand. Size/family
         /// projection stays unchanged in styled; other font features are not enabled.
         private static func fontShorthandTraits(_ value: String) -> [String: String]? {
-            let expression = #"^\s*(.*?)(\d+(?:\.\d+)?(?:px|pt))(?:\s*/\s*(?:normal|\d+(?:\.\d+)?(?:px|pt|%)?))?\s+(.+?)\s*$"#
+            let expression = #"^\s*((?:.*?\s+)?)(\d+(?:\.\d+)?(?:px|pt))(?:\s*/\s*(?:normal|\d+(?:\.\d+)?(?:px|pt|%)?))?\s+(.+?)\s*$"#
             guard let pattern = try? NSRegularExpression(pattern: expression) else { return nil }
             let ns = value as NSString
             guard let match = pattern.firstMatch(in: value, range: NSRange(location: 0, length: ns.length)) else { return nil }
@@ -216,7 +216,9 @@ public enum NotesRichArchive {
             }
             let size = ns.substring(with: match.range(at: 2)).lowercased()
             let family = ns.substring(with: match.range(at: 3)).trimmingCharacters(in: .whitespacesAndNewlines)
-            guard let number = length(size), number >= 0, Self.family(family) != nil else { return nil }
+            // An unparsed line-height separator cannot be treated as a font family.
+            guard !family.hasPrefix("/"),
+                  let number = length(size), number >= 0, Self.family(family) != nil else { return nil }
             return ["font-weight": weight ?? "normal", "font-style": style ?? "normal"]
         }
 

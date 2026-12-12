@@ -152,4 +152,42 @@ final class NotesRichArchiveTests: XCTestCase {
         XCTAssertTrue(try styles(laterLonghands.markdown).contains { $0.bold == true && $0.italic == true })
     }
 
+    func testConcatenatedFontTokenPreservesPriorLonghands() throws {
+        let text = "שלום English"
+        let longhands = "font-size:18px; font-family:Helvetica; font-weight:normal; font-style:italic"
+        let expected = try NotesRichArchive.convertHTML("<p style=\"\(longhands)\">\(text)</p>")
+        let actual = try NotesRichArchive.convertHTML("<p style=\"\(longhands); font:bold12px Georgia\">\(text)</p>")
+        XCTAssertEqual(actual.markdown, expected.markdown)
+        XCTAssertTrue(try styles(actual.markdown).contains {
+            $0.fontSize == 18 && $0.fontFamily == "Helvetica" &&
+            $0.bold == false && $0.italic == true
+        })
+        XCTAssertTrue(RichMarkdownStyle.plainMarkup(actual.markdown).contains(text))
+    }
+
+    func testFontLineHeightMustBeValidBeforeTraitsReset() throws {
+        let text = "שלום English"
+        let longhands = "font-size:18px; font-family:Helvetica; font-weight:bold; font-style:italic"
+        let expected = try NotesRichArchive.convertHTML("<p style=\"\(longhands)\">\(text)</p>")
+        let malformed = try NotesRichArchive.convertHTML("<p style=\"\(longhands); font:12px /bogus Georgia\">\(text)</p>")
+        XCTAssertEqual(malformed.markdown, expected.markdown)
+        XCTAssertTrue(try styles(malformed.markdown).contains {
+            $0.fontSize == 18 && $0.fontFamily == "Helvetica" &&
+            $0.bold == true && $0.italic == true
+        })
+        XCTAssertTrue(RichMarkdownStyle.plainMarkup(malformed.markdown).contains(text))
+
+        let valid = try NotesRichArchive.convertHTML("""
+        <p style="font-weight:bold; font-style:italic; font:12px/14px Helvetica; font-family:Helvetica">שלום English</p>
+        """)
+        let reset = try NotesRichArchive.convertHTML("""
+        <p style="font-size:12px; font-family:Helvetica; font-weight:normal; font-style:normal">שלום English</p>
+        """)
+        XCTAssertEqual(valid.markdown, reset.markdown)
+        XCTAssertTrue(try styles(valid.markdown).contains {
+            $0.fontSize == 12 && $0.fontFamily == "Helvetica" &&
+            $0.bold == false && $0.italic == false
+        })
+    }
+
 }
