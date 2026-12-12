@@ -1,0 +1,31 @@
+{
+  "actualFutureBindingsNull": true,
+  "binderSHA256": "96a8d1119d843696d253b60bb0d1e4f8076bf21f80b3e52115ea8f9e5e600537",
+  "diffSHA256": "c4c8e73e56aabecb52cbec0706131f56869fd39d3e972701460077feee2e4e44",
+  "inverseSHA256": "c1df5e71c0dff858f6809fe957feb29dc8172d9adfc82d0e05efc3f79c17e660",
+  "knownMaintenanceCaveat": "Unchanged612cb postcommand maintain/opaque pressure_v4 retained.",
+  "nativeAdmitted": false,
+  "newRemoteProcesses": "Only the existing entry transport and a second closure transport. Result binder and original physical share the same actual PID/PG; no new child is spawned by binder.",
+  "newResultBindingReason": "Original8453 sends controller log to nativeEV/controller.log; stdout contains no full RESULT/admission/traceback. A bounded exact-byte RESULT read is necessary to bind original physical result hash.",
+  "originalAcceptance": "9952/07bd/8453/e121/16babf/ab3c and exact2/0/0/0 unchanged; source-ready/orchestration completion alone supplies no native PASS.",
+  "originalDeadlineHandling": "Original native controller continues owning1500whole/60reserve. Dispatcher adds no earlier producer cutoff, no extension, no retry; closure remains within original absolute deadline. New result read<=10s then original physical<=40s in same process, and both outputs remain bounded.",
+  "originalRetirementPatternSHA256": "90ffd0ff04f30b32970b9f289d4304b173fd4bdda8cedafc7e791581b94ee29c",
+  "planSHA256": "92859916926085f2519975c2c6bf2e63256f4c2531a6af7cacf1e8496f09884c",
+  "runSHA256": "fe77efa2de410a21d19ca78f7db431706c63a2998fe742efe797c7ce687f48fa",
+  "runtimeBindings": "Assignment-only nativeAD andsha; original sentinel assertion preserved. Physical substitutes only original four placeholders after exact result byte hash is known.",
+  "schema": "NotebookNativeSequencingSourceProof.v1",
+  "sourceOnly": true,
+  "unchangedOriginalFiles": {
+    "ADMISSION.native.prepared.json": "02ce6fa6ff8c2c7ba78951c903eadcfb6682116737ac23a5a9c8e44711eb1420",
+    "NATIVE-ENTRY.prepared.py": "16babf17e274c55ebf11d48bd56a6ca264c137cdb40ab7eb87347f1d6a751551",
+    "NATIVE-PHYSICAL.prepared.py": "ab3c83bebec344b3fa160d644afd157f8c6125fc248819a316906dda46884a10"
+  },
+  "unchangedSequencerHelperBodies": [
+    "budget",
+    "persist",
+    "left",
+    "sshargv",
+    "invoke"
+  ],
+  "universalMaintenanceClaim": false
+}
