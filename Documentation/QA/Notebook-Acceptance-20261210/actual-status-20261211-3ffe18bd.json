@@ -8,7 +8,7 @@
   "ownEvidenceBaseSHA": "94de4293fd70aac2ebfe649f9bcc796a63e8e71e",
   "status": "IN_PROGRESS_NOT_COMPLETE",
   "purpose": "Dated actual-status overlay for the unchanged original 54 scenarios; no new acceptance specification or test harness.",
-  "scopeCutoff": "This overlay preserves the original54 criteria and all prior evidence, extending root23e566 only with the actual frozen57/1.5.2/2026121102 Mac build, team signing, transfer, warm224345 and coldb0a67, plus actual S07 Settings phase04b545915. Both launches showed the existing destination before Settings; one warm folder expansion and the initial cold view exposed the three existing rows; four PDF chips were separate/readable, English2x2 styles and scoped Hebrew readability were observed, and cold retention was exact. Warm app/controller completion was within300s but independent FULL was38.053375s late; cold FULL was within300s. The latest locked04b result at23:09:53UTC preserves state1e092/session2f26, all eight managed files, private97-byte note and the claimedDC2C/generation268CA; no Resume/release/Create/ACK occurred. Historical1001 automatic-location/PDF-overlap defects remain historical. PR11/c846 is a separate source-only leaf with two tests NOT_RUN. No whole-row status or physicalS11 gate is promoted.",
+  "scopeCutoff": "This overlay preserves the original54 criteria and all prior evidence, extending root23e566 only with the actual frozen57/1.5.2/2026121102 Mac build, team signing, transfer, warm224345 and coldb0a67, plus actual S07 Settings phase04b545915. Both launches showed the existing destination before Settings; one warm folder expansion and the initial cold view exposed the three existing rows; four PDF chips were separate/readable, English2x2 styles and scoped Hebrew readability were observed, and cold retention was exact. Warm app/controller completion was within300s but independent FULL was38.053375s late; cold FULL was within300s. The latest locked04b result at23:09:53UTC preserves state1e092/session2f26, all eight managed files, private97-byte note and the claimedDC2C/generation268CA; no Resume/release/Create/ACK occurred. Historical1001 automatic-location/PDF-overlap defects remain historical. PR11/c846 remains outside frozen57; its two original NotebookKit regressions now have actual2PASS/0FAIL/0SKIP in evidence0d61, while a signed changed-app build and native Settings recovery acceptance remain NOT_RUN. No whole-row status or physicalS11 gate is promoted.",
   "originalSpecification": {
     "guide": {
       "path": "Documentation/QA/Notebook-Full-App-Physical-Acceptance-20261210.md",
@@ -82,7 +82,7 @@
       "Hebrew right-aligned/mixed-text readability is observed; complete bidi/font/two tiny PNG visual fidelity and the original rich/platform fixture set remain open",
       "Actual original UI saved the same97-byte note, persisted BOTH and queued one DC2C Create. NativeQA86 claimed it then stopped on Notes access before Create/ACK. Original Settings recovery was blocked; later own staleSSH prompt cancellation preserved the claim. Full main-shortcut/readback/outboundACK and UI recovery remain open.",
       "Selected1102 warm native completion was timely but independent FULL was38.053375s late; the timely cold proof does not repair that history",
-      "Actual1102 S07 phase04b opened Settings but found no exact recovery control and made zero recovery requests/confirmations. Exact outgoingDC2C/generation268CA remains claimed. PR11/c846 visibility/error-state source and two focused regressions remain outside57 and NOT_RUN"
+      "Actual1102 S07 phase04b opened Settings but found no exact recovery control and made zero recovery requests/confirmations. Exact outgoingDC2C/generation268CA remains claimed. PR11/c846 remains outside57. Its two focused native regressions have actual2PASS/0FAIL/0SKIP; no signed changed app, native Settings recovery, claim release or outgoing ACK is accepted."
     ],
     "currentSyncStateAtCutoff": {
       "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
@@ -190,7 +190,7 @@
       "sourceSHA": "c84682089f25ce6381a93765da13bb0c55dea557",
       "pullRequest": 11,
       "outsideSelected57": true,
-      "status": "SOURCE_REVIEW_ONLY_TWO_FOCUSED_TESTS_NOT_RUN",
+      "status": "TWO_NATIVE_REGRESSIONS_PASS_CHANGED_APP_UI_NOT_RUN",
       "evidenceRef": "OUTBOX_REFRESH_PR11_SOURCE"
     }
   },
@@ -352,7 +352,7 @@
       "kind": "actual_Apple_Notes_to_Notebook_AppIntent",
       "scopeResult": "PARTIAL_DURABLE_COMMIT",
       "scope": "One real PDF note durably committed its Markdown, raw WebArchive, PDF attachment, original receipt and continuation. The returned internal ACK matched the stored envelope under the documented Date encoding difference.",
-      "limits": "Native TIMEOUT_UNCERTAIN/exit-15 at final CLI output privacy handoff; CLI output absent. Preserve the already committed note and do not replay it. Not a complete round trip or exact pre-ACK hook. Later warm/cold UI opened this Markdown note and observed PDF-label overlap, without opening the attachment or repairing the historical CLI gap.",
+      "limits": "Native TIMEOUT_UNCERTAIN/exit-15 at final CLI output privacy handoff; CLI output absent. Preserve the already committed note and do not replay it. Not a complete round trip or exact pre-ACK hook. Later warm/cold UI opened this Markdown note and observed PDF-label overlap, without opening the attachment or repairing the historical CLI gap. Later frozen1102 attachment-open02 completed general AX observation but refused PDF-row selection as obscured before any input, targeted link query or PDF press; zero PDF-open credit. Publication623f contains Documentation/QA/Notebook-PDF-UI-Open-3ffe18bd/attachment-open-02/actual-attempt02/native/PHASE-RESULT.json SHA4c8a13a28f8ddf5930242673cc0cbcb64c69cb25175d6f49548de949d22e9d02, PHYSICAL-CLOSURE.json SHAb969052e7a16ba8fd8a394ff915635b4255a35b808dd1e269faae3b9ede30d40, and LOCKED-AFTER-PHYSICAL.json SHA02fd46533c45c7e49a8728f703548c8d64b9a1197c8eb9680aeecd15cb9277dc. Protected incoming/outgoing state, all eight files and private97B remained exact. Separate desktop visibility/FULL391f and the observed authorization blocker are scoped in COORDINATOR_CURRENT; the original refusal and occlusion gate are preserved.",
       "source": {
         "gitCommit": "df50828c6a586b80ab59eefed363e1d45263fe8d",
         "path": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211/ACTUAL-PDF-COMMIT-CLI-DELIVERY-RESULT.md",
@@ -500,12 +500,15 @@
           "dfcbde1f3cc8dfa8d3b38bc4735b5b7cd36e98b5",
           "224345313fa678ac57fb95baa4f605378a3273de",
           "b0a67cb0ca7888efd97b86b90e9cc490f828a6ef",
-          "545915cb2f28cd23862c0a9d6c922e289c324903"
+          "545915cb2f28cd23862c0a9d6c922e289c324903",
+          "0d61fb57d992707fe3d124ebdf31b64078da502c",
+          "623f818f1525c9db4133734a1f615fdaa95c1a59",
+          "072159659354cc03e4597de01ae4f45774bca90c"
         ],
         "latestRootSnapshot": "23e5664209f358e85ac33fd2df2a3c8abe4db264"
       },
-      "scope": "The historical imports/ACKs and three completed incoming sources remain preserved. Selected frozen57 now has actual Mac build/sign/transfer and scoped automatic-existing-destination warm/cold UI acceptance. Original S07 UI created one97-byte DC2C copy request; QA86 stopped after claim and before Create/ACK, and latest1102 phase04b still made no recovery request/release. Real provider/iCloud/physical lanes and current combined PRO-01 native/scene acceptance remain open.",
-      "limits": "Historical native59-03 executed zero cases; no current combined native59/mounted14/public4/routing14/two-scene acceptance is inferred. Older controlled-renderer11/UIKit3/file-chip4 proofs keep their component scopes. Current57 Mac observations cover only the exact cases below; warm external FULL was38.053375s late, cold FULL was timely. Frozen QA1001 and published TF1101 are unchanged; isolated PR11/c846 tests remain NOT_RUN.",
+      "scope": "The historical imports/ACKs and three completed incoming sources remain preserved. Selected frozen57 now has actual Mac build/sign/transfer and scoped automatic-existing-destination warm/cold UI acceptance. Original S07 UI created one97-byte DC2C copy request; QA86 stopped after claim and before Create/ACK, and latest1102 phase04b still made no recovery request/release. Real provider/iCloud/physical lanes and current combined PRO-01 native/scene acceptance remain open. Root reviewed the one preflight-authorized desktop composite2538 captured02:05:45UTC: an XCTest UI Automation authorization dialog and a Force Quit memory warning were visible; the warning is not evidence of current memory pressure. Full-screen bounds/alpha1 for Dock37 and NotificationCentre51 did not represent opaque coverage of the entire image. Root reported an asynchronous user-authentication question, not a completed permission change. No foreign input, TCC request or occlusion-gate relaxation occurred.",
+      "limits": "Historical native59-03 executed zero cases; no current combined native59/mounted14/public4/routing14/two-scene acceptance is inferred. Older controlled-renderer11/UIKit3/file-chip4 proofs keep their component scopes. Current57 Mac observations cover only the exact cases below; warm external FULL was38.053375s late, cold FULL was timely. Frozen QA1001 and published TF1101 are unchanged; isolated PR11/c846 has separate actual2PASS/0FAIL/0SKIP regression evidence0d61, with changed-app UI/recovery still NOT_RUN. Desktop diagnostic02 is visibility evidence only: actual one capture/zero app launch/zero input, FULL391f1ae31fcc7dc92f4761dcb9e8306eef1b6f1a9aa2e0ff9ac3c5d698b9e4e2 at02:05:49.428014UTC. The exact Mac FULL is embedded in Documentation/QA/Notebook-PDF-UI-Open-3ffe18bd/desktop-visibility-02/PHYSICAL-PROVIDER.json (wrapper SHA14e4a89c17fdc317209aaebe20bacd1bbb49ad5283d7e70ca99a142aa7a1f07c); root's attributed visual finding is ROOT-VISUAL-REVIEW.md SHA7aa293fa25beeab2d2376623509c35b4743af3f469533c09c17d866ee006c5b5 in the same directory, publication072159. PNG2538 remains Mac-only. This adds no PDF-opening, recovery, permission-change or whole-row acceptance.",
       "native59Attempt03": {
         "outcome": "RESOURCE_ABORT",
         "casesExecuted": 0,
@@ -1055,11 +1058,11 @@
         "configuration": "BOTH; automatic false; batch1; unchanged",
         "claimReleased": false
       },
-      "limits": "Provider exit0 is not functional recovery acceptance. The recorded absence of the control does not establish its cause; the separate PR11 source correction is not in frozen57 and has no native test/build acceptance here. No foreign authentication input, ledger restoration or uncertain-write replay is inferred."
+      "limits": "Provider exit0 is not functional recovery acceptance. The recorded absence of the control does not establish its cause; the separate PR11 correction is not in frozen57 and now has two isolated native regression passes, but no signed changed-app build or Settings UI acceptance. This04b observation does not establish the cause of its missing control. No foreign authentication input, ledger restoration or uncertain-write replay is inferred."
     },
     "OUTBOX_REFRESH_PR11_SOURCE": {
-      "kind": "isolated_source_correction_and_unrun_regression_preparation",
-      "scopeResult": "SOURCE_REVIEW_ONLY_TESTS_NOT_RUN",
+      "kind": "isolated_source_correction_with_two_native_regressions",
+      "scopeResult": "TWO_NATIVE_REGRESSIONS_PASS_CHANGED_APP_UI_NOT_RUN",
       "pullRequest": 11,
       "source": {
         "gitCommit": "c84682089f25ce6381a93765da13bb0c55dea557",
@@ -1067,8 +1070,8 @@
         "sha256": "301a8526e24747607ba741dd0e455c8578faf3513514543f01ce85df092eed9a"
       },
       "selected57Changed": false,
-      "scope": "Isolated c846 changes Settings outgoing-state loading/error/stale-completion handling and adds two focused methods to the existing AppleNotesSyncCheckpointBridgeTests. Their declared native regression contract remains NOT_RUN.",
-      "limits": "This source leaf is outside frozen57 and outside the signed1102 build/warm/cold/04b cohort. No actual claim release, outgoing Create/readback/ACK, new-app build or test PASS is credited."
+      "scope": "Isolated c846 changes Settings outgoing-state loading/error/stale-completion handling and adds two focused methods to the existing AppleNotesSyncCheckpointBridgeTests. Both original methods actually passed once on the isolated c846 snapshot:2PASS/0FAIL/0SKIP, including deterministic held-lock failure/explicit retry and stale destination/revision/same-revision overlap/cancellation. Native publication 0d61fb57d992707fe3d124ebdf31b64078da502c; report Documentation/QA/Outbox-Recovery-Refresh-Native-20261211-3ffe18bd/two-regressions-cold-01/ACTUAL-TWO-REGRESSIONS.md SHA95d48d976dd7559294318d0a3dc9a6423b0ea100c3e68900444a6abe7a956ca5. Exact raw receipts are Documentation/QA/Outbox-Recovery-Refresh-Native-20261211-3ffe18bd/two-regressions-cold-01/actual/native/RESULT.json SHAf1f7b77bee63d19eee72b8c96310a1ab5f7394ec4aa62de4a752806eef92b591, PHYSICAL-CLOSURE.json SHAca1ac9fd98141c8d51094aeb5d2b2fd47e43c769210118a0c4a971551632303b, and EXTERNAL-METADATA-SUPPLEMENT.json SHAe91b9d7a40e926cad9b7a8f34294cacdaea90667a7a1c96429a89618e0f3394f.",
+      "limits": "The source and two-test fixture remain outside frozen57 and outside signed1102 build/warm/cold/04b. Only the two named regression cases receive native PASS. No signed c846 app or changed-app Settings acceptance exists; no live claim release, outgoing Create/readback/ACK, automatic recovery or cause attribution for the actual04b missing control is credited."
     }
   },
   "rows": [
@@ -1373,7 +1376,7 @@
         "acceptanceCriterion": "**נדרש:** המשאבים המיוצאים מהמקור נשמרים בבתים ומקושרים למקור הנכון; אין קישורים שבורים או ערבוב בין פתקים. ספירת ACK לבדה אינה מוכיחה מצורפים. **ראיות:** מקור קובץ לפני Notes, resource hash בפלט המקורי, stored resource hash, ספירות וקישורים, צילום עמודי PDF."
       },
       "fullCriterionStatus": "PARTIAL",
-      "actualEvidence": "The PDF batch retains its real PDF/archive with the historical final CLI transport gap. Hebrew177 retains the2883-byte archive and81-byte3x2RGB PNG; two source placements reference one asset. Historical QA1001 warm/cold showed four overlapping PDF labels. The signed57/1102 warm/cold app now shows all four original references as separate readable fixture.pdf chips; no attachment-open action occurred. Original b56 file-chip4 component acceptance remains separately scoped.",
+      "actualEvidence": "The PDF batch retains its real PDF/archive with the historical final CLI transport gap. Hebrew177 retains the2883-byte archive and81-byte3x2RGB PNG; two source placements reference one asset. Historical QA1001 warm/cold showed four overlapping PDF labels. The signed57/1102 warm/cold app now shows all four original references as separate readable fixture.pdf chips; no attachment-open action occurred. Original b56 file-chip4 component acceptance remains separately scoped. Subsequent PDF02 completed general observation but refused selection before any input/link query/press; FULLb969 and locked02fd preserve exact state/eightfiles/private97B. Separate desktop391f captured once after true preflight; root saw the system authorization/Force Quit overlays and identified that Dock/NotificationCentre full bounds alone do not prove opaque coverage. No PDF opening, permission change or acceptance promotion followed.",
       "acceptedSubcaseScopes": [
         "Actual PDF durable file/attachment retention",
         "Historical local Mac PDF rendering and24-attachment byte retention",
@@ -1395,7 +1398,7 @@
         "MANAGED_UI_1102_WARM",
         "MANAGED_UI_1102_COLD"
       ],
-      "remainingOriginalScope": "Complete original F-PNG64x64 RGBA/F-PDF3/F-ATTACH24 native source-to-stored checks and actual attachment opening on required devices, including full image/font fidelity. The retained Hebrew3x2RGB PNG/two tiny placements and677-byte PDF do not establish those original fixtures. No independent pre-AppIntent temporary-file hash exists. Preserve source-created placements, historical QA1001 overlap and the PDF CLI gap."
+      "remainingOriginalScope": "Complete original F-PNG64x64 RGBA/F-PDF3/F-ATTACH24 native source-to-stored checks and actual attachment opening on required devices, including full image/font fidelity. The retained Hebrew3x2RGB PNG/two tiny placements and677-byte PDF do not establish those original fixtures. No independent pre-AppIntent temporary-file hash exists. Preserve source-created placements, historical QA1001 overlap and the PDF CLI gap. The existing677-byte PDF still has no actual attachment-opening result: PDF02 stopped before selection, and desktop visibility391f is not PDF acceptance. Any future original UI action needs fresh owned-target/visibility predicates and resolution of the observed authorization blocker; no foreign input or unchanged retry is authorized by these receipts."
     },
     {
       "check_id": "RICH-03",
@@ -1775,7 +1778,7 @@
         "S07_UI_RECOVERY_1102_04B",
         "OUTBOX_REFRESH_PR11_SOURCE"
       ],
-      "remainingOriginalScope": "First complete the original Settings claim recovery only after oldworkflow closure, exact current268CA/DC2C custody and unobstructed ownedUI. Require removal of leaseIDs and generation only, while preserving unclaimed[] and the same operation. Then separately admit the supported native consumer with actual Notes access, fullbody+one marker+sourceNoteID and durableACK after readback. Never restore historicale9a7, queue another operation, recreate/retype the97-byte note or retry an uncertain write. Full main-shortcut acceptance remains open. The isolated PR11/c846 Settings source correction and two focused regression methods remain NOT_RUN outside frozen57; its source review is not recovery or ACK acceptance."
+      "remainingOriginalScope": "First complete the original Settings claim recovery only after oldworkflow closure, exact current268CA/DC2C custody and unobstructed ownedUI. Require removal of leaseIDs and generation only, while preserving unclaimed[] and the same operation. Then separately admit the supported native consumer with actual Notes access, fullbody+one marker+sourceNoteID and durableACK after readback. Never restore historicale9a7, queue another operation, recreate/retype the97-byte note or retry an uncertain write. Full main-shortcut acceptance remains open. The isolated PR11/c846 two original native regression methods now have actual2PASS/0FAIL/0SKIP in evidence0d61 outside frozen57. A signed changed app and actual Settings recovery remain NOT_RUN; the two-test PASS is not live recovery, outgoing readback or ACK acceptance."
     },
     {
       "check_id": "OUT-02",
@@ -2422,7 +2425,7 @@
       "rows": [
         "OUT-01"
       ],
-      "gate": "First complete the original Settings claim recovery only after oldworkflow closure, exact current268CA/DC2C custody and unobstructed ownedUI. Require removal of leaseIDs and generation only, while preserving unclaimed[] and the same operation. Then separately admit the supported native consumer with actual Notes access, fullbody+one marker+sourceNoteID and durableACK after readback. Never restore historicale9a7, queue another operation, recreate/retype the97-byte note or retry an uncertain write. Full main-shortcut acceptance remains open. Latest04b made no recovery request. Isolated PR11/c846 requires its two original focused tests and new-app acceptance; it is outside frozen57 and remains NOT_RUN."
+      "gate": "First complete the original Settings claim recovery only after oldworkflow closure, exact current268CA/DC2C custody and unobstructed ownedUI. Require removal of leaseIDs and generation only, while preserving unclaimed[] and the same operation. Then separately admit the supported native consumer with actual Notes access, fullbody+one marker+sourceNoteID and durableACK after readback. Never restore historicale9a7, queue another operation, recreate/retype the97-byte note or retry an uncertain write. Full main-shortcut acceptance remains open. Latest04b made no recovery request. Isolated PR11/c846 now has actual2PASS/0FAIL/0SKIP for its two original focused methods in evidence0d61; signed changed-app/native Settings acceptance remains NOT_RUN outside frozen57. No live recovery or outgoing ACK follows from those tests."
     }
   ],
   "publicationEffects": {
