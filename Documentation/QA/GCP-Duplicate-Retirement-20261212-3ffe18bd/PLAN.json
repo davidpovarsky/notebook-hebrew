@@ -1,0 +1,339 @@
+{
+  "schema": "NotebookExactGCPDuplicateRetirement.v1",
+  "status": "AUTHORIZED_NOT_EXECUTED",
+  "createdAtUTC": "2026-12-12 12:25:13 UTC",
+  "owner": "/root/asana_quality_storage",
+  "rootAuthorization": "Root approved retirement of exactly these eight EP duplicates, including the sparse-restore metadata; no planned local-path consumer. Canonical fae blobs and verified raw restores retain evidence.",
+  "sourceCommit": "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f",
+  "repository": "davidpovarsky/notebook-hebrew",
+  "gitBranch": "qa/notebook-gcp-duplicates-20261212-3ffe18bd",
+  "evidenceRoot": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd",
+  "scope": {
+    "exactFileCount": 8,
+    "directoriesRemoved": 0,
+    "macCalls": 0,
+    "sourcePacksResultsAdmissionsPrivateDataExcluded": true,
+    "noAutomaticSuccessor": true,
+    "noRetryOfUnknownOutcome": true
+  },
+  "qualification": {
+    "remoteReadbackAtUTC": "2026-12-12T12:19:04Z",
+    "allEightRemoteGETStatus": 200,
+    "allEightCompleteBytesAndSHA256Matched": true,
+    "beforeAfterIdentityChecksUseExactIntegerNanoseconds": true,
+    "noHandleSamples": [
+      {
+        "atUTC": "2026-12-12T12:20:49Z",
+        "counts": {
+          "pids": 209,
+          "fds": 2117,
+          "maps": 16837
+        },
+        "goneDuringScan": 0,
+        "matches": [],
+        "errors": [],
+        "complete": true,
+        "elapsed": 0.06438850390259176
+      },
+      {
+        "atUTC": "2026-12-12T12:20:49Z",
+        "counts": {
+          "pids": 209,
+          "fds": 2117,
+          "maps": 16837
+        },
+        "goneDuringScan": 0,
+        "matches": [],
+        "errors": [],
+        "complete": true,
+        "elapsed": 0.05726472893729806
+      }
+    ],
+    "closureProofs": [
+      {
+        "path": "Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-04-Terminal/PHYSICAL-CLOSURE.json",
+        "sha256": "2b37f4394be12639b010108db12222a8e9787c0fe590eda9f293628b61d42e9b",
+        "physicalClosureConfirmed": true,
+        "outcome": null,
+        "status": null,
+        "lateReconciliation": null,
+        "withinOriginalWholeDeadline": null
+      },
+      {
+        "path": "Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-05/PHYSICAL-CLOSURE.json",
+        "sha256": "42550f834829d3c0282fea784ad390d1a041c24937ed7776969940e174cfb5ef",
+        "physicalClosureConfirmed": true,
+        "outcome": null,
+        "status": null,
+        "lateReconciliation": null,
+        "withinOriginalWholeDeadline": null
+      },
+      {
+        "path": "Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-06-Terminal/PHYSICAL-CLOSURE.json",
+        "sha256": "ce8c25042812f02daf6cdf140b530ee24b402a80115ee98c39bc5d58dabb829f",
+        "physicalClosureConfirmed": true,
+        "outcome": null,
+        "status": null,
+        "lateReconciliation": null,
+        "withinOriginalWholeDeadline": null
+      },
+      {
+        "path": "Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-07-Terminal/PHYSICAL-CLOSURE.json",
+        "sha256": "819e4a8b69986ec66a59b8d5d781c3427f01e4f22f2fa406e669c7d07e096aae",
+        "physicalClosureConfirmed": true,
+        "outcome": null,
+        "status": null,
+        "lateReconciliation": null,
+        "withinOriginalWholeDeadline": null
+      },
+      {
+        "path": "Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/current0721-readonly-inventory-01/actual-01/PHYSICAL-LATE-RECONCILIATION.json",
+        "sha256": "fbf97ef9ce74a3fd73220e7b47f4f7e1d4ce7cc8e5f0106e936a4befc366452a",
+        "physicalClosureConfirmed": true,
+        "outcome": "READ_ONLY_CURRENT_INVENTORY_COMPLETE",
+        "status": "PHYSICALLY_CLOSED_LATE",
+        "lateReconciliation": true,
+        "withinOriginalWholeDeadline": false
+      },
+      {
+        "path": "Documentation/QA/Root-Execution-Recovery-20261212-3ffe18bd/GCP-Working-Copy-Recovery/GCP-ROOT-APPLE-QA-SPARSE-RESULT-01.json",
+        "sha256": "6c2f3554f4a30b0378295d0716d94a97888bc50ed815857d5e09b7c0ef9c012e",
+        "physicalClosureConfirmed": null,
+        "outcome": "REVERSIBLE_SPARSE_EXCLUSION_COMPLETE",
+        "status": null,
+        "lateReconciliation": null,
+        "withinOriginalWholeDeadline": null
+      },
+      {
+        "path": "Documentation/QA/Root-Execution-Recovery-20261212-3ffe18bd/GCP-Working-Copy-Recovery/RECOVERY-SUMMARY.json",
+        "sha256": "77ce5f041f7382257bdc250958c36cb5504fab6a69cdbca6821d9471cdddebc5",
+        "physicalClosureConfirmed": null,
+        "outcome": null,
+        "status": "ACTUAL_TWO_REVERSIBLE_WORKING_COPY_EXCLUSIONS",
+        "lateReconciliation": null,
+        "withinOriginalWholeDeadline": null
+      },
+      {
+        "path": "Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/actual-bft-02/native/PHYSICAL-CLOSURE.json",
+        "sha256": "07b464b96245bf3af418aa284b1f564183e8bb78941b526e62830c33b0c987ca",
+        "physicalClosureConfirmed": true,
+        "outcome": "FULL_RECORDED_PROCESS_RETURN",
+        "status": null,
+        "lateReconciliation": null,
+        "withinOriginalWholeDeadline": null
+      },
+      {
+        "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/mac2-original-qa-build/actual-build-01/native/PHYSICAL-CLOSURE.json",
+        "sha256": "cd33a7e09cda056fcb02419a3ab355f1745d2dec09c8b036eaa41b719169d7cd",
+        "physicalClosureConfirmed": null,
+        "outcome": "FULL_PHYSICAL_RETURN",
+        "status": null,
+        "lateReconciliation": null,
+        "withinOriginalWholeDeadline": null
+      }
+    ],
+    "consumers": [
+      {
+        "owner": "/root/asana_quality_storage",
+        "disposition": "No current or planned exact-EP reader for old callback build logs, current BFT02 log, or Candidate04; canonical historical reads suffice."
+      },
+      {
+        "owner": "/root/native_quality",
+        "disposition": "No current/planned exact-path consumer of Mac2 QA build.log; canonical published copy can supply future historical reads."
+      },
+      {
+        "owner": "/root/apple_notes_sync",
+        "disposition": "Archive/sign/transfer, rich stage and capacity analysis do not require the duplicate EP BFT02/Candidate04 pathnames."
+      },
+      {
+        "owner": "/root",
+        "disposition": "Explicitly released sparse-restore metadata pathname; no planned local-path consumer."
+      }
+    ],
+    "limitations": [
+      "Qualification observations are historical to execution; each file must freshly pass identity, hash, no-symlink, nlink and complete handle/mapping/exact-path checks.",
+      "Candidate04 original late-closure history and failed build outcomes remain unchanged in canonical receipts."
+    ]
+  },
+  "executionRules": [
+    "Read back this committed plan before unlink; if publication/readback fails, do not delete.",
+    "Use exact existing regular leaf paths only, no directories; check every parent without following symlinks.",
+    "Refuse changed, missing, unknown, held or mapped targets individually; never broaden selection.",
+    "Hash through O_NOFOLLOW descriptor, bind fstat/lstat identity and recheck immediately before exact leaf unlink.",
+    "Record actual pre/post free space and each removed/refused path; do not attribute unrelated volume changes.",
+    "Publish the actual outcome and provider terminal durably by GitHub API; no completion claim if that publication fails."
+  ],
+  "files": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ios-callback-bft-04/BUILD.log",
+      "relativePath": "ios-callback-bft-04/BUILD.log",
+      "bytes": 1985373,
+      "allocatedBytes": 1990656,
+      "sha256": "58d8339ce0b75206e20b157f49973b1d256d46f8f8b3e44bb8781bbd7c6f8773",
+      "device": 2049,
+      "inode": 9820042,
+      "nlink": 1,
+      "uid": 0,
+      "gid": 1003,
+      "mode": "0o644",
+      "mtimeNS": "1796973602497982939",
+      "canonicalGitPath": "Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-04-Terminal/BUILD.log",
+      "canonicalGitBlob": "ab76422b41053731797101b613a4dfdfee96630f",
+      "restoreURL": "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f/Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-04-Terminal/BUILD.log",
+      "restoreHTTPStatus": 200,
+      "restoreBytes": 1985373,
+      "restoreSHA256": "58d8339ce0b75206e20b157f49973b1d256d46f8f8b3e44bb8781bbd7c6f8773"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ios-callback-bft-05/BUILD.log",
+      "relativePath": "ios-callback-bft-05/BUILD.log",
+      "bytes": 2074363,
+      "allocatedBytes": 2080768,
+      "sha256": "c40241c950cc2e5b39a3781fa83d170f35eb70a580f024828485c5512cb955ec",
+      "device": 2049,
+      "inode": 10080383,
+      "nlink": 1,
+      "uid": 0,
+      "gid": 1003,
+      "mode": "0o644",
+      "mtimeNS": "1796974576007148411",
+      "canonicalGitPath": "Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-05/BUILD.log",
+      "canonicalGitBlob": "48f52e39c9bbace7266cfd0db02a70bc3d8f68ed",
+      "restoreURL": "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f/Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-05/BUILD.log",
+      "restoreHTTPStatus": 200,
+      "restoreBytes": 2074363,
+      "restoreSHA256": "c40241c950cc2e5b39a3781fa83d170f35eb70a580f024828485c5512cb955ec"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ios-callback-bft-06/BUILD.log",
+      "relativePath": "ios-callback-bft-06/BUILD.log",
+      "bytes": 2102126,
+      "allocatedBytes": 2109440,
+      "sha256": "6590213710eadb9683822414e93815dc72384a4d9104965ee56bbee212ede2e5",
+      "device": 2049,
+      "inode": 9295728,
+      "nlink": 1,
+      "uid": 0,
+      "gid": 1003,
+      "mode": "0o644",
+      "mtimeNS": "1796974945294146975",
+      "canonicalGitPath": "Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-06-Terminal/BUILD.log",
+      "canonicalGitBlob": "7e8fcc088679b8b33399499f6a7d4d531a8810f4",
+      "restoreURL": "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f/Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-06-Terminal/BUILD.log",
+      "restoreHTTPStatus": 200,
+      "restoreBytes": 2102126,
+      "restoreSHA256": "6590213710eadb9683822414e93815dc72384a4d9104965ee56bbee212ede2e5"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ios-callback-bft-07/BUILD.log",
+      "relativePath": "ios-callback-bft-07/BUILD.log",
+      "bytes": 2153259,
+      "allocatedBytes": 2158592,
+      "sha256": "54335e4a6c7c93c388d0e5783aba32bec5e83dbec3dd2299cc90f674ef888107",
+      "device": 2049,
+      "inode": 9033772,
+      "nlink": 1,
+      "uid": 0,
+      "gid": 1003,
+      "mode": "0o644",
+      "mtimeNS": "1796975968088054050",
+      "canonicalGitPath": "Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-07-Terminal/BUILD.log",
+      "canonicalGitBlob": "a91905590c425f9d6a6cd6fd1e32f2ed33940bea",
+      "restoreURL": "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f/Documentation/QA/iOS-Recovery-20261211-3ffe18bd/Evidence/Callback-BFT-07-Terminal/BUILD.log",
+      "restoreHTTPStatus": 200,
+      "restoreBytes": 2153259,
+      "restoreSHA256": "54335e4a6c7c93c388d0e5783aba32bec5e83dbec3dd2299cc90f674ef888107"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-readonly-inventory-01/CANDIDATE-04.json",
+      "relativePath": "stable-release-1102-current0721-readonly-inventory-01/CANDIDATE-04.json",
+      "bytes": 1156018,
+      "allocatedBytes": 1163264,
+      "sha256": "6b341aed3da3b0a38dbfce1774a62634f90c825f0b9d3b4a05dc449f5e92b7b2",
+      "device": 2049,
+      "inode": 8765926,
+      "nlink": 1,
+      "uid": 0,
+      "gid": 1003,
+      "mode": "0o644",
+      "mtimeNS": "1797054777800362837",
+      "canonicalGitPath": "Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/current0721-readonly-inventory-01/actual-01/CANDIDATE-04.json",
+      "canonicalGitBlob": "4c803a8ebd7de030c9486a734fd3fa6c546d4aa7",
+      "restoreURL": "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/current0721-readonly-inventory-01/actual-01/CANDIDATE-04.json",
+      "restoreHTTPStatus": 200,
+      "restoreBytes": 1156018,
+      "restoreSHA256": "6b341aed3da3b0a38dbfce1774a62634f90c825f0b9d3b4a05dc449f5e92b7b2"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/root-control-recovery-2312/GCP-ROOT-APPLE-QA-SPARSE-RESTORE-01.json",
+      "relativePath": "root-control-recovery-2312/GCP-ROOT-APPLE-QA-SPARSE-RESTORE-01.json",
+      "bytes": 1912110,
+      "allocatedBytes": 1912832,
+      "sha256": "b25e06377791f3c7bd0458696a01eed097ba9f5fb3dc78bc271b3f1706f673ad",
+      "device": 2049,
+      "inode": 8765817,
+      "nlink": 1,
+      "uid": 0,
+      "gid": 1003,
+      "mode": "0o644",
+      "mtimeNS": "1797049834391510387",
+      "canonicalGitPath": "Documentation/QA/Root-Execution-Recovery-20261212-3ffe18bd/GCP-Working-Copy-Recovery/GCP-ROOT-APPLE-QA-SPARSE-RESTORE-01.json",
+      "canonicalGitBlob": "d3db1e266db1e1d03daea20fac491fc4bed215e5",
+      "restoreURL": "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f/Documentation/QA/Root-Execution-Recovery-20261212-3ffe18bd/GCP-Working-Copy-Recovery/GCP-ROOT-APPLE-QA-SPARSE-RESTORE-01.json",
+      "restoreHTTPStatus": 200,
+      "restoreBytes": 1912110,
+      "restoreSHA256": "b25e06377791f3c7bd0458696a01eed097ba9f5fb3dc78bc271b3f1706f673ad"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-bft-02/native/build.log",
+      "relativePath": "stable-release-1102-mac1-callback-bft-02/native/build.log",
+      "bytes": 2109555,
+      "allocatedBytes": 2117632,
+      "sha256": "0a2a6e601350afe315e5d9e325ac6795cbb5f00166a1e204c206d8a5920ce5ab",
+      "device": 2049,
+      "inode": 8765598,
+      "nlink": 1,
+      "uid": 0,
+      "gid": 1003,
+      "mode": "0o644",
+      "mtimeNS": "1797047652751806441",
+      "canonicalGitPath": "Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/actual-bft-02/native/build.log",
+      "canonicalGitBlob": "7d77a4def4ef60bda2243bb061466faf6dc4f494",
+      "restoreURL": "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/actual-bft-02/native/build.log",
+      "restoreHTTPStatus": 200,
+      "restoreBytes": 2109555,
+      "restoreSHA256": "0a2a6e601350afe315e5d9e325ac6795cbb5f00166a1e204c206d8a5920ce5ab"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac2-qa-build-01/native/build.log",
+      "relativePath": "stable-release-1102-mac2-qa-build-01/native/build.log",
+      "bytes": 1428753,
+      "allocatedBytes": 1433600,
+      "sha256": "84bc7c41b51f5156d33ac24e677e494a3cdfd3a2a1dcea3dfd7ab08c3de99530",
+      "device": 2049,
+      "inode": 8764512,
+      "nlink": 1,
+      "uid": 999,
+      "gid": 1003,
+      "mode": "0o644",
+      "mtimeNS": "1797022257866013149",
+      "canonicalGitPath": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/mac2-original-qa-build/actual-build-01/native/build.log",
+      "canonicalGitBlob": "df715d52c07c917d279bfb26809cd9ae8e070df3",
+      "restoreURL": "https://raw.githubusercontent.com/davidpovarsky/notebook-hebrew/fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/mac2-original-qa-build/actual-build-01/native/build.log",
+      "restoreHTTPStatus": 200,
+      "restoreBytes": 1428753,
+      "restoreSHA256": "84bc7c41b51f5156d33ac24e677e494a3cdfd3a2a1dcea3dfd7ab08c3de99530"
+    }
+  ],
+  "nominalAllocatedBytesObserved": 14966784,
+  "measuredReclaimBytes": null,
+  "executionOutcome": null,
+  "e640AndOriginalStageFloorsUnchanged": true,
+  "ciIsolation": {
+    "mainUnchanged": true,
+    "baseWorkflowsPushBranches": [
+      "main"
+    ],
+    "qaBranchOnly": true
+  }
+}
