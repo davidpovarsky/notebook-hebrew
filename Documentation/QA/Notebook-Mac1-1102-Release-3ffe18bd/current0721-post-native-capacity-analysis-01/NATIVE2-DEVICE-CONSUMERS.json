@@ -1,0 +1,162 @@
+{
+  "MacCalls": 0,
+  "actualCurrentFinishedLease": {
+    "exitCode": 0,
+    "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+    "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
+    "state": "finished",
+    "workspaceLockKey": "0dd3a18084e38571f15567f7.workspace.lock"
+  },
+  "actualNativeEvidence": [
+    {
+      "bytes": 22226,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-native-02-dispatch02/RESULT.mac-raw.json",
+      "sha256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda"
+    },
+    {
+      "bytes": 17630,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-native-02-dispatch02/PHYSICAL.mac-raw.json",
+      "sha256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332"
+    },
+    {
+      "bytes": 290,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-native-02-dispatch02/native-receipt-mirror/DEVICE-CREATE-DISPATCH.json",
+      "sha256": "61d36f564c5a4070b5d0008a0f2bd07f42f8923019d39bf18c5fd4955bdf53b3"
+    },
+    {
+      "bytes": 363,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-native-02-dispatch02/native-receipt-mirror/DEVICE-OWNERSHIP.json",
+      "sha256": "d1e250ae18781e4a43cff2e085cb6b402762b072ce9a900b26e30f186d341278"
+    },
+    {
+      "bytes": 170,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-native-02-dispatch02/native-receipt-mirror/DEVICE-SHUTDOWN.json",
+      "sha256": "403ae6e1d81f72afc331097400d7dfbeef0ddd9225c77a81504f60a5605e8f44"
+    },
+    {
+      "bytes": 850,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-native-02-dispatch02/native-receipt-mirror/LEASE-0721.finished.json",
+      "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
+    }
+  ],
+  "actualSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "actualSummary": {
+    "expectedFailures": 0,
+    "failed": 0,
+    "passed": 2,
+    "skipped": 0,
+    "total": 2
+  },
+  "capacity": {
+    "bytesReclaimedClaimed": 0,
+    "forecastCounted": false,
+    "observedGapBeforeTransferBytes": 1279717376,
+    "ordinaryOnlySignerThresholdBytes": 6979321856,
+    "physicalObservedFreeBytes": 5699604480,
+    "postTransferFitClaimed": false,
+    "simctlReportedDataPathSize": 1333264384,
+    "simctlReportedLogPathSize": 114688,
+    "uniqueAllocatedOrReclaimProven": false
+  },
+  "consumerFindings": [
+    {
+      "finding": "The original phase creates one uniquely named fresh device, binds its actual UUID, tests on it, then shuts down that UUID and records dataRetained=true. That original closure record is preserved. It does not establish a permanent post-phase requirement to keep device data.",
+      "sha256": "9952534c942ad4466e23d81d87d8e2d089300b10a9cb06c9519ccddd68d93f39",
+      "source": "callback_recovery.py"
+    },
+    {
+      "finding": "Original unsigned Archive uses the shipping iOS build route and actual source/cache/products/managed receipts; no live native2 simulator input.",
+      "sha256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+      "source": "archive_execution.py"
+    },
+    {
+      "finding": "Consumes full shipping Archive manifest/tree, source, canonical release paths, signing validation and original signer; no live device or simulator-data input.",
+      "sha256": "1571e65bb418ae8811acd0af9d831d36c8231e872af402fa554a9b6e14e89ce2",
+      "source": "post_archive_execution.py"
+    },
+    {
+      "finding": "Consumes canonical full unsigned shipping Archive and signing inputs, emits signed Archive/export/IPA verification; no live device input.",
+      "sha256": "5aaf4b224ade9df5fb96c0dbd24e9cef97b32d63609fd34dc44c507efafef1de",
+      "source": "57f8:Tools/Release/Notebook/sign_and_export.py"
+    },
+    {
+      "finding": "Hashes and reads immutable callback RESULT/FULL, checks source/test identity, runtimeExecuted, physicalClosureConfirmed, exact two passed names and2/0/0/0 summary; no simctl/device-data query.",
+      "sha256": "7ec71433c262f4c933faaa253afa12c355e90280c7a1810c303627aef714a7f0",
+      "source": "publication_execution.py verify_gates"
+    }
+  ],
+  "createdAtUTC": "2026-12-12T06:52:13.934210+00:00",
+  "deletionAuthorized": false,
+  "device": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data",
+    "dataPathSize": 1333264384,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "isAvailable": true,
+    "lastUsedAt": "2026-12-12T06:43:53Z",
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/35DB48BE-186C-4889-A87E-44A3B8519E8B",
+    "logPathSize": 114688,
+    "name": "Notebook-1102-Callbacks-iPhone-Mac1-source03-3ffe18bd-02",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "state": "Shutdown",
+    "udid": "35DB48BE-186C-4889-A87E-44A3B8519E8B"
+  },
+  "deviceCreationName": "Notebook-1102-Callbacks-iPhone-Mac1-source03-3ffe18bd-02",
+  "deviceCreationOwner": "/root/asana_quality_storage",
+  "frozenReleaseToolScope": {
+    "directory": "Tools/Release/Notebook",
+    "files": [
+      "audit_registered_actions.py",
+      "observe_release_build.py",
+      "release_config.py",
+      "release_preflight.py",
+      "sign_and_export.py",
+      "validate_and_upload.py",
+      "validate_verified_ipa.py"
+    ],
+    "noDirectLiveSimulatorOrUDIDConsumerFound": true,
+    "noGeneralClaimAboutAllPossibleFutureWork": true,
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+  },
+  "futureOption": "A separately authorized retirement of only this exact dedicated completed Shutdown simulator is source-compatible with the reviewed release chain. This document creates no runtime admission or cleanup code.",
+  "futureQualificationStillRequired": [
+    "exact current UUID/name/runtime/type/owner path identity",
+    "Shutdown and no current/planned consumer or holder",
+    "current lease and relevant original locks/producer state",
+    "protected receipts/xcresult/Products/source/log custody",
+    "separate finite root admission and actual post-action physical/free-space observations"
+  ],
+  "mustPreserve": [
+    "immutable RESULT1f9961ad/FULL66cec883 and provider/ownership/create/shutdown/TEST-SUMMARY/TEST logs",
+    "raw result.xcresult outside the device directory",
+    "full original xctestrun and qualifier/static-proof records",
+    "all current and preserved Products including fat NotebookKit.o",
+    "source710 and pinned sources/repositories",
+    "the current finished leasef645f32d",
+    "per-device logPath evidence and any unique diagnostics according to the future qualification contract",
+    "all other devices, shared runtimes, Notes/ledger/config and user data"
+  ],
+  "nativeAcceptanceBoundForFutureAdmission": {
+    "actualFutureAdmissionNotCreated": true,
+    "physicalClosureSHA256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332",
+    "releaseSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "resultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/RESULT.json",
+    "resultSHA256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda",
+    "rootAcceptedInSession": true,
+    "testSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+  },
+  "old765aLeaseNotReused": true,
+  "originalArchiveSignControlsChanged": false,
+  "owner": "/root/apple_notes_sync",
+  "passedTestNames": [
+    "NotesSyncLiveControlTests.testLiveCancelIntentOnlyForwardsRequestWithExactFence",
+    "NotesSyncLiveControlTests.testLivePauseIntentForwardsExactFenceAndPropagatesFailure"
+  ],
+  "priorCapacityAnalysisPreserved": true,
+  "schema": "NotebookNative2CompletedDeviceConsumerFinding.v1",
+  "scope": "Only the completed original two-case callback simulator and the existing frozen57 release chain.",
+  "selectedTests": [
+    "NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+    "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+  ],
+  "sourceOnly": true
+}
