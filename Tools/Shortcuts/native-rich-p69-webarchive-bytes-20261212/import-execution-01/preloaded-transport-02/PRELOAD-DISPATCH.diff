@@ -6,7 +6,7 @@
  }
 +
 +function p69PreloadInputs(files) {
-+ const fixed={"PRELOAD-PLAN.json":"c40ebf3135b11746556aedd813103adbfbb5edbac132cc7334e5aaadecd486e8","PRELOAD-READER.py":"39c87e993c4497eca4edcd9a486b80de42d5b9d95a7f78a5e51c41dc4ee9394e","OBSERVE-DIRECT-SUPERVISOR.dispatched.py":"f7357fff252eb860b78890de73bd9b76980da552bef262b5484405ba6a268858"};
++ const fixed={"PRELOAD-PLAN.json":"8e493e23dfe9d86d65656f8fb531c63b15ca15f7292313bce386735dc6f3e3dc","PRELOAD-READER.py":"961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624","OBSERVE-DIRECT-SUPERVISOR.dispatched.py":"f7357fff252eb860b78890de73bd9b76980da552bef262b5484405ba6a268858"};
 + for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Exact preload input required "+name);
 + const p=JSON.parse(files["PRELOAD-PLAN.json"]);
 + if(p.sourceOnly!==true||p.actualUploadPath!==null||p.actualStageVerification!==null||p.uploadRuntimeAuthority!==null||p.importRuntimeAuthority!==null)throw Error("Prepared transport only");

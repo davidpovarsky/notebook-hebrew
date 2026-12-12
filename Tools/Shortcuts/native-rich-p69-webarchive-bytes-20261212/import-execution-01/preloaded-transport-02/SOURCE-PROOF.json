@@ -29,19 +29,19 @@
   },
   "files": {
     "PRELOAD-PLAN.json": {
-      "sha256": "c40ebf3135b11746556aedd813103adbfbb5edbac132cc7334e5aaadecd486e8",
+      "sha256": "8e493e23dfe9d86d65656f8fb531c63b15ca15f7292313bce386735dc6f3e3dc",
       "bytes": 2935
     },
     "PRELOAD-READER.py": {
-      "sha256": "39c87e993c4497eca4edcd9a486b80de42d5b9d95a7f78a5e51c41dc4ee9394e",
-      "bytes": 2390
+      "sha256": "961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624",
+      "bytes": 2397
     },
     "PRELOADED-DISPATCH.js": {
-      "sha256": "051d73a78ca4b41eae5b2679a420cadf57475506ce4de5c312d2e1c8505926b2",
+      "sha256": "001786ce596046426defaabe178208c40f40d4ec0042e776d3b53a6a2c986e54",
       "bytes": 18139
     },
     "PRELOAD-DISPATCH.diff": {
-      "sha256": "1eaf64487a02997e26aa603bd39806f57a8c4071515a53ae6a1fabf60df745b1",
+      "sha256": "9ee2d0667ba71ff66ca59ef711b18ab781bd964e5703e535f382a2e8caa02353",
       "bytes": 8154
     }
   },
@@ -60,22 +60,23 @@
       "base64Characters": 164624
     },
     "readback": {
-      "rootPythonCodeBytes": 6111,
-      "shellCommandBytes": 6333
+      "rootPythonCodeBytes": 6118,
+      "shellCommandBytes": 6340
     },
     "shortDispatch": {
       "sourceBytes": 123459,
-      "rootPythonCodeBytes": 10021,
-      "shellCommandBytes": 10291
+      "rootPythonCodeBytes": 10028,
+      "shellCommandBytes": 10298
     },
     "originalInline": {
       "sourceBytes": 123459,
       "rootPythonCodeBytes": 127668,
       "shellCommandBytes": 127746
     },
-    "preloadReaderSHA256": "39c87e993c4497eca4edcd9a486b80de42d5b9d95a7f78a5e51c41dc4ee9394e",
-    "wrapperSHA256": "051d73a78ca4b41eae5b2679a420cadf57475506ce4de5c312d2e1c8505926b2",
-    "wrapperBytes": 18139
+    "preloadReaderSHA256": "961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624",
+    "wrapperSHA256": "001786ce596046426defaabe178208c40f40d4ec0042e776d3b53a6a2c986e54",
+    "wrapperBytes": 18139,
+    "bytecodeDisabledBeforeHelperImports": true
   },
   "noAdditionalSimulationSuite": true,
   "transport": {
@@ -106,5 +107,9 @@
     "A new upload and readback need Root authority; import needs its separate fresh authority and all unchanged original guards.",
     "The HTTP/agent upload completion and ownership are not presumed. Unknown upload is reconciled at the exact target without replay.",
     "Stage bytes occupy existing disk before fresh admission; subsequent original free-space/RAM/peer guards are unchanged. No reclaimed-space or fit credit is claimed."
-  ]
+  ],
+  "bytecodeOrderCorrection": {
+    "unenteredPredecessor": "5ebe986bf03d8db4884b286c545c3b4350f29e89",
+    "change": "Disable Python bytecode before importing any other reader modules; original54c prefix unchanged"
+  }
 }

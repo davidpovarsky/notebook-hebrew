@@ -1,5 +1,6 @@
-import os,sys,stat,json,hashlib,datetime,socket
+import sys
 sys.dont_write_bytecode=True
+import os,stat,json,hashlib,datetime,socket
 def read_p69_preload(path,plan):
  assert os.getuid()==0 and sys.platform=="darwin" and socket.gethostname()==plan["hostname"]
  assert type(path) is str and path==plan["expectedExistingUploadBase"]+"/"+plan["targetRelativePath"]
