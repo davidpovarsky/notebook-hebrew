@@ -16,8 +16,8 @@
       "sha256": "719955860ec868b01e7a4024caf830101ada370e195b65cb16d55dbc00fb5b31"
     },
     "DIRECT-SUPERVISOR.template.py": {
-      "bytes": 9390,
-      "sha256": "9aeb0844e2d44505e8d514f9edea40d00708db9161382497facfc35d50892457"
+      "bytes": 9614,
+      "sha256": "c91c84f57f4f51e3f8b36befcd03da6540783383a5aa1c878acfb818f9ae8d2a"
     },
     "PLAN.json": {
       "bytes": 2109,
@@ -141,5 +141,45 @@
     "peerAdditionalRAMBytes",
     "sourceReviewReference"
   ],
-  "downstreamDeletion": "NOT AUTHORIZED; requires actual durable complete object proof, full physical/provider closure, GitHub byte readback and separate Root instruction."
+  "downstreamDeletion": "NOT AUTHORIZED; requires actual durable complete object proof, full physical/provider closure, GitHub byte readback and separate Root instruction.",
+  "dispatchBinder": {
+    "path": "DIRECT-DISPATCH.js",
+    "sha256": "fbd5d8eb02881a6712de9e2c987f87856c0b43d24d02bae3d0f4de41b62e4fb5",
+    "opaqueDecodedSourceMustEqualExecutedACTUAL_SOURCE": true,
+    "providerTimeoutSeconds": 240
+  },
+  "persistenceCorrection": {
+    "oldSourceSHA256": "9aeb0844e2d44505e8d514f9edea40d00708db9161382497facfc35d50892457",
+    "newSourceSHA256": "c91c84f57f4f51e3f8b36befcd03da6540783383a5aa1c878acfb818f9ae8d2a",
+    "oldBinderSHA256": "6d5f44dc4041f280fda485f7b65384951e5066eb7406704c9af2f3d56e1f8313",
+    "newBinderSHA256": "fbd5d8eb02881a6712de9e2c987f87856c0b43d24d02bae3d0f4de41b62e4fb5",
+    "replacements": [
+      {
+        "old": " sync()\n write(C/'WORKER-TRANSPORT-RESULT.json',{'at':utc(),'workerNaturalExit':worker_rc,'error':error,'physicalPending':True})\n # This independent closure",
+        "new": " try:\n  sync()\n  write(C/'WORKER-TRANSPORT-RESULT.json',{'at':utc(),'workerNaturalExit':worker_rc,'error':error,'physicalPending':True})\n except BaseException as e:error=(error or '')+'; transport persistence: '+type(e).__name__+': '+str(e)[:700]\n # This independent closure"
+      },
+      {
+        "old": " sync()\n if (C/'PHYSICAL.mac.json').is_file():mac=json.loads((C/'PHYSICAL.mac.json').read_bytes())",
+        "new": " try:sync()\n except BaseException as e:error=(error or '')+'; physical sync: '+type(e).__name__+': '+str(e)[:700]\n if (C/'PHYSICAL.mac.json').is_file():mac=json.loads((C/'PHYSICAL.mac.json').read_bytes())"
+      }
+    ],
+    "inverseExact": true,
+    "workerPhysicalPlanUnchanged": true
+  },
+  "historicalGCPToMacContainerMap": [
+    {
+      "GCPPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/release-candidate-2026121101/CANDIDATE-MISSING-OBJECTS.pack",
+      "name": "pack-46d7eeb8592482993cabd8bc3844aac04df98491.pack",
+      "source": "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/.git/objects/pack/pack-46d7eeb8592482993cabd8bc3844aac04df98491.pack",
+      "bytes": 15446336,
+      "sha256": "cb0baecb569241bff1c42b32f9bce697f115b717f950e57af9c6ba1ea8ecdbbc"
+    },
+    {
+      "GCPPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-full-object-repair-01/CANONICAL-LOCAL338.pack",
+      "name": "pack-911fe12d2d85a545d97494bcd1c14f9109abc5a4.pack",
+      "source": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/.git/objects/pack/pack-911fe12d2d85a545d97494bcd1c14f9109abc5a4.pack",
+      "bytes": 9695631,
+      "sha256": "3f2ed758d99788b52f6031cb9a12662e9b0c1b119ca47e9eeb639a7cd0409e49"
+    }
+  ]
 }
