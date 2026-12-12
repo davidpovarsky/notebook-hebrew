@@ -1,0 +1,24 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Test Suite 'Selected tests' started at 2026-12-12 15:37:07.493.
+Test Suite 'NotebookKitTests.xctest' started at 2026-12-12 15:37:07.498.
+Test Suite 'FileChangeTests' started at 2026-12-12 15:37:07.498.
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceANewerEdit]' started.
+/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift:223: error: -[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceANewerEdit] : XCTAssertEqual failed: ("Draft") is not equal to ("Plan revised") - the older failure replaced the active draft
+/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift:224: error: -[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceANewerEdit] : XCTAssertEqual failed: ("Draft") is not equal to ("Plan revised") - the older completion rewrote the newer field
+/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift:231: error: -[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceANewerEdit] : XCTAssertEqual failed: threw error "Error Domain=NSCocoaErrorDomain Code=260 "The file “Plan revised.md” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/notebook-changes-170F7922-9883-425E-AE4A-6EE79973EF76/Papers/Plan revised.md, NSURL=file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/notebook-changes-170F7922-9883-425E-AE4A-6EE79973EF76/Papers/Plan%20revised.md, NSUnderlyingError=0x759fb2e0d0 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}"
+/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift:232: error: -[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceANewerEdit] : XCTAssertFalse failed
+/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift:233: error: -[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceANewerEdit] : XCTAssertNotNil failed
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceANewerEdit]' failed (5.403 seconds).
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceAReusedRow]' started.
+/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift:280: error: -[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceAReusedRow] : XCTAssertEqual failed: ("Draft") is not equal to ("Entry 08") - the failed rename wrote onto the recycled field
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceAReusedRow]' failed (0.700 seconds).
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameRefreshesAfterAnotherEditEnds]' started.
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameRefreshesAfterAnotherEditEnds]' passed (0.385 seconds).
+Test Suite 'FileChangeTests' failed at 2026-12-12 15:37:13.987.
+	 Executed 3 tests, with 6 failures (1 unexpected) in 6.488 (6.489) seconds
+Test Suite 'NotebookKitTests.xctest' failed at 2026-12-12 15:37:13.987.
+	 Executed 3 tests, with 6 failures (1 unexpected) in 6.488 (6.489) seconds
+Test Suite 'Selected tests' failed at 2026-12-12 15:37:13.987.
+	 Executed 3 tests, with 6 failures (1 unexpected) in 6.488 (6.494) seconds
+Note: Some test targets reported failures:
+  - NotebookKitTests (XCTest)

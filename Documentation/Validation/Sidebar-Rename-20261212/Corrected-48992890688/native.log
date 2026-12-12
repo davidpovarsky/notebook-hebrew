@@ -1,0 +1,26 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Test Suite 'Selected tests' started at 2026-12-12 15:49:27.041.
+Test Suite 'NotebookKitTests.xctest' started at 2026-12-12 15:49:27.046.
+Test Suite 'FileChangeTests' started at 2026-12-12 15:49:27.046.
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceANewerEdit]' started.
+2026-12-12 15:49:29.345 xctest[14262:42615] NSFileSandboxingRequestRelatedItemExtension: Failed to issue extension for /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/notebook-changes-E301A18C-A095-4667-8BD1-BEB51C61940A/Papers/Plan revised.md because: Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceANewerEdit]' passed (2.437 seconds).
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceAReusedRow]' started.
+/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift:87: error: -[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceAReusedRow] : failed - never: the original field was reused for an Archive document
+/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift:269: error: -[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceAReusedRow] : XCTUnwrap failed: expected non-nil value of type "FileNode" - the regression requires observed reuse, not an assumed row index
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameCannotReplaceAReusedRow]' failed (35.044 seconds).
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameRefreshesAfterAnotherEditEnds]' started.
+Test Case '-[NotebookKitTests.FileChangeTests testAFailedSidebarRenameRefreshesAfterAnotherEditEnds]' passed (0.565 seconds).
+Test Case '-[NotebookKitTests.FileChangeTests testANameAlreadyTakenGoesBack]' started.
+Test Case '-[NotebookKitTests.FileChangeTests testANameAlreadyTakenGoesBack]' passed (0.335 seconds).
+Test Case '-[NotebookKitTests.FileChangeTests testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten]' started.
+2026-12-12 15:50:06.281 xctest[14262:42584] NSFileSandboxingRequestRelatedItemExtension: Failed to issue extension for /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/notebook-changes-372F59A4-F017-4787-9175-406397F47AEE/Papers/Plan.md because: Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"
+Test Case '-[NotebookKitTests.FileChangeTests testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten]' passed (2.497 seconds).
+Test Suite 'FileChangeTests' failed at 2026-12-12 15:50:07.926.
+	 Executed 5 tests, with 2 failures (0 unexpected) in 40.879 (40.880) seconds
+Test Suite 'NotebookKitTests.xctest' failed at 2026-12-12 15:50:07.927.
+	 Executed 5 tests, with 2 failures (0 unexpected) in 40.879 (40.881) seconds
+Test Suite 'Selected tests' failed at 2026-12-12 15:50:07.927.
+	 Executed 5 tests, with 2 failures (0 unexpected) in 40.879 (40.885) seconds
+Note: Some test targets reported failures:
+  - NotebookKitTests (XCTest)

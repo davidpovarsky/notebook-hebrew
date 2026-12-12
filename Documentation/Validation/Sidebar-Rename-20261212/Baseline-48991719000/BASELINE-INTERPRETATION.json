@@ -1,0 +1,45 @@
+{
+  "status": "BASELINE_SENSITIVITY_ESTABLISHED_PRODUCT_NOT_ACCEPTED",
+  "runID": 48991719000,
+  "jobID": 150687599265,
+  "ciCommit": "7591d64f1db5cc8a6cf92fd7a4d81aeb660d6662",
+  "sourceSHA": "2ee95d597d4b11753afaaf0139b87620a21b7fd8",
+  "testsExecuted": 3,
+  "passedCases": 1,
+  "failedCases": 2,
+  "skippedCases": 0,
+  "extraCases": 0,
+  "assertionFailures": 6,
+  "unexpectedAssertionFailures": 1,
+  "intendedFailures": [
+    {
+      "test": "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit",
+      "actual": "Draft overwrote active Plan revised draft and field; the later Plan revised.md was consequently absent.",
+      "lines": [
+        223,
+        224,
+        231,
+        232,
+        233
+      ]
+    },
+    {
+      "test": "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow",
+      "actual": "The actual recycled field showing Entry 08 was overwritten with Draft.",
+      "lines": [
+        280
+      ]
+    }
+  ],
+  "controlPassed": "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds",
+  "sourceRowsUnchanged": 425,
+  "actualOriginalCleanCheckouts": 4,
+  "originalSidebarSHA256": "9faf5f33f023ed3257d003d7e5a6d24b27b1d4811c992ceafd51951c17798f67",
+  "sameFixtureSHA256": "167722f1b1344a6c6d5fa320bada65ef9a9a30750f78ee4d6341e5815b0b0a12",
+  "coarseCoordinatorLimit": "Its nativeStatus defaults to NOT_RUN after failed gate; detailed child RESULT and native log prove three actual executions. No status was rewritten.",
+  "physicalClosureSHA256": "322e588fdfe35049a89044f2aa3a5f1987017233502d70e2660f8351443c062c",
+  "nativeLogSHA256": "c6ed2e22ce0e983194d8111002dd5e5c5159e1083ffd936a0c5f03795fff770b",
+  "resultSHA256": "e3b12717a875fe66d271732799fc742c02e090158884667563d78ae856d5ad32",
+  "rawLogSHA256": "fcbd5ef1dcb3d33c6ec90546cf8cfb95ab980f474781536e2c5c926fd48c58cc",
+  "nextRequiredEvidence": "Original corrected-source focused5 with the same three new tests plus two affected original rename controls; full ordinary passing gate and physical return."
+}

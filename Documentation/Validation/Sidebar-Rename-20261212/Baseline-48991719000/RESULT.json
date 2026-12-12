@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "sourceSHA": "2ee95d597d4b11753afaaf0139b87620a21b7fd8",
+  "outcome": "FAILED",
+  "phase": "test",
+  "startedAt": "2026-12-12T15:36:58.406641+00:00",
+  "sourceFileCount": 425,
+  "expectedTests": 3,
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501
+  },
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "capacityBudget": {
+    "coordinatedAtEpoch": 1797089818.009503,
+    "ownIncrementalBytes": 134217728,
+    "ownTransientBytes": 134217728,
+    "freshDependencyFetchBytes": 0,
+    "operatingSystemMarginBytes": 4294967296,
+    "ordinaryMarginBytes": 536870912,
+    "peerRemainingBytes": 0,
+    "workRAMBytes": 2147483648,
+    "osRAMMarginBytes": 536870912,
+    "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+    "swiftJobs": 1,
+    "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
+    "cacheState": "this run's authenticated build",
+    "dependencyBudgetBasis": "Additional 1 GiB reserved for fresh four-pin mirrors/checkouts; budget, not a measured peak",
+    "standardUniqueVM": true,
+    "phase": "test"
+  },
+  "actualCapacity": {
+    "at": "2026-12-12T15:37:00.666759+00:00",
+    "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+    "hostKind": "standard unique GitHub-hosted VM",
+    "sharedMacScope": false,
+    "observation": "admission",
+    "raw": {
+      "sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    50676.\nPages active:                                 121339.\nPages inactive:                               138946.\nPages speculative:                              3449.\nPages throttled:                                   0.\nPages wired down:                              86516.\nPages purgeable:                                 107.\n\"Translation faults\":                       20738314.\nPages copy-on-write:                         3057268.\nPages zero filled:                           4858511.\nPages reactivated:                            273887.\nPages purged:                                  12168.\nFile-backed pages:                            203446.\nAnonymous pages:                               60288.\nPages stored in compressor:                   172905.\nPages occupied by compressor:                  57136.\nDecompressions:                               144285.\nCompressions:                                 349109.\nPageins:                                      737740.\nPageouts:                                        473.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+    },
+    "measurementComplete": true,
+    "workRAMBytes": 2147483648,
+    "additionalRAMReserveBytes": 536870912,
+    "swiftJobs": 1,
+    "hardRSSCapEnforced": false,
+    "processPeakMeasured": false,
+    "pageSizeBytes": 16384,
+    "vmStatCounters": {
+      "Pages free": 50676,
+      "Pages active": 121339,
+      "Pages inactive": 138946,
+      "Pages speculative": 3449,
+      "Pages throttled": 0,
+      "Pages wired down": 86516,
+      "Pages purgeable": 107,
+      "\"Translation faults\"": 20738314,
+      "Pages copy-on-write": 3057268,
+      "Pages zero filled": 4858511,
+      "Pages reactivated": 273887,
+      "Pages purged": 12168,
+      "File-backed pages": 203446,
+      "Anonymous pages": 60288,
+      "Pages stored in compressor": 172905,
+      "Pages occupied by compressor": 57136,
+      "Decompressions": 144285,
+      "Compressions": 349109,
+      "Pageins": 737740,
+      "Pageouts": 473,
+      "Swapins": 0,
+      "Swapouts": 0
+    },
+    "availabilityQueues": [
+      "Pages free",
+      "Pages inactive",
+      "Pages speculative"
+    ],
+    "availableRAMBytes": 3163275264,
+    "physicalMemoryBytes": 7516192768,
+    "RAMRequiredBytes": 2684354560,
+    "pressure": 1,
+    "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+    "freeBytes": 47905026048,
+    "diskRequiredBytes": 5100273664
+  },
+  "freeBytesBefore": 47905017856,
+  "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+  "ciIdentity": {
+    "schema": 1,
+    "sourceSHA": "2ee95d597d4b11753afaaf0139b87620a21b7fd8",
+    "ciCommit": "7591d64f1db5cc8a6cf92fd7a4d81aeb660d6662",
+    "ciParentSHA": "2ee95d597d4b11753afaaf0139b87620a21b7fd8",
+    "sourceParentSHA": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+    "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+    "source": "/Users/runner/work/notebook-hebrew/notebook-hebrew",
+    "runnerTemp": "/Users/runner/work/_temp",
+    "evidenceDirectory": "/Users/runner/work/_temp/notebook-sidebar-rename-2ee95d597d4b-48991719000-1",
+    "host": "sat12-bq147-4703ace7-e456-434b-99b8-99a4a970d2ed-32932BC2871D.local",
+    "uid": 501,
+    "gid": 20,
+    "coordinatorPID": 12154,
+    "coordinatorPGID": 12154,
+    "coordinatorIdentity": {
+      "pid": 12154,
+      "ppid": 12153,
+      "pgid": 12154,
+      "uid": 501,
+      "lstart": "Sat Dec 12 15:29:42 2026",
+      "command": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B Tools/Validation/sidebar-rename/coordinator.py run"
+    },
+    "runKey": "s2ee95d597d4b-48991719000-1",
+    "githubRunID": "48991719000",
+    "githubRunAttempt": "1",
+    "githubRef": "refs/heads/test/notebook-sidebar-rename-baseline3-ci-20261212-5d1c1ec6",
+    "githubRepository": "davidpovarsky/notebook-hebrew",
+    "runnerName": "GitHub Actions 1000032665",
+    "runnerEnvironment": "github-hosted",
+    "developerDir": "/Applications/Xcode_27.0.app/Contents/Developer",
+    "python": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+    "controlFiles": {
+      "Tools/Validation/sidebar-rename/manifest.json": "fd07ddc5ecb329a535e3bf8f6f26a15bf71a4b6ed00a3ecb8eeb64e4ac04c863",
+      "Tools/Validation/sidebar-rename/ci_support.py": "3645965510c3a69042104628754a8ab1f0773e5185b920f085217e6bd498d903",
+      "Tools/Validation/sidebar-rename/submit_gui_job.py": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+      "Tools/Validation/sidebar-rename/build_only.py": "dd16348e812c3fdcc89c6723529002cac9db778feaaeaf8c44ebf0ed8fcebe12",
+      "Tools/Validation/sidebar-rename/test_only.py": "8cf374e73c2cf1c194c97eb87cacc5a68c212fc66f770cbfe9ff5c05cac534bc",
+      "Tools/Validation/sidebar-rename/coordinator.py": "9e67d1cde87dad64f616d4d4510c973fd16628ce07b677e2724586975e260fff",
+      ".github/workflows/notebook-sidebar-rename.yml": "67e7fa01b9d310098572abc7da857e0cee2f01b835653c6a8cd36c33cfa195aa"
+    },
+    "createdAt": "2026-12-12T15:29:47.501285+00:00",
+    "canonicalMacCacheOrLeaseUsed": false
+  },
+  "reusedBuild": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "36c38472bcd3276e01f19e55fef4a96b12134fb74cfd46eb472bb8ea61215a51",
+    "buildLogSHA256": "2d1658644bb163a3d60c8cff23e87983e25b873da3292b6afb7989a6b8a13d3c",
+    "builtTestExecutables": [
+      {
+        "path": "/Users/runner/work/_temp/notebook-sidebar-rename-2ee95d597d4b-48991719000-1/derived/out/Products/Debug/NotebookKitTests.xctest/Contents/MacOS/NotebookKitTests",
+        "sha256": "7bfea11906138132f4bad909916bd30aef7df5ce35097405e3992264d1d6b58b",
+        "bytes": 74435760
+      }
+    ]
+  },
+  "dependenciesBefore": [
+    {
+      "name": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    {
+      "name": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    {
+      "name": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    {
+      "name": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "1",
+        "--package-path",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/runner/work/_temp/notebook-sidebar-rename-2ee95d597d4b-48991719000-1/derived",
+        "--cache-path",
+        "/Users/runner/work/_temp/notebook-sidebar-rename-2ee95d597d4b-48991719000-1/packages",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "seconds": 4.970202374999985,
+      "sha256": "85b846f2d55e8e4b2252b148ce94204606af85521c9de493908ca8b6f176be48",
+      "pid": 29344,
+      "processGroup": 29344,
+      "error": null
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "1",
+        "--package-path",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit",
+        "--scratch-path",
+        "/Users/runner/work/_temp/notebook-sidebar-rename-2ee95d597d4b-48991719000-1/derived",
+        "--cache-path",
+        "/Users/runner/work/_temp/notebook-sidebar-rename-2ee95d597d4b-48991719000-1/packages",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "FileChangeTests/(testAFailedSidebarRenameCannotReplaceANewerEdit|testAFailedSidebarRenameCannotReplaceAReusedRow|testAFailedSidebarRenameRefreshesAfterAnotherEditEnds)$"
+      ],
+      "log": "native.log",
+      "exitCode": 1,
+      "seconds": 8.216495957999996,
+      "sha256": "c6ed2e22ce0e983194d8111002dd5e5c5159e1083ffd936a0c5f03795fff770b",
+      "pid": 29381,
+      "processGroup": 29381,
+      "error": null
+    }
+  ],
+  "selectedTests": [
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit",
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow",
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds"
+  ],
+  "caseResults": {
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit": [
+      "failed"
+    ],
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow": [
+      "failed"
+    ],
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds": [
+      "passed"
+    ]
+  },
+  "missingOrFailed": [
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit",
+    "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow"
+  ],
+  "unexpectedCases": [],
+  "nativeExitCode": 1,
+  "testCountPassed": 1,
+  "summaries": [
+    "\t Executed 3 tests, with 6 failures (1 unexpected) in 6.488 (6.489) seconds",
+    "\t Executed 3 tests, with 6 failures (1 unexpected) in 6.488 (6.489) seconds",
+    "\t Executed 3 tests, with 6 failures (1 unexpected) in 6.488 (6.494) seconds"
+  ],
+  "nativeLogSHA256": "c6ed2e22ce0e983194d8111002dd5e5c5159e1083ffd936a0c5f03795fff770b",
+  "error": "Original Sidebar rename gate did not qualify",
+  "resourceReturnObservation": {
+    "at": "2026-12-12T15:37:14.520141+00:00",
+    "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+    "hostKind": "standard unique GitHub-hosted VM",
+    "sharedMacScope": false,
+    "observation": "phase return",
+    "raw": {
+      "sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    19757.\nPages active:                                 146607.\nPages inactive:                               143838.\nPages speculative:                              4382.\nPages throttled:                                   0.\nPages wired down:                              87175.\nPages purgeable:                                 670.\n\"Translation faults\":                       21157654.\nPages copy-on-write:                         3116837.\nPages zero filled:                           4936599.\nPages reactivated:                            273918.\nPages purged:                                  12202.\nFile-backed pages:                            222760.\nAnonymous pages:                               72067.\nPages stored in compressor:                   169931.\nPages occupied by compressor:                  56303.\nDecompressions:                               147495.\nCompressions:                                 349109.\nPageins:                                      770261.\nPageouts:                                        476.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+    },
+    "measurementComplete": true,
+    "workRAMBytes": 2147483648,
+    "additionalRAMReserveBytes": 536870912,
+    "swiftJobs": 1,
+    "hardRSSCapEnforced": false,
+    "processPeakMeasured": false,
+    "pageSizeBytes": 16384,
+    "vmStatCounters": {
+      "Pages free": 19757,
+      "Pages active": 146607,
+      "Pages inactive": 143838,
+      "Pages speculative": 4382,
+      "Pages throttled": 0,
+      "Pages wired down": 87175,
+      "Pages purgeable": 670,
+      "\"Translation faults\"": 21157654,
+      "Pages copy-on-write": 3116837,
+      "Pages zero filled": 4936599,
+      "Pages reactivated": 273918,
+      "Pages purged": 12202,
+      "File-backed pages": 222760,
+      "Anonymous pages": 72067,
+      "Pages stored in compressor": 169931,
+      "Pages occupied by compressor": 56303,
+      "Decompressions": 147495,
+      "Compressions": 349109,
+      "Pageins": 770261,
+      "Pageouts": 476,
+      "Swapins": 0,
+      "Swapouts": 0
+    },
+    "availabilityQueues": [
+      "Pages free",
+      "Pages inactive",
+      "Pages speculative"
+    ],
+    "availableRAMBytes": 2752135168,
+    "physicalMemoryBytes": 7516192768,
+    "RAMRequiredBytes": 2684354560,
+    "pressure": 1,
+    "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+    "freeBytes": 47858745344,
+    "diskRequiredBytes": 5100273664
+  },
+  "sourceMismatches": [],
+  "endedAt": "2026-12-12T15:37:14.570411+00:00",
+  "freeBytesAfter": 47858733056
+}

@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "disposition": "SOURCE_CLEAR",
+  "scope": "Independent read-only baseline/corrected CI binding and original controller adaptation; no duplicate production or test-fixture review.",
+  "acceptedController": "290713614bb0040a5a4a49e197c184b1497e3b2c",
+  "acceptedRun": "48980703567",
+  "lineageSHA256": "3e02dfbccf66eeb349b02c39c754c44cd966673c4f97009e9a1381159d481e9e",
+  "routes": [
+    {
+      "kind": "baseline",
+      "source": "2ee95d597d4b11753afaaf0139b87620a21b7fd8",
+      "sourceParent": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+      "manifestSHA256": "fd07ddc5ecb329a535e3bf8f6f26a15bf71a4b6ed00a3ecb8eeb64e4ac04c863",
+      "sourceRows": 425,
+      "sourceBytes": 8815049,
+      "allGitBlobModeByteSHA256BindingsVerified": true,
+      "fixtureSHA256": "167722f1b1344a6c6d5fa320bada65ef9a9a30750f78ee4d6341e5815b0b0a12",
+      "sourceChangedFrom3cf": [
+        "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift"
+      ],
+      "testNames": [
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit",
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow",
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds"
+      ],
+      "testClasses": [],
+      "testFilter": "FileChangeTests/(testAFailedSidebarRenameCannotReplaceANewerEdit|testAFailedSidebarRenameCannotReplaceAReusedRow|testAFailedSidebarRenameRefreshesAfterAnotherEditEnds)$",
+      "onlyExactNamedMethodsMatch": true,
+      "lockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "pinCount": 4,
+      "controls": [
+        {
+          "path": ".github/workflows/notebook-sidebar-rename.yml",
+          "sha256": "67e7fa01b9d310098572abc7da857e0cee2f01b835653c6a8cd36c33cfa195aa",
+          "original": "f929b025e445b9e15505e20746e33d200a2e9c331dcc1ac22c14e8aead1bf6de",
+          "forwardAndInverseExact": true
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/coordinator.py",
+          "sha256": "9e67d1cde87dad64f616d4d4510c973fd16628ce07b677e2724586975e260fff",
+          "original": "4b80108e04c2de33b8fbffbc765e49956d2738f7b0edfb508951040d02cd8e81",
+          "forwardAndInverseExact": true
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/ci_support.py",
+          "sha256": "3645965510c3a69042104628754a8ab1f0773e5185b920f085217e6bd498d903",
+          "original": "f60f4983f3e75443f39f4cd7c67d5f67189ed966c2878f100d9ca790f191c12b",
+          "forwardAndInverseExact": true
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/build_only.py",
+          "sha256": "dd16348e812c3fdcc89c6723529002cac9db778feaaeaf8c44ebf0ed8fcebe12",
+          "original": "4a5bfc2b64853ee2eb5ef4cc004c9bda6013bfbcb4957c411f5e7e71c45a21ed",
+          "forwardAndInverseExact": true
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/test_only.py",
+          "sha256": "8cf374e73c2cf1c194c97eb87cacc5a68c212fc66f770cbfe9ff5c05cac534bc",
+          "original": "ab11be1952a828fa197ddc90e7a72ecb7ceb7f5682b5863828d731a1f7cb403c",
+          "forwardAndInverseExact": true
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/submit_gui_job.py",
+          "sha256": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+          "original": "18ef7005e59151de291fc49313eb342c76a27fb2a8384461dc11a357d4a2711c",
+          "forwardAndInverseExact": true
+        }
+      ],
+      "fullDiffSHA256": "bef05d2c2644558ee7091d0632546fe5560f54c4c32bf4e87b991174deb0cbbb",
+      "preservedDefinitionCount": 35
+    },
+    {
+      "kind": "corrected",
+      "source": "3e1a0eaff58ae93aa6854031015053a6a917544d",
+      "sourceParent": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+      "manifestSHA256": "17e683bfaca23047b0f6a26b779bb6af49a2323c6f9ad1bb6073e41a15ba2ee2",
+      "sourceRows": 425,
+      "sourceBytes": 8816020,
+      "allGitBlobModeByteSHA256BindingsVerified": true,
+      "fixtureSHA256": "167722f1b1344a6c6d5fa320bada65ef9a9a30750f78ee4d6341e5815b0b0a12",
+      "sourceChangedFrom3cf": [
+        "CHANGELOG.md",
+        "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+        "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift"
+      ],
+      "testNames": [
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit",
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow",
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds",
+        "NotebookKitTests.FileChangeTests/testANameAlreadyTakenGoesBack",
+        "NotebookKitTests.FileChangeTests/testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten"
+      ],
+      "testClasses": [],
+      "testFilter": "FileChangeTests/(testAFailedSidebarRenameCannotReplaceANewerEdit|testAFailedSidebarRenameCannotReplaceAReusedRow|testAFailedSidebarRenameRefreshesAfterAnotherEditEnds|testANameAlreadyTakenGoesBack|testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten)$",
+      "onlyExactNamedMethodsMatch": true,
+      "lockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "pinCount": 4,
+      "controls": [
+        {
+          "path": ".github/workflows/notebook-sidebar-rename.yml",
+          "sha256": "c4640f42bf8599a7b4ca85d5bc289352ba3fb3371846025ef49495c8424cd6db",
+          "original": "f929b025e445b9e15505e20746e33d200a2e9c331dcc1ac22c14e8aead1bf6de",
+          "forwardAndInverseExact": true
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/coordinator.py",
+          "sha256": "4853f654ac4814cce5bed47920855c74bceb139bb88f49829cf0381c0660ab86",
+          "original": "4b80108e04c2de33b8fbffbc765e49956d2738f7b0edfb508951040d02cd8e81",
+          "forwardAndInverseExact": true
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/ci_support.py",
+          "sha256": "8fcaa8af1cc568014828da30fec9957e3646ef83e1ff07c302fa3fac6a504e6a",
+          "original": "f60f4983f3e75443f39f4cd7c67d5f67189ed966c2878f100d9ca790f191c12b",
+          "forwardAndInverseExact": true
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/build_only.py",
+          "sha256": "fcc8d4c9962bb483e873498692e3b56cd918712e7f372a6821b3cb0c3690ba4a",
+          "original": "4a5bfc2b64853ee2eb5ef4cc004c9bda6013bfbcb4957c411f5e7e71c45a21ed",
+          "forwardAndInverseExact": true
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/test_only.py",
+          "sha256": "693ba1427dde70b9ad1adfc09860d6e00c46fc75dcfde243f4eeebc19353c005",
+          "original": "ab11be1952a828fa197ddc90e7a72ecb7ceb7f5682b5863828d731a1f7cb403c",
+          "forwardAndInverseExact": true
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/submit_gui_job.py",
+          "sha256": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+          "original": "18ef7005e59151de291fc49313eb342c76a27fb2a8384461dc11a357d4a2711c",
+          "forwardAndInverseExact": true
+        }
+      ],
+      "fullDiffSHA256": "44edc0c6165b12ba02142db3c6af95ee5356dcabe9ccbbac3959c685cb38bf9c",
+      "preservedDefinitionCount": 35
+    }
+  ],
+  "checks": [
+    "All six source controls reproduce the accepted original under the declared substitutions; applying their inverse reproduces the original bytes. Both complete unified diffs independently reconstructed exactly.",
+    "All 425 original Git members, modes, sizes and SHA-256 values independently read and verified per route; identical exact fixture and four-pin lock.",
+    "Only the three baseline or five corrected named methods match their real original fixture declarations and filters. Empty testClasses prevents the original OR-selection rule from admitting the whole class.",
+    "The exact Xcode27.0/27A266a and Swift6.4 arm64 guards, public standard xcode-27 VM, official immutable checkout pin, three-commit ancestry, source-before/after guards, fresh caches and actual four-checkout qualification remain.",
+    "Original 900-second build, 60-second discovery, 300-second native test, jobs1, isolated-VM2GiB work plus512MiB reserve, cold four-pin disk allowance and raw capacity samples are unchanged. This is a policy/budget, not a hard cap or measured peak.",
+    "Actual child birth/UID/private group identity, started/exited union, qualified signals, tombstones, two absence samples, GUI and lock closure remain. Following closure independently observes coordinator exit.",
+    "A failed native command still records exact case results, native exit and log SHA, checks actual checkouts and source, returns nonzero and receives separate physical closure. No continue-on-error or expected-failure substitution was introduced."
+  ],
+  "baselineInterpretation": {
+    "requiredActualObservation": "The first two named ownership cases must fail at their intended original UI assertions; the third is the original refresh control. Actual raw child RESULT.json and native.log determine sensitivity.",
+    "inheritedSummaryLimit": "The original coordinator's nativeStatus stays NOT_RUN whenever its ordinary passing gate throws, even if the child actually executed. Do not substitute that coarse field for actual child caseResults/nativeExitCode/log evidence.",
+    "noAcceptanceInferred": true
+  },
+  "correctedInterpretation": "All five exact cases must pass once with zero fail/skip/extra, unchanged source/lock/checkouts and genuine physical return.",
+  "boundaries": {
+    "compile": "NOT_RUN_BY_REVIEWER",
+    "native": "NOT_RUN_BY_REVIEWER",
+    "baselineOrCorrectedAcceptance": "PENDING_ACTUAL_RUN",
+    "noProductionOrFixtureEdits": true,
+    "noPushOrDispatch": true,
+    "Mac1Allocation": 0,
+    "Mac2Allocation": 0,
+    "CIAllocation": 0
+  },
+  "sealedAtUTC": "2026-12-12T15:29:43.280748+00:00"
+}

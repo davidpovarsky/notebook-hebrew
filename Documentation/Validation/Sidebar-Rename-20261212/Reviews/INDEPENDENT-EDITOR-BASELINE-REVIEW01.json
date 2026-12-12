@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "disposition": "BASELINE_SENSITIVITY_AND_PHYSICAL_RETURN_VERIFIED_PRODUCT_ACCEPTANCE_PENDING",
+  "reviewer": "/root/editor_ud_recovery",
+  "reviewMode": "Read-only original persisted evidence and exact Git source; no CI polling, native execution, source mutation or new controller.",
+  "runID": 48991719000,
+  "jobID": 150687599265,
+  "ciCommit": "7591d64f1db5cc8a6cf92fd7a4d81aeb660d6662",
+  "sourceSHA": "2ee95d597d4b11753afaaf0139b87620a21b7fd8",
+  "originalProductParent": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+  "originalEvidenceDirectory": "/mnt/development/projects/evidence/notebook-ui-recovery-5d1c1ec6/sidebar-rename-lifetime-01/actual-baseline-run-48991719000",
+  "evidenceHashes": {
+    "INDEX.json": "bdc3e87accc824c02e3283cc13b4eb297fe3aa6c79636ebea3903ccce5beff37",
+    "BASELINE-INTERPRETATION.json": "d7ec41c0a519ef1a7e43423aeef355fad1101651a7949d0b605a2c1f292f1258",
+    "BUILD-RESULT.json": "36c38472bcd3276e01f19e55fef4a96b12134fb74cfd46eb472bb8ea61215a51",
+    "RESULT.json": "e3b12717a875fe66d271732799fc742c02e090158884667563d78ae856d5ad32",
+    "native.log": "c6ed2e22ce0e983194d8111002dd5e5c5159e1083ffd936a0c5f03795fff770b",
+    "DEPENDENCIES.json": "df1ecc097a4da167d9f90e88df5a5c02da5dacc2dc05a72fa163fdca01283b1b",
+    "PHYSICAL-CLOSURE.json": "322e588fdfe35049a89044f2aa3a5f1987017233502d70e2660f8351443c062c",
+    "OWNED-CHILDREN.jsonl": "97e0e499238e6e70b0fa728ea39f86178778f9c83e03de0c3f5863a03036639d",
+    "CLOSED-SCOPES.json": "6989989cbd094b322b15b8f6211e314c9bec76ac9a4b0f54a6323f8047ac4516"
+  },
+  "integrity": {
+    "totalFilesObserved": 44,
+    "indexedOtherFiles": 43,
+    "allIndexedBytesAndHashesMatch": true,
+    "rawBundleUnchanged": true
+  },
+  "native": {
+    "actualExecutedCases": 3,
+    "passedCases": 1,
+    "failedCases": 2,
+    "skippedCases": 0,
+    "unexpectedCases": 0,
+    "xctestFailures": 6,
+    "xctestUnexpectedFailures": 1,
+    "exactResults": {
+      "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit": [
+        "failed"
+      ],
+      "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow": [
+        "failed"
+      ],
+      "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds": [
+        "passed"
+      ]
+    },
+    "newerEditFailure": "The old completion replaced both the actual active Plan revised draft and field with Draft. The follow-on renamed-file/selection checks failed; the missing Plan revised.md read is the one unexpected XCTest failure. Five failures belong to this one failed case.",
+    "reusedRowFailure": "The actual recycled field showing Entry 08 was overwritten with Draft. One failed assertion belongs to this one failed case.",
+    "positiveControl": "The actual deferred refresh after ending another edit passed.",
+    "buildExit": 0,
+    "discoveryExit": 0,
+    "nativeExit": 1,
+    "builtExecutableSHA256": "7bfea11906138132f4bad909916bd30aef7df5ce35097405e3992264d1d6b58b",
+    "observedSensitivityLimit": "The unchanged original production failed at the intended old-completion effects in this run. This establishes actual baseline sensitivity, not a deterministic tail-join or every-scheduling proof.",
+    "coarseStatusLimit": "COORDINATOR-RESULT and PHYSICAL-CLOSURE retain nativeStatus=NOT_RUN as inherited coarse fallback. Detailed child RESULT and native.log prove three native cases executed; no original status was rewritten."
+  },
+  "source": {
+    "manifestSHA256": "fd07ddc5ecb329a535e3bf8f6f26a15bf71a4b6ed00a3ecb8eeb64e4ac04c863",
+    "declaredAndObservedSourceCount": 425,
+    "buildSourceMismatches": [],
+    "testSourceMismatches": [],
+    "fixtureSHA256": "167722f1b1344a6c6d5fa320bada65ef9a9a30750f78ee4d6341e5815b0b0a12",
+    "sidebarSHA256": "9faf5f33f023ed3257d003d7e5a6d24b27b1d4811c992ceafd51951c17798f67",
+    "originalSidebarEquals3cf": true,
+    "exactSelectedSourceBlobsIndependentlyVerified": true,
+    "fourOriginalCleanCheckouts": [
+      {
+        "name": "SwiftMath",
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "status": ""
+      },
+      {
+        "name": "SwiftSoup",
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "status": ""
+      },
+      {
+        "name": "beautiful-mermaid-swift",
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "status": ""
+      },
+      {
+        "name": "elk-swift",
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "status": ""
+      }
+    ],
+    "dependencyObservation": "Actual post-build, pre-test and post-test dependency records agree. Original test_only.py gathers and writes final DEPENDENCIES.json before raising its native failure gate; the failed outcome therefore does not omit that final checkout read."
+  },
+  "physicalReturn": {
+    "disposition": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+    "cleanupSignals": [],
+    "fiveStartedChildrenReapedAndCoveredByClosedScopes": true,
+    "twoGUIWorkerScopesAndCoordinatorAlsoClosed": true,
+    "guiLabelsAbsent": true,
+    "twoIndependentEmptySamples": true,
+    "originalLocalLockAvailable": true,
+    "nextPhaseAllocation": 0,
+    "endedAt": "2026-12-12T15:37:19.578273+00:00"
+  },
+  "next": "Await root's actual corrected-source five-case result for joint review. Root remains sole operator/watcher; this review did not query the active run."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "reviewer": "/root/editor_ud_recovery",
+  "disposition": "SOURCE_CLEAR",
+  "scope": "Only the three new Sidebar fixture methods and three new helpers; production is independently owned/reviewed by Root.",
+  "baseCommit": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+  "file": "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift",
+  "sourceSHA256": "167722f1b1344a6c6d5fa320bada65ef9a9a30750f78ee4d6341e5815b0b0a12",
+  "bytes": 36579,
+  "previousCandidateSHA256": "816cc79f74dbdc87796cb481d5a1dcf5c6cc88a14752ff5aecb81853f0ab725e",
+  "originalFileSHA256": "7e776908d6970d5fdc64bac57ac0e82ff9afba364023c8bf9d76c70f5ade01f3",
+  "preservedOriginalMethods": 18,
+  "addedMethods": [
+    "testAFailedSidebarRenameCannotReplaceANewerEdit",
+    "testAFailedSidebarRenameCannotReplaceAReusedRow",
+    "testAFailedSidebarRenameRefreshesAfterAnotherEditEnds"
+  ],
+  "addedHelpers": [
+    "holdRenames",
+    "editingName",
+    "renameCompletions"
+  ],
+  "observations": [
+    "The gate is the original Workspace.changeFiles serialized queue, retained until explicit finish and teardown; the collision is the real taken destination, not a fake rename result.",
+    "The first case uses actual field-editor Return, requires the same NSTextField for a newer active draft, preserves text/field values and then performs a real successful rename.",
+    "The recycled-row case requires observed AppKit reuse of the exact field for a distinct original FileNode in Archive; it does not assume a row index. It then checks node/field identity, basename and unchanged bytes.",
+    "The third case uses real AppKit cancel for another active edit and checks the deferred refresh plus both original file contents. It is a preservation control and is not required to fail the original Sidebar.",
+    "The existing original NotebookKit test target provides TestRun.patience, the real AppKit APIs and Workspace methods; no private target helper is borrowed from another package.",
+    "The new async teardown cancels any remaining actual field edit, finishes the gate, joins the held original queue and queued file changes, joins the actual linksFollowed task, then awaits NoteDocument.allWritten before inherited teardown removes its owned library/windows."
+  ],
+  "correction": {
+    "originalIssue": "A successful rename launches the original separate lastLinkChange task. The file-change queue and NoteDocument write barrier do not join it.",
+    "appliedFix": "The single existing `await workspace.linksFollowed()` call is added after the original queue barrier and before allWritten.",
+    "originalAPI": {
+      "commit": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Links.swift",
+      "sha256": "0c3521dc248ff6311177a0eee2e361a10f83cfaa6ad0cabb10c82b1a703d6f4b"
+    },
+    "narrowDelta": "Only the linksFollowed await and two-line honest observation-delay comment differ from816cc. All three new test bodies and other helper code remain byte-identical."
+  },
+  "nativeWitnessRequirement": {
+    "existingTailJoin": false,
+    "reason": "Sidebar's independent Task awaits the original rename result but no handle/completion witness is exposed. The file-change queue, newNames removal and alert occur before that task's post-await mutation; a fixed50ms delay cannot prove it completed.",
+    "requiredActualEvidence": "Preserve an immutable original3cf production baseline with these same three cases, demonstrate the intended real stale-field/reused-row failures there, then run the corrected source plus the two genuinely affected original controls. No production test-only task owner or weaker oracle is introduced.",
+    "baselineRun": "NOT_RUN",
+    "correctedRun": "NOT_RUN",
+    "scopeLimit": "A baseline run demonstrates observed regression sensitivity; the50ms observation remains a timing limitation rather than a deterministic task join."
+  },
+  "preservationChecks": {
+    "completeOldFileRecoveredByReversingOnlyAdditions": true,
+    "all18OriginalBodiesAndHelpersByteExact": true,
+    "finalNarrowDeltaMatchesAnnouncedCorrection": true,
+    "sourceNotEditedByReviewer": true
+  },
+  "compilerRun": false,
+  "nativeRun": false,
+  "macAllocation": 0,
+  "ciAllocation": 0,
+  "remainingConcreteSourceBlocker": null,
+  "sealedAtUTC": "2026-12-12T15:20:07.092453+00:00"
+}

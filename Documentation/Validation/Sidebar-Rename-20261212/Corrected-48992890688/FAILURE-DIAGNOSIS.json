@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "sourceSHA": "3e1a0eaff58ae93aa6854031015053a6a917544d",
+  "ciSHA": "47fd30131329223254be947e3d70c61a577af024",
+  "runID": 48992890688,
+  "jobID": 150691277023,
+  "actualCases": {
+    "passed": 4,
+    "failed": 1,
+    "skipped": 0,
+    "unexpectedCases": 0
+  },
+  "nativeExitCode": 1,
+  "failedCase": "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow",
+  "failureStage": "Actual AppKit original-field reuse was not observed. The stale-write assertion was not reached.",
+  "originalFailures": [
+    "FileChangeTests.swift:87 never: the original field was reused for an Archive document",
+    "FileChangeTests.swift:269 XCTUnwrap nil FileNode: the regression requires observed reuse, not an assumed row index"
+  ],
+  "xctestSummary": "5 executed cases, 2 failures, 0 unexpected",
+  "disposition": "FIXTURE_REUSE_PRECONDITION_FAILED_PRODUCT_GATE_NOT_ACCEPTED",
+  "preservedScope": "Newer-edit, deferred-refresh, duplicate-name and ordinary-rename cases passed. These four passes do not constitute Sidebar5 acceptance.",
+  "nextAction": "Diagnose original AppKit visibility/reuse/navigation and repair a demonstrated fixture defect while preserving actual same-field/different-FileNode and regression assertions. No blind retry, longer timeout, skips, fake rows or production test hook.",
+  "originalSourceRows": 425,
+  "sourceUnchanged": true,
+  "originalCleanDependencies": [
+    {
+      "name": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    {
+      "name": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    {
+      "name": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    {
+      "name": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    }
+  ],
+  "fullPhysicalReturn": true,
+  "closureSHA256": "1a2b227095c238462306eff44c43841b026827544d4eba971da3334b0c328fc4",
+  "resultSHA256": "cbae21e4af261692f9e802d946a20a76dbcb4166978cece270e5c244b49e0a43",
+  "rawSHA256": "af3740b0cbf49c6873f3313639050034da9f857f22f123637408e557946d2bc8",
+  "nativeSHA256": "8a93e6275e389fc68f01e2d35c7353398112be87314c37be325e7224cbb9d0f0",
+  "coarseNativeStatusCaveat": "Inherited coordinator/closure NOT_RUN follows the failed gate. Original caseResults/native.log prove all five actual executions. Original reports remain unchanged."
+}

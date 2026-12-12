@@ -1,0 +1,391 @@
+{
+  "createdUTC": "2026-12-12T15:24:29.730986+00:00",
+  "acceptedControlCommit": "290713614bb0040a5a4a49e197c184b1497e3b2c",
+  "acceptedRun": "48980703567",
+  "acceptedNativeResult": "f72b8981a637bf5be0de37251960ab7c244d197023b09fe9ca235a59e427e30a",
+  "sameOriginalGUIAndPhysicalClosure": true,
+  "sameOriginalSourceAndFourPinGuards": true,
+  "originalBuildSeconds": 900,
+  "originalDiscoverySeconds": 60,
+  "originalNativeSeconds": 300,
+  "sameDisposableResourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+  "routes": [
+    {
+      "kind": "baseline",
+      "worktree": "/mnt/development/projects/notebook-sidebar-rename-baseline-ci-5d1c1ec6",
+      "branch": "test/notebook-sidebar-rename-baseline3-ci-20261212-5d1c1ec6",
+      "sourceSHA": "2ee95d597d4b11753afaaf0139b87620a21b7fd8",
+      "sourceParentSHA": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+      "ciCommit": "UNCOMMITTED_NOT_PUSHED",
+      "expectedTests": 3,
+      "testNames": [
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit",
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow",
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds"
+      ],
+      "testFilter": "FileChangeTests/(testAFailedSidebarRenameCannotReplaceANewerEdit|testAFailedSidebarRenameCannotReplaceAReusedRow|testAFailedSidebarRenameRefreshesAfterAnotherEditEnds)$",
+      "testClasses": [],
+      "sourceFiles": 425,
+      "sourceBytes": 8815049,
+      "sourceChangedFromAccepted": [
+        "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift"
+      ],
+      "manifestSHA256": "fd07ddc5ecb329a535e3bf8f6f26a15bf71a4b6ed00a3ecb8eeb64e4ac04c863",
+      "diffSHA256": "bef05d2c2644558ee7091d0632546fe5560f54c4c32bf4e87b991174deb0cbbb",
+      "controls": [
+        {
+          "path": ".github/workflows/notebook-sidebar-rename.yml",
+          "originalPath": ".github/workflows/notebook-preservation10.yml",
+          "originalSHA256": "f929b025e445b9e15505e20746e33d200a2e9c331dcc1ac22c14e8aead1bf6de",
+          "sha256": "67e7fa01b9d310098572abc7da857e0cee2f01b835653c6a8cd36c33cfa195aa",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ],
+            [
+              "fix/notebook-sidebar-rename-ci-20261212-5d1c1ec6",
+              "test/notebook-sidebar-rename-baseline3-ci-20261212-5d1c1ec6"
+            ],
+            [
+              "Notebook native presentation preservation (10)",
+              "Notebook Sidebar rename pre-fix sensitivity (3)"
+            ],
+            [
+              "original ten preservation cases",
+              "exact 3 Sidebar rename cases"
+            ]
+          ]
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/coordinator.py",
+          "originalPath": "Tools/Validation/preservation10/coordinator.py",
+          "originalSHA256": "4b80108e04c2de33b8fbffbc765e49956d2738f7b0edfb508951040d02cd8e81",
+          "sha256": "9e67d1cde87dad64f616d4d4510c973fd16628ce07b677e2724586975e260fff",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ],
+            [
+              "native[\"testCountPassed\"] == 10",
+              "native[\"testCountPassed\"] == 3"
+            ]
+          ]
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/ci_support.py",
+          "originalPath": "Tools/Validation/preservation10/ci_support.py",
+          "originalSHA256": "f60f4983f3e75443f39f4cd7c67d5f67189ed966c2878f100d9ca790f191c12b",
+          "sha256": "3645965510c3a69042104628754a8ab1f0773e5185b920f085217e6bd498d903",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ],
+            [
+              "fix/notebook-sidebar-rename-ci-20261212-5d1c1ec6",
+              "test/notebook-sidebar-rename-baseline3-ci-20261212-5d1c1ec6"
+            ],
+            [
+              "3cf412b029096683e97e4bf7f0fb6e935770941d",
+              "2ee95d597d4b11753afaaf0139b87620a21b7fd8"
+            ],
+            [
+              "e27b1e47062e46c158a906f6b9f35abaa8d4414f",
+              "3cf412b029096683e97e4bf7f0fb6e935770941d"
+            ],
+            [
+              "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+              "fd07ddc5ecb329a535e3bf8f6f26a15bf71a4b6ed00a3ecb8eeb64e4ac04c863"
+            ],
+            [
+              "PRESERVATION10_CHILD_STARTED",
+              "SIDEBAR_RENAME_CHILD_STARTED"
+            ],
+            [
+              "len(set(manifest[\"testNames\"])) == 10",
+              "len(set(manifest[\"testNames\"])) == 3"
+            ]
+          ]
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/build_only.py",
+          "originalPath": "Tools/Validation/preservation10/build_only.py",
+          "originalSHA256": "4a5bfc2b64853ee2eb5ef4cc004c9bda6013bfbcb4957c411f5e7e71c45a21ed",
+          "sha256": "dd16348e812c3fdcc89c6723529002cac9db778feaaeaf8c44ebf0ed8fcebe12",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ],
+            [
+              "3cf412b029096683e97e4bf7f0fb6e935770941d",
+              "2ee95d597d4b11753afaaf0139b87620a21b7fd8"
+            ],
+            [
+              "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+              "fd07ddc5ecb329a535e3bf8f6f26a15bf71a4b6ed00a3ecb8eeb64e4ac04c863"
+            ],
+            [
+              "\"expectedTests\":10",
+              "\"expectedTests\":3"
+            ],
+            [
+              "manifest[\"expectedTests\"]==10",
+              "manifest[\"expectedTests\"]==3"
+            ]
+          ]
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/test_only.py",
+          "originalPath": "Tools/Validation/preservation10/test_only.py",
+          "originalSHA256": "ab11be1952a828fa197ddc90e7a72ecb7ceb7f5682b5863828d731a1f7cb403c",
+          "sha256": "8cf374e73c2cf1c194c97eb87cacc5a68c212fc66f770cbfe9ff5c05cac534bc",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ],
+            [
+              "3cf412b029096683e97e4bf7f0fb6e935770941d",
+              "2ee95d597d4b11753afaaf0139b87620a21b7fd8"
+            ],
+            [
+              "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+              "fd07ddc5ecb329a535e3bf8f6f26a15bf71a4b6ed00a3ecb8eeb64e4ac04c863"
+            ],
+            [
+              "\"expectedTests\":10",
+              "\"expectedTests\":3"
+            ],
+            [
+              "manifest[\"expectedTests\"]==10",
+              "manifest[\"expectedTests\"]==3"
+            ],
+            [
+              "len(selected)==10",
+              "len(selected)==3"
+            ],
+            [
+              "Original native instance-close gate did not qualify",
+              "Original Sidebar rename gate did not qualify"
+            ]
+          ]
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/submit_gui_job.py",
+          "originalPath": "Tools/Validation/preservation10/submit_gui_job.py",
+          "originalSHA256": "18ef7005e59151de291fc49313eb342c76a27fb2a8384461dc11a357d4a2711c",
+          "sha256": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ]
+          ]
+        }
+      ],
+      "testsRun": false,
+      "resourceOrTimeoutChanges": false,
+      "baselineFailureMasking": false
+    },
+    {
+      "kind": "corrected",
+      "worktree": "/mnt/development/projects/notebook-sidebar-rename-corrected-ci-5d1c1ec6",
+      "branch": "test/notebook-sidebar-rename5-ci-20261212-5d1c1ec6",
+      "sourceSHA": "3e1a0eaff58ae93aa6854031015053a6a917544d",
+      "sourceParentSHA": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+      "ciCommit": "UNCOMMITTED_NOT_PUSHED",
+      "expectedTests": 5,
+      "testNames": [
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceANewerEdit",
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameCannotReplaceAReusedRow",
+        "NotebookKitTests.FileChangeTests/testAFailedSidebarRenameRefreshesAfterAnotherEditEnds",
+        "NotebookKitTests.FileChangeTests/testANameAlreadyTakenGoesBack",
+        "NotebookKitTests.FileChangeTests/testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten"
+      ],
+      "testFilter": "FileChangeTests/(testAFailedSidebarRenameCannotReplaceANewerEdit|testAFailedSidebarRenameCannotReplaceAReusedRow|testAFailedSidebarRenameRefreshesAfterAnotherEditEnds|testANameAlreadyTakenGoesBack|testARenameInTheSidebarKeepsTheNameTypedWhileItIsWritten)$",
+      "testClasses": [],
+      "sourceFiles": 425,
+      "sourceBytes": 8816020,
+      "sourceChangedFromAccepted": [
+        "Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+        "Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift"
+      ],
+      "manifestSHA256": "17e683bfaca23047b0f6a26b779bb6af49a2323c6f9ad1bb6073e41a15ba2ee2",
+      "diffSHA256": "44edc0c6165b12ba02142db3c6af95ee5356dcabe9ccbbac3959c685cb38bf9c",
+      "controls": [
+        {
+          "path": ".github/workflows/notebook-sidebar-rename.yml",
+          "originalPath": ".github/workflows/notebook-preservation10.yml",
+          "originalSHA256": "f929b025e445b9e15505e20746e33d200a2e9c331dcc1ac22c14e8aead1bf6de",
+          "sha256": "c4640f42bf8599a7b4ca85d5bc289352ba3fb3371846025ef49495c8424cd6db",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ],
+            [
+              "fix/notebook-sidebar-rename-ci-20261212-5d1c1ec6",
+              "test/notebook-sidebar-rename5-ci-20261212-5d1c1ec6"
+            ],
+            [
+              "Notebook native presentation preservation (10)",
+              "Notebook Sidebar rename ownership (5)"
+            ],
+            [
+              "original ten preservation cases",
+              "exact 5 Sidebar rename cases"
+            ]
+          ]
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/coordinator.py",
+          "originalPath": "Tools/Validation/preservation10/coordinator.py",
+          "originalSHA256": "4b80108e04c2de33b8fbffbc765e49956d2738f7b0edfb508951040d02cd8e81",
+          "sha256": "4853f654ac4814cce5bed47920855c74bceb139bb88f49829cf0381c0660ab86",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ],
+            [
+              "native[\"testCountPassed\"] == 10",
+              "native[\"testCountPassed\"] == 5"
+            ]
+          ]
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/ci_support.py",
+          "originalPath": "Tools/Validation/preservation10/ci_support.py",
+          "originalSHA256": "f60f4983f3e75443f39f4cd7c67d5f67189ed966c2878f100d9ca790f191c12b",
+          "sha256": "8fcaa8af1cc568014828da30fec9957e3646ef83e1ff07c302fa3fac6a504e6a",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ],
+            [
+              "fix/notebook-sidebar-rename-ci-20261212-5d1c1ec6",
+              "test/notebook-sidebar-rename5-ci-20261212-5d1c1ec6"
+            ],
+            [
+              "3cf412b029096683e97e4bf7f0fb6e935770941d",
+              "3e1a0eaff58ae93aa6854031015053a6a917544d"
+            ],
+            [
+              "e27b1e47062e46c158a906f6b9f35abaa8d4414f",
+              "3cf412b029096683e97e4bf7f0fb6e935770941d"
+            ],
+            [
+              "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+              "17e683bfaca23047b0f6a26b779bb6af49a2323c6f9ad1bb6073e41a15ba2ee2"
+            ],
+            [
+              "PRESERVATION10_CHILD_STARTED",
+              "SIDEBAR_RENAME_CHILD_STARTED"
+            ],
+            [
+              "len(set(manifest[\"testNames\"])) == 10",
+              "len(set(manifest[\"testNames\"])) == 5"
+            ]
+          ]
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/build_only.py",
+          "originalPath": "Tools/Validation/preservation10/build_only.py",
+          "originalSHA256": "4a5bfc2b64853ee2eb5ef4cc004c9bda6013bfbcb4957c411f5e7e71c45a21ed",
+          "sha256": "fcc8d4c9962bb483e873498692e3b56cd918712e7f372a6821b3cb0c3690ba4a",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ],
+            [
+              "3cf412b029096683e97e4bf7f0fb6e935770941d",
+              "3e1a0eaff58ae93aa6854031015053a6a917544d"
+            ],
+            [
+              "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+              "17e683bfaca23047b0f6a26b779bb6af49a2323c6f9ad1bb6073e41a15ba2ee2"
+            ],
+            [
+              "\"expectedTests\":10",
+              "\"expectedTests\":5"
+            ],
+            [
+              "manifest[\"expectedTests\"]==10",
+              "manifest[\"expectedTests\"]==5"
+            ]
+          ]
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/test_only.py",
+          "originalPath": "Tools/Validation/preservation10/test_only.py",
+          "originalSHA256": "ab11be1952a828fa197ddc90e7a72ecb7ceb7f5682b5863828d731a1f7cb403c",
+          "sha256": "693ba1427dde70b9ad1adfc09860d6e00c46fc75dcfde243f4eeebc19353c005",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ],
+            [
+              "3cf412b029096683e97e4bf7f0fb6e935770941d",
+              "3e1a0eaff58ae93aa6854031015053a6a917544d"
+            ],
+            [
+              "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+              "17e683bfaca23047b0f6a26b779bb6af49a2323c6f9ad1bb6073e41a15ba2ee2"
+            ],
+            [
+              "\"expectedTests\":10",
+              "\"expectedTests\":5"
+            ],
+            [
+              "manifest[\"expectedTests\"]==10",
+              "manifest[\"expectedTests\"]==5"
+            ],
+            [
+              "len(selected)==10",
+              "len(selected)==5"
+            ],
+            [
+              "Original native instance-close gate did not qualify",
+              "Original Sidebar rename gate did not qualify"
+            ]
+          ]
+        },
+        {
+          "path": "Tools/Validation/sidebar-rename/submit_gui_job.py",
+          "originalPath": "Tools/Validation/preservation10/submit_gui_job.py",
+          "originalSHA256": "18ef7005e59151de291fc49313eb342c76a27fb2a8384461dc11a357d4a2711c",
+          "sha256": "ed687a461aabf1af611cf065fd856248945b1afa67428877e05451bd3a8f2119",
+          "inverseByteExact": true,
+          "substitutions": [
+            [
+              "preservation10",
+              "sidebar-rename"
+            ]
+          ]
+        }
+      ],
+      "testsRun": false,
+      "resourceOrTimeoutChanges": false,
+      "baselineFailureMasking": false
+    }
+  ],
+  "macAndCIAllocation": 0,
+  "noDispatch": true
+}

@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "status": "FAILED",
+  "nativeStatus": "NOT_RUN",
+  "phase": "submit-test",
+  "startedAt": "2026-12-12T15:29:43.032240+00:00",
+  "sourceSHA": "2ee95d597d4b11753afaaf0139b87620a21b7fd8",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/sidebar-rename/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-sidebar-rename-2ee95d597d4b-48991719000-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.21313445800001318,
+      "sha256": "6bd843e4cec57d62920c0158616269c011dbf418a932479d46d60156ca34ff02",
+      "pid": 12578,
+      "processGroup": 12578,
+      "error": null
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/sidebar-rename/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-sidebar-rename-2ee95d597d4b-48991719000-1",
+        "test"
+      ],
+      "log": "submit-test.log",
+      "exitCode": 0,
+      "seconds": 0.3007698749999008,
+      "sha256": "617df3b70434e394f22300e5ee6258788628b8d4aa213105872ead2aa7964454",
+      "pid": 29137,
+      "processGroup": 29137,
+      "error": null
+    }
+  ],
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "36c38472bcd3276e01f19e55fef4a96b12134fb74cfd46eb472bb8ea61215a51",
+    "outcome": "BUILD_PASSED_TESTS_NOT_RUN",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-build",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-12T15:36:56.900868+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-12T15:36:57.977353+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-build",
+        "absent": true,
+        "at": "2026-12-12T15:36:58.009088+00:00"
+      }
+    ]
+  },
+  "test": {
+    "receipt": "RESULT.json",
+    "sha256": "e3b12717a875fe66d271732799fc742c02e090158884667563d78ae856d5ad32",
+    "outcome": "FAILED",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-test",
+      "pid": null,
+      "lastExitCode": 1
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-12T15:37:15.083519+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-12T15:37:16.226848+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-build",
+        "absent": true,
+        "at": "2026-12-12T15:37:16.248379+00:00"
+      },
+      {
+        "phase": "test",
+        "label": "com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-test",
+        "absent": true,
+        "at": "2026-12-12T15:37:16.275749+00:00"
+      }
+    ]
+  },
+  "error": "AssertionError({'receipt': 'RESULT.json', 'sha256': 'e3b12717a875fe66d271732799fc742c02e090158884667563d78ae856d5ad32', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-test', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-12T15:37:15.083519+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-12T15:37:16.226848+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-build', 'absent': True, 'at': '2026-12-12T15:37:16.248379+00:00'}, {'phase': 'test', 'label': 'com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-test', 'absent': True, 'at': '2026-12-12T15:37:16.275749+00:00'}]})",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/sidebar-rename/coordinator.py\", line 283, in run\n    native = launch_phase(root, \"test\", 480, result)\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/sidebar-rename/coordinator.py\", line 266, in launch_phase\n    assert actual[\"outcome\"] == expected and state[\"lastExitCode\"] == 0, result[phase]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'receipt': 'RESULT.json', 'sha256': 'e3b12717a875fe66d271732799fc742c02e090158884667563d78ae856d5ad32', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-test', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-12T15:37:15.083519+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-12T15:37:16.226848+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-build', 'absent': True, 'at': '2026-12-12T15:37:16.248379+00:00'}, {'phase': 'test', 'label': 'com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-test', 'absent': True, 'at': '2026-12-12T15:37:16.275749+00:00'}]}\n",
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-build",
+      "absent": true,
+      "at": "2026-12-12T15:37:16.369302+00:00"
+    },
+    {
+      "phase": "test",
+      "label": "com.notebook.qa.sidebar-rename.s2ee95d597d4b-48991719000-1-test",
+      "absent": true,
+      "at": "2026-12-12T15:37:16.384220+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-12T15:37:16.430162+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-12T15:37:17.516678+00:00",
+      "matched": []
+    }
+  ],
+  "endedAt": "2026-12-12T15:37:17.516760+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}
