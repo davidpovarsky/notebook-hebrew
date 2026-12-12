@@ -1,0 +1,94 @@
+{
+  "GCPWrites": false,
+  "admissionSHA256": "22f76102ffd234d40057ba9eca6adad181c316fbc51c54f725c7677c1bd2d889",
+  "at": "2026-12-12T14:38:13.107595+00:00",
+  "callerContract": {
+    "bootstrap": "Aqua",
+    "futureAppleScriptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/native-notes.applescript",
+    "futureAppleScriptSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+    "futureProducerInvoked": false,
+    "futureProducerPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py",
+    "futureProducerSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+    "homeOverride": false,
+    "hostID": "host_4b47bdb65d00e49d",
+    "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+    "osascriptPath": "/usr/bin/osascript",
+    "permissionIsTimeLocalOnly": true,
+    "permissionPortableToDifferentCaller": false,
+    "prefix": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-u",
+      "m1"
+    ],
+    "preflightJXAPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission-preflight.js",
+    "preflightPythonPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission_preflight.py",
+    "provider": "Same authorized Sentinel direct Mac1 provider and root Python bootstrap",
+    "pythonPath": "/usr/bin/python3",
+    "requiresSameFutureExecutableUIDBootstrapChain": true,
+    "userName": "m1",
+    "userUID": 501
+  },
+  "capacity": {
+    "availableRAMBytes": 7559142440,
+    "freeBytes": 7079493632,
+    "pressure": 1,
+    "requiredDiskBytes": 4865392640,
+    "requiredRAMBytes": 3489660928
+  },
+  "command": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/python3",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/permission_preflight.py",
+    "--fixtures",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs",
+    "--evidence",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-01/caller",
+    "--deadline-utc",
+    "2026-12-12T14:39:50+00:00",
+    "--admission",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/ADMISSION.actual.json",
+    "--admission-sha256",
+    "22f76102ffd234d40057ba9eca6adad181c316fbc51c54f725c7677c1bd2d889"
+  ],
+  "nativePermissionCallAttemptsMax": 1,
+  "notesEventsMax": 0,
+  "notesWritesMax": 0,
+  "providerIdentity": {
+    "birth": [
+      1797086292,
+      867288
+    ],
+    "pgid": 93015,
+    "pid": 93015,
+    "ppid": 93012
+  },
+  "sourceControls": {
+    "PERMISSION-PHYSICAL.template.py": "6a8ec7422bcda8a0b70b6f8aecc1e21ef5a2f87baca43f097e79e48e8ce8444a",
+    "permission-preflight.js": "fbe496070cc7f0020c95e5d1e971bf170240ff96daa013763fc4409dcf0ef648",
+    "permission_preflight.py": "f3a0e90d139a5f0141846fb2c3d974569fac343c62bccce134dfa32ae76a1413"
+  },
+  "stageAuthority": {
+    "aggregate": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/PHYSICAL-CLOSURE.json",
+      "sha256": "4302a4257c6f5354b087694a47463ed723ac1c0740cd9aa67479c104b18b54e0"
+    },
+    "physical": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/PHYSICAL-CLOSURE.mac-raw.json",
+      "sha256": "d6275f85f241e52fd21c9d7709864dbaae5176551a2bbfc99040d7aa9a113b86"
+    },
+    "result": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/RESULT.mac-raw.json",
+      "sha256": "5bf24365ae902929c5fe17936d757b78a38243fcd9e82c7d30f6ae3e1d561bee"
+    }
+  }
+}
