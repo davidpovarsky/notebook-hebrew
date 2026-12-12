@@ -1,0 +1,99 @@
+{
+  "schema": "notebook-independent-source-review/v1",
+  "reviewer": "editor_ud_recovery",
+  "status": "SOURCE_CLEAR",
+  "scope": "Only the four new Native MiniApps acquisition fixture methods and original API/cleanup prerequisites; production correction remains Root-owned.",
+  "test": {
+    "path": "/mnt/development/projects/notebook-hanlin-native-miniapps-5d1c1ec6/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeMiniAppsTests.swift",
+    "sha256": "3b4fe2e4b946389b50b73ca9c37795961d84a3e2ab6af09d572e11c1820eb4e9",
+    "bytes": 5709,
+    "methods": [
+      "testOriginalNativeAcquisitionAndLibraryDoNotCreateAnAIConversation",
+      "testNativeAdmissionClosesWithoutAConversationRegistration",
+      "testNativeAdmissionRevalidatesTheActualApplicationIdentity",
+      "testCancelledNativeAcquisitionLeavesTheOriginalStoreUntouched"
+    ]
+  },
+  "apiIntake": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/native-miniapps-acquisition-01/ORIGINAL-H6F1-API-SOURCE.json",
+    "sha256": "e1d7c33dc01190817e88e308ca39201777af09aa723e877f02957c41103c7536",
+    "componentCommit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+    "files": [
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+        "sha256": "0237d66fe0571774c865240744b90d646d2bdea23e356e4621c52376cb32bc32",
+        "gitBlob": "1a14fd6ab8d73fbf34825ee587e8e4d17a818b0c",
+        "bytes": 15741
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsLibrary.swift",
+        "sha256": "fc6748fb30b8accc7290d7ed25bb3ae3bdd353af3ce03e9dce36122627930fd9",
+        "gitBlob": "643d6807e758855fbe3bc71078ffb7045002fda3",
+        "bytes": 8192
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+        "sha256": "9e3ab9abc5092953eb3ad7581f978cbe56c5b84eb28252e3927034e0e70dad0c",
+        "gitBlob": "9b90cf64100a4bd9ff136be8bb222466ec47a2de",
+        "bytes": 2852
+      }
+    ]
+  },
+  "consumerInterfaces": [
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-native-miniapps-5d1c1ec6/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift",
+      "sha256": "b7551f9a76b5e0f9fbc75266fa55fefeae65a39a45797da7a26bcc01321e20bd",
+      "bytes": 9514,
+      "commit": "read-only candidate"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-native-miniapps-5d1c1ec6/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift",
+      "sha256": "8e8e915d880d98b40af34f96b5cadc1bee1500898cfaf2dcbe21822e0dfa299e",
+      "bytes": 11967,
+      "commit": "read-only candidate"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-hanlin-native-miniapps-5d1c1ec6/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplicationPolicy.swift",
+      "sha256": "c6878105504acca30499ea71afc66c4e823812690099e52bce08160b192e8abc",
+      "bytes": 2115,
+      "commit": "read-only candidate"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "sha256": "6736435a819e426288579ded237bf11705c7dcb3b113de95d438509cffcf11a9",
+      "bytes": 7509,
+      "commit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f"
+    }
+  ],
+  "package": {
+    "path": "/mnt/development/projects/notebook-hanlin-native-miniapps-5d1c1ec6/Packages/NotebookHanlinIntegration/Package.swift",
+    "sha256": "a47261078127d9dac7aab8679906d68b5776eca2240fd39450ace42a399e81c8",
+    "bytes": 6148,
+    "directOriginalProducts": "Both library and test use applicationDependencies from the same HanlinSDK root, including HanlinApplication, HanlinMiniAppCore and HanlinMiniAppsUI on iOS."
+  },
+  "findings": [],
+  "verified": [
+    "The fixture uses only the sole registered original HanlinApplicationContext and its existing host-services configuration; it creates no model container, credential, conversation, runtime or provider fixture.",
+    "The explicit hasChanges precondition refuses an unresolved original writer; no test attempts to save or reset another owner's pending data.",
+    "HanlinApplicationContext.conversations() returns [HanlinConversationSummary]; the summary is Hashable and therefore supports the exact before/after equality assertions.",
+    "Original H6f1 miniAppsServices and library construction signatures match the actual synchronous consumer calls and the MainActor async throwing selection callback.",
+    "Library construction does not invoke its supplied selection callback; the zero-selection assertion is limited to construction, without a rendered UI or catalog claim.",
+    "Terminal local scopes finish only with no registrations. Identity substitution uses the actual policy validator, preserves the original context, and restores the local identity witness before successful revalidation.",
+    "The cancellation case cancels its own actual Task, reaches the original Task.checkCancellation guard, then awaits that same Task.result before inspecting the retained original store.",
+    "No fixture-owned model rows, files, windows, providers or mounted handles are created. Local scopes explicitly close/finish, and the only spawned task is joined."
+  ],
+  "productionBoundary": "The reviewed Application API is b7551f9a. Inspector announced a pending default-all catalogFilter parameter successor. Its production behavior is not covered by this receipt; existing trailing onSelect source compatibility and unchanged four test bodies can be checked separately on the frozen delta.",
+  "execution": {
+    "compiler": "NOT_RUN",
+    "native": "NOT_RUN",
+    "macActions": 0,
+    "ciActions": 0,
+    "sourceEdits": 0
+  },
+  "limitations": [
+    "Requires the real configured Notebook Application host and coherent original H6f1/full Application SDK graph. A package-only fake host or unconfigured services fallback cannot satisfy this fixture.",
+    "No acceptance of catalog loading, actual library selection, permissions, mounted TextStudio runtime, shared data, or external providers is claimed.",
+    "Root retains production review; this receipt does not duplicate or replace it."
+  ],
+  "reviewedAtUTC": "2026-12-12T12:43:45.882669+00:00"
+}

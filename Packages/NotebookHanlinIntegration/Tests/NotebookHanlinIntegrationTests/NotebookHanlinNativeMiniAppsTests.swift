@@ -1,0 +1,116 @@
+#if os(iOS) && canImport(AI_Hanlin)
+import Foundation
+import HanlinMiniAppCore
+import HanlinMiniAppsUI
+import SwiftData
+import SwiftUI
+import XCTest
+@testable import AI_Hanlin
+@testable import NotebookHanlinIntegration
+
+/// Requires the genuine Notebook Application and its sole configured context.
+/// Does not install a model/provider, create a conversation, or launch MiniApps.
+/// The original library's UI selection and mounted-instance lifecycle have
+/// separate native host tests; constructing its view does not qualify them.
+@MainActor
+final class NotebookHanlinNativeMiniAppsTests: XCTestCase {
+    private enum FixtureError: Error { case unresolvedOriginalWrite }
+
+    private func originalApplication() throws -> HanlinApplicationContext {
+        let original = try XCTUnwrap(HanlinApplicationContextRegistry.soleContext(),
+            "Run in the real Notebook Application; never create a fixture runtime or store.")
+        _ = try XCTUnwrap(original.configuration.hostServices,
+            "The actual Application host-services factory is required.")
+        guard !original.modelContainer.mainContext.hasChanges else {
+            throw FixtureError.unresolvedOriginalWrite
+        }
+        return original
+    }
+
+    private func scopes(for original: HanlinApplicationContext,
+                        currentBundle: @escaping @MainActor () -> String? = { Bundle.main.bundleIdentifier })
+        throws -> NotebookHanlinServiceScopes {
+        let policy = try NotebookHanlinApplicationPolicy(bundleIdentifier: Bundle.main.bundleIdentifier)
+        let scopes = NotebookHanlinServiceScopes(policy: policy, currentBundleIdentifier: currentBundle)
+        try scopes.bind(original)
+        return scopes
+    }
+
+    func testOriginalNativeAcquisitionAndLibraryDoNotCreateAnAIConversation() throws {
+        let original = try originalApplication()
+        let before = try original.conversations()
+        var selections = 0
+        _ = try NotebookHanlinApplication.shared.nativeMiniAppsServices()
+        _ = try NotebookHanlinApplication.shared.nativeMiniAppsLibrary { _ in
+            selections += 1
+        }
+        XCTAssertEqual(selections, 0, "The configured library waits for an actual user selection.")
+        XCTAssertTrue(HanlinApplicationContextRegistry.soleContext() === original)
+        XCTAssertEqual(try original.conversations(), before)
+        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
+    }
+
+    func testNativeAdmissionClosesWithoutAConversationRegistration() throws {
+        let original = try originalApplication()
+        let before = try original.conversations()
+        let scopes = try scopes(for: original)
+        try scopes.requireNativeApplication(original)
+        scopes.closeAdmission()
+        XCTAssertThrowsError(try scopes.requireNativeApplication(original)) { error in
+            guard case .some(.retiredApplication) = error as? NotebookHanlinProductionError else {
+                return XCTFail("Expected terminal Application refusal, received \(error)")
+            }
+        }
+        // No artificial displayed Session or registration needs to be drained.
+        try scopes.finishRetirement()
+        XCTAssertThrowsError(try scopes.requireNativeApplication(original)) { error in
+            guard case .some(.retiredApplication) = error as? NotebookHanlinProductionError else {
+                return XCTFail("Retired scopes must remain closed, received \(error)")
+            }
+        }
+        XCTAssertTrue(HanlinApplicationContextRegistry.soleContext() === original)
+        XCTAssertEqual(try original.conversations(), before)
+        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
+    }
+
+    func testNativeAdmissionRevalidatesTheActualApplicationIdentity() throws {
+        let original = try originalApplication()
+        let before = try original.conversations()
+        var currentBundle = Bundle.main.bundleIdentifier
+        let scopes = try scopes(for: original, currentBundle: { currentBundle })
+        defer {
+            scopes.closeAdmission()
+            XCTAssertNoThrow(try scopes.finishRetirement())
+        }
+        try scopes.requireNativeApplication(original)
+        currentBundle = nil
+        XCTAssertThrowsError(try scopes.requireNativeApplication(original)) { error in
+            guard case .some(.applicationIdentityChanged) = error as? NotebookHanlinProductionError else {
+                return XCTFail("Missing original identity must not authorize native acquisition, received \(error)")
+            }
+        }
+        currentBundle = Bundle.main.bundleIdentifier
+        try scopes.requireNativeApplication(original)
+        XCTAssertEqual(try original.conversations(), before)
+        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
+    }
+
+    func testCancelledNativeAcquisitionLeavesTheOriginalStoreUntouched() async throws {
+        let original = try originalApplication()
+        let before = try original.conversations()
+        let operation = Task<Void, Error> { @MainActor in
+            withUnsafeCurrentTask { $0?.cancel() }
+            _ = try NotebookHanlinApplication.shared.nativeMiniAppsServices()
+        }
+        switch await operation.result {
+        case .success:
+            XCTFail("The actual cancelled caller must not acquire configured services.")
+        case .failure(let error):
+            XCTAssertTrue(error is CancellationError, "Expected cancellation, received \(error)")
+        }
+        XCTAssertTrue(HanlinApplicationContextRegistry.soleContext() === original)
+        XCTAssertEqual(try original.conversations(), before)
+        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
+    }
+}
+#endif

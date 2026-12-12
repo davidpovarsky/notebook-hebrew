@@ -26,13 +26,18 @@ if FileManager.default.fileExists(atPath: installationPath) {
     if includesApplication && !products.contains("HanlinTorahTools") {
         fatalError("Install the original HanlinTorahTools product alongside HanlinApplication; the displayed Torah host requires both.")
     }
+    if includesApplication && (!products.contains("HanlinMiniAppCore") || !products.contains("HanlinMiniAppsUI")) {
+        fatalError("Install the original HanlinMiniAppCore and HanlinMiniAppsUI products alongside HanlinApplication; native MiniApps use that same configured SDK.")
+    }
 } else {
     // Preserve the existing full-source SDK contract when no installer receipt exists.
     includesApplication = true
 }
 let applicationDependencies: [Target.Dependency] = includesApplication
     ? [.product(name: "HanlinApplication", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
-       .product(name: "HanlinTorahTools", package: "HanlinSDK", condition: .when(platforms: [.iOS]))]
+       .product(name: "HanlinTorahTools", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+       .product(name: "HanlinMiniAppCore", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+       .product(name: "HanlinMiniAppsUI", package: "HanlinSDK", condition: .when(platforms: [.iOS]))]
     : []
 
 let inspector: Package.Dependency

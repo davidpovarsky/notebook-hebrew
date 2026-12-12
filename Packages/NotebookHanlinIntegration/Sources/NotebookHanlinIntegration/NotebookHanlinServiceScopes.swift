@@ -44,6 +44,14 @@ final class NotebookHanlinServiceScopes {
         context = original
     }
 
+    /// Native MiniApps use the same configured application owner before any
+    /// conversation is displayed. This check issues no Session or source grant
+    /// and does not add a native-only registration to the displayed callback.
+    func requireNativeApplication(_ original: HanlinApplicationContext) throws {
+        try requireApplication(admitting: true)
+        guard context === original else { throw HanlinHostError.staleContext }
+    }
+
     /// The real application root supplies its already retained source owner.
     /// Repeated mounts may bind the same owner; a different owner is not a
     /// silent replacement for sources already displayed by this application.

@@ -1,0 +1,324 @@
+diff --git a/Documentation/Validation/Native-MiniApps-Acquisition-20261212/README.md b/Documentation/Validation/Native-MiniApps-Acquisition-20261212/README.md
+new file mode 100644
+index 0000000..6425642
+--- /dev/null
++++ b/Documentation/Validation/Native-MiniApps-Acquisition-20261212/README.md
+@@ -0,0 +1,49 @@
++# Native MiniApps acquisition from the existing Notebook Application
++
++This leaf is based on Notebook `04ff9b252d5102ab3c1ef347b150594d1cda548e`. It preserves the existing Torah contribution, displayed-source lifetimes, source association, prompt and native document contracts.
++
++## Original APIs
++
++On the existing `NotebookHanlinApplication.shared` owner, iOS exposes:
++
++```swift
++public func nativeMiniAppsServices() throws -> HanlinMiniAppsServices
++
++public func nativeMiniAppsLibrary(
++    catalogFilter: @escaping @MainActor (HanlinMiniAppCatalogItem) -> Bool = { _ in true },
++    onSelect: @escaping @MainActor (HanlinMiniAppCatalogItem) async throws -> Void
++) throws -> AnyView
++```
++
++Both use the retained, configured original `HanlinApplicationContext`. Its original initializer already installs the process runtime and registers its model container. Native acquisition therefore permits the existing ready/starting/active Application phases and does not create or wait for an AI conversation, model provider, displayed registration or `HanlinHostSession`.
++
++The SDK still creates its own original MiniApps session through its configured producer. Notebook does not create another runtime, registry, store, credential scope or service implementation.
++
++The library is the original `HanlinMiniAppsLibrary(services:onSelect:)`, including its real transfer screen, transfer lock, selection busy state and errors. Notebook supplies the existing Application admission check, an optional presentation-support filter, and the caller's native selection operation. The default filter keeps all original catalog items; the native document host supplies its exact supported app/runtime predicate. This projects the SAME services catalog and forwards original launch, package management and openInstance closures unchanged. The predicate is checked again when selection enters, before current Application admission is revalidated; it grants no authority. Host and NotebookApp composition belongs to Root's separate leaf.
++
++## Exact lifetime boundary
++
++Fresh services acquisition and each library selection entry validate the current Notebook Application phase, real bound context and actual bundle policy. They do not borrow an AI sheet's lifetime. The native host must validate its actual document/window/access before and after asynchronous acquisition and insertion, and must retain/revoke the returned original mounted handle through that native lifecycle.
++
++**An already-issued services value is not rewritten to expire when Notebook enters a terminal phase.** It retains the original SDK's registered-context/runtime validation. If Notebook retains that context for drain recovery, an old value can remain valid under the SDK's contract. A caller must request fresh services for each new acquisition; this leaf does not claim a broader revocation contract. A successfully delivered mounted instance is document-owned and is not retired merely because a chat sheet disappears.
++
++The configured library callback validates Application admission on entry. It forwards the actual native operation and its error unchanged; it does not manufacture an ACK or relabel an already-applied native effect through a later UI check.
++
++## Source dependency and readiness
++
++The additional original API is the two-file Hanlin component commit `6f1bd7c78a28053fb540edc9068ad02d0d6db56f`:
++
++- `AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift`, Git blob `1a14fd6ab8d73fbf34825ee587e8e4d17a818b0c`.
++- `Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsLibrary.swift`, Git blob `643d6807e758855fbe3bc71078ffb7045002fda3`.
++
++This is an exact component requirement, **not a replacement full-SDK pin**. The coherent original SDK must also retain the existing displayed-lifetime, source-association and H53 Torah-contribution APIs. This leaf changes no submodule, lock or installed SDK.
++
++The Integration package declares `HanlinMiniAppCore` and `HanlinMiniAppsUI` from the same `HanlinSDK` root as `HanlinApplication`. An installed Application subset must include those original products; incomplete installation is an explicit refusal. Bridge-only and full-source selection retain their existing contracts.
++
++The separately recorded original Torah alias preparation/refresh migration remains required for the displayed AI contribution. These native acquisition methods do not change or bypass that callback.
++
++## Validation scope
++
++Four new native cases require the sole genuine Notebook Application context and check no conversation creation by acquisition/library construction, terminal admission without a displayed registration, actual Application identity revalidation, and cancellation of the real caller. They create no context, store, conversation, provider endpoint, token or native fixture grant.
++
++All four cases are **NOT_RUN**. Constructing the original library view is not native UI selection, catalog, transfer, mounted-instance, or focus acceptance. Compilation and execution still require the coherent original Application host. The existing consumer tests are unchanged.
+diff --git a/Packages/NotebookHanlinIntegration/Package.swift b/Packages/NotebookHanlinIntegration/Package.swift
+index f044eac..9023d06 100644
+--- a/Packages/NotebookHanlinIntegration/Package.swift
++++ b/Packages/NotebookHanlinIntegration/Package.swift
+@@ -26,13 +26,18 @@ if FileManager.default.fileExists(atPath: installationPath) {
+     if includesApplication && !products.contains("HanlinTorahTools") {
+         fatalError("Install the original HanlinTorahTools product alongside HanlinApplication; the displayed Torah host requires both.")
+     }
++    if includesApplication && (!products.contains("HanlinMiniAppCore") || !products.contains("HanlinMiniAppsUI")) {
++        fatalError("Install the original HanlinMiniAppCore and HanlinMiniAppsUI products alongside HanlinApplication; native MiniApps use that same configured SDK.")
++    }
+ } else {
+     // Preserve the existing full-source SDK contract when no installer receipt exists.
+     includesApplication = true
+ }
+ let applicationDependencies: [Target.Dependency] = includesApplication
+     ? [.product(name: "HanlinApplication", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+-       .product(name: "HanlinTorahTools", package: "HanlinSDK", condition: .when(platforms: [.iOS]))]
++       .product(name: "HanlinTorahTools", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
++       .product(name: "HanlinMiniAppCore", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
++       .product(name: "HanlinMiniAppsUI", package: "HanlinSDK", condition: .when(platforms: [.iOS]))]
+     : []
+ 
+ let inspector: Package.Dependency
+diff --git a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift
+index db199ce..b021a03 100644
+--- a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift
++++ b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift
+@@ -5,6 +5,10 @@ import Observation
+ import SwiftUI
+ #if canImport(AI_Hanlin)
+ import AI_Hanlin
++#if canImport(UIKit)
++import HanlinMiniAppCore
++import HanlinMiniAppsUI
++#endif
+ #endif
+ 
+ /// The application's one retained original Hanlin context. Every Notebook
+@@ -89,6 +93,70 @@ public final class NotebookHanlinApplication {
+         await activate()
+     }
+ 
++    #if canImport(AI_Hanlin) && canImport(UIKit)
++    /// Acquires the original configured services without creating a conversation
++    /// or borrowing a displayed AI Session. The native document owns a returned
++    /// mounted instance, including its original input drain and outer save.
++    /// Request fresh services for each acquisition. An issued value keeps the
++    /// SDK's registered-context checks; it is not rewritten to expire merely
++    /// because Notebook later retains a terminal context for recovery.
++    public func nativeMiniAppsServices() throws -> HanlinMiniAppsServices {
++        try requireNativeMiniAppsContext().miniAppsServices()
++    }
++
++    /// Uses the original library, transfer screen and live transfer lock. The
++    /// native host supplies its actual selection/insertion operation; the SDK
++    /// library retains that operation's busy state and error presentation.
++    public func nativeMiniAppsLibrary(
++        catalogFilter: @escaping @MainActor (HanlinMiniAppCatalogItem) -> Bool = { _ in true },
++        onSelect: @escaping @MainActor (HanlinMiniAppCatalogItem) async throws -> Void
++    ) throws -> AnyView {
++        let original = try requireNativeMiniAppsContext()
++        let services = try original.miniAppsServices()
++        // Presentation support only: this projects the same original catalog
++        // and forwards every operation to its unchanged original service.
++        let supported = HanlinMiniAppsServices(catalog: {
++            let items = try await services.catalog()
++            return items.filter { catalogFilter($0) }
++        }, launch: services.launch, packageManagement: services.packageManagement,
++           openInstance: services.openInstance)
++        return AnyView(HanlinMiniAppsLibrary(services: supported, onSelect: { [weak self, weak original] item in
++            guard let self, let original else {
++                throw NotebookHanlinProductionError.retiredApplication
++            }
++            guard catalogFilter(item) else {
++                throw NativeMiniAppsSelectionError.unsupportedItem
++            }
++            guard try self.requireNativeMiniAppsContext() === original else {
++                throw NotebookHanlinProductionError.retiredApplication
++            }
++            // The supplied native operation owns its source checks and any
++            // applied effect. A late UI check must not relabel that effect.
++            try await onSelect(item)
++        }))
++    }
++
++    private enum NativeMiniAppsSelectionError: LocalizedError, Sendable {
++        case unsupportedItem
++        nonisolated var errorDescription: String? {
++            String(localized: "This app cannot be inserted into the current note.", bundle: .module)
++        }
++    }
++
++    private func requireNativeMiniAppsContext() throws -> HanlinApplicationContext {
++        try Task.checkCancellation()
++        guard phase == .ready || phase == .starting || phase == .active,
++              let context, let scopes else {
++            throw NotebookHanlinProductionError.retiredApplication
++        }
++        // Original Context.init already installed this process configuration and
++        // registered this container. Native acquisition does not wait for an AI
++        // conversation, provider readiness, or the displayed-services callback.
++        try scopes.requireNativeApplication(context)
++        return context
++    }
++    #endif
++
+     /// A transient window/sheet disappearance does not cancel the shared
+     /// application preparation or retire another window's conversation.
+     func activate() async {
+diff --git a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift
+index f1d6d37..200d98b 100644
+--- a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift
++++ b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift
+@@ -44,6 +44,14 @@ final class NotebookHanlinServiceScopes {
+         context = original
+     }
+ 
++    /// Native MiniApps use the same configured application owner before any
++    /// conversation is displayed. This check issues no Session or source grant
++    /// and does not add a native-only registration to the displayed callback.
++    func requireNativeApplication(_ original: HanlinApplicationContext) throws {
++        try requireApplication(admitting: true)
++        guard context === original else { throw HanlinHostError.staleContext }
++    }
++
+     /// The real application root supplies its already retained source owner.
+     /// Repeated mounts may bind the same owner; a different owner is not a
+     /// silent replacement for sources already displayed by this application.
+diff --git a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/en.lproj/Localizable.strings b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/en.lproj/Localizable.strings
+index f76cc63..a47ee7e 100644
+--- a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/en.lproj/Localizable.strings
++++ b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/en.lproj/Localizable.strings
+@@ -20,3 +20,4 @@
+ "Use text" = "Use text";
+ "Couldn't add text" = "Couldn't add text";
+ "OK" = "OK";
++"This app cannot be inserted into the current note." = "This app cannot be inserted into the current note.";
+diff --git a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/he.lproj/Localizable.strings b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/he.lproj/Localizable.strings
+index 2722812..fdc0802 100644
+--- a/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/he.lproj/Localizable.strings
++++ b/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/Resources/Localization/he.lproj/Localizable.strings
+@@ -20,3 +20,4 @@
+ "Use text" = "פעולות על טקסט";
+ "Couldn't add text" = "לא ניתן להוסיף את הטקסט";
+ "OK" = "אישור";
++"This app cannot be inserted into the current note." = "לא ניתן להוסיף את היישומון הזה לפתק הנוכחי.";
+diff --git a/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeMiniAppsTests.swift b/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeMiniAppsTests.swift
+new file mode 100644
+index 0000000..9a307eb
+--- /dev/null
++++ b/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeMiniAppsTests.swift
+@@ -0,0 +1,116 @@
++#if os(iOS) && canImport(AI_Hanlin)
++import Foundation
++import HanlinMiniAppCore
++import HanlinMiniAppsUI
++import SwiftData
++import SwiftUI
++import XCTest
++@testable import AI_Hanlin
++@testable import NotebookHanlinIntegration
++
++/// Requires the genuine Notebook Application and its sole configured context.
++/// Does not install a model/provider, create a conversation, or launch MiniApps.
++/// The original library's UI selection and mounted-instance lifecycle have
++/// separate native host tests; constructing its view does not qualify them.
++@MainActor
++final class NotebookHanlinNativeMiniAppsTests: XCTestCase {
++    private enum FixtureError: Error { case unresolvedOriginalWrite }
++
++    private func originalApplication() throws -> HanlinApplicationContext {
++        let original = try XCTUnwrap(HanlinApplicationContextRegistry.soleContext(),
++            "Run in the real Notebook Application; never create a fixture runtime or store.")
++        _ = try XCTUnwrap(original.configuration.hostServices,
++            "The actual Application host-services factory is required.")
++        guard !original.modelContainer.mainContext.hasChanges else {
++            throw FixtureError.unresolvedOriginalWrite
++        }
++        return original
++    }
++
++    private func scopes(for original: HanlinApplicationContext,
++                        currentBundle: @escaping @MainActor () -> String? = { Bundle.main.bundleIdentifier })
++        throws -> NotebookHanlinServiceScopes {
++        let policy = try NotebookHanlinApplicationPolicy(bundleIdentifier: Bundle.main.bundleIdentifier)
++        let scopes = NotebookHanlinServiceScopes(policy: policy, currentBundleIdentifier: currentBundle)
++        try scopes.bind(original)
++        return scopes
++    }
++
++    func testOriginalNativeAcquisitionAndLibraryDoNotCreateAnAIConversation() throws {
++        let original = try originalApplication()
++        let before = try original.conversations()
++        var selections = 0
++        _ = try NotebookHanlinApplication.shared.nativeMiniAppsServices()
++        _ = try NotebookHanlinApplication.shared.nativeMiniAppsLibrary { _ in
++            selections += 1
++        }
++        XCTAssertEqual(selections, 0, "The configured library waits for an actual user selection.")
++        XCTAssertTrue(HanlinApplicationContextRegistry.soleContext() === original)
++        XCTAssertEqual(try original.conversations(), before)
++        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
++    }
++
++    func testNativeAdmissionClosesWithoutAConversationRegistration() throws {
++        let original = try originalApplication()
++        let before = try original.conversations()
++        let scopes = try scopes(for: original)
++        try scopes.requireNativeApplication(original)
++        scopes.closeAdmission()
++        XCTAssertThrowsError(try scopes.requireNativeApplication(original)) { error in
++            guard case .some(.retiredApplication) = error as? NotebookHanlinProductionError else {
++                return XCTFail("Expected terminal Application refusal, received \(error)")
++            }
++        }
++        // No artificial displayed Session or registration needs to be drained.
++        try scopes.finishRetirement()
++        XCTAssertThrowsError(try scopes.requireNativeApplication(original)) { error in
++            guard case .some(.retiredApplication) = error as? NotebookHanlinProductionError else {
++                return XCTFail("Retired scopes must remain closed, received \(error)")
++            }
++        }
++        XCTAssertTrue(HanlinApplicationContextRegistry.soleContext() === original)
++        XCTAssertEqual(try original.conversations(), before)
++        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
++    }
++
++    func testNativeAdmissionRevalidatesTheActualApplicationIdentity() throws {
++        let original = try originalApplication()
++        let before = try original.conversations()
++        var currentBundle = Bundle.main.bundleIdentifier
++        let scopes = try scopes(for: original, currentBundle: { currentBundle })
++        defer {
++            scopes.closeAdmission()
++            XCTAssertNoThrow(try scopes.finishRetirement())
++        }
++        try scopes.requireNativeApplication(original)
++        currentBundle = nil
++        XCTAssertThrowsError(try scopes.requireNativeApplication(original)) { error in
++            guard case .some(.applicationIdentityChanged) = error as? NotebookHanlinProductionError else {
++                return XCTFail("Missing original identity must not authorize native acquisition, received \(error)")
++            }
++        }
++        currentBundle = Bundle.main.bundleIdentifier
++        try scopes.requireNativeApplication(original)
++        XCTAssertEqual(try original.conversations(), before)
++        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
++    }
++
++    func testCancelledNativeAcquisitionLeavesTheOriginalStoreUntouched() async throws {
++        let original = try originalApplication()
++        let before = try original.conversations()
++        let operation = Task<Void, Error> { @MainActor in
++            withUnsafeCurrentTask { $0?.cancel() }
++            _ = try NotebookHanlinApplication.shared.nativeMiniAppsServices()
++        }
++        switch await operation.result {
++        case .success:
++            XCTFail("The actual cancelled caller must not acquire configured services.")
++        case .failure(let error):
++            XCTAssertTrue(error is CancellationError, "Expected cancellation, received \(error)")
++        }
++        XCTAssertTrue(HanlinApplicationContextRegistry.soleContext() === original)
++        XCTAssertEqual(try original.conversations(), before)
++        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
++    }
++}
++#endif

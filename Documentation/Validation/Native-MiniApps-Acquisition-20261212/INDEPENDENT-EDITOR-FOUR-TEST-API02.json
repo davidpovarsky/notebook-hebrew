@@ -1,0 +1,42 @@
+{
+  "schema": "notebook-source-review-addendum/v1",
+  "status": "SOURCE_CLEAR",
+  "reviewer": "editor_ud_recovery",
+  "scope": "Only compatibility of the unchanged four test bodies with the actual candidate02 public signature",
+  "priorReview": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/native-miniapps-acquisition-01/INDEPENDENT-EDITOR-FOUR-TEST-REVIEW.json",
+    "sha256": "cc1a075efb1d3d9be375ba7f1f09c90db1542da60a55257e87f39b0090f6e74d",
+    "bytes": 6332,
+    "status": "SOURCE_CLEAR"
+  },
+  "test": {
+    "path": "/mnt/development/projects/notebook-hanlin-native-miniapps-5d1c1ec6/Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeMiniAppsTests.swift",
+    "sha256": "3b4fe2e4b946389b50b73ca9c37795961d84a3e2ab6af09d572e11c1820eb4e9",
+    "bytes": 5709
+  },
+  "application": {
+    "path": "/mnt/development/projects/notebook-hanlin-native-miniapps-5d1c1ec6/Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift",
+    "sha256": "2fbb2e48cb6e79b84c2c1b7e076a72581b06237aaa9fb691def145139dd76721",
+    "bytes": 10550
+  },
+  "delta": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/native-miniapps-acquisition-01/CANDIDATE01-TO-02.diff",
+    "sha256": "e8c2e6d1fbb6c6c917b3ec94d5255a38d511487fa1945eb8d37c0843383b7000",
+    "bytes": 4440
+  },
+  "findings": [],
+  "checks": [
+    "The added catalogFilter parameter has a default value and precedes the required onSelect closure; the existing unlabelled trailing closure still supplies onSelect.",
+    "The entire test file remains exact3b4fe2e4; no assertion, precondition or cleanup was changed.",
+    "The original four-closure HanlinMiniAppsServices initializer exists in authenticated H6f1 source; constructor typing matches the local projection.",
+    "This addendum does not expand the four tests into catalog filtering, actual selection, mounted runtime or permission acceptance. Root retains full production review."
+  ],
+  "execution": {
+    "compiler": "NOT_RUN",
+    "native": "NOT_RUN",
+    "macActions": 0,
+    "ciActions": 0,
+    "sourceEdits": 0
+  },
+  "reviewedAtUTC": "2026-12-12T12:44:27.751600+00:00"
+}
