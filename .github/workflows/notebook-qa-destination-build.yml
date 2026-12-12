@@ -1,0 +1,42 @@
+name: Notebook QA destination DEBUG build only
+
+on:
+  push:
+    branches:
+      - test/notebook-qa-destination-build-only-corrected-20261212-5d1c1ec6
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebook-qa-destination-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  qa-destination-build:
+    if: github.ref == 'refs/heads/test/notebook-qa-destination-build-only-corrected-20261212-5d1c1ec6' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the immutable native source and CI controls
+        id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/NotebookKit/
+            /Packages/NotesSyncKit/
+            /Tools/Validation/qa-destination-build/
+            /.github/workflows/notebook-qa-destination-build.yml
+
+      - name: Build the exact NotebookKit DEBUG product; no tests
+        run: python3 -B Tools/Validation/qa-destination-build/coordinator.py run
+
+      - name: Close the owned GUI jobs and process groups; emit original logs and receipts
+        if: always() && steps.checkout.outcome == 'success'
+        run: python3 -B Tools/Validation/qa-destination-build/coordinator.py close
