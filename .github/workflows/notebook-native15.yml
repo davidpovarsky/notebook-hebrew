@@ -1,0 +1,60 @@
+name: Notebook original native instance access and mounted owner (15)
+
+on:
+  push:
+    branches:
+      - fix/notebook-native15-ci-20261212-5d1c1ec6
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebook-native15-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native15:
+    if: github.ref == 'refs/heads/fix/notebook-native15-ci-20261212-5d1c1ec6' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the immutable native source and CI controls
+        id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/NotebookKit/
+            /Packages/NotesSyncKit/
+            /Packages/NotebookHanlinMiniApps/
+            /Tools/Validation/native15/
+            /.github/workflows/notebook-native15.yml
+
+      - name: Check out the original published nested Hanlin source
+        id: producer
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: davidpovarsky/hanlin-ai
+          ref: 206d046930973bc378d6b90a049000b300f49d78
+          path: original-hanlin
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/HanlinPlatform/
+            /Packages/HanlinPresentationSDK/
+            /Packages/HanlinMiniAppsBridge/
+            /Packages/HanlinTextStudioMiniApp/
+            /Packages/HanlinAgentSDK/
+
+      - name: Resolve, build, discover and execute the original fifteen cases
+        run: python3 -B Tools/Validation/native15/coordinator.py run
+
+      - name: Close the owned GUI jobs and process groups; emit original logs and receipts
+        if: always() && steps.checkout.outcome == 'success'
+        run: python3 -B Tools/Validation/native15/coordinator.py close
