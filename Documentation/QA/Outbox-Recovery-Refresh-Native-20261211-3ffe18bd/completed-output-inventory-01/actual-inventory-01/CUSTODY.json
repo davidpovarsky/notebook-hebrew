@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-12T01:13:04.913178+00:00",
+  "sourceHost": "host_4b47bdb65d00e49d",
+  "sourceBase": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/control-output-inventory-01",
+  "files": {
+    "RESULT.json": {
+      "bytes": 3892929,
+      "sha256": "5acefdec104333f8937686b0570abcd0a1d7b265c253bbced35e85e79ca55d70"
+    },
+    "ENTRY.json": {
+      "bytes": 4296,
+      "sha256": "1feff92255dbf80b11591d48d7f1e251efad3eae5825efa88a3979e67612ee69"
+    },
+    "ADMISSION.actual.json": {
+      "bytes": 2028,
+      "sha256": "ccec023f551812041ecfbb2e3fcd786107421c4dc59a750d0a186b5a1a18d476"
+    },
+    "PHYSICAL-CLOSURE.json": {
+      "bytes": 1550,
+      "sha256": "b6d2d0b659439e23c237e58a08251694662bf802d929ebdd014b140a2544d697"
+    }
+  },
+  "rawByteExact": true,
+  "HTTPTransportFailurePreserved": true,
+  "downloadCapabilityURLsRetained": false,
+  "nativeInventoryRepeated": false,
+  "delete": false,
+  "scopeReturned": true,
+  "providerNativeNaturalExit": 1,
+  "providerPhysicalNaturalExit": 0,
+  "transport": {
+    "route": "Existing strict SSH via ubuntu/scaleway-mac; exact cat receipts only",
+    "commands": [
+      {
+        "pid": 1516921,
+        "pgid": 1516921,
+        "file": "RESULT.json",
+        "exitCode": 0
+      },
+      {
+        "pid": 1516925,
+        "pgid": 1516925,
+        "file": "ENTRY.json",
+        "exitCode": 0
+      },
+      {
+        "pid": 1516927,
+        "pgid": 1516927,
+        "file": "ADMISSION.actual.json",
+        "exitCode": 0
+      },
+      {
+        "pid": 1516929,
+        "pgid": 1516929,
+        "file": "PHYSICAL-CLOSURE.json",
+        "exitCode": 0
+      }
+    ],
+    "closureSamples": [
+      {
+        "at": "2026-12-12T01:13:03.808097+00:00",
+        "active": []
+      },
+      {
+        "at": "2026-12-12T01:13:04.808362+00:00",
+        "active": []
+      }
+    ],
+    "noRemoteInventoryTraversal": true
+  }
+}
