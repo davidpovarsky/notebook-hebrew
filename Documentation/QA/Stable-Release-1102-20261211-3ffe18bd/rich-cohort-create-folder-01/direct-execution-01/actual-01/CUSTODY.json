@@ -1,0 +1,240 @@
+{
+  "schema": "NotebookOriginalCreateFolderActualCustody.v1",
+  "sourceCommit": "25e66e8b41db8e9663224985fceaf383867f8ed6",
+  "initialPrincipalCommit": "2d06af4790cba423b95be92c722058ce0e4819ed",
+  "rootGrant": "ROOT-MAC1-CREATE-FOLDER-25E6-3ffe18bd",
+  "grantConsumed": true,
+  "jobID": "job_a27cfac714ed",
+  "providerStatus": "succeeded",
+  "providerExitCode": 0,
+  "providerFinishedAt": "2026-12-12T15:23:50.374266+00:00",
+  "producerExitCode": 1,
+  "operationOutcome": "UNCERTAIN_DO_NOT_RETRY_WRITE",
+  "folderCreationObserved": false,
+  "folderID": null,
+  "producerNativeCalls": null,
+  "nativeWriteDispatchAttempts": 1,
+  "nativeWriteDispatchCountMeaning": "The unchanged producer recorded one osascript dispatch; not a confirmed Notes write.",
+  "notesLowLevelAppleEventCount": null,
+  "actualFolderAbsenceClaim": false,
+  "canonicalJournal": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+  "invocation": "0631eea0c8354fcba8d19afe9c2482ad",
+  "originalIntentAndErrorPreserved": true,
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "sourceAndProducerInputsUnchanged": true,
+  "protectedBeforeAfterByteEqual": true,
+  "protectedSHA256": "e71c9692a68d69367ee95e5fe8af485cbe3dbc3a4fa06fb83e53ac8dc8a76e00",
+  "originalWholeSeconds": 120,
+  "activeSeconds": 100,
+  "closureSeconds": 20,
+  "ownRAMBytes": 268435456,
+  "ownNEWBytes": 33554432,
+  "allOwnedScopesReturned": true,
+  "originalNativePIDRecorded": false,
+  "originalNativeInheritedPrivatePG": 5250,
+  "independentPhysicalSHA256": "d605e08b6fe626efb5357d955833a95bcba56154fd12128e1f61794d4ede8e09",
+  "aggregatePhysicalSHA256": "8b8caad9758c0f86ba7582e01c17b934a9e1dee69cef5a0aeafd30a639c477d7",
+  "providerSHA256": "640d66aef8f2f9006e90ee953ff4ac97b8e1d61deef29da78c39ee3d844e26f2",
+  "resultSHA256": "1b3067afc3e8f487f88a5263bc7791f0ad54dfaed420d1a19776c82cbc5a8210",
+  "dispatchedSource": {
+    "filename": "DIRECT-SUPERVISOR.dispatched.py",
+    "bytes": 122123,
+    "sha256": "77bdefe0251f24dc543c941c3e5c2fba5d3f931688d920446343bc111ebc9505",
+    "provenance": "Exact in-session binder output sent in job_a27cfac714ed. The dispatched bootstrap verifies this SHA256 before compile/exec and supplies the same bytes as ACTUAL_SOURCE; the reviewed supervisor saves ACTUAL_SOURCE to DIRECT-SUPERVISOR.actual.py before invoking the producer.",
+    "nativeFullReadback": false,
+    "nativeFullReadbackLimitation": "No complete native-file readback was performed for the bound supervisor. Its 68,446-byte line 7 exceeds the previously observed 64KiB Sentinel file-read policy cap; the API artifact is explicitly named dispatched.py and is not represented as independently re-read native bytes.",
+    "nativePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/DIRECT-SUPERVISOR.actual.py"
+  },
+  "admissionStructuralEqualityVerified": true,
+  "actualPlanByteEqualityVerified": true,
+  "MacFilesystemMutationDuringCollection": false,
+  "GCPFilesystemWrites": false,
+  "sourceReadbackLimitations": [
+    "No complete native-file readback was performed for the bound supervisor. Its 68,446-byte line 7 exceeds the previously observed 64KiB Sentinel file-read policy cap; the API artifact is explicitly named dispatched.py and is not represented as independently re-read native bytes."
+  ],
+  "files": [
+    {
+      "file": "ADMISSION.actual.json",
+      "bytes": 4893,
+      "sha256": "298625f68ed0c2dd290e60ebd278e0735968ce82985120ad163938a25f06b559",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "CALLER-LAUNCH.json",
+      "bytes": 1091,
+      "sha256": "60a10921536a39693e977a9d648871cbfd9fc13fefc794a9e21760f499f9008e",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "caller/ENTRY.json",
+      "bytes": 1819,
+      "sha256": "04e2cba7dcd87e9c605caaa811b608de64b2c9f7298a4c1a2aab318e6e8a43ae",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "caller/PERMISSION-CALL-CHILD.json",
+      "bytes": 81,
+      "sha256": "4cabdf4df10f64e14f5e5d06aa643e941120b0af529b1d06383f844f65cd9208",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "caller/PERMISSION-CALL-INTENT.json",
+      "bytes": 381,
+      "sha256": "9c8c42b4a03ab90e2c4d9f247a25363ed39d39577db0e3d63c775b770daf1595",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "caller/PERMISSION-CALL-RESULT.json",
+      "bytes": 939,
+      "sha256": "1faa43536730dd1547960c1e12a6bf0ed1a970616ad4a87d62c9b8315bdb1147",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "caller/PERMISSION-RESULT.json",
+      "bytes": 1537,
+      "sha256": "c4333e015a25847d499a5b363c95311a14a9987055efa9617750b94d1b569937",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "caller/PRODUCER-EXEC-INTENT.json",
+      "bytes": 1596,
+      "sha256": "ee049114f53e44ae37509ee3eec4a96c3b5e5fd29cbb8f5e3e0e750caa87fedf",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "DIRECT-ADMISSION.json",
+      "bytes": 5788,
+      "sha256": "db2c61b20767b9381a6e8705f4e89b26731f38d4c5c0d8d3bb958818f9b1825b",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "DIRECT-SUPERVISOR.dispatched.py",
+      "bytes": 122123,
+      "sha256": "77bdefe0251f24dc543c941c3e5c2fba5d3f931688d920446343bc111ebc9505",
+      "provenance": "exact in-session provider dispatch source; independent native-file full readback not performed"
+    },
+    {
+      "file": "JOURNAL-BEFORE.json",
+      "bytes": 202,
+      "sha256": "411532aa8575b21cb5df365dcfbc12e4e97e8e54f37fb1479d2e960a08bbe15d",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "journal/CALL-0631eea0c8354fcba8d19afe9c2482ad-01-INTENT.json",
+      "bytes": 524,
+      "sha256": "9d7fc81bf26a245fbd1f56038cfeb9fc2f3f3612cca07aa6ef85917f11b50809",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "journal/CALL-0631eea0c8354fcba8d19afe9c2482ad-01-RESULT.json",
+      "bytes": 404,
+      "sha256": "de815e7e5778227b90606dd11d1fb4667988a4632f5c906daf9570add75ea1c2",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "journal/folder-main-ERROR.json",
+      "bytes": 536,
+      "sha256": "b6d7ffedb6e804150094e191ea50228b74bc4cede44f4ddbad0b0ccbfe9a1ac9",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "journal/folder-main-INTENT.json",
+      "bytes": 423,
+      "sha256": "911cb6cfe3db7b13b2540906105605bd3dc991dde0c0112f5ab9500b2d29efaf",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "journal/INVOKE-0631eea0c8354fcba8d19afe9c2482ad.json",
+      "bytes": 628,
+      "sha256": "9db9f5e1551420592b715a05d86578b5b6f24e2576d68eebb4a3cadbcddb8dcc",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "PHYSICAL-CLOSURE.json",
+      "bytes": 1379,
+      "sha256": "8b8caad9758c0f86ba7582e01c17b934a9e1dee69cef5a0aeafd30a639c477d7",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "PHYSICAL-CLOSURE.mac-raw.json",
+      "bytes": 1002,
+      "sha256": "d605e08b6fe626efb5357d955833a95bcba56154fd12128e1f61794d4ede8e09",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "PHYSICAL-LAUNCH.json",
+      "bytes": 78,
+      "sha256": "e3f64c0d0b3523fb5c6c096e60fd312d5b1c90b4b5a13d402b760b79d3402438",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "PHYSICAL-STDERR.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "PLAN.actual.json",
+      "bytes": 20255,
+      "sha256": "4c4931b4c5747d368d3dbc6bce2bb941a993d858f78b6cd4dc3089f93e07b7bb",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "PROTECTED-AFTER.json",
+      "bytes": 2955,
+      "sha256": "e71c9692a68d69367ee95e5fe8af485cbe3dbc3a4fa06fb83e53ac8dc8a76e00",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "PROTECTED-BEFORE.json",
+      "bytes": 2955,
+      "sha256": "e71c9692a68d69367ee95e5fe8af485cbe3dbc3a4fa06fb83e53ac8dc8a76e00",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "PROVIDER-TERMINAL.json",
+      "bytes": 5927,
+      "sha256": "640d66aef8f2f9006e90ee953ff4ac97b8e1d61deef29da78c39ee3d844e26f2",
+      "provenance": "complete Sentinel notifications_get provider envelope"
+    },
+    {
+      "file": "README.md",
+      "bytes": 4663,
+      "sha256": "68b28a1e433cfa591e994e5cbe4c2b65f9815282727929081912d0a24fb40fa6",
+      "provenance": "authored custody explanation"
+    },
+    {
+      "file": "RESULT.mac-raw.json",
+      "bytes": 6126,
+      "sha256": "1b3067afc3e8f487f88a5263bc7791f0ad54dfaed420d1a19776c82cbc5a8210",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "ROOT-ADMISSION.dispatched.json",
+      "bytes": 4893,
+      "sha256": "298625f68ed0c2dd290e60ebd278e0735968ce82985120ad163938a25f06b559",
+      "provenance": "exact in-session dispatch admission serialization"
+    },
+    {
+      "file": "STDERR.log",
+      "bytes": 1278,
+      "sha256": "f3ac07f492b3fb933f1abf6d720060ff6c1089db6f04ea0a7473e39bfb4934b1",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "STDOUT.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    },
+    {
+      "file": "TRANSPORT-RESULT.json",
+      "bytes": 358,
+      "sha256": "83444b51a0f8a33fb5884d53748666f9aeca24e076c45b90d6c26498b3a7fe0f",
+      "provenance": "exact retained Mac UTF-8 receipt via known-path Sentinel read; linked evidence hashes checked where present"
+    }
+  ],
+  "filesCountExcludingThisManifest": 30,
+  "bytesExcludingThisManifest": 194834
+}
