@@ -1,0 +1,269 @@
+--- corrected/callback-build/ADMISSION.callback-bft.example.json
++++ original/callback-build/ADMISSION.callback-bft.example.json
+@@ -10,8 +10,8 @@
+   "peerAdditionalBudgetBytes": 3758096384,
+   "peerAdditionalRAMBytes": 2147483648,
+   "phase": "callback-bft",
+-  "planSHA256": "0faed907434904e9d96d15d71cce33e880b5aced828079f7f71e8262a920cc31",
+-  "preparedPlanSHA256": "a2c9c3b29e9b2177adb55313528ae9481e0a0613b3cacb4c622118f566c65e98",
++  "planSHA256": "4cc51af077f858b6d0e97929c38ccb983f833f5fbd40d72a59a8df8276262e73",
++  "preparedPlanSHA256": "aa4bd906750aa456c73fb62d882923acfaa091191888339cf206f9a31c8422b5",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+--- corrected/callback-build/ADMISSION.callback-native.example.json
++++ original/callback-build/ADMISSION.callback-native.example.json
+@@ -15,8 +15,8 @@
+   "peerAdditionalBudgetBytes": 3758096384,
+   "peerAdditionalRAMBytes": 2147483648,
+   "phase": "callback-native",
+-  "planSHA256": "a480325197465b499e08b137f2c8addf04a1661314cee957ac105e9e29a69a16",
+-  "preparedPlanSHA256": "a2c9c3b29e9b2177adb55313528ae9481e0a0613b3cacb4c622118f566c65e98",
++  "planSHA256": "745ad4a0f95849a149e8ac2c391f763ffe1df19f2273b75167527868f2797549",
++  "preparedPlanSHA256": "aa4bd906750aa456c73fb62d882923acfaa091191888339cf206f9a31c8422b5",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootNativeGranted": false,
+--- corrected/callback-build/PLAN.callback-bft.execution.json
++++ original/callback-build/PLAN.callback-bft.execution.json
+@@ -1,18 +1,18 @@
+ {
+   "closureReserveSeconds": 180,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "6344a00419664fe430142f47f5c7d06cca9529c1b9f143a2e69dc746b7388558",
++  "controllerSHA256": "12c9cea2fa5f318192a934d2df479a7e797c18ee726f300ee4da784a97e07d26",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01",
+   "newDiskEstimateBytes": 3221225472,
+   "observerSHA256": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
+   "operatingMarginBytes": 1073741824,
+   "ownRAMForecastBytes": 3221225472,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-bft",
+-  "preparedPlanSHA256": "a2c9c3b29e9b2177adb55313528ae9481e0a0613b3cacb4c622118f566c65e98",
++  "preparedPlanSHA256": "aa4bd906750aa456c73fb62d882923acfaa091191888339cf206f9a31c8422b5",
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+-  "state": "PREPARED_BFT02_WITH_EXPLICIT_INDEPENDENT_REFERENCE_NOT_ADMITTED_NOT_RUN",
++  "state": "PREPARED_BOUND_TO_EXISTING_MAC1_INPUTS_NOT_ADMITTED_NOT_RUN",
+   "wallSeconds": 1800
+ }
+--- corrected/callback-build/PLAN.callback-native.execution.json
++++ original/callback-build/PLAN.callback-native.execution.json
+@@ -1,18 +1,18 @@
+ {
+   "closureReserveSeconds": 60,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "6344a00419664fe430142f47f5c7d06cca9529c1b9f143a2e69dc746b7388558",
++  "controllerSHA256": "12c9cea2fa5f318192a934d2df479a7e797c18ee726f300ee4da784a97e07d26",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-01",
+   "newDiskEstimateBytes": 2147483648,
+   "observerSHA256": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
+   "operatingMarginBytes": 1073741824,
+   "ownRAMForecastBytes": 3221225472,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-native",
+-  "preparedPlanSHA256": "a2c9c3b29e9b2177adb55313528ae9481e0a0613b3cacb4c622118f566c65e98",
++  "preparedPlanSHA256": "aa4bd906750aa456c73fb62d882923acfaa091191888339cf206f9a31c8422b5",
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+-  "state": "PREPARED_BFT02_WITH_EXPLICIT_INDEPENDENT_REFERENCE_NOT_ADMITTED_NOT_RUN",
++  "state": "PREPARED_BOUND_TO_EXISTING_MAC1_INPUTS_NOT_ADMITTED_NOT_RUN",
+   "wallSeconds": 1500
+ }
+--- corrected/callback-build/PLAN.callbacks.prepared.json
++++ original/callback-build/PLAN.callbacks.prepared.json
+@@ -1,21 +1,5 @@
+ {
+   "actualInputReceipts": {
+-    "donorDiagnosis": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-donor-diagnosis-01/RESULT.json",
+-      "sha256": "bcd4c90ef5dd098f133afcce8e97a9a7c8337bc6037c3918eb83e4f641c15749"
+-    },
+-    "donorDiagnosisClosure": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-donor-diagnosis-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "6d17c286aa453b0c9366e64911c55bbf42c11f3864a7198028c6c7ef93a6dcc2"
+-    },
+-    "failedBft01Closure": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "8b86c7c28491b9dabe37c943396244f8743266910649c875f4ef087af75edd26"
+-    },
+-    "failedBft01Result": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01/RESULT.json",
+-      "sha256": "5052dd83f1deddf380325289993f1c8b7db317f307aa9942a0cf24b4bb18abf7"
+-    },
+     "preservedProductClosure": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ios-preserved-products-qualification-02/PHYSICAL-CLOSURE.json",
+       "sha256": "8b1901dd51c69d2a7ac08c62244ea614683ee4bbe9566725ca0c0f32702f78ea"
+@@ -85,13 +69,13 @@
+       "-jobs",
+       "2",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02/result.xcresult",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01/result.xcresult",
+       "-showBuildTimingSummary",
+       "build-for-testing"
+     ],
+     "commandLimitSeconds": 1500,
+     "diskOperatingMarginBytes": 1073741824,
+-    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02",
++    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01",
+     "newDiskForecastBytes": 3221225472,
+     "phase": "callback-bft",
+     "products": "actual managed-plan derived path / Build/Products; fresh scoped xctestrun containing actual NotebookKitTests target",
+@@ -110,12 +94,10 @@
+   "cache": {
+     "appProductsAreNotCallbackTestProducts": true,
+     "compiledCacheHitClaimed": false,
+-    "copyPolicy": "Copy only the original four checkouts and four self-contained source repositories to fresh managed source paths. Hold the existing a91 workspace lock before all reference reads through final source equality. Reuse existing e4c repositories after original receipts/ownership/finished-lease/locks/four-pin-tree qualification against independent a91 bare repositories. Inventory12 rows: eight copied sources plus four read-only references to the same a91 bare repositories for e4c reuse. Preserve original caps, metadata/alternates and independent destination inodes.",
++    "copyPolicy": "Copy only four exact immutable owned checkouts and their four self-contained source repositories to new managed source paths. Reuse the existing exact-four-pin shared package repositories after receipt, ownership, finished-lease/lock, pinned-tree and before/after readback qualification; never overwrite or reclone them. Preserve all existing products/manifests/refs.",
+     "currentManagedPlanObserved": false,
+     "dependencyFile": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
+     "foreignCacheWrites": false,
+-    "independentPackageReference": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3",
+-    "independentPackageReferenceScope": "Current bcd4/6d17 proves the four a91 self-contained bare source repositories and clean checkouts have the exact pinned trees independently matching existing e4c. originalOwnedPackages7395 remains only the historical managed-plan identity; its directory is absent. No package cache reconstruction or self-comparison is permitted.",
+     "newKeyValues": null,
+     "newMaterializationUpperBoundBytes": 67784704,
+     "originalOwnedPackages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
+@@ -164,7 +146,7 @@
+     "scopeLocks": [
+       "Notebook operation lock",
+       "Own new package workspace lock",
+-      "Original owned a91 source-cache workspace lock before reference qualification through bounded copy and before/after equality"
++      "Original owned source-cache workspace lock during bounded copy only"
+     ]
+   },
+   "historicalIOSPackageRunOrHardTimeoutEstablished": true,
+@@ -205,7 +187,7 @@
+       "-maximum-test-execution-time-allowance",
+       "300",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/result.xcresult",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-01/result.xcresult",
+       "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+       "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence",
+       "test-without-building"
+@@ -223,7 +205,7 @@
+       "The original four app UI cases",
+       "TestFlight release"
+     ],
+-    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02",
++    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-01",
+     "maximumTestTimeoutSeconds": 300,
+     "newDiskForecastBytes": 2147483648,
+     "phase": "callback-native",
+@@ -315,7 +297,7 @@
+   "sourceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "sourceTestTarget": "NotebookKitTests",
+-  "state": "PREPARED_BFT02_WITH_EXPLICIT_INDEPENDENT_REFERENCE_NOT_ADMITTED_NOT_RUN",
++  "state": "PREPARED_BOUND_TO_EXISTING_MAC1_INPUTS_NOT_ADMITTED_NOT_RUN",
+   "testPlatformAdaptation": {
+     "candidateSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+     "historicalProductionEquivalenceDoesNotQualify1102": true,
+--- corrected/callback-build/callback_launcher.prepared.py
++++ original/callback-build/callback_launcher.prepared.py
+@@ -3,12 +3,12 @@
+ mode="ROOT_FILL_CALLBACK_MODE"
+ admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"
+ assert mode in ("bft","native")
+-stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-callback-mac1-02/callback-build")
++stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-callback-mac1-01/callback-build")
+ source=stage/"callback_recovery.py"
+ plan_path=stage/("PLAN.callback-"+mode+".execution.json")
+-expected_plans={"bft":"0faed907434904e9d96d15d71cce33e880b5aced828079f7f71e8262a920cc31","native":"a480325197465b499e08b137f2c8addf04a1661314cee957ac105e9e29a69a16"}
++expected_plans={"bft":"4cc51af077f858b6d0e97929c38ccb983f833f5fbd40d72a59a8df8276262e73","native":"745ad4a0f95849a149e8ac2c391f763ffe1df19f2273b75167527868f2797549"}
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-assert hashlib.sha256(source.read_bytes()).hexdigest()=="6344a00419664fe430142f47f5c7d06cca9529c1b9f143a2e69dc746b7388558"
++assert hashlib.sha256(source.read_bytes()).hexdigest()=="12c9cea2fa5f318192a934d2df479a7e797c18ee726f300ee4da784a97e07d26"
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
+ plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
+ assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
+--- corrected/callback-build/callback_recovery.py
++++ original/callback-build/callback_recovery.py
+@@ -7,7 +7,7 @@
+ mode = sys.argv[1]
+ stage = Path(__file__).parent
+ prepared_path = stage / "PLAN.callbacks.prepared.json"
+-prepared_sha = "a2c9c3b29e9b2177adb55313528ae9481e0a0613b3cacb4c622118f566c65e98"
++prepared_sha = "aa4bd906750aa456c73fb62d882923acfaa091191888339cf206f9a31c8422b5"
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert sha(prepared_path) == prepared_sha
+ prepared = json.loads(prepared_path.read_text())
+@@ -195,7 +195,7 @@
+         verified.append({"identity": pin["identity"], "revision": head, "trackedClean": True})
+     write(label + ".json", verified)
+ 
+-def qualify_shared_packages(existing, independent_reference):
++def qualify_shared_packages(existing, original_packages):
+     qualification = prepared["cache"]["reconciledSharedPackage"]
+     assert existing == Path(qualification["path"]) and existing.is_dir() and not existing.is_symlink()
+     for receipt in qualification["receipts"]:
+@@ -236,7 +236,7 @@
+     for index, pin in enumerate(prepared["pins"]):
+         repository = PIN_DIRECTORIES[pin["identity"]][1]
+         target = existing / "repositories" / repository
+-        donor = independent_reference / "repositories" / repository
++        donor = original_packages / "repositories" / repository
+         assert not (target / "objects/info/alternates").exists()
+         object_arg = pin["revision"] + "^{tree}"
+         actual = probe("shared-pin-tree-" + str(index), ["/usr/bin/git", "--git-dir", str(target), "rev-parse", object_arg], 5).strip()
+@@ -251,21 +251,20 @@
+ 
+ def copy_pins():
+     original = Path(prepared["cache"]["originalOwnedSources"])
+-    independent_reference = Path(prepared["cache"]["independentPackageReference"])
+-    assert independent_reference == original
++    old_packages = Path(prepared["cache"]["originalOwnedPackages"])
+     target = Path(cache["sources"]); new_packages = Path(cache["packages"])
+     assert not target.exists() and not Path(cache["derived"]).exists(), "Existing owned source/derived paths need reconciliation"
++    reused = qualify_shared_packages(new_packages, old_packages)
++    assert len({p.stat().st_dev for p in [original, old_packages, target.parent, new_packages.parent]}) == 1
+     original_lock = hold("/Users/m1/.local/state/mac-storage/locks/bba6792006962f1e03fb4d80.workspace.lock")
+     before = []; copied = []
+     try:
+-        reused = qualify_shared_packages(new_packages, independent_reference)
+-        assert len({p.stat().st_dev for p in [original, independent_reference, target.parent, new_packages.parent]}) == 1
+         for index, pin in enumerate(prepared["pins"]):
+             name, repository = PIN_DIRECTORIES[pin["identity"]]
+             checkout = original / "checkouts" / name
+             assert probe("source-head-" + str(index), ["/usr/bin/git", "-C", str(checkout), "rev-parse", "HEAD"], 5).strip() == pin["revision"]
+             assert not probe("source-clean-" + str(index), ["/usr/bin/git", "-C", str(checkout), "status", "--porcelain", "--untracked-files=no"], 5).strip()
+-            for prefix, source_base, destination_base in [("checkout", original / "checkouts", target / "checkouts"), ("source-repository", original / "repositories", target / "repositories"), ("package-repository", independent_reference / "repositories", new_packages / "repositories")]:
++            for prefix, source_base, destination_base in [("checkout", original / "checkouts", target / "checkouts"), ("source-repository", original / "repositories", target / "repositories"), ("package-repository", old_packages / "repositories", new_packages / "repositories")]:
+                 component = name if prefix == "checkout" else repository
+                 source = source_base / component; destination = destination_base / component
+                 assert source.is_dir() and not source.is_symlink()
+@@ -383,29 +382,6 @@
+     assert donor_plan["workspace"] == str(src) and donor_plan["sources"] == prepared["cache"]["originalOwnedSources"]
+     assert donor_plan["packages"] == prepared["cache"]["originalOwnedPackages"]
+     assert donor_plan["workspace_lock_key"] == "bba6792006962f1e03fb4d80.workspace.lock"
+-    assert prepared["cache"]["independentPackageReference"] == prepared["cache"]["originalOwnedSources"] == donor_plan["sources"]
+-    failed = json.loads(Path(actual_receipts["failedBft01Result"]["path"]).read_text())
+-    failed_full = json.loads(Path(actual_receipts["failedBft01Closure"]["path"]).read_text())
+-    assert failed["outcome"] == "FAILED" and failed["runtimeExecuted"] is False
+-    assert "owned-pin-tree-0" in failed["error"] and prepared["cache"]["originalOwnedPackages"] in failed["error"]
+-    assert not failed["sourceMismatchesAfter"] and not failed["appProductMismatchesAfter"]
+-    assert failed_full["physicalClosureConfirmed"] is True
+-    assert failed_full["resultSHA256"] == actual_receipts["failedBft01Result"]["sha256"]
+-    assert failed_full["cacheCopyInvoked"] is False and failed_full["compilerInvoked"] is False
+-    assert all(failed_full["freshTargetAndCommandAbsences"].values())
+-    diagnosis = json.loads(Path(actual_receipts["donorDiagnosis"]["path"]).read_text())
+-    diagnosis_full = json.loads(Path(actual_receipts["donorDiagnosisClosure"]["path"]).read_text())
+-    assert diagnosis["outcome"] == "READ_ONLY_DIAGNOSIS_COMPLETE" and diagnosis["repoWrites"] is False and diagnosis["sourceWrites"] is False
+-    assert diagnosis["cacheCopies"] == diagnosis["networkCalls"] == 0
+-    assert diagnosis_full["physicalClosureConfirmed"] is True
+-    assert diagnosis_full["resultSHA256"] == actual_receipts["donorDiagnosis"]["sha256"]
+-    assert [(row["identity"], row["revision"]) for row in diagnosis["pins"]] == [(pin["identity"], pin["revision"]) for pin in prepared["pins"]]
+-    for row, pin in zip(diagnosis["pins"], prepared["pins"]):
+-        name, repository = PIN_DIRECTORIES[pin["identity"]]
+-        assert row["repository"] == repository and row["checkoutHEAD"] == pin["revision"] and not row["checkoutTrackedStatus"]
+-        assert row["sourceRepo"]["path"] == str(Path(prepared["cache"]["independentPackageReference"]) / "repositories" / repository)
+-        assert row["sharedRepo"]["path"] == str(Path(prepared["cache"]["reconciledSharedPackage"]["path"]) / "repositories" / repository)
+-        assert row["sourcePinTree"] == row["sharedPinTree"] and re.fullmatch(r"[0-9a-f]{40}", row["sourcePinTree"])
+     product_result = json.loads(Path(actual_receipts["preservedProductResult"]["path"]).read_text())
+     product_closure = json.loads(Path(actual_receipts["preservedProductClosure"]["path"]).read_text())
+     assert product_result["outcome"] == "PASS" and product_result["new1102Acceptance"] is False
