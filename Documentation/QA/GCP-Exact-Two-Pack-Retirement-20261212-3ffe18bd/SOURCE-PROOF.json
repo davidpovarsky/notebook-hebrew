@@ -1,0 +1,103 @@
+{
+  "schema": "NotebookExactTwoPackRetirementSourceProof.v1",
+  "status": "SOURCE_ONLY_NO_RUNTIME",
+  "original": {
+    "commit": "925c1c9a34db4705d36c97faaba5013bbfa6c28d",
+    "path": "Documentation/QA/GCP-Duplicate-Retirement-20261212-3ffe18bd/EXECUTED-SOURCE.py",
+    "bytes": 26700,
+    "sha256": "e782dfcce4f5b15610b196a63de175d7b9a27c8871c5b097c9bc4cedcd194ed8",
+    "gitBlob": "b7d921bcb23140680ba3bcbb0752678f99311d30",
+    "actualCommit": "e83c54731c712cc33e559d6f4067239e089433f8",
+    "originalNaturalProviderExit": 0
+  },
+  "preparedPlan": {
+    "commit": "c1634dd8022c15e64930110be6f2ab547a2a0c4e",
+    "path": "Documentation/QA/GCP-Exact-Two-Pack-Retirement-20261212-3ffe18bd/PLAN.prepared.json",
+    "bytes": 7299,
+    "sha256": "b5b18d605f71ea5cca71e50ac9964d09cc5d55384d501763978cf30f5fa91bd4",
+    "gitBlob": "c25eb06538e1f9fdabfedd147c237495f55a5dd4",
+    "exactGitHubReadback": true,
+    "executionAuthorization": null,
+    "archiveAcceptance": null,
+    "allFourActualArchiveProofs": null
+  },
+  "source": {
+    "path": "RETIRE-EXACT2.prepared.py",
+    "bytes": 21891,
+    "sha256": "132077e62930a27dc9d8b03b0c9ab0835b415d42f74186a2b1b8300418d8f9fa"
+  },
+  "forward": {
+    "path": "EXACT-TWO-PACKS.diff",
+    "bytes": 37437,
+    "sha256": "97d0a7a42eb098054a6b1cf8a3734c798774d7931a6703236a7f102400ab8f22",
+    "appliesExactly": true
+  },
+  "inverse": {
+    "path": "EXACT-TWO-PACKS.inverse.diff",
+    "bytes": 37437,
+    "sha256": "b3f51e302361b00589818a25c9ff409e1c596eae6f64dfd0f85c7d480e5bca95",
+    "recoversOriginalExactly": true
+  },
+  "helpers": {
+    "bounded": {
+      "equal": true,
+      "sha256": "04d60ca70fea55f192cf27fb188450e60d003fe0d6240a5d8486d6e03689fd4e"
+    },
+    "diskfree": {
+      "equal": true,
+      "sha256": "ca8c9643455f238d26e09dbfb3c21fcee72ef23e2ebedd175b2def0fde3302e0"
+    },
+    "ident": {
+      "equal": true,
+      "sha256": "381ab456e8712c5a9db842c1d5f3ca41e2db752b52a3d8b80a799872b05507c6"
+    },
+    "check": {
+      "equal": true,
+      "sha256": "61cdd0130478a7fd3f441c654af52ac92ae88aae0d64c01a12f8c25f6065af19"
+    },
+    "parentfd": {
+      "equal": true,
+      "sha256": "46f5b8ccd3c9f699aba882640fb8c9321abded29c4e5fc814766d97c18ac1c70"
+    },
+    "fresh": {
+      "equal": true,
+      "sha256": "069e7758b90f032970fda9e8f84f5d9aee7d7303aaeb4f9b322380e16ec95087"
+    },
+    "census": {
+      "equal": true,
+      "sha256": "8c2aadfcd808a60f5b5376f2421cad4c8e8b721ef3ff753f8b1814999c30a930"
+    }
+  },
+  "preserved": {
+    "wholeSeconds": 40,
+    "planReadTimeoutSeconds": 8,
+    "planReadLimitBytes": 65537,
+    "noFollowParentAndLeaf": true,
+    "fdHashAndExactMetadata": true,
+    "fullHolderMappingExactPathCensus": true,
+    "perLeafUnlinkAndParentFsync": true,
+    "postAbsenceAndCensus": true,
+    "actualSpaceNotExclusiveReclaim": true,
+    "noRelatedOrUnrelatedProcessArgvDump": true,
+    "stageFloorsUnchanged": true
+  },
+  "changes": [
+    "Exact eight-file selection becomes only two fixed full-path/SHA/length tuples, owner and outcome labels updated.",
+    "One new archive_check consumes Root-authorized complete original receipt bytes/readback identities and verifies both original containers, encrypted PUT/fresh GET, source preservation, independent physical, aggregate and genuine provider linkage.",
+    "The prepared plan and all actual authorization/custody slots are deliberately unbound and refuse before target qualification."
+  ],
+  "validation": {
+    "kind": "In-memory text/JSON/hash checks only",
+    "originalSevenHelperBodiesByteExact": true,
+    "forwardInverseByteExact": true,
+    "planRemoteReadbackExact": true,
+    "pythonSyntaxExecution": "NOT_RUN",
+    "runtime": "NOT_RUN",
+    "gcpFilesystemProbe": false,
+    "gcpFilesystemWrite": false,
+    "macCalls": 0,
+    "deletedFiles": 0,
+    "currentEligibility": false,
+    "measuredReclaimBytes": null
+  }
+}
