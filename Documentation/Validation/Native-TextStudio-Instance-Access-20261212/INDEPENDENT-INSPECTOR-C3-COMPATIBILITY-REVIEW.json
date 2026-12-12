@@ -1,0 +1,155 @@
+{
+  "schema": "notebook.textstudio.c3-consumer-compatibility-review.v1",
+  "status": "SOURCE_COMPATIBLE_NO_NOTEBOOK_CHANGE",
+  "scope": "Independent source-only compatibility delta from authenticated M C2 to actual published C3 for Notebook47ca. Not a repeat of producer peer review.",
+  "publication": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "05bc8f601ee15f647218a09008711f1a462ad503",
+    "parent": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/commit/05bc8f601ee15f647218a09008711f1a462ad503",
+    "reportedTree": "d6f840695d30d4cc8389e0fe239299fa5d63e87a",
+    "verification": "Connected GitHub immutable commit/file reads; all four UTF-8 file bytes rehashed and canonical Git blob SHA1 verified. Compare reports one ahead, zero behind, exactly four changed files, merge base equal to parent. Tree hash is owner-reported, not independently expanded.",
+    "actualCompare": {
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "mergeBase": "11d4778d203e714c67e3e0de3c890fd9768e5416",
+      "files": [
+        {
+          "filename": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift",
+          "status": "modified",
+          "additions": 567,
+          "deletions": 1,
+          "changes": 568,
+          "previous_filename": null
+        },
+        {
+          "filename": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+          "status": "modified",
+          "additions": 625,
+          "deletions": 41,
+          "changes": 666,
+          "previous_filename": null
+        },
+        {
+          "filename": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/TextStudioMiniApp.swift",
+          "status": "modified",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "previous_filename": null
+        },
+        {
+          "filename": "Packages/HanlinTextStudioMiniApp/Tests/HanlinTextStudioMiniAppTests/TextStudioInstanceInputTests.swift",
+          "status": "added",
+          "additions": 243,
+          "deletions": 0,
+          "changes": 243,
+          "previous_filename": null
+        }
+      ]
+    }
+  },
+  "prior": {
+    "c2Blob": "261522ff3dfb334c917e39652e9b2ffe6bc5a5eb",
+    "c2Bytes": 265455,
+    "c2SHA256": "bfa204e6bd605ca91757b2fae7bde10461e44b7fef7cf81423a2f6ee8e264b18",
+    "c2HandoffSHA256": "e987449dd242d69d1bf9ce5c3ed7a815de42d4469107eb53af275359d1497641",
+    "c2CompatibilityReviewSHA256": "7a7a317f2690ddf3328d5d320fd78627bcdf5d685df0de3cd262eae7ee040aeb",
+    "c2EvidenceNotebookCommit": "023ba08dd7790f1344e991eaa2a141b52ac8f195"
+  },
+  "consumer": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "47ca4ae37954901b3533c99eebbb6c2eeefb1377",
+    "adapter": {
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookTextStudioInstanceAccess.swift",
+      "sha256": "08c69b40246e71e0f989e7c5e64358d51006c2ce099108e4b6d548efcb03a3bf"
+    },
+    "package": {
+      "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+      "sha256": "ac4c9a5ce8e072879348607a98a51e0fb732ab50f655ae0d52783497181f2ac6"
+    },
+    "originalNativeValidator": {
+      "sourceCommit": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent.swift",
+      "sha256": "866a45b40d8ee1c121a40d243bf176bf639d0b3c4264b1f97e201b10f4c888c0",
+      "contract": "summary.utf8.count <= 4096; disallow CharacterSet.controlCharacters unless CharacterSet.whitespacesAndNewlines contains the scalar. Empty summary is allowed."
+    },
+    "adapterChangesRequired": false,
+    "packageChangesRequired": false,
+    "testChangesRequired": false
+  },
+  "files": [
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/TextStudioMiniApp.swift",
+      "c2SHA256": "976ee9850a13ab2d6addacdb51118246493af13941835bd9fe537a7c47ca08d8",
+      "c3SHA256": "976ee9850a13ab2d6addacdb51118246493af13941835bd9fe537a7c47ca08d8",
+      "c3GitBlob": "32de2d5a45d7cd3fd314f758d7c01136ab23807d",
+      "c3Bytes": 9191,
+      "unchangedFromC2": true
+    },
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift",
+      "c2SHA256": "31b3b0594ce960c1eb19baedbbdb624f0b98e6bda6f5accf1ab60bab134a8bbd",
+      "c3SHA256": "2bc40a0587612eb3678b15700794a66c104ffbcc3e42932dc64d41a407adf6ad",
+      "c3GitBlob": "3ae5d9795517ada92e48f022d029b4bb3ee6b6b6",
+      "c3Bytes": 24862,
+      "unchangedFromC2": false
+    },
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+      "c2SHA256": "2da19ff3ff53e09a092294533b9cb811a7cf96be47cb34adfe9c28458bbb04f4",
+      "c3SHA256": "2da19ff3ff53e09a092294533b9cb811a7cf96be47cb34adfe9c28458bbb04f4",
+      "c3GitBlob": "c610ea584169804628ad9a2b65370ef182fc96c9",
+      "c3Bytes": 36736,
+      "unchangedFromC2": true
+    },
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Tests/HanlinTextStudioMiniAppTests/TextStudioInstanceInputTests.swift",
+      "c2SHA256": "36198e0ff3d183461e6cbc0257180207dcc4513a61770c103bd46e2a7c3eb373",
+      "c3SHA256": "03228c347ac38d523576e69b4b8e7ab5f3b833ae2b2548b0d12b7520031561c0",
+      "c3GitBlob": "000a01109b62a5d300c5a5b197228aa76114c12d",
+      "c3Bytes": 11347,
+      "unchangedFromC2": false
+    }
+  ],
+  "delta": {
+    "productionFilesChangedFromC2": 1,
+    "production": "NativeAppTextStudioStore commitPendingChanges now calls private fallbackSummary(for:) instead of String(store.draft.prefix(200)). Provider and native input Views are byte-identical to C2.",
+    "summaryBehavior": "Inspect only the original first200 Swift Characters. Remove only scalars disallowed by the original native summary validator; preserve allowed whitespace/newlines. Append a filtered Character fragment only if total UTF-8 bytes remain <=4096; otherwise stop. This may yield empty summary for an oversized leading cluster, which original native metadata accepts.",
+    "payload": "Only generated display metadata changes. Full draft, history and replacementPayload remain untouched; no opaque payload normalization or truncation.",
+    "unchanged": "Public payload format/version/API; actual native input finish/synchronization; expected full snapshot/reference; operation UUID; same native compareAndSwap call; returned outcome/commit handling; lifecycle callbacks; unconfirmed durability and original outer document flush.",
+    "adapterBoundary": "NotebookTextStudioInstanceAccess still forwards replacementPayload, fallbackSummary and operationID unchanged into the original native.stage. Original CAS/current-operation replay and native metadata validation remain authoritative.",
+    "exactSourceDiffs": [
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift",
+        "diff": "--- C2/Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift\n+++ 05bc/Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift\n@@ -503,7 +503,7 @@\n         let mutation = HanlinMiniAppInstanceMutation(\n             expected: snapshot,\n             replacementPayload: payload,\n-            fallbackSummary: String(store.draft.prefix(200)),\n+            fallbackSummary: Self.fallbackSummary(for: store.draft),\n             operationID: UUID())\n         lastMutation = mutation\n         let result = await instance.compareAndSwapState(mutation)\n@@ -579,6 +579,26 @@\n         // An already-entered native call still delivers its result above.\n     }\n \n+    private static func fallbackSummary(for draft: String) -> String {\n+        // This display metadata follows the original native note's limits.\n+        // The full draft remains unchanged in replacementPayload.\n+        var summary = \"\"\n+        var byteCount = 0\n+        for character in draft.prefix(200) {\n+            var fragment = \"\"\n+            for scalar in character.unicodeScalars\n+                where !CharacterSet.controlCharacters.contains(scalar)\n+                    || CharacterSet.whitespacesAndNewlines.contains(scalar) {\n+                fragment.unicodeScalars.append(scalar)\n+            }\n+            let bytes = fragment.utf8.count\n+            guard byteCount + bytes <= 4096 else { break }\n+            summary += fragment\n+            byteCount += bytes\n+        }\n+        return summary\n+    }\n+\n     private func requireRecovered() throws {\n         guard !needsRecovery else {\n             if let lastNativeResult {\n"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Tests/HanlinTextStudioMiniAppTests/TextStudioInstanceInputTests.swift",
+        "diff": "--- C2/Packages/HanlinTextStudioMiniApp/Tests/HanlinTextStudioMiniAppTests/TextStudioInstanceInputTests.swift\n+++ 05bc/Packages/HanlinTextStudioMiniApp/Tests/HanlinTextStudioMiniAppTests/TextStudioInstanceInputTests.swift\n@@ -114,6 +114,48 @@\n         #expect(owner.mutations.isEmpty)\n     }\n \n+    @Test func nativeSummaryLimitsDoNotRewriteTheOpaqueDraft() async throws {\n+        let hugeCluster = \"e\" + String(repeating: \"\\u{301}\", count: 3_000)\n+        let boundedCluster = \"e\" + String(repeating: \"\\u{301}\", count: 1_023)\n+        let ordinary = String(repeating: \"x\", count: 205)\n+        let cases: [(draft: String, summary: String)] = [\n+            (ordinary, String(repeating: \"x\", count: 200)),\n+            (\"A\\u{0}B\\u{7}\\tC\\nD\", \"AB\\tC\\nD\"),\n+            (\"prefix \" + hugeCluster + \"tail\", \"prefix \"),\n+            (hugeCluster + \"tail\", \"\"),\n+            (boundedCluster + boundedCluster + \"123\", boundedCluster + boundedCluster + \"12\")\n+        ]\n+        for item in cases {\n+            let owner = try Owner(draft: \"before\")\n+            let context = try HanlinMiniAppInstanceContext(access: owner)\n+            let session = try NativeAppTextStudioInstanceSession(instance: context, snapshot: owner.snapshot)\n+            defer { session.revoke() }\n+            let epoch = try #require(session.store.instanceInputEpoch)\n+            owner.nextPayload = try NativeAppTextStudioInstancePayload.initialState(draft: item.draft)\n+\n+            // This case tests the real app mutation/summary boundary with its\n+            // never-entered input frontier; it does not claim native UI input.\n+            #expect(session.store.performInputAction(expected: epoch) {\n+                session.store.draft = item.draft\n+            })\n+            try await session.commitPendingChanges()\n+            #expect(owner.mutations.count == 1)\n+            let mutation = try #require(owner.mutations.first)\n+            #expect(mutation.fallbackSummary.utf8.elementsEqual(item.summary.utf8))\n+            #expect(mutation.replacementPayload == owner.nextPayload)\n+            #expect(session.store.draft.utf8.elementsEqual(item.draft.utf8))\n+            #expect(session.snapshot.payload == owner.nextPayload)\n+            let result = try #require(session.lastNativeResult)\n+            guard case let .returned(.applied(_, commit, .unconfirmed(reason)), .current) = result.disposition else {\n+                Issue.record(\"Summary formatting changed the supplied native staging outcome\")\n+                return\n+            }\n+            #expect(commit.operationID == mutation.operationID)\n+            #expect(commit.nativeCommit == owner.commitBytes)\n+            #expect(reason == \"synthetic-owner-staging-only\")\n+        }\n+    }\n+\n     private func makeEnteredView(\n         _ session: NativeAppTextStudioInstanceSession\n     ) throws -> NativeAppTextStudioInstanceTextView {\n"
+      }
+    ]
+  },
+  "tests": {
+    "addedMethod": "nativeSummaryLimitsDoNotRewriteTheOpaqueDraft",
+    "originalTwoMethodsPreserved": true,
+    "totalAuthoredMethods": 3,
+    "cases": "Ordinary first200-character summary; disallowed controls with allowed tab/newline retained; oversized combining cluster after prefix; oversized leading cluster; exact4096-byte boundary.",
+    "assertions": "Observe one mutation, exact fallbackSummary and unchanged replacementPayload/store draft/result payload; retain same operation ID, opaque native commit and unconfirmed result.",
+    "scope": "The third method uses the original session with a never-entered input frontier and a recording owner. It does not claim actual native text input, real NoteDocument CAS, disk persistence or native browser/provider execution.",
+    "build": "NOT_RUN",
+    "native": "NOT_RUN",
+    "ci": "NOT_DISPATCHED_OR_WATCHED"
+  },
+  "limitations": [
+    "Source compatibility only; not semantic compiler or native acceptance.",
+    "The original three producer methods and eight Notebook adapter cases remain unrun here.",
+    "Native connected-service acquisition/gallery and asynchronous native presentation integration remain separate Root/H obligations.",
+    "No use of a stale displayed conversation to create native ownership; no new runtime, session, store or authority.",
+    "No Mac probes, workers, tests, resource reservations, or source edits were performed."
+  ],
+  "publicationEvidencePolicy": "Keep only this small review and exact narrow delta; reference the immutable upstream commit and prior receipt instead of duplicating source capsules.",
+  "sealedAtUTC": "2026-12-12T11:45:09.960990+00:00"
+}
