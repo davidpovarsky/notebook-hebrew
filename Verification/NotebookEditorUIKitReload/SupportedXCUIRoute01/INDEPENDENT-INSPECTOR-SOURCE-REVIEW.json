@@ -1,0 +1,185 @@
+{
+  "actualNewUISelectors": [
+    "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+    "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+    "testSynchronousUIKitActivationReloadNeverMountsRetiredContent"
+  ],
+  "base": "e991a24b16f720f1216cf15904ac8351c68022fb",
+  "changedFiles": [
+    {
+      "bytes": 530,
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift",
+      "sha256": "36fea5935e185b76b454d32863f3b591a8bc2b0e30d85131816943a8b25b1ab4"
+    },
+    {
+      "bytes": 1565,
+      "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadObservation.swift",
+      "sha256": "0e78cc8520c9693016d7fa4b62db2bac9ea5033c0c228e7cc6f3f80d7046f5b0"
+    },
+    {
+      "bytes": 14758,
+      "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadScenario.swift",
+      "sha256": "669ce63ad1c3479cb6b3a6e5536060abcf379c662a29abe90285e77574dbb5dc"
+    },
+    {
+      "bytes": 14827,
+      "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift",
+      "sha256": "2e95a8d8be17e440440c8d05bc0a97596d2ace05aaecf6a8375061a600130783"
+    },
+    {
+      "bytes": 16850,
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj",
+      "sha256": "472a9992cabe41c6c09da89bffc5483d748e85f3071d6c84dd8661b5a663485e"
+    },
+    {
+      "bytes": 2880,
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKReloadUI.xcscheme",
+      "sha256": "a338a9108cd2913eb3c3cd3764693cd500dd362d0637e83f4135f1383007ef88"
+    }
+  ],
+  "checks": [
+    "Read all six frozen source/project/scheme paths and the complete 47-row three-case mapping against exact original d2 method bodies. No omitted original assertion identified.",
+    "Recomputed the cached diff byte-for-byte against ec7212 and read all six current files; each current file equals its indexed source and frozen SHA. No unstaged changes observed.",
+    "Original nine-method fixture, old scheme, both resolved files and package manifest are byte-identical to d2. Three sparse production files were compared as original immutable Git index blobs without materializing them.",
+    "Original first and second activations both use the real XCUI button; test fixture controls expose only observation, original session.open/controller.load/callback reset and checkpoint attempt.",
+    "Per-run canonical UUID and exact identifier predicates bind the window containing the original native UILabel. App observations measure status.window and editor/controller identity against the retained real UIWindow.",
+    "Only real Observe-button events advance observationSequence; an observation must be exactly previous+1 at the expected command and allowed phase. Automatic publications do not advance the sequence; stale/later command state cannot satisfy an earlier observation.",
+    "Immediate document/load/embedded-load values are captured directly after the original reload operation, before later settled observations. Same-byte assertions compare base64 of exact UTF-8. The old first probe stays as the first retained weak-probe slot.",
+    "Content lookup requires exactly one .button with exact identifier, enabled and hittable state, finite nonempty frame intersecting the exact owned window. Ownership and current candidate are revalidated before currentCandidate.tap.",
+    "Native fixture creates only the same NotebookEditorSession/controller/content host/lifetime probes. No fake AX element, direct product callback activation, cross-sandbox file transport, application-group entitlement, new runtime or store was introduced.",
+    "New UI-testing product has TEST_TARGET_NAME and TestTargetID pointing to NotebookEditorSDKNativeHost and depends on that actual original app. App sources include scenario and typed observation; UI test sources include the same typed observation and three-case runner. Existing package dependency graph is unchanged.",
+    "New scheme XML has one non-skipped, nonparallel UI-test target and actual app build/macro expansion. Original unit scheme remains byte-identical. Original product type/code-signing/debug configuration and existing original host build settings remain in scope.",
+    "Original local five-second condition/activation bounds and eight 20ms settle turns remain explicit. This review does not prove actual XCUI IPC timing, compilation, simulator behavior or GUI authorization."
+  ],
+  "coverage": [
+    {
+      "explicitMappingRows": 18,
+      "newBodySHA256": "f33335ba2dff78e4df61543028aeba83971a940c022ad8636fe311c72a0cbb7b",
+      "originalBodySHA256": "dbb7267590c4fa1e3b8fcf2fdfe203d5b89f782996b979e41be1744e25075f39",
+      "selector": "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation"
+    },
+    {
+      "explicitMappingRows": 14,
+      "newBodySHA256": "b06ceff41e0067104d8ecbaed2f60efa9e9e09ce2d9c3de73b62bdfda49edf25",
+      "originalBodySHA256": "d2048269b8073546e8357f922786e71b6a2d910979496fd9ed64ade2997819d1",
+      "selector": "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent"
+    },
+    {
+      "explicitMappingRows": 15,
+      "newBodySHA256": "8d447827724b803632ed80c3d41d655fe5c4c9cf7b149142fabcbac5ff21ac83",
+      "originalBodySHA256": "9ac429744c8f8cbbffb70697e95f970f68914cbd4a2663113b16cd547ec3691e",
+      "selector": "testSynchronousUIKitActivationReloadNeverMountsRetiredContent"
+    }
+  ],
+  "currentMacAllocation": 0,
+  "diffSHA256": "ec7212fdd277652fabd20c55a1005a9a3361c414aaabd64ac5d44d2de5f44d63",
+  "frozenInputs": [
+    {
+      "bytes": 43347,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/CANDIDATE01.diff",
+      "sha256": "ec7212fdd277652fabd20c55a1005a9a3361c414aaabd64ac5d44d2de5f44d63"
+    },
+    {
+      "bytes": 6959,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/SOURCE-BINDING.json",
+      "sha256": "207bb0652cf38d85dac1ad0d98b5f56a3d950e52c39c71c356c4828832903582"
+    },
+    {
+      "bytes": 12178,
+      "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/supported-xcui-route-01/ORIGINAL-THREE-ASSERTION-MAP.json",
+      "sha256": "9f72c0decea90e1568f7487b0e2bdc847d4ad1e5c59cbc925c76f7ef50f02c1c"
+    }
+  ],
+  "limitations": [
+    "No compiler, test invocation or Mac activity by this reviewer. Native route remains NOT_BUILT/NOT_RUN.",
+    "The previous actual native02 result remains 1 PASS / 3 FAIL / 0 SKIP; source review is not retroactive acceptance.",
+    "The accepted mapping-reentry fourth method remains in its unchanged original unit target and is not selected or counted by this three-case UI route.",
+    "Future original driver adaptation must independently authenticate generated UI-runner app, UI test bundle, actual UITargetAppPath and real generated descriptor, preserving exact signatures, selector/count reconciliation, custody/resource/deadline guards. Unit-bundle placement and IsUITestBundle=false cannot be reused.",
+    "The genuine pending system UI-automation authorization must be satisfied through its existing owner/user flow. No permission workaround or automatic retry is authorized by this review.",
+    "Current consumer24 staged source, original natural23 lock/A2UI and its separate BFT/native controls remain unchanged."
+  ],
+  "originalMethodsPreserved": [
+    "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+    "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+    "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+    "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+    "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+    "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+    "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+  ],
+  "originalSource": "d2ee3e5d2551456a9737f31f5397073d60a223e8",
+  "primaryAppleContracts": [
+    {
+      "fact": "containing(NSPredicate) matches elements with a descendant satisfying the predicate; this supports the window ancestor lookup.",
+      "ref": "turn544945811search0",
+      "url": "https://developer.apple.com/documentation/xcuiautomation/xcuielementquery/containing(_:)"
+    },
+    {
+      "fact": "matching(NSPredicate) filters by logical conditions; exact identifier predicates avoid unrelated identifying-property fallbacks.",
+      "ref": "turn544945811search9",
+      "url": "https://developer.apple.com/documentation/xcuiautomation/xcuielementquery/matching(_:)"
+    },
+    {
+      "fact": "The identifier convenience API also permits title/label/value/placeholder; the candidate correctly does not use it for exact target matching.",
+      "ref": "turn544945811search4",
+      "url": "https://developer.apple.com/documentation/xcuiautomation/xcuielementquery/matching(identifier:)"
+    }
+  ],
+  "protected": [
+    {
+      "gitIndexSameOriginal": true,
+      "materialized": true,
+      "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+      "sha256": "f92e943c98b0448b3333d5aea4d089ea056f7999d6812209ba1c265910594df1"
+    },
+    {
+      "gitIndexSameOriginal": true,
+      "materialized": true,
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKNativeHost.xcscheme",
+      "sha256": "675da2977a2527db7675e73b964089f40e2a51e34b734eae34870321d0ef9cc3"
+    },
+    {
+      "gitIndexSameOriginal": true,
+      "materialized": true,
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
+    },
+    {
+      "gitIndexSameOriginal": true,
+      "materialized": true,
+      "path": "Packages/NotebookKit/Package.swift",
+      "sha256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b"
+    },
+    {
+      "gitIndexSameOriginal": true,
+      "materialized": true,
+      "path": "Packages/NotebookKit/Package.resolved",
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
+    },
+    {
+      "gitIndexSameOriginal": true,
+      "materialized": false,
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+      "sha256": "e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d"
+    },
+    {
+      "gitIndexSameOriginal": true,
+      "materialized": false,
+      "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "sha256": "81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419"
+    },
+    {
+      "gitIndexSameOriginal": true,
+      "materialized": false,
+      "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+      "sha256": "867ece2cb2b708fda47ef8aeac848c886c4760b5da61f99042fb1d2985bb2351"
+    }
+  ],
+  "reviewedAtUTC": "2026-12-12T02:44:02.943097+00:00",
+  "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "schema": 1,
+  "status": "SOURCE_CLEAR_BUILD_AND_NATIVE_PENDING",
+  "worktree": "/mnt/development/projects/notebook-editor-sdk-reload-xcui-5d1c1ec6"
+}

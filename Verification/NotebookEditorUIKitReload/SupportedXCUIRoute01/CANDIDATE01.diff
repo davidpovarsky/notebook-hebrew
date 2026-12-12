@@ -1,0 +1,920 @@
+diff --git a/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadObservation.swift b/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadObservation.swift
+new file mode 100644
+index 0000000..d55c275
+--- /dev/null
++++ b/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadObservation.swift
+@@ -0,0 +1,51 @@
++#if os(iOS)
++import Foundation
++
++/// Measurements made inside the original native app, transported only by its
++/// test-only native status label. There is no activation command in this protocol.
++struct EditorSDKUIKitReloadObservation: Codable {
++    struct LoadCompletion: Codable {
++        let documentUnchanged: Bool
++        let sourceUTF8Base64: String
++        let loadCount: Int
++        let embeddedContentLoadCount: Int
++    }
++
++    let schema: Int
++    let runID: String
++    let scenario: String
++    let commandSequence: Int
++    let observationSequence: Int
++    let phase: String
++    let failure: String?
++    let windowIdentifier: String
++    let windowFrame: [Double]
++    let applicationActive: Bool
++    let sceneForegroundActive: Bool
++    let keyWindow: Bool
++    let windowHidden: Bool
++    let editorAttachedToOwnedWindow: Bool
++    let editorDescendsFromOwnedWindow: Bool
++    let originalControllerRetained: Bool
++    let statusAttachedToOwnedWindow: Bool
++    let documentUnchanged: Bool
++    let sourceUTF8Base64: String
++    let initialLoadCount: Int
++    let loadCount: Int
++    let embeddedContentLoadCount: Int
++    let created: Int
++    let dismantled: Int
++    let probeCount: Int
++    let firstProbeAttachedToOwnedWindow: Bool
++    let firstProbeDetached: Bool
++    let lastProbeAttachedToOwnedWindow: Bool
++    let attachedProbeCount: Int
++    let editedEvents: Int
++    let activationEvents: Int
++    let callbackError: String?
++    let writes: Int
++    let editingAuthorityRevoked: Bool
++    let checkpointOutcome: String
++    let loadCompletion: LoadCompletion?
++}
++#endif
+diff --git a/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadScenario.swift b/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadScenario.swift
+new file mode 100644
+index 0000000..23d4fd5
+--- /dev/null
++++ b/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadScenario.swift
+@@ -0,0 +1,340 @@
++#if DEBUG && os(iOS)
++import SwiftUI
++import UIKit
++@testable import NotebookKit
++
++/// App-side state for the three original reload obligations. The two native
++/// fixture controls only observe state or perform the original reload/checkpoint
++/// APIs. The original embedded-content Button has no command or callback proxy.
++@MainActor
++final class EditorSDKUIKitReloadScenario: NSObject {
++    enum Kind: String {
++        case sessionReload, directLoad, synchronousReload
++
++        var source: String {
++            switch self {
++            case .sessionReload: "# Retained\nשלום English"
++            case .directLoad: "# Same native bytes\nשלום e\u{301}"
++            case .synchronousReload: "Original activation שלום"
++            }
++        }
++    }
++
++    private static var active: EditorSDKUIKitReloadScenario?
++    private let kind: Kind
++    private let runID: String
++    private let store: ReloadStore
++    private let lifetime = ReloadLifetime()
++    private let status = UILabel()
++    private var window: UIWindow?
++    private var session: NotebookEditorSession?
++    private var originalController: EditorController?
++    private var baseline: NotebookEditorDocument?
++    private var initialLoadCount = 0
++    private var commandSequence = 0
++    private var observationSequence = 0
++    private var phase = "starting"
++    private var failure: String?
++    private var editedEvents = 0
++    private var activationEvents = 0
++    private var callbackError: String?
++    private var checkpointOutcome = "notAttempted"
++    private var loadCompletion: EditorSDKUIKitReloadObservation.LoadCompletion?
++
++    private init(kind: Kind, runID: String) {
++        self.kind = kind
++        self.runID = runID
++        store = ReloadStore(source: kind.source)
++        super.init()
++    }
++
++    static func startIfRequested() async {
++        guard active == nil,
++              let rawKind = UserDefaults.standard.string(forKey: "NotebookSDKReloadScenario"),
++              let kind = Kind(rawValue: rawKind),
++              let runID = UserDefaults.standard.string(forKey: "NotebookSDKReloadRun"),
++              UUID(uuidString: runID)?.uuidString == runID else { return }
++        let scenario = EditorSDKUIKitReloadScenario(kind: kind, runID: runID)
++        active = scenario
++        do { try await scenario.mount() }
++        catch {
++            scenario.failure = String(describing: error)
++            scenario.phase = "failed"
++            scenario.publish()
++        }
++    }
++
++    private func until(_ condition: () -> Bool) async throws {
++        let deadline = Date().addingTimeInterval(5)
++        repeat {
++            window?.layoutIfNeeded()
++            if condition() { return }
++            try await Task.sleep(for: .milliseconds(10))
++        } while Date() < deadline
++        throw ReloadFailure.timeout
++    }
++
++    private func mount() async throws {
++        try await until {
++            UIApplication.shared.applicationState == .active &&
++                UIApplication.shared.connectedScenes.contains {
++                    ($0 as? UIWindowScene)?.activationState == .foregroundActive
++                }
++        }
++        guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
++            .first(where: { $0.activationState == .foregroundActive }) else {
++            throw ReloadFailure.noForegroundScene
++        }
++        let editor = NotebookEditorSession(storage: store)
++        try await editor.open(documentID: store.document.documentID)
++        guard let document = editor.document else { throw ReloadFailure.missingDocument }
++        session = editor
++        originalController = editor.controller
++        baseline = document
++        initialLoadCount = editor.controller.loadCount
++        editor.onEvent = { [weak self, weak editor] event in
++            guard let self else { return }
++            if case .edited = event { self.editedEvents += 1 }
++            if case .embeddedContentRequested = event {
++                self.activationEvents += 1
++                if self.kind == .synchronousReload {
++                    do { try editor?.cancelEditing() }
++                    catch { self.callbackError = String(describing: error) }
++                }
++            }
++        }
++        let reference = NotebookEditorEmbeddedContentReference(
++            documentID: document.documentID, projectionID: document.projectionID,
++            instanceID: "original-reload-instance", title: "Original reload content",
++            fallbackSummary: "Explicit original host boundary")
++        let window = UIWindow(windowScene: scene)
++        window.frame = scene.coordinateSpace.bounds
++        window.accessibilityIdentifier = "notebook-sdk-reload-window-\(runID)"
++        self.window = window
++
++        let root = UIViewController()
++        root.view.backgroundColor = .systemBackground
++        let content = UIHostingController(rootView: ReloadContentRoot(
++            session: editor, reference: reference, lifetime: lifetime))
++        root.addChild(content)
++        let observe = UIButton(type: .system)
++        observe.setTitle("Observe native fixture", for: .normal)
++        observe.accessibilityIdentifier = "notebook-sdk-reload-observe-\(runID)"
++        observe.addTarget(self, action: #selector(observeRequested), for: .touchUpInside)
++        let advance = UIButton(type: .system)
++        advance.setTitle("Perform original fixture step", for: .normal)
++        advance.accessibilityIdentifier = "notebook-sdk-reload-advance-\(runID)"
++        advance.addTarget(self, action: #selector(advanceRequested), for: .touchUpInside)
++        status.numberOfLines = 1
++        status.font = .monospacedSystemFont(ofSize: 10, weight: .regular)
++        status.accessibilityIdentifier = "notebook-sdk-reload-status-\(runID)"
++        let controls = UIStackView(arrangedSubviews: [observe, advance])
++        controls.axis = .horizontal
++        controls.distribution = .fillEqually
++        let stack = UIStackView(arrangedSubviews: [status, controls, content.view])
++        stack.axis = .vertical
++        stack.translatesAutoresizingMaskIntoConstraints = false
++        root.view.addSubview(stack)
++        NSLayoutConstraint.activate([
++            stack.leadingAnchor.constraint(equalTo: root.view.safeAreaLayoutGuide.leadingAnchor),
++            stack.trailingAnchor.constraint(equalTo: root.view.safeAreaLayoutGuide.trailingAnchor),
++            stack.topAnchor.constraint(equalTo: root.view.safeAreaLayoutGuide.topAnchor),
++            stack.bottomAnchor.constraint(equalTo: root.view.safeAreaLayoutGuide.bottomAnchor),
++            status.heightAnchor.constraint(equalToConstant: 20),
++            controls.heightAnchor.constraint(equalToConstant: 44)
++        ])
++        content.didMove(toParent: root)
++        window.rootViewController = root
++        window.makeKeyAndVisible()
++        try await until { self.ownsForegroundWindow() }
++        phase = "ready"
++        publish()
++    }
++
++    private func ownsForegroundWindow() -> Bool {
++        guard let window, let session else { return false }
++        return UIApplication.shared.applicationState == .active &&
++            window.windowScene?.activationState == .foregroundActive &&
++            window.isKeyWindow && !window.isHidden &&
++            session.controller.textView.window === window &&
++            session.controller.view.isDescendant(of: window) &&
++            session.controller === originalController
++    }
++
++    @objc private func observeRequested() {
++        // Only a real Observe-button event advances this request sequence.
++        // Automatic state publications cannot satisfy a later fresh observation.
++        observationSequence += 1
++        publish()
++    }
++
++    @objc private func advanceRequested() {
++        Task { await advance() }
++    }
++
++    private func advance() async {
++        guard failure == nil, ownsForegroundWindow(), let session, let baseline else {
++            failure = "The original native fixture lost its owned window"
++            phase = "failed"
++            publish()
++            return
++        }
++        do {
++            if commandSequence == 0 && phase == "ready" {
++                commandSequence = 1
++                phase = "advancing"
++                publish()
++                switch kind {
++                case .sessionReload:
++                    try await session.open(documentID: baseline.documentID)
++                case .directLoad:
++                    session.controller.load(text: baseline.source, folder: baseline.assetBaseURL,
++                        title: baseline.title, meta: "", syntax: baseline.syntax)
++                case .synchronousReload:
++                    // This is the original second-stage reset, never an activation.
++                    session.onEvent = nil
++                }
++                loadCompletion = .init(documentUnchanged: session.document == baseline,
++                    sourceUTF8Base64: Data(session.source.utf8).base64EncodedString(),
++                    loadCount: session.controller.loadCount,
++                    embeddedContentLoadCount: session.embeddedContentLoadCount)
++                phase = "advanced"
++            } else if kind == .sessionReload && commandSequence == 1 && phase == "advanced" {
++                commandSequence = 2
++                do {
++                    _ = try session.prepareDraftCheckpoint()
++                    checkpointOutcome = "returned"
++                } catch {
++                    checkpointOutcome = "threw"
++                }
++                phase = "checkpointChecked"
++            } else {
++                throw ReloadFailure.unexpectedCommand
++            }
++        } catch {
++            failure = String(describing: error)
++            phase = "failed"
++        }
++        publish()
++    }
++
++    private func publish() {
++        guard let window, let session, let baseline else {
++            status.text = "fixture setup failed: \(failure ?? phase)"
++            return
++        }
++        let frame = window.frame
++        let observation = EditorSDKUIKitReloadObservation(
++            schema: 1, runID: runID, scenario: kind.rawValue,
++            commandSequence: commandSequence, observationSequence: observationSequence,
++            phase: phase, failure: failure,
++            windowIdentifier: window.accessibilityIdentifier ?? "",
++            windowFrame: [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height)],
++            applicationActive: UIApplication.shared.applicationState == .active,
++            sceneForegroundActive: window.windowScene?.activationState == .foregroundActive,
++            keyWindow: window.isKeyWindow, windowHidden: window.isHidden,
++            editorAttachedToOwnedWindow: session.controller.textView.window === window,
++            editorDescendsFromOwnedWindow: session.controller.view.isDescendant(of: window),
++            originalControllerRetained: session.controller === originalController,
++            statusAttachedToOwnedWindow: status.window === window,
++            documentUnchanged: session.document == baseline,
++            sourceUTF8Base64: Data(session.source.utf8).base64EncodedString(),
++            initialLoadCount: initialLoadCount, loadCount: session.controller.loadCount,
++            embeddedContentLoadCount: session.embeddedContentLoadCount,
++            created: lifetime.created, dismantled: lifetime.dismantled,
++            probeCount: lifetime.probes.count,
++            firstProbeAttachedToOwnedWindow: lifetime.probes.first?.view?.window === window,
++            firstProbeDetached: lifetime.probes.first?.view?.window == nil,
++            lastProbeAttachedToOwnedWindow: lifetime.probes.last?.view?.window === window,
++            attachedProbeCount: lifetime.probes.filter { $0.view?.window === window }.count,
++            editedEvents: editedEvents, activationEvents: activationEvents,
++            callbackError: callbackError, writes: store.writes,
++            editingAuthorityRevoked: session.isEditingAuthorityRevoked,
++            checkpointOutcome: checkpointOutcome, loadCompletion: loadCompletion)
++        do {
++            let encoder = JSONEncoder()
++            encoder.outputFormatting = [.sortedKeys]
++            status.text = String(decoding: try encoder.encode(observation), as: UTF8.self)
++        } catch {
++            status.text = "fixture encoding failed: \(error)"
++        }
++    }
++}
++
++@MainActor
++private final class ReloadWeakProbe {
++    weak var view: UIView?
++    init(_ view: UIView) { self.view = view }
++}
++
++@MainActor
++private final class ReloadLifetime {
++    var created = 0
++    var dismantled = 0
++    var probes: [ReloadWeakProbe] = []
++}
++
++@MainActor
++private struct ReloadContentRoot: View {
++    let session: NotebookEditorSession
++    let reference: NotebookEditorEmbeddedContentReference
++    let lifetime: ReloadLifetime
++
++    var body: some View {
++        VStack {
++            NotebookEditorView(session: session, showsToolbar: false)
++            NotebookEditorEmbeddedContentHost(session: session, reference: reference) { _ in
++                ReloadContentProbe(lifetime: lifetime)
++            }
++            .accessibilityIdentifier("notebook-sdk-original-reload-content")
++            .frame(height: 140)
++        }
++    }
++}
++
++@MainActor
++private struct ReloadContentProbe: UIViewRepresentable {
++    let lifetime: ReloadLifetime
++    func makeCoordinator() -> ReloadLifetime { lifetime }
++    func makeUIView(context: Context) -> UIView {
++        let view = UIView()
++        lifetime.probes.append(ReloadWeakProbe(view))
++        lifetime.created += 1
++        return view
++    }
++    func updateUIView(_ view: UIView, context: Context) {}
++    static func dismantleUIView(_ view: UIView, coordinator: ReloadLifetime) {
++        coordinator.dismantled += 1
++    }
++}
++
++@MainActor
++private final class ReloadStore: NotebookEditorStorage {
++    let document: NotebookEditorDocument
++    var writes = 0
++
++    init(source: String) {
++        document = .init(documentID: "same-logical-document", projectionID: "same-projection",
++            revision: "original", title: "Original title", source: source,
++            opaqueState: Data([0, 255, 7]))
++    }
++    func load(documentID: String) async throws -> NotebookEditorDocument {
++        guard documentID.utf8.elementsEqual(document.documentID.utf8) else {
++            throw NotebookEditorStorageError.notFound
++        }
++        return document
++    }
++    func create(request: NotebookEditorCreateRequest) async throws -> NotebookEditorDocument {
++        writes += 1
++        throw ReloadFailure.unexpectedWrite
++    }
++    func save(changes: NotebookEditorChanges, basedOn: NotebookEditorDocument) async throws -> NotebookEditorDocument {
++        writes += 1
++        throw ReloadFailure.unexpectedWrite
++    }
++}
++
++private enum ReloadFailure: Error {
++    case timeout, noForegroundScene, missingDocument, unexpectedCommand, unexpectedWrite
++}
++#endif
+diff --git a/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift b/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift
+new file mode 100644
+index 0000000..b198d60
+--- /dev/null
++++ b/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift
+@@ -0,0 +1,303 @@
++#if os(iOS)
++import XCTest
++
++/// The three original reload obligations with supported out-of-process UI input.
++/// The target is the original small NotebookEditorSDKNativeHost, not Notebook.
++@MainActor
++final class EditorSDKUIKitReloadUITests: XCTestCase {
++    private var app: XCUIApplication?
++    private var runID = ""
++    private var scenario = ""
++    private var lastObservation = 0
++    private var expectedCommandSequence = 0
++    private var expectedPhases: Set<String> = ["ready"]
++    private let contentIdentifier = "notebook-sdk-original-reload-content"
++
++    override func tearDown() async throws {
++        app?.terminate()
++        app = nil
++    }
++
++    private func launch(_ scenario: String) throws {
++        continueAfterFailure = false
++        runID = UUID().uuidString
++        self.scenario = scenario
++        lastObservation = 0
++        expectedCommandSequence = 0
++        expectedPhases = ["ready"]
++        let application = XCUIApplication()
++        application.launchArguments = [
++            "-NotebookSDKReloadScenario", scenario, "-NotebookSDKReloadRun", runID
++        ]
++        app = application
++        application.launch()
++        XCTAssertTrue(application.wait(for: .runningForeground, timeout: 5))
++        let windows = application.windows.containing(
++            NSPredicate(format: "identifier == %@", "notebook-sdk-reload-status-\(runID)"))
++        XCTAssertTrue(windows.element.waitForExistence(timeout: 5),
++                      "The original fixture must expose its actual owned UIWindow")
++        let initial = try observeUntil("The original native fixture must be ready") {
++            $0.phase == "ready" && $0.commandSequence == 0
++        }
++        assertOwned(initial)
++        XCTAssertEqual(initial.created, 0)
++        XCTAssertEqual(initial.probeCount, 0)
++        XCTAssertEqual(initial.writes, 0)
++    }
++
++    // The actual native status UILabel is attached to the same retained UIWindow
++    // as the editor (measured in each fresh observation). Its per-run identifier
++    // scopes the UIAutomation window ancestor; frame overlap alone never does.
++    private func ownedWindow() throws -> XCUIElement {
++        let application = try XCTUnwrap(app)
++        let windows = application.windows.containing(
++            NSPredicate(format: "identifier == %@", "notebook-sdk-reload-status-\(runID)"))
++        guard windows.count == 1 else {
++            XCTFail("Exactly one original owned native window is required: \(application.debugDescription)")
++            throw RouteFailure.window
++        }
++        return windows.element
++    }
++
++    private func control(_ suffix: String, type: XCUIElement.ElementType) throws -> XCUIElement {
++        let matches = try ownedWindow().descendants(matching: type).matching(
++            NSPredicate(format: "identifier == %@", "notebook-sdk-reload-\(suffix)-\(runID)"))
++        guard matches.count == 1 else {
++            XCTFail("Exactly one native fixture control is required: \(suffix)")
++            throw RouteFailure.control
++        }
++        return matches.element
++    }
++
++    private func observe(deadline suppliedDeadline: Date? = nil) throws -> EditorSDKUIKitReloadObservation {
++        let deadline = suppliedDeadline ?? Date().addingTimeInterval(5)
++        guard Date() < deadline else { throw RouteFailure.timeout }
++        let previous = lastObservation
++        try control("observe", type: .button).tap()
++        repeat {
++            let label = try control("status", type: .staticText).label
++            if let data = label.data(using: .utf8),
++               let value = try? JSONDecoder().decode(EditorSDKUIKitReloadObservation.self, from: data),
++               value.observationSequence > previous {
++                guard value.schema == 1, value.runID == runID, value.scenario == scenario,
++                      value.windowIdentifier == "notebook-sdk-reload-window-\(runID)",
++                      value.failure == nil, value.phase != "failed" else {
++                    let attachment = XCTAttachment(string: label)
++                    attachment.lifetime = .keepAlways
++                    add(attachment)
++                    XCTFail("The current run's native observation must be valid")
++                    throw RouteFailure.observation
++                }
++                guard value.observationSequence == previous + 1,
++                      value.commandSequence <= expectedCommandSequence else {
++                    XCTFail("A later request or command cannot satisfy an earlier observation")
++                    throw RouteFailure.observation
++                }
++                if value.commandSequence == expectedCommandSequence,
++                   expectedPhases.contains(value.phase) {
++                    lastObservation = value.observationSequence
++                    return value
++                }
++            }
++            RunLoop.current.run(until: Date().addingTimeInterval(0.01))
++        } while Date() < deadline
++        XCTFail("A fresh current-run native observation is required")
++        throw RouteFailure.timeout
++    }
++
++    private func observeUntil(_ message: String,
++                              _ condition: (EditorSDKUIKitReloadObservation) -> Bool) throws
++        -> EditorSDKUIKitReloadObservation {
++        let deadline = Date().addingTimeInterval(5)
++        repeat {
++            let value = try observe(deadline: deadline)
++            if condition(value) { return value }
++            RunLoop.current.run(until: Date().addingTimeInterval(0.01))
++        } while Date() < deadline
++        XCTFail(message)
++        throw RouteFailure.timeout
++    }
++
++    private func assertOwned(_ value: EditorSDKUIKitReloadObservation,
++                             file: StaticString = #filePath, line: UInt = #line) {
++        XCTAssertEqual(value.runID, runID, file: file, line: line)
++        XCTAssertEqual(value.scenario, scenario, file: file, line: line)
++        XCTAssertEqual(value.windowIdentifier, "notebook-sdk-reload-window-\(runID)", file: file, line: line)
++        XCTAssertTrue(value.applicationActive && value.sceneForegroundActive &&
++            value.keyWindow && !value.windowHidden, file: file, line: line)
++        XCTAssertTrue(value.editorAttachedToOwnedWindow &&
++            value.editorDescendsFromOwnedWindow && value.originalControllerRetained &&
++            value.statusAttachedToOwnedWindow, file: file, line: line)
++        XCTAssertEqual(app?.state, .runningForeground, file: file, line: line)
++    }
++
++    private func activateContent() throws {
++        let deadline = Date().addingTimeInterval(5)
++        var candidate: XCUIElement?
++        repeat {
++            let matches = try ownedWindow().descendants(matching: .button).matching(
++                NSPredicate(format: "identifier == %@", contentIdentifier))
++            if matches.count == 1 {
++                let button = matches.element
++                if button.identifier == contentIdentifier, button.isEnabled, button.isHittable,
++                   !button.frame.isEmpty, !button.frame.isNull {
++                    candidate = button
++                    break
++                }
++            }
++            RunLoop.current.run(until: Date().addingTimeInterval(0.01))
++        } while Date() < deadline
++        guard candidate != nil else {
++            if let app {
++                let attachment = XCTAttachment(string: app.debugDescription)
++                attachment.name = "original-owned-window-xcui-activation-lookup"
++                attachment.lifetime = .keepAlways
++                add(attachment)
++            }
++            XCTFail("The actual original SwiftUI activation button must expose one native element")
++            throw RouteFailure.activation
++        }
++        let observation = try observe(deadline: deadline)
++        assertOwned(observation)
++        let window = try ownedWindow()
++        let matches = window.descendants(matching: .button).matching(
++            NSPredicate(format: "identifier == %@", contentIdentifier))
++        guard matches.count == 1 else { throw RouteFailure.activation }
++        let currentCandidate = matches.element
++        guard Date() < deadline, currentCandidate.identifier == contentIdentifier,
++              currentCandidate.elementType == .button, currentCandidate.isEnabled, currentCandidate.isHittable,
++              observation.applicationActive, observation.sceneForegroundActive,
++              observation.keyWindow, !observation.windowHidden,
++              observation.editorAttachedToOwnedWindow, observation.editorDescendsFromOwnedWindow,
++              observation.originalControllerRetained, observation.statusAttachedToOwnedWindow,
++              app?.state == .runningForeground,
++              !currentCandidate.frame.isEmpty, !currentCandidate.frame.isNull,
++              [currentCandidate.frame.minX, currentCandidate.frame.minY, currentCandidate.frame.width, currentCandidate.frame.height]
++                .allSatisfy(\.isFinite),
++              window.frame.intersects(currentCandidate.frame) else {
++            XCTFail("The same original owned window and unique actual button must remain authoritative")
++            throw RouteFailure.activation
++        }
++        // Only this supported native event activates the original SwiftUI Button.
++        // No fixture control, direct callback, synthetic AX node or coordinate fallback.
++        currentCandidate.tap()
++    }
++
++    private func advance(_ sequence: Int, phase: String) throws -> EditorSDKUIKitReloadObservation {
++        guard sequence == expectedCommandSequence + 1 else { throw RouteFailure.observation }
++        expectedCommandSequence = sequence
++        expectedPhases = ["advancing", phase]
++        try control("advance", type: .button).tap()
++        let completed = try observeUntil("The original native fixture command must complete") {
++            $0.commandSequence == sequence && $0.phase == phase
++        }
++        expectedPhases = [phase]
++        return completed
++    }
++
++    private func settleContent() {
++        for _ in 0..<8 {
++            RunLoop.current.run(until: Date().addingTimeInterval(0.02))
++        }
++    }
++
++    func testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation() throws {
++        try launch("sessionReload")
++        try activateContent()
++        let mounted = try observeUntil("The actual supplied UIKit content must attach to the owned window") {
++            $0.created == 1 && $0.probeCount == 1 && $0.firstProbeAttachedToOwnedWindow
++        }
++        XCTAssertEqual(mounted.activationEvents, 1)
++        let load = mounted.loadCount
++        let reloaded = try advance(1, phase: "advanced")
++        let immediate = try XCTUnwrap(reloaded.loadCompletion)
++        XCTAssertTrue(immediate.documentUnchanged)
++        XCTAssertEqual(immediate.loadCount, load + 1)
++        XCTAssertEqual(immediate.embeddedContentLoadCount, immediate.loadCount)
++        _ = try observeUntil("A successful same-ID reload must retire the previous supplied UIView") {
++            $0.dismantled == 1 && $0.firstProbeDetached
++        }
++        settleContent()
++        let retired = try observe()
++        XCTAssertEqual(retired.created, 1)
++        XCTAssertFalse(retired.editingAuthorityRevoked)
++        XCTAssertEqual(retired.writes, 0)
++        let checked = try advance(2, phase: "checkpointChecked")
++        XCTAssertEqual(checked.checkpointOutcome, "threw",
++                       "Unmounting alone does not attest to the external owner's drain")
++
++        try activateContent()
++        let remounted = try observeUntil("Only a new explicit activation may mount the reloaded projection") {
++            $0.created == 2 && $0.probeCount == 2 && $0.lastProbeAttachedToOwnedWindow
++        }
++        XCTAssertEqual(remounted.activationEvents, 2)
++        XCTAssertTrue(remounted.firstProbeDetached)
++        XCTAssertEqual(remounted.dismantled, 1)
++        assertOwned(remounted)
++    }
++
++    func testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent() throws {
++        try launch("directLoad")
++        try activateContent()
++        let mounted = try observeUntil("The actual supplied UIKit content must attach to the owned window") {
++            $0.created == 1 && $0.probeCount == 1 && $0.firstProbeAttachedToOwnedWindow
++        }
++        XCTAssertEqual(mounted.activationEvents, 1)
++        let load = mounted.loadCount
++        let reloaded = try advance(1, phase: "advanced")
++        let immediate = try XCTUnwrap(reloaded.loadCompletion)
++        XCTAssertEqual(immediate.loadCount, load + 1)
++        XCTAssertEqual(immediate.embeddedContentLoadCount, immediate.loadCount)
++        _ = try observeUntil("A public same-byte native load must retire the old supplied content") {
++            $0.dismantled == 1 && $0.firstProbeDetached
++        }
++        settleContent()
++        let retired = try observe()
++        XCTAssertEqual(retired.created, 1)
++        XCTAssertEqual(retired.editedEvents, 0)
++        XCTAssertTrue(retired.documentUnchanged)
++        XCTAssertEqual(retired.sourceUTF8Base64,
++                       Data("# Same native bytes\nשלום e\u{301}".utf8).base64EncodedString())
++        XCTAssertEqual(retired.writes, 0)
++
++        try activateContent()
++        let remounted = try observeUntil("The completed native load still needs a new explicit activation") {
++            $0.created == 2 && $0.probeCount == 2 && $0.lastProbeAttachedToOwnedWindow
++        }
++        XCTAssertEqual(remounted.activationEvents, 2)
++        XCTAssertTrue(remounted.firstProbeDetached)
++        XCTAssertEqual(remounted.dismantled, 1)
++        assertOwned(remounted)
++    }
++
++    func testSynchronousUIKitActivationReloadNeverMountsRetiredContent() throws {
++        try launch("synchronousReload")
++        let initial = try observe()
++        let load = initial.loadCount
++        try activateContent()
++        _ = try observeUntil("The original activation callback must actually run") {
++            $0.activationEvents == 1
++        }
++        settleContent()
++        let refused = try observe()
++        XCTAssertNil(refused.callbackError)
++        XCTAssertTrue(refused.documentUnchanged)
++        XCTAssertEqual(refused.loadCount, load + 1)
++        XCTAssertEqual(refused.embeddedContentLoadCount, refused.loadCount)
++        XCTAssertFalse(refused.editingAuthorityRevoked)
++        XCTAssertEqual(refused.created, 0)
++        XCTAssertEqual(refused.probeCount, 0)
++        XCTAssertEqual(refused.dismantled, 0)
++        XCTAssertEqual(refused.writes, 0)
++
++        _ = try advance(1, phase: "advanced") // Original editor.onEvent = nil.
++        try activateContent()
++        let mounted = try observeUntil("A later explicit activation may attach current content to the owned window") {
++            $0.created == 1 && $0.probeCount == 1 && $0.lastProbeAttachedToOwnedWindow
++        }
++        assertOwned(mounted)
++    }
++
++    private enum RouteFailure: Error { case timeout, window, control, observation, activation }
++}
++#endif
+diff --git a/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift b/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift
+index b934872..6a8c2dd 100644
+--- a/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift
++++ b/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift
+@@ -8,6 +8,9 @@ struct NotebookEditorSDKNativeHost: App {
+         WindowGroup {
+             Text("Notebook editor SDK native tests")
+                 .frame(width: 320, height: 180)
++                #if DEBUG && os(iOS)
++                .task { await EditorSDKUIKitReloadScenario.startIfRequested() }
++                #endif
+         }
+     }
+ }
+diff --git a/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj b/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj
+index 4dc4b7d..2e7fe43 100644
+--- a/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj
++++ b/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj
+@@ -39,13 +39,13 @@
+ 		};
+ 		"7640C3398B9A6AF0A0B62881" = {
+ 			"isa" = "PBXGroup";
+-			"children" = ("43BCD5ECAEC840C3DA97E5CA", "387916457AB18BC722950961", );
++			"children" = ("43BCD5ECAEC840C3DA97E5CA", "387916457AB18BC722950961", "8243955A4BEE4CA8F4C738C8", );
+ 			"name" = "Products";
+ 			"sourceTree" = "<group>";
+ 		};
+ 		"DC92538B766F6BE8EDEB7EF9" = {
+ 			"isa" = "PBXGroup";
+-			"children" = ("7640C3398B9A6AF0A0B62881", "78A0F1C6E8932E348EDBDD41", "A1F26879C275222788B88FEC", );
++			"children" = ("7640C3398B9A6AF0A0B62881", "78A0F1C6E8932E348EDBDD41", "A1F26879C275222788B88FEC", "1B5F9A7C11E5CD93AC8502C3", "BA68AAFDD423D4A336C29FA2", "139724AB2058A29B8AAE0EED", );
+ 			"sourceTree" = "<group>";
+ 		};
+ 		"D3833A751B3B9CE747961938" = {
+@@ -114,7 +114,7 @@
+ 		"1B95E45243183D63CA4ACED3" = {
+ 			"isa" = "PBXSourcesBuildPhase";
+ 			"buildActionMask" = "2147483647";
+-			"files" = ("D2FBA153B9193186F1FC2956", );
++			"files" = ("D2FBA153B9193186F1FC2956", "A82877EB9609C9A4D8C85A37", "54D29F66F17E9F8BB4FA4919", );
+ 			"runOnlyForDeploymentPostprocessing" = "0";
+ 		};
+ 		"0CBAE3572708EF677BCB878A" = {
+@@ -300,6 +300,10 @@
+ 				"BuildIndependentTargetsInParallel" = "YES";
+ 				"LastUpgradeCheck" = "2700";
+ 				"TargetAttributes" = {
++					"1FE6C2AE2DFBB78F288E9DE5" = {
++						"CreatedOnToolsVersion" = "27.0";
++						"TestTargetID" = "05D2D95C111B4FCF8C109DFD";
++					};
+ 					"05D2D95C111B4FCF8C109DFD" = {
+ 						"CreatedOnToolsVersion" = "27.0";
+ 					};
+@@ -319,7 +323,117 @@
+ 			"productRefGroup" = "7640C3398B9A6AF0A0B62881";
+ 			"projectDirPath" = "";
+ 			"projectRoot" = "";
+-			"targets" = ("05D2D95C111B4FCF8C109DFD", "F6E6D3C66D0D8C98883B5B30", );
++			"targets" = ("05D2D95C111B4FCF8C109DFD", "F6E6D3C66D0D8C98883B5B30", "1FE6C2AE2DFBB78F288E9DE5", );
++		};
++		"1B5F9A7C11E5CD93AC8502C3" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "EditorSDKUIKitReloadScenario.swift";
++			"sourceTree" = "SOURCE_ROOT";
++		};
++		"BA68AAFDD423D4A336C29FA2" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "EditorSDKUIKitReloadObservation.swift";
++			"sourceTree" = "SOURCE_ROOT";
++		};
++		"139724AB2058A29B8AAE0EED" = {
++			"isa" = "PBXFileReference";
++			"lastKnownFileType" = "sourcecode.swift";
++			"path" = "EditorSDKUIKitReloadUITests.swift";
++			"sourceTree" = "SOURCE_ROOT";
++		};
++		"A82877EB9609C9A4D8C85A37" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "1B5F9A7C11E5CD93AC8502C3";
++		};
++		"54D29F66F17E9F8BB4FA4919" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "BA68AAFDD423D4A336C29FA2";
++		};
++		"17C497A65E78D7896B11812E" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "139724AB2058A29B8AAE0EED";
++		};
++		"855B690D86714C91398839AD" = {
++			"isa" = "PBXBuildFile";
++			"fileRef" = "BA68AAFDD423D4A336C29FA2";
++		};
++		"8243955A4BEE4CA8F4C738C8" = {
++			"isa" = "PBXFileReference";
++			"explicitFileType" = "wrapper.cfbundle";
++			"includeInIndex" = "0";
++			"path" = "NotebookEditorSDKReloadUITests.xctest";
++			"sourceTree" = "BUILT_PRODUCTS_DIR";
++		};
++		"E087FCBC4E77A4EC0711B0FC" = {
++			"isa" = "PBXSourcesBuildPhase";
++			"buildActionMask" = "2147483647";
++			"files" = ("17C497A65E78D7896B11812E", "855B690D86714C91398839AD", );
++			"runOnlyForDeploymentPostprocessing" = "0";
++		};
++		"9E49A10083A974F721D3D275" = {
++			"isa" = "PBXFrameworksBuildPhase";
++			"buildActionMask" = "2147483647";
++			"files" = ();
++			"runOnlyForDeploymentPostprocessing" = "0";
++		};
++		"7DA01FCEC74D0C8DC6E5F75D" = {
++			"isa" = "PBXResourcesBuildPhase";
++			"buildActionMask" = "2147483647";
++			"files" = ();
++			"runOnlyForDeploymentPostprocessing" = "0";
++		};
++		"388073100ABDE621988484FA" = {
++			"isa" = "XCBuildConfiguration";
++			"name" = "Debug";
++			"buildSettings" = {
++				"PRODUCT_NAME" = "NotebookEditorSDKReloadUITests";
++				"PRODUCT_MODULE_NAME" = "NotebookEditorSDKReloadUITests";
++				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6.reload-uitests";
++				"GENERATE_INFOPLIST_FILE" = "YES";
++				"CODE_SIGN_STYLE" = "Automatic";
++				"CODE_SIGN_IDENTITY" = "-";
++				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );
++				"TEST_TARGET_NAME" = "NotebookEditorSDKNativeHost";
++				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
++				"ENABLE_TESTABILITY" = "YES";
++				"ONLY_ACTIVE_ARCH" = "YES";
++				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
++			};
++		};
++		"DAA537DCF04214FF0DCBC28B" = {
++			"isa" = "XCBuildConfiguration";
++			"name" = "Release";
++			"buildSettings" = {
++				"PRODUCT_NAME" = "NotebookEditorSDKReloadUITests";
++				"PRODUCT_MODULE_NAME" = "NotebookEditorSDKReloadUITests";
++				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6.reload-uitests";
++				"GENERATE_INFOPLIST_FILE" = "YES";
++				"CODE_SIGN_STYLE" = "Automatic";
++				"CODE_SIGN_IDENTITY" = "-";
++				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );
++				"TEST_TARGET_NAME" = "NotebookEditorSDKNativeHost";
++				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
++			};
++		};
++		"E83B7F82C65F7AA3D4015AF6" = {
++			"isa" = "XCConfigurationList";
++			"buildConfigurations" = ("388073100ABDE621988484FA", "DAA537DCF04214FF0DCBC28B", );
++			"defaultConfigurationIsVisible" = "0";
++			"defaultConfigurationName" = "Debug";
++		};
++		"1FE6C2AE2DFBB78F288E9DE5" = {
++			"isa" = "PBXNativeTarget";
++			"buildConfigurationList" = "E83B7F82C65F7AA3D4015AF6";
++			"buildPhases" = ("E087FCBC4E77A4EC0711B0FC", "9E49A10083A974F721D3D275", "7DA01FCEC74D0C8DC6E5F75D", );
++			"buildRules" = ();
++			"dependencies" = ("197B3348F4BC0835ABFA78E4", );
++			"name" = "NotebookEditorSDKReloadUITests";
++			"packageProductDependencies" = ();
++			"productName" = "NotebookEditorSDKReloadUITests";
++			"productReference" = "8243955A4BEE4CA8F4C738C8";
++			"productType" = "com.apple.product-type.bundle.ui-testing";
+ 		};
+ 	};
+ 	"rootObject" = "F8F5B1395117330778574DA4";
+diff --git a/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKReloadUI.xcscheme b/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKReloadUI.xcscheme
+new file mode 100644
+index 0000000..b918dcc
+--- /dev/null
++++ b/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKReloadUI.xcscheme
+@@ -0,0 +1,29 @@
++<?xml version='1.0' encoding='utf-8'?>
++<Scheme LastUpgradeVersion="2700" version="1.7">
++  <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
++    <BuildActionEntries>
++      <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="YES">
++        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="05D2D95C111B4FCF8C109DFD" BuildableName="NotebookEditorSDKNativeHost.app" BlueprintName="NotebookEditorSDKNativeHost" ReferencedContainer="container:NotebookEditorSDKNativeHost.xcodeproj" />
++      </BuildActionEntry>
++      <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="YES">
++        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="1FE6C2AE2DFBB78F288E9DE5" BuildableName="NotebookEditorSDKReloadUITests.xctest" BlueprintName="NotebookEditorSDKReloadUITests" ReferencedContainer="container:NotebookEditorSDKNativeHost.xcodeproj" />
++      </BuildActionEntry>
++    </BuildActionEntries>
++  </BuildAction>
++  <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES" codeCoverageEnabled="NO" parallelizable="NO">
++    <Testables>
++      <TestableReference skipped="NO" parallelizable="NO">
++        <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="1FE6C2AE2DFBB78F288E9DE5" BuildableName="NotebookEditorSDKReloadUITests.xctest" BlueprintName="NotebookEditorSDKReloadUITests" ReferencedContainer="container:NotebookEditorSDKNativeHost.xcodeproj" />
++      </TestableReference>
++    </Testables>
++    <MacroExpansion>
++      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="05D2D95C111B4FCF8C109DFD" BuildableName="NotebookEditorSDKNativeHost.app" BlueprintName="NotebookEditorSDKNativeHost" ReferencedContainer="container:NotebookEditorSDKNativeHost.xcodeproj" />
++    </MacroExpansion>
++  </TestAction>
++  <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0" useCustomWorkingDirectory="NO" ignoresPersistentStateOnLaunch="NO" debugDocumentVersioning="YES" debugServiceExtension="internal" allowLocationSimulation="NO">
++    <BuildableProductRunnable runnableDebuggingMode="0">
++      <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="05D2D95C111B4FCF8C109DFD" BuildableName="NotebookEditorSDKNativeHost.app" BlueprintName="NotebookEditorSDKNativeHost" ReferencedContainer="container:NotebookEditorSDKNativeHost.xcodeproj" />
++    </BuildableProductRunnable>
++  </LaunchAction>
++  <AnalyzeAction buildConfiguration="Debug" />
++</Scheme>

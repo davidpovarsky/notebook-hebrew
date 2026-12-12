@@ -8,6 +8,9 @@ struct NotebookEditorSDKNativeHost: App {
         WindowGroup {
             Text("Notebook editor SDK native tests")
                 .frame(width: 320, height: 180)
+                #if DEBUG && os(iOS)
+                .task { await EditorSDKUIKitReloadScenario.startIfRequested() }
+                #endif
         }
     }
 }

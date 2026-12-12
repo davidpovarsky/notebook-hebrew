@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "status": "SOURCE_MAPPING_ONLY_NOT_EXECUTED",
+  "originalSource": "d2ee3e5d2551456a9737f31f5397073d60a223e8",
+  "originalFixtureSHA256": "f92e943c98b0448b3333d5aea4d089ea056f7999d6812209ba1c265910594df1",
+  "newUITestsSHA256": "2e95a8d8be17e440440c8d05bc0a97596d2ace05aaecf6a8375061a600130783",
+  "cases": [
+    {
+      "selector": "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "originalBodySHA256": "dbb7267590c4fa1e3b8fcf2fdfe203d5b89f782996b979e41be1744e25075f39",
+      "newBodySHA256": "f33335ba2dff78e4df61543028aeba83971a940c022ad8636fe311c72a0cbb7b",
+      "assertions": [
+        {
+          "original": "original source / identity / real session",
+          "newObservationOrAction": "ReloadStore original source \"# Retained\\nשלום English\"; exact document fields/reference; NotebookEditorSession.open and original controller retained"
+        },
+        {
+          "original": "first real activation",
+          "newObservationOrAction": "activateContent: same exact identifier in unique owned-window .button query; enabled/hittable/finite visible frame; current native ownership then currentCandidate.tap()"
+        },
+        {
+          "original": "created == 1; probes.count == 1; first probe.window === window",
+          "newObservationOrAction": "mounted created/probeCount/firstProbeAttachedToOwnedWindow"
+        },
+        {
+          "original": "capture firstProbe; load = controller.loadCount",
+          "newObservationOrAction": "stable first weak-probe slot; mounted.loadCount"
+        },
+        {
+          "original": "try await editor.open(baseline.documentID)",
+          "newObservationOrAction": "advance sequence 1 invokes only that original session.open"
+        },
+        {
+          "original": "editor.document == baseline immediately after open",
+          "newObservationOrAction": "loadCompletion.documentUnchanged captured synchronously after await returns"
+        },
+        {
+          "original": "controller.loadCount == load + 1 immediately after open",
+          "newObservationOrAction": "loadCompletion.loadCount == prior + 1"
+        },
+        {
+          "original": "embeddedContentLoadCount == controller.loadCount immediately",
+          "newObservationOrAction": "loadCompletion embedded mirror equality"
+        },
+        {
+          "original": "dismantled == 1 and firstProbe.window == nil within 5s",
+          "newObservationOrAction": "observeUntil same 5s: dismantled/firstProbeDetached"
+        },
+        {
+          "original": "8 original 20ms settle turns",
+          "newObservationOrAction": "settleContent retains eight 20ms RunLoop turns in UI runner; app remains live"
+        },
+        {
+          "original": "lifetime.created == 1",
+          "newObservationOrAction": "retired.created == 1 after fresh observation"
+        },
+        {
+          "original": "isEditingAuthorityRevoked == false",
+          "newObservationOrAction": "retired.editingAuthorityRevoked == false"
+        },
+        {
+          "original": "store.writes == 0",
+          "newObservationOrAction": "retired.writes == 0"
+        },
+        {
+          "original": "prepareDraftCheckpoint throws; unmount is not owner drain",
+          "newObservationOrAction": "advance sequence 2 invokes only prepareDraftCheckpoint, checkpointOutcome == threw"
+        },
+        {
+          "original": "second genuine activation",
+          "newObservationOrAction": "same exact scoped button query and actual XCUI tap; no fixture activation command"
+        },
+        {
+          "original": "created == 2; probes.count == 2; last probe.window === window",
+          "newObservationOrAction": "remounted created/probeCount/lastProbeAttachedToOwnedWindow"
+        },
+        {
+          "original": "firstProbe.window nil; dismantled == 1",
+          "newObservationOrAction": "remounted.firstProbeDetached; remounted.dismantled == 1"
+        },
+        {
+          "original": "assertForeground final",
+          "newObservationOrAction": "assertOwned matches native application/scene/key/hidden/editor ancestry plus retained controller and actual status-label attachment"
+        }
+      ]
+    },
+    {
+      "selector": "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "originalBodySHA256": "d2048269b8073546e8357f922786e71b6a2d910979496fd9ed64ade2997819d1",
+      "newBodySHA256": "b06ceff41e0067104d8ecbaed2f60efa9e9e09ce2d9c3de73b62bdfda49edf25",
+      "assertions": [
+        {
+          "original": "original source / identity / real session",
+          "newObservationOrAction": "ReloadStore original \"# Same native bytes\\nשלום e\\u{301}\" and exact original document/reference fields"
+        },
+        {
+          "original": "original edited event observation",
+          "newObservationOrAction": "onEvent increments editedEvents only on original .edited; extra activation count is observation only"
+        },
+        {
+          "original": "first genuine activation and original first mount",
+          "newObservationOrAction": "exact owned-window button tap; created == 1 / probes == 1 / actual first UIView.window identity"
+        },
+        {
+          "original": "original direct public same-byte controller.load",
+          "newObservationOrAction": "advance sequence 1 calls load(text:baseline.source,folder:assetBaseURL,title:baseline.title,meta:\"\",syntax:baseline.syntax)"
+        },
+        {
+          "original": "load + 1 and embedded mirror equality immediately",
+          "newObservationOrAction": "LoadCompletion captures exact two native counters before later UI observation"
+        },
+        {
+          "original": "dismantled == 1 and firstProbe.window nil within 5s",
+          "newObservationOrAction": "same observeUntil 5s over true native probe measurements"
+        },
+        {
+          "original": "8 x 20ms settle",
+          "newObservationOrAction": "same eight bounded runner RunLoop turns"
+        },
+        {
+          "original": "created == 1 and editedEvents == 0",
+          "newObservationOrAction": "retired exact assertions"
+        },
+        {
+          "original": "document == baseline",
+          "newObservationOrAction": "retired.documentUnchanged uses original Equatable comparison in app"
+        },
+        {
+          "original": "Data(editor.source.utf8) == Data(baseline.source.utf8)",
+          "newObservationOrAction": "retired sourceUTF8Base64 equals literal original source UTF8 base64; baseline comes from same exact fixture literal"
+        },
+        {
+          "original": "store.writes == 0",
+          "newObservationOrAction": "retired.writes == 0"
+        },
+        {
+          "original": "second genuine activation",
+          "newObservationOrAction": "same unique scoped button and real tap"
+        },
+        {
+          "original": "created == 2 / probes == 2 / last attached",
+          "newObservationOrAction": "remounted exact counters and owned-window attachment"
+        },
+        {
+          "original": "first detached / dismantled == 1 / final foreground",
+          "newObservationOrAction": "remounted exact assertions and assertOwned"
+        }
+      ]
+    },
+    {
+      "selector": "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+      "originalBodySHA256": "9ac429744c8f8cbbffb70697e95f970f68914cbd4a2663113b16cd547ec3691e",
+      "newBodySHA256": "8d447827724b803632ed80c3d41d655fe5c4c9cf7b149142fabcbac5ff21ac83",
+      "assertions": [
+        {
+          "original": "original source/baseline/load/lifetime",
+          "newObservationOrAction": "ReloadStore exact \"Original activation שלום\"; genuine open; initial observation load counter"
+        },
+        {
+          "original": "original synchronous event callback",
+          "newObservationOrAction": "on original .embeddedContentRequested, count and weak original editor.cancelEditing(); capture thrown error string/nil"
+        },
+        {
+          "original": "first genuine native activation",
+          "newObservationOrAction": "exact current original SwiftUI Button via XCUI .tap; no direct callback"
+        },
+        {
+          "original": "activation event count == 1 within 5s",
+          "newObservationOrAction": "observeUntil over activationEvents == 1"
+        },
+        {
+          "original": "8 x 20ms settle",
+          "newObservationOrAction": "same eight bounded runner RunLoop turns"
+        },
+        {
+          "original": "callbackError is nil",
+          "newObservationOrAction": "refused.callbackError nil"
+        },
+        {
+          "original": "document == baseline",
+          "newObservationOrAction": "refused.documentUnchanged true"
+        },
+        {
+          "original": "load == prior + 1 and embedded mirror equality",
+          "newObservationOrAction": "refused exact original counters"
+        },
+        {
+          "original": "isEditingAuthorityRevoked == false",
+          "newObservationOrAction": "refused false"
+        },
+        {
+          "original": "created == 0; probes empty; dismantled == 0",
+          "newObservationOrAction": "refused.created == 0 / probeCount == 0 / dismantled == 0"
+        },
+        {
+          "original": "store.writes == 0",
+          "newObservationOrAction": "refused.writes == 0"
+        },
+        {
+          "original": "editor.onEvent = nil",
+          "newObservationOrAction": "advance sequence 1 performs only that original reset"
+        },
+        {
+          "original": "second genuine activation",
+          "newObservationOrAction": "same strict original Button query and real tap"
+        },
+        {
+          "original": "created == 1; probes == 1; first probe.window === window",
+          "newObservationOrAction": "mounted created/probeCount/lastProbeAttachedToOwnedWindow, with exactly one recorded probe so first == last"
+        },
+        {
+          "original": "assertForeground final",
+          "newObservationOrAction": "assertOwned original native ownership plus exact retained controller/status attachment"
+        }
+      ]
+    }
+  ],
+  "commonNativeMeasurements": "App computes document equality, exact original load counters, real UIView attachment, lifecycle counters, original storage writes and editing authority. UI runner does not fabricate these values.",
+  "causality": {
+    "run": "Fresh canonical UUID in launch arguments, every native control ID, exact status payload and recorded UIWindow ID.",
+    "observation": "Only a real native Observe-button event increments observationSequence. Runner requires exactly previous+1. Automatic initial/reload publications keep the sequence and cannot satisfy a new request.",
+    "command": "Runner requires exact expected commandSequence and allowed phase. Commands advance only one step. Later command/observation cannot satisfy earlier step; async earlier phase waits inside same five-second deadline.",
+    "immediateReloadAssertions": "Native LoadCompletion records original immediate post-call values before status polling; no later settled value substitutes.",
+    "window": "Native status UILabel.window===retained UIWindow and editor window/ancestry are measured; XCUI queries unique window ancestor containing that exact UUID status label, then target button only below that ancestor. Frame overlap is supplementary, never sole ownership proof."
+  },
+  "input": "Only currentCandidate.tap activates the real product button. Native controls can observe, run original open/load, clear original callback, or attempt original checkpoint; none calls content activation.",
+  "settleCaveat": "The original eight 20ms waits now let the out-of-process target run while UI runner waits. Attachment/detachment and counters are still measured in the real target process.",
+  "priorAcceptedFourthCase": "The mapping-reentry case remains unchanged in old d2 unit target and retains its original actual native02 PASS only; it is not selected or recounted by this UI route.",
+  "execution": "New three-case route NOT_BUILT and NOT_RUN. GUI requires legitimate pending system UI automation authorization. No original test or resource timeout increased."
+}
