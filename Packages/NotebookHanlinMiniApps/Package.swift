@@ -107,6 +107,8 @@ let package = Package(
         ]),
         .target(name: "NotebookMiniAppsHost", dependencies: [
             "NotebookInlineMiniApps",
+            .product(name: "HanlinMiniAppCore", package: platformProductPackage),
+            .product(name: "HanlinMiniAppsUI", package: presentationProductPackage),
             .product(name: "NotebookKit", package: "NotebookKit"),
             .product(name: "HanlinPresentationKit", package: presentationProductPackage),
             .product(name: "HanlinRichUI", package: presentationProductPackage),

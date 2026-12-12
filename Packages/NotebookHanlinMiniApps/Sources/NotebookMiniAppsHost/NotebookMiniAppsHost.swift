@@ -6,12 +6,19 @@ import NotebookInlineMiniApps
 import HanlinPresentationKit
 import HanlinRichUI
 import HanlinChatUI
+#if canImport(UIKit)
+import HanlinMiniAppsUI
+#endif
 
 /// Notebook owns the native document and its save queue. Authoring and rendering
 /// are the original Hanlin components, with no independent editor or state store.
 @MainActor @Observable
 public final class NotebookMiniAppsHost {
     @ObservationIgnored private weak var attachedWorkspace: Workspace?
+    #if canImport(UIKit)
+    public typealias NativeServicesFactory = @MainActor () throws -> HanlinMiniAppsServices
+    @ObservationIgnored private var nativeServicesFactory: NativeServicesFactory?
+    #endif
     fileprivate var composer: NotebookMiniAppComposer?
     fileprivate var composerScope: NotebookWorkspacePresentationScope?
     fileprivate var openErrorID: UUID?
@@ -39,6 +46,16 @@ public final class NotebookMiniAppsHost {
     public init(makeActionHandler: ActionHandlerFactory? = nil) {
         actionHandlerFactory = makeActionHandler
     }
+
+    #if canImport(UIKit)
+    /// The app supplies its original, app-owned context's acquisition port.
+    /// This does not borrow a displayed conversation or manufacture a Session.
+    public convenience init(makeActionHandler: ActionHandlerFactory? = nil,
+                            makeNativeServices: @escaping NativeServicesFactory) {
+        self.init(makeActionHandler: makeActionHandler)
+        nativeServicesFactory = makeNativeServices
+    }
+    #endif
 
     public func installActionHandler(_ factory: ActionHandlerFactory?) {
         actionConfiguration = UUID()
@@ -87,6 +104,30 @@ public final class NotebookMiniAppsHost {
     private func presentation(_ content: NotebookEmbeddedContent,
                               access: NotebookEmbeddedContentAccess,
                               in workspace: Workspace) throws -> NotebookEmbeddedContentPresentation {
+        if content.payloadFormat == .textStudioState {
+            #if canImport(UIKit)
+            guard let nativeServicesFactory else {
+                throw NotebookEmbeddedContentError.rendererUnavailable
+            }
+            let services = try nativeServicesFactory()
+            let owner = try NotebookTextStudioMountedPresentation(
+                content: content, native: access
+            ) { instanceAccess in
+                try instanceAccess.requireCurrent()
+                let matches = try await services.catalog().filter {
+                    $0.id == instanceAccess.identity.appID
+                }
+                try instanceAccess.requireCurrent()
+                guard matches.count == 1, let item = matches.first else {
+                    throw NotebookEmbeddedContentError.rendererUnavailable
+                }
+                return try await services.openInstance(item, instanceAccess)
+            }
+            return owner.presentation()
+            #else
+            throw NotebookEmbeddedContentError.rendererUnavailable
+            #endif
+        }
         let identity = PresentationMessageIdentity(appID: content.reference.appID,
             conversationID: content.reference.documentID, messageID: content.reference.instanceID)
         let route = NotebookMiniAppActionRoute(host: self, workspace: workspace,
@@ -119,15 +160,25 @@ public final class NotebookMiniAppsHost {
         actionRoots[ObjectIdentifier(scope)] = NotebookMiniAppActionRoot(workspace: workspace, scope: scope, mount: mount)
         guard attachedWorkspace !== workspace else { return }
         attachedWorkspace = workspace
+        var allowedAppIDs: Set<String> = [NotebookInlineMiniApps.appID]
+        #if canImport(UIKit)
+        if nativeServicesFactory != nil { allowedAppIDs.insert("nativeapp.textstudio") }
+        #endif
         workspace.installBoundEmbeddedContent(
-            allowedAppIDs: [NotebookInlineMiniApps.appID],
+            allowedAppIDs: allowedAppIDs,
             factory: { [weak self, weak workspace] content, access in
                 guard let self, let workspace else { throw NotebookInlineMiniAppError.revoked }
                 return try self.presentation(content, access: access, in: workspace)
             },
             remapDuplicate: { source, syntax in
                 try NotebookEmbeddedContentFormat.duplicating(source, syntax: syntax) { content, documentID, instanceID in
-                    try NotebookInlineMiniApps.duplicate(content, documentID: documentID, instanceID: instanceID).payload
+                    switch content.payloadFormat {
+                    case .hanlinRichDocument:
+                        try NotebookInlineMiniApps.duplicate(
+                            content, documentID: documentID, instanceID: instanceID).payload
+                    case .textStudioState:
+                        try NotebookTextStudioInstanceAccess.payloadForDuplicate(content)
+                    }
                 }
             })
     }

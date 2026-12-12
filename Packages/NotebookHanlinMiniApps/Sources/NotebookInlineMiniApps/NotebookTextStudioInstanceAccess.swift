@@ -43,8 +43,14 @@ public final class NotebookTextStudioInstanceAccess: HanlinMiniAppInstanceAccess
         try native.requireCurrent()
     }
 
-    public func readState() async throws -> HanlinMiniAppInstanceSnapshot {
+    /// Synchronous authoritative presentation replacement uses the same native
+    /// snapshot encoding as the asynchronous producer port.
+    public func currentSnapshot() throws -> HanlinMiniAppInstanceSnapshot {
         try snapshot(native.readContent())
+    }
+
+    public func readState() async throws -> HanlinMiniAppInstanceSnapshot {
+        try currentSnapshot()
     }
 
     public func requireSnapshot(_ snapshot: HanlinMiniAppInstanceSnapshot) throws {
