@@ -1,0 +1,74 @@
+diff --git a/Tools/Validation/qa-destination-build/build_only.py b/Tools/Validation/qa-destination-build/build_only.py
+index 7f2d16c..31a90dc 100644
+--- a/Tools/Validation/qa-destination-build/build_only.py
++++ b/Tools/Validation/qa-destination-build/build_only.py
+@@ -1,5 +1,5 @@
+ from pathlib import Path
+-import os,sys,subprocess,json,hashlib,time,datetime,re,signal,traceback,fcntl
++import os,sys,subprocess,json,hashlib,time,datetime,re,signal,traceback,fcntl,plistlib,stat
+ from ci_support import worker_entry, verify_ci, capacity, run_owned, verify_dependencies, growth, DEVELOPER
+ os.environ["DEVELOPER_DIR"]=DEVELOPER
+ root=Path(sys.argv[1]).resolve(strict=True)
+@@ -18,6 +18,22 @@ def verify():
+  return [f["path"] for f in manifest["files"] if not (source/f["path"]).is_file() or digest(source/f["path"])!=f["sha256"] or ((source/f["path"]).stat().st_mode&0o777)!=int(f["mode"],8)]
+ def run(cmd,name,timeout):
+  return run_owned(ev,source,cmd,name,timeout,result,"BUILD-PROCESS.json")
++def confined(path,owner):
++ assert path.is_absolute() and ".." not in path.parts,("Nonabsolute or traversing product path",str(path))
++ current=owner
++ for component in path.relative_to(owner).parts:
++  current=current/component
++  resolved=current.resolve(strict=True)
++  assert resolved==owner or resolved.is_relative_to(owner),("Product alias escapes its owner",str(current))
++ return path.resolve(strict=True)
++def product_record(path,owner,kind):
++ binary=confined(path,owner)
++ before=binary.stat()
++ assert stat.S_ISREG(before.st_mode) and before.st_size>0,("No regular compiled product",str(binary))
++ value=digest(binary)
++ after=binary.stat()
++ assert (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns),"Compiled product changed while hashing"
++ return {"kind":kind,"path":str(binary),"sha256":value,"bytes":before.st_size}
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+@@ -63,11 +79,35 @@ try:
+  assert all(not item["status"] for item in dependencies)
+  (ev/"BUILD-DEPENDENCIES.json").write_text(json.dumps(dependencies,indent=2)+"\n")
+  result["dependencies"]=dependencies
++ # Ask the same build system; its output layout and dynamic-product packaging vary.
++ rc,_=run(["/usr/bin/swift","build",*common,"--configuration","debug","--product","NotebookKit","--show-bin-path"],"show-bin-path.log",20)
++ if rc:raise RuntimeError("Original SwiftPM output-directory query failed")
++ outputLines=(ev/"show-bin-path.log").read_text().splitlines()
++ assert len(outputLines)==1 and outputLines[0]==outputLines[0].strip(),"Ambiguous SwiftPM output directory"
++ derived=Path(plan["derived"]).resolve(strict=True)
++ assert derived==Path(plan["derived"]),"Owned derived directory became an alias"
++ output=confined(Path(outputLines[0]),derived)
++ assert output.is_dir(),"SwiftPM output directory is not a directory"
++ result["buildOutputDirectory"]={"reported":outputLines[0],"canonical":str(output),"queryLog":"show-bin-path.log"}
+  result["builtProducts"]=[]
+- for product in Path(plan["derived"]).glob("*/debug/libNotebookKit.dylib"):
+-  assert product.is_file() and not product.is_symlink(),product
+-  result["builtProducts"].append({"path":str(product),"sha256":digest(product),"bytes":product.stat().st_size})
+- assert len(result["builtProducts"])==1,"No unique compiled NotebookKit DEBUG dynamic library"
++ dylib=output/"libNotebookKit.dylib"
++ if os.path.lexists(dylib):
++  result["builtProducts"].append(product_record(dylib,output,"dylib"))
++ for bundle in (output/"NotebookKit.framework",output/"PackageFrameworks/NotebookKit.framework"):
++  if not os.path.lexists(bundle):continue
++  framework=confined(bundle,output)
++  assert framework.is_dir() and not bundle.is_symlink(),"Framework root is not a real directory"
++  infoPaths={confined(candidate,framework) for candidate in (framework/"Resources/Info.plist",framework/"Info.plist") if os.path.lexists(candidate)}
++  assert len(infoPaths)==1,"No unique framework Info.plist"
++  infoPath=next(iter(infoPaths))
++  assert stat.S_ISREG(infoPath.stat().st_mode),"Framework Info.plist is not a regular file"
++  info=plistlib.loads(infoPath.read_bytes())
++  executable=info.get("CFBundleExecutable") if isinstance(info,dict) else None
++  assert isinstance(executable,str) and executable and executable not in (".","..") and Path(executable).name==executable and "\x00" not in executable,"Invalid framework CFBundleExecutable"
++  record=product_record(framework/executable,framework,"framework")
++  record.update(frameworkPath=str(framework),infoPlistPath=str(infoPath),infoPlistSHA256=digest(infoPath),bundleExecutable=executable)
++  result["builtProducts"].append(record)
++ assert len(result["builtProducts"])==1,"No unique compiled NotebookKit DEBUG library"
+  assert not verify(),"Frozen source changed during build"
+  verify_ci(ev)
+  result["observedGrowth"]=growth(ev,int(2.5*1024**3))

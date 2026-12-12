@@ -1,0 +1,68 @@
+{
+  "reviewedAtUTC": "2026-12-12T18:18:41.679812+00:00",
+  "sourceSHA": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+  "ciSHA": "99d816af9a661b6cfa8547404277ee2daf38e21e",
+  "runID": 49007347955,
+  "jobID": 150737931693,
+  "providerRunStatus": "completed",
+  "providerRunConclusion": "failure",
+  "independentlyFetchedProviderLogByteExact": true,
+  "rawLogSHA256": "b206cc198877152864e18ebfa529be6b6f5f76411503c10950d9adfcf0248138",
+  "independentlyRecoveredOriginalGroups": 23,
+  "compilerCommand": [
+    "/usr/bin/swift",
+    "build",
+    "--jobs",
+    "1",
+    "--package-path",
+    "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit",
+    "--scratch-path",
+    "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/derived",
+    "--cache-path",
+    "/Users/runner/work/_temp/notebook-qa-destination-build-abddfe0dd2c7-49007347955-1/packages",
+    "--disable-automatic-resolution",
+    "--skip-update",
+    "--configuration",
+    "debug",
+    "--product",
+    "NotebookKit"
+  ],
+  "compilerExitCode": 0,
+  "compilerSeconds": 439.929886292,
+  "buildLogSHA256": "4b90a2d782d6fc9c79e2ff1401561db15034446185ac74097c7f04877086fcb2",
+  "overallOutcomeUnchanged": "FAILED",
+  "failure": "No unique compiled NotebookKit DEBUG dynamic library",
+  "sourceFileCount": 395,
+  "sourceMismatchCount": 0,
+  "fourOriginalDependencies": [
+    {
+      "name": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    {
+      "name": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    {
+      "name": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    {
+      "name": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    }
+  ],
+  "executedTests": 0,
+  "nativeStatus": "NOT_RUN",
+  "physicalStatus": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+  "physicalSHA256": "67037075a9c10f1cb2f8d14b4cdb205099e85c5ff571790cbaf1b02182405780",
+  "cleanupSignals": [],
+  "nextPhaseAllocation": 0,
+  "currentBinaryPathOrHashProven": false,
+  "postGrowthCheckReached": false,
+  "interpretation": "Exact requested compiler invocation actually completed successfully; overall validation remains failed at newly introduced artifact-discovery assertion. No native, current-binary, CI-pass, whole-gate or peak-growth acceptance is inferred."
+}
