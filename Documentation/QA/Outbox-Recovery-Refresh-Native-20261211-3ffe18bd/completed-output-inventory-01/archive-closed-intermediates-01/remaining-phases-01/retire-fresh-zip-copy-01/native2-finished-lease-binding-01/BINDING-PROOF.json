@@ -1,0 +1,117 @@
+{
+  "MacCalls": 0,
+  "actualEvidence": {
+    "lease": {
+      "bytes": 850,
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/LEASE-0721.finished.json",
+      "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
+    },
+    "ownership": {
+      "bytes": 1159,
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/OWNERSHIP.json",
+      "sha256": "3d4473830acb7af345daf0c2a9795096466399d4b6e4c4b9510c1f8953dc1e07"
+    },
+    "physical": {
+      "bytes": 17630,
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/PHYSICAL-CLOSURE.json",
+      "sha256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332"
+    },
+    "result": {
+      "bytes": 22226,
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/RESULT.json",
+      "sha256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda"
+    }
+  },
+  "allOtherPlanFieldsUnchanged": true,
+  "baselinePlanSHA256": "8b34fd67eed688f70ef206c18539f1af57810512060790a67b39eda1a7720d75",
+  "baselinePublication": "c0d29d91f1f0d7f340cb1854f7b5131ff18d623c",
+  "changedFiles": {
+    "ADMISSION.prepared.json": {
+      "afterBytes": 1074,
+      "afterSHA256": "1514bebc584ce3072547644f20fbbb8f7723b94c17577daf5d75ed384bb347fa",
+      "beforeBytes": 1074,
+      "beforeSHA256": "8cccd465f6aea2f01ad986ad7f3edfa44a54da1b20908d038dfa74547b2c1624"
+    },
+    "PLAN.prepared.json": {
+      "afterBytes": 15629,
+      "afterSHA256": "d485573cd80d27ab9cf06e91e7aef81023464aa6c20d9089ce1bcb8889e42408",
+      "beforeBytes": 15125,
+      "beforeSHA256": "8b34fd67eed688f70ef206c18539f1af57810512060790a67b39eda1a7720d75"
+    },
+    "README.md": {
+      "afterBytes": 4998,
+      "afterSHA256": "b9ad5a845ed1567d2f083efdbda86bb8947ef90a886e93ba2f98cc7331fdf76e",
+      "beforeBytes": 4615,
+      "beforeSHA256": "536e8c136d2f964ebb1988fd19c21a94d2dd3d49d0e357531c71802bf37641cc"
+    },
+    "SOURCE-COMPATIBILITY.json": {
+      "afterBytes": 2737,
+      "afterSHA256": "e1710c25ef898f5f9604e3df83aa72c470cf540239606ab9942dea991f92fbfe",
+      "beforeBytes": 2124,
+      "beforeSHA256": "40e3a8ffd3d399e1c485e2c3ff062e4e630f2a034a54da8b5e748ab17783c7f5"
+    }
+  },
+  "consumedLeaseFields": [
+    "path",
+    "sha256",
+    "state",
+    "finished"
+  ],
+  "consumerLocations": {
+    "ENTRY-ENVELOPE.prepared.py": "exact matching finished-lease equality before staging",
+    "PHYSICAL.prepared.py": "current matching lease equality and repeated closure readback",
+    "retire_fresh_zip_copy.py": "verify_preserved before/after and pre-unlink exact equality"
+  },
+  "currentLeaseRow": {
+    "finished": "2026-12-12T06:45:06.831409+00:00",
+    "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+    "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
+    "state": "finished"
+  },
+  "deletionPerformed": false,
+  "dependentReportsRegenerated": [
+    "SOURCE-PROOF.json",
+    "SOURCE-MANIFEST.json"
+  ],
+  "eligibilityClaimed": false,
+  "forwardSHA256": "1474df31d9c1eb49e5eff3335a297a8e865566cc9279860fa1690c6ed59fd2b0",
+  "freshRuntimeAdmissionStillRequired": true,
+  "inverseSHA256": "615ceebc9753c74df758835e209268cb75a7940b50974b71a9c418c00d8df79c",
+  "leaseHasNoOwnerField": true,
+  "matchingCacheIdentity": {
+    "derived": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750",
+    "job_key": "0721da7b4bbcb2bb428dd750",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+    "profile": "ios-livecontrol-callbacks-3ffe18bd",
+    "project": "NotebookKit",
+    "sources": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750",
+    "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit",
+    "workspace_lock_key": "0dd3a18084e38571f15567f7.workspace.lock"
+  },
+  "nativePublication": "fe5a1b3d5a9e86090e40098604e6ef2bac635662",
+  "originalAdapterDiffsPreserved": true,
+  "ownerFromActualNativeEvidence": "/root/asana_quality_storage",
+  "priorLeaseRow": {
+    "finished": "2026-12-12T03:48:12.474816+00:00",
+    "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+    "sha256": "765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136",
+    "state": "finished"
+  },
+  "reclaimCreditBytes": 0,
+  "schema": "NotebookC846CurrentFinishedLeaseBinding.v1",
+  "selectionUnchanged": true,
+  "sourceAndArchiveReceiptsModified": false,
+  "sourceSHAFromNativeEvidence": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+  "testsExecuted": false,
+  "unchangedExecutableSHA256": {
+    "ENTRY-ENVELOPE.prepared.py": "4483764205c0ba8a2c73f3a8432bd03632cf9ceae26d18bb6127d76bcd499d98",
+    "PHYSICAL.prepared.py": "3098603ea62d99efea8e2e8dc87c1104bdb3aa99346ba8849b8158d0f66932be",
+    "RUN-C846-ZIP-COPY.prepared.py": "6d71222fe17d540aeed594aa13bdfe03b073e374139bb1ee242f5decf6ffc4af",
+    "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+    "retire_fresh_zip_copy.py": "a8bcf4e0fa841fa5172224a170a420e807b3777fd55dcc33a7389a6e3991cf7a",
+    "small_phase_launcher.py": "5d0c0e480c1645118b7a44b13e30d71984aeddd46976d8aa07c5aebe2ccb1d41"
+  },
+  "unchangedOriginalSixLeaseRows": true
+}
