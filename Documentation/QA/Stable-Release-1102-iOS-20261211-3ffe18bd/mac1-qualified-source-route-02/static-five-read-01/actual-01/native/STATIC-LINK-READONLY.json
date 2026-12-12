@@ -1,0 +1,212 @@
+{
+  "at": "2026-12-12T04:17:51.376372+00:00",
+  "scope": "Fresh actual0721 static read only; no qualification/native result",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "binary": {
+    "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests",
+    "bytes": 188305872,
+    "sha256": "1ca992f0f4d64151746c2ac8f202e074189e669530e1ff80d0a2dd1372fd7eca",
+    "device": 16777232,
+    "inode": 149891372,
+    "mode": "0o755",
+    "uid": 501,
+    "gid": 20,
+    "nlink": 1,
+    "mtimeNS": 1797047290712684044
+  },
+  "object": {
+    "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o",
+    "bytes": 108843040,
+    "sha256": "f5d8684fae4eb11dcc2af80d2f38bd88381ae2b9b9a0e7b986f9d07225b6d3a8",
+    "device": 16777232,
+    "inode": 149891244,
+    "mode": "0o644",
+    "uid": 501,
+    "gid": 20,
+    "nlink": 1,
+    "mtimeNS": 1797047284448199099
+  },
+  "xctestrun": {
+    "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/NotebookKit-Package_NotebookKit-Package_iphonesimulator27.0-undefined_arch.xctestrun",
+    "bytes": 46136,
+    "sha256": "7d7c6ca5ab3cc2f828cff2073d74de05dcbfee5b4d5706b22ac93961c21c2b07",
+    "device": 16777232,
+    "inode": 149891518,
+    "mode": "0o644",
+    "uid": 501,
+    "gid": 20,
+    "nlink": 1,
+    "mtimeNS": 1797047291623586363
+  },
+  "probes": [
+    {
+      "label": "testBinaryArchitectures",
+      "argv": [
+        "xcrun",
+        "lipo",
+        "-archs",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests"
+      ],
+      "returncode": 0,
+      "stdoutSHA256": "9cb483fd3739db2602d4c5bf672f4af954dc6dad82b36e8642b034af58f11c11",
+      "stdoutBytes": 13,
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/testBinaryArchitectures.stdout",
+      "stderr": "",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "x86_64 arm64\n"
+    },
+    {
+      "label": "objectArchitectures",
+      "argv": [
+        "xcrun",
+        "lipo",
+        "-archs",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o"
+      ],
+      "returncode": 0,
+      "stdoutSHA256": "9cb483fd3739db2602d4c5bf672f4af954dc6dad82b36e8642b034af58f11c11",
+      "stdoutBytes": 13,
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/objectArchitectures.stdout",
+      "stderr": "",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "x86_64 arm64\n"
+    },
+    {
+      "label": "objectMachOHeader",
+      "argv": [
+        "xcrun",
+        "otool",
+        "-hv",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o"
+      ],
+      "returncode": 0,
+      "stdoutSHA256": "c7de08a8ec206a665b4022546eb32d20faccaa71448847e5a4c333768bb4dc29",
+      "stdoutBytes": 625,
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/objectMachOHeader.stdout",
+      "stderr": "",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o (architecture x86_64):\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64   X86_64        ALL  0x00      OBJECT   130       8304 SUBSECTIONS_VIA_SYMBOLS\n/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o (architecture arm64):\nMach header\n      magic  cputype cpusubtype  caps    filetype ncmds sizeofcmds      flags\nMH_MAGIC_64    ARM64        ALL  0x00      OBJECT   130       8144 SUBSECTIONS_VIA_SYMBOLS\n"
+    },
+    {
+      "label": "testBinaryDynamicLoads",
+      "argv": [
+        "xcrun",
+        "otool",
+        "-L",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests"
+      ],
+      "returncode": 0,
+      "stdoutSHA256": "be78e0166038a9c44c49c60684967c717e102289ef125290370976991f5d30c2",
+      "stdoutBytes": 15745,
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/testBinaryDynamicLoads.stdout",
+      "stderr": "",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests (architecture x86_64):\n\t@rpath/XCTest.framework/XCTest (compatibility version 0.0.0, current version 25228.0.0)\n\t@rpath/libXCTestSwiftSupport.dylib (compatibility version 1.0.0, current version 25228.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.0.69)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/System/Library/Frameworks/AVFoundation.framework/AVFoundation (compatibility version 1.0.0, current version 2.0.0)\n\t/System/Library/Frameworks/AVKit.framework/AVKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/ActivityKit.framework/ActivityKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AppIntents.framework/AppIntents (compatibility version 0.0.0, current version 301.0.51)\n\t/System/Library/Frameworks/BackgroundTasks.framework/BackgroundTasks (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Contacts.framework/Contacts (compatibility version 0.0.0, current version 3844.100.1)\n\t/System/Library/Frameworks/ContactsUI.framework/ContactsUI (compatibility version 1.0.0, current version 1461.100.1)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.0.69)\n\t/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (compatibility version 64.0.0, current version 2050.0.0)\n\t/System/Library/Frameworks/CoreLocation.framework/CoreLocation (compatibility version 1.0.0, current version 3185.0.6)\n\t/System/Library/Frameworks/CoreSpotlight.framework/CoreSpotlight (compatibility version 1.0.0, current version 2459.105.0)\n\t/System/Library/Frameworks/CoreText.framework/CoreText (compatibility version 1.0.0, current version 904.0.0)\n\t/System/Library/Frameworks/CoreTransferable.framework/CoreTransferable (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/GameController.framework/GameController (compatibility version 1.0.0, current version 14.0.24)\n\t/System/Library/Frameworks/ImageIO.framework/ImageIO (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MapKit.framework/MapKit (compatibility version 1.0.0, current version 14.0.0)\n\t/System/Library/Frameworks/PDFKit.framework/PDFKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/PaperKit.framework/PaperKit (compatibility version 1.0.0, current version 379.0.0)\n\t/System/Library/Frameworks/PencilKit.framework/PencilKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/PhotosUI.framework/PhotosUI (compatibility version 1.0.0, current version 912.0.234)\n\t/System/Library/Frameworks/QuartzCore.framework/QuartzCore (compatibility version 1.2.0, current version 1223.0.18)\n\t/System/Library/Frameworks/QuickLook.framework/QuickLook (compatibility version 1.0.0, current version 1034.0.0)\n\t/System/Library/Frameworks/QuickLookThumbnailing.framework/QuickLookThumbnailing (compatibility version 1.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Security.framework/Security (compatibility version 1.0.0, current version 62460.2.2)\n\t/System/Library/Frameworks/StoreKit.framework/StoreKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 8.0.84)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.0.84)\n\t/System/Library/Frameworks/UserNotifications.framework/UserNotifications (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Vision.framework/Vision (compatibility version 1.0.0, current version 10.0.45)\n\t/System/Library/Frameworks/VisionKit.framework/VisionKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/WidgetKit.framework/WidgetKit (compatibility version 1.0.0, current version 749.0.2)\n\t/System/Library/Frameworks/_LocationEssentials.framework/_LocationEssentials (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/_MapKit_SwiftUI.framework/_MapKit_SwiftUI (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/_QuickLook_SwiftUI.framework/_QuickLook_SwiftUI (compatibility version 1.0.0, current version 1034.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.27.0)\n\t/usr/lib/libcompression.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2450.77.1)\n\t/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 82.0.0, weak)\n\t/usr/lib/swift/libswiftCompression.dylib (compatibility version 1.0.0, current version 18.0.0, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.102.0, weak)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0, weak)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 428.0.10)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.0.2)\n\t/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 382.5.3, weak)\n\t/usr/lib/swift/libswiftMetalKit.dylib (compatibility version 1.0.0, current version 1.3.0, weak)\n\t/usr/lib/swift/libswiftModelIO.dylib (compatibility version 1.0.0, current version 2.0.0, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0)\n\t/usr/lib/swift/libswiftObservation.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.0.1)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswift_DarwinFoundation1.dylib (compatibility version 1.0.0, current version 428.0.10)\n\t/usr/lib/swift/libswift_StringProcessing.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.0.0)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n\t@rpath/Testing.framework/Testing (compatibility version 1.0.0, current version 1.0.0)\n/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests (architecture arm64):\n\t@rpath/XCTest.framework/XCTest (compatibility version 0.0.0, current version 25228.0.0)\n\t@rpath/libXCTestSwiftSupport.dylib (compatibility version 1.0.0, current version 25228.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.0.69)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/System/Library/Frameworks/AVFoundation.framework/AVFoundation (compatibility version 1.0.0, current version 2.0.0)\n\t/System/Library/Frameworks/AVKit.framework/AVKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/ActivityKit.framework/ActivityKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AppIntents.framework/AppIntents (compatibility version 0.0.0, current version 301.0.51)\n\t/System/Library/Frameworks/BackgroundTasks.framework/BackgroundTasks (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Contacts.framework/Contacts (compatibility version 0.0.0, current version 3844.100.1)\n\t/System/Library/Frameworks/ContactsUI.framework/ContactsUI (compatibility version 1.0.0, current version 1461.100.1)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.0.69)\n\t/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (compatibility version 64.0.0, current version 2050.0.0)\n\t/System/Library/Frameworks/CoreLocation.framework/CoreLocation (compatibility version 1.0.0, current version 3185.0.6)\n\t/System/Library/Frameworks/CoreSpotlight.framework/CoreSpotlight (compatibility version 1.0.0, current version 2459.105.0)\n\t/System/Library/Frameworks/CoreText.framework/CoreText (compatibility version 1.0.0, current version 904.0.0)\n\t/System/Library/Frameworks/CoreTransferable.framework/CoreTransferable (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/GameController.framework/GameController (compatibility version 1.0.0, current version 14.0.24)\n\t/System/Library/Frameworks/ImageIO.framework/ImageIO (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MapKit.framework/MapKit (compatibility version 1.0.0, current version 14.0.0)\n\t/System/Library/Frameworks/PDFKit.framework/PDFKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/PaperKit.framework/PaperKit (compatibility version 1.0.0, current version 379.0.0)\n\t/System/Library/Frameworks/PencilKit.framework/PencilKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/PhotosUI.framework/PhotosUI (compatibility version 1.0.0, current version 912.0.234)\n\t/System/Library/Frameworks/QuartzCore.framework/QuartzCore (compatibility version 1.2.0, current version 1223.0.18)\n\t/System/Library/Frameworks/QuickLook.framework/QuickLook (compatibility version 1.0.0, current version 1034.0.0)\n\t/System/Library/Frameworks/QuickLookThumbnailing.framework/QuickLookThumbnailing (compatibility version 1.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Security.framework/Security (compatibility version 1.0.0, current version 62460.2.2)\n\t/System/Library/Frameworks/StoreKit.framework/StoreKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 8.0.84)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.0.84)\n\t/System/Library/Frameworks/UserNotifications.framework/UserNotifications (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Vision.framework/Vision (compatibility version 1.0.0, current version 10.0.45)\n\t/System/Library/Frameworks/VisionKit.framework/VisionKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/WidgetKit.framework/WidgetKit (compatibility version 1.0.0, current version 749.0.2)\n\t/System/Library/Frameworks/_LocationEssentials.framework/_LocationEssentials (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/_MapKit_SwiftUI.framework/_MapKit_SwiftUI (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/_QuickLook_SwiftUI.framework/_QuickLook_SwiftUI (compatibility version 1.0.0, current version 1034.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.27.0)\n\t/usr/lib/libcompression.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2450.77.1)\n\t/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 82.0.0, weak)\n\t/usr/lib/swift/libswiftCompression.dylib (compatibility version 1.0.0, current version 18.0.0, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.102.0, weak)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0, weak)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 428.0.10)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.0.2)\n\t/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 382.5.3, weak)\n\t/usr/lib/swift/libswiftMetalKit.dylib (compatibility version 1.0.0, current version 1.3.0, weak)\n\t/usr/lib/swift/libswiftModelIO.dylib (compatibility version 1.0.0, current version 2.0.0, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0)\n\t/usr/lib/swift/libswiftObservation.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.0.1)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswift_DarwinFoundation1.dylib (compatibility version 1.0.0, current version 428.0.10)\n\t/usr/lib/swift/libswift_StringProcessing.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.0.0)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n\t@rpath/Testing.framework/Testing (compatibility version 1.0.0, current version 1.0.0)\n"
+    },
+    {
+      "label": "testBinaryDefinedSymbols",
+      "argv": [
+        "xcrun",
+        "nm",
+        "-arch",
+        "arm64",
+        "-gU",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests"
+      ],
+      "returncode": 0,
+      "stdoutSHA256": "350d19b6e18eb825a8ccdcc6b8af26992aee0d495cefa46300cb948c9d83eac2",
+      "stdoutBytes": 4425835,
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/testBinaryDefinedSymbols.stdout",
+      "stderr": "",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "productionNotebookKitDefinedSymbolCount": 15741,
+      "productionExamples": [
+        "0000000001320bc4 T _$s11NotebookKit0A10ShortcutIDO4nameSSvg",
+        "0000000001de4944 S _$s11NotebookKit0A10ShortcutIDO4nameSSvpMV",
+        "0000000001320db0 T _$s11NotebookKit0A10ShortcutIDO8allCasesSayACGvgZ",
+        "0000000001de4944 S _$s11NotebookKit0A10ShortcutIDO8allCasesSayACGvpZMV",
+        "0000000001320c84 T _$s11NotebookKit0A10ShortcutIDO8rawValueACSgSS_tcfC",
+        "0000000001320df8 T _$s11NotebookKit0A10ShortcutIDO8rawValueSSvg",
+        "0000000001de4944 S _$s11NotebookKit0A10ShortcutIDO8rawValueSSvpMV",
+        "000000000132d520 T _$s11NotebookKit0A10ShortcutIDOMa"
+      ],
+      "callbackExamples": [
+        "000000000200d6e8 S _OBJC_CLASS_$__TtC16NotebookKitTests25NotesSyncLiveControlTests",
+        "00000000020198e8 D _OBJC_METACLASS_$__TtC16NotebookKitTests25NotesSyncLiveControlTests"
+      ]
+    }
+  ],
+  "linkFileLists": [
+    {
+      "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/arm64/NotebookKitTests.LinkFileList",
+      "bytes": 20920,
+      "sha256": "388106171f0d954380465b64d7a98465881aa25827cc190e8266fdc1eb93734b",
+      "device": 16777232,
+      "inode": 149870156,
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "nlink": 1,
+      "mtimeNS": 1797047072672366131,
+      "count": 112,
+      "notebookKitEntries": [
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o"
+      ],
+      "source": "Current original LinkFileList, parsed as shell words without execution"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKitTests-p.build/Objects-normal/x86_64/NotebookKitTests.LinkFileList",
+      "bytes": 21023,
+      "sha256": "1dbf92c14bb3d132fda006263adf5bd19fd64644c6d41abdec39c1d78fb14e74",
+      "device": 16777232,
+      "inode": 149870150,
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "nlink": 1,
+      "mtimeNS": 1797047072670873968,
+      "count": 112,
+      "notebookKitEntries": [
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o"
+      ],
+      "source": "Current original LinkFileList, parsed as shell words without execution"
+    }
+  ],
+  "sourceBefore": {
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "matched": 710
+  },
+  "sourceAfter": {
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "matched": 710
+  },
+  "pins": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "trackedClean": true
+    },
+    {
+      "identity": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "trackedClean": true
+    },
+    {
+      "identity": "swiftmath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "trackedClean": true
+    },
+    {
+      "identity": "swiftsoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "trackedClean": true
+    }
+  ],
+  "priorFailedResultSHA256": "b0f5583fa9ea222c6c359a533f1dabc892969efa719245eedeaea5d82df2eb1b",
+  "priorBuildResultSHA256": "ea272be89aee89fea2183df315bf14a4bc27adedb74690ce0dfc6c45239432c4",
+  "priorPhysicalClosureSHA256": "07b464b96245bf3af418aa284b1f564183e8bb78941b526e62830c33b0c987ca",
+  "originalRecipeSHA256": "2f90ddcd754e407ce5673a41986e74beaef97431c513333dcd805c276deab851",
+  "oldProofReused": false
+}
