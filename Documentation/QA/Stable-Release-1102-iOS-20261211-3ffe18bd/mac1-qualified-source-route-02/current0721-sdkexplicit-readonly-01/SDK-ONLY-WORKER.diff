@@ -1,0 +1,156 @@
+--- original3e45/inventory_current0721_readonly.py
++++ sdkexplicit/inventory_current0721_readonly.py
+@@ -1,10 +1,11 @@
+ #!/usr/bin/env python3
+-"""Read-only current0721 inventory, derived from reviewed fb8 finite metadata helpers; no retirement."""
++"""Exact current0721 SDKExplicit read, narrowed from original3e45; no eligibility or retirement."""
+ import datetime as dt
+ import fcntl,hashlib,json,os,re,resource,signal,socket,stat,subprocess,sys,time
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+ ROOT=Path('/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750')
++CANDIDATE=ROOT/"SDKExplicitPrecompiledModules"
+ BASE=Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03')
+ SOURCE="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ OWN_NEW=16*1024*1024
+@@ -108,10 +109,10 @@
+     return {"exit": rc, "matchingProducers": rows}
+ 
+ def no_handles():
+-    # The original recorded +D scope is this one owned ef97 tree, never a foreign tree.
+-    rc, out, err = run(["/usr/sbin/lsof", "-n", "-P", "+D", str(ROOT)], 4)
++    # The same original no-holder predicate, narrowed to the one exact owned SDK cache.
++    rc, out, err = run(["/usr/sbin/lsof", "-n", "-P", "+D", str(CANDIDATE)], 4)
+     assert rc == 1 and out == "" and err == "", "Live/unavailable owned-tree handles"
+-    return {"argv": ["/usr/sbin/lsof", "-n", "-P", "+D", str(ROOT)],
++    return {"argv": ["/usr/sbin/lsof", "-n", "-P", "+D", str(CANDIDATE)],
+             "exit": rc, "stdout": out, "stderr": err}
+ 
+ def source_check(source_root, manifest, selected_inodes):
+@@ -255,8 +256,8 @@
+             "allocatedDirectoryBytes":sum(x["allocatedBytes"] for x in dirs),
+             "directories":dirs,"files":files}
+ 
+-def product_metadata(manifest):
+-    base=Path(manifest["path"]);assert base==ROOT/"Build/Products"
++def product_metadata(manifest, base_path):
++    base=Path(base_path);assert str(base) in P["productRoots"]
+     entries=manifest["entries"]
+     assert len(entries)==260
+     actual={str(p.relative_to(base)) for p in base.rglob("*")}
+@@ -272,6 +273,39 @@
+     return rows
+ 
+ 
++def protected_metadata():
++    """Metadata stability of the already retained native evidence; no cache sibling scan."""
++    root=Path(P["nativeEvidenceRoot"])
++    assert root==BASE/"evidence/callback-native-mac1-02"
++    rows=[];base=metadata(root)
++    assert base["type"]=="directory" and (base["uid"],base["gid"])==(501,20)
++    for dr,ds,fs in os.walk(root,followlinks=False):
++        require_time(3)
++        m=metadata(dr);assert m["type"]=="directory" and (m["uid"],m["gid"],m["device"])==(501,20,base["device"])
++        rows.append(m)
++        for n in ds:
++            m=metadata(Path(dr)/n);assert m["type"]=="directory" and (m["uid"],m["gid"],m["device"])==(501,20,base["device"])
++        for n in fs:
++            require_time(3)
++            m=metadata(Path(dr)/n);assert m["type"]=="file" and (m["uid"],m["gid"],m["device"])==(501,20,base["device"])
++            rows.append(m)
++        assert len(rows)<=4096
++    rows.sort(key=lambda x:x["path"])
++    assert len(rows)==167,"Actual retained native evidence membership changed"
++    xc=metadata(root/"result.xcresult");assert xc["type"]=="directory"
++    top=[]
++    for value in P["protectedTopRoots"]:
++        p=Path(value)
++        assert p in (ROOT/"Build/ProfileData",ROOT/"Logs",BASE/"evidence/native35db-device-retirement-03/retained-device-logs")
++        if os.path.lexists(p):
++            m=metadata(p);assert m["type"]=="directory" and (m["uid"],m["gid"])==(501,20)
++            top.append(m)
++        else:
++            assert p!=BASE/"evidence/native35db-device-retirement-03/retained-device-logs"
++            top.append({"path":str(p),"present":False})
++    return {"nativeEvidence":rows,"nativeEvidenceEntries":167,"xcresult":xc,"topRootMetadata":top}
++
++
+ try:
+     assert len(sys.argv)==5
+     inputs_path,plan_path,admission_path=map(Path,sys.argv[1:4])
+@@ -282,6 +316,7 @@
+     assert P["schema"]=="NotebookCurrent0721ReadOnlyInventoryPlan.v1"
+     assert P["helperSHA256"]==sha_file(__file__) and P["inputsSHA256"]==sha_file(inputs_path)
+     assert json.loads(inputs_path.read_bytes())==P["inventoryScope"]
++    assert P["inventoryScope"]["objectRoots"]==[] and P["inventoryScope"]["typedCacheRoots"]==[str(CANDIDATE)]
+     assert A["rootConversation"]=="conv-3ffe18bd91cf4ed6903e9176b701739a"
+     assert A["authorizedByRoot"] is True and A["authorizeReadOnlyQualification"] is True
+     assert A["authorizeRetirement"] is False and A["authorizeArchive"] is False
+@@ -306,7 +341,7 @@
+     assert r["availableRAMBytes"]>=A["osRAMReserveBytes"]+A["peerRAMBytes"]+OWN_RSS
+     result["producerCensusBefore"]=producer_census()
+     evidence=Path(P["evidenceRoot"])
+-    assert evidence==BASE/"evidence/current0721-readonly-inventory-01" and not os.path.lexists(evidence)
++    assert evidence==BASE/"evidence/current0721-sdkexplicit-readonly-01" and not os.path.lexists(evidence)
+     par=metadata(evidence.parent);assert par["type"]=="directory" and (par["uid"],par["gid"])==(501,20)
+     evidence.mkdir(mode=0o700);evidence_owned=True
+     result.update(startedUTC=now().isoformat(),planSHA256=A["planSHA256"],admissionSHA256=sys.argv[4])
+@@ -330,12 +365,32 @@
+     assert receipts["qualifierResult"]["outcome"]=="PASS" and receipts["qualifierResult"]["compilerRanThisPhase"] is False
+     assert receipts["qualifierPhysical"]["physicalClosureConfirmed"] is True
+     assert receipts["qualifierPhysical"]["resultSHA256"]==P["immutableReceipts"]["qualifierResult"]["sha256"]
++    native=receipts["nativeResult"];nf=receipts["nativePhysical"]
++    assert native["outcome"]=="PASS" and native["runtimeExecuted"] is True
++    assert native["sourceMismatchesAfter"]==[] and native["appProductMismatchesAfter"]==[]
++    ts=native["testSummary"]
++    assert (ts["totalTestCount"],ts["passedTests"],ts["failedTests"],ts["skippedTests"],ts["expectedFailures"])==(2,2,0,0,0)
++    assert nf["physicalClosureConfirmed"] is True and nf["resultSHA256"]==P["immutableReceipts"]["nativeResult"]["sha256"]
++    assert nf["managedLease"]["sha256"]==P["finishedLease"]["sha256"]
++    prior=receipts["lastCapacityResult"];pf=receipts["lastCapacityPhysical"]
++    assert prior["outcome"]=="EXACT_COMPLETED_DEVICE_RETIRED" and prior["retirementCompleted"] is True
++    assert prior["protectedRetentionVerified"] is True and prior["sourceFilesExact"]==710 and prior["nativeEvidenceEntriesRetained"]==167
++    assert prior["finishedLeaseSHA256"]==P["finishedLease"]["sha256"]
++    assert pf["physicalClosureConfirmed"] is True and pf["withinOriginalWholeDeadline"] is True
++    assert pf["resultSHA256"]==P["immutableReceipts"]["lastCapacityResult"]["sha256"]
+     source_manifest=receipts["sourceManifest"]
+     assert len(source_manifest["files"])==710 and source_manifest["sourceSHA"]==SOURCE
+     assert sha_file(P["buildLog"]["path"])==P["buildLog"]["sha256"]
++    historical=P["historicalCandidate"]["root"]
++    current_root=metadata(CANDIDATE)
++    assert all(current_root[k]==historical[k] for k in ("path","type","device","inode","uid","gid","mode"))
++    result["candidateRootIdentity"]=current_root
++    result["historicalCandidateReference"]=P["historicalCandidate"]
+     result["openHandlesBefore"]=no_handles()
+-    product_rows=product_metadata(receipts["products"])
+-    protected_identities={(x["device"],x["inode"]) for x in product_rows if x["type"]=="file"}
++    assert P["productRoots"]==[str(ROOT/"Build/Products"),str(BASE/"evidence/callback-qualification-mac1-02/preserved-products")]
++    product_rows=[product_metadata(receipts["products"],base) for base in P["productRoots"]]
++    protected_identities={(x["device"],x["inode"]) for rows in product_rows for x in rows if x["type"]=="file"}
++    protected_other=protected_metadata()
+     protected_before=[]
+     for item in P["protectedExactFiles"]:
+         raw,row=read_exact_file(item);protected_before.append(row)
+@@ -353,12 +408,14 @@
+                 assert ident not in seen and ident not in protected_identities
+                 seen.add(ident)
+         snapshots.append(snap)
++        assert len((json.dumps(snap,sort_keys=True,separators=(",",":"))+"\n").encode())<=1024*1024,"Single bounded candidate manifest"
+         proof=write_json("CANDIDATE-%02d.json"%index,snap)
+         result["candidates"].append({k:v for k,v in snap.items() if k not in ("files","directories")}|{"manifest":proof})
+     for snap in snapshots:
+         again=inventory_root(snap["path"],snap["objectOnly"])
+         assert again==snap,"Current metadata changed during read"
+-    assert product_metadata(receipts["products"])==product_rows
++    assert [product_metadata(receipts["products"],base) for base in P["productRoots"]]==product_rows
++    assert protected_metadata()==protected_other
+     for item,before in zip(P["protectedExactFiles"],protected_before):
+         assert read_exact_file(item)[1]==before
+     assert read_exact_file(P["toolSource"])[0]==tool_raw and read_exact_file(P["descriptor"])[0]==descriptor_raw
+@@ -373,6 +430,7 @@
+                   allocatedBytesNotReclaim=sum(x.get("candidateAllocatedBytesNotReclaim",0) for x in snapshots),
+                   currentMetadataStable=True,finishedLeaseUnchanged=True,
+                   protectedProductsMetadataStable=True,protectedProductsContentRehashed=False,
++                  preservedProductsMetadataStable=True,native167MetadataStable=True,protectedTopRootMetadataStable=True,
+                   protectedExactFilesStable=True,source710Exact=True,fourPinsUnchanged=True,
+                   toolSourceRetrievedNotExecuted=True,xctestrunRetrievedNotExecuted=True)
+ except BaseException as ex:
