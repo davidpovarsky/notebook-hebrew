@@ -1,0 +1,68 @@
+--- DIRECT-DISPATCH.js
++++ 7464.DIRECT-DISPATCH.js
+@@ -29,23 +29,25 @@
+  const fraction=(m[2]||"").padEnd(6,"0");
+  return seconds+(fraction==="000000"?"":"."+fraction)+"+00:00";
+ }
+-function bindDirectFRichNote(files,freshAdmission) {
++function bindDirectCorrectiveCreateFolder(files,freshAdmission) {
+  const fixed={
+-  "create_f_rich_entry.py": "9e94f50a51850fc77463148de9e58508d289b0275e14a5977e25ed104f778290",
+-  "CREATE-F-RICH-PHYSICAL.template.py": "dceb528290e3a9ce4ccea2461b6dc7297a049486bc563e06790c071efb8029d9",
+-  "FOLDER-CREATION-PROVIDER.raw.json": "2d77a2a1f8476fe3919aac440a48226cd1aabdf6c17a26cbe3ea4df6ab4095ab",
++  "create_folder_corrective_entry.py": "f66b4f2e2e2507f571796a99f2b5122af8a48b997791d70a5df6c53ac142f6de",
++  "CREATE-FOLDER-CORRECTIVE-PHYSICAL.template.py": "73e6379acdd978f264fe2c880356f58fd42e52779c419be108b18966f6199526",
++  "synthetic_notes_reconciled.py": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+   "CORRECTION-PLAN.prepared.json": "31147d0f7eb82f70268a1b402e61411487f6e83b6a685cb75655fdd54bd328f8",
+-  "DIRECT-SUPERVISOR.template.py": "0e85fc581f4754f76407df0dcda32c81fdb5f0487844f97a6cb9ed44b2eec06b",
+-  "PLAN.f-rich-create-note.json": "aa9b364ee93d69fbeac3ea107e3a6d1e7ad9c2ead331a8933ca228d158795d12"
++  "CORRECTION-PLAN.transport.json": "0bada4d9b47b01bbd1f65e714a3261170c32996665520f80e3c1ffad183dc781",
++  "CONTROL-DERIVATIONS.json": "f75247249b5ccd16bf7f6ab6b2306eec19cce8ed7648a1b869b78b0dbdfdf04e",
++  "DIRECT-SUPERVISOR.template.py": "ac8e920f91c739a9b5bb54c3bbd7aa15f041eb67670c53002ebc8041777def9d",
++  "PLAN.create-folder-corrective.json": "1151642e2eed6ecfdc4d6ee7b437af3e862b51ba1c46563611fdf59e94f75e98"
+ };
+  for(const [name,want] of Object.entries(fixed))if(hash256(files[name])!==want)throw Error("Reviewed corrective source mismatch "+name);
+- const plan=JSON.parse(files["PLAN.f-rich-create-note.json"]);
++ const plan=JSON.parse(files["PLAN.create-folder-corrective.json"]);
+  if(plan.runtimeAdmission!==false||plan.runtimeAuthority!==null)throw Error("Source-only plan required");
+  freshAdmission=JSON.parse(JSON.stringify(freshAdmission));
+- if(freshAdmission.rootAllocationConfirmed!==true||freshAdmission.owner!==plan.owner||freshAdmission.mode!=="create-note"||freshAdmission.fixtureID!=="F-RICH"||freshAdmission.automaticRetry!==false||freshAdmission.automaticSuccessor!==false)throw Error("Fresh separate one-F-RICH-note authority required");
+- if(freshAdmission.phase!=="rich-notes-create-note-f-rich"||freshAdmission.transportPhase!=="create-note-f-rich-direct-execution-01"||freshAdmission.directProvider!==true||freshAdmission.GCPWrites!==false)throw Error("Direct F-RICH-note-only scope");
++ if(freshAdmission.rootAllocationConfirmed!==true||freshAdmission.owner!==plan.owner||freshAdmission.mode!=="create-folder"||freshAdmission.automaticRetry!==false||freshAdmission.automaticSuccessor!==false)throw Error("Fresh separate one-corrective-folder authority required");
++ if(freshAdmission.phase!=="rich-notes-create-folder-corrective-02"||freshAdmission.transportPhase!=="create-folder-corrective-execution-02"||freshAdmission.directProvider!==true||freshAdmission.GCPWrites!==false)throw Error("Direct corrective-folder-only scope");
+  if(freshAdmission.nativePermissionCallAttemptsMax!==1||freshAdmission.nativeCallsMax!==3||freshAdmission.notesWritesMax!==1)throw Error("Original one-write/three-call bound");
+- if(freshAdmission.canonicalJournal!==plan.canonicalJournal||freshAdmission.explicitAccountID!==plan.explicitAccountID||freshAdmission.accountResultSHA256!==plan.accountReceipts.result.sha256||freshAdmission.reconciliationResultSHA256!==plan.reconciliationReceipts.result.sha256||freshAdmission.folderID!==plan.folderID||freshAdmission.folderCreationResultSHA256!==plan.folderCreationReceipts.result.sha256)throw Error("Exact journal/account/actual absence");
++ if(freshAdmission.canonicalJournal!==plan.canonicalJournal||freshAdmission.explicitAccountID!==plan.explicitAccountID||freshAdmission.accountResultSHA256!==plan.accountReceipts.result.sha256||freshAdmission.reconciliationResultSHA256!==plan.reconciliationReceipts.result.sha256)throw Error("Exact journal/account/actual absence");
+  if(JSON.stringify(canonical(freshAdmission.expectedTarget))!==JSON.stringify(canonical(plan.expectedTarget)))throw Error("Exact existing target identity required");
+  if(freshAdmission.planCanonicalSHA256!==hash256(JSON.stringify(canonical(plan)))||JSON.stringify(canonical(freshAdmission.callerContract))!==JSON.stringify(canonical(plan.callerContract)))throw Error("Exact plan/caller contract");
+  for(const key of ["rootAdmissionReference","sourceReviewReference","peerJoinReference"])if(typeof freshAdmission[key]!=="string"||!freshAdmission[key].trim())throw Error("Missing current "+key);
+@@ -57,16 +59,16 @@
+  if(correction.runtimeAdmission!==false||correction.rootAuthority!==null||Object.values(correction.operation).some(v=>v!==null))throw Error("Immutable prepared correction plan");
+  if(correction.producerSHA256!==plan.correctiveProducerSHA256||correction.canonicalJournal!==plan.canonicalJournal||correction.explicitAccountID!==plan.explicitAccountID||correction.attemptKey!==plan.correctiveAttemptKey||correction.reconciliationKey!==plan.reconciliationLinkName)throw Error("Corrective plan scope");
+  correction.runtimeAdmission=true;correction.rootAuthority=freshAdmission.rootAdmissionReference;
+- correction.operation={mode:"create-note",fixture:"F-RICH",asset:null,deadlineUTC:pythonActiveDeadline(freshAdmission.absoluteDeadlineUTC)};
++ correction.operation={mode:"create-folder",fixture:null,asset:null,deadlineUTC:pythonActiveDeadline(freshAdmission.absoluteDeadlineUTC)};
+  const correctionRaw=JSON.stringify(correction,null,2)+"\n",correctionSHA=hash256(correctionRaw);
+  if(freshAdmission.correctionPlanSHA256!==null&&freshAdmission.correctionPlanSHA256!==correctionSHA)throw Error("Actual correction plan SHA differs");
+  freshAdmission.correctionPlanSHA256=correctionSHA;
+  const payload={};
+  for(const name of plan.transportPayloads)payload[name]={bytes:utf8Bytes(files[name]).length,base64:utf8Base64(files[name])};
+  const replacements={
+-  "PLAN=ROOT_FILL_F_RICH_PLAN":"PLAN=json.loads("+JSON.stringify(JSON.stringify(plan))+")",
+-  "AD=ROOT_FILL_F_RICH_ADMISSION":"AD=json.loads("+JSON.stringify(JSON.stringify(freshAdmission))+")",
+-  "PAYLOAD=ROOT_FILL_F_RICH_CONTROL_PAYLOADS":"PAYLOAD=json.loads("+JSON.stringify(JSON.stringify(payload))+")"
++  "PLAN=ROOT_FILL_CREATE_FOLDER_CORRECTIVE_PLAN":"PLAN=json.loads("+JSON.stringify(JSON.stringify(plan))+")",
++  "AD=ROOT_FILL_CREATE_FOLDER_CORRECTIVE_ADMISSION":"AD=json.loads("+JSON.stringify(JSON.stringify(freshAdmission))+")",
++  "PAYLOAD=ROOT_FILL_CORRECTIVE_CONTROL_PAYLOADS":"PAYLOAD=json.loads("+JSON.stringify(JSON.stringify(payload))+")"
+  };
+  let source=files["DIRECT-SUPERVISOR.template.py"];
+  for(const [from,to] of Object.entries(replacements)){
+@@ -76,7 +78,7 @@
+  const bytes=utf8Bytes(source).length;
+  if(source.split("\n").some(line=>/^(PLAN|AD|PAYLOAD)=ROOT_FILL_/.test(line))||bytes>=131072)throw Error("Unbound or oversized source");
+  const digest=hash256(source),encoded=utf8Base64(source);
+- const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook F-RICH note direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
++ const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook corrective create-folder direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
+  const command="sudo -n /usr/bin/python3 -c '"+bootstrap.replaceAll("'","'\"'\"'")+"'";
+  if(utf8Bytes(command).length>=250000)throw Error("Original bounded direct command");
+  return {command,executionSource:source,executionSHA256:digest,executionBytes:bytes,bootstrap,filesSHA256:fixed,admission:freshAdmission,correctionPlanRaw:correctionRaw,correctionPlanSHA256:correctionSHA,provider:{host_id:plan.hostID,link_id:plan.linkID,background:true,timeout:120},GCPFilesystemWrites:false,automaticRetry:false,automaticSuccessor:false};
