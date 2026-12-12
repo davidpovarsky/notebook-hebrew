@@ -10,4 +10,4 @@ The HTTP worker/JWT construction, one GET endpoint, complete-body/30-second requ
 
 The fresh run namespace is `/Users/m1/builds/notebook-sync-quality-d2f85ca0/asc-xcode-cloud-ciproduct-read-02`. The logical ASC phase remains01 for compatibility with the byte-exact physical controller; the plan/admission additionally bind `transportAttempt=preentry-closure-02`. All runtime fields remain unset. This packet is not a grant or an automatic retry of4cfa.
 
-Static JavaScript source/diff/hash/binder checks only: 8 supervisor helpers stay byte-exact; the changed helpers are used, allocated, md. Expired static serialization is 44487B source, 59600B root argument and 59670B shell argument. Python, host and HTTP execution were not run.
+Static JavaScript source/diff/hash/binder checks only: 8 supervisor helpers stay byte-exact; the changed helpers are used, allocated, md. Expired static serialization is 44511B source, 59632B root argument and 59702B shell argument. Python, host and HTTP execution were not run.

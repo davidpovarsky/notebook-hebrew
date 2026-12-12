@@ -1,0 +1,11 @@
+--- 488a/DIRECT-SUPERVISOR.template.py
++++ DIRECT-SUPERVISOR.template.py
+@@ -150,7 +150,7 @@
+   assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==PLAN["controls"][name]
+   decoded[name]=b
+  assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"]) and active-time.time()>32
+- for p in (R,Q,N):p.mkdir(mode=0o700);os.chown(p,501,20)
++ for stage_dir in (R,Q,N):stage_dir.mkdir(mode=0o700);os.chown(stage_dir,501,20)
+  for name,b in decoded.items():save(name,b);os.chmod(Q/name,0o644)
+  adsha=save("ADMISSION.actual.json",(json.dumps(ad,ensure_ascii=False,indent=2)+"\n").encode())
+  save("PLAN.actual.json",(json.dumps(PLAN,ensure_ascii=False,indent=2)+"\n").encode())
