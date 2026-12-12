@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "status": "SOURCE_IMPLEMENTED_NATIVE_NOT_RUN",
+  "notebookBase": "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a",
+  "branch": "fix/notebook-hanlin-lifetime-intake-20261212-5d1c1ec6",
+  "producer": {
+    "integratedBase": "19cda64d0af61271c1feea76de2bcfae132edbd1",
+    "requiredSource": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+    "lifetimePath": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+    "lifetimeSHA256": "27acd50788d9c8e75f770ebe5f3b27643a1a3f1d67a0bdefbd6e274db2b2d798",
+    "immutableGitSourceVerified": true,
+    "nativeAcceptance": "NOT_RUN",
+    "repin": false
+  },
+  "kit": {
+    "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "path": "Sources/TorahInspectorUI/TorahInspectorAICapability.swift",
+    "sha256": "21c26c035b2c9fc10c95a6251f2b375f31c0ec4e10bb6790f5034d57f09754ff",
+    "retirementOrder": [
+      "active=false",
+      "clear source and callback references",
+      "invoke onContextRetired"
+    ],
+    "unchanged": true
+  },
+  "nativeBinding": {
+    "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift",
+    "blob": "7ec48e00af43a74c64d7b712419de30eeb8f6d99",
+    "sha256": "99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c",
+    "unchanged": true
+  },
+  "sourceCheck": {
+    "status": "SOURCE_FORMAT_AND_SCOPE_VERIFIED_NO_COMPILER_OR_TEST",
+    "base": "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a",
+    "atUTC": "2026-12-12T04:14:54.762702+00:00",
+    "sourceRows": [
+      {
+        "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+        "sha256": "6ffff9df49a2103ac4fcac0f2ddf18dd1db12f562b027a63423afdb63707bd0d",
+        "bytes": 12463
+      },
+      {
+        "path": "Packages/NotebookHanlinIntegration/Package.swift",
+        "sha256": "6bb1bce70cfb97a088f9947f864021640003696efd3c3ba95201cd889c30f9b3",
+        "bytes": 4413
+      },
+      {
+        "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+        "sha256": "dceaf022bebe8a11ba5ebc6d8a3c300c34a12fc664a94d2ef7315a6ee4ac50e0",
+        "bytes": 21228
+      },
+      {
+        "path": "Packages/NotebookHanlinIntegration/README.md",
+        "sha256": "3b2a15c321bd022abba05f8ccb79b615a9b31bcbcc491b28be76127912a6ae2e",
+        "bytes": 12191
+      },
+      {
+        "path": "Documentation/Validation/Notebook-Hanlin-Displayed-Lifetime-20261212/README.md",
+        "sha256": "b2b2827acbeb54f36f509173adb616b53ae8df9d3939927be0177798a10baf9d",
+        "bytes": 7951
+      }
+    ],
+    "testMethods": [
+      "testOneSuppliedLifetimeCannotBeClaimedByTwoInstallationsBeforeMount",
+      "testRealConversationChildCoverPreservesOwnerUntilKitRetires",
+      "testFactoryReplacementWaitsForExactDisplayedOwnerAndHostServices",
+      "testTerminalJoinRetainsOriginalFailureAndStillDrainsTaskAndServices",
+      "testLateFactoryCompletionAfterKitRetirementDrainsWithoutMounting",
+      "testRetiredNativeBindingRemainsDeniedBySuppliedLifetimeAndInstallation",
+      "testDeletedCanonicalConversationCannotBeReplacedByItsIdentifier"
+    ],
+    "nativeBinding": {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift",
+      "blob": "7ec48e00af43a74c64d7b712419de30eeb8f6d99",
+      "sha256": "99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c"
+    },
+    "allOtherTrackedInputsUnchanged": true,
+    "gitDiffCheck": {
+      "exitCode": 0,
+      "output": ""
+    },
+    "sourceOnly": true
+  },
+  "originalFactoryCallsites": {
+    "source": "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a",
+    "command": "git grep -n -E NotebookHanlinRendererHost|NotebookHanlinInstallation BASE -- *.swift",
+    "exitCode": 0,
+    "matches": [
+      "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift:19:public final class NotebookHanlinInstallation {",
+      "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift:85:public final class NotebookHanlinRendererHost {",
+      "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift:86:    public typealias InstallationFactory = @MainActor (NotebookHanlinSourceScope) async throws -> NotebookHanlinInstallation",
+      "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift:87:    public static let shared = NotebookHanlinRendererHost()",
+      "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift:96:    private var installed: [UUID: NotebookHanlinInstallation] = [:]",
+      "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift:166:            var owned: NotebookHanlinInstallation?",
+      "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift:229:        let owner: NotebookHanlinRendererHost",
+      "5c9ef1b1ec572cd53ea239c7183e68776d74ca7a:Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift:39:        return NotebookHanlinRendererHost.shared.capability(for: binding)"
+    ]
+  },
+  "productionFactory": {
+    "status": "NOT_CONFIGURED",
+    "canonicalContextAndScene": "REQUIRED_FROM_ORIGINAL_OWNER",
+    "activeAdmission": "full original native + Kit + service authority",
+    "revoke": "synchronously close new service admission",
+    "finalWrite": "existing original canonical account/record/native-writer authority, plus unchanged producer identity/mutation/CAS",
+    "actualAuthorityRevocation": "must refuse final write and preserve error",
+    "defaultFactoryAdded": false
+  },
+  "tests": {
+    "class": "NotebookHanlinDisplayedLifetimeTests",
+    "methods": [
+      "testOneSuppliedLifetimeCannotBeClaimedByTwoInstallationsBeforeMount",
+      "testRealConversationChildCoverPreservesOwnerUntilKitRetires",
+      "testFactoryReplacementWaitsForExactDisplayedOwnerAndHostServices",
+      "testTerminalJoinRetainsOriginalFailureAndStillDrainsTaskAndServices",
+      "testLateFactoryCompletionAfterKitRetirementDrainsWithoutMounting",
+      "testRetiredNativeBindingRemainsDeniedBySuppliedLifetimeAndInstallation",
+      "testDeletedCanonicalConversationCannotBeReplacedByItsIdentifier"
+    ],
+    "count": 7,
+    "status": "NOT_RUN",
+    "host": "original iOS Hanlin Application host with genuine registered context and configured hostServices",
+    "testOnlyImports": [
+      "AI_Hanlin",
+      "NotebookHanlinIntegration",
+      "NotebookKit",
+      "TorahInspectorUI"
+    ],
+    "newContextOrRuntime": false,
+    "realNativeWindow": true,
+    "childCoverScope": "does not cover Kit AISurface own terminal onDisappear policy",
+    "unitErrorScope": "consumer joins/propagation of original owner barrier error, not a real storage-fault acceptance"
+  },
+  "originalAcceptancePointers": {
+    "path": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-torah-native-route-pointers-01/POINTERS.json",
+    "sha256": "682eea4c413a0430f7aa4e773f606337795f3cbfd29c19bee327139fd78f4ece",
+    "session15Runner": {
+      "gitRef": "eaed71c20cece34c7a85f2ee760a755a4a4390b6:Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/run_session15_v2.py",
+      "sha256": "a288d1d0ec58719c300ce918ef663cc50208da0781230a3da04c71a2bb36436c",
+      "bytes": 10827
+    },
+    "workspace11Runner": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace11-5d1c1ec6/raw/native-workspace11/run_workspace11.py",
+      "sha256": "174fe3e1a33a55dc0d9e11e3f8591eff5a86e7ffdadd03e2d525841595502466",
+      "bytes": 41848
+    },
+    "workspace14Runner": {
+      "path": "/mnt/development/projects/evidence/notebook-torah-workspace14-5d1c1ec6/fixture-b0f404c-control-01/run_workspace14.py",
+      "sha256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+      "bytes": 43799
+    },
+    "hostLimits": [
+      "Session15 is the ACTUAL native component acceptance; resolve-only9980 is not substituted for it.",
+      "Session15 macOS SwiftPM execution is not iOS AI_Hanlin app compilation.",
+      "The unchanged Workspace11/14 host project declares the listed Notebook/Torah products, no AI_Hanlin target or product. Its old acceptance does not compile or accept current19c/5671 AI_Hanlin renderer.",
+      "The 11 original cases overlap the14 successor cases; counts must not be added.",
+      "Current producer/renderer integration needs its actual reviewed source and original full-app/compatible declared host route, fresh BFT and native execution. These pointers do not authorize any Mac operation."
+    ]
+  },
+  "preserved": {
+    "current24Source": true,
+    "current24Natural23": true,
+    "current24A2UI": true,
+    "oldTestBodies": true,
+    "bridgeAndTorahImplementation": true,
+    "appGraph": true,
+    "productPins": true,
+    "allNonOwnedPaths": true
+  },
+  "operations": {
+    "MacOperations": 0,
+    "compilers": 0,
+    "tests": 0,
+    "resolvers": 0,
+    "generators": 0
+  },
+  "review": {
+    "production": "root source-clear df923/6bb; later Renderer6ffff only four contract documentation lines",
+    "newTests": {
+      "status": "SOURCE_CLEAR_NATIVE_NOT_RUN",
+      "originalPath": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/consumer-displayed-lifetime-test-review-01/REVIEW.json",
+      "sha256": "04bd5eb1d4fb5243e069ec395c8753677975b2817632f6d6854718aefba23d62",
+      "committedCopy": "Documentation/Validation/Notebook-Hanlin-Displayed-Lifetime-20261212/INDEPENDENT-TEST-SOURCE-REVIEW.json",
+      "sourceTestHash": "dceaf022bebe8a11ba5ebc6d8a3c300c34a12fc664a94d2ef7315a6ee4ac50e0",
+      "reviewer": "editor_ud_recovery"
+    }
+  },
+  "finalSourceReviewUTC": "2026-12-12T04:17:50.638024+00:00"
+}

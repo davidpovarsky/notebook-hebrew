@@ -40,8 +40,10 @@ canonical owner's factory. It receives `NotebookHanlinSourceScope` with the
 original native selection binding and current Kit source. It must provide a
 `NotebookHanlinInstallation` containing:
 
-- The existing `HanlinApplicationContext` and a genuinely present original
-  `ChatRecords` conversation UUID. The adapter verifies the original record.
+- The producer-supplied `HanlinConversationLifetime` for the existing canonical
+  `HanlinApplicationContext`, genuinely present original `ChatRecords` row and
+  actual execution scene. The adapter derives the context and conversation ID
+  from that same handle; it does not construct or retarget a lifetime.
 - The original application's `hostServices`, already bound to the same native
   document/selection and the common tool authority. The original host must
   validate the supplied source scope around asynchronous operations.
@@ -49,8 +51,8 @@ original native selection binding and current Kit source. It must provide a
   execution and persistence drain. An empty callback is not a valid production
   handoff barrier.
 
-The view renders the actual `HanlinConversationView` inside the existing Kit
-Sheet. It does not open another chat sheet, create a new conversation, derive a
+The view renders `HanlinConversationView(lifetime:)` with that exact handle
+inside the existing Kit Sheet. It does not open another chat sheet, create a new conversation, derive a
 conversation ID from a source ID, or project a foreign SQLite UUID into SwiftData.
 This is the original existing-record renderer, not evidence of cross-app shared
 history. The entitled directory, common principal and shared renderer/session
@@ -68,6 +70,58 @@ factory suspension. A rejected late result is revoked and drained through its
 original owner. A duplicate installation cannot revoke another owner.
 Successors wait for a snapshot of predecessor barriers; failed barriers remain
 retained, while a preparation never awaits its own retirement task.
+
+## Displayed lifetime and terminal write authority
+
+The installation initializer now requires `lifetime:` instead of separate
+`context:` and `conversationID:` arguments. Existing factory owners must pass
+the lifetime they created for that real source and scene, together with their
+existing `validateOriginalScope`, `revokeOriginalScope` and
+`drainOriginalScope` callbacks. The weak identity claim fence prevents two
+installation wrappers from consuming the same handle before its ChatView
+mounts; it neither owns a session nor grants access.
+
+Active admission must retain the full native selection and Kit validation.
+The producer's explicit `validateFinalWriteAuthority` parameter is a separate
+captured-writer check: a genuine factory supplies its existing canonical
+account/record/native authority for already-admitted writes. It is not an empty
+closure, an exception for stale documents, or a replacement for the original
+mutation-scope/CAS checks. The producer's default remains its original strict
+source validator. The supplied service revoker must close new operation
+admission synchronously. A normal displayed-surface close may retain only the
+genuine authority of already-captured writes until the lifetime drain finishes;
+the subsequent service drain may release that scope. If account or native write
+authority is actually revoked, the original flush must refuse and retain its
+failure. This adapter never restores those rights.
+
+This distinction is required by the existing Kit contract. At pin
+`fc4b0aca347e6ad9f9172231b3f06d0fba184fea`, the Kit marks its context inactive
+before invoking `onContextRetired`. Reusing that inactive Kit guard as the only
+final-write guard will refuse the final flush; omitting it from active admission
+would admit stale operations. The adapter supplies neither authority on the
+factory's behalf.
+
+The consumer child no longer treats its own `onDisappear` as terminal.
+A transient cover may preserve the same original ChatView owner. The Kit's
+explicit `onContextRetired` callback, source invalidation and factory replacement
+remain terminal boundaries. The current Kit AISurface itself retires on its
+own `onDisappear`; this change does not alter that separate policy or claim
+whole-Kit fullscreen acceptance.
+
+Terminal retirement caches one checked join before either original revoker
+can reenter. It invalidates the same displayed lifetime and synchronously
+revokes the host-services scope, then awaits both original drains, preserving
+the first failure while still joining the other barrier. A subsequent factory
+cannot be published until those actual barriers complete.
+
+The seven `NotebookHanlinDisplayedLifetimeTests` are separate from the existing
+bridge tests and the staged MiniApps cohort. They require the original iOS
+Application native host with its registered context and real host-services
+configuration. They do not create a second context or silently skip missing
+host configuration. The dependency must expose the reviewed displayed-lifetime
+API, and the original runner must list and reconcile all seven methods.
+Source review alone does not qualify compilation, native execution, model/tool
+services, a production factory, or shared-history access.
 
 ## Original external bridge authority
 

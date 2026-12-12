@@ -12,13 +12,23 @@ public enum NotebookHanlinEmbeddingError: Error, Sendable {
     case alreadyOwned
 }
 
-/// One existing ORIGINAL SwiftData conversation and its actual native owner.
-/// The factory must bind the original hostServices to this Notebook selection
-/// and common tool authority. No principal, directory, context or chat is made.
+/// One existing ORIGINAL conversation, its producer-supplied displayed lifetime,
+/// and the actual host-services scope. The factory supplies all three; this
+/// adapter creates no principal, directory, context, conversation or runtime.
 @MainActor
 public final class NotebookHanlinInstallation {
-    public let context: HanlinApplicationContext
-    public let conversationID: UUID
+    public let lifetime: HanlinConversationLifetime
+    public var context: HanlinApplicationContext { lifetime.context }
+    public var conversationID: UUID { lifetime.conversationID }
+
+    // A handle may be claimed once, including before its original ChatView
+    // mounts. Weak entries neither retain a conversation nor grant authority.
+    private final class Claim {
+        weak var lifetime: HanlinConversationLifetime?
+        init(_ lifetime: HanlinConversationLifetime) { self.lifetime = lifetime }
+    }
+    private static var claims: [ObjectIdentifier: Claim] = [:]
+
     private let validateOriginalScope: @MainActor () throws -> Void
     private let revokeOriginalScope: @MainActor () -> Void
     private let drainOriginalScope: @MainActor () async throws -> Void
@@ -26,41 +36,64 @@ public final class NotebookHanlinInstallation {
     private var retired = false
     private var retirement: Task<Void, any Error>?
 
-    public init(context: HanlinApplicationContext, conversationID: UUID,
+    /// The supplied revoker closes new service admission. Any captured writer
+    /// still requires its genuine canonical authority during the lifetime's
+    /// final flush; the service drain runs afterward. If that authority is
+    /// actually withdrawn, its original failure must be retained, not bypassed.
+    public init(lifetime: HanlinConversationLifetime,
                 validateOriginalScope: @escaping @MainActor () throws -> Void,
                 revokeOriginalScope: @escaping @MainActor () -> Void,
                 drainOriginalScope: @escaping @MainActor () async throws -> Void) throws {
-        guard context.configuration.hostServices != nil else {
+        guard lifetime.context.configuration.hostServices != nil else {
             throw NotebookHanlinEmbeddingError.originalHostUnavailable
         }
-        _ = try context.conversation(conversationID)
-        self.context = context
-        self.conversationID = conversationID
+        _ = try lifetime.context.conversation(lifetime.conversationID)
+        self.lifetime = lifetime
         self.validateOriginalScope = validateOriginalScope
         self.revokeOriginalScope = revokeOriginalScope
         self.drainOriginalScope = drainOriginalScope
     }
 
-    fileprivate func claim() throws {
-        guard !claimed, !retired else { throw NotebookHanlinEmbeddingError.alreadyOwned }
+    func claim() throws {
+        guard !claimed, !retired, !lifetime.isBound, !lifetime.isInvalidated else {
+            throw NotebookHanlinEmbeddingError.alreadyOwned
+        }
+        Self.claims = Self.claims.filter { $0.value.lifetime != nil }
+        let identity = ObjectIdentifier(lifetime)
+        guard Self.claims[identity]?.lifetime == nil else {
+            throw NotebookHanlinEmbeddingError.alreadyOwned
+        }
+        // No supplied callback runs between the identity check and claim.
+        Self.claims[identity] = Claim(lifetime)
         claimed = true
     }
 
-    fileprivate func validate() throws {
+    func validate() throws {
         guard claimed, !retired else { throw NotebookHanlinEmbeddingError.staleSource }
         try validateOriginalScope()
+        try lifetime.validateSource()
         guard !retired else { throw NotebookHanlinEmbeddingError.staleSource }
-        _ = try context.conversation(conversationID) // Same original record, never a foreign UUID projection.
+        _ = try context.conversation(conversationID)
     }
 
-    /// Revoke synchronously. Only the supplied original session/native/store
-    /// barrier may complete this task; view disappearance is not a receipt.
+    /// Revoke the same displayed owner and host services synchronously, then
+    /// join both original barriers even when one fails. A transient view
+    /// disappearance is not terminal retirement or a persistence receipt.
     @discardableResult
-    fileprivate func retire() -> Task<Void, any Error> {
+    func retire() -> Task<Void, any Error> {
         if let retirement { return retirement }
         retired = true
-        let task = Task { try await drainOriginalScope() }
+        let lifetime = lifetime
+        let drain = drainOriginalScope
+        let task = Task { @MainActor in
+            var failure: (any Error)?
+            do { try await lifetime.invalidateAndDrain() } catch { failure = error }
+            do { try await drain() } catch { failure = failure ?? error }
+            if let failure { throw failure }
+        }
+        // Cache the join before either original revoker can reenter.
         retirement = task
+        lifetime.invalidate()
         revokeOriginalScope()
         return task
     }
@@ -233,13 +266,14 @@ public final class NotebookHanlinRendererHost {
         var body: some View {
             Group {
                 if let installation = owner.installed[scope.inspector.id] {
-                    HanlinConversationView(context: installation.context, conversationID: installation.conversationID)
+                    HanlinConversationView(lifetime: installation.lifetime)
                 } else if owner.failures.contains(scope.inspector.id) {
                     OriginalConversationUnavailable()
                 } else { ProgressView() }
             }
             .task(id: scope.inspector.id) { await owner.prepare(scope, generation: generation) }
-            .onDisappear { _ = owner.retire(scope.inspector.id) }
+            // Kit's terminal onContextRetired callback and actual factory/source
+            // retirement own this boundary. Child sheets may disappear transiently.
         }
     }
 }

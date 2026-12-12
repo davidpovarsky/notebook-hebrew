@@ -64,12 +64,15 @@ let package = Package(
        swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
         .testTarget(name: "NotebookHanlinIntegrationTests", dependencies: [
             "NotebookHanlinIntegration",
+            .product(name: "NotebookKit", package: "NotebookKit"),
+            .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
+            .product(name: "TorahInspectorUI", package: "TorahInspectorKit"),
             .product(name: "HanlinAgentCore", package: "HanlinSDK"),
             .product(name: "HanlinHostContracts", package: "HanlinSDK"),
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK"),
             .product(name: "HanlinExternalBridge", package: "HanlinSDK"),
             .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK"),
-        ], swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
+        ] + applicationDependencies, swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
     ],
     swiftLanguageModes: [.v6],
     cxxLanguageStandard: .gnucxx20
