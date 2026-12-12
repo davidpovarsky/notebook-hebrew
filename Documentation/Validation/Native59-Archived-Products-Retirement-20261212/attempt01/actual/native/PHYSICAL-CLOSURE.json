@@ -1,0 +1,253 @@
+{
+  "at": "2026-12-12T06:32:06.549859+00:00",
+  "state": "PHYSICAL_FULL_RETURN",
+  "closed": true,
+  "resultSHA256": "84ae061afb24e485f9bf458459bc68b57819b1113ad1185edae800f0ac77101c",
+  "operationStatus": "FAILED",
+  "retirementSucceeded": false,
+  "deletionInvoked": false,
+  "actualTargetStates": [
+    {
+      "path": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug",
+      "exists": true,
+      "symlink": false,
+      "attempted": false,
+      "reportedRetired": false,
+      "remainingEntries": 3,
+      "fullMetadataStillMatchesArchiveContract": false
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator",
+      "exists": true,
+      "symlink": false,
+      "attempted": false,
+      "reportedRetired": false,
+      "remainingEntries": 744,
+      "fullMetadataStillMatchesArchiveContract": false
+    }
+  ],
+  "recordedPIDs": [
+    72263,
+    72264,
+    72269,
+    72270,
+    72273,
+    72274,
+    72278,
+    72279,
+    72282,
+    72283
+  ],
+  "recordedPrivatePGIDs": [
+    72263,
+    72264,
+    72269,
+    72270,
+    72273,
+    72274,
+    72278,
+    72279,
+    72282,
+    72283
+  ],
+  "absenceSamples": [
+    {
+      "at": "2026-12-12T06:32:05.425923+00:00",
+      "matched": []
+    },
+    {
+      "at": "2026-12-12T06:32:06.549759+00:00",
+      "matched": []
+    }
+  ],
+  "originalOwnedPhaseReceipts": [
+    {
+      "phase": "admission-process-census",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/PROCESS-admission-process-census.json",
+      "processSHA256": "9d26372c4d208e94f625abf534b8dfb9f882186e0b9496fefac4f5967d6a7d39",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/OWNED-PHASE-EXIT-admission-process-census.json",
+      "exitSHA256": "d7d9af7a952a8a198bcd63d7e9ab2210c05be842e986d86059bfa784bc92e990",
+      "identity": {
+        "pid": 72264,
+        "ppid": 72263,
+        "pgid": 72264,
+        "birth": [
+          1797057123,
+          619785
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "codesign-current-0",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/PROCESS-codesign-current-0.json",
+      "processSHA256": "450cae4612a364de4c632540c091f8ab473c8224751a2faf8dad214eecbbb5c0",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/OWNED-PHASE-EXIT-codesign-current-0.json",
+      "exitSHA256": "bf8d1e10ad024b53021c54492cee300f120d1aa323634f0b305c3d476d4608fc",
+      "identity": {
+        "pid": 72278,
+        "ppid": 72263,
+        "pgid": 72278,
+        "birth": [
+          1797057124,
+          355914
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "codesign-current-1",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/PROCESS-codesign-current-1.json",
+      "processSHA256": "054691aa2542280f96998e91b65dd698c233f67929fc5c4b72dbc0fa8e9cb7da",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/OWNED-PHASE-EXIT-codesign-current-1.json",
+      "exitSHA256": "5a01a4269ad00b7744b7503ad4fb05d4a0dbce005a668fa8197f984fc58b32de",
+      "identity": {
+        "pid": 72279,
+        "ppid": 72263,
+        "pgid": 72279,
+        "birth": [
+          1797057124,
+          563787
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "pressure",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/PROCESS-pressure.json",
+      "processSHA256": "d8779041b5fff5ff07734046a2dbcbf272e29780c7d2e86220755f774b220492",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/OWNED-PHASE-EXIT-pressure.json",
+      "exitSHA256": "5d52f4cf391171a1c15b3571d9da693de057e80f494d975cc7b46d415651cda0",
+      "identity": {
+        "pid": 72269,
+        "ppid": 72263,
+        "pgid": 72269,
+        "birth": [
+          1797057123,
+          721560
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "sdk-head-before",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/PROCESS-sdk-head-before.json",
+      "processSHA256": "966e0af8ea8559f5fa5ca4a7ff897bea9d38c17ecb0ede9aa3518e32991690ca",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/OWNED-PHASE-EXIT-sdk-head-before.json",
+      "exitSHA256": "669bcc09de5f81ee1a1eb328e0bebcd93887f47db220ede59c3098ca8adcecd9",
+      "identity": {
+        "pid": 72273,
+        "ppid": 72263,
+        "pgid": 72273,
+        "birth": [
+          1797057124,
+          5096
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "sdk-status-before",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/PROCESS-sdk-status-before.json",
+      "processSHA256": "3f383af8c040fa317fa70f03e65c3b972117b649480b67291fd2090cd63c6e69",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/OWNED-PHASE-EXIT-sdk-status-before.json",
+      "exitSHA256": "99f5f1db11569df04a89d6a554749590fee7503884ea483a055a9e93bf71704e",
+      "identity": {
+        "pid": 72274,
+        "ppid": 72263,
+        "pgid": 72274,
+        "birth": [
+          1797057124,
+          31807
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "vm-stat",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/PROCESS-vm-stat.json",
+      "processSHA256": "eab07a2bc3a068a9addd5c9ccac722755a81db0bab4044705dc8d4b877fb673b",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/OWNED-PHASE-EXIT-vm-stat.json",
+      "exitSHA256": "316d4d4ff50a12a150dacd1341bb8131b8648b32a9d2cbd6a865508a8093e0b8",
+      "identity": {
+        "pid": 72270,
+        "ppid": 72263,
+        "pgid": 72270,
+        "birth": [
+          1797057123,
+          727409
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "sdk-head-physical",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/physical-source-01/PROCESS-sdk-head-physical.json",
+      "processSHA256": "4f1b13f32203a09be51246cae2841126fd5904dad895b28945d3d4629ca3a892",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/physical-source-01/OWNED-PHASE-EXIT-sdk-head-physical.json",
+      "exitSHA256": "d5764636ce28bb061284248c50ec4487baeae7b2a427b2aad066a8412b39af82",
+      "identity": {
+        "pid": 72282,
+        "ppid": 72281,
+        "pgid": 72282,
+        "birth": [
+          1797057124,
+          822775
+        ]
+      },
+      "exitOnlyStartedChild": false
+    },
+    {
+      "phase": "sdk-status-physical",
+      "processReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/physical-source-01/PROCESS-sdk-status-physical.json",
+      "processSHA256": "b9d2ae6fab9689fcd9b41bf55b941e48558947a7d09cc8e24a579ce045745b7c",
+      "exitReceipt": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/retire-original59-archived-products-01/physical-source-01/OWNED-PHASE-EXIT-sdk-status-physical.json",
+      "exitSHA256": "934fb79e87a727587fa597c9f81a2efb52ac810b8330b8e43b00d1b09e0a590b",
+      "identity": {
+        "pid": 72283,
+        "ppid": 72281,
+        "pgid": 72283,
+        "birth": [
+          1797057124,
+          837946
+        ]
+      },
+      "exitOnlyStartedChild": false
+    }
+  ],
+  "originalNoChildSpawnRefusals": [],
+  "normalLocksFree": [
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/operation.lock",
+    "/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/d31d589ce47bdf6e89138469.workspace.lock",
+    "/Users/m1/.local/state/mac-storage/locks/35bc46f414164281a2585ee3.lock",
+    "/Users/m1/.local/state/mac-storage/locks/384e31e70e439aa2cde56b91.packages.lock"
+  ],
+  "normalLocksReleased": true,
+  "allNormalLocksAvailable": true,
+  "currentOriginalSourceExact": true,
+  "hostFiles": 17,
+  "sdkFiles": 736,
+  "twentyPinsUnchanged": true,
+  "current20CheckoutsValidated": false,
+  "workspaceStateUnchanged": true,
+  "currentFinishedLease": true,
+  "leaseComparedWithEntryUnchanged": true,
+  "originalBuildRawComparedWithEntryUnchanged": true,
+  "allBoundInputsExact": true,
+  "descriptorPreservedAt": "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/HanlinReviewedMediaPolicyNativeHost_iphonesimulator27.0-arm64.xctestrun",
+  "descriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "noMac2OrOtherTreeMutationClaimed": true,
+  "observedImmediateGlobalFreeDelta": null,
+  "noExclusiveReclaimOrDuGainClaim": true,
+  "futureAllocation": 0,
+  "nextPhaseAllocation": 0,
+  "returned": {
+    "RAMGiB": 0.25,
+    "NEWBytes": 33554432
+  },
+  "freeDiskBytes": 7134326784,
+  "wholeDeadlineEpoch": 1797057223.3053787,
+  "withinWholeDeadline": true,
+  "custodyScope": "Independent absent controller/private groups plus all recorded unchanged-original-helper child groups. Return does not imply successful or complete deletion."
+}
