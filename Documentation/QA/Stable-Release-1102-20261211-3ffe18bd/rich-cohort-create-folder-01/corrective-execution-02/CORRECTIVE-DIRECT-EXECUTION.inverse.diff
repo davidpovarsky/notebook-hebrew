@@ -1,0 +1,163 @@
+--- DIRECT-SUPERVISOR.template.py
++++ 25e.DIRECT-SUPERVISOR.template.py
+@@ -1,22 +1,22 @@
+-"""NEW finite direct binding for one reconciled corrective02 create-folder attempt; original history retained."""
++"""NEW finite direct binding for one unchanged original create-folder operation; no automatic retry."""
+ from pathlib import Path
+ import os,sys,json,hashlib,time,datetime,subprocess,select,base64,signal,shutil,stat,socket,importlib.util,re,fcntl,pathlib,plistlib
+ sys.dont_write_bytecode=True
+-PLAN=ROOT_FILL_CREATE_FOLDER_CORRECTIVE_PLAN
+-AD=ROOT_FILL_CREATE_FOLDER_CORRECTIVE_ADMISSION
+-PAYLOAD=ROOT_FILL_CORRECTIVE_CONTROL_PAYLOADS
++PLAN=ROOT_FILL_CREATE_FOLDER_PLAN
++AD=ROOT_FILL_CREATE_FOLDER_ADMISSION
++OPAQUE=ROOT_FILL_CREATE_FOLDER_CONTROLS
++PROVIDER_RAW=ROOT_FILL_STAGE_PROVIDER_BYTES
+ ad=AD
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert os.getuid()==0 and sys.platform=="darwin" and socket.gethostname()==PLAN["hostname"]
+ assert PLAN["runtimeAdmission"] is False and PLAN["runtimeAuthority"] is None
+ assert ad["rootAllocationConfirmed"] is True and ad["owner"]==PLAN["owner"]=="/root/apple_notes_sync"
+-assert ad["phase"]=="rich-notes-create-folder-corrective-02" and ad["transportPhase"]=="create-folder-corrective-execution-02"
++assert ad["phase"]=="rich-notes-create-folder" and ad["transportPhase"]=="create-folder-direct-execution-01"
+ assert ad["mode"]=="create-folder" and ad["automaticSuccessor"] is False and ad["automaticRetry"] is False
+ assert ad["nativePermissionCallAttemptsMax"]==1 and ad["nativeCallsMax"]==3 and ad["notesWritesMax"]==1
+ assert ad["explicitAccountID"]==PLAN["explicitAccountID"] and ad["accountResultSHA256"]==PLAN["accountReceipts"]["result"]["sha256"]
+-assert ad["canonicalJournal"]==PLAN["canonicalJournal"] and ad["reconciliationResultSHA256"]==PLAN["reconciliationReceipts"]["result"]["sha256"]
+-assert isinstance(ad["correctionPlanSHA256"],str) and re.fullmatch("[a-f0-9]{64}",ad["correctionPlanSHA256"])
++assert ad["canonicalJournal"]==PLAN["canonicalJournal"]
+ assert ad["expectedTarget"]==PLAN["expectedTarget"]
+ assert ad["directProvider"] is True and ad["GCPWrites"] is False and ad["rootAdmissionReference"] and ad["sourceReviewReference"] and ad["peerJoinReference"]
+ assert isinstance(ad["peerScopes"],list)
+@@ -31,8 +31,7 @@
+ Q=Path(PLAN["controlRoot"]);ev=Q;N=Path(PLAN["evidenceRoot"]);C=N/"caller";I=Path(PLAN["inputRoot"]);J=Path(PLAN["canonicalJournal"])
+ assert Q.parent==N.parent==I.parent==J.parent and len({Q,N,I,J})==4 and not os.path.lexists(Q) and not os.path.lexists(N)
+ assert J.name=="rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c"
+-assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(PLAN["priorJournalFiles"])
+-assert all(not os.path.lexists(J/name) for name in PLAN["correctiveAbsentNames"]),"Prior corrective attempt/link/result; no retry"
++assert all(not os.path.lexists(J/name) for name in ("folder-main-INTENT.json","folder-main-RESULT.json")),"Original canonical intent/result exists; no retry"
+ for p in (I,*I.parents):assert p.is_dir() and not p.is_symlink()
+ assert I.stat().st_uid==I.parent.stat().st_uid==501 and I.stat().st_gid==I.parent.stat().st_gid==20
+ assert os.stat("/dev/console").st_uid==501
+@@ -114,7 +113,7 @@
+ B=pathlib.Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7")
+ ledger=pathlib.Path(PLAN["ledgerLock"]).parent
+ managed=pathlib.Path("/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes")
+-plan=PLAN["protectedSnapshotExpected"]
++plan=PLAN["protectedExistingCohort"]
+ h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+ call=lambda argv:md(argv,t=4,work=False)
+ def snapshot():
+@@ -136,7 +135,6 @@
+     config={"configuration":json.loads(pref["AppleNotesSync.configuration.v1"]),"direction":pref["AppleNotesSync.direction.v2"],"batchSize":pref["AppleNotesSync.batchSize.v2"]}
+     assert config==plan["configuration"]
+     return {"protectedState":out,"managedFiles":current,"protectedLocalFiles":plan["protectedLocalFiles"],"configuration":config}
+-PROVIDER_RAW=read_raw(PLAN["retainedStageProviderPath"],65536)
+ proof={}
+ for name,row in PLAN["stageReceipts"].items():
+     b=read_raw(row["path"],65536);assert hashlib.sha256(b).hexdigest()==row["sha256"];proof[name]=json.loads(b)
+@@ -157,50 +155,12 @@
+ for name,want in PLAN["originalInputFiles"].items():
+     b=read_raw(I/name,65536);assert hashlib.sha256(b).hexdigest()==want["sha256"] and len(b)==want["bytes"]
+ decoded={}
+-assert set(PAYLOAD)==set(PLAN["transportPayloads"])
+-for name,row in PAYLOAD.items():
++assert set(OPAQUE)==set(PLAN["controls"])
++for name,row in OPAQUE.items():
+     assert Path(name).name==name
+     b=base64.b64decode(row["base64"],validate=True)
+     assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==PLAN["controls"][name]
+     decoded[name]=b
+-for name,row in PLAN["retainedControls"].items():
+-    b=read_raw(row["path"],65536)
+-    assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]==PLAN["controls"][name]
+-    decoded[name]=b
+-derivations=json.loads(decoded["CONTROL-DERIVATIONS.json"])
+-assert derivations["schema"]=="NotebookExactCorrectiveControlByteSplices.v1" and derivations["newFilesOnly"] is True
+-assert set(derivations["rows"])==set(PLAN["derivedControls"])=={"create_folder_corrective_entry.py","CREATE-FOLDER-CORRECTIVE-PHYSICAL.template.py","synthetic_notes_reconciled.py"}
+-for name,row in derivations["rows"].items():
+-    b=read_raw(row["basePath"],65536);assert len(b)==row["baseBytes"] and hashlib.sha256(b).hexdigest()==row["baseSHA256"]
+-    for change in row["splices"]:
+-        at=change["offsetBytes"];size=change["beforeBytes"];after=change["after"].encode("utf-8")
+-        assert type(at) is int and type(size) is int and at>=0 and size>0 and at+size<=len(b)
+-        before=b[at:at+size]
+-        assert hashlib.sha256(before).hexdigest()==change["beforeSHA256"] and change["requiredOccurrences"]==1 and b.count(before)==1
+-        b=b[:at]+after+b[at+size:]
+-    assert len(b)==row["resultBytes"] and hashlib.sha256(b).hexdigest()==row["resultSHA256"]==PLAN["controls"][name]
+-    decoded[name]=b
+-preparedCorrection=json.loads(decoded["CORRECTION-PLAN.transport.json"])
+-assert preparedCorrection["failureProviderRaw"] is None
+-failureRaw=read_raw(PLAN["correctionFailureProviderPath"],65536)
+-assert len(failureRaw)==preparedCorrection["proofs"]["failure"]["provider"]["bytes"] and hashlib.sha256(failureRaw).hexdigest()==preparedCorrection["proofs"]["failure"]["provider"]["sha256"]
+-preparedCorrection["failureProviderRaw"]=failureRaw.decode("utf-8")
+-preparedRaw=(json.dumps(preparedCorrection,ensure_ascii=False,indent=2)+"\n").encode()
+-assert hashlib.sha256(preparedRaw).hexdigest()==PLAN["controls"]["CORRECTION-PLAN.prepared.json"]
+-decoded["CORRECTION-PLAN.prepared.json"]=preparedRaw
+-assert set(decoded)==set(PLAN["controls"])
+-assert preparedCorrection["runtimeAdmission"] is False and preparedCorrection["rootAuthority"] is None and all(v is None for v in preparedCorrection["operation"].values())
+-assert preparedCorrection["producerSHA256"]==PLAN["correctiveProducerSHA256"] and preparedCorrection["failedFiles"]==PLAN["priorJournalFiles"]
+-assert preparedCorrection["attemptKey"]==PLAN["correctiveAttemptKey"] and preparedCorrection["reconciliationKey"]==PLAN["reconciliationLinkName"]
+-assert preparedCorrection["explicitAccountID"]==PLAN["explicitAccountID"] and preparedCorrection["canonicalJournal"]==str(J)
+-absence={}
+-for name,row in PLAN["reconciliationReceipts"].items():
+-    b=read_raw(row["path"],65536);assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"];absence[name]=json.loads(b)
+-assert absence["result"]["outcome"]=="OBSERVED_EXACT_FOLDER_ABSENT" and absence["result"]["inspectionQualified"] is True and absence["result"]["canonicalJournal"]==str(J) and absence["result"]["explicitAccountID"]==PLAN["explicitAccountID"] and absence["result"]["folderName"]==PLAN["folderName"]
+-assert absence["physical"]["outcome"]=="FULL_PHYSICAL_RETURN" and absence["physical"]["resultSHA256"]==PLAN["reconciliationReceipts"]["result"]["sha256"]
+-assert absence["aggregate"]["outcome"]=="FULL_RECORDED_CHILD_RETURN"
+-assert hashlib.sha256(preparedCorrection["absenceProviderRaw"].encode()).hexdigest()==PLAN["reconciliationProviderSHA256"]
+-assert hashlib.sha256(read_raw(PLAN["correctedNativePath"],65536)).hexdigest()==PLAN["correctedNativeSHA256"]
+ # The completed account getter supplies only this explicit ID; permission is checked afresh before exec.
+ previous={}
+ for name,row in PLAN["accountReceipts"].items():
+@@ -253,18 +213,12 @@
+         for name in names:
+             b=read_raw(J/name,65536);totalPrior+=len(b);assert totalPrior<=131072
+             journalBefore["files"][name]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+-    assert journalBefore["existed"] is True and journalBefore["files"]==PLAN["priorJournalFiles"],"Old failed canonical journal must remain exact"
+-    assert all(not os.path.lexists(J/name) for name in PLAN["correctiveAbsentNames"]),"Corrective attempt/link/result already present; no retry"
++    assert not any(name in journalBefore["files"] for name in ("folder-main-INTENT.json","folder-main-RESULT.json")),"Prior canonical intent/result; no retry"
+ except BaseException:
+     os.close(lockfd);lockfd=None;raise
+ assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"]) and active-time.time()>34
+ for p in (Q,N):p.mkdir(mode=0o700);os.chown(p,501,20)
+ for name,b in decoded.items():save(name,b);os.chmod(Q/name,0o644)
+-pythonDeadline=datetime.datetime.fromtimestamp(active,datetime.timezone.utc).isoformat()
+-correction=dict(preparedCorrection);correction.update(runtimeAdmission=True,rootAuthority=ad["rootAdmissionReference"],operation={"mode":"create-folder","fixture":None,"asset":None,"deadlineUTC":pythonDeadline})
+-correctionRaw=(json.dumps(correction,ensure_ascii=False,indent=2)+"\n").encode()
+-assert hashlib.sha256(correctionRaw).hexdigest()==ad["correctionPlanSHA256"]
+-save("CORRECTION-PLAN.actual.json",correctionRaw)
+ adraw=(json.dumps(ad,ensure_ascii=False,indent=2)+"\n").encode();adsha=save("ADMISSION.actual.json",adraw)
+ save("PLAN.actual.json",(json.dumps(PLAN,ensure_ascii=False,indent=2)+"\n").encode())
+ save("STAGE-PROVIDER.raw.json",PROVIDER_RAW)
+@@ -273,8 +227,8 @@
+ assert isinstance(ACTUAL_SOURCE,bytes) and len(ACTUAL_SOURCE)<131072
+ save("DIRECT-SUPERVISOR.actual.py",ACTUAL_SOURCE)
+ pythonDeadline=datetime.datetime.fromtimestamp(active,datetime.timezone.utc).isoformat()
+-command=pre+["/usr/bin/python3",str(Q/"create_folder_corrective_entry.py"),"--fixtures",str(I),"--evidence",str(C),"--deadline-utc",pythonDeadline,"--admission",str(Q/"ADMISSION.actual.json"),"--admission-sha256",adsha]
+-persist("DIRECT-ADMISSION.json",{"at":now(),"providerIdentity":provider,"sourceControls":PLAN["controls"],"callerContract":PLAN["callerContract"],"command":command,"admissionSHA256":adsha,"capacity":{"freeBytes":free,"requiredDiskBytes":needDisk,"availableRAMBytes":available,"requiredRAMBytes":needRAM,"pressure":pressure},"stageAuthority":PLAN["stageReceipts"],"accountPredecessor":PLAN["accountReceipts"],"reconciliationPredecessor":PLAN["reconciliationReceipts"],"correctionPlanSHA256":ad["correctionPlanSHA256"],"nativePermissionCallAttemptsMax":1,"nativeCallsMax":3,"notesWritesMax":1,"canonicalJournal":str(J),"GCPWrites":False})
++command=pre+["/usr/bin/python3",str(Q/"create_folder_entry.py"),"--fixtures",str(I),"--evidence",str(C),"--deadline-utc",pythonDeadline,"--admission",str(Q/"ADMISSION.actual.json"),"--admission-sha256",adsha]
++persist("DIRECT-ADMISSION.json",{"at":now(),"providerIdentity":provider,"sourceControls":PLAN["controls"],"callerContract":PLAN["callerContract"],"command":command,"admissionSHA256":adsha,"capacity":{"freeBytes":free,"requiredDiskBytes":needDisk,"availableRAMBytes":available,"requiredRAMBytes":needRAM,"pressure":pressure},"stageAuthority":PLAN["stageReceipts"],"accountPredecessor":PLAN["accountReceipts"],"nativePermissionCallAttemptsMax":1,"nativeCallsMax":3,"notesWritesMax":1,"canonicalJournal":str(J),"GCPWrites":False})
+ result={"outcome":"FAILED_OR_UNKNOWN","mode":"create-folder","at":now(),"automaticRetry":False,"automaticSuccessor":False,"createFolderOnly":True,"physicalClosureRequired":True}
+ p=None;stopped=False;start=time.monotonic()
+ try:
+@@ -284,7 +238,7 @@
+     p=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(p)
+     identity=m.process_identity(p.pid);assert identity and identity["pid"]==identity["pgid"]==p.pid and identity["ppid"]==os.getpid()
+     persist("CALLER-LAUNCH.json",{"at":now(),"identity":identity,"command":command})
+-    print(json.dumps({"phase":"CORRECTIVE_CREATE_FOLDER_CALLER_ENTRY","at":now(),"identity":identity,"createFolderOnly":True}),flush=True)
++    print(json.dumps({"phase":"CREATE_FOLDER_CALLER_ENTRY","at":now(),"identity":identity,"createFolderOnly":True}),flush=True)
+     for pipe in (p.stdout,p.stderr):os.set_blocking(pipe.fileno(),False)
+     streams={p.stdout.fileno():out,p.stderr.fileno():err}
+     while streams or p.poll() is None:
+@@ -320,8 +274,8 @@
+ try:
+     assert p is not None and p.poll() is not None
+     request={"mode":"create-folder","deadlineEpoch":end-2,"entryPID":p.pid,"entryPGID":p.pid,"entryTerminalObserved":True,"entryDirectChildExitCode":p.returncode,"entryWasStopped":stopped,"admissionSHA256":adsha}
+-    physical=decoded["CREATE-FOLDER-CORRECTIVE-PHYSICAL.template.py"].decode()
+-    replacements={"REQUEST=ROOT_FILL_PHYSICAL_REQUEST":"REQUEST="+repr(request),"PLAN=ROOT_FILL_CREATE_FOLDER_CORRECTIVE_PLAN":"PLAN="+repr(PLAN)}
++    physical=decoded["CREATE-FOLDER-PHYSICAL.template.py"].decode()
++    replacements={"REQUEST=ROOT_FILL_PHYSICAL_REQUEST":"REQUEST="+repr(request),"PLAN=ROOT_FILL_CREATE_FOLDER_PLAN":"PLAN="+repr(PLAN)}
+     for key,value in replacements.items():
+         assert physical.splitlines().count(key)==1;physical=physical.replace("\n"+key+"\n","\n"+value+"\n")
+     allowance=end-time.time()-2;assert allowance>6

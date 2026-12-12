@@ -1,0 +1,364 @@
+{
+  "schema": "NotebookCorrectiveCreateFolderBindingProof.v1",
+  "sourceOnly": true,
+  "runtimeAuthority": null,
+  "owner": "/root/apple_notes_sync",
+  "sourcePreparationOwner": "/root/asana_quality_storage",
+  "originalBinding": {
+    "commit": "25e66e8b41db8e9663224985fceaf383867f8ed6",
+    "entrySHA256": "6dd756872af7049d5f7db44ad356b3bd0ed16b891235fc66f26f38b9108bb831",
+    "physicalSHA256": "0116d9f36fe93a5d6daedfb7356c7039ac0b359356b38ee28119861edc6a76d5",
+    "supervisorSHA256": "2bec5dd963ade4398eea189249bdacbdc1ac0275a72b334e456103eaa1a9f237",
+    "binderSHA256": "93027e67f13d15ec6c7e1fadd6f454177f3ddf8481ec8b9145db7aca3efd48f1"
+  },
+  "correctiveProducer": {
+    "commit": "b4d5f9d12b7eca7e53783e7d6fe4a789e5142751",
+    "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/rich-cohort-corrective-producer-01/synthetic_notes_reconciled.py",
+    "sha256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+    "bytes": 33277,
+    "originalFunctionsExact": 13,
+    "originalWriteOnceAndCallUnchanged": true,
+    "preparedPlanSHA256": "31147d0f7eb82f70268a1b402e61411487f6e83b6a685cb75655fdd54bd328f8",
+    "currentOperationPlanPathUnchanged": true,
+    "laterOperationPlansDistinctImmutable": true,
+    "independentScopedReview": {
+      "scopedGO": true,
+      "sourceSHA": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+      "bytes": 33277,
+      "diffExact": true,
+      "inverseExact": true,
+      "planOnlyProducerPin": true,
+      "originalEightReplacementsExact": true,
+      "currentCreateFolderInterfaceUnchanged": true
+    }
+  },
+  "actualPrerequisites": {
+    "failure": {
+      "commit": "2d06af4790cba423b95be92c722058ce0e4819ed",
+      "completeCommit": "b8d8a2adc4540e68b5917d62f7efc284bd222edc",
+      "resultSHA256": "1b3067afc3e8f487f88a5263bc7791f0ad54dfaed420d1a19776c82cbc5a8210",
+      "disposition": "UNCERTAIN_DO_NOT_RETRY_WRITE; retained, never reset"
+    },
+    "absence": {
+      "commit": "0b443f71a1e041a2e30c067a6a31aa6b2ae4cd0b",
+      "directory": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/rich-cohort-create-folder-01/read-only-reconciliation-01/actual-01",
+      "files": [
+        {
+          "name": "RESULT.mac-raw.json",
+          "bytes": 7490,
+          "sha256": "9cd72970a14c03216961b3f3f2119a302f6ff73df30feea656c82e3d6b79285b"
+        },
+        {
+          "name": "PHYSICAL-CLOSURE.mac-raw.json",
+          "bytes": 918,
+          "sha256": "d0a23dab0a47914185da32f4611fcafbc4c985267d0cacd8201e5abaebc9185e"
+        },
+        {
+          "name": "PHYSICAL-CLOSURE.json",
+          "bytes": 1382,
+          "sha256": "9dffd997639dc0ea7faa57efbf1a3582de0b946a0d073284761b28dd9e206716"
+        },
+        {
+          "name": "PROVIDER-TERMINAL.json",
+          "bytes": 5720,
+          "sha256": "25218c30513101337e522e921991bb14fec2f872d4bb9df598df67ec8f4bbeba"
+        }
+      ],
+      "completeCommit": "f7b9184d60207a01d4f29b3a2bf2d7e7b6f70716",
+      "checks": {
+        "exactQualifiedAbsent": true,
+        "exactAccountFolder": true,
+        "failedPredecessorLink": true,
+        "actualSingleRead": true,
+        "freshPermissionAndCorrectedSource": true,
+        "originalPreservation": true,
+        "beforeAfterCanonical": true,
+        "protectedPair": true,
+        "nativeReturned": true,
+        "independent": true,
+        "physicalPreserved": true,
+        "aggregate": true,
+        "provider": true,
+        "terminal": true,
+        "finite": true
+      },
+      "rawInspectSHA256": "93e0de7d7f6c2048ebc01fa7cc54b4cad079fb3bc770eb43a2858ff2f16173a7",
+      "rawInspectBytes": 204,
+      "disposition": "Genuine zero exact-name folders; no write authority by itself"
+    }
+  },
+  "canonicalJournal": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+  "priorFiveFiles": {
+    "INVOKE-0631eea0c8354fcba8d19afe9c2482ad.json": {
+      "bytes": 628,
+      "sha256": "9db9f5e1551420592b715a05d86578b5b6f24e2576d68eebb4a3cadbcddb8dcc"
+    },
+    "CALL-0631eea0c8354fcba8d19afe9c2482ad-01-INTENT.json": {
+      "bytes": 524,
+      "sha256": "9d7fc81bf26a245fbd1f56038cfeb9fc2f3f3612cca07aa6ef85917f11b50809"
+    },
+    "CALL-0631eea0c8354fcba8d19afe9c2482ad-01-RESULT.json": {
+      "bytes": 404,
+      "sha256": "de815e7e5778227b90606dd11d1fb4667988a4632f5c906daf9570add75ea1c2"
+    },
+    "folder-main-ERROR.json": {
+      "bytes": 536,
+      "sha256": "b6d7ffedb6e804150094e191ea50228b74bc4cede44f4ddbad0b0ccbfe9a1ac9"
+    },
+    "folder-main-INTENT.json": {
+      "bytes": 423,
+      "sha256": "911cb6cfe3db7b13b2540906105605bd3dc991dde0c0112f5ab9500b2d29efaf"
+    }
+  },
+  "unusedCorrectiveNames": [
+    "folder-main-RECONCILIATION-01.json",
+    "folder-main-corrective-02-INTENT.json",
+    "folder-main-corrective-02-RESULT.json",
+    "folder-main-corrective-02-ERROR.json",
+    "folder-main-RESULT.json"
+  ],
+  "oneAttemptKey": "folder-main-corrective-02",
+  "onlyNewControlAndEvidenceRoots": [
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-02"
+  ],
+  "freshConditions": [
+    "Explicit separate Root one-write admission",
+    "Current host/UID501/Aqua/Notes identity, original live capacity/peer/producer/ledger guards",
+    "Fresh unchanged fbe no-prompt permission before same-PID exec",
+    "Native original exact account and zero exact-name folders before one write",
+    "Original34/32/25-second write and native-call guards"
+  ],
+  "finiteBounds": {
+    "wholeSeconds": 120,
+    "activeSeconds": 100,
+    "closureSeconds": 20,
+    "ownRAMBytes": 268435456,
+    "ownNEWBytes": 33554432,
+    "metadataCapBytes": 16777216,
+    "metadataReserveBytes": 65536,
+    "sourceBytesStrictlyBelow": 131072,
+    "commandBytesStrictlyBelow": 250000,
+    "notesWritesMax": 1,
+    "nativeCallsMax": 3,
+    "automaticRetry": false,
+    "automaticSuccessor": false,
+    "GCPFilesystemOperations": false
+  },
+  "transportDerivation": {
+    "description": "Only three named NEW control files are reconstructed from authenticated existing source bytes. Each exact base SHA/length, progressive byte range SHA/length, extracted-before unique occurrence and complete final SHA/length must match. Original sources are read-only. All complete source and forward/inverse bytes are published here.",
+    "sha256": "f75247249b5ccd16bf7f6ab6b2306eec19cce8ed7648a1b869b78b0dbdfdf04e",
+    "rows": {
+      "create_folder_corrective_entry.py": {
+        "baseSHA256": "6dd756872af7049d5f7db44ad356b3bd0ed16b891235fc66f26f38b9108bb831",
+        "resultSHA256": "f66b4f2e2e2507f571796a99f2b5122af8a48b997791d70a5df6c53ac142f6de",
+        "bytes": 11269,
+        "spliceCount": 7,
+        "exact": true
+      },
+      "CREATE-FOLDER-CORRECTIVE-PHYSICAL.template.py": {
+        "baseSHA256": "0116d9f36fe93a5d6daedfb7356c7039ac0b359356b38ee28119861edc6a76d5",
+        "resultSHA256": "73e6379acdd978f264fe2c880356f58fd42e52779c419be108b18966f6199526",
+        "bytes": 21397,
+        "spliceCount": 12,
+        "exact": true
+      },
+      "synthetic_notes_reconciled.py": {
+        "baseSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+        "resultSHA256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+        "bytes": 33277,
+        "spliceCount": 9,
+        "exact": true
+      }
+    },
+    "existingSourceQualification": "Runtime no-follow FD read requires regular501:20/nlink1, stable identity and exact byte hashes; absence/drift refuses before any native operation."
+  },
+  "preparedPlanCustody": {
+    "completePreparedSHA256": "31147d0f7eb82f70268a1b402e61411487f6e83b6a685cb75655fdd54bd328f8",
+    "transportSHA256": "0bada4d9b47b01bbd1f65e714a3261170c32996665520f80e3c1ffad183dc781",
+    "failureProviderSource": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/PRIOR-WRITE-PROVIDER.raw.json",
+    "failureProviderSHA256": "640d66aef8f2f9006e90ee953ff4ac97b8e1d61deef29da78c39ee3d844e26f2",
+    "exactRecovery": true,
+    "onlyRuntimeFields": [
+      "runtimeAdmission",
+      "rootAuthority",
+      "operation"
+    ],
+    "actualPlanHashBoundInAdmissionAndArgv": true,
+    "deadline": "Exact Python normalized end-minus20 seconds; current create-folder plan is never overwritten."
+  },
+  "preservationMapDeduplication": {
+    "description": "The two prior identical protected-data dictionaries are represented once as protectedSnapshotExpected; snapshot function body and all checks remain byte-exact.",
+    "exact": true
+  },
+  "staticChecks": {
+    "byteSplices": {
+      "create_folder_corrective_entry.py": {
+        "baseSHA256": "6dd756872af7049d5f7db44ad356b3bd0ed16b891235fc66f26f38b9108bb831",
+        "resultSHA256": "f66b4f2e2e2507f571796a99f2b5122af8a48b997791d70a5df6c53ac142f6de",
+        "bytes": 11269,
+        "spliceCount": 7,
+        "exact": true
+      },
+      "CREATE-FOLDER-CORRECTIVE-PHYSICAL.template.py": {
+        "baseSHA256": "0116d9f36fe93a5d6daedfb7356c7039ac0b359356b38ee28119861edc6a76d5",
+        "resultSHA256": "73e6379acdd978f264fe2c880356f58fd42e52779c419be108b18966f6199526",
+        "bytes": 21397,
+        "spliceCount": 12,
+        "exact": true
+      },
+      "synthetic_notes_reconciled.py": {
+        "baseSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+        "resultSHA256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+        "bytes": 33277,
+        "spliceCount": 9,
+        "exact": true
+      }
+    },
+    "preparedPlanExactRecovery": true,
+    "retainedControlsExact": true,
+    "helpers": {
+      "supervisor": [
+        {
+          "name": "used",
+          "exact": true
+        },
+        {
+          "name": "save",
+          "exact": true
+        },
+        {
+          "name": "persist",
+          "exact": true
+        },
+        {
+          "name": "remaining",
+          "exact": true
+        },
+        {
+          "name": "ownedargv",
+          "exact": true
+        },
+        {
+          "name": "jsonlines",
+          "exact": true
+        },
+        {
+          "name": "stop_local",
+          "exact": true
+        },
+        {
+          "name": "allocated",
+          "exact": true
+        },
+        {
+          "name": "md",
+          "exact": true
+        },
+        {
+          "name": "read_raw",
+          "exact": true
+        },
+        {
+          "name": "snapshot",
+          "exact": true
+        }
+      ],
+      "entry": [
+        {
+          "name": "stamp",
+          "exact": true
+        },
+        {
+          "name": "digest",
+          "exact": true
+        },
+        {
+          "name": "record",
+          "exact": true
+        },
+        {
+          "name": "left",
+          "exact": true
+        }
+      ],
+      "physical": [
+        {
+          "name": "read_raw",
+          "exact": true
+        },
+        {
+          "name": "capture",
+          "exact": true
+        }
+      ]
+    },
+    "unadmittedBoundSourceBytes": 123574,
+    "unadmittedCap": 131072,
+    "unadmittedRefusal": "Error: Fresh separate one-corrective-folder authority required",
+    "noExecution": true,
+    "allConsumedPlanAndAdmissionKeysPresent": true,
+    "diffs": [
+      {
+        "name": "CORRECTIVE-DIRECT-EXECUTION",
+        "forwardSHA256": "c51bc81c99897efa79c51dbdc23f36dbc32bc1cd462ba506cd0861ad5f8cbde7",
+        "inverseSHA256": "4e5156c84ac895ce2ba1ebce303e21f0bf2fc6dfd4d6757b070abe05819f0261",
+        "exact": true
+      },
+      {
+        "name": "CORRECTIVE-DIRECT-BINDER",
+        "forwardSHA256": "3d957dd3cad8693e07329652e8b5d41b1008fa1574c2ebdd40d8b1e9820d85e0",
+        "inverseSHA256": "66cad4b0f5aeb1e35e6aa10f665f4a9cf744019164028a1713dda5d435bb7020",
+        "exact": true
+      },
+      {
+        "name": "CORRECTIVE-DIRECT-PLAN",
+        "forwardSHA256": "d6a01fa7e17a9d170a0a2f1dc54c48f4ec98783e118f92791e84ce76d56de525",
+        "inverseSHA256": "fd2ff8e44e283da26796d9b5f5f8b8823b1509c41de8966426a76334210a0753",
+        "exact": true
+      }
+    ]
+  },
+  "rootReportedEarlierSyntaxCheck": {
+    "sourceSHA256": "9150d944e6151a1fef55876ca7ed6b347d1737d55557d45019db1a86bfa92ce8",
+    "bytes": 32818,
+    "python39GrammarParseAndCompile": true,
+    "all13HelpersExact": true,
+    "elapsedSeconds": 0.039,
+    "providerReturnCode": 0,
+    "providerDurationSeconds": 0.12,
+    "ownAddressSpaceBytes": 268435456,
+    "cpuSeconds": 10,
+    "entryFreeBytes": 128868352,
+    "source": "Root team message; no separately published raw provider locator supplied",
+    "limit": "This was the pre-path-correction Python source only. It is not runtime acceptance, Notes/native execution or a claimed syntax run of final ca653."
+  },
+  "noNativeExecutionInPreparation": true,
+  "notesFolderID": null,
+  "actualCorrectiveInvocation": null,
+  "reviewScope": "Transport/binding/append-only closure; original producer and native operation algorithms unchanged except separately reviewed explicit correction lineage and the two-token native script correction.",
+  "rootReportedFinalSyntaxAndSelectorCheck": {
+    "sourceSHA256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+    "bytes": 33277,
+    "python39GrammarParseAndCompile": true,
+    "all13OriginalHelpersExact": true,
+    "pathSelectorStatementsOnlyExecuted": 4,
+    "validCombinations": 62,
+    "uniquePlainPlanFilenames": 62,
+    "invalidCasesRejected": 3,
+    "currentFolderPlanUnchanged": true,
+    "FRichPlanDistinct": true,
+    "wholeProducerExecuted": false,
+    "nativeOrNotesOrMacOrProjectWrites": 0,
+    "entryFreeBytes": 121810944,
+    "entryFloorBytes": 102760448,
+    "ownAddressSpaceBytes": 268435456,
+    "cpuLimitSeconds": 10,
+    "checkElapsedSeconds": 0.0401,
+    "providerReturnCode": 0,
+    "providerDurationSeconds": 0.13,
+    "cleanup": true,
+    "source": "Root team message; no separate raw-provider locator supplied",
+    "limit": "Source/component evidence only, not actual permission, folder creation, native compilation or runtime acceptance."
+  }
+}

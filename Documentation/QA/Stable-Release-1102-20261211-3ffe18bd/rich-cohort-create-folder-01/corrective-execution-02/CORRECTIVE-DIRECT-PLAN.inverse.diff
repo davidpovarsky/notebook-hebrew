@@ -1,0 +1,275 @@
+--- PLAN.create-folder-corrective.json
++++ 25e.PLAN.create-folder.json
+@@ -1,28 +1,24 @@
+ {
+-  "schema": "NotebookCorrectiveCreateFolderDirectPlan.v1",
+-  "state": "SOURCE_ONLY_RECONCILED_ONE_ATTEMPT_NO_RUNTIME_GRANT",
++  "schema": "NotebookOriginalCreateFolderDirectPlan.v1",
++  "state": "SOURCE_ONLY_NOT_ADMITTED",
+   "owner": "/root/apple_notes_sync",
+   "sourcePreparationOwner": "/root/asana_quality_storage",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "hostID": "host_4b47bdb65d00e49d",
+   "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+   "originalPermissionCommit": "4104663bb77b36624af25100d6f063141dff313f",
+-  "originalCallerCommit": "25e66e8b41db8e9663224985fceaf383867f8ed6",
+-  "originalCallerSHA256": "2bec5dd963ade4398eea189249bdacbdc1ac0275a72b334e456103eaa1a9f237",
+-  "directSupervisorSHA256": "ac8e920f91c739a9b5bb54c3bbd7aa15f041eb67670c53002ebc8041777def9d",
++  "originalCallerCommit": "d7efa2ef982aef963e5c461ec3ccbbf5baa19958",
++  "originalCallerSHA256": "5de9c5f679115d7d075d34dd7e74e9082ba07826a68cff141dcbbad07bb8f1fa",
++  "directSupervisorSHA256": "2bec5dd963ade4398eea189249bdacbdc1ac0275a72b334e456103eaa1a9f237",
+   "controls": {
+     "permission-preflight.js": "fbe496070cc7f0020c95e5d1e971bf170240ff96daa013763fc4409dcf0ef648",
++    "create_folder_entry.py": "6dd756872af7049d5f7db44ad356b3bd0ed16b891235fc66f26f38b9108bb831",
++    "CREATE-FOLDER-PHYSICAL.template.py": "0116d9f36fe93a5d6daedfb7356c7039ac0b359356b38ee28119861edc6a76d5",
+     "ACCOUNT-PROVIDER.raw.json": "2656ecf6a232e4942c3e3ccc23ea7c10eebbd840ddb9fac55742f113c3e0b5c0",
+-    "OPERATION-PLAN.original.json": "7c2986fd6eb56d41184ede21c9861ab2e612da33c319d1ee5462872a68643dcf",
+-    "create_folder_corrective_entry.py": "f66b4f2e2e2507f571796a99f2b5122af8a48b997791d70a5df6c53ac142f6de",
+-    "CREATE-FOLDER-CORRECTIVE-PHYSICAL.template.py": "73e6379acdd978f264fe2c880356f58fd42e52779c419be108b18966f6199526",
+-    "synthetic_notes_reconciled.py": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+-    "CONTROL-DERIVATIONS.json": "f75247249b5ccd16bf7f6ab6b2306eec19cce8ed7648a1b869b78b0dbdfdf04e",
+-    "CORRECTION-PLAN.prepared.json": "31147d0f7eb82f70268a1b402e61411487f6e83b6a685cb75655fdd54bd328f8",
+-    "CORRECTION-PLAN.transport.json": "0bada4d9b47b01bbd1f65e714a3261170c32996665520f80e3c1ffad183dc781"
++    "OPERATION-PLAN.original.json": "7c2986fd6eb56d41184ede21c9861ab2e612da33c319d1ee5462872a68643dcf"
+   },
+-  "controlRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02",
+-  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-02",
++  "controlRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01",
++  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-01",
+   "inputRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs",
+   "producerInputHashes": {
+     "synthetic_notes.py": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+@@ -192,12 +188,12 @@
+     "pythonPath": "/usr/bin/python3",
+     "osascriptPath": "/usr/bin/osascript",
+     "homeOverride": false,
+-    "preflightPythonPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/create_folder_corrective_entry.py",
+-    "preflightJXAPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/permission-preflight.js",
+-    "futureProducerPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/synthetic_notes_reconciled.py",
+-    "futureProducerSHA256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+-    "futureAppleScriptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/native-notes.corrected.applescript",
+-    "futureAppleScriptSHA256": "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3",
++    "preflightPythonPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/create_folder_entry.py",
++    "preflightJXAPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/permission-preflight.js",
++    "futureProducerPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py",
++    "futureProducerSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
++    "futureAppleScriptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/native-notes.applescript",
++    "futureAppleScriptSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+     "requiresSameFutureExecutableUIDBootstrapChain": true,
+     "permissionPortableToDifferentCaller": false,
+     "permissionIsTimeLocalOnly": true,
+@@ -205,10 +201,7 @@
+     "canonicalJournal": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+     "samePythonPIDExec": true,
+     "originalNativeInheritsPrivateGroup": true,
+-    "originalNativePIDRecorded": false,
+-    "originalInputProducerSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+-    "originalInputAppleScriptSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+-    "correctiveAttemptKey": "folder-main-corrective-02"
++    "originalNativePIDRecorded": false
+   },
+   "wholeSeconds": 120,
+   "activeSeconds": 100,
+@@ -237,7 +230,7 @@
+   "actualProviderReceipt": null,
+   "automaticRetry": false,
+   "automaticSuccessor": false,
+-  "outcomeSemantics": "One new explicitly authorized corrective02 attempt after actual absence, fresh same-caller permission and original zero-folder native guard. Old five records and original30 inputs remain exact. Canonical success is appended only after observed corrective success with complete lineage. Any unknown outcome remains no-retry; no automatic successor.",
++  "outcomeSemantics": "Fresh unchanged public no-prompt check must return noErr for the same existing target before same-PID exec of the unchanged original explicit-account create-folder producer. The original producer checks zero exact-name folders before one write, retains durable canonical intent/results, and enforces 34/32 seconds. Only exact natural successful journal/stdout and preservation evidence qualifies folder creation. Unknown dispatched outcome remains UNCERTAIN_DO_NOT_RETRY_WRITE. No separate inspect receipt, retry, journal reset, adoption or automatic successor.",
+   "originalPermissionExecutionCommit": "f09cb4dec834e8f5ef1e30134cfe136f8c85ccdb",
+   "expectedTarget": {
+     "pid": 80400,
+@@ -277,12 +270,83 @@
+   "successCombinedNativeCalls": 2,
+   "producerPrewriteReserveSeconds": 34,
+   "producerDispatchReserveSeconds": 32,
+-  "canonicalPriorIntentOrResult": "Only the five hash-bound original failed records may exist; no corrective link/intent/result/error or canonical success may preexist. Never reset or move this journal.",
++  "canonicalPriorIntentOrResult": "REFUSE; never change the canonical journal to bypass a prior intent/result",
+   "canonicalJournalMetadataMaxFiles": 64,
+   "canonicalJournalPriorReadCapBytes": 131072,
+   "rawCustodyTotalCapBytes": 98304,
+   "originalNativeChildPIDRecorded": false,
+   "originalNativeChildInheritsPrivatePG": true,
++  "protectedExistingCohort": {
++    "configuration": {
++      "batchSize": 1,
++      "configuration": {
++        "automatically": false,
++        "destinationIdentifiers": {
++          "/users/m1/library/application support/com.davidpovarsky.notebookhebrew.qa.d2f85ca0/imported notes/apple notes": "edd324e7-2d29-453a-8f02-740d0aff92e7"
++        },
++        "destinationName": "Apple Notes",
++        "enabled": true,
++        "identifier": "edd324e7-2d29-453a-8f02-740d0aff92e7",
++        "lastSync": 818689856.360385,
++        "managedDestinationName": "Apple Notes",
++        "sourceName": ""
++      },
++      "direction": "both"
++    },
++    "managedFiles": [
++      {
++        "bytes": 677,
++        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/6c8295e2c6b3d9b7-0001-fixture.pdf",
++        "sha256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad"
++      },
++      {
++        "bytes": 1894,
++        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/91591cfa16b12d91-source.webarchive",
++        "sha256": "91591cfa16b12d915eda383b9f6fef0ad52eddf3a2446544acee011699faee20"
++      },
++      {
++        "bytes": 2900,
++        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/a524cbae9f6d8d00-source.webarchive",
++        "sha256": "a524cbae9f6d8d00a3344f3c0534648afab7e1b4e262910f25772f4c2a3d8787"
++      },
++      {
++        "bytes": 81,
++        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/e3a5bdde9625acef-0001-fixture.png",
++        "sha256": "e3a5bdde9625acef6e340e9c288cd4c1d51717d1b14ada32dac765e092bb0f69"
++      },
++      {
++        "bytes": 2883,
++        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/e4bb1b034f65de39-source.webarchive",
++        "sha256": "e4bb1b034f65de39de5a2f74ec7498ab9709936441d6202bf423710a75767355"
++      },
++      {
++        "bytes": 3432,
++        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 01 English table.md",
++        "sha256": "9c84709fd485049aa126fe57e13c2c381e62a644b814253603b94993a34fd1d8"
++      },
++      {
++        "bytes": 4364,
++        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 02 עברית ותמונה.md",
++        "sha256": "374e7dd426bbb6a893d5debd5e5b5a92b8927e930336f30f30e7504d54f788c1"
++      },
++      {
++        "bytes": 1343,
++        "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 03 PDF.md",
++        "sha256": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa"
++      }
++    ],
++    "protectedLocalFiles": [
++      {
++        "bytes": 97,
++        "name": "Inbox/NBQ S07 edd324e7 20261211 copy 01.md",
++        "sha256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2"
++      }
++    ],
++    "protectedState": {
++      "session-v2.json": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
++      "state.json": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b"
++    }
++  },
+   "protectedSnapshotExpected": {
+     "configuration": {
+       "batchSize": 1,
+@@ -362,107 +426,5 @@
+     "preservation": "Only the new UUID folder may be created. No old-note, append, Shortcut, ledger, ACK or shared-provider operation is dispatched. No fresh old-Notes content hash is claimed."
+   },
+   "actualFolderID": null,
+-  "actualProducerInvocation": null,
+-  "correctiveProducerCommit": "b4d5f9d12b7eca7e53783e7d6fe4a789e5142751",
+-  "correctiveProducerPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/synthetic_notes_reconciled.py",
+-  "correctiveProducerSHA256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+-  "correctedNativePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/native-notes.corrected.applescript",
+-  "correctedNativeSHA256": "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3",
+-  "correctionPlanActualPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/CORRECTION-PLAN.actual.json",
+-  "priorWriteReceipts": {
+-    "result": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/RESULT.mac-raw.json",
+-      "sha256": "1b3067afc3e8f487f88a5263bc7791f0ad54dfaed420d1a19776c82cbc5a8210"
+-    },
+-    "physical": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/PHYSICAL-CLOSURE.mac-raw.json",
+-      "sha256": "d605e08b6fe626efb5357d955833a95bcba56154fd12128e1f61794d4ede8e09"
+-    },
+-    "aggregate": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "8b8caad9758c0f86ba7582e01c17b934a9e1dee69cef5a0aeafd30a639c477d7"
+-    }
+-  },
+-  "priorWriteInvocation": "0631eea0c8354fcba8d19afe9c2482ad",
+-  "priorJournalFiles": {
+-    "INVOKE-0631eea0c8354fcba8d19afe9c2482ad.json": {
+-      "bytes": 628,
+-      "sha256": "9db9f5e1551420592b715a05d86578b5b6f24e2576d68eebb4a3cadbcddb8dcc"
+-    },
+-    "CALL-0631eea0c8354fcba8d19afe9c2482ad-01-INTENT.json": {
+-      "bytes": 524,
+-      "sha256": "9d7fc81bf26a245fbd1f56038cfeb9fc2f3f3612cca07aa6ef85917f11b50809"
+-    },
+-    "CALL-0631eea0c8354fcba8d19afe9c2482ad-01-RESULT.json": {
+-      "bytes": 404,
+-      "sha256": "de815e7e5778227b90606dd11d1fb4667988a4632f5c906daf9570add75ea1c2"
+-    },
+-    "folder-main-ERROR.json": {
+-      "bytes": 536,
+-      "sha256": "b6d7ffedb6e804150094e191ea50228b74bc4cede44f4ddbad0b0ccbfe9a1ac9"
+-    },
+-    "folder-main-INTENT.json": {
+-      "bytes": 423,
+-      "sha256": "911cb6cfe3db7b13b2540906105605bd3dc991dde0c0112f5ab9500b2d29efaf"
+-    }
+-  },
+-  "reconciliationReceipts": {
+-    "result": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/RESULT.mac-raw.json",
+-      "sha256": "9cd72970a14c03216961b3f3f2119a302f6ff73df30feea656c82e3d6b79285b",
+-      "bytes": 7490
+-    },
+-    "physical": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/PHYSICAL-CLOSURE.mac-raw.json",
+-      "sha256": "d0a23dab0a47914185da32f4611fcafbc4c985267d0cacd8201e5abaebc9185e",
+-      "bytes": 918
+-    },
+-    "aggregate": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "9dffd997639dc0ea7faa57efbf1a3582de0b946a0d073284761b28dd9e206716",
+-      "bytes": 1382
+-    }
+-  },
+-  "reconciliationProviderSHA256": "25218c30513101337e522e921991bb14fec2f872d4bb9df598df67ec8f4bbeba",
+-  "reconciliationProviderJobID": "job_4fdf1f1e0f66",
+-  "reconciliationSourceCommit": "974c4367452294561959f8a7e1756a0097df6940",
+-  "reconciliationActualCommit": "0b443f71a1e041a2e30c067a6a31aa6b2ae4cd0b",
+-  "reconciliationCompleteCustodyCommit": "f7b9184d60207a01d4f29b3a2bf2d7e7b6f70716",
+-  "correctiveAttemptKey": "folder-main-corrective-02",
+-  "reconciliationLinkName": "folder-main-RECONCILIATION-01.json",
+-  "correctiveAbsentNames": [
+-    "folder-main-RECONCILIATION-01.json",
+-    "folder-main-corrective-02-INTENT.json",
+-    "folder-main-corrective-02-RESULT.json",
+-    "folder-main-corrective-02-ERROR.json",
+-    "folder-main-RESULT.json"
+-  ],
+-  "retainedStageProviderPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/STAGE-PROVIDER.raw.json",
+-  "transportPayloads": [
+-    "CONTROL-DERIVATIONS.json",
+-    "CORRECTION-PLAN.transport.json"
+-  ],
+-  "derivedControls": [
+-    "create_folder_corrective_entry.py",
+-    "CREATE-FOLDER-CORRECTIVE-PHYSICAL.template.py",
+-    "synthetic_notes_reconciled.py"
+-  ],
+-  "retainedControls": {
+-    "permission-preflight.js": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/permission-preflight.js",
+-      "bytes": 4636,
+-      "sha256": "fbe496070cc7f0020c95e5d1e971bf170240ff96daa013763fc4409dcf0ef648"
+-    },
+-    "ACCOUNT-PROVIDER.raw.json": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/ACCOUNT-PROVIDER.raw.json",
+-      "bytes": 5431,
+-      "sha256": "2656ecf6a232e4942c3e3ccc23ea7c10eebbd840ddb9fac55742f113c3e0b5c0"
+-    },
+-    "OPERATION-PLAN.original.json": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/OPERATION-PLAN.original.json",
+-      "bytes": 14259,
+-      "sha256": "7c2986fd6eb56d41184ede21c9861ab2e612da33c319d1ee5462872a68643dcf"
+-    }
+-  },
+-  "correctionFailureProviderPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/PRIOR-WRITE-PROVIDER.raw.json"
++  "actualProducerInvocation": null
+ }
