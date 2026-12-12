@@ -1,0 +1,399 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 23ca209..40aefcb 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -35,6 +35,8 @@ versions follow [semantic versioning](https://semver.org).
+ 
+ ### Fixed
+ 
++- In the development embedded editor, reloading the same document retires the previous MiniApp activation, including a reload triggered while opening the app.
++
+ - In tables, the caret in Hebrew or Arabic text sits at the letter you click, and at the start of a word on its
+   right, also beside vowel points and emoji.
+ - In the outline, a title or heading in Hebrew or Arabic lines up on the right and is indented from there, while
+diff --git a/Documentation/Inline-MiniApp-Web-Links-20261212.md b/Documentation/Inline-MiniApp-Web-Links-20261212.md
+index 1e72c59..db6a747 100644
+--- a/Documentation/Inline-MiniApp-Web-Links-20261212.md
++++ b/Documentation/Inline-MiniApp-Web-Links-20261212.md
+@@ -54,3 +54,27 @@ Actual results must be attached before this follow-on is accepted.
+ README and the Unreleased changelog describe this development integration.
+ There is no new visible control or changed existing README picture. No release
+ version, frozen product, upstream pull request or repository metadata changes.
++
++## Composition with the original editor reload fix
++
++The component now also includes the exact original four-path delta from
++`9a8fc8d973b914e39f4260fd369c66adcfe5c80d` to the accepted editor component
++`2a3ad789e022124a1b7ff75d588f42dbda95638d`. All four current preimages were
++byte-identical to that original preimage before applying it. Three production
++leaves publish the original controller load completion, mirror its existing
++loadCount in NotebookEditorSession, and retire embedded activation on a changed
++load epoch. The original callback reentrancy guard prevents a replacement load
++from receiving a stale scroll mapping. No independent document generation,
++storage acknowledgement or writer is introduced.
++
++The fourth leaf is the original EditorSDKPresentationRetirementTests fixture.
++Its original five cases and five added cases are carried unchanged. Original
++AppKit5 execution belongs to source2a3 (RESULT9d790 / FULLc6f65447); it is not a
++new execution or a full acceptance claim for this composition. The independent
++file-chip presentation and native root/scope additions from the MiniApps branch
++remain intact. UIKit4 remains pending on its exact existing fixture.
++
++The current inline target still selects only its explicit14 +5 +5 =24 methods.
++The separate SDK fixture is not silently counted in those24. No package pin,
++Hanlin source, current app graph, original14/ownership5/web-link5 body, frozen
++release57f8, or final merge is changed by this composition.
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift
+index d602992..fc2d15b 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift
+@@ -24,6 +24,8 @@ public struct LinkSuggestion: Equatable, Sendable {
+ /// What the editor needs from the app: where links go and what to do when you follow one.
+ @MainActor
+ public protocol EditorControllerDelegate: AnyObject {
++    /// The original native load is fully installed. This is not a storage acknowledgement.
++    func editorDocumentDidLoad(_ editor: EditorController)
+     func editorTextDidChange(_ editor: EditorController)
+     func editorSelectionDidChange(_ editor: EditorController)
+     func editorTitleDidChange(_ editor: EditorController)
+@@ -68,6 +70,7 @@ public enum TodoPart: Sendable {
+ }
+ 
+ public extension EditorControllerDelegate {
++    func editorDocumentDidLoad(_ editor: EditorController) {}
+     func editorSelectionDidChange(_ editor: EditorController) {}
+     func editorTitleDidChange(_ editor: EditorController) {}
+     func editorOutlineDidChange(_ editor: EditorController) {}
+@@ -382,6 +385,8 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
+         if focusTitle, !waiting {
+             self.focusTitle()
+         }
++        // A delegate may re-enter loading; do not mutate the completed load after this callback.
++        delegate?.editorDocumentDidLoad(self)
+     }
+ 
+     /// Takes in a new version of the text from disk (changed elsewhere, or merged with it). Only the part that
+@@ -1064,7 +1069,10 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
+         guard isInWindow, storage.length > 0 else { return load(text: text, folder: folder, title: title, meta: meta, syntax: syntax) }
+         let index = firstVisibleCharacter()
+         let offset = yPosition(of: index) - visibleRect.minY
++        let expectedLoadCount = loadCount + 1
+         load(text: text, folder: folder, title: title, meta: meta, syntax: syntax)
++        // The completion delegate may already have loaded another note.
++        guard loadCount == expectedLoadCount else { return }
+         let mapped = min(max(0, map(index)), storage.length)
+         layoutManager.ensureLayout(forCharacterRange: NSRange(location: 0, length: min(storage.length, mapped + 1)))
+         setScrollTop(max(-topInset, yPosition(of: mapped) - offset))
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift
+index a254387..0befd89 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift
+@@ -120,7 +120,9 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         self.storage = storage
+         self.configuration = configuration
+         self.onEvent = onEvent
+-        controller = EditorController()
++        let nativeController = EditorController()
++        controller = nativeController
++        embeddedContentLoadCount = nativeController.loadCount
+         super.init()
+         #if os(macOS)
+         controller.sessionUndoManager = UndoManager()
+@@ -131,6 +133,9 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+ 
+     /// Exact source text. Reading it is explicit so typing does not copy a large document per key.
+     public var source: String { controller.text }
++    /// The original controller's native load epoch, published through its original
++    /// delegate. This mirrors that value; it is not a separate document generation.
++    private(set) var embeddedContentLoadCount: Int
+     public var hasEditingContext: Bool { document != nil || draft != nil }
+     public var hasPendingRecovery: Bool { committedWithoutOwnership != nil && !isClosedForRecovery }
+     public var hasUnsavedChanges: Bool {
+@@ -1186,6 +1191,11 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
+         #endif
+     }
+ 
++    public func editorDocumentDidLoad(_ editor: EditorController) {
++        guard editor === controller else { return }
++        embeddedContentLoadCount = controller.loadCount
++    }
++
+     public func editorTextDidChange(_ editor: EditorController) {
+         guard !applyingDocument, permitsHostCallbacks, let identity = editingIdentity else { return }
+         editGeneration += 1
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift
+index 8e48477..85ad069 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift
+@@ -91,6 +91,7 @@ public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
+     private struct Activation {
+         weak var owner: NotebookEditorSession?
+         let reference: NotebookEditorEmbeddedContentReference
++        let loadCount: Int
+     }
+     @State private var activation: Activation?
+ 
+@@ -103,14 +104,16 @@ public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
+     public var body: some View {
+         Group {
+             if matchesDocument, activation?.owner === session,
+-               activation?.reference == reference {
++               activation?.reference == reference,
++               activation?.loadCount == session.embeddedContentLoadCount {
+                 content(reference)
+             } else {
+                 Button {
+-                    // The original host callback may retire this authority synchronously.
++                    // The original host callback may retire or reload this authority synchronously.
++                    let loadCount = session.embeddedContentLoadCount
+                     guard matchesDocument, session.activateEmbeddedContent(reference),
+-                          matchesDocument else { return }
+-                    activation = Activation(owner: session, reference: reference)
++                          matchesDocument, session.embeddedContentLoadCount == loadCount else { return }
++                    activation = Activation(owner: session, reference: reference, loadCount: loadCount)
+                 } label: {
+                     VStack(alignment: .leading, spacing: 4) {
+                         Label(reference.title, systemImage: "play.rectangle")
+@@ -129,6 +132,7 @@ public struct NotebookEditorEmbeddedContentHost<Content: View>: View {
+             if !matches { activation = nil }
+         }
+         .onChange(of: ObjectIdentifier(session)) { _, _ in activation = nil }
++        .onChange(of: session.embeddedContentLoadCount) { _, _ in activation = nil }
+         .onChange(of: reference) { _, _ in activation = nil }
+     }
+     private var matchesDocument: Bool {
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift
+index 8bc5cff..cdaf5b8 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift
+@@ -213,6 +213,176 @@ final class EditorSDKPresentationRetirementTests: XCTestCase {
+         }
+     }
+ 
++    func testSameDocumentReloadDismantlesPriorContentAndRequiresNewActivation() async throws {
++        let store = PresentationRetirementStore()
++        let session = try await editor(store)
++        let reference = try reference(session)
++        let baseline = session.document
++        let lifetime = PresentationRetirementLifetime()
++        let window = mount(NotebookEditorEmbeddedContentHost(session: session,
++            reference: reference) { _ in PresentationRetirementProbe(lifetime: lifetime) })
++        try clickCenter(window)
++        try await until("The initial original content must mount") { lifetime.created == 1 }
++        let loadCount = session.controller.loadCount
++
++        // The same provider bytes and IDs still produce a new original native load.
++        try await session.open(documentID: store.initial.documentID)
++        XCTAssertEqual(session.document, baseline)
++        XCTAssertEqual(session.controller.loadCount, loadCount + 1)
++        try await until("Same-identity reload must dismantle the old supplied content") {
++            lifetime.dismantled == 1
++        }
++        try await settle()
++        XCTAssertEqual(lifetime.created, 1, "Reload is not a fresh activation")
++        XCTAssertFalse(session.isEditingAuthorityRevoked)
++        XCTAssertEqual(store.loadCount, 2)
++        XCTAssertEqual(store.writeCount, 0)
++        XCTAssertThrowsError(try session.prepareDraftCheckpoint(),
++                             "Unmounting does not prove the external renderer has drained")
++
++        try clickCenter(window)
++        try await until("The reloaded projection requires its own explicit activation") {
++            lifetime.created == 2
++        }
++        XCTAssertEqual(lifetime.dismantled, 1)
++    }
++
++    func testSynchronousActivationCallbackSameDocumentReloadNeverMountsOldContent() async throws {
++        let store = PresentationRetirementStore()
++        let session = try await editor(store)
++        let reference = try reference(session)
++        let baseline = session.document
++        let loadCount = session.controller.loadCount
++        let lifetime = PresentationRetirementLifetime()
++        var activations = 0
++        var callbackError: Error?
++        session.onEvent = { [weak session] event in
++            if case .embeddedContentRequested = event {
++                activations += 1
++                do { try session?.cancelEditing() }
++                catch { callbackError = error }
++            }
++        }
++        let window = mount(NotebookEditorEmbeddedContentHost(session: session,
++            reference: reference) { _ in PresentationRetirementProbe(lifetime: lifetime) })
++        try clickCenter(window)
++        try await until("The original activation callback must run") { activations == 1 }
++        try await settle()
++        XCTAssertNil(callbackError)
++        XCTAssertEqual(session.controller.loadCount, loadCount + 1)
++        XCTAssertEqual(session.document, baseline)
++        XCTAssertFalse(session.isEditingAuthorityRevoked)
++        XCTAssertEqual(lifetime.created, 0, "A same-ID reload inside the callback invalidates activation")
++        XCTAssertEqual(lifetime.dismantled, 0)
++        XCTAssertEqual(store.loadCount, 1, "Cancel uses the already retained original baseline")
++        XCTAssertEqual(store.writeCount, 0)
++
++        session.onEvent = nil
++        try clickCenter(window)
++        try await until("A later explicit activation may use the current original load") {
++            lifetime.created == 1
++        }
++    }
++
++    func testDirectNativeSameByteReloadDismantlesContentWithoutSessionEditEvent() async throws {
++        let store = PresentationRetirementStore()
++        let session = try await editor(store)
++        let reference = try reference(session)
++        let baseline = try XCTUnwrap(session.document)
++        let lifetime = PresentationRetirementLifetime()
++        var editedEvents = 0
++        session.onEvent = { if case .edited = $0 { editedEvents += 1 } }
++        let window = mount(NotebookEditorEmbeddedContentHost(session: session,
++            reference: reference) { _ in PresentationRetirementProbe(lifetime: lifetime) })
++        try clickCenter(window)
++        try await until("The original content must mount") { lifetime.created == 1 }
++        let loadCount = session.controller.loadCount
++
++        // No provider/session install and no changed headings/stats: the actual native
++        // load callback must publish its own epoch, not infer it from an edit event.
++        session.controller.load(text: baseline.source, folder: baseline.assetBaseURL,
++            title: baseline.title, meta: "", syntax: baseline.syntax)
++        XCTAssertEqual(session.controller.loadCount, loadCount + 1)
++        XCTAssertEqual(session.embeddedContentLoadCount, session.controller.loadCount)
++        try await until("A direct original same-byte load must dismantle stale content") {
++            lifetime.dismantled == 1
++        }
++        try await settle()
++        XCTAssertEqual(lifetime.created, 1)
++        XCTAssertEqual(editedEvents, 0)
++        XCTAssertEqual(session.document, baseline)
++        XCTAssertEqual(store.loadCount, 1)
++        XCTAssertEqual(store.writeCount, 0)
++
++        try clickCenter(window)
++        try await until("The new native load still requires explicit activation") {
++            lifetime.created == 2
++        }
++    }
++
++    func testReentrantNativeLoadCompletionCannotRestorePreviousScrollMapping() async throws {
++        let controller = EditorController()
++        controller.load(text: String(repeating: "Original line\n", count: 80),
++                        folder: nil, title: "Original", meta: "")
++        let window = mount(NoteEditorView(editor: controller), width: 620, height: 360)
++        try await until("The original native editor must be mounted") {
++            controller.textView.window === window
++        }
++        let loadCount = controller.loadCount
++        var replaced = false
++        var staleMappingCalls = 0
++        let delegate = PresentationReentrantLoadDelegate { current in
++            guard !replaced else { return }
++            replaced = true
++            current.load(text: "Newest original note", folder: nil, title: "Newest", meta: "")
++        }
++        controller.delegate = delegate
++        withExtendedLifetime(delegate) {
++            controller.load(text: String(repeating: "Intermediate line\n", count: 80),
++                folder: nil, title: "Intermediate", meta: "", keepingPlace: { index in
++                    staleMappingCalls += 1
++                    return index
++                })
++        }
++        XCTAssertTrue(replaced, "The real original completion callback must re-enter loading")
++        XCTAssertEqual(controller.loadCount, loadCount + 2)
++        XCTAssertEqual(controller.text, "Newest original note")
++        XCTAssertEqual(controller.titleText, "Newest")
++        XCTAssertEqual(staleMappingCalls, 0,
++                       "A previous note's mapping must not run after a newer load completed")
++        XCTAssertEqual(controller.sourceSelection, NSRange(location: 0, length: 0))
++        controller.delegate = nil
++    }
++
++    func testFailedSameDocumentReloadKeepsCurrentContentActivation() async throws {
++        let store = PresentationRetirementStore()
++        let session = try await editor(store)
++        let reference = try reference(session)
++        let lifetime = PresentationRetirementLifetime()
++        let window = mount(NotebookEditorEmbeddedContentHost(session: session,
++            reference: reference) { _ in PresentationRetirementProbe(lifetime: lifetime) })
++        try clickCenter(window)
++        try await until("The original content must be active") { lifetime.created == 1 }
++        let loadCount = session.controller.loadCount
++        let baseline = session.document
++        store.rejectLoads = true
++
++        do {
++            try await session.open(documentID: store.initial.documentID)
++            XCTFail("The original storage boundary must refuse the load")
++        } catch {
++            XCTAssertEqual(error as? PresentationRetirementBoundaryError, .loadRefused)
++        }
++        try await settle()
++        XCTAssertEqual(session.controller.loadCount, loadCount)
++        XCTAssertEqual(session.document, baseline)
++        XCTAssertEqual(lifetime.created, 1)
++        XCTAssertEqual(lifetime.dismantled, 0,
++                       "A failed provider read does not replace the retained original load")
++        XCTAssertEqual(store.loadCount, 2)
++        XCTAssertEqual(store.writeCount, 0)
++    }
++
+     func testReturningToFormerProjectionRequiresExplicitActivationAgain() async throws {
+         let store = PresentationRetirementStore()
+         let session = try await editor(store)
+@@ -279,7 +449,7 @@ private struct PresentationRetirementProbe: NSViewRepresentable {
+     }
+ }
+ 
+-private enum PresentationRetirementBoundaryError: Error { case timeout, unexpectedWrite }
++private enum PresentationRetirementBoundaryError: Error, Equatable { case timeout, unexpectedWrite, loadRefused }
+ 
+ @MainActor
+ private final class PresentationRetirementStore: NotebookEditorStorage {
+@@ -289,9 +459,11 @@ private final class PresentationRetirementStore: NotebookEditorStorage {
+         revision: "v2", title: "Other", source: "Other original projection")
+     var loadCount = 0
+     var writeCount = 0
++    var rejectLoads = false
+ 
+     func load(documentID: String) async throws -> NotebookEditorDocument {
+         loadCount += 1
++        if rejectLoads { throw PresentationRetirementBoundaryError.loadRefused }
+         if documentID == initial.documentID { return initial }
+         if documentID == other.documentID { return other }
+         throw NotebookEditorStorageError.notFound
+@@ -307,3 +479,19 @@ private final class PresentationRetirementStore: NotebookEditorStorage {
+         throw PresentationRetirementBoundaryError.unexpectedWrite
+     }
+ }
++
++/// Explicit legacy delegate boundary; every rendered editor and load above is original.
++@MainActor
++private final class PresentationReentrantLoadDelegate: EditorControllerDelegate {
++    let didLoad: (EditorController) -> Void
++    init(didLoad: @escaping (EditorController) -> Void) { self.didLoad = didLoad }
++    func editorDocumentDidLoad(_ editor: EditorController) { didLoad(editor) }
++    func editorTextDidChange(_ editor: EditorController) {}
++    func editorTitleDidChange(_ editor: EditorController) {}
++    func editor(_ editor: EditorController, open target: LinkTarget.Kind) {}
++    func editor(_ editor: EditorController, quickLook url: URL) {}
++    func editor(_ editor: EditorController, commitTitle title: String) {}
++    func editor(_ editor: EditorController, suggestionsFor query: String) -> [LinkSuggestion] { [] }
++    func editor(_ editor: EditorController, resolve target: String) -> URL? { nil }
++    func editorNoteName(_ editor: EditorController) -> String { editor.titleText }
++}
+diff --git a/README.md b/README.md
+index b64fe18..4a9c514 100644
+--- a/README.md
++++ b/README.md
+@@ -1039,6 +1039,8 @@ Replace; otherwise ⌥⌘F searches. On iPhone and iPad:
+ 
+ The in-progress inline MiniApps component can dispatch web-link buttons through the same system link opener as ordinary note links. The button must still belong to the current note and window when it is used. Only absolute HTTP and HTTPS web addresses are enabled by this supplier. This component is awaiting native acceptance and is separate from the current frozen TestFlight release.
+ 
++The embedded editor also retires a previous MiniApp activation when its original document is loaded again, including a reload of the same note.
++
+ See [the integration and validation record](Documentation/Inline-MiniApp-Web-Links-20261212.md).
+ 
+ ## Not there yet

@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "task": "/root/ui_upstream_recovery",
+  "status": "SOURCE_CLEAR",
+  "scope": "Independent source composition review only; no compiler, native, acceptance rerun, product merge or source edits.",
+  "worktree": "/mnt/development/projects/notebook-inline-sdk-reload-composition-5d1c1ec6",
+  "base": "c9abad1deb2b1feb220e16619abfac287223119f",
+  "candidatePatchSHA256": "8449f2b38fdcc34c077a709c652150dd199550d5612a83fe97e6e836358d95f4",
+  "originalPreimage": "9a8fc8d973b914e39f4260fd369c66adcfe5c80d",
+  "acceptedOriginalSource": "2a3ad789e022124a1b7ff75d588f42dbda95638d",
+  "rootPreimageProofSHA256": "5688ad0fb4d6f12cfdd039ff04397e7df4066e24feb4eb8b7183714dc047b0d7",
+  "originalAndCandidateFourPathDeltaSHA256": "e3dee9b81eb9c7a3a096b19f17ba42518c49344b024187b918b5985845d1461c",
+  "sourcePatchByteExact": true,
+  "files": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+      "preimageSHA256": "26b34b13be5c55ecdaed3872a0551abb20bfaf439ce8336651732c2edcfc7fc8",
+      "candidateBaseSHA256": "26b34b13be5c55ecdaed3872a0551abb20bfaf439ce8336651732c2edcfc7fc8",
+      "postimageSHA256": "e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d",
+      "candidateIndexSHA256": "e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d",
+      "worktreeSHA256": "e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d",
+      "originalPreimageExact": true,
+      "originalPostimageExact": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "preimageSHA256": "63ec84b49e68ad2afe9ab2911d65f40f80f9fa8e2301238d8862c6accd5bbcd9",
+      "candidateBaseSHA256": "63ec84b49e68ad2afe9ab2911d65f40f80f9fa8e2301238d8862c6accd5bbcd9",
+      "postimageSHA256": "81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419",
+      "candidateIndexSHA256": "81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419",
+      "worktreeSHA256": "81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419",
+      "originalPreimageExact": true,
+      "originalPostimageExact": true
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+      "preimageSHA256": "b4e6cc62bea969439b0b3d0cd067600efe68ba25227997fa2ed1f6c3a57c93f4",
+      "candidateBaseSHA256": "b4e6cc62bea969439b0b3d0cd067600efe68ba25227997fa2ed1f6c3a57c93f4",
+      "postimageSHA256": "867ece2cb2b708fda47ef8aeac848c886c4760b5da61f99042fb1d2985bb2351",
+      "candidateIndexSHA256": "867ece2cb2b708fda47ef8aeac848c886c4760b5da61f99042fb1d2985bb2351",
+      "worktreeSHA256": "867ece2cb2b708fda47ef8aeac848c886c4760b5da61f99042fb1d2985bb2351",
+      "originalPreimageExact": true,
+      "originalPostimageExact": true
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+      "preimageSHA256": "12b4380a672a77c9658e05ef448cf93cbd034aeae0922bf8b2ee407e19d2b351",
+      "candidateBaseSHA256": "12b4380a672a77c9658e05ef448cf93cbd034aeae0922bf8b2ee407e19d2b351",
+      "postimageSHA256": "9dce8f918f4a3784ea8d300e77ca4ca80d00fd96eaa6fcd7d815f70e5a9f8a69",
+      "candidateIndexSHA256": "9dce8f918f4a3784ea8d300e77ca4ca80d00fd96eaa6fcd7d815f70e5a9f8a69",
+      "worktreeSHA256": "9dce8f918f4a3784ea8d300e77ca4ca80d00fd96eaa6fcd7d815f70e5a9f8a69",
+      "originalPreimageExact": true,
+      "originalPostimageExact": true
+    }
+  ],
+  "stagedAllPaths": [
+    "CHANGELOG.md",
+    "Documentation/Inline-MiniApp-Web-Links-20261212.md",
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+    "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+    "README.md"
+  ],
+  "unstagedTrackedPaths": [],
+  "indexTree": "27a0e02ee75e569a6142160b1c2c77bf8486b10a",
+  "findings": [
+    "All four current base file bytes exactly equal original9a8 preimages; all four staged/worktree bytes exactly equal accepted2a3 postimages. The original four-path git delta and current staged source delta are byte-identical e3dee9b8, not reauthored or partially copied.",
+    "The original controller completion is additive with a default delegate implementation and occurs after the native load is installed. Its keepingPlace overload retains the original exact loadCount reentrancy check before invoking the stale mapping. No storage acknowledgement is introduced.",
+    "NotebookEditorSession mirrors the original controller loadCount through the exact controller identity callback; it does not create an independent document generation, writer, store or persistence boundary.",
+    "The original embedded host ties activation to the captured original load epoch as well as owner/reference/document identity. Both synchronous callback reload rejection and subsequent epoch-change retirement remain exact accepted source.",
+    "The companion SDK fixture is the exact accepted original file. The five original and five added cases are preserved; no assertion, selector, timing, input, action or skip is rewritten by this composition.",
+    "The complete staged change set is exactly four original source/test paths and three documentation files. There are no unstaged tracked changes or nested instruction files in the reviewed repository paths. All other tracked source, package declarations/pins, app graph, MiniApps file-chip/root/scope/web-link changes, current24 preparation and native bindings remain at the unchanged c9abad base.",
+    "README and Unreleased changelog describe development behavior. The integration record explicitly scopes historical AppKit5 to source2a3, keeps current24 and UIKit4 pending, and does not add the SDK fixture to the explicit24 methods. No current composition build/native acceptance is claimed.",
+    "Root remains sole composition writer; Inspector owns current inline acceptance, Editor owns the retained SDK/UIKit gate, and P2 owns final product/release. No frozen57f8 or upstream merge is performed by this review."
+  ],
+  "protectedScope": {
+    "Notebook/NotebookApp.swift": {
+      "stagedChanges": "",
+      "unchanged": true
+    },
+    "Notebook.xcodeproj/project.pbxproj": {
+      "stagedChanges": "",
+      "unchanged": true
+    },
+    "Packages/NotebookHanlinMiniApps": {
+      "stagedChanges": "",
+      "unchanged": true
+    },
+    "Packages/NotebookHanlinIntegration": {
+      "stagedChanges": "",
+      "unchanged": true
+    },
+    "Packages/NotebookTorahIntegration": {
+      "stagedChanges": "",
+      "unchanged": true
+    },
+    "Packages/NotebookKit/Package.swift": {
+      "stagedChanges": "",
+      "unchanged": true
+    },
+    "Packages/NotebookKit/NativeTests": {
+      "stagedChanges": "",
+      "unchanged": true
+    },
+    "Verification/NotebookInlineMiniApps": {
+      "stagedChanges": "",
+      "unchanged": true
+    },
+    "Verification/NotebookMiniApps": {
+      "stagedChanges": "",
+      "unchanged": true
+    },
+    "Packages/NotebookKit/Sources/NotebookKit/Files": {
+      "stagedChanges": "",
+      "unchanged": true
+    },
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorNativeSelectionBinding.swift": {
+      "stagedChanges": "",
+      "unchanged": true
+    }
+  },
+  "guidance": {
+    "AGENTS": "317aac7398a2ef77a0a1fb58444ad0fe6c34fd57a689a6a5cdacbff16a096723",
+    "agent": "c8425604de05b8888b2a19653063c20c3594459a545739e776f37add8a516249",
+    "CLAUDE": "8f2b2ec2ba4922c72543fd3aa8d61dd349bae23af03d1f1b8bf51fd07c85b7a0",
+    "CONTRIBUTING": "4f01cae09fb6b743a1572f6ac636f4c173fabb329f7e34de0bef9623cda27604",
+    "nested": []
+  },
+  "execution": {
+    "reviewerTests": 0,
+    "reviewerMacActions": 0,
+    "current24": "NOT_RUN",
+    "currentUIKit4": "NOT_RUN",
+    "historicalAppKit5": "Source2a3 only; owner-reported original RESULT9d790/FULLc6f65447 retained, not independently rerun or reclassified here."
+  },
+  "remainingConcreteSourceBlockers": [],
+  "reviewedAtUTC": "2026-12-12T01:13:26.709961+00:00"
+}
