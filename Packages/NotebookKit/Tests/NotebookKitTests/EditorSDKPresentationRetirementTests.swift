@@ -213,6 +213,176 @@ final class EditorSDKPresentationRetirementTests: XCTestCase {
         }
     }
 
+    func testSameDocumentReloadDismantlesPriorContentAndRequiresNewActivation() async throws {
+        let store = PresentationRetirementStore()
+        let session = try await editor(store)
+        let reference = try reference(session)
+        let baseline = session.document
+        let lifetime = PresentationRetirementLifetime()
+        let window = mount(NotebookEditorEmbeddedContentHost(session: session,
+            reference: reference) { _ in PresentationRetirementProbe(lifetime: lifetime) })
+        try clickCenter(window)
+        try await until("The initial original content must mount") { lifetime.created == 1 }
+        let loadCount = session.controller.loadCount
+
+        // The same provider bytes and IDs still produce a new original native load.
+        try await session.open(documentID: store.initial.documentID)
+        XCTAssertEqual(session.document, baseline)
+        XCTAssertEqual(session.controller.loadCount, loadCount + 1)
+        try await until("Same-identity reload must dismantle the old supplied content") {
+            lifetime.dismantled == 1
+        }
+        try await settle()
+        XCTAssertEqual(lifetime.created, 1, "Reload is not a fresh activation")
+        XCTAssertFalse(session.isEditingAuthorityRevoked)
+        XCTAssertEqual(store.loadCount, 2)
+        XCTAssertEqual(store.writeCount, 0)
+        XCTAssertThrowsError(try session.prepareDraftCheckpoint(),
+                             "Unmounting does not prove the external renderer has drained")
+
+        try clickCenter(window)
+        try await until("The reloaded projection requires its own explicit activation") {
+            lifetime.created == 2
+        }
+        XCTAssertEqual(lifetime.dismantled, 1)
+    }
+
+    func testSynchronousActivationCallbackSameDocumentReloadNeverMountsOldContent() async throws {
+        let store = PresentationRetirementStore()
+        let session = try await editor(store)
+        let reference = try reference(session)
+        let baseline = session.document
+        let loadCount = session.controller.loadCount
+        let lifetime = PresentationRetirementLifetime()
+        var activations = 0
+        var callbackError: Error?
+        session.onEvent = { [weak session] event in
+            if case .embeddedContentRequested = event {
+                activations += 1
+                do { try session?.cancelEditing() }
+                catch { callbackError = error }
+            }
+        }
+        let window = mount(NotebookEditorEmbeddedContentHost(session: session,
+            reference: reference) { _ in PresentationRetirementProbe(lifetime: lifetime) })
+        try clickCenter(window)
+        try await until("The original activation callback must run") { activations == 1 }
+        try await settle()
+        XCTAssertNil(callbackError)
+        XCTAssertEqual(session.controller.loadCount, loadCount + 1)
+        XCTAssertEqual(session.document, baseline)
+        XCTAssertFalse(session.isEditingAuthorityRevoked)
+        XCTAssertEqual(lifetime.created, 0, "A same-ID reload inside the callback invalidates activation")
+        XCTAssertEqual(lifetime.dismantled, 0)
+        XCTAssertEqual(store.loadCount, 1, "Cancel uses the already retained original baseline")
+        XCTAssertEqual(store.writeCount, 0)
+
+        session.onEvent = nil
+        try clickCenter(window)
+        try await until("A later explicit activation may use the current original load") {
+            lifetime.created == 1
+        }
+    }
+
+    func testDirectNativeSameByteReloadDismantlesContentWithoutSessionEditEvent() async throws {
+        let store = PresentationRetirementStore()
+        let session = try await editor(store)
+        let reference = try reference(session)
+        let baseline = try XCTUnwrap(session.document)
+        let lifetime = PresentationRetirementLifetime()
+        var editedEvents = 0
+        session.onEvent = { if case .edited = $0 { editedEvents += 1 } }
+        let window = mount(NotebookEditorEmbeddedContentHost(session: session,
+            reference: reference) { _ in PresentationRetirementProbe(lifetime: lifetime) })
+        try clickCenter(window)
+        try await until("The original content must mount") { lifetime.created == 1 }
+        let loadCount = session.controller.loadCount
+
+        // No provider/session install and no changed headings/stats: the actual native
+        // load callback must publish its own epoch, not infer it from an edit event.
+        session.controller.load(text: baseline.source, folder: baseline.assetBaseURL,
+            title: baseline.title, meta: "", syntax: baseline.syntax)
+        XCTAssertEqual(session.controller.loadCount, loadCount + 1)
+        XCTAssertEqual(session.embeddedContentLoadCount, session.controller.loadCount)
+        try await until("A direct original same-byte load must dismantle stale content") {
+            lifetime.dismantled == 1
+        }
+        try await settle()
+        XCTAssertEqual(lifetime.created, 1)
+        XCTAssertEqual(editedEvents, 0)
+        XCTAssertEqual(session.document, baseline)
+        XCTAssertEqual(store.loadCount, 1)
+        XCTAssertEqual(store.writeCount, 0)
+
+        try clickCenter(window)
+        try await until("The new native load still requires explicit activation") {
+            lifetime.created == 2
+        }
+    }
+
+    func testReentrantNativeLoadCompletionCannotRestorePreviousScrollMapping() async throws {
+        let controller = EditorController()
+        controller.load(text: String(repeating: "Original line\n", count: 80),
+                        folder: nil, title: "Original", meta: "")
+        let window = mount(NoteEditorView(editor: controller), width: 620, height: 360)
+        try await until("The original native editor must be mounted") {
+            controller.textView.window === window
+        }
+        let loadCount = controller.loadCount
+        var replaced = false
+        var staleMappingCalls = 0
+        let delegate = PresentationReentrantLoadDelegate { current in
+            guard !replaced else { return }
+            replaced = true
+            current.load(text: "Newest original note", folder: nil, title: "Newest", meta: "")
+        }
+        controller.delegate = delegate
+        withExtendedLifetime(delegate) {
+            controller.load(text: String(repeating: "Intermediate line\n", count: 80),
+                folder: nil, title: "Intermediate", meta: "", keepingPlace: { index in
+                    staleMappingCalls += 1
+                    return index
+                })
+        }
+        XCTAssertTrue(replaced, "The real original completion callback must re-enter loading")
+        XCTAssertEqual(controller.loadCount, loadCount + 2)
+        XCTAssertEqual(controller.text, "Newest original note")
+        XCTAssertEqual(controller.titleText, "Newest")
+        XCTAssertEqual(staleMappingCalls, 0,
+                       "A previous note's mapping must not run after a newer load completed")
+        XCTAssertEqual(controller.sourceSelection, NSRange(location: 0, length: 0))
+        controller.delegate = nil
+    }
+
+    func testFailedSameDocumentReloadKeepsCurrentContentActivation() async throws {
+        let store = PresentationRetirementStore()
+        let session = try await editor(store)
+        let reference = try reference(session)
+        let lifetime = PresentationRetirementLifetime()
+        let window = mount(NotebookEditorEmbeddedContentHost(session: session,
+            reference: reference) { _ in PresentationRetirementProbe(lifetime: lifetime) })
+        try clickCenter(window)
+        try await until("The original content must be active") { lifetime.created == 1 }
+        let loadCount = session.controller.loadCount
+        let baseline = session.document
+        store.rejectLoads = true
+
+        do {
+            try await session.open(documentID: store.initial.documentID)
+            XCTFail("The original storage boundary must refuse the load")
+        } catch {
+            XCTAssertEqual(error as? PresentationRetirementBoundaryError, .loadRefused)
+        }
+        try await settle()
+        XCTAssertEqual(session.controller.loadCount, loadCount)
+        XCTAssertEqual(session.document, baseline)
+        XCTAssertEqual(lifetime.created, 1)
+        XCTAssertEqual(lifetime.dismantled, 0,
+                       "A failed provider read does not replace the retained original load")
+        XCTAssertEqual(store.loadCount, 2)
+        XCTAssertEqual(store.writeCount, 0)
+    }
+
     func testReturningToFormerProjectionRequiresExplicitActivationAgain() async throws {
         let store = PresentationRetirementStore()
         let session = try await editor(store)
@@ -279,7 +449,7 @@ private struct PresentationRetirementProbe: NSViewRepresentable {
     }
 }
 
-private enum PresentationRetirementBoundaryError: Error { case timeout, unexpectedWrite }
+private enum PresentationRetirementBoundaryError: Error, Equatable { case timeout, unexpectedWrite, loadRefused }
 
 @MainActor
 private final class PresentationRetirementStore: NotebookEditorStorage {
@@ -289,9 +459,11 @@ private final class PresentationRetirementStore: NotebookEditorStorage {
         revision: "v2", title: "Other", source: "Other original projection")
     var loadCount = 0
     var writeCount = 0
+    var rejectLoads = false
 
     func load(documentID: String) async throws -> NotebookEditorDocument {
         loadCount += 1
+        if rejectLoads { throw PresentationRetirementBoundaryError.loadRefused }
         if documentID == initial.documentID { return initial }
         if documentID == other.documentID { return other }
         throw NotebookEditorStorageError.notFound
@@ -306,4 +478,20 @@ private final class PresentationRetirementStore: NotebookEditorStorage {
         writeCount += 1
         throw PresentationRetirementBoundaryError.unexpectedWrite
     }
+}
+
+/// Explicit legacy delegate boundary; every rendered editor and load above is original.
+@MainActor
+private final class PresentationReentrantLoadDelegate: EditorControllerDelegate {
+    let didLoad: (EditorController) -> Void
+    init(didLoad: @escaping (EditorController) -> Void) { self.didLoad = didLoad }
+    func editorDocumentDidLoad(_ editor: EditorController) { didLoad(editor) }
+    func editorTextDidChange(_ editor: EditorController) {}
+    func editorTitleDidChange(_ editor: EditorController) {}
+    func editor(_ editor: EditorController, open target: LinkTarget.Kind) {}
+    func editor(_ editor: EditorController, quickLook url: URL) {}
+    func editor(_ editor: EditorController, commitTitle title: String) {}
+    func editor(_ editor: EditorController, suggestionsFor query: String) -> [LinkSuggestion] { [] }
+    func editor(_ editor: EditorController, resolve target: String) -> URL? { nil }
+    func editorNoteName(_ editor: EditorController) -> String { editor.titleText }
 }

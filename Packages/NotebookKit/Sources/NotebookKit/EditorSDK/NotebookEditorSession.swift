@@ -120,7 +120,9 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         self.storage = storage
         self.configuration = configuration
         self.onEvent = onEvent
-        controller = EditorController()
+        let nativeController = EditorController()
+        controller = nativeController
+        embeddedContentLoadCount = nativeController.loadCount
         super.init()
         #if os(macOS)
         controller.sessionUndoManager = UndoManager()
@@ -131,6 +133,9 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
 
     /// Exact source text. Reading it is explicit so typing does not copy a large document per key.
     public var source: String { controller.text }
+    /// The original controller's native load epoch, published through its original
+    /// delegate. This mirrors that value; it is not a separate document generation.
+    private(set) var embeddedContentLoadCount: Int
     public var hasEditingContext: Bool { document != nil || draft != nil }
     public var hasPendingRecovery: Bool { committedWithoutOwnership != nil && !isClosedForRecovery }
     public var hasUnsavedChanges: Bool {
@@ -1184,6 +1189,11 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
             ? controller.writingBar : nil
         if controller.textView.isFirstResponder { controller.textView.reloadInputViews() }
         #endif
+    }
+
+    public func editorDocumentDidLoad(_ editor: EditorController) {
+        guard editor === controller else { return }
+        embeddedContentLoadCount = controller.loadCount
     }
 
     public func editorTextDidChange(_ editor: EditorController) {

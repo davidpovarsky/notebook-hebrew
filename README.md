@@ -1039,6 +1039,8 @@ Replace; otherwise ⌥⌘F searches. On iPhone and iPad:
 
 The in-progress inline MiniApps component can dispatch web-link buttons through the same system link opener as ordinary note links. The button must still belong to the current note and window when it is used. Only absolute HTTP and HTTPS web addresses are enabled by this supplier. This component is awaiting native acceptance and is separate from the current frozen TestFlight release.
 
+The embedded editor also retires a previous MiniApp activation when its original document is loaded again, including a reload of the same note.
+
 See [the integration and validation record](Documentation/Inline-MiniApp-Web-Links-20261212.md).
 
 ## Not there yet

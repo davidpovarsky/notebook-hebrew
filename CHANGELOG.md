@@ -35,6 +35,8 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- In the development embedded editor, reloading the same document retires the previous MiniApp activation, including a reload triggered while opening the app.
+
 - In tables, the caret in Hebrew or Arabic text sits at the letter you click, and at the start of a word on its
   right, also beside vowel points and emoji.
 - In the outline, a title or heading in Hebrew or Arabic lines up on the right and is indented from there, while
