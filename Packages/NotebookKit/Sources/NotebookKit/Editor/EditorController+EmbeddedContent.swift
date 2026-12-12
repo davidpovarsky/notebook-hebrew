@@ -150,21 +150,32 @@ fileprivate final class NotebookEmbeddedContentStageObservation {
 /// credential, other-note or network authority from Notebook's embedded editor seam.
 @MainActor
 public final class NotebookEmbeddedContentPresentation {
+    public enum TransitionBehavior: Sendable {
+        /// Recreate the renderer after the original input and native-save barriers.
+        case recreate
+        /// Keep this presentation and its native capability across inline/full-screen
+        /// movement. Close, replacement and retirement still revoke the real owner.
+        case preserve
+    }
+
     public let view: AnyView
     let commitPendingChanges: @MainActor () async throws -> Void
     let replaceDocument: @MainActor (Data) throws -> Void
     let revoke: @MainActor () -> Void
+    let transitionBehavior: TransitionBehavior
     let hasPendingChanges: @MainActor () -> Bool
 
     public init(view: AnyView,
                 commitPendingChanges: @escaping @MainActor () async throws -> Void,
                 replaceDocument: @escaping @MainActor (Data) throws -> Void,
                 revoke: @escaping @MainActor () -> Void,
+                transitionBehavior: TransitionBehavior = .recreate,
                 hasPendingChanges: @escaping @MainActor () -> Bool = { false }) {
         self.view = view
         self.commitPendingChanges = commitPendingChanges
         self.replaceDocument = replaceDocument
         self.revoke = revoke
+        self.transitionBehavior = transitionBehavior
         self.hasPendingChanges = hasPendingChanges
     }
 }
@@ -270,6 +281,15 @@ final class NotebookEmbeddedContentSession {
                 try await editor.flushEmbeddedContent()
                 guard request.ownsPresentation(self), request.note.isEmbeddedContentWritable,
                       !editor.isReadOnly else { throw NotebookEmbeddedContentError.closed }
+
+                // A document-owned renderer may keep its real mounted handle while
+                // changing only its route. The original flush and exact captured-owner
+                // checks above still govern the move; no authority is rebound.
+                if case .preserve = request.presentation.transitionBehavior {
+                    self.fullScreen = requestedFullScreen
+                    if request.ownsPresentation(self) { self.error = nil }
+                    return
+                }
 
                 // Revoke the old callback before producer cleanup can synchronously
                 // replace or reopen the presentation that this command captured.
