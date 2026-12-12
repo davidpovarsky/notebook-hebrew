@@ -1,0 +1,122 @@
+{
+  "schema": "NotebookCurrentEditorSDKNative141RootAcceptance.v1",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "conversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+  "status": "ACCEPTED_CURRENT_SOURCE_KIT141_MACOS_ONLY",
+  "sourceSHA": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "sourceParentSHA": "9a493e64835e64425c8b07375e7a237127692d5b",
+  "ciCommit": "09b2eb34f43285f54355be641c5dc0d54cd58767",
+  "runID": 49018875663,
+  "jobID": 150775444761,
+  "attempt": 1,
+  "provider": "completed/success; single run, all job steps success",
+  "buildExit": 0,
+  "buildSeconds": 581.778356625,
+  "discoveryExit": 0,
+  "discoverySeconds": 6.982208083000046,
+  "nativeExit": 0,
+  "nativeSeconds": 30.102394125000046,
+  "originalCases": {
+    "selected": 141,
+    "started": 141,
+    "uniqueStarted": 141,
+    "passedExactlyOnce": 141,
+    "failed": 0,
+    "skipped": 0,
+    "unexpected": 0
+  },
+  "sourceFileCount": 423,
+  "sourceUnchanged": true,
+  "dependencyRevisions": [
+    "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+    "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+    "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+    "8397a860c6955924b584c50c5265c6aac0970015"
+  ],
+  "dependenciesClean": true,
+  "identicalBuiltTestExecutables": [
+    {
+      "path": "/Users/runner/work/_temp/notebook-editor-sdk-release141-3130f9acb759-49018875663-1/derived/out/Products/Debug/NotebookKitTests.xctest/Contents/MacOS/NotebookKitTests",
+      "sha256": "dbc13fd232ff92574649818696ecc972202fa1dbc197ace33c7c8ee60e5f3062",
+      "bytes": 74313504
+    }
+  ],
+  "manifestSHA256": "504fab9126ab16abef2084ec3fa12a23a5b6a4d8ae441b76ff093e8b74dc842b",
+  "originalGroups": 38,
+  "artifactEquality": [
+    {
+      "name": "raw",
+      "gitBlob": "4e688dcfb17cbf9cedc333a215242b08b1a78c99",
+      "exactTextEquality": true,
+      "utf8Bytes": 523412
+    },
+    {
+      "name": "result",
+      "gitBlob": "e625db84132d5cb9877dadf0c1260924e1d243d1",
+      "exactTextEquality": true,
+      "utf8Bytes": 51967
+    },
+    {
+      "name": "physical",
+      "gitBlob": "b6d992aba4e28a5e6b04e44f9edcae63030bb74f",
+      "exactTextEquality": true,
+      "utf8Bytes": 1225
+    }
+  ],
+  "operatorAndRuntimeSHA256": {
+    "raw": "57b9c6fccca777179b33ce5abc19deb092574d3c50335be372c41a86823933e6",
+    "build": "89969b1d626b9faab6a4c00a071bc3d70731acd6b6891f53399c06d362b2d237",
+    "result": "2d45866becfba1140ff3f3c861f13bf9630364478976cd71da35ba0a579fcb8b",
+    "physical": "7557a44ea2217895dd6ed7f6288c10353f2aa79a89938f52df41e707b03e9b20",
+    "nativeLog": "1545b142b8b4d71c7cb2dd3d4aa79ec6dc0d54b6d3a8aa5911db4309f1e37a41"
+  },
+  "integrityReviewMethod": "Root separately fetched provider terminal metadata and complete raw log, reconstructed all38 emitted groups, checked exact original case starts/statuses, source/pin/executable bindings and physical return. Published raw/RESULT/PHYSICAL blobs compare exactly to fetched raw-derived strings and their UTF8 byte counts. Listed SHA256 values are those recorded by the original runtime/operator; Root makes no separate raw-hash recomputation claim.",
+  "physical": {
+    "schema": 1,
+    "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+    "nativeStatus": "PASSED",
+    "observerPID": 22329,
+    "observerPGID": 1065,
+    "startedAt": "2026-12-12T20:04:27.219202+00:00",
+    "cleanupSignals": [],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.editor-sdk-release141.s3130f9acb759-49018875663-1-build",
+        "absent": true,
+        "at": "2026-12-12T20:04:27.425092+00:00"
+      },
+      {
+        "phase": "test",
+        "label": "com.notebook.qa.editor-sdk-release141.s3130f9acb759-49018875663-1-test",
+        "absent": true,
+        "at": "2026-12-12T20:04:27.455282+00:00"
+      }
+    ],
+    "samples": [
+      {
+        "sample": 1,
+        "at": "2026-12-12T20:04:27.588765+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-12T20:04:28.748193+00:00",
+        "matched": []
+      }
+    ],
+    "originalLocalLockAvailable": true,
+    "processesAndGUIPhysicallyClosed": true,
+    "nextPhaseAllocation": 0,
+    "coordinatorResultSHA256": "7a26f7a701056860159fa9b33e756ba3bd600fc580b469dfa8f8c9577142897c",
+    "sourceUnchanged": true,
+    "coordinatorAndPrivateGroupsAbsent": true,
+    "closureObserverReturnsWithThisActionsStep": true,
+    "endedAt": "2026-12-12T20:04:28.908495+00:00"
+  },
+  "coordinatorIntermediateStatus": "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING",
+  "acceptanceScope": "Actual current3130 NotebookKit macOS/Aqua integration of the14 original classes. Does not accept UIKit reload3, iOS native59/mounted14, native21 UnifiedDocuments, full Application, gallery XCUI, physical iPad or release. Existing105 inherited tests remain unchanged and unselected.",
+  "rootPreExecutionReviewBlob": "d08db8280857023bb201d6373ae32d1133f18444",
+  "independentSourceSelectorReviewSHA256": "e53b69be4aa71e63cb79c17fe208b8b0bbfe1b88c8af4b31f72f023f6845fa65",
+  "next": "Deliver accepted source3130 and complete evidence to PRO-02 immediately. No rerun required for this exact cohort. PRO-02 retains final product merge and release."
+}
