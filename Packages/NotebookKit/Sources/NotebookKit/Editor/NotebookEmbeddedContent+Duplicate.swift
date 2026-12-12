@@ -38,7 +38,8 @@ public extension NotebookEmbeddedContentFormat {
             let copy = try NotebookEmbeddedContent(
                 documentID: documentID, instanceID: instanceID,
                 appID: block.content.reference.appID, title: block.content.reference.title,
-                fallbackSummary: block.content.reference.fallbackSummary, payload: payload
+                fallbackSummary: block.content.reference.fallbackSummary, payload: payload,
+                payloadFormat: block.content.payloadFormat
             )
             changes.append((block.range, try self.source(copy, syntax: syntax)))
         }

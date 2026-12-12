@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-12T10:58:10.609567+00:00",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "disposition": "SOURCE_CLEAR",
+  "scope": "Only the new six-case native payload-format fixture and its original NoteDocument/EditorHarness ownership; production is independently owned/reviewed by root and Editor.",
+  "parent": "30229108fc95b3adac9bf4ca97a899dd2da5f873",
+  "fixture": {
+    "path": "/mnt/development/projects/notebook-inline-native-commit-5d1c1ec6/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentPayloadFormatTests.swift",
+    "sha256": "31d2d7b7564a98e237758af7d60f4708166f3869348e38a1ae02153bcf4977d9",
+    "bytes": 12684
+  },
+  "priorFixtureSHA256": "963d821a80855ec78ba4b4f0a8681fb4704f7f597dc7057c5c5615e9bfb28dd1",
+  "cleanupIntermediateSHA256": "2e831416674ff9f0a584a89b15f0ffd855dee9e426cd5012ca3b5337757e7bf8",
+  "finalDelta": "Only failureCount to totalFailureCount; byte-exact reversal to cleanup intermediate.",
+  "methods": [
+    "testLegacyRichEnvelopeRetainsItsExactSerializedContract",
+    "testMixedOriginalFormatsRoundTripWithoutReencodingTheirPayloads",
+    "testCanonicalAppAndPayloadFormatCannotBeRelabelled",
+    "testNativeCASReplayAndOriginalCommitPreserveTheChosenFormat",
+    "testNativeDuplicatePreservesBothFormatsAndCreatesIndependentIdentities",
+    "testHeldOriginalAtomicSaveAndReopenRetainMixedFormats"
+  ],
+  "firstFiveMethodBodiesByteIdentical": true,
+  "allOriginalAssertionStartLinesByteIdentical": true,
+  "originalSources": [
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift",
+      "sha256": "e78f524c6763cb920cc5111b276dcca84addb542f57be2731d45ca9a65a823b5"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "sha256": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95"
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift",
+      "sha256": "0a40591898d254aa02dfbc66047f0b881feb91df841951d47ecff55e9ba22be6"
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+      "sha256": "416e118632892cb0a5583568d4de6ef31763cbb5cc42c188485e45f975b6684f"
+    }
+  ],
+  "findingsResolved": [
+    "The new AppKit fixture now has the same macOS compile guard as EditorHarness and original staging fixtures. This does not claim all older test sources are cross-platform clean.",
+    "Disposable EditorHarness ownership is registered immediately, before the first throwing file write. EditorHarness deinit only orders its window out, so original window and folder cleanup is now explicitly owned.",
+    "Each created NoteDocument, including reopened document, is retained in fixture.notes. Original editor retirement, balanced endMove, idempotent note.close and window.close precede original NoteDocument.allWritten.",
+    "Only the exact successful fixture folder is removed after the original writer barrier. totalFailureCount includes assertion failures and unexpected exceptions; absent testRun or any failure preserves diagnostic data.",
+    "The held move marker is balanced on the success path and teardown. NoteDocument.close alone does not reset moves; its original updateWriting keeps held unsaved notes strongly retained.",
+    "Precision: no ordinary uncaught Swift-error exit while held was demonstrated in original963d; its persist call was caught and XCTest assertions catch their throwing autoclosures. The concrete defect was missing disposable fixture cleanup, not a reproduced hung native task."
+  ],
+  "coverageAssessment": [
+    "Fixed legacy rich-envelope bytes and decode equality protect the original serialized contract.",
+    "Mixed syntax round trips retain exact opaque payload bytes, Unicode data and unrelated text.",
+    "Canonical app/format rejection covers relabelled and unknown formats without dropping the source envelope.",
+    "Native full-reference CAS, operation replay/mismatch, original Codable commit and format identity have direct assertions.",
+    "Duplication checks original payload callbacks plus independent document/instance identity and reset commit lineage.",
+    "The last test uses the real NoteDocument move hold, persistEmbeddedContent, saveNow/saved, close and cold NoteDocument reopen; it does not substitute an alternate writer."
+  ],
+  "limits": [
+    "All six native methods remain NOT_RUN; no Swift compiler, native fixture, Mac probe or test was invoked by this review.",
+    "Opaque format fixtures do not validate the real TextStudio payload decoder, installed provider, mounted runtime, gallery or product UI.",
+    "This source review does not extend prior native acceptance to the new production format changes."
+  ]
+}

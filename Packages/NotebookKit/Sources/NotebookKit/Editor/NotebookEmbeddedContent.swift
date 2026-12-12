@@ -26,30 +26,55 @@ public struct NotebookEmbeddedContentReference: Codable, Hashable, Sendable {
     }
 }
 
-/// A native note extension. Notebook does not interpret or re-encode the original Hanlin JSON.
+/// The original payload owner is explicit in the native envelope. The payload remains opaque.
+public enum NotebookEmbeddedContentPayloadFormat: String, Codable, Equatable, Sendable {
+    case hanlinRichDocument = "hanlin.rich-document"
+    case textStudioState = "nativeapp.textstudio.state"
+
+    fileprivate func validate(appID: String) throws {
+        switch self {
+        case .hanlinRichDocument:
+            guard appID != "nativeapp.textstudio" else {
+                throw NotebookEmbeddedContentError.unsupportedFormat
+            }
+        case .textStudioState:
+            guard appID.utf8.elementsEqual("nativeapp.textstudio".utf8) else {
+                throw NotebookEmbeddedContentError.unsupportedFormat
+            }
+        }
+    }
+}
+
+/// A native note extension. Notebook does not interpret or re-encode the original app payload.
 public struct NotebookEmbeddedContent: Equatable, Sendable {
     public static let maximumPayloadBytes = 128 * 1024
     public static let maximumEncodedBlockBytes = 256 * 1024
     public static let maximumInstances = 16
     public let reference: NotebookEmbeddedContentReference
+    public let payloadFormat: NotebookEmbeddedContentPayloadFormat
     public let payload: Data
     public let operationID: UUID?
     public let parentDigest: String?
 
     public init(documentID: UUID, instanceID: UUID = UUID(), appID: String,
-                title: String, fallbackSummary: String, payload: Data) throws {
+                title: String, fallbackSummary: String, payload: Data,
+                payloadFormat: NotebookEmbeddedContentPayloadFormat = .hanlinRichDocument) throws {
+        try payloadFormat.validate(appID: appID)
         try Self.validate(appID: appID, title: title, summary: fallbackSummary, payload: payload)
         reference = .init(documentID: documentID, instanceID: instanceID, appID: appID,
                           revision: 0, payloadDigest: Self.digest(payload), title: title,
                           fallbackSummary: fallbackSummary)
+        self.payloadFormat = payloadFormat
         self.payload = payload
         operationID = nil
         parentDigest = nil
     }
 
-    private init(reference: NotebookEmbeddedContentReference, payload: Data,
+    private init(reference: NotebookEmbeddedContentReference,
+                 payloadFormat: NotebookEmbeddedContentPayloadFormat, payload: Data,
                  operationID: UUID?, parentDigest: String?) {
         self.reference = reference
+        self.payloadFormat = payloadFormat
         self.payload = payload
         self.operationID = operationID
         self.parentDigest = parentDigest
@@ -63,7 +88,8 @@ public struct NotebookEmbeddedContent: Equatable, Sendable {
                                     appID: reference.appID, revision: reference.revision + 1,
                                     payloadDigest: Self.digest(payload), title: reference.title,
                                     fallbackSummary: fallbackSummary),
-                    payload: payload, operationID: operationID, parentDigest: reference.payloadDigest)
+                    payloadFormat: payloadFormat, payload: payload,
+                    operationID: operationID, parentDigest: reference.payloadDigest)
     }
 
     static func digest(_ data: Data) -> String {
@@ -98,7 +124,7 @@ public struct NotebookEmbeddedContent: Equatable, Sendable {
     func encodedEnvelope() throws -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
-        return try encoder.encode(Envelope(formatVersion: 1, payloadFormat: "hanlin.rich-document",
+        return try encoder.encode(Envelope(formatVersion: 1, payloadFormat: payloadFormat.rawValue,
                                            reference: reference, payload: payload,
                                            operationID: operationID, parentDigest: parentDigest))
     }
@@ -113,9 +139,11 @@ public struct NotebookEmbeddedContent: Equatable, Sendable {
               Set(identity.keys) == Set(["documentID", "instanceID", "appID", "revision", "payloadDigest", "title", "fallbackSummary"])
         else { throw NotebookEmbeddedContentError.unsupportedFormat }
         let value = try JSONDecoder().decode(Envelope.self, from: data)
-        guard value.formatVersion == 1, value.payloadFormat == "hanlin.rich-document" else {
+        guard value.formatVersion == 1,
+              let payloadFormat = NotebookEmbeddedContentPayloadFormat(rawValue: value.payloadFormat) else {
             throw NotebookEmbeddedContentError.unsupportedFormat
         }
+        try payloadFormat.validate(appID: value.reference.appID)
         try validate(appID: value.reference.appID, title: value.reference.title,
                      summary: value.reference.fallbackSummary, payload: value.payload)
         guard value.reference.payloadDigest == digest(value.payload),
@@ -124,7 +152,7 @@ public struct NotebookEmbeddedContent: Equatable, Sendable {
                     && value.parentDigest?.utf8.count == 64
                     && value.parentDigest?.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) == true)
         else { throw NotebookEmbeddedContentError.invalidMetadata }
-        return Self(reference: value.reference, payload: value.payload,
+        return Self(reference: value.reference, payloadFormat: payloadFormat, payload: value.payload,
                     operationID: value.operationID, parentDigest: value.parentDigest)
     }
 }
@@ -152,7 +180,7 @@ public struct NotebookEmbeddedContentScan: Sendable {
     let metadataLines: Set<Int>
 }
 
-public struct NotebookEmbeddedContentCommit: Equatable, Sendable {
+public struct NotebookEmbeddedContentCommit: Codable, Equatable, Sendable {
     public let reference: NotebookEmbeddedContentReference
     public let operationID: UUID?
 }
