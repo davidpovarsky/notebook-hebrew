@@ -1,0 +1,149 @@
+{
+  "at": "2026-12-12T01:28:23.614331+00:00",
+  "outerPID": 90386,
+  "outerPGID": 90385,
+  "readerRootPID": 90391,
+  "readerRootPGID": 90391,
+  "wholeLimitSeconds": 25,
+  "nativeTargetWrites": 0,
+  "childExit": 1,
+  "result": {
+    "startedAt": "2026-12-12T01:28:23.783143+00:00",
+    "readerPID": 90393,
+    "readerPGID": 90391,
+    "outcome": "REFUSED",
+    "rootGrant": "parent exact closed-intermediates size check 2026-12-12",
+    "noArchive": true,
+    "noDeletion": true,
+    "noSourceWrites": true,
+    "commands": [
+      {
+        "pid": 90397,
+        "pgid": 90397,
+        "argv": [
+          "/bin/launchctl",
+          "managername"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 5,
+        "stderrBytes": 0
+      },
+      {
+        "pid": 90400,
+        "pgid": 90400,
+        "argv": [
+          "/usr/sbin/sysctl",
+          "-n",
+          "hw.memsize"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 12,
+        "stderrBytes": 0
+      },
+      {
+        "pid": 90401,
+        "pgid": 90401,
+        "argv": [
+          "/bin/ps",
+          "-axo",
+          "pid=,ppid=,pgid=,comm=,args="
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 561763,
+        "stderrBytes": 0
+      }
+    ],
+    "targetBefore": {
+      "path": "/Users/m1/caches/managed/derived/65b99a3474ec5f2c7087f26a/out/Intermediates.noindex",
+      "device": 16777232,
+      "inode": 149790217,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "nlink": 13,
+      "mtimeNS": 1797036028501821400,
+      "bytes": 416,
+      "allocatedBytes": 0,
+      "kind": "dir"
+    },
+    "bootstrap": "Aqua",
+    "admission": {
+      "freeBytes": 6830354432,
+      "requiredDiskBytes": 5168431104,
+      "requiredRAMBytes": 4026531840,
+      "memory": {
+        "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 50%\n",
+        "sysctl": "vm.swapusage: total = 5632.00M  used = 5031.81M  free = 600.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+        "at": "2026-12-12T01:28:23.824910+00:00",
+        "available": true,
+        "freePercent": 50,
+        "pressure": 1,
+        "swapUsedMiB": 5031.81,
+        "memoryCapacityIsRoundedEstimate": true
+      },
+      "peerDisposition": "ordinary .5/.5 plus conservatively joined UIKit PUT/GET .3125GiB NEW/.5GiB RAM; no return inferred"
+    },
+    "error": "AssertionError: ",
+    "locksReleased": true,
+    "endedAt": "2026-12-12T01:28:23.964856+00:00",
+    "remainingWorkSeconds": 19.818243208
+  },
+  "stderr": "",
+  "physical": {
+    "at": "2026-12-12T01:28:24.715654+00:00",
+    "pids": [
+      90391,
+      90393,
+      90397,
+      90400,
+      90401
+    ],
+    "groups": [
+      90391,
+      90397,
+      90400,
+      90401
+    ],
+    "samples": [
+      {
+        "at": "2026-12-12T01:28:24.059050+00:00",
+        "survivors": [],
+        "locks": [
+          {
+            "path": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/notebookkit.operation.lock",
+            "free": true
+          },
+          {
+            "path": "/Users/m1/.local/state/mac-storage/locks/42c74909af83b91c360bedc2.workspace.lock",
+            "free": true
+          },
+          {
+            "path": "/Users/m1/.local/state/mac-storage/locks/e4c21eb7ee12213e52f381db.package.lock",
+            "free": true
+          }
+        ]
+      },
+      {
+        "at": "2026-12-12T01:28:24.715628+00:00",
+        "survivors": [],
+        "locks": [
+          {
+            "path": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/notebookkit.operation.lock",
+            "free": true
+          },
+          {
+            "path": "/Users/m1/.local/state/mac-storage/locks/42c74909af83b91c360bedc2.workspace.lock",
+            "free": true
+          },
+          {
+            "path": "/Users/m1/.local/state/mac-storage/locks/e4c21eb7ee12213e52f381db.package.lock",
+            "free": true
+          }
+        ]
+      }
+    ],
+    "full": true
+  },
+  "elapsedSeconds": 1.109953041,
+  "endedAt": "2026-12-12T01:28:24.715668+00:00"
+}
