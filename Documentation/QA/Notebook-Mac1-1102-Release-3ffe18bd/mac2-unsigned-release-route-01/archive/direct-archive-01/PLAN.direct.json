@@ -1,0 +1,133 @@
+{
+  "schema": "NotebookDirectUnsignedArchiveTransport.v1",
+  "state": "SOURCE_ONLY_NOT_ADMITTED",
+  "phaseIdentity": "unsigned-archive-direct-01",
+  "owner": "/root/apple_notes_sync",
+  "sourcePreparationOwner": "/root/native_quality",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "hostID": "host_a7a5c99a2800101b",
+  "linkID": "link_6b11909bc164819188351f827bd80d81",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "providerEvidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/unsigned-archive-direct-01-provider",
+  "executionBindingSHA256": "b5afd6be67d6439346b7d499fdd044150819589e1b7c64d1ec206e55d8f79de4",
+  "originalPublication": "722aec914f2b384386a91882ce9244fc02ea5df1",
+  "originalCallerSHA256": "fd729de7dc8916a00acfc020490ba6be35c037079d14e5c029a7dbb605029712",
+  "directStagePatternPublication": "0801ab0daa9b7d989176a79c6da57b292ac01975",
+  "directStageCallerSHA256": "744de50d75be76f59c85fe4ba6e1dbe347843a8faf33dc5060afcd10359aa0a9",
+  "originalArchivePlanSHA256": "0e22846755e093d70cab33a8f075dd98031bc1c6eb5ed2e4cc6d43c5e66b72f7",
+  "originalControls": {
+    "ARCHIVE-ENTRY.template.py": "fbba0d369871a2b664bc2637e47943514621732196fe4c0560f41eef2bc3e402",
+    "PHYSICAL-ARCHIVE.template.py": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a"
+  },
+  "originalMacLocalChain": {
+    "entry": "fbba0d369871a2b664bc2637e47943514621732196fe4c0560f41eef2bc3e402",
+    "launcher": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04",
+    "controller": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+    "observer": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+    "AquaArgv": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-H",
+      "-u",
+      "m1"
+    ]
+  },
+  "originalMacLocalPayloadFiles": {
+    "ADMISSION.archive.example.json": {
+      "GCPRelativePath": "../actual-binding-01/ADMISSION.archive.example.json",
+      "bytes": 691,
+      "sha256": "381cee0352300550b7b913ee0cf5973959fb2f3fb91317793f2619947b6c83a9"
+    },
+    "PLAN.archive.actual.json": {
+      "GCPRelativePath": "../actual-binding-01/PLAN.archive.actual.json",
+      "bytes": 10371,
+      "sha256": "0e22846755e093d70cab33a8f075dd98031bc1c6eb5ed2e4cc6d43c5e66b72f7"
+    },
+    "UNSIGNED-ARCHIVE.actual.json": {
+      "GCPRelativePath": "../actual-binding-01/UNSIGNED-ARCHIVE.actual.json",
+      "bytes": 8011,
+      "sha256": "f7a71d481d3c671af5e8737040759f6415e5c13463b0e87911a5f16595408280"
+    },
+    "archive_execution.py": {
+      "GCPRelativePath": "../actual-binding-01/archive_execution.py",
+      "bytes": 22324,
+      "sha256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002"
+    },
+    "archive_launcher.py": {
+      "GCPRelativePath": "../actual-binding-01/archive_launcher.py",
+      "bytes": 1993,
+      "sha256": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04"
+    },
+    "finite_observer.py": {
+      "GCPRelativePath": "../actual-binding-01/finite_observer.py",
+      "bytes": 8311,
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+    }
+  },
+  "originalPayloadCount": 6,
+  "originalPayloadBytes": 51701,
+  "payloadRetransmission": false,
+  "archive": {
+    "closureReserveSeconds": 180,
+    "commandLimitSeconds": 3000,
+    "newDiskForecastBytes": 5368709120,
+    "operatingDiskMarginBytes": 4294967296,
+    "operatingRAMMarginBytes": 2147483648,
+    "ownRAMForecastBytes": 3221225472,
+    "wholeSeconds": 3180
+  },
+  "ordinaryDiskAndRAMMinimumBytes": 536870912,
+  "minimumDiskBeforeExtraPeersBytes": 10200547328,
+  "minimumDiskComparison": "strict greater than",
+  "minimumRAMBeforeExtraPeersBytes": 5905580032,
+  "minimumRAMComparison": "greater than or equal; same original rounded free-percent observation",
+  "peerBudgetFieldsIncludeOrdinary": true,
+  "metadataCapBytes": 16777216,
+  "metadataReceiptReserveBytes": 65536,
+  "psOutputCapBytes": 1048576,
+  "metadataWithinOriginalArchiveNEWForecast": true,
+  "allocationObservation": "Original c263 du -sk over sources,derived,Archive,evidence plus the new provider metadata directory; at most once per20s and final. No ownership/type walk is applied to Archive/Products/cache contents by this transport.",
+  "deadlineBehavior": "The unchanged c263 controller retains command <=3000 and whole-180 work deadline, then its original custody/internal closure. The fd729 outer retains active=end for that full controller and automatically invokes unchanged e38 on its actual terminal within the same3180. No deadline extension; missing terminal/insufficient remaining physical time stays HANDOFF.",
+  "identityPrimitive": {
+    "sourceCommit": "b370c463eb3e424cd36b9b6272073e73033f49ea",
+    "sourcePath": "Documentation/QA/Outbox-Recovery-Refresh-Native-20261211-3ffe18bd/completed-output-inventory-01/archive-closed-intermediates-01/original/run_workspace14.py",
+    "fullSourceSHA256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+    "retainedDefinitions": [
+      "ProcBSDInfo",
+      "process_identity"
+    ],
+    "importMac1FilesystemPath": false
+  },
+  "directSupervisorSHA256": "212af00a1464579e290add4e42390f5125174ae5cc0a9e38b50af24cc54bd67c",
+  "plannedStageEvidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-control-stage-direct-01-stage",
+  "actualStageResultPath": null,
+  "actualStageResultSHA256": null,
+  "actualStagePhysicalPath": null,
+  "actualStagePhysicalSHA256": null,
+  "actualStageProviderReceiptSHA256": null,
+  "stageAcceptanceReference": null,
+  "directProvider": true,
+  "GCPWrites": false,
+  "GCPFilesystemRequired": false,
+  "originalGCPRouteChanged": false,
+  "requiresCurrentMainArchiveWindow": true,
+  "requiresRootRuntimeAdmission": true,
+  "runtimeAdmission": null,
+  "actualArchiveResultSHA256": null,
+  "actualIndependentPhysicalSHA256": null,
+  "actualProviderTerminalSHA256": null,
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "archiveDispatched": false,
+  "signing": false,
+  "export": false,
+  "upload": false,
+  "NotesCalls": 0,
+  "appCalls": 0,
+  "simulatorCalls": 0,
+  "preservation": "All original source710, five pins, package7395 and managedb6d paths, six Mac-local payload bytes, plan0e22, unsigned recipef7a7, required predecessors, Archive/result/lease/product acceptance and e38 process/lock inventory remain unchanged.",
+  "qualificationLimits": "Prepared transport only. No stage proof, actual Mac allocation, Archive build, native test, release, signing, transfer or delivery acceptance is inferred."
+}

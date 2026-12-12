@@ -1,0 +1,301 @@
+{
+  "schema": "NotebookDirectUnsignedArchiveSourceProof.v1",
+  "state": "SOURCE_ONLY_NOT_ADMITTED",
+  "originalPublication": "722aec914f2b384386a91882ce9244fc02ea5df1",
+  "reviewedDirectStagePattern": "0801ab0daa9b7d989176a79c6da57b292ac01975",
+  "originalCaller": {
+    "file": "RUN-ARCHIVE.prepared.py",
+    "sha256": "fd729de7dc8916a00acfc020490ba6be35c037079d14e5c029a7dbb605029712"
+  },
+  "reviewedDirectCaller": {
+    "file": "DIRECT-SUPERVISOR.template.py",
+    "sha256": "744de50d75be76f59c85fe4ba6e1dbe347843a8faf33dc5060afcd10359aa0a9"
+  },
+  "exactUnchanged": {
+    "entry": {
+      "sha256": "fbba0d369871a2b664bc2637e47943514621732196fe4c0560f41eef2bc3e402",
+      "bytes": 3074
+    },
+    "physical": {
+      "sha256": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a",
+      "bytes": 6945
+    },
+    "executionBinding": {
+      "sha256": "b5afd6be67d6439346b7d499fdd044150819589e1b7c64d1ec206e55d8f79de4",
+      "bytes": 15672,
+      "originalDelta": "Only planned direct-stage evidence path differs from originaldee1; unchangedb5 reused from0801."
+    },
+    "originalArchivePlan": {
+      "sha256": "0e22846755e093d70cab33a8f075dd98031bc1c6eb5ed2e4cc6d43c5e66b72f7",
+      "matchesBinding": true
+    },
+    "controller": {
+      "sha256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+      "bytes": 22324
+    },
+    "launcher": {
+      "sha256": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04",
+      "bytes": 1993
+    },
+    "observer": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+    "source": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "sourceManifest": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "managedKeys": {
+      "derived": "/Users/m1/caches/managed/derived/b6d05440205f2e8c330f237e",
+      "job_key": "b6d05440205f2e8c330f237e",
+      "package_key": "7395facf8adaf75d2e6598e8",
+      "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
+      "profile": "ios-appstore-release-2026121102-3ffe18bd",
+      "project": "Notebook",
+      "sources": "/Users/m1/caches/managed/sources/b6d05440205f2e8c330f237e",
+      "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+      "workspace_lock_key": "89cc359ad5c3bda068dc0182.workspace.lock"
+    },
+    "fivePins": [
+      {
+        "HEAD": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "identity": "beautiful-mermaid-swift",
+        "path": "checkouts/beautiful-mermaid-swift"
+      },
+      {
+        "HEAD": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "identity": "elk-swift",
+        "path": "checkouts/elk-swift"
+      },
+      {
+        "HEAD": "927141c25475f99a0f2a5e1b4e2318005bc99fa1",
+        "identity": "itorahshortcutskit",
+        "path": "checkouts/iTorahShortcutsKit"
+      },
+      {
+        "HEAD": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "identity": "swiftmath",
+        "path": "checkouts/SwiftMath"
+      },
+      {
+        "HEAD": "8397a860c6955924b584c50c5265c6aac0970015",
+        "identity": "swiftsoup",
+        "path": "checkouts/SwiftSoup"
+      }
+    ]
+  },
+  "exactHelperComparison": {
+    "unchanged": [
+      "ProcBSDInfo",
+      "process_identity",
+      "metadata",
+      "used",
+      "save",
+      "persist",
+      "remaining",
+      "phaseargv",
+      "jsonlines",
+      "stop_local"
+    ],
+    "changed": [
+      "footprint"
+    ],
+    "added": [
+      "combined_footprint"
+    ]
+  },
+  "fullForwardInverse": [
+    {
+      "name": "DIRECT-ARCHIVE",
+      "forwardSHA256": "624f5c5a765732c2d9ce80190c19ef382427312217d6d522f7c81fa805625686",
+      "inverseSHA256": "5b9a24e1d54f8d848176c8a2a0c791b84b82deedd0f042aab329442eb279132f",
+      "forwardBytes": 15759,
+      "inverseBytes": 15759,
+      "exactApplicationBothDirections": true
+    },
+    {
+      "name": "ORIGINAL-ARCHIVE",
+      "forwardSHA256": "fc7113ad064a75bc032119744e8bae3c9174c0a98b1c6b129623f7edfa87d764",
+      "inverseSHA256": "26dd54de1a4e74bd87bfbca3febc11d82bdfde31ec55e0f472e4af73fe493829",
+      "forwardBytes": 23514,
+      "inverseBytes": 23514,
+      "exactApplicationBothDirections": true
+    },
+    {
+      "name": "DIRECT-BINDER",
+      "forwardSHA256": "2e3cd3bb0c5e950a4db832583efddeed8e41a84dbdd7822815fe53f066ff32a5",
+      "inverseSHA256": "e06e92cdd1f753f85598a55423705bf4368da9e8133cdec9e110bddd8f05b7aa",
+      "forwardBytes": 8711,
+      "inverseBytes": 8711,
+      "exactApplicationBothDirections": true
+    }
+  ],
+  "operationalChanges": [
+    "Use the reviewed direct0801 root provider, process birth identity and owned private-child sequence in MODE archive.",
+    "Omit SIX_FILES entirely; unchanged fbba consumes and rehashes the six already-staged Mac-local payloads.",
+    "Use exact original Archive3180 whole/3000 command/180 closure,5GiB NEW/3GiB RAM,OS4GiB disk/2GiB RAM plus ordinary and actual peers.",
+    "Preserve fd729 active=end around the full c263 lifecycle; c263 alone applies work_deadline=whole-180, then original custody and internal closure. Immediately attempt unchanged e38 after actual terminal; insufficient remaining time is HANDOFF, never extension.",
+    "Persist direct provider, launcher and physical child birth identities, raw transport/result/physical bytes and final two observations in one new sibling Mac evidence directory.",
+    "Retain the original16MiB transport logical cap and receipt reserve. Charge new Mac metadata with the original c263 four-root du allocation inside5GiB; no Archive/cache ownership scan or blanket derived-data qualification.",
+    "Require actual direct-stage paths and result/physical/provider hash custody in future fresh AD. The prepared plan/example retain all actual proof slots null.",
+    "Require current Main Archive compatibility, Root authority, source review and ordinary-inclusive real peer budgets; none exists in this prepared packet."
+  ],
+  "static": {
+    "sourceDiffsExact": true,
+    "JSBinderDefinitionsParsed": true,
+    "unsetAdmissionRefused": "Separate direct Archive admission required",
+    "allConsumedTopLevelKeysPresent": {
+      "PLAN": [
+        "actualStagePhysicalSHA256",
+        "actualStageResultSHA256",
+        "archive",
+        "executionBindingSHA256",
+        "hostname",
+        "originalArchivePlanSHA256",
+        "originalControls",
+        "owner",
+        "phaseIdentity",
+        "providerEvidencePath",
+        "psOutputCapBytes",
+        "runtimeAdmission",
+        "sourceSHA"
+      ],
+      "cfg": [
+        "_sha256",
+        "archive",
+        "archiveFiles",
+        "archivePlan",
+        "controlRoot",
+        "hostname",
+        "owner",
+        "sourceSHA",
+        "stageEvidencePath"
+      ],
+      "ad": [
+        "GCPWrites",
+        "MainWindowReference",
+        "absoluteDeadlineUTC",
+        "at",
+        "directPhaseIdentity",
+        "directProvider",
+        "executionBindingSHA256",
+        "owner",
+        "peerAdditionalBudgetBytes",
+        "peerAdditionalRAMBytes",
+        "peerJoinReference",
+        "peerScopes",
+        "phase",
+        "planSHA256",
+        "rootAdmissionReference",
+        "rootAllocationConfirmed",
+        "rootDispatcher",
+        "sourceReviewReference",
+        "sourceSHA",
+        "stageAcceptanceReference",
+        "stagePhysicalPath",
+        "stageProviderReceiptSHA256",
+        "stageResultPath",
+        "startByUTC"
+      ]
+    },
+    "allBoundExecutableInputsASCII": true,
+    "unsetMechanicalBindingBytes": 62639,
+    "originalDirectSourceCapBytes": 180000,
+    "originalPythonSourceCapBytes": 196608,
+    "mechanicalExampleIsNotGrantedOrDispatched": true,
+    "noSixPayloadBytesInOpaqueTransport": true,
+    "PythonSyntax": "NOT_RUN",
+    "MacRuntime": "NOT_RUN",
+    "Archive": "NOT_RUN",
+    "GCPFilesystemReads": 0,
+    "GCPFilesystemWrites": 0,
+    "MacCalls": 0
+  },
+  "remainingRuntimeConditions": [
+    "Accepted actual direct722a stage RESULT/FULL/provider custody",
+    "Separate Root direct Archive authority",
+    "Current Main heavy window and real peer join",
+    "All original live identity/source/pin/lease/resource/lock guards",
+    "Natural provider plus original independent physical before unchanged absolute deadline"
+  ],
+  "runtimeAuthority": null,
+  "actualStageBindings": null,
+  "actualArchiveBindings": null,
+  "files": [
+    {
+      "name": "DIRECT-SUPERVISOR.template.py",
+      "bytes": 20843,
+      "sha256": "212af00a1464579e290add4e42390f5125174ae5cc0a9e38b50af24cc54bd67c"
+    },
+    {
+      "name": "DIRECT-DISPATCH.js",
+      "bytes": 7671,
+      "sha256": "ead79ce5ff10f86e6a94ea9b3924ca0d48bb401635a3fd4d5546084fc340fce8"
+    },
+    {
+      "name": "EXECUTION-BINDING.direct.json",
+      "bytes": 15672,
+      "sha256": "b5afd6be67d6439346b7d499fdd044150819589e1b7c64d1ec206e55d8f79de4"
+    },
+    {
+      "name": "PLAN.direct.json",
+      "bytes": 6700,
+      "sha256": "6361a0cc3837f48954a507552db92d74c8b79d8b9c8c44fa5c94148b32254e52"
+    },
+    {
+      "name": "ADMISSION.direct.example.json",
+      "bytes": 1144,
+      "sha256": "af788d30a95f3324d339e192a2f6112c4496ced718517149e1b0f789832f3eb9"
+    },
+    {
+      "name": "ARCHIVE-ENTRY.template.py",
+      "bytes": 3074,
+      "sha256": "fbba0d369871a2b664bc2637e47943514621732196fe4c0560f41eef2bc3e402"
+    },
+    {
+      "name": "PHYSICAL-ARCHIVE.template.py",
+      "bytes": 6945,
+      "sha256": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a"
+    },
+    {
+      "name": "before/DIRECT-STAGE-SUPERVISOR.template.py",
+      "bytes": 18247,
+      "sha256": "744de50d75be76f59c85fe4ba6e1dbe347843a8faf33dc5060afcd10359aa0a9"
+    },
+    {
+      "name": "before/DIRECT-STAGE-DISPATCH.js",
+      "bytes": 7453,
+      "sha256": "7b294adff1f99c24b87db12f1874159cf7e68ecb9b565f9570d09fbc56f5f166"
+    },
+    {
+      "name": "before/RUN-ARCHIVE.prepared.py",
+      "bytes": 11210,
+      "sha256": "fd729de7dc8916a00acfc020490ba6be35c037079d14e5c029a7dbb605029712"
+    },
+    {
+      "name": "DIRECT-ARCHIVE.diff",
+      "bytes": 15759,
+      "sha256": "624f5c5a765732c2d9ce80190c19ef382427312217d6d522f7c81fa805625686"
+    },
+    {
+      "name": "DIRECT-ARCHIVE.inverse.diff",
+      "bytes": 15759,
+      "sha256": "5b9a24e1d54f8d848176c8a2a0c791b84b82deedd0f042aab329442eb279132f"
+    },
+    {
+      "name": "ORIGINAL-ARCHIVE.diff",
+      "bytes": 23514,
+      "sha256": "fc7113ad064a75bc032119744e8bae3c9174c0a98b1c6b129623f7edfa87d764"
+    },
+    {
+      "name": "ORIGINAL-ARCHIVE.inverse.diff",
+      "bytes": 23514,
+      "sha256": "26dd54de1a4e74bd87bfbca3febc11d82bdfde31ec55e0f472e4af73fe493829"
+    },
+    {
+      "name": "DIRECT-BINDER.diff",
+      "bytes": 8711,
+      "sha256": "2e3cd3bb0c5e950a4db832583efddeed8e41a84dbdd7822815fe53f066ff32a5"
+    },
+    {
+      "name": "DIRECT-BINDER.inverse.diff",
+      "bytes": 8711,
+      "sha256": "e06e92cdd1f753f85598a55423705bf4368da9e8133cdec9e110bddd8f05b7aa"
+    }
+  ]
+}
