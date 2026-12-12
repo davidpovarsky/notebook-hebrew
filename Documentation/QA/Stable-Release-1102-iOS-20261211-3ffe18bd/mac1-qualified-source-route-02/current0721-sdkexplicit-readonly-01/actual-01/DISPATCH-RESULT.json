@@ -1,0 +1,85 @@
+{
+  "GCPKnownChildren": [
+    {
+      "alive": [],
+      "at": "2026-12-12T08:33:14.495914+00:00"
+    },
+    {
+      "alive": [],
+      "at": "2026-12-12T08:33:14.596165+00:00"
+    }
+  ],
+  "actualReclaimClaimed": false,
+  "candidateManifest": {
+    "GCP": {
+      "bytes": 93146,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-sdkexplicit-readonly-01/CANDIDATE-00.mac-raw.json",
+      "sha256": "ea0a5bbf6e7719ae60670251f70be2a0a2abb3f2079fea16051b01a760f592ec"
+    },
+    "bytes": 93146,
+    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-sdkexplicit-readonly-01/CANDIDATE-00.json",
+    "sha256": "ea0a5bbf6e7719ae60670251f70be2a0a2abb3f2079fea16051b01a760f592ec"
+  },
+  "children": [
+    {
+      "at": "2026-12-12T08:33:02.710682+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-12T08:33:06.931421+00:00",
+      "label": "entry",
+      "naturalTerminal": true,
+      "pgid": 1638015,
+      "pid": 1638015,
+      "remoteSHA256": "9528ee12ffd7d3c6913f3cdd3d6201b9b058211a1d39fba7eba3ddfc51c6347a"
+    },
+    {
+      "at": "2026-12-12T08:33:06.945296+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-12T08:33:14.483835+00:00",
+      "label": "physical",
+      "naturalTerminal": true,
+      "pgid": 1638017,
+      "pid": 1638017,
+      "remoteSHA256": "702cdc3392d7efdfd26f49c8a6f4b11cdcdb1b62df663c448dcadf0e13ef7b0b"
+    }
+  ],
+  "elapsedSeconds": 11.794735481031239,
+  "eligibility": "NOT_QUALIFIED",
+  "endedUTC": "2026-12-12T08:33:14.495839+00:00",
+  "noAutomaticRetry": true,
+  "noAutomaticSuccessor": true,
+  "originalActiveSeconds": 40,
+  "originalClosureSeconds": 20,
+  "originalWholeSeconds": 60,
+  "outcome": "WORKER_AND_PHYSICAL_RETURNED",
+  "outerProviderNaturalTerminalStillRequired": true,
+  "physical": {
+    "deletionAuthorized": false,
+    "files": {
+      "ADMISSION.actual.json": {
+        "bytes": 4206,
+        "sha256": "4bbe330ed7e57d4b6c660fd48367192b884da25bc4e60b5737fd9f92324d778f"
+      },
+      "ENTRY.json": {
+        "bytes": 3086,
+        "sha256": "297f50c1581f2c096bf0a01dc852f5e100d8152c4d0a34f90c2e8593c31acbaa"
+      },
+      "PHYSICAL-CLOSURE.json": {
+        "bytes": 2575,
+        "sha256": "247e4ac8d892e047b99f0aa16e0e086bf82e70ce6eeebeb40021e5c4c3a6da5f"
+      }
+    },
+    "freeBytes": 7108227072,
+    "metadataOnly": true,
+    "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-sdkexplicit-readonly-01/PHYSICAL-CLOSURE.json",
+    "physicalSHA256": "247e4ac8d892e047b99f0aa16e0e086bf82e70ce6eeebeb40021e5c4c3a6da5f"
+  },
+  "physicalClosureConfirmed": true,
+  "providerKind": "natural SSH entry and physical transports; outer provider still required",
+  "readOnlyInventoryComplete": true,
+  "resultSHA256": "f1edabedaa86f76a25a0ed31b3b07c38c5452074cd30fed69f961fcd98cabe1c",
+  "retirementCompleted": false,
+  "schema": "NotebookCurrent0721SDKReadPersistedDispatch.v1",
+  "startedUTC": "2026-12-12T08:33:02.701140+00:00",
+  "withinOriginalWholeDeadline": true,
+  "workerOutcome": "READ_ONLY_CURRENT_INVENTORY_COMPLETE"
+}
