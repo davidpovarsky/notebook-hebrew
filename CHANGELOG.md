@@ -35,6 +35,8 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Guard delayed Sidebar rename failures so they cannot replace a newer edit or another file’s label.
+
 - In the development embedded editor, reloading the same document retires the previous MiniApp activation, including a reload triggered while opening the app.
 
 - In tables, the caret in Hebrew or Arabic text sits at the letter you click, and at the start of a word on its

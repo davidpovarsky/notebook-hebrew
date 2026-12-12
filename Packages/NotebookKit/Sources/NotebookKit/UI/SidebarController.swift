@@ -70,6 +70,8 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
     private var topItems: [AnyObject] = []
     private var isSelectingProgrammatically = false
     private var renaming: URL?
+    /// A later edit owns its field even when AppKit reuses the same row.
+    private var renameID = UUID()
     /// What changed while a name was being typed, shown once it is in: reloading its row would end the typing, and a
     /// new folder's row reloads as soon as it shows, when it has been read ahead.
     private var heldNodes: [FileNode] = []
@@ -318,7 +320,7 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
     /// The rows of a file being renamed say its new name until it has it (`Workspace.newNames`), and the old one again
     /// if it couldn't be renamed.
     func showName(of url: URL) {
-        guard renaming == nil else { return }
+        guard renaming == nil else { heldAll = true; return }
         let rows = (0..<outline.numberOfRows).filter { row in self.url(at: row).map { FileNode.samePath($0, url) } ?? false }
         if !rows.isEmpty { outline.reloadData(forRowIndexes: IndexSet(rows), columnIndexes: [0]) }
     }
@@ -808,6 +810,7 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
         let row = outline.row(forItem: node)
         guard row >= 0, let cell = outline.view(atColumn: 0, row: row, makeIfNecessary: true) as? SidebarFileCell else { return }
         renaming = url
+        renameID = UUID()
         cell.label.isEditable = true
         cell.label.isSelectable = true
         outline.window?.makeFirstResponder(cell.label)
@@ -838,8 +841,21 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
             }
             // The name typed stays on the row while the file is renamed off the main thread; it goes back only when
             // the name is taken.
+            let edit = renameID
+            let submitted = field.stringValue
+            let row = outline.row(for: field)
+            let node = row >= 0 ? outline.item(atRow: row) as? FileNode : nil
             let renaming = workspace.rename(url, to: target)
-            Task { if await renaming.value == nil { field.stringValue = current } }
+            Task { [weak self, weak field, weak node] in
+                guard await renaming.value == nil, let self, let field, let node,
+                      self.renameID == edit, self.renaming == nil,
+                      field.currentEditor() == nil, field.stringValue == submitted else { return }
+                let row = self.outline.row(for: field)
+                guard row >= 0, (self.outline.item(atRow: row) as? FileNode) === node,
+                      FileNode.samePath(node.url, url),
+                      (self.outline.view(atColumn: 0, row: row, makeIfNecessary: false) as? SidebarFileCell)?.label === field else { return }
+                field.stringValue = current
+            }
         }
         outline.window?.makeFirstResponder(outline)
         let held = (nodes: heldNodes, all: heldAll)
