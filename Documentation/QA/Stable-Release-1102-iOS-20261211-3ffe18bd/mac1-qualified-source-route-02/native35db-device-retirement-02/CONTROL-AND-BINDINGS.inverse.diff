@@ -1,0 +1,301 @@
+--- native35db-device-retirement-02/ENTRY-ENVELOPE.prepared.py
++++ native35db-device-retirement-01/ENTRY-ENVELOPE.prepared.py
+@@ -27,7 +27,7 @@
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==120 and P["closureReserveSeconds"]==30
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-native35db-device-retirement-02"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-native35db-device-retirement-01"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+ assert not os.path.lexists(BASE),"completed-device control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+--- native35db-device-retirement-02/PHYSICAL.prepared.py
++++ native35db-device-retirement-01/PHYSICAL.prepared.py
+@@ -6,7 +6,7 @@
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+ ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-native35db-device-retirement-02";E=ROOT/"evidence/native35db-device-retirement-02"
++C=ROOT/"control-native35db-device-retirement-01";E=ROOT/"evidence/native35db-device-retirement-01"
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ def raw_file(p,cap=4*1024**2):
+--- native35db-device-retirement-02/RUN-COMPLETED-DEVICE.prepared.py
++++ native35db-device-retirement-01/RUN-COMPLETED-DEVICE.prepared.py
+@@ -17,12 +17,6 @@
+ assert sha((Q/"PLAN.prepared.json").read_bytes())==A["planSHA256"]
+ assert sha((Q/"ENTRY-ENVELOPE.prepared.py").read_bytes())==P["entrySHA256"]
+ assert sha((Q/"PHYSICAL.prepared.py").read_bytes())==P["physicalSHA256"]
+-for prior in P["gcpPredecessorProviders"]:
+- prior_path=Path(prior["path"]);s=prior_path.lstat()
+- assert stat.S_ISREG(s.st_mode) and not prior_path.is_symlink() and s.st_size<=1024**2
+- prior_raw=prior_path.read_bytes();assert sha(prior_raw)==prior["sha256"]
+- job=json.loads(prior_raw)["job"]
+- assert job["id"]==prior["jobID"] and job["status"]=="succeeded" and job["exit_code"]==0 and not job["output_truncated"]
+ now=lambda:dt.datetime.now(dt.timezone.utc)
+ start=time.monotonic();start_utc=now()
+ assert start_utc<dt.datetime.fromisoformat(A["startByUTC"])
+--- native35db-device-retirement-02/PLAN.prepared.json
++++ native35db-device-retirement-01/PLAN.prepared.json
+@@ -2,9 +2,9 @@
+   "activeSeconds": 90,
+   "closureReserveSeconds": 30,
+   "closureSHA256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332",
+-  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-02",
++  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-01",
+   "controllerFile": "retire_exact_completed_device.py",
+-  "controllerSHA256": "05e6fd1fef3c501193c4a5cad8e35d95cda3bc20288994d923a0f55d374986ac",
++  "controllerSHA256": "3a73b34f197ef278211b2e1f4defcad6dfee13adb25eb10ad5ad6db33875cab4",
+   "currentPins": {
+     "alternateMap": {
+       "SwiftMath": "SwiftMath-843ed1ef",
+@@ -42,179 +42,17 @@
+     "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/NotebookKit-Package_NotebookKit-Package_iphonesimulator27.0-undefined_arch.xctestrun",
+     "sha256": "7d7c6ca5ab3cc2f828cff2073d74de05dcbfee5b4d5706b22ac93961c21c2b07"
+   },
+-  "deviceLinkQualification": {
+-    "completeCurrentSymlinkSetMustEqualObserved": true,
+-    "metadataBytes": 8567,
+-    "metadataSHA256": "fe994605e65dd078faac85fdbe5dbc372d7fd04c7f2315a9a78afce14406c006",
+-    "onlyExternalTargetIsExistingBoundDeviceLogPath": true,
+-    "parentSymlinkEscapeAllowed": false,
+-    "rootMetadata": {
+-      "allocatedBytes": 0,
+-      "bytes": 160,
+-      "device": 16777232,
+-      "gid": 20,
+-      "inode": 149913590,
+-      "mode": 493,
+-      "mtimeNS": 1797057925451429274,
+-      "nlink": 5,
+-      "type": "directory",
+-      "uid": 501
+-    },
+-    "scope": "Exact six observed links of this device only; every other snapshot retains its prior relative-contained predicate.",
+-    "symlinks": [
+-      {
+-        "allocatedBytes": 0,
+-        "bytes": 73,
+-        "device": 16777232,
+-        "gid": 20,
+-        "inode": 149913691,
+-        "lexicalResolvedTarget": "/Users/m1/Library/Logs/CoreSimulator/35DB48BE-186C-4889-A87E-44A3B8519E8B",
+-        "lexicalTargetInsideDevice": false,
+-        "mode": 493,
+-        "mtimeNS": 1797057833525520696,
+-        "nlink": 1,
+-        "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/Library/Logs",
+-        "rawReadlinkTarget": "/Users/m1/Library/Logs/CoreSimulator/35DB48BE-186C-4889-A87E-44A3B8519E8B",
+-        "rejectedByRetirementPredicate": true,
+-        "relativePath": "data/Library/Logs",
+-        "targetContentsRead": false,
+-        "targetFollowed": false,
+-        "targetIsAbsolute": true,
+-        "type": "symlink",
+-        "uid": 501
+-      },
+-      {
+-        "allocatedBytes": 0,
+-        "bytes": 64,
+-        "device": 16777232,
+-        "gid": 20,
+-        "inode": 149931784,
+-        "lexicalResolvedTarget": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/Library/com.apple.AppleMediaServices/PersistedBags/com.apple.amsengagementd/0241c2abd68640e53c3e4da318ed918947e7190d27e25dba8ea1f8f287d75e5a",
+-        "lexicalTargetInsideDevice": true,
+-        "mode": 493,
+-        "mtimeNS": 1797057912251871469,
+-        "nlink": 1,
+-        "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/Library/com.apple.AppleMediaServices/PersistedBags/com.apple.amsengagementd/7b7cf0c7c895417d9fe67468e17ae9e7197ebf6939c46aadaa32481129d4c3a8",
+-        "rawReadlinkTarget": "0241c2abd68640e53c3e4da318ed918947e7190d27e25dba8ea1f8f287d75e5a",
+-        "rejectedByRetirementPredicate": false,
+-        "relativePath": "data/Library/com.apple.AppleMediaServices/PersistedBags/com.apple.amsengagementd/7b7cf0c7c895417d9fe67468e17ae9e7197ebf6939c46aadaa32481129d4c3a8",
+-        "targetContentsRead": false,
+-        "targetFollowed": false,
+-        "targetIsAbsolute": false,
+-        "type": "symlink",
+-        "uid": 501
+-      },
+-      {
+-        "allocatedBytes": 0,
+-        "bytes": 158,
+-        "device": 16777232,
+-        "gid": 20,
+-        "inode": 149925838,
+-        "lexicalResolvedTarget": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/Media/PhotoData/Thumbnails/V2/DCIM/100APPLE/IMG_0006.HEIC/5005.JPG",
+-        "lexicalTargetInsideDevice": true,
+-        "mode": 493,
+-        "mtimeNS": 1797057875087244436,
+-        "nlink": 1,
+-        "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/Media/PhotoData/MISC/PreviewWellImage.jpg",
+-        "rawReadlinkTarget": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/Media/PhotoData/Thumbnails/V2/DCIM/100APPLE/IMG_0006.HEIC/5005.JPG",
+-        "rejectedByRetirementPredicate": true,
+-        "relativePath": "data/Media/PhotoData/MISC/PreviewWellImage.jpg",
+-        "targetContentsRead": false,
+-        "targetFollowed": false,
+-        "targetIsAbsolute": true,
+-        "type": "symlink",
+-        "uid": 501
+-      },
+-      {
+-        "allocatedBytes": 0,
+-        "bytes": 261,
+-        "device": 16777232,
+-        "gid": 20,
+-        "inode": 149925301,
+-        "lexicalResolvedTarget": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.asr.hammer/shared_locks/atomic_instance_AE945FF5-AB46-4095-9E07-807469D1A5F0.locker",
+-        "lexicalTargetInsideDevice": true,
+-        "mode": 493,
+-        "mtimeNS": 1797057873931039737,
+-        "nlink": 1,
+-        "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.asr.hammer/shared_locks/atomic_instance_latest.locker",
+-        "rawReadlinkTarget": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.asr.hammer/shared_locks/atomic_instance_AE945FF5-AB46-4095-9E07-807469D1A5F0.locker",
+-        "rejectedByRetirementPredicate": true,
+-        "relativePath": "data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.asr.hammer/shared_locks/atomic_instance_latest.locker",
+-        "targetContentsRead": false,
+-        "targetFollowed": false,
+-        "targetIsAbsolute": true,
+-        "type": "symlink",
+-        "uid": 501
+-      },
+-      {
+-        "allocatedBytes": 0,
+-        "bytes": 254,
+-        "device": 16777232,
+-        "gid": 20,
+-        "inode": 149930897,
+-        "lexicalResolvedTarget": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.tts/shared_locks/atomic_instance_B809B119-FC9D-4F2B-BD07-6798F0B0D315.locker",
+-        "lexicalTargetInsideDevice": true,
+-        "mode": 493,
+-        "mtimeNS": 1797057904367001048,
+-        "nlink": 1,
+-        "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.tts/shared_locks/atomic_instance_latest.locker",
+-        "rawReadlinkTarget": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.tts/shared_locks/atomic_instance_B809B119-FC9D-4F2B-BD07-6798F0B0D315.locker",
+-        "rejectedByRetirementPredicate": true,
+-        "relativePath": "data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.tts/shared_locks/atomic_instance_latest.locker",
+-        "targetContentsRead": false,
+-        "targetFollowed": false,
+-        "targetIsAbsolute": true,
+-        "type": "symlink",
+-        "uid": 501
+-      },
+-      {
+-        "allocatedBytes": 0,
+-        "bytes": 264,
+-        "device": 16777232,
+-        "gid": 20,
+-        "inode": 149932397,
+-        "lexicalResolvedTarget": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.understanding/shared_locks/atomic_instance_D61DDB14-8C35-4CE1-AD0F-8A2CB3AFC27B.locker",
+-        "lexicalTargetInsideDevice": true,
+-        "mode": 493,
+-        "mtimeNS": 1797057919370471580,
+-        "nlink": 1,
+-        "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.understanding/shared_locks/atomic_instance_latest.locker",
+-        "rawReadlinkTarget": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B/data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.understanding/shared_locks/atomic_instance_D61DDB14-8C35-4CE1-AD0F-8A2CB3AFC27B.locker",
+-        "rejectedByRetirementPredicate": true,
+-        "relativePath": "data/private/var/MobileAsset/AssetsV2/locks/com.apple.UnifiedAssetFramework/com.apple.siri.understanding/shared_locks/atomic_instance_latest.locker",
+-        "targetContentsRead": false,
+-        "targetFollowed": false,
+-        "targetIsAbsolute": true,
+-        "type": "symlink",
+-        "uid": 501
+-      }
+-    ],
+-    "targetContentsRead": false,
+-    "targetFollowAllowed": false
+-  },
+   "deviceLogCopyMaximumBytes": 16777216,
+   "deviceLogPath": "/Users/m1/Library/Logs/CoreSimulator/35DB48BE-186C-4889-A87E-44A3B8519E8B",
+   "devicePath": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B",
+-  "dispatcherSHA256": "f3260b4c18de380587fb516020f709d942502b44c25b0d11406a55c08f49e2df",
+-  "entrySHA256": "76879b6cc929d380649d7222dccbd6b9a3235ab36aeb1f338521562ee62eede7",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-02",
++  "dispatcherSHA256": "197aef36758c2ae49636ecaa5604279dcee800c7e73662c0b369a2ad291fa961",
++  "entrySHA256": "96124e78382518a0ab686268e485283096eb47ee0492237db05cb88c8df391a1",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-01",
+   "finishedLease": {
+     "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+     "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
+   },
+-  "gcpPredecessorProviders": [
+-    {
+-      "jobID": "job_ba0e2695d3b2",
+-      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-native35db-retirement-01/PROVIDER-TERMINAL.json",
+-      "sha256": "8763f1ab5bbbdcfd1ce5513156ad7f4ef6f95af76a0e1bafcfac1ccf3735c8f5"
+-    },
+-    {
+-      "jobID": "job_08e8610d6b2d",
+-      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-native35db-link-diagnosis-01/PROVIDER-TERMINAL.json",
+-      "sha256": "acdfa60acbecc631d5ebfd5027456b5a6cfd1520df902186a205ff1855a971db"
+-    }
+-  ],
+-  "helperSHA256": "05e6fd1fef3c501193c4a5cad8e35d95cda3bc20288994d923a0f55d374986ac",
++  "helperSHA256": "3a73b34f197ef278211b2e1f4defcad6dfee13adb25eb10ad5ad6db33875cab4",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "immutableReceipts": {
+     "ADMISSION.json": {
+@@ -268,26 +106,6 @@
+     "finishedCurrentLease": {
+       "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+       "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
+-    },
+-    "linkDiagnosisMetadata": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-link-diagnosis-01/DEVICE-LINK-METADATA.json",
+-      "sha256": "fe994605e65dd078faac85fdbe5dbc372d7fd04c7f2315a9a78afce14406c006"
+-    },
+-    "linkDiagnosisPhysical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-link-diagnosis-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "6fd85c6e3b0defd005e75ebf29b793b7f2656f44865194d8232dd84ff5a5a02e"
+-    },
+-    "linkDiagnosisResult": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-link-diagnosis-01/RESULT.json",
+-      "sha256": "d26567221fb72053dbf2c0c1b058cf594c934065f61e1595a1e6d97fbbae9783"
+-    },
+-    "priorRetirementPhysical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "050965654daaf5dace4bfc1e006d0b1b93b57072568b5e6b3d3a02f8f35ac28a"
+-    },
+-    "priorRetirementResult": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-01/RESULT.json",
+-      "sha256": "1d0a94daf458c178bf52fccb1096afeb565d083e81cf659fb317f7548bc27900"
+     },
+     "test.log": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/test.log",
+@@ -408,16 +226,14 @@
+     "originalRAMBytes": 536870912,
+     "originalWholeSeconds": 120,
+     "persistedClosurePattern": "90ffd0ff04f30b32970b9f289d4304b173fd4bdda8cedafc7e791581b94ee29c",
+-    "priorReviewedBindingCommit": "4f95eba0d67cc5a19823dbf686f28a0a530c8912",
+-    "priorReviewedBindingWorkerSHA256": "3a73b34f197ef278211b2e1f4defcad6dfee13adb25eb10ad5ad6db33875cab4",
+     "workerSHA256": "26c2acee66cc8780f3a83bf87593b1b76e6e4985cc1f9416f45ffe6d93b69ba4"
+   },
+   "ownRAMForecastBytes": 536870912,
+   "owner": "/root/asana_quality_storage",
+   "passSHA256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda",
+   "phase": "native35db-device-retirement",
+-  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-02/PHYSICAL-CLOSURE.json",
+-  "physicalSHA256": "1d9f2b7f2fd2e5719ee4d7358ab54f3566febe636f0b243ba9a9d49d8dcc5969",
++  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-01/PHYSICAL-CLOSURE.json",
++  "physicalSHA256": "3188d4081970cc6dc0543852efd97162fc0bc84d317d37e0b8569589d9b1bf10",
+   "productManifest": {
+     "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02/PRODUCT-FILES.json",
+     "sha256": "74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d"
+@@ -465,7 +281,7 @@
+   "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+   "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+-  "sourcePreparationHEAD": "4cba2f3bfee36a272ae9d12638e238692f67e84d",
++  "sourcePreparationHEAD": "fe5a1b3d5a9e86090e40098604e6ef2bac635662",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+   "toolSource": {
+--- native35db-device-retirement-02/ADMISSION.prepared.json
++++ native35db-device-retirement-01/ADMISSION.prepared.json
+@@ -19,7 +19,7 @@
+   "owner": "/root/asana_quality_storage",
+   "peerAdditionalBudgetBytes": 536870912,
+   "peerAdditionalRAMBytes": 536870912,
+-  "planSHA256": "ce13fd1b4645b35a1b2a2a0c6cf91c2aac5dbff75f71539e1306d05725684332",
++  "planSHA256": "4e867d2e072d1490a94b15f32cdeda05acf8a669c4b6758bddf946fa88b36c49",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootConfirmsNoCurrent0721Writer": false,
