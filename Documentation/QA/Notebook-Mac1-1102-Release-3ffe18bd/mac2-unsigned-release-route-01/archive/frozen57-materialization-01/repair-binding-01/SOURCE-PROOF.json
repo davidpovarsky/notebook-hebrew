@@ -1,0 +1,127 @@
+{
+  "schema": "NotebookFrozen57SingleMissingRepairBindingProof.v1",
+  "sourceOnly": true,
+  "runtimeExecuted": false,
+  "operationalCommit": "afeb3aecb2deb0d8125041091fda23fbdb715eb3",
+  "baseDiagnosticCommit": "a67729bf68bcd11c5713918fae115cea757dfdeb",
+  "unchangedControls": [
+    {
+      "name": "MATERIALIZE.template.py",
+      "bytes": 24205,
+      "sha256": "38d5a8b013be8bfa92a5c9815e693bbd5be98f4bef4fea9fc5de044bc5e8e6fa",
+      "gitBlob": "aa313a382bdf48b370ee7e769231cadc283ba95b"
+    },
+    {
+      "name": "PHYSICAL.template.py",
+      "bytes": 9301,
+      "sha256": "cbd5cb53bb18606ef879836c9a8b57f1cf8b3b0c2b8c89768f0bcadefc4405ac",
+      "gitBlob": "93c9748c5c1df6ae2a30bb68bebae7bd45672497"
+    },
+    {
+      "name": "DIRECT-SUPERVISOR.template.py",
+      "bytes": 11893,
+      "sha256": "5cbef767843d489d8aca83af8fa636d8188b578246661099517e2295e5646bdd",
+      "gitBlob": "771f7a04a405f5aed40a7044374053bfcf98e1d1"
+    },
+    {
+      "name": "PLAN.prepared.json",
+      "bytes": 4409,
+      "sha256": "9f9ccf8da7336d643656cb1b74307ad341a52291160bfbe8531b7afa139d954d",
+      "gitBlob": "ccb4c7b9e6121ba35c86c4db526496ec816515ab"
+    }
+  ],
+  "actualDiagnostic": {
+    "schema": "NotebookFrozen57MissingRepairPredecessor.v1",
+    "diagnosticCommit": "d70fc9c3cee4a7a4aa2359c739dc1c0350999e8c",
+    "diagnosticDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/frozen57-materialization-01/actual-diagnose-01",
+    "providerJobID": "job_e6114bdf0619",
+    "missingPaths": [
+      "Tools/Localization/ui-he.json"
+    ],
+    "missingBytes": 349474,
+    "receipts": {
+      "DIAGNOSTIC-RESULT.raw.json": {
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/frozen57-materialization-01/actual-diagnose-01/RESULT.mac-raw.json",
+        "bytes": 708364,
+        "sha256": "c22293bf59ad97c5a30b47d4900490c7e64f2bb957c10e19dd9104e700182494"
+      },
+      "DIAGNOSTIC-PHYSICAL.raw.json": {
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/frozen57-materialization-01/actual-diagnose-01/PHYSICAL-CLOSURE.mac-raw.json",
+        "bytes": 8096,
+        "sha256": "795d0ba534ebdc3baa5fee8796c186f349c5c27091480481d9b762d87948b02b"
+      },
+      "DIAGNOSTIC-DIRECT.raw.json": {
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/frozen57-materialization-01/actual-diagnose-01/DIRECT-CLOSURE.mac-raw.json",
+        "bytes": 3653,
+        "sha256": "e603c431115a857574e14cfc2bd1a8061c398d55484615f2fab74d2cda605959"
+      },
+      "DIAGNOSTIC-PROVIDER.raw.json": {
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/frozen57-materialization-01/actual-diagnose-01/PROVIDER-TERMINAL.raw.json",
+        "bytes": 11085,
+        "sha256": "b5f1556ba5858213ff38a98fce462c636332fdebcb3c6a3383c001765cab1673"
+      }
+    },
+    "repairAuthority": "ROOT-MAC2-FROZEN57-MISSING-REPAIR-01",
+    "sourceOnly": true,
+    "independentlyVerified": true,
+    "sourceWrites": 0,
+    "classes": {
+      "MATCH": 709,
+      "MISSING": 1
+    },
+    "conflicts": 0,
+    "missingParents": 0,
+    "all710ManifestRowsCompared": true,
+    "rawProviderAndPhysicalAndAggregateJoin": true,
+    "leaseBeforeAfter": {
+      "exists": false
+    },
+    "fourLocksReleasedAndIndependentlyFree": true
+  },
+  "repair": {
+    "rootAuthority": "ROOT-MAC2-FROZEN57-MISSING-REPAIR-01",
+    "runtimeAdmission": false,
+    "missingPaths": [
+      "Tools/Localization/ui-he.json"
+    ],
+    "bytes": 349474,
+    "mode": "100644",
+    "gitBlob": "554cc544f0a4a169a298d4ef85b9100e1a3021c6",
+    "sha256": "fe7bee9b3f228662e8f62edc9b7758820d22affb7ee5e22a8304c4e96692082c",
+    "noOverwrite": true,
+    "noRepairRetry": true,
+    "noArchive": true,
+    "all710BeforeAndAfter": true
+  },
+  "bounds": {
+    "wholeSeconds": 120,
+    "activeSeconds": 100,
+    "closureSeconds": 20,
+    "ownRAMBytes": 268435456,
+    "newMaximumBytes": 67108864,
+    "latestDeadlineUTC": "2026-12-12T22:54:41.721+00:00",
+    "operatingAndPeerGuards": "Unchanged original worker and PLAN"
+  },
+  "forwardSHA256": "66632a18d0cf2fb3b021b76dc26fba203f975a3fefc5dfc4954c0d9ff42e628a",
+  "inverseSHA256": "f25e3074b8d21dc3a36110b254bd3ad2b18e8f249381c6f57bdc3fe8aa7c58d0",
+  "byteExactInverse": true,
+  "static": {
+    "unsetRefuses": true,
+    "sizes": {
+      "source": 62797,
+      "bootstrap": 84047,
+      "command": 84120
+    },
+    "executionSHA256": "8fa218cdd2daf490fda818b7634ff2fd8447d9b65bc46885bfbe85ddc63d2a3c",
+    "expired": true,
+    "executed": false
+  },
+  "runtimeInputsNotEmbedded": [
+    "SOURCE-57f8ff69.json",
+    "DIAGNOSTIC-RESULT.raw.json",
+    "DIAGNOSTIC-PHYSICAL.raw.json",
+    "DIAGNOSTIC-DIRECT.raw.json",
+    "DIAGNOSTIC-PROVIDER.raw.json"
+  ],
+  "canonicalPlanSHA256": "7f16fd8a905cbc62c7f01a3d325251a52237a32258999554625c998840a2f39f"
+}
