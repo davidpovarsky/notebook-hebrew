@@ -1,0 +1,49 @@
+{
+  "MacCalls": 0,
+  "allOpaqueStageFilesBytes": 48082,
+  "bindings": {
+    "admission": true,
+    "controller": true,
+    "dispatcher": true,
+    "entry": true,
+    "inputs": true,
+    "launcher": true,
+    "observer": true,
+    "physical": true,
+    "unadmitted": true
+  },
+  "exactOriginalC846Functions": [
+    "lease_snapshot",
+    "verify_source",
+    "verify_pins",
+    "protected_snapshot"
+  ],
+  "exactOriginalLeafFunctions": [
+    "now",
+    "left",
+    "require_time",
+    "sha_bytes",
+    "sha_file",
+    "metadata",
+    "same_file",
+    "run",
+    "resources",
+    "producer_census",
+    "write_json",
+    "checkpoint",
+    "unlink_exact",
+    "bound_receipt"
+  ],
+  "immutableReceiptPredicates": {
+    "priorRetirementPhysical": "685664950794cfa28fa85565fcead74867d1781029faaf137e5cb4341e0e9515",
+    "priorRetirementResult": "813d1a7b6f9d3070c0f2546b47af22660eab4971940af1e988e07912896591dd",
+    "restorePhysical": "7ff4844c341d9f368b5a84e9868fecb80cfa35986c523e249bbed055e4ca2315",
+    "restoreResult": "3b85ed9b13fc3174da4d8a98768f1ae48df0ef7e0441180f6f1f9e054e79ba15",
+    "transferPhysical": "e2503afcf7bcb2b9d5f4c05d54e5fcf5b4871ba681135b9376d60be9f93571c0",
+    "transferResult": "efb0c33131680a1ab61e293596b1c8a485af7b68b7abcb9cbff57fe654a738c8"
+  },
+  "planKeysAllDeclared": true,
+  "preservedFunctionDiff": "--- original87a/verify_preserved\n+++ new/verify_preserved\n@@ -1,7 +1,7 @@\n def verify_preserved(require_out=True):\n  for path,expected in ad['inputReceipts'].items():assert sha(path)==expected,path\n  source=verify_source();pins=verify_pins()\n- assert lease_snapshot()==ad['leaseEvidence'],'Finished source/cache leases changed'\n+ assert lease_snapshot()==CFG['expectedFinishedMatchingLeases'],'Current finished source/cache leases changed'\n  baseline=json.loads((EV/'PRESERVED-DERIVED-OUTSIDE-INTERMEDIATES.json').read_text())\n  assert baseline['root']==str(D) and len(baseline['files'])==7627\n  assert protected_snapshot()==baseline['files'],'Local Products/source/checkouts/repositories changed'\n",
+  "testsExecuted": false,
+  "workerAdmissionKeysAllDeclaredOrGenerated": true
+}
