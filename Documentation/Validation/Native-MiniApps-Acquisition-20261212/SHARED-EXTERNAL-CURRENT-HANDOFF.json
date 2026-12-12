@@ -1,0 +1,97 @@
+{
+  "status": "AUTHENTIC_PRODUCTION_SUPPLIER_NOT_DELIVERED",
+  "notebookCommit": "4865dfb48e8311837b59f0d519ad08819304ab42",
+  "originalSDKCommit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+  "tasks": [
+    {
+      "id": "1221089653672602",
+      "name": "PRO-01 — Hanlin SDK: shared conversations, design system, app-history sidebar",
+      "modifiedAt": "2026-12-04T08:58:46.047Z",
+      "assignee": null,
+      "latestComment": {
+        "id": "1221161021229876",
+        "createdAt": "2026-12-04T08:58:46.046Z"
+      }
+    },
+    {
+      "id": "1221075810967698",
+      "name": "PRO-03 — External AI Bridge, MCP Gateway, Chief Integration & Release",
+      "modifiedAt": "2026-12-11T06:26:36.732Z",
+      "assignee": null,
+      "latestComment": {
+        "id": "1221305802899209",
+        "createdAt": "2026-12-09T00:31:00.938Z"
+      }
+    },
+    {
+      "id": "1221080523101007",
+      "name": "[HANDOFF][Unified PRO-01] Shared conversation factory and durable original-writer cutover",
+      "modifiedAt": "2026-12-11T10:22:57.071Z",
+      "assignee": null,
+      "latestComment": {
+        "id": "1221410485283345",
+        "createdAt": "2026-12-11T10:22:57.070Z"
+      }
+    }
+  ],
+  "latestSharedOwnerBoundary": {
+    "story": "1221410485283345",
+    "createdAt": "2026-12-11T10:22:57.070Z",
+    "finding": "Original public factory/store/access and actual throwing SessionOwner drain exist. The current task still requires authenticated app/account/workspace+entitled directory, same-UUID shared-SQLite renderer/Session, real receiving-scene lease and durable legacy-writer cutover."
+  },
+  "currentNotebookSources": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookBridgeRootOwner.swift",
+      "sha256": "e913a60ce253f5667d784f1650f7599012a86847f578c3601bf1a8c582c4c67e",
+      "bytes": 5829
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+      "sha256": "13668dba4d88d09e04d294e4d45dab4e6277a0d6883f79fef893e497d860b24a",
+      "bytes": 5012
+    }
+  ],
+  "originalPorts": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationBridge.swift",
+      "sha256": "355f9be4e494a2a95e9b5614d899b6032d61bf7c3f1ee16a86ed5e54a7ede0d4",
+      "api": "HanlinApplicationBridgeInstallationFactory(receivingWindowID:) -> HanlinBridgeHostInstallation"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI/HanlinBridgeHostScene.swift",
+      "sha256": "5d0127a3b1a3e5d1e78d920f9c45a725d3d0508e6d17ea29d496d2bf81e53c85",
+      "api": "HostInstallation(client, sessionProvider, validateHost, invalidateExternalAuthority, throwing drainExternalAuthority, authorizeConnection, explicit permission callbacks)"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Sources/HanlinExternalBridge/HanlinBridgeOAuthConfiguration.swift",
+      "sha256": "7c8c1576a034934226acc5fd4f909d5f75d04986b8b17b15a5d199fe72c0023f",
+      "api": "Validated issuer/auth/token/revocation/resource/redirect endpoints, clientID, exact expectedSubject/scopes and trusted identity verifier"
+    }
+  ],
+  "existingBehavior": "Notebook keeps the original explicit Connect/configuration UI. RootOwner synchronously retires and awaits the retained original checked scene drain across source/configuration replacement; no replacement client/session/store is present. Local Application context/credential namespace is not remote authenticated identity or shared membership.",
+  "missingExternalSupplier": "No current approved deployment/issuer metadata, verified shared principal, real external SessionProvider/native permission owner and retained throwing effect drain were delivered by the latest task handoffs or current own inbox.",
+  "coordinatedOnce": {
+    "owner": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+    "project": "Hanlin AI",
+    "message": "msg-25b08fd6cf2940c18028e5cd905c9f33",
+    "request": "Current immutable original shared composition or exact unfinished owner scope; approved external deployment/issuance API and native authority/drain. No credential/token requested."
+  },
+  "nextConsumerScopeIfSupplied": [
+    "NotebookHanlinIntegration actual Application supplier adapter",
+    "NotebookHanlinWorkspace explicit configuration using real scene/source",
+    "Root-owned NotebookApp composition"
+  ],
+  "exclusions": [
+    "No native URL to shared logicalID mapping",
+    "No borrowed .hanlin credentials",
+    "No invented principal/session/grant or gateway",
+    "No duplicate renderer/store/runtime",
+    "No producer edits",
+    "H Torah preparation/refresh remains exclusively H-owned"
+  ],
+  "sourceMutation": false,
+  "build": "NOT_RUN",
+  "native": "NOT_RUN",
+  "macAllocation": 0,
+  "sealedAt": "2026-12-12T13:27:02.371481+00:00"
+}

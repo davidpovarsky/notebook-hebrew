@@ -1,0 +1,158 @@
+{
+  "status": "SOURCE_REVIEW_COMPLETE_CURRENT_VECTOR_BLOCKED",
+  "scope": "Read-only original producer manifests and platform declarations at immutable Hanlin6f1. No resolver, build, test, host, Mac or CI operation.",
+  "hanlinCommit": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+  "notebookCommit": "4865dfb48e8311837b59f0d519ad08819304ab42",
+  "originalManifests": [
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+      "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+      "bytes": 812
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+      "bytes": 6947
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "bytes": 11187
+    },
+    {
+      "path": "Package.swift",
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "bytes": 105829
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "bytes": 711
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+      "bytes": 3867
+    }
+  ],
+  "validDeclaredStructure": [
+    {
+      "product": "HanlinTextStudioMiniApp",
+      "package": "Packages/HanlinTextStudioMiniApp",
+      "platforms": [
+        "iOS27",
+        "macOS26"
+      ],
+      "dependencies": [
+        "HanlinPlatformContracts",
+        "HanlinMiniAppCore"
+      ],
+      "samePackageRoot": "../HanlinPlatform"
+    },
+    {
+      "product": "HanlinMiniAppCore",
+      "package": "Packages/HanlinPlatform",
+      "dependencies": [
+        "HanlinPlatformContracts"
+      ]
+    },
+    {
+      "product": "HanlinMiniAppsUI",
+      "package": "Packages/HanlinPresentationSDK",
+      "dependencies": [
+        "HanlinLocalization",
+        "HanlinMiniAppCore",
+        "HanlinPlatformContracts"
+      ]
+    },
+    {
+      "product": "HanlinChatUI",
+      "package": "Packages/HanlinPresentationSDK",
+      "dependencies": [
+        "HanlinPresentationKit",
+        "HanlinRichUI",
+        "HanlinLocalization",
+        "HanlinPlatformContracts",
+        "SwiftStreamingMarkdown (iOS/macCatalyst only)"
+      ]
+    },
+    {
+      "product": "HanlinMiniAppsBridge",
+      "package": "Packages/HanlinMiniAppsBridge",
+      "dependencies": []
+    }
+  ],
+  "platformEvidence": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "sha256": "efb167a14c62fc07d59b3cd962fd862f7c0ff794255607ae942cf83e924b1c2a",
+      "finding": "Instance data/access contracts are not UIKit guarded. MountedInstance is under canImport(SwiftUI), available structurally on macOS."
+    },
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/TextStudioMiniApp.swift",
+      "sha256": "976ee9850a13ab2d6addacdb51118246493af13941835bd9fe537a7c47ca08d8",
+      "gitBlob": "32de2d5a45d7cd3fd314f758d7c01136ab23807d",
+      "finding": "Original retained C1 bytes hash exactly to actual6f1 tree blob. SwiftUI sections have no UIKit requirement. No blob fetch was used for this read."
+    },
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+      "sha256": "2da19ff3ff53e09a092294533b9cb811a7cf96be47cb34adfe9c28458bbb04f4",
+      "finding": "Original SwiftUI view has explicit UIKit and AppKit branches."
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+      "sha256": "9e3ab9abc5092953eb3ad7581f978cbe56c5b84eb28252e3927034e0e70dad0c",
+      "finding": "The whole Services/openInstance declaration is guarded by canImport(SwiftUI) && canImport(UIKit). No macOS services-acquisition or real mounted-library acceptance is supplied by a macOS run."
+    }
+  ],
+  "constraints": {
+    "unifiedRoot": "Root Package4b77 declares ten unconditional local React/Expo/Hermes XCFramework targets plus local Python. A raw root checkout is not evidence of prepared original artifacts. Existing installer/managed-source/artifact/signature requirements stay required.",
+    "nestedRoute": "The original declared nested package manifests are an existing alternative selected by the consumer, not a rewritten root or removed binary target. They contain no React/artifact/managed-environment fatalError admission switch. External operational custody/storage guards remain required.",
+    "swiftSoupBlocker": {
+      "hanlinPresentation": "revision bba848db50462894e7fc0891d018dfecad4ef11e",
+      "notebook": "Editor authenticated NotesSync exact2.14.4 / accepted Kit lock8397a860c6955924b584c50c5265c6aac0970015",
+      "finding": "Current combined requirement vector is blocked. No pin equivalence, manual lock, or prior producer20 pass is adopted."
+    },
+    "lockEvidence": {
+      "presentAt6f1": [
+        "Packages/HanlinAgentSDK/Package.resolved",
+        "Packages/HanlinPlatform/Package.resolved",
+        "Packages/HanlinTextStudioMiniApp/Package.resolved"
+      ],
+      "absentAt6f1": [
+        "Package.resolved",
+        "Packages/HanlinPresentationSDK/Package.resolved",
+        "Packages/HanlinMiniAppsBridge/Package.resolved"
+      ],
+      "limitation": "Tree presence only. These were not combined or treated as a qualified consumer lock."
+    }
+  },
+  "minimalOriginalExcerpts": [
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+      "text": ".package(path: \"../HanlinPlatform\")"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "text": ".package(url: \"https://github.com/scinfu/SwiftSoup\", revision: \"bba848db50462894e7fc0891d018dfecad4ef11e\")"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+      "text": "#if canImport(SwiftUI) && canImport(UIKit)"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "text": "#if canImport(SwiftUI) ... public final class HanlinMiniAppMountedInstance ... #endif"
+    }
+  ],
+  "ownership": {
+    "notebook15SelectorsAndController": "Editor",
+    "coherentProducerCompositionAndExecution": "Root/original producer",
+    "singleAlignmentRequest": "Editor to existing Core9c19; Inspector has not sent a duplicate",
+    "thisReview": "Inspector; producer source only"
+  },
+  "compilation": "NOT_RUN",
+  "native": "NOT_RUN",
+  "macAllocation": 0,
+  "sealedAt": "2026-12-12T13:27:02.371481+00:00"
+}
