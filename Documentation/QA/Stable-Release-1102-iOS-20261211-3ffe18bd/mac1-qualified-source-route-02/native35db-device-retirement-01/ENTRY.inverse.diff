@@ -1,0 +1,88 @@
+--- current/ENTRY-ENVELOPE.prepared.py
++++ original/ENTRY-ENVELOPE.prepared.py
+@@ -1,16 +1,16 @@
+-"""Exact completed-device entry; same finite identity/resource/namespace/launcher gates."""
++"""Current472 exact-leaf entry; same finite identity/resource/namespace/launcher gates as current inventory."""
+ import os,sys,json,hashlib,datetime as dt,time,socket,subprocess,types,pathlib,shutil,stat,base64
+ sys.dont_write_bytecode=True
+ BOUND=json.loads("__BOUND_INPUTS_JSON__")
+ AUTH=json.loads("__ROOT_ADMISSION_JSON__")
+-START=dt.datetime.now(dt.timezone.utc);END=min(START+dt.timedelta(seconds=120),dt.datetime.fromisoformat(AUTH["hardDeadlineUTC"]));DEADLINE=time.monotonic()+(END-START).total_seconds()
+-assert 30<(END-START).total_seconds()<=120
++START=dt.datetime.now(dt.timezone.utc);END=min(START+dt.timedelta(seconds=60),dt.datetime.fromisoformat(AUTH["hardDeadlineUTC"]));DEADLINE=time.monotonic()+(END-START).total_seconds()
++assert 20<(END-START).total_seconds()<=60
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ assert AUTH["rootAllocationConfirmed"] is True and AUTH["rootAdmissionReference"]
+-assert AUTH["authorizedByRoot"] is True and AUTH["authorizeExactCompletedDevice"] is True
++assert AUTH["authorizedByRoot"] is True and AUTH["authorizeExactCurrent0721Retirement"] is True
+ assert AUTH["authorizeRetirement"] is True and AUTH["authorizeArchive"] is False
+-assert AUTH["rootConfirmsNoCurrent0721Writer"] is True and AUTH["rootConfirmsNoLaterDeviceConsumer"] is True and AUTH["currentConsumerEvidence"]
++assert AUTH["rootConfirmsNoCurrent0721Writer"] is True and AUTH["rootConfirmsNoSelectedObjectConsumer"] is True and AUTH["currentConsumerEvidence"]
+ assert AUTH["owner"]=="/root/asana_quality_storage" and AUTH["currentPeerEvidence"]
+ assert START<=dt.datetime.fromisoformat(AUTH["startByUTC"])
+ FILES={n:base64.b64decode(v["base64"],validate=True) for n,v in BOUND["files"].items()}
+@@ -19,23 +19,23 @@
+  assert sha(b)==BOUND["files"][n]["sha256"] and len(b)==BOUND["files"][n]["bytes"]
+ P=json.loads(FILES["PLAN.prepared.json"])
+ assert sha(FILES["PLAN.prepared.json"])==AUTH["planSHA256"]
+-assert set(FILES)=={"PLAN.prepared.json","retire_exact_completed_device.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
++assert set(FILES)=={"PLAN.prepared.json","retire_current0721_objects.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
+ assert P["controllerSHA256"]==P["helperSHA256"]==sha(FILES[P["controllerFile"]])
+ assert sha(FILES["INPUTS.json"])==P["inputsSHA256"] and len(FILES["INPUTS.json"])==P["inputsBytes"]
+ assert sum(map(len,FILES.values()))==BOUND["totalBytes"]<P["newDiskForecastBytes"]
+ assert P["observerSHA256"]==sha(FILES["finite_observer.py"])=="6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+-assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==120 and P["closureReserveSeconds"]==30
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-native35db-device-retirement-01"
++assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==60 and P["closureReserveSeconds"]==20
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-current0721-object-only-retirement-02"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+-assert not os.path.lexists(BASE),"completed-device control namespace must be absent"
++assert not os.path.lexists(BASE),"current0721 read-control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+ for p in ROOT.parent.parents:assert not p.is_symlink(),str(p)
+ H=types.ModuleType("original_finite_observer");exec(compile(FILES["finite_observer.py"],"finite_observer.py","exec"),H.__dict__)
+ guard_commands=[]
+ def read(args,cap):
+- remaining=H.bounded_timeout(DEADLINE-30,cap)
++ remaining=H.bounded_timeout(DEADLINE-20,cap)
+  p=subprocess.Popen(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+  row={"pid":p.pid,"pgid":p.pid,"argv":args};guard_commands.append(row)
+  try:out,err=p.communicate(timeout=remaining)
+@@ -74,7 +74,7 @@
+  return False
+ leases=[];total=0;paths=list(pathlib.Path("/Users/m1/.local/state/mac-storage/leases").glob("*.json"));assert len(paths)<=2048
+ for p in paths:
+- H.bounded_timeout(DEADLINE-30,1)
++ H.bounded_timeout(DEADLINE-20,1)
+  s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_size<=262144
+  total+=s.st_size;assert total<=8*1024**2
+  raw=p.read_bytes();j=json.loads(raw)
+@@ -84,15 +84,15 @@
+ FACT={"at":START.isoformat(),"outerPID":os.getpid(),"outerPGID":os.getpgrp(),"host":socket.gethostname(),"absoluteDeadlineUTC":END.isoformat(),"bootstrap":AQUA,"uid":int(UID),"freeBytes":FREE,"requiredDiskBytes":REQUIRED_DISK,"memory":MEM,"requiredRAMBytes":REQUIRED_RAM,"heavyRows":heavy,"currentTargetReferences":references,"matchingLeases":leases,"knownForeignScopes":AUTH["knownForeignScopes"],"authenticatedReturnedScopes":AUTH["authenticatedReturnedScopes"],"guardCommands":guard_commands,"filesWritten":0}
+ assert MEM["available"] and MEM["pressure"]<4,FACT
+ assert FREE>=REQUIRED_DISK and TOTAL*MEM["freePercent"]/100>=REQUIRED_RAM,FACT
+-assert H.bounded_timeout(DEADLINE-30,1)>0
++assert H.bounded_timeout(DEADLINE-20,1)>0
+ for name,item in P["immutableReceipts"].items():
+- H.bounded_timeout(DEADLINE-30,1)
++ H.bounded_timeout(DEADLINE-20,1)
+  p=pathlib.Path(item["path"]);s=p.lstat()
+  assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_size<=1024**2
+  assert sha(p.read_bytes())==item["sha256"],name
+ BASE.mkdir(mode=0o755);os.chown(BASE,501,20)
+ for n,b in FILES.items():
+- H.bounded_timeout(DEADLINE-30,1)
++ H.bounded_timeout(DEADLINE-20,1)
+  p=BASE/n
+  with p.open("xb") as f:f.write(b)
+  os.chmod(p,0o644);os.chown(p,501,20)
+@@ -102,5 +102,5 @@
+  p=BASE/n
+  with p.open("x") as f:f.write(json.dumps(value,indent=2)+"\n")
+  os.chown(p,501,20);os.chmod(p,0o644)
+-print(json.dumps({"state":"ENTERED_COMPLETED_DEVICE_RETIREMENT","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
++print(json.dumps({"state":"ENTERED_CURRENT0721_OBJECT_ONLY_RETIREMENT","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
+ os.execv("/usr/bin/python3",["/usr/bin/python3",str(BASE/"small_phase_launcher.py"),str(BASE/"PLAN.prepared.json"),str(BASE/"ADMISSION.actual.json")])
