@@ -1,0 +1,187 @@
+name: NotesRichImport PR12 native macOS
+
+on:
+  push:
+    branches:
+      - qa/notebook-rich-import-native-ci-20261212-3ffe18bd
+    paths:
+      - .github/workflows/notebook-rich-import-native-3ffe18bd.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebook-rich-import-pr12-native-3ffe18bd
+  cancel-in-progress: false
+
+jobs:
+  rich-import:
+    if: github.repository == 'davidpovarsky/notebook-hebrew' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.app/Contents/Developer
+      CANDIDATE_SHA: 3254b6369bccb7efe11a190d274d7faedf5f2bbf
+    steps:
+      - name: Check out exact reviewed candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3254b6369bccb7efe11a190d274d7faedf5f2bbf
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: Packages/NotesSyncKit
+
+      - name: Verify original source and Apple toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(xcodebuild -version)" = $'Xcode 27.0\nBuild version 27A266a'
+          xcrun swift --version
+          sw_vers
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess
+          root = pathlib.Path("Packages/NotesSyncKit")
+          expected = {
+              "Package.swift": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483",
+              "Package.resolved": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+              "Sources/NotesRichImport/NotesRichArchive.swift": "6e207707822038a03cad677dddd6adaba8d42953fdcc9cc5163d2dc9b50b5696",
+              "Tests/NotesRichImportTests/NotesRichArchiveTests.swift": "fd7e36916250f71d15a20beb5571d7b4c1e92a477e0faf8e6b16fe1773e9aa81",
+              "Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift": "bf100fe18fcd7e87dc1829f7a4d918829c76d99ad11ec3789e67c7410a690ef6",
+          }
+          for name, digest in expected.items():
+              actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
+              assert actual == digest, (name, actual, digest)
+          pin = json.loads((root / "Package.resolved").read_text())["pins"]
+          assert len(pin) == 1, pin
+          assert pin[0]["identity"] == "swiftsoup", pin
+          assert pin[0]["location"] == "https://github.com/scinfu/SwiftSoup.git", pin
+          assert pin[0]["state"] == {
+              "revision": "8397a860c6955924b584c50c5265c6aac0970015", "version": "2.14.4"
+          }, pin
+          files = subprocess.check_output(["git", "ls-files", "-z", "--", str(root)]).decode().split("\0")
+          hashes = {p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in files if p}
+          cases = []
+          for path in sorted((root / "Tests/NotesRichImportTests").glob("*.swift")):
+              source = path.read_text()
+              assert not re.search(r"\b(?:XCTSkip|XCTSkipIf|XCTSkipUnless|XCTExpectFailure)\b", source), path
+              methods = re.findall(r"(?m)^\s*func\s+(test\w+)\s*\(", source)
+              cases.extend(path.stem + "." + method for method in methods)
+          assert len(cases) == len(set(cases)) == 14, cases
+          receipt = {
+              "candidate": os.environ["CANDIDATE_SHA"],
+              "sourceHashes": hashes,
+              "expectedCases": sorted(cases),
+              "runnerImage": {"os": os.environ.get("ImageOS"), "version": os.environ.get("ImageVersion")},
+              "scope": "Native macOS NotesRichImport component tests; not application, UI or physical-device acceptance"
+          }
+          output = pathlib.Path(os.environ["RUNNER_TEMP"]) / "rich-before.json"
+          output.write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n")
+          print("SOURCE_RECEIPT=" + json.dumps(receipt, sort_keys=True))
+          PY
+
+      - name: Execute all fourteen original rich-import XCTest cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          xcrun swift test \
+            --package-path Packages/NotesSyncKit \
+            --scratch-path "$RUNNER_TEMP/notes-rich-build" \
+            --cache-path "$RUNNER_TEMP/notes-rich-cache" \
+            --jobs 2 \
+            --disable-automatic-resolution \
+            --skip-update \
+            --filter '^NotesRichImportTests[.]' \
+            --parallel \
+            --num-workers 1 \
+            --verbose \
+            --xunit-output "$RUNNER_TEMP/rich-results.xml" \
+            2>&1 | tee "$RUNNER_TEMP/rich-tests.log"
+          pipeline_status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${pipeline_status[0]}" > "$RUNNER_TEMP/rich-test-exit.txt"
+          test "${pipeline_status[1]}" = 0
+          exit "${pipeline_status[0]}"
+
+      - name: Verify exact test execution and unchanged inputs
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, xml.etree.ElementTree as ET
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          before = json.loads((temp / "rich-before.json").read_text())
+          assert (temp / "rich-test-exit.txt").read_text().strip() == "0", "Native test process did not exit 0"
+          assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == before["candidate"]
+          for path, digest in before["sourceHashes"].items():
+              actual = hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+              assert actual == digest, ("changed original input", path, actual, digest)
+          subprocess.run(["git", "diff", "--exit-code", "--", "Packages/NotesSyncKit"], check=True)
+          soup = temp / "notes-rich-build/checkouts/SwiftSoup"
+          pin = subprocess.check_output(["git", "-C", str(soup), "rev-parse", "HEAD"], text=True).strip()
+          assert pin == "8397a860c6955924b584c50c5265c6aac0970015", pin
+          xml_path = temp / "rich-results.xml"
+          log_path = temp / "rich-tests.log"
+          xml_bytes, log_bytes = xml_path.read_bytes(), log_path.read_bytes()
+          tree = ET.fromstring(xml_bytes)
+          for node in tree.iter():
+              for counter in ("failures", "errors", "skipped"):
+                  if counter in node.attrib:
+                      assert int(node.get(counter)) == 0, (counter, node.attrib)
+          cases = list(tree.iter("testcase"))
+          assert len(cases) == 14, len(cases)
+          actual = []
+          for case in cases:
+              classname = case.get("classname", "").split(".")[-1]
+              name = case.get("name", "")
+              # SwiftPM uses Class.test or Class/test names depending on the test runner.
+              if "/" in name:
+                  embedded_class, name = name.rsplit("/", 1)
+                  classname = embedded_class.split(".")[-1]
+              elif "." in name:
+                  embedded_class, name = name.rsplit(".", 1)
+                  classname = embedded_class.split(".")[-1]
+              name = name.removesuffix("()")
+              actual.append(classname + "." + name)
+              assert not list(case.iter("failure")), ET.tostring(case)
+              assert not list(case.iter("error")), ET.tostring(case)
+              assert not list(case.iter("skipped")), ET.tostring(case)
+          assert sorted(actual) == before["expectedCases"], (actual, before["expectedCases"])
+          log = log_bytes.decode("utf-8")
+          assert not re.search(r"(?im)^.*Test Case.*(?:skipped|expected failure).*$", log), "Skipped/expected-failure XCTest case"
+          for case in before["expectedCases"]:
+              cls, method = case.split(".", 1)
+              pattern = r"Test Case '[^'\n]*" + re.escape(cls) + r"[. /]" + re.escape(method) + r"(?:\(\))?\]?' passed"
+              assert len(re.findall(pattern, log)) == 1, ("missing or duplicate genuine XCTest pass", case)
+          required = {
+              "NotesRichArchiveTests.testFontShorthandMatchesLonghandsAndRetainsSource",
+              "NotesRichArchiveTests.testFontShorthandResetsInheritedTraitsAndHonorsDeclarationOrder",
+              "NotesRichArchiveTests.testConcatenatedFontTokenPreservesPriorLonghands",
+              "NotesRichArchiveTests.testFontLineHeightMustBeValidBeforeTraitsReset",
+              "NotesRichArchiveTableTests.testRowStylesReachCellsWithOverridesAndRetainedAssets",
+          }
+          assert required.issubset(actual)
+          receipt = {
+              "candidate": before["candidate"], "scope": before["scope"],
+              "tests": len(cases), "passed": 14, "failed": 0, "skipped": 0,
+              "requiredRegressions": sorted(required), "executed": sorted(actual),
+              "originalInputsUnchanged": True, "swiftSoupRevision": pin,
+              "xunitSHA256": hashlib.sha256(xml_bytes).hexdigest(),
+              "logSHA256": hashlib.sha256(log_bytes).hexdigest(),
+              "workflowSHA": os.environ["GITHUB_SHA"],
+              "runID": os.environ["GITHUB_RUN_ID"], "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "runnerImage": before["runnerImage"]
+          }
+          print("NATIVE_COMPONENT_RECEIPT=" + json.dumps(receipt, sort_keys=True))
+          print("XUNIT_BEGIN")
+          print(xml_bytes.decode("utf-8"))
+          print("XUNIT_END")
+          summary = pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"])
+          summary.write_text("## NotesRichImport native macOS component acceptance\n\n"
+                             "Candidate: " + before["candidate"] + "\n\n"
+                             "14 passed, 0 failed, 0 skipped. Five required regressions executed.\n\n"
+                             "Original source and dependency lock unchanged. No application, UI, physical-device or release acceptance claim.\n")
+          PY
