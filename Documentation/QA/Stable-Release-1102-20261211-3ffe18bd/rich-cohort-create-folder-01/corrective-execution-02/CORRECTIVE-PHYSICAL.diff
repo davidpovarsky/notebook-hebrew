@@ -1,0 +1,145 @@
+--- CORRECTIVE-PHYSICAL.before.py
++++ CREATE-FOLDER-CORRECTIVE-PHYSICAL.template.py
+@@ -1,7 +1,7 @@
+-"""NEW create-folder receipt binding of the existing finite independent two-observation closure."""
++"""NEW corrective02 receipt binding; old failed journal retained, same independent two-observation closure."""
+ import base64,datetime,fcntl,hashlib,json,os,pathlib,re,socket,stat,subprocess,time
+ REQUEST=ROOT_FILL_PHYSICAL_REQUEST
+-PLAN=ROOT_FILL_CREATE_FOLDER_PLAN
++PLAN=ROOT_FILL_CREATE_FOLDER_CORRECTIVE_PLAN
+ P=pathlib.Path
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ h=lambda b:hashlib.sha256(b).hexdigest()
+@@ -22,7 +22,7 @@
+ Q=P(PLAN["controlRoot"]);E=P(PLAN["evidenceRoot"]);C=E/"caller";J=P(PLAN["canonicalJournal"])
+ adraw=read_raw(Q/"ADMISSION.actual.json",32768);assert h(adraw)==REQUEST["admissionSHA256"]
+ ad=json.loads(adraw)
+-assert ad["rootAllocationConfirmed"] is True and ad["phase"]=="rich-notes-create-folder"
++assert ad["rootAllocationConfirmed"] is True and ad["phase"]=="rich-notes-create-folder-corrective-02"
+ assert ad["explicitAccountID"]==PLAN["explicitAccountID"] and ad["canonicalJournal"]==str(J)
+ assert ad["expectedTarget"]==PLAN["expectedTarget"] and ad["notesWritesMax"]==1 and ad["nativeCallsMax"]==3
+ pids={REQUEST["entryPID"]};pgs={REQUEST["entryPGID"]}
+@@ -41,7 +41,7 @@
+ try:
+     if os.path.lexists(C/"ENTRY.json"):
+         entry=capture("ENTRY.json",C/"ENTRY.json")
+-        assert entry["schema"]=="NotebookCreateFolderEntry.v1" and entry["admissionSHA256"]==REQUEST["admissionSHA256"]
++        assert entry["schema"]=="NotebookCreateFolderCorrectiveEntry.v1" and entry["admissionSHA256"]==REQUEST["admissionSHA256"]
+         assert entry["uid"]==entry["euid"]==501 and entry["pgid"]==REQUEST["entryPGID"]
+         assert type(entry["pid"]) is int and entry["pid"]>1
+         pids.add(entry["pid"]);ownership=True
+@@ -66,7 +66,7 @@
+         assert cr["pid"] in pids and cr["pgid"]==entry["pgid"]
+     if os.path.lexists(C/"PERMISSION-RESULT.json"):
+         permission=capture("PERMISSION-RESULT.json",C/"PERMISSION-RESULT.json")
+-        assert permission["schema"]=="NotebookCreateFolderPermissionResult.v1" and permission["pid"]==entry["pid"] and permission["pgid"]==entry["pgid"] and permission["nonce"]==entry["nonce"]
++        assert permission["schema"]=="NotebookCreateFolderCorrectivePermissionResult.v1" and permission["pid"]==entry["pid"] and permission["pgid"]==entry["pgid"] and permission["nonce"]==entry["nonce"]
+         assert permission["notesEvents"]==permission["notesWrites"]==0 and permission["producerInvoked"] is False and permission["producerInputsUnchanged"] is True
+         native=permission["nativeResult"]
+         if native is not None:
+@@ -78,6 +78,7 @@
+             permitted=permission["childExitCode"]==0 and native["outcome"]=="PERMITTED_AT_CHECK" and native["permissionGrantedAtCheck"] is True and native["permissionCheckReturned"] is True and native["nativePermissionCallAttempts"]==1 and native["rawOSStatus"]==0 and native["before"]==native["after"] and native["before"]["count"]==1 and native["before"]["instance"]==PLAN["expectedTarget"]
+         assert permission["permissionGrantedAtCheck"] is permitted
+     before=capture("JOURNAL-BEFORE.json",Q/"JOURNAL-BEFORE.json")
++    assert before["path"]==str(J) and before["existed"] is True and before["files"]==PLAN["priorJournalFiles"]
+     names=[]
+     if os.path.lexists(J):
+         assert J.is_dir() and not J.is_symlink() and J.stat().st_uid==501 and J.stat().st_gid==20
+@@ -88,10 +89,18 @@
+     new=sorted(set(names)-set(before["files"]))
+     if os.path.lexists(C/"PRODUCER-EXEC-INTENT.json"):
+         exec_intent=capture("PRODUCER-EXEC-INTENT.json",C/"PRODUCER-EXEC-INTENT.json",16384)
+-        expected_argv=["/usr/bin/python3",str(P(PLAN["inputRoot"])/"synthetic_notes.py"),"create-folder","--fixtures",PLAN["inputRoot"],"--evidence",str(J),"--account-id",PLAN["explicitAccountID"],"--deadline-utc",entry["deadlineUTC"]]
++        expected_argv=["/usr/bin/python3",PLAN["correctiveProducerPath"],"create-folder","--fixtures",PLAN["inputRoot"],"--evidence",str(J),"--account-id",PLAN["explicitAccountID"],"--deadline-utc",entry["deadlineUTC"],"--correction-plan",PLAN["correctionPlanActualPath"],"--correction-plan-sha256",ad["correctionPlanSHA256"]]
+         assert exec_intent["argv"]==expected_argv and exec_intent["pid"]==entry["pid"] and exec_intent["pgid"]==entry["pgid"]
+         assert exec_intent["accountResultSHA256"]==PLAN["accountReceipts"]["result"]["sha256"] and exec_intent["explicitAccountID"]==PLAN["explicitAccountID"] and exec_intent["canonicalJournal"]==str(J)
+-        assert exec_intent["producerSHA256"]==PLAN["producerInputHashes"]["synthetic_notes.py"] and exec_intent["nativeSHA256"]==PLAN["producerInputHashes"]["native-notes.applescript"] and exec_intent["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"]
++        assert exec_intent["producerSHA256"]==PLAN["correctiveProducerSHA256"] and exec_intent["nativeSHA256"]==PLAN["correctedNativeSHA256"] and exec_intent["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"]
++        assert exec_intent["originalProducerSHA256"]==PLAN["producerInputHashes"]["synthetic_notes.py"] and exec_intent["originalNativeSHA256"]==PLAN["producerInputHashes"]["native-notes.applescript"]
++        assert exec_intent["schema"]=="NotebookCorrectiveCreateFolderExecIntent.v1" and exec_intent["correctiveAttemptKey"]==PLAN["correctiveAttemptKey"] and exec_intent["reconciliationResultSHA256"]==PLAN["reconciliationReceipts"]["result"]["sha256"]
++        assert exec_intent["correctionPlanSHA256"]==ad["correctionPlanSHA256"]
++        cpraw=read_raw(Q/"CORRECTION-PLAN.actual.json",65536);assert h(cpraw)==ad["correctionPlanSHA256"]
++        cp=json.loads(cpraw);expected_cp=json.loads(read_raw(Q/"CORRECTION-PLAN.prepared.json",65536))
++        expected_cp.update(runtimeAdmission=True,rootAuthority=ad["rootAdmissionReference"],operation={"mode":"create-folder","fixture":None,"asset":None,"deadlineUTC":entry["deadlineUTC"]})
++        assert cp==expected_cp
++        lineage={"originalProducerSHA256":PLAN["producerInputHashes"]["synthetic_notes.py"],"correctiveProducerSHA256":PLAN["correctiveProducerSHA256"],"originalManifestSHA256":PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"],"originalNativeSHA256":PLAN["producerInputHashes"]["native-notes.applescript"],"actualNativeSHA256":PLAN["correctedNativeSHA256"],"failureResultSHA256":PLAN["priorWriteReceipts"]["result"]["sha256"],"absenceResultSHA256":PLAN["reconciliationReceipts"]["result"]["sha256"]}
+         assert exec_intent["nativeChildPIDRecorded"] is False and exec_intent["nativeChildInheritsPG"] is True and permitted
+         if os.path.lexists(C/"PRODUCER-EXEC-ERROR.json"):capture("PRODUCER-EXEC-ERROR.json",C/"PRODUCER-EXEC-ERROR.json",8192)
+         invokes=[n for n in new if re.fullmatch("INVOKE-[0-9a-f]{32}\\.json",n)]
+@@ -101,31 +110,43 @@
+             iv=capture(invokes[0],J/invokes[0],16384)
+             assert iv["scopeUUID"]==PLAN["scopeUUID"] and iv["mode"]=="create-folder" and iv["fixture"] is None and iv["asset"] is None
+             assert iv["accountID"]==PLAN["explicitAccountID"] and iv["deadlineUTC"]==entry["deadlineUTC"] and iv["pid"]==entry["pid"] and iv["pgid"]==entry["pgid"] and iv["maximumNotesWrites"]==1
+-            assert iv["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"] and iv["nativeScriptSHA256"]==PLAN["producerInputHashes"]["native-notes.applescript"] and iv["producerSHA256"]==PLAN["producerInputHashes"]["synthetic_notes.py"]
+-            allowed={invokes[0],"folder-main-INTENT.json","folder-main-RESULT.json","folder-main-ERROR.json","CALL-"+invocation+"-01-INTENT.json","CALL-"+invocation+"-01-RESULT.json","INVOCATION-"+invocation+"-RESULT.json"}
++            assert iv["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"] and iv["nativeScriptSHA256"]==PLAN["correctedNativeSHA256"] and iv["producerSHA256"]==PLAN["correctiveProducerSHA256"]
++            assert iv["originalNativeScriptSHA256"]==PLAN["producerInputHashes"]["native-notes.applescript"] and iv["sourceCorrection"]==lineage
++            key=PLAN["correctiveAttemptKey"];linkname=PLAN["reconciliationLinkName"]
++            allowed={invokes[0],linkname,key+"-INTENT.json",key+"-RESULT.json",key+"-ERROR.json","folder-main-RESULT.json","CALL-"+invocation+"-01-INTENT.json","CALL-"+invocation+"-01-RESULT.json","INVOCATION-"+invocation+"-RESULT.json"}
+             assert set(new)<=allowed,"Unknown canonical journal file"
+             journal={}
+             for name in new:
+                 if name!=invokes[0]:journal[name]=capture(name,J/name)
+-            fi=journal.get("folder-main-INTENT.json")
++            link=journal.get(linkname);linkhash=None
++            if link is not None:
++                assert link["schema"]=="NotebookRichFolderReconciliationLink.v1" and link["scopeUUID"]==PLAN["scopeUUID"] and link["sourceLineage"]==lineage
++                assert link["failedInvocation"]==PLAN["priorWriteInvocation"] and link["failedFiles"]==PLAN["priorJournalFiles"]
++                assert link["absenceResultSHA256"]==PLAN["reconciliationReceipts"]["result"]["sha256"] and link["reconciliationProofs"]==cp["proofs"]["absence"]
++                assert link["attemptKey"]==key and link["invocation"]==invocation and link["executionPlanSHA256"]==ad["correctionPlanSHA256"]
++                assert link["rootAuthority"]==ad["rootAdmissionReference"] and link["deadlineUTC"]==entry["deadlineUTC"]
++                linkhash=h(base64.b64decode(raws[linkname],validate=True))
++            fi=journal.get(key+"-INTENT.json")
+             if fi is not None:
+-                assert fi["scopeUUID"]==PLAN["scopeUUID"] and fi["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"] and fi["operation"]=="folder-main" and fi["status"]=="DISPATCHING"
+-                assert fi["details"]=={"accountID":PLAN["explicitAccountID"],"folderName":PLAN["folderName"]}
++                assert fi["scopeUUID"]==PLAN["scopeUUID"] and fi["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"] and fi["operation"]==key and linkhash is not None and fi["status"]=="DISPATCHING"
++                assert fi["details"]=={"accountID":PLAN["explicitAccountID"],"folderName":PLAN["folderName"],"reconciliationLinkSHA256":linkhash,"failedInvocation":PLAN["priorWriteInvocation"],"actualNativeSHA256":PLAN["correctedNativeSHA256"]}
+             ci=journal.get("CALL-"+invocation+"-01-INTENT.json");cr=journal.get("CALL-"+invocation+"-01-RESULT.json")
+             if ci is not None:
+                 assert fi is not None and ci["scopeUUID"]==PLAN["scopeUUID"] and ci["mode"]=="create-folder" and ci["write"] is True and ci["remainingSeconds"]>=32
+-                assert ci["argv"]==["/usr/bin/osascript",str(P(PLAN["inputRoot"])/"native-notes.applescript"),"create-folder",PLAN["explicitAccountID"],PLAN["folderName"],""]
++                assert ci["argv"]==["/usr/bin/osascript",PLAN["correctedNativePath"],"create-folder",PLAN["explicitAccountID"],PLAN["folderName"],""]
+             if cr is not None:assert ci is not None and cr["scopeUUID"]==PLAN["scopeUUID"] and cr["mode"]=="create-folder"
+-            er=journal.get("folder-main-ERROR.json")
++            er=journal.get(key+"-ERROR.json")
+             if er is not None:
+-                assert er["scopeUUID"]==PLAN["scopeUUID"] and er["operation"]=="folder-main" and er["nativeWriteDispatchAttempts"] in (0,1)
++                assert er["scopeUUID"]==PLAN["scopeUUID"] and er["operation"]==key and er["nativeWriteDispatchAttempts"] in (0,1)
+                 assert er["status"]==("UNCERTAIN_DO_NOT_RETRY_WRITE" if er["nativeWriteDispatchAttempts"] else "REFUSED_BEFORE_NATIVE_WRITE")
+                 write_attempts=er["nativeWriteDispatchAttempts"]
+                 disposition=er["status"]
+-            final=journal.get("INVOCATION-"+invocation+"-RESULT.json");folder=journal.get("folder-main-RESULT.json")
+-            if final is not None and folder is not None:
++            final=journal.get("INVOCATION-"+invocation+"-RESULT.json");folder=journal.get("folder-main-RESULT.json");attempt=journal.get(key+"-RESULT.json")
++            if final is not None and folder is not None and attempt is not None:
+                 assert er is None and ci is not None and cr is not None and cr["exit"]==0 and fi is not None
+                 assert folder["scopeUUID"]==PLAN["scopeUUID"] and folder["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"] and folder["operation"]=="folder-main" and folder["status"]=="OBSERVED_SUCCESS"
++                assert attempt["scopeUUID"]==PLAN["scopeUUID"] and attempt["manifestSHA256"]==PLAN["producerInputHashes"]["FIXTURE-MANIFEST.json"] and attempt["operation"]==key and attempt["status"]=="OBSERVED_SUCCESS" and attempt["value"]==folder["value"]
++                assert folder["correction"]=={"schema":"NotebookCorrectiveFolderLineage.v1","sourceLineage":lineage,"attemptKey":key,"attemptResultSHA256":h(base64.b64decode(raws[key+"-RESULT.json"],validate=True)),"reconciliationLinkSHA256":linkhash,"failedInvocation":PLAN["priorWriteInvocation"],"executionPlanSHA256":ad["correctionPlanSHA256"]}
+                 value=folder["value"]
+                 assert value["name"]==PLAN["folderName"] and value["accountID"]==PLAN["explicitAccountID"] and value["noteCountAtCreation"]==0 and isinstance(value["folderID"],str) and value["folderID"]
+                 assert cr["stdout"].strip().split("\t")==[value["folderID"],PLAN["explicitAccountID"],"0"]
+@@ -160,6 +181,9 @@
+     for name,want in PLAN["originalInputFiles"].items():
+         b=read_raw(P(PLAN["inputRoot"])/name,65536);assert h(b)==want["sha256"] and len(b)==want["bytes"]
+     for name,want in PLAN["controls"].items():assert h(read_raw(Q/name,65536))==want
++    assert h(read_raw(PLAN["correctedNativePath"],65536))==PLAN["correctedNativeSHA256"]
++    for name,want in PLAN["priorJournalFiles"].items():
++        b=read_raw(J/name,65536);assert h(b)==want["sha256"] and len(b)==want["bytes"]
+     source_ok=True
+     before=capture("PROTECTED-BEFORE.json",Q/"PROTECTED-BEFORE.json")
+     after=capture("PROTECTED-AFTER.json",Q/"PROTECTED-AFTER.json")
+@@ -177,10 +201,10 @@
+ accepted=accepted and source_ok and protected_ok and ledger_free and not errors
+ if errors and disposition=="OBSERVED_FOLDER_CREATED":disposition="OBSERVED_RESULT_WITH_UNRESOLVED_CUSTODY_NO_RETRY"
+ assert time.time()<REQUEST["deadlineEpoch"]
+-result={"schema":"NotebookCreateFolderOperationResult.v1","atUTC":now(),"outcome":disposition,"folderCreationObserved":accepted,"originalFolderResult":original_result,"invocation":invocation,"permissionGrantedAtCheck":permitted,"explicitAccountID":PLAN["explicitAccountID"],"accountResultSHA256":PLAN["accountReceipts"]["result"]["sha256"],"canonicalJournal":str(J),"producerExecIntentPresent":exec_intent is not None,"producerNativeCalls":producer_calls,"nativeWriteDispatchAttempts":write_attempts,"permissionNativeCallAttempts":permission["nativeResult"]["nativePermissionCallAttempts"] if permission is not None and permission.get("nativeResult") else None,"maximumCombinedNativeCalls":3,"notesLowLevelAppleEventCount":None,"sourceInputsUnchanged":source_ok,"protectedSnapshotUnchanged":protected_ok,"originalNativeChildPIDRecorded":False,"originalNativeChildInheritsPG":True,"originalNativeChildPID":None,"entryDirectChildExitCode":REQUEST["entryDirectChildExitCode"],"entryWasStopped":REQUEST["entryWasStopped"],"evidence":custody,"errors":errors,"automaticRetry":False,"automaticSuccessor":False,"unknownWritePolicy":"UNCERTAIN_DO_NOT_RETRY_WRITE","absoluteDeadlineUTC":ad["absoluteDeadlineUTC"]}
++result={"schema":"NotebookCorrectiveCreateFolderOperationResult.v1","atUTC":now(),"outcome":disposition,"folderCreationObserved":accepted,"originalFolderResult":original_result,"invocation":invocation,"permissionGrantedAtCheck":permitted,"explicitAccountID":PLAN["explicitAccountID"],"accountResultSHA256":PLAN["accountReceipts"]["result"]["sha256"],"canonicalJournal":str(J),"priorWriteResultSHA256":PLAN["priorWriteReceipts"]["result"]["sha256"],"reconciliationResultSHA256":PLAN["reconciliationReceipts"]["result"]["sha256"],"correctiveAttemptKey":PLAN["correctiveAttemptKey"],"correctiveProducerSHA256":PLAN["correctiveProducerSHA256"],"actualNativeSHA256":PLAN["correctedNativeSHA256"],"correctionPlanSHA256":ad["correctionPlanSHA256"],"priorFailedJournalPreserved":source_ok,"producerExecIntentPresent":exec_intent is not None,"producerNativeCalls":producer_calls,"nativeWriteDispatchAttempts":write_attempts,"permissionNativeCallAttempts":permission["nativeResult"]["nativePermissionCallAttempts"] if permission is not None and permission.get("nativeResult") else None,"maximumCombinedNativeCalls":3,"notesLowLevelAppleEventCount":None,"sourceInputsUnchanged":source_ok,"protectedSnapshotUnchanged":protected_ok,"originalNativeChildPIDRecorded":False,"originalNativeChildInheritsPG":True,"originalNativeChildPID":None,"entryDirectChildExitCode":REQUEST["entryDirectChildExitCode"],"entryWasStopped":REQUEST["entryWasStopped"],"evidence":custody,"errors":errors,"automaticRetry":False,"automaticSuccessor":False,"unknownWritePolicy":"UNCERTAIN_DO_NOT_RETRY_WRITE","absoluteDeadlineUTC":ad["absoluteDeadlineUTC"]}
+ rawr=(json.dumps(result,ensure_ascii=False,indent=2)+"\n").encode();assert len(rawr)<=32768
+ full=ownership and source_ok and ledger_free
+-out={"schema":"NotebookCreateFolderPhysicalClosure.v1","atUTC":now(),"outcome":"FULL_PHYSICAL_RETURN" if full else "HANDOFF_REQUIRED","resultSHA256":h(rawr),"folderCreationObservedFromBoundEvidence":accepted,"operationOutcome":disposition,"pids":sorted(pids),"pgids":sorted(pgs),"samples":samples,"ownershipCompleteForRecordedPrivateGroup":ownership,"originalNativePIDNotRecorded":True,"originalNativeInheritedGroupChecked":ownership,"entryDirectChildExitCode":REQUEST["entryDirectChildExitCode"],"entryWasStopped":REQUEST["entryWasStopped"],"sourceAndProducerInputsUnchanged":source_ok,"protectedRetentionVerified":protected_ok,"ledgerReadOnlyLockFree":ledger_free,"automaticSuccessor":False,"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"]}
++out={"schema":"NotebookCorrectiveCreateFolderPhysicalClosure.v1","atUTC":now(),"outcome":"FULL_PHYSICAL_RETURN" if full else "HANDOFF_REQUIRED","resultSHA256":h(rawr),"folderCreationObservedFromBoundEvidence":accepted,"operationOutcome":disposition,"pids":sorted(pids),"pgids":sorted(pgs),"samples":samples,"ownershipCompleteForRecordedPrivateGroup":ownership,"originalNativePIDNotRecorded":True,"originalNativeInheritedGroupChecked":ownership,"entryDirectChildExitCode":REQUEST["entryDirectChildExitCode"],"entryWasStopped":REQUEST["entryWasStopped"],"sourceAndProducerInputsUnchanged":source_ok,"priorFailedJournalPreserved":source_ok,"protectedRetentionVerified":protected_ok,"ledgerReadOnlyLockFree":ledger_free,"automaticSuccessor":False,"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"]}
+ rawp=(json.dumps(out,ensure_ascii=False,indent=2)+"\n").encode();assert len(rawp)<=32768
+ for name,data in [("OPERATION-RESULT.json",rawr),("PHYSICAL-CLOSURE.json",rawp)]:
+     path=E/name
