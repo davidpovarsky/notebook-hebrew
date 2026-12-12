@@ -320,7 +320,7 @@
 + raise
 --- reviewed-finite/PHYSICAL.prepared.py
 +++ new-pack/PACK-PHYSICAL.template.py
-@@ -1,46 +1,109 @@
+@@ -1,46 +1,111 @@
 -# Independent post-terminal read of only the exact recorded producer identities and locks.
 +"""NEW independent PACK closure; uses the reviewed recorded-PID/group/lock two-read method."""
  from pathlib import Path
@@ -379,6 +379,8 @@
 + lockpaths=list(result['lockPaths'])
 + if result['workerDispatched']:
 +  pids.add(result['workerPID']);groups.add(result['workerPGID'])
++  # Worker probes/tar use private groups. A missing terminal inventory cannot prove them returned.
++  if not isinstance(result.get('worker'),dict):result['unknownWorkerOwnership']=True
 + if result.get('tarProcess'):
 +  pids.add(result['tarProcess']['pid']);groups.add(result['tarProcess']['pgid'])
 + if result.get('worker'):
@@ -464,7 +466,7 @@
  sys.exit(0 if full else 1)
 --- reviewed-finite/RUN-CACHE-COPY.prepared.py
 +++ new-pack/RUN-PACK.prepared.py
-@@ -1,27 +1,28 @@
+@@ -1,27 +1,31 @@
 -"""Retained finite single-host operator for the explicitly new Archive cache-copy adapter."""
 +"""NEW PACK binding of the reviewed finite single-host operator, including automatic external closure."""
  from pathlib import Path
@@ -495,11 +497,14 @@
  ev.mkdir();(ev/"ADMISSION.actual.json").write_bytes(ap.read_bytes())
  def persist(name,j):
   b=(json.dumps(j,indent=2,ensure_ascii=False)+"\n").encode()
-+ disk_guard(len(b),terminal=name=="PHYSICAL-CLOSURE.json")
++ if name=="TRANSPORT-RESULT.json":assert len(b)<=16*1024,"Bounded transport terminal metadata"
++ if name=="PHYSICAL-CLOSURE.json":assert len(b)<=32*1024,"Bounded final physical metadata"
++ reserve=0 if name=="PHYSICAL-CLOSURE.json" else 32*1024 if name=="TRANSPORT-RESULT.json" else 64*1024
++ disk_guard(len(b),reserve=reserve)
   with (ev/name).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
   return hashlib.sha256(b).hexdigest()
  def sshargv(role,remote):
-@@ -30,48 +31,52 @@
+@@ -30,48 +34,53 @@
   assert active-time.time()>0
   actual={k:v for k,v in ad.items() if k!="hosts"}
   actual.update(ad["hosts"][role]);actual["role"]=role
@@ -525,10 +530,10 @@
 - assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())<=16*1024**2,"GCP metadata cap"
 - assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]
 + r=active-time.time();assert r>0,"Original 150-second active PACK window expired";return min(1,r)
-+def disk_guard(additional=0,terminal=False):
-+ assert type(additional) is int and additional>=0
++def disk_guard(additional=0,reserve=64*1024):
++ assert type(additional) is int and additional>=0 and reserve in (0,32*1024,64*1024)
 + # Reserve closure metadata inside the original 2 MiB cap; never enlarge it.
-+ limit=2*1024**2-(0 if terminal else 64*1024)
++ limit=2*1024**2-reserve
 + assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())+additional<=limit,"GCP projected metadata cap"
 + assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]+additional
  def jsonlines(p):
@@ -541,6 +546,7 @@
 +out=(ev/"pack-STDOUT.log").open("wb",buffering=0);handles.append(out)
  result={"outcome":"FAILED","at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"automaticRetry":False,"noResidentSourceArchive":True,"physicalClosureRequired":True}
  sent=0;readbytes=0;wirehash=hashlib.sha256();ready=False;buf=bytearray();eof=False;closed_stdin=False
++transport_hash=None
  try:
 - receiver=spawn("import");receiver.stdin.close();ready=True;receiver_eof=False;lastdisk=0
 + receiver=spawn("pack");receiver.stdin.close();ready=True;receiver_eof=False;lastdisk=0
@@ -566,7 +572,16 @@
  except BaseException as exc:
   result.update(error=type(exc).__name__+": "+str(exc),sentBytes=sent,readBytes=readbytes,remoteMutationUnknown=ready)
  finally:
-@@ -90,9 +95,15 @@
+@@ -85,14 +94,23 @@
+     except subprocess.TimeoutExpired:pass
+  for f in handles:f.close()
+  result.update(transportEndedAt=now(),elapsedSeconds=time.monotonic()-start,sshExit={k:p.poll() for k,p in procs.items()})
+- persist("TRANSPORT-RESULT.json",result)
++ try:transport_hash=persist("TRANSPORT-RESULT.json",result)
++ except BaseException as exc:
++  result.update(outcome="HANDOFF_REQUIRED_TRANSPORT_RECEIPT",transportPersistenceError=type(exc).__name__+": "+str(exc)[:300])
++  print(json.dumps({"phase":"TRANSPORT_RECEIPT_PERSISTENCE_FAILED","error":result["transportPersistenceError"],"independentPhysicalStillRequired":True}),file=sys.stderr,flush=True)
+ # Physical read is separate from the exited mutation process and uses only recorded IDs.
  def close_role(role):
   p=procs[role];rows=jsonlines(ev/(role+"-STDERR.log"))
   ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL" and r.get("sha256")];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
@@ -585,7 +600,7 @@
   remaining=end-time.time()-3;assert remaining>3
   cp=subprocess.Popen(sshargv(role,remote),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
   try:a,b=cp.communicate(timeout=max(.01,end-time.time()-3))
-@@ -104,9 +115,16 @@
+@@ -104,9 +122,18 @@
     try:cp.wait(timeout=max(.01,min(1,end-time.time())))
     except subprocess.TimeoutExpired:pass
    raise
@@ -599,15 +614,22 @@
 +  assert item["name"] in {"PACK-RESULT.mac-raw.json","PACK-PHYSICAL.mac-raw.json"}
 +  disk_guard(len(raw))
 +  with (ev/item["name"]).open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
++ # Exact raw bytes were retained above; do not duplicate their base64 in the aggregate.
++ j["rawFiles"]=[{k:v for k,v in item.items() if k!="base64"} for item in j["rawFiles"]]
   return {"role":role,"externalReadPID":cp.pid,"externalReadPGID":cp.pid,"externalReadNaturalExit":cp.returncode,"receipt":j}
  futures={}
  with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-@@ -132,4 +150,4 @@
- physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","remote":closures,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True}
+@@ -129,7 +156,7 @@
+  if iteration==0:
+   assert end-time.time()>1;time.sleep(.5)
+ full=all(x.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" for x in closures.values()) and len(closures)==1 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local)
+-physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","remote":closures,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True}
++physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","remote":closures,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True,"transportReceiptSHA256":transport_hash,"transportPersistenceError":result.get("transportPersistenceError")}
  persist("PHYSICAL-CLOSURE.json",physical)
- print(json.dumps({"outcome":result["outcome"],"physical":physical["outcome"],"transportResultSHA256":sha(ev/"TRANSPORT-RESULT.json"),"physicalSHA256":sha(ev/"PHYSICAL-CLOSURE.json"),"evidence":str(ev)}),flush=True)
+-print(json.dumps({"outcome":result["outcome"],"physical":physical["outcome"],"transportResultSHA256":sha(ev/"TRANSPORT-RESULT.json"),"physicalSHA256":sha(ev/"PHYSICAL-CLOSURE.json"),"evidence":str(ev)}),flush=True)
 -sys.exit(0 if result["outcome"]=="CACHE_COPY_AND_QUALIFICATION_PASS" and full else 1)
-+sys.exit(0 if result["outcome"]=="PACK_AND_QUALIFICATION_PASS" and full else 1)
++print(json.dumps({"outcome":result["outcome"],"physical":physical["outcome"],"transportResultSHA256":transport_hash,"physicalSHA256":sha(ev/"PHYSICAL-CLOSURE.json"),"evidence":str(ev)}),flush=True)
++sys.exit(0 if result["outcome"]=="PACK_AND_QUALIFICATION_PASS" and full and transport_hash is not None else 1)
 --- reviewed-finite/transit_launcher.py
 +++ new-pack/PACK-LAUNCHER.py
 @@ -1,4 +1,4 @@
