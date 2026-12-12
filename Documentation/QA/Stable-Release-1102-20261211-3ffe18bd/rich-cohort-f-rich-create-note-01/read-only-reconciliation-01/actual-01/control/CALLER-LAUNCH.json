@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-12T16:50:33.849912+00:00",
+  "command": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/python3",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/note-reconcile-control-01/reconcile_f_rich_entry.py",
+    "--fixtures",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs",
+    "--evidence",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/note-reconcile-01/caller",
+    "--deadline-utc",
+    "2026-12-12T16:52:30.945000+00:00",
+    "--admission",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/note-reconcile-control-01/ADMISSION.actual.json",
+    "--admission-sha256",
+    "8d7b913301b4cf125bd2a34112e99ffcdec4bb873ebf51f2b297198e9f72ac78"
+  ],
+  "identity": {
+    "birth": [
+      1797094233,
+      847359
+    ],
+    "pgid": 27520,
+    "pid": 27520,
+    "ppid": 27509
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "NotebookNoteReconcileDirectAdmission.v1",
+  "state": "ADMITTED_ONE_READONLY_F_RICH_CANDIDATE_RECONCILIATION",
+  "owner": "/root/apple_notes_sync",
+  "phase": "rich-notes-f-rich-note-reconciliation",
+  "transportPhase": "note-reconcile-direct-execution-01",
+  "nativePermissionCallAttemptsMax": 1,
+  "notesWritesMax": 0,
+  "automaticSuccessor": false,
+  "directProvider": true,
+  "GCPWrites": false,
+  "rootAllocationConfirmed": true,
+  "rootAdmissionReference": "ROOT-MAC1-F-RICH-READ-58F8-3ffe18bd",
+  "sourceReviewReference": "Root exact2859 plan/p69 review; Native final SOURCE_GO; Storage20-file API exact58f803902b5afc6b48aef4de7a7074f69a5491ae; executor7 fixed strings rehashed.",
+  "rootDispatcher": "agent-e6f2288e8ca740e481a2369c4de28709",
+  "at": "2026-12-12T16:50:30.945+00:00",
+  "startByUTC": "2026-12-12T16:51:00.945+00:00",
+  "absoluteDeadlineUTC": "2026-12-12T16:52:50.945+00:00",
+  "peerAdditionalBudgetBytes": 536870912,
+  "peerAdditionalRAMBytes": 536870912,
+  "peerScopes": [
+    {
+      "owner": "ordinary",
+      "RAMBytes": 536870912,
+      "NEWBytes": 536870912
+    },
+    {
+      "owner": "Notebook",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "F-RICH creation FULL4b1a2adb, aggregatee87d964b, providerb58b natural0 at16:30:51; actuala311 complete. Mac2stage FULLd2816fab/providerb561 natural0 at16:26:04. Root/Storage/Native source-only."
+    },
+    {
+      "owner": "Mac1 external peers",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "P1 msg1137ea5f16:24:22 actual allocations0; UI12ad Mac1 FULL70e80; UIKit FULLe0a; Inspector7e23434d Mac0. Fresh inbox has no later Mac1 entry. Main current read/cache/UI intervals and unresolved historical SDK/Mini are Mac2, not Mac1."
+    }
+  ],
+  "peerJoinReference": "Fresh canonical Root inbox 2026-12-12T16:49:49.678380+00:00; retained exact Mac1 zero-scope handbacks above. No eligible625e heavy interval. Same-source live resource, producer, target80400, fresh permission, all18 journal/two plans/original30/protected guards decide. Sequential sole P2 operator.",
+  "planCanonicalSHA256": "cfaa9bfe8c5918bbc4d6a39b73e0fefcd6bbc4dff1bc4e4bb4055efa3f6ebed6",
+  "callerContract": {
+    "provider": "Same authorized Sentinel direct Mac1 provider and root Python bootstrap",
+    "hostID": "host_4b47bdb65d00e49d",
+    "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+    "userUID": 501,
+    "userName": "m1",
+    "bootstrap": "Aqua",
+    "prefix": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-u",
+      "m1"
+    ],
+    "pythonPath": "/usr/bin/python3",
+    "osascriptPath": "/usr/bin/osascript",
+    "homeOverride": false,
+    "preflightPythonPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/note-reconcile-control-01/reconcile_f_rich_entry.py",
+    "preflightJXAPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/note-reconcile-control-01/permission-preflight.js",
+    "requiresSameFutureExecutableUIDBootstrapChain": true,
+    "permissionPortableToDifferentCaller": false,
+    "permissionIsTimeLocalOnly": true,
+    "canonicalJournal": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+    "readMode": "reconcile-note",
+    "inspectionScriptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/native-notes.corrected.applescript",
+    "inspectionScriptSHA256": "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3",
+    "readChildrenRecordPID": true,
+    "producerInvoked": false,
+    "nativeReadModes": [
+      "inspect-attachments",
+      "body",
+      "plaintext"
+    ]
+  },
+  "expectedTarget": {
+    "pid": 80400,
+    "bundleID": "com.apple.Notes",
+    "launchEpochSeconds": 1796587448.8099608
+  },
+  "mode": "reconcile-note",
+  "nativeCallsMax": 3,
+  "canonicalJournal": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+  "explicitAccountID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICAccount/p6",
+  "accountResultSHA256": "aa09645d60f0d92f7c89646b507d2e300cd003c0186aa1208eb5026916b65463",
+  "automaticRetry": false,
+  "notesReadCommandsMax": 3,
+  "priorWriteResultSHA256": "45df623550e5074ed8f2e429c126a82033810001a1f71ff32005276abc5f7acd",
+  "priorIntentDisposition": "RETAINED_NO_RETRY_AUTHORITY",
+  "fixtureID": "F-RICH",
+  "combinedNativeCallsMax": 4,
+  "candidateNoteID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p69",
+  "folderID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICFolder/p68",
+  "nativeCreateCallSHA256": "48cb0b0d8c4c67e37527fc1a8c1a1d3577212bccfca27861d9908ab815ca9089"
+}

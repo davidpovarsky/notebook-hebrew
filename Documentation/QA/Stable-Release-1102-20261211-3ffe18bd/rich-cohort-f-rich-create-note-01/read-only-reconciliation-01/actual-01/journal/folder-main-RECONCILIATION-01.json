@@ -1,0 +1,65 @@
+{
+  "schema": "NotebookRichFolderReconciliationLink.v1",
+  "atUTC": "2026-12-12T16:06:35.601211+00:00",
+  "scopeUUID": "283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+  "failedInvocation": "0631eea0c8354fcba8d19afe9c2482ad",
+  "failedFiles": {
+    "INVOKE-0631eea0c8354fcba8d19afe9c2482ad.json": {
+      "bytes": 628,
+      "sha256": "9db9f5e1551420592b715a05d86578b5b6f24e2576d68eebb4a3cadbcddb8dcc"
+    },
+    "CALL-0631eea0c8354fcba8d19afe9c2482ad-01-INTENT.json": {
+      "bytes": 524,
+      "sha256": "9d7fc81bf26a245fbd1f56038cfeb9fc2f3f3612cca07aa6ef85917f11b50809"
+    },
+    "CALL-0631eea0c8354fcba8d19afe9c2482ad-01-RESULT.json": {
+      "bytes": 404,
+      "sha256": "de815e7e5778227b90606dd11d1fb4667988a4632f5c906daf9570add75ea1c2"
+    },
+    "folder-main-ERROR.json": {
+      "bytes": 536,
+      "sha256": "b6d7ffedb6e804150094e191ea50228b74bc4cede44f4ddbad0b0ccbfe9a1ac9"
+    },
+    "folder-main-INTENT.json": {
+      "bytes": 423,
+      "sha256": "911cb6cfe3db7b13b2540906105605bd3dc991dde0c0112f5ab9500b2d29efaf"
+    }
+  },
+  "sourceLineage": {
+    "originalProducerSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+    "correctiveProducerSHA256": "ca653d0bbd1dcc1b237a442ddd8c56aef3457223b8b36c8203550e1207b1e248",
+    "originalManifestSHA256": "4e261c35e4792f8707da58f643000d250dccac7ea185b0289143d7d5989ba65b",
+    "originalNativeSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+    "actualNativeSHA256": "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3",
+    "failureResultSHA256": "1b3067afc3e8f487f88a5263bc7791f0ad54dfaed420d1a19776c82cbc5a8210",
+    "absenceResultSHA256": "9cd72970a14c03216961b3f3f2119a302f6ff73df30feea656c82e3d6b79285b"
+  },
+  "absenceResultSHA256": "9cd72970a14c03216961b3f3f2119a302f6ff73df30feea656c82e3d6b79285b",
+  "reconciliationProofs": {
+    "result": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/RESULT.mac-raw.json",
+      "sha256": "9cd72970a14c03216961b3f3f2119a302f6ff73df30feea656c82e3d6b79285b",
+      "bytes": 7490
+    },
+    "physical": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/PHYSICAL-CLOSURE.mac-raw.json",
+      "sha256": "d0a23dab0a47914185da32f4611fcafbc4c985267d0cacd8201e5abaebc9185e",
+      "bytes": 918
+    },
+    "aggregate": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/PHYSICAL-CLOSURE.json",
+      "sha256": "9dffd997639dc0ea7faa57efbf1a3582de0b946a0d073284761b28dd9e206716",
+      "bytes": 1382
+    },
+    "provider": {
+      "sha256": "25218c30513101337e522e921991bb14fec2f872d4bb9df598df67ec8f4bbeba",
+      "bytes": 5720,
+      "jobID": "job_4fdf1f1e0f66"
+    }
+  },
+  "attemptKey": "folder-main-corrective-02",
+  "invocation": "4391183a6d464f61985008709a17d8d8",
+  "executionPlanSHA256": "a6a19da2ae7e6ebeb4683cb9536d3a1ac832a6ba6aa3b36c65150c983f84eb53",
+  "rootAuthority": "ROOT-MAC1-CORRECTIVE-FOLDER-7464-3ffe18bd",
+  "deadlineUTC": "2026-12-12T16:08:11.135000+00:00"
+}

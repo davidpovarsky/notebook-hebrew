@@ -1,0 +1,61 @@
+{
+  "schema": "NotebookNoteReconcilePermissionResult.v1",
+  "outcome": "PERMITTED_AT_CHECK",
+  "permissionGrantedAtCheck": true,
+  "atUTC": "2026-12-12T16:50:34.170999+00:00",
+  "pid": 27521,
+  "pgid": 27520,
+  "nativeChild": {
+    "pid": 27522,
+    "pgid": 27520
+  },
+  "nativeResult": {
+    "schema": "NotebookNotesPermissionPreflight.v1",
+    "outcome": "PERMITTED_AT_CHECK",
+    "permissionGrantedAtCheck": true,
+    "rawOSStatus": 0,
+    "nativePermissionCallAttempts": 1,
+    "permissionCheckReturned": true,
+    "notesEventsSent": 0,
+    "notesWrites": 0,
+    "askUserIfNeeded": false,
+    "targetBundleID": "com.apple.Notes",
+    "eventClassHex": "0x2a2a2a2a",
+    "eventIDHex": "0x2a2a2a2a",
+    "before": {
+      "count": 1,
+      "instance": {
+        "pid": 80400,
+        "bundleID": "com.apple.Notes",
+        "launchEpochSeconds": 1796587448.8099608
+      }
+    },
+    "after": {
+      "count": 1,
+      "instance": {
+        "pid": 80400,
+        "bundleID": "com.apple.Notes",
+        "launchEpochSeconds": 1796587448.8099608
+      }
+    },
+    "caller": {
+      "pid": 27522,
+      "ppid": 27521,
+      "uid": 501,
+      "euid": 501,
+      "pgid": 27520,
+      "executable": "/usr/bin/osascript"
+    },
+    "nonce": "ac4f1d5051254a0eb0765100cca57480",
+    "error": null
+  },
+  "notesEvents": 0,
+  "notesWrites": 0,
+  "producerInvoked": false,
+  "automaticSuccessor": false,
+  "retry": false,
+  "nonce": "ac4f1d5051254a0eb0765100cca57480",
+  "childExitCode": 0,
+  "producerInputsUnchanged": true,
+  "elapsedSeconds": 0.227991
+}

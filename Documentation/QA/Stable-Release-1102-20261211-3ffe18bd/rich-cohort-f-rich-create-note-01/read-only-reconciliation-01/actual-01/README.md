@@ -1,0 +1,11 @@
+# Exact p69 read-only reconciliation — observed content, original uncertainty retained
+
+The single authorized 58f8 operation observed candidate p69 in explicit account p6 and folder p68 with the exact title `עשיר / Rich`. The original corrected AppleScript ran only `inspect-attachments`, `body`, and `plaintext`, after one fresh no-prompt permission check in the unchanged Aqua501/no-H caller chain. It invoked no producer and made zero Notes writes. The low-level AppleEvent count is unmeasured.
+
+The attachment inventory reports one p70 entry with the literal name `missing value`. The 2,607-byte body contains an object-wrapped table, and the 188-byte plain text includes the object-replacement character. These observations do not independently establish that p70 is that table or its attachment type. The derived HTML/plain-text files preserve the exact decoded strings and match the raw observer's SHA256 values. The original three read-result receipts remain alongside them.
+
+The original failed creation intent and error are unchanged. Both operation plans, all 18 canonical records totaling 15,217 bytes, the original 30 inputs, and protected state are preserved. Complete before/after journal maps are byte-identical. Existing raw journal and plan copies are reused from their authenticated prior actual publications; this phase's original physical observer verified preservation. No canonical note success is adopted, no retry is authorized, and this read does not establish rich fidelity or Notebook acceptance.
+
+Six recorded PIDs and their inherited private group27520 were absent in two independent observations. Observer27530 returned naturally0; the two final direct-child observations were empty. Provider job_8600cd4314ea succeeded/0 at16:50:41.916383UTC,8.68seconds after start, within the fixed140/120/20 envelope. All execution allocations returned; retained bytes are not reclaim credit.
+
+The twelve principal and content files were first sealed at9efd825c85fadb5b6d233f373ce1c3d169f9572d. Remaining raw companions are exact existing receipts. DIRECT-SUPERVISOR.dispatched.py records the exact source supplied to that one command and is not claimed as a separate complete native source-file reread. Publication used API custody and no GCP artifact write. Any subsequent operation remains separately authorized and bound.
