@@ -1,0 +1,309 @@
+{
+  "schema": "NotebookRichInputDirectStageActualCustody.v1",
+  "sourceCommit": "f462c2951ae685aaa3b293fe8bc282b5daad38fa",
+  "sourceDirectory": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/rich-cohort-direct-stage-01",
+  "authority": "ROOT-MAC1-DIRECT-RICH-INPUT-STAGE-F462-3ffe18bd",
+  "principalProofPublication": "9ad523fc63b4ae981ea89fdd7269ea766a57bc9e",
+  "host": "host_4b47bdb65d00e49d",
+  "link": "link_6b05f2866b80819186b74f8c85154eac",
+  "providerJob": "job_882b3cfa265f",
+  "provider": {
+    "status": "succeeded",
+    "exit_code": 0,
+    "error": null,
+    "output_truncated": false,
+    "started_at": "2026-12-12T14:14:18.672158+00:00",
+    "finished_at": "2026-12-12T14:14:25.387507+00:00",
+    "durationSeconds": 6.72
+  },
+  "admission": {
+    "at": "2026-12-12T14:14:16.000+00:00",
+    "startByUTC": "2026-12-12T14:14:46.000+00:00",
+    "absoluteDeadlineUTC": "2026-12-12T14:16:16.000+00:00",
+    "wholeSeconds": 120,
+    "activeSeconds": 100,
+    "closureSeconds": 20,
+    "RAMBytes": 268435456,
+    "NEWBytes": 33554432,
+    "OSDiskBytes": 4294967296,
+    "OSRAMBytes": 2684354560,
+    "ordinaryRAMBytes": 536870912,
+    "ordinaryNEWBytes": 536870912,
+    "additionalPeerRAMBytes": 0,
+    "additionalPeerNEWBytes": 0
+  },
+  "actual": {
+    "outcome": "PASS_RICH_INPUT_STAGE",
+    "files": 30,
+    "logicalBytes": 42161,
+    "stageNamespaceAllocatedBytes": 155648,
+    "protectedBeforeAfterEqual": true,
+    "independentPhysical": "FULL_PHYSICAL_RETURN",
+    "independentPhysicalUTC": "2026-12-12T14:14:24.593128+00:00",
+    "independentKnownPIDs": 8,
+    "independentKnownPGs": 8,
+    "independentEmptyObservations": 2,
+    "aggregatePhysical": "FULL_RECORDED_CHILD_RETURN",
+    "aggregatePhysicalUTC": "2026-12-12T14:14:25.375038+00:00",
+    "aggregateDirectChildEmptyObservations": 2,
+    "insideWholeDeadline": true,
+    "currentOwnMacScope": 0,
+    "NotesCalls": 0,
+    "nativeAppLaunches": 0,
+    "syntaxCalls": 0,
+    "fixtureProducerCalls": 0,
+    "automaticSuccessor": false,
+    "GCPPacketFilesystemWrites": 0
+  },
+  "nativePaths": {
+    "controlRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01",
+    "stageRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c"
+  },
+  "bindingComparison": {
+    "planObjectEqual": true,
+    "admissionObjectEqual": true,
+    "canonicalPlanSHA256": "a9a306a7547fa8e57c427e7c5334bfca0bfbaaa504c35aeee55d39df834fc918",
+    "executionSourceEqualsAttested": true,
+    "stageSourceEqualsAttested": true
+  },
+  "note": "Stage-byte custody and process return only; no Notes permission, account, fixture creation, UI or outgoing/incoming acceptance. The original GCP e640 grant was not consumed.",
+  "retrieval": {
+    "fullPrincipalProofsAlreadyVerifiedByStorage": true,
+    "companionReads": [
+      {
+        "name": "ADMISSION.actual.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/ADMISSION.actual.json",
+        "bytes": 2467,
+        "sha256": "561ce3bb7b343b3d70ae083f125d22c10b091c1cae977e1dcd8f2e70de7dd279",
+        "linesReturned": 56,
+        "totalLines": 56,
+        "totalLinesExact": true,
+        "truncated": false,
+        "modifiedAt": "2026-12-12T14:14:19+0000"
+      },
+      {
+        "name": "DIRECT-PLAN.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/DIRECT-PLAN.json",
+        "bytes": 4298,
+        "sha256": "4122c8991c6019ae18b01b4026d126da6900f115a1ed9138d2f87ed5b1e18b92",
+        "linesReturned": 72,
+        "totalLines": 72,
+        "totalLinesExact": true,
+        "truncated": false,
+        "modifiedAt": "2026-12-12T14:14:19+0000"
+      },
+      {
+        "name": "OWNED-STAGE-ENTRY.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/OWNED-STAGE-ENTRY.json",
+        "bytes": 99,
+        "sha256": "00f05be22a5b0c259ade1615402adab84732bd6c825bdc5abd9d1611e510809b",
+        "linesReturned": 6,
+        "totalLines": 6,
+        "totalLinesExact": true,
+        "truncated": false,
+        "modifiedAt": "2026-12-12T14:14:19+0000"
+      },
+      {
+        "name": "REMOTE.actual.py",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/REMOTE.actual.py",
+        "sha256": "e85870df23a2577244f461b73d3b26cdfb846fcaab64afbae35900e60838fc72",
+        "bytes": 80124,
+        "method": "Three exact line-range read API responses concatenated in order; complete SHA equals DIRECT-ADMISSION.stageExecutionSourceSHA256",
+        "ranges": [
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            -1
+          ]
+        ],
+        "rangeMetadata": [
+          {
+            "range": [
+              1,
+              3
+            ],
+            "ok": true,
+            "truncated": false,
+            "lines": 3,
+            "size": 80124,
+            "chars": 12832,
+            "tail": "\n",
+            "error": false
+          },
+          {
+            "range": [
+              4,
+              4
+            ],
+            "ok": true,
+            "truncated": false,
+            "lines": 1,
+            "size": 80124,
+            "chars": 57858,
+            "tail": "\n",
+            "error": false
+          },
+          {
+            "range": [
+              5,
+              -1
+            ],
+            "ok": true,
+            "truncated": false,
+            "lines": 115,
+            "size": 80124,
+            "chars": 9423,
+            "tail": "\n",
+            "error": false
+          }
+        ],
+        "initialReadWasTruncated": true
+      },
+      {
+        "name": "TRANSPORT-RESULT.json",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/TRANSPORT-RESULT.json",
+        "sha256": "fbebf8de5a9708f359e35adcd0220ed0ace8aec703841877150299c038ab7217",
+        "bytes": 1428,
+        "linesReturned": 41,
+        "totalLines": 41,
+        "totalLinesExact": true,
+        "truncated": false,
+        "modifiedAt": "2026-12-12T14:14:19+0000"
+      },
+      {
+        "name": "STDOUT.log",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/STDOUT.log",
+        "sha256": "523523244b773689653c41ef913dc208697cbe7aa02fcbf903d854c1d72bef3d",
+        "bytes": 18797,
+        "linesReturned": 2,
+        "totalLines": 2,
+        "totalLinesExact": true,
+        "truncated": false,
+        "modifiedAt": "2026-12-12T14:14:19+0000"
+      },
+      {
+        "name": "STDERR.log",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/STDERR.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "linesReturned": 0,
+        "totalLines": 0,
+        "totalLinesExact": true,
+        "truncated": false,
+        "modifiedAt": "2026-12-12T14:14:19+0000"
+      },
+      {
+        "name": "PHYSICAL-STDERR.log",
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/PHYSICAL-STDERR.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "linesReturned": 0,
+        "totalLines": 0,
+        "totalLinesExact": true,
+        "truncated": false,
+        "modifiedAt": "2026-12-12T14:14:24+0000"
+      }
+    ],
+    "apiReadLimit": "The first REMOTE.actual.py response hit the existing64KiB cap; it was not accepted as complete. Three exact line ranges[1,3],[4,4],[5,-1] returned80124 UTF-8 bytes whose SHA matched the native attestation.",
+    "transientReadError": "One DIRECT-PLAN.json read returned MCP-32603 with no bytes; the subsequent exact file read completed. No native command or stage replay followed."
+  },
+  "files": [
+    {
+      "name": "RESULT.mac-raw.json",
+      "bytes": 13457,
+      "sha256": "5bf24365ae902929c5fe17936d757b78a38243fcd9e82c7d30f6ae3e1d561bee",
+      "origin": "Complete untruncated native read API response"
+    },
+    {
+      "name": "PHYSICAL-CLOSURE.mac-raw.json",
+      "bytes": 1029,
+      "sha256": "d6275f85f241e52fd21c9d7709864dbaae5176551a2bbfc99040d7aa9a113b86",
+      "origin": "Complete untruncated native read API response"
+    },
+    {
+      "name": "PHYSICAL-CLOSURE.json",
+      "bytes": 1398,
+      "sha256": "4302a4257c6f5354b087694a47463ed723ac1c0740cd9aa67479c104b18b54e0",
+      "origin": "Complete untruncated native read API response"
+    },
+    {
+      "name": "DIRECT-ADMISSION.json",
+      "bytes": 1187,
+      "sha256": "c1a6beb416ddd72bb268646ddcca168c6e62b6a3a6bc9c735ca82498505b2c39",
+      "origin": "Complete untruncated native read API response"
+    },
+    {
+      "name": "PROVIDER-TERMINAL.json",
+      "bytes": 3551,
+      "sha256": "572b38c242a1fe40fc394d6ca689689f80ab26ee5cccf9ccfc20c793276c471c",
+      "origin": "Complete provider notification response, serialized once"
+    },
+    {
+      "name": "ROOT-ADMISSION.actual.json",
+      "bytes": 2467,
+      "sha256": "6e057f33273ca2aecdcd9a152f085da77100feabef8c5628da115d9af2dc7bee",
+      "origin": "Exact dispatcher-side admission serialization"
+    },
+    {
+      "name": "DIRECT-SUPERVISOR.actual.py",
+      "bytes": 117399,
+      "sha256": "32653d724a89a4ece20bd4c62c0c01a0532e5b57608f000874aa71a14c492385",
+      "origin": "Exact dispatched supervisor bytes, SHA and length independently attested in native DIRECT-ADMISSION.json"
+    },
+    {
+      "name": "ADMISSION.actual.json",
+      "bytes": 2467,
+      "sha256": "561ce3bb7b343b3d70ae083f125d22c10b091c1cae977e1dcd8f2e70de7dd279",
+      "origin": "Complete untruncated native read API response"
+    },
+    {
+      "name": "DIRECT-PLAN.json",
+      "bytes": 4298,
+      "sha256": "4122c8991c6019ae18b01b4026d126da6900f115a1ed9138d2f87ed5b1e18b92",
+      "origin": "Complete untruncated native read API response"
+    },
+    {
+      "name": "OWNED-STAGE-ENTRY.json",
+      "bytes": 99,
+      "sha256": "00f05be22a5b0c259ade1615402adab84732bd6c825bdc5abd9d1611e510809b",
+      "origin": "Complete untruncated native read API response"
+    },
+    {
+      "name": "REMOTE.actual.py",
+      "bytes": 80124,
+      "sha256": "e85870df23a2577244f461b73d3b26cdfb846fcaab64afbae35900e60838fc72",
+      "origin": "Complete native file reconstructed from three untruncated line-range responses, SHA matches native stageExecutionSourceSHA256"
+    },
+    {
+      "name": "TRANSPORT-RESULT.json",
+      "bytes": 1428,
+      "sha256": "fbebf8de5a9708f359e35adcd0220ed0ace8aec703841877150299c038ab7217",
+      "origin": "Complete untruncated native read API response"
+    },
+    {
+      "name": "STDOUT.log",
+      "bytes": 18797,
+      "sha256": "523523244b773689653c41ef913dc208697cbe7aa02fcbf903d854c1d72bef3d",
+      "origin": "Complete untruncated native read API response"
+    },
+    {
+      "name": "STDERR.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "Complete untruncated native read API response"
+    },
+    {
+      "name": "PHYSICAL-STDERR.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "Complete untruncated native read API response"
+    }
+  ]
+}
