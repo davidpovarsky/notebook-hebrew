@@ -1,0 +1,205 @@
+--- DIRECT-SUPERVISOR.template.py
++++ 974c/DIRECT-SUPERVISOR.template.py
+@@ -1,37 +1,37 @@
+-"""NEW finite read-only reconciliation of exact F-RICH native-response candidate; uncertain note history remains immutable."""
++"""NEW finite read-only inspection with the exact two-token script correction; prior intent remains immutable."""
+ from pathlib import Path
+ import os,sys,json,hashlib,time,datetime,subprocess,select,base64,signal,shutil,stat,socket,importlib.util,re,fcntl,pathlib,plistlib
+ sys.dont_write_bytecode=True
+-PLAN=ROOT_FILL_NOTE_RECONCILE_PLAN
+-AD=ROOT_FILL_NOTE_RECONCILE_ADMISSION
+-PAYLOAD=ROOT_FILL_NOTE_RECONCILE_CONTROL_PAYLOADS
++PLAN=ROOT_FILL_FOLDER_RECONCILE_PLAN
++AD=ROOT_FILL_FOLDER_RECONCILE_ADMISSION
++OPAQUE=ROOT_FILL_FOLDER_RECONCILE_CONTROLS
++PROVIDER_RAW=ROOT_FILL_STAGE_PROVIDER_BYTES
+ ad=AD
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert os.getuid()==0 and sys.platform=="darwin" and socket.gethostname()==PLAN["hostname"]
+ assert PLAN["runtimeAdmission"] is False and PLAN["runtimeAuthority"] is None
+ assert ad["rootAllocationConfirmed"] is True and ad["owner"]==PLAN["owner"]=="/root/apple_notes_sync"
+-assert ad["phase"]=="rich-notes-f-rich-note-reconciliation" and ad["transportPhase"]=="note-reconcile-direct-execution-01"
+-assert ad["mode"]=="reconcile-note" and ad["fixtureID"]=="F-RICH" and ad["automaticSuccessor"] is False and ad["automaticRetry"] is False
+-assert ad["nativePermissionCallAttemptsMax"]==1 and ad["nativeCallsMax"]==3 and ad["notesWritesMax"]==0 and ad["combinedNativeCallsMax"]==4
++assert ad["phase"]=="rich-notes-inspect-folder-reconciliation" and ad["transportPhase"]=="folder-reconcile-direct-execution-01"
++assert ad["mode"]=="inspect-folder" and ad["automaticSuccessor"] is False and ad["automaticRetry"] is False
++assert ad["nativePermissionCallAttemptsMax"]==1 and ad["nativeCallsMax"]==3 and ad["notesWritesMax"]==0
+ assert ad["explicitAccountID"]==PLAN["explicitAccountID"] and ad["accountResultSHA256"]==PLAN["accountReceipts"]["result"]["sha256"]
+ assert ad["canonicalJournal"]==PLAN["canonicalJournal"] and ad["priorWriteResultSHA256"]==PLAN["priorWriteReceipts"]["result"]["sha256"]
+ assert ad["expectedTarget"]==PLAN["expectedTarget"]
+-assert ad["candidateNoteID"]==PLAN["candidateNoteID"] and ad["folderID"]==PLAN["folderID"] and ad["nativeCreateCallSHA256"]==PLAN["nativeCreateCall"]["sha256"]
+ assert ad["directProvider"] is True and ad["GCPWrites"] is False and ad["rootAdmissionReference"] and ad["sourceReviewReference"] and ad["peerJoinReference"]
+ assert isinstance(ad["peerScopes"],list)
+ assert ad["callerContract"]==PLAN["callerContract"]
+ assert ad["planCanonicalSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+ end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp();active=end-20
+-assert 118<end-time.time()<=140 and end-datetime.datetime.fromisoformat(ad["at"]).timestamp()==140
++assert 34<end-time.time()<=120 and end-datetime.datetime.fromisoformat(ad["at"]).timestamp()==120
+ assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"])
+-assert PLAN["wholeSeconds"]==140 and PLAN["activeSeconds"]==120 and PLAN["closureReserveSeconds"]==20 and PLAN["producerReadReserveSeconds"]==98
++assert PLAN["wholeSeconds"]==120 and PLAN["activeSeconds"]==100 and PLAN["closureReserveSeconds"]==20
+ assert PLAN["ownRAMBytes"]==268435456 and PLAN["ownNEWBytes"]==33554432 and PLAN["osDiskBytes"]==4294967296 and PLAN["osRAMBytes"]==2684354560
+ for key in ("peerAdditionalBudgetBytes","peerAdditionalRAMBytes"):assert type(ad[key]) is int and ad[key]>=536870912
+ Q=Path(PLAN["controlRoot"]);ev=Q;N=Path(PLAN["evidenceRoot"]);C=N/"caller";I=Path(PLAN["inputRoot"]);J=Path(PLAN["canonicalJournal"])
+ assert Q.parent==N.parent==I.parent==J.parent and len({Q,N,I,J})==4 and not os.path.lexists(Q) and not os.path.lexists(N)
+ assert J.name=="rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c"
+-assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(PLAN["priorJournalFiles"]) and not os.path.lexists(J/"note-F-RICH-RESULT.json")
++assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(PLAN["priorJournalFiles"]) and not os.path.lexists(J/"folder-main-RESULT.json")
+ for p in (I,*I.parents):assert p.is_dir() and not p.is_symlink()
+ assert I.stat().st_uid==I.parent.stat().st_uid==501 and I.stat().st_gid==I.parent.stat().st_gid==20
+ assert os.stat("/dev/console").st_uid==501
+@@ -39,7 +39,7 @@
+ spec=importlib.util.spec_from_file_location("original_permission_identity",PLAN["identityModulePath"]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ if os.getpgrp()!=os.getpid():os.setsid()
+ provider=m.process_identity(os.getpid());assert provider and provider["pid"]==provider["pgid"]==os.getpid()
+-print(json.dumps({"phase":"DIRECT_PROVIDER_ENTRY","at":now(),"identity":provider,"wholeDeadlineUTC":ad["absoluteDeadlineUTC"],"readOnlyNoteReconciliation":True,"GCPWrites":False}),flush=True)
++print(json.dumps({"phase":"DIRECT_PROVIDER_ENTRY","at":now(),"identity":provider,"wholeDeadlineUTC":ad["absoluteDeadlineUTC"],"readOnlyFolderReconciliation":True,"GCPWrites":False}),flush=True)
+ CAP=16*1024**2;RESERVE=64*1024
+ procs=[];handles=[];local=[];mac_closure={}
+ def used():return sum(p.stat().st_size for p in ev.iterdir() if p.is_file())
+@@ -135,7 +135,6 @@
+     config={"configuration":json.loads(pref["AppleNotesSync.configuration.v1"]),"direction":pref["AppleNotesSync.direction.v2"],"batchSize":pref["AppleNotesSync.batchSize.v2"]}
+     assert config==plan["configuration"]
+     return {"protectedState":out,"managedFiles":current,"protectedLocalFiles":plan["protectedLocalFiles"],"configuration":config}
+-PROVIDER_RAW=read_raw(PLAN["retainedStageProviderPath"],65536)
+ proof={}
+ for name,row in PLAN["stageReceipts"].items():
+     b=read_raw(row["path"],65536);assert hashlib.sha256(b).hexdigest()==row["sha256"];proof[name]=json.loads(b)
+@@ -156,17 +155,12 @@
+ for name,want in PLAN["originalInputFiles"].items():
+     b=read_raw(I/name,65536);assert hashlib.sha256(b).hexdigest()==want["sha256"] and len(b)==want["bytes"]
+ decoded={}
+-assert set(PAYLOAD)==set(PLAN["transportPayloads"])
+-for name,row in PAYLOAD.items():
++assert set(OPAQUE)==set(PLAN["controls"])
++for name,row in OPAQUE.items():
+     assert Path(name).name==name
+     b=base64.b64decode(row["base64"],validate=True)
+     assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==PLAN["controls"][name]
+     decoded[name]=b
+-for name,row in PLAN["retainedControls"].items():
+-    b=read_raw(row["path"],65536)
+-    assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]==PLAN["controls"][name]
+-    decoded[name]=b
+-assert set(decoded)==set(PLAN["controls"])
+ # The completed account getter supplies only this explicit ID; permission is checked afresh before exec.
+ previous={}
+ for name,row in PLAN["accountReceipts"].items():
+@@ -194,40 +188,23 @@
+ wp=json.loads(decoded["PRIOR-WRITE-PROVIDER.raw.json"]);wj=wp["job"]
+ assert wp["ok"] is True and wj["id"]==PLAN["priorWriteProviderJobID"] and wj["status"]=="succeeded" and wj["exit_code"]==0 and wj["error"] is None and wj["output_truncated"] is False
+ wr=failed["result"];wf=failed["physical"];wa=failed["aggregate"]
+-assert wr["outcome"]=="UNCERTAIN_DO_NOT_RETRY_WRITE" and wr["noteCreationObserved"] is False and wr["originalNoteResult"] is None
++assert wr["outcome"]=="UNCERTAIN_DO_NOT_RETRY_WRITE" and wr["folderCreationObserved"] is False and wr["originalFolderResult"] is None
+ assert wr["invocation"]==PLAN["priorWriteInvocation"] and wr["explicitAccountID"]==PLAN["explicitAccountID"] and wr["canonicalJournal"]==str(J)
+ assert wr["entryDirectChildExitCode"]==1 and wr["entryWasStopped"] is False and wr["nativeWriteDispatchAttempts"]==1 and wr["errors"]==[]
+ assert wr["sourceInputsUnchanged"] is True and wr["protectedSnapshotUnchanged"] is True
+-assert wf["outcome"]=="FULL_PHYSICAL_RETURN" and wf["resultSHA256"]==PLAN["priorWriteReceipts"]["result"]["sha256"] and wf["noteCreationObservedFromBoundEvidence"] is False
++assert wf["outcome"]=="FULL_PHYSICAL_RETURN" and wf["resultSHA256"]==PLAN["priorWriteReceipts"]["result"]["sha256"] and wf["folderCreationObservedFromBoundEvidence"] is False
+ assert wf["sourceAndProducerInputsUnchanged"] is True and wf["protectedRetentionVerified"] is True and wf["ledgerReadOnlyLockFree"] is True and wf["originalNativePIDNotRecorded"] is True
+ assert len(wf["samples"])==2 and all(not x["remaining"] for x in wf["samples"])
+ assert wa["outcome"]=="FULL_RECORDED_CHILD_RETURN" and wa["remote"]["externalReadNaturalExit"]==0 and wa["remote"]["receipt"]["sha256"]==PLAN["priorWriteReceipts"]["physical"]["sha256"]
+ assert len(wa["directKnownChildObservations"])==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in wa["directKnownChildObservations"])
+ wt=json.loads(wj["output"].splitlines()[-1])
+-assert wt["status"]=="COMPLETED_WITHOUT_ACCEPTED_F_RICH_NOTE" and wt["noteCreationObserved"] is False and wt["physicalSHA256"]==PLAN["priorWriteReceipts"]["aggregate"]["sha256"] and wt["workerResultSHA256"]==PLAN["priorWriteReceipts"]["result"]["sha256"] and wt["macPhysicalSHA256"]==PLAN["priorWriteReceipts"]["physical"]["sha256"]
++assert wt["status"]=="COMPLETED_WITHOUT_ACCEPTED_FOLDER" and wt["folderCreationObserved"] is False and wt["physicalSHA256"]==PLAN["priorWriteReceipts"]["aggregate"]["sha256"] and wt["workerResultSHA256"]==PLAN["priorWriteReceipts"]["result"]["sha256"] and wt["macPhysicalSHA256"]==PLAN["priorWriteReceipts"]["physical"]["sha256"]
+ assert datetime.datetime.fromisoformat(wj["finished_at"])<datetime.datetime.fromisoformat(wr["absoluteDeadlineUTC"])
+-assert wr["parentJournalPreserved"] is True and wr["folderID"]==PLAN["folderID"] and wr["richInputSHA256"]==PLAN["noteFixture"]["sha256"] and wr["richInputBytes"]==966
+-assert {v["tag"]:{"bytes":v["bytes"],"sha256":v["sha256"]} for v in wr["evidence"] if v["path"].startswith(str(J)+"/")}==PLAN["failedNoteFiles"]
+-assert all(PLAN["priorJournalFiles"][name]==row for name,row in PLAN["failedNoteFiles"].items()) and len(PLAN["priorJournalFiles"])==18
++assert {v["tag"]:{"bytes":v["bytes"],"sha256":v["sha256"]} for v in wr["evidence"] if v["path"].startswith(str(J)+"/")}==PLAN["priorJournalFiles"]
+ original=read_raw(I/"native-notes.applescript",65536)
+ assert original.count(b"repeat with offset from 1 to expectedCount")==1 and original.count(b"item (8 + offset) of argv")==1
+ corrected=original.replace(b"repeat with offset from 1 to expectedCount",b"repeat with attachmentIndex from 1 to expectedCount").replace(b"item (8 + offset) of argv",b"item (8 + attachmentIndex) of argv")
+-assert hashlib.sha256(corrected).hexdigest()==PLAN["correctedNativeSHA256"] and read_raw(PLAN["correctedNativePath"],65536)==corrected
+-assert hashlib.sha256(read_raw(PLAN["correctiveProducerPath"],65536)).hexdigest()==PLAN["correctiveProducerSHA256"]
+-for row in PLAN["preservedOperationPlans"]:
+-    assert hashlib.sha256(read_raw(row["path"],65536)).hexdigest()==row["sha256"]
+-nativeRaw=read_raw(PLAN["nativeCreateCall"]["path"],65536)
+-assert len(nativeRaw)==PLAN["nativeCreateCall"]["bytes"] and hashlib.sha256(nativeRaw).hexdigest()==PLAN["nativeCreateCall"]["sha256"]
+-nc=json.loads(nativeRaw)
+-assert nc["scopeUUID"]==PLAN["scopeUUID"] and nc["mode"]=="create-note" and nc["exit"]==0 and nc["stderr"]==""
+-assert nc["stdout"]==PLAN["candidateNoteID"]+"\t"+PLAN["noteFixture"]["title"]+"\t1\n"
+-intentRaw=read_raw(PLAN["nativeCreateCallIntent"]["path"],65536)
+-assert len(intentRaw)==PLAN["nativeCreateCallIntent"]["bytes"] and hashlib.sha256(intentRaw).hexdigest()==PLAN["nativeCreateCallIntent"]["sha256"]
+-ni=json.loads(intentRaw)
+-assert ni["write"] is True and ni["mode"]=="create-note" and ni["scopeUUID"]==PLAN["scopeUUID"]
+-assert ni["argv"]==["/usr/bin/osascript",PLAN["correctedNativePath"],"create-note",PLAN["explicitAccountID"],PLAN["folderName"],PLAN["folderID"],PLAN["noteFixture"]["title"],str(I/PLAN["noteFixture"]["inputPath"])]
+-folderRaw=read_raw(J/"folder-main-RESULT.json",65536)
+-assert hashlib.sha256(folderRaw).hexdigest()==PLAN["parentFolderCanonicalSHA256"] and json.loads(folderRaw)["value"]==PLAN["parentFolderValue"]
++assert decoded["native-notes.corrected.applescript"]==corrected
+ pre=PLAN["callerContract"]["prefix"]
+ assert pre==["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-u","m1"]
+ assert md(pre+["/bin/launchctl","managername"]).strip()=="Aqua"
+@@ -259,7 +236,7 @@
+     assert journalBefore["existed"] is True and journalBefore["files"]==PLAN["priorJournalFiles"],"Prior canonical intent/error and complete failed journal must remain exact"
+ except BaseException:
+     os.close(lockfd);lockfd=None;raise
+-assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"]) and active-time.time()>98
++assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"]) and active-time.time()>34
+ for p in (Q,N):p.mkdir(mode=0o700);os.chown(p,501,20)
+ for name,b in decoded.items():save(name,b);os.chmod(Q/name,0o644)
+ adraw=(json.dumps(ad,ensure_ascii=False,indent=2)+"\n").encode();adsha=save("ADMISSION.actual.json",adraw)
+@@ -270,18 +247,18 @@
+ assert isinstance(ACTUAL_SOURCE,bytes) and len(ACTUAL_SOURCE)<131072
+ save("DIRECT-SUPERVISOR.actual.py",ACTUAL_SOURCE)
+ pythonDeadline=datetime.datetime.fromtimestamp(active,datetime.timezone.utc).isoformat()
+-command=pre+["/usr/bin/python3",str(Q/"reconcile_f_rich_entry.py"),"--fixtures",str(I),"--evidence",str(C),"--deadline-utc",pythonDeadline,"--admission",str(Q/"ADMISSION.actual.json"),"--admission-sha256",adsha]
+-persist("DIRECT-ADMISSION.json",{"at":now(),"providerIdentity":provider,"sourceControls":PLAN["controls"],"callerContract":PLAN["callerContract"],"command":command,"admissionSHA256":adsha,"capacity":{"freeBytes":free,"requiredDiskBytes":needDisk,"availableRAMBytes":available,"requiredRAMBytes":needRAM,"pressure":pressure},"stageAuthority":PLAN["stageReceipts"],"accountPredecessor":PLAN["accountReceipts"],"nativePermissionCallAttemptsMax":1,"nativeCallsMax":3,"notesWritesMax":0,"combinedNativeCallsMax":4,"canonicalJournal":str(J),"GCPWrites":False})
+-result={"outcome":"FAILED_OR_UNKNOWN","mode":"reconcile-note","fixtureID":"F-RICH","at":now(),"automaticRetry":False,"automaticSuccessor":False,"readOnlyNoteReconciliation":True,"physicalClosureRequired":True}
++command=pre+["/usr/bin/python3",str(Q/"inspect_folder_entry.py"),"--fixtures",str(I),"--evidence",str(C),"--deadline-utc",pythonDeadline,"--admission",str(Q/"ADMISSION.actual.json"),"--admission-sha256",adsha]
++persist("DIRECT-ADMISSION.json",{"at":now(),"providerIdentity":provider,"sourceControls":PLAN["controls"],"callerContract":PLAN["callerContract"],"command":command,"admissionSHA256":adsha,"capacity":{"freeBytes":free,"requiredDiskBytes":needDisk,"availableRAMBytes":available,"requiredRAMBytes":needRAM,"pressure":pressure},"stageAuthority":PLAN["stageReceipts"],"accountPredecessor":PLAN["accountReceipts"],"nativePermissionCallAttemptsMax":1,"nativeCallsMax":3,"notesWritesMax":0,"canonicalJournal":str(J),"GCPWrites":False})
++result={"outcome":"FAILED_OR_UNKNOWN","mode":"inspect-folder","at":now(),"automaticRetry":False,"automaticSuccessor":False,"readOnlyFolderReconciliation":True,"physicalClosureRequired":True}
+ p=None;stopped=False;start=time.monotonic()
+ try:
+     out=(ev/"STDOUT.log").open("xb",buffering=0);err=(ev/"STDERR.log").open("xb",buffering=0);handles.extend((out,err))
+     for f in handles:os.fchown(f.fileno(),501,20);os.fchmod(f.fileno(),0o600)
+-    assert remaining(120,work=True)>98
++    assert remaining(100,work=True)>34
+     p=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(p)
+     identity=m.process_identity(p.pid);assert identity and identity["pid"]==identity["pgid"]==p.pid and identity["ppid"]==os.getpid()
+     persist("CALLER-LAUNCH.json",{"at":now(),"identity":identity,"command":command})
+-    print(json.dumps({"phase":"NOTE_RECONCILE_CALLER_ENTRY","at":now(),"identity":identity,"readOnlyNoteReconciliation":True}),flush=True)
++    print(json.dumps({"phase":"FOLDER_RECONCILE_CALLER_ENTRY","at":now(),"identity":identity,"readOnlyFolderReconciliation":True}),flush=True)
+     for pipe in (p.stdout,p.stderr):os.set_blocking(pipe.fileno(),False)
+     streams={p.stdout.fileno():out,p.stderr.fileno():err}
+     while streams or p.poll() is None:
+@@ -295,7 +272,7 @@
+                 assert used()+len(b)<=CAP-RESERVE
+                 streams[fileno].write(b)
+             else:del streams[fileno]
+-    result.update(outcome="CALLER_TERMINAL",entryDirectChildExitCode=p.returncode,inspectIntentPresent=os.path.lexists(C/"READ-01-INTENT.json"))
++    result.update(outcome="CALLER_TERMINAL",entryDirectChildExitCode=p.returncode,inspectIntentPresent=os.path.lexists(C/"INSPECT-CALL-INTENT.json"))
+     # Only this separate inspection result is new; the failed canonical journal is immutable.
+ except BaseException as exc:result.update(error=type(exc).__name__+": "+str(exc)[:2000],callerOutcomeUncertain=p is not None)
+ finally:
+@@ -322,9 +299,9 @@
+ # A transport failure never skips the independent physical attempt.
+ try:
+     assert p is not None and p.poll() is not None
+-    request={"mode":"reconcile-note","fixtureID":"F-RICH","deadlineEpoch":end-2,"entryPID":p.pid,"entryPGID":p.pid,"entryTerminalObserved":True,"entryDirectChildExitCode":p.returncode,"entryWasStopped":stopped,"admissionSHA256":adsha}
+-    physical=decoded["NOTE-RECONCILE-PHYSICAL.template.py"].decode()
+-    replacements={"REQUEST=ROOT_FILL_PHYSICAL_REQUEST":"REQUEST="+repr(request),"PLAN=ROOT_FILL_NOTE_RECONCILE_PLAN":"PLAN="+repr(PLAN)}
++    request={"mode":"inspect-folder","deadlineEpoch":end-2,"entryPID":p.pid,"entryPGID":p.pid,"entryTerminalObserved":True,"entryDirectChildExitCode":p.returncode,"entryWasStopped":stopped,"admissionSHA256":adsha}
++    physical=decoded["FOLDER-RECONCILE-PHYSICAL.template.py"].decode()
++    replacements={"REQUEST=ROOT_FILL_PHYSICAL_REQUEST":"REQUEST="+repr(request),"PLAN=ROOT_FILL_FOLDER_RECONCILE_PLAN":"PLAN="+repr(PLAN)}
+     for key,value in replacements.items():
+         assert physical.splitlines().count(key)==1;physical=physical.replace("\n"+key+"\n","\n"+value+"\n")
+     allowance=end-time.time()-2;assert allowance>6
+@@ -358,7 +335,7 @@
+         if iteration==0:assert remaining(1)>.5;time.sleep(.5)
+ except BaseException as exc:local.append({"at":now(),"available":False,"error":type(exc).__name__+": "+str(exc)[:2000]})
+ full=mac_closure.get("externalReadNaturalExit")==0 and mac_closure.get("outcome")!="HANDOFF_REQUIRED" and "error" not in mac_closure and mac_closure.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" and len(local)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local) and time.time()<=end
+-physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","mode":"reconcile-note","fixtureID":"F-RICH","remote":mac_closure,"directKnownChildObservations":local,"providerIdentity":provider,"directProviderNaturalTerminalRequired":True,"withinOriginalWholeDeadline":time.time()<=end,"automaticSuccessor":False,"retainedBytesNotFreed":True}
++physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","mode":"inspect-folder","remote":mac_closure,"directKnownChildObservations":local,"providerIdentity":provider,"directProviderNaturalTerminalRequired":True,"withinOriginalWholeDeadline":time.time()<=end,"automaticSuccessor":False,"retainedBytesNotFreed":True}
+ try:physical_sha=persist("PHYSICAL-CLOSURE.json",physical,physical=True)
+ except BaseException as exc:
+     physical_sha=None;full=False
+@@ -366,5 +343,5 @@
+ operation=json.loads((ev/"RESULT.mac-raw.json").read_bytes()) if (ev/"RESULT.mac-raw.json").is_file() else {}
+ completed=full and p is not None and p.poll() is not None and "transportPersistenceError" not in result
+ qualified=completed and not stopped and p.returncode==0 and operation.get("inspectionQualified") is True
+-print(json.dumps({"phase":"DIRECT_PROVIDER_TERMINAL","at":now(),"providerIdentity":provider,"status":"COMPLETED_NOTE_RECONCILIATION" if qualified else ("COMPLETED_WITHOUT_QUALIFIED_INSPECTION" if completed else "FAILED_OR_HANDOFF_REQUIRED"),"inspectionQualified":qualified,"inspectionOutcome":operation.get("outcome"),"candidateNoteID":PLAN["candidateNoteID"],"observedNoteID":operation.get("observedNoteID") if qualified else None,"folderID":PLAN["folderID"],"attachmentCount":operation.get("attachmentCount") if qualified else None,"bodySHA256":operation.get("bodySHA256") if qualified else None,"plaintextSHA256":operation.get("plaintextSHA256") if qualified else None,"canonicalSuccessAdopted":False,"explicitAccountID":PLAN["explicitAccountID"],"canonicalJournal":str(J),"priorIntentDisposition":"RETAINED_NO_RETRY_AUTHORITY","nativeReadCommandAttempts":operation.get("nativeReadCommandAttempts"),"notesLowLevelAppleEventCount":None,"notesWrites":0,"producerInvoked":False,"callerContract":PLAN["callerContract"],"physical":physical,"physicalSHA256":physical_sha,"evidence":str(ev),"workerResultPath":str(ev/"RESULT.mac-raw.json") if (ev/"RESULT.mac-raw.json").is_file() else None,"workerResultSHA256":sha(ev/"RESULT.mac-raw.json") if (ev/"RESULT.mac-raw.json").is_file() else None,"macPhysicalPath":str(ev/"PHYSICAL-CLOSURE.mac-raw.json") if (ev/"PHYSICAL-CLOSURE.mac-raw.json").is_file() else None,"macPhysicalSHA256":sha(ev/"PHYSICAL-CLOSURE.mac-raw.json") if (ev/"PHYSICAL-CLOSURE.mac-raw.json").is_file() else None,"GCPWrites":False,"automaticRetry":False,"noAutomaticSuccessor":True}),flush=True)
++print(json.dumps({"phase":"DIRECT_PROVIDER_TERMINAL","at":now(),"providerIdentity":provider,"status":"COMPLETED_FOLDER_RECONCILIATION" if qualified else ("COMPLETED_WITHOUT_QUALIFIED_INSPECTION" if completed else "FAILED_OR_HANDOFF_REQUIRED"),"inspectionQualified":qualified,"inspectionOutcome":operation.get("outcome"),"folderMultiplicity":operation.get("folderMultiplicity") if qualified else "unknown","folderID":operation.get("folderID") if qualified else None,"noteCount":operation.get("noteCount") if qualified else None,"explicitAccountID":PLAN["explicitAccountID"],"canonicalJournal":str(J),"priorIntentDisposition":"RETAINED_NO_RETRY_AUTHORITY","nativeReadCommandAttempts":operation.get("nativeReadCommandAttempts"),"notesLowLevelAppleEventCount":None,"notesWrites":0,"producerInvoked":False,"callerContract":PLAN["callerContract"],"physical":physical,"physicalSHA256":physical_sha,"evidence":str(ev),"workerResultPath":str(ev/"RESULT.mac-raw.json") if (ev/"RESULT.mac-raw.json").is_file() else None,"workerResultSHA256":sha(ev/"RESULT.mac-raw.json") if (ev/"RESULT.mac-raw.json").is_file() else None,"macPhysicalPath":str(ev/"PHYSICAL-CLOSURE.mac-raw.json") if (ev/"PHYSICAL-CLOSURE.mac-raw.json").is_file() else None,"macPhysicalSHA256":sha(ev/"PHYSICAL-CLOSURE.mac-raw.json") if (ev/"PHYSICAL-CLOSURE.mac-raw.json").is_file() else None,"GCPWrites":False,"automaticRetry":False,"noAutomaticSuccessor":True}),flush=True)
+ sys.exit(0 if completed else 1)
