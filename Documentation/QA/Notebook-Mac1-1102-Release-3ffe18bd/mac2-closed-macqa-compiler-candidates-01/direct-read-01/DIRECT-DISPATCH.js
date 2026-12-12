@@ -20,8 +20,8 @@ function asciiBase64(s) {
 }
 function bindDirectTypedCacheRead(files,freshAdmission) {
  const fixed={
-  "DIRECT-SUPERVISOR.template.py": "b6a013c5dc3eb7eae98e71c80e62e91f1ad1a2c090811a8ce2f7245f44cb709c",
-  "PLAN.direct.json": "72adfa56da7fbe423a4840f305024302f0fa51dae66b8dd096055d6b110d194c",
+  "DIRECT-SUPERVISOR.template.py": "ca8069118138703ae900b12d3b45de14f4484b9094d846ac3b77157dd6f81131",
+  "PLAN.direct.json": "53286146a950c0323ba4fe96d5ac54ef457994d49a025c36608ca6774ce045dc",
   "EXECUTION-BINDING.json": "e5c5aeedae3c2883f9b729c1db460ce23e4b08a2054acb9fe9261e89771ffe67",
   "WORKER.py": "689c6e29cdf6738b6eb84b669cbddc3d50dd7c22220db216cdc969ab101db63f",
   "PLAN.prepared.json": "e36eddba252408e7a9691318fef5ede4ee4416bd0bccf0efd0d2a3e891f57853",

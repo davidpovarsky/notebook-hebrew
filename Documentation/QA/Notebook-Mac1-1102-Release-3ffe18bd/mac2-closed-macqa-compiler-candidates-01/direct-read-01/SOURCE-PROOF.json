@@ -34,37 +34,35 @@
     "DIRECT-TRANSPORT": {
       "forward": true,
       "inverse": true,
-      "diffSHA256": "23001a3e2a78a59394e0ff3574073b4c444c592d413425ac7976afb5b01f2999",
-      "inverseSHA256": "b9633081968fd548ff239ba465b9cb00e47297b967115ef23475b1411c66db53"
+      "diffSHA256": "a191836538465e8ee8895e606b352f8e905dc74784e9c7f0399119801db2ba0f",
+      "inverseSHA256": "4b3c7a208996dcc7a0ba0aa45bd0775ebbb685bd8230ffbd5ea9426c77c72ea7"
     },
     "DIRECT-BINDER": {
       "forward": true,
       "inverse": true,
-      "diffSHA256": "862019817160246dbe024755737876a55e4a28dcdc2688b172baef37b8c07285",
-      "inverseSHA256": "f7067fbce5e2f2139c42f3e33893314e9dbee4818c5ddc17e11b153120028a02"
+      "diffSHA256": "0446b91296f7880cb628ffbbd632efef4f3ab73a177ffe7bec2de8dbe3ea04c0",
+      "inverseSHA256": "5a75c3969bdc30ffd268ba3de3c82ed687f169a33189d3dd5e5c14c972772620"
     },
     "DIRECT-ADMISSION": {
       "forward": true,
       "inverse": true,
-      "diffSHA256": "cf275466f7e67aded53f5a905f259d2fd46302908f85b41ba3ef4fcccdbfafa0",
-      "inverseSHA256": "48e3796a4155bd65f49f2fe8656ca17f6dd66670c78d806a178a3ee30f8b7ec5"
+      "diffSHA256": "0c10f8548349e37b9a408afe5d60ad8a1e937abfe86882d4f99a90d858d7c6e5",
+      "inverseSHA256": "60e26aee19a62676c4df36d8a3eabc8c35d97fb6d584bc3126e224090f205d32"
+    },
+    "DEFERRED-TRANSPORT": {
+      "forward": true,
+      "inverse": true,
+      "diffSHA256": "80ea01b2ab258a4e355fc44025507883c383cb69c9141e3a454497c02bf263c6",
+      "inverseSHA256": "3c2b5ae5dcdc2b2bd4c16dcb32d82019d6ffb445891fa0a33e96ede62029e243"
     }
   },
   "retainedOriginalHelperBodies": [
-    {
-      "name": "used",
-      "exact": true
-    },
     {
       "name": "persist",
       "exact": true
     },
     {
       "name": "remaining",
-      "exact": true
-    },
-    {
-      "name": "jsonlines",
       "exact": true
     },
     {
@@ -91,17 +89,17 @@
     }
   ],
   "unsetAdmissionRefusal": "Error: Separate direct admission required",
-  "unadmittedSerializedSourceBytes": 62815,
+  "unadmittedSerializedSourceBytes": 64954,
   "sourceCapBytes": 180000,
   "commandCapBytes": 250000,
   "sevenBinderInputs": {
     "DIRECT-SUPERVISOR.template.py": {
-      "bytes": 18868,
-      "sha256": "b6a013c5dc3eb7eae98e71c80e62e91f1ad1a2c090811a8ce2f7245f44cb709c"
+      "bytes": 20669,
+      "sha256": "ca8069118138703ae900b12d3b45de14f4484b9094d846ac3b77157dd6f81131"
     },
     "PLAN.direct.json": {
-      "bytes": 6583,
-      "sha256": "72adfa56da7fbe423a4840f305024302f0fa51dae66b8dd096055d6b110d194c"
+      "bytes": 6921,
+      "sha256": "53286146a950c0323ba4fe96d5ac54ef457994d49a025c36608ca6774ce045dc"
     },
     "EXECUTION-BINDING.json": {
       "bytes": 2019,
@@ -150,7 +148,7 @@
     "inventoryNotReturnedByUnchangedOriginalPhysical": true,
     "noEligibilityOrReclaim": true
   },
-  "allocation": "The provider and original evidence trees are jointly measured. Transport writes include projected allocation; active guard and final receipt reserve plus final observed allocation remain inside the original16MiB. Transient root writes do not require finalized UID/GID; final ownership does.",
+  "allocation": "No provider evidence directory or new transport file exists while original operator/physical work. Metadata and logs remain within the same16MiB bounded memory queue and .25GiB RAM forecast. After original children and observations end, the queue is projected with filesystem block size and persisted only under the original combined16MiB and retained OS/peer floors; every write and final actual allocation is checked. Insufficient capacity/deadline or persistence failure is HANDOFF with the original Mac receipts retained. No original worker or cap change.",
   "closure": "Original operator natural terminal and independent831d receive unchanged fields/raw serialization. Original missing result/child inventory is HANDOFF, never invented FULL. New direct parent/child identities and two final PID/PG observations follow0801. Provider natural terminal and API durable receipt custody remain required.",
   "actual": {
     "admission": null,
@@ -159,5 +157,14 @@
     "physical": null,
     "provider": null
   },
-  "validation": "Pure in-memory text/hash/inverse/field and JavaScript unset-admission checks only. No Python, worker, native, host, CI or filesystem execution."
+  "validation": "Pure in-memory text/hash/inverse/field and JavaScript unset-admission checks only. No Python, worker, native, host, CI or filesystem execution.",
+  "supersededUnenteredDirectPublication": "c6af2bff690684aa1004b4d19fdd9ce547ecd71a",
+  "directCompositionFinding": "The original operator may use nearly its native16MiB cap; pre-existing sibling transport files could add over64KiB. Original controls are unaffected. Monitoring alone did not prevent that combination.",
+  "intentionalMemoryAdapterFunctions": [
+    "used",
+    "save",
+    "jsonlines"
+  ],
+  "originalCoreBodiesUnchangedSinceC6af": true,
+  "noPreclosureProviderDiskGrowth": true
 }

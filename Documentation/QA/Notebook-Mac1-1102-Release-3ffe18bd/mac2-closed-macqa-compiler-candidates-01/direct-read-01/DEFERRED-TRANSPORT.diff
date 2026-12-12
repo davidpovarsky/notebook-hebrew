@@ -1,0 +1,123 @@
+--- c6af/DIRECT-SUPERVISOR.template.py
++++ DIRECT-SUPERVISOR.template.py
+@@ -1,7 +1,7 @@
+ """Separate direct-Mac transport for exact original81dd five-cache read controls."""
+ from pathlib import Path
+ import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil
+-import socket,stat,re,ctypes,errno
++import socket,stat,re,ctypes,errno,io
+ sys.dont_write_bytecode=True
+ MODE="read"
+ AD=ROOT_DIRECT_FILL_ADMISSION
+@@ -118,21 +118,20 @@
+ remote=remote.replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(ad)).replace("CFG=ROOT_FILL_EXECUTION_BINDING","CFG="+repr(cfg))
+ remote=remote.replace("FILES=ROOT_FILL_SMALL_FILES","FILES="+repr(read_files))
+ assert "ROOT_FILL_" not in remote and len(remote.encode())<120000
+-ev.mkdir(mode=0o700);os.chown(ev,501,20)
++# New transport records remain in bounded memory until both original children return.
++# The original operator alone creates its unchanged native evidence tree.
+ CAP=16*1024**2;RESERVE=64*1024
+ procs=[];handles=[];entry={};terminal={};mac_closure={};local=[]
++pending_records={};log_buffers={}
+ start=time.monotonic()
+-def used():return sum(p.stat().st_size for p in ev.iterdir() if p.is_file())
++def used():return sum(len(b) for b in pending_records.values())+sum(f.getbuffer().nbytes for f in log_buffers.values())
+ def save(name,b,terminal=False,physical=False):
+  limit=CAP if physical else (CAP-32*1024 if terminal else CAP-RESERVE)
+  if terminal:assert len(b)<=16*1024
+  if physical:assert len(b)<=32*1024
+- assert used()+len(b)<=limit,"Original metadata cap, now retained on Mac"
+- unit=os.statvfs(ev).f_frsize;assert unit>0
+- projected=footprint()+((len(b)+unit-1)//unit)*unit
+- assert projected<=PLAN["aggregateMacNewBytes"]-(0 if physical else (32768 if terminal else RESERVE)),"Original aggregate Mac NEW cap including projected transport write"
+- with (ev/name).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+- os.chown(ev/name,501,20);os.chmod(ev/name,0o600)
++ assert Path(name).name==name and name not in pending_records
++ assert isinstance(b,bytes) and used()+len(b)<=limit,"Original bounded transport metadata, deferred in memory"
++ pending_records[name]=b
+  return hashlib.sha256(b).hexdigest()
+ def persist(name,obj,terminal=False,physical=False):
+  return save(name,(json.dumps(obj,indent=2,sort_keys=True)+"\n").encode(),terminal,physical)
+@@ -142,7 +141,7 @@
+  return ["/usr/bin/python3","-c",code]
+ def jsonlines(path):
+  found=[]
+- for b in path.read_bytes().splitlines():
++ for b in (log_buffers[path.name].getvalue() if path.name in log_buffers else pending_records[path.name]).splitlines():
+   try:found.append(json.loads(b))
+   except (UnicodeDecodeError,json.JSONDecodeError):pass
+  return found
+@@ -163,8 +162,8 @@
+ result={"outcome":"FAILED","mode":MODE,"at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"automaticRetry":False,"automaticSuccessor":False,"noResidentArchive":True,"physicalClosureRequired":True}
+ p=None
+ try:
+- out=(ev/"STDOUT.log").open("xb",buffering=0);err=(ev/"STDERR.log").open("xb",buffering=0);handles.extend((out,err))
+- for name in ("STDOUT.log","STDERR.log"):os.chown(ev/name,501,20);os.chmod(ev/name,0o600)
++ out=io.BytesIO();err=io.BytesIO();handles.extend((out,err))
++ log_buffers.update({"STDOUT.log":out,"STDERR.log":err})
+  remaining(work=True)
+  p=subprocess.Popen(phaseargv(remote),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+  procs.append(p)
+@@ -195,7 +194,8 @@
+  result.update(error=type(exc).__name__+": "+str(exc)[:2000],remoteOutcomeUncertain=p is not None)
+ finally:
+  if p is not None and p.poll() is None:stop_local(p)
+- for f in handles:f.close()
++ for name in list(log_buffers):
++  f=log_buffers.pop(name);body=f.getvalue();f.close();save(name,body)
+  result.update(transportEndedAt=now(),elapsedSeconds=time.monotonic()-start,operatorExitCode=p.poll() if p is not None else None)
+  try:persist("TRANSPORT-RESULT.json",result,terminal=True)
+  except BaseException as exc:
+@@ -249,10 +249,14 @@
+   local.append({"at":now(),"available":q.returncode==0,"remainingRecordedOwnedRows":rows})
+   if iteration==0:assert remaining(1)>.5;time.sleep(.5)
+ except BaseException as exc:local.append({"at":now(),"available":False,"error":type(exc).__name__+": "+str(exc)[:2000]})
+-allocation={"limitBytes":PLAN["aggregateMacNewBytes"],"withinLimit":False}
++allocation={"limitBytes":PLAN["aggregateMacNewBytes"],"withinLimit":False,"transportDeferredUntilOriginalClosure":True}
+ try:
+- allocation["observedAllocatedBytes"]=footprint(final=True);allocation["finalReceiptReserveBytes"]=32768
+- allocation["withinLimit"]=allocation["observedAllocatedBytes"]+allocation["finalReceiptReserveBytes"]<=allocation["limitBytes"]
++ unit=os.statvfs(ev.parent).f_frsize;assert unit>0
++ allocation["observedNativeAllocatedBytes"]=footprint(final=True)
++ allocation["pendingTransportLogicalBytes"]=used()
++ allocation["projectedTransportAllocatedBytes"]=sum(((len(b)+unit-1)//unit)*unit for b in pending_records.values())+unit
++ allocation["finalReceiptReserveBytes"]=((32768+unit-1)//unit)*unit
++ allocation["withinLimit"]=allocation["observedNativeAllocatedBytes"]+allocation["projectedTransportAllocatedBytes"]+allocation["finalReceiptReserveBytes"]<=allocation["limitBytes"]
+ except BaseException as exc:allocation["error"]=type(exc).__name__+": "+str(exc)[:1000]
+ full=allocation["withinLimit"] and mac_closure.get("externalReadNaturalExit")==0 and mac_closure.get("outcome")!="HANDOFF_REQUIRED" and "error" not in mac_closure and mac_closure.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" and len(local)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local) and time.time()<=end
+ physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","mode":MODE,"phaseIdentity":PLAN["phaseIdentity"],"providerIdentity":provider_identity,"allocation":allocation,"remote":mac_closure,"DirectKnownChildObservations":local,"DirectProviderNaturalTerminalRequired":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True,"withinOriginalWholeDeadline":time.time()<=end}
+@@ -260,12 +264,30 @@
+ except BaseException as exc:
+  physical_sha=None;full=False
+  print(json.dumps({"phase":"PHYSICAL_PERSISTENCE_FAILED","error":type(exc).__name__+": "+str(exc)[:2000],"record":physical}),flush=True)
++# All original work and independent observations have ended. Only now may the
++# new transport tree be created, subject to the same combined allocation cap.
++final_allocated=None
+ try:
++ assert all(x.poll() is not None for x in procs),"Unknown original child prevents deferred persistence"
++ assert time.time()<end and not os.path.lexists(ev)
++ unit=os.statvfs(ev.parent).f_frsize;assert unit>0
++ projected=sum(((len(b)+unit-1)//unit)*unit for b in pending_records.values())+unit
++ assert footprint(final=True)+projected<=PLAN["aggregateMacNewBytes"],"Deferred transport would exceed original aggregate Mac NEW"
++ ev.mkdir(mode=0o700);os.chown(ev,501,20)
++ for name,body in pending_records.items():
++  assert time.time()<end
++  v=os.statvfs(ev.parent);rounded=((len(body)+v.f_frsize-1)//v.f_frsize)*v.f_frsize
++  assert footprint()+rounded<=PLAN["aggregateMacNewBytes"],"Original aggregate Mac NEW before deferred write"
++  assert v.f_bavail*v.f_frsize-rounded>=ad["operatingDiskMarginBytes"]+ad["peerAdditionalBudgetBytes"],"Original retained OS/peer floor"
++  with (ev/name).open("xb") as f:f.write(body);f.flush();os.fsync(f.fileno())
++  os.chown(ev/name,501,20);os.chmod(ev/name,0o600)
+  final_allocated=footprint(final=True)
+- if final_allocated>PLAN["aggregateMacNewBytes"]:full=False
+-except BaseException:
+- final_allocated=None;full=False
+-raw_result=json.loads((ev/"RESULT.mac-raw.json").read_bytes()) if (ev/"RESULT.mac-raw.json").is_file() else {}
++ assert final_allocated<=PLAN["aggregateMacNewBytes"] and time.time()<=end
++except BaseException as exc:
++ full=False;physical["outcome"]="HANDOFF_REQUIRED"
++ result["transportPersistenceError"]=type(exc).__name__+": "+str(exc)[:2000]
++ print(json.dumps({"phase":"DEFERRED_TRANSPORT_PERSISTENCE_FAILED","error":result["transportPersistenceError"],"originalMacEvidence":cfg["evidenceRoot"]}),flush=True)
++raw_result=json.loads(pending_records["RESULT.mac-raw.json"]) if "RESULT.mac-raw.json" in pending_records else {}
+ success=full and p is not None and p.returncode==0 and raw_result.get("outcome")=="READ_ONLY_INVENTORY_COMPLETE" and "transportPersistenceError" not in result
+ print(json.dumps({"outcome":"PASS" if success else "FAILED_OR_HANDOFF_REQUIRED","mode":MODE,"physical":physical["outcome"],"physicalSHA256":physical_sha,"evidence":str(ev),"noAutomaticSuccessor":True,"finalAllocatedBytes":final_allocated,"originalAggregateLimitBytes":PLAN["aggregateMacNewBytes"]}),flush=True)
+ sys.exit(0 if success else 1)
