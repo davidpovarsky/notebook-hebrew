@@ -1,0 +1,300 @@
+{
+  "schema": "NotebookMac2ArchiveKernelSourceProof.v1",
+  "sourceOnly": true,
+  "runtimeAuthorized": false,
+  "baseline": {
+    "commit": "0d0c9e62220bfb2f5ac252af79c60686ea07f3b4",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/xcode-cloud-ciproduct-read-02/late-observer-kernel-03",
+    "observerSHA256": "fca0ff69c6c0d9a00b7aa770f1524baa3bf1d2fafd1ccda6bfbec8ea566045f8",
+    "requestSHA256": "35e4f8cd774565822c290aecddd410ad753dd589f5014aa3744aebe9f61db3cb",
+    "binderSHA256": "406b3882918f56cb8c68fccb03dcd3c45c7ffef010c84adf0af954c24a83ef18"
+  },
+  "actualFailure": {
+    "commit": "04a5327a93306b1f9c828856d595920ed12e6bc9",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/direct-archive-01/actual-01",
+    "providerJobID": "job_b3722bad995e",
+    "providerStatus": "failed",
+    "providerExitCode": 1,
+    "archiveDispatched": false,
+    "originalDeadlineUTC": "2026-12-12T22:54:41.721+00:00",
+    "originalSourceFailure": "Missing Tools/Localization/ui-he.json before Archive build Popen",
+    "originalPhysicalFailure": "Original independent ps timed out after 3 seconds; outer final ps timed out after 1 second",
+    "rawEvidence": {
+      "RESULT.mac-raw.json": {
+        "bytes": 1917,
+        "sha256": "db775b8bd9d3075254ec01f3b890dd8fab3bf661004b772b9af4f9e802e0d93d",
+        "gitBlob": "219262db405ce1750b00744162c235435a330c0b"
+      },
+      "TRANSPORT-RESULT.mac-raw.json": {
+        "bytes": 1738,
+        "sha256": "a3b6a61ecd92dd7343590d8fd7d5c974e88182684d4a188a9a80b7056a1266f6",
+        "gitBlob": "9a6a2992a974a9e17d49740de37c6e1e93d9f640"
+      },
+      "PHYSICAL-CLOSURE.provider.mac-raw.json": {
+        "bytes": 982,
+        "sha256": "33977c72318b5fe3af051c4584ba9f059aa88dd615c7886d48477d81491045cf",
+        "gitBlob": "4f165685df589b91d5425891d487ed96dd15c8f3"
+      },
+      "PROVIDER-TERMINAL.raw.json": {
+        "bytes": 1693,
+        "sha256": "316a51f36b5ce94d8ce70c4a28e2caa6844a653ca7ba25d176f6b783d5334697",
+        "gitBlob": "d9abc595b2f4bc09bf81553a6fc23a0dcf177b36"
+      },
+      "PROVIDER-ENTRY.json": {
+        "bytes": 349,
+        "sha256": "a7c7cd609af20082b33cec09a4cf28cd20346b1e12267bd2793cb38a3571c9dc",
+        "gitBlob": "eff46fcd1f95dd4a66e29ad20d45a78e7f92e04c"
+      },
+      "ARCHIVE-LAUNCHER-PROCESS.json": {
+        "bytes": 195,
+        "sha256": "4689ea358fa273b8fcc3f00ac48a9c559ab05ec85a68a71f57279a791ebb3177",
+        "gitBlob": "7e81a0980acd8e41743167ecb7ad420dd57603e6"
+      },
+      "PHYSICAL-PROCESS.mac-raw.json": {
+        "bytes": 176,
+        "sha256": "3399105f0c84978255b45f9912f0014c06905951ce50b60064a732826d3084bb",
+        "gitBlob": "c55555301ea22c8a0dd7e01d47b1e67e4615ef48"
+      }
+    },
+    "resourceReturnQualified": false
+  },
+  "hostBinding": {
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "provider": {
+      "host_id": "host_a7a5c99a2800101b",
+      "link_id": "link_6b11909bc164819188351f827bd80d81",
+      "background": true,
+      "timeout": 60
+    },
+    "provenance": "Actual 625e direct supervisor PLAN; Mac2 host/root assertion preserved"
+  },
+  "originalIdentity": {
+    "sourceCommit": "b370c463eb3e424cd36b9b6272073e73033f49ea",
+    "sourcePath": "Documentation/QA/Outbox-Recovery-Refresh-Native-20261211-3ffe18bd/completed-output-inventory-01/archive-closed-intermediates-01/original/run_workspace14.py",
+    "fullSourceSHA256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+    "retainedDefinitions": [
+      "ProcBSDInfo",
+      "process_identity"
+    ],
+    "importMac1FilesystemPath": false,
+    "embeddedFrom": {
+      "commit": "04a5327a93306b1f9c828856d595920ed12e6bc9",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/direct-archive-01/actual-01/DIRECT-SUPERVISOR.dispatched.py",
+      "sha256": "4bf097d9ce72c212e45abdda7a8e16641e291e6a7a1e2451315cc06eb1a43470",
+      "bytes": 65452
+    },
+    "definitionBytes": 1415,
+    "definitionSHA256": "2a9071f4022f84cb97498222c9afe6bc7bc80c8750b8f67c9db97295792a4d6c",
+    "byteExactDefinitions": true,
+    "reason": "Avoid the original observer's Mac1-only filesystem import; the same identity definitions were already embedded in the reviewed Mac2 controller. No host module import, staging or validation probe is introduced."
+  },
+  "comparisons": {
+    "OBSERVE.template.py": {
+      "originalSHA256": "fca0ff69c6c0d9a00b7aa770f1524baa3bf1d2fafd1ccda6bfbec8ea566045f8",
+      "candidateSHA256": "b67f457ce0857ed22e9b4868e356de42bb098d0f53c10366dadbb37a9122a23c",
+      "forwardSHA256": "f132fe717fe64308b7e821d0f1dc8a124db3b9a2fb54e5488ee2ea3ff39b906f",
+      "inverseSHA256": "c45a82e2d2b4f7e5f58edce84d8dd7b4dfe64a03a837427a3b52bd7ea263bfcf",
+      "byteExactBothDirections": true
+    },
+    "REQUEST.prepared.json": {
+      "originalSHA256": "35e4f8cd774565822c290aecddd410ad753dd589f5014aa3744aebe9f61db3cb",
+      "candidateSHA256": "1ab8e783acb0f391be166534fe7d5650d4719b835ebb21528f358bfb6bb2e420",
+      "forwardSHA256": "4722bac201521c2711e8786f3a9057ef250bcdcb41cfc24a3623a4cbfd51c879",
+      "inverseSHA256": "5ae9bd2dc67f053e5cc943473771eb496f02526c155d8cbad0b6eb547e3bd9e7",
+      "byteExactBothDirections": true
+    },
+    "DISPATCH.js": {
+      "originalSHA256": "406b3882918f56cb8c68fccb03dcd3c45c7ffef010c84adf0af954c24a83ef18",
+      "candidateSHA256": "934f04c57d7729565b716c1c7e25f4bf9e677b48d3260d6bb3ea51508c703b56",
+      "forwardSHA256": "1e6adc3cccc027f912c18e04b31381fa0b64e6a4a739b791af6cf8c9f3e5f567",
+      "inverseSHA256": "56ccc38b97cd3ac0667c2bea0a0b3017aa9992fdbbcaa5b48e100b3d6f00a090",
+      "byteExactBothDirections": true
+    }
+  },
+  "unchangedHelpers": {
+    "emit": {
+      "sha256": "373c5a26cffe88962cd02498a831547e8444824efa5a70e069977b8d4ff26f44",
+      "bytes": 252,
+      "byteExact": true
+    },
+    "left": {
+      "sha256": "b1e4073a61d0c296d12b422af348ebfc0225821ed18fc4ea0bf109462bb55680",
+      "bytes": 247,
+      "byteExact": true
+    },
+    "BSDInfo": {
+      "sha256": "82c4b79bd05979e359bcc2331270d7e892e009118e8775d4bde5f8a2fe437e72",
+      "bytes": 384,
+      "byteExact": true
+    },
+    "pid_row": {
+      "sha256": "015fedef570de760dcb3ecc907695a660f111b1e44e1b547bf8abd2ebb38ec00",
+      "bytes": 1372,
+      "byteExact": true
+    },
+    "group_row": {
+      "sha256": "c5b771e12649a26e92aa99621b58ae4e05f520a407d4fe3bdf81be012416a153",
+      "bytes": 1005,
+      "byteExact": true
+    },
+    "originalFourBinderHelpers": {
+      "sha256": "e6e93b69ea3461d6f0847ba422cd722fdf88859e6548205ecb7d7ce0c1b82416",
+      "bytes": 2767,
+      "byteExact": true
+    },
+    "embeddedOriginalIdentity": {
+      "sha256": "2a9071f4022f84cb97498222c9afe6bc7bc80c8750b8f67c9db97295792a4d6c",
+      "bytes": 1415,
+      "byteExact": true
+    }
+  },
+  "scopeChecks": {
+    "scopePIDs": true,
+    "scopeGroups": true,
+    "births": true,
+    "unknownBirths": true,
+    "unrecordedProbesRemainUnknown": true,
+    "mac2IdentityHost": true,
+    "noMac1Path": true,
+    "noFilesystemModuleImport": true,
+    "preparedRefuses": true,
+    "allFixedFieldsPreservedAtBinding": true
+  },
+  "scope": {
+    "PIDs": [
+      89931,
+      89936,
+      89975,
+      90007,
+      90018,
+      90271
+    ],
+    "PGIDs": [
+      89936,
+      89975,
+      90007,
+      90271
+    ],
+    "knownBirths": {
+      "89936": [
+        1797112904,
+        451857
+      ],
+      "89975": [
+        1797112912,
+        8319
+      ],
+      "90271": [
+        1797112945,
+        675778
+      ]
+    },
+    "unknownBirths": [
+      89931,
+      90007,
+      90018
+    ],
+    "unrecordedProbePIDs": null,
+    "resourceDisposition": "Root retains disposition; this observer does not qualify source integrity, managed lease/locks, escaped/other groups or release budgets."
+  },
+  "staticBinding": {
+    "files": {
+      "OBSERVE.template.py": {
+        "bytes": 11032,
+        "sha256": "b67f457ce0857ed22e9b4868e356de42bb098d0f53c10366dadbb37a9122a23c"
+      },
+      "REQUEST.prepared.json": {
+        "bytes": 4113,
+        "sha256": "1ab8e783acb0f391be166534fe7d5650d4719b835ebb21528f358bfb6bb2e420"
+      },
+      "DISPATCH.js": {
+        "bytes": 5418,
+        "sha256": "934f04c57d7729565b716c1c7e25f4bf9e677b48d3260d6bb3ea51508c703b56"
+      }
+    },
+    "expiredSerialization": {
+      "sourceBytes": 14833,
+      "bootstrapBytes": 20042,
+      "shellBytes": 20104,
+      "executionSHA256": "2442eec9ec84a3b8af4dacf615dbef6eb77c9aec2d37c973604cab25e911d10f",
+      "provider": {
+        "host_id": "host_a7a5c99a2800101b",
+        "link_id": "link_6b11909bc164819188351f827bd80d81",
+        "background": true,
+        "timeout": 60
+      },
+      "expired": true,
+      "executed": false
+    },
+    "preparedAdmissionRefuses": true,
+    "originalArgumentCaps": 131072,
+    "noPythonOrNativeExecution": true
+  },
+  "primarySources": [
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "libsyscall/wrappers/libproc/libproc.h",
+      "sha256": "37c7629819a18c5ef10d19a9bea00eb7e0bd31e0b127ecd2ae108c74f47c39e2",
+      "bytes": 7580
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "libsyscall/wrappers/libproc/libproc.c",
+      "sha256": "5c8a771427e04c5e1d55c4cdf5a077f3b52c5be4a091683b970084bfdda76df2",
+      "bytes": 28996
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/proc_info.c",
+      "sha256": "557092f14fbad3341100f59e0391d2e812c54b79a7404c89b2af97471ad67082",
+      "bytes": 105375
+    },
+    {
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/sys/proc_info.h",
+      "sha256": "f898ba1f6acecf128f6bb960bf07c7029fdd936620e03b6206419834cf2941fa",
+      "bytes": 31682
+    }
+  ],
+  "primarySourceCustody": "Unchanged pins and documented kernel semantics carried from accepted 0d0c source proof; no new source/API method is introduced.",
+  "kernelContract": {
+    "pid": "proc_pidinfo(pid, PROC_PIDTBSDINFO=3, arg=1, 136-byte proc_bsdinfo); arg=1 includes zombies; absent only when original identity is None and return=0 with errno ESRCH",
+    "group": "proc_listpids(PROC_PGRP_ONLY=2, exact recorded pgid, positive 1024-byte buffer); kernel includes allproc and zombproc; empty only return=0 and errno=0",
+    "invalid": "Unavailable symbol, ABI/self mismatch, error, saturation, malformed data, race or deadline miss refuses",
+    "positiveMembership": "Any current numeric PID or group member blocks return, even a reused PID with a different birth",
+    "noNullBufferQuery": true,
+    "groupBufferDoesNotScaleWithHost": true
+  },
+  "bounds": {
+    "transportSeconds": 60,
+    "observationSecondsAtMost": 20,
+    "observationDeadlineSetOnce": true,
+    "eachQueryElapsedAllowanceSeconds": 4,
+    "sampleGapSeconds": 5,
+    "RAMBytes": 268435456,
+    "NEWMaximumBytes": 16777216,
+    "plannedFilesystemWrites": 0,
+    "spawnedChildren": 0,
+    "stdoutMaximumBytes": 32768
+  },
+  "validation": {
+    "PythonSyntaxExecution": "NOT_RUN",
+    "DarwinABIExecution": "NOT_RUN",
+    "kernelQueries": "NOT_RUN",
+    "hostOrFilesystemOperations": 0,
+    "staticOnly": true
+  },
+  "limits": [
+    "Only a new recorded-scope return can qualify; original Archive source failure, old physical failures, consumed grant and no-build result remain unchanged.",
+    "Three births and unrecorded probe PIDs remain unknown. Exact recorded numeric PIDs and groups are queried conservatively; any current or reused PID/group member blocks qualification.",
+    "Apple publishes these libproc interfaces as private and subject to change. Target availability and ABI support are not claimed before actual execution.",
+    "The unchanged four-second elapsed check cannot interrupt a blocked kernel call. A delayed or missing return remains HANDOFF within the fixed 60-second transport contract.",
+    "The observation deadline is set once to min(confirmed entry + 20 seconds, original transport end), with no reset; samples are separated by at least five seconds.",
+    "No source, managed lease/lock, namespace, global-idle or escaped/other-group-descendant closure is established. budgetsReleased remains false.",
+    "A genuine successful natural and untruncated provider terminal remains separately required before accepting the new observations. Prepared authority and actual timestamps remain unset."
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "NotebookMac2ArchiveKernelObservationProfile.v1",
+  "phase": "archive625e-known-scope-kernel-01",
+  "authorized": false,
+  "rootAuthority": null,
+  "createdAtUTC": null,
+  "absoluteDeadlineUTC": null,
+  "wholeSeconds": 60,
+  "observationSeconds": 20,
+  "observationDeadlineUTC": null,
+  "observationDeadlineSetOnceAtConfirmedEntry": true,
+  "probeTimeoutSeconds": 4,
+  "sampleIntervalSeconds": 5,
+  "ownRAMBytes": 268435456,
+  "ownNEWBytes": 16777216,
+  "MacFilesystemWrites": false,
+  "GCPFilesystemWrites": false,
+  "signalsAllowed": false,
+  "GETCalls": 0,
+  "NotesCalls": 0,
+  "UICalls": 0,
+  "ArchiveCalls": 0,
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "originalDeadlineUTC": "2026-12-12T22:54:41.721+00:00",
+  "providerJobID": "job_b3722bad995e",
+  "providerStatus": "failed",
+  "providerExitCode": 1,
+  "providerFinishedAt": "2026-12-12T22:02:31.430462+00:00",
+  "sourceCommit": "625e0c14d40aff2569183f65cdf2adbaa3cf6c08",
+  "executionSHA256": "4bf097d9ce72c212e45abdda7a8e16641e291e6a7a1e2451315cc06eb1a43470",
+  "providerReceiptSHA256": "316a51f36b5ce94d8ce70c4a28e2caa6844a653ca7ba25d176f6b783d5334697",
+  "actualCustodyCommit": "04a5327a93306b1f9c828856d595920ed12e6bc9",
+  "actualDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/direct-archive-01/actual-01",
+  "rawEvidence": {
+    "RESULT.mac-raw.json": {
+      "bytes": 1917,
+      "sha256": "db775b8bd9d3075254ec01f3b890dd8fab3bf661004b772b9af4f9e802e0d93d",
+      "gitBlob": "219262db405ce1750b00744162c235435a330c0b"
+    },
+    "TRANSPORT-RESULT.mac-raw.json": {
+      "bytes": 1738,
+      "sha256": "a3b6a61ecd92dd7343590d8fd7d5c974e88182684d4a188a9a80b7056a1266f6",
+      "gitBlob": "9a6a2992a974a9e17d49740de37c6e1e93d9f640"
+    },
+    "PHYSICAL-CLOSURE.provider.mac-raw.json": {
+      "bytes": 982,
+      "sha256": "33977c72318b5fe3af051c4584ba9f059aa88dd615c7886d48477d81491045cf",
+      "gitBlob": "4f165685df589b91d5425891d487ed96dd15c8f3"
+    },
+    "PROVIDER-TERMINAL.raw.json": {
+      "bytes": 1693,
+      "sha256": "316a51f36b5ce94d8ce70c4a28e2caa6844a653ca7ba25d176f6b783d5334697",
+      "gitBlob": "d9abc595b2f4bc09bf81553a6fc23a0dcf177b36"
+    },
+    "PROVIDER-ENTRY.json": {
+      "bytes": 349,
+      "sha256": "a7c7cd609af20082b33cec09a4cf28cd20346b1e12267bd2793cb38a3571c9dc",
+      "gitBlob": "eff46fcd1f95dd4a66e29ad20d45a78e7f92e04c"
+    },
+    "ARCHIVE-LAUNCHER-PROCESS.json": {
+      "bytes": 195,
+      "sha256": "4689ea358fa273b8fcc3f00ac48a9c559ab05ec85a68a71f57279a791ebb3177",
+      "gitBlob": "7e81a0980acd8e41743167ecb7ad420dd57603e6"
+    },
+    "PHYSICAL-PROCESS.mac-raw.json": {
+      "bytes": 176,
+      "sha256": "3399105f0c84978255b45f9912f0014c06905951ce50b60064a732826d3084bb",
+      "gitBlob": "c55555301ea22c8a0dd7e01d47b1e67e4615ef48"
+    }
+  },
+  "recordedPID": 89936,
+  "recordedPGID": 89936,
+  "birth": [
+    1797112904,
+    451857
+  ],
+  "recordedParentPID": 89931,
+  "recordedPIDs": [
+    89931,
+    89936,
+    89975,
+    90007,
+    90018,
+    90271
+  ],
+  "recordedPGIDs": [
+    89936,
+    89975,
+    90007,
+    90271
+  ],
+  "recordedOtherBirths": {
+    "89975": [
+      1797112912,
+      8319
+    ],
+    "90271": [
+      1797112945,
+      675778
+    ]
+  },
+  "unrecordedBirthsRemainUnknown": [
+    89931,
+    90007,
+    90018
+  ],
+  "unrecordedProbePIDs": null,
+  "unrecordedProbePIDsDisposition": "UNKNOWN_NOT_RECONSTRUCTED",
+  "acceptanceScope": "New observations of exactly six recorded numeric PIDs and four recorded process groups. No original FULL, source/lease/lock acceptance, global/escaped-descendant closure or automatic resource release.",
+  "observationMethod": "LIBPROC_EXACT_PIDS_AND_PGRPS",
+  "procPIDInfoFlavor": 3,
+  "procPIDInfoArgument": 1,
+  "procListPIDsType": 2,
+  "groupBufferBytes": 1024,
+  "maximumOutputBytes": 32768,
+  "maximumNewChildren": 0,
+  "originalArchiveDispatched": false,
+  "originalPhysicalOutcome": "HANDOFF_REQUIRED",
+  "originalSourceFailurePreserved": true,
+  "managedLeaseAndLocksRead": false,
+  "originalBudgetsReleased": false,
+  "expectedButUnobservedPGIDs": {}
+}

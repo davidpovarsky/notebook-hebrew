@@ -1,0 +1,29 @@
+--- a/DISPATCH.js
++++ b/DISPATCH.js
+@@ -22,8 +22,8 @@
+  if(x!==null&&typeof x==="object")return Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]));
+  return x;
+ }
+-function bindMac2ArchiveKnownScopeObserver(files,request) {
+- const fixed={"OBSERVE.template.py":"b67f457ce0857ed22e9b4868e356de42bb098d0f53c10366dadbb37a9122a23c","REQUEST.prepared.json":"1ab8e783acb0f391be166534fe7d5650d4719b835ebb21528f358bfb6bb2e420"};
++function bindLateASC02Observer(files,request) {
++ const fixed={"OBSERVE.template.py":"fca0ff69c6c0d9a00b7aa770f1524baa3bf1d2fafd1ccda6bfbec8ea566045f8","REQUEST.prepared.json":"35e4f8cd774565822c290aecddd410ad753dd589f5014aa3744aebe9f61db3cb"};
+  for(const [n,h] of Object.entries(fixed))if(typeof files[n]!=="string"||hash256(files[n])!==h)throw Error("Exact reviewed file required "+n);
+  const baseline=JSON.parse(files["REQUEST.prepared.json"]),actual=JSON.parse(JSON.stringify(request));
+  if(baseline.authorized!==false||actual.authorized!==true||typeof actual.rootAuthority!=="string"||!actual.rootAuthority.trim())throw Error("Fresh separate Root observation authority required");
+@@ -32,12 +32,12 @@
+  for(const k of Object.keys(baseline))if(!allowed.includes(k)&&JSON.stringify(canonical(actual[k]))!==JSON.stringify(canonical(baseline[k])))throw Error("Fixed observed-scope profile changed "+k);
+  for(const k of ["createdAtUTC","absoluteDeadlineUTC"])if(typeof actual[k]!=="string"||!actual[k].endsWith("+00:00")||!Number.isFinite(Date.parse(actual[k])))throw Error("Explicit UTC required");
+  if(Date.parse(actual.absoluteDeadlineUTC)-Date.parse(actual.createdAtUTC)!==60000)throw Error("Fixed60-second whole transport");
+- let source=files["OBSERVE.template.py"],needle="REQUEST=ROOT_FILL_MAC2_ARCHIVE_SCOPE_REQUEST";
++ let source=files["OBSERVE.template.py"],needle="REQUEST=ROOT_FILL_ASCLATE_REQUEST";
+  if(source.split("\n").filter(l=>l===needle).length!==1)throw Error("Unique request slot");
+  source=source.replace("\n"+needle+"\n","\nREQUEST=json.loads("+JSON.stringify(JSON.stringify(actual))+")\n");
+  const digest=hash256(source),encoded=utf8Base64(source),bytes=utf8Bytes(source).length;
+- const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook Mac2 Archive recorded-scope observer>','exec'),{'__name__':'__main__'})\n";
++ const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook ASC02 late known-scope observer>','exec'),{'__name__':'__main__'})\n";
+  const command="sudo -n /usr/bin/python3 -c '"+bootstrap.replaceAll("'","'\"'\"'")+"'";
+  if(bytes>=131072||utf8Bytes(bootstrap).length>=131072||utf8Bytes(command).length>=131072)throw Error("Original complete argument cap");
+- return {command,executionSource:source,executionSHA256:digest,executionBytes:bytes,bootstrap,request:actual,provider:{host_id:"host_a7a5c99a2800101b",link_id:"link_6b11909bc164819188351f827bd80d81",background:true,timeout:60},MacFilesystemWrites:false,GCPFilesystemWrites:false,automaticRetry:false,automaticSuccessor:false};
++ return {command,executionSource:source,executionSHA256:digest,executionBytes:bytes,bootstrap,request:actual,provider:{host_id:"host_4b47bdb65d00e49d",link_id:"link_6b05f2866b80819186b74f8c85154eac",background:true,timeout:60},MacFilesystemWrites:false,GCPFilesystemWrites:false,automaticRetry:false,automaticSuccessor:false};
+ }
