@@ -15,7 +15,7 @@
  ROOT='/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd'
  def bounded():
   if time.monotonic()>=STOP:raise TimeoutError('Bounded exact-file retirement deadline')
-@@ -65,75 +65,20 @@
+@@ -65,78 +65,20 @@
    except (FileNotFoundError,ProcessLookupError):gone+=1
    except Exception as ex:errors.append({'pid':int(pd.name),'kind':'process','error':type(ex).__name__+': '+str(ex)[:120]})
   return {'atUTC':now(),'counts':counts,'goneDuringScan':gone,'matches':matches,'errors':errors,'complete':not errors,'seconds':time.monotonic()-cs}
@@ -60,9 +60,12 @@
 - assert c['outcome']=='FULL_RECORDED_CHILD_RETURN_PENDING_PROVIDER' and c['workerNaturalExit']==0 and c['independentPhysicalNaturalExit']==0
 - assert c['macPhysicalSHA256']==proofs['macPhysical']['sha256'] and c['withinOriginalWholeDeadline'] is True and c['error'] is None and c['providerNaturalTerminalRequired'] is True
 - assert len(c['independentAndWorkerObservations'])==2 and all(x['remainingOwnedRows']==[] for x in c['independentAndWorkerObservations'])
-- assert v['ok'] is True and v['returncode']==0,'Original archive provider did not return naturally0'
+- assert v['ok'] is True and isinstance(v['job'],dict),'Missing original direct-provider job envelope'
+- job=v['job']
+- assert job['status']=='succeeded' and job['exit_code']==0 and job['error'] is None and job['output_truncated'] is False,'Original archive provider did not return naturally0 with complete output'
+- assert all(isinstance(job[k],str) and job[k] for k in ('id','started_at','finished_at')),'Incomplete original provider terminal identity'
 - terminal=[]
-- for line in v['output'].splitlines():
+- for line in job['output'].splitlines():
 -  try:z=json.loads(line)
 -  except json.JSONDecodeError:continue
 -  if isinstance(z,dict) and z.get('phase')=='DIRECT_PROVIDER_TERMINAL':terminal.append(z)
@@ -95,7 +98,7 @@
    try:
     fd,name=parentfd(row['path']);rec['freshBefore']=fresh(row,fd,name);rec['outcome']='QUALIFIED_BEFORE_HANDLES';qualified.append((row,rec))
    except Exception as ex:rec['reason']=type(ex).__name__+': '+str(ex)[:1000]
-@@ -162,11 +107,11 @@
+@@ -165,11 +107,11 @@
     if fd is not None:os.close(fd)
   result['postDeletionSamples']=[census(rows)];time.sleep(.5);result['postDeletionSamples'].append(census(rows))
   removed=[r for r in result['files'] if r.get('unlinkReturned')];result['removedCount']=len(removed);result['refusedCount']=sum(not r.get('unlinkReturned',False) for r in result['files']);result['removedAllocatedMetadataBytes']=sum(r['freshImmediatelyBefore']['allocatedBytes'] for r in removed)

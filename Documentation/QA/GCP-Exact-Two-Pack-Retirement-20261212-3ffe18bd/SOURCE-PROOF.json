@@ -23,19 +23,19 @@
   },
   "source": {
     "path": "RETIRE-EXACT2.prepared.py",
-    "bytes": 21891,
-    "sha256": "132077e62930a27dc9d8b03b0c9ab0835b415d42f74186a2b1b8300418d8f9fa"
+    "bytes": 22243,
+    "sha256": "4f0de13b7347b9b1ee5c127061dcbb77df8d08d38e43c63a1928c82edeb2f45d"
   },
   "forward": {
     "path": "EXACT-TWO-PACKS.diff",
-    "bytes": 37437,
-    "sha256": "97d0a7a42eb098054a6b1cf8a3734c798774d7931a6703236a7f102400ab8f22",
+    "bytes": 37792,
+    "sha256": "788d2eb117ab449b096410215e977aeadc18937ebd72f3cf718decda5d9dfa83",
     "appliesExactly": true
   },
   "inverse": {
     "path": "EXACT-TWO-PACKS.inverse.diff",
-    "bytes": 37437,
-    "sha256": "b3f51e302361b00589818a25c9ff409e1c596eae6f64dfd0f85c7d480e5bca95",
+    "bytes": 37792,
+    "sha256": "905ca05636c73364db6b0a11166decd6eac905f6de7794e644a274a031ec88df",
     "recoversOriginalExactly": true
   },
   "helpers": {
@@ -84,7 +84,8 @@
   "changes": [
     "Exact eight-file selection becomes only two fixed full-path/SHA/length tuples, owner and outcome labels updated.",
     "One new archive_check consumes Root-authorized complete original receipt bytes/readback identities and verifies both original containers, encrypted PUT/fresh GET, source preservation, independent physical, aggregate and genuine provider linkage.",
-    "The prepared plan and all actual authorization/custody slots are deliberately unbound and refuse before target qualification."
+    "The prepared plan and all actual authorization/custody slots are deliberately unbound and refuse before target qualification.",
+    "Focused consumer correction: direct provider data are nested in job; the unrelated synchronous observer/GCP envelope is not accepted."
   ],
   "validation": {
     "kind": "In-memory text/JSON/hash checks only",
@@ -99,5 +100,62 @@
     "deletedFiles": 0,
     "currentEligibility": false,
     "measuredReclaimBytes": null
+  },
+  "consumerSchemaReview": {
+    "status": "SOURCE_AND_RETAINED_PROVIDER_ENVELOPE_REVIEW_ONLY",
+    "producerSourceCommit": "33f034bb633de542fd8501464c1692bb6718dde2",
+    "producerDirectory": "Documentation/QA/GCP-Cold-Packs-Offload-20261212-3ffe18bd",
+    "workerSHA256": "ebfcbd9f5b7579aea569f3e56e7e0ca26b9e26aac5f7ae38c69b101f3902501e",
+    "physicalSHA256": "719955860ec868b01e7a4024caf830101ada370e195b65cb16d55dbc00fb5b31",
+    "supervisorSHA256": "c91c84f57f4f51e3f8b36befcd03da6540783383a5aa1c878acfb818f9ae8d2a",
+    "matchingConsumerFields": [
+      "worker status/source preservation/archiveObjects/sourceAfter/withinOriginalWork",
+      "per-object source/put/get/restored identities, SHA/length/status/local_deleted and freshDistinctRestoreVerified",
+      "physical outcome/payloadAcceptance/workerResultSHA256/sourceObservations/restores/phaseIntents/two observations/operationLockFree/deadline",
+      "aggregate outcome/worker and independent natural exits/macPhysicalSHA256/two observations/error/deadline",
+      "DIRECT_PROVIDER_TERMINAL physical object and physicalSHA256"
+    ],
+    "originalFailureProvider": {
+      "commit": "07d3e91f4b2ee2a88b5af4bc50025f35442fa53a",
+      "path": "Documentation/QA/GCP-Cold-Packs-Offload-20261212-3ffe18bd/actual-01/PROVIDER-TERMINAL.json",
+      "sha256": "b17adfe9d8dca8fdb84a29db1aa0cc9b5dba0a4eec0d10f567a4e314cf727845",
+      "format": "ok plus nested job{id,status,exit_code,started_at,finished_at,error,output_truncated,output}",
+      "observedStatus": "failed",
+      "observedExitCode": 1,
+      "archiveCredit": false
+    },
+    "actualSuccessProviderFormat": {
+      "commit": "4e839062955cca46e636f3373a0e8f812e2e297a",
+      "path": "Documentation/QA/GCP-Cold-Packs-Offload-20261212-3ffe18bd/actual-02/PROVIDER-TERMINAL.json",
+      "sha256": "3560b4b965cb4aec658c2c9bb4ecfeb176942a4d8be9a882827720f164101239",
+      "bytes": 2676,
+      "exactAPIReadback": true,
+      "jobID": "job_ad395d4d8a37",
+      "status": "succeeded",
+      "exit_code": 0,
+      "error": null,
+      "output_truncated": false,
+      "finished_at": "2026-12-12T13:32:56.555427+00:00",
+      "uniqueEmbeddedTerminalStatus": "PASS",
+      "aggregatePhysicalSHA256": "6cd37287e46e715f910b59338affe8d6f0afa5b7ae7fc90f0eaf6e2dfef417b8",
+      "scope": "Provider envelope compatibility only; no archive proof slots or deletion authority bound."
+    },
+    "defect": "The previous consumer assumed the different synchronous GCP script_run returncode/output envelope.",
+    "correction": "Consume the original direct notifications_get job envelope; require the actually observed succeeded status, zero exit, complete terminal identity/timestamps, no error/truncation, and the same complete linked aggregate terminal.",
+    "currentReviewedAttempt02SourceCommit": "2ab9776295f81d24c0292c35de670ba855574323",
+    "currentAttempt02SchemaChange": "Root/owner reports only ps cap/diagnostics and fresh namespace/authority; original payload/result schemas retained.",
+    "futureExecutedProducerFullHashBinding": null,
+    "noExecutablePinToOldProducerCommit": true
+  },
+  "providerCorrection": {
+    "parentCommit": "adbbebb2d0bc5e2a73c7d1499e5191dc31d0a62b",
+    "previousSourceSHA256": "132077e62930a27dc9d8b03b0c9ab0835b415d42f74186a2b1b8300418d8f9fa",
+    "forwardPath": "DIRECT-PROVIDER-ENVELOPE.diff",
+    "forwardSHA256": "af91d02d7773e93e337b842702a314b8751408b65f48dd7fa4a17301d6364512",
+    "inversePath": "DIRECT-PROVIDER-ENVELOPE.inverse.diff",
+    "inverseSHA256": "17052d2eb9327b1ce86cb1f5bc26d9c17dadc0726032b48e6bf6e52982056649",
+    "exactForwardInverse": true,
+    "planUnchanged": true,
+    "authorityAndProofsRemainNull": true
   }
 }

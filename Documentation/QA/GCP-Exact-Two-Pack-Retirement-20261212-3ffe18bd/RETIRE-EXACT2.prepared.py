@@ -106,9 +106,12 @@ def archive_check(plan,rows):
  assert c['outcome']=='FULL_RECORDED_CHILD_RETURN_PENDING_PROVIDER' and c['workerNaturalExit']==0 and c['independentPhysicalNaturalExit']==0
  assert c['macPhysicalSHA256']==proofs['macPhysical']['sha256'] and c['withinOriginalWholeDeadline'] is True and c['error'] is None and c['providerNaturalTerminalRequired'] is True
  assert len(c['independentAndWorkerObservations'])==2 and all(x['remainingOwnedRows']==[] for x in c['independentAndWorkerObservations'])
- assert v['ok'] is True and v['returncode']==0,'Original archive provider did not return naturally0'
+ assert v['ok'] is True and isinstance(v['job'],dict),'Missing original direct-provider job envelope'
+ job=v['job']
+ assert job['status']=='succeeded' and job['exit_code']==0 and job['error'] is None and job['output_truncated'] is False,'Original archive provider did not return naturally0 with complete output'
+ assert all(isinstance(job[k],str) and job[k] for k in ('id','started_at','finished_at')),'Incomplete original provider terminal identity'
  terminal=[]
- for line in v['output'].splitlines():
+ for line in job['output'].splitlines():
   try:z=json.loads(line)
   except json.JSONDecodeError:continue
   if isinstance(z,dict) and z.get('phase')=='DIRECT_PROVIDER_TERMINAL':terminal.append(z)
