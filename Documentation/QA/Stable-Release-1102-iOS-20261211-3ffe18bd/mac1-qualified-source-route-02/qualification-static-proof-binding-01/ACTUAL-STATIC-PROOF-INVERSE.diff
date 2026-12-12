@@ -1,0 +1,117 @@
+--- PLAN.callbacks.prepared.json
++++ f700/PLAN.callbacks.prepared.json
+@@ -96,7 +96,7 @@
+   "cache": {
+     "appProductsAreNotCallbackTestProducts": true,
+     "compiledCacheHitClaimed": false,
+-    "compiledCacheQualification": "Only actual1102 callback-bft-mac1-02 compiler exit0 is reused with b0f5/ea272/07b4/0a2a and fresh static read3873/FULLb0d3. Original v9 must still run all acceptance checks. No recompilation or historical static-proof reuse.",
++    "compiledCacheQualification": "Only new1102 compilation from callback-bft-01 after actual exit0, exact failure-specific artifact receipt, log/source/pins/cache and external physical closure; all actual receipt hashes are unbound here.",
+     "copyPolicy": "Copy only four exact immutable owned checkouts and their four self-contained source repositories to new managed source paths. Reuse the existing exact-four-pin shared package repositories after receipt, ownership, finished-lease/lock, pinned-tree and before/after readback qualification; never overwrite or reclone them. Preserve all existing products/manifests/refs.",
+     "currentManagedPlanObserved": false,
+     "dependencyFile": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
+@@ -346,11 +346,11 @@
+   "state": "PREPARED_BOUND_TO_EXISTING_MAC1_INPUTS_NOT_ADMITTED_NOT_RUN",
+   "staticNotebookKitDependency": {
+     "descriptorValue": "__TESTROOT__/Debug-iphonesimulator/NotebookKit",
+-    "proofPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/STATIC-LINK-READONLY.json",
+-    "proofSHA256": "38734df36aa99923828eb241c052a6721e19cadb5a4b405bd9cb3e1cecaa534b",
++    "proofPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02/STATIC-LINK-READONLY.json",
++    "proofSHA256": null,
+     "scope": "Only an actual new1102 non-UI NotebookKitTests target with newly proved direct NotebookKit.o linkage may qualify. Old600606/2f90 evidence is not an admission. The shipping dynamic declaration and original xctestrun bytes remain unchanged.",
+     "shippingPackageLibraryType": "dynamic unchanged",
+-    "xctestrunSHA256": "7d7c6ca5ab3cc2f828cff2073d74de05dcbfee5b4d5706b22ac93961c21c2b07"
++    "xctestrunSHA256": null
+   },
+   "testPlatformAdaptation": {
+     "candidateSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+--- PLAN.callback-native.execution.json
++++ f700/PLAN.callback-native.execution.json
+@@ -1,7 +1,7 @@
+ {
+   "closureReserveSeconds": 60,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "9952534c942ad4466e23d81d87d8e2d089300b10a9cb06c9519ccddd68d93f39",
++  "controllerSHA256": "f052e0cf372c2e1aaa33cd5afc5379a151feb4012b90789ad337663e328a7b66",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02",
+   "newDiskEstimateBytes": 2147483648,
+@@ -10,7 +10,7 @@
+   "ownRAMForecastBytes": 3221225472,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-native",
+-  "preparedPlanSHA256": "bf7b9911bd33aae563add6565ccfabb7b1b45d0f039080e7c52868326b5f0360",
++  "preparedPlanSHA256": "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238",
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_BOUND_TO_EXISTING_MAC1_INPUTS_NOT_ADMITTED_NOT_RUN",
+--- ADMISSION.callback-native.example.json
++++ f700/ADMISSION.callback-native.example.json
+@@ -15,8 +15,8 @@
+   "peerAdditionalBudgetBytes": 3758096384,
+   "peerAdditionalRAMBytes": 2147483648,
+   "phase": "callback-native",
+-  "planSHA256": "07bd75e0f7040e7c820e0f0cfcd48f621b99d3a96d70154f211414e040625033",
+-  "preparedPlanSHA256": "bf7b9911bd33aae563add6565ccfabb7b1b45d0f039080e7c52868326b5f0360",
++  "planSHA256": "3172f2e836a2168a50cfd4c430044e49a2c69a0244e0989d872bcf15f3583af2",
++  "preparedPlanSHA256": "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootNativeGranted": false,
+--- PLAN.callback-bft.execution.json
++++ f700/PLAN.callback-bft.execution.json
+@@ -1,7 +1,7 @@
+ {
+   "closureReserveSeconds": 45,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "9952534c942ad4466e23d81d87d8e2d089300b10a9cb06c9519ccddd68d93f39",
++  "controllerSHA256": "f052e0cf372c2e1aaa33cd5afc5379a151feb4012b90789ad337663e328a7b66",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02",
+   "newDiskEstimateBytes": 1073741824,
+@@ -10,7 +10,7 @@
+   "ownRAMForecastBytes": 536870912,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-bft",
+-  "preparedPlanSHA256": "bf7b9911bd33aae563add6565ccfabb7b1b45d0f039080e7c52868326b5f0360",
++  "preparedPlanSHA256": "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238",
+   "qualificationOnly": true,
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+--- ADMISSION.callback-bft.example.json
++++ f700/ADMISSION.callback-bft.example.json
+@@ -10,8 +10,8 @@
+   "peerAdditionalBudgetBytes": 3758096384,
+   "peerAdditionalRAMBytes": 2147483648,
+   "phase": "callback-bft",
+-  "planSHA256": "53e9a5799d49d15936b30cb811243242ba35c25da2f7f205fb1a276026c66a2e",
+-  "preparedPlanSHA256": "bf7b9911bd33aae563add6565ccfabb7b1b45d0f039080e7c52868326b5f0360",
++  "planSHA256": "cb8d0bdbf391831314565cbef02d33535e8c2fb527957421cd315e8ef0573d0d",
++  "preparedPlanSHA256": "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+--- callback_recovery.py
++++ f700/callback_recovery.py
+@@ -7,7 +7,7 @@
+ mode = sys.argv[1]
+ stage = Path(__file__).parent
+ prepared_path = stage / "PLAN.callbacks.prepared.json"
+-prepared_sha = "bf7b9911bd33aae563add6565ccfabb7b1b45d0f039080e7c52868326b5f0360"
++prepared_sha = "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238"
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert sha(prepared_path) == prepared_sha
+ prepared = json.loads(prepared_path.read_text())
+--- callback_launcher.prepared.py
++++ f700/callback_launcher.prepared.py
+@@ -6,9 +6,9 @@
+ stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-callback-qualification-mac1-02/callback-qualification")
+ source=stage/"callback_recovery.py"
+ plan_path=stage/("PLAN.callback-"+mode+".execution.json")
+-expected_plans={"bft":"53e9a5799d49d15936b30cb811243242ba35c25da2f7f205fb1a276026c66a2e","native":"07bd75e0f7040e7c820e0f0cfcd48f621b99d3a96d70154f211414e040625033"}
++expected_plans={"bft":"cb8d0bdbf391831314565cbef02d33535e8c2fb527957421cd315e8ef0573d0d","native":"3172f2e836a2168a50cfd4c430044e49a2c69a0244e0989d872bcf15f3583af2"}
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-assert hashlib.sha256(source.read_bytes()).hexdigest()=="9952534c942ad4466e23d81d87d8e2d089300b10a9cb06c9519ccddd68d93f39"
++assert hashlib.sha256(source.read_bytes()).hexdigest()=="f052e0cf372c2e1aaa33cd5afc5379a151feb4012b90789ad337663e328a7b66"
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
+ plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
+ assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
