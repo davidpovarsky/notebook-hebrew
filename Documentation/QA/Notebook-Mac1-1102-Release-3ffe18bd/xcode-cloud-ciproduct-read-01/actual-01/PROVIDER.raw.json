@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_0cef4da8217e",
+    "type": "job_result",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "exec",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797101005.9718535,
+    "started_at": "2026-12-12T18:43:26.145794+00:00",
+    "finished_at": "2026-12-12T18:43:43.344448+00:00",
+    "duration_s": 17.2,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 60,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"DIRECT_PROVIDER_ENTRY\", \"at\": \"2026-12-12T18:43:37.966951+00:00\", \"identity\": {\"pid\": 94203, \"ppid\": 94123, \"pgid\": 94203, \"birth\": [1797101010, 128154]}, \"wholeDeadlineUTC\": \"2026-12-12T18:44:24.120+00:00\", \"ASCGETOnly\": true, \"GCPWrites\": false}\nTraceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"<Notebook ASC single ciProduct GET direct provider>\", line 114, in <module>\n  File \"<Notebook ASC single ciProduct GET direct provider>\", line 84, in md\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 507, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/bin/launchctl', 'asuser', '501', '/usr/bin/sudo', '-n', '-H', '-u', 'm1', '/bin/launchctl', 'managername']' timed out after 4 seconds"
+  }
+}

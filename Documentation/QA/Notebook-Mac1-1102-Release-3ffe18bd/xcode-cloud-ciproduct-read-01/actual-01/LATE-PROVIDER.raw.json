@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_e82093710b55",
+    "type": "job_result",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797101141.126562,
+    "started_at": "2026-12-12T18:45:41.194118+00:00",
+    "finished_at": "2026-12-12T18:45:46.838588+00:00",
+    "duration_s": 5.64,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 20,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"LATE_RECONCILIATION_ENTRY\", \"at\": \"2026-12-12T18:45:41.472136+00:00\", \"identity\": {\"pid\": 99632, \"ppid\": 99622, \"pgid\": 99632, \"birth\": [1797101141, 353914]}, \"request\": {\"authority\": \"Root exact failed4cfa read-only late reconciliation 20s/.25GiB/16MiB\", \"createdAtUTC\": \"2026-12-12T18:45:39.128+00:00\", \"absoluteDeadlineUTC\": \"2026-12-12T18:45:59.128+00:00\", \"originalDeadlineUTC\": \"2026-12-12T18:44:24.120+00:00\", \"providerJobID\": \"job_0cef4da8217e\", \"providerExitCode\": 1, \"providerFinishedAt\": \"2026-12-12T18:43:43.344448+00:00\", \"recordedPID\": 94203, \"recordedPGID\": 94203, \"birth\": [1797101010, 128154], \"recordedParentPID\": 94123}}\n{\"phase\": \"LATE_RECONCILIATION_OBSERVATION\", \"observation\": {\"atUTC\": \"2026-12-12T18:45:41.571875+00:00\", \"remaining\": [], \"recordedPIDCurrentIdentity\": null, \"originalBirthMatches\": false, \"censusComplete\": true, \"stdoutBytes\": 427249, \"stderrBytes\": 0, \"rowCount\": 1868, \"stdoutSHA256\": \"38addf1f857945384cd79dce94671e7d6ae88101f6641185fc15aea9ce5468b4\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"probePID\": 99639, \"probeExitCode\": 0}}\n{\"phase\": \"LATE_RECONCILIATION_OBSERVATION\", \"observation\": {\"atUTC\": \"2026-12-12T18:45:46.829322+00:00\", \"remaining\": [], \"recordedPIDCurrentIdentity\": null, \"originalBirthMatches\": false, \"censusComplete\": true, \"stdoutBytes\": 426793, \"stderrBytes\": 0, \"rowCount\": 1865, \"stdoutSHA256\": \"29907ff00006e042219fea94f6404f75b142872d6ae482a14548ed55ed85c195\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"probePID\": 99889, \"probeExitCode\": 0}}\n{\"phase\": \"LATE_RECONCILIATION_TERMINAL\", \"result\": {\"schema\": \"NotebookASCLateKnownScopeReconciliation.v1\", \"atUTC\": \"2026-12-12T18:45:46.829623+00:00\", \"status\": \"LATE_KNOWN_SCOPE_RETURN\", \"originalTimelyFULL\": false, \"originalDeadlineUTC\": \"2026-12-12T18:44:24.120+00:00\", \"newReadOnlyWindowDeadlineUTC\": \"2026-12-12T18:45:59.128+00:00\", \"request\": {\"authority\": \"Root exact failed4cfa read-only late reconciliation 20s/.25GiB/16MiB\", \"createdAtUTC\": \"2026-12-12T18:45:39.128+00:00\", \"absoluteDeadlineUTC\": \"2026-12-12T18:45:59.128+00:00\", \"originalDeadlineUTC\": \"2026-12-12T18:44:24.120+00:00\", \"providerJobID\": \"job_0cef4da8217e\", \"providerExitCode\": 1, \"providerFinishedAt\": \"2026-12-12T18:43:43.344448+00:00\", \"recordedPID\": 94203, \"recordedPGID\": 94203, \"birth\": [1797101010, 128154], \"recordedParentPID\": 94123}, \"observer\": {\"pid\": 99632, \"ppid\": 99622, \"pgid\": 99632, \"birth\": [1797101141, 353914]}, \"probePIDs\": [99639, 99889], \"observations\": [{\"atUTC\": \"2026-12-12T18:45:41.571875+00:00\", \"remaining\": [], \"recordedPIDCurrentIdentity\": null, \"originalBirthMatches\": false, \"censusComplete\": true, \"stdoutBytes\": 427249, \"stderrBytes\": 0, \"rowCount\": 1868, \"stdoutSHA256\": \"38addf1f857945384cd79dce94671e7d6ae88101f6641185fc15aea9ce5468b4\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"probePID\": 99639, \"probeExitCode\": 0}, {\"atUTC\": \"2026-12-12T18:45:46.829322+00:00\", \"remaining\": [], \"recordedPIDCurrentIdentity\": null, \"originalBirthMatches\": false, \"censusComplete\": true, \"stdoutBytes\": 426793, \"stderrBytes\": 0, \"rowCount\": 1865, \"stdoutSHA256\": \"29907ff00006e042219fea94f6404f75b142872d6ae482a14548ed55ed85c195\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"probePID\": 99889, \"probeExitCode\": 0}], \"knownTupleReturned\": true, \"runRootAbsentAtObservation\": true, \"GETInvokedByObserver\": false, \"signalsToPriorOrForeignProcesses\": false, \"unrecordedDescendantIdentity\": \"UNKNOWN_NO_GLOBAL_OR_ESCAPED_DESCENDANT_CLOSURE_CLAIM\", \"allHostIdleClaim\": false, \"scopeMeaning\": \"Only the recorded provider/parent PID, original provider PG, and any currently connected descendants in each complete census\", \"originalProviderNaturalExit\": 1, \"noRetry\": true}}"
+  }
+}
