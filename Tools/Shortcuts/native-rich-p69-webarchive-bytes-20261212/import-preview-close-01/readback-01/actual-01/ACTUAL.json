@@ -1,0 +1,101 @@
+{
+  "schema": "NotebookOwnedPreviewReadbackActual.v1",
+  "sourceCommit": "aa960a54ef8bc8130c8693874c4ad0ba0ad5e067",
+  "runtimeAuthority": "ROOT-MAC1-P69-CLOSE-READBACK-3ffe18bd",
+  "priorCloseActualCommit": "3c30da8015de10bca2bdb18b00cde21eb5ad25ad",
+  "priorAcceptedAXPressJobID": "job_af8427583ca5",
+  "priorCloseStatusUnchanged": "UNCERTAIN_DO_NOT_RETRY_CLOSE",
+  "providerJobID": "job_af2ac1549960",
+  "providerStatus": "succeeded",
+  "naturalExitCode": 0,
+  "finishedAtUTC": "2026-12-12T20:51:43.337206+00:00",
+  "providerSHA256": "cc369f2ef6be93f85d927578cb8b5ae4e8662a0ac0382b3ff5a5609d03f7f001",
+  "terminalSHA256": "a2654521953f8bc2aeccf9363d4d0c6531f0df1b1d256803a1e20ec0a283f3f4",
+  "readStatus": "EXACT_WINDOW_ABSENT_CONFIRMED",
+  "windowAbsentBothSamples": true,
+  "newCloseAttempts": 0,
+  "newAXCalls": 0,
+  "newChildren": 0,
+  "controllerFilesystemWrites": false,
+  "childlessNaturalReturnQualified": true,
+  "globalPhysicalFULL": false,
+  "originalObservationBeforeAfterExact": true,
+  "actualSamples": [
+    {
+      "atUTC": "2026-12-12T20:51:42.981597+00:00",
+      "count": 0,
+      "monotonic": 0.098363083,
+      "querySeconds": 0.017724417000000006,
+      "windowNumber": 6047,
+      "windowServerAvailable": true
+    },
+    {
+      "atUTC": "2026-12-12T20:51:43.271530+00:00",
+      "count": 0,
+      "monotonic": 0.388351333,
+      "querySeconds": 0.0008379170000000213,
+      "windowNumber": 6047,
+      "windowServerAvailable": true
+    }
+  ],
+  "currentOwnMacScopes": 0,
+  "installedShortcutUUID": null,
+  "import02Actual": null,
+  "automaticRetry": false,
+  "checks": {
+    "exactJob": true,
+    "naturalCompleteSuccess": true,
+    "withinDeadline": true,
+    "sourceExact": true,
+    "twoEmptyAvailableSamples": true,
+    "sampleSeparation": true,
+    "expectedTargetBefore": true,
+    "stableTarget": true,
+    "observationUnchanged": true,
+    "zeroCloseOrAX": true,
+    "noChildrenFilesSignals": true,
+    "oldOutcomeUnchanged": true
+  },
+  "files": {
+    "ADMISSION.actual.json": {
+      "bytes": 1145,
+      "sha256": "55c3f02327744a0719a256e745a7979b75a4f47c62becc51965b4fa84c331f35"
+    },
+    "READBACK.executed.py": {
+      "bytes": 19118,
+      "sha256": "c13b90d1337ad8fc1ef4279eaa37c39b93fff25ad242bfd6054d9887ec4c755a"
+    },
+    "PROVIDER-BOOTSTRAP.py": {
+      "bytes": 20926,
+      "sha256": "dff51b5dee1149e543c8923729d36fa2810d0e9a4b3e6a4939c28fb9794a14c5"
+    },
+    "PROVIDER-COMMAND.sh": {
+      "bytes": 21039,
+      "sha256": "95a739a6ec3d3c9899a8bcb7b61339ab9ae9b0142977ee07314b2629e70252df"
+    },
+    "PROVIDER-REQUEST.json": {
+      "bytes": 24117,
+      "sha256": "eeb9c31a3c787086e458829cc3edb6a4d5def798c9ca1b3c6ccf4277a34ee22d"
+    },
+    "DISPATCH.raw.json": {
+      "bytes": 745,
+      "sha256": "5ec5a6c3c544816f659089f3ce70244a3ce001cc2a1f6308867b1240faaa2697"
+    },
+    "PROVIDER.raw.json": {
+      "bytes": 7733,
+      "sha256": "cc369f2ef6be93f85d927578cb8b5ae4e8662a0ac0382b3ff5a5609d03f7f001"
+    },
+    "PROVIDER.stdout.log": {
+      "bytes": 6736,
+      "sha256": "66cd5b876889e328f49f6b4a6dfea0e27886013b89131d3985ef00ed0eebc826"
+    },
+    "TERMINAL.raw.json": {
+      "bytes": 5282,
+      "sha256": "a2654521953f8bc2aeccf9363d4d0c6531f0df1b1d256803a1e20ec0a283f3f4"
+    },
+    "RESULT.from-stdout.json": {
+      "bytes": 6276,
+      "sha256": "96e2672f3abf95a3029516311ccf06aef6693e8f04036aa72a88ae0c0bf65431"
+    }
+  }
+}
