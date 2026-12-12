@@ -1,0 +1,82 @@
+--- UI-INPUT.py@reviewed
++++ UI-INPUT.py@close-settings
+@@ -6,7 +6,7 @@
+ # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+-assert req['action'] in ('settings','tabSync','showImported','expandFolder','selectNote')
++assert req['action'] in ('settings','tabSync','showImported','closeSettings','expandFolder','selectNote')
+ proof=E/req['observationName'];assert proof.parent==E and proof.name.startswith('UI-OBSERVATION-') and proof.suffix=='.json'
+ assert hashlib.sha256(proof.read_bytes()).hexdigest()==req['observationSHA256']
+ seen=json.loads(proof.read_text());assert seen['phase']==E.name and seen['appPID']==PID and seen['launchProcessSHA256']==hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest()
+@@ -41,6 +41,21 @@
+   assert current['role']in('AXButton','AXRadioButton') and any(v in ('Apple Notes Sync','סנכרון עם Apple Notes')for v in textValues)
+  elif req['action']=='showImported':
+   assert current['role']=='AXButton' and current['identifier']=='notesSync.showImported' and ax.boolean(node,'AXEnabled')
++ elif req['action']=='closeSettings':
++  assert current['role']=='AXButton' and current['subrole']=='AXCloseButton' and ax.boolean(node,'AXEnabled')
++  closeButton=ax.copy(root,'AXCloseButton')
++  ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
++  assert ax.f.CFEqual(node,closeButton),'Only the actual close button of this own Settings window'
++  completed=[]
++  for priorPath in E.glob('UI-INPUT-*-INTENT.json'):
++   prior=json.loads(priorPath.read_text());priorRequest=prior['request']
++   if priorRequest['action']=='showImported' and priorRequest['windowNumber']==w['number'] and prior['appPID']==PID:
++    receiptPath=priorPath.with_name(priorPath.name.replace('-INTENT.json','-RESULT.json'))
++    if receiptPath.is_file():
++     receipt=json.loads(receiptPath.read_text())
++     assert receipt['AXError']==0 and receipt['intent']['path']==str(priorPath) and receipt['intent']['sha256']==hashlib.sha256(priorPath.read_bytes()).hexdigest()
++     completed.append(str(priorPath))
++  assert len(completed)==1,'Close only the same Settings window after its single proven Show imported notes action'
+  elif req['action']=='selectNote':
+   permitted=[pathlib.PurePosixPath(x['name']).stem for x in P['managedFiles']if x['name'].endswith('.md')]
+   assert current['role']=='AXRow' and req['noteTitle']in permitted and req['noteTitle']in textValues
+@@ -49,13 +64,13 @@
+   permitted=['Apple Notes','Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7']
+   assert current['role']=='AXRow' and req['folderTitle']in permitted and req['folderTitle']in textValues
+   assert req['attribute']in('AXExpanded','AXDisclosing') and boolean(ax,node,req['attribute'])is False
+- # Check only the target rectangle against higher visible foreign windows; no unrelated global-window refusal.
++ # Check the target against all higher visible windows, including an own Settings window; unrelated disjoint windows remain untouched.
+  target=current.get('bounds',w['bounds'])
+  def intersects(a,b):return a['X']<b['X']+b['Width'] and b['X']<a['X']+a['Width'] and a['Y']<b['Y']+b['Height'] and b['Y']<a['Y']+a['Height']
+  visibleBefore=[]
+  for z in state['windows']:
+   if z['number']==w['number']:break
+-  if z['pid']!=PID and intersects(target,z['bounds']):visibleBefore.append(z)
++  if intersects(target,z['bounds']):visibleBefore.append(z)
+  assert not visibleBefore,{'targetObscuredBy':visibleBefore}
+  if req['action']in('selectNote','expandFolder'):
+   attr='AXSelected' if req['action']=='selectNote' else req['attribute']
+@@ -64,7 +79,7 @@
+  intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'noContentEditOrSDKAction':True,'noAutomaticRetry':True})
+  if req['action']=='settings':
+   ax.keyboard(43,1048576);code=0
+- elif req['action']in('tabSync','showImported'):
++ elif req['action']in('tabSync','showImported','closeSettings'):
+   ax.limit(node);code=ax.a.AXUIElementPerformAction(node,ax.string('AXPress'))
+  else:
+   attr='AXSelected' if req['action']=='selectNote' else req['attribute']
+--- UI-CALL.py@reviewed
++++ UI-CALL.py@close-settings
+@@ -5,7 +5,7 @@
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0','UI-INPUT.py':'e014fe37d20dcff1b106469baf800fcb96ddfbc8709a46b34dcbb9e31970a7d4'}
++expected={'OBSERVE-OWN-UI.py':'18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0','UI-INPUT.py':'68413d41e3ec17c7f6df324256425dd3648bb01887c4b04e733253357cd424e2'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- STAGE-MAC1-UI-FILES.py@reviewed
++++ STAGE-MAC1-UI-FILES.py@close-settings
+@@ -5,8 +5,8 @@
+ ('RUNNER.py','RUNNER-WARM.py','5c0bc1fa1b04e58b96b89d920d620b6af5e5b080acdead73cd3d19588a743edc'),
+ ('UI-PLAN.json','UI-PLAN-WARM.json','cea5464b888c2e5f3b108fb97234e602c6997a4caeaf0296afd04419cc879d38'),
+ ('OBSERVE-OWN-UI.py','OBSERVE-OWN-UI.py','18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0'),
+-('UI-INPUT.py','UI-INPUT.py','e014fe37d20dcff1b106469baf800fcb96ddfbc8709a46b34dcbb9e31970a7d4'),
+-('UI-CALL.py','UI-CALL.py','a91b491e26e392a486d19958977a94d91fa62ea49f92072e4e9eabf541977a63')]
++('UI-INPUT.py','UI-INPUT.py','68413d41e3ec17c7f6df324256425dd3648bb01887c4b04e733253357cd424e2'),
++('UI-CALL.py','UI-CALL.py','62ee09ce370e8c7d25a6cd98643fe7a34c322e8eea8a3056a87c0a1b6fcaa625')]
+ files=[]
+ for name,source,h in spec:
+  b=(P/source).read_bytes();assert hashlib.sha256(b).hexdigest()==h

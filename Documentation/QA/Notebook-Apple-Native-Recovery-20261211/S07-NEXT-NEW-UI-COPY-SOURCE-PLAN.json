@@ -1,0 +1,230 @@
+{
+  "preparedAtUTC": "2026-12-11T11:42:39.305573+00:00",
+  "status": "SOURCE_ONLY_NOT_ADMITTED_NO_NATIVE_OR_ARTIFACT_ACTION",
+  "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "currentPriority": "Original v4 recovery run05 d56/cb20/cba7 remains staged, unadmitted; restore HE terminal first.",
+  "prerequisites": [
+    "Fresh actual terminal completed three-note session, no batch claim and no live native workflow",
+    "Locked retained terminal session/state/files/receipts baseline; preserve all completed content",
+    "Current QA config identifier edd324e7-2d29-453a-8f02-740d0aff92e7, automatic=false, existing app-owned destination",
+    "Outbox empty, no lease/claim; never activate another destination or unknown17F",
+    "Fresh root finite GUI and resource join; actual signed QA app identity and current native field inspection"
+  ],
+  "sourcePins": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sha256": "d83b5252d722be3d03974e556f81641d3bc23cdcbb90a01d49c85bd4187b2afb"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesNoteCommands.swift",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sha256": "a48f86b9f6056ad9fc8d6cb1efecd1400bf9a5c73297dd6956b99dac00e0f49d"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sha256": "c1603db217e7b4df3c4218eb0e2c80fd2d3c8c84cf9ddd1933b0241994ddf3b8"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sha256": "501d4667d2c0b23e58d67ad808ea350edb0f9761f52c19cbc6f79c2820ac68f6"
+    },
+    {
+      "path": "Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncEngine.swift",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sha256": "352de45ef28ba1add98841fddc96bacd6575caf8baf0a9493324963eed659086"
+    },
+    {
+      "path": "Tools/Shortcuts/cherri-webarchive-legacy-20261130/Notebook Mac V7 Outbound QA.cherri",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sha256": "3ea798802a2c2abd7c7c8b3d784a36437cb3329cd18ea9d3f5af135a5e7cf113"
+    },
+    {
+      "path": "Documentation/QA/native-v7-outbound-create-receipt.json",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sha256": "66f6091e9be1b905486d2fe45a4e4a52f288c4fa1b0b2741e2f81a5de0070edc"
+    }
+  ],
+  "existingOperatorRoute": {
+    "nativeGUI": "Existing trusted in-process Sentinel AX/CG, target-specific window/foreground/overlap and image review; no global settings or foreign UI",
+    "originalCherri": "Approved source174bddee87313445c3ce16e2e27af696bbe118f5 / binarya30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7; original iTorah native action definitions",
+    "workflowSource": "Preserved QA-bound e02ab29522da9a658f0c2565c1fcc9fbd8a4b81ebd07236c10edcc2fd364f410, original outbound dictionaries. Keep F604 installed graph and shipping172/Resume4 unchanged. Historical v7 source is production-routed and cannot be executed unchanged."
+  },
+  "ordinaryUIBoundary": {
+    "settings": "QA Settings → Apple Notes Sync → Advanced → Sync direction → Import and send queued changes",
+    "sourceValue": "both",
+    "actualDisabledWhen": [
+      "queues",
+      "service.isRunning",
+      "hasUnfinishedSession",
+      "outgoingClaim != nil"
+    ],
+    "noDefaultsWriteOrBypass": true,
+    "restoration": "Return through the same ordinary picker to importOnly only after actual send/claim reconciliation permits; never hide an uncertain send."
+  },
+  "newLocalNote": {
+    "creation": "Use normal QA app New Note UI in its owned local test location after existing imported-note UI acceptance; small English/Hebrew plain text only",
+    "count": 1,
+    "maximumMarkdownBytes": 4096,
+    "title": null,
+    "localURL": null,
+    "actualDocumentIdentity": null,
+    "note": "Bind actual created title/path/body and current front document from UI and saved bytes; do not reuse an imported note."
+  },
+  "queue": {
+    "menu": "File → Apple Notes → Create a copy in Apple Notes",
+    "maximumMenuActivations": 1,
+    "requestIDOrigin": "AppleNotesNoteCommands.queueCopy creates UUID().uuidString. Observe the actual durable new outbox item; never assign an operation UUID manually.",
+    "callChain": [
+      "queueCopy",
+      "enqueueCopy saves and reads captured localURL/title",
+      "NotesSyncEngine.enqueue(kind:create, sourceNoteID:nil)"
+    ],
+    "bindAfterActualUI": [
+      "exact new UUID id",
+      "kind=create",
+      "sourceNoteID nil",
+      "exact title and UTF8 Markdown bytes",
+      "marker derived by original SDK: [notebook-sync:<id>]",
+      "one unclaimed outbox item and no existing claim",
+      "all prior session/entries/completedReceipts/imported files unchanged"
+    ],
+    "operationID": null,
+    "marker": null
+  },
+  "laterScopedConsumer": {
+    "status": "NOT_CREATED; only after actual HE terminal and actual new UI queue identity",
+    "maximumNativeCreate": 1,
+    "maximumAppend": 0,
+    "maximumQueueClaimInvocation": 1,
+    "maximumWorkflowInvocation": 1,
+    "maximumAutomaticRetry": 0,
+    "originalActionsZeroBased": {
+      "pendingChanges": 60,
+      "outboundBlock": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139
+      ],
+      "NotesLookup": 84,
+      "create": 106,
+      "returnedBodyReadback": 108,
+      "bodyContainsOperationIDGuard": 109,
+      "createACK": 111
+    },
+    "nameOrUUID": null,
+    "requiredBinding": "Distinct QA consumer limited to the sole observed new operation/title/kind/marker and existing QA route; original create/readback/ACK control dictionaries and references retained. Original three-title inbound search scope cannot be reused for the new outbound title. Preserve all old native actions/artifacts.",
+    "productionLegacyCherriSHA256": "3ea798802a2c2abd7c7c8b3d784a36437cb3329cd18ea9d3f5af135a5e7cf113",
+    "originalCreateFields": "com.apple.mobilenotes.SharingExtension, WFCreateNoteInput = title + Markdown + marker, interpretAsMarkdown=true, ShowWhenRun=false; no unsupported replacement/delete capability asserted.",
+    "nativeGuardQualification": "Original guard checks returned body contains actual operation UUID. Independent acceptance also requires full exact marker once and exact expected English/Hebrew content. Do not describe this source guard as a new full-body equality check."
+  },
+  "finiteProposedWindows": {
+    "UIReviewEnvelopeSeconds": 300,
+    "runtimeEnvelope": "Reuse original60s native/80s active/40s closure/120s whole for the later sole outbound run; no admission is issued by this plan",
+    "ownedResourceForecast": {
+      "newDiskBytes": 134217728,
+      "maxRSSBytes": 1073741824
+    },
+    "rootMayScheduleUISeparately": true
+  },
+  "acceptance": [
+    "Normal UI queued exactly one new create operation; request generated by app",
+    "Native legacy Create returned exactly one newly observed note identity, exact unique title and full marker/body readback",
+    "Original QA acknowledgeChanges names only that actual operation",
+    "Locked durable state removes that item and lease, records its id once in acknowledged (unordered-set semantics), and retains previous entries/completedRuns/completedReceipts/session/assets",
+    "Actual native note full marker occurs once; all three source fixtures and prior imported bytes unchanged",
+    "Native CLI/result and physical lifecycle reported independently; any uncertain outcome reconciled before any possible recovery"
+  ],
+  "uncertaintyProtocol": "Never click queueCopy twice. Never repeat Create or acknowledge separately after timeout. Preserve current claim/operation/marker and inspect exact owned native lifecycle, target note and locked state; retain failures. No automatic resume/undo/lease reset.",
+  "protected": [
+    "unknown17F90528 in original F97C6F1C destination",
+    "Append67 successful note",
+    "Sync172",
+    "Resume4",
+    "current epoch9 claim8D7 until SDK recovery/HE completion",
+    "all completed PDF/English and later Hebrew receipts/files"
+  ],
+  "notYetBound": [
+    "terminal HE receipt and final three-note inventory",
+    "new actual UI note and operation UUID",
+    "new scoped consumer source/signature/native graph",
+    "actual fresh resource/UI admission"
+  ],
+  "noNativeCallsDuringPreparation": true,
+  "noNewShortcutCompiledSignedImported": true,
+  "noProductChanges": true
+}

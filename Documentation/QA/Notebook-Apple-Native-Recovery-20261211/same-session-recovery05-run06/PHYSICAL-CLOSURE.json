@@ -1,0 +1,99 @@
+{
+  "atUTC": "2026-12-11T13:18:03.161804+00:00",
+  "resultSHA256": "d1275c51162457821ab2c865edc2f093d0a1f0e469352b9d3b6b6d9c55868de3",
+  "entrySHA256": "30ab13587692361b27026e69cb6ff3ba4bea7a31b3534734d9cdb6b99d1dc9cd",
+  "runProcessSHA256": "20caf461d7626d53e15979636c27a8dd86236021baa5b97fd2d1a4340c34e332",
+  "recordedPIDs": [
+    54031,
+    54063,
+    54070,
+    54072,
+    54074,
+    54083
+  ],
+  "recordedPGIDs": [
+    54028,
+    54063,
+    54070,
+    54074,
+    54082
+  ],
+  "samples": [
+    {
+      "atUTC": "2026-12-11T13:17:58.024746+00:00",
+      "remainingOwnedRows": []
+    },
+    {
+      "atUTC": "2026-12-11T13:18:03.161770+00:00",
+      "remainingOwnedRows": []
+    }
+  ],
+  "physicallyClosed": true,
+  "signals": 0,
+  "foreignApplicationsUnchanged": true,
+  "future128MiBOneGiBReturned": true,
+  "consentResultSources": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-run-06/CONSENT-DRIVER-RESULT-01.json",
+      "sha256": "4015102d9c1c43e5875e665885fc99e80d1594ddbeda376927c226f8c359860d",
+      "keys": [
+        "atUTC",
+        "status",
+        "detail",
+        "remainingNativeSeconds",
+        "nativeRunProcess",
+        "allowCount",
+        "observerPID",
+        "observerPGID",
+        "finishedHelperPIDs",
+        "noWorkflowInvocationByObserver"
+      ],
+      "receipt": {
+        "atUTC": "2026-12-11T13:16:23.491447+00:00",
+        "status": "NATIVE_CLI_EXITED_CONTROLLER_FINALIZING",
+        "detail": null,
+        "remainingNativeSeconds": 56.082967,
+        "nativeRunProcess": {
+          "atUTC": "2026-12-11T13:16:19.576127+00:00",
+          "controllerPID": 54031,
+          "controllerPGID": 54028,
+          "cliPID": 54070,
+          "cliPGID": 54070,
+          "appPID": 54063,
+          "argv": [
+            "/bin/launchctl",
+            "asuser",
+            "501",
+            "/usr/bin/sudo",
+            "-n",
+            "-u",
+            "m1",
+            "/usr/bin/shortcuts",
+            "run",
+            "Notebook-QA-edd324e7-recover-session6D04-v5",
+            "--output-path",
+            "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-run-06/CLI-OUTPUT.txt",
+            "--output-type",
+            "public.plain-text"
+          ],
+          "nativeDeadlineUTC": "2026-12-11T13:17:19.574419+00:00",
+          "wholeDeadlineUTC": "2026-12-11T13:18:17.239552+00:00"
+        },
+        "allowCount": 1,
+        "observerPID": 54083,
+        "observerPGID": 54082,
+        "finishedHelperPIDs": [
+          54084,
+          54085,
+          54087,
+          54090,
+          54092,
+          54094,
+          54095,
+          54103
+        ],
+        "noWorkflowInvocationByObserver": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+--- actual-warm-cold-binding-01/UI-PLAN-COLD.json
++++ actual-signed-binding-01/UI-PLAN-COLD.json
+@@ -193,44 +193,7 @@
+   },
+   "rootGUIAdmitted": false,
+   "actualAdmission": null,
+-  "actualWarmPhysicalBeforeCold": {
+-    "phase": "qa-managed-notes-ui-1102-warm-01",
+-    "phaseResult": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/PHASE-RESULT.json",
+-      "sha256": "a9f146752d726e6cf793bb4e92b09c92afa0ee677817c61399c85c25a25c0362",
+-      "atUTC": "2026-12-11T22:21:55.818727+00:00",
+-      "reason": "OPERATOR_COMPLETED_NORMAL_UI",
+-      "elapsedSeconds": 216.289
+-    },
+-    "physicalClosure": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "accc8885ebecaf7f728145a1fcd3394bc52b7e6801b4c09942d24476a4fb770f",
+-      "atUTC": "2026-12-11T22:23:57.583888+00:00",
+-      "outcome": "FULL_PHYSICAL_RETURN",
+-      "allRecordedProcessesAndGroupsAbsentTwice": true,
+-      "existingLedgerLockFree": true
+-    },
+-    "lockedPreservation": {
+-      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/LOCKED-AFTER-PHYSICAL.json",
+-      "sha256": "6b965b8e1e01de87b56b92e9fcb587df075471314aa1ae945c8657ea3259ccc0",
+-      "atUTC": "2026-12-11T22:23:57.583246+00:00"
+-    },
+-    "provider": {
+-      "job": "job_b728f0e636df",
+-      "status": "succeeded",
+-      "exitCode": 0,
+-      "finishedAtUTC": "2026-12-11T22:21:55.828130+00:00"
+-    },
+-    "closureTiming": {
+-      "nativeBodyCompletedWithin300Seconds": true,
+-      "nominalWholeBoundaryUTC": "2026-12-11T22:23:19.530513+00:00",
+-      "independentFullProofAtUTC": "2026-12-11T22:23:57.583888+00:00",
+-      "independentFullProofSecondsAfterNominalBoundary": 38.053375,
+-      "limitation": "The external FULL proof was sampled late. Do not claim independent closure was proven by the original whole boundary."
+-    },
+-    "samePreparedProtectedBytes": true,
+-    "coldStillRequiresFreshRootAdmissionAndLockedStateCheck": true
+-  },
++  "actualWarmPhysicalBeforeCold": null,
+   "changedBinaryGates": {
+     "automaticInitialDestination": "NOT_RUN",
+     "fourPDFChips": "NOT_RUN",
+@@ -242,12 +205,11 @@
+     "physicalIPad": "NOT_RUN"
+   },
+   "latestOwnerPreservationReceipt": {
+-    "path": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/native-acceptance-1102/actual-warm-01/native/LOCKED-AFTER-PHYSICAL.json",
+-    "macPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/LOCKED-AFTER-PHYSICAL.json",
+-    "sha256": "6b965b8e1e01de87b56b92e9fcb587df075471314aa1ae945c8657ea3259ccc0",
+-    "atUTC": "2026-12-11T22:23:57.583246+00:00",
+-    "physicalSHA256": "accc8885ebecaf7f728145a1fcd3394bc52b7e6801b4c09942d24476a4fb770f",
+-    "externalFullSHA256": "accc8885ebecaf7f728145a1fcd3394bc52b7e6801b4c09942d24476a4fb770f",
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery03-global-focus-preparation/actual-native/mac-files/LOCKED-OUTGOING-RECOVERY.json",
++    "sha256": "270bf11d59bebcea3c4fd6f280674714038f3fdd4939138723ff24106ea54524",
++    "atUTC": "2026-12-11T21:47:51.741557+00:00",
++    "physicalSHA256": "2cfd42deaa9c0016b6618308d7a026a72a0149a79be68367c4a3728ee7fcb162",
++    "externalFullSHA256": "5bb632f1bcde68a6f0a67846a1516981356999ae53d81ef066850048704f03a4",
+     "samePreparedProtectedBytes": true,
+     "freshOwnerHandoffRequired": true,
+     "onLegitimateLaterStateChange": "Rebind only to an actual Apple-owner locked receipt and explicit root review; never restore an old snapshot."

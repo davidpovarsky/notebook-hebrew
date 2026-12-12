@@ -1,0 +1,188 @@
+--- before/callback-build/PLAN.callbacks.prepared.json
++++ after/callback-build/PLAN.callbacks.prepared.json
+@@ -239,19 +239,19 @@
+     "compiledOrExecutedByFocusedCallbacks": false,
+     "descriptorSHA256": "4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137",
+     "historicalSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+-    "manifestRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/accepted-products",
++    "manifestRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/accepted-products",
+     "new1102Acceptance": false,
+     "originalManifestSHA256": {
+       "APP-FILES.json": "d7d9d7f940d58a9d8d29dc60689c5d2b354dd4c4378b83bf73f7dc36ff81d5fd",
+       "UITEST-RUNNER-FILES.json": "cbeb78b9c80acf30039242c89c3f2b641782f0570af583b4ca44ec0588e62733"
+     },
+-    "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/evidence/products-transfer-01/PHYSICAL-CLOSURE.json",
++    "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/evidence/products-transfer-01/PHYSICAL-CLOSURE.json",
+     "productPaths": {
+-      "APP-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/products/Debug-iphonesimulator/Notebook.app",
+-      "UITEST-RUNNER-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/products/Debug-iphonesimulator/NotebookUITests-Runner.app"
+-    },
+-    "resultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/evidence/products-transfer-01/RESULT.json",
+-    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01"
++      "APP-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/Debug-iphonesimulator/Notebook.app",
++      "UITEST-RUNNER-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/Debug-iphonesimulator/NotebookUITests-Runner.app"
++    },
++    "resultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/evidence/products-transfer-01/RESULT.json",
++    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03"
+   },
+   "productChanges": false,
+   "productOrTestChanges": false,
+--- before/callback-build/callback_recovery.py
++++ after/callback-build/callback_recovery.py
+@@ -7,7 +7,7 @@
+ mode = sys.argv[1]
+ stage = Path(__file__).parent
+ prepared_path = stage / "PLAN.callbacks.prepared.json"
+-prepared_sha = "204ad0dc0afa36ae086d6dbe3b7b4f0595c548916d9092e3544fb99e74cd3900"
++prepared_sha = "40fa29a358af83dddbca2185c719ba39c6599d2238a5189ce15c6458c5c6d346"
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert sha(prepared_path) == prepared_sha
+ prepared = json.loads(prepared_path.read_text())
+--- before/callback-build/PLAN.callback-bft.execution.json
++++ after/callback-build/PLAN.callback-bft.execution.json
+@@ -1,7 +1,7 @@
+ {
+   "closureReserveSeconds": 180,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "5dbbdaf48d7b9d2a58f2aad210595be33c7a97e29b59d171b8dafd56208bafee",
++  "controllerSHA256": "d35e931a0ad1fe512115913638f18e9c1e1513b1f574acd1c66c9b034264b84c",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-bft-01",
+   "newDiskEstimateBytes": 3221225472,
+@@ -10,7 +10,7 @@
+   "ownRAMForecastBytes": 3221225472,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-bft",
+-  "preparedPlanSHA256": "204ad0dc0afa36ae086d6dbe3b7b4f0595c548916d9092e3544fb99e74cd3900",
++  "preparedPlanSHA256": "40fa29a358af83dddbca2185c719ba39c6599d2238a5189ce15c6458c5c6d346",
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+--- before/callback-build/PLAN.callback-native.execution.json
++++ after/callback-build/PLAN.callback-native.execution.json
+@@ -1,7 +1,7 @@
+ {
+   "closureReserveSeconds": 60,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "5dbbdaf48d7b9d2a58f2aad210595be33c7a97e29b59d171b8dafd56208bafee",
++  "controllerSHA256": "d35e931a0ad1fe512115913638f18e9c1e1513b1f574acd1c66c9b034264b84c",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-native-01",
+   "newDiskEstimateBytes": 2147483648,
+@@ -10,7 +10,7 @@
+   "ownRAMForecastBytes": 3221225472,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-native",
+-  "preparedPlanSHA256": "204ad0dc0afa36ae086d6dbe3b7b4f0595c548916d9092e3544fb99e74cd3900",
++  "preparedPlanSHA256": "40fa29a358af83dddbca2185c719ba39c6599d2238a5189ce15c6458c5c6d346",
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+--- before/callback-build/callback_launcher.prepared.py
++++ after/callback-build/callback_launcher.prepared.py
+@@ -6,9 +6,9 @@
+ stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-01/callback-build")
+ source=stage/"callback_recovery.py"
+ plan_path=stage/("PLAN.callback-"+mode+".execution.json")
+-expected_plans={"bft":"c21e10138267c500ca84d1390b39f382653e698dacf95bfd74fcfedd8479b70d","native":"fd249bbc5ce4e9c9b846c3715c57f86a2145d603081174fbd9cc280c48e876d6"}
++expected_plans={"bft":"bf77ad9629ea08918c0f929872b9a3dcf4b31abcfc33431b2280ed18443cfcc6","native":"d68e4047f9f808cc0260553cd59251af419d3b073be86843bef27757a46327c7"}
+ assert socket.gethostname()=="b9c3396a-d75c-4700-870e-9cb7387c97ae"
+-assert hashlib.sha256(source.read_bytes()).hexdigest()=="5dbbdaf48d7b9d2a58f2aad210595be33c7a97e29b59d171b8dafd56208bafee"
++assert hashlib.sha256(source.read_bytes()).hexdigest()=="d35e931a0ad1fe512115913638f18e9c1e1513b1f574acd1c66c9b034264b84c"
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
+ plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
+ assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
+--- before/callback-qualification/PLAN.callbacks.prepared.json
++++ after/callback-qualification/PLAN.callbacks.prepared.json
+@@ -285,19 +285,19 @@
+     "compiledOrExecutedByFocusedCallbacks": false,
+     "descriptorSHA256": "4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137",
+     "historicalSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+-    "manifestRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/accepted-products",
++    "manifestRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/accepted-products",
+     "new1102Acceptance": false,
+     "originalManifestSHA256": {
+       "APP-FILES.json": "d7d9d7f940d58a9d8d29dc60689c5d2b354dd4c4378b83bf73f7dc36ff81d5fd",
+       "UITEST-RUNNER-FILES.json": "cbeb78b9c80acf30039242c89c3f2b641782f0570af583b4ca44ec0588e62733"
+     },
+-    "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/evidence/products-transfer-01/PHYSICAL-CLOSURE.json",
++    "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/evidence/products-transfer-01/PHYSICAL-CLOSURE.json",
+     "productPaths": {
+-      "APP-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/products/Debug-iphonesimulator/Notebook.app",
+-      "UITEST-RUNNER-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/products/Debug-iphonesimulator/NotebookUITests-Runner.app"
+-    },
+-    "resultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/evidence/products-transfer-01/RESULT.json",
+-    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01"
++      "APP-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/Debug-iphonesimulator/Notebook.app",
++      "UITEST-RUNNER-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/Debug-iphonesimulator/NotebookUITests-Runner.app"
++    },
++    "resultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/evidence/products-transfer-01/RESULT.json",
++    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03"
+   },
+   "productChanges": false,
+   "productOrTestChanges": false,
+--- before/callback-qualification/callback_recovery.py
++++ after/callback-qualification/callback_recovery.py
+@@ -7,7 +7,7 @@
+ mode = sys.argv[1]
+ stage = Path(__file__).parent
+ prepared_path = stage / "PLAN.callbacks.prepared.json"
+-prepared_sha = "30c73d442009184a9898fb3418817b0dd8bb4cbdba8f7c4f3471341fb2eba818"
++prepared_sha = "03531fc58090c4f57c5fded6f92cee72e2f47bb4f4d1ba33504f048e8d59b45d"
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert sha(prepared_path) == prepared_sha
+ prepared = json.loads(prepared_path.read_text())
+--- before/callback-qualification/PLAN.callback-bft.execution.json
++++ after/callback-qualification/PLAN.callback-bft.execution.json
+@@ -1,7 +1,7 @@
+ {
+   "closureReserveSeconds": 45,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "84810f95589ab7ec32642c9958586f0395340eaab4246f5c29728d96d9455b40",
++  "controllerSHA256": "0235de627043bffe26058141ec7dace16969a3c165655c9b1bb8436ab29fdcb8",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-qualification-01",
+   "newDiskEstimateBytes": 1073741824,
+@@ -10,7 +10,7 @@
+   "ownRAMForecastBytes": 536870912,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-bft",
+-  "preparedPlanSHA256": "30c73d442009184a9898fb3418817b0dd8bb4cbdba8f7c4f3471341fb2eba818",
++  "preparedPlanSHA256": "03531fc58090c4f57c5fded6f92cee72e2f47bb4f4d1ba33504f048e8d59b45d",
+   "qualificationOnly": true,
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+--- before/callback-qualification/PLAN.callback-native.execution.json
++++ after/callback-qualification/PLAN.callback-native.execution.json
+@@ -1,7 +1,7 @@
+ {
+   "closureReserveSeconds": 60,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "84810f95589ab7ec32642c9958586f0395340eaab4246f5c29728d96d9455b40",
++  "controllerSHA256": "0235de627043bffe26058141ec7dace16969a3c165655c9b1bb8436ab29fdcb8",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-native-01",
+   "newDiskEstimateBytes": 2147483648,
+@@ -10,7 +10,7 @@
+   "ownRAMForecastBytes": 3221225472,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-native",
+-  "preparedPlanSHA256": "30c73d442009184a9898fb3418817b0dd8bb4cbdba8f7c4f3471341fb2eba818",
++  "preparedPlanSHA256": "03531fc58090c4f57c5fded6f92cee72e2f47bb4f4d1ba33504f048e8d59b45d",
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+--- before/callback-qualification/callback_launcher.prepared.py
++++ after/callback-qualification/callback_launcher.prepared.py
+@@ -6,9 +6,9 @@
+ stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-01/callback-qualification")
+ source=stage/"callback_recovery.py"
+ plan_path=stage/("PLAN.callback-"+mode+".execution.json")
+-expected_plans={"bft":"5ddff59f45fbee313c4de684ab5ad67a0d172fb3df3691c443985e538920e7bc","native":"f219c4f8f40195ddcd2bd1c9e37c362228979040573c148054d17b0d885160a2"}
++expected_plans={"bft":"58ea8a8855144c653d8215093efd9d094dad3b1fa591e4d9ac2c738adcdb9ea4","native":"79b8a21acefe5520c1e7306f9eaa0622fb3b5481c895d2a1aef1c10030b400e5"}
+ assert socket.gethostname()=="b9c3396a-d75c-4700-870e-9cb7387c97ae"
+-assert hashlib.sha256(source.read_bytes()).hexdigest()=="84810f95589ab7ec32642c9958586f0395340eaab4246f5c29728d96d9455b40"
++assert hashlib.sha256(source.read_bytes()).hexdigest()=="0235de627043bffe26058141ec7dace16969a3c165655c9b1bb8436ab29fdcb8"
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
+ plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
+ assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha

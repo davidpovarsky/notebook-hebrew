@@ -1,0 +1,158 @@
+--- original/UI-PLAN-WARM.json
++++ 1102/PLAN.warm.prepared.json
+@@ -1,8 +1,8 @@
+ {
+   "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "status": "SOURCE_PREPARED_NOT_ADMITTED",
+-  "appSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+-  "appPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app",
++  "status": "PREPARED_ACTUAL_SIGNED_APP_AND_RUNNER_UNBOUND_NOT_ADMITTED_NOT_RUN",
++  "appSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
++  "appPath": null,
+   "normalLaunchArguments": [
+     "-NotebookLibrary",
+     "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/library",
+@@ -28,7 +28,7 @@
+   "twoPhaseProposal": "Two separately fenced original300-second normal launches, initial UI then true cold reopening. Each requires fresh root admission/peer fit, and cold requires prior full physical closure and unchanged state. No automatic successor.",
+   "protectedState": {
+     "session-v2.json": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+-    "state.json": "5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b"
++    "state.json": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b"
+   },
+   "protectedAcceptance": {
+     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual177-hebrew-batch01/ACK-AND-CONTENT-ACCEPTANCE.json",
+@@ -89,7 +89,7 @@
+         "/users/m1/library/application support/com.davidpovarsky.notebookhebrew.qa.d2f85ca0/imported notes/apple notes": "edd324e7-2d29-453a-8f02-740d0aff92e7"
+       }
+     },
+-    "direction": "importOnly",
++    "direction": "both",
+     "batchSize": 1
+   },
+   "nativeHelper": {
+@@ -97,29 +97,113 @@
+     "sha256": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0"
+   },
+   "route": [
+-    "Normal launch existing signed QA app, same private NotebookLibrary; no debugCommandFile or model access.",
+-    "Capture actual initial Notebook sidebar/main window before Settings or Show imported. Do not credit automatic registration if missing.",
+-    "Use normal Settings (Cmd+,), select actual Apple Notes Sync tab, observe notesSync.showImported / Show imported notes / הצגת פתקים שיובאו.",
+-    "Press only that actual enabled native button. Capture actual Apple Notes location, synthetic source subfolder and all three imported titles.",
+-    "Select the exact English, Hebrew/image and PDF-note rows through normal public AX UI selection. Capture rendered English2x2 table/styles, HebrewRTL/bold/two image placements and PDF-note/attachment presentation.",
+-    "Use ordinary read-only scroll/attachment opening only after actual native control/target observation; no editor keystrokes or content changes.",
+-    "Write UI-DONE with actual observed outcomes and screenshot/AX references; controller normally terminates only its exact app and performs byte-preservation check.",
+-    "After independent physical return and fresh root allocation, second normal launch captures cold pre-button baseline; separately qualify reopening via the same normal settings route if automatic registration is absent."
++    "Require the newly signed1102 exact path/member/signature/source receipts; keep QA1001 intact. Require no running application with this QA bundle ID.",
++    "Use the unchanged original exact-path open -n and private NotebookLibrary arguments. Verify the unique actual QA PID, bundle URL and executable path.",
++    "Capture initial sidebar BEFORE opening Settings or pressing Show imported. Expand the observed Apple Notes location and existing synthetic subfolder through the original public AX operator. This is the changed lifecycle launch gate.",
++    "If the location is missing, record launch-registration NOT_PASS. The existing Settings/ShowImported route may be used only as separately labelled diagnosis and cannot turn that gate into PASS.",
++    "Select the three exact original imported note rows. In the PDF note, observe four distinct nonoverlapping file chips labelled fixture.pdf, corresponding to the four unchanged Markdown references to the same677-byte asset. Preserve all four references.",
++    "Retain the original English table/styles and Hebrew/two-image observations as current-binary checks; prior f0 screenshots remain baseline evidence only.",
++    "The original UI-INPUT action whitelist cannot open an attachment; do not claim PDF openability from the screenshot. A real scoped file-open requires an already-supported observed public action and separate root approval for that exact input.",
++    "Record actual screenshot/AX evidence, original UI-DONE, normal exact-PID/path termination and locked state/config/eight-file/97-byte preservation. External full physical closure is mandatory.",
++    "Cold is a separately admitted original300-second phase after warm FULL, using the same actual signed binary and an unchanged fresh protected snapshot. Observe automatic registration again before any fallback button."
+   ],
+   "limits": [
+     "No Shortcut/AppIntent/Sync/Resume/Widget/outbox operation, no Note creation/edit or save command, no defaults/config/model/ledger mutation.",
+     "View-state changes from normal Settings/sidebar use may occur; protected Notes configuration and all8 files must remain exact.",
+     "Foreign Force Quit/LocalAuthentication windows are untouched; observe only their public geometry if relevant to actual target overlap.",
+     "No automatic/visual PASS from parser/file contents or process launch.",
+-    "Frozen Mac lacks AppleNotesSyncLifecycle attachment; the separate proposed fix is not in this binary.",
+-    "Private NotebookLibrary uses temporaryLocations; cold automatic registration is a distinct observed outcome, not persistent LocationStore acceptance."
++    "Private NotebookLibrary uses temporaryLocations; cold automatic registration is a distinct observed outcome, not persistent LocationStore acceptance.",
++    "Preserve BOTH/batch1/automaticallyfalse and sole claimedDC2C generation268CA exactly; no outgoing recovery/queue/Undo/ACK, incoming replay, Shortcut or AppIntent in this warm/cold cohort.",
++    "Protect the exact97-byte private S07 note in addition to the original eight managed files and both ledger hashes.",
++    "Current new-app identities, actual signed member count and actual execution runner hashes are NULL. Original historical134/1001/action hash are provenance, never substitute identity.",
++    "Warm/cold launch cannot close real appleNotesSyncDidChange delivery or unsaved-draft preservation. Those need a separately admitted genuine incoming commit/event with the app continuously running, coordinated by the Apple owner."
+   ],
+   "noAutomaticSuccessor": true,
+-  "phase": "qa-managed-notes-ui-warm-01",
+-  "runnerSHA256": "5c0bc1fa1b04e58b96b89d920d620b6af5e5b080acdead73cd3d19588a743edc",
++  "phase": "qa-managed-notes-ui-1102-warm-01",
++  "runnerSHA256": null,
+   "runner": {
++    "path": null,
++    "sha256": null,
++    "bindingRequired": true
++  },
++  "appIdentity": {
++    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
++    "sourceInputCount": 710,
++    "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
++    "marketingVersion": "1.5.2",
++    "buildVersion": "2026121102",
++    "bundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
++    "teamIdentifier": "NA6HPWARQ2",
++    "appPath": null,
++    "executableSHA256": null,
++    "frameworkSHA256": null,
++    "actionsDataSHA256": null,
++    "signedMembersManifestPath": null,
++    "signedMembersManifestSHA256": null,
++    "actualSignedMemberCount": null,
++    "historicalQA1001MemberCount": 134,
++    "actualBuildResultPath": null,
++    "actualBuildResultSHA256": null,
++    "actualBuildFullSHA256": null,
++    "actualTeamCopyResultPath": null,
++    "actualTeamCopyResultSHA256": null,
++    "actualTeamCopyFullSHA256": null,
++    "appReadiness": "UNBOUND_UNTIL_ACTUAL_BUILD_TEAM_SIGN_AND_FULL_CUSTODY"
++  },
++  "originalRunner": {
+     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation/RUNNER-WARM.py",
+     "bytes": 13305,
+     "sha256": "5c0bc1fa1b04e58b96b89d920d620b6af5e5b080acdead73cd3d19588a743edc"
++  },
++  "originalPlan": {
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation/UI-PLAN-WARM.json",
++    "bytes": 7294,
++    "sha256": "cea5464b888c2e5f3b108fb97234e602c6997a4caeaf0296afd04419cc879d38"
++  },
++  "protectedLocalFiles": [
++    {
++      "name": "Inbox/NBQ S07 edd324e7 20261211 copy 01.md",
++      "bytes": 97,
++      "sha256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2"
++    }
++  ],
++  "protectedCurrentClaim": {
++    "generation": "268CA23D-A931-48DB-A74F-E21109D13706",
++    "operationIDs": [
++      "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5"
++    ]
++  },
++  "protectedQueueOperation": {
++    "id": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
++    "kind": "create",
++    "markdown": "Notebook S07 outgoing copy.\nשלום ממחברת Notebook.\nQA S07 edd324e7 20261211 UI copy 01.\n",
++    "title": "NBQ S07 edd324e7 20261211 copy 01"
++  },
++  "currentProtectionReceipt": {
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery01/LOCKED-OUTGOING-RECOVERY.json",
++    "sha256": "a11c9c079a8550fd75f419589bab3f67027c87fad3bebca72c15749e8c970c64",
++    "atUTC": "2026-12-11T18:52:25.613045+00:00",
++    "freshOwnerHandoffRequired": true,
++    "onLegitimateLaterStateChange": "Rebind only to actual Apple-owner locked receipt and explicit root review; never restore this old snapshot."
++  },
++  "rootGUIAdmitted": false,
++  "actualAdmission": null,
++  "actualWarmPhysicalBeforeCold": null,
++  "changedBinaryGates": {
++    "automaticInitialDestination": "NOT_RUN",
++    "fourPDFChips": "NOT_RUN",
++    "coldAutomaticDestination": "NOT_RUN",
++    "realPostACKLiveRefresh": "NOT_RUN_SEPARATE_GENUINE_EVENT_REQUIRED",
++    "draftSaveAcrossActivationAndEvent": "NOT_RUN_SEPARATE_ORIGINAL_UI_PROCEDURE_REQUIRED",
++    "PDFNativeOpen": "NOT_RUN_CURRENT_OPERATOR_HAS_NO_OPEN_ACTION",
++    "persistentLocationStore": "NOT_CLAIMED_PRIVATE_LIBRARY_TEMPORARY_LOCATIONS",
++    "physicalIPad": "NOT_RUN"
++  },
++  "latestOwnerPreservationReceipt": {
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-ssh-notes-request-cancel01/LOCKED-AFTER-PHYSICAL.json",
++    "sha256": "4b9016561008254ad15cba230831119004c21e06d32ebf7e420e420e5fc04a5d",
++    "atUTC": "2026-12-11T19:06:56.452956+00:00",
++    "samePreparedProtectedBytes": true,
++    "freshHandoffStillRequired": true
+   }
+ }

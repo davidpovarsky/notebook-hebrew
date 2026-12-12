@@ -1,0 +1,47 @@
+{
+  "boundedEvidenceScope": [
+    "Exact callback-ef97-closed-cache-inventory-01 contains only INVENTORY.json, CURRENT-REFERENCES.json, RETIREMENT-PLAN.prepared.json.",
+    "Adjacent closed-release-cache-inventory-20261211T112352Z contains only INVENTORY.json.",
+    "Executed AUDITa849 does not recalculate newestMtimeNS.",
+    "Bounded root Git .py/.sh path lookup for ef97/inventory contains later helpers, no authenticated original collector pointer.",
+    "Storage independently retains no original collector-body/provider pointer."
+  ],
+  "conditionChanged": false,
+  "currentFileMaximumMtimeNS": 1796975447909574923,
+  "differenceNS": 68792,
+  "directoryMaximumObserved": false,
+  "directoryVersusFileCauseEstablished": false,
+  "historicalAggregateNewestMtimeNS": 1796975447909643715,
+  "originalInventoryCollectorBodyRecovered": false,
+  "proposedAlternativeOnly": {
+    "eligibilityGranted": false,
+    "historicalExpectedAllocatedBytesNotCurrentReclaim": 543199232,
+    "objectPathManifestSHA256FromExistingPlan": "f954cfc3c727d37f2175fce4e58055cc764c9cb29d37359f67018a396c7f4adb",
+    "objects": 1872,
+    "perFilePredicates": [
+      "device",
+      "inode",
+      "uid",
+      "gid",
+      "mode",
+      "nlink==1",
+      "logicalBytes",
+      "mtimeNS"
+    ],
+    "retainedGates": [
+      "3894 protected nonobjects before/after",
+      "two complete260-entry Products trees before/after",
+      "current710 source bytes/modes/Git before/after",
+      "fivea91 pins/clean status/internal alternates before/after",
+      "finishedlease",
+      "both exact locks",
+      "producer and openhandle guards"
+    ],
+    "runtimeGranted": false,
+    "scope": "Original1872 objectFile records only; all five cache trees remain local and outside eligibility.",
+    "sourcePrepared": false
+  },
+  "runtimeResultSHA256": "e555685c6117e1f2a6ceab148407deadf549389f21360b7c9931483173d713e9",
+  "schema": "Ef97AggregateSemanticsFinding.v1",
+  "timestampToleranceAllowed": false
+}

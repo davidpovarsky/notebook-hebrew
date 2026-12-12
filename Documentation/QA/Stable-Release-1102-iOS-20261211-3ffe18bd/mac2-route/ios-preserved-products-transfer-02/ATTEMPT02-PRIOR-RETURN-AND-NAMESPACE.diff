@@ -1,0 +1,146 @@
+--- attempt01/STREAM-PRODUCTS.prepared.py
++++ attempt02/STREAM-PRODUCTS.prepared.py
+@@ -19,6 +19,32 @@
+ for name in [plan["controllerFile"],"transit_launcher.py","finite_observer.py",planpath.name]:
+  b=(Q/name).read_bytes();small[name]={"bytes":len(b),"base64":base64.b64encode(b).decode()}
+ assert sum(x["bytes"] for x in small.values())<131072
++# Exact zero-payload, fully returned attempt01 is a prerequisite; preserve its evidence.
++prior=plan["priorAttempt"];prior_rows={}
++for name,item in prior["gcpProofs"].items():
++ p=Path(item["path"])
++ assert p.parent==Path(prior["gcpEvidenceRoot"]) and p.is_file() and not p.is_symlink()
++ assert p.stat().st_size<=65536 and sha(p)==item["sha256"]
++ prior_rows[name]=json.loads(p.read_bytes())
++scope=prior_rows["SCOPE-RETURN.json"];transport=prior_rows["TRANSPORT-RESULT.json"]
++provider=prior_rows["PROVIDER-TERMINAL.json"];prior_physical=prior_rows["PHYSICAL-CLOSURE.json"]
++assert scope["classification"]=="PRE_PAYLOAD_CAPACITY_REFUSAL_FULL_ACTUAL_SCOPE_RETURN"
++assert scope["allActualP2TransferScopeReturned"] is True and scope["acceptedProductTransfer"] is False
++assert scope["nativeResultSHA256"]==prior["importResultSHA256"] and scope["nativePhysicalSHA256"]==prior["importPhysicalSHA256"]
++assert scope["Mac1"]["entered"] is False and scope["Mac1"]["exportSSHEntryExists"] is False
++assert scope["Mac2"]["productsProofsAcceptedProductsAllAbsent"] is True
++assert transport["outcome"]=="FAILED" and transport["sentBytes"]==transport["readBytes"]==0
++assert transport["remoteMutationUnknown"] is False and transport["sshExit"]=={"import":1}
++assert provider["ok"] is True and provider["job"]["id"]==prior["providerJob"]
++assert provider["job"]["status"]=="failed" and provider["job"]["exit_code"]==1 and provider["job"]["error"] is None
++assert provider["job"]["finished_at"]==scope["GCP"]["providerFinishedAt"]
++assert scope["GCP"]["providerReceiptSHA256"]==prior["gcpProofs"]["PROVIDER-TERMINAL.json"]["sha256"]
++assert set(prior_physical["remote"])=={"import"}
++assert prior_physical["remote"]["import"]["receipt"]["outcome"]=="FULL_PHYSICAL_RETURN"
++assert prior_physical["remote"]["import"]["receipt"]["sha256"]==prior["importPhysicalSHA256"]
++assert len(prior_physical["GCPKnownChildObservations"])==2
++assert all(x["available"] and not x["remainingRecordedOwnedRows"] for x in prior_physical["GCPKnownChildObservations"])
++assert not os.path.lexists(Path(prior["gcpEvidenceRoot"])/"export-SSH-ENTRY.json")
+ ev.mkdir();(ev/"ADMISSION.actual.json").write_bytes(ap.read_bytes())
+ def persist(name,j):
+  b=(json.dumps(j,indent=2,ensure_ascii=False)+"\n").encode()
+--- attempt01/REMOTE-ENVELOPE.prepared.py
++++ attempt02/REMOTE-ENVELOPE.prepared.py
+@@ -22,6 +22,29 @@
+  assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[n]
+  data[n]=b
+ assert sum(map(len,data.values()))<131072
++# Attempt01 remains immutable; verify the actual sole-host FULL and fresh payload absence.
++prior=plan["priorAttempt"]
++if AD["role"]=="export":
++ assert not os.path.lexists(prior["exportRoot"]),"Attempt01 never exported; unexpected namespace requires reconciliation"
++else:
++ assert AD["role"]=="import"
++ old=pathlib.Path(prior["importRoot"])
++ for p in [old,*old.parents]:assert p.is_dir() and not p.is_symlink()
++ assert old.stat().st_uid==501 and old.stat().st_gid==20 and old!=base
++ previous={}
++ for name,pathkey,hashkey in [("result","importResultPath","importResultSHA256"),("physical","importPhysicalPath","importPhysicalSHA256")]:
++  p=pathlib.Path(prior[pathkey])
++  assert p.parent==old/"evidence/products-transfer-01" and p.is_file() and not p.is_symlink()
++  for parent in [p.parent,*p.parent.parents]:assert parent.is_dir() and not parent.is_symlink()
++  assert p.stat().st_size<=65536
++  b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==prior[hashkey]
++  previous[name]=json.loads(b)
++ r=previous["result"];f=previous["physical"]
++ assert r["outcome"]=="FAILED" and r["role"]=="import" and r["sourceSHA"]==plan["sourceSHA"]
++ assert f["outcome"]=="FULL_PHYSICAL_RETURN" and f["resultSHA256"]==prior["importResultSHA256"]
++ assert len(f["observations"])==2
++ assert all(not o["remainingRecordedOwnedRows"] and all(x["available"] and x["absent"] for x in o["pids"]+o["groups"]) and all(x["free"] for x in o["locks"]) for o in f["observations"])
++ assert all(not os.path.lexists(old/n) for n in prior["payloadAbsenceNames"]),"Prior payload appeared; stop without retry"
+ base.mkdir(mode=0o755);os.chown(base,501,20)
+ ctrl=base/"control-products-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
+ for name,b in data.items():
+--- attempt01/PLAN.products-transit.prepared.json
++++ attempt02/PLAN.products-transit.prepared.json
+@@ -15,7 +15,7 @@
+     "export": {
+       "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+       "sshAlias": "scaleway-mac",
+-      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/ios-products-export-01",
++      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/ios-products-export-02",
+       "newDiskForecastBytes": 16777216,
+       "RAMForecastBytes": 268435456,
+       "operatingDiskMarginBytes": 1073741824,
+@@ -24,7 +24,7 @@
+     "import": {
+       "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+       "sshAlias": "scaleway-mac-2",
+-      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01",
++      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-02",
+       "newDiskForecastBytes": 201326592,
+       "RAMForecastBytes": 536870912,
+       "operatingDiskMarginBytes": 4294967296,
+@@ -1042,8 +1042,44 @@
+     "PHYSICAL.prepared.py": "b38b7c13ed72b7638b7fb7de71e12f1c7be2093f57c2a2f0ef49294467529a35",
+     "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+     "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+-    "STREAM-PRODUCTS.prepared.py": "6fe587bcb14e4a1b4fe68bc5dde526094311bc9484d9318d505042d79a64a11d",
+-    "REMOTE-ENVELOPE.prepared.py": "d7663dd6ac9127b279bfb8722e679156166de5a876bcf3d5f4ee25170e955b6f"
++    "STREAM-PRODUCTS.prepared.py": "7ae201a2909f2f24ef1cacc0007ddfe53a85daa2c92e8220b07dc83704aa6830",
++    "REMOTE-ENVELOPE.prepared.py": "6a760b5e6618162064651f2737813b47fb5861f4c37f611c01df29d78ad1c0d7"
+   },
+-  "maxPayloadDirectoryCount": 256
++  "maxPayloadDirectoryCount": 256,
++  "priorAttempt": {
++    "gcpEvidenceRoot": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-ios-products-transit-01",
++    "gcpProofs": {
++      "SCOPE-RETURN.json": {
++        "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-ios-products-transit-01/SCOPE-RETURN.json",
++        "sha256": "e1f89ae3dcd0b6882624b102889f465321d42620bf306f27b6b1e17ae65b5b07"
++      },
++      "TRANSPORT-RESULT.json": {
++        "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-ios-products-transit-01/TRANSPORT-RESULT.json",
++        "sha256": "4fdd8e3b1024e112a389d94ca79a51ed11fd7a2c02c465132649128ae6b3990e"
++      },
++      "PROVIDER-TERMINAL.json": {
++        "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-ios-products-transit-01/PROVIDER-TERMINAL.json",
++        "sha256": "dbeef3d903d64250c7115a8539b53dc6a64c67a4abe6a22308e6ed983e9fedb5"
++      },
++      "PHYSICAL-CLOSURE.json": {
++        "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-ios-products-transit-01/PHYSICAL-CLOSURE.json",
++        "sha256": "18e20eb6a3389967f5c4d71940a34cc5ca0fcdf4f9c029d107c02c86cb2b65f2"
++      }
++    },
++    "providerJob": "job_2bc0f97949ac",
++    "exportRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/ios-products-export-01",
++    "importRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01",
++    "importResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/evidence/products-transfer-01/RESULT.json",
++    "importResultSHA256": "8e8c1314ec905b1f5e340f33123387f9a58cf078e8361432d55179e4b5133a64",
++    "importPhysicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/evidence/products-transfer-01/PHYSICAL-CLOSURE.json",
++    "importPhysicalSHA256": "7638a67da2d1aac122452331be0075ae0888b1207e6970517ba69d7740e8b9c9",
++    "payloadAbsenceNames": [
++      "products",
++      "proofs",
++      "accepted-products"
++    ],
++    "readAndSentBytes": 0,
++    "exportNeverEntered": true,
++    "mustPreserveAllPriorEvidence": true
++  }
+ }
+--- attempt01/ADMISSION.example.json
++++ attempt02/ADMISSION.example.json
+@@ -3,7 +3,7 @@
+   "owner": "/root/asana_quality_storage",
+   "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+   "consumerSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+-  "planSHA256": "4610ed667ecae46e5bfeddde7fe9af4269db654a3b258a55754a006be1c45cb7",
++  "planSHA256": "7160824e76d01d2ac08e547248ece2438672c8eeb8c5c37df205e7e57f4a2d22",
+   "rootAdmissionReference": null,
+   "startByUTC": null,
+   "absoluteDeadlineUTC": null,

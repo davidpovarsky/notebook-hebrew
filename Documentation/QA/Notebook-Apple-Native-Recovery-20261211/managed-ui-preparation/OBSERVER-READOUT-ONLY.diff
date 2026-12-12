@@ -1,0 +1,26 @@
+--- observer58806
++++ observer18a646
+@@ -56,7 +56,7 @@
+  if role=='AXSecureTextField':return rows
+  if len(path)<10:
+   try:xs=ax.array(node,'AXChildren')
+-  except AssertionError:xs=[]
++  except AssertionError as ex:row['childrenObservationError']=str(ex);xs=[]
+   for i,x in enumerate(xs):scan(ax,x,path+(i,),rows)
+  return rows
+ out=[];observed=[]
+@@ -85,4 +85,13 @@
+ p=E/('UI-OBSERVATION-%02d.json'%seq)
+ with p.open('x')as f:json.dump(v,f,indent=2,ensure_ascii=False);f.write('\n');f.flush();os.fsync(f.fileno())
+ os.chown(p,501,20)
+-print(json.dumps({'observation':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sequence':seq,'frontmostPID':state['frontmostPID'],'appPID':PID,'windows':out,'unsettled':observed,'screenshots':shots},ensure_ascii=False))
++brief=[]
++for w in out:
++ controls=[]
++ for row in w['AX']:
++  if any(row.get(k)for k in ['title','description','identifier','value']) or row['role']in('AXRow','AXOutline','AXTabGroup'):
++   z={k:v for k,v in row.items()if v is not None}
++   if isinstance(z.get('value'),str)and len(z['value'])>1000:z['value']=z['value'][:1000];z['valuePreviewOnly']=True
++   controls.append(z)
++ brief.append({'CG':w['CG'],'AXNodeCount':len(w['AX']),'controls':controls})
++print(json.dumps({'observation':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sequence':seq,'frontmostPID':state['frontmostPID'],'appPID':PID,'windows':brief,'unsettled':observed,'screenshots':shots,'fullRawAXRetained':True},ensure_ascii=False))

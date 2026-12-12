@@ -1,0 +1,17 @@
+{
+  "_notice": "You have 5 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_cf81174e0a094c33810f6820e5a3eda6/script.py"
+  ],
+  "cwd": null,
+  "duration": 0.15,
+  "hub_request_id": "hreq_90917a367e5546bc",
+  "interpreter": "python3",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_cf81174e0a094c33810f6820e5a3eda6/script.py\", line 9, in <module>\n    end=datetime.datetime.fromisoformat(AD[\"absoluteDeadlineUTC\"]).timestamp();assert 20<end-time.time()<=60\nValueError: Invalid isoformat string: '2026-12-12T03:37:05.752Z'",
+  "returncode": 1,
+  "sudo": true
+}

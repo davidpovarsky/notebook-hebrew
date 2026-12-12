@@ -1,0 +1,161 @@
+{
+  "outcome": "FAILED",
+  "role": "export",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "startedAt": "2026-12-11T23:42:50.514338+00:00",
+  "controllerPID": 59568,
+  "controllerPGID": 59566,
+  "groups": [
+    {
+      "pid": 59575,
+      "pgid": 59575,
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ]
+    },
+    {
+      "pid": 59579,
+      "pgid": 59579,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ]
+    },
+    {
+      "pid": 59580,
+      "pgid": 59580,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ]
+    },
+    {
+      "pid": 59588,
+      "pgid": 59588,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ]
+    },
+    {
+      "pid": 59593,
+      "pgid": 59593,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ]
+    },
+    {
+      "pid": 59599,
+      "pgid": 59599,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "pid": 59575,
+      "pgid": 59575,
+      "exit": 0,
+      "stdout": "Aqua\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pid": 59579,
+      "pgid": 59579,
+      "exit": 0,
+      "stdout": "17179869184\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ],
+      "pid": 59580,
+      "pgid": 59580,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ],
+      "pid": 59588,
+      "pgid": 59588,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ],
+      "pid": 59593,
+      "pgid": 59593,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ],
+      "pid": 59599,
+      "pgid": 59599,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "absoluteDeadlineUTC": "2026-12-11T23:44:46.278472+00:00",
+  "noBuildOrAppOrResolve": true,
+  "consumerSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "new1102Acceptance": false,
+  "automaticRetry": false,
+  "physicalClosureRequired": true,
+  "budgetsReleased": false,
+  "entryResources": {
+    "at": "2026-12-11T23:42:50.747934+00:00",
+    "freeDiskBytes": 7149182976,
+    "memory": {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 50%\n",
+      "sysctl": "vm.swapusage: total = 5632.00M  used = 5119.81M  free = 512.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "at": "2026-12-11T23:42:50.526628+00:00",
+      "available": true,
+      "freePercent": 50,
+      "pressure": 1,
+      "swapUsedMiB": 5119.81,
+      "memoryCapacityIsRoundedEstimate": true
+    },
+    "physicalRAMBytes": 17179869184,
+    "requiredDiskBytes": 4848615424,
+    "requiredRAMBytes": 3489660928,
+    "joinedProducerCensus": {}
+  }
+}

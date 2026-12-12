@@ -1,0 +1,142 @@
+{
+  "schema": "NotebookCallbackStaticFiveRead.v1",
+  "state": "SOURCE_ONLY_UNADMITTED",
+  "owner": "/root/asana_quality_storage",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "newCollectorProvenance": "NEW read-only collector. Standalone original static-read executable was not recovered. Reuses exact five argv records from historical2f90 recipe and the retained donor-diagnosis120/90/30 wrapper/closure; no historical proof values are reused.",
+  "workerSHA256": "a608e0607981da61a8c864d2223711e9b7678e8d002fb01c7ecdd58cc0007414",
+  "operatorSHA256": "8fe7617e502ecce28ca9dd49e6d61bec73d3ac1384a608350514fa8c320c109c",
+  "physicalSHA256": "a41d5b65b6b43191647a8660879272e958dc471453f6508e5fdcffe02bf730a2",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "uid": 501,
+  "gid": 20,
+  "bootstrap": "Aqua",
+  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01",
+  "originalRecipe": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ios-callback-bft-07/STATIC-LINK-READONLY.json",
+    "sha256": "2f90ddcd754e407ce5673a41986e74beaef97431c513333dcd805c276deab851",
+    "scope": "Command/proof-schema recipe only; old bytes never qualify0721."
+  },
+  "prior": {
+    "resultSHA256": "b0f5583fa9ea222c6c359a533f1dabc892969efa719245eedeaea5d82df2eb1b",
+    "buildSHA256": "ea272be89aee89fea2183df315bf14a4bc27adedb74690ce0dfc6c45239432c4",
+    "physicalSHA256": "07b464b96245bf3af418aa284b1f564183e8bb78941b526e62830c33b0c987ca",
+    "buildLogSHA256": "0a2a6e601350afe315e5d9e325ac6795cbb5f00166a1e204c206d8a5920ce5ab",
+    "compilerExitCode": 0,
+    "wrapperOutcome": "FAILED",
+    "runtimeExecuted": false
+  },
+  "staticCommands": [
+    {
+      "label": "testBinaryArchitectures",
+      "argv": [
+        "xcrun",
+        "lipo",
+        "-archs",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests"
+      ]
+    },
+    {
+      "label": "objectArchitectures",
+      "argv": [
+        "xcrun",
+        "lipo",
+        "-archs",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o"
+      ]
+    },
+    {
+      "label": "objectMachOHeader",
+      "argv": [
+        "xcrun",
+        "otool",
+        "-hv",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o"
+      ]
+    },
+    {
+      "label": "testBinaryDynamicLoads",
+      "argv": [
+        "xcrun",
+        "otool",
+        "-L",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests"
+      ]
+    },
+    {
+      "label": "testBinaryDefinedSymbols",
+      "argv": [
+        "xcrun",
+        "nm",
+        "-arch",
+        "arm64",
+        "-gU",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests"
+      ]
+    }
+  ],
+  "bounds": {
+    "wholeSeconds": 120,
+    "activeSeconds": 90,
+    "closureSeconds": 30,
+    "physicalHelperMaximumSeconds": 20,
+    "additionalRAMBytes": 268435456,
+    "newDiskBytes": 16777216,
+    "osDiskReserveBytes": 4294967296,
+    "osRAMReserveBytes": 2684354560,
+    "ordinaryDiskBytes": 536870912,
+    "ordinaryRAMBytes": 536870912,
+    "gcpReserveBytes": 100663296,
+    "gcpNewBudgetBytes": 16777216,
+    "staticCommandMaximumSeconds": 20,
+    "smallStreamLimitBytes": 65536,
+    "nmPerStreamLimitBytes": 7340032,
+    "terminalReceiptReserveBytes": 1048576
+  },
+  "inputPolicy": "No source/cache/product/descriptor mutation, copy, compile, resolution, signing, app or simulator entry. Source710/four current0721 pins/static files/finished lease/old receipts are checked before and after under the same three existing shared reader locks. External closure uses exclusive nonblocking availability checks and two PID/PG absence observations.",
+  "sourceManifest": {
+    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+    "sha256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "files": 710
+  },
+  "currentSources": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750",
+  "currentSharedPackages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+  "currentDerived": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750",
+  "pins": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec"
+    },
+    {
+      "identity": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0"
+    },
+    {
+      "identity": "swiftmath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7"
+    },
+    {
+      "identity": "swiftsoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015"
+    }
+  ],
+  "existingLocks": [
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/bba6792006962f1e03fb4d80.workspace.lock",
+    "/Users/m1/.local/state/mac-storage/locks/0dd3a18084e38571f15567f7.workspace.lock"
+  ],
+  "freshFields": {
+    "rootGrant": null,
+    "producerCensus": null,
+    "result": null,
+    "proofSHA256": null,
+    "xctestrunPath": null,
+    "xctestrunSHA256": null,
+    "physicalClosure": null
+  },
+  "outputPolicy": "Full bounded command stdout/stderr retained only on Mac. GCP receives small metadata/proof/hash records, never binary/object/full nm streams. STATIC_LINK_READ_COMPLETE means the read finished; only unchanged v9 can qualify linkage after actual proof binding and its separate grant.",
+  "rootAllocationConfirmed": false,
+  "qualifierInvocationAuthorized": false,
+  "nativeAuthorized": false,
+  "noAutomaticSuccessor": true
+}

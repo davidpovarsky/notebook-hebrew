@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1797056835.0222878,
+    "duration_s": 17.49,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-12T06:27:32.542823+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_20ba34135944",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"state\": \"GCP_DISPATCH_CURRENT472_02_ONCE\", \"atUTC\": \"2026-12-12T06:27:15.153084+00:00\", \"pid\": 1605508, \"pgid\": 1605507, \"admissionPath\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/root-control-recovery-2312/CURRENT472-02-ADMISSION-20261212T062715153084.json\", \"admissionSHA256\": \"802bc60823cfadb33c141e0b5103661bca41152309d106ccf5aef8ae8688ab06\", \"gcpEvidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-retirement-02\", \"hardDeadlineUTC\": \"2026-12-12T06:28:15.153084+00:00\"}\n{\"GCPKnownChildren\": [{\"alive\": [], \"at\": \"2026-12-12T06:27:32.422756+00:00\"}, {\"alive\": [], \"at\": \"2026-12-12T06:27:32.522937+00:00\"}], \"children\": [{\"at\": \"2026-12-12T06:27:15.222434+00:00\", \"exitCode\": 0, \"finishedAt\": \"2026-12-12T06:27:25.366804+00:00\", \"label\": \"entry\", \"naturalTerminal\": true, \"pgid\": 1605524, \"pid\": 1605524, \"remoteSHA256\": \"9d050417a86021f815bf5f3fc394b260028e01fdcdb5cf82a177b5d5c59853e6\"}, {\"at\": \"2026-12-12T06:27:25.383033+00:00\", \"exitCode\": 0, \"finishedAt\": \"2026-12-12T06:27:32.418365+00:00\", \"label\": \"physical\", \"naturalTerminal\": true, \"pgid\": 1605530, \"pid\": 1605530, \"remoteSHA256\": \"b99135a209bf6e21d084ea2466a4e03a92cce97035013ec68ff0f84498ba6a83\"}], \"elapsedSeconds\": 17.21039429702796, \"endedUTC\": \"2026-12-12T06:27:32.422687+00:00\", \"noAutomaticRetry\": true, \"noAutomaticSuccessor\": true, \"originalActiveSeconds\": 40, \"originalClosureSeconds\": 20, \"originalWholeSeconds\": 60, \"outcome\": \"WORKER_AND_PHYSICAL_RETURNED\", \"outerProviderNaturalTerminalStillRequired\": true, \"physical\": {\"files\": {\"ADMISSION.actual.json\": {\"bytes\": 3147, \"sha256\": \"ecc0751d35a379286d3ff491af6c1f6f3fb5e7942cd2bb86bef0892ee2e49bae\"}, \"ENTRY.json\": {\"bytes\": 2719, \"sha256\": \"d6378a8a2557d3440c180a6119b144e66e0ca80f3315135cde773b53d8189613\"}, \"PHYSICAL-CLOSURE.json\": {\"bytes\": 3036, \"sha256\": \"68971de0d90da0197560a89119f5931f0081bad850272e0d814a3d3eb6652c17\"}}, \"freeBytes\": 7146147840, \"partialRequiresRootReconciliation\": false, \"physicalObserverReadOnly\": true, \"physicalPath\": \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-object-only-retirement-02/PHYSICAL-CLOSURE.json\", \"physicalSHA256\": \"68971de0d90da0197560a89119f5931f0081bad850272e0d814a3d3eb6652c17\", \"retirementCompleted\": true}, \"physicalClosureConfirmed\": true, \"providerKind\": \"natural SSH entry and physical transports; outer provider still required\", \"resultSHA256\": \"3639156bc24b5ab0913c2311162a4351d775588bab2d671d4bcc306c613832f2\", \"retirementCompleted\": true, \"schema\": \"NotebookCurrent472PersistedDispatch.v1\", \"startedUTC\": \"2026-12-12T06:27:15.212332+00:00\", \"withinOriginalWholeDeadline\": true, \"workerOutcome\": \"EXACT_CURRENT_OBJECT_SCOPE_RETIRED\"}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-12T06:27:15.048439+00:00",
+    "status": "succeeded",
+    "timeout_s": 75,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

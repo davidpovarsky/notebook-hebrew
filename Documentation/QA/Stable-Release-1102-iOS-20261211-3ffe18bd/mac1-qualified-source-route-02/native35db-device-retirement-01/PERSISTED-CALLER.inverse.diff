@@ -1,0 +1,151 @@
+--- current/RUN-COMPLETED-DEVICE.prepared.py
++++ original/RUN-COMPLETED-DEVICE.prepared.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """Persisted single-host sequencing of reviewed ENTRY -> natural SSH terminal -> independent PHYSICAL.
+-One completed owned UUID only; no second worker, retry, or successor. Original120s with90/30 and16MiB GCP caps.
++No second worker, retry, altered selection, or native successor. Original 60/40/20 and16MiB caps apply.
+ """
+ import base64,datetime as dt,hashlib,json,os,resource,shlex,signal,stat,subprocess,sys,time
+ from pathlib import Path
+@@ -12,7 +12,7 @@
+ assert sha(raw_ad)==sys.argv[2]
+ A=json.loads(raw_ad);P=json.loads((Q/"PLAN.prepared.json").read_bytes())
+ assert A["authorizedByRoot"] is True and A["authorizeRetirement"] is True
+-assert A["authorizeExactCompletedDevice"] is True and A["rootAdmissionReference"]
++assert A["authorizeExactCurrent0721Retirement"] is True and A["rootAdmissionReference"]
+ assert A["owner"]==P["owner"]=="/root/asana_quality_storage"
+ assert sha((Q/"PLAN.prepared.json").read_bytes())==A["planSHA256"]
+ assert sha((Q/"ENTRY-ENVELOPE.prepared.py").read_bytes())==P["entrySHA256"]
+@@ -21,11 +21,11 @@
+ start=time.monotonic();start_utc=now()
+ assert start_utc<dt.datetime.fromisoformat(A["startByUTC"])
+ remaining=(dt.datetime.fromisoformat(A["hardDeadlineUTC"])-start_utc).total_seconds()
+-assert 30<remaining<=120
++assert 20<remaining<=60
+ end=start+remaining
+ ev=Path(sys.argv[3])
+ allowed=Path("/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd")
+-assert ev.parent==allowed and ev.name.startswith("stable-release-1102-native35db-retirement-")
++assert ev.parent==allowed and ev.name.startswith("stable-release-1102-current0721-retirement-")
+ assert not os.path.lexists(ev)
+ assert type(A["gcpPeerAdditionalBudgetBytes"]) is int and A["gcpPeerAdditionalBudgetBytes"]>=16*1024**2
+ v=os.statvfs(str(allowed));assert v.f_bavail*v.f_frsize>=96*1024**2+16*1024**2+A["gcpPeerAdditionalBudgetBytes"]
+@@ -82,91 +82,49 @@
+  b=outpath.read_bytes();e=errpath.read_bytes()
+  assert len(b)<=2*1024**2 and len(e)<=65536
+  return row,b,e
+-R={"schema":"NotebookExactCompletedDevicePersistedDispatch.v1","startedUTC":start_utc.isoformat(),
++R={"schema":"NotebookCurrent472PersistedDispatch.v1","startedUTC":start_utc.isoformat(),
+    "outcome":"HANDOFF_REQUIRED","retirementCompleted":False,"physicalClosureConfirmed":False,
+-   "originalWholeSeconds":120,"activeSeconds":90,"closureSeconds":30,
+-   "noAutomaticRetry":True,"noAutomaticSuccessor":True,"outerProviderNaturalTerminalStillRequired":True,
+-   "MacEntryObserved":False,"workerResultKnown":False}
+-entry_terminal=None;fact=None;launch=None;result=None;result_raw=None
++   "originalWholeSeconds":60,"originalActiveSeconds":40,"originalClosureSeconds":20,
++   "noAutomaticRetry":True,"noAutomaticSuccessor":True,"outerProviderNaturalTerminalStillRequired":True}
+ try:
+  files={}
+  for n in ("PLAN.prepared.json",P["controllerFile"],"INPUTS.json","finite_observer.py","small_phase_launcher.py"):
+   b=(Q/n).read_bytes();files[n]={"base64":base64.b64encode(b).decode(),"bytes":len(b),"sha256":sha(b)}
+  bound={"files":files,"totalBytes":sum(x["bytes"] for x in files.values())}
+  entry=(Q/"ENTRY-ENVELOPE.prepared.py").read_text()
+- entry_marker='BOUND=json.loads("__BOUND_INPUTS_JSON__")'
+- auth_marker='AUTH=json.loads("__ROOT_ADMISSION_JSON__")'
+- assert entry.splitlines().count(entry_marker)==entry.splitlines().count(auth_marker)==1
+- entry=entry.replace("\n"+entry_marker+"\n","\nBOUND=json.loads("+repr(json.dumps(bound))+")\n")
+- entry=entry.replace("\n"+auth_marker+"\n","\nAUTH=json.loads("+repr(json.dumps(A))+")\n")
++ entry=entry.replace('BOUND=json.loads("__BOUND_INPUTS_JSON__")',"BOUND=json.loads("+repr(json.dumps(bound))+")")
++ entry=entry.replace('AUTH=json.loads("__ROOT_ADMISSION_JSON__")',"AUTH=json.loads("+repr(json.dumps(A))+")")
+  assert "__BOUND_INPUTS_JSON__" not in entry and "__ROOT_ADMISSION_JSON__" not in entry
+  persist("ADMISSION.actual.json",raw_ad);persist("ENTRY.actual.py",entry.encode())
+- try:
+-  entry_terminal,stdout,stderr=invoke("entry",entry,12)
+- except BaseException as exc:
+-  R["entryTransportError"]={"type":type(exc).__name__,"message":str(exc)}
+-  entry_terminal=next((x for x in children if x["label"]=="entry"),None)
+-  stdout=(ev/"entry.stdout").read_bytes() if (ev/"entry.stdout").is_file() else b""
+-  stderr=(ev/"entry.stderr").read_bytes() if (ev/"entry.stderr").is_file() else b""
+-  assert len(stdout)<=2*1024**2 and len(stderr)<=65536
++ entry_terminal,stdout,stderr=invoke("entry",entry,12)
++ assert entry_terminal["naturalTerminal"] and entry_terminal["exitCode"] in (0,1)
+  decoded=[]
+  for line in stdout.splitlines():
+-  try:
+-   value=json.loads(line)
+-   if isinstance(value,dict):decoded.append(value)
++  try:decoded.append(json.loads(line))
+   except (ValueError,UnicodeDecodeError):pass
+- facts=[x for x in decoded if x.get("state")=="ENTERED_COMPLETED_DEVICE_RETIREMENT"]
+- launches=[x for x in decoded if "launcherPID" in x and "childPID" in x]
+- results=[x for x in decoded if x.get("schema")=="NotebookCompletedDeviceRetirement.v1"]
+- terminals=[x for x in decoded if "outerDeadlineExceeded" in x]
+- assert len(facts)<=1 and len(launches)<=1 and len(results)<=1 and len(terminals)<=1
+- fact=facts[0] if facts else None;launch=launches[0] if launches else None;result=results[0] if results else None
+- R["MacEntryObserved"]=fact is not None
+- R["entryTransport"]=entry_terminal
+- if terminals:R["originalLauncherTerminal"]=terminals[0]
+- assert fact is not None,"No authenticated entry record; remote state is not inferred or retried"
++ fact=next(x for x in decoded if x.get("state")=="ENTERED_CURRENT0721_OBJECT_ONLY_RETIREMENT")
++ launch=next(x for x in decoded if "launcherPID" in x and "childPID" in x)
++ result=next(x for x in decoded if x.get("schema")=="NotebookCurrent0721ObjectRetirement.v1")
++ terminal=next(x for x in decoded if "outerDeadlineExceeded" in x)
++ assert terminal["outerDeadlineExceeded"] is False and terminal["childExitCode"] in (0,1)
++ result_raw=(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode()
++ result_ref=persist("RESULT.worker.json",result_raw,terminal=True)
+  persist("ENTRY.mac.json",fact["entry"],terminal=True)
+- if result is not None:
+-  result_raw=(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode()
+-  result_ref=persist("RESULT.mac-raw.json",result_raw,terminal=True)
+-  R.update(workerResultKnown=True,resultSHA256=result_ref["sha256"],workerOutcome=result["outcome"])
+- actual={"providerNaturalTerminal":bool(entry_terminal and entry_terminal.get("naturalTerminal") is True),
+-         "providerFinishedAt":entry_terminal.get("finishedAt") if entry_terminal else None,
+-         "providerKind":"actual SSH entry transport; outer GCP provider terminal remains separate",
+-         "physicalTemplateSHA256":P["physicalSHA256"],
+-         "resultSHA256":sha(result_raw) if result_raw is not None else None,
+-         "actualWorkerPID":result.get("controllerPID") if result is not None else None,
+-         "actualWorkerPGID":result.get("controllerPGID") if result is not None else None,
+-         "launcherChildPID":launch.get("childPID") if launch is not None else None,
+-         "launcherChildPGID":launch.get("childPGID") if launch is not None else None,
+-         "workerResultRaw":result_raw.decode() if result_raw is not None else None}
+- physical=(Q/"PHYSICAL.prepared.py").read_text()
+- marker='ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")'
+- assert physical.splitlines().count(marker)==1
+- physical=physical.replace("\n"+marker+"\n","\nACTUAL=json.loads("+repr(json.dumps(actual))+")\n")
++ actual={"providerNaturalTerminal":True,"providerFinishedAt":entry_terminal["finishedAt"],
++         "providerKind":"natural SSH entry transport; outer GCP provider terminal remains separate",
++         "resultSHA256":result_ref["sha256"],"actualWorkerPID":result["controllerPID"],
++         "actualWorkerPGID":result["controllerPGID"],"launcherChildPID":launch["childPID"],
++         "launcherChildPGID":launch["childPGID"],"workerResultRaw":result_raw.decode()}
++ physical=(Q/"PHYSICAL.prepared.py").read_text().replace(
++  'ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")',"ACTUAL=json.loads("+repr(json.dumps(actual))+")")
+  assert "__ACTUAL_RESULT_AND_LAUNCHER_JSON__" not in physical
+  persist("PHYSICAL.actual.py",physical.encode(),terminal=True)
+- # A known entry reaches independent closure even without worker terminal stdout.
+  closed,out,err=invoke("physical",physical,2)
++ assert closed["naturalTerminal"] and closed["exitCode"]==0
+  physical_result=json.loads(out)
+- assert physical_result["physicalPath"]==P["physicalReceiptPath"]
+- F=physical_result["physical"]
+- full_raw=(json.dumps(F,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode()
+- assert sha(full_raw)==physical_result["physicalSHA256"]
+- full_ref=persist("PHYSICAL.mac-raw.json",full_raw,terminal=True)
+- if physical_result.get("workerResultRaw") is not None:
+-  recovered=physical_result["workerResultRaw"].encode()
+-  assert sha(recovered)==F["resultSHA256"]
+-  if result_raw is None:
+-   result_raw=recovered;result=json.loads(recovered)
+-   result_ref=persist("RESULT.mac-raw.json",recovered,terminal=True)
+-   R.update(workerResultKnown=True,resultSHA256=result_ref["sha256"],workerOutcome=result["outcome"])
+-  else:assert recovered==result_raw
+- R["physical"]={"path":physical_result["physicalPath"],"sha256":full_ref["sha256"],"receipt":F}
+- assert closed["naturalTerminal"] and closed["exitCode"]==0 and F["physicalClosureConfirmed"] is True
+- assert entry_terminal and entry_terminal["naturalTerminal"] and entry_terminal["exitCode"] in (0,1)
+- R.update(outcome="WORKER_AND_PHYSICAL_RETURNED",retirementCompleted=F["retirementCompleted"],
+-          workerOutcome=F["outcome"],resultSHA256=F["resultSHA256"],
++ assert physical_result["physicalSHA256"] and physical_result["physicalPath"]==P["physicalReceiptPath"]
++ R.update(outcome="WORKER_AND_PHYSICAL_RETURNED",retirementCompleted=result["retirementCompleted"],
++          workerOutcome=result["outcome"],resultSHA256=result_ref["sha256"],physical=physical_result,
+           physicalClosureConfirmed=True,providerKind="natural SSH entry and physical transports; outer provider still required")
+ except BaseException as exc:
+  R["error"]={"type":type(exc).__name__,"message":str(exc)}

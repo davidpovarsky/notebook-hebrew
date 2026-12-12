@@ -1,0 +1,106 @@
+{
+  "GCPKnownChildren": [
+    {
+      "alive": [],
+      "at": "2026-12-12T09:03:18.288102+00:00"
+    },
+    {
+      "alive": [],
+      "at": "2026-12-12T09:03:18.388321+00:00"
+    }
+  ],
+  "children": [
+    {
+      "at": "2026-12-12T09:03:04.684643+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-12T09:03:10.914762+00:00",
+      "label": "entry",
+      "naturalTerminal": true,
+      "pgid": 1645217,
+      "pid": 1645217,
+      "remoteSHA256": "c032582ed8e03d71327f4ca218fb77861860e730d0a4c3e9250062f2db0d6ad4"
+    },
+    {
+      "at": "2026-12-12T09:03:10.930620+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-12T09:03:18.269113+00:00",
+      "label": "physical",
+      "naturalTerminal": true,
+      "pgid": 1645281,
+      "pid": 1645281,
+      "remoteSHA256": "e77b931fc2796b568e1f43a6871501dbbae0c739a378e961ad4121789097ebe2"
+    }
+  ],
+  "elapsedSeconds": 13.615857033990324,
+  "endedUTC": "2026-12-12T09:03:18.288021+00:00",
+  "noAutomaticRetry": true,
+  "noAutomaticSuccessor": true,
+  "originalActiveSeconds": 40,
+  "originalClosureSeconds": 20,
+  "originalWholeSeconds": 60,
+  "outcome": "WORKER_AND_PHYSICAL_RETURNED",
+  "outerProviderNaturalTerminalStillRequired": true,
+  "physical": {
+    "files": {
+      "ADMISSION.actual.json": {
+        "bytes": 18338,
+        "sha256": "b8ad1ee11525554aa213d07a3329cd3c1c9c87529e8a22a790f74689ccfab49b"
+      },
+      "ENTRY.json": {
+        "bytes": 3195,
+        "sha256": "f7b561fadd226dbbef35ee4b1a7d389eb3a382a3166de490bf0cf72076293933"
+      },
+      "PHYSICAL-CLOSURE.json": {
+        "bytes": 3118,
+        "sha256": "b176af9bee89ffbaaebea5a7244ce2174c0f77ef42b8c99d56dcf2a3cfb41759"
+      }
+    },
+    "freeBytes": 7307923456,
+    "partialRequiresRootReconciliation": false,
+    "physicalObserverReadOnly": true,
+    "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-sdkexplicit-retirement-01/PHYSICAL-CLOSURE.json",
+    "physicalSHA256": "b176af9bee89ffbaaebea5a7244ce2174c0f77ef42b8c99d56dcf2a3cfb41759",
+    "retirementCompleted": true
+  },
+  "physicalClosureConfirmed": true,
+  "providerKind": "natural SSH entry and physical transports; outer provider still required",
+  "resultSHA256": "af549747af364d48e5ebd2d4ff35322895abd2aee5c8148c89010070f2228f78",
+  "retainedEvidence": {
+    "NATIVE-PRESERVATION-BEFORE.json": {
+      "GCP": {
+        "bytes": 87479,
+        "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-sdkexplicit-retirement-01/NATIVE-PRESERVATION-BEFORE.json",
+        "sha256": "d8a67212ef7736959c0329e04d364967ccbcbfb0ee0520c596884497635ddf2e"
+      },
+      "bytes": 87479,
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-sdkexplicit-retirement-01/NATIVE-PRESERVATION-BEFORE.json",
+      "sha256": "d8a67212ef7736959c0329e04d364967ccbcbfb0ee0520c596884497635ddf2e"
+    },
+    "PATH-OUTCOMES.jsonl": {
+      "GCP": {
+        "bytes": 62593,
+        "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-sdkexplicit-retirement-01/PATH-OUTCOMES.jsonl",
+        "sha256": "d915054a5ddbf025ad54f3681d9466bbe51f3a9c60634580eab5e5c4e2bb6c7a"
+      },
+      "bytes": 62593,
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-sdkexplicit-retirement-01/PATH-OUTCOMES.jsonl",
+      "sha256": "d915054a5ddbf025ad54f3681d9466bbe51f3a9c60634580eab5e5c4e2bb6c7a"
+    },
+    "PRESERVATION-BEFORE.json": {
+      "GCP": {
+        "bytes": 3,
+        "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-sdkexplicit-retirement-01/PRESERVATION-BEFORE.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "bytes": 3,
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-sdkexplicit-retirement-01/PRESERVATION-BEFORE.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  },
+  "retentionEvidenceCustodyComplete": true,
+  "retirementCompleted": true,
+  "schema": "NotebookCurrentSDK267PersistedDispatch.v1",
+  "startedUTC": "2026-12-12T09:03:04.672206+00:00",
+  "withinOriginalWholeDeadline": true,
+  "workerOutcome": "EXACT_CURRENT_TYPED_CACHE_FILES_RETIRED"
+}

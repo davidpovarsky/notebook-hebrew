@@ -1,0 +1,148 @@
+{
+  "status": "SOURCE_PREPARED_NOT_STAGED_NOT_ADMITTED",
+  "phase": "qa-s07-outbound-claim-recovery-04",
+  "sourceRoot": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery04-app-press-preparation",
+  "publicationRoot": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-S07-Outbound-Recovery-20261211/app-press-phase04",
+  "files": {
+    "RUNNER.py": {
+      "sha256": "1079356559a88166734028aa3a7e6121f548a8948d41599f800be80570d10ca7",
+      "bytes": 13428
+    },
+    "S07-STATE-FENCES.py": {
+      "sha256": "8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600",
+      "bytes": 4870
+    },
+    "OBSERVE-OWN-UI.py": {
+      "sha256": "ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d",
+      "bytes": 13662
+    },
+    "UI-INPUT.py": {
+      "sha256": "27cda249a07164b911097dd6b95fb6e06f5145b2296b42dbfaddb6bc4b5ed18d",
+      "bytes": 18262
+    },
+    "UI-CALL.py": {
+      "sha256": "29e5ad3144b6c99f304499f8b1fcf9428be42d653cc6caf391f3c6698907ff60",
+      "bytes": 1422
+    },
+    "COMPLETE-UI.py": {
+      "sha256": "174bebf4c83055ee4ceebe2fd7e45f6e9ff3ee5a629deea3e39d70f3915fa2aa",
+      "bytes": 6341
+    },
+    "PHYSICAL-AND-LOCKED-RECOVERY.py": {
+      "sha256": "c4b088a280eeddf62c541571b26bd23aebb803f46bf8549e0924a8ba1f6f8c3e",
+      "bytes": 5020
+    },
+    "UI-PLAN.json": {
+      "sha256": "549b4d43ed038dd66d94758eb8433461dba567b41daed44905642e8eaeb89067",
+      "bytes": 23989
+    },
+    "STAGE-MAC1-FILES.py": {
+      "sha256": "08dc60edfa3cd14025a645573ceb8c68e3136a9dd74a1cf6103445e134b48f78",
+      "bytes": 19570
+    },
+    "SOURCE.diff": {
+      "sha256": "f39182092592cd6520045afa00b42bb657b96846a55aa4272ca9ab7223216dc1",
+      "bytes": 87070
+    },
+    "EXACT-BYTE-INVERSE.json": {
+      "sha256": "251a3eb9dd54c100a48eb990a5b30bfcd9562c46d3babb9e7f997b58145c5884",
+      "bytes": 6588
+    },
+    "PRIMARY-CONTRACTS.json": {
+      "sha256": "e2ce0fa99a9156516e83bd99a9b570ae9a18c63806b2d994ba75890f888ce610",
+      "bytes": 2101
+    },
+    "README.md": {
+      "sha256": "b0035cd343baa83e0867abb1ca7477eb4f950757a685c9973d08f82d8d43aacc",
+      "bytes": 6918
+    }
+  },
+  "stageFiles": [
+    {
+      "name": "RUNNER.py",
+      "sha256": "1079356559a88166734028aa3a7e6121f548a8948d41599f800be80570d10ca7",
+      "bytes": 13428
+    },
+    {
+      "name": "UI-PLAN.json",
+      "sha256": "549b4d43ed038dd66d94758eb8433461dba567b41daed44905642e8eaeb89067",
+      "bytes": 23989
+    },
+    {
+      "name": "OBSERVE-OWN-UI.py",
+      "sha256": "ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d",
+      "bytes": 13662
+    },
+    {
+      "name": "UI-INPUT.py",
+      "sha256": "27cda249a07164b911097dd6b95fb6e06f5145b2296b42dbfaddb6bc4b5ed18d",
+      "bytes": 18262
+    },
+    {
+      "name": "UI-CALL.py",
+      "sha256": "29e5ad3144b6c99f304499f8b1fcf9428be42d653cc6caf391f3c6698907ff60",
+      "bytes": 1422
+    },
+    {
+      "name": "S07-STATE-FENCES.py",
+      "sha256": "8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600",
+      "bytes": 4870
+    }
+  ],
+  "stageTotalBytes": 75633,
+  "sourceOnly": true,
+  "MacCalls": 0,
+  "stageInvocations": 0,
+  "nativeInvocations": 0,
+  "physicalScopeHeld": false,
+  "nativeBudget": {
+    "wholeSeconds": 300,
+    "activeSeconds": 270,
+    "closureSeconds": 30,
+    "RAMBytes": 1073741824,
+    "newDiskBytes": 134217728,
+    "inputCap": 16,
+    "observationCap": 24,
+    "callCap": 48
+  },
+  "futureStageBudget": {
+    "wholeSeconds": 120,
+    "RAMBytes": 268435456,
+    "newDiskBytes": 33554432
+  },
+  "requiredFreshRootGrant": true,
+  "priorActual03": {
+    "phase": "qa-s07-outbound-claim-recovery-03",
+    "status": "BLOCKED_BEFORE_ANY_UI_INPUT_GLOBAL_FOCUSED_ELEMENT_AX_CANNOT_COMPLETE",
+    "normalAppLaunches": 1,
+    "inputIntents": 0,
+    "requestCount": 0,
+    "confirmationCount": 0,
+    "capturedClaimUnchanged": true,
+    "phaseResultSHA256": "2a432fb2db7c42832c038d7f288d4eed270c101ec91ad5d61f045bf2291f1100",
+    "physicalSHA256": "2cfd42deaa9c0016b6618308d7a026a72a0149a79be68367c4a3728ee7fcb162",
+    "fullSupplementSHA256": "5bb632f1bcde68a6f0a67846a1516981356999ae53d81ef066850048704f03a4",
+    "lockedSHA256": "270bf11d59bebcea3c4fd6f280674714038f3fdd4939138723ff24106ea54524",
+    "transportActionSHA256": "ffae47d8d8555d1d66fde51d3fee8d9a2deea3a2b8f70677555428dabcb9f29e",
+    "earlierAttempt": {
+      "phase": "qa-s07-outbound-claim-recovery-02",
+      "status": "BLOCKED_BEFORE_ANY_UI_INPUT",
+      "normalAppLaunches": 1,
+      "inputIntents": 0,
+      "requestCount": 0,
+      "confirmationCount": 0,
+      "capturedClaimUnchanged": true,
+      "phaseResultSHA256": "6efe998c515302f60c28c0b399857572e3f398582caa514a2815b98dc752389b",
+      "physicalSHA256": "3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194",
+      "fullSupplementSHA256": "53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c",
+      "lockedSHA256": "1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851",
+      "earlierAttempt": {
+        "phase": "qa-s07-outbound-claim-recovery-01",
+        "status": "PHASE_DEADLINE_BLOCKED_BEFORE_SETTINGS",
+        "requestCount": 0,
+        "confirmationCount": 0,
+        "capturedClaimUnchanged": true
+      }
+    }
+  }
+}

@@ -1,0 +1,963 @@
+--- new/FILE-STAGE-ENTRY.template.py
++++ retained/REMOTE-ENVELOPE.prepared.py
+@@ -1,112 +1,52 @@
+-"""Small file-only binding of the retained Archive route; no compiler or app entry."""
+-from pathlib import Path
+-import os,sys,json,hashlib,base64,socket,datetime,time,stat,subprocess,signal,fcntl
++# Existing authenticated root transport to normal m1 Aqua; no authorization is embedded.
++import pathlib,os,sys,json,hashlib,base64,socket,datetime,time
+ AD=ROOT_FILL_FRESH_ADMISSION
+ FILES=ROOT_FILL_SMALL_FILES
+-CFG=ROOT_FILL_EXECUTION_BINDING
+-now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+-end=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()
+-active=end-20
+-assert os.getuid()==0 and socket.gethostname()==CFG["hostname"]
+-assert AD["phase"]=="archive-control-stage" and AD["rootAllocationConfirmed"] is True
+-assert AD["owner"]==CFG["owner"]=="/root/apple_notes_sync" and AD["rootAdmissionReference"]
+-assert AD["sourceSHA"]==CFG["sourceSHA"] and AD["executionBindingSHA256"]==CFG["_sha256"]
+-assert 20<end-time.time()<=120 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
+-for key in ("peerAdditionalBudgetBytes","peerAdditionalRAMBytes"):
+- assert type(AD[key]) is int and AD[key]>=0
+-assert AD["peerJoinReference"] and isinstance(AD["peerScopes"],list)
+-base=Path(CFG["stageRoot"]);ctrl=Path(CFG["controlRoot"]);ev=Path(CFG["stageEvidencePath"])
+-assert base.is_dir() and not base.is_symlink() and base.stat().st_uid==501 and base.stat().st_gid==20
+-assert all(p.is_dir() and not p.is_symlink() for p in [base,*base.parents])
+-assert not os.path.lexists(ctrl) and not os.path.lexists(ev)
+-assert set(FILES)==set(CFG["archiveFiles"])
++PLAN_NAME="PLAN.archive-cache-copy.prepared.json"
++planbytes=base64.b64decode(FILES[PLAN_NAME]["base64"],validate=True)
++assert hashlib.sha256(planbytes).hexdigest()==AD["planSHA256"]
++plan=json.loads(planbytes);cfg=plan["hosts"][AD["role"]];base=pathlib.Path(cfg["root"])
++assert os.getuid()==0 and socket.gethostname()==cfg["hostname"]
++assert AD["rootAllocationConfirmed"] is True and AD["owner"]=="/root/apple_notes_sync"
++assert AD["sourceSHA"]==plan["sourceSHA"] and AD["rootAdmissionReference"]
++deadline=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()
++assert 20<deadline-time.time()<=120 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
++assert AD["role"]=="import" and base.is_dir() and not base.is_symlink()
++for p in [base,*base.parents]:assert p.is_dir() and not p.is_symlink()
++assert base.stat().st_uid==501 and base.stat().st_gid==20
++previous={}
++for key in ["sourceStageResult","sourceStageFull","archiveProfileRead","archiveProfileFull","archiveManagedPlan","priorCopyResult","priorCopyFull"]:
++ binding=plan[key];p=pathlib.Path(binding["path"])
++ assert p.is_file() and not p.is_symlink() and p.stat().st_uid==501 and p.stat().st_size<2097152
++ assert all(not parent.is_symlink() for parent in p.parents)
++ b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==binding["sha256"]
++ previous[key]=json.loads(b)
++assert previous["sourceStageResult"]["outcome"]=="PASS" and previous["sourceStageResult"]["sourceSHA"]==plan["sourceSHA"]
++assert previous["sourceStageFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["sourceStageFull"]["resultSHA256"]==plan["sourceStageResult"]["sha256"]
++assert previous["archiveProfileFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["archiveProfileFull"]["resultSHA256"]==plan["archiveProfileRead"]["sha256"]
++assert previous["archiveManagedPlan"]==plan["cachePlan"]
++prior=previous["priorCopyResult"];prior_full=previous["priorCopyFull"]
++assert prior["outcome"]=="FAILED" and prior["sourceSHA"]==plan["sourceSHA"] and prior["source"]==plan["source"] and prior["destination"]==plan["destination"]
++assert prior["cacheCopyStarted"] is False and prior["partialDestinationPreserved"] is False and prior["resolverInvoked"] is False and prior["archiveDispatched"] is False
++assert prior_full["outcome"]=="FULL_PHYSICAL_RETURN" and prior_full["resultSHA256"]==plan["priorCopyResult"]["sha256"]
++assert not os.path.lexists(base/"control-archive-cache-copy-02") and not os.path.lexists(plan["evidenceRoot"])
++assert not os.path.lexists(plan["destination"])
++expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
++assert set(FILES)==set(expected)
+ data={}
+-for name,row in FILES.items():
+- assert Path(name).name==name
++for n,row in FILES.items():
+  b=base64.b64decode(row["base64"],validate=True)
+- assert len(b)==row["bytes"]==CFG["archiveFiles"][name]["bytes"]
+- assert hashlib.sha256(b).hexdigest()==CFG["archiveFiles"][name]["sha256"]
+- data[name]=b
++ assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[n]
++ data[n]=b
+ assert sum(map(len,data.values()))<131072
+-def left(cap=3,work=True):
+- r=(active if work else end)-time.time();assert r>0,"Original stage deadline";return min(cap,r)
+-def write(path,obj):
+- b=(json.dumps(obj,indent=2,sort_keys=True)+"\n").encode()
+- with path.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+- os.chown(path,501,20);return hashlib.sha256(b).hexdigest()
+-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-procs=[];groups=[];locks=[]
+-ev.mkdir(mode=0o755);os.chown(ev,501,20)
+-write(ev/"ADMISSION.json",AD)
+-entry={"phase":"ROOT_STAGE_ENTRY","at":now(),"rootPID":os.getpid(),"rootPGID":os.getpgrp(),"sourceSHA":CFG["sourceSHA"]}
+-write(ev/"ENTRY.json",entry);print(json.dumps(entry),file=sys.stderr,flush=True)
+-result={"outcome":"FAILED","controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"sourceSHA":CFG["sourceSHA"],"owner":CFG["owner"],"startedAt":now(),"stageStarted":False,"archiveDispatched":False,"automaticRetry":False,"automaticSuccessor":False,"groups":groups,"lockPaths":CFG["stageLocks"],"controlRoot":str(ctrl)}
+-def probe(argv,cap=4):
+- allowance=left(cap);p=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+- procs.append(p);groups.append({"pid":p.pid,"pgid":p.pid,"argv":argv})
+- try:a,b=p.communicate(timeout=allowance)
+- except BaseException:
+-  for sig in (signal.SIGTERM,signal.SIGKILL):
+-   if p.poll() is not None:break
+-   try:os.killpg(p.pid,sig)
+-   except ProcessLookupError:pass
+-   try:p.wait(timeout=left(.5,False))
+-   except subprocess.TimeoutExpired:pass
+-  raise
+- assert p.returncode in (0,1),(argv[0],p.returncode,b[-160:])
+- return p.returncode,a
+-try:
+- for name in CFG["stageLocks"]:
+-  p=Path(name);s=p.lstat()
+-  assert stat.S_ISREG(s.st_mode) and s.st_uid==501 and s.st_gid==20 and not p.is_symlink()
+-  f=p.open("rb");fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f)
+- for key in ("copyResult","copyPhysical","managedPlan"):
+-  row=CFG[key];p=Path(row["path"]);s=p.lstat()
+-  assert stat.S_ISREG(s.st_mode) and s.st_uid==501 and not p.is_symlink() and s.st_size<2097152
+-  assert all(not q.is_symlink() for q in p.parents) and sha(p)==row["sha256"]
+- cr=json.loads(Path(CFG["copyResult"]["path"]).read_bytes())
+- cp=json.loads(Path(CFG["copyPhysical"]["path"]).read_bytes())
+- assert cr["outcome"]=="PASS" and cr["sourceSHA"]==CFG["sourceSHA"] and cp["outcome"]=="FULL_PHYSICAL_RETURN"
+- assert cp["resultSHA256"]==CFG["copyResult"]["sha256"]
+- assert cr["sourceUnchanged"] and cr["independentFileInodes"] and cr["alternateTargetsOwned"]
+- assert sha(Path(CFG["sourceManifestPath"]))==CFG["sourceManifestSHA256"]
+- assert not os.path.lexists(CFG["archivePlan"]["archivePath"]) and not os.path.lexists(CFG["archivePlan"]["evidencePath"])
+- assert not os.path.lexists(CFG["archivePlan"]["cachePlan"]["derived"]) and not os.path.lexists(CFG["archivePlan"]["managedLeasePath"])
+- for name in ("xcodebuild","swift-frontend","clang","xctest"):
+-  rc,out=probe(["/usr/bin/pgrep","-x",name],2);assert rc==1 and not out,"A named producer is active: "+name
+- rc,out=probe(["/usr/sbin/sysctl","-n","hw.memsize"]);assert rc==0;capacity=int(out)
+- rc,out=probe(["/usr/bin/memory_pressure","-Q"]);assert rc==0
+- import re
+- m=re.search(rb"System-wide memory free percentage:\s*(\d+)%",out);assert m,"Memory observation missing"
+- available=capacity*int(m.group(1))//100
+- rc,out=probe(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"]);assert rc==0;pressure=int(out)
+- free=os.statvfs(base).f_bavail*os.statvfs(base).f_frsize
+- need_disk=CFG["stage"]["newDiskForecastBytes"]+CFG["stage"]["operatingDiskMarginBytes"]+AD["peerAdditionalBudgetBytes"]
+- need_ram=CFG["stage"]["ownRAMForecastBytes"]+CFG["stage"]["operatingRAMMarginBytes"]+AD["peerAdditionalRAMBytes"]
+- assert free>=need_disk and available>=need_ram and pressure!=4,"Current stage capacity refusal"
+- write(ev/"FRESH-ADMISSION.json",{"at":now(),"freeBytes":free,"requiredDiskBytes":need_disk,"availableRAMBytes":available,"requiredRAMBytes":need_ram,"pressure":pressure,"peerScopes":AD["peerScopes"]})
+- write(ev/"STAGE-INTENT.json",{"at":now(),"controlRoot":str(ctrl),"files":CFG["archiveFiles"],"noCompilerOrAppEntry":True})
+- left();ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20);result["stageStarted"]=True
+- for name,b in data.items():
+-  left();p=ctrl/name
+-  with p.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+-  os.chmod(p,0o644);os.chown(p,501,20)
+-  s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_uid==501 and s.st_gid==20 and stat.S_IMODE(s.st_mode)==0o644 and sha(p)==CFG["archiveFiles"][name]["sha256"]
+- assert sorted(x.name for x in ctrl.iterdir())==sorted(data)
+- result.update(outcome="PASS_ARCHIVE_CONTROL_STAGE",files=CFG["archiveFiles"],sourceManifestSHA256=CFG["sourceManifestSHA256"])
+-except BaseException as exc:
+- result.update(error=type(exc).__name__+": "+str(exc),partialControlPreserved=os.path.lexists(ctrl))
+-finally:
+- for p in procs:
+-  if p.poll() is None:
+-   try:os.killpg(p.pid,signal.SIGTERM)
+-   except ProcessLookupError:pass
+-   try:p.wait(timeout=left(1,False))
+-   except BaseException:result["unknownProbeReturn"]=True
+- for f in locks:
+-  fcntl.flock(f,fcntl.LOCK_UN);f.close()
+- result.update(endedAt=now(),elapsedWithinWhole=time.time()<=end,physicalClosureRequired=True,budgetsReleased=False)
+- if time.time()>end:result["outcome"]="FAILED_OPERATION_BOUND_EXCEEDED"
+- digest=write(ev/"RESULT.json",result)
+- print(json.dumps({"phase":"STAGE_TERMINAL","outcome":result["outcome"],"path":str(ev/"RESULT.json"),"sha256":digest}),file=sys.stderr,flush=True)
+-sys.exit(0 if result["outcome"]=="PASS_ARCHIVE_CONTROL_STAGE" else 1)
++ctrl=base/"control-archive-cache-copy-02";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
++for name,b in data.items():
++ f=ctrl/name
++ with f.open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
++ os.chmod(f,0o644);os.chown(f,501,20)
++ assert hashlib.sha256(f.read_bytes()).hexdigest()==expected[name]
++a=ctrl/"ADMISSION.actual.json"
++with a.open("x") as out:out.write(json.dumps(AD,indent=2)+"\n");out.flush();os.fsync(out.fileno())
++os.chown(a,501,20)
++assert deadline-time.time()>20
++os.execv("/usr/bin/python3",["/usr/bin/python3",str(ctrl/"transit_launcher.py"),str(ctrl/PLAN_NAME),str(a)])
+--- new/ARCHIVE-ENTRY.template.py
++++ retained/REMOTE-ENVELOPE.prepared.py
+@@ -1,41 +1,52 @@
+-"""Existing root-to-Aqua Archive route with actual file-stage and predecessor bindings."""
+-from pathlib import Path
+-import os,sys,json,hashlib,socket,datetime,time,stat
++# Existing authenticated root transport to normal m1 Aqua; no authorization is embedded.
++import pathlib,os,sys,json,hashlib,base64,socket,datetime,time
+ AD=ROOT_FILL_FRESH_ADMISSION
+-CFG=ROOT_FILL_EXECUTION_BINDING
+-sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+-now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+-ctrl=Path(CFG["controlRoot"]);p=ctrl/"PLAN.archive.actual.json"
+-assert os.getuid()==0 and socket.gethostname()==CFG["hostname"]
+-assert AD["phase"]=="unsigned-archive" and AD["rootAllocationConfirmed"] is True
+-assert AD["owner"]==CFG["owner"]=="/root/apple_notes_sync" and AD["rootAdmissionReference"]
+-assert AD["sourceSHA"]==CFG["sourceSHA"] and AD["executionBindingSHA256"]==CFG["_sha256"]
+-assert AD["planSHA256"]==CFG["archiveFiles"][p.name]["sha256"]
+-end=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()
+-assert 180<end-time.time()<=3180 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
+-assert ctrl.is_dir() and not ctrl.is_symlink() and ctrl.stat().st_uid==501 and ctrl.stat().st_gid==20
+-assert all(q.is_dir() and not q.is_symlink() for q in [ctrl,*ctrl.parents])
+-assert sorted(q.name for q in ctrl.iterdir())==sorted(CFG["archiveFiles"])
+-for name,row in CFG["archiveFiles"].items():
+- q=ctrl/name;s=q.lstat()
+- assert stat.S_ISREG(s.st_mode) and s.st_uid==501 and s.st_gid==20 and stat.S_IMODE(s.st_mode)==0o644
+- assert s.st_size==row["bytes"] and sha(q)==row["sha256"]
+-for key,name in (("stageResultSHA256","RESULT.json"),("stagePhysicalSHA256","PHYSICAL-CLOSURE.json")):
+- q=Path(CFG["stageEvidencePath"])/name
+- assert q.is_file() and not q.is_symlink() and q.stat().st_size<2097152 and sha(q)==AD[key]
+-stage=json.loads((Path(CFG["stageEvidencePath"])/"RESULT.json").read_bytes())
+-physical=json.loads((Path(CFG["stageEvidencePath"])/"PHYSICAL-CLOSURE.json").read_bytes())
+-assert stage["outcome"]=="PASS_ARCHIVE_CONTROL_STAGE" and stage["files"]==CFG["archiveFiles"] and stage["archiveDispatched"] is False
+-assert physical["outcome"]=="FULL_PHYSICAL_RETURN" and physical["resultSHA256"]==AD["stageResultSHA256"]
+-plan=json.loads(p.read_bytes());assert plan==CFG["archivePlan"]
+-assert not os.path.lexists(plan["evidencePath"]) and not os.path.lexists(plan["archivePath"]) and not os.path.lexists(plan["cachePlan"]["derived"])
+-for key in ("copyResult","copyPhysical","managedPlan"):
+- row=CFG[key];q=Path(row["path"]);assert q.is_file() and not q.is_symlink() and sha(q)==row["sha256"]
+-a=ctrl/"ADMISSION.archive.actual.json";assert not os.path.lexists(a)
+-assert end-time.time()>180
+-b=(json.dumps(AD,indent=2,sort_keys=True)+"\n").encode()
+-with a.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+-os.chmod(a,0o644);os.chown(a,501,20)
+-print(json.dumps({"phase":"ROOT_ARCHIVE_ENTRY","at":now(),"rootPID":os.getpid(),"rootPGID":os.getpgrp(),"planSHA256":sha(p),"admissionSHA256":sha(a)}),file=sys.stderr,flush=True)
+-assert end-time.time()>180
+-os.execv("/usr/bin/python3",["/usr/bin/python3",str(ctrl/"archive_launcher.py"),str(p),str(a)])
++FILES=ROOT_FILL_SMALL_FILES
++PLAN_NAME="PLAN.archive-cache-copy.prepared.json"
++planbytes=base64.b64decode(FILES[PLAN_NAME]["base64"],validate=True)
++assert hashlib.sha256(planbytes).hexdigest()==AD["planSHA256"]
++plan=json.loads(planbytes);cfg=plan["hosts"][AD["role"]];base=pathlib.Path(cfg["root"])
++assert os.getuid()==0 and socket.gethostname()==cfg["hostname"]
++assert AD["rootAllocationConfirmed"] is True and AD["owner"]=="/root/apple_notes_sync"
++assert AD["sourceSHA"]==plan["sourceSHA"] and AD["rootAdmissionReference"]
++deadline=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()
++assert 20<deadline-time.time()<=120 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
++assert AD["role"]=="import" and base.is_dir() and not base.is_symlink()
++for p in [base,*base.parents]:assert p.is_dir() and not p.is_symlink()
++assert base.stat().st_uid==501 and base.stat().st_gid==20
++previous={}
++for key in ["sourceStageResult","sourceStageFull","archiveProfileRead","archiveProfileFull","archiveManagedPlan","priorCopyResult","priorCopyFull"]:
++ binding=plan[key];p=pathlib.Path(binding["path"])
++ assert p.is_file() and not p.is_symlink() and p.stat().st_uid==501 and p.stat().st_size<2097152
++ assert all(not parent.is_symlink() for parent in p.parents)
++ b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==binding["sha256"]
++ previous[key]=json.loads(b)
++assert previous["sourceStageResult"]["outcome"]=="PASS" and previous["sourceStageResult"]["sourceSHA"]==plan["sourceSHA"]
++assert previous["sourceStageFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["sourceStageFull"]["resultSHA256"]==plan["sourceStageResult"]["sha256"]
++assert previous["archiveProfileFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["archiveProfileFull"]["resultSHA256"]==plan["archiveProfileRead"]["sha256"]
++assert previous["archiveManagedPlan"]==plan["cachePlan"]
++prior=previous["priorCopyResult"];prior_full=previous["priorCopyFull"]
++assert prior["outcome"]=="FAILED" and prior["sourceSHA"]==plan["sourceSHA"] and prior["source"]==plan["source"] and prior["destination"]==plan["destination"]
++assert prior["cacheCopyStarted"] is False and prior["partialDestinationPreserved"] is False and prior["resolverInvoked"] is False and prior["archiveDispatched"] is False
++assert prior_full["outcome"]=="FULL_PHYSICAL_RETURN" and prior_full["resultSHA256"]==plan["priorCopyResult"]["sha256"]
++assert not os.path.lexists(base/"control-archive-cache-copy-02") and not os.path.lexists(plan["evidenceRoot"])
++assert not os.path.lexists(plan["destination"])
++expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
++assert set(FILES)==set(expected)
++data={}
++for n,row in FILES.items():
++ b=base64.b64decode(row["base64"],validate=True)
++ assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[n]
++ data[n]=b
++assert sum(map(len,data.values()))<131072
++ctrl=base/"control-archive-cache-copy-02";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
++for name,b in data.items():
++ f=ctrl/name
++ with f.open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
++ os.chmod(f,0o644);os.chown(f,501,20)
++ assert hashlib.sha256(f.read_bytes()).hexdigest()==expected[name]
++a=ctrl/"ADMISSION.actual.json"
++with a.open("x") as out:out.write(json.dumps(AD,indent=2)+"\n");out.flush();os.fsync(out.fileno())
++os.chown(a,501,20)
++assert deadline-time.time()>20
++os.execv("/usr/bin/python3",["/usr/bin/python3",str(ctrl/"transit_launcher.py"),str(ctrl/PLAN_NAME),str(a)])
+--- new/RUN-FILE-STAGE.prepared.py
++++ retained/RUN-CACHE-COPY.prepared.py
+@@ -1,170 +1,135 @@
+-"""One finite original-route phase, followed automatically by an independent physical read."""
++"""Retained finite single-host operator for the explicitly new Archive cache-copy adapter."""
+ from pathlib import Path
+-import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil
+-MODE="stage"
++import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil,concurrent.futures
+ Q=Path(__file__).resolve().parent;ap,ev=map(Path,sys.argv[1:3])
+-cfgpath=Q/"EXECUTION-BINDING.json";cfgbytes=cfgpath.read_bytes();cfg=json.loads(cfgbytes)
++planpath=Q/"PLAN.archive-cache-copy.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+-ad=json.loads(ap.read_bytes())
+-assert ad["rootAllocationConfirmed"] is True and ad["executionBindingSHA256"]==hashlib.sha256(cfgbytes).hexdigest()
+-assert ad["owner"]==cfg["owner"]=="/root/apple_notes_sync" and ad["sourceSHA"]==cfg["sourceSHA"]
+-assert ad["rootAdmissionReference"] and ad["peerJoinReference"] and isinstance(ad["peerScopes"],list)
+-expected_phase="archive-control-stage" if MODE=="stage" else "unsigned-archive"
+-assert ad["phase"]==expected_phase and MODE in ("stage","archive")
++assert ad["rootAllocationConfirmed"] is True and ad["planSHA256"]==sha(planpath) and ad["owner"]=="/root/apple_notes_sync"
++assert ad["sourceSHA"]==plan["sourceSHA"] and ad["rootAdmissionReference"]
+ end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+-assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"])
+-assert (20<end-time.time()<=120) if MODE=="stage" else (180<end-time.time()<=3180)
+-active=end-20 if MODE=="stage" else end
+-assert type(ad["peerAdditionalGCPBudgetBytes"]) is int and ad["peerAdditionalGCPBudgetBytes"]>=0 and ad["GCPPeerScopeReference"]
++assert 20<end-time.time()<=120
++active=end-20;start=time.monotonic();procs={};handles=[];entries={};terminal={};closures={}
+ assert not os.path.lexists(ev) and ev.parent.is_dir()
++assert isinstance(ad["peerAdditionalGCPBudgetBytes"],int) and ad["peerAdditionalGCPBudgetBytes"]>=0
++assert ad["GCPPeerScopeReference"]
+ assert shutil.disk_usage(ev.parent).free>=112*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+-for name,digest in cfg["controls"].items():assert sha(Q/name)==digest
+-archive_files={}
+-for name,row in cfg["archiveFiles"].items():
+- p=(Q/row["GCPRelativePath"]).resolve()
+- assert p.is_file() and not p.is_symlink() and p.is_relative_to(Q.parent/"actual-binding-01")
+- b=p.read_bytes();assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]
+- archive_files[name]={"bytes":len(b),"base64":base64.b64encode(b).decode()}
+-assert sum(x["bytes"] for x in archive_files.values())<131072
+-assert ad["planSHA256"]==cfg["archiveFiles"]["PLAN.archive.actual.json"]["sha256"]
+-cfg["_sha256"]=hashlib.sha256(cfgbytes).hexdigest()
+-remote=(Q/("FILE-STAGE-ENTRY.template.py" if MODE=="stage" else "ARCHIVE-ENTRY.template.py")).read_text()
+-remote=remote.replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(ad)).replace("CFG=ROOT_FILL_EXECUTION_BINDING","CFG="+repr(cfg))
+-if MODE=="stage":remote=remote.replace("FILES=ROOT_FILL_SMALL_FILES","FILES="+repr(archive_files))
+-assert "ROOT_FILL_" not in remote and len(remote.encode())<120000
+-ev.mkdir()
+-CAP=16*1024**2;RESERVE=64*1024
+-procs=[];handles=[];entry={};terminal={};mac_closure={};local=[]
+-start=time.monotonic()
+-def used():return sum(p.stat().st_size for p in ev.iterdir() if p.is_file())
+-def save(name,b,terminal=False,physical=False):
+- limit=CAP if physical else (CAP-32*1024 if terminal else CAP-RESERVE)
+- if terminal:assert len(b)<=16*1024
+- if physical:assert len(b)<=32*1024
+- assert used()+len(b)<=limit,"Original GCP metadata cap"
++for name,digest in plan["transportFiles"].items():assert sha(Q/name)==digest
++small={}
++for name in [plan["controllerFile"],"transit_launcher.py","finite_observer.py",planpath.name]:
++ b=(Q/name).read_bytes();small[name]={"bytes":len(b),"base64":base64.b64encode(b).decode()}
++assert sum(x["bytes"] for x in small.values())<131072
++ev.mkdir();(ev/"ADMISSION.actual.json").write_bytes(ap.read_bytes())
++def persist(name,j):
++ b=(json.dumps(j,indent=2,ensure_ascii=False)+"\n").encode()
+  with (ev/name).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+  return hashlib.sha256(b).hexdigest()
+-def persist(name,obj,terminal=False,physical=False):
+- return save(name,(json.dumps(obj,indent=2,sort_keys=True)+"\n").encode(),terminal,physical)
+-def remaining(cap=1,work=False):
+- r=(active if work else end)-time.time();assert r>0,"Original phase deadline exhausted";return min(cap,r)
+-def sshargv(code):
+- return ["sudo","-n","-u","ubuntu","ssh","-oBatchMode=yes","-oStrictHostKeyChecking=yes","-oConnectTimeout=8",cfg["sshAlias"],"sudo -n /usr/bin/python3 -c "+shlex.quote(code)]
+-def jsonlines(path):
++def sshargv(role,remote):
++ return ["sudo","-n","-u","ubuntu","ssh","-oBatchMode=yes","-oStrictHostKeyChecking=yes","-oConnectTimeout=8",plan["hosts"][role]["sshAlias"],"sudo -n /usr/bin/python3 -c "+shlex.quote(remote)]
++def spawn(role):
++ assert active-time.time()>0
++ actual={k:v for k,v in ad.items() if k!="hosts"}
++ actual.update(ad["hosts"][role]);actual["role"]=role
++ remote=(Q/"REMOTE-ENVELOPE.prepared.py").read_text().replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(actual)).replace("FILES=ROOT_FILL_SMALL_FILES","FILES="+repr(small))
++ assert "ROOT_FILL_" not in remote
++ (ev/(role+"-REMOTE.actual.py")).write_text(remote)
++ err=(ev/(role+"-STDERR.log")).open("wb",buffering=0);handles.append(err)
++ assert active-time.time()>0
++ p=subprocess.Popen(sshargv(role,remote),stdin=subprocess.PIPE if role=="import" else subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=err,start_new_session=True)
++ os.set_blocking(p.stdout.fileno(),False)
++ if role=="import":os.set_blocking(p.stdin.fileno(),False)
++ procs[role]=p;entries[role]={"sshPID":p.pid,"sshPGID":p.pid,"role":role,"at":now()}
++ persist(role+"-SSH-ENTRY.json",entries[role])
++ print(json.dumps(entries[role]),flush=True)
++ return p
++def allowance():
++ r=active-time.time();assert r>0,"Original 100-second active source window expired";return min(1,r)
++def disk_guard():
++ assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())<=16*1024**2,"GCP metadata cap"
++ assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]
++def jsonlines(p):
+  found=[]
+- for b in path.read_bytes().splitlines():
++ for b in p.read_bytes().splitlines():
+   try:found.append(json.loads(b))
+   except (UnicodeDecodeError,json.JSONDecodeError):pass
+  return found
+-def stop_local(p):
+- for sig,seconds in ((signal.SIGTERM,1),(signal.SIGKILL,.5)):
+-  if p.poll() is not None:break
+-  try:os.killpg(p.pid,sig)
+-  except ProcessLookupError:pass
+-  try:p.wait(timeout=max(.01,min(seconds,end-time.time())))
+-  except subprocess.TimeoutExpired:pass
+-save("ADMISSION.actual.json",ap.read_bytes())
+-save("REMOTE.actual.py",remote.encode())
+-result={"outcome":"FAILED","mode":MODE,"at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"automaticRetry":False,"automaticSuccessor":False,"noResidentArchive":True,"physicalClosureRequired":True}
+-p=None
++out=(ev/"import-STDOUT.log").open("wb",buffering=0);handles.append(out)
++result={"outcome":"FAILED","at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"automaticRetry":False,"noResidentSourceArchive":True,"physicalClosureRequired":True}
++sent=0;readbytes=0;wirehash=hashlib.sha256();ready=False;buf=bytearray();eof=False;closed_stdin=False
+ try:
+- out=(ev/"STDOUT.log").open("xb",buffering=0);err=(ev/"STDERR.log").open("xb",buffering=0);handles.extend((out,err))
+- remaining(work=True)
+- p=subprocess.Popen(sshargv(remote),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+- procs.append(p)
+- persist("SSH-ENTRY.json",{"at":now(),"pid":p.pid,"pgid":p.pid,"mode":MODE})
+- print(json.dumps({"phase":"SSH_ENTRY","at":now(),"pid":p.pid,"pgid":p.pid,"mode":MODE}),flush=True)
+- for pipe in (p.stdout,p.stderr):os.set_blocking(pipe.fileno(),False)
+- streams={p.stdout.fileno():out,p.stderr.fileno():err}
+- while streams or p.poll() is None:
+-  allowance=remaining(work=True)
+-  assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+-  rd,_,_=select.select(list(streams),[],[],allowance)
+-  for fd in rd:
+-   b=os.read(fd,65536)
+-   if b:
+-    assert used()+len(b)<=CAP-RESERVE,"Original GCP metadata cap"
+-    streams[fd].write(b)
+-   else:del streams[fd]
+- rows=jsonlines(ev/"STDERR.log")+jsonlines(ev/"STDOUT.log")
+- roots=[r for r in rows if r.get("phase")==("ROOT_STAGE_ENTRY" if MODE=="stage" else "ROOT_ARCHIVE_ENTRY")]
+- assert len(roots)==1;entry=roots[0]
+- if MODE=="stage":
+-  terms=[r for r in rows if r.get("phase")=="STAGE_TERMINAL"];assert len(terms)==1;terminal=terms[0]
+-  result["remoteResultOutcome"]=terminal["outcome"]
+- else:
+-  launches=[r for r in rows if "launcherPID" in r and "childPID" in r and "childPGID" in r]
+-  terms=[r for r in rows if "childExitCode" in r and "outerDeadlineExceeded" in r]
+-  assert len(launches)==len(terms)==1
+-  assert launches[0]["launcherPID"]==entry["rootPID"]
+-  entry.update(launches[0]);terminal=terms[0]
+- result.update(outcome="ORIGINAL_ROUTE_TERMINAL",rootEntry=entry,remoteTerminal=terminal,sshExitCode=p.returncode)
++ receiver=spawn("import");receiver.stdin.close();ready=True;receiver_eof=False;lastdisk=0
++ while not (receiver_eof and receiver.poll() is not None):
++  seconds=allowance()
++  if time.monotonic()-lastdisk>1:disk_guard();lastdisk=time.monotonic()
++  rd,_,_=select.select([] if receiver_eof else [receiver.stdout.fileno()],[],[],seconds)
++  if rd:
++   b=os.read(receiver.stdout.fileno(),65536)
++   if b:out.write(b)
++   else:receiver_eof=True
++ assert receiver.returncode==0,("import",receiver.returncode)
++ rows=jsonlines(ev/"import-STDERR.log")
++ ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL"];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
++ assert len(ts)==len(ls)==1 and ts[0]["outcome"]=="PASS" and ts[0]["wireBytes"]==0
++ terminal["import"]=ts[0];entries["import"].update(ls[0])
++ result.update(outcome="CACHE_COPY_AND_QUALIFICATION_PASS",sentBytes=0,readBytes=0,remoteTerminal=terminal)
+ except BaseException as exc:
+- result.update(error=type(exc).__name__+": "+str(exc)[:2000],remoteOutcomeUncertain=p is not None)
++ result.update(error=type(exc).__name__+": "+str(exc),sentBytes=sent,readBytes=readbytes,remoteMutationUnknown=ready)
+ finally:
+- if p is not None and p.poll() is None:stop_local(p)
++ for role,p in procs.items():
++  if p.poll() is None:
++   for sig,seconds in [(signal.SIGTERM,3),(signal.SIGKILL,2)]:
++    if p.poll() is not None:break
++    try:os.killpg(p.pid,sig)
++    except ProcessLookupError:pass
++    try:p.wait(timeout=max(.01,min(seconds,end-time.time())))
++    except subprocess.TimeoutExpired:pass
+  for f in handles:f.close()
+- result.update(transportEndedAt=now(),elapsedSeconds=time.monotonic()-start,sshExitCode=p.poll() if p is not None else None)
+- try:persist("TRANSPORT-RESULT.json",result,terminal=True)
+- except BaseException as exc:
+-  result["transportPersistenceError"]=type(exc).__name__+": "+str(exc)[:2000]
+-  print(json.dumps({"phase":"TRANSPORT_PERSISTENCE_FAILED","error":result["transportPersistenceError"]}),flush=True)
+-# A transport failure never skips this independent closure attempt.
+-try:
+- assert p is not None and p.poll() is not None
+- rows=jsonlines(ev/"STDERR.log")+jsonlines(ev/"STDOUT.log")
+- roots=[r for r in rows if r.get("phase")==("ROOT_STAGE_ENTRY" if MODE=="stage" else "ROOT_ARCHIVE_ENTRY")]
+- assert len(roots)==1;root=roots[0]
+- request={"mode":MODE,"deadlineEpoch":end-2,"rootPID":root["rootPID"],"rootPGID":root["rootPGID"],"rootTerminalObserved":p.poll() is not None}
+- if MODE=="stage":
+-  terms=[r for r in rows if r.get("phase")=="STAGE_TERMINAL"];assert len(terms)==1
+-  request["resultSHA256"]=terms[0]["sha256"]
+- else:
+-  launches=[r for r in rows if "launcherPID" in r and "childPID" in r and "childPGID" in r]
+-  terms=[r for r in rows if "childExitCode" in r and "outerDeadlineExceeded" in r]
+-  assert len(launches)==len(terms)==1
+-  assert launches[0]["launcherPID"]==root["rootPID"]
+-  request.update({k:launches[0][k] for k in ("childPID","childPGID")})
+-  request["launcherTerminalObserved"]=True
+- physical=(Q/"PHYSICAL-ARCHIVE.template.py").read_text().replace("REQUEST=ROOT_FILL_PHYSICAL_REQUEST","REQUEST="+repr(request)).replace("CFG=ROOT_FILL_EXECUTION_BINDING","CFG="+repr(cfg))
+- assert "ROOT_FILL_" not in physical
+- allowance=end-time.time()-2;assert allowance>6
+- cp=subprocess.Popen(sshargv(physical),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(cp)
+- try:a,b=cp.communicate(timeout=allowance)
++ result.update(transportEndedAt=now(),elapsedSeconds=time.monotonic()-start,sshExit={k:p.poll() for k,p in procs.items()})
++ persist("TRANSPORT-RESULT.json",result)
++# Physical read is separate from the exited mutation process and uses only recorded IDs.
++def close_role(role):
++ p=procs[role];rows=jsonlines(ev/(role+"-STDERR.log"))
++ ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL" and r.get("sha256")];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
++ assert p.poll() is not None and len(ts)==len(ls)==1
++ request={"root":plan["hosts"][role]["root"],"hostname":plan["hosts"][role]["hostname"],"deadlineEpoch":end-3,"resultSHA256":ts[0]["sha256"],**{k:ls[0][k] for k in ["launcherPID","launcherPGID","childPID","childPGID"]}}
++ remote=(Q/"PHYSICAL.prepared.py").read_text().replace("REQUEST=ROOT_FILL_PHYSICAL_REQUEST","REQUEST="+repr(request))
++ remaining=end-time.time()-3;assert remaining>3
++ cp=subprocess.Popen(sshargv(role,remote),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
++ try:a,b=cp.communicate(timeout=max(.01,end-time.time()-3))
+  except BaseException:
+-  stop_local(cp);raise
+- assert len(a)<=8*1024**2 and len(b)<=128*1024,"Physical metadata exceeded bound"
+- save("PHYSICAL-STDERR.log",b)
+- j=json.loads(a)
+- assert j["phase"]=="PHYSICAL_TERMINAL"
+- rawp=base64.b64decode(j.pop("rawPhysicalBase64"),validate=True);rawr=base64.b64decode(j.pop("rawResultBase64"),validate=True)
+- assert hashlib.sha256(rawp).hexdigest()==j["sha256"] and hashlib.sha256(rawr).hexdigest()==j["resultSHA256"]
+- save("PHYSICAL-CLOSURE.mac-raw.json",rawp);save("RESULT.mac-raw.json",rawr)
+- mac_closure={"externalReadPID":cp.pid,"externalReadPGID":cp.pid,"externalReadNaturalExit":cp.returncode,"receipt":j}
+- assert cp.returncode==0 and j["outcome"]=="FULL_PHYSICAL_RETURN"
+-except BaseException as exc:
+- mac_closure.update(outcome="HANDOFF_REQUIRED",error=type(exc).__name__+": "+str(exc)[:2000])
+-known={x.pid for x in procs}
+-try:
+- for iteration in range(2):
+-  allowance=remaining(1)
+-  q=subprocess.run(["ps","-eo","pid=,ppid=,pgid=,comm="],text=True,capture_output=True,timeout=allowance)
+-  rows=[]
+-  if q.returncode==0:
+-   for line in q.stdout.splitlines():
+-    f=line.split(None,3)
+-    if len(f)==4 and (int(f[0]) in known or int(f[2]) in known):rows.append(line.strip())
+-  local.append({"at":now(),"available":q.returncode==0,"remainingRecordedOwnedRows":rows})
+-  if iteration==0:assert remaining(1)>.5;time.sleep(.5)
+-except BaseException as exc:local.append({"at":now(),"available":False,"error":type(exc).__name__+": "+str(exc)[:2000]})
+-full=mac_closure.get("externalReadNaturalExit")==0 and mac_closure.get("outcome")!="HANDOFF_REQUIRED" and "error" not in mac_closure and mac_closure.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" and len(local)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local) and time.time()<=end
+-physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","mode":MODE,"remote":mac_closure,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True,"withinOriginalWholeDeadline":time.time()<=end}
+-try:physical_sha=persist("PHYSICAL-CLOSURE.json",physical,physical=True)
+-except BaseException as exc:
+- physical_sha=None;full=False
+- print(json.dumps({"phase":"PHYSICAL_PERSISTENCE_FAILED","error":type(exc).__name__+": "+str(exc)[:2000],"record":physical}),flush=True)
+-raw_result=json.loads((ev/"RESULT.mac-raw.json").read_bytes()) if (ev/"RESULT.mac-raw.json").is_file() else {}
+-success=full and p is not None and p.returncode==0 and raw_result.get("outcome")==("PASS_ARCHIVE_CONTROL_STAGE" if MODE=="stage" else "PASS_UNSIGNED_ARCHIVE_CUSTODY") and "transportPersistenceError" not in result
+-print(json.dumps({"outcome":"PASS" if success else "FAILED_OR_HANDOFF_REQUIRED","mode":MODE,"physical":physical["outcome"],"physicalSHA256":physical_sha,"evidence":str(ev),"noAutomaticSuccessor":True}),flush=True)
+-sys.exit(0 if success else 1)
++  for sig in [signal.SIGTERM,signal.SIGKILL]:
++   if cp.poll() is not None:break
++   try:os.killpg(cp.pid,sig)
++   except ProcessLookupError:pass
++   try:cp.wait(timeout=max(.01,min(1,end-time.time())))
++   except subprocess.TimeoutExpired:pass
++  raise
++ (ev/(role+"-PHYSICAL-STDOUT.log")).write_bytes(a);(ev/(role+"-PHYSICAL-STDERR.log")).write_bytes(b)
++ assert cp.returncode==0,(role,cp.returncode,b[-300:])
++ j=json.loads(a);assert j["phase"]=="PHYSICAL_TERMINAL" and j["outcome"]=="FULL_PHYSICAL_RETURN"
++ return {"role":role,"externalReadPID":cp.pid,"externalReadPGID":cp.pid,"externalReadNaturalExit":cp.returncode,"receipt":j}
++futures={}
++with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
++ for role in procs:futures[role]=pool.submit(close_role,role)
++ for role,f in futures.items():
++  try:closures[role]=f.result(timeout=max(.01,end-time.time()))
++  except BaseException as exc:closures[role]={"role":role,"outcome":"HANDOFF_REQUIRED","error":type(exc).__name__+": "+str(exc)}
++# The relay cannot claim its own PID disappeared. This is returned by the GCP provider afterward.
++known={p.pid for p in procs.values()};known|={x["externalReadPID"] for x in closures.values() if "externalReadPID" in x}
++local=[]
++for iteration in range(2):
++ remaining=end-time.time();assert remaining>0
++ q=subprocess.run(["ps","-eo","pid=,ppid=,pgid=,comm="],text=True,capture_output=True,timeout=min(1,remaining))
++ ownedrows=[]
++ if q.returncode==0:
++  for line in q.stdout.splitlines():
++   f=line.split(None,3)
++   if len(f)==4 and (int(f[0]) in known or int(f[2]) in known):ownedrows.append(line.strip())
++ local.append({"at":now(),"available":q.returncode==0,"remainingRecordedOwnedRows":ownedrows})
++ if iteration==0:
++  assert end-time.time()>1;time.sleep(.5)
++full=all(x.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" for x in closures.values()) and len(closures)==1 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local)
++physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","remote":closures,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True}
++persist("PHYSICAL-CLOSURE.json",physical)
++print(json.dumps({"outcome":result["outcome"],"physical":physical["outcome"],"transportResultSHA256":sha(ev/"TRANSPORT-RESULT.json"),"physicalSHA256":sha(ev/"PHYSICAL-CLOSURE.json"),"evidence":str(ev)}),flush=True)
++sys.exit(0 if result["outcome"]=="CACHE_COPY_AND_QUALIFICATION_PASS" and full else 1)
+--- new/RUN-ARCHIVE.prepared.py
++++ retained/RUN-CACHE-COPY.prepared.py
+@@ -1,170 +1,135 @@
+-"""One finite original-route phase, followed automatically by an independent physical read."""
++"""Retained finite single-host operator for the explicitly new Archive cache-copy adapter."""
+ from pathlib import Path
+-import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil
+-MODE="archive"
++import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil,concurrent.futures
+ Q=Path(__file__).resolve().parent;ap,ev=map(Path,sys.argv[1:3])
+-cfgpath=Q/"EXECUTION-BINDING.json";cfgbytes=cfgpath.read_bytes();cfg=json.loads(cfgbytes)
++planpath=Q/"PLAN.archive-cache-copy.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+-ad=json.loads(ap.read_bytes())
+-assert ad["rootAllocationConfirmed"] is True and ad["executionBindingSHA256"]==hashlib.sha256(cfgbytes).hexdigest()
+-assert ad["owner"]==cfg["owner"]=="/root/apple_notes_sync" and ad["sourceSHA"]==cfg["sourceSHA"]
+-assert ad["rootAdmissionReference"] and ad["peerJoinReference"] and isinstance(ad["peerScopes"],list)
+-expected_phase="archive-control-stage" if MODE=="stage" else "unsigned-archive"
+-assert ad["phase"]==expected_phase and MODE in ("stage","archive")
++assert ad["rootAllocationConfirmed"] is True and ad["planSHA256"]==sha(planpath) and ad["owner"]=="/root/apple_notes_sync"
++assert ad["sourceSHA"]==plan["sourceSHA"] and ad["rootAdmissionReference"]
+ end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+-assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"])
+-assert (20<end-time.time()<=120) if MODE=="stage" else (180<end-time.time()<=3180)
+-active=end-20 if MODE=="stage" else end
+-assert type(ad["peerAdditionalGCPBudgetBytes"]) is int and ad["peerAdditionalGCPBudgetBytes"]>=0 and ad["GCPPeerScopeReference"]
++assert 20<end-time.time()<=120
++active=end-20;start=time.monotonic();procs={};handles=[];entries={};terminal={};closures={}
+ assert not os.path.lexists(ev) and ev.parent.is_dir()
++assert isinstance(ad["peerAdditionalGCPBudgetBytes"],int) and ad["peerAdditionalGCPBudgetBytes"]>=0
++assert ad["GCPPeerScopeReference"]
+ assert shutil.disk_usage(ev.parent).free>=112*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+-for name,digest in cfg["controls"].items():assert sha(Q/name)==digest
+-archive_files={}
+-for name,row in cfg["archiveFiles"].items():
+- p=(Q/row["GCPRelativePath"]).resolve()
+- assert p.is_file() and not p.is_symlink() and p.is_relative_to(Q.parent/"actual-binding-01")
+- b=p.read_bytes();assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]
+- archive_files[name]={"bytes":len(b),"base64":base64.b64encode(b).decode()}
+-assert sum(x["bytes"] for x in archive_files.values())<131072
+-assert ad["planSHA256"]==cfg["archiveFiles"]["PLAN.archive.actual.json"]["sha256"]
+-cfg["_sha256"]=hashlib.sha256(cfgbytes).hexdigest()
+-remote=(Q/("FILE-STAGE-ENTRY.template.py" if MODE=="stage" else "ARCHIVE-ENTRY.template.py")).read_text()
+-remote=remote.replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(ad)).replace("CFG=ROOT_FILL_EXECUTION_BINDING","CFG="+repr(cfg))
+-if MODE=="stage":remote=remote.replace("FILES=ROOT_FILL_SMALL_FILES","FILES="+repr(archive_files))
+-assert "ROOT_FILL_" not in remote and len(remote.encode())<120000
+-ev.mkdir()
+-CAP=16*1024**2;RESERVE=64*1024
+-procs=[];handles=[];entry={};terminal={};mac_closure={};local=[]
+-start=time.monotonic()
+-def used():return sum(p.stat().st_size for p in ev.iterdir() if p.is_file())
+-def save(name,b,terminal=False,physical=False):
+- limit=CAP if physical else (CAP-32*1024 if terminal else CAP-RESERVE)
+- if terminal:assert len(b)<=16*1024
+- if physical:assert len(b)<=32*1024
+- assert used()+len(b)<=limit,"Original GCP metadata cap"
++for name,digest in plan["transportFiles"].items():assert sha(Q/name)==digest
++small={}
++for name in [plan["controllerFile"],"transit_launcher.py","finite_observer.py",planpath.name]:
++ b=(Q/name).read_bytes();small[name]={"bytes":len(b),"base64":base64.b64encode(b).decode()}
++assert sum(x["bytes"] for x in small.values())<131072
++ev.mkdir();(ev/"ADMISSION.actual.json").write_bytes(ap.read_bytes())
++def persist(name,j):
++ b=(json.dumps(j,indent=2,ensure_ascii=False)+"\n").encode()
+  with (ev/name).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+  return hashlib.sha256(b).hexdigest()
+-def persist(name,obj,terminal=False,physical=False):
+- return save(name,(json.dumps(obj,indent=2,sort_keys=True)+"\n").encode(),terminal,physical)
+-def remaining(cap=1,work=False):
+- r=(active if work else end)-time.time();assert r>0,"Original phase deadline exhausted";return min(cap,r)
+-def sshargv(code):
+- return ["sudo","-n","-u","ubuntu","ssh","-oBatchMode=yes","-oStrictHostKeyChecking=yes","-oConnectTimeout=8",cfg["sshAlias"],"sudo -n /usr/bin/python3 -c "+shlex.quote(code)]
+-def jsonlines(path):
++def sshargv(role,remote):
++ return ["sudo","-n","-u","ubuntu","ssh","-oBatchMode=yes","-oStrictHostKeyChecking=yes","-oConnectTimeout=8",plan["hosts"][role]["sshAlias"],"sudo -n /usr/bin/python3 -c "+shlex.quote(remote)]
++def spawn(role):
++ assert active-time.time()>0
++ actual={k:v for k,v in ad.items() if k!="hosts"}
++ actual.update(ad["hosts"][role]);actual["role"]=role
++ remote=(Q/"REMOTE-ENVELOPE.prepared.py").read_text().replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(actual)).replace("FILES=ROOT_FILL_SMALL_FILES","FILES="+repr(small))
++ assert "ROOT_FILL_" not in remote
++ (ev/(role+"-REMOTE.actual.py")).write_text(remote)
++ err=(ev/(role+"-STDERR.log")).open("wb",buffering=0);handles.append(err)
++ assert active-time.time()>0
++ p=subprocess.Popen(sshargv(role,remote),stdin=subprocess.PIPE if role=="import" else subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=err,start_new_session=True)
++ os.set_blocking(p.stdout.fileno(),False)
++ if role=="import":os.set_blocking(p.stdin.fileno(),False)
++ procs[role]=p;entries[role]={"sshPID":p.pid,"sshPGID":p.pid,"role":role,"at":now()}
++ persist(role+"-SSH-ENTRY.json",entries[role])
++ print(json.dumps(entries[role]),flush=True)
++ return p
++def allowance():
++ r=active-time.time();assert r>0,"Original 100-second active source window expired";return min(1,r)
++def disk_guard():
++ assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())<=16*1024**2,"GCP metadata cap"
++ assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]
++def jsonlines(p):
+  found=[]
+- for b in path.read_bytes().splitlines():
++ for b in p.read_bytes().splitlines():
+   try:found.append(json.loads(b))
+   except (UnicodeDecodeError,json.JSONDecodeError):pass
+  return found
+-def stop_local(p):
+- for sig,seconds in ((signal.SIGTERM,1),(signal.SIGKILL,.5)):
+-  if p.poll() is not None:break
+-  try:os.killpg(p.pid,sig)
+-  except ProcessLookupError:pass
+-  try:p.wait(timeout=max(.01,min(seconds,end-time.time())))
+-  except subprocess.TimeoutExpired:pass
+-save("ADMISSION.actual.json",ap.read_bytes())
+-save("REMOTE.actual.py",remote.encode())
+-result={"outcome":"FAILED","mode":MODE,"at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"automaticRetry":False,"automaticSuccessor":False,"noResidentArchive":True,"physicalClosureRequired":True}
+-p=None
++out=(ev/"import-STDOUT.log").open("wb",buffering=0);handles.append(out)
++result={"outcome":"FAILED","at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"automaticRetry":False,"noResidentSourceArchive":True,"physicalClosureRequired":True}
++sent=0;readbytes=0;wirehash=hashlib.sha256();ready=False;buf=bytearray();eof=False;closed_stdin=False
+ try:
+- out=(ev/"STDOUT.log").open("xb",buffering=0);err=(ev/"STDERR.log").open("xb",buffering=0);handles.extend((out,err))
+- remaining(work=True)
+- p=subprocess.Popen(sshargv(remote),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+- procs.append(p)
+- persist("SSH-ENTRY.json",{"at":now(),"pid":p.pid,"pgid":p.pid,"mode":MODE})
+- print(json.dumps({"phase":"SSH_ENTRY","at":now(),"pid":p.pid,"pgid":p.pid,"mode":MODE}),flush=True)
+- for pipe in (p.stdout,p.stderr):os.set_blocking(pipe.fileno(),False)
+- streams={p.stdout.fileno():out,p.stderr.fileno():err}
+- while streams or p.poll() is None:
+-  allowance=remaining(work=True)
+-  assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+-  rd,_,_=select.select(list(streams),[],[],allowance)
+-  for fd in rd:
+-   b=os.read(fd,65536)
+-   if b:
+-    assert used()+len(b)<=CAP-RESERVE,"Original GCP metadata cap"
+-    streams[fd].write(b)
+-   else:del streams[fd]
+- rows=jsonlines(ev/"STDERR.log")+jsonlines(ev/"STDOUT.log")
+- roots=[r for r in rows if r.get("phase")==("ROOT_STAGE_ENTRY" if MODE=="stage" else "ROOT_ARCHIVE_ENTRY")]
+- assert len(roots)==1;entry=roots[0]
+- if MODE=="stage":
+-  terms=[r for r in rows if r.get("phase")=="STAGE_TERMINAL"];assert len(terms)==1;terminal=terms[0]
+-  result["remoteResultOutcome"]=terminal["outcome"]
+- else:
+-  launches=[r for r in rows if "launcherPID" in r and "childPID" in r and "childPGID" in r]
+-  terms=[r for r in rows if "childExitCode" in r and "outerDeadlineExceeded" in r]
+-  assert len(launches)==len(terms)==1
+-  assert launches[0]["launcherPID"]==entry["rootPID"]
+-  entry.update(launches[0]);terminal=terms[0]
+- result.update(outcome="ORIGINAL_ROUTE_TERMINAL",rootEntry=entry,remoteTerminal=terminal,sshExitCode=p.returncode)
++ receiver=spawn("import");receiver.stdin.close();ready=True;receiver_eof=False;lastdisk=0
++ while not (receiver_eof and receiver.poll() is not None):
++  seconds=allowance()
++  if time.monotonic()-lastdisk>1:disk_guard();lastdisk=time.monotonic()
++  rd,_,_=select.select([] if receiver_eof else [receiver.stdout.fileno()],[],[],seconds)
++  if rd:
++   b=os.read(receiver.stdout.fileno(),65536)
++   if b:out.write(b)
++   else:receiver_eof=True
++ assert receiver.returncode==0,("import",receiver.returncode)
++ rows=jsonlines(ev/"import-STDERR.log")
++ ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL"];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
++ assert len(ts)==len(ls)==1 and ts[0]["outcome"]=="PASS" and ts[0]["wireBytes"]==0
++ terminal["import"]=ts[0];entries["import"].update(ls[0])
++ result.update(outcome="CACHE_COPY_AND_QUALIFICATION_PASS",sentBytes=0,readBytes=0,remoteTerminal=terminal)
+ except BaseException as exc:
+- result.update(error=type(exc).__name__+": "+str(exc)[:2000],remoteOutcomeUncertain=p is not None)
++ result.update(error=type(exc).__name__+": "+str(exc),sentBytes=sent,readBytes=readbytes,remoteMutationUnknown=ready)
+ finally:
+- if p is not None and p.poll() is None:stop_local(p)
++ for role,p in procs.items():
++  if p.poll() is None:
++   for sig,seconds in [(signal.SIGTERM,3),(signal.SIGKILL,2)]:
++    if p.poll() is not None:break
++    try:os.killpg(p.pid,sig)
++    except ProcessLookupError:pass
++    try:p.wait(timeout=max(.01,min(seconds,end-time.time())))
++    except subprocess.TimeoutExpired:pass
+  for f in handles:f.close()
+- result.update(transportEndedAt=now(),elapsedSeconds=time.monotonic()-start,sshExitCode=p.poll() if p is not None else None)
+- try:persist("TRANSPORT-RESULT.json",result,terminal=True)
+- except BaseException as exc:
+-  result["transportPersistenceError"]=type(exc).__name__+": "+str(exc)[:2000]
+-  print(json.dumps({"phase":"TRANSPORT_PERSISTENCE_FAILED","error":result["transportPersistenceError"]}),flush=True)
+-# A transport failure never skips this independent closure attempt.
+-try:
+- assert p is not None and p.poll() is not None
+- rows=jsonlines(ev/"STDERR.log")+jsonlines(ev/"STDOUT.log")
+- roots=[r for r in rows if r.get("phase")==("ROOT_STAGE_ENTRY" if MODE=="stage" else "ROOT_ARCHIVE_ENTRY")]
+- assert len(roots)==1;root=roots[0]
+- request={"mode":MODE,"deadlineEpoch":end-2,"rootPID":root["rootPID"],"rootPGID":root["rootPGID"],"rootTerminalObserved":p.poll() is not None}
+- if MODE=="stage":
+-  terms=[r for r in rows if r.get("phase")=="STAGE_TERMINAL"];assert len(terms)==1
+-  request["resultSHA256"]=terms[0]["sha256"]
+- else:
+-  launches=[r for r in rows if "launcherPID" in r and "childPID" in r and "childPGID" in r]
+-  terms=[r for r in rows if "childExitCode" in r and "outerDeadlineExceeded" in r]
+-  assert len(launches)==len(terms)==1
+-  assert launches[0]["launcherPID"]==root["rootPID"]
+-  request.update({k:launches[0][k] for k in ("childPID","childPGID")})
+-  request["launcherTerminalObserved"]=True
+- physical=(Q/"PHYSICAL-ARCHIVE.template.py").read_text().replace("REQUEST=ROOT_FILL_PHYSICAL_REQUEST","REQUEST="+repr(request)).replace("CFG=ROOT_FILL_EXECUTION_BINDING","CFG="+repr(cfg))
+- assert "ROOT_FILL_" not in physical
+- allowance=end-time.time()-2;assert allowance>6
+- cp=subprocess.Popen(sshargv(physical),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(cp)
+- try:a,b=cp.communicate(timeout=allowance)
++ result.update(transportEndedAt=now(),elapsedSeconds=time.monotonic()-start,sshExit={k:p.poll() for k,p in procs.items()})
++ persist("TRANSPORT-RESULT.json",result)
++# Physical read is separate from the exited mutation process and uses only recorded IDs.
++def close_role(role):
++ p=procs[role];rows=jsonlines(ev/(role+"-STDERR.log"))
++ ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL" and r.get("sha256")];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
++ assert p.poll() is not None and len(ts)==len(ls)==1
++ request={"root":plan["hosts"][role]["root"],"hostname":plan["hosts"][role]["hostname"],"deadlineEpoch":end-3,"resultSHA256":ts[0]["sha256"],**{k:ls[0][k] for k in ["launcherPID","launcherPGID","childPID","childPGID"]}}
++ remote=(Q/"PHYSICAL.prepared.py").read_text().replace("REQUEST=ROOT_FILL_PHYSICAL_REQUEST","REQUEST="+repr(request))
++ remaining=end-time.time()-3;assert remaining>3
++ cp=subprocess.Popen(sshargv(role,remote),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
++ try:a,b=cp.communicate(timeout=max(.01,end-time.time()-3))
+  except BaseException:
+-  stop_local(cp);raise
+- assert len(a)<=8*1024**2 and len(b)<=128*1024,"Physical metadata exceeded bound"
+- save("PHYSICAL-STDERR.log",b)
+- j=json.loads(a)
+- assert j["phase"]=="PHYSICAL_TERMINAL"
+- rawp=base64.b64decode(j.pop("rawPhysicalBase64"),validate=True);rawr=base64.b64decode(j.pop("rawResultBase64"),validate=True)
+- assert hashlib.sha256(rawp).hexdigest()==j["sha256"] and hashlib.sha256(rawr).hexdigest()==j["resultSHA256"]
+- save("PHYSICAL-CLOSURE.mac-raw.json",rawp);save("RESULT.mac-raw.json",rawr)
+- mac_closure={"externalReadPID":cp.pid,"externalReadPGID":cp.pid,"externalReadNaturalExit":cp.returncode,"receipt":j}
+- assert cp.returncode==0 and j["outcome"]=="FULL_PHYSICAL_RETURN"
+-except BaseException as exc:
+- mac_closure.update(outcome="HANDOFF_REQUIRED",error=type(exc).__name__+": "+str(exc)[:2000])
+-known={x.pid for x in procs}
+-try:
+- for iteration in range(2):
+-  allowance=remaining(1)
+-  q=subprocess.run(["ps","-eo","pid=,ppid=,pgid=,comm="],text=True,capture_output=True,timeout=allowance)
+-  rows=[]
+-  if q.returncode==0:
+-   for line in q.stdout.splitlines():
+-    f=line.split(None,3)
+-    if len(f)==4 and (int(f[0]) in known or int(f[2]) in known):rows.append(line.strip())
+-  local.append({"at":now(),"available":q.returncode==0,"remainingRecordedOwnedRows":rows})
+-  if iteration==0:assert remaining(1)>.5;time.sleep(.5)
+-except BaseException as exc:local.append({"at":now(),"available":False,"error":type(exc).__name__+": "+str(exc)[:2000]})
+-full=mac_closure.get("externalReadNaturalExit")==0 and mac_closure.get("outcome")!="HANDOFF_REQUIRED" and "error" not in mac_closure and mac_closure.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" and len(local)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local) and time.time()<=end
+-physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","mode":MODE,"remote":mac_closure,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True,"withinOriginalWholeDeadline":time.time()<=end}
+-try:physical_sha=persist("PHYSICAL-CLOSURE.json",physical,physical=True)
+-except BaseException as exc:
+- physical_sha=None;full=False
+- print(json.dumps({"phase":"PHYSICAL_PERSISTENCE_FAILED","error":type(exc).__name__+": "+str(exc)[:2000],"record":physical}),flush=True)
+-raw_result=json.loads((ev/"RESULT.mac-raw.json").read_bytes()) if (ev/"RESULT.mac-raw.json").is_file() else {}
+-success=full and p is not None and p.returncode==0 and raw_result.get("outcome")==("PASS_ARCHIVE_CONTROL_STAGE" if MODE=="stage" else "PASS_UNSIGNED_ARCHIVE_CUSTODY") and "transportPersistenceError" not in result
+-print(json.dumps({"outcome":"PASS" if success else "FAILED_OR_HANDOFF_REQUIRED","mode":MODE,"physical":physical["outcome"],"physicalSHA256":physical_sha,"evidence":str(ev),"noAutomaticSuccessor":True}),flush=True)
+-sys.exit(0 if success else 1)
++  for sig in [signal.SIGTERM,signal.SIGKILL]:
++   if cp.poll() is not None:break
++   try:os.killpg(cp.pid,sig)
++   except ProcessLookupError:pass
++   try:cp.wait(timeout=max(.01,min(1,end-time.time())))
++   except subprocess.TimeoutExpired:pass
++  raise
++ (ev/(role+"-PHYSICAL-STDOUT.log")).write_bytes(a);(ev/(role+"-PHYSICAL-STDERR.log")).write_bytes(b)
++ assert cp.returncode==0,(role,cp.returncode,b[-300:])
++ j=json.loads(a);assert j["phase"]=="PHYSICAL_TERMINAL" and j["outcome"]=="FULL_PHYSICAL_RETURN"
++ return {"role":role,"externalReadPID":cp.pid,"externalReadPGID":cp.pid,"externalReadNaturalExit":cp.returncode,"receipt":j}
++futures={}
++with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
++ for role in procs:futures[role]=pool.submit(close_role,role)
++ for role,f in futures.items():
++  try:closures[role]=f.result(timeout=max(.01,end-time.time()))
++  except BaseException as exc:closures[role]={"role":role,"outcome":"HANDOFF_REQUIRED","error":type(exc).__name__+": "+str(exc)}
++# The relay cannot claim its own PID disappeared. This is returned by the GCP provider afterward.
++known={p.pid for p in procs.values()};known|={x["externalReadPID"] for x in closures.values() if "externalReadPID" in x}
++local=[]
++for iteration in range(2):
++ remaining=end-time.time();assert remaining>0
++ q=subprocess.run(["ps","-eo","pid=,ppid=,pgid=,comm="],text=True,capture_output=True,timeout=min(1,remaining))
++ ownedrows=[]
++ if q.returncode==0:
++  for line in q.stdout.splitlines():
++   f=line.split(None,3)
++   if len(f)==4 and (int(f[0]) in known or int(f[2]) in known):ownedrows.append(line.strip())
++ local.append({"at":now(),"available":q.returncode==0,"remainingRecordedOwnedRows":ownedrows})
++ if iteration==0:
++  assert end-time.time()>1;time.sleep(.5)
++full=all(x.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" for x in closures.values()) and len(closures)==1 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local)
++physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","remote":closures,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True}
++persist("PHYSICAL-CLOSURE.json",physical)
++print(json.dumps({"outcome":result["outcome"],"physical":physical["outcome"],"transportResultSHA256":sha(ev/"TRANSPORT-RESULT.json"),"physicalSHA256":sha(ev/"PHYSICAL-CLOSURE.json"),"evidence":str(ev)}),flush=True)
++sys.exit(0 if result["outcome"]=="CACHE_COPY_AND_QUALIFICATION_PASS" and full else 1)
+--- new/PHYSICAL-ARCHIVE.template.py
++++ retained/PHYSICAL.prepared.py
+@@ -1,72 +1,21 @@
+-"""Independent bounded read of only this Archive's recorded PIDs, groups, locks and lease."""
++# Independent post-terminal read of only the exact recorded producer identities and locks.
+ from pathlib import Path
+-import os,sys,json,time,datetime,hashlib,subprocess,fcntl,socket,stat,base64
++import os,sys,json,time,datetime,hashlib,subprocess,fcntl,socket,stat
+ REQUEST=ROOT_FILL_PHYSICAL_REQUEST
+-CFG=ROOT_FILL_EXECUTION_BINDING
+-end=REQUEST["deadlineEpoch"]
+-assert os.getuid()==0 and socket.gethostname()==CFG["hostname"]
+-def left(cap=3):
+- r=end-time.time();assert r>0,"Original closure deadline exhausted";return min(r,cap)
++P=Path(REQUEST["root"]);end=REQUEST["deadlineEpoch"]
++assert os.getuid()==0 and socket.gethostname()==REQUEST["hostname"]
++def remaining(cap=3):
++ r=end-time.time();assert r>0,"Closure deadline exhausted";return min(r,cap)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-def read(p,limit=2097152):
+- s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501 and s.st_size<=limit
+- return json.loads(p.read_bytes())
+-mode=REQUEST["mode"];assert mode in ("stage","archive")
+-ev=Path(CFG["stageEvidencePath"] if mode=="stage" else CFG["archivePlan"]["evidencePath"])
+-rp=ev/"RESULT.json";result=read(rp);result_sha=sha(rp)
+-assert result["sourceSHA"]==CFG["sourceSHA"] and result["owner"]==CFG["owner"]
+-if mode=="stage":assert result_sha==REQUEST["resultSHA256"]
+-pids={REQUEST["rootPID"],result["controllerPID"]}
+-groups={x for x in (REQUEST.get("rootPGID"),result.get("controllerPGID")) if type(x) is int and x>1}
+-complete=REQUEST.get("rootTerminalObserved") is True
+-custody={"resultOutcome":result["outcome"],"sourceSHA":result["sourceSHA"]}
+-lease_path=None;lease_sha=None;locks=[];inventory=[]
+-if mode=="stage":
+- for g in result.get("groups",[]):
+-  assert type(g["pid"]) is int and type(g["pgid"]) is int and g["pid"]>1 and g["pgid"]>1
+-  pids.add(g["pid"]);groups.add(g["pgid"])
+- locks=list(CFG["stageLocks"])
+-else:
+- complete=complete and REQUEST.get("launcherTerminalObserved") is True
+- for key in ("childPID","childPGID"):
+-  assert type(REQUEST[key]) is int and REQUEST[key]>1
+- pids.add(REQUEST["childPID"]);groups.add(REQUEST["childPGID"])
+- for value in result.get("observedProcessGroups",[]):
+-  assert type(value) is int and value>1;groups.add(value);pids.add(value)
+- for obs in result.get("processGroupClosure",[]):
+-  for row in obs.get("rows",[]):
+-   if type(row.get("pid")) is int:pids.add(row["pid"])
+-   if type(row.get("pgid")) is int and row["pgid"]>1:groups.add(row["pgid"])
+- for q in sorted(ev.glob("[0-9][0-9][0-9]-*.json")):
+-  j=read(q)
+-  if all(k in j for k in ("argv","pid","pgid","exitCode")):
+-   pids.add(j["pid"]);groups.add(j["pgid"]);inventory.append({"path":str(q),"sha256":sha(q)})
+- if result.get("archiveDispatched"):
+-  run=read(ev/"BUILD-RUN.json");assert run["command"]==CFG["archivePlan"]["command"]
+-  pids.add(run["pid"]);groups.add(run["pgid"])
+-  build=read(ev/"BUILD-RESULT.json",8388608)
+-  for sample in build.get("samples",[]):
+-   obs=sample.get("processObservation",{})
+-   for row in obs.get("rows",[]):
+-    if type(row.get("pid")) is int:pids.add(row["pid"])
+-    if type(row.get("pgid")) is int and row["pgid"]>1:groups.add(row["pgid"])
+-  lease_path=Path(CFG["archivePlan"]["managedLeasePath"])
+-  lease=read(lease_path)
+-  assert lease["job_key"]==CFG["archivePlan"]["cachePlan"]["job_key"] and lease["workspace"]==CFG["archivePlan"]["sourcePath"]
+-  lease_sha=sha(lease_path)
+-  for key in ("pid","child_pid"):
+-   if type(lease.get(key)) is int and lease[key]>1:pids.add(lease[key])
+- elif os.path.lexists(CFG["archivePlan"]["managedLeasePath"]):
+-  complete=False
+- locks=[str(Path(CFG["stageRoot"])/"archive.operation.lock"),"/Users/m1/.local/state/mac-storage/locks/"+CFG["archivePlan"]["cachePlan"]["workspace_lock_key"]]
+- for name in ("SOURCE-BEFORE.json","SOURCE-AFTER.json","PINS-BEFORE.json","PINS-AFTER.json","PACKAGE-CACHE-BEFORE.json","PACKAGE-CACHE-AFTER.json"):
+-  q=ev/name
+-  custody[name]={"exists":q.is_file(),"sha256":sha(q) if q.is_file() and not q.is_symlink() else None}
++ev=P/"ios-cache-source-stage-02";rp=ev/"RESULT.json"
++result=json.loads(rp.read_bytes());assert sha(rp)==REQUEST["resultSHA256"]
++pids={result["controllerPID"],REQUEST["launcherPID"],REQUEST["childPID"]}
++groups={result["controllerPGID"],REQUEST["launcherPGID"],REQUEST["childPGID"]}
++for g in result.get("groups",[]):pids.add(g["pid"]);groups.add(g["pgid"])
+ observations=[]
+ for iteration in range(2):
+  item={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"pids":[],"groups":[],"locks":[]}
+- allowance=left()
+- q=subprocess.run(["/bin/ps","-axo","pid=,ppid=,pgid=,comm="],text=True,capture_output=True,timeout=allowance)
++ q=subprocess.run(["/bin/ps","-axo","pid=,ppid=,pgid=,comm="],text=True,capture_output=True,timeout=remaining())
+  available=q.returncode==0;rows=[]
+  if available:
+   for line in q.stdout.splitlines():
+@@ -77,29 +26,21 @@
+  for value in sorted(pids):item["pids"].append({"id":value,"available":available,"absent":available and not any(r["pid"]==value for r in rows)})
+  for value in sorted(groups):item["groups"].append({"id":value,"available":available,"absent":available and not any(r["pgid"]==value for r in rows)})
+  item["remainingRecordedOwnedRows"]=rows
+- for name in locks:
+-  p=Path(name);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==501 and s.st_gid==20
++ for name in result.get("lockPaths",[]):
++  p=Path(name);assert p.is_file() and not p.is_symlink()
++  assert p.stat().st_uid==501 and p.stat().st_gid==20
+   with p.open("rb") as f:
+    try:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);fcntl.flock(f,fcntl.LOCK_UN);free=True
+    except BlockingIOError:free=False
+   item["locks"].append({"path":name,"free":free})
+- if lease_path is not None:
+-  lease=read(lease_path)
+-  assert lease["job_key"]==CFG["archivePlan"]["cachePlan"]["job_key"] and lease["workspace"]==CFG["archivePlan"]["sourcePath"]
+-  item["managedLease"]={"path":str(lease_path),"sha256":sha(lease_path),"state":lease.get("state"),"exit_code":lease.get("exit_code"),"pid":lease.get("pid"),"child_pid":lease.get("child_pid")}
+-  complete=complete and lease.get("state")=="finished" and sha(lease_path)==lease_sha
+-  for key in ("pid","child_pid"):
+-   if type(lease.get(key)) is int and lease[key] not in pids:
+-    complete=False
+  observations.append(item)
+  if iteration==0:
+-  assert left(3)>2;time.sleep(2)
+-full=complete and all(x["available"] and x["absent"] for o in observations for k in ("pids","groups") for x in o[k]) and all(x["free"] for o in observations for x in o["locks"])
+-full=full and time.time()<=end
+-record={"schema":"NotebookOriginalArchiveIndependentPhysical.v1","outcome":"FULL_PHYSICAL_RETURN" if full else "HANDOFF_REQUIRED","at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"resultSHA256":result_sha,"sourceSHA":result["sourceSHA"],"mode":mode,"completeRecordedInventory":complete,"observations":observations,"probeInventory":inventory,"custody":custody,"noForeignSignals":True,"freeBytes":os.statvfs("/System/Volumes/Data").f_bavail*os.statvfs("/System/Volumes/Data").f_frsize,"retainedBytesNotFreed":True,"withinOriginalWholeDeadline":time.time()<=end}
+-q=ev/"PHYSICAL-CLOSURE.json";assert not os.path.lexists(q);left()
+-b=(json.dumps(record,indent=2,sort_keys=True)+"\n").encode()
++  assert remaining(3)>2;time.sleep(2)
++full=all(x["available"] and x["absent"] for o in observations for k in ("pids","groups") for x in o[k]) and all(x["free"] for o in observations for x in o["locks"])
++record={"outcome":"FULL_PHYSICAL_RETURN" if full else "HANDOFF_REQUIRED","at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"resultSHA256":REQUEST["resultSHA256"],"sourceSHA":result["sourceSHA"],"observations":observations,"noForeignSignals":True,"freeBytes":os.statvfs("/System/Volumes/Data").f_bavail*os.statvfs("/System/Volumes/Data").f_frsize,"retainedBytesNotFreed":True}
++q=ev/"PHYSICAL-CLOSURE.json";assert not os.path.lexists(q)
++b=(json.dumps(record,indent=2)+"\n").encode()
+ with q.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+ os.chown(q,501,20)
+-print(json.dumps({"phase":"PHYSICAL_TERMINAL","outcome":record["outcome"],"path":str(q),"sha256":hashlib.sha256(b).hexdigest(),"resultPath":str(rp),"resultSHA256":result_sha,"recordedPIDs":len(pids),"recordedGroups":len(groups),"rawPhysicalBase64":base64.b64encode(b).decode(),"rawResultBase64":base64.b64encode(rp.read_bytes()).decode()}),flush=True)
++print(json.dumps({"phase":"PHYSICAL_TERMINAL","outcome":record["outcome"],"path":str(q),"sha256":hashlib.sha256(b).hexdigest(),"record":record}),flush=True)
+ sys.exit(0 if full else 1)

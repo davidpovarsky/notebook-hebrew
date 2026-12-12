@@ -1,0 +1,256 @@
+{
+  "atUTC": "2026-12-11T21:46:11.076913+00:00",
+  "elapsedSeconds": 1.970907927956432,
+  "gcpPID": 1453915,
+  "gcpPGID": 1453914,
+  "gcpFreeBytes": 181755904,
+  "children": [
+    {
+      "role": "source",
+      "pid": 1453917,
+      "pgid": 1453917
+    },
+    {
+      "role": "target",
+      "pid": 1453919,
+      "pgid": 1453919
+    }
+  ],
+  "hosts": [
+    {
+      "role": "source",
+      "exit": 0,
+      "result": {
+        "atUTC": "2026-12-11T21:46:10.663790+00:00",
+        "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "uid": 501,
+        "pid": 46304,
+        "pgid": 46304,
+        "freeDiskBytes": 13509844992,
+        "freeMemoryPercent": 57,
+        "availableRAMBasisBytes": 9792525434,
+        "pressure": 1,
+        "knownPeerRoots": [],
+        "knownRootRows": [],
+        "heavyRows": [
+          {
+            "pid": 731,
+            "ppid": 1,
+            "pgid": 731,
+            "uid": 501,
+            "rssKiB": 13904,
+            "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/com.apple.CoreSimulator.CoreSimulatorService.xpc/Contents/MacOS/com.apple.CoreSimulator.CoreSimulatorService",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 770,
+            "ppid": 1,
+            "pgid": 770,
+            "uid": 501,
+            "rssKiB": 480,
+            "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/SimulatorTrampoline.xpc/Contents/MacOS/SimulatorTrampoline",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 6216,
+            "ppid": 6177,
+            "pgid": 6216,
+            "uid": 501,
+            "rssKiB": 4208,
+            "command": "/usr/libexec/CoreSimulatorBridge",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 17613,
+            "ppid": 17576,
+            "pgid": 17613,
+            "uid": 501,
+            "rssKiB": 3936,
+            "command": "/usr/libexec/CoreSimulatorBridge",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 37010,
+            "ppid": 36976,
+            "pgid": 37010,
+            "uid": 501,
+            "rssKiB": 3936,
+            "command": "/usr/libexec/CoreSimulatorBridge",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 65470,
+            "ppid": 65435,
+            "pgid": 65470,
+            "uid": 501,
+            "rssKiB": 4080,
+            "command": "/usr/libexec/CoreSimulatorBridge",
+            "knownPeerDescendant": false
+          }
+        ],
+        "noUnknownHeavyProducer": false,
+        "requiredDiskBytes": 6981419008,
+        "requiredRAMBytes": 3489660928,
+        "children": [
+          {
+            "pid": 46314,
+            "pgid": 46314,
+            "tool": "/usr/sbin/sysctl"
+          },
+          {
+            "pid": 46315,
+            "pgid": 46315,
+            "tool": "/usr/bin/memory_pressure"
+          },
+          {
+            "pid": 46316,
+            "pgid": 46316,
+            "tool": "/bin/ps"
+          },
+          {
+            "pid": 46318,
+            "pgid": 46318,
+            "tool": "/usr/sbin/lsof"
+          }
+        ],
+        "sourceOrTargetWrites": false,
+        "capacityFits": true,
+        "packet": {
+          "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/qa-signed-app-packet-01/notebook-qa-2026121102-57f8ff69.tar.gz",
+          "sha256": "cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a",
+          "bytes": 28562789,
+          "uid": 501,
+          "gid": 20,
+          "mode": "0o644",
+          "device": 16777233,
+          "inode": 63566574,
+          "mtimeNS": 1797024109509497361,
+          "lsofExit": 1,
+          "openHandles": "",
+          "noOpenHandles": true
+        }
+      },
+      "stderr": "",
+      "stdoutOnFailure": null
+    },
+    {
+      "role": "target",
+      "exit": 0,
+      "result": {
+        "atUTC": "2026-12-11T21:46:10.636440+00:00",
+        "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "uid": 501,
+        "pid": 26889,
+        "pgid": 26889,
+        "freeDiskBytes": 5432033280,
+        "freeMemoryPercent": 47,
+        "availableRAMBasisBytes": 8074538516,
+        "pressure": 1,
+        "knownPeerRoots": [],
+        "knownRootRows": [],
+        "heavyRows": [
+          {
+            "pid": 1410,
+            "ppid": 1375,
+            "pgid": 1410,
+            "uid": 501,
+            "rssKiB": 80,
+            "command": "/usr/libexec/CoreSimulatorBridge",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 2528,
+            "ppid": 2495,
+            "pgid": 2528,
+            "uid": 501,
+            "rssKiB": 80,
+            "command": "/usr/libexec/CoreSimulatorBridge",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 8185,
+            "ppid": 8142,
+            "pgid": 8185,
+            "uid": 501,
+            "rssKiB": 64,
+            "command": "/usr/libexec/CoreSimulatorBridge",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 23569,
+            "ppid": 1,
+            "pgid": 23569,
+            "uid": 501,
+            "rssKiB": 6496,
+            "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/com.apple.CoreSimulator.CoreSimulatorService.xpc/Contents/MacOS/com.apple.CoreSimulator.CoreSimulatorService",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 23577,
+            "ppid": 1,
+            "pgid": 23577,
+            "uid": 501,
+            "rssKiB": 3920,
+            "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/SimulatorTrampoline.xpc/Contents/MacOS/SimulatorTrampoline",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 25851,
+            "ppid": 25811,
+            "pgid": 25851,
+            "uid": 501,
+            "rssKiB": 80,
+            "command": "/usr/libexec/CoreSimulatorBridge",
+            "knownPeerDescendant": false
+          },
+          {
+            "pid": 54402,
+            "ppid": 54368,
+            "pgid": 54402,
+            "uid": 501,
+            "rssKiB": 64,
+            "command": "/usr/libexec/CoreSimulatorBridge",
+            "knownPeerDescendant": false
+          }
+        ],
+        "noUnknownHeavyProducer": false,
+        "requiredDiskBytes": 5100273664,
+        "requiredRAMBytes": 4563402752,
+        "children": [
+          {
+            "pid": 26904,
+            "pgid": 26904,
+            "tool": "/usr/sbin/sysctl"
+          },
+          {
+            "pid": 26905,
+            "pgid": 26905,
+            "tool": "/usr/bin/memory_pressure"
+          },
+          {
+            "pid": 26906,
+            "pgid": 26906,
+            "tool": "/bin/ps"
+          }
+        ],
+        "sourceOrTargetWrites": false,
+        "capacityFits": true,
+        "target": {
+          "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01",
+          "lexicallyAbsent": true,
+          "parentUID": 501,
+          "parentGID": 20,
+          "parentMode": "0o755",
+          "parentNotSymlink": true
+        }
+      },
+      "stderr": "",
+      "stdoutOnFailure": null
+    }
+  ],
+  "streamInvoked": false,
+  "targetCreated": false,
+  "sourceProofCreated": false,
+  "aa44551AuthenticFull": "07daeb87d17ad9ec7e8865883fa5815c4154734acaa32d1baafff6806acb31d2",
+  "appleMac1ConservativelyJoinedGrantedBudget": "1GiB RAM/128MiB NEW; actual entry pending root update"
+}

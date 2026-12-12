@@ -1,0 +1,298 @@
+{
+  "at": "2026-12-12T00:11:39.315144+00:00",
+  "owner": "/root/native_quality",
+  "phase": "read-only-original-notebookkit-qualification",
+  "controllerPID": 67693,
+  "controllerPGID": 67692,
+  "sourceCandidateSHA": "c84682089f25ce6381a93765da13bb0c55dea557",
+  "outcome": "READ_COMPLETE_NOT_NATIVE_READY",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "xcodebuild",
+        "-version"
+      ],
+      "pid": 67694,
+      "pgid": 67694,
+      "at": "2026-12-12T00:11:39.317536+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:11:39.617962+00:00",
+      "stdoutBytes": 33,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "pid": 67695,
+      "pgid": 67695,
+      "at": "2026-12-12T00:11:39.619720+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:11:39.623227+00:00",
+      "stdoutBytes": 5,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,rss=,comm=,args="
+      ],
+      "pid": 67696,
+      "pgid": 67696,
+      "at": "2026-12-12T00:11:39.626070+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:11:39.747190+00:00",
+      "stdoutBytes": 550504,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pid": 67697,
+      "pgid": 67697,
+      "at": "2026-12-12T00:11:40.087983+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:11:40.100037+00:00",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "pid": 67698,
+      "pgid": 67698,
+      "at": "2026-12-12T00:11:40.102308+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:11:40.144029+00:00",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit",
+        "--project",
+        "Notebook",
+        "--profile",
+        "macOS-sync-quality-d2f85ca0"
+      ],
+      "pid": 67699,
+      "pgid": 67699,
+      "at": "2026-12-12T00:11:40.321279+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:11:40.555590+00:00",
+      "stdoutBytes": 543,
+      "stderrBytes": 0
+    }
+  ],
+  "cacheQualified": false,
+  "sourceQualified": true,
+  "sourceWrites": 0,
+  "resolverInvoked": false,
+  "compilerInvoked": false,
+  "appLaunched": false,
+  "rootAdmissionReference": "Root bounded read-only grant after UIKit FULL6807b1ab at 2026-12-12T00:05:58.710525Z",
+  "toolchain": "Xcode 27.0\nBuild version 27A266a",
+  "bootstrap": "Aqua",
+  "paths": {
+    "scratch": {
+      "path": "/Users/m1/caches/managed/derived/8db0194e6b35b088f68a9e54",
+      "exists": false
+    },
+    "packages": {
+      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+      "exists": true,
+      "isDirectory": true,
+      "isRegular": false,
+      "isSymlink": false,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "inode": 149537682,
+      "device": 16777232,
+      "bytes": 96,
+      "allocatedBytes": 0
+    },
+    "donorSource": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+      "exists": true,
+      "isDirectory": true,
+      "isRegular": false,
+      "isSymlink": false,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "inode": 149447936,
+      "device": 16777232,
+      "bytes": 512,
+      "allocatedBytes": 0
+    },
+    "historicalPlan": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/NOTEBOOKKIT-PLAN.json",
+      "exists": true,
+      "isDirectory": false,
+      "isRegular": true,
+      "isSymlink": false,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "inode": 143036255,
+      "device": 16777232,
+      "bytes": 543,
+      "allocatedBytes": 4096
+    },
+    "historicalWorkspace": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit",
+      "exists": true,
+      "isDirectory": true,
+      "isRegular": false,
+      "isSymlink": false,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "inode": 143035407,
+      "device": 16777232,
+      "bytes": 224,
+      "allocatedBytes": 0
+    }
+  },
+  "currentHeavyRows": [],
+  "currentTargetReferences": [],
+  "matchingLeases": [
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/4a082d080bd6d2bcca4bf647.json",
+      "sha256": "c916c5922fa5cc997db07f7d965fba7d9ab8c5a652ca5a488cecb4da415929c1",
+      "state": "finished",
+      "finished": "2026-12-11T06:10:01.464665+00:00",
+      "pid": 96148,
+      "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit",
+      "derived": "/Users/m1/caches/managed/derived/4a082d080bd6d2bcca4bf647",
+      "sources": "/Users/m1/caches/managed/sources/4a082d080bd6d2bcca4bf647",
+      "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+    },
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/7fec781977a66bc34826bd0f.json",
+      "sha256": "fdb38dfe6e8c0ba00e588bc02bb5c1367b9ec251a43fa5084e8c2e4f9469513c",
+      "state": "finished",
+      "finished": "2026-12-11T07:05:28.069876+00:00",
+      "pid": 46477,
+      "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-c220bde4/source/Packages/NotebookKit",
+      "derived": "/Users/m1/caches/managed/derived/7fec781977a66bc34826bd0f",
+      "sources": "/Users/m1/caches/managed/sources/7fec781977a66bc34826bd0f",
+      "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+    },
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/79512a1e4d83dcd7462ea639.json",
+      "sha256": "3dccffbc438ea2ff5a1f38721e605b732cf01726bcb6ab555f7c5135a670f6a3",
+      "state": "finished",
+      "finished": "2026-12-11T07:38:15.317805+00:00",
+      "pid": 9260,
+      "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-edb21792/source/Packages/NotebookKit",
+      "derived": "/Users/m1/caches/managed/derived/79512a1e4d83dcd7462ea639",
+      "sources": "/Users/m1/caches/managed/sources/79512a1e4d83dcd7462ea639",
+      "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+    },
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/ef97e46173f1b841d8f5e040.json",
+      "sha256": "b6ba4d754f9f532cfd00d9f4d2faa3f4ba014b1ace29f18e0c97cfcc730938bf",
+      "state": "finished",
+      "finished": "2026-12-11T08:34:26.621955+00:00",
+      "pid": 68103,
+      "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-907a4210/source/Packages/NotebookKit",
+      "derived": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040",
+      "sources": "/Users/m1/caches/managed/sources/ef97e46173f1b841d8f5e040",
+      "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+    },
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/ebe3730369fa6ec5cbe8bbb3.json",
+      "sha256": "bcfa9601a5cc1c10c0d52177b4734bba91abce67f2bdad9eacad145961372d86",
+      "state": "finished",
+      "finished": "2026-12-11T07:21:09.644330+00:00",
+      "pid": 77292,
+      "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-test-platforms-65203cfe/source/Packages/NotebookKit",
+      "derived": "/Users/m1/caches/managed/derived/ebe3730369fa6ec5cbe8bbb3",
+      "sources": "/Users/m1/caches/managed/sources/ebe3730369fa6ec5cbe8bbb3",
+      "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+    },
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/40468b72adab42877bc28607.json",
+      "sha256": "2113ed7e318393141d3e44009510f789980914527e874a6630d68de8331c38a2",
+      "state": "finished",
+      "finished": "2026-12-11T23:53:02.343381+00:00",
+      "pid": 62748,
+      "workspace": "/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/source",
+      "derived": "/Users/m1/caches/managed/derived/40468b72adab42877bc28607",
+      "sources": "/Users/m1/caches/managed/sources/40468b72adab42877bc28607",
+      "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+    }
+  ],
+  "leaseFileCount": 798,
+  "lockChecks": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+      "exists": true,
+      "isDirectory": false,
+      "isRegular": true,
+      "isSymlink": false,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "inode": 143041510,
+      "device": 16777232,
+      "bytes": 0,
+      "allocatedBytes": 0,
+      "exclusiveNonblockingReadOpenLockAcquired": true
+    }
+  ],
+  "historicalPlanRecord": {
+    "sha256": "77ce2321fa947045f07df4728ee865b2d5cacfc7d15dff164798b049ff55ff63",
+    "data": {
+      "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit",
+      "workspace_lock_key": "a48226a101d7d956aff26ab7.workspace.lock",
+      "project": "Notebook",
+      "profile": "macOS-sync-quality-d2f85ca0",
+      "job_key": "5815fbb5e45fa35cc7d490b1",
+      "package_key": "e4c21eb7ee12213e52f381db",
+      "derived": "/Users/m1/caches/managed/derived/5815fbb5e45fa35cc7d490b1",
+      "sources": "/Users/m1/caches/managed/sources/5815fbb5e45fa35cc7d490b1",
+      "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+    }
+  },
+  "cacheBlocker": "Exact historical scratch and/or package cache is absent; no replacement or cold-build budget inferred.",
+  "sourceVerification": {
+    "files": 710,
+    "mismatches": [],
+    "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+  },
+  "currentHistoricalManagedPlan": {
+    "workspace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source/Packages/NotebookKit",
+    "workspace_lock_key": "a48226a101d7d956aff26ab7.workspace.lock",
+    "project": "Notebook",
+    "profile": "macOS-sync-quality-d2f85ca0",
+    "job_key": "5815fbb5e45fa35cc7d490b1",
+    "package_key": "5d819a15761b2160ed64541d",
+    "derived": "/Users/m1/caches/managed/derived/5815fbb5e45fa35cc7d490b1",
+    "sources": "/Users/m1/caches/managed/sources/5815fbb5e45fa35cc7d490b1",
+    "packages": "/Users/m1/caches/managed/packages/5d819a15761b2160ed64541d"
+  },
+  "locksReleased": true,
+  "endedAt": "2026-12-12T00:11:40.555644+00:00",
+  "secondsRemainingForExternalClosure": 58.538226834
+}

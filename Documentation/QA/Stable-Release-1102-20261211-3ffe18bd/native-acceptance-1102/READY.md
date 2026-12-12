@@ -1,0 +1,15 @@
+# 1102: reuse the original native warm/cold procedure
+
+These two plans target chosen57f8,1.5.2/2026121102. No app has been built or signed for these plans. App path, executable/framework/action hashes, full member manifest/count and actual runner hashes are deliberately null. Historical QA1001's134 members are not1102 evidence.
+
+Use the existing300-second warm and cold controllers:270seconds observation,30seconds normal closure,1GiB RAM/128MiB NEW. Each phase needs its own fresh root GUI/resource grant; cold requires actual warm FULL. Original trust, capacity and OS/peer guards remain. This packet changes no executable controller and performs no Mac stage, test, app launch or signature operation. ORIGINAL-DELTA-SCOPE.json lists the exact small binding needed once the signed output exists.
+
+The first required observation is the automatic Apple Notes location before Settings/ShowImported. Existing normal AX folder expansion and note selection can inspect all three imported notes. Four fixture.pdf references must render as four readable, nonoverlapping chips, preserving original1343-byte Markdown and677-byte PDF. Fallback ShowImported success cannot pass automatic registration. The original input operator has no attachment-open action; record openability separately until a real supported native input is qualified.
+
+Keep current BOTH/batch1/automaticallyfalse, incoming2f26, ledger1e092, soleDC2C claim268CA, all eight managed files and97-byte3aad S07 source note. Latest locked4b901656 at19:06:56 proves the prepared protected bytes unchanged. Bind a fresh Apple-owner locked snapshot at entry. If an independently authorized Apple phase changes it, review that actual successor receipt; never reset state to this prepared snapshot. Foreign XCTest/authentication panels remain untouched; native entry waits for an actual unobstructed, owned window.
+
+Same bundle ID requires exclusive execution. Retain original not-running check for the QA bundle; launch the exact signed app path with open -n, then require one actual QA PID whose bundleURL and executable match the chosen app. Keep old1001 intact and unlaunched. Do not use bundle-name-only launch, reset LaunchServices or rewrite metadata. Original exact-PID/path normal termination and external FULL remain.
+
+The lifecycle hook has three distinct behaviors. Launch registration can be observed here. Activation save/refresh and appleNotesSyncDidChange live refresh need actual behavior: a separately admitted genuine incoming event while the new app is still running, plus a narrowly owned draft/save scenario if required. No fake notification, replayed receipt, filesystem touch or parser test supplies that credit. The outstanding outgoing claim is unrelated and remains protected. Event/draft checks stay NOT_RUN; this packet authorizes no sync work.
+
+Physical iPad/locked/background acceptance and permanent LocationStore retention remain separate. No old four-window, parser or200-cycle suite is rerun or promoted. New-app identity and exact executable rebinding must be completed before either plan is executable.

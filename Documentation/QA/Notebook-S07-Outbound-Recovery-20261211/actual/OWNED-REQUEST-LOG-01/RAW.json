@@ -1,0 +1,778 @@
+[{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] %{public}s connection: mach=%{bool}d listener=%{bool}d peer=%{bool}d name=%{public}s",
+  "userID" : 0,
+  "activityIdentifier" : 798267794,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 103731543,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 45900,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.077968+0100",
+  "machTimestamp" : 35932513820006,
+  "personaName" : "",
+  "eventMessage" : "[0x7c4d094140] activating connection: mach=false listener=false peer=true name=com.apple.tccd.system.peer[65865].0x7c4d094140",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 25250490724188164,
+  "processID" : 53330,
+  "senderProgramCounter" : 45900,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "REQUEST: tccd_uid=%d, sender_pid=%d, sender_uid=%d, sender_auid=%d, function=%{public}s, msgID=%{public}s",
+  "userID" : 0,
+  "activityIdentifier" : 798267794,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731543,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 29996,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.078011+0100",
+  "machTimestamp" : 35932513821046,
+  "personaName" : "",
+  "eventMessage" : "REQUEST: tccd_uid=0, sender_pid=65865, sender_uid=501, sender_auid=501, function=TCCAccessRequest, msgID=65865.1",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3453673430777860,
+  "processID" : 53330,
+  "senderProgramCounter" : 29996,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "AUTHREQ_CTX: msgID=%{public}@, function=%@, service=%@, preflight=%{public}s, query=%llu, client_dict=%@, daemon_dict=%@",
+  "userID" : 0,
+  "activityIdentifier" : 798267794,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731543,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 59040,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.078298+0100",
+  "machTimestamp" : 35932513827915,
+  "personaName" : "",
+  "eventMessage" : "AUTHREQ_CTX: msgID=65865.1, function=<private>, service=kTCCServiceListenEvent, preflight=yes, query=1, client_dict=(null), daemon_dict=<private>",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3458608348200964,
+  "processID" : 53330,
+  "senderProgramCounter" : 59040,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "AUTHREQ_ATTRIBUTION: msgID=%{public}@, attribution={%{public}@},",
+  "userID" : 0,
+  "activityIdentifier" : 798267794,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731543,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 59868,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.078305+0100",
+  "machTimestamp" : 35932513828081,
+  "personaName" : "",
+  "eventMessage" : "AUTHREQ_ATTRIBUTION: msgID=65865.1, attribution={responsible={TCCDProcess: identifier=com.apple.sshd-keygen-wrapper, pid=65823, auid=501, euid=0, responsible_path=\/usr\/libexec\/sshd-keygen-wrapper, binary_path=\/usr\/libexec\/sshd-session}, requesting={TCCDProcess: identifier=com.apple.osascript, pid=65865, auid=501, euid=501, binary_path=\/usr\/bin\/osascript}, },",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3459128039243780,
+  "processID" : 53330,
+  "senderProgramCounter" : 59868,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "AUTHREQ_SUBJECT: msgID=%{public}@, subject=%{public}@,",
+  "userID" : 0,
+  "activityIdentifier" : 798267794,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731543,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 63972,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.079537+0100",
+  "machTimestamp" : 35932513857649,
+  "personaName" : "",
+  "eventMessage" : "AUTHREQ_SUBJECT: msgID=65865.1, subject=\/usr\/libexec\/sshd-keygen-wrapper,",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3462606962753540,
+  "processID" : 53330,
+  "senderProgramCounter" : 63972,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%{public}s: static code for: identifier %{public}@, type: %d: %p at %{public}s",
+  "userID" : 0,
+  "activityIdentifier" : 798267794,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731543,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 171596,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.080197+0100",
+  "machTimestamp" : 35932513873498,
+  "personaName" : "",
+  "eventMessage" : "-[TCCDAccessIdentity staticCode]: static code for: identifier \/usr\/libexec\/sshd-keygen-wrapper, type: 1: 0x7c4b520300 at \/usr\/libexec\/sshd-keygen-wrapper",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3539147574935556,
+  "processID" : 53330,
+  "senderProgramCounter" : 171596,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "AUTHREQ_RESULT: msgID=%{public}@, authValue=%llu, authReason=%llu, authVersion=%llu, desired_auth=%llu, error=%{public}@,",
+  "userID" : 0,
+  "activityIdentifier" : 798267794,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731543,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 57552,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.082652+0100",
+  "machTimestamp" : 35932513932421,
+  "personaName" : "",
+  "eventMessage" : "AUTHREQ_RESULT: msgID=65865.1, authValue=0, authReason=4, authVersion=1, desired_auth=0, error=(null),",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3457397167423492,
+  "processID" : 53330,
+  "senderProgramCounter" : 57552,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "REPLY: (%d) function=%{public}s, msgID=%{public}s",
+  "userID" : 0,
+  "activityIdentifier" : 798267794,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731543,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 36868,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.082704+0100",
+  "machTimestamp" : 35932513933662,
+  "personaName" : "",
+  "eventMessage" : "REPLY: (0) function=TCCAccessRequest, msgID=65865.1",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3456533878996996,
+  "processID" : 53330,
+  "senderProgramCounter" : 36868,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "[%p] invalidated because the client process (pid %d) either cancelled the connection or exited",
+  "userID" : 0,
+  "activityIdentifier" : 0,
+  "subsystem" : "com.apple.xpc",
+  "category" : "connection",
+  "personaType" : -1,
+  "threadID" : 103731543,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 91324,
+        "imageUUID" : "0791121F-B5FC-3F84-BF04-115E86D2D882"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/usr\/lib\/system\/libxpc.dylib",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.082771+0100",
+  "machTimestamp" : 35932513935272,
+  "personaName" : "",
+  "eventMessage" : "[0x7c4d094140] invalidated because the client process (pid 65865) either cancelled the connection or exited",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 25241162055155716,
+  "processID" : 53330,
+  "senderProgramCounter" : 91324,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "AUTHREQ_ATTRIBUTION: msgID=%{public}@, attribution={%{public}@},",
+  "userID" : 0,
+  "activityIdentifier" : 798128132,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731813,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 59868,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.083403+0100",
+  "machTimestamp" : 35932513950446,
+  "personaName" : "",
+  "eventMessage" : "AUTHREQ_ATTRIBUTION: msgID=168.58594, attribution={responsible={TCCDProcess: identifier=com.apple.sshd-keygen-wrapper, pid=65823, auid=501, euid=0, responsible_path=\/usr\/libexec\/sshd-keygen-wrapper, binary_path=\/usr\/libexec\/sshd-session}, accessing={TCCDProcess: identifier=com.apple.osascript, pid=65865, auid=501, euid=501, binary_path=\/usr\/bin\/osascript}, requesting={TCCDProcess: identifier=com.apple.WindowServer, pid=168, auid=88, euid=88, binary_path=\/System\/Library\/PrivateFrameworks\/SkyLight.framework\/Versions\/A\/Resources\/WindowServer}, },",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3459128039243780,
+  "processID" : 53330,
+  "senderProgramCounter" : 59868,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "requestor: %{public}@ is checking access for accessor %{public}@",
+  "userID" : 0,
+  "activityIdentifier" : 798128132,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731813,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 60260,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.083411+0100",
+  "machTimestamp" : 35932513950633,
+  "personaName" : "",
+  "eventMessage" : "requestor: TCCDProcess: identifier=com.apple.WindowServer, pid=168, auid=88, euid=88, binary_path=\/System\/Library\/PrivateFrameworks\/SkyLight.framework\/Versions\/A\/Resources\/WindowServer is checking access for accessor TCCDProcess: identifier=com.apple.osascript, pid=65865, auid=501, euid=501, binary_path=\/usr\/bin\/osascript",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3459407212118020,
+  "processID" : 53330,
+  "senderProgramCounter" : 60260,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "AUTHREQ_SUBJECT: msgID=%{public}@, subject=%{public}@,",
+  "userID" : 0,
+  "activityIdentifier" : 798128132,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731813,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 63972,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.084062+0100",
+  "machTimestamp" : 35932513966254,
+  "personaName" : "",
+  "eventMessage" : "AUTHREQ_SUBJECT: msgID=168.58594, subject=\/usr\/libexec\/sshd-keygen-wrapper,",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3462606962753540,
+  "processID" : 53330,
+  "senderProgramCounter" : 63972,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%{public}s: static code for: identifier %{public}@, type: %d: %p at %{public}s",
+  "userID" : 0,
+  "activityIdentifier" : 798128132,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731813,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 171596,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.084755+0100",
+  "machTimestamp" : 35932513982900,
+  "personaName" : "",
+  "eventMessage" : "-[TCCDAccessIdentity staticCode]: static code for: identifier \/usr\/libexec\/sshd-keygen-wrapper, type: 1: 0x7c4b520300 at \/usr\/libexec\/sshd-keygen-wrapper",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3539147574935556,
+  "processID" : 53330,
+  "senderProgramCounter" : 171596,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%{public}s: static code for: identifier %{public}@, type: %d: %p at %{public}s",
+  "userID" : 0,
+  "activityIdentifier" : 797605094,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731813,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 171596,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.109962+0100",
+  "machTimestamp" : 35932514587853,
+  "personaName" : "",
+  "eventMessage" : "-[TCCDAccessIdentity staticCode]: static code for: identifier \/usr\/libexec\/sshd-keygen-wrapper, type: 1: 0x7c4b520300 at \/usr\/libexec\/sshd-keygen-wrapper",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3539147574935556,
+  "processID" : 53330,
+  "senderProgramCounter" : 171596,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%{public}s: static code for: identifier %{public}@, type: %d: %p at %{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 798165633,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731598,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 171596,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.132025+0100",
+  "machTimestamp" : 35932515117363,
+  "personaName" : "",
+  "eventMessage" : "-[TCCDAccessIdentity staticCode]: static code for: identifier com.apple.Notes, type: 0: 0x7c7ae94300 at \/System\/Applications\/Notes.app",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3539147574935556,
+  "processID" : 34210,
+  "senderProgramCounter" : 171596,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "target_executable_path_URL: %{public}@",
+  "userID" : 501,
+  "activityIdentifier" : 798165633,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731598,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 104920,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.152397+0100",
+  "machTimestamp" : 35932515606306,
+  "personaName" : "",
+  "eventMessage" : "target_executable_path_URL: file:\/\/\/usr\/libexec\/sshd-keygen-wrapper",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3489484868091908,
+  "processID" : 34210,
+  "senderProgramCounter" : 104920,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%{public}s: static code for: identifier %{public}@, type: %d: %p at %{public}s",
+  "userID" : 501,
+  "activityIdentifier" : 798165633,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731598,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 171596,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.170129+0100",
+  "machTimestamp" : 35932516031866,
+  "personaName" : "",
+  "eventMessage" : "-[TCCDAccessIdentity staticCode]: static code for: identifier \/usr\/libexec\/sshd-keygen-wrapper, type: 1: 0x7c7ae96700 at \/usr\/libexec\/sshd-keygen-wrapper",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3539147574935556,
+  "processID" : 34210,
+  "senderProgramCounter" : 171596,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "Prompting for access to indirect object %{public}@ by %{public}@",
+  "userID" : 501,
+  "activityIdentifier" : 798165633,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731598,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 110372,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:22:50.194669+0100",
+  "machTimestamp" : 35932516620820,
+  "personaName" : "",
+  "eventMessage" : "Prompting for access to indirect object Notes by sshd-keygen-wrapper",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3497280233734148,
+  "processID" : 34210,
+  "senderProgramCounter" : 110372,
+  "parentActivityIdentifier" : 0
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "AUTHREQ_ATTRIBUTION: msgID=%{public}@, attribution={%{public}@},",
+  "userID" : 0,
+  "activityIdentifier" : 797450489,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731813,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 59868,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:23:03.700496+0100",
+  "machTimestamp" : 35932840760679,
+  "personaName" : "",
+  "eventMessage" : "AUTHREQ_ATTRIBUTION: msgID=53545.19642, attribution={responsible={TCCDProcess: identifier=com.apple.sshd-keygen-wrapper, pid=65907, auid=501, euid=0, responsible_path=\/usr\/libexec\/sshd-keygen-wrapper, binary_path=\/usr\/libexec\/sshd-session}, accessing={TCCDProcess: identifier=com.apple.python3, pid=65913, auid=501, euid=501, binary_path=\/Applications\/Xcode.app\/Contents\/Developer\/Library\/Frameworks\/Python3.framework\/Versions\/3.9\/Resources\/Python.app\/Contents\/MacOS\/Python}, requesting={TCCDProcess: identifier=com.apple.sandboxd, pid=53545, auid=0, euid=0, binary_path=\/usr\/libexec\/sandboxd}, },",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3459128039243780,
+  "processID" : 53330,
+  "senderProgramCounter" : 59868,
+  "parentActivityIdentifier" : 797450488
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "AUTHREQ_SUBJECT: msgID=%{public}@, subject=%{public}@,",
+  "userID" : 0,
+  "activityIdentifier" : 797450489,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731813,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 63972,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:23:03.707595+0100",
+  "machTimestamp" : 35932840931064,
+  "personaName" : "",
+  "eventMessage" : "AUTHREQ_SUBJECT: msgID=53545.19642, subject=\/usr\/libexec\/sshd-keygen-wrapper,",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3462606962753540,
+  "processID" : 53330,
+  "senderProgramCounter" : 63972,
+  "parentActivityIdentifier" : 797450488
+},{
+  "timezoneName" : "",
+  "messageType" : "Default",
+  "eventType" : "logEvent",
+  "source" : null,
+  "launchPersonaName" : "",
+  "formatString" : "%{public}s: static code for: identifier %{public}@, type: %d: %p at %{public}s",
+  "userID" : 0,
+  "activityIdentifier" : 797450489,
+  "subsystem" : "com.apple.TCC",
+  "category" : "access",
+  "personaType" : -1,
+  "threadID" : 103731813,
+  "launchPersonaType" : -1,
+  "senderImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "launchPersonaID" : 4294967295,
+  "backtrace" : {
+    "frames" : [
+      {
+        "imageOffset" : 171596,
+        "imageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234"
+      }
+    ]
+  },
+  "bootUUID" : "6027D536-1121-4CFA-AF93-E7C8FF4BB41D",
+  "processImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "senderImagePath" : "\/System\/Library\/PrivateFrameworks\/TCC.framework\/Support\/tccd",
+  "personaID" : 4294967295,
+  "timestamp" : "2026-12-11 19:23:03.709643+0100",
+  "machTimestamp" : 35932840980200,
+  "personaName" : "",
+  "eventMessage" : "-[TCCDAccessIdentity staticCode]: static code for: identifier \/usr\/libexec\/sshd-keygen-wrapper, type: 1: 0x7c4b520300 at \/usr\/libexec\/sshd-keygen-wrapper",
+  "processImageUUID" : "EC9AD616-30AC-39E5-99F4-C53B62F7E234",
+  "traceID" : 3539147574935556,
+  "processID" : 53330,
+  "senderProgramCounter" : 171596,
+  "parentActivityIdentifier" : 797450488
+}]

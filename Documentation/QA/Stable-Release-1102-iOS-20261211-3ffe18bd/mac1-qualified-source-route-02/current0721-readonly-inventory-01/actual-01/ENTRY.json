@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-12T05:46:50.452394+00:00",
+  "outerPID": 60950,
+  "outerPGID": 60928,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "absoluteDeadlineUTC": "2026-12-12T05:47:44.273045+00:00",
+  "bootstrap": "Aqua",
+  "uid": 501,
+  "freeBytes": 6881206272,
+  "requiredDiskBytes": 4848615424,
+  "memory": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n",
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 4839.81M  free = 792.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-12T05:46:50.569502+00:00",
+    "available": true,
+    "freePercent": 48,
+    "pressure": 1,
+    "swapUsedMiB": 4839.81,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "requiredRAMBytes": 3489660928,
+  "heavyRows": [],
+  "currentTargetReferences": [],
+  "matchingLeases": [
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+      "sha256": "765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136",
+      "state": "finished",
+      "finished": "2026-12-12T03:48:12.474816+00:00"
+    }
+  ],
+  "knownForeignScopes": [],
+  "authenticatedReturnedScopes": [
+    {
+      "phase": "ef97-object-only-retirement-02",
+      "physicalSHA256": "81d247e89ecbc78b9015090751c3f74c53fe3f1bebf4a32382de1c4d2739fab2",
+      "atUTC": "2026-12-12T05:30:19.302900+00:00",
+      "futureScope": 0
+    }
+  ],
+  "guardCommands": [
+    {
+      "pid": 60951,
+      "pgid": 60951,
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/bin/launchctl",
+        "managername"
+      ],
+      "exitCode": 0
+    },
+    {
+      "pid": 60956,
+      "pgid": 60956,
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/id",
+        "-u"
+      ],
+      "exitCode": 0
+    },
+    {
+      "pid": 60962,
+      "pgid": 60962,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exitCode": 0
+    },
+    {
+      "pid": 60963,
+      "pgid": 60963,
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,rss=,comm=,args="
+      ],
+      "exitCode": 0
+    }
+  ],
+  "filesWritten": 0
+}

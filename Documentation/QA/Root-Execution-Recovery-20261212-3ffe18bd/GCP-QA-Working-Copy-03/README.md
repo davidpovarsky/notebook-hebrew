@@ -1,0 +1,3 @@
+# Reversible root QA working-copy recovery
+
+BEFORE.json.gz losslessly contains the exact original metadata JSON (SHA25653e4841ca9515958be4b93b095359c1e79be7cceb95867fc6c806f6c9b191005) for4038 present published QA files at999edb6651f96a3ff9144ade4e3f8a4db1684082. Git objects/remotes and product inputs remain. Only root Documentation/QA working copies are sparsely dematerialized; all agent worktrees and active controls remain. Restore by restoring the recorded prior sparse pattern and Git blobs, then recorded ownership/modes/mtimes. Inode/ctime may differ after restoration. This is working-copy capacity recovery, not deletion of project history or acceptance evidence.

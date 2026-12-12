@@ -1,0 +1,59 @@
+{
+  "schema": "NotebookHistoricalTransfer02SourceBinding.v1",
+  "baseCommit": "ff5ffba45f56ea0f8ef8e24bba906861182bba16",
+  "unchangedRuntimeFiles": {
+    "products_transit.py": "5b4521f4023426a3d80491c3ba4852bdbd8097d8d0539bbded4bfa2e7596c729",
+    "PHYSICAL.prepared.py": "b38b7c13ed72b7638b7fb7de71e12f1c7be2093f57c2a2f0ef49294467529a35",
+    "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+    "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a"
+  },
+  "priorProofs": {
+    "SCOPE-RETURN.json": "e1f89ae3dcd0b6882624b102889f465321d42620bf306f27b6b1e17ae65b5b07",
+    "TRANSPORT-RESULT.json": "4fdd8e3b1024e112a389d94ca79a51ed11fd7a2c02c465132649128ae6b3990e",
+    "PROVIDER-TERMINAL.json": "dbeef3d903d64250c7115a8539b53dc6a64c67a4abe6a22308e6ed983e9fedb5",
+    "PHYSICAL-CLOSURE.json": "18e20eb6a3389967f5c4d71940a34cc5ca0fcdf4f9c029d107c02c86cb2b65f2"
+  },
+  "inverseRelayOriginalSHA256": "6fe587bcb14e4a1b4fe68bc5dde526094311bc9484d9318d505042d79a64a11d",
+  "inverseEnvelopeOriginalSHA256": "d7663dd6ac9127b279bfb8722e679156166de5a876bcf3d5f4ee25170e955b6f",
+  "planDeltaOnly": [
+    "hosts.export.root",
+    "hosts.import.root",
+    "priorAttempt",
+    "transportFiles.STREAM-PRODUCTS.prepared.py",
+    "transportFiles.REMOTE-ENVELOPE.prepared.py"
+  ],
+  "originalWholeActiveClosureSeconds": [
+    120,
+    100,
+    20
+  ],
+  "noAcceptanceOrBudgetChange": true,
+  "actualRetryAdmitted": false,
+  "actualEntry": null,
+  "files": {
+    "STREAM-PRODUCTS.prepared.py": {
+      "bytes": 12728,
+      "sha256": "7ae201a2909f2f24ef1cacc0007ddfe53a85daa2c92e8220b07dc83704aa6830"
+    },
+    "REMOTE-ENVELOPE.prepared.py": {
+      "bytes": 3803,
+      "sha256": "6a760b5e6618162064651f2737813b47fb5861f4c37f611c01df29d78ad1c0d7"
+    },
+    "PLAN.products-transit.prepared.json": {
+      "bytes": 49568,
+      "sha256": "7160824e76d01d2ac08e547248ece2438672c8eeb8c5c37df205e7e57f4a2d22"
+    },
+    "ADMISSION.example.json": {
+      "bytes": 980,
+      "sha256": "06aac0b741488021b34a82892a025074ce763c66b085e0be81561a22f9b1331f"
+    },
+    "ATTEMPT02-PRIOR-RETURN-AND-NAMESPACE.diff": {
+      "bytes": 9485,
+      "sha256": "8f0a778ab952230791cbdf6b7c587194f57bd24e292e4eb8132bbe91aebbdb5b"
+    },
+    "ENTRY-SUMMARY.json": {
+      "bytes": 6877,
+      "sha256": "a4e89e660844f0beff89e7e472e2e51ce9efddeb5954ed65e6f60310ab08dec3"
+    }
+  }
+}

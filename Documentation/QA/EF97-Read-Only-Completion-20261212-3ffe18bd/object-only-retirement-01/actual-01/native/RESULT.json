@@ -1,0 +1,231 @@
+{
+  "actualReclaimClaimed": false,
+  "admissionSHA256": "6d211f1b5ad88fa3b12db2ddc43eac9f9f78ccd3a449f61e5b127dd299dfe855",
+  "archiveAuthorized": false,
+  "budgetsReleased": false,
+  "children": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501"
+      ],
+      "pgid": 53590,
+      "pid": 53590,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "pgid": 53592,
+      "pid": 53592,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pgid": 53594,
+      "pid": 53594,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "pgid": 53595,
+      "pid": 53595,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,uid=,comm="
+      ],
+      "pgid": 53596,
+      "pid": 53596,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/lsof",
+        "-n",
+        "-P",
+        "+D",
+        "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040"
+      ],
+      "pgid": 53597,
+      "pid": 53597,
+      "returncode": 1
+    }
+  ],
+  "controllerPGID": 53587,
+  "controllerPID": 53588,
+  "currentSourcePredecessor": {
+    "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "physical": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/PHYSICAL-CLOSURE.json",
+      "sha256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628"
+    },
+    "result": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
+      "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+    },
+    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+  },
+  "decision": "Root-requested exact reproducible-object retirement; no future build/sign/native fit claim",
+  "deletedDirectories": 0,
+  "deletedFiles": 0,
+  "deletionAuthorized": true,
+  "deletionStarted": false,
+  "elapsedSeconds": 2.1382360830000002,
+  "encryptedCustodyClaimed": false,
+  "endedUTC": "2026-12-12T05:16:40.894058+00:00",
+  "entryResources": {
+    "availableRAMBytes": 8074538516,
+    "freeDiskBytes": 6370287616,
+    "ownPeakRSSBytes": 26492928,
+    "pressure": 1
+  },
+  "error": {
+    "message": "New/missing non-.o metadata; preserve and stop",
+    "type": "AssertionError"
+  },
+  "excludedCacheRootsBefore": [
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 147633525,
+      "logicalBytes": 96,
+      "mode": 488,
+      "mtimeNS": 1796975203842161959,
+      "nlink": 3,
+      "path": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/Index.noindex",
+      "type": "directory",
+      "uid": 501
+    },
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 147591762,
+      "logicalBytes": 8608,
+      "mode": 493,
+      "mtimeNS": 1796975464953834773,
+      "nlink": 269,
+      "path": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/SDKExplicitPrecompiledModules",
+      "type": "directory",
+      "uid": 501
+    },
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 147591747,
+      "logicalBytes": 768,
+      "mode": 493,
+      "mtimeNS": 1796975404921759216,
+      "nlink": 24,
+      "path": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/ModuleCache.noindex",
+      "type": "directory",
+      "uid": 501
+    },
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 147591763,
+      "logicalBytes": 96,
+      "mode": 493,
+      "mtimeNS": 1796975184930868915,
+      "nlink": 3,
+      "path": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/SDKStatCaches.noindex",
+      "type": "directory",
+      "uid": 501
+    },
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 147591749,
+      "logicalBytes": 96,
+      "mode": 488,
+      "mtimeNS": 1796975184135134513,
+      "nlink": 3,
+      "path": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/CompilationCache.noindex",
+      "type": "directory",
+      "uid": 501
+    }
+  ],
+  "excludedCacheWrites": 0,
+  "futureOperationFitClaimed": false,
+  "leaseSHA256": "b6ba4d754f9f532cfd00d9f4d2faa3f4ba014b1ace29f18e0c97cfcc730938bf",
+  "locks": [
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 143041510,
+      "logicalBytes": 0,
+      "mode": 420,
+      "mtimeNS": 1796916265658518504,
+      "nlink": 1,
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 147588118,
+      "logicalBytes": 0,
+      "mode": 420,
+      "mtimeNS": 1796975171437659557,
+      "nlink": 1,
+      "path": "/Users/m1/.local/state/mac-storage/locks/9aa15dc172618ae274839644.workspace.lock",
+      "type": "file",
+      "uid": 501
+    }
+  ],
+  "openHandlesBefore": {
+    "argv": [
+      "/usr/sbin/lsof",
+      "-n",
+      "-P",
+      "+D",
+      "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040"
+    ],
+    "exit": 1,
+    "stderr": "",
+    "stdout": ""
+  },
+  "optionalA58Authorized": false,
+  "outcome": "REFUSED",
+  "ownLocksReleased": true,
+  "planSHA256": "fed1813d369f06dc54ca23bcdb0ab3fc37cc5078b9526fd7ae9c336abc2b676d",
+  "producer": "explicit object-only derivative of prepared 036f",
+  "producerCensusBefore": {
+    "exit": 0,
+    "matchingProducers": []
+  },
+  "protectedRetentionVerified": false,
+  "protectedWrites": 0,
+  "requiresExternalPhysicalClosure": true,
+  "retirementCompleted": false,
+  "schema": "NotebookEf97ObjectOnlyRetirement.v1",
+  "selectedAllocatedBytesNotReclaim": 543199232,
+  "selectedFiles": 1872,
+  "selectedMetadataSHA256": "f64b80e44ec523597ad3de6e126f971a6c0f602d7ce4a593ea982f1c7759e794",
+  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "startedUTC": "2026-12-12T05:16:38.867819+00:00"
+}

@@ -179,9 +179,47 @@ public enum NotesRichArchive {
                 guard let colon = part.firstIndex(of: ":") else { continue }
                 let key = part[..<colon].trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
                 let value = part[part.index(after: colon)...].trimmingCharacters(in: .whitespacesAndNewlines)
-                if !key.isEmpty && value.utf8.count <= 1024 { result[key] = value }
+                guard !key.isEmpty, value.utf8.count <= 1024 else { continue }
+                result[key] = value
+                if key == "font", let traits = fontShorthandTraits(value) {
+                    // Expand traits in declaration order: a later shorthand resets earlier
+                    // longhands, while a later explicit longhand still wins.
+                    result.merge(traits) { _, new in new }
+                }
             }
             return result
+        }
+
+        /// Read weight/style only from the supported px/pt shorthand. Size/family
+        /// projection stays unchanged in styled; other font features are not enabled.
+        private static func fontShorthandTraits(_ value: String) -> [String: String]? {
+            let expression = #"^\s*((?:.*?\s+)?)(\d+(?:\.\d+)?(?:px|pt))(?:\s*/\s*(?:normal|\d+(?:\.\d+)?(?:px|pt|%)?))?\s+(.+?)\s*$"#
+            guard let pattern = try? NSRegularExpression(pattern: expression) else { return nil }
+            let ns = value as NSString
+            guard let match = pattern.firstMatch(in: value, range: NSRange(location: 0, length: ns.length)) else { return nil }
+            let terms = ns.substring(with: match.range(at: 1)).split(whereSeparator: \.isWhitespace).map { $0.lowercased() }
+            guard terms.count <= 2 else { return nil }
+            var weight: String?, style: String?
+            for term in terms {
+                switch term {
+                case "normal": break
+                case "italic", "oblique":
+                    guard style == nil else { return nil }
+                    style = term
+                case "bold", "bolder":
+                    guard weight == nil else { return nil }
+                    weight = term
+                default:
+                    guard let numeric = Int(term), (1...1000).contains(numeric), weight == nil else { return nil }
+                    weight = term
+                }
+            }
+            let size = ns.substring(with: match.range(at: 2)).lowercased()
+            let family = ns.substring(with: match.range(at: 3)).trimmingCharacters(in: .whitespacesAndNewlines)
+            // An unparsed line-height separator cannot be treated as a font family.
+            guard !family.hasPrefix("/"),
+                  let number = length(size), number >= 0, Self.family(family) != nil else { return nil }
+            return ["font-weight": weight ?? "normal", "font-style": style ?? "normal"]
         }
 
         private static func rule(_ selector: String, properties: [String:String], order: Int) -> Rule? {
@@ -469,6 +507,7 @@ public enum NotesRichArchive {
             let trs = try element.select("tr").array()
             guard trs.count <= 512 else { throw Failure.tooComplex }
             for tr in trs {
+                let rowStyle = styled(tr, inherited: style)
                 var cells = [String]()
                 for cell in tr.children().array() where ["td","th"].contains(cell.tagName().lowercased()) {
                     if rows.isEmpty && cell.tagName().lowercased() == "th" { hasHeader = true }
@@ -478,8 +517,8 @@ public enum NotesRichArchive {
                     // Keep the existing limited nested-table projection; a Markdown table cannot
                     // contain another pipe table. Ordinary cell paragraphs retain their boundaries.
                     let body = hasNestedTable
-                        ? try children(cell,style:styled(cell,inherited:style),depth:depth+1)
-                        : try block(cell,inherited:style,depth:depth+1).joined(separator:"\n")
+                        ? try children(cell,style:styled(cell,inherited:rowStyle),depth:depth+1)
+                        : try block(cell,inherited:rowStyle,depth:depth+1).joined(separator:"\n")
                     cells.append(body.replacingOccurrences(of:"\n",with:"\u{2028}"))
                 }
                 if !cells.isEmpty { rows.append(cells) }

@@ -1,0 +1,114 @@
+{
+  "absoluteDeadlineUTC": "2026-12-12T09:04:04.611750+00:00",
+  "at": "2026-12-12T09:03:06.717512+00:00",
+  "authenticatedReturnedScopes": [
+    {
+      "currentNEWBytes": 0,
+      "currentRAMBytes": 0,
+      "message": "msg-06ddc7fd579e4885a3a4ef09121b4b30",
+      "owner": "P1 Inspector",
+      "physicalPath": "/Users/m1/builds/notebook-torah-final-010da439/sefaria2-known-inputs-qualification-01/PHYSICAL-CLOSURE.json",
+      "physicalSHA256": null,
+      "physicalUTC": "2026-12-12T08:54:29.924297+00:00",
+      "resultReferenceSHA256": "984250e0ba02b49b1a05d3ad25f201d1c8d333b99e720cbcb0e0856948e28a2d"
+    },
+    {
+      "currentNEWBytes": 0,
+      "currentRAMBytes": 0,
+      "fullSHA256": "247e4ac8d892e047b99f0aa16e0e086bf82e70ce6eeebeb40021e5c4c3a6da5f",
+      "owner": "/root/asana_quality_storage",
+      "phase": "current0721 SDK read",
+      "providerExitCode": 0,
+      "providerFinishedAt": "2026-12-12T08:33:14.611514+00:00",
+      "providerJobID": "job_af23399cd9b3",
+      "providerSHA256": "eba8d8f10c15f3ee5b389a2936d1fcf947b6a1a4340f4671b9e39a9e957edb1b",
+      "resultSHA256": "f1edabedaa86f76a25a0ed31b3b07c38c5452074cd30fed69f961fcd98cabe1c"
+    }
+  ],
+  "bootstrap": "Aqua",
+  "currentTargetReferences": [],
+  "filesWritten": 0,
+  "freeBytes": 7097511936,
+  "guardCommands": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/bin/launchctl",
+        "managername"
+      ],
+      "exitCode": 0,
+      "pgid": 10288,
+      "pid": 10288
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/id",
+        "-u"
+      ],
+      "exitCode": 0,
+      "pgid": 10291,
+      "pid": 10291
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exitCode": 0,
+      "pgid": 10296,
+      "pid": 10296
+    },
+    {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,rss=,comm=,args="
+      ],
+      "exitCode": 0,
+      "pgid": 10297,
+      "pid": 10297
+    }
+  ],
+  "heavyRows": [],
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "knownForeignScopes": [],
+  "matchingLeases": [
+    {
+      "finished": "2026-12-12T06:45:06.831409+00:00",
+      "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+      "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
+      "state": "finished"
+    }
+  ],
+  "memory": {
+    "at": "2026-12-12T09:03:06.771948+00:00",
+    "available": true,
+    "freePercent": 48,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n",
+    "memoryCapacityIsRoundedEstimate": true,
+    "pressure": 1,
+    "swapUsedMiB": 4844.12,
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 4844.12M  free = 787.88M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n"
+  },
+  "outerPGID": 10279,
+  "outerPID": 10286,
+  "requiredDiskBytes": 4848615424,
+  "requiredRAMBytes": 3489660928,
+  "uid": 501
+}

@@ -1,0 +1,128 @@
+{
+  "allocatedBytes": 98304,
+  "at": "2026-12-12T03:40:14.112247+00:00",
+  "callbackInvocations": 0,
+  "controlFilesOnly": true,
+  "controllerPGID": 27833,
+  "controllerPID": 27834,
+  "endedAt": "2026-12-12T03:40:14.374493+00:00",
+  "files": [
+    {
+      "bytes": 763,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 149866298,
+      "mode": "0o644",
+      "nlink": 1,
+      "path": "callback-build/ADMISSION.callback-bft.example.json",
+      "sha256": "0eeac72a1ea8443530df28a3fabfbca12b6e7a60d21e963b80194bbb0a5b3089",
+      "uid": 501
+    },
+    {
+      "bytes": 956,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 149866299,
+      "mode": "0o644",
+      "nlink": 1,
+      "path": "callback-build/ADMISSION.callback-native.example.json",
+      "sha256": "f83ace607a60bb45294070eeef46b1ede6df4938409b165469dbc25c68b402a9",
+      "uid": 501
+    },
+    {
+      "bytes": 939,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 149866300,
+      "mode": "0o644",
+      "nlink": 1,
+      "path": "callback-build/PLAN.callback-bft.execution.json",
+      "sha256": "0faed907434904e9d96d15d71cce33e880b5aced828079f7f71e8262a920cc31",
+      "uid": 501
+    },
+    {
+      "bytes": 944,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 149866301,
+      "mode": "0o644",
+      "nlink": 1,
+      "path": "callback-build/PLAN.callback-native.execution.json",
+      "sha256": "a480325197465b499e08b137f2c8addf04a1661314cee957ac105e9e29a69a16",
+      "uid": 501
+    },
+    {
+      "bytes": 18017,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 149866302,
+      "mode": "0o644",
+      "nlink": 1,
+      "path": "callback-build/PLAN.callbacks.prepared.json",
+      "sha256": "a2c9c3b29e9b2177adb55313528ae9481e0a0613b3cacb4c622118f566c65e98",
+      "uid": 501
+    },
+    {
+      "bytes": 4221,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 149866303,
+      "mode": "0o644",
+      "nlink": 1,
+      "path": "callback-build/callback_launcher.prepared.py",
+      "sha256": "ce7a5ed3c073a4da62d0ba6e7f0c18a31870eb4ca71bf115930ba95ff0190e40",
+      "uid": 501
+    },
+    {
+      "bytes": 37561,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 149866304,
+      "mode": "0o644",
+      "nlink": 1,
+      "path": "callback-build/callback_recovery.py",
+      "sha256": "6344a00419664fe430142f47f5c7d06cca9529c1b9f143a2e69dc746b7388558",
+      "uid": 501
+    },
+    {
+      "bytes": 8311,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 149866305,
+      "mode": "0o644",
+      "nlink": 1,
+      "path": "callback-build/finite_observer.py",
+      "sha256": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
+      "uid": 501
+    }
+  ],
+  "freeBytesBefore": 8483262464,
+  "logicalBytes": 71712,
+  "memory": {
+    "at": "2026-12-12T03:40:14.128135+00:00",
+    "available": true,
+    "freePercent": 49,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 49%\n",
+    "memoryCapacityIsRoundedEstimate": true,
+    "pressure": 1,
+    "swapUsedMiB": 4879.81,
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 4879.81M  free = 752.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n"
+  },
+  "outcome": "PASS",
+  "ownPeakRSSBytes": 15482880,
+  "owner": "/root/asana_quality_storage",
+  "producerCensus": {
+    "clang": [],
+    "swift-build": [],
+    "swift-frontend": [],
+    "swiftc": [],
+    "xcodebuild": []
+  },
+  "resourceFit": {
+    "availableRAMRoundedBytes": 8418135900.16,
+    "requiredDiskBytes": 4848615424,
+    "requiredRAMBytes": 3489660928
+  },
+  "sourceCacheBuildNativeInvoked": false,
+  "sourceCommit": "e55625f16b7e34df61abfad4c20d27d9f9063ccf"
+}

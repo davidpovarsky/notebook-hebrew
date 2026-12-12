@@ -1,0 +1,28 @@
+{
+  "atUTC": "2026-12-11T12:21:02.798725+00:00",
+  "controlResultSHA256": "ba2d3b9042dd7cc0c9316dfb82e70cde7a37ab4593d0b3c648fd7cbf7636a4b3",
+  "exactOwnedPIDs": [
+    52183,
+    52194
+  ],
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--style",
+    "json",
+    "--start",
+    "2026-12-11 10:14:55+0000",
+    "--end",
+    "2026-12-11 10:15:13+0000",
+    "--info",
+    "--debug",
+    "--predicate",
+    "(processIdentifier == 52183 OR processIdentifier == 52194) AND (eventMessage CONTAINS \"WFMultipleValueParameterState\" OR eventMessage CONTAINS \"decodeObjectForKey\" OR eventMessage CONTAINS \"Security scope path check failed\" OR eventMessage CONTAINS \"WFFileRepresentation\" OR eventMessage CONTAINS \"WFActionIndex\" OR eventMessage CONTAINS \"Pass the exported\")"
+  ],
+  "timeoutSeconds": 8,
+  "maxBytes": 2097152,
+  "returncode": 0,
+  "stdoutBytes": 4602,
+  "stdoutSHA256": "dc9e90d81a6added6e00bfac7e7b4275821b9cecba5e04900422c0b2af6ece4a",
+  "stderr": ""
+}

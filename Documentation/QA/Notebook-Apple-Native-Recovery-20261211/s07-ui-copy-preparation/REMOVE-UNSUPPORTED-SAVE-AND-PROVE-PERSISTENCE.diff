@@ -1,0 +1,153 @@
+--- reviewed-before/UI-INPUT.py
++++ original-persistence/UI-INPUT.py
+@@ -6,7 +6,7 @@
+ # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+-ACTIONS=('newNote','typeTitle','typeBody','saveNote','settings','scrollSettings','advanced','directionPicker','chooseBoth','advancedDone','closeSettings','fileMenu','appleNotesMenu','queueCopy','queuedOK')
++ACTIONS=('newNote','typeTitle','typeBody','settings','scrollSettings','advanced','directionPicker','chooseBoth','advancedDone','closeSettings','fileMenu','appleNotesMenu','queueCopy','queuedOK')
+ assert req['action']in ACTIONS
+ assert not any(json.loads(p.read_text())['request']['action']==req['action']for p in E.glob('UI-INPUT-*-INTENT.json')),'No repeated action in this finite new-note phase'
+ stateSource=E/'S07-STATE-FENCES.py'
+@@ -40,7 +40,7 @@
+  root=wins[0]
+  if scope=='window':node=root
+  elif scope=='focused':
+-  assert req['action']in('typeTitle','typeBody','saveNote'),'Only the new editor input may use the focused-element scope'
++  assert req['action']in('typeTitle','typeBody'),'Only the new editor input may use the focused-element scope'
+   node=ax.copy(app,'AXFocusedUIElement')
+   ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+   assert ax.f.CFEqual(ax.copy(node,'AXWindow'),root),'Focused input must belong to the exact observed own window'
+@@ -76,13 +76,26 @@
+   exact_new_note()
+   assert scope=='focused' and current['role']=='AXTextArea' and current['description']=='Note' and current['value']==''
+   assert ax.boolean(node,'AXFocused') and notes['queueOperation']is None
+- elif req['action']=='saveNote':
+-  exact_new_note()
+-  assert current['role']=='AXTextArea' and current['description']=='Note' and current['value']==P['newNote']['markdown']
+-  assert ax.boolean(node,'AXFocused') and notes['queueOperation']is None
+  elif req['action']=='settings':
+   exact_new_note(True)
+   assert req.get('path',[])==[] and scope=='window' and current['role']=='AXWindow'
++  # Read-only persistence witness: original NoteDocument autosave interval, same phase deadline.
++  assert notes['configuration']['direction']=='importOnly' and notes['queueOperation']is None
++  assert not (E/'SAVED-BYTES-CHECKPOINT.json').exists()
++  assert axleft()>2 and left()>6
++  firstTime=datetime.datetime.now(datetime.timezone.utc).isoformat();startSaved=time.monotonic()
++  first=dict(notes['newLocalFiles'][0]);expected={'bytes':len(P['newNote']['markdown'].encode('utf-8')),'sha256':hashlib.sha256(P['newNote']['markdown'].encode('utf-8')).hexdigest()}
++  assert all(first[k]==v for k,v in expected.items())
++  time.sleep(.65)
++  again=stateNS['inspect_s07'](E,P,run)
++  assert time.monotonic()-startSaved>=.6 and again['newLocalFiles']==notes['newLocalFiles']
++  assert again['stateSHA256']==notes['stateSHA256']==P['protectedState']['state.json']
++  assert again['sessionSHA256']==notes['sessionSHA256']==P['protectedState']['session-v2.json']
++  assert again['configuration']==notes['configuration'] and again['queueOperation']is None
++  assert ax.boolean(app,'AXFrontmost')
++  ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
++  assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root),'Settings shortcut remains bound to the same own main window'
++  save('SAVED-BYTES-CHECKPOINT.json',{'atUTC':now(),'phase':E.name,'appPID':PID,'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'firstReadAtUTC':firstTime,'secondReadAtUTC':again['atUTC'],'elapsedBetweenReadsSeconds':time.monotonic()-startSaved,'minimumOriginalAutosaveIntervalSeconds':.6,'samples':[first,dict(again['newLocalFiles'][0])],'expectedUTF8':expected,'stateSHA256':again['stateSHA256'],'sessionSHA256':again['sessionSHA256'],'direction':again['configuration']['direction'],'actualOperationID':None,'sameExactSavedBytes':True,'readOnlyNoUIInputInCheckpoint':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children})
+  elif req['action']=='scrollSettings':
+   assert scope=='window' and current['role']=='AXScrollBar' and txt(ax,node,'AXOrientation')=='AXVerticalOrientation'
+   assert any(z.get('identifier')=='notesSync.advanced'for z in previous[0]['AX'])
+@@ -110,6 +123,8 @@
+   exact_new_note(True)
+   assert scope=='fileMenu' and notes['configuration']['direction']=='both' and notes['queueOperation']is None
+   assert current['title']=={'fileMenu':'File','appleNotesMenu':'Apple Notes','queueCopy':'Create a copy in Apple Notes'}[req['action']]
++  saved=json.loads((E/'SAVED-BYTES-CHECKPOINT.json').read_text())
++  assert saved['phase']==E.name and saved['appPID']==PID and saved['samples'][0]==saved['samples'][1]==notes['newLocalFiles'][0] and saved['elapsedBetweenReadsSeconds']>=.6
+   assert current['role']in('AXMenuBarItem','AXMenuItem') and ax.boolean(node,'AXEnabled')
+   body=[z for z in previous[0]['AX']if z['role']=='AXTextArea'and z.get('description')=='Note']
+   assert len(body)==1 and body[0].get('value')==P['newNote']['markdown']
+@@ -138,7 +153,6 @@
+  elif req['action']=='typeTitle':
+   ax.keyboard(0,1048576);ax.keyboard(0,text=P['newNote']['title']);ax.keyboard(36);code=0
+  elif req['action']=='typeBody':ax.keyboard(0,text=P['newNote']['markdown']);code=0
+- elif req['action']=='saveNote':ax.keyboard(1,1048576);code=0
+  elif req['action']=='scrollSettings':
+   ax.f.CFNumberCreate.argtypes=[C.c_void_p,C.c_int,C.c_void_p];ax.f.CFNumberCreate.restype=C.c_void_p
+   value=C.c_double(1.0);ref=ax.hold(ax.f.CFNumberCreate(None,13,C.byref(value)))
+--- reviewed-before/UI-CALL.py
++++ original-persistence/UI-CALL.py
+@@ -5,7 +5,7 @@
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942','UI-INPUT.py':'0dda27428cb70f109a8b6805c352c5e4a0fb8dd0d58f89958ca423ed0540f459'}
++expected={'OBSERVE-OWN-UI.py':'149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942','UI-INPUT.py':'5fa32f154fd28a3f21b3e6fbaff68ad5a639a333d14cf7777215b022ac7f48ae'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- reviewed-before/UI-PLAN.json
++++ original-persistence/UI-PLAN.json
+@@ -93,7 +93,7 @@
+   "route": [
+     "Normal original QA launch with private NotebookLibrary; capture initial no-note-open baseline.",
+     "One actual New Note toolbar press; discover sole new file within private library, with all previous private/managed files unchanged.",
+-    "Type the exact chosen title into the actual focused Title control; Return commits through native editor. Observe, then type exact small HE/EN body into the empty focused Note. Normal Cmd+S only on this new note.",
++    "Type the exact chosen title into the actual focused Title control; Return commits through native editor. Observe, then type the exact small HE/EN body into the empty focused Note. Before Settings, positively bind the actual saved private file bytes across two locked read-only observations separated by at least the original0.6s autosave interval, within the same300s deadline. No unsupported Cmd+S action or Save-handler claim.",
+     "Normal Settings; if needed scroll the actual settings scrollbar to expose Advanced. Select Advanced then ordinary direction Picker Import and send queued changes. No defaults writes.",
+     "Press actual Done and close only exact Settings window; main front document must be the exact newly saved private note.",
+     "Observe own File menu, Apple Notes submenu, then Create a copy in Apple Notes exactly once. No shortcut or Apple Notes native write in this phase.",
+@@ -140,7 +140,14 @@
+   "maximumNewNote": 1,
+   "maximumQueueCopy": 1,
+   "maximumDirectionBothSelection": 1,
+-  "inputSHA256": "0dda27428cb70f109a8b6805c352c5e4a0fb8dd0d58f89958ca423ed0540f459",
+-  "wrapperSHA256": "b49cfbc9cdfebfc67cb2dbae7df4c52b3fdbb72da42a4dd8bbb5e40803c78465",
+-  "observerSHA256": "149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942"
++  "inputSHA256": "5fa32f154fd28a3f21b3e6fbaff68ad5a639a333d14cf7777215b022ac7f48ae",
++  "wrapperSHA256": "86b073adc6c55b2eb1f1c193b9d46da739472de296b610d50956528a7d8df75e",
++  "observerSHA256": "149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942",
++  "persistenceRequirement": {
++    "sourceContract": "Original NoteDocument autosave and enqueueCopy await save(atOrInside:) before readMarkdown/enqueue",
++    "minimumSecondsBetweenSavedFileReads": 0.6,
++    "sameExactExpectedUTF8BeforeSettingsAndQueue": true,
++    "noDirectFileOrModelWrite": true,
++    "noCmdSHandlerClaim": true
++  }
+ }
+--- reviewed-before/STAGE-MAC1-FILES.py
++++ original-persistence/STAGE-MAC1-FILES.py
+@@ -3,10 +3,10 @@
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+ spec=[
+ ('RUNNER.py', 'RUNNER.py', '85bf3b25454171cdebf56db7d0e28ce40154c617bd88f54fa319b16848f5d4d0'),
+-('UI-PLAN.json', 'UI-PLAN.json', '2087348c8d8b0bca8380280a0b4fd12cf96585355514464727e0d6ed88b6fd88'),
++('UI-PLAN.json', 'UI-PLAN.json', '1b86c06c6d977b68acee8bee7d836a08d02d1649843a1a8a0710d861da5cb131'),
+ ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942'),
+-('UI-INPUT.py', 'UI-INPUT.py', '0dda27428cb70f109a8b6805c352c5e4a0fb8dd0d58f89958ca423ed0540f459'),
+-('UI-CALL.py', 'UI-CALL.py', 'b49cfbc9cdfebfc67cb2dbae7df4c52b3fdbb72da42a4dd8bbb5e40803c78465'),
++('UI-INPUT.py', 'UI-INPUT.py', '5fa32f154fd28a3f21b3e6fbaff68ad5a639a333d14cf7777215b022ac7f48ae'),
++('UI-CALL.py', 'UI-CALL.py', '86b073adc6c55b2eb1f1c193b9d46da739472de296b610d50956528a7d8df75e'),
+ ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '6ca7ab8ea242e6bf09c2dc8330eec20cefbbb2f336c0dbfd476348ed7caf1680')]
+ files=[]
+ for name,source,h in spec:
+--- reviewed-before/COMPLETE-UI.py
++++ original-persistence/COMPLETE-UI.py
+@@ -38,9 +38,16 @@
+   y=json.loads(r.read_text());assert y['AXError']==0 and y['intent']['path']==str(p) and y['intent']['sha256']==hashlib.sha256(p.read_bytes()).hexdigest()
+   intents.append({'action':x['request']['action'],'atUTC':x['atUTC'],'intent':str(p),'intentSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'resultSHA256':hashlib.sha256(r.read_bytes()).hexdigest()})
+  assert len(intents)<=16
+- for name in ['newNote','typeTitle','typeBody','saveNote','chooseBoth','queueCopy']:
++ for name in ['newNote','typeTitle','typeBody','chooseBoth','queueCopy']:
+   assert len([x for x in intents if x['action']==name])==1
+  queue=next(x for x in intents if x['action']=='queueCopy')
++ settings=next(x for x in intents if x['action']=='settings')
++ checkpoint=E/'SAVED-BYTES-CHECKPOINT.json';saved=json.loads(checkpoint.read_text())
++ assert saved['phase']==E.name and saved['appPID']==R['appPID'] and saved['launchProcessSHA256']==hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest()
++ assert saved['samples'][0]==saved['samples'][1]==state['newLocalFiles'][0] and saved['elapsedBetweenReadsSeconds']>=.6
++ assert saved['expectedUTF8']=={'bytes':len(P['newNote']['markdown'].encode('utf-8')),'sha256':hashlib.sha256(P['newNote']['markdown'].encode('utf-8')).hexdigest()}
++ assert datetime.datetime.fromisoformat(saved['atUTC'])<=datetime.datetime.fromisoformat(settings['atUTC'])<datetime.datetime.fromisoformat(queue['atUTC'])
++ assert saved['stateSHA256']==P['protectedState']['state.json'] and saved['sessionSHA256']==P['protectedState']['session-v2.json'] and saved['direction']=='importOnly' and saved['actualOperationID']is None
+  confirmations=[];observations=[]
+  for p in sorted(E.glob('UI-OBSERVATION-*.json')):
+   v=json.loads(p.read_text());assert v['phase']==E.name and v['appPID']==R['appPID']
+@@ -51,7 +58,7 @@
+     if 'Queued for the next sync.'in texts and 'Apple Notes Sync'in texts:
+      confirmations.append({'observation':str(p),'observationSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'window':w['CG'],'screenshots':v['screenshots']})
+  assert confirmations and len(observations)<=24
+- result={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'ONE_NEW_NORMAL_UI_NOTE_QUEUED_BY_ORIGINAL_OUTBOX','queueOperation':state['queueOperation'],'marker':state['marker'],'newLocalFile':state['newLocalFiles'][0],'lockedPreservation':state,'inputCount':len(intents),'inputs':intents,'observations':observations,'actualQueuedConfirmations':confirmations,'noNativeAppleNotesWrite':True,'noShortcutOrAppIntentInvocation':True,'noOutgoingClaimOrACKYet':True,'noAutomaticSuccessor':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children,'remainingOriginalObservationSeconds':left(),'physicalClosureStillRequired':True}
++ result={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'ONE_NEW_NORMAL_UI_NOTE_QUEUED_BY_ORIGINAL_OUTBOX','queueOperation':state['queueOperation'],'marker':state['marker'],'newLocalFile':state['newLocalFiles'][0],'lockedPreservation':state,'savedByteCheckpointSHA256':hashlib.sha256(checkpoint.read_bytes()).hexdigest(),'noCmdSHandlerClaim':True,'inputCount':len(intents),'inputs':intents,'observations':observations,'actualQueuedConfirmations':confirmations,'noNativeAppleNotesWrite':True,'noShortcutOrAppIntentInvocation':True,'noOutgoingClaimOrACKYet':True,'noAutomaticSuccessor':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children,'remainingOriginalObservationSeconds':left(),'physicalClosureStillRequired':True}
+  p=E/'UI-DONE.json'
+  with p.open('x')as f:json.dump(result,f,indent=2,ensure_ascii=False);f.write('\n');f.flush();os.fsync(f.fileno())
+  os.chown(p,501,20)

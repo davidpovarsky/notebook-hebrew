@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-12T02:42:18.781964+00:00",
+  "identity": {
+    "pid": 12521,
+    "ppid": 12520,
+    "pgid": 12520,
+    "birth": [
+      1797043338,
+      511449
+    ]
+  },
+  "wholeDeadlineEpoch": 1797043893.056467,
+  "source": {
+    "schema": 1,
+    "phase": "METADATA_FRESH_GET_ONLY",
+    "rootAllocationConfirmed": true,
+    "rootAgent": "agent-e6f2288e8ca740e481a2369c4de28709",
+    "owner": "/root/native_quality",
+    "host": "Mac1",
+    "sourceSHA": "c84682089f25ce6381a93765da13bb0c55dea557",
+    "controllerSHA256": "dac1cbc6c7dbcbe7228c1653773e6379e0d94b7622659092d0baf2d7491c6963",
+    "planSHA256": "f04a289dd6062a643cd56a6b73c0820dab2b06b634ba49749780270ea443c684",
+    "distinctPhaseAfterClosedTransfer": true,
+    "latePackPeerOmissionAcknowledged": true,
+    "priorPhysicalSHA256": "80ccb3ae75e6f71f0caa73f70462e05f65cd4e0ef3891120ad02546811b2aa1f",
+    "issuedAtEpoch": 1797043293.056467,
+    "startByEpoch": 1797043473.056467,
+    "wholeDeadlineEpoch": 1797043893.056467,
+    "ownRAMBytes": 536870912,
+    "ownNEWBytes": 335544320,
+    "peerExtraDiskBytes": 16777216,
+    "peerExtraRAMBytes": 268435456,
+    "peerScopeEvidence": [
+      "P2 transfer actual FULL80cc at02:35:25; all returned; metadataGET successor only under this grant.",
+      "Storage43964 exact read bounded180/240/45 .25RAM16MiB, startBy02:43:30/absolute02:47:30; actual entry pending; conservatively extra reserved above ordinary.",
+      "UIKit native02 FULL14e0/readerFULL6534/owned1785 retirementFULL0fb8 all returned; no new UIKit execution known.",
+      "Inspector exactfddd FULL6dfc and oldfc880 read FULLd01a all returned; coldBFT unentered.",
+      "Shortcuts Host2aa archive unentered per actual02:38 message9c67, will receive this proposed GET notice; network sequence before their transfer.",
+      "P2 no Mac2 allocation. Ordinary .5GiB RAM/.5GiBNEW and original OSfloors retained. Fresh capacity/producer census required."
+    ],
+    "scope": [
+      "One canonical55s GET RESTORE-METADATA.json exact50ef/2284744B",
+      "No PUT, no ZIP GET, no filesystem restore or delete",
+      "Original failure d32 and FULL80cc remain unchanged",
+      "ENTRY stale narrative replaced only by grant peerScopeEvidence"
+    ],
+    "automaticRetry": false
+  },
+  "stageFiles": {
+    "METADATA-GET-CONTROL.py": "dac1cbc6c7dbcbe7228c1653773e6379e0d94b7622659092d0baf2d7491c6963",
+    "PHASE-PLAN.json": "f04a289dd6062a643cd56a6b73c0820dab2b06b634ba49749780270ea443c684",
+    "PHASE-GRANT.json": "fbdd693e6adff18b70243b51862732f233b6d4d7f2f5398af365bdf7ca9d53f4"
+  }
+}

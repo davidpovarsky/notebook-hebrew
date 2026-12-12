@@ -1,0 +1,289 @@
+--- original-HE03/RUNNER.py
++++ materialized177-epoch12/RUNNER.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One original manual175 invocation into the isolated QA app; no automatic retry."""
++"""One imported materialized177 invocation into the isolated QA app; no automatic retry."""
+ import datetime
+ import hashlib
+ import json
+@@ -16,15 +16,15 @@
+ import traceback
+ 
+ BASE = pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-PREP = BASE / 'notes-evidence/qa-manual175-nextbatch-03'
++PREP = BASE / 'notes-evidence/qa-manual177-hebrew-batch-01'
+ EVIDENCE = PREP
+-NAME = 'Notebook QA edd324e7 scoped manual v2'
+-UUID = 'F6041994-99B3-4FC9-BFDA-F5500C6CB23A'
+-SIGNED_SHA = 'af39dc9862bd8d23f14a705233934890a05c5e5370a1437f9f21e37e61ca97e3'
+-SOURCE_SHA = '9f9095cc1aa9782b7d6be5f233be1013969030b1d53a938f500382673aa2c829'
++NAME = 'Notebook-QA-edd324e7-scoped-materialized-v3'
++UUID = '8C8FACEA-CBDF-4294-BB16-3742FEF2212A'
++SIGNED_SHA = '0f9ebf2524d890b42063906c8ffb9dfe120e6868872ff65561c68b4a8298d789'
++SOURCE_SHA = 'f6e9e24e06e5e3a09528d7b166dfe511d26fbc9169762d8a3128277398846e4e'
+ COMPILER_SOURCE = '174bddee87313445c3ce16e2e27af696bbe118f5'
+ COMPILER_BINARY = 'a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7'
+-PHASE = 'qa-manual175-nextbatch-03'
++PHASE = 'qa-manual177-hebrew-batch-01'
+ SECONDS = 60
+ ENVELOPE_SECONDS = 120
+ ACTIVE_SECONDS = 80
+@@ -127,7 +127,7 @@
+ MANAGED = pathlib.Path('/Users/m1/Library/Application Support') / BID / 'Imported Notes'
+ DISCOVERY = BASE / 'notes-evidence/qa-version02-discovery-04'
+ PRODUCT = 'f0b1de974750e5430bdfc747a3568e60aaba4f57'
+-PRIOR = BASE / 'notes-evidence/qa-session6d04-recovery-control-run-05'
++PRIOR = BASE / 'notes-evidence/qa-session6d04-recovery-control-run-06'
+ ACCEPTED = BASE / 'notes-evidence/qa-manual175-nextbatch-01'
+ ORIGINAL04 = BASE / 'notes-evidence/qa-manual175-firstbatch-04'
+ 
+@@ -167,19 +167,19 @@
+         assert root.is_dir() and not root.is_symlink() and root.stat().st_uid == 501
+         for ancestor in root.parents:
+             assert not ancestor.is_symlink(), {'redirectedOwnedRootAncestor':str(ancestor)}
+-    prior = json.loads((PRIOR/'RECOVERED-EPOCH10-session-v2.json').read_text())
++    prior = json.loads((PRIOR/'POST-RECOVERY-session-v2.json').read_text())
+     prior_state = json.loads((ACCEPTED/'POST-BATCH-state.json').read_text())
+-    prior_read = json.loads((PRIOR/'LOCKED-RECOVERY-RECONCILIATION.json').read_text())['reads'][-1]
++    prior_read = json.loads((PRIOR/'LOCKED-DURABLE-RECONCILIATION.json').read_text())['samples'][-1]
+     descriptor = os.open(str(LEDGER/'sync.lock'), os.O_RDONLY | os.O_NOFOLLOW)
+     try:
+         fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+         raw = (LEDGER/'session-v2.json').read_bytes()
+-        assert hashlib.sha256(raw).hexdigest() == 'd2a348e6f69ebb7164af0bf551fa911b7ee34e904996baeab93c69bead640da3'
++        assert hashlib.sha256(raw).hexdigest() == 'ca1d10e0d88058e2565b308d21500815d3bbf43d1230038247cde62163066532'
+         session = json.loads(raw)
+         assert session == prior and digest(LEDGER/'state.json') == '52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f'
+         assert json.loads((LEDGER/'state.json').read_text()) == prior_state
+         assert session['sessionID'] == '6D04AF39-6A25-4729-A2F5-E22210403E3D'
+-        assert session['leaseEpoch'] == 10 and session['status'] == 'waitingNext' and session['batchNumber'] == 6
++        assert session['leaseEpoch'] == 12 and session['status'] == 'waitingNext' and session['batchNumber'] == 7
+         assert session.get('claim') is None and session['lastReceiptID'] == '5F0CDA06-19AE-4DCD-982E-28183647877F'
+         assert len(session['committed']) == len(session['receipts']) == 2 and prior_state['outbox'] == []
+         with os.scandir(LEDGER) as entries: assert sorted(x.name for x in entries) == ['session-v2.json','state.json','sync.lock']
+@@ -190,14 +190,14 @@
+             if path.is_file():
+                 assert path.stat().st_size <= DISK_CAP
+                 inventory.append({'name':str(path.relative_to(MANAGED/'Apple Notes')),'bytes':path.stat().st_size,'sha256':digest(path)})
+-        assert sorted(inventory,key=lambda x:x['name']) == sorted(prior_read['destinationInventory'],key=lambda x:x['name'])
++        assert sorted(inventory,key=lambda x:x['name']) == sorted(prior_read['managedFiles'],key=lambda x:x['name'])
+         identity = lambda item: 'legacy:'+hashlib.sha256((item['createdAt']+'\0'+item['folder']+'\0'+item['title']).encode()).hexdigest()
+         remaining = [item for item in session['manifest'] if identity(item) not in session['committed']]
+         assert len(remaining) == 1 and remaining[0]['title'] == 'NBQ edd324e7 02 עברית ותמונה'
+         selected = remaining[0];source_id = identity(selected)
+         inode = os.fstat(descriptor)
+         return {'sha256':hashlib.sha256(raw).hexdigest(),'sessionID':session['sessionID'],
+-                'leaseEpoch':10,'batchNumber':6,'claimAbsent':True,'existingLockDevInode':[inode.st_dev,inode.st_ino],
++                'leaseEpoch':12,'batchNumber':7,'claimAbsent':True,'existingLockDevInode':[inode.st_dev,inode.st_ino],
+                 'session':session,'state':prior_state,'preservedFiles':inventory,'nextManifestItem':selected,
+                 'nextSourceID':source_id,'nextExportBasename':'nsync-'+hashlib.sha256(source_id.encode()).hexdigest(),
+                 'noCreateOrProductWriteByPreflight':True,
+@@ -245,25 +245,32 @@
+     assert digest(EVIDENCE/'PLAN-02.json')==admission['planSHA256']
+     assert digest(EVIDENCE/'CONSENT-DRIVER.py')==admission['promptDriverSHA256']
+     assert admission['maximumStandardAllowActions']==11
+-    assert digest(PRIOR/'PHYSICAL-CLOSURE.json')==admission['priorPhysicalClosureSHA256']=='ea1be0fd20f65004d3f482850f4cab7a965eeaf46b27be6146073852b350cc93'
+-    assert digest(PRIOR/'LOCKED-RECOVERY-RECONCILIATION.json')==admission['priorReconciliationSHA256']=='81402fd27babfd744682f578b61f53c163c72dd1ad0149900792489e0d2baa1d'
+-    assert digest(PRIOR/'RECOVERED-EPOCH10-session-v2.json')==admission['priorSessionSHA256']=='d2a348e6f69ebb7164af0bf551fa911b7ee34e904996baeab93c69bead640da3'
++    assert digest(PRIOR/'PHYSICAL-CLOSURE-FULL.json')==admission['priorPhysicalClosureSHA256']=='0c1036745ca8635778e4102983b8296ad0cbd11c1cbfe6737cd994caff805f07'
++    assert digest(PRIOR/'LOCKED-DURABLE-RECONCILIATION.json')==admission['priorReconciliationSHA256']=='89d160e5dfa5b01fe4ff008e28e443c6c3277d589ce3e4a94ee63ea437cb89e5'
++    assert digest(PRIOR/'POST-RECOVERY-session-v2.json')==admission['priorSessionSHA256']=='ca1d10e0d88058e2565b308d21500815d3bbf43d1230038247cde62163066532'
+     assert digest(ACCEPTED/'POST-BATCH-state.json')==admission['priorStateSHA256']=='52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f'
+     assert digest(ACCEPTED/'ACK-AND-CONTENT-ACCEPTANCE.json')=='7f1fac5021135f480dde1122de95639360ed71b3dc6e7eabd0ca9c5157c9da4f'
+-    assert digest(BASE/'notes-evidence/qa-manual175-copy-items01/CURRENT-NATIVE-GRAPH.json')==admission['currentNativeGraphSHA256']=='3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044'
++    assert digest(BASE/'notes-evidence/qa-manual177-materialized-import01/CURRENT-NATIVE-GRAPH.json')==admission['currentNativeGraphSHA256']=='bd06903dde6ea1f35510cf52d5054391bffdd668c3d6009a43203a5ea0dfe2bc'
+ 
+     age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()
+     assert 0<=age<=120,age
+     for name in ['APP-LAUNCH-INTENT.json','ONE-RUN-INTENT.json','RUN-PROCESS.json','RUN-RESULT.json',
+                  'CLI-OUTPUT.txt','CLI-OUTPUT-RETAINED.txt','RUN-STDOUT.txt','RUN-STDERR.txt']:
+         assert not (EVIDENCE/name).exists(),name
+-    assert digest(EVIDENCE/'MANUAL-175.signed.shortcut')==SIGNED_SHA
+-    assert digest(EVIDENCE/'MANUAL-175.cherri')==SOURCE_SHA
+-    assert digest(EVIDENCE/'MANUAL-175.unsigned.shortcut')=='e02ab29522da9a658f0c2565c1fcc9fbd8a4b81ebd07236c10edcc2fd364f410'
++    assert digest(EVIDENCE/'MANUAL-177.signed.shortcut')==SIGNED_SHA
++    assert digest(EVIDENCE/'MANUAL-177.cherri')==SOURCE_SHA
++    assert digest(EVIDENCE/'MANUAL-177.unsigned.shortcut')=='98f1c43a17fbea096420e5df1e102800fd7845fe94ce2f1e50fbc7253b16966d'
+     gate=json.loads((DISCOVERY/'DISCOVERY-DONE.json').read_text())
+     assert digest(DISCOVERY/'DISCOVERY-DONE.json')=='3cd2a7d294993c03dd1ccc2b7c02254add980f6c007961643e77d335cf551270'
+-    assert gate['actualEnumCaseCount']==14 and gate['nativeShortcut']=={'id':UUID,'name':NAME,'actionCount':175}
++    assert gate['actualEnumCaseCount']==14 and gate['nativeShortcut']=={'id':'F6041994-99B3-4FC9-BFDA-F5500C6CB23A','name':'Notebook QA edd324e7 scoped manual v2','actionCount':175}
+     assert digest(DISCOVERY/'PHYSICAL-CLOSURE.json')=='0f27fc790d61e7cc5568ec1a3e1591ef97888e90fea74caae325021b1129f5a6'
++    # Preserve the original14-case discovery witness, then bind the actual new177 native graph.
++    import_gate=BASE/'notes-evidence/qa-manual177-materialized-import01'
++    assert digest(import_gate/'IMPORT-QUALIFIED.json')=='e424ac8c4d51c492339613f47c76dfd5b5fdd8803596499219cc2a4f722d7736'
++    imported=json.loads((import_gate/'IMPORT-QUALIFIED.json').read_text())
++    assert imported['current177ActionsQualified'] is True and imported['syncInvocation']=='NOT_RUN'
++    assert imported['nativeShortcut']=={'id':UUID,'name':NAME,'actionCount':177} and imported['signedSHA256']==SIGNED_SHA
++    assert digest(import_gate/'PHYSICAL-CLOSURE.json')=='f6527d259fbd34049730f587ad05348d18d4b811d4787196414c7f7cdf4bcaff'
+     info=plistlib.loads((APP/'Contents/Info.plist').read_bytes())
+     assert info['CFBundleIdentifier']==BID and info['CFBundleVersion']=='2026121001'
+     assert digest(APP/'Contents/MacOS/Notebook')=='e57534a6e9a1fd75fcddb80a08e1ea28781008698ece1322451d5148a0a0eb4b'
+@@ -276,13 +283,13 @@
+     before_config=config();cfg=before_config['configuration']
+     assert cfg.get('destinationBookmark') is None and cfg.get('managedDestinationName') == 'Apple Notes'
+     assert digest(ORIGINAL04/'POST-PARTIAL-CONFIGURATION.json')=='cf70a872c79f2b192c3f6c7063c5307c386af8b9a350f32cca728d553dd5f67e'
+-    assert before_config==json.loads((PRIOR/'LOCKED-RECOVERY-RECONCILIATION.json').read_text())['sameConfiguration']
++    assert before_config==json.loads((PRIOR/'LOCKED-DURABLE-RECONCILIATION.json').read_text())['samples'][-1]['configuration']
+     assert cfg.get('enabled') is not False
+     require_sealed_prior_state()
+     assert not running()
+     native = json.loads(checked(PRE+['/usr/bin/osascript','-l','JavaScript','-e',
+         "var a=Application('Shortcuts Events').shortcuts.whose({name:{_equals:"+json.dumps(NAME)+"}})();JSON.stringify(a.map(function(s){return {id:s.id(),name:s.name(),actionCount:s.actionCount()};}));"],4))
+-    assert native==[{'id':UUID,'name':NAME,'actionCount':175}],native
++    assert native==[{'id':UUID,'name':NAME,'actionCount':177}],native
+     privacy=json.loads(checked(PRE+['/usr/bin/osascript','-l','JavaScript','-e',
+         "ObjC.import('CoreGraphics');var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));JSON.stringify(a.filter(function(w){return String(w.kCGWindowOwnerName||'').indexOf('Shortcut')>=0&&String(w.kCGWindowName||'')==='Privacy';}).map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),name:w.kCGWindowName,bounds:w.kCGWindowBounds};}));"],3))
+     save('PRE-NATIVE-PRIVACY-BASELINE.json',{'atUTC':now(),'phase':PHASE,'nativeUUID':UUID,
+@@ -323,7 +330,7 @@
+         require_sealed_prior_state()
+         save('ONE-RUN-INTENT.json',{'atUTC':now(),'argv':argv,'nativeUUID':UUID,'maximumInvocations':1,
+             'maximumBatches':1,'nativeSeconds':SECONDS,'activeWorkSeconds':ACTIVE_SECONDS,'wholeSeconds':ENVELOPE_SECONDS,
+-            'sourceScope':before_scope,'appPID':app_pid,'expectedWrites':'One final uncommitted Hebrew/image batch in exact session6D04; original SDK prepare advances epoch10 to11 and batch6 to7, then at most one new durable import/ACK with completed/finish/cursor3. Prior PDF and English receipts, source identities, and all five stored files remain unchanged. No recovery, replay, or automatic successor.',
++            'sourceScope':before_scope,'appPID':app_pid,'expectedWrites':'One final uncommitted Hebrew/image batch in exact session6D04; original SDK prepare advances epoch12 to13 and batch7 to8, then at most one new durable import/ACK with completed/finish/cursor3. Prior PDF and English receipts, source identities, and all five stored files remain unchanged. No recovery, replay, or automatic successor.',
+             'noNotesWrite':True,'noProductionWorkflowOrOutbox':True,'noAutomaticRetry':True})
+         with (EVIDENCE/'RUN-STDOUT.txt').open('xb') as stdout,(EVIDENCE/'RUN-STDERR.txt').open('xb') as stderr:
+             native_started=time.monotonic()
+--- original-HE03/CONSENT-DRIVER.py
++++ materialized177-epoch12/CONSENT-DRIVER.py
+@@ -1,9 +1,10 @@
+ import pathlib,json,hashlib,datetime,time,subprocess,os,signal,plistlib,collections,fcntl,uuid
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-manual175-nextbatch-03'
++E=B/'notes-evidence/qa-manual177-hebrew-batch-01'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+-NAME='Notebook QA edd324e7 scoped manual v2'
+-UUID='F6041994-99B3-4FC9-BFDA-F5500C6CB23A'
++NAME='Notebook-QA-edd324e7-scoped-materialized-v3'
++HISTORICAL_NAME='Notebook QA edd324e7 scoped manual v2'
++UUID='8C8FACEA-CBDF-4294-BB16-3742FEF2212A'
+ PRE=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+ r=json.loads((E/'RUN-PROCESS.json').read_text())
+ deadline=datetime.datetime.fromisoformat(r['nativeDeadlineUTC'])
+@@ -17,13 +18,13 @@
+ assert left()>10 and not (E/'RUN-RESULT.json').exists()
+ assert json.loads((E/'ONE-RUN-INTENT.json').read_text())['nativeUUID']==UUID
+ fresh=json.loads((E/'FRESH-ADMISSION-SCOPE.json').read_text())
+-assert fresh['nativeShortcut']==[{'id':UUID,'name':NAME,'actionCount':175}]
++assert fresh['nativeShortcut']==[{'id':UUID,'name':NAME,'actionCount':177}]
+ admission=fresh['admission']
+-assert admission['phase']=='qa-manual175-nextbatch-03' and admission['exclusiveNativeRunCustody'] is True
++assert admission['phase']=='qa-manual177-hebrew-batch-01' and admission['exclusiveNativeRunCustody'] is True
+ assert admission['appSourceSHA']=='f0b1de974750e5430bdfc747a3568e60aaba4f57'
+-graph=B/'notes-evidence/qa-manual175-copy-items01/CURRENT-NATIVE-GRAPH.json'
+-assert hashlib.sha256(graph.read_bytes()).hexdigest()=='3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044'
+-assert admission['currentNativeGraphSHA256']=='3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044'
++graph=B/'notes-evidence/qa-manual177-materialized-import01/CURRENT-NATIVE-GRAPH.json'
++assert hashlib.sha256(graph.read_bytes()).hexdigest()=='bd06903dde6ea1f35510cf52d5054391bffdd668c3d6009a43203a5ea0dfe2bc'
++assert admission['currentNativeGraphSHA256']=='bd06903dde6ea1f35510cf52d5054391bffdd668c3d6009a43203a5ea0dfe2bc'
+ assert fresh['configuration']['direction']=='importOnly' and fresh['configuration']['batchSize']==1
+ assert fresh['sourceScope']['wholeFolderCount']==3
+ os.kill(r['cliPID'],0)
+@@ -48,7 +49,7 @@
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+ assert info['CFBundleIdentifier']=='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0' and info['CFBundleVersion']=='2026121001'
+ baseline=json.loads((E/'PRE-NATIVE-PRIVACY-BASELINE.json').read_text())
+-assert baseline['phase']=='qa-manual175-nextbatch-03' and baseline['nativeUUID']==UUID
++assert baseline['phase']=='qa-manual177-hebrew-batch-01' and baseline['nativeUUID']==UUID
+ assert baseline['controllerPID']==r['controllerPID'] and baseline['controllerPGID']==r['controllerPGID']
+ assert baseline['admissionSHA256']==hashlib.sha256((E/'PHASE-ADMISSION.json').read_bytes()).hexdigest()
+ assert baseline['privacyWindows']==[] and baseline['noPreexistingPrivacy'] is True
+@@ -148,7 +149,7 @@
+  result=save('CONSENT-ALLOW-%02d-RESULT.json'%n,{'atUTC':now(),'AXError':error,'intent':intent,'nativeRunSHA256':run_sha,'noRetryEvenIfUnclear':True,'remainingNativeSeconds':left()})
+  custody['allowCount']+=1;custody['lastActionResult']=result;custody['uncertainAction']=False;custody['pending']=None;checkpoint()
+  assert error==0,{'AXError':error,'receipt':result}
+-known='Allow “'+NAME+'” to run actions from “Notebook”?'
++known='Allow “'+HISTORICAL_NAME+'” to run actions from “Notebook”?'
+ allow_proof=B/'notes-evidence/qa-manual175-recoveredbatch-01/CONSENT-PROMPT-01.json'
+ once_proof=B/'notes-evidence/qa-manual175-recoveredbatch-02/CONSENT-PROMPT-02.json'
+ share_proof=B/'notes-evidence/qa-manual175-recoveredbatch-01/CONSENT-PROMPT-02.json'
+@@ -160,7 +161,7 @@
+ known_share=json.loads(share_proof.read_text())
+ assert known_once['screenshot']['sha256']=='26d4ff2d208f0c078d8165c062642f1450302484220f81a349265bce034b70e3'
+ assert known_share['screenshot']['sha256']=='e46a23148007fd2681c9b8daf52a65b834c14dd284f0d07f61f95894a0b85c36'
+-assert all(p['nativeRunProcess']['argv'][9]==NAME for p in [known_allow,known_once,known_share])
++assert all(p['nativeRunProcess']['argv'][9]==HISTORICAL_NAME for p in [known_allow,known_once,known_share])
+ assert collections.Counter(known_allow['text'])==collections.Counter(['Privacy',known,known,'Don’t Allow','Allow'])
+ assert collections.Counter(known_once['text'])==collections.Counter(['Privacy',known,known,'Don’t Allow','Allow Once','Always Allow'])
+ def checkpoint_value(text):
+@@ -215,14 +216,14 @@
+ proof_objects=[(i,json_dictionary(t)) for i,t in enumerate(known_prepared['text']) if json_dictionary(t) is not None]
+ assert len(proof_objects)==2
+ prepared_static=collections.Counter(t for i,t in enumerate(known_prepared['text']) if i not in {x[0] for x in proof_objects})
+-assert prepared_static['Allow \u201c'+NAME+'\u201d to share 3 note and 2 text items with \u201cNotebook\u201d?']==2
++assert prepared_static['Allow \u201c'+HISTORICAL_NAME+'\u201d to share 3 note and 2 text items with \u201cNotebook\u201d?']==2
+ assert all(prepared_static[t]==2 for t in expected_titles)
+ prepared_order_proof=B/'notes-evidence/qa-manual175-nextbatch-02/CONSENT-PROMPT-04.json'
+ assert hashlib.sha256(prepared_order_proof.read_bytes()).hexdigest()=='0e82083aa65267e9b2adfd1a2465cd7829159cec2bcf4b0e1eff38aed6161e22'
+ known_prepared_order=json.loads(prepared_order_proof.read_text())
+ assert known_prepared_order['screenshot']['sha256']=='5fdd1315bea3e82b993f15c28c363f3c6b4c00a23df9c1f23c97d7ade37579c5'
+ observed_prepared_static=prepared_static.copy()
+-observed_prepared_static['Allow “'+NAME+'” to share 2 text items and 3 note with “Notebook”?']=observed_prepared_static.pop('Allow “'+NAME+'” to share 3 note and 2 text items with “Notebook”?')
++observed_prepared_static['Allow “'+HISTORICAL_NAME+'” to share 2 text items and 3 note with “Notebook”?']=observed_prepared_static.pop('Allow “'+HISTORICAL_NAME+'” to share 3 note and 2 text items with “Notebook”?')
+ assert observed_prepared_static==collections.Counter(t for t in known_prepared_order['text'] if json_dictionary(t) is None)
+ def read_locked_current():
+  ledger=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')
+@@ -262,7 +263,7 @@
+  assert len(claim['items'])==len(selection)==1 and type(selection[0]['index']) is int and 1<=selection[0]['index']<=len(prior['manifest'])
+  assert claim['items']==[sealed['nextManifestItem']] and selection[0]['exportBasename']==sealed['nextExportBasename']
+  # The original SDK binds this ephemeral request-array index to the exact item identity;
+- # the unchanged175 uses that same Find Notes array for metadata and native export.
++ # the materialized177 preserves175 and uses that same Find Notes array for metadata and native export.
+  assert str(uuid.UUID(claim['batchID'])).upper()==claim['batchID']
+  created=datetime.datetime(2001,1,1,tzinfo=datetime.timezone.utc)+datetime.timedelta(seconds=claim['createdAt'])
+  assert datetime.datetime.fromisoformat(r['atUTC'])<=created<=datetime.datetime.now(datetime.timezone.utc)
+@@ -292,9 +293,30 @@
+ output_static=collections.Counter(t for t in known_output['text'] if json_dictionary(t) is None)
+ assert sum(json_dictionary(t) is not None for t in known_committed['text'])==3
+ assert sum(json_dictionary(t) is not None for t in known_output['text'])==1
+-assert committed_static['Allow “'+NAME+'” to share 3 note and 3 text items with “Notebook”?']==2
++assert committed_static['Allow “'+HISTORICAL_NAME+'” to share 3 note and 3 text items with “Notebook”?']==2
+ assert all(committed_static[t]==2 for t in expected_titles)
+-assert output_static['Allow “'+NAME+'” to output 1 text item?']==2
++assert output_static['Allow “'+HISTORICAL_NAME+'” to output 1 text item?']==2
++
++# Historical files/hashes and their raw labels above remain unchanged. Bind only the
++# exact quoted workflow-name prefix to the separately qualified live177 identity.
++def live_prompt_label(text):
++ old='Allow “'+HISTORICAL_NAME+'”'
++ if old not in text:
++  assert HISTORICAL_NAME not in text
++  return text
++ assert text.startswith(old+' ') and text.count(old)==1
++ return 'Allow “'+NAME+'”'+text[len(old):]
++def live_static(counter):
++ result=collections.Counter({live_prompt_label(k):v for k,v in counter.items()})
++ assert len(result)==len(counter) and sum(result.values())==sum(counter.values())
++ return result
++live_allow=collections.Counter(live_prompt_label(t) for t in known_allow['text'])
++live_once=collections.Counter(live_prompt_label(t) for t in known_once['text'])
++share_static=live_static(share_static)
++prepared_static=live_static(prepared_static)
++observed_prepared_static=live_static(observed_prepared_static)
++committed_static=live_static(committed_static)
++output_static=live_static(output_static)
+ 
+ def api_dates(value,key=''):
+  if isinstance(value,dict):return {k:api_dates(v,k) for k,v in value.items()}
+@@ -391,14 +413,14 @@
+    pending=custody['pending']
+    if pending is None or pending['key']!=key:
+     pending=capture(w,ident,rows,texts,key)
+-   if collections.Counter(texts)==collections.Counter(known_once['text']):
+-    act(ax,root,w,texts,pending,'Allow Once','Actually observed standard run-actions Allow Once variant, full text and current F604/175/11QA routes/live signed app bound')
+-    continue
+-   if collections.Counter(texts)==collections.Counter(known_allow['text']):
+-    act(ax,root,w,texts,pending,'Allow','Actually observed standard run-actions Allow variant, full text and current F604/175/11QA routes/live signed app bound')
++   if collections.Counter(texts)==live_once:
++    act(ax,root,w,texts,pending,'Allow Once','Actually observed standard run-actions Allow Once variant, full text and current 8C8FACEA/177/11QA routes/live signed app bound')
++    continue
++   if collections.Counter(texts)==live_allow:
++    act(ax,root,w,texts,pending,'Allow','Actually observed standard run-actions Allow variant, full text and current 8C8FACEA/177/11QA routes/live signed app bound')
+     continue
+    if exact_checkpoint_share(texts):
+-    act(ax,root,w,texts,pending,'Allow Once','Exact 3-fixture preview multiset and parsed checkpoint equal sealed current session/lease/manifest/cursor; current F604/175/QA identity and full screenshot captured')
++    act(ax,root,w,texts,pending,'Allow Once','Exact 3-fixture preview multiset and parsed checkpoint equal sealed current session/lease/manifest/cursor; current 8C8FACEA/177/QA identity and full screenshot captured')
+     continue
+    if exact_prepared_share(texts):
+     act(ax,root,w,texts,pending,'Allow Once','Actually observed 3-note/2-text grammar; incoming checkpoint and complete SDK prepare envelope match the current locked one-note claim, original manifest, run timestamp, and live QA workflow; distinct-window anti-repeat unchanged')

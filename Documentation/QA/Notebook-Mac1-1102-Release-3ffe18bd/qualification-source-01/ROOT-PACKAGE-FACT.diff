@@ -1,0 +1,55 @@
+--- pre-root-package-fact/WORKER.py
++++ current/WORKER.py
+@@ -114,8 +114,10 @@
+  result["buildLeaseCreatedByThisPhase"]=False
+  result["expectedEffectiveXcodeArgv"]=["/usr/bin/xcodebuild"]+step["archiveArgsAfterSeparator"]+["-derivedDataPath",managed["derived"],"-clonedSourcePackagesDirPath",managed["sources"],"-packageCachePath",managed["packages"]]
+  result["effectiveArgvClassification"]="Derived from observed plan and hash-bound original run_build; no xcodebuild process was dispatched or observed"
+- assert sorted(x.name for x in (Path(step["donorSourcePath"])/"repositories").iterdir())==step["exactDonorRepositoryNames"]
+- result["donorRepositoryNames"]=step["exactDonorRepositoryNames"]
++ result["donorRepositoryNames"]=sorted(x.name for x in (Path(step["donorSourcePath"])/"repositories").iterdir())
++ result["donorRepositoryNamesMatchHistoricalExpected"]=result["donorRepositoryNames"]==step["exactDonorRepositoryNames"]
++ result["donorCheckoutNames"]=sorted(x.name for x in (Path(step["donorSourcePath"])/"checkouts").iterdir())
++ result["sharedPackageRoot"]={"path":managed["packages"],"exists":os.path.lexists(managed["packages"]),"repositoriesExists":os.path.lexists(Path(managed["packages"])/"repositories"),"metadataOnlyNoByteCustodyClaim":True}
+  result["newArchiveSourceCacheAbsent"]=not os.path.lexists(managed["sources"]);result["newArchiveDerivedAbsent"]=not os.path.lexists(managed["derived"])
+  rows=[]
+  for item in step["extraExactReadOnlyInputs"]:
+--- pre-root-package-fact/COPY-BINDINGS.pending.json
++++ current/COPY-BINDINGS.pending.json
+@@ -65,7 +65,8 @@
+     "Actual managed Archive key/sources/derived/packages/lease paths and new target absence",
+     "Exact current donor lease disposition; existing adapter requires finished success, so absence is not silently treated as success",
+     "Actual profile result/full hashes",
+-    "Original existing workspace/cache locks and compatible owner census"
++    "Original existing workspace/cache locks and compatible owner census",
++    "Existing b155 adapter requires package repositories to exist. Root reports7395 absent; bind actual absent-before/after proof and no creation in the later copy candidate, never fabricate package custody."
+   ],
+   "repositoryNames": [
+     "SwiftMath-843ed1ef",
+@@ -75,6 +76,7 @@
+     "iTorahShortcutsKit-66b07a33"
+   ],
+   "schema": "NotebookMac1ArchiveFivePinCopyBinding.v1",
++  "sharedPackagePrestate": null,
+   "source": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3",
+   "sourceChangeNeededAfterActualBindings": "Only Mac1 owner/source/donor/manifest/observed plan/receipt bindings. Any actual absent donor lease needs a separate explicit proof-bound predicate, not fabricated finished status.",
+   "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+--- pre-root-package-fact/README.md
++++ current/README.md
+@@ -12,7 +12,7 @@
+ 
+ ## Actual facts to recover
+ 
+-The reader binds source57, actual710 manifest at candidate-source-03/inputs/SOURCE-57f8ff69.json, c56d/af151 and original managed-tool hashes. It returns the observed Archive plan/key, derived/source/package paths, exact new-lease disposition and donor a91 lease snapshot. Expected Xcode argv is explicitly derived from observed plan plus the original run_build rule; it is not a dispatched/observed build command.
++The reader binds source57, actual710 manifest at candidate-source-03/inputs/SOURCE-57f8ff69.json, c56d/af151 and original managed-tool hashes. It returns the observed Archive plan/key, derived/source/package paths, exact new-lease disposition, donor a91 lease snapshot, actual repository/checkout names, and current shared-package-root presence. Repository-name mismatch is recorded as a pending copy prerequisite, not treated as a copy success. Expected Xcode argv is explicitly derived from observed plan plus the original run_build rule; it is not a dispatched/observed build command.
+ 
+ The manifest path is recovered from actual envelope78462/worker851c/plan9d4d and c56d success. SOURCE-MANIFEST-PATH.diff corrects only that binding in the already-published Archive plan. It does not rewrite or stage any manifest.
+ 
+@@ -22,7 +22,7 @@
+ 
+ COPY-BINDINGS.pending.json pins the existing reviewed b155 adapter and original088773 receipt. The historical standalone copy executable was not recovered; the adapter is explicitly identified as newer source. The exact donor repositories include iTorahShortcutsKit-66b07a33 only, with the original five checkout pins.
+ 
+-The destination/key/lease/receipt fields remain null until the actual first read. The adapter's present predicate requires a finished-success donor lease. If the actual Mac1 donor lease is absent, that is not equivalent and must receive an explicit separately reviewed predicate before copy. No invented lease or Mac2 key is accepted. The existing120/100/20,128MiB NEW/.25GiB adapter bounds, independent bytes/modes/inodes, five owned alternates, unchanged donor/package/source and partial preservation remain the intended copy contract.
++The destination/key/lease/receipt fields remain null until the actual first read. The adapter's present predicate requires a finished-success donor lease. If the actual Mac1 donor lease is absent, that is not equivalent and must receive an explicit separately reviewed predicate before copy. No invented lease or Mac2 key is accepted. Root also reported shared package7395 absent in bcd4c90e/FULL6d17. The existing adapter requires that package repository directory to exist; the later copy therefore needs an explicit actual absent-before/after predicate with no creation. Current package bytes or custody are not claimed. The existing120/100/20,128MiB NEW/.25GiB adapter bounds, independent bytes/modes/inodes, five owned alternates, unchanged donor/package/source and partial preservation remain the intended copy contract.
+ 
+ ## Separate current signing preflight
+ 

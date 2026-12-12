@@ -1,0 +1,18 @@
+{
+  "atUTC": "2026-12-11T21:46:43.714081+00:00",
+  "mode": "input",
+  "request": {
+    "action": "resizeMainWindow",
+    "observationName": "UI-OBSERVATION-01.json",
+    "observationSHA256": "d280259f7a095ecf0354b2be53bf5b02f997c2bebccf768ca83b668d70e9bd69",
+    "windowNumber": 5964,
+    "path": []
+  },
+  "transportPID": 27110,
+  "transportPGID": 27109,
+  "childPID": 27112,
+  "childPGID": 27112,
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/UI-CALL.py\", line 18, in <module>\n    exec(compile(source.read_text(),str(source),'exec'),ns,ns);ok=True\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/UI-INPUT.py\", line 76, in <module>\n    exact_keyboard_owner()\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/UI-INPUT.py\", line 57, in exact_keyboard_owner\n    focused=ax.copy(system,'AXFocusedUIElement')\n  File \"<string>\", line 81, in copy\nAssertionError: {'attribute': 'AXFocusedUIElement', 'AXError': -25204}\n"
+}

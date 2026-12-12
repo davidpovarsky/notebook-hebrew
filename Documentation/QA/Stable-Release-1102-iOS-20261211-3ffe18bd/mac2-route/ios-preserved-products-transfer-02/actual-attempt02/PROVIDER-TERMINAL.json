@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_df6960537186",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797029882.4325845,
+    "started_at": "2026-12-11T22:58:02.457775+00:00",
+    "finished_at": "2026-12-11T22:58:09.724936+00:00",
+    "duration_s": 7.27,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"GCP_TRANSFER_DISPATCH\", \"controllerPID\": 1472915, \"controllerPGID\": 1472914, \"at\": \"2026-12-11T22:58:02.562094+00:00\", \"absoluteDeadlineUTC\": \"2026-12-11T23:00:02.562094+00:00\", \"admissionPath\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-ios-products-transit-02.ADMISSION.json\", \"admissionSHA256\": \"514e51674acdff939781c6684beb971382a6451197ee431fb27060f9026153aa\", \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-ios-products-transit-02\", \"rootGrantConsumedOnce\": true}\n{\"sshPID\": 1472928, \"sshPGID\": 1472928, \"role\": \"import\", \"at\": \"2026-12-11T22:58:02.647601+00:00\"}\n{\"outcome\": \"FAILED\", \"physical\": \"HANDOFF_REQUIRED\", \"transportResultSHA256\": \"713361e74b2d157547da8e11dbce39723dde6ac12c2bcad225b0d6e78d82c551\", \"physicalSHA256\": \"a6303ba675a68c25479cf4dcc4ce3dd32125ac90b793309ecebb5bffc82a0e0f\", \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-ios-products-transit-02\"}"
+  }
+}

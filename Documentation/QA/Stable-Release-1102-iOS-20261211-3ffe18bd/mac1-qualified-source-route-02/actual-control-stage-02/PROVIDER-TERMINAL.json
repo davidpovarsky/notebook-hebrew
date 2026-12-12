@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1797046811.9188542,
+    "duration_s": 3.35,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-12T03:40:15.480477+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_0aefbf7418dd",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"state\": \"SOURCE_STAGE02_GCP_DISPATCH\", \"at\": \"2026-12-12T03:40:12.207162+00:00\", \"pid\": 1554880, \"pgid\": 1554879, \"operatorSHA256\": \"101ac5868ad8c9350c83847e089338859e3089ece849815a205cf065a75cb725\", \"grantSHA256\": \"3a5f95269c7598bb71a655ad21b0a429de1692fe2375fdd59b88227f1c1a357c\"}\n{\"entry\": {\"at\": \"2026-12-12T03:40:12.238470+00:00\", \"gcpPID\": 1554880, \"gcpPGID\": 1554879, \"sourceCommit\": \"e55625f16b7e34df61abfad4c20d27d9f9063ccf\", \"absoluteDeadlineUTC\": \"2026-12-12T03:41:12.238470+00:00\", \"target\": \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-callback-mac1-02\", \"wholeSeconds\": 60, \"activeSeconds\": 40, \"closureSeconds\": 20, \"ownRAMBytes\": 268435456, \"ownDiskBytes\": 16777216, \"rootGrant\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/root-control-recovery-2312/MAC1-BFT02-STAGE-GRANT-20261212T033929Z.json sha256:3a5f95269c7598bb71a655ad21b0a429de1692fe2375fdd59b88227f1c1a357c\"}, \"sshPID\": 1554895, \"sshPGID\": 1554895}\n{\"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-control-stage-02\", \"outcome\": \"PASS_WITH_RECORDED_RETURN\", \"resultSHA256\": \"7158640f65c84f061f71fbe78a0563646d39195fb38afaa749088ff3022b52f9\", \"macResult\": \"d611025dadc659e38cbe2a5b9675b79a2c12af31bc8ee7953ed1e5e42c98b770\", \"macFull\": \"d6e540aef3f688157bed632e01edc09b4b420e930abdff37454735f5d55da37f\", \"freeGCP\": 145494016}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-12T03:40:12.132991+00:00",
+    "status": "succeeded",
+    "timeout_s": 65,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

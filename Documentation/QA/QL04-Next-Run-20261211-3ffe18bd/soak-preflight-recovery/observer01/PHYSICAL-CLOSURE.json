@@ -1,0 +1,100 @@
+{
+  "schema": "NotebookMacSoakPreflightFailurePhysicalClosure.v1",
+  "atUTC": "2026-12-11T10:53:01.913639+00:00",
+  "provider": {
+    "id": "job_575a3a663243",
+    "status": "failed",
+    "exitCode": 1,
+    "startedAtUTC": "2026-12-11T10:41:23.810545+00:00",
+    "finishedAtUTC": "2026-12-11T10:41:24.377374+00:00",
+    "durationSeconds": 0.57
+  },
+  "observerID": "soak2h-observer-01",
+  "resultPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-soak-2h-3ffe18bd/soak2h-observer-01/RESULT.json",
+  "resultSHA256": "0f6efb396a5103ea728d245216976410025c0532f271e016fa422a48bce33147",
+  "rootExecutionSHA256": "80b52f10731fb142ec7c61e7bd7c85acbac3cc62bdcc8788fcdd038c42c80381",
+  "knownControllerPIDs": [
+    25810,
+    25811
+  ],
+  "knownProcessGroups": [
+    25810
+  ],
+  "observations": [
+    {
+      "atUTC": "2026-12-11T10:51:45.733687+00:00",
+      "pidAbsent": {
+        "25810": true,
+        "25811": true
+      },
+      "pg25810Absent": true
+    },
+    {
+      "atUTC": "2026-12-11T10:51:47.788748+00:00",
+      "pidAbsent": {
+        "25810": true,
+        "25811": true
+      },
+      "pg25810Absent": true
+    }
+  ],
+  "runtimeLockFree": true,
+  "nativeAppLaunched": false,
+  "observedAppSeconds": 0,
+  "meaningfulNativeActions": 0,
+  "ownerStateAndCommandFilesAbsent": true,
+  "childEvidenceQualification": "Original synchronous preflight commands returned before controller exit. The helper did not persist those transient child PIDs; no PID or full descendant census is invented. Known wrapper/controller/process-group absence is independently observed twice.",
+  "source": {
+    "members": 710,
+    "mismatches": [],
+    "manifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21"
+  },
+  "app": {
+    "members": 134,
+    "actualInventoryMembers": 134,
+    "mismatches": []
+  },
+  "fixture": {
+    "original": {
+      "members": 1043,
+      "mismatches": [],
+      "allSHA256Exact": true
+    },
+    "isolated": {
+      "members": 1043,
+      "mismatches": [],
+      "allSHA256Exact": true
+    }
+  },
+  "sharedOriginalDestinationInodes": [],
+  "notes": {
+    "configurationSHA256": "2780ea037807e0f95404e062d56fa09e8b539d166b8baa0cf565f300d24e2a1f",
+    "identifier": "5f215a58-35aa-476b-b3f3-5e45277adf96",
+    "automatic": false,
+    "effectiveSyncEnabled": false,
+    "hasDestination": false,
+    "hasSource": false,
+    "stateDirectoryExists": false,
+    "direction": "importOnly",
+    "batchSize": 1
+  },
+  "preservationVerified": true,
+  "physicallyClosed": true,
+  "futureObserverBudgetReturned": true,
+  "retainedFilesRemainCharged": true,
+  "noPermissionOrTCCChange": true,
+  "currentResources": {
+    "freeDiskBytes": 26025959424,
+    "memoryFreePercentage": 59,
+    "hwMemsizeBytes": 17179869184,
+    "estimatedAvailableRAMBytes": 10136122818,
+    "pressure": "1"
+  },
+  "nextForecastReadOnly": {
+    "peerRAMGrowthBytes": 3758096384,
+    "peerDiskGrowthBytes": 6979321856,
+    "requiredRAMBytes": 6979321856,
+    "requiredDiskBytes": 11408506880,
+    "assumption": "Inspector3GiBRAM/6GiBNEW plus ordinary0.5/0.5, own1GiB/128MiB and originalOS2/4; not native admission"
+  }
+}

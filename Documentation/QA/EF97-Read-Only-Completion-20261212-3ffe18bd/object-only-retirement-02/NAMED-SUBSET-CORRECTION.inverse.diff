@@ -1,0 +1,286 @@
+--- object-only-retirement-02/retire_ef97_objects.py
++++ object-only-retirement-01/retire_ef97_objects.py
+@@ -193,19 +193,14 @@
+     return {"path": str(base), "manifestSHA256": PRODUCTS_SHA,
+             "entriesChecked": len(checked), "allBytesModesAndPathsExact": True}
+ 
+-def metadata_check(inv, selected_absent=False):
+-    """Protect all current nonselected files; the3894 named records are a required subset."""
++def metadata_check(inv):
++    """All current non-.o files in the 11 exact Objects-normal roots are protected."""
+     objects = {o["path"] for c in inv["candidates"] for o in c["objectFiles"]}
+-    named = {p for c in inv["candidates"][5:] for p in c["preserveMetadataFiles"]}
+-    assert len(objects) == 1872 and len(named) == 3894
+-    assert sum(c["files"] for c in inv["candidates"][5:]) == 10451
++    expected = {p for c in inv["candidates"][5:] for p in c["preserveMetadataFiles"]}
+     found = set()
+-    root_counts = []
+     for c in inv["candidates"][5:]:
+         q = Path(c["path"])
+         assert "Objects-normal" in q.parts and q.is_relative_to(ROOT)
+-        root_found = set()
+-        current_count = 0
+         for dr, dirs, files in os.walk(q, followlinks=False):
+             require_time()
+             for name in dirs:
+@@ -215,39 +210,17 @@
+                 p = str(Path(dr) / name)
+                 m = metadata(p)
+                 assert m["type"] == "file" and m["uid"] == 501 and m["gid"] == 20
+-                current_count += 1
+                 if p not in objects:
+-                    root_found.add(p)
+-        expected_count = c["files"] - (len(c["objectFiles"]) if selected_absent else 0)
+-        assert current_count == expected_count, {
+-            "root": str(q), "expectedFileCount": expected_count,
+-            "actualFileCount": current_count, "selectedAbsentPhase": selected_absent}
+-        root_named = set(c["preserveMetadataFiles"])
+-        assert root_named <= root_found, {
+-            "root": str(q), "missingHistoricallyNamedMetadataCount": len(root_named - root_found),
+-            "firstMissingNamedPaths": sorted(root_named - root_found)[:5]}
+-        assert not (found & root_found), "Overlapping protected roots"
+-        found.update(root_found)
+-        root_counts.append({"path": str(q), "historicalTotalFileCount": c["files"],
+-                            "currentTotalFileCount": current_count,
+-                            "selectedObjectCount": len(c["objectFiles"]),
+-                            "historicallyNamedMetadataCount": len(root_named),
+-                            "currentProtectedNonselectedCount": len(root_found),
+-                            "additionalCurrentProtectedCount": len(root_found - root_named)})
+-    assert len(found) == 8579 and named <= found
+-    assert sum(x["currentTotalFileCount"] for x in root_counts) == (8579 if selected_absent else 10451)
++                    found.add(p)
++    assert found == expected, "New/missing non-.o metadata; preserve and stop"
+     rows = []
+     for p in sorted(found):
+         require_time()
+         a = metadata(p)
+         a["sha256"] = sha_file(p)
+         rows.append(a)
+-    result["nonObjectMembershipAfter" if selected_absent else "nonObjectMembershipBefore"] = {
+-        "historicalTotalFileCount": 10451, "historicallyNamedMetadataCount": 3894,
+-        "currentProtectedNonselectedCount": 8579, "additionalCurrentProtectedCount": 4685,
+-        "additionalCurrentNamesHistoricallyAuthenticated": False,
+-        "selectedAbsentPhase": selected_absent, "roots": root_counts}
+     return rows
++
+ def source_check(source_root, manifest, selected_inodes):
+     assert manifest["sourceSHA"] == SOURCE and len(manifest["files"]) == 710
+     assert str(source_root).startswith("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/")
+@@ -407,7 +380,7 @@
+     assert r["freeDiskBytes"] >= A["osDiskReserveBytes"] + A["peerNewDiskBytes"] + OWN_NEW
+     result["producerCensusBefore"] = producer_census()
+     evidence = Path(P["evidenceRoot"])
+-    assert evidence == Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-object-only-retirement-02")
++    assert evidence == Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-object-only-retirement-01")
+     assert not os.path.lexists(evidence)
+     parent = metadata(evidence.parent)
+     assert parent["type"] == "directory" and (parent["uid"], parent["gid"]) == (501, 20)
+@@ -449,12 +422,6 @@
+         assert prior["outcome"] == "INCOMPLETE" and prior["eligibility"] == "NOT_QUALIFIED"
+         assert closed["physicalClosureConfirmed"] is True
+         assert closed["resultSHA256"] == P[label]["result"]["sha256"]
+-    prior = bound_receipt(P["priorObjectOnlyRefusal"]["result"])
+-    closed = bound_receipt(P["priorObjectOnlyRefusal"]["physical"])
+-    assert prior["outcome"] == "REFUSED" and prior["deletedFiles"] == prior["deletedDirectories"] == 0
+-    assert prior["deletionStarted"] is False and prior["retirementCompleted"] is False
+-    assert closed["physicalClosureConfirmed"] is True and closed["retirementCompleted"] is False
+-    assert closed["resultSHA256"] == P["priorObjectOnlyRefusal"]["result"]["sha256"]
+     result["openHandlesBefore"] = no_handles()
+     cache_roots_before, files = candidate_snapshot(inv)
+     selected_inodes = {(f["device"], f["inode"]) for f in files}
+@@ -463,10 +430,8 @@
+     result["selectedAllocatedBytesNotReclaim"] = sum(f["allocatedBytes"] for f in files)
+     result["selectedMetadataSHA256"] = sha_bytes(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+     protected_before = metadata_check(inv)
+-    assert len(protected_before) == 8579
++    assert len(protected_before) == 3894
+     result["protectedNonObjectFiles"] = len(protected_before)
+-    result["historicallyNamedProtectedFiles"] = 3894
+-    result["additionalCurrentProtectedFiles"] = 4685
+     result["productsBefore"] = [product_check(ROOT / "Build/Products", products),
+                                 product_check(PRESERVED_PRODUCTS, products)]
+     result["sourceBefore"] = source_and_modes(source_manifest, selected_inodes)
+@@ -492,7 +457,7 @@
+                    durable=(i % 64 == 63))
+     # No directory removal: all five cache trees and every Objects-normal directory remain local.
+     os.fsync(journal.fileno())
+-    protected_after = metadata_check(inv, selected_absent=True)
++    protected_after = metadata_check(inv)
+     assert protected_after == protected_before, "Non-.o retention changed"
+     result["productsAfter"] = [product_check(ROOT / "Build/Products", products),
+                                product_check(PRESERVED_PRODUCTS, products)]
+--- object-only-retirement-02/ENTRY-ENVELOPE.prepared.py
++++ object-only-retirement-01/ENTRY-ENVELOPE.prepared.py
+@@ -28,7 +28,7 @@
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==60 and P["closureReserveSeconds"]==20
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-ef97-object-only-retirement-02"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-ef97-object-only-retirement-01"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+ assert not os.path.lexists(BASE),"ef97 object-retirement control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+--- object-only-retirement-02/PHYSICAL.prepared.py
++++ object-only-retirement-01/PHYSICAL.prepared.py
+@@ -4,7 +4,7 @@
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+ ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-ef97-object-only-retirement-02";E=ROOT/"evidence/ef97-object-only-retirement-02"
++C=ROOT/"control-ef97-object-only-retirement-01";E=ROOT/"evidence/ef97-object-only-retirement-01"
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert ACTUAL["providerNaturalTerminal"] is True and ACTUAL["providerFinishedAt"]
+ RESULT_PATH=E/"RESULT.json"
+@@ -27,15 +27,7 @@
+ if SUCCESS:
+  assert R["retirementCompleted"] is True and R["protectedRetentionVerified"] is True
+  assert R["deletedFiles"]==R["selectedFiles"]==R["selectedFilesAbsent"]==1872
+- assert R["protectedNonObjectFiles"]==8579 and R["excludedCacheRootsRetained"]==5
+- assert R["historicallyNamedProtectedFiles"]==3894 and R["additionalCurrentProtectedFiles"]==4685
+- for key,selected_absent,total in [("nonObjectMembershipBefore",False,10451),("nonObjectMembershipAfter",True,8579)]:
+-  m=R[key]
+-  assert m["historicalTotalFileCount"]==10451 and m["historicallyNamedMetadataCount"]==3894
+-  assert m["currentProtectedNonselectedCount"]==8579 and m["additionalCurrentProtectedCount"]==4685
+-  assert m["additionalCurrentNamesHistoricallyAuthenticated"] is False and m["selectedAbsentPhase"] is selected_absent
+-  assert len(m["roots"])==11 and sum(x["currentTotalFileCount"] for x in m["roots"])==total
+-  assert all(x["currentTotalFileCount"]==x["historicalTotalFileCount"]-(x["selectedObjectCount"] if selected_absent else 0) for x in m["roots"])
++ assert R["protectedNonObjectFiles"]==3894 and R["excludedCacheRootsRetained"]==5
+  assert R["productsBefore"]==R["productsAfter"] and all(x["entriesChecked"]==260 for x in R["productsAfter"])
+  assert R["sourceBefore"]==R["sourceAfter"] and R["sourceAfter"]["filesExact"]==710
+  assert R["pinsBefore"]==R["pinsAfter"] and len(R["pinsAfter"])==5
+--- object-only-retirement-02/PLAN.prepared.json
++++ object-only-retirement-01/PLAN.prepared.json
+@@ -2,9 +2,9 @@
+   "activeSeconds": 40,
+   "closureReserveSeconds": 20,
+   "closureSeconds": 20,
+-  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-object-only-retirement-02",
++  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-object-only-retirement-01",
+   "controllerFile": "retire_ef97_objects.py",
+-  "controllerSHA256": "9d096cc7842f12bf7b4d68335778f3d318a19c6f47731514da9309d5472e14d1",
++  "controllerSHA256": "2afed51c0d12a9d116f0ed646177c567b89b2e33f083a5248d8ec35b18e875b2",
+   "currentPins": {
+     "alternateMap": {
+       "SwiftMath": "SwiftMath-843ed1ef",
+@@ -56,9 +56,9 @@
+     "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+     "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+   },
+-  "entryContract": "Original3e2 finite entry/5d0 supervisor/exact6b57 observer and reviewedb3e2 retirement authorization, new02namespace. One inlinequalification+conditionalunlink with exact per-root original count and full8579 nonselected preservation; no separate repeated qualification. Whole60/work40/closure20; fresh grant/census/peers/consumer mandatory.",
+-  "entrySHA256": "49ebf3648fddea39b69b4762fab7af21662063dcf45d81759e9801e6229640fe",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-object-only-retirement-02",
++  "entryContract": "Original3e2 finite entry/5d0 supervisor/exact6b57 observer; authorization and fresh namespaces rebound for exactly1872 object-only conditional retirement. One full qualification immediately followed by conditional unlink; no separate repeated qualification. Whole60/work40/closure20, fresh root grant/census/peer/consumer disposition. No automatic successor.",
++  "entrySHA256": "b3e22624e4faa91037a288aa95eec36b83cf4686d8d1cdf6c1be9221f7ec178e",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-object-only-retirement-01",
+   "finishedLease": {
+     "fullBytesEqualInventory": true,
+     "path": "/Users/m1/.local/state/mac-storage/leases/ef97e46173f1b841d8f5e040.json",
+@@ -75,7 +75,7 @@
+     "rootAdmissionReference": null,
+     "workerResult": null
+   },
+-  "helperSHA256": "9d096cc7842f12bf7b4d68335778f3d318a19c6f47731514da9309d5472e14d1",
++  "helperSHA256": "2afed51c0d12a9d116f0ed646177c567b89b2e33f083a5248d8ec35b18e875b2",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "immutableReceipts": {
+     "currentSourcePhysical": {
+@@ -101,14 +101,6 @@
+     "priorFailedReadResult": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01/RESULT.json",
+       "sha256": "ffadd7f49851ee1ac88e1525535fecf663b84766ea00647e0de68bb7114caaf6"
+-    },
+-    "priorObjectOnlyRefusalPhysical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-object-only-retirement-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "aaba0177fb5f6fa2e6a34b9f0b87ab475a39a90775124a930f09aff14d641eca"
+-    },
+-    "priorObjectOnlyRefusalResult": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-object-only-retirement-01/RESULT.json",
+-      "sha256": "b0300bced1a3015a150489e9debd4c873be01d2ba5654446bef00e021008ff51"
+     }
+   },
+   "inputsBytes": 2455542,
+@@ -156,8 +148,8 @@
+   "ownRSSBytes": 268435456,
+   "owner": "/root/native_quality",
+   "phase": "conditional-ef97-object-only-retirement",
+-  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-object-only-retirement-02/PHYSICAL-CLOSURE.json",
+-  "physicalSHA256": "009351cc0faf5fbccc0d5846e4227223f25d79d98037601235b2b96fc3c1f128",
++  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-object-only-retirement-01/PHYSICAL-CLOSURE.json",
++  "physicalSHA256": "b523d9594de1626269d89a93bf33992d6b4093e869ccf451c7ce97dd05fa6123",
+   "priorAudit": {
+     "physicalSHA256": "7ab0e518d94f97a197ed9a8fe6653605efa2ef87d0d25a738c796f372daf22d9",
+     "resultSHA256": "b4e8078237a4a72b23f4a058ce5c11e04a97e1faa2fb5e7c45917fb56541e99d",
+@@ -187,24 +179,13 @@
+       "sha256": "ffadd7f49851ee1ac88e1525535fecf663b84766ea00647e0de68bb7114caaf6"
+     }
+   },
+-  "priorObjectOnlyRefusal": {
+-    "disposition": "REFUSED before selectionintent/unlink;deleted0;retained immutable. Only schema correction is proposed, no repeated unchanged qualifier.",
+-    "physical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-object-only-retirement-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "aaba0177fb5f6fa2e6a34b9f0b87ab475a39a90775124a930f09aff14d641eca"
+-    },
+-    "result": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-object-only-retirement-01/RESULT.json",
+-      "sha256": "b0300bced1a3015a150489e9debd4c873be01d2ba5654446bef00e021008ff51"
+-    }
+-  },
+   "retention": {
+     "archiveAuthorized": false,
+     "deletionAuthorized": false,
+     "encryptedArchiveVerified": false,
+     "freshFilesystemRestoreVerified": false,
+     "noAutomaticSuccessor": true,
+-    "originalContract": "Exact1872 reproducible object leaves only; allfive cachetrees retained. Corrected named-subset schema protects ALL8579 current nonselected files including mandatory3894 historical names, both260 Products,current710/fivepins,lease/raw. No additional historical names invented and no archive prerequisite.",
++    "originalContract": "Narrowed original036f conditional retirement: only exact1872 reproducible .o leaves. Allfive cache trees stay local/outside eligibility; all3894 nonobjects,both260-entry Products copies,current710/fivepins,lease/raw remain local. No encrypted-archive claim or added prerequisite.",
+     "partialPolicy": "Any mismatch/deadline stops unlink; preserve intent/journal/raw/partial; retirementCompleted=false; physical resource closure independent of retirement success; no automatic retry",
+     "phasePermitsRetirementOnlyAfterFreshRootGrant": true,
+     "successRequires": "All1872 selected leaves absent; no directory/cache writes; protected before/after exact; finishedlease; external physical closure"
+@@ -214,8 +195,6 @@
+   "schema": "NotebookEf97ObjectOnlyRetirementPlan.v1",
+   "scratch": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040",
+   "selection": {
+-    "additionalCurrentNamesHistoricallyAuthenticated": false,
+-    "additionalCurrentProtectedFiles": 4685,
+     "cacheRootCount": 0,
+     "cacheRoots": [],
+     "cacheRootsAuthorized": false,
+@@ -228,17 +207,13 @@
+     ],
+     "historicalAllocatedBytesNotCurrentReclaim": 543199232,
+     "historicalLogicalBytes": 539377952,
+-    "historicalRootFileCount": 10451,
+-    "historicallyNamedProtectedFiles": 3894,
+     "inventorySHA256": "9996df4f55ef3353eb2f9ffb5ab40c19e36df878dc72d0ded2445f8eae700087",
+-    "metadataContract": "All3894 named paths mandatory. Complete current per-root filecounts equal original10451 before, minus exact selected objects perroot after. Snapshot/hash ALL8579 current nonselected files and compareexactly before/after;4685 additional names are current protection, not historical authenticated names.",
+     "objectFiles": 1872,
+     "objectPathManifestSHA256": "f954cfc3c727d37f2175fce4e58055cc764c9cb29d37359f67018a396c7f4adb",
+     "optionalA58Authorized": false,
+-    "postRetirementRootFileCount": 8579,
+     "productsEntriesPerCopy": 260,
+     "productsSHA256": "81907ef7a4880e934d04c041c5849e27190ef09bdfd4cc93c4783caea71915bf",
+-    "protectedNonObjectFiles": 8579,
++    "protectedNonObjectFiles": 3894,
+     "root": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040",
+     "selectedDirectories": 0,
+     "selectedRegularFiles": 1872,
+@@ -246,7 +221,7 @@
+     "wholeIntermediatesAuthorized": false
+   },
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+-  "sourcePreparationHEAD": "db8852e5382dfa33895552dfcd048c6507737231",
++  "sourcePreparationHEAD": "db9c672f47f548604da14a254501bfba475b4aa2",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+   "wallSeconds": 60,
+--- object-only-retirement-02/ADMISSION.prepared.json
++++ object-only-retirement-01/ADMISSION.prepared.json
+@@ -21,7 +21,7 @@
+   "peerNewDiskBytes": null,
+   "peerRAMBytes": null,
+   "phase": "conditional-ef97-object-only-retirement",
+-  "planSHA256": "458f1cb6eeabf4f789a4768b5f68e71754f8f920b0ff517270e95db52ce7fb6a",
++  "planSHA256": "fed1813d369f06dc54ca23bcdb0ab3fc37cc5078b9526fd7ae9c336abc2b676d",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootConfirmsNoCurrentOrFutureEf97Consumer": false,

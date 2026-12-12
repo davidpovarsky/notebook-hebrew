@@ -1,0 +1,48 @@
+--- accepted-cold-stage6ef
++++ S07-stage
+@@ -1,18 +1,22 @@
+ import pathlib,json,hashlib,base64,subprocess,shlex,os
+-P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation')
++P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-ui-copy-preparation')
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+ spec=[
+-('RUNNER.py','RUNNER-COLD.py','6c1b991c5afb22335b48fba59aa1836a67a3255fc754740d13066ffedf980fad'),
+-('UI-PLAN.json','UI-PLAN-COLD.json','09a4a5adb074c02394478ea9b169466f26526a1da22fa28a3dd958536208bf7c'),
+-('OBSERVE-OWN-UI.py','OBSERVE-OWN-UI.py','18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0'),
+-('UI-INPUT.py','UI-INPUT.py','68413d41e3ec17c7f6df324256425dd3648bb01887c4b04e733253357cd424e2'),
+-('UI-CALL.py','UI-CALL.py','62ee09ce370e8c7d25a6cd98643fe7a34c322e8eea8a3056a87c0a1b6fcaa625')]
++('RUNNER.py', 'RUNNER.py', '85bf3b25454171cdebf56db7d0e28ce40154c617bd88f54fa319b16848f5d4d0'),
++('UI-PLAN.json', 'UI-PLAN.json', 'd07f41711087c0de025ca41c3c2bc5e9c4842596af482ea5dd04f29a6168e168'),
++('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '149e6903ea96c373d92c3534b362687c3f707d7f064fe3ef09c48f40b9a61942'),
++('UI-INPUT.py', 'UI-INPUT.py', 'ebc63a94c20f7fae95a169925e25ea88f99e41593bfe30f7779351db71d4ae3d'),
++('UI-CALL.py', 'UI-CALL.py', 'a3d83dff91b147c252a458a7c0a2cb7b5e50c60b7a849877fb08bcb3365c03b0'),
++('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '6ca7ab8ea242e6bf09c2dc8330eec20cefbbb2f336c0dbfd476348ed7caf1680')]
+ files=[]
+ for name,source,h in spec:
+  b=(P/source).read_bytes();assert hashlib.sha256(b).hexdigest()==h
+  files.append({'name':name,'sha256':h,'bytes':len(b),'base64':base64.b64encode(b).decode()})
+ MB='/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/'
+ proofs=[{'path':MB+n,'sha256':h}for n,h in {
++'qa-managed-notes-ui-cold-01/PHYSICAL-CLOSURE.json':'7ab3f1699febd55e7f149742ac22396515cb817d07eeec931c53cac28016bc94',
++'qa-managed-notes-ui-cold-01/LOCKED-NOTES-PRESERVATION.json':'6517d115314de2716e75200d38470db9f4ca123e58e02b9db8b19acf9c4958c6',
++'qa-managed-notes-ui-cold-01/UI-DONE.json':'08047853a8a59deac132227f9ccaa62fe47734fdce754d363a390176c3f6c77e',
+ 'qa-managed-notes-ui-warm-01/PHYSICAL-CLOSURE.json':'4061e48f952522527d02d6b9d5ac0c57845e542510bffb0f0036874c0475a995',
+ 'qa-managed-notes-ui-warm-01/LOCKED-NOTES-PRESERVATION.json':'3a0d9f73fec83f114900f1d5eac1cd6305c5177860bc5ec7626d3a3ef2458d3d',
+ 'qa-managed-notes-ui-warm-01/UI-DONE.json':'7a0431b66b32967916da82f65307a501275a84e7f5d6842832b9fbe6203a1e6a',
+@@ -28,7 +32,7 @@
+ 'Contents/Resources/Metadata.appintents/extract.actionsdata':'a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'}.items()]
+ remote=r"""import pathlib,json,hashlib,base64,sys,os,subprocess,re,shutil,time,datetime,fcntl,resource
+ start=time.monotonic();v=json.loads(sys.stdin.buffer.read(2097152))
+-B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-managed-notes-ui-cold-01'
++B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-new-ui-copy-01'
+ assert not os.path.lexists(E),'Existing namespace: inspect, no overwrite/retry'
+ def read(a):return subprocess.run(a,capture_output=True,text=True,timeout=4,check=True).stdout
+ unknown=[]
+@@ -65,6 +69,6 @@
+ """
+ r=subprocess.run(['sudo','-n','-u','ubuntu','ssh','-o','BatchMode=yes','-o','ConnectTimeout=5','-o','StrictHostKeyChecking=yes','scaleway-mac','sudo -n python3 -c '+shlex.quote(remote)],input=json.dumps({'files':files,'proofs':proofs}).encode(),capture_output=True,timeout=120)
+ assert r.returncode==0,r.stderr.decode(errors='replace')[:2500]
+-x=json.loads(r.stdout);p=P/'STAGED-COLD-COMPLETE-INPUTS.json'
++x=json.loads(r.stdout);p=P/'STAGED-COMPLETE-INPUTS.json'
+ with p.open('x')as f:json.dump(x,f,indent=2);f.write('\n')
+ os.chown(p,999,999);print(json.dumps(x))

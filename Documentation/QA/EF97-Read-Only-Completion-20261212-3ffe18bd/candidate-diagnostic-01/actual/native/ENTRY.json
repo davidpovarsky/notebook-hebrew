@@ -1,0 +1,129 @@
+{
+  "at": "2026-12-12T04:58:58.066237+00:00",
+  "outerPID": 48532,
+  "outerPGID": 48531,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "absoluteDeadlineUTC": "2026-12-12T04:59:55.456000+00:00",
+  "bootstrap": "Aqua",
+  "uid": 501,
+  "freeBytes": 6443261952,
+  "requiredDiskBytes": 5385486336,
+  "memory": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n",
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 4863.81M  free = 768.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-12T04:58:58.151873+00:00",
+    "available": true,
+    "freePercent": 48,
+    "pressure": 1,
+    "swapUsedMiB": 4863.81,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "requiredRAMBytes": 4563402752,
+  "heavyRows": [],
+  "currentTargetReferences": [],
+  "matchingLeases": [
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+      "sha256": "765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136",
+      "state": "finished",
+      "finished": "2026-12-12T03:48:12.474816+00:00"
+    },
+    {
+      "path": "/Users/m1/.local/state/mac-storage/leases/ef97e46173f1b841d8f5e040.json",
+      "sha256": "b6ba4d754f9f532cfd00d9f4d2faa3f4ba014b1ace29f18e0c97cfcc730938bf",
+      "state": "finished",
+      "finished": "2026-12-11T08:34:26.621955+00:00"
+    }
+  ],
+  "knownForeignScopes": [
+    {
+      "owner": "PRO01",
+      "phase": "utility generator",
+      "disposition": "conservative granted upper bound; actual entry unresolved",
+      "rootReference": "msg1b109",
+      "RAMBytes": 1073741824,
+      "futureNEWBytes": 536870912,
+      "wholeSeconds": 240,
+      "actualPID": null
+    }
+  ],
+  "authenticatedReturnedScopes": [
+    {
+      "owner": "P2 ef97 read",
+      "physical": "106cb06fe58c4d8395f45b62a5fe1830fa6538cce2886262837e948088bac3ea",
+      "at": "2026-12-12T04:46:49.714499+00:00"
+    },
+    {
+      "owner": "P2 qualifier",
+      "physical": "7b93024acab0d681506be762a76979dae8751dcce37b2ae536b040514ff2726a",
+      "at": "2026-12-12T04:36:14+00:00"
+    },
+    {
+      "owner": "Apple preflight",
+      "physical": "2fabed03411b105feb4cb646d1b91db913a3f1fa331a9920207bae27e8fa46d3",
+      "at": "2026-12-12T04:26:10+00:00"
+    },
+    {
+      "owner": "Inspector517 retirement",
+      "physical": "27aeccacde0d203dadc9620a890b9885b2e7c512162d2c3d51b24cfc09584390",
+      "at": "2026-12-12T04:47:01+00:00"
+    }
+  ],
+  "guardCommands": [
+    {
+      "pid": 48533,
+      "pgid": 48533,
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/bin/launchctl",
+        "managername"
+      ],
+      "exitCode": 0
+    },
+    {
+      "pid": 48535,
+      "pgid": 48535,
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/id",
+        "-u"
+      ],
+      "exitCode": 0
+    },
+    {
+      "pid": 48539,
+      "pgid": 48539,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exitCode": 0
+    },
+    {
+      "pid": 48540,
+      "pgid": 48540,
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,rss=,comm=,args="
+      ],
+      "exitCode": 0
+    }
+  ],
+  "filesWritten": 0
+}

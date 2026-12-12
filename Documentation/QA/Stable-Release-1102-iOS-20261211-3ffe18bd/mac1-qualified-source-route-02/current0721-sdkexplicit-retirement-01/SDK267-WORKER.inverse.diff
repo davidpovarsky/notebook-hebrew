@@ -1,0 +1,345 @@
+--- sdk267/retire_current0721_sdkexplicit.py
++++ reviewed500678/retire_current0721_objects.py
+@@ -1,23 +1,23 @@
+ #!/usr/bin/env python3
+-"""Exact267 current SDK module-leaf derivative of original036f via500678; no directories or other roots."""
++"""Exact current472 object-leaf derivative of reviewed9d096/036f; no typed-cache or directory retirement."""
+ import datetime as dt
+ import fcntl,hashlib,json,os,re,resource,signal,socket,stat,subprocess,sys,time
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+ ROOT=Path("/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750")
+ BASE=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-CACHE_ROOT=ROOT/"SDKExplicitPrecompiledModules"
++OBJECT_ROOT=ROOT/"Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKit-t.build/Objects-normal"
+ SOURCE="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+-INVENTORY_SHA="ea0a5bbf6e7719ae60670251f70be2a0a2abb3f2079fea16051b01a760f592ec"
++INVENTORY_SHA="6b341aed3da3b0a38dbfce1774a62634f90c825f0b9d3b4a05dc449f5e92b7b2"
+ PRODUCTS_SHA="74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d"
+ SOURCE_MANIFEST_SHA="731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007"
+ LEASE=Path("/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json")
+-LEASE_SHA="f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
++LEASE_SHA="765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136"
+ PRESERVED_PRODUCTS=BASE/"evidence/callback-qualification-mac1-02/preserved-products"
+ OWN_NEW=16*1024*1024;OWN_RSS=256*1024*1024
+ started=time.monotonic();active_deadline=started+40
+ locks=[];children=[];journal=None;evidence=None;evidence_owned=False;plan_path=None
+-result={"schema":"NotebookCurrent0721SDKRetirement.v1","producer":"exact SDK267 derivative of reviewed500678 and036f",
++result={"schema":"NotebookCurrent0721ObjectRetirement.v1","producer":"current472 derivative of reviewed9d096 and036f",
+         "controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"outcome":"REFUSED",
+         "deletedFiles":0,"deletedDirectories":0,"deletionAuthorized":True,"archiveAuthorized":False,
+         "deletionStarted":False,"retirementCompleted":False,"protectedWrites":0,"excludedCacheWrites":0,
+@@ -129,10 +129,10 @@
+ 
+ 
+ def no_handles():
+-    # The original no-holder predicate is confined to the one exact SDK cache.
+-    rc, out, err = run(["/usr/sbin/lsof", "-n", "-P", "+D", str(CACHE_ROOT)], 4)
++    # The original recorded +D scope is this one owned ef97 tree, never a foreign tree.
++    rc, out, err = run(["/usr/sbin/lsof", "-n", "-P", "+D", str(ROOT)], 4)
+     assert rc == 1 and out == "" and err == "", "Live/unavailable owned-tree handles"
+-    return {"argv": ["/usr/sbin/lsof", "-n", "-P", "+D", str(CACHE_ROOT)],
++    return {"argv": ["/usr/sbin/lsof", "-n", "-P", "+D", str(ROOT)],
+             "exit": rc, "stdout": out, "stderr": err}
+ 
+ 
+@@ -178,36 +178,47 @@
+ 
+ 
+ def metadata_check(inv, selected_absent=False):
+-    """Exact267 current typed-cache members; retain the root and reject every unselected member."""
+-    target=Path(P["selection"]["root"])
+-    assert target==CACHE_ROOT and inv["path"]==str(target) and inv["objectOnly"] is False
+-    expected={x["path"]:x for x in inv["files"]}
+-    assert len(expected)==len(inv["files"])==267
+-    assert all(x["candidateKind"]=="typed-compiler-cache" for x in expected.values())
+-    found=set();dirs={}
+-    for dr,ds,fs in os.walk(target,followlinks=False):
++    """Protect the exact complete current non-object complement, not an inferred historical list."""
++    target = Path(P["selection"]["root"])
++    assert target == OBJECT_ROOT and inv["path"] == str(target) and inv["objectOnly"] is True
++    expected = {x["path"]: x for x in inv["files"]}
++    objects = {p for p, x in expected.items() if x["candidateKind"] == "object"}
++    protected = {p for p, x in expected.items() if x["candidateKind"] == "protected-nonobject"}
++    assert len(expected) == 2877 and len(objects) == 472 and len(protected) == 2405
++    assert not objects & protected and objects | protected == set(expected)
++    found = set(); dirs = {}
++    for dr, ds, fs in os.walk(target, followlinks=False):
+         require_time()
+-        d=metadata(dr)
+-        assert d["type"]=="directory" and (d["uid"],d["gid"],d["device"])==(501,20,inv["root"]["device"])
+-        dirs[str(dr)]=d
++        d = metadata(dr)
++        assert d["type"] == "directory" and (d["uid"], d["gid"]) == (501, 20)
++        dirs[str(dr)] = d
+         for n in ds:
+-            m=metadata(Path(dr)/n)
+-            assert m["type"]=="directory" and (m["uid"],m["gid"],m["device"])==(501,20,inv["root"]["device"])
++            m = metadata(Path(dr)/n)
++            assert m["type"] == "directory" and (m["uid"], m["gid"], m["device"]) == (501, 20, inv["root"]["device"])
+         for n in fs:
+-            p=str(Path(dr)/n);m=metadata(p)
+-            assert m["type"]=="file" and (m["uid"],m["gid"],m["device"],m["nlink"])==(501,20,inv["root"]["device"],1)
+-            assert p in expected,"New SDK cache member; preserve and stop"
++            p = str(Path(dr)/n); m = metadata(p)
++            assert m["type"] == "file" and (m["uid"], m["gid"], m["device"], m["nlink"]) == (501, 20, inv["root"]["device"], 1)
++            assert p in expected, "New current object-root member; preserve and stop"
+             found.add(p)
+-    assert found==(set() if selected_absent else set(expected)),"Missing/new exact SDK cache member"
+-    assert set(dirs)=={d["path"] for d in inv["directories"]}=={str(target)}
++    assert found == (protected if selected_absent else set(expected)), "Missing/new exact current member"
++    assert set(dirs) == {d["path"] for d in inv["directories"]}
+     for old in inv["directories"]:
+-        cur=dirs[old["path"]]
+-        assert all(cur[k]==old[k] for k in ("device","inode","uid","gid","mode","type"))
+-    result["typedCacheMembershipAfter" if selected_absent else "typedCacheMembershipBefore"]={
+-        "inventorySHA256":INVENTORY_SHA,"currentOriginalFileCount":267,
+-        "selectedFiles":267,"protectedNonselectedFiles":0,"currentFileCount":len(found),
+-        "selectedAbsentPhase":selected_absent,"directoriesPreserved":len(dirs)}
+-    return []
++        cur = dirs[old["path"]]
++        assert all(cur[k] == old[k] for k in ("device", "inode", "uid", "gid", "mode", "type"))
++    rows = []
++    for p in sorted(protected):
++        require_time()
++        a = same_file(p, expected[p])
++        assert a["allocatedBytes"] == expected[p]["allocatedBytes"]
++        a["sha256"] = sha_file(p)
++        assert same_file(p, expected[p]) == {k:v for k,v in a.items() if k != "sha256"}
++        rows.append(a)
++    result["nonObjectMembershipAfter" if selected_absent else "nonObjectMembershipBefore"] = {
++        "inventorySHA256": INVENTORY_SHA, "currentOriginalFileCount": 2877,
++        "selectedObjects": 472, "protectedNonObjectFiles": 2405,
++        "currentFileCount": len(found), "selectedAbsentPhase": selected_absent,
++        "directoriesPreserved": len(dirs)}
++    return rows
+ 
+ def source_check(source_root, manifest, selected_inodes):
+     assert manifest["sourceSHA"] == SOURCE and len(manifest["files"]) == 710
+@@ -226,28 +237,27 @@
+ 
+ 
+ def candidate_snapshot(inv):
+-    """Only the267 exact direct SDK cache files:266 .pcm and the known empty timestamp."""
+-    assert inv["path"]==str(CACHE_ROOT) and inv["present"] is True and inv["objectOnly"] is False
+-    assert inv["fileCount"]==inv["candidateFileCount"]==267
+-    assert inv["candidateAllocatedBytesNotReclaim"]==211652608 and inv["candidateLogicalBytes"]==211071456
+-    assert len(inv["directories"])==1 and inv["directories"][0]==inv["root"]
+-    assert metadata(CACHE_ROOT)==inv["root"],"Exact SDK root changed since completed read"
+-    assert P["excludedRootMetadata"]==[],"No sibling inventory or historical-root rebinding"
+-    rows=inv["files"];assert len(rows)==267 and all(x["candidateKind"]=="typed-compiler-cache" for x in rows)
+-    assert sum(x["allocatedBytes"] for x in rows)==211652608 and sum(x["logicalBytes"] for x in rows)==211071456
+-    files=[];pcm=0;stamp=0
+-    for old in rows:
+-        p=Path(old["path"]);assert p.parent==CACHE_ROOT
+-        if p.suffix==".pcm":pcm+=1
+-        else:
+-            assert p.name=="modules.timestamp" and old["logicalBytes"]==0
+-            stamp+=1
+-        a=same_file(p,old)
+-        assert a["allocatedBytes"]==old["allocatedBytes"] and (a["uid"],a["gid"])==(501,20)
++    """Only all472 exact current Candidate04 .o leaves; no typed-cache or directory selection."""
++    assert inv["path"] == str(OBJECT_ROOT) and inv["present"] is True and inv["objectOnly"] is True
++    assert inv["fileCount"] == 2877 and inv["candidateFileCount"] == 472
++    assert inv["candidateAllocatedBytesNotReclaim"] == 287588352
++    excluded = []
++    for old in P["excludedRootMetadata"]:
++        m = metadata(old["path"])
++        assert m == old, "Unselected generated root changed since read"
++        excluded.append(m)
++    objects = [x for x in inv["files"] if x["candidateKind"] == "object"]
++    assert len(objects) == 472 and sum(x["allocatedBytes"] for x in objects) == 287588352
++    files = []
++    for old in objects:
++        p = Path(old["path"])
++        assert p.parent in (OBJECT_ROOT/"arm64", OBJECT_ROOT/"arm64/Binary", OBJECT_ROOT/"x86_64", OBJECT_ROOT/"x86_64/Binary") and p.suffix == ".o"
++        a = same_file(p, old)
++        assert a["allocatedBytes"] == old["allocatedBytes"] and a["uid"] == 501 and a["gid"] == 20
+         files.append(a)
+-    assert (pcm,stamp)==(266,1)
+-    assert len({x["path"] for x in files})==len({(x["device"],x["inode"]) for x in files})==267
+-    return [],files
++    assert len({x["path"] for x in files}) == len(files)
++    assert len({(x["device"], x["inode"]) for x in files}) == len(files)
++    return excluded, files
+ 
+ def unlink_exact(row):
+     p = Path(row["path"])
+@@ -348,40 +358,6 @@
+         rows.append({**a,"sha256":digest})
+     return rows
+ 
+-def protected_native_snapshot():
+-    """Retain all167 native entries by bytes and metadata; no cache sibling scan."""
+-    root=Path(P["nativeEvidenceRoot"])
+-    assert root==BASE/"evidence/callback-native-mac1-02"
+-    rows=[];base=metadata(root)
+-    assert base["type"]=="directory" and (base["uid"],base["gid"])==(501,20)
+-    for dr,ds,fs in os.walk(root,followlinks=False):
+-        require_time(3)
+-        m=metadata(dr);assert m["type"]=="directory" and (m["uid"],m["gid"],m["device"])==(501,20,base["device"])
+-        rows.append(m)
+-        for n in ds:
+-            m=metadata(Path(dr)/n);assert m["type"]=="directory" and (m["uid"],m["gid"],m["device"])==(501,20,base["device"])
+-        for n in fs:
+-            require_time(3)
+-            m=metadata(Path(dr)/n);assert m["type"]=="file" and (m["uid"],m["gid"],m["device"])==(501,20,base["device"])
+-            digest=sha_file(Path(dr)/n)
+-            assert metadata(Path(dr)/n)==m,"Native evidence changed during hashing"
+-            rows.append({**m,"sha256":digest})
+-        assert len(rows)<=4096
+-    rows.sort(key=lambda x:x["path"])
+-    assert len(rows)==167,"Actual retained native evidence membership changed"
+-    xc=metadata(root/"result.xcresult");assert xc["type"]=="directory"
+-    top=[]
+-    for value in P["protectedTopRoots"]:
+-        p=Path(value)
+-        assert p in (ROOT/"Build/ProfileData",ROOT/"Logs",BASE/"evidence/native35db-device-retirement-03/retained-device-logs")
+-        if os.path.lexists(p):
+-            m=metadata(p);assert m["type"]=="directory" and (m["uid"],m["gid"])==(501,20)
+-            top.append(m)
+-        else:
+-            assert p!=BASE/"evidence/native35db-device-retirement-03/retained-device-logs"
+-            top.append({"path":str(p),"present":False})
+-    return {"nativeEvidence":rows,"nativeEvidenceEntries":167,"xcresult":xc,"topRootMetadata":top}
+-
+ try:
+     assert len(sys.argv)==5
+     inputs_path,plan_path,admission_path=map(Path,sys.argv[1:4])
+@@ -389,16 +365,15 @@
+     A=json.loads(admission_path.read_bytes())
+     assert sha_file(plan_path)==A["planSHA256"]
+     P=json.loads(plan_path.read_bytes())
+-    assert P["schema"]=="NotebookCurrent0721SDKRetirementPlan.v1"
++    assert P["schema"]=="NotebookCurrent0721ObjectOnlyRetirementPlan.v1"
+     assert P["helperSHA256"]==sha_file(__file__) and P["inputsSHA256"]==sha_file(inputs_path)
+     assert json.loads(inputs_path.read_bytes())==P["selection"]
+     assert A["rootConversation"]=="conv-3ffe18bd91cf4ed6903e9176b701739a"
+     assert A["authorizedByRoot"] is True and A["authorizeExactCurrent0721Retirement"] is True
+     assert A["authorizeRetirement"] is True and A["authorizeArchive"] is False
+-    assert A["rootConfirmsNoCurrent0721Writer"] is True and A["rootConfirmsNoSelectedCacheConsumer"] is True
++    assert A["rootConfirmsNoCurrent0721Writer"] is True and A["rootConfirmsNoSelectedObjectConsumer"] is True
+     assert A["currentConsumerEvidence"] and A["currentPeerEvidence"] and A["rootAdmissionReference"]
+     assert P["selection"]["cacheRootsAuthorized"] is False and P["selection"]["directoryRemovalAuthorized"] is False
+-    assert P["selection"]["typedCacheLeafFilesAuthorized"] is True
+     assert (P["wholeSeconds"],P["activeSeconds"],P["closureSeconds"])==(60,40,20)
+     assert P["ownNewDiskBytes"]==OWN_NEW and P["ownRSSBytes"]==OWN_RSS
+     assert A["osDiskReserveBytes"]>=4294967296 and A["osRAMReserveBytes"]>=2684354560
+@@ -418,12 +393,12 @@
+     assert r["availableRAMBytes"]>=A["osRAMReserveBytes"]+A["peerRAMBytes"]+OWN_RSS
+     result["producerCensusBefore"]=producer_census()
+     evidence=Path(P["evidenceRoot"])
+-    assert evidence==BASE/"evidence/current0721-sdkexplicit-retirement-01" and not os.path.lexists(evidence)
++    assert evidence==BASE/"evidence/current0721-object-only-retirement-02" and not os.path.lexists(evidence)
+     par=metadata(evidence.parent);assert par["type"]=="directory" and (par["uid"],par["gid"])==(501,20)
+     evidence.mkdir(mode=0o700);evidence_owned=True
+     journal=(evidence/"PATH-OUTCOMES.jsonl").open("x")
+     result.update(startedUTC=now().isoformat(),planSHA256=A["planSHA256"],admissionSHA256=sys.argv[4],
+-                  sourceManifestSHA256=SOURCE_MANIFEST_SHA,decision="Exact267 completed SDK compiler-cache files only; directory retained; no future-fit claim")
++                  sourceManifestSHA256=SOURCE_MANIFEST_SHA,decision="Exact current472 generated .o leaves only; no native/release fit claim")
+     for item in P["locks"]:
+         p=Path(item["path"]);m=metadata(p)
+         assert m["type"]=="file" and all(m[k]==item[k] for k in ("device","inode","uid","gid","mode"))
+@@ -440,6 +415,10 @@
+     assert lease["derived"]==str(ROOT) and lease["workspace"]==P["packageRoot"] and lease["ephemeral"] is False
+     result["leaseSHA256"]=LEASE_SHA
+     receipts={k:bound_receipt(v) for k,v in P["immutableReceipts"].items()}
++    refused=receipts["priorRetirementResult"];returned=receipts["priorRetirementPhysical"]
++    assert refused["outcome"]=="REFUSED" and refused["deletedFiles"]==refused["deletedDirectories"]==0 and refused["deletionStarted"] is False and refused["retirementCompleted"] is False
++    assert returned["physicalClosureConfirmed"] is True and returned["withinOriginalWholeDeadline"] is True and returned["outcome"]=="REFUSED"
++    assert returned["resultSHA256"]==P["immutableReceipts"]["priorRetirementResult"]["sha256"] and returned["deletedFilesReportedByWorker"]==0
+     assert receipts["bftResult"]["outcome"]=="FAILED" and receipts["bftPhysical"]["physicalClosureConfirmed"] is True
+     assert receipts["bftPhysical"]["resultSHA256"]==P["immutableReceipts"]["bftResult"]["sha256"]
+     assert receipts["qualifierResult"]["outcome"]=="PASS" and receipts["qualifierResult"]["compilerRanThisPhase"] is False
+@@ -452,28 +431,14 @@
+     prior=receipts["priorCurrentRead"];closed=receipts["priorCurrentReadPhysical"]
+     assert prior["outcome"]=="READ_ONLY_CURRENT_INVENTORY_COMPLETE" and prior["protectedWrites"]==0
+     assert prior["eligibility"]=="NOT_QUALIFIED" and prior["retirementCompleted"] is False
+-    assert closed["physicalClosureConfirmed"] is True and closed["status"]=="PHYSICALLY_CLOSED"
+-    assert closed["withinOriginalWholeDeadline"] is True and closed["readOnlyInventoryComplete"] is True
+-    assert closed["candidateMetadataCustodyComplete"] is True
++    assert closed["physicalClosureConfirmed"] is True and closed["status"]=="PHYSICALLY_CLOSED_LATE"
++    assert closed["lateReconciliation"] is True and closed["withinOriginalWholeDeadline"] is False
+     assert closed["providerNaturalTerminal"] is True and closed["resultSHA256"]==P["immutableReceipts"]["priorCurrentRead"]["sha256"]
+     assert closed["finishedLeaseSHA256"]==LEASE_SHA
+-    native=receipts["nativeResult"];nf=receipts["nativePhysical"]
+-    assert native["outcome"]=="PASS" and native["runtimeExecuted"] is True
+-    assert native["sourceMismatchesAfter"]==[] and native["appProductMismatchesAfter"]==[]
+-    ts=native["testSummary"]
+-    assert (ts["totalTestCount"],ts["passedTests"],ts["failedTests"],ts["skippedTests"],ts["expectedFailures"])==(2,2,0,0,0)
+-    assert nf["physicalClosureConfirmed"] is True and nf["resultSHA256"]==P["immutableReceipts"]["nativeResult"]["sha256"]
+-    assert nf["managedLease"]["sha256"]==P["finishedLease"]["sha256"]
+-    prior=receipts["lastCapacityResult"];pf=receipts["lastCapacityPhysical"]
+-    assert prior["outcome"]=="EXACT_COMPLETED_DEVICE_RETIRED" and prior["retirementCompleted"] is True
+-    assert prior["protectedRetentionVerified"] is True and prior["sourceFilesExact"]==710 and prior["nativeEvidenceEntriesRetained"]==167
+-    assert prior["finishedLeaseSHA256"]==P["finishedLease"]["sha256"]
+-    assert pf["physicalClosureConfirmed"] is True and pf["withinOriginalWholeDeadline"] is True
+-    assert pf["resultSHA256"]==P["immutableReceipts"]["lastCapacityResult"]["sha256"]
+     inv=bound_receipt(P["candidateManifest"])
+     assert P["candidateManifest"]["sha256"]==INVENTORY_SHA
+-    matches=[c for c in receipts["priorCurrentRead"]["candidates"] if c["manifest"]["sha256"]==INVENTORY_SHA]
+-    assert len(matches)==1 and matches[0]["path"]==str(CACHE_ROOT) and matches[0]["candidateFileCount"]==267
++    matches=[c for c in prior["candidates"] if c["manifest"]["sha256"]==INVENTORY_SHA]
++    assert len(matches)==1 and matches[0]["path"]==str(OBJECT_ROOT) and matches[0]["candidateFileCount"]==472
+     products=receipts["products"];source_manifest=receipts["sourceManifest"]
+     assert len(products["entries"])==260 and len(source_manifest["files"])==710
+     result["openHandlesBefore"]=no_handles()
+@@ -483,22 +448,19 @@
+     result["selectedFiles"]=len(files)
+     result["selectedAllocatedBytesNotReclaim"]=sum(f["allocatedBytes"] for f in files)
+     result["selectedMetadataSHA256"]=sha_bytes(json.dumps(files,sort_keys=True,separators=(",",":")).encode())
+-    protected_before=metadata_check(inv);assert protected_before==[]
+-    result["protectedNonselectedFiles"]=0
+-    native_before=protected_native_snapshot()
++    protected_before=metadata_check(inv);assert len(protected_before)==2405
++    result["protectedNonObjectFiles"]=len(protected_before)
+     result["productsBefore"]=[product_check(ROOT/"Build/Products",products),product_check(PRESERVED_PRODUCTS,products)]
+     top_before=preserved_root_identities();exact_before=exact_protected_inputs()
+     result["sourceBefore"]=source_and_modes(source_manifest,selected_inodes);result["pinsBefore"]=pin_check()
+     storage_budget(len(json.dumps(protected_before,indent=2,sort_keys=True).encode())+4096)
+     result["preservationBefore"]=write_json("PRESERVATION-BEFORE.json",protected_before)
+-    storage_budget(len(json.dumps(native_before,indent=2,sort_keys=True).encode())+4096)
+-    result["nativePreservationBefore"]=write_json("NATIVE-PRESERVATION-BEFORE.json",native_before)
+     assert LEASE.read_bytes()==lease_bytes
+     result["producerCensusAtMutation"]=producer_census();result["openHandlesAtMutation"]=no_handles()
+     for f in files:
+         require_time(12);assert same_file(f["path"],f)==f
+-    checkpoint("EXACT-SELECTION-INTENT",{"fileCount":267,"directoryCount":0,
+-        "allocatedBytesNotReclaim":211652608,"selectedMetadataSHA256":result["selectedMetadataSHA256"],
++    checkpoint("EXACT-SELECTION-INTENT",{"fileCount":472,"directoryCount":0,
++        "allocatedBytesNotReclaim":287588352,"selectedMetadataSHA256":result["selectedMetadataSHA256"],
+         "preservation":result["preservationBefore"],"candidateManifestSHA256":INVENTORY_SHA},True)
+     result["deletionStarted"]=True
+     for i,f in enumerate(files):
+@@ -508,12 +470,7 @@
+         checkpoint("FILE-UNLINKED",{"path":f["path"],"inode":f["inode"]},durable=(i%64==63))
+     os.fsync(journal.fileno())
+     protected_after=metadata_check(inv,selected_absent=True)
+-    assert protected_after==protected_before,"Unexpected protected SDK members"
+-    native_after=protected_native_snapshot()
+-    assert native_after==native_before,"Protected native evidence bytes/metadata changed"
+-    result["native167RetentionVerified"]=True
+-    result["nativePreservationAfterSHA256"]=sha_bytes((json.dumps(native_after,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode())
+-    assert result["nativePreservationAfterSHA256"]==result["nativePreservationBefore"]["sha256"]
++    assert protected_after==protected_before,"Protected non-.o content/metadata changed"
+     result["productsAfter"]=[product_check(ROOT/"Build/Products",products),product_check(PRESERVED_PRODUCTS,products)]
+     assert result["productsAfter"]==result["productsBefore"]
+     assert preserved_root_identities()==top_before and exact_protected_inputs()==exact_before
+@@ -526,9 +483,9 @@
+     assert result["excludedRootIdentitiesAfter"]==excluded_before
+     result["producerCensusAfter"]=producer_census();result["openHandlesAfter"]=no_handles()
+     require_time()
+-    result.update(outcome="EXACT_CURRENT_TYPED_CACHE_FILES_RETIRED",retirementCompleted=True,
++    result.update(outcome="EXACT_CURRENT_OBJECT_SCOPE_RETIRED",retirementCompleted=True,
+                   protectedRetentionVerified=True,finishedLeaseUnchanged=True,
+-                  selectedFilesAbsent=267,selectedDirectories=0,excludedGeneratedRootsRetained=len(excluded_before))
++                  selectedFilesAbsent=472,selectedDirectories=0,excludedGeneratedRootsRetained=len(excluded_before))
+     result["finalResources"]=resources()
+     result["actualVolumeDeltaBytes"]=result["finalResources"]["freeDiskBytes"]-r["freeDiskBytes"]
+     result["actualVolumeDeltaIsExclusiveReclaim"]=False
+@@ -546,4 +503,4 @@
+         storage_budget(len(raw),terminal=True)
+         with (evidence/"RESULT.json").open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+     print(json.dumps(result,ensure_ascii=False,sort_keys=True),flush=True)
+-sys.exit(0 if result["outcome"]=="EXACT_CURRENT_TYPED_CACHE_FILES_RETIRED" and result["retirementCompleted"] else 1)
++sys.exit(0 if result["outcome"]=="EXACT_CURRENT_OBJECT_SCOPE_RETIRED" and result["retirementCompleted"] else 1)

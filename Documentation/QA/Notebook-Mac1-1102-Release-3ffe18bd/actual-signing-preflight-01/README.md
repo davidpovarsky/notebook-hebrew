@@ -1,0 +1,13 @@
+# Actual original Mac1 signing-input preflight
+
+Exactly one original release_preflight.py invocation ran from frozen57 source using the reviewed88dd/dd848/6771/965922/746510 adapter. Source and release scripts were unchanged. Normal Aqua501 used the existing env.sh and canonical notebook-hebrew-release-20261127 root. Current logical release custody was explicitly the root sole-owner ACK3a02; the original held boolean is a coordination assertion, not a claimed FD or distinct filesystem lock. The separate existing bba source-preservation lock was actually acquired and released.
+
+The initial5454 admission expired before any operator construction or Mac dispatch. Its no-entry refusal is preserved. Root then authorized the still-unconsumed invocation through04:30. A NEW admission1b88 was saved and hashed before dispatch, changing only createdAt/startBy/deadline/root reference; all other source/resource/custody fields remained identical. No expired admission was extended or replayed.
+
+Actual entry04:26:02.975759UTC: outer controller40384/PG40383, Aqua launch child40385/PG40385, actual Python worker40386 inPG40385. The original preflight command usedPID/PG40398. Actual result90f55d69 and native/provider exit0; preflightInvocations=1. Canonical diagnostic76d9 is1581B at validation/57f8ff693807/signing-preflight.json. Installed signing identity is valid and visible in the default search, all five profiles match teamNA6HPWARQ2 and that identity, have valid expiry, and allow their required entitlements. Current source710 and all ten installed-input metadata/hash bindings were unchanged before/after.
+
+FULL2fabed03 at04:26:10.156380UTC proves16 recordedPIDs/15PGs absent twice and bba lock free twice, within the fresh original04:27:56.265 deadline. Physical helper/provider returned0. All .25GiB RAM/64MiB future scope is returned. No unlock, search-list, trust/TCC change, app/Notes action, signing, build, Archive, export or upload was performed.
+
+Only the original sanitized diagnostic schema was returned. Raw identity lists, profile payloads and environment values were neither printed nor mirrored. Complete provider dictionaries were re-encoded with the unchanged original writers and checked against native hashes. The independent Mac physical helper separately read/hash-validated RESULT and WRAPPER. The canonical and physical reconstructed bytes match their native-reported hashes. No additional Mac read was needed.
+
+This qualifies current signing inputs only. It does not confer Archive, actual code signing, export, TestFlight, callback-test or app UI acceptance. Exact original controls remain in signing-preflight-source-01 and full invocation source is retained under the linked GCP evidence root.

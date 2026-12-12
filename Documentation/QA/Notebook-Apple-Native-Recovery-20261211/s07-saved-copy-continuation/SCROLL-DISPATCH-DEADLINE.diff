@@ -1,0 +1,50 @@
+--- reviewed/UI-INPUT.py
++++ final/UI-INPUT.py
+@@ -152,6 +152,7 @@
+   ax.g.CGEventSetLocation.argtypes=[C.c_void_p,ax.Point];ax.g.CGEventSetLocation.restype=None
+   event=ax.hold(ax.g.CGEventCreateScrollWheelEvent(None,0,1,req['verticalPixels']))
+   ax.g.CGEventSetLocation(event,ax.Point(target['X']+target['Width']/2,target['Y']+target['Height']/2))
++  assert axleft()>.1,'Original helper and phase deadlines must remain positive at actual scroll dispatch'
+   ax.g.CGEventPost(0,event);code=0
+  else:
+   ax.limit(node);code=ax.a.AXUIElementPerformAction(node,ax.string('AXPress'))
+--- reviewed/UI-CALL.py
++++ final/UI-CALL.py
+@@ -5,7 +5,7 @@
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'2a403ab5c18c07d24d859afeb4666560a94657bed8c2dc1f5c520d961eb3180a','UI-INPUT.py':'32e53ccdcb12b34087198e094b48eb020e10e208335436da236b998ed8e792eb'}
++expected={'OBSERVE-OWN-UI.py':'2a403ab5c18c07d24d859afeb4666560a94657bed8c2dc1f5c520d961eb3180a','UI-INPUT.py':'b874e9891600250952e4bbf1b82438a5a1f2a7eda64f9beefd28aadaaeb60a24'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- reviewed/UI-PLAN.json
++++ final/UI-PLAN.json
+@@ -139,8 +139,8 @@
+   "maximumNewNote": 0,
+   "maximumQueueCopy": 1,
+   "maximumDirectionBothSelection": 1,
+-  "inputSHA256": "32e53ccdcb12b34087198e094b48eb020e10e208335436da236b998ed8e792eb",
+-  "wrapperSHA256": "effbd7f01c8b3aa289d4da5b8a1fdfe76b27a62c57757e002a80ea235978c849",
++  "inputSHA256": "b874e9891600250952e4bbf1b82438a5a1f2a7eda64f9beefd28aadaaeb60a24",
++  "wrapperSHA256": "70854fa20e5dcc4cae173646e81389f31cf021ab7680456230d4aa1c9297f90f",
+   "observerSHA256": "2a403ab5c18c07d24d859afeb4666560a94657bed8c2dc1f5c520d961eb3180a",
+   "persistenceRequirement": {
+     "sourceContract": "Original NoteDocument autosave and enqueueCopy await save(atOrInside:) before readMarkdown/enqueue",
+--- reviewed/STAGE-MAC1-FILES.py
++++ final/STAGE-MAC1-FILES.py
+@@ -3,10 +3,10 @@
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+ spec=[
+ ('RUNNER.py', 'RUNNER.py', '9f55a597067b845ac5831b6e1114faae0630d361545fc64fa95ec77426499363'),
+-('UI-PLAN.json', 'UI-PLAN.json', 'cb8c3351d732b21ba7d93fec9604add4f539dbecfe55f675f2bdf3c699761c8f'),
++('UI-PLAN.json', 'UI-PLAN.json', 'c29dc0270a2bc4121233edde1a987dc2ff697cbe109d10e901bd5185d4e2b74a'),
+ ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '2a403ab5c18c07d24d859afeb4666560a94657bed8c2dc1f5c520d961eb3180a'),
+-('UI-INPUT.py', 'UI-INPUT.py', '32e53ccdcb12b34087198e094b48eb020e10e208335436da236b998ed8e792eb'),
+-('UI-CALL.py', 'UI-CALL.py', 'effbd7f01c8b3aa289d4da5b8a1fdfe76b27a62c57757e002a80ea235978c849'),
++('UI-INPUT.py', 'UI-INPUT.py', 'b874e9891600250952e4bbf1b82438a5a1f2a7eda64f9beefd28aadaaeb60a24'),
++('UI-CALL.py', 'UI-CALL.py', '70854fa20e5dcc4cae173646e81389f31cf021ab7680456230d4aa1c9297f90f'),
+ ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', 'a78dca68277ddbc13f365104fe10fb34cecc3977c51c118116f00614d83e571f')]
+ files=[]
+ for name,source,h in spec:

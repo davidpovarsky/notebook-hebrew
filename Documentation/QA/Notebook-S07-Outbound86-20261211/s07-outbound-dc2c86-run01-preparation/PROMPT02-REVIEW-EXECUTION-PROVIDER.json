@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_ac8611af2912\",\"type\":\"job_result\",\"source\":\"script_run@host_4b47bdb65d00e49d\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_4b47bdb65d00e49d\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1797013146.6468945,\"started_at\":\"2026-12-11T18:19:06.690686+00:00\",\"finished_at\":\"2026-12-11T18:19:06.788655+00:00\",\"duration_s\":0.1,\"error\":null,\"output_truncated\":false,\"timeout_s\":50,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"Traceback (most recent call last):\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_4b243813e3214155a9a910ca4303bc9f/script.py\\\", line 10, in <module>\\n    exec(compile(p.read_text(),str(p),'exec'),globals(),globals())\\n  File \\\"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/CONSENT-DRIVER.py\\\", line 18, in <module>\\n    assert left()>10 and not (E/'RUN-RESULT.json').exists()\\nAssertionError\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_ac8611af2912",
+      "type": "job_result",
+      "source": "script_run@host_4b47bdb65d00e49d",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_4b47bdb65d00e49d",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1797013146.6468945,
+      "started_at": "2026-12-11T18:19:06.690686+00:00",
+      "finished_at": "2026-12-11T18:19:06.788655+00:00",
+      "duration_s": 0.1,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 50,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_4b243813e3214155a9a910ca4303bc9f/script.py\", line 10, in <module>\n    exec(compile(p.read_text(),str(p),'exec'),globals(),globals())\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/CONSENT-DRIVER.py\", line 18, in <module>\n    assert left()>10 and not (E/'RUN-RESULT.json').exists()\nAssertionError"
+    }
+  },
+  "isError": false
+}

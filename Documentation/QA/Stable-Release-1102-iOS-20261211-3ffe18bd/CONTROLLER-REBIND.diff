@@ -1,0 +1,67 @@
+--- original/archive_execution.py
++++ 1102/archive_execution.py
+@@ -44,7 +44,7 @@
+ plan = json.loads(plan_path.read_text())
+ admission = json.loads(admission_path.read_text())
+ assert plan["schema"] == "NotebookUnsignedArchiveExecution.v1"
+-assert plan["sourceSHA"] == admission["sourceSHA"] == "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9"
++assert plan["sourceSHA"] == admission["sourceSHA"] == "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert plan["owner"] == admission["owner"] == "/root/native_quality"
+ assert admission["phase"] == "unsigned-archive"
+ assert admission["planSHA256"] == digest(plan_path)
+@@ -281,7 +281,7 @@
+         product = archive/item["path"]
+         info = plistlib.loads((product/"Info.plist").read_bytes())
+         assert info["CFBundleIdentifier"] == item["bundleID"]
+-        assert info["CFBundleShortVersionString"] == "1.5.2" and info["CFBundleVersion"] == "2026121101"
++        assert info["CFBundleShortVersionString"] == "1.5.2" and info["CFBundleVersion"] == "2026121102"
+         assert info["CFBundleSupportedPlatforms"] == ["iPhoneOS"]
+         binary = product/info["CFBundleExecutable"]
+         platform = probe("platform-"+item["target"],["/usr/bin/xcrun","vtool","-show-build",str(binary)],10,audit_deadline).decode()
+--- original/post_archive_execution.py
++++ 1102/post_archive_execution.py
+@@ -115,20 +115,20 @@
+     assert stat.S_IMODE(canonical.stat().st_mode)==stat.S_IMODE(original.stat().st_mode)
+     assert all((original/x["path"]).stat().st_ino!=(canonical/x["path"]).stat().st_ino for x in expected if x["kind"]=="file")
+     write(ev/"CANONICAL-COPY.json",{"source":str(original),"destination":str(canonical),"sourceManifestSHA256":plan["archiveManifestSHA256"],"entries":len(copied),"files":sum(x["kind"]=="file" for x in copied),"logicalBytes":sum(x.get("bytes",0) for x in copied),"allBytesModesAndEntriesMatch":True,"independentFileInodes":True})
+-    execute("02-unsigned-actions-audit",authorized_tool("audit_registered_actions.py",plan["sourceSHA"],str(canonical/"Products/Applications/Notebook.app"),"archive-unsigned-1101"),60)
++    execute("02-unsigned-actions-audit",authorized_tool("audit_registered_actions.py",plan["sourceSHA"],str(canonical/"Products/Applications/Notebook.app"),"archive-unsigned-1102"),60)
+     execute("03-original-sign-and-export",authorized_tool("sign_and_export.py",plan["sourceSHA"]),900)
+     verify_path=validation/"ipa-verification.json";verification=json.loads(verify_path.read_bytes())
+     assert verification["sourceSHA"]==plan["sourceSHA"] and verification["unsignedArchivePreserved"] is True
+     assert len(verification["bundles"])==5
+     assert {b["CFBundleIdentifier"] for b in verification["bundles"]}==set(plan["bundleIDs"])
+-    assert all(b["CFBundleShortVersionString"]=="1.5.2" and b["CFBundleVersion"]=="2026121101" and b["profileTeam"]==["NA6HPWARQ2"] for b in verification["bundles"])
++    assert all(b["CFBundleShortVersionString"]=="1.5.2" and b["CFBundleVersion"]=="2026121102" and b["profileTeam"]==["NA6HPWARQ2"] for b in verification["bundles"])
+     ipa=Path(verification["ipaPath"]);assert ipa.parent==exported and digest(ipa,active_end)==verification["ipaSHA256"]
+-    execute("04-exported-actions-audit",authorized_tool("audit_registered_actions.py",plan["sourceSHA"],str(exported/"unpacked/Payload/Notebook.app"),"export-ipa-1101"),60)
++    execute("04-exported-actions-audit",authorized_tool("audit_registered_actions.py",plan["sourceSHA"],str(exported/"unpacked/Payload/Notebook.app"),"export-ipa-1102"),60)
+     assert tree_manifest(original,active_end)==expected and tree_manifest(canonical,active_end)==expected
+     after=verify_source(active_end);after.update(actualGitHEAD=read_command(["/usr/bin/git","-C",str(src),"rev-parse","HEAD"]),trackedDirty=bool(read_command(["/usr/bin/git","-C",str(src),"status","--porcelain","--untracked-files=no"])))
+     assert after["actualGitHEAD"]==plan["sourceSHA"] and after["trackedDirty"] is False
+     write(ev/"SOURCE-AFTER.json",after)
+-    result.update(outcome="PASS_SIGNED_EXPORTED_IPA_AUDITS",signed=True,exported=True,originalUnsignedArchivePreserved=True,canonicalUnsignedArchivePreserved=True,ipaPath=str(ipa),ipaBytes=ipa.stat().st_size,ipaSHA256=verification["ipaSHA256"],ipaVerificationSHA256=digest(verify_path,whole_end),actualBundles=verification["bundles"],unsignedActionsAuditSHA256=digest(validation/"archive-unsigned-1101-registered-actions.json",whole_end),exportedActionsAuditSHA256=digest(validation/"export-ipa-1101-registered-actions.json",whole_end))
++    result.update(outcome="PASS_SIGNED_EXPORTED_IPA_AUDITS",signed=True,exported=True,originalUnsignedArchivePreserved=True,canonicalUnsignedArchivePreserved=True,ipaPath=str(ipa),ipaBytes=ipa.stat().st_size,ipaSHA256=verification["ipaSHA256"],ipaVerificationSHA256=digest(verify_path,whole_end),actualBundles=verification["bundles"],unsignedActionsAuditSHA256=digest(validation/"archive-unsigned-1102-registered-actions.json",whole_end),exportedActionsAuditSHA256=digest(validation/"export-ipa-1102-registered-actions.json",whole_end))
+ except BaseException as e:
+     result.update(outcome="FAILED_PRESERVED" if entered else "REFUSED_BEFORE_PRODUCT_MUTATION",error=type(e).__name__+": "+str(e))
+     if current is not None and current.poll() is None:
+--- original/publication_execution.py
++++ 1102/publication_execution.py
+@@ -22,7 +22,7 @@
+ assert admission["rootAllocationConfirmed"] is True and admission["rootPublishGranted"] is True
+ assert admission["planSHA256"]==sha(plan_path)
+ assert admission["rootDispatcher"]==plan["rootDispatcher"] and admission["rootAdmissionReference"]
+-assert admission["sourceSHA"]==plan["sourceSHA"]==original["sourceSHA"]=="6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9"
++assert admission["sourceSHA"]==plan["sourceSHA"]==original["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ at=dt.datetime.fromisoformat(admission["at"]);end=dt.datetime.fromisoformat(admission["absoluteDeadlineUTC"])
+ now=dt.datetime.now(dt.timezone.utc)
+ assert at.tzinfo and end.tzinfo and 0<=(now-at).total_seconds()<=300
+@@ -117,7 +117,7 @@
+     assert verification["sourceSHA"]==plan["sourceSHA"] and verification["ipaSHA256"]==original["ipaSHA256"]
+     assert len(verification["bundles"])==5
+     assert {b["CFBundleIdentifier"] for b in verification["bundles"]}==set(plan["bundleIDs"])
+-    assert all(b["CFBundleShortVersionString"]=="1.5.2" and b["CFBundleVersion"]=="2026121101" and b["profileTeam"]==["NA6HPWARQ2"] for b in verification["bundles"])
++    assert all(b["CFBundleShortVersionString"]=="1.5.2" and b["CFBundleVersion"]=="2026121102" and b["profileTeam"]==["NA6HPWARQ2"] for b in verification["bundles"])
+     ipa=Path(original["ipaPath"])
+     assert ipa.stat().st_size==original["ipaBytes"] and digest(ipa,preflight_end)==original["ipaSHA256"]
+     memory=memory_observation(deadline=min(preflight_end,time.monotonic()+6))

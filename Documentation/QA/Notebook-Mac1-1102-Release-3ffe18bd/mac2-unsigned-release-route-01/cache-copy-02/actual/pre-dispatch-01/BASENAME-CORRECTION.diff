@@ -1,0 +1,11 @@
+--- failed/dispatch.py
++++ corrected/dispatch.py
+@@ -6,7 +6,7 @@
+ E=B/'stable-release-1102-mac2-archive-copy-02'
+ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+ assert sha(Q/'RUN-CACHE-COPY.prepared.py')=='a1b73bd2e0dcc71b3725f5e934d3274e92ec8b3d8b648436aaea90b6b50dae08'
+-assert sha(Q/'PLAN.json')=='ad85cbab5abf6c663b403f9e66ad68bf4c4ea9cbf11a3cfc259c556a9060d112'
++assert sha(Q/'PLAN.archive-cache-copy.prepared.json')=='ad85cbab5abf6c663b403f9e66ad68bf4c4ea9cbf11a3cfc259c556a9060d112'
+ assert sha(Q/'archive_cache_copy.py')=='dd931ea0e73e77b8d2d53108aed38eac9101c55d5e852c9dac0579bf1eff3717'
+ assert not os.path.lexists(C) and not os.path.lexists(E)
+ utc=datetime.datetime.now(datetime.timezone.utc)

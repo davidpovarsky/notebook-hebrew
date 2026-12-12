@@ -1,0 +1,93 @@
+--- native35db-device-retirement-02/retire_exact_completed_device.py
++++ native35db-device-retirement-01/retire_exact_completed_device.py
+@@ -92,11 +92,6 @@
+  return dict(a,sha256=h.hexdigest())
+ def snapshot(root,hash_files=True,device=False):
+  root=pathlib.Path(root);base=ordinary(root);rows=[];stack=[root];links=collections.Counter();unique={}
+- if device:
+-  binding=P["deviceLinkQualification"]
+-  assert root==pathlib.Path(P["devicePath"]) and base==binding["rootMetadata"],"Exact diagnosed device root changed"
+-  known={x["relativePath"]:x for x in binding["symlinks"]};seen=set()
+-  assert len(known)==len(binding["symlinks"])==6
+  while stack:
+   require_time();p=stack.pop();m=meta(p);rel=str(p.relative_to(root))
+   assert m["device"]==base["device"] and (m["uid"],m["gid"])==(501,20),str(p)
+@@ -106,45 +101,12 @@
+    links[(m["device"],m["inode"])]+=1;unique[(m["device"],m["inode"])]=m
+    if hash_files:m=file(p)
+   elif m["type"]=="symlink":
+-   if device:
+-    assert rel in known,"New device symlink: "+rel
+-    expected=known[rel]
+-    assert str(p)==expected["path"] and m=={k:expected[k] for k in m},"Observed symlink identity changed: "+rel
+-    target=expected["rawReadlinkTarget"];resolved=pathlib.Path(os.path.normpath(str(p.parent/target)))
+-    inside=resolved.is_relative_to(root)
+-    assert str(resolved)==expected["lexicalResolvedTarget"] and inside==expected["lexicalTargetInsideDevice"]
+-    assert os.path.isabs(target)==expected["targetIsAbsolute"]
+-    if not inside:
+-     assert rel=="data/Library/Logs" and target==P["deviceLogPath"] and str(resolved)==P["deviceLogPath"],"Unknown external symlink"
+-    # Only directory descriptors are opened; no target file contents are read.
+-    # Reject symlink components in each link parent and each internal target parent.
+-    for parent in (p.parent,)+((resolved.parent,) if inside else ()):
+-     fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+-     try:
+-      s=os.fstat(fd);assert stat.S_ISDIR(s.st_mode) and (s.st_dev,s.st_ino)==(base["device"],base["inode"])
+-      for part in parent.relative_to(root).parts:
+-       require_time();assert part not in ("",".","..")
+-       nf=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
+-       os.close(fd);fd=nf
+-       s=os.fstat(fd);assert stat.S_ISDIR(s.st_mode) and (s.st_dev,s.st_uid,s.st_gid)==(base["device"],501,20)
+-      if parent==p.parent:
+-       keys=("device","inode","uid","gid","mode","bytes","allocatedBytes","mtimeNS","nlink")
+-       for passno in range(2):
+-        s=os.stat(p.name,dir_fd=fd,follow_symlinks=False)
+-        assert stat.S_ISLNK(s.st_mode) and (s.st_dev,s.st_ino,s.st_uid,s.st_gid,stat.S_IMODE(s.st_mode),s.st_size,s.st_blocks*512,s.st_mtime_ns,s.st_nlink)==tuple(m[k] for k in keys)
+-        if passno==0:assert os.readlink(p.name,dir_fd=fd)==target,"Observed symlink target changed: "+rel
+-     finally:os.close(fd)
+-    assert meta(p)==m,"Observed symlink changed during qualification: "+rel
+-    seen.add(rel)
+-   else:
+-    target=os.readlink(p);resolved=pathlib.Path(os.path.normpath(str(p.parent/target)))
+-    assert not os.path.isabs(target) and resolved.is_relative_to(root),"External link/unknown alias"
++   target=os.readlink(p);resolved=pathlib.Path(os.path.normpath(str(p.parent/target)))
++   assert not os.path.isabs(target) and resolved.is_relative_to(root),"External link/unknown alias"
+    m=dict(m,target=target)
+   else:raise RuntimeError("Special file: "+str(p))
+   rows.append(dict(m,path=rel));assert len(rows)<=100000
+- if device:
+-  assert seen==set(known),"Complete diagnosed symlink set changed"
+-  assert all(links[k]==m["nlink"] for k,m in unique.items()),"External hardlink/unknown alias"
++ if device:assert all(links[k]==m["nlink"] for k,m in unique.items()),"External hardlink/unknown alias"
+  assert meta(root)==base,"Root changed during snapshot"
+  return rows
+ def semantic(rows):
+@@ -249,21 +211,6 @@
+  write("WORKER-ENTRY.json",{"at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"udid":UDID,"noCommandsDispatchedYet":True})
+  assert successful("bootstrap",["/bin/launchctl","managername"],5).strip()=="Aqua"
+  acquire_locks()
+- previous={}
+- for key in ("priorRetirementResult","priorRetirementPhysical","linkDiagnosisResult","linkDiagnosisPhysical","linkDiagnosisMetadata"):
+-  item=P["immutableReceipts"][key];path=pathlib.Path(item["path"])
+-  assert file(path)["sha256"]==item["sha256"],key
+-  previous[key]=json.loads(path.read_bytes())
+- prior=previous["priorRetirementResult"];prior_full=previous["priorRetirementPhysical"]
+- assert prior["outcome"]=="REFUSED" and prior["deleteDispatched"] is False and prior["deletedDeviceCount"]==0 and prior["retirementCompleted"] is False
+- assert prior_full["physicalClosureConfirmed"] is True and prior_full["withinOriginalWholeDeadline"] is True and prior_full["resultSHA256"]==P["immutableReceipts"]["priorRetirementResult"]["sha256"] and prior_full["retirementCompleted"] is False
+- diagnosis=previous["linkDiagnosisResult"];diagnosis_full=previous["linkDiagnosisPhysical"];link_metadata=previous["linkDiagnosisMetadata"]
+- assert diagnosis["outcome"]=="DIAGNOSED" and diagnosis["diagnosisCompleted"] is True and diagnosis["completeTraversal"] is True and diagnosis["deleteDispatched"] is False and diagnosis["deletedDeviceCount"]==0
+- assert diagnosis_full["physicalClosureConfirmed"] is True and diagnosis_full["withinOriginalWholeDeadline"] is True and diagnosis_full["diagnosisMetadataCustodyVerified"] is True and diagnosis_full["resultSHA256"]==P["immutableReceipts"]["linkDiagnosisResult"]["sha256"]
+- assert diagnosis["metadataSHA256"]==diagnosis_full["diagnosisMetadataSHA256"]==P["immutableReceipts"]["linkDiagnosisMetadata"]["sha256"]==P["deviceLinkQualification"]["metadataSHA256"]
+- assert link_metadata["udid"]==UDID and link_metadata["root"]==str(devicePath) and link_metadata["completeTraversal"] is True and link_metadata["hardlinkAccountingComplete"] is True and link_metadata["hardlinkAmbiguities"]==[]
+- assert link_metadata["targetContentsRead"] is False and link_metadata["symlinkTargetsFollowed"] is False and link_metadata["retirementAuthorized"] is False
+- assert link_metadata["rootBefore"]==link_metadata["rootAfter"]==P["deviceLinkQualification"]["rootMetadata"] and link_metadata["symlinks"]==P["deviceLinkQualification"]["symlinks"]
+  physical=json.loads((old/"PHYSICAL-CLOSURE.json").read_bytes())
+  assert file(old/"RESULT.json")["sha256"]==P["passSHA256"] and json.loads((old/"RESULT.json").read_bytes())["outcome"]=="PASS"
+  assert file(old/"PHYSICAL-CLOSURE.json")["sha256"]==P["closureSHA256"] and physical["physicalClosureConfirmed"] is True
+@@ -300,7 +247,6 @@
+   write("DEVICE-LOG-RETENTION.json",{"source":str(logroot),"retainedCopy":str(logcopy),"entries":logs,"copyBytesModesMtimeExact":True,"payloadMirroredToGCP":False})
+  last=identity(inventory("pre-delete-devices"),physical);no_current_use(devicePath,"pre-delete")
+  assert file(plist)==plist_before
+- assert snapshot(devicePath,hash_files=False,device=True)==device_manifest,"Exact device metadata/link set changed before deletion"
+  if logs is not None:
+   no_handles_path(logroot,"pre-delete-log-handles")
+   assert snapshot(logroot)==logs

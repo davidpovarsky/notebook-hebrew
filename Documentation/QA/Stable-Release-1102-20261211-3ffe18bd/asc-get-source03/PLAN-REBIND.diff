@@ -1,0 +1,53 @@
+--- original/PLAN.asc-get.prepared.json
++++ source03/PLAN.asc-get.source03.prepared.json
+@@ -2,9 +2,9 @@
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "owner": "/root/native_quality",
+-  "stageRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd",
+-  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
+-  "state": "PREPARED_NOT_ADMITTED_NOT_RUN",
++  "stageRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03",
++  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
++  "state": "READY_ACTUAL_SOURCE03_AND_FULL_CLOSURE_BOUND_NOT_RUN",
+   "wallSeconds": 120,
+   "closureReserveSeconds": 20,
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+@@ -16,23 +16,30 @@
+   "rootAllocationConfirmed": false,
+   "controllerFile": "asc_get_1102.py",
+   "controllerSHA256": "3f02523c993cad1cef2da06a89666f07cc1e798d3aaddfdc7ec63f425b5e1804",
+-  "evidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/evidence/asc-get-1102-01",
++  "evidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/asc-get-1102-01",
+   "originalObserverSHA256": "9a5edd81a651a162706907213a4eab41a48af3b7a7e7cb55550426ddb3bc6a92",
+   "releaseConfigSHA256": "8b38f067fd251fc0843bdfdc3e100a9517d31284af9b97e593592d8cd1296bff",
+   "newDiskForecastBytes": 67108864,
+   "ownRAMForecastBytes": 268435456,
+-  "sourceStageReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/evidence/source-stage-01/RESULT.json",
+-  "sourceStageClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/evidence/source-stage-01/PHYSICAL-CLOSURE.json",
+-  "sourceStageReceiptSHA256": null,
+-  "sourceStageClosureSHA256": null,
++  "sourceStageReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
++  "sourceStageClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/PHYSICAL-CLOSURE.json",
++  "sourceStageReceiptSHA256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a",
++  "sourceStageClosureSHA256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628",
+   "command": [
+     "/bin/zsh",
+     "-c",
+-    "set -e; . /Users/m1/.config/apple-signing/env.sh; export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-hebrew-release-20261127; exec /Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Tools/Release/Notebook/observe_release_build.py 57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++    "set -e; . /Users/m1/.config/apple-signing/env.sh; export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-hebrew-release-20261127; exec /Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Tools/Release/Notebook/observe_release_build.py 57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+   ],
+   "readOnlyGET": true,
+   "validation": false,
+   "upload": false,
+   "launcherFile": "small_phase_launcher.py",
+-  "launcherSHA256": "6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4"
++  "launcherSHA256": "6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4",
++  "qualifiedManagedPlan": {
++    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/MANAGED-PLAN.json",
++    "sha256": "ff8ac3b99a2cbf20ef87a63507c8100cce5bb88416dd6bc0cf0be5e8f8a922aa",
++    "sourceKey": "a91c58bffefd76a0164b27c3",
++    "cacheReceiptSHA256": "16b97730e43790d7de69c3f6e37be114944a0f66e8bea476366e7b3612c56fdb",
++    "sourceFullPhysicalSHA256": "3e43eebc35ebe4f1270e43ce612c3509d00458afd65853667965f6f63887bd8e"
++  }
+ }

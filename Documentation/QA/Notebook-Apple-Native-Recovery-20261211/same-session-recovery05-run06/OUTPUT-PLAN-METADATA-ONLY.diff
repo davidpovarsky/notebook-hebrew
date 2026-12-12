@@ -1,0 +1,20 @@
+--- retained82a2809e
++++ reviewed-output-predicate-scope
+@@ -36,7 +36,7 @@
+   "noAutomaticSuccessor": true,
+   "timeoutProtocol": "No replay. Independently prove ownedphysicalclosure and stable existing-lock session; determine exact epoch/claim/receipt state before any other invocation.",
+   "preservedOriginalSuccessfulRun": "All earlier controls and effects retained, including V4 epoch9→10. This new V5 only fences actual epoch11; no replay.",
+-  "bindingOnly": true,
++  "bindingOnly": false,
+   "bindingDiff": {
+     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/same-session-recovery05-run06-preparation/V5-EPOCH11-BINDING.diff",
+     "sha256": "b3715e2e4c63233c71b5a40a13bdec9997ae71e8864a868c8e6327d18c8f0a4b",
+@@ -48,7 +48,7 @@
+     "bytes": 4124
+   },
+   "beforeStateSHA256": "52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f",
+-  "sourceChangeScope": "Runner and existing consent driver bindings only: new actual v5 native identity/graph/signature/current epoch11 claim and observed HE03 receipt. No new algorithm, helper campaign, file-format path or admission limit.",
++  "sourceChangeScope": "Original runner99607bf0 remains binding-only. Consent driver adds only recognition of the already observed one-text output Privacy prompt and exact current v5 NotesSyncProgress JSON/owned CLI output; prior run-actions/unknown-scope guards, max3 responses, 60/80/40/120 limits and durable post-run acceptance remain unchanged. No SDK, product, shortcut or ledger algorithm change.",
+   "currentBefore": {
+     "session": {
+       "batchNumber": 7,

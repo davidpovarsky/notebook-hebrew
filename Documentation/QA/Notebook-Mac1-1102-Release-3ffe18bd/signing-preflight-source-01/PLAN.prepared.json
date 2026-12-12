@@ -1,0 +1,298 @@
+{
+  "activeSeconds": 90,
+  "actualPhysicalSHA256": null,
+  "actualResultSHA256": null,
+  "closureReserveSeconds": 30,
+  "consumerSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/signing-preflight-mac1-01",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "newDiskForecastBytes": 67108864,
+  "noAutomaticSuccessor": true,
+  "operatingDiskMarginBytes": 4294967296,
+  "operatingRAMMarginBytes": 2684354560,
+  "operatorSHA256": "6771a01a0ef0446d74df01ae136edeee557b3fb163b54dee034e9a82c92b76ad",
+  "ownRAMForecastBytes": 268435456,
+  "owner": "/root/apple_notes_sync",
+  "physicalSHA256": "9659221dfab5ef0181fae5a166a9bc3bdaf3b15a47f6175d471144d60d918138",
+  "provenance": {
+    "existingLaneLock": "Original AD899b contains only a coordination boolean; PREPARED2c1f88 requires the root release execution join. No distinct filesystem lock is evidenced. Current logical custody is explicitly bound to sole-owner ACK3a02c87 and must be reaffirmed by fresh admission; no held FD/path/inode is claimed.",
+    "historicalAdmissionSHA256": "899b2454f7b74ecd2bfb9c906eb89dffe96bb1c993f996460161220c8cb5f794",
+    "historicalResultSHA256": "1ba5b3860d84fb937e984114e957b08926719929558c793f50b75ab4c32ced1a",
+    "source": "Derived use of existing02ec/eac3/2fd8 finite metadata controls; invokes unchanged original release_preflight bdebc2 once. Historical standalone outer body is not recovered."
+  },
+  "rootAllocationConfirmed": false,
+  "schema": "NotebookOriginalSigningPreflightAdapter.v1",
+  "status": "SOURCE_PREPARED_NOT_ADMITTED_NOT_RUN",
+  "step": {
+    "archiveCacheManifest": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/ios-cache-source-stage-mac1-01/CACHE-FILES.json",
+      "sha256": "11e9e153369e5b2e3eaa4f8d9bc3f54dc3d8d1394c02c520e7d6c3bd9d41e4ce",
+      "source": "Hash from actual COPY result; full native manifest retained, GCP mirror explicitly incomplete"
+    },
+    "bundleIDs": [
+      "com.davidpovarsky.NotebookHebrew",
+      "com.davidpovarsky.NotebookHebrew.QuickLook",
+      "com.davidpovarsky.NotebookHebrew.Share",
+      "com.davidpovarsky.NotebookHebrew.Thumbnail",
+      "com.davidpovarsky.NotebookHebrew.Widgets"
+    ],
+    "environmentLoader": "/Users/m1/.config/apple-signing/env.sh",
+    "existingLaneLockCustody": {
+      "P2ArchiveOrSignScopeActive": false,
+      "PRO01ArchiveOrSignScopeActive": false,
+      "admissionMustReaffirmCurrentCustody": true,
+      "coordinationAssertionOnly": true,
+      "existingReleaseLaneLockHeld": true,
+      "filesystemLockClaim": false,
+      "heldFileDescriptorClaim": false,
+      "kind": "CURRENT_LOGICAL_RELEASE_CUSTODY",
+      "owner": "/root",
+      "soleOwnerAcknowledgement": "msg-3a02c87f05ca486b89dbaa3cd79f5f87"
+    },
+    "id": "original-signing-preflight-mac1-01",
+    "installedInputWritesAllowed": false,
+    "installedKeychain": "/Users/m1/Library/Keychains/apple-signing.keychain-db",
+    "maxCommandSeconds": 90,
+    "maximumInvocations": 1,
+    "originalFullCommand": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-H",
+      "-u",
+      "m1",
+      "/usr/bin/env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "GIT_OPTIONAL_LOCKS=0",
+      "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+      "/bin/zsh",
+      "-c",
+      "source /Users/m1/.config/apple-signing/env.sh && export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-hebrew-release-20261127 && exec /usr/bin/python3 /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Tools/Release/Notebook/release_preflight.py 57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+    ],
+    "originalScripts": [
+      {
+        "relativePath": "Tools/Release/Notebook/release_preflight.py",
+        "sha256": "bdebc2f7b6ddd5db0579fb4f038711c9fc05d10e0c268ee7a9147b08cffa207a"
+      },
+      {
+        "relativePath": "Tools/Release/Notebook/release_config.py",
+        "sha256": "8b38f067fd251fc0843bdfdc3e100a9517d31284af9b97e593592d8cd1296bff"
+      }
+    ],
+    "originalStandaloneOuterBodyRecovered": false,
+    "outputMustInitiallyBeAbsent": true,
+    "predecessors": [
+      {
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/ios-cache-source-stage-mac1-01/RESULT.json",
+        "sha256": "800d07c70013c33c29426a1f5604ea5ed84f25f16cf229bf4c74fbf4527806f9"
+      },
+      {
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/ios-cache-source-stage-mac1-01/PHYSICAL-CLOSURE.json",
+        "sha256": "33bdf197a28ab727eec10051145ea60ca22c88cb96c578fa50bd7744eafc6c60"
+      },
+      {
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/archive-profile-mac1-read-01/RESULT.json",
+        "sha256": "337d3072b0ac5b44f459082eb8f1ca6bb788b0432a7f83d8f721e8440977a35c"
+      },
+      {
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/archive-profile-mac1-read-01/PHYSICAL-CLOSURE.json",
+        "sha256": "a1e619cd0e287f68b266c7f6b2c2f44e943bc776be4852de8610bf5285a27414"
+      }
+    ],
+    "releaseRoot": "/Users/m1/builds/notebook-hebrew-release-20261127",
+    "resultPath": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/57f8ff693807/signing-preflight.json",
+    "signOrExportOrUploadAllowed": false,
+    "signingInputs": [
+      {
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.mobileprovision",
+        "expectedMetadata": {
+          "bytes": 14123,
+          "device": 16777232,
+          "exists": true,
+          "gid": 20,
+          "inode": 84020651,
+          "mode": "0o600",
+          "nlink": 1,
+          "regularFile": true,
+          "sha256": "d2932b48607b8dda07d2da7a209dc402ddaf15c47fa6e9d234994ed169001601",
+          "symlink": false,
+          "uid": 501
+        },
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.mobileprovision"
+      },
+      {
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Widgets.mobileprovision",
+        "expectedMetadata": {
+          "bytes": 12512,
+          "device": 16777232,
+          "exists": true,
+          "gid": 20,
+          "inode": 84020705,
+          "mode": "0o600",
+          "nlink": 1,
+          "regularFile": true,
+          "sha256": "3e0f89f9ef47db14cf05443d8992aa617092ddd1bf91cb917d8807ffc4d94d0d",
+          "symlink": false,
+          "uid": 501
+        },
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Widgets.mobileprovision"
+      },
+      {
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Share.mobileprovision",
+        "expectedMetadata": {
+          "bytes": 12498,
+          "device": 16777232,
+          "exists": true,
+          "gid": 20,
+          "inode": 84020756,
+          "mode": "0o600",
+          "nlink": 1,
+          "regularFile": true,
+          "sha256": "627649415b30231b75350e2219002c86f94fd220ffb12e640f006546e2a8ed2f",
+          "symlink": false,
+          "uid": 501
+        },
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Share.mobileprovision"
+      },
+      {
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.QuickLook.mobileprovision",
+        "expectedMetadata": {
+          "bytes": 12526,
+          "device": 16777232,
+          "exists": true,
+          "gid": 20,
+          "inode": 84020801,
+          "mode": "0o600",
+          "nlink": 1,
+          "regularFile": true,
+          "sha256": "6badbcebabddbf1e0b7fc591d102dad4464517f5fe2f83c173233e3c57c5452f",
+          "symlink": false,
+          "uid": 501
+        },
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.QuickLook.mobileprovision"
+      },
+      {
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Thumbnail.mobileprovision",
+        "expectedMetadata": {
+          "bytes": 12526,
+          "device": 16777232,
+          "exists": true,
+          "gid": 20,
+          "inode": 84020874,
+          "mode": "0o600",
+          "nlink": 1,
+          "regularFile": true,
+          "sha256": "68112ef4d943b8b009c98746c7417795ae9c231f1e7a79c9188aa466841cb696",
+          "symlink": false,
+          "uid": 501
+        },
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Thumbnail.mobileprovision"
+      },
+      {
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.plist",
+        "expectedMetadata": {
+          "bytes": 892,
+          "device": 16777232,
+          "exists": true,
+          "gid": 20,
+          "inode": 68823920,
+          "mode": "0o644",
+          "nlink": 1,
+          "regularFile": true,
+          "sha256": "0c76e575441f117d7a7148cf5674baa641ac0de468dae0f6f55f12039f431cb3",
+          "symlink": false,
+          "uid": 501
+        },
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.plist"
+      },
+      {
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Widgets.plist",
+        "expectedMetadata": {
+          "bytes": 315,
+          "device": 16777232,
+          "exists": true,
+          "gid": 20,
+          "inode": 68824869,
+          "mode": "0o644",
+          "nlink": 1,
+          "regularFile": true,
+          "sha256": "467b68d3c22a2af9a191abbe33a70550a6f168c612bd58bf6837f52ea7adfca7",
+          "symlink": false,
+          "uid": 501
+        },
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Widgets.plist"
+      },
+      {
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Share.plist",
+        "expectedMetadata": {
+          "bytes": 315,
+          "device": 16777232,
+          "exists": true,
+          "gid": 20,
+          "inode": 68824449,
+          "mode": "0o644",
+          "nlink": 1,
+          "regularFile": true,
+          "sha256": "467b68d3c22a2af9a191abbe33a70550a6f168c612bd58bf6837f52ea7adfca7",
+          "symlink": false,
+          "uid": 501
+        },
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Share.plist"
+      },
+      {
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.QuickLook.plist",
+        "expectedMetadata": {
+          "bytes": 315,
+          "device": 16777232,
+          "exists": true,
+          "gid": 20,
+          "inode": 68824094,
+          "mode": "0o644",
+          "nlink": 1,
+          "regularFile": true,
+          "sha256": "467b68d3c22a2af9a191abbe33a70550a6f168c612bd58bf6837f52ea7adfca7",
+          "symlink": false,
+          "uid": 501
+        },
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.QuickLook.plist"
+      },
+      {
+        "destination": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Thumbnail.plist",
+        "expectedMetadata": {
+          "bytes": 315,
+          "device": 16777232,
+          "exists": true,
+          "gid": 20,
+          "inode": 68824595,
+          "mode": "0o644",
+          "nlink": 1,
+          "regularFile": true,
+          "sha256": "467b68d3c22a2af9a191abbe33a70550a6f168c612bd58bf6837f52ea7adfca7",
+          "symlink": false,
+          "uid": 501
+        },
+        "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Thumbnail.plist"
+      }
+    ],
+    "unlockOrSearchListOrTCCChangesAllowed": false,
+    "workerCommand": [
+      "/bin/zsh",
+      "-c",
+      "source /Users/m1/.config/apple-signing/env.sh && export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-hebrew-release-20261127 && exec /usr/bin/python3 /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Tools/Release/Notebook/release_preflight.py 57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+    ],
+    "workspaceLockPath": "/Users/m1/.local/state/mac-storage/locks/bba6792006962f1e03fb4d80.workspace.lock"
+  },
+  "top": {
+    "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "sourceStageClosureSHA256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628",
+    "sourceStageResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
+    "sourceStageResultSHA256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+  },
+  "wholeSeconds": 120,
+  "workerSHA256": "dd848d23e3532d172c3374f44eab98a8725e858979afc3c9d83aab17ae22228e"
+}

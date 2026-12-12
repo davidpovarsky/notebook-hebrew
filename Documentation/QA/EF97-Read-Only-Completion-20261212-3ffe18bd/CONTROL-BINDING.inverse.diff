@@ -1,0 +1,257 @@
+--- ENTRY-ENVELOPE.prepared.py
++++ control-originals/ENTRY-0392.py
+@@ -1,35 +1,27 @@
+-"""ef97 read-only entry derived from executed0392; original finite observer and launcher supervision."""
++"""Metadata-only inventory entry using the retained 6c01 launcher and 6b57 observer."""
+ import os,sys,json,hashlib,datetime as dt,time,socket,subprocess,types,pathlib,shutil,stat,base64
+ sys.dont_write_bytecode=True
+ BOUND=json.loads("__BOUND_INPUTS_JSON__")
+ AUTH=json.loads("__ROOT_ADMISSION_JSON__")
+-START=dt.datetime.now(dt.timezone.utc);END=min(START+dt.timedelta(seconds=60),dt.datetime.fromisoformat(AUTH["hardDeadlineUTC"]));DEADLINE=time.monotonic()+(END-START).total_seconds()
+-assert 20<(END-START).total_seconds()<=60
++START=dt.datetime.now(dt.timezone.utc);END=START+dt.timedelta(seconds=60);DEADLINE=time.monotonic()+60
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ assert AUTH["rootAllocationConfirmed"] is True and AUTH["rootAdmissionReference"]
+-assert AUTH["authorizedByRoot"] is True and AUTH["authorizeReadOnlyQualification"] is True
+-assert AUTH["authorizeRetirement"] is False and AUTH["authorizeArchive"] is False
+-assert AUTH["rootConfirmsNoCurrentOrFutureEf97Consumer"] is True and AUTH["currentConsumerEvidence"]
+-assert AUTH["owner"]=="/root/native_quality" and AUTH["currentPeerEvidence"]
+ assert START<=dt.datetime.fromisoformat(AUTH["startByUTC"])
+ FILES={n:base64.b64decode(v["base64"],validate=True) for n,v in BOUND["files"].items()}
+ for n,b in FILES.items():
+  assert pathlib.PurePosixPath(n).name==n and n not in (".","..")
+  assert sha(b)==BOUND["files"][n]["sha256"] and len(b)==BOUND["files"][n]["bytes"]
+-P=json.loads(FILES["PLAN.prepared.json"])
+-assert sha(FILES["PLAN.prepared.json"])==AUTH["planSHA256"]
+-assert set(FILES)=={"PLAN.prepared.json","qualify_ef97_readonly.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
+-assert P["controllerSHA256"]==P["helperSHA256"]==sha(FILES[P["controllerFile"]])
+-assert sha(FILES["INPUTS.json"])==P["inputsSHA256"] and len(FILES["INPUTS.json"])==P["inputsBytes"]
+-assert sum(map(len,FILES.values()))==BOUND["totalBytes"]<P["newDiskForecastBytes"]
++P=json.loads(FILES["PLAN.inventory.prepared.json"])
++assert sha(FILES["PLAN.inventory.prepared.json"])==AUTH["planSHA256"]
++assert P["controllerSHA256"]==sha(FILES[P["controllerFile"]])
+ assert P["observerSHA256"]==sha(FILES["finite_observer.py"])=="6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+-assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+-assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])=="6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4"
++assert P["sourceSHA"]==AUTH["sourceSHA"]=="c84682089f25ce6381a93765da13bb0c55dea557"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==60 and P["closureReserveSeconds"]==20
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-ef97-readonly-completion-01"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-output-inventory-01"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+-assert not os.path.lexists(BASE),"ef97 read-control namespace must be absent"
++assert not os.path.lexists(BASE),"Inventory namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+ for p in ROOT.parent.parents:assert not p.is_symlink(),str(p)
+ H=types.ModuleType("original_finite_observer");exec(compile(FILES["finite_observer.py"],"finite_observer.py","exec"),H.__dict__)
+@@ -63,12 +55,12 @@
+  if int(pid)==os.getpid() or int(pgid)==os.getpgrp():continue
+  if name in ("xcodebuild","swift-frontend","swift-build","swift-package","clang","clang++","ld","XCBBuildService"):
+   heavy.append({"pid":int(pid),"ppid":int(ppid),"pgid":int(pgid),"rssBytes":int(rss)*1024,"name":name})
+- hits=[x for x in (P["sourcePath"],P["scratch"],P["currentPins"]["root"],str(ROOT)) if x in args]
++ hits=[x for x in (P["sourcePath"],P["scratch"],P["packages"],str(ROOT)) if x in args]
+  if hits and name not in ("ps","sshd"):references.append({"pid":int(pid),"pgid":int(pgid),"name":name,"paths":hits})
+ assert not references,"Exact source/target has a current process reference"
+ assert all(x["pid"] in AUTH["joinedProducerPIDs"] for x in heavy),"New producer is not joined"
+ def matched(value):
+- if isinstance(value,str):return any(value==x or value.startswith(x+"/") for x in (P["sourcePath"],P["scratch"],P["currentPins"]["root"],str(ROOT)))
++ if isinstance(value,str):return any(value==x or value.startswith(x+"/") for x in (P["sourcePath"],P["scratch"],P["packages"],str(ROOT)))
+  if isinstance(value,list):return any(matched(v) for v in value)
+  if isinstance(value,dict):return any(matched(v) for v in value.values())
+  return False
+@@ -97,10 +89,10 @@
+  with p.open("xb") as f:f.write(b)
+  os.chmod(p,0o644);os.chown(p,501,20)
+  assert sha(p.read_bytes())==BOUND["files"][n]["sha256"] and p.stat().st_uid==501
+-AD=dict(AUTH,at=START.isoformat(),atUTC=START.isoformat(),absoluteDeadlineUTC=END.isoformat(),hardDeadlineUTC=END.isoformat(),phase=P["phase"],owner=P["owner"],ownRAMForecastBytes=P["ownRAMForecastBytes"],newDiskForecastBytes=P["newDiskForecastBytes"],operatingRAMBytes=P["operatingRAMBytes"],operatingMarginBytes=P["operatingMarginBytes"],osDiskReserveBytes=P["operatingMarginBytes"],osRAMReserveBytes=P["operatingRAMBytes"],peerNewDiskBytes=AUTH["peerAdditionalBudgetBytes"],peerRAMBytes=AUTH["peerAdditionalRAMBytes"])
++AD=dict(AUTH,at=START.isoformat(),absoluteDeadlineUTC=END.isoformat(),phase=P["phase"],owner=P["owner"],ownRAMForecastBytes=P["ownRAMForecastBytes"],newDiskForecastBytes=P["newDiskForecastBytes"],operatingRAMBytes=P["operatingRAMBytes"],operatingMarginBytes=P["operatingMarginBytes"])
+ for n,value in [("ENTRY.json",FACT),("ADMISSION.actual.json",AD)]:
+  p=BASE/n
+  with p.open("x") as f:f.write(json.dumps(value,indent=2)+"\n")
+  os.chown(p,501,20);os.chmod(p,0o644)
+-print(json.dumps({"state":"ENTERED_EF97_READ_ONLY_COMPLETION","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
+-os.execv("/usr/bin/python3",["/usr/bin/python3",str(BASE/"small_phase_launcher.py"),str(BASE/"PLAN.prepared.json"),str(BASE/"ADMISSION.actual.json")])
++print(json.dumps({"state":"ENTERED_METADATA_INVENTORY","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
++os.execv("/usr/bin/python3",["/usr/bin/python3",str(BASE/"small_phase_launcher.py"),str(BASE/"PLAN.inventory.prepared.json"),str(BASE/"ADMISSION.actual.json")])
+--- PHYSICAL.prepared.py
++++ control-originals/PHYSICAL-7dfa.py
+@@ -1,30 +1,19 @@
+-"""Observe only ef97 read processes and its two original exact locks; no retirement."""
++"""Observe only the metadata inventory processes and the same three recorded locks."""
+ from pathlib import Path
+ import os,sys,json,time,datetime as dt,hashlib,fcntl,subprocess,importlib.util,stat
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+-ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-ef97-readonly-completion-01";E=ROOT/"evidence/ef97-readonly-completion-01"
++ROOT=Path("/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd")
++C=ROOT/"control-output-inventory-01";E=C
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+-assert ACTUAL["providerNaturalTerminal"] is True and ACTUAL["providerFinishedAt"]
+-RESULT_PATH=E/"RESULT.json"
+-if RESULT_PATH.is_file():
+- assert not RESULT_PATH.is_symlink() and sha(RESULT_PATH)==ACTUAL["resultSHA256"]
+- R=json.loads(RESULT_PATH.read_bytes());RESULT_ORIGIN="worker evidence file"
+-else:
+- raw=ACTUAL["workerResultRaw"].encode();assert len(raw)<16*1024**2 and hashlib.sha256(raw).hexdigest()==ACTUAL["resultSHA256"]
+- R=json.loads(raw);assert R["outcome"]=="INCOMPLETE" and R["eligibility"]=="NOT_QUALIFIED"
+- RESULT_ORIGIN="actual final worker stdout after natural terminal; worker result file absent"
+-A=json.loads((C/"ADMISSION.actual.json").read_bytes());ENTRY=json.loads((C/"ENTRY.json").read_bytes());P=json.loads((C/"PLAN.prepared.json").read_bytes())
+-assert sha(C/"PLAN.prepared.json")==A["planSHA256"]
+-assert R["controllerPID"]==ACTUAL["actualWorkerPID"] and R["controllerPGID"]==ACTUAL["actualWorkerPGID"]
+-assert R["deletionAuthorized"] is False and R["archiveAuthorized"] is False and R["protectedWrites"]==0
++assert sha(E/"RESULT.json")==ACTUAL["resultSHA256"]
++R=json.loads((E/"RESULT.json").read_bytes());A=json.loads((C/"ADMISSION.actual.json").read_bytes());ENTRY=json.loads((C/"ENTRY.json").read_bytes());P=json.loads((C/"PLAN.inventory.prepared.json").read_bytes())
+ assert sha(C/"finite_observer.py")=="6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+ spec=importlib.util.spec_from_file_location("original_finite",C/"finite_observer.py");H=importlib.util.module_from_spec(spec);spec.loader.exec_module(H)
+ deadline=time.monotonic()+(dt.datetime.fromisoformat(A["absoluteDeadlineUTC"])-dt.datetime.now(dt.timezone.utc)).total_seconds()
+ assert deadline-time.monotonic()>6
+ known={ENTRY["outerPID"],R["controllerPID"],ACTUAL["launcherChildPID"]};groups={ENTRY["outerPGID"],R["controllerPGID"],ACTUAL["launcherChildPGID"]}
+-for x in ENTRY["guardCommands"]+R["children"]:known.add(x["pid"]);groups.add(x["pgid"])
++for x in ENTRY["guardCommands"]+R["commands"]:known.add(x["pid"]);groups.add(x["pgid"])
+ samples=[]
+ for i in range(2):
+  rows=subprocess.run(["/bin/ps","-axo","pid=,ppid=,pgid=,comm="],capture_output=True,text=True,timeout=H.bounded_timeout(deadline,3),check=True).stdout.splitlines()
+@@ -38,22 +27,18 @@
+   time.sleep(5)
+ lock_rows=[]
+ for path in P["lockPaths"]:
+- p=Path(path);s=p.lstat();expected=next(x for x in P["locks"] if x["path"]==path)
+- assert stat.S_ISREG(s.st_mode) and not p.is_symlink()
+- assert (s.st_dev,s.st_ino,s.st_uid,s.st_gid)==(expected["device"],expected["inode"],501,20)
++ p=Path(path);s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_uid in (0,501) and not p.is_symlink()
+  fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
+- try:
+-  t=os.fstat(fd);assert (t.st_dev,t.st_ino)==(s.st_dev,s.st_ino)
+-  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);lock_rows.append({"path":path,"state":"FREE","device":s.st_dev,"inode":s.st_ino})
++ try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);lock_rows.append({"path":path,"state":"FREE"})
+  finally:fcntl.flock(fd,fcntl.LOCK_UN);os.close(fd)
+-if RESULT_PATH.is_file():assert sha(RESULT_PATH)==ACTUAL["resultSHA256"]
++assert sha(E/"RESULT.json")==ACTUAL["resultSHA256"]
+ s=os.statvfs("/System/Volumes/Data")
+-F={"at":H.now(),"owner":"/root/native_quality","status":"PHYSICALLY_CLOSED","outcome":R["outcome"],"resultSHA256":ACTUAL["resultSHA256"],"resultOrigin":RESULT_ORIGIN,"readOnlyQualificationPassed":R["outcome"]=="READ_ONLY_QUALIFICATION_PASS","physicalClosureConfirmed":True,"providerNaturalTerminal":True,"providerFinishedAt":ACTUAL["providerFinishedAt"],"planSHA256":sha(C/"PLAN.prepared.json"),"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"samples":samples,"locks":lock_rows,"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=deadline,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticSuccessor":True,"budgetReturned":{"RAMBytes":268435456,"futureNEWBytes":16777216},"physicalObserverPID":os.getpid(),"physicalObserverProviderTerminalStillRequired":True}
+-p=C/"PHYSICAL-CLOSURE.json"
++F={"at":H.now(),"owner":"/root/native_quality","status":"PHYSICALLY_CLOSED","outcome":R["outcome"],"resultSHA256":sha(E/"RESULT.json"),"planSHA256":sha(C/"PLAN.inventory.prepared.json"),"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"samples":samples,"locks":lock_rows,"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=deadline,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticSuccessor":True,"budgetReturned":{"RAMBytes":268435456,"futureNEWBytes":16777216},"physicalObserverPID":os.getpid(),"physicalObserverProviderTerminalStillRequired":True}
++p=E/"PHYSICAL-CLOSURE.json"
+ with p.open("x") as f:f.write(json.dumps(F,indent=2)+"\n")
+ os.chown(p,501,20);os.chmod(p,0o644)
+ files={}
+-for n in ("ENTRY.json","ADMISSION.actual.json","PHYSICAL-CLOSURE.json"):
+- p=C/n
++for n in ("RESULT.json","ENTRY.json","ADMISSION.actual.json","PHYSICAL-CLOSURE.json"):
++ p=E/n
+  if p.is_file():files[n]={"bytes":p.stat().st_size,"sha256":sha(p)}
+-print(json.dumps({"files":files,"physicalSHA256":sha(C/"PHYSICAL-CLOSURE.json"),"physicalPath":str(C/"PHYSICAL-CLOSURE.json"),"freeBytes":F["freeBytes"],"metadataOnly":True,"deletionAuthorized":False}))
++print(json.dumps({"files":files,"physicalSHA256":sha(E/"PHYSICAL-CLOSURE.json"),"physicalPath":str(E/"PHYSICAL-CLOSURE.json"),"freeBytes":F["freeBytes"],"metadataOnly":True,"deletionAuthorized":False}))
+--- small_phase_launcher.py
++++ control-originals/LAUNCHER-6c01.py
+@@ -1,4 +1,4 @@
+-"""Original6c01 supervisor; only the argv binding changes for the exact ef97 read worker."""
++"""Root supervisor; launches only the hash-bound source stage or GET-only controller in normal m1 Aqua."""
+ from pathlib import Path
+ import datetime as dt
+ import hashlib
+@@ -23,7 +23,7 @@
+ assert 20<remaining<=120
+ argv=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-H","-u","m1","/usr/bin/env",
+       "PYTHONDONTWRITEBYTECODE=1","DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+-      "/usr/bin/python3",str(controller),str(p.parent/"INPUTS.json"),str(p),str(a),sha(a)]
++      "/usr/bin/python3",str(controller),str(p),str(a)]
+ proc=subprocess.Popen(argv,start_new_session=True)
+ print(json.dumps({"at":dt.datetime.now(dt.timezone.utc).isoformat(),"launcherPID":os.getpid(),
+                   "childPID":proc.pid,"childPGID":proc.pid,"argv":argv}),flush=True)
+--- PLAN.prepared.json
++++ PLAN.initial-31580991.json
+@@ -1,10 +1,6 @@
+ {
+   "activeSeconds": 40,
+-  "closureReserveSeconds": 20,
+   "closureSeconds": 20,
+-  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01",
+-  "controllerFile": "qualify_ef97_readonly.py",
+-  "controllerSHA256": "fb8ef57c39800ac2fc784edb84597f639168da5bd4260113741cf3fd53478410",
+   "currentPins": {
+     "alternateMap": {
+       "SwiftMath": "SwiftMath-843ed1ef",
+@@ -56,8 +52,7 @@
+     "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+     "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+   },
+-  "entryContract": "Complete0392-derived entry +6c01 argv-only supervisor + exact6b57 observer, with7dfa-derived independent closure. Whole60/work40/closure20, fresh actual root grant/census/peers/consumer disposition. Controls and hashed2455542B INPUTS are exclusively staged in the absent owned control namespace. Worker fb8 remains byte-exact. No automatic successor.",
+-  "entrySHA256": "3e2ae1125d9b469aa833a1c1ae24ec28bdbad462ed0cf7c15477daacb13b5cb4",
++  "entryContract": "Reuse the existing normal Aqua501 finite operator and independent physical observer. Rebind exact staged bytes, actual peer tuple and absolute60s deadline before any grant; worker success alone is not FULL. No operator/physical execution is authorized by this packet.",
+   "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01",
+   "finishedLease": {
+     "fullBytesEqualInventory": true,
+@@ -74,25 +69,9 @@
+     "workerResult": null
+   },
+   "helperSHA256": "fb8ef57c39800ac2fc784edb84597f639168da5bd4260113741cf3fd53478410",
+-  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+-  "immutableReceipts": {
+-    "currentSourcePhysical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628"
+-    },
+-    "currentSourceResult": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
+-      "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+-    }
+-  },
+   "inputsBytes": 2455542,
+   "inputsPathGCP": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/mac1-owned-cache-retirement-1102-preparation/INPUTS.json",
+   "inputsSHA256": "5e4d620e117eb67f4123486fc3a78459a9a5ef44cc8f515a6ff393bbd3d7998f",
+-  "launcherSHA256": "5d0c0e480c1645118b7a44b13e30d71984aeddd46976d8aa07c5aebe2ccb1d41",
+-  "lockPaths": [
+-    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+-    "/Users/m1/.local/state/mac-storage/locks/9aa15dc172618ae274839644.workspace.lock"
+-  ],
+   "locks": [
+     {
+       "device": 16777232,
+@@ -109,19 +88,11 @@
+       "uid": 501
+     }
+   ],
+-  "newDiskForecastBytes": 16777216,
+-  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+-  "operatingMarginBytes": 4294967296,
+-  "operatingRAMBytes": 2684354560,
+   "osDiskReserveBytes": 4294967296,
+   "osRAMReserveBytes": 2684354560,
+   "ownNewDiskBytes": 16777216,
+-  "ownRAMForecastBytes": 268435456,
+   "ownRSSBytes": 268435456,
+   "owner": "/root/native_quality",
+-  "phase": "read-only-ef97-retention-completion",
+-  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json",
+-  "physicalSHA256": "27bf1f3a47d95c11cebe5bac92b291032d4e083eeb7e543f97abe7be051c287f",
+   "priorAudit": {
+     "physicalSHA256": "7ab0e518d94f97a197ed9a8fe6653605efa2ef87d0d25a738c796f372daf22d9",
+     "resultSHA256": "b4e8078237a4a72b23f4a058ce5c11e04a97e1faa2fb5e7c45917fb56541e99d",
+@@ -137,10 +108,7 @@
+     "noAutomaticSuccessor": true,
+     "originalContract": "Exact disposable .o and five generated cache roots only; both complete Products trees, all3894 nonobjects, source/pins/raw evidence remain local. The original reproducible-cache retirement plan does not assert encrypted backup of these selected leaves."
+   },
+-  "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03",
+-  "rootAllocationConfirmed": false,
+   "schema": "NotebookEf97ReadOnlyCompletionPlan.v1",
+-  "scratch": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040",
+   "selection": {
+     "cacheRootCount": 5,
+     "cacheRoots": [
+@@ -162,13 +130,9 @@
+     "selectedRegularFiles": 9816,
+     "wholeIntermediatesAuthorized": false
+   },
+-  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+   "sourcePreparationHEAD": "ed5bf17d7f88b08a9b182c5e3f2a424b9ac0226c",
+-  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+-  "wallSeconds": 60,
+   "wholeSeconds": 60,
+-  "workSeconds": 40,
+   "workerArgv": [
+     "/usr/bin/python3",
+     "-B",

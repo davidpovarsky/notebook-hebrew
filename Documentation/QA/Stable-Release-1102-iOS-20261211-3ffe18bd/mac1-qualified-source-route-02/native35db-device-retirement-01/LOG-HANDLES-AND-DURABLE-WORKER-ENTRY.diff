@@ -1,0 +1,55 @@
+--- before/retire_exact_completed_device.py
++++ after/retire_exact_completed_device.py
+@@ -133,6 +133,10 @@
+   try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+   except BaseException:os.close(fd);raise
+   locks.append(fd)
++def no_handles_path(path,label):
++ r=run(label,["/usr/sbin/lsof","-n","-P","-F","pn","+D",str(path)],15)
++ assert r["exitCode"]==1 and not r["stdout"].strip() and not r["stderr"].strip(),"Exact path handles or unavailable observation"
++ return {"path":str(path),"exitCode":1,"noHolders":True}
+ def no_current_use(devicePath,label):
+  text=successful(label+"-process-census",["/bin/ps","-axo","pid=,ppid=,pgid=,rss=,comm=,args="],5)
+  own={os.getpgrp(),I["entryOuterPGID"]};matches=[];heavy=[]
+@@ -146,8 +150,7 @@
+   if name in ("xcodebuild","xctest","swift-frontend","swift-build","swift-package","clang","clang++","ld","XCBBuildService","Simulator"):heavy.append({"pid":int(pid),"pgid":int(pgid),"name":name})
+  assert not matches,"Exact device consumer is active"
+  assert all(x["pid"] in A["joinedProducerPIDs"] for x in heavy),"Unjoined current producer"
+- r=run(label+"-device-handles",["/usr/sbin/lsof","-n","-P","-F","pn","+D",str(devicePath)],15)
+- assert r["exitCode"]==1 and not r["stdout"].strip() and not r["stderr"].strip(),"Device handles or unavailable observation"
++ no_handles_path(devicePath,label+"-device-handles")
+  return {"deviceConsumers":[],"exactDeviceHandles":[],"joinedProducers":heavy}
+ def identity(observed,physical):
+  assert len(observed)==1
+@@ -200,7 +203,10 @@
+  assert A["authorizedByRoot"] is True and A["authorizeRetirement"] is True and A["authorizeExactCompletedDevice"] is True
+  assert A["rootConfirmsNoLaterDeviceConsumer"] is True and A["currentConsumerEvidence"]
+  assert A["rootConfirmsNoCurrent0721Writer"] is True and A["currentPeerEvidence"]
++ assert str(devicePath)=="/Users/m1/Library/Developer/CoreSimulator/Devices/"+UDID
++ assert P["deviceLogPath"]=="/Users/m1/Library/Logs/CoreSimulator/"+UDID
+  assert not os.path.lexists(E);ordinary(E.parent);E.mkdir(mode=0o700)
++ write("WORKER-ENTRY.json",{"at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"udid":UDID,"noCommandsDispatchedYet":True})
+  assert successful("bootstrap",["/bin/launchctl","managername"],5).strip()=="Aqua"
+  acquire_locks()
+  physical=json.loads((old/"PHYSICAL-CLOSURE.json").read_bytes())
+@@ -227,7 +233,9 @@
+  for x in device_manifest:unique[(x["device"],x["inode"])]=x
+  allocation={"entries":len(device_manifest),"regularFiles":sum(x["type"]=="file" for x in device_manifest),"directories":sum(x["type"]=="directory" for x in device_manifest),"symlinks":sum(x["type"]=="symlink" for x in device_manifest),"logicalRegularBytes":sum(x["bytes"] for x in device_manifest if x["type"]=="file"),"allocatedUniqueInodeBytes":sum(x["allocatedBytes"] for x in unique.values()),"notExclusiveReclaimPrediction":True,"manifestSHA256":manifest_sha}
+  logroot=pathlib.Path(P["deviceLogPath"]);logcopy=E/"retained-device-logs";logs=None
++ assert os.path.lexists(logroot),"Previously observed exact device log root is absent; no deletion"
+  if os.path.lexists(logroot):
++  no_handles_path(logroot,"before-log-handles")
+   logs=snapshot(logroot);assert sum(x["allocatedBytes"] for x in logs)<=P["deviceLogCopyMaximumBytes"]
+   assert sum(x["bytes"] for x in logs if x["type"]=="file")<=P["deviceLogCopyMaximumBytes"]
+   assert not os.path.lexists(logcopy)
+@@ -237,7 +245,9 @@
+   write("DEVICE-LOG-RETENTION.json",{"source":str(logroot),"retainedCopy":str(logcopy),"entries":logs,"copyBytesModesMtimeExact":True,"payloadMirroredToGCP":False})
+  last=identity(inventory("pre-delete-devices"),physical);no_current_use(devicePath,"pre-delete")
+  assert file(plist)==plist_before
+- if logs is not None:assert snapshot(logroot)==logs
++ if logs is not None:
++  no_handles_path(logroot,"pre-delete-log-handles")
++  assert snapshot(logroot)==logs
+  assert retained()==before_state,"Protected source/Products/raw changed before deletion"
+  current=resources("pre-delete")
+  assert current["pressure"] in (1,2) and current["availableDiskBytes"]>=needDisk and current["estimatedAvailableRAMBytes"]>=needRAM

@@ -1,0 +1,58 @@
+{
+  "schema": "NotebookUnsignedArchivePackSupervisor.v1",
+  "status": "SOURCE_PREPARED_ACTUAL_ARCHIVE_UNBOUND_NOT_ADMITTED",
+  "owner": "/root/apple_notes_sync",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "controlRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-unsigned-archive-transfer-01",
+  "packetRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-packet-01",
+  "archivePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/archives/57f8ff693807/NotebookUnsigned.xcarchive",
+  "controllerFile": "PACK-SUPERVISOR.py",
+  "controllerSHA256": "5bde23f89146f0a107d9d3d559520dd1cd07b9c5e011e39c9e6716fb9ccca355",
+  "workerSHA256": "3942d9744607e39d954d47f8878235a96549e6ae403f59c6a8add758b8791949",
+  "workerPlanSHA256": "a81e3a600c56d6a3c883ce3d5747ba027fa4cd18f2b6fd5d9227367664e69d5d",
+  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+  "launcherSHA256": "f1988a728fea5b64f5c65d78c82b16cb00eacd96b9047dc693f8ab423f3d8080",
+  "archiveJobKey": "b6d05440205f2e8c330f237e",
+  "archiveLocks": [
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/archive.operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock"
+  ],
+  "archiveLocksCurrentlyObserved": false,
+  "finishedArchiveLease": {
+    "path": "/Users/m1/.local/state/mac-storage/leases/b6d05440205f2e8c330f237e.json",
+    "sha256": null,
+    "actualReceipt": null
+  },
+  "wholeSeconds": 180,
+  "workSeconds": 150,
+  "normalClosureReserveSeconds": 30,
+  "ownNewDiskBytes": 134217728,
+  "ownRAMBytes": 268435456,
+  "operatingDiskMarginBytes": 6442450944,
+  "operatingRAMMarginBytes": 2684354560,
+  "GCPMetadataBytes": 2097152,
+  "GCPMinimumFreeReserveBytes": 100663296,
+  "hosts": {
+    "pack": {
+      "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "sshAlias": "scaleway-mac-2",
+      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03"
+    }
+  },
+  "transportFiles": {
+    "PACK-SUPERVISOR.py": "5bde23f89146f0a107d9d3d559520dd1cd07b9c5e011e39c9e6716fb9ccca355",
+    "PACK-ROOT-ENTRY.template.py": "414a68461612a89986f962b2a6ea5f80486310b6790cc0bfb59773d0dd753b95",
+    "PACK-PHYSICAL.template.py": "b331f9f89cfbe44192afb7182915ef4717d77ec716ae5627fc54f753845a3b04",
+    "RUN-PACK.prepared.py": "264a26cb45bc9fa12c99e1692208156e1e04c939c23ba1391f4b5aa2a592b8f7",
+    "PACK-LAUNCHER.py": "f1988a728fea5b64f5c65d78c82b16cb00eacd96b9047dc693f8ab423f3d8080",
+    "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+    "PACK-UNSIGNED-ARCHIVE.py": "3942d9744607e39d954d47f8878235a96549e6ae403f59c6a8add758b8791949",
+    "PACK-PLAN.json": "a81e3a600c56d6a3c883ce3d5747ba027fa4cd18f2b6fd5d9227367664e69d5d"
+  },
+  "automaticTransfer": false,
+  "actualEntry": null,
+  "actualPack": null,
+  "actualPhysical": null
+}

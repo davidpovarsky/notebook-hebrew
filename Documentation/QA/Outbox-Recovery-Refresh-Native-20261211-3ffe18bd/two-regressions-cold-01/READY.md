@@ -1,0 +1,14 @@
+# Original NotebookKit two-regression cold route
+
+Product c846 / Draft PR11 remains isolated. Actual source completion689e6335 and FULLbfb8bc09 qualify the exact710-file snapshot; MANAGED-PLANd419 supplies derived65b99, packagee4c, workspace42c749. The original failed6f42 source-plan result and FULL7f6c remain untouched. The real component dependency-file invocation yields e4c; the earlier5d819 no-explicit-dependency observation is not substituted.
+
+The producer reuses original416bb716's SwiftPM resolve/test commands, source verification, native log parsing and owned process loop. It binds only these two existing-class methods: testCompletedIncomingKeepsClaimUnknownOnBusyThenShowsRecoveryAfterExplicitRetry and testOutboxRefreshRejectsStaleDestinationRevisionAndCancelledCompletions. Expected result is exactly2PASS/0FAIL/0SKIP. Original resolve120s/test650s/operation800s/jobs2 are retained. Existing bcbb supervisor is rebound only to860s whole with60s external closure, normalUID501/Aqua and hash-bound input. No app or GUI run occurs.
+
+This is a distinct cold scratch, required absent at entry.2GiB NEW and1.5GiB attributed RSS are explicit conservative forecasts, not measured warm consumption or kernel hard limits. Original native01 forecast1GiB, but its retained archive does not prove scratch initially absent or measure exclusive cold growth. The later same-toolchain/four-pin completed NotebookKit cache was1,189,720,064B (historical3688); it is not reused or mutated. Current OS4GiB disk/2.5GiB RAM, ordinary and authentic peer scopes are joined at entry. Existing two-second observation retains the original emergency floor and additionally stops only owned work for current OS/peer disk floor, owned RSS or observed growth above forecast. Allocation is observed, not physically hard-capped.
+
+The existing same-source manifest verifies before resolution, after resolution and after tests. The real four-pin workspace/clean checkout revisions are captured before/after tests. Original operation lock plus real managed workspace/package locks are held. No Package.resolved change, dependency upgrade, synthetic Git history, live Notes/claim/defaults/Shortcut interaction or automatic successor is allowed. Tests create only their existing isolated temporary fixtures.
+
+ENTRY and PHYSICAL templates retain the already accepted fresh host/capacity/ownership/source/absence admission and two-observation external closure pattern. Source-stage and native actual receipts are distinct. Native controls may be dispatched only after a fresh root grant; the prepared plan is not an allocation. All native tests remain NOT_RUN.
+
+
+Actual execution is now recorded separately in ACTUAL-TWO-REGRESSIONS.md and actual/native:2PASS/0FAIL/0SKIP with full physical return. The prepared plan/proof above remain their original pre-entry records.

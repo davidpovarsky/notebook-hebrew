@@ -1,0 +1,111 @@
+{
+  "atUTC": "2026-12-11T16:09:40.443329+00:00",
+  "status": "READY_FOR_ROOT_SOURCE_REVIEW_AND_SEPARATE_FRESH_ADMISSIONS",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "plans": {
+    "source-stage": {
+      "path": "PLAN.source-stage.prepared.json",
+      "sha256": "daaa79832694cd45de2bd9f92bcd44870a624153e28f47d5e2f388133ed1c313",
+      "controller": "source_stage_1102.py",
+      "controllerSHA256": "bb4c96644051c3ba0d6f9e3e4921291ff2909018ee5ee56014d4175d1b9453a6",
+      "launcherSHA256": "6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4",
+      "wallSeconds": 120,
+      "closureReserveSeconds": 20
+    },
+    "asc-get": {
+      "path": "PLAN.asc-get.prepared.json",
+      "sha256": "6db2afe78f8ca02de42cda6ddcbcecb33e49b5851443250cbeb4bbe2e9a5f42f",
+      "controller": "asc_get_1102.py",
+      "controllerSHA256": "3f02523c993cad1cef2da06a89666f07cc1e798d3aaddfdc7ec63f425b5e1804",
+      "launcherSHA256": "6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4",
+      "wallSeconds": 120,
+      "closureReserveSeconds": 20
+    },
+    "mac-qa": {
+      "path": "PLAN.mac-qa.prepared.json",
+      "sha256": "6f01e846fb5392c0a7343276695661018fb9d1a213e14b6ffa28d4e1a57e93f8",
+      "controller": "mac_qa_build_1102.py",
+      "controllerSHA256": "959c26485473f47b7419112533d383ad5a0d11b1994d0dc8ff45aceda47a8b86",
+      "launcherSHA256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
+      "wallSeconds": 1560,
+      "closureReserveSeconds": 60
+    }
+  },
+  "syntaxOnly": [
+    {
+      "path": "asc_get_1102.py",
+      "sha256": "3f02523c993cad1cef2da06a89666f07cc1e798d3aaddfdc7ec63f425b5e1804",
+      "parsed": true,
+      "executed": false
+    },
+    {
+      "path": "finite_observer.py",
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+      "parsed": true,
+      "executed": false
+    },
+    {
+      "path": "mac_qa_build_1102.py",
+      "sha256": "959c26485473f47b7419112533d383ad5a0d11b1994d0dc8ff45aceda47a8b86",
+      "parsed": true,
+      "executed": false
+    },
+    {
+      "path": "mac_qa_launcher.py",
+      "sha256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
+      "parsed": true,
+      "executed": false
+    },
+    {
+      "path": "small_phase_launcher.py",
+      "sha256": "6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4",
+      "parsed": true,
+      "executed": false
+    },
+    {
+      "path": "source_stage_1102.py",
+      "sha256": "bb4c96644051c3ba0d6f9e3e4921291ff2909018ee5ee56014d4175d1b9453a6",
+      "parsed": true,
+      "executed": false
+    }
+  ],
+  "sourceOriginals": {
+    "macProducer": "c3d2cafae60494f9e66c41dae44ef50271b2c236c2ccf4ffd956973e5abcfa1d",
+    "finiteOuter": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04",
+    "observer": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+  },
+  "nativeCalls": 0,
+  "testsExecuted": 0,
+  "builds": 0,
+  "appLaunches": 0,
+  "ASCInvocations": 0,
+  "activeMacReservations": 0,
+  "buildNumber1102Availability": "NOT_CHECKED",
+  "unresolvedBeforeBuild": [
+    "Actual independent source and five-pin clone result+external physical closure",
+    "Original GET-only1102 builds/uploads empty result+external physical closure",
+    "Actual mac-storage plan keys, copy receipt, five-pin objects and writer ownership",
+    "Fresh root peer/capacity allocation; all example admissions false"
+  ],
+  "preserved": [
+    "Root product/worktree and source57f8",
+    "Old f0/6f manifests and all original products",
+    "Existing Notes config/ledger/eight managed files",
+    "Existing97-byte S07 note3aad06cc",
+    "Shipping172/Resume4/livecatalog"
+  ],
+  "peerReviewCorrections": {
+    "reviewer": "/root/asana_quality_storage",
+    "sourceOnly": true,
+    "changes": [
+      "Pre-spawn active-budget checks",
+      "Exact pin HEAD plus clean tracked/untracked donor/copy and pre/post-build cache",
+      "Explicit original empty build-evidence directory preparation"
+    ],
+    "testsRun": 0,
+    "MacCalls": 0,
+    "firstHubRequest": "hreq_1a8c692d9a9a4c9d",
+    "firstWriteReconciled": "All baseline hashes unchanged and original named write process absent before this guarded correction."
+  }
+}

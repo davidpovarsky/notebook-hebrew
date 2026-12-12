@@ -1,0 +1,65 @@
+{
+  "atUTC": "2026-12-11T22:21:55.320571+00:00",
+  "phase": "qa-managed-notes-ui-1102-warm-01",
+  "appPID": 35460,
+  "completedOriginalNormalUIObservations": true,
+  "observations": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/UI-OBSERVATION-01.json",
+      "sha256": "c1682a8c4f91829fcce4ba3e94f0c0a6d9eddc3d43f8b2631e776ff07adc220e"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/UI-OBSERVATION-02.json",
+      "sha256": "47a1554e1ca4e43fd66eb188c765a9ad6d891b3e50bdb307216317750befb466"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/UI-OBSERVATION-03.json",
+      "sha256": "4c4981793eb44d46f9f3157890dd1c0126a576781b942cef5882b0e019afd85f"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/UI-OBSERVATION-04.json",
+      "sha256": "f9cca030390157bad2b3f3a57ae3736bdae0547f6b52ed46c977b18605d12704"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/UI-OBSERVATION-05.json",
+      "sha256": "79bd34a9b7ee868bd21b8a32ee6c554343cebfd6c38dfb9d5c0a0939b88b1354"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/UI-INPUT-01-RESULT.json",
+      "sha256": "1f0989a9f9619663eab7f0d8a3d3ef4e8ec96289474008112f62e778016c24b8"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/UI-INPUT-02-RESULT.json",
+      "sha256": "1c42d89e28060e8f515ca4c6485f135044cb5766e1126e9c22c925e4edc80b3d"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/UI-INPUT-03-RESULT.json",
+      "sha256": "a18ea6ae37bcf9fc83949dd6c636bef27039ac5497f83341a22408a0025cb593"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/UI-INPUT-04-RESULT.json",
+      "sha256": "6b5c2bbbe3077789998849487412c01ef2d0a69dc5a816d9b93a44d2eb8dcd03"
+    }
+  ],
+  "observed": [
+    "Automatic Apple Notes destination and synthetic3-note folder before any Settings/ShowImported input",
+    "One original folder expansion and existingPDF,English,Hebrew note selections only",
+    "PDF screenshot shows four distinct readable fixture.pdf chips without overlap",
+    "English screenshot shows2x2 table with multiline firstcell and bold/italic/underline/blue link",
+    "Hebrew note opens with right-aligned mixedHebrew/English text; two tinyfixture placements remain tiny and fontweight differences are not claimedfixed"
+  ],
+  "noSettingsOrShowImported": true,
+  "noContentEdit": true,
+  "noShortcutOrAppIntent": true,
+  "noOutboxMutation": true,
+  "requiresLockedPreservationAndPhysicalClosure": true,
+  "notRun": [
+    "cold",
+    "PDFattachmentOpen",
+    "postACKLiveRefresh",
+    "unsavedDraftPreservation",
+    "physicalIPad"
+  ]
+}

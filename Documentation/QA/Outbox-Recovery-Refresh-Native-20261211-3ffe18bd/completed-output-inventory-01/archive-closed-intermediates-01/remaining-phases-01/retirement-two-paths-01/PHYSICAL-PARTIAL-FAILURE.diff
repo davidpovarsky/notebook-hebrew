@@ -1,0 +1,49 @@
+--- PHYSICAL.before-partial-1c2cba3b.py
++++ PHYSICAL.py
+@@ -89,14 +89,35 @@
+  allowed=[str(TARGET),str(FRESH)]
+  assert tad['authorizedRetirementPaths']==allowed
+  completed=result.get('completedRetirementPaths',[])
+- assert completed==[x for x in allowed if x in completed]
++ attempted=[allowed[i] for i,phase in enumerate(phases) if phase in actual_phases]
++ assert attempted==allowed[:len(attempted)]
++ assert completed==[x for x in allowed if x in completed] and all(x in attempted for x in completed)
++ rootStates=[]
+  for q in (TARGET,FRESH):
+-  if str(q) in completed:assert not q.exists() and not q.is_symlink()
++  exists=q.exists() or q.is_symlink()
++  state={'path':str(q),'attempted':str(q) in attempted,'recordedCompleted':str(q) in completed,'existsAfter':exists}
++  if str(q) in completed:
++   assert not exists
++   state['metadataStatus']='ABSENT_AFTER_COMPLETED_OWNED_REMOVAL'
++  elif str(q) in attempted:
++   # A recorded owned rm can fail after deleting only part of its exact subtree.
++   # Its closed PID/group and the protected outside trees are checked independently.
++   assert result['status']=='FAILED_NO_AUTOMATIC_RETRY' and not retired
++   state['metadataStatus']='PARTIAL_OR_UNVERIFIED_AFTER_FAILED_RECORDED_REMOVAL' if exists else 'ABSENT_AFTER_FAILED_RECORDED_REMOVAL'
++   if exists:
++    st=q.lstat()
++    state['rootLstat']={'device':st.st_dev,'inode':st.st_ino,'uid':st.st_uid,'gid':st.st_gid,'mode':stat.S_IMODE(st.st_mode),'flags':st.st_flags,'mtimeNS':st.st_mtime_ns,'isDirectory':stat.S_ISDIR(st.st_mode),'isSymlink':stat.S_ISLNK(st.st_mode)}
++    original=next(x for x in tad['retirementRoots'] if x['path']==str(q))
++    state['rootIdentityMatchesAdmission']=(st.st_dev,st.st_ino,st.st_uid,st.st_gid)==(original['device'],original['inode'],original['uid'],original['gid'])
++   state['fullOriginalMetadataVerified']=False
+   else:
+    assert q.is_dir() and not q.is_symlink()
+    assert sha(EV/'metadata-contract-reader.py')==P['collectorSHA256']
+    spec=importlib.util.spec_from_file_location('retirement_remaining_metadata',EV/'metadata-contract-reader.py');c=importlib.util.module_from_spec(spec);spec.loader.exec_module(c)
+    assert c.collect(q)['entries']==json.loads((EV/'SOURCE-METADATA.json').read_text())['entries']
++   state['metadataStatus']='NEVER_ATTEMPTED_STRICT_ORIGINAL_METADATA_VERIFIED'
++   state['fullOriginalMetadataVerified']=True
++  rootStates.append(state)
+  if retired:
+   assert completed==allowed and result['retiredPaths']==allowed
+   assert result['allProductsRemainLocal'] and not result['sourceFilesDeleted'] and not result['rawEvidenceDeleted'] and not result['localZIPsDeleted']
+@@ -111,7 +132,7 @@
+   assert sha(q)==row['sha256']
+  assert FRESH.parent.is_dir() and not FRESH.parent.is_symlink()
+ 
+- full={'outcome':'FULL_RETURN_ARCHIVED_C846_INTERMEDIATES_RETIREMENT','at':utc(),'phasePID':identity['pid'],'knownPIDs':sorted(pids),'recordedPrivatePGs':sorted(groups),'samples':samples,'allNormalLocksAvailable':True,'normalLocksReleased':True,'originalInputsUnchanged':True,'preservedContract':{'sourceFiles':710,'retainedDerivedEntries':len(baseline['files']),'pins':4,'leaseEvidenceUnchanged':True,'allProductsLocal':True},'resultSHA256':EXPECTED_RESULT_SHA,'actualResultStatus':result['status'],'returnedRAMGiB':.25,'returnedFutureNEWGiB':.0625,'nextPhaseAllocation':0,'sourceAndProductsDeleted':False,'filesystemRestoreVerified':True,'retirementCompleted':retired,'completedRetirementPaths':completed,'bothLocalZIPsRetained':True,'nativeCompilerGUIOrDevice':False,'freeBytes':os.statvfs('/System/Volumes/Data').f_bavail*os.statvfs('/System/Volumes/Data').f_frsize}
++ full={'outcome':'FULL_RETURN_ARCHIVED_C846_INTERMEDIATES_RETIREMENT','at':utc(),'phasePID':identity['pid'],'knownPIDs':sorted(pids),'recordedPrivatePGs':sorted(groups),'samples':samples,'allNormalLocksAvailable':True,'normalLocksReleased':True,'originalInputsUnchanged':True,'preservedContract':{'sourceFiles':710,'retainedDerivedEntries':len(baseline['files']),'pins':4,'leaseEvidenceUnchanged':True,'allProductsLocal':True},'resultSHA256':EXPECTED_RESULT_SHA,'actualResultStatus':result['status'],'returnedRAMGiB':.25,'returnedFutureNEWGiB':.0625,'nextPhaseAllocation':0,'sourceAndProductsDeleted':False,'filesystemRestoreVerified':True,'retirementCompleted':retired,'completedRetirementPaths':completed,'attemptedRetirementPaths':attempted,'retirementRootStates':rootStates,'bothLocalZIPsRetained':True,'nativeCompilerGUIOrDevice':False,'freeBytes':os.statvfs('/System/Volumes/Data').f_bavail*os.statvfs('/System/Volumes/Data').f_frsize}
+ finally:
+  for f in reversed(locks):fcntl.flock(f,fcntl.LOCK_UN);f.close()
+ assert time.time()<wholeDeadline,'Physical return did not meet the original whole deadline'

@@ -1,0 +1,258 @@
+--- originals/qualify_ef97_readonly.py
++++ diagnose_ef97_candidate.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Explicit new read-only ef97 completion; never imports a mutation helper."""
++"""Candidate-only diagnostic derived from fb8; original assertions unchanged, no eligibility credit."""
+ import datetime as dt
+ import fcntl
+ import hashlib
+@@ -39,7 +39,7 @@
+ children = []
+ evidence = None
+ evidence_owned = False
+-result = {"schema": "NotebookEf97ReadOnlyCompletion.v1", "producer": "explicit new read-only derivative",
++result = {"schema": "NotebookEf97CandidateDiagnostic.v1", "producer": "candidate-only read diagnostic from fb8",
+           "controllerPID": os.getpid(), "controllerPGID": os.getpgrp(),
+           "outcome": "INCOMPLETE", "eligibility": "NOT_QUALIFIED",
+           "deletionAuthorized": False, "archiveAuthorized": False,
+@@ -360,7 +360,7 @@
+     assert r["freeDiskBytes"] >= A["osDiskReserveBytes"] + A["peerNewDiskBytes"] + OWN_NEW
+     result["producerCensusBefore"] = producer_census()
+     evidence = Path(P["evidenceRoot"])
+-    assert evidence == Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01")
++    assert evidence == Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-candidate-diagnostic-01")
+     assert not os.path.lexists(evidence)
+     parent = metadata(evidence.parent)
+     assert parent["type"] == "directory" and (parent["uid"], parent["gid"]) == (501, 20)
+@@ -395,40 +395,42 @@
+     assert full["outcome"] == "FULL_PHYSICAL_RETURN"
+     result["currentSourcePredecessor"] = P["currentSource"]
+     result["openHandlesBefore"] = no_handles()
++    result["candidateSnapshotReached"] = True
+     dirs, files = candidate_snapshot(inv)
+-    selected_inodes = {(f["device"], f["inode"]) for f in files}
+-    protected_before = metadata_check(inv)
+-    assert len(protected_before) == 3894
+-    result["productsBefore"] = [product_check(ROOT / "Build/Products", products),
+-                                product_check(PRESERVED_PRODUCTS, products)]
+-    result["sourceBefore"] = source_and_modes(source_manifest, selected_inodes)
+-    pins_before = pin_check()
+-    result["pinsBefore"] = pins_before
+-    result["protectedBefore"] = write_json("PRESERVATION-BEFORE.json", protected_before)
+-    # Read-only completion: no mutation function is included or invoked.
+-    dirs_after, files_after = candidate_snapshot(inv)
+-    assert dirs_after == dirs and files_after == files, "Recorded candidate changed during qualification"
+-    protected_after = metadata_check(inv)
+-    assert protected_after == protected_before, "Protected non-object files changed"
+-    result["productsAfter"] = [product_check(ROOT / "Build/Products", products),
+-                               product_check(PRESERVED_PRODUCTS, products)]
+-    assert result["productsAfter"] == result["productsBefore"]
+-    result["sourceAfter"] = source_and_modes(source_manifest, selected_inodes)
+-    assert result["sourceAfter"] == result["sourceBefore"]
+-    result["pinsAfter"] = pin_check()
+-    assert result["pinsAfter"] == pins_before
+-    assert LEASE.read_bytes() == lease_bytes
+-    result["producerCensusAfter"] = producer_census()
+-    result["openHandlesAfter"] = no_handles()
+     require_time()
+-    result.update(outcome="READ_ONLY_QUALIFICATION_PASS", eligibility="EXACT_HISTORICAL_SCOPE_QUALIFIED_AT_OBSERVATION",
+-                  protectedNonObjectFiles=3894, productsEntriesPerCopy=260,
+-                  selectedFiles=len(files), selectedObjects=1872, selectedCacheRoots=5,
+-                  allocatedBytesNotReclaim=sum(f["allocatedBytes"] for f in files),
+-                  selectedMetadataSHA256=sha_bytes(json.dumps(files, sort_keys=True, separators=(",", ":")).encode()),
+-                  protectedRetentionVerified=True, finishedLeaseUnchanged=True)
++    result.update(outcome="CANDIDATE_SNAPSHOT_MATCHED", eligibility="NOT_QUALIFIED",
++                  candidateSnapshotMatched=True, observedCandidateDirectories=len(dirs),
++                  observedCandidateFiles=len(files), observedAllocatedBytes=sum(f["allocatedBytes"] for f in files),
++                  protectedRetentionVerified=False, fullQualificationPerformed=False)
+ except BaseException as ex:
+     result["error"] = {"type": type(ex).__name__, "message": str(ex)}
++    frames = []
++    tb = ex.__traceback__
++    own_lines = Path(__file__).read_text().splitlines()
++    scalar_keys = ("p", "dr", "n", "count", "logical", "allocated", "newest")
++    metadata_keys = ("path", "type", "device", "inode", "uid", "gid", "mode", "nlink", "logicalBytes", "allocatedBytes", "mtimeNS", "files", "allocatedFileBytes", "newestMtimeNS")
++    while tb is not None:
++        frame = tb.tb_frame
++        if frame.f_code.co_filename == __file__:
++            scope = frame.f_locals
++            context = {}
++            for key in scalar_keys:
++                value = scope.get(key)
++                if isinstance(value, Path): value = str(value)
++                if isinstance(value, (str, int, float, bool)): context[key] = value
++            for key in ("a", "c", "d", "m", "o", "expected"):
++                value = scope.get(key)
++                if isinstance(value, dict):
++                    context[key] = {k: value[k] for k in metadata_keys if k in value and isinstance(value[k], (str, int, float, bool))}
++            if frame.f_code.co_name == "candidate_snapshot":
++                if isinstance(scope.get("files"), list): context["visitedFileCount"] = len(scope["files"])
++                if isinstance(scope.get("dirs"), list): context["visitedDirectoryCount"] = len(scope["dirs"])
++            frames.append({"function": frame.f_code.co_name, "line": tb.tb_lineno,
++                           "sourceLine": own_lines[tb.tb_lineno - 1], "context": context})
++        tb = tb.tb_next
++    assert len(json.dumps(frames).encode()) < 65536
++    result["failureFrames"] = frames
++    result["fullQualificationPerformed"] = False
+ finally:
+     for fd in reversed(locks):
+         fcntl.flock(fd, fcntl.LOCK_UN)
+@@ -442,4 +444,4 @@
+         with p.open("xb") as f:
+             f.write(b); f.flush(); os.fsync(f.fileno())
+     print(json.dumps(result, ensure_ascii=False, sort_keys=True), flush=True)
+-sys.exit(0 if result["outcome"] == "READ_ONLY_QUALIFICATION_PASS" else 1)
++sys.exit(0 if result["outcome"] == "CANDIDATE_SNAPSHOT_MATCHED" else 1)
+--- originals/ENTRY-ENVELOPE.prepared.py
++++ ENTRY-ENVELOPE.prepared.py
+@@ -19,7 +19,7 @@
+  assert sha(b)==BOUND["files"][n]["sha256"] and len(b)==BOUND["files"][n]["bytes"]
+ P=json.loads(FILES["PLAN.prepared.json"])
+ assert sha(FILES["PLAN.prepared.json"])==AUTH["planSHA256"]
+-assert set(FILES)=={"PLAN.prepared.json","qualify_ef97_readonly.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
++assert set(FILES)=={"PLAN.prepared.json","diagnose_ef97_candidate.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
+ assert P["controllerSHA256"]==P["helperSHA256"]==sha(FILES[P["controllerFile"]])
+ assert sha(FILES["INPUTS.json"])==P["inputsSHA256"] and len(FILES["INPUTS.json"])==P["inputsBytes"]
+ assert sum(map(len,FILES.values()))==BOUND["totalBytes"]<P["newDiskForecastBytes"]
+@@ -27,7 +27,7 @@
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==60 and P["closureReserveSeconds"]==20
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-ef97-readonly-completion-01"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-ef97-candidate-diagnostic-01"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+ assert not os.path.lexists(BASE),"ef97 read-control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+@@ -102,5 +102,5 @@
+  p=BASE/n
+  with p.open("x") as f:f.write(json.dumps(value,indent=2)+"\n")
+  os.chown(p,501,20);os.chmod(p,0o644)
+-print(json.dumps({"state":"ENTERED_EF97_READ_ONLY_COMPLETION","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
++print(json.dumps({"state":"ENTERED_EF97_CANDIDATE_DIAGNOSTIC","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
+ os.execv("/usr/bin/python3",["/usr/bin/python3",str(BASE/"small_phase_launcher.py"),str(BASE/"PLAN.prepared.json"),str(BASE/"ADMISSION.actual.json")])
+--- originals/PHYSICAL.prepared.py
++++ PHYSICAL.prepared.py
+@@ -4,7 +4,7 @@
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+ ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-ef97-readonly-completion-01";E=ROOT/"evidence/ef97-readonly-completion-01"
++C=ROOT/"control-ef97-candidate-diagnostic-01";E=ROOT/"evidence/ef97-candidate-diagnostic-01"
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert ACTUAL["providerNaturalTerminal"] is True and ACTUAL["providerFinishedAt"]
+ RESULT_PATH=E/"RESULT.json"
+--- originals/PLAN.prepared.json
++++ PLAN.prepared.json
+@@ -2,9 +2,9 @@
+   "activeSeconds": 40,
+   "closureReserveSeconds": 20,
+   "closureSeconds": 20,
+-  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01",
+-  "controllerFile": "qualify_ef97_readonly.py",
+-  "controllerSHA256": "fb8ef57c39800ac2fc784edb84597f639168da5bd4260113741cf3fd53478410",
++  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-candidate-diagnostic-01",
++  "controllerFile": "diagnose_ef97_candidate.py",
++  "controllerSHA256": "0d5e0a4a19d7cdb8ce8a99a6e60b312292684fc3540e06df94cfbe0e0e9baf05",
+   "currentPins": {
+     "alternateMap": {
+       "SwiftMath": "SwiftMath-843ed1ef",
+@@ -56,9 +56,11 @@
+     "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+     "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+   },
+-  "entryContract": "Complete0392-derived entry +6c01 argv-only supervisor + exact6b57 observer, with7dfa-derived independent closure. Whole60/work40/closure20, fresh actual root grant/census/peers/consumer disposition. Controls and hashed2455542B INPUTS are exclusively staged in the absent owned control namespace. Worker fb8 remains byte-exact. No automatic successor.",
+-  "entrySHA256": "3e2ae1125d9b469aa833a1c1ae24ec28bdbad462ed0cf7c15477daacb13b5cb4",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01",
++  "diagnosticOnly": true,
++  "eligibilityCanBeGranted": false,
++  "entryContract": "Existing3e2 entry and27bf physical with new owned diagnostic namespaces/controller filename; original5d0 launcher and6b57 observer unchanged.60/40/20,.25GiB16MiB. Same preconditions then original candidate_snapshot only; bounded first-failure frame/locals. No protected retention qualification, no eligibility or retirement credit.",
++  "entrySHA256": "1c0ad32aaf443d82b1dcdeaa8e3cc1a4590f470bc0e715e79c2b597ab624c758",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-candidate-diagnostic-01",
+   "finishedLease": {
+     "fullBytesEqualInventory": true,
+     "path": "/Users/m1/.local/state/mac-storage/leases/ef97e46173f1b841d8f5e040.json",
+@@ -73,7 +75,7 @@
+     "rootAdmissionReference": null,
+     "workerResult": null
+   },
+-  "helperSHA256": "fb8ef57c39800ac2fc784edb84597f639168da5bd4260113741cf3fd53478410",
++  "helperSHA256": "0d5e0a4a19d7cdb8ce8a99a6e60b312292684fc3540e06df94cfbe0e0e9baf05",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "immutableReceipts": {
+     "currentSourcePhysical": {
+@@ -83,6 +85,14 @@
+     "currentSourceResult": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
+       "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
++    },
++    "priorIncompletePhysical": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json",
++      "sha256": "106cb06fe58c4d8395f45b62a5fe1830fa6538cce2886262837e948088bac3ea"
++    },
++    "priorIncompleteResult": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01/RESULT.json",
++      "sha256": "ffadd7f49851ee1ac88e1525535fecf663b84766ea00647e0de68bb7114caaf6"
+     }
+   },
+   "inputsBytes": 2455542,
+@@ -119,15 +129,25 @@
+   "ownRAMForecastBytes": 268435456,
+   "ownRSSBytes": 268435456,
+   "owner": "/root/native_quality",
+-  "phase": "read-only-ef97-retention-completion",
+-  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json",
+-  "physicalSHA256": "27bf1f3a47d95c11cebe5bac92b291032d4e083eeb7e543f97abe7be051c287f",
++  "phase": "read-only-ef97-candidate-diagnostic",
++  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-candidate-diagnostic-01/PHYSICAL-CLOSURE.json",
++  "physicalSHA256": "ec64abac6aebd353642ff5db901f27b7868f4bde3e03525b500089afbf248168",
+   "priorAudit": {
+     "physicalSHA256": "7ab0e518d94f97a197ed9a8fe6653605efa2ef87d0d25a738c796f372daf22d9",
+     "resultSHA256": "b4e8078237a4a72b23f4a058ce5c11e04a97e1faa2fb5e7c45917fb56541e99d",
+     "sourcePath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/mac1-owned-cache-eligibility-1102-02/AUDIT.py",
+     "sourceSHA256": "a849bcd51e7b5d4ac6d09cf93ff46da282e047b8e67b11ea307a3f50f9cec886",
+     "status": "INCOMPLETE; products/handles/nonobjects/current710 unqualified"
++  },
++  "priorIncompleteRead": {
++    "physical": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json",
++      "sha256": "106cb06fe58c4d8395f45b62a5fe1830fa6538cce2886262837e948088bac3ea"
++    },
++    "result": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01/RESULT.json",
++      "sha256": "ffadd7f49851ee1ac88e1525535fecf663b84766ea00647e0de68bb7114caaf6"
++    }
+   },
+   "retention": {
+     "archiveAuthorized": false,
+@@ -163,7 +183,7 @@
+     "wholeIntermediatesAuthorized": false
+   },
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+-  "sourcePreparationHEAD": "ed5bf17d7f88b08a9b182c5e3f2a424b9ac0226c",
++  "sourcePreparationHEAD": "0f2a34543e947a52ff9ff484893597bfb98ae003",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+   "wallSeconds": 60,
+@@ -172,7 +192,7 @@
+   "workerArgv": [
+     "/usr/bin/python3",
+     "-B",
+-    "<owned staged>/qualify_ef97_readonly.py",
++    "<owned staged>/diagnose_ef97_candidate.py",
+     "<owned staged>/INPUTS.json",
+     "<owned staged>/PLAN.prepared.json",
+     "<owned staged>/ADMISSION.actual.json",
+--- originals/ADMISSION.prepared.json
++++ ADMISSION.prepared.json
+@@ -18,8 +18,8 @@
+   "peerAdditionalRAMBytes": null,
+   "peerNewDiskBytes": null,
+   "peerRAMBytes": null,
+-  "phase": "read-only-ef97-retention-completion",
+-  "planSHA256": "abdbb70b5dae064c3ad4bc649ff6cfc0c6b96d0acf7e6a51f19cdbcdfdde4c9a",
++  "phase": "read-only-ef97-candidate-diagnostic",
++  "planSHA256": "25ce72a2efbff556ed987215dc5c4178a75564af0c3be7d49d19e6f8f5f56d7a",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootConfirmsNoCurrentOrFutureEf97Consumer": false,

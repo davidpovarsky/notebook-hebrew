@@ -1,0 +1,168 @@
+{
+  "at": "2026-12-11T02:21:39.560380+00:00",
+  "state": "BFT_PASSED_PHYSICALLY_CLOSED",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "owner": "/root/asana_quality_storage",
+  "observerPID": 8736,
+  "resultSHA256": "eaaec5ebdb10d5b72abb47fd84568fd2453286df378057e9b3556cfb06e03519",
+  "launchResultSHA256": "ec26d3e1846a7c1a22b17b17f379ea1b31263b4c881b9159e3e2127729ed3441",
+  "managedLeaseSHA256": "76fa452b144610cda03b78af604c5791f7fb4678d9019041e5fd9e64f9a434bd",
+  "managedLeaseFinishedExitCode": 0,
+  "physicallyClosed": true,
+  "twoExternalChecks": true,
+  "sourceLockFree": true,
+  "samples": [
+    {
+      "at": "2026-12-11T02:21:34.016006+00:00",
+      "knownPIDs": [
+        {
+          "pid": 83036,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pid": 83040,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pid": 83042,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pid": 83071,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pid": 83077,
+          "state": "ABSENT_ESRCH"
+        }
+      ],
+      "knownGroups": [
+        {
+          "pgid": 83032,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pgid": 83040,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pgid": 83071,
+          "state": "ABSENT_ESRCH"
+        }
+      ],
+      "locks": [
+        {
+          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+          "state": "FREE"
+        },
+        {
+          "path": "/Users/m1/.local/state/mac-storage/locks/0a88dbf37cccf3e4ac500c5a.workspace.lock",
+          "state": "FREE"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T02:21:39.145454+00:00",
+      "knownPIDs": [
+        {
+          "pid": 83036,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pid": 83040,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pid": 83042,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pid": 83071,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pid": 83077,
+          "state": "ABSENT_ESRCH"
+        }
+      ],
+      "knownGroups": [
+        {
+          "pgid": 83032,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pgid": 83040,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "pgid": 83071,
+          "state": "ABSENT_ESRCH"
+        }
+      ],
+      "locks": [
+        {
+          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+          "state": "FREE"
+        },
+        {
+          "path": "/Users/m1/.local/state/mac-storage/locks/0a88dbf37cccf3e4ac500c5a.workspace.lock",
+          "state": "FREE"
+        }
+      ]
+    }
+  ],
+  "verifiedProducts": [
+    {
+      "path": "/Users/m1/caches/managed/derived/8e53126f8ff60a0ba4da64cf/Build/Products/Debug-iphonesimulator/Notebook.app",
+      "fileCount": 172,
+      "symlinkCount": 0,
+      "hashesMatched": true
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/preserved-products/Debug-iphonesimulator/Notebook.app",
+      "fileCount": 172,
+      "symlinkCount": 0,
+      "hashesMatched": true
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/8e53126f8ff60a0ba4da64cf/Build/Products/Debug-iphonesimulator/NotebookUITests-Runner.app",
+      "fileCount": 8,
+      "symlinkCount": 0,
+      "hashesMatched": true
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/preserved-products/Debug-iphonesimulator/NotebookUITests-Runner.app",
+      "fileCount": 8,
+      "symlinkCount": 0,
+      "hashesMatched": true
+    }
+  ],
+  "productCustodySHA256": "700efd52a5d48aa30e95ad2b60c708d54aaaeb523389f1919ab2e073c246c01a",
+  "actualTestTargetsSHA256": "5f00cb98503e011c30c342748d6535f557fdf2628822e36b9c6ba2788e69dd68",
+  "currentResources": {
+    "observedAt": "2026-12-11T02:21:39.647365+00:00",
+    "filesystem": "/System/Volumes/Data",
+    "freeBytes": 4057571328,
+    "totalBytes": 494384795648,
+    "commands": {
+      "memory": {
+        "exitCode": 0,
+        "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n",
+        "stderr": ""
+      },
+      "sysctl": {
+        "exitCode": 0,
+        "stdout": "hw.memsize: 17179869184\nvm.swapusage: total = 4608.00M  used = 3297.56M  free = 1310.44M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+        "stderr": ""
+      }
+    },
+    "memoryPercentIsRoundedEstimate": true
+  },
+  "elapsedSeconds": 5.636561958,
+  "nativeRuntimeExecuted": false,
+  "newPhaseAdmitted": false,
+  "budgetsReleased": false,
+  "rootResourceHandbackPending": true,
+  "retainedProductsMustRemainCharged": true,
+  "providerTerminalAlreadyObservedByRoot": true
+}

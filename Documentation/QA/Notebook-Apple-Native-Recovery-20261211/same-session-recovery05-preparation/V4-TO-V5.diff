@@ -1,0 +1,41 @@
+--- original-v4-epoch9
++++ v5-epoch11-canonical-output
+@@ -23,7 +23,7 @@
+         "payload": {
+           "Value": {
+             "attachmentsByRange": {},
+-            "string": "{\"confirmedPreviousRunEnded\":true,\"leaseEpoch\":9,\"sessionID\":\"6D04AF39-6A25-4729-A2F5-E22210403E3D\"}"
++            "string": "{\"confirmedPreviousRunEnded\":true,\"leaseEpoch\":11,\"sessionID\":\"6D04AF39-6A25-4729-A2F5-E22210403E3D\"}"
+           },
+           "WFSerializationType": "WFTextTokenString"
+         }
+@@ -35,11 +35,16 @@
+         "UUID": "30C98A26-6C23-51D4-A696-FD1B59D0AF9E",
+         "WFOutput": {
+           "Value": {
+-            "OutputName": "Recovered original QA session",
+-            "OutputUUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+-            "Type": "ActionOutput"
++            "attachmentsByRange": {
++              "{0, 1}": {
++                "OutputName": "Recovered original QA session",
++                "OutputUUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
++                "Type": "ActionOutput"
++              }
++            },
++            "string": "￼"
+           },
+-          "WFSerializationType": "WFTextTokenAttachment"
++          "WFSerializationType": "WFTextTokenString"
+         }
+       }
+     }
+@@ -55,7 +60,7 @@
+   "WFWorkflowInputContentItemClasses": [],
+   "WFWorkflowMinimumClientVersion": 1113,
+   "WFWorkflowMinimumClientVersionString": "1113",
+-  "WFWorkflowName": "Notebook QA edd324e7 recover session6D04 v4",
++  "WFWorkflowName": "Notebook-QA-edd324e7-recover-session6D04-v5",
+   "WFWorkflowOutputContentItemClasses": [
+     "WFStringContentItem"
+   ],

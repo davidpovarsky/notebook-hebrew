@@ -1,0 +1,99 @@
+{
+  "sourceRunnerSHA256": "bc0c5c682887526f9de1a19847b13c4293bb39ab1751f15a56a1e8fe90858654",
+  "approvedDriverSHA256": "b1c36f85cf09883063517fd3ea66e73df73de2974127979528d5a908f080eda6",
+  "newRunner": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-nextbatch03-preparation/RUNNER.py",
+    "sha256": "e9b2a63b4a14342c51244a279b141404cfe4652e629ed5194f45cc998df56d3d",
+    "bytes": 29181
+  },
+  "newDriver": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-nextbatch03-preparation/CONSENT-DRIVER.py",
+    "sha256": "7fb8bffef150c00e80cd5033d7f07f65c7abe990c9c6f43cd7d19d2be238d8a3",
+    "bytes": 32665
+  },
+  "runnerReplacements": [
+    {
+      "before": "qa-manual175-nextbatch-02",
+      "after": "qa-manual175-nextbatch-03",
+      "count": 2
+    },
+    {
+      "before": "PRIOR = BASE / 'notes-evidence/qa-manual175-nextbatch-01'",
+      "after": "PRIOR = BASE / 'notes-evidence/qa-session6d04-recovery-control-run-05'\nACCEPTED = BASE / 'notes-evidence/qa-manual175-nextbatch-01'",
+      "count": 1
+    },
+    {
+      "before": "PRIOR/'POST-BATCH-session-v2.json'",
+      "after": "PRIOR/'RECOVERED-EPOCH10-session-v2.json'",
+      "count": 2
+    },
+    {
+      "before": "PRIOR/'POST-BATCH-state.json'",
+      "after": "ACCEPTED/'POST-BATCH-state.json'",
+      "count": 2
+    },
+    {
+      "before": "PRIOR/'ACK-AND-CONTENT-ACCEPTANCE.json'",
+      "after": "ACCEPTED/'ACK-AND-CONTENT-ACCEPTANCE.json'",
+      "count": 1
+    },
+    {
+      "before": "PRIOR/'LOCKED-DURABLE-RECONCILIATION.json'",
+      "after": "PRIOR/'LOCKED-RECOVERY-RECONCILIATION.json'",
+      "count": 3
+    },
+    {
+      "before": "read_text())['configuration']",
+      "after": "read_text())['sameConfiguration']",
+      "count": 1
+    },
+    {
+      "before": "50f716c4ffc37e8c74d425ba8cabb18df6cc758523e91b9a2d5bef1c836dff42",
+      "after": "d2a348e6f69ebb7164af0bf551fa911b7ee34e904996baeab93c69bead640da3",
+      "count": 2
+    },
+    {
+      "before": "45cc35ed4f42807bea3fffdbf3ed96fa56e60173efba1e59a5c6d7680e4f73a0",
+      "after": "ea1be0fd20f65004d3f482850f4cab7a965eeaf46b27be6146073852b350cc93",
+      "count": 1
+    },
+    {
+      "before": "6a62d478193837bd35bc4feeb0067fc36df2642e39bea1e922ffedf4398aa50b",
+      "after": "81402fd27babfd744682f578b61f53c163c72dd1ad0149900792489e0d2baa1d",
+      "count": 1
+    },
+    {
+      "before": "session['leaseEpoch'] == 8 and session['status'] == 'waitingNext' and session['batchNumber'] == 5",
+      "after": "session['leaseEpoch'] == 10 and session['status'] == 'waitingNext' and session['batchNumber'] == 6",
+      "count": 1
+    },
+    {
+      "before": "'leaseEpoch':8,'batchNumber':5",
+      "after": "'leaseEpoch':10,'batchNumber':6",
+      "count": 1
+    },
+    {
+      "before": "epoch8 to9 and batch5 to6",
+      "after": "epoch10 to11 and batch6 to7",
+      "count": 1
+    }
+  ],
+  "driverReplacements": [
+    [
+      "E=B/'notes-evidence/qa-manual175-nextbatch-02'",
+      "E=B/'notes-evidence/qa-manual175-nextbatch-03'"
+    ],
+    [
+      "admission['phase']=='qa-manual175-nextbatch-02'",
+      "admission['phase']=='qa-manual175-nextbatch-03'"
+    ],
+    [
+      "baseline['phase']=='qa-manual175-nextbatch-02'",
+      "baseline['phase']=='qa-manual175-nextbatch-03'"
+    ]
+  ],
+  "runnerInverseExact": true,
+  "driverInverseExact": true,
+  "oldActualCaptionProofLiteralPreserved": true,
+  "noOtherRuntimeChanges": true
+}

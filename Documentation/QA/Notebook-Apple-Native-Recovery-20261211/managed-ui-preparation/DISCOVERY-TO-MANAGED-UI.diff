@@ -1,0 +1,101 @@
+--- Discovery04/RUNNER.py
++++ managed-notes-ui/RUNNER-WARM.py
+@@ -3,7 +3,7 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-version02-discovery-04'
++E=B/'notes-evidence/qa-managed-notes-ui-warm-01'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+@@ -47,13 +47,13 @@
+  return {'pressure':pressure,'memoryFreePercent':pct,'estimatedFreeRAMBytes':total*pct//100,'freeDiskBytes':free}
+ def state_bytes():
+  out={}
+- for key,p in [('library',library),('freshLedger',ledger),('qaApplicationSupport',managed.parent),('qaCache',pathlib.Path('/Users/m1/Library/Caches')/BID),('qaSavedState',pathlib.Path('/Users/m1/Library/Saved Application State')/(BID+'.savedState')),('phaseEvidence',E)]:
++ for key,p in [('library',library),('existingLedger',ledger),('qaApplicationSupport',managed.parent),('qaCache',pathlib.Path('/Users/m1/Library/Caches')/BID),('qaSavedState',pathlib.Path('/Users/m1/Library/Saved Application State')/(BID+'.savedState')),('phaseEvidence',E)]:
+   out[key]=sum(x.stat().st_size for x in p.rglob('*') if x.is_file() and not x.is_symlink()) if p.exists() else 0
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-version02-discovery-04' and admission['authorizedByRoot'] is True
+-assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==268435456 and admission['ownMaxNewDiskBytes']==33554432
++assert admission['phase']=='qa-managed-notes-ui-warm-01' and admission['authorizedByRoot'] is True
++assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+@@ -69,10 +69,35 @@
+ assert pref['AppleNotesSync.direction.v2']=='importOnly'
+ assert type(pref['AppleNotesSync.batchSize.v2']) is int and pref['AppleNotesSync.batchSize.v2']==1
+ assert not running()
+-assert not ledger.exists() and not managed.exists()
++plan=json.loads((E/'UI-PLAN.json').read_text())
++def preserved_notes():
++ fd=os.open(str(ledger/'sync.lock'),os.O_RDONLY|os.O_NOFOLLOW)
++ try:
++  import fcntl
++  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++  actual={}
++  for n,h in plan['protectedState'].items():
++   p=ledger/n;assert not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==h,n
++   actual[n]=h
++  current=[]
++  for p in sorted((managed/'Apple Notes').rglob('*')):
++   assert not p.is_symlink(),str(p)
++   if p.is_file():current.append({'name':str(p.relative_to(managed/'Apple Notes')),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
++  assert current==plan['managedFiles'],'Managed content changed'
++  assert all(not os.path.lexists(ledger/n)for n in ['pending.json','entry-window.json'])
++  pref=plistlib.loads(checked(pre+['/usr/bin/defaults','export',BID,'-'],4).encode())
++  configuration={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}
++  assert configuration==plan['configuration'],'Sync configuration changed'
++  return {'atUTC':now(),'sessionState':actual,'managedFiles':current,'configuration':configuration,'existingLockReadOnly':True}
++ finally:os.close(fd)
++assert hashlib.sha256((E/'UI-PLAN.json').read_bytes()).hexdigest()==admission['planSHA256']
++assert hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()==admission['runnerSHA256']
++assert admission['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a' and admission['exclusiveNativeGUI'] is True
++beforeNotes=preserved_notes()
++save('BEFORE-NOTES-PRESERVATION.json',beforeNotes)
+ baseline=state_bytes();before=capacity()
+ save('FRESH-ADMISSION-OBSERVATION.json',{'atUTC':now(),'capacity':before,'join':admission,'stateBytes':baseline})
+-assert before['pressure']<4
++assert before['pressure']==1
+ assert before['freeDiskBytes']>=admission['osDiskReserveBytes']+admission['peerFutureNewDiskBytes']+admission['ownMaxNewDiskBytes']
+ assert before['estimatedFreeRAMBytes']>=admission['osRAMReserveBytes']+admission['peerFutureRAMBytes']+admission['ownMaxRSSBytes']
+ argv=pre+['/usr/bin/open','-n',str(A),'--args','-NotebookLibrary',str(library),'-NotebookDemo','NO','-NotebookDemoExport','NO']
+@@ -104,20 +129,20 @@
+   swap=int(float(match.group(1))*(1048576 if match.group(2)=='M' else 1073741824)) if match else None
+   observations.append({'atUTC':now(),'measuredAppAndControllerRSSBytes':rss,'transientHelperRSSNotSampled':True,'ownStateGrowthBytes':growth,'stateBytes':sizes,'capacity':c,'swapUsedBytes':swap,'swapRaw':sw.strip()})
+   if c['pressure']>=4:reason='CRITICAL_PRESSURE';break
+-  if rss>218103808:reason='APP_AND_CONTROLLER_RSS_CAP_208MIB';break
++  if rss>1006632960:reason='APP_AND_CONTROLLER_RSS_CAP_960MIB';break
+   if growth>admission['ownMaxNewDiskBytes']:reason='OWN_STATE_GROWTH_CAP';break
+   recent=[x['swapUsedBytes'] for x in observations[-3:]]
+   if len(recent)==3 and all(x is not None for x in recent) and recent[0]<recent[1]<recent[2] and recent[-1]-recent[0]>=268435456:
+    reason='MATERIAL_SYSTEM_SWAP_GROWTH_NO_CAUSAL_ATTRIBUTION';break
+-  if (E/'DISCOVERY-DONE.json').exists():reason='OPERATOR_COMPLETED_DISCOVERY';break
++  if (E/'UI-DONE.json').exists():reason='OPERATOR_COMPLETED_NORMAL_UI';break
+   time.sleep(min(5,max(0,deadline-time.monotonic())))
+  if reason is None:reason='PHASE_DEADLINE'
+ except Exception as ex:
+  reason='OBSERVER_OR_LAUNCH_GUARD_ERROR:'+repr(ex)
+ finally:
+  childDeadline=wallDeadline
+- save('MONITOR.json',{'atUTC':now(),'reason':reason,'observations':observations,'appPID':pid,'measurementScope':'App and controller only; transient helper RSS not sampled','phaseRAMForecastBytes':268435456,'measuredAppControllerCapBytes':218103808,'transientHelperForecastBytes':50331648})
+- finalApps=None;absent=False;closePID=pid
++ save('MONITOR.json',{'atUTC':now(),'reason':reason,'observations':observations,'appPID':pid,'measurementScope':'App and controller only; transient helper RSS not sampled','phaseRAMForecastBytes':1073741824,'measuredAppControllerCapBytes':1006632960,'transientHelperForecastBytes':67108864})
++ finalApps=None;absent=False;closePID=pid;notesAfter=None;notesPreservationError=None
+  try:
+   initialClose=running()
+   targets=[x for x in initialClose if x['path']==str(A)]
+@@ -140,5 +165,8 @@
+    time.sleep(min(.5,max(0,wallDeadline-time.monotonic()-1.25)))
+  except Exception as ex:
+   closureError=repr(ex)
+- save('PHASE-RESULT.json',{'atUTC':now(),'reason':reason,'appPID':pid,'closureTargetPID':closePID,'appAbsent':absent,'closureError':closureError,'actualQAApplications':finalApps,'elapsedSeconds':round(time.monotonic()-start,3),'maxMeasuredAppAndControllerRSSBytes':max((x['measuredAppAndControllerRSSBytes'] for x in observations),default=0),'measurementScope':'Only app and controller sampled; transient helpers covered by separate48MiB forecast, not measured aggregate','phaseRSSForecastBytes':268435456,'maxObservedOwnStateGrowthBytes':max((x['ownStateGrowthBytes'] for x in observations),default=0),'noShortcutRun':True,'noAppIntentCall':True,'noManualRegistryOrCacheMutation':True,'normalOpenMayUpdateOSRegistration':True,'physicalIndependentClosureStillRequired':True,'resourceReleaseClaim':False})
++ try:
++  notesAfter=preserved_notes();save('AFTER-NOTES-PRESERVATION.json',notesAfter)
++ except Exception as ex:notesPreservationError=repr(ex)
++ save('PHASE-RESULT.json',{'atUTC':now(),'reason':reason,'appPID':pid,'closureTargetPID':closePID,'appAbsent':absent,'closureError':closureError,'actualQAApplications':finalApps,'elapsedSeconds':round(time.monotonic()-start,3),'maxMeasuredAppAndControllerRSSBytes':max((x['measuredAppAndControllerRSSBytes'] for x in observations),default=0),'measurementScope':'Only app and controller sampled; transient helpers covered by separate64MiB forecast, not measured aggregate','phaseRSSForecastBytes':1073741824,'maxObservedOwnStateGrowthBytes':max((x['ownStateGrowthBytes'] for x in observations),default=0),'noShortcutRun':True,'noAppIntentCall':True,'noManualRegistryOrCacheMutation':True,'normalOpenMayUpdateOSRegistration':True,'physicalIndependentClosureStillRequired':True,'resourceReleaseClaim':False,'notesPreservationError':notesPreservationError,'notesPreserved':notesAfter is not None,'uiAcceptance':'EXTERNAL: actual screenshots and native UI observations required; no success inferred from launch.'})
+ print(json.dumps({'appPID':pid,'appAbsent':absent,'reason':reason,'evidence':str(E)}))
