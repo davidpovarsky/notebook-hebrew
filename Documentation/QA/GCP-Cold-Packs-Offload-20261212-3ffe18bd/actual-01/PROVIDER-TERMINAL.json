@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_1879759bf649",
+    "type": "job_result",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "exec",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797081557.7825418,
+    "started_at": "2026-12-12T13:19:17.853420+00:00",
+    "finished_at": "2026-12-12T13:19:18.362670+00:00",
+    "duration_s": 0.51,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 240,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"DIRECT_PROVIDER_ENTRY\", \"at\": \"2026-12-12T13:19:18.092220+00:00\", \"identity\": {\"pid\": 73373, \"ppid\": 73370, \"pgid\": 73373, \"birth\": [1797081557, 970077]}, \"wholeDeadlineUTC\": \"2026-12-12T13:23:15.000+00:00\", \"ownRAMBytes\": 536870912, \"ownNEWBytes\": 67108864}\n{\"phase\": \"DIRECT_PROVIDER_TERMINAL\", \"at\": \"2026-12-12T13:19:18.354857+00:00\", \"status\": \"FAILED_OR_HANDOFF_REQUIRED\", \"physical\": {\"at\": \"2026-12-12T13:19:18.354822+00:00\", \"outcome\": \"HANDOFF_REQUIRED\", \"providerIdentity\": {\"pid\": 73373, \"ppid\": 73370, \"pgid\": 73373, \"birth\": [1797081557, 970077]}, \"providerNaturalTerminalRequired\": true, \"workerNaturalExit\": null, \"independentPhysicalNaturalExit\": null, \"macPhysicalSHA256\": null, \"independentAndWorkerObservations\": [], \"withinOriginalWholeDeadline\": true, \"elapsedSeconds\": 0.287706167, \"error\": \"AssertionError: ('/bin/ps', 0)\", \"sourceDeleted\": false, \"GCPWrites\": false, \"automaticRetry\": false, \"automaticSuccessor\": false}, \"physicalSHA256\": null, \"runRoot\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/gcp-cold-packs-20261212-3ffe18bd-01\", \"workerResultPath\": null}"
+  }
+}
