@@ -1,0 +1,86 @@
+--- F-RICH-ENTRY.py
++++ F-RICH-ENTRY.7464.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""NEW one-operation F-RICH binding: fresh permission, then unchanged producer create-note in the completed folder."""
++"""NEW corrective02 binding: fresh no-prompt permission, then one append-only reconciled producer attempt."""
+ import argparse,datetime,hashlib,json,os,pathlib,socket,subprocess,sys,time,uuid
+ JXA_SHA256='fbe496070cc7f0020c95e5d1e971bf170240ff96daa013763fc4409dcf0ef648'
+ def stamp():
+@@ -35,28 +35,26 @@
+ raw_ad=args.admission.read_bytes();assert digest(raw_ad)==args.admission_sha256
+ ad=json.loads(raw_ad)
+ root=pathlib.Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c")
+-Q=root/"create-note-f-rich-control-01";J=root/"rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c"
+-assert pathlib.Path(__file__).resolve()==Q/"create_f_rich_entry.py"
++Q=root/"create-folder-corrective-control-02";J=root/"rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c"
++assert pathlib.Path(__file__).resolve()==Q/"create_folder_corrective_entry.py"
+ assert args.admission==Q/"ADMISSION.actual.json"
+ plan=json.loads((Q/"PLAN.actual.json").read_bytes())
+ assert digest(json.dumps(plan,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode())==ad["planCanonicalSHA256"]
+ assert ad["rootAllocationConfirmed"] is True and ad["owner"]=="/root/apple_notes_sync"
+-assert ad["phase"]=="rich-notes-create-note-f-rich" and ad["rootAdmissionReference"]
+-assert ad["mode"]=="create-note" and ad["fixtureID"]=="F-RICH" and ad["automaticSuccessor"] is False and ad["automaticRetry"] is False
++assert ad["phase"]=="rich-notes-create-folder-corrective-02" and ad["rootAdmissionReference"]
++assert ad["mode"]=="create-folder" and ad["automaticSuccessor"] is False and ad["automaticRetry"] is False
+ assert ad["nativePermissionCallAttemptsMax"]==1 and ad["nativeCallsMax"]==3 and ad["notesWritesMax"]==1
+ assert ad["canonicalJournal"]==str(J)==plan["canonicalJournal"]
+ assert ad["explicitAccountID"]==plan["explicitAccountID"] and ad["accountResultSHA256"]==plan["accountReceipts"]["result"]["sha256"]
+ assert ad["expectedTarget"]==plan["expectedTarget"]
+-assert args.fixtures==root/"inputs" and args.evidence==root/"create-note-f-rich-01"/"caller"
++assert args.fixtures==root/"inputs" and args.evidence==root/"create-folder-corrective-02"/"caller"
+ assert all(not p.is_symlink() for p in (args.fixtures,*args.fixtures.parents))
+ expected=plan["producerInputHashes"]
+ before={}
+ for name,expected_hash in expected.items():
+     p=args.fixtures/name;assert not p.is_symlink();before[name]=digest(p.read_bytes());assert before[name]==expected_hash
+ producer=pathlib.Path(plan["correctiveProducerPath"]);corrected=pathlib.Path(plan["correctedNativePath"]);cp=pathlib.Path(plan["correctionPlanActualPath"])
+-assert producer==root/"create-folder-corrective-control-02"/"synthetic_notes_reconciled.py"
+-assert cp==producer.parent/"CORRECTION-PLAN.create-note-F-RICH.actual.json"
+-assert ad["folderCreationResultSHA256"]==plan["folderCreationReceipts"]["result"]["sha256"] and ad["folderID"]==plan["folderID"]
++assert producer==Q/"synthetic_notes_reconciled.py" and cp==Q/"CORRECTION-PLAN.actual.json"
+ assert all(not q.is_symlink() for p in (producer,corrected,cp) for q in (p,*p.parents))
+ assert digest(producer.read_bytes())==plan["correctiveProducerSHA256"] and digest(corrected.read_bytes())==plan["correctedNativeSHA256"]
+ assert digest(cp.read_bytes())==ad["correctionPlanSHA256"]
+@@ -67,15 +65,15 @@
+ args.evidence.mkdir(mode=0o755)
+ nonce=uuid.uuid4().hex
+ cmd=["/usr/bin/osascript","-l","JavaScript",str(script),nonce,str(os.getpid())]
+-entry={"schema":"NotebookFRichNoteEntry.v1","atUTC":stamp(),"deadlineUTC":deadline.isoformat(),"pid":os.getpid(),"pgid":os.getpgrp(),"uid":os.getuid(),"euid":os.geteuid(),"pythonInvocationPath":"/usr/bin/python3","pythonResolvedExecutable":sys.executable,"osascriptPath":"/usr/bin/osascript","osascriptSHA256":digest(pathlib.Path("/usr/bin/osascript").read_bytes()),"nonce":nonce,"argv":cmd,"producerInputs":before,"jxaSHA256":JXA_SHA256,"admissionSHA256":args.admission_sha256,"canonicalJournal":str(J),"explicitAccountID":plan["explicitAccountID"],"expectedTarget":plan["expectedTarget"],"maximumNativeCalls":3,"maximumNotesWrites":1,"originalNativeChildPIDRecorded":False,"originalNativeChildInheritsPG":True}
++entry={"schema":"NotebookCreateFolderCorrectiveEntry.v1","atUTC":stamp(),"deadlineUTC":deadline.isoformat(),"pid":os.getpid(),"pgid":os.getpgrp(),"uid":os.getuid(),"euid":os.geteuid(),"pythonInvocationPath":"/usr/bin/python3","pythonResolvedExecutable":sys.executable,"osascriptPath":"/usr/bin/osascript","osascriptSHA256":digest(pathlib.Path("/usr/bin/osascript").read_bytes()),"nonce":nonce,"argv":cmd,"producerInputs":before,"jxaSHA256":JXA_SHA256,"admissionSHA256":args.admission_sha256,"canonicalJournal":str(J),"explicitAccountID":plan["explicitAccountID"],"expectedTarget":plan["expectedTarget"],"maximumNativeCalls":3,"maximumNotesWrites":1,"originalNativeChildPIDRecorded":False,"originalNativeChildInheritsPG":True}
+ record(args.evidence/"ENTRY.json",entry)
+ p=None
+-out={"schema":"NotebookFRichNotePermissionResult.v1","outcome":"REFUSED_BEFORE_PRODUCER","permissionGrantedAtCheck":False,"atUTC":stamp(),"pid":os.getpid(),"pgid":os.getpgrp(),"nativeChild":None,"nativeResult":None,"notesEvents":0,"notesWrites":0,"producerInvoked":False,"automaticSuccessor":False,"retry":False,"nonce":nonce}
++out={"schema":"NotebookCreateFolderCorrectivePermissionResult.v1","outcome":"REFUSED_BEFORE_PRODUCER","permissionGrantedAtCheck":False,"atUTC":stamp(),"pid":os.getpid(),"pgid":os.getpgrp(),"nativeChild":None,"nativeResult":None,"notesEvents":0,"notesWrites":0,"producerInvoked":False,"automaticSuccessor":False,"retry":False,"nonce":nonce}
+ try:
+-    assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(plan["priorJournalFiles"]),"Canonical journal membership changed; no note retry"
++    assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(plan["priorJournalFiles"]),"Canonical journal membership changed; no corrective retry"
+     for name,want in plan["priorJournalFiles"].items():
+         raw=(J/name).read_bytes();assert not (J/name).is_symlink() and len(raw)==want["bytes"] and digest(raw)==want["sha256"]
+-    assert all(not os.path.lexists(J/name) for name in plan["operationAbsentNames"]),"F-RICH note intent/result/error already exists; no retry"
++    assert all(not os.path.lexists(J/name) for name in plan["correctiveAbsentNames"]),"Corrective attempt/link/result already exists; no retry"
+     if os.path.lexists(J):assert J.is_dir() and not J.is_symlink() and J.stat().st_uid==501 and J.stat().st_gid==20
+     record(args.evidence/"PERMISSION-CALL-INTENT.json",{"atUTC":stamp(),"argv":cmd,"notesWrite":False,"askUserIfNeeded":False})
+     assert left()>=34
+@@ -118,15 +116,15 @@
+ if out["permissionGrantedAtCheck"] is not True:
+     print(json.dumps(out,ensure_ascii=False),flush=True)
+     sys.exit(0)
+-# The permission is time-local. The unchanged producer consumes the completed
+-# folder receipt, checks zero exact-title notes, and retains34/32-second guards.
++# The permission is time-local. The reconciled derivative preserves the original
++# zero-folder/34/32-second checks and uses one fixed append-only corrective key.
+ assert left()>=34
+-assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(plan["priorJournalFiles"]),"Canonical journal membership changed; no note retry"
++assert J.is_dir() and not J.is_symlink() and sorted(p.name for p in J.iterdir())==sorted(plan["priorJournalFiles"]),"Canonical journal membership changed; no corrective retry"
+ for name,want in plan["priorJournalFiles"].items():
+     raw=(J/name).read_bytes();assert not (J/name).is_symlink() and len(raw)==want["bytes"] and digest(raw)==want["sha256"]
+-assert all(not os.path.lexists(J/name) for name in plan["operationAbsentNames"]),"F-RICH note intent/result/error already exists; no retry"
+-argv=["/usr/bin/python3",str(producer),"create-note","--fixture","F-RICH","--fixtures",str(args.fixtures),"--evidence",str(J),"--account-id",plan["explicitAccountID"],"--deadline-utc",deadline.isoformat(),"--correction-plan",str(cp),"--correction-plan-sha256",ad["correctionPlanSHA256"]]
+-record(args.evidence/"PRODUCER-EXEC-INTENT.json",{"schema":"NotebookFRichNoteExecIntent.v1","atUTC":stamp(),"pid":os.getpid(),"pgid":os.getpgrp(),"argv":argv,"canonicalJournal":str(J),"accountResultSHA256":plan["accountReceipts"]["result"]["sha256"],"explicitAccountID":plan["explicitAccountID"],"producerSHA256":plan["correctiveProducerSHA256"],"nativeSHA256":plan["correctedNativeSHA256"],"originalProducerSHA256":before["synthetic_notes.py"],"originalNativeSHA256":before["native-notes.applescript"],"correctionPlanSHA256":ad["correctionPlanSHA256"],"reconciliationResultSHA256":plan["reconciliationReceipts"]["result"]["sha256"],"operationKey":"note-F-RICH","fixtureID":"F-RICH","folderCreationResultSHA256":plan["folderCreationReceipts"]["result"]["sha256"],"folderID":plan["folderID"],"manifestSHA256":before["FIXTURE-MANIFEST.json"],"maximumNativeCalls":3,"maximumNotesWrites":1,"unknownOutcomePolicy":"UNCERTAIN_DO_NOT_RETRY_WRITE","nativeChildPIDRecorded":False,"nativeChildInheritsPG":True})
++assert all(not os.path.lexists(J/name) for name in plan["correctiveAbsentNames"]),"Corrective attempt/link/result already exists; no retry"
++argv=["/usr/bin/python3",str(producer),"create-folder","--fixtures",str(args.fixtures),"--evidence",str(J),"--account-id",plan["explicitAccountID"],"--deadline-utc",deadline.isoformat(),"--correction-plan",str(cp),"--correction-plan-sha256",ad["correctionPlanSHA256"]]
++record(args.evidence/"PRODUCER-EXEC-INTENT.json",{"schema":"NotebookCorrectiveCreateFolderExecIntent.v1","atUTC":stamp(),"pid":os.getpid(),"pgid":os.getpgrp(),"argv":argv,"canonicalJournal":str(J),"accountResultSHA256":plan["accountReceipts"]["result"]["sha256"],"explicitAccountID":plan["explicitAccountID"],"producerSHA256":plan["correctiveProducerSHA256"],"nativeSHA256":plan["correctedNativeSHA256"],"originalProducerSHA256":before["synthetic_notes.py"],"originalNativeSHA256":before["native-notes.applescript"],"correctionPlanSHA256":ad["correctionPlanSHA256"],"reconciliationResultSHA256":plan["reconciliationReceipts"]["result"]["sha256"],"correctiveAttemptKey":"folder-main-corrective-02","manifestSHA256":before["FIXTURE-MANIFEST.json"],"maximumNativeCalls":3,"maximumNotesWrites":1,"unknownOutcomePolicy":"UNCERTAIN_DO_NOT_RETRY_WRITE","nativeChildPIDRecorded":False,"nativeChildInheritsPG":True})
+ assert left()>=34
+ try:
+     os.execv("/usr/bin/python3",argv)
