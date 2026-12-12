@@ -1,0 +1,118 @@
+--- native35db-device-retirement-03/ENTRY-ENVELOPE.prepared.py
++++ native35db-device-retirement-02/ENTRY-ENVELOPE.prepared.py
+@@ -27,7 +27,7 @@
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==120 and P["closureReserveSeconds"]==30
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-native35db-device-retirement-03"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-native35db-device-retirement-02"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+ assert not os.path.lexists(BASE),"completed-device control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+--- native35db-device-retirement-03/PHYSICAL.prepared.py
++++ native35db-device-retirement-02/PHYSICAL.prepared.py
+@@ -6,7 +6,7 @@
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+ ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-native35db-device-retirement-03";E=ROOT/"evidence/native35db-device-retirement-03"
++C=ROOT/"control-native35db-device-retirement-02";E=ROOT/"evidence/native35db-device-retirement-02"
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ def raw_file(p,cap=4*1024**2):
+--- native35db-device-retirement-03/PLAN.prepared.json
++++ native35db-device-retirement-02/PLAN.prepared.json
+@@ -2,9 +2,9 @@
+   "activeSeconds": 90,
+   "closureReserveSeconds": 30,
+   "closureSHA256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332",
+-  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-03",
++  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-02",
+   "controllerFile": "retire_exact_completed_device.py",
+-  "controllerSHA256": "6ce511228229a7cb90e995993c089541ce9080bdfd1673d50ef4f9e48910104b",
++  "controllerSHA256": "05e6fd1fef3c501193c4a5cad8e35d95cda3bc20288994d923a0f55d374986ac",
+   "currentPins": {
+     "alternateMap": {
+       "SwiftMath": "SwiftMath-843ed1ef",
+@@ -196,8 +196,8 @@
+   "deviceLogPath": "/Users/m1/Library/Logs/CoreSimulator/35DB48BE-186C-4889-A87E-44A3B8519E8B",
+   "devicePath": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B",
+   "dispatcherSHA256": "f3260b4c18de380587fb516020f709d942502b44c25b0d11406a55c08f49e2df",
+-  "entrySHA256": "f1a51152bd41f17d7b75b3feac9e40afa7fc88ecda6985d7b8d53074dd338bdd",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-03",
++  "entrySHA256": "76879b6cc929d380649d7222dccbd6b9a3235ab36aeb1f338521562ee62eede7",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-02",
+   "finishedLease": {
+     "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+     "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
+@@ -212,14 +212,9 @@
+       "jobID": "job_08e8610d6b2d",
+       "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-native35db-link-diagnosis-01/PROVIDER-TERMINAL.json",
+       "sha256": "acdfa60acbecc631d5ebfd5027456b5a6cfd1520df902186a205ff1855a971db"
+-    },
+-    {
+-      "jobID": "job_7d8063a31d03",
+-      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-native35db-retirement-02/PROVIDER-TERMINAL.json",
+-      "sha256": "1f737a956ac79079a18707454c259eb673785d73344575d9b6c1f5aac27afad2"
+     }
+   ],
+-  "helperSHA256": "6ce511228229a7cb90e995993c089541ce9080bdfd1673d50ef4f9e48910104b",
++  "helperSHA256": "05e6fd1fef3c501193c4a5cad8e35d95cda3bc20288994d923a0f55d374986ac",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "immutableReceipts": {
+     "ADMISSION.json": {
+@@ -285,14 +280,6 @@
+     "linkDiagnosisResult": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-link-diagnosis-01/RESULT.json",
+       "sha256": "d26567221fb72053dbf2c0c1b058cf594c934065f61e1595a1e6d97fbbae9783"
+-    },
+-    "priorRetirement02Physical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-02/PHYSICAL-CLOSURE.json",
+-      "sha256": "ce513d026a0c8cc409e85db64e2d1bcbbd12100e33c19e2ad903fac59f172036"
+-    },
+-    "priorRetirement02Result": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-02/RESULT.json",
+-      "sha256": "eedd4f1475a304de0bd68f32078e0d24b410751d53da5de5dc1dc1c0b2f367f8"
+     },
+     "priorRetirementPhysical": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-01/PHYSICAL-CLOSURE.json",
+@@ -416,8 +403,6 @@
+   "originalProvenance": {
+     "dispatchPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/callback-native-device-retirement-01/DISPATCH-SOURCE.py",
+     "dispatchSHA256": "89930d5c2eea65bbb54e9beeb0a240b506f71d7b04869bb7457568909427c391",
+-    "immediatePredecessorBindingCommit": "3b8f7f645fd94289f9c65bd797760b4a81a5a078",
+-    "immediatePredecessorBindingWorkerSHA256": "05e6fd1fef3c501193c4a5cad8e35d95cda3bc20288994d923a0f55d374986ac",
+     "newBindingAndRetentionAdapter": true,
+     "originalNEWBytes": 134217728,
+     "originalRAMBytes": 536870912,
+@@ -431,8 +416,8 @@
+   "owner": "/root/asana_quality_storage",
+   "passSHA256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda",
+   "phase": "native35db-device-retirement",
+-  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-03/PHYSICAL-CLOSURE.json",
+-  "physicalSHA256": "845f1debbf10c5c6a413959ffb56be305c04eff06903171bb161ec2141ff8154",
++  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-02/PHYSICAL-CLOSURE.json",
++  "physicalSHA256": "1d9f2b7f2fd2e5719ee4d7358ab54f3566febe636f0b243ba9a9d49d8dcc5969",
+   "productManifest": {
+     "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02/PRODUCT-FILES.json",
+     "sha256": "74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d"
+@@ -480,7 +465,7 @@
+   "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+   "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+-  "sourcePreparationHEAD": "bc955a928ab8f37c61deb0e4cc195dae5492d3e9",
++  "sourcePreparationHEAD": "4cba2f3bfee36a272ae9d12638e238692f67e84d",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+   "toolSource": {
+--- native35db-device-retirement-03/ADMISSION.prepared.json
++++ native35db-device-retirement-02/ADMISSION.prepared.json
+@@ -19,7 +19,7 @@
+   "owner": "/root/asana_quality_storage",
+   "peerAdditionalBudgetBytes": 536870912,
+   "peerAdditionalRAMBytes": 536870912,
+-  "planSHA256": "3eedfbcb5cd28310a7bb90e68d0f4063d7fb9d5276f7fed0866755c8725749a9",
++  "planSHA256": "ce13fd1b4645b35a1b2a2a0c6cf91c2aac5dbff75f71539e1306d05725684332",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootConfirmsNoCurrent0721Writer": false,
