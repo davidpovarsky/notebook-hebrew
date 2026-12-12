@@ -450,7 +450,7 @@ public struct AppleNotesSyncSettings: View {
                 LabeledContent(text("Notes needing attention"), value: deferred.formatted())
                     .foregroundStyle(.secondary)
             }
-        } else if !presentation.waitingForStart && !cannotStartWithShortcut {
+        } else if !presentation.needsAutomationAttention && !presentation.waitingForStart && !cannotStartWithShortcut {
             Label(text("Ready to sync"), systemImage: "checkmark.circle")
                 .font(.headline)
         }
