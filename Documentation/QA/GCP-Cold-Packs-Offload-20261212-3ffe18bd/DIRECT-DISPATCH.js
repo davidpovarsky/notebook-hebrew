@@ -22,7 +22,7 @@ function bindDirectColdPackProvider(files,freshGrant) {
  const fixed={
   "WORKER.py":"ebfcbd9f5b7579aea569f3e56e7e0ca26b9e26aac5f7ae38c69b101f3902501e",
   "PHYSICAL.py":"719955860ec868b01e7a4024caf830101ada370e195b65cb16d55dbc00fb5b31",
-  "DIRECT-SUPERVISOR.template.py":"9aeb0844e2d44505e8d514f9edea40d00708db9161382497facfc35d50892457",
+  "DIRECT-SUPERVISOR.template.py":"c91c84f57f4f51e3f8b36befcd03da6540783383a5aa1c878acfb818f9ae8d2a",
   "PLAN.json":"f1d0e69d1e2bab1afb414cca15c972995f501273e41a70165a8201e9905e042d"
  };
  for(const [name,h] of Object.entries(fixed))if(hash256(files[name])!==h)throw Error("Reviewed source mismatch "+name);
