@@ -1,0 +1,135 @@
+{
+  "schema": "NotebookASCLateObserverActual.v1",
+  "outcome": "HANDOFF_REQUIRED",
+  "accepted": false,
+  "sourceCommit": "020fcca867462c99d795d0263d7864085639f584",
+  "sourceDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/xcode-cloud-ciproduct-read-02/late-observer-transport-02",
+  "authority": "ROOT-MAC1-ASC02-LATE-020F-3ffe18bd",
+  "authorityConsumed": true,
+  "dispatchCount": 1,
+  "provider": {
+    "jobID": "job_1bc06421cb6c",
+    "status": "failed",
+    "exitCode": 1,
+    "startedAt": "2026-12-12T19:25:53.013653+00:00",
+    "finishedAt": "2026-12-12T19:26:07.301740+00:00",
+    "durationSeconds": 14.29,
+    "error": null,
+    "outputTruncated": false,
+    "timeoutSeconds": 60
+  },
+  "executedSource": {
+    "sha256": "c7862d61062e4b2d45b087a8e098a4c00a1f23d4550527b8f0ffd0311edbb43e",
+    "bytes": 7271,
+    "custody": "Exact dispatched in-session source; no Mac filesystem source reread"
+  },
+  "requestCreatedAtUTC": "2026-12-12T19:25:50.920+00:00",
+  "transportDeadlineUTC": "2026-12-12T19:26:50.920+00:00",
+  "observationDeadlineUTC": "2026-12-12T19:26:22.911135+00:00",
+  "observationWindowSetOnceAtConfirmedEntry": true,
+  "observationEntry": {
+    "pid": 29611,
+    "ppid": 29607,
+    "pgid": 29611,
+    "birth": [
+      1797103553,
+      754128
+    ]
+  },
+  "observationEntryAtUTC": "2026-12-12T19:26:02.924033+00:00",
+  "probe": {
+    "pid": 29630,
+    "expectedInheritedPGID": 29611,
+    "actualPGID": null,
+    "birth": null,
+    "entryAtUTC": "2026-12-12T19:26:03.034362+00:00",
+    "timeoutSeconds": 4,
+    "handoffAtUTC": "2026-12-12T19:26:07.044171+00:00",
+    "exitCodeAtHandoff": null,
+    "reason": "PS_TIMEOUT_NO_SIGNAL",
+    "outputComplete": false,
+    "signalSent": false
+  },
+  "completeObservationCount": 0,
+  "secondObservationPerformed": false,
+  "knownScopeReturned": false,
+  "resourceScopeClosed": false,
+  "originalTimelyFULL": false,
+  "newLateKnownScopeReturn": false,
+  "globalClosureQualified": false,
+  "exactRecordedPIDs": [
+    18930,
+    18911,
+    18974,
+    19003,
+    19400,
+    21010,
+    20953,
+    29611,
+    29607,
+    29630
+  ],
+  "exactRecordedPGIDs": [
+    18930,
+    18974,
+    19003,
+    19400,
+    21010,
+    29611
+  ],
+  "recordedBirths": {
+    "18930": [
+      1797102056,
+      117066
+    ],
+    "18974": [
+      1797102065,
+      852068
+    ],
+    "19400": [
+      1797102112,
+      523096
+    ],
+    "21010": [
+      1797102271,
+      938327
+    ],
+    "29611": [
+      1797103553,
+      754128
+    ]
+  },
+  "unknownBirths": [
+    18911,
+    19003,
+    20953,
+    29607,
+    29630
+  ],
+  "priorFailures": {
+    "actualCustodyCommit": "c3d576bbb0133f52b364e7497eb2b91ddc79dab5",
+    "ASC02DeadlineUTC": "2026-12-12T19:01:52.968+00:00",
+    "ASC02ProviderJobID": "job_b54244ecf862",
+    "ASC02ProviderStatus": "timeout",
+    "ASC02ProviderExitCode": -1,
+    "firstLateDeadlineUTC": "2026-12-12T19:04:38.420+00:00",
+    "firstLateProviderJobID": "job_f1d3b7d6fbfb",
+    "firstLateProviderStatus": "failed",
+    "firstLateProviderExitCode": 1,
+    "unchanged": true
+  },
+  "ownBudgetRetained": {
+    "RAMBytes": 268435456,
+    "NEWBytes": 16777216,
+    "returned": false
+  },
+  "MacFilesystemWrites": false,
+  "GCPFilesystemWrites": false,
+  "GETCalls": 0,
+  "NotesCalls": 0,
+  "UICalls": 0,
+  "signalsSent": false,
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "conclusion": "Transport startup was accommodated. The first census itself exceeded its unchanged four-second allowance. No complete known-scope observation or cause attribution is available."
+}

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_1bc06421cb6c",
+    "type": "job_result",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "exec",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797103552.9104736,
+    "started_at": "2026-12-12T19:25:53.013653+00:00",
+    "finished_at": "2026-12-12T19:26:07.301740+00:00",
+    "duration_s": 14.29,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 60,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"LATE_RECONCILIATION_ENTRY\", \"at\": \"2026-12-12T19:26:02.924033+00:00\", \"identity\": {\"pid\": 29611, \"ppid\": 29607, \"pgid\": 29611, \"birth\": [1797103553, 754128]}, \"request\": {\"schema\": \"NotebookASCLateObservationProfile.v1\", \"phase\": \"asc02-late-known-scope-transport-02\", \"authorized\": true, \"rootAuthority\": \"ROOT-MAC1-ASC02-LATE-020F-3ffe18bd\", \"createdAtUTC\": \"2026-12-12T19:25:50.920+00:00\", \"absoluteDeadlineUTC\": \"2026-12-12T19:26:50.920+00:00\", \"wholeSeconds\": 60, \"observationSeconds\": 20, \"observationDeadlineUTC\": null, \"observationDeadlineSetOnceAtConfirmedEntry\": true, \"probeTimeoutSeconds\": 4, \"sampleIntervalSeconds\": 5, \"ownRAMBytes\": 268435456, \"ownNEWBytes\": 16777216, \"MacFilesystemWrites\": false, \"GCPFilesystemWrites\": false, \"signalsAllowed\": false, \"GETCalls\": 0, \"NotesCalls\": 0, \"UICalls\": 0, \"automaticRetry\": false, \"automaticSuccessor\": false, \"originalDeadlineUTC\": \"2026-12-12T19:01:52.968+00:00\", \"priorLateDeadlineUTC\": \"2026-12-12T19:04:38.420+00:00\", \"providerJobID\": \"job_b54244ecf862\", \"providerStatus\": \"timeout\", \"providerExitCode\": -1, \"providerFinishedAt\": \"2026-12-12T19:01:55.857194+00:00\", \"sourceCommit\": \"bbbe3bf48627ce49378118bbf58a5392a1182198\", \"executionSHA256\": \"ad5572531eafaeea15b1d84c225aaf771c298231bc2317b62b5b86b05970ec7b\", \"providerReceiptSHA256\": \"9c263059b75348d3b102de679ede2be9fd18f827a6f14c8a5120e3cea7b93420\", \"priorLateProviderJobID\": \"job_f1d3b7d6fbfb\", \"priorLateProviderStatus\": \"failed\", \"priorLateProviderExitCode\": 1, \"priorLateProviderFinishedAt\": \"2026-12-12T19:04:40.622947+00:00\", \"priorLateProviderReceiptSHA256\": \"f6bb9551be29afacc621b7b854b6fba5ceaf93fc846a3a0f8eaa98b913a65c3d\", \"actualCustodyCommit\": \"c3d576bbb0133f52b364e7497eb2b91ddc79dab5\", \"recordedPID\": 18930, \"recordedPGID\": 18930, \"birth\": [1797102056, 117066], \"recordedParentPID\": 18911, \"recordedPIDs\": [18930, 18911, 18974, 19003, 19400, 21010, 20953], \"recordedPGIDs\": [18930, 18974, 19003, 19400, 21010], \"recordedOtherBirths\": {\"18974\": [1797102065, 852068], \"19400\": [1797102112, 523096], \"21010\": [1797102271, 938327]}, \"unrecordedBirthsRemainUnknown\": [18911, 19003, 20953], \"acceptanceScope\": \"Late known-scope observations only; never original timely FULL, ASC qualification or global closure\"}, \"transportDeadlineUTC\": \"2026-12-12T19:26:50.920+00:00\", \"observationDeadlineUTC\": \"2026-12-12T19:26:22.911135+00:00\", \"observationWindowStartsOnce\": true}\n{\"phase\": \"OBSERVATION_PROBE_ENTRY\", \"atUTC\": \"2026-12-12T19:26:03.034362+00:00\", \"pid\": 29630, \"expectedInheritedPGID\": 29611, \"timeoutSeconds\": 4}\n{\"phase\": \"OBSERVATION_HANDOFF\", \"atUTC\": \"2026-12-12T19:26:07.044171+00:00\", \"probePID\": 29630, \"expectedInheritedPGID\": 29611, \"probeExitCode\": null, \"reason\": \"PS_TIMEOUT_NO_SIGNAL\", \"outputComplete\": false}\nTraceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"<Notebook ASC02 late known-scope observer>\", line 27, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/bin/ps', '-axo', 'pid=,ppid=,pgid=,rss=,comm=']' timed out after 4 seconds"
+  }
+}
