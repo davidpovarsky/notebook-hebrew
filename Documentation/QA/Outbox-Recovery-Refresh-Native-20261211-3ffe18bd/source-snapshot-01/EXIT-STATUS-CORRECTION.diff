@@ -1,0 +1,8 @@
+--- source-reviewed-74c4/stage_source_snapshot.py
++++ source-snapshot-01/stage_source_snapshot.py
+@@ -118,3 +118,5 @@
+  if lock:fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
+  R["endedAt"]=now();R["secondsRemainingForExternalClosure"]=max(0,end-time.monotonic());save()
+  print(json.dumps({"outcome":R["outcome"],"result":str(E/"RESULT.json"),"sha256":sha(E/"RESULT.json"),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"filesCreated":R["filesCreated"],"error":R.get("error")}),flush=True)
++
++sys.exit(0 if R["outcome"]=="PASS" else 1)
