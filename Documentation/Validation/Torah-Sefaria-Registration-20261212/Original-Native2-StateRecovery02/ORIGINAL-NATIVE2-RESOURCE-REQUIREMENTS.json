@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ORIGINAL_RESOURCE_PROVENANCE_NO_NEW_ADMISSION",
+  "original": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "eaed71c20cece34c7a85f2ee760a755a4a4390b6",
+    "path": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/PHASE-FORECAST.json",
+    "sha256": "771d5ff13735af83f91e2fd1df1495cb2e8f351585e8c8a13977f392cb3697a4",
+    "ownNeedGiB": 3.0,
+    "ownRAMNeedGiB": 3.0
+  },
+  "currentRequired": {
+    "ownNEWGiB": 3,
+    "diskOSGiB": 4,
+    "ordinaryDiskGiB": 0.5,
+    "diskFloorBytesBeforeActualPeerGrowth": 8053063680,
+    "ownRAMGiB": 3,
+    "RAMOSGiB": 2.5,
+    "ordinaryRAMGiB": 0.5,
+    "RAMFloorBytesBeforeActualPeers": 6442450944
+  },
+  "historicalMarginsNotReused": {
+    "osDiskGiB": 1.25,
+    "osRAMGiB": 1.0
+  },
+  "lastActualReadings": {
+    "recoveryEntry": "2026-12-12T10:12:37.857445+00:00",
+    "recoveryEntryAvailableRAMBytes": 4099112960,
+    "physicalReturn": "2026-12-12T10:12:53.585706+00:00",
+    "freeDiskBytes": 7239163904,
+    "diskGapToAloneFloorBytes": 813899776,
+    "freshNativeAdmission": false
+  },
+  "existingControl": {
+    "runnerSHA256": "24a553dd67fdc6627b49c8412bb28889df9492058b69c8ab4d4ff99e0b85a942",
+    "dispatcherSHA256": "2f7585d7fea6a53273a2bf188a9b11716e65b8322b91e2d82e905fba12d9d31c",
+    "physicalCloserSHA256": "022da5d608372e49e77609565170452105c2b6b9c1e47caa42527a9d5e0ae61d",
+    "jobs": 2,
+    "buildSeconds": 900,
+    "discoverySeconds": 60,
+    "testSeconds": 300,
+    "forecastFreshnessSeconds": 180,
+    "expectedCases": 2,
+    "sourceInputs": 594,
+    "externalPins": 7,
+    "originalLocksAndOwnedAquaGUI": true
+  },
+  "RAMEnforcementBoundary": "The unchanged original runner records sysctl pressure/swap and enforces the fresh disk forecast; it has no numeric RAM assertion. The original parent admission must enforce the current3+2.5+.5GiB plus actual peer RAM before dispatch. This evidence does not create or execute an admission wrapper.",
+  "continuedGuards": [
+    "Exact Xcode27.0/27A266a; Aqua UID501",
+    "Same original mac-storage workspace/profile/plan",
+    "Full source Git blob/mode/hash validation and exact clean seven pins before/after",
+    "Original build/list/test invocation and once-only exact2 result reconciliation",
+    "Recorded process/exit receipts, independent two absent PID/PG samples, normal-lock availability and genuine owned GUI return"
+  ],
+  "prohibitedInference": [
+    "Recovery is not compiler warmth",
+    "Retained checkouts and state are counted in actual free space",
+    "No historical15/14 acceptance is relabelled as new2",
+    "No current resource reservation or native start"
+  ]
+}

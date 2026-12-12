@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "status": "PRIMARY_SOURCE_REVIEW_ONLY",
+  "authenticOriginalStateSHA256": "fe0734a3ff93d4dd9e1c4b12ddc3b7259559fd7662406c6ec5c0ff6c3c468aa7",
+  "stateSchema": 7,
+  "remoteCount": 7,
+  "localCount": 5,
+  "formerLocalRoot": {
+    "basedOn": null,
+    "packageRef": {
+      "identity": "notebooktorahintegration",
+      "kind": "fileSystem",
+      "location": "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+      "name": "NotebookTorahIntegration"
+    },
+    "state": {
+      "name": "fileSystem",
+      "path": "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration"
+    },
+    "subpath": "notebooktorahintegration"
+  },
+  "upstream": {
+    "repository": "swiftlang/swift-package-manager",
+    "releaseFamily": "release/6.4.0",
+    "commit": "18da3eb1e770679f6910890fbd52e95af53f67d2",
+    "AppleBinaryEquality": "NOT_ESTABLISHED; original installed toolchain remains the actual validation environment"
+  },
+  "sourceEvidence": [
+    {
+      "path": "Sources/Workspace/Workspace+Manifests.swift",
+      "gitBlob": "ebd3248a95846317c7c33d136c342311c950a93c",
+      "url": "https://github.com/swiftlang/swift-package-manager/blob/18da3eb1e770679f6910890fbd52e95af53f67d2/Sources/Workspace/Workspace%2BManifests.swift",
+      "lines": [
+        518,
+        529
+      ],
+      "exactExcerpt": "        let dependenciesToCheck = await Array(self.state.dependencies)\n        // Remove any managed dependency which has become a root.\n        for dependency in dependenciesToCheck {\n            if root.packages.keys.contains(dependency.packageRef.identity) {\n                await observabilityScope.makeChildScope(\n                    description: \"removing managed dependencies\",\n                    metadata: dependency.packageRef.diagnosticsMetadata\n                ).trap {\n                    try await self.remove(package: dependency.packageRef)\n                }\n            }\n        }",
+      "finding": "Original loadDependencyManifests removes a managed dependency whose identity is now a graph root."
+    },
+    {
+      "path": "Sources/Workspace/Workspace.swift",
+      "gitBlob": "9c50d75417343f3c9f20dbe157f0ccf49da52d89",
+      "url": "https://github.com/swiftlang/swift-package-manager/blob/18da3eb1e770679f6910890fbd52e95af53f67d2/Sources/Workspace/Workspace.swift",
+      "lines": [
+        1382,
+        1394
+      ],
+      "exactExcerpt": "    func remove(package: PackageReference) async throws {\n        guard let dependency = await self.state.dependencies[package.identity] else {\n            throw InternalError(\"trying to remove \\(package.identity) which isn't in workspace\")\n        }\n\n        // We only need to update the managed dependency structure to \"remove\"\n        // a local package.\n        //\n        // Note that we don't actually remove a local package from disk.\n        if case .fileSystem = dependency.state {\n            await self.state.remove(identity: package.identity)\n            try await self.state.save()\n            return",
+      "finding": "Original remove(package:) handles fileSystem by removing/saving the managed entry and returning; it explicitly does not delete the local package from disk."
+    }
+  ],
+  "decision": "Recover only the genuine exact state plus its exact existing checkouts. Leave the former local-root entry untouched for the original SwiftPM graph load/resolve to normalize naturally. Do not re-encode/delete/edit fields before the original command.",
+  "remaining": "Current native ownership/clean7/object-link/current-lease/normal-lock qualification is still required. This source proof does not establish build warmth, disk recovery, successful resolution or either native test.",
+  "macOperation": false
+}

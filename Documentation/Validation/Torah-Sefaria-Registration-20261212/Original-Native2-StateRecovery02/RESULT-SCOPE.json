@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "status": "ORIGINAL_STATE_AND_SEVEN_CHECKOUTS_RECOVERED_PHYSICALLY_RETURNED",
+  "notebookSource": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+  "componentOrigin": "19c8f429319f57eb740ef68b9336ea9a1c23dd66",
+  "precedingSourceStageEvidenceCommit": "3a3407b285cde3f56e1c63a835320cf1c8e3716f",
+  "operator": "Root; sole original recovery02 transport",
+  "entry": {
+    "at": "2026-12-12T10:12:37.857445+00:00",
+    "pid": 27691,
+    "pgid": 27691
+  },
+  "actualResult": {
+    "file": "actual/RESULT.json",
+    "sha256": "7258c51066cb6d130c32381f48be07c93a8567ad808ceabd549b16e794aa00e7",
+    "endedAt": "2026-12-12T10:12:50.755624+00:00"
+  },
+  "actualPhysicalReturn": {
+    "file": "actual/PHYSICAL-CLOSURE.json",
+    "sha256": "bb17d465b53f1e108ce58702f03163654c57faf74b713a7a561430cf6a5ab340",
+    "endedAt": "2026-12-12T10:12:53.585706+00:00",
+    "recordedPIDs": 71,
+    "recordedPrivateGroups": 71,
+    "emptySamples": 2,
+    "normalLocks": 3,
+    "nextPhaseAllocation": 0
+  },
+  "provider": {
+    "file": "actual/PROVIDER-NATURAL-RETURN.json",
+    "sha256": "a904ff30464bb31b46615a4ec77950f95195bfb34e07ba802e59c73c5cd22f81",
+    "id": "job_24abe4753bf6",
+    "exitCode": 0,
+    "durationSeconds": 29.21,
+    "finishedAt": "2026-12-12T10:12:55.757061+00:00",
+    "outputTruncated": false
+  },
+  "recovered": {
+    "authenticStateSHA256": "fe0734a3ff93d4dd9e1c4b12ddc3b7259559fd7662406c6ec5c0ff6c3c468aa7",
+    "stateSchema": 7,
+    "remoteCheckouts": 7,
+    "localEntries": 5,
+    "stateRecovered": true,
+    "cacheHandedOff": true,
+    "sameDeviceRenames": [
+      {
+        "from": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts",
+        "to": "/Users/m1/builds/notebook-torah-final-010da439/sefaria2-original-state-cache-recovery-02/original5bb-checkouts-remnant",
+        "dev": 16777232,
+        "ino": 144212038
+      },
+      {
+        "from": "/Users/m1/caches/managed/sources/fddd7ec0c358609bbf733708/checkouts",
+        "to": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts",
+        "dev": 16777232,
+        "ino": 149253665
+      },
+      {
+        "from": "/Users/m1/builds/notebook-torah-final-010da439/sefaria2-original-state-cache-recovery-02/original-fddd-workspace-state.json",
+        "to": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/workspace-state.json",
+        "dev": 16777232,
+        "ino": 149953801,
+        "kind": "authentic-state-file"
+      }
+    ]
+  },
+  "preserved": [
+    "Previously staged exact5c08/594 source and seven-pin lock",
+    "Original b849 provider source",
+    "Original source backup and old5bb remnant",
+    "Original fddd state file and bare repositories",
+    "Existing raw acceptance and finished fddd lease"
+  ],
+  "sourceReview": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "commit": "ff6ece97da6524cba6fce42ec7eda9b04726ca7a",
+    "path": "docs/continuation-20261212/sefaria-original-state-cache-recovery02-review/INDEPENDENT-EDITOR-REVIEW02.json",
+    "sha256": "88fa33c98770516e04a4402070c3c1c64a8b7ab70d326ed96317b91099bb50a0",
+    "repositoryMirror": "/mnt/development/projects/git-mirrors/hanlin-ai.git"
+  },
+  "scope": {
+    "sourceRestageInvocations": 0,
+    "resolverInvocations": 0,
+    "compilerInvocations": 0,
+    "nativeTests": "NOT_RUN",
+    "compilerWarmth": "NOT_ESTABLISHED",
+    "diskReclamationCreditBytes": 0
+  },
+  "measuredFreeAtPhysicalReturnBytes": 7239163904,
+  "qualification": "Completed cache custody recovery only. Native2 requires fresh actual owner, disk and RAM admission; no build or test acceptance is inherited.",
+  "writtenAt": "2026-12-12T10:20:28.080773+00:00"
+}

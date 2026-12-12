@@ -1,0 +1,327 @@
+--- actual-f4013-stage.py
++++ recover_original_state_and_checkouts.py
+@@ -1,13 +1,13 @@
+ #!/usr/bin/env python3
+-"""One bounded read of the original Session15/Workspace14 inputs and caches.
+-Original source stage and conditional owned checkout handoff; no resolve/compiler/native test.
++"""One bounded recovery of the authentic original seven-checkout SwiftPM state.
++Current source is already staged and stays in place; no resolve/compiler/native test.
+ --close independently binds the original two-sample/normal-lock return protocol.
+ """
+ from pathlib import Path
+-import datetime, fcntl, hashlib, json, os, re, signal, stat, subprocess, sys, time, tarfile
++import datetime, fcntl, hashlib, json, os, re, signal, stat, subprocess, sys, time
+ 
+ ROOT = Path("/Users/m1/builds/notebook-torah-final-010da439")
+-E = ROOT / "sefaria2-source-cache-stage-01"
++E = ROOT / "sefaria2-original-state-cache-recovery-02"
+ LOCKS = [Path("/Users/m1/.local/state/mac-storage/locks") / n for n in (
+     "d23e592e545e6b56021efaf3.workspace.lock",
+     "531d350288f23d256d9f2e49.packages.lock")]
+@@ -96,17 +96,22 @@
+ 
+ 
+ 
+-# Current source and original cache route. All live writes are reversible renames;
+-# this adapter neither generates a SwiftPM state/lock nor launches a resolver.
++# Current source is already staged. Only the owned checkout/remnant directories
++# and one byte-exact copy of the original state enter reversible renames.
++# SwiftPM alone may later update the recovered state; this phase does not resolve.
+ I = E / "inputs"
+-STAGE = E / "source-packet"
+-SOURCE_BACKUP = E / "source-before-b0f404c"
++SOURCE_STAGE = ROOT / "sefaria2-source-cache-stage-01"
++SOURCE_BACKUP = SOURCE_STAGE / "source-before-b0f404c"
+ REMNANT_BACKUP = E / "original5bb-checkouts-remnant"
+ DONOR = CACHE / "sources/fddd7ec0c358609bbf733708/checkouts"
+ DEST = CACHE / "derived/5bb556151acc996a1d3c3da6/checkouts"
+ STATE = DEST.parent / "workspace-state.json"
++DONOR_STATE = DONOR.parent / "workspace-state.json"
++STATE_COPY = E / "original-fddd-workspace-state.json"
++AUTHENTIC_STATE_SHA = "fe0734a3ff93d4dd9e1c4b12ddc3b7259559fd7662406c6ec5c0ff6c3c468aa7"
++SOURCE_STAGE_RESULT_SHA = "814319c772eb8bf3cccc0d4950cbe73d51e21e7907c6b6e0dd117ee0cd205d95"
++SOURCE_STAGE_FULL_SHA = "3e501f9146b6d7be5204350669e1c5c05cc794dce5e8c4bf37a1a8de67560aa7"
+ CURRENT_MANIFEST_SHA = "b25138c192c4a7b6174edbc6f776914e13f6744026f74dab07bc86554b1f28f1"
+-PACKET_SHA = "bc195ef24bc3df635097de0d2c7a55e98ad2211524c2b1359e909b6ebad8105d"
+ SOURCE_SHA = "5c08d365419bbd25ba9ca5c65edaff0907f5f422"
+ LEASE_ROOT = Path("/Users/m1/.local/state/mac-storage/leases")
+ moves = []
+@@ -152,9 +157,13 @@
+     return {"path":str(path), "exitCode":rc, "stdout":"","stderr":""}
+ 
+ def state_qualification(current_manifest):
+-    assert metadata(STATE)["uid"] == 501, str(STATE)
+-    value = protected(STATE)
+-    assert isinstance(value.get("version"), int)
++    state_metadata = metadata(DONOR_STATE)
++    assert state_metadata["exists"] and not state_metadata["directory"] and not state_metadata["symlink"] and state_metadata["uid"] == 501, state_metadata
++    assert sha(DONOR_STATE) == AUTHENTIC_STATE_SHA
++    assert sha(I/"AUTHENTIC-FDDD-WORKSPACE-STATE.json") == AUTHENTIC_STATE_SHA
++    assert DONOR_STATE.read_bytes() == (I/"AUTHENTIC-FDDD-WORKSPACE-STATE.json").read_bytes()
++    value = protected(DONOR_STATE)
++    assert value["version"] == 7 and value["object"]["artifacts"] == [] and value["object"]["prebuilts"] == []
+     dependencies = value["object"]["dependencies"]
+     assert isinstance(dependencies,list)
+     expected = {p["identity"]:p for p in PINS}
+@@ -179,12 +188,16 @@
+             assert reference["kind"] == "fileSystem" and item["state"]["name"] == "fileSystem", item
+             location = Path(reference["location"])
+             assert location.is_absolute() and str(location / "Package.swift") in manifest_paths, item
++            assert item["state"]["path"] == str(location) and item.get("basedOn") is None, item
+             assert location.is_relative_to(ROOT/"source") or location.is_relative_to(ROOT/"original-b849"), item
+             local.append(item)
+     assert set(remote) == set(expected), sorted(remote)
+-    return {"path":str(STATE),"sha256":sha(STATE),"version":value["version"],
++    assert len(local) == 5 and {x["packageRef"]["identity"] for x in local} == {
++        "notebookkit","notebooktorahintegration","notessynckit","pinkhakit","pinkhasharedtorah"}
++    return {"path":str(DONOR_STATE),"sha256":sha(DONOR_STATE),"metadata":state_metadata,"version":value["version"],
+             "remote":remote,"local":local,
+-            "provenance":"Existing original5bb file, preserved byte-for-byte; no historical hash or regenerated state is asserted"}
++            "provenance":"Authentic original fddd state fe0734a3, byte-identical to direct native read; restored without JSON editing",
++            "formerRootEntry":"Original SwiftPM removes the local NotebookTorahIntegration managed entry when it becomes the root; no local-source deletion or caller state editing"}
+ 
+ def canonical_objects(path, identity, destination):
+     # Reject linked worktrees or an explicit old checkout worktree binding.
+@@ -262,6 +275,31 @@
+     after = metadata(destination)
+     assert (before["dev"],before["ino"]) == (after["dev"],after["ino"])
+ 
++def restore_original_state():
++    assert time.monotonic() < active_deadline
++    assert not STATE.exists() and not STATE.is_symlink()
++    assert not STATE_COPY.exists() and not STATE_COPY.is_symlink()
++    data = DONOR_STATE.read_bytes()
++    assert hashlib.sha256(data).hexdigest() == AUTHENTIC_STATE_SHA
++    with STATE_COPY.open("xb") as stream:
++        stream.write(data)
++        stream.flush()
++        os.fsync(stream.fileno())
++    before = metadata(STATE_COPY)
++    assert before["uid"] == 501 and not before["directory"] and not before["symlink"]
++    assert sha(STATE_COPY) == AUTHENTIC_STATE_SHA
++    assert before["dev"] == STATE.parent.stat().st_dev
++    move = {"from":str(STATE_COPY),"to":str(STATE),"dev":before["dev"],"ino":before["ino"],"kind":"authentic-state-file"}
++    save("MOVE-INTENT-%02d.json" % len(moves),move)
++    STATE_COPY.rename(STATE)
++    moves.append(move)
++    save("MOVE-DONE-%02d.json" % (len(moves)-1),move)
++    after = metadata(STATE)
++    assert (after["dev"],after["ino"]) == (before["dev"],before["ino"])
++    assert sha(STATE) == AUTHENTIC_STATE_SHA
++    result["stateRecovered"] = True
++    result["stateCopyMetadata"] = before
++
+ def mapped_old_rows(old):
+     rows=[]
+     for r in old["files"]:
+@@ -275,19 +313,29 @@
+     old = json.loads(MANIFEST.read_bytes())
+     current = json.loads((I/"SOURCE-MANIFEST.json").read_bytes())
+     assert sha(MANIFEST) == MANIFEST_SHA and sha(I/"SOURCE-MANIFEST.json") == CURRENT_MANIFEST_SHA
+-    if record.get("sourceStaged") is True:
+-        assert not original_verify_at(ROOT,current["files"])
+-        assert not original_verify_at(ROOT,mapped_old_rows(old))
+-        assert metadata(SOURCE_BACKUP)["ino"] == record["sourceBefore"]["ino"]
++    assert not original_verify_at(ROOT,current["files"])
++    assert not original_verify_at(ROOT,mapped_old_rows(old))
++    stage = json.loads((SOURCE_STAGE/"RESULT.json").read_bytes())
++    assert sha(SOURCE_STAGE/"RESULT.json") == SOURCE_STAGE_RESULT_SHA
++    assert sha(SOURCE_STAGE/"PHYSICAL-CLOSURE.json") == SOURCE_STAGE_FULL_SHA
++    assert metadata(SOURCE_BACKUP)["ino"] == stage["sourceBefore"]["ino"]
++    assert sha(DONOR_STATE) == AUTHENTIC_STATE_SHA
++    if record.get("cacheHandedOff") is True:
++        assert not DONOR.exists() and not DONOR.is_symlink()
++        assert metadata(DEST)["ino"] == record["donorBefore"]["ino"]
++        assert metadata(REMNANT_BACKUP)["ino"] == record["remnantBefore"]["ino"]
++        assert record.get("stateRecovered") is True and sha(STATE) == AUTHENTIC_STATE_SHA
++        assert metadata(STATE)["ino"] == record["stateCopyMetadata"]["ino"]
++        for row in record["donorCheckouts"]:
++            actual = metadata(DEST/NAMES[row["identity"]])
++            assert (actual["dev"],actual["ino"]) == (row["dev"],row["ino"])
+     else:
+-        assert not original_verify_at(ROOT,old["files"])
+-    if record.get("cacheHandedOff") is True:
+-        assert not DONOR.exists() and metadata(DEST)["ino"] == record["donorBefore"]["ino"]
+-        assert metadata(REMNANT_BACKUP)["ino"] == record["remnantBefore"]["ino"]
+-        assert sha(STATE) == record["stateQualification"]["sha256"]
+-        for row in record["donorCheckouts"]:
+-            actual=metadata(DEST/NAMES[row["identity"]])
+-            assert (actual["dev"],actual["ino"]) == (row["dev"],row["ino"])
++        assert not STATE.exists() and not STATE.is_symlink()
++        if "donorBefore" in record:
++            assert metadata(DONOR)["ino"] == record["donorBefore"]["ino"]
++        if "remnantBefore" in record:
++            assert metadata(DEST)["ino"] == record["remnantBefore"]["ino"]
++        assert not REMNANT_BACKUP.exists() and not REMNANT_BACKUP.is_symlink()
+     return True
+ 
+ 
+@@ -334,7 +382,8 @@
+         record["protectedFilesUnchanged"] = current == result.get("protectedHashes",{})
+         assert record["protectedFilesUnchanged"]
+         record["stagePostconditionsVerified"] = verify_stage_result(result)
+-        record["sourceStaged"] = result.get("sourceStaged",False)
++        record["sourceAlreadyStaged"] = True
++        record["stateRecovered"] = result.get("stateRecovered",False)
+         record["cacheHandedOff"] = result.get("cacheHandedOff",False)
+         record.update(state="PHYSICALLY_CLOSED",resultSHA256=sha(E/"RESULT.json"),
+                       qualificationStatus=result["status"],pids=sorted(pids),
+@@ -366,7 +415,7 @@
+          "lockMetadata":[metadata(p) for p in LOCKS]}
+ save("ENTRY.json",entry)
+ print(json.dumps({"entry":entry,"RAMGiB":0.5,"NEWBytes":64 * 1024 ** 2}),flush=True)
+-result = {"status":"SOURCE_STAGE_FAILED","pid":os.getpid(),"pgid":os.getpgrp(),
++result = {"status":"ORIGINAL_STATE_CACHE_RECOVERY_FAILED","pid":os.getpid(),"pgid":os.getpgrp(),
+           "startedAt":entry["at"],"commands":[],"protectedHashes":{},"cachePaths":[]}
+ held = []
+ active_deadline = deadline - 35
+@@ -430,13 +479,23 @@
+                         "RAMRequiredBytes":int(ram),"pressure":1,"peerSHA256":sha(E/"PEER-JOIN.json")}
+     assert available >= ram
+     assert sha(BASELINE)==LOCK_SHA and sha(MANIFEST)==MANIFEST_SHA
+-    assert sha(I/"SOURCE-MANIFEST.json")==CURRENT_MANIFEST_SHA and sha(I/"SOURCE-5c08.tar.gz")==PACKET_SHA
++    assert sha(I/"SOURCE-MANIFEST.json")==CURRENT_MANIFEST_SHA
++    assert sha(I/"AUTHENTIC-FDDD-WORKSPACE-STATE.json")==AUTHENTIC_STATE_SHA
+     old=json.loads(MANIFEST.read_bytes())
+     current=json.loads((I/"SOURCE-MANIFEST.json").read_bytes())
+     assert old["notebookSHA"]=="b0f404cc318483f82bdd37d5e1dde0b2c30464f8" and len(old["files"])==591
+     assert current["notebookSHA"]==SOURCE_SHA and len(current["files"])==594
+     assert current["providerSHA"]==old["providerSHA"]=="b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599"
+-    assert not original_verify_at(ROOT,old["files"])
++    assert not original_verify_at(ROOT,current["files"])
++    assert not original_verify_at(ROOT,mapped_old_rows(old))
++    assert sha(SOURCE_STAGE/"RESULT.json") == SOURCE_STAGE_RESULT_SHA
++    assert sha(SOURCE_STAGE/"PHYSICAL-CLOSURE.json") == SOURCE_STAGE_FULL_SHA
++    prior = protected(SOURCE_STAGE/"RESULT.json")
++    prior_full = protected(SOURCE_STAGE/"PHYSICAL-CLOSURE.json")
++    assert prior["status"] == "SOURCE_STAGED_CACHE_HANDOFF_REFUSED" and prior["sourceStaged"] is True
++    assert not prior.get("cacheHandedOff",False) and prior["resolverInvocations"] == 0
++    assert prior_full["state"] == "PHYSICALLY_CLOSED" and prior_full["nextPhaseAllocation"] == 0
++    result["sourceAlreadyStaged"] = True
+     for p in [BASELINE,MANIFEST,ROOT/"SOURCE-MANIFEST.json"]:
+         assert p.is_file() and not p.is_symlink()
+         result["protectedHashes"][str(p)]=sha(p)
+@@ -462,77 +521,44 @@
+     result["leases"]=[current_lease(plan["job_key"],plan,False),
+                       current_lease(fddd_plan["job_key"],fddd_plan,True)]
+     result["sourceBefore"]=safe_directory(ROOT/"source")
++    result["sourceBackupBefore"]=safe_directory(SOURCE_BACKUP)
+     result["holderChecks"]=[no_holders(ROOT/"source")]
+-    assert not STAGE.exists() and not SOURCE_BACKUP.exists() and not REMNANT_BACKUP.exists()
+-    # Extract only the already reviewed manifest members, with original Git modes.
+-    STAGE.mkdir()
+-    rows={r["path"]:r for r in current["files"]}
+-    with tarfile.open(I/"SOURCE-5c08.tar.gz","r:gz") as archive:
+-        members=archive.getmembers()
+-        assert len(members)==len(rows) and {m.name for m in members}==set(rows)
+-        for member in members:
+-            assert time.monotonic() < active_deadline
+-            relative=Path(member.name)
+-            assert not relative.is_absolute() and ".." not in relative.parts
+-            row=rows[member.name]
+-            path=STAGE/relative
+-            assert not path.exists() and not path.is_symlink()
+-            path.parent.mkdir(parents=True,exist_ok=True)
+-            if row["gitMode"]=="120000":
+-                assert member.issym()
+-                data=member.linkname.encode()
+-                os.symlink(member.linkname,path)
+-            else:
+-                assert member.isfile()
+-                data=archive.extractfile(member).read()
+-                path.write_bytes(data)
+-                path.chmod(int(row["gitMode"][-3:],8))
+-            assert hashlib.sha256(data).hexdigest()==row["sha256"]
+-            assert hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest()==row["gitBlob"]
+-    assert not original_verify_at(STAGE,current["files"])
+-    # A refusal here still permits the separately qualified immutable source
+-    # stage; it never changes a cache, lease, lock or resolver state.
+-    cache_ready=False
+-    try:
+-        result["stateQualification"]=state_qualification(current)
+-        result["donorBefore"]=safe_directory(DONOR)
+-        result["remnantBefore"]=safe_directory(DEST)
+-        assert set(p.name for p in DEST.iterdir()) <= {"Maktabah"}, "5bb acquired new live contents"
+-        result["holderChecks"].extend([no_holders(DONOR),no_holders(DEST)])
+-        result["donorCheckouts"]=checkout_qualification(DONOR,DEST,current)
+-        assert DONOR.stat().st_dev==DEST.parent.stat().st_dev==E.stat().st_dev
+-        assert deadline-time.monotonic() > 45
+-        cache_ready=True
+-    except Exception as error:
+-        result["cacheHandoffRefusal"]=repr(error)
+-        assert all(x.get("childReaped") is True for x in result["commands"])
+-    # Original current source and old raw inputs retain their real bytes/inodes.
+-    assert time.monotonic() < active_deadline
+-    rename_owned(ROOT/"source",SOURCE_BACKUP)
+-    rename_owned(STAGE/"source",ROOT/"source")
+-    result["sourceStaged"]=True
+-    assert not original_verify_at(ROOT,current["files"])
+-    if cache_ready:
+-        rename_owned(DEST,REMNANT_BACKUP)
+-        rename_owned(DONOR,DEST)
+-        # Alternates files move with their checkout: preserve bytes at the new
+-        # real path rather than retaining an obsolete path in the hash ledger.
+-        for oldpath in list(result["protectedHashes"]):
+-            p=Path(oldpath)
+-            if p.is_relative_to(DONOR):
+-                result["protectedHashes"][str(DEST/p.relative_to(DONOR))]=result["protectedHashes"].pop(oldpath)
+-        for pin in PINS:
+-            p=DEST/NAMES[pin["identity"]]
+-            assert git(p,"rev-parse","HEAD",pin["state"]["revision"]+"^{commit}").splitlines()==[pin["state"]["revision"]]*2
+-            assert not git(p,"status","--porcelain","--untracked-files=normal",maximum=20)
+-        result["cacheHandedOff"]=True
++    assert not STATE.exists() and not STATE.is_symlink(), "5bb acquired a state; refuse overwrite"
++    assert not STATE_COPY.exists() and not REMNANT_BACKUP.exists()
++    result["stateQualification"]=state_qualification(current)
++    result["donorBefore"]=safe_directory(DONOR)
++    result["remnantBefore"]=safe_directory(DEST)
++    assert set(p.name for p in DEST.iterdir()) <= {"Maktabah"}, "5bb acquired new live contents"
++    result["holderChecks"].extend([no_holders(DONOR),no_holders(DEST)])
++    rc,out,err=run_read(["/usr/sbin/lsof","-nP","-Fp",str(DONOR_STATE)],8)
++    assert rc == 1 and not out.strip() and not err.strip(), ("State has holder or query failed",rc,out,err)
++    result["holderChecks"].append({"path":str(DONOR_STATE),"exitCode":rc,"stdout":"","stderr":""})
++    result["donorCheckouts"]=checkout_qualification(DONOR,DEST,current)
++    assert DONOR.stat().st_dev==DEST.parent.stat().st_dev==E.stat().st_dev
++    assert deadline-time.monotonic() > 45
++    rename_owned(DEST,REMNANT_BACKUP)
++    rename_owned(DONOR,DEST)
++    # Keep each checkout's exact object-store links/HEAD/config; the original
++    # source bare repositories remain in place and are not cleanup candidates.
++    for oldpath in list(result["protectedHashes"]):
++        p=Path(oldpath)
++        if p.is_relative_to(DONOR):
++            result["protectedHashes"][str(DEST/p.relative_to(DONOR))]=result["protectedHashes"].pop(oldpath)
++    restore_original_state()
++    for pin in PINS:
++        p=DEST/NAMES[pin["identity"]]
++        assert git(p,"rev-parse","HEAD",pin["state"]["revision"]+"^{commit}").splitlines()==[pin["state"]["revision"]]*2
++        assert not git(p,"status","--porcelain","--untracked-files=normal",maximum=20)
++    result["cacheHandedOff"]=True
+     verify_stage_result(result)
+     assert all(sha(p)==h for p,h in result["protectedHashes"].items())
+     result["moves"]=moves
+-    result["status"]="SOURCE_AND_ORIGINAL_CACHE_HANDOFF_COMPLETE" if cache_ready else "SOURCE_STAGED_CACHE_HANDOFF_REFUSED"
++    result["status"]="ORIGINAL_STATE_AND_SEVEN_CHECKOUTS_RECOVERED"
+     result["resolverInvocations"]=0
+     result["compilerInvocations"]=0
+     result["nativeTests"]="NOT_RUN"
++    result["compilerWarmth"]="NOT_ESTABLISHED"
++
+ except BaseException as error:
+     result["error"]=repr(error)
+     # Roll back only our exact directory identities, never remove/copy data.
+@@ -550,7 +576,7 @@
+             break
+     result["rollback"]=rollback
+     if moves and len(rollback)==len(moves) and all(x["restored"] for x in rollback):
+-        result["sourceStaged"]=False
++        result["stateRecovered"]=False
+         result["cacheHandedOff"]=False
+         for oldpath in list(result["protectedHashes"]):
+             p=Path(oldpath)
+@@ -568,4 +594,4 @@
+     print(json.dumps({"status":result["status"],"error":result.get("error"),
+         "cacheHandoffRefusal":result.get("cacheHandoffRefusal"),"resultSHA256":sha(E/"RESULT.json"),
+         "pid":result["pid"],"pgid":result["pgid"],"normalLocksReleased":True}),flush=True)
+-raise SystemExit(0 if result["status"] in {"SOURCE_AND_ORIGINAL_CACHE_HANDOFF_COMPLETE","SOURCE_STAGED_CACHE_HANDOFF_REFUSED"} else 1)
++raise SystemExit(0 if result["status"] == "ORIGINAL_STATE_AND_SEVEN_CHECKOUTS_RECOVERED" else 1)

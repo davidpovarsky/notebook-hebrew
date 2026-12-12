@@ -1,0 +1,22 @@
+--- recovery-3dd70e2a.py
++++ recover_original_state_and_checkouts.py
+@@ -157,8 +157,8 @@
+     return {"path":str(path), "exitCode":rc, "stdout":"","stderr":""}
+ 
+ def state_qualification(current_manifest):
+-    item = metadata(DONOR_STATE)
+-    assert item["exists"] and not item["directory"] and not item["symlink"] and item["uid"] == 501, item
++    state_metadata = metadata(DONOR_STATE)
++    assert state_metadata["exists"] and not state_metadata["directory"] and not state_metadata["symlink"] and state_metadata["uid"] == 501, state_metadata
+     assert sha(DONOR_STATE) == AUTHENTIC_STATE_SHA
+     assert sha(I/"AUTHENTIC-FDDD-WORKSPACE-STATE.json") == AUTHENTIC_STATE_SHA
+     assert DONOR_STATE.read_bytes() == (I/"AUTHENTIC-FDDD-WORKSPACE-STATE.json").read_bytes()
+@@ -194,7 +194,7 @@
+     assert set(remote) == set(expected), sorted(remote)
+     assert len(local) == 5 and {x["packageRef"]["identity"] for x in local} == {
+         "notebookkit","notebooktorahintegration","notessynckit","pinkhakit","pinkhasharedtorah"}
+-    return {"path":str(DONOR_STATE),"sha256":sha(DONOR_STATE),"metadata":item,"version":value["version"],
++    return {"path":str(DONOR_STATE),"sha256":sha(DONOR_STATE),"metadata":state_metadata,"version":value["version"],
+             "remote":remote,"local":local,
+             "provenance":"Authentic original fddd state fe0734a3, byte-identical to direct native read; restored without JSON editing",
+             "formerRootEntry":"Original SwiftPM removes the local NotebookTorahIntegration managed entry when it becomes the root; no local-source deletion or caller state editing"}
