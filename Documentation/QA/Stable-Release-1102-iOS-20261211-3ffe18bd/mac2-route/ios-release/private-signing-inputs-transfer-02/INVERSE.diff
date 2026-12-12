@@ -1,0 +1,166 @@
+--- private-signing-inputs-transfer-02/signing_inputs_transit.py
++++ private-signing-inputs-transfer-01/signing_inputs_transit.py
+@@ -16,7 +16,7 @@
+ assert ad["rootAdmissionReference"] and current<=datetime.datetime.fromisoformat(ad["startByUTC"])
+ assert 20<(end-current).total_seconds()<=60
+ hard=time.monotonic()+(end-current).total_seconds();active=hard-20;work=active-6
+-started=time.monotonic();ev=root/"evidence/signing-inputs-transfer-02";groups=[];lock=None;counter=0
++started=time.monotonic();ev=root/"evidence/signing-inputs-transfer-01";groups=[];lock=None;counter=0
+ result={"outcome":"FAILED","sourceSHA":plan["sourceSHA"],"role":role,"owner":plan["owner"],"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"groups":groups,"lockPaths":[],"startedAt":now(),"wireBytes":0,"profilePayloadLoggedOrPersistedOutsideExactTarget":False,"signingOrUnlockOrBuildInvoked":False,"automaticRetry":False,"automaticSuccessor":False,"budgetsReleased":False}
+ def ordinary(path,kind="directory",safe_write_parent=False):
+  p=Path(path)
+--- private-signing-inputs-transfer-02/STREAM-SIGNING-INPUTS.prepared.py
++++ private-signing-inputs-transfer-01/STREAM-SIGNING-INPUTS.prepared.py
+@@ -14,21 +14,6 @@
+ assert isinstance(ad["peerAdditionalGCPBudgetBytes"],int) and ad["peerAdditionalGCPBudgetBytes"]>=0
+ assert ad["GCPPeerScopeReference"]
+ assert shutil.disk_usage(ev.parent).free>=112*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+-# Closed attempt01 authorizes no retry by itself; require its exact recorded zero-payload custody.
+-prior={}
+-for name,digest in plan["priorAttempt"]["proofFiles"].items():
+- p=Q/"prior-attempt01"/name;assert p.is_file() and not p.is_symlink()
+- b=p.read_bytes();assert len(b)<16384 and hashlib.sha256(b).hexdigest()==digest;prior[name]=json.loads(b)
+-assert set(prior)=={"MAC2-RESULT.json","MAC2-PHYSICAL-CLOSURE.json","TRANSPORT-RESULT.json","PHYSICAL-CLOSURE.json","SCOPE-RECONCILIATION.json","PROVIDER-TERMINAL.json"}
+-r=prior["MAC2-RESULT.json"];f=prior["MAC2-PHYSICAL-CLOSURE.json"];t=prior["TRANSPORT-RESULT.json"];a=prior["PHYSICAL-CLOSURE.json"];s=prior["SCOPE-RECONCILIATION.json"];j=prior["PROVIDER-TERMINAL.json"]["job"]
+-assert r["outcome"]=="FAILED" and r["sourceSHA"]==plan["sourceSHA"] and r["role"]=="import" and r["wireBytes"]==0 and r["groups"]==[] and r["lockPaths"]==[]
+-assert f["outcome"]=="FULL_PHYSICAL_RETURN" and f["sourceSHA"]==plan["sourceSHA"] and f["resultSHA256"]==plan["priorAttempt"]["macResult"]["sha256"]
+-assert t["outcome"]=="FAILED" and t["sentBytes"]==t["readBytes"]==0 and t["remoteMutationUnknown"] is False and t["sshExit"]=={"import":1}
+-assert a["outcome"]=="HANDOFF_REQUIRED" and set(a["remote"])=={"import"} and a["remote"]["import"]["receipt"]["sha256"]==plan["priorAttempt"]["macPhysical"]["sha256"]
+-assert s["phaseOutcome"]=="FAILED_BEFORE_PAYLOAD" and s["originalAggregatePreserved"] is True and s["originalAggregateSHA256"]==plan["priorAttempt"]["proofFiles"]["PHYSICAL-CLOSURE.json"]
+-assert s["actuallyEnteredHosts"]==["Mac2"] and s["Mac1ExporterEntered"] is False and s["currentScope"]==0 and s["allActuallyEnteredScopesPhysicallyReturned"] is True
+-assert s["Mac2ResultSHA256"]==plan["priorAttempt"]["macResult"]["sha256"] and s["Mac2PhysicalSHA256"]==plan["priorAttempt"]["macPhysical"]["sha256"]
+-assert j["id"]==s["GCPProviderJobID"]=="job_c670c6660109" and j["status"]=="failed" and j["exit_code"]==s["GCPProviderNaturalExitCode"]==1 and j["finished_at"]==s["GCPProviderFinishedAt"] and j["error"] is None and j["output_truncated"] is False
+ for name,digest in plan["transportFiles"].items():assert sha(Q/name)==digest
+ small={}
+ for name in [plan["controllerFile"],"transit_launcher.py","finite_observer.py",planpath.name]:
+--- private-signing-inputs-transfer-02/REMOTE-ENVELOPE.prepared.py
++++ private-signing-inputs-transfer-01/REMOTE-ENVELOPE.prepared.py
+@@ -1,5 +1,5 @@
+ # Existing authenticated root transport to normal m1 Aqua; no authorization is embedded.
+-import pathlib,os,sys,json,hashlib,base64,socket,datetime,time,stat
++import pathlib,os,sys,json,hashlib,base64,socket,datetime,time
+ AD=ROOT_FILL_FRESH_ADMISSION
+ FILES=ROOT_FILL_SMALL_FILES
+ PLAN_NAME="PLAN.signing-inputs-transit.prepared.json"
+@@ -14,18 +14,6 @@
+ assert not os.path.lexists(base),"Existing transit namespace must be reconciled, never overwritten"
+ for p in [base.parent,*base.parent.parents]:assert p.is_dir() and not p.is_symlink()
+ assert base.parent.stat().st_uid==501 and base.parent.stat().st_gid==20
+-# Attempt01 is immutable and closed; only its already-recorded importing host entered.
+-if AD["role"]=="import":
+- prior={}
+- for key in ("macResult","macPhysical"):
+-  binding=plan["priorAttempt"][key];p=pathlib.Path(binding["path"])
+-  for q in [p,*p.parents]:assert not q.is_symlink()
+-  s=p.lstat();assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid)==(501,20)
+-  b=p.read_bytes();assert len(b)<16384 and hashlib.sha256(b).hexdigest()==binding["sha256"]
+-  prior[key]=json.loads(b)
+- assert prior["macResult"]["outcome"]=="FAILED" and prior["macResult"]["sourceSHA"]==plan["sourceSHA"]
+- assert prior["macResult"]["role"]=="import" and prior["macResult"]["wireBytes"]==0 and prior["macResult"]["groups"]==[] and prior["macResult"]["lockPaths"]==[]
+- assert prior["macPhysical"]["outcome"]=="FULL_PHYSICAL_RETURN" and prior["macPhysical"]["sourceSHA"]==plan["sourceSHA"] and prior["macPhysical"]["resultSHA256"]==plan["priorAttempt"]["macResult"]["sha256"]
+ expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
+ assert set(FILES)==set(expected)
+ data={}
+@@ -35,7 +23,7 @@
+  data[n]=b
+ assert sum(map(len,data.values()))<131072
+ base.mkdir(mode=0o755);os.chown(base,501,20)
+-ctrl=base/"control-signing-inputs-02";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
++ctrl=base/"control-signing-inputs-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
+ for name,b in data.items():
+  f=ctrl/name
+  with f.open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
+--- private-signing-inputs-transfer-02/PHYSICAL.prepared.py
++++ private-signing-inputs-transfer-01/PHYSICAL.prepared.py
+@@ -7,7 +7,7 @@
+ def remaining(cap=3):
+  r=end-time.time();assert r>0,"Closure deadline exhausted";return min(r,cap)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ev=P/"evidence/signing-inputs-transfer-02";rp=ev/"RESULT.json"
++ev=P/"evidence/signing-inputs-transfer-01";rp=ev/"RESULT.json"
+ result=json.loads(rp.read_bytes());assert sha(rp)==REQUEST["resultSHA256"]
+ pids={result["controllerPID"],REQUEST["launcherPID"],REQUEST["childPID"]}
+ groups={result["controllerPGID"],REQUEST["launcherPGID"],REQUEST["childPGID"]}
+--- private-signing-inputs-transfer-02/PLAN.signing-inputs-transit.prepared.json
++++ private-signing-inputs-transfer-01/PLAN.signing-inputs-transit.prepared.json
+@@ -187,7 +187,7 @@
+     "sha256": "5b4df12d19014ce0ce04d86645ad709e955bfec13584ece2bebadcbc8b62664c"
+   },
+   "controllerFile": "signing_inputs_transit.py",
+-  "controllerSHA256": "2238bd671789e371ef44b003a878fc6d10d97b8c3d7cc5f5e821a8c595ed24fa",
++  "controllerSHA256": "6eae88fa1ae5a0cb054ff50ae6d756b1a96fbd4f8178bd7f19c105ca77950518",
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+   "launcherSHA256": "75073072c9b8116028f6c8ba12c3720c262f1c1e5d3a2d75fd1d4773f2bbd1c4",
+   "wholeSeconds": 60,
+@@ -198,7 +198,7 @@
+     "export": {
+       "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+       "sshAlias": "scaleway-mac",
+-      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/signing-inputs-export-02",
++      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/signing-inputs-export-01",
+       "newDiskForecastBytes": 16777216,
+       "RAMForecastBytes": 268435456,
+       "operatingDiskMarginBytes": 1073741824,
+@@ -207,7 +207,7 @@
+     "import": {
+       "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+       "sshAlias": "scaleway-mac-2",
+-      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/signing-inputs-transfer-02",
++      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/signing-inputs-transfer-01",
+       "newDiskForecastBytes": 16777216,
+       "RAMForecastBytes": 268435456,
+       "operatingDiskMarginBytes": 6442450944,
+@@ -236,38 +236,11 @@
+   "automaticRetry": false,
+   "automaticSuccessor": false,
+   "transportFiles": {
+-    "signing_inputs_transit.py": "2238bd671789e371ef44b003a878fc6d10d97b8c3d7cc5f5e821a8c595ed24fa",
+-    "STREAM-SIGNING-INPUTS.prepared.py": "63e626d014384996cac726ed5efb9ee45bf57cc939873c4bb6c44507619635b7",
+-    "REMOTE-ENVELOPE.prepared.py": "19309f67b3c5af6c5d86e5b817dd96289caf7dcd1270401cac4b732c0d8bd3e1",
+-    "PHYSICAL.prepared.py": "ec5e9705d1e74a7d178c0f7de43c35c640e64cebb32e64ae874e2bee719a3c62",
++    "signing_inputs_transit.py": "6eae88fa1ae5a0cb054ff50ae6d756b1a96fbd4f8178bd7f19c105ca77950518",
++    "STREAM-SIGNING-INPUTS.prepared.py": "c1dd94488f48fca0caa6318efdefe69e52a3a3616c149a5ff2b2765b1504d199",
++    "REMOTE-ENVELOPE.prepared.py": "c92d315843b47c1bddb289fceb2ff7c8f2e8c22f1d95541ab88b0614c6dd21cc",
++    "PHYSICAL.prepared.py": "796b23b60ad4b76c790face9f922a170d10c7c550a1b5f7c14d3d3703e1f6a60",
+     "transit_launcher.py": "75073072c9b8116028f6c8ba12c3720c262f1c1e5d3a2d75fd1d4773f2bbd1c4",
+     "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+-  },
+-  "priorAttempt": {
+-    "originalPacketCommit": "7a5dcd96b34b5b3769a3b938620a86f02c62849c",
+-    "actualEvidenceCommit": "20d50dd8c5a634c306cfc98d610ae63861689191",
+-    "outcome": "FAILED_BEFORE_PAYLOAD",
+-    "originalAggregateOutcome": "HANDOFF_REQUIRED",
+-    "soleActuallyEnteredHost": "Mac2",
+-    "Mac1ExporterEntered": false,
+-    "macResult": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/signing-inputs-transfer-01/evidence/signing-inputs-transfer-01/RESULT.json",
+-      "sha256": "4424540bc8fbf198ebe4f591cd082fa239faba78e038ccb4e78ab5b32baa264c"
+-    },
+-    "macPhysical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/signing-inputs-transfer-01/evidence/signing-inputs-transfer-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "1ae3462298774d7a70bb9574b7c6a90343ba01961da8dc530b77b15ca09c59f7"
+-    },
+-    "proofFiles": {
+-      "MAC2-RESULT.json": "4424540bc8fbf198ebe4f591cd082fa239faba78e038ccb4e78ab5b32baa264c",
+-      "MAC2-PHYSICAL-CLOSURE.json": "1ae3462298774d7a70bb9574b7c6a90343ba01961da8dc530b77b15ca09c59f7",
+-      "TRANSPORT-RESULT.json": "1722fc9a5b32b3b7d8f2b905fb28f04438ec3f58ba07e581baf50c033d682568",
+-      "PHYSICAL-CLOSURE.json": "b5ef245b6b2f4b9389c63a95c2b620029470426fb523185db5a098ac5ca96663",
+-      "SCOPE-RECONCILIATION.json": "3ddb5788da4b4b26e76858960d5055a13fb53a952872da4edd77529dcd6e2f7a",
+-      "PROVIDER-TERMINAL.json": "bfd88eb89b48537f4c68a7a671ffc365919a75d094f7b7f2c5793f27b2ed2bf8"
+-    },
+-    "retainedOriginalAggregateUnchanged": true,
+-    "allTenDestinationsStillRequireFreshAbsence": true,
+-    "freshRootAdmissionRequired": true
+   }
+ }
+--- private-signing-inputs-transfer-02/ADMISSION.example.json
++++ private-signing-inputs-transfer-01/ADMISSION.example.json
+@@ -2,7 +2,7 @@
+   "rootAllocationConfirmed": false,
+   "owner": "/root/asana_quality_storage",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+-  "planSHA256": "976fecf5fff9749a9b6e110cb8cf383a61ac60d819ce7c5fab8a04fb263cc828",
++  "planSHA256": "e6d122df6daa99c66d909ad2bf6fddcb35fe07f84b3d1b3b47aa752db0e95554",
+   "rootAdmissionReference": null,
+   "startByUTC": null,
+   "absoluteDeadlineUTC": null,

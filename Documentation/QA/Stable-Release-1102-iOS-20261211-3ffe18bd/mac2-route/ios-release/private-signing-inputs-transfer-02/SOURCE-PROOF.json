@@ -1,0 +1,104 @@
+{
+  "schema": "NotebookPrivateSigningTransferFresh02Source.v1",
+  "sourceOnly": true,
+  "freshAdmission": false,
+  "originalPacketCommit": "7a5dcd96b34b5b3769a3b938620a86f02c62849c",
+  "priorActualEvidenceCommit": "20d50dd8c5a634c306cfc98d610ae63861689191",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "before": {
+    "signing_inputs_transit.py": {
+      "bytes": 12416,
+      "sha256": "6eae88fa1ae5a0cb054ff50ae6d756b1a96fbd4f8178bd7f19c105ca77950518"
+    },
+    "STREAM-SIGNING-INPUTS.prepared.py": {
+      "bytes": 10647,
+      "sha256": "c1dd94488f48fca0caa6318efdefe69e52a3a3616c149a5ff2b2765b1504d199"
+    },
+    "REMOTE-ENVELOPE.prepared.py": {
+      "bytes": 2245,
+      "sha256": "c92d315843b47c1bddb289fceb2ff7c8f2e8c22f1d95541ab88b0614c6dd21cc"
+    },
+    "PHYSICAL.prepared.py": {
+      "bytes": 3110,
+      "sha256": "796b23b60ad4b76c790face9f922a170d10c7c550a1b5f7c14d3d3703e1f6a60"
+    },
+    "transit_launcher.py": {
+      "bytes": 1959,
+      "sha256": "75073072c9b8116028f6c8ba12c3720c262f1c1e5d3a2d75fd1d4773f2bbd1c4"
+    },
+    "finite_observer.py": {
+      "bytes": 8311,
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+    },
+    "PLAN.signing-inputs-transit.prepared.json": {
+      "bytes": 11830,
+      "sha256": "e6d122df6daa99c66d909ad2bf6fddcb35fe07f84b3d1b3b47aa752db0e95554"
+    },
+    "ADMISSION.example.json": {
+      "bytes": 913,
+      "sha256": "18f50e7a848f20ce902197f83b69f592c6d132cf3b4f73b75f7b9f9f9c005708"
+    }
+  },
+  "after": {
+    "signing_inputs_transit.py": {
+      "bytes": 12416,
+      "sha256": "2238bd671789e371ef44b003a878fc6d10d97b8c3d7cc5f5e821a8c595ed24fa"
+    },
+    "STREAM-SIGNING-INPUTS.prepared.py": {
+      "bytes": 12735,
+      "sha256": "63e626d014384996cac726ed5efb9ee45bf57cc939873c4bb6c44507619635b7"
+    },
+    "REMOTE-ENVELOPE.prepared.py": {
+      "bytes": 3202,
+      "sha256": "19309f67b3c5af6c5d86e5b817dd96289caf7dcd1270401cac4b732c0d8bd3e1"
+    },
+    "PHYSICAL.prepared.py": {
+      "bytes": 3110,
+      "sha256": "ec5e9705d1e74a7d178c0f7de43c35c640e64cebb32e64ae874e2bee719a3c62"
+    },
+    "transit_launcher.py": {
+      "bytes": 1959,
+      "sha256": "75073072c9b8116028f6c8ba12c3720c262f1c1e5d3a2d75fd1d4773f2bbd1c4"
+    },
+    "finite_observer.py": {
+      "bytes": 8311,
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+    },
+    "PLAN.signing-inputs-transit.prepared.json": {
+      "bytes": 13520,
+      "sha256": "976fecf5fff9749a9b6e110cb8cf383a61ac60d819ce7c5fab8a04fb263cc828"
+    },
+    "ADMISSION.example.json": {
+      "bytes": 913,
+      "sha256": "856027cb16ed4370c3b9729ef2e97666f5874950ee3371be741ea5475b4afbe3"
+    }
+  },
+  "changedScope": [
+    "Fresh02 host/control/evidence namespaces",
+    "Exact retained01 failed/zero-payload/sole-host FULL/provider custody before dispatch and Mac2 staging",
+    "Dependent hashes only"
+  ],
+  "unchangedWorkerExceptEvidenceLiteral": true,
+  "unchangedPhysicalExceptEvidenceLiteral": true,
+  "unchangedLauncherObserver": true,
+  "unchangedFilesAndDestinations": true,
+  "originalBounds": {
+    "whole": 60,
+    "active": 40,
+    "closure": 20,
+    "eachMacRAMBytes": 268435456,
+    "eachMacNEWBytes": 16777216,
+    "GCPRAMBytes": 268435456,
+    "GCPNEWBytes": 16777216,
+    "GCPReserveBytes": 100663296
+  },
+  "noOriginalFloorOrPredicateReduced": true,
+  "priorAggregateRemainsHANDOFF_REQUIRED": true,
+  "sourceCorrectionOfDiskRefusal": false,
+  "forwardSHA256": "09ee27829c66ced111c7f5345f7c80447e4ceafed500f73372414b3744193e34",
+  "inverseSHA256": "cce988a6ee6bc21c5e41c5a9c2757346d13c0670d88520218757fa98b033cbf4",
+  "syntaxParseOnly": true,
+  "testsOrMacCalls": false,
+  "profilePayloadAccessOrCopy": false,
+  "automaticRetryOrSuccessor": false
+}
