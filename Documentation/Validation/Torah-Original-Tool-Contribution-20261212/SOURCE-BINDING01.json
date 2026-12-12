@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "sourceBase": "30229108fc95b3adac9bf4ca97a899dd2da5f873",
+  "branch": "feat/notebook-torah-tool-contribution-20261212-5d1c1ec6",
+  "worktree": "/mnt/development/projects/notebook-torah-tool-contribution-5d1c1ec6",
+  "sourceFiles": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Package.swift",
+      "sha256": "d4dbec2d0c598d0f763178a7848e1b4d8dae5e72b0ecd7dd07c03deaec882b19",
+      "gitBlob": "f044eac8e77c974a5234bc8e6baf42c44ab8b623",
+      "bytes": 5655
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift",
+      "sha256": "651dcc2937b1106b8084d05a5eb257d19380de48f8fd14092e88713d6b814561",
+      "gitBlob": "db199cebc67dc64ebd238f5b1805d0280dbe95ed",
+      "bytes": 7094
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift",
+      "sha256": "2adcacba637aeeac493f52658eb0b9c40d8f1b192ef7571b03eee94b14a91bf6",
+      "gitBlob": "f1d6d372ca6adfce1ffcb2273c72ff9577fba055",
+      "bytes": 11516
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinTorahContribution.swift",
+      "sha256": "a884a23cf27fae709ff0b48060cf305e80b77f550d28bc93634b174c5bd7394b",
+      "gitBlob": "f9e2f03c9d091d9f03078b5f6e084352fe552899",
+      "bytes": 5456
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinTorahContributionTests.swift",
+      "sha256": "9a9a5dce578df451ac33952eb4fd8e756ce31ac5c52af35e0ea5c77d0c436ccc",
+      "gitBlob": "367469565011cd921a17511550a612705da96703",
+      "bytes": 23947
+    }
+  ],
+  "candidateSHA256": "c412bc0c8bd79b3f786a0e9936d13cb78283bee4f9d69cccdca846d46debb2ae",
+  "requiredHanlinSource": "53b1c4d4f8ef155fa7553cf06a0471e94ba2e0aa",
+  "producerSourceStatus": "PUBLISHED_SOURCE_ONLY",
+  "producerMessage": "msg-29230fb3b05a4193935cdd2c194a74c0",
+  "producerInputs": [
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+      "gitBlob": "e49f4f659291a4db4324591690e9948df27802e9",
+      "sha256": "3c5833e438fe58206a0cf1d8d7b15c5e0a0cdf0565963912248bb3806289ee93",
+      "bytes": 20804
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolCatalog.swift",
+      "gitBlob": "6d1e523a6f9c3c70104b409634c35e67460f9448",
+      "sha256": "e554874d6d4355607a007dcd2110b4318159336fc16b0c917bef8a5f7aee20c1",
+      "bytes": 5625
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift",
+      "gitBlob": "22a8bacf702dfb567715b635c7075c32ce79da47",
+      "sha256": "24db64aee5de5f37bf1e471059654ac7791fd952d6ef71ceb0854ab5e4616ed5",
+      "bytes": 29125
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift",
+      "gitBlob": "ee31547866a20087f328e86165b44a214c44a51a",
+      "sha256": "36c52c3fae81491287b5e87c47450963e8bbb9564611700d43f7fd5edb1d2b18",
+      "bytes": 138297
+    }
+  ],
+  "originalAliasesMigrationQuestion": "msg-5465175b42204b9a95e13f9bf54ab811",
+  "duplicateAliases": "EXPLICIT_REFUSAL_RETAINED",
+  "registry": "actual source.inspector.repository.sourceRegistry; no new registry",
+  "operations": [
+    "torah_get_section",
+    "torah_search_text",
+    "torah_cite"
+  ],
+  "nativeQuoteInsertion": "nil; durable atomic anchor/receipt absent",
+  "scope": "actual native binding + Kit source + original registration + H53 issued invocation validation",
+  "networkPolicy": "actual captured runtime.sourceSearchAllowsNetwork; original registry enforces it",
+  "oldTestInputs": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+      "sha256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0",
+      "bytes": 33754
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinNativeSourceAssociationTests.swift",
+      "sha256": "09773a2a013e497f27517de6ee87c841fa6c5647c49ed9871c0b0d6cfb5e03ef",
+      "bytes": 31301
+    }
+  ],
+  "newMethods": [
+    "testOriginalServicesAndCatalogKeepTheirActualOwners",
+    "testSearchUsesOriginalDispatcherAndSefariaTransport",
+    "testOriginalNetworkPolicyCannotBeBroadenedByTheContribution",
+    "testOnlyTheDisplayedOriginalProviderIsAdmitted",
+    "testOriginalDuplicateContributionIsAnExplicitRefusal",
+    "testRuntimeReplacementClosesTheCapturedSourceBeforeAnotherRead",
+    "testKitRetirementWhileOriginalSearchWaitsSuppressesPublication"
+  ],
+  "newMethodCount": 7,
+  "testPrerequisites": "real Notebook Application soleContext, matching actual bundle/native policy, configured original creation policy, original H53 Application and HanlinTorahTools products, same original PinkhaKit root",
+  "testTransport": "original Sefaria provider; only the original TorahHTTPTransport boundary refuses HTTP, no replacement provider/model/auth",
+  "build": "NOT_RUN",
+  "native": "NOT_RUN",
+  "macActions": 0,
+  "staticChecks": [
+    "five scoped index paths",
+    "full diff whitespace clean",
+    "exact producer Git blobs",
+    "old15+7 files byte-identical"
+  ]
+}

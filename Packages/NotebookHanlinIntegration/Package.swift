@@ -23,12 +23,16 @@ if FileManager.default.fileExists(atPath: installationPath) {
         fatalError("The original Hanlin SDK installation receipt is invalid; run its original installer.")
     }
     includesApplication = products.contains("HanlinApplication")
+    if includesApplication && !products.contains("HanlinTorahTools") {
+        fatalError("Install the original HanlinTorahTools product alongside HanlinApplication; the displayed Torah host requires both.")
+    }
 } else {
     // Preserve the existing full-source SDK contract when no installer receipt exists.
     includesApplication = true
 }
 let applicationDependencies: [Target.Dependency] = includesApplication
-    ? [.product(name: "HanlinApplication", package: "HanlinSDK", condition: .when(platforms: [.iOS]))]
+    ? [.product(name: "HanlinApplication", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+       .product(name: "HanlinTorahTools", package: "HanlinSDK", condition: .when(platforms: [.iOS]))]
     : []
 
 let inspector: Package.Dependency
@@ -42,6 +46,16 @@ if let root = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"] {
         revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea")
 }
 
+// Direct test use of the ORIGINAL transport protocol uses the same existing
+// PinkhaKit package/root already selected by NotebookTorahIntegration.
+let originalDocumentsRoot = ProcessInfo.processInfo.environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"]
+    ?? URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        .appendingPathComponent("../../Vendor/UnifiedDocuments").standardizedFileURL.path
+guard originalDocumentsRoot.hasPrefix("/"),
+      FileManager.default.fileExists(atPath: originalDocumentsRoot + "/Modules/PinkhaKit/Package.swift") else {
+    fatalError("Use the same verified original UnifiedDocuments checkout as NotebookTorahIntegration.")
+}
+
 let package = Package(
     name: "NotebookHanlinIntegration",
     defaultLocalization: "en",
@@ -51,6 +65,7 @@ let package = Package(
         .package(path: "../NotebookKit"),
         .package(path: "../NotebookTorahIntegration"),
         .package(name: "HanlinSDK", path: hanlinRoot),
+        .package(name: "PinkhaKit", path: originalDocumentsRoot + "/Modules/PinkhaKit"),
         inspector,
     ],
     targets: [.target(name: "NotebookHanlinIntegration", dependencies: [
@@ -65,6 +80,7 @@ let package = Package(
        swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
         .testTarget(name: "NotebookHanlinIntegrationTests", dependencies: [
             "NotebookHanlinIntegration",
+            .product(name: "PinkhaKit", package: "PinkhaKit", condition: .when(platforms: [.iOS])),
             .product(name: "NotebookKit", package: "NotebookKit"),
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
             .product(name: "TorahInspectorUI", package: "TorahInspectorKit"),

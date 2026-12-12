@@ -71,8 +71,22 @@ public final class NotebookHanlinApplication {
     public func workspaceExtension(torahHost: NotebookWorkspaceTorahHost) -> NotebookWorkspaceExtension {
         NotebookHanlinWorkspace.workspaceExtension(torahHost: torahHost)
             .decoratingRoot { [self] content, _ in
-                content.task { await activate() }
+                content.task { await activate(torahHost: torahHost) }
             }
+    }
+
+    private func activate(torahHost: NotebookWorkspaceTorahHost) async {
+        #if canImport(AI_Hanlin)
+        guard let scopes else { return }
+        do { try scopes.bindTorahHost(torahHost) }
+        catch {
+            // A different root must not retarget a live source. Its services
+            // remain unavailable; an existing valid root is not retired here.
+            startupErrorDescription = error.localizedDescription
+            return
+        }
+        #endif
+        await activate()
     }
 
     /// A transient window/sheet disappearance does not cancel the shared

@@ -2,6 +2,7 @@
 import AI_Hanlin
 import Foundation
 import HanlinHostContracts
+import NotebookTorahIntegration
 
 /// Binds the original services supplied for an ACTUAL original Session to the
 /// already captured native note and window. This owns no Session, engine,
@@ -18,6 +19,7 @@ final class NotebookHanlinServiceScopes {
     private let policy: NotebookHanlinApplicationPolicy
     private let currentBundleIdentifier: @MainActor () -> String?
     private weak var context: HanlinApplicationContext?
+    private weak var torahHost: NotebookWorkspaceTorahHost?
     private var phase = Phase.active
     private var registrations: [Key: Registration] = [:]
 
@@ -40,6 +42,17 @@ final class NotebookHanlinServiceScopes {
             throw NotebookHanlinEmbeddingError.originalHostUnavailable
         }
         context = original
+    }
+
+    /// The real application root supplies its already retained source owner.
+    /// Repeated mounts may bind the same owner; a different owner is not a
+    /// silent replacement for sources already displayed by this application.
+    func bindTorahHost(_ original: NotebookWorkspaceTorahHost) throws {
+        try requireApplication(admitting: true)
+        guard torahHost == nil || torahHost === original else {
+            throw NotebookHanlinEmbeddingError.alreadyOwned
+        }
+        torahHost = original
     }
 
     /// The SDK calls this only after creating its genuine identity and original
@@ -87,10 +100,18 @@ final class NotebookHanlinServiceScopes {
         guard actual == session.context else { throw HanlinHostError.staleContext }
         try registration.requireActive()
 
-        // Preserve the original concrete host and ALL of its optional
-        // protocols, tools, approvals, callbacks, capabilities and interactions.
-        // Terminal cancellation/drain remains the original displayed lifetime.
-        return original
+        guard let torahHost else { throw NotebookHanlinEmbeddingError.originalHostUnavailable }
+        let contribution = try NotebookHanlinTorahContribution(source: registration.source,
+            torahHost: torahHost, session: session) { [weak registration] in
+                guard let registration else { throw HanlinHostError.staleContext }
+                try registration.requireActive()
+            }
+        // This original API returns these SAME services and retains every
+        // optional protocol, observer, capability and private origin binding.
+        // A duplicate old Torah route is an explicit installation refusal.
+        let services = try await original.installingToolContribution(contribution, for: session)
+        try registration.requireActive()
+        return services
     }
 
     func installation(for source: NotebookHanlinSourceScope,
@@ -136,6 +157,7 @@ final class NotebookHanlinServiceScopes {
         }
         phase = .retired
         context = nil
+        torahHost = nil
     }
 
     private func requireApplication(admitting: Bool) throws {
