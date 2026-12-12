@@ -1,0 +1,133 @@
+{
+  "schema": "notebook.independent-source-review.v1",
+  "review": "Displayed conversation lifetime workspace propagation and original test API review",
+  "reviewer": {
+    "agent": "/root/editor_ud_recovery",
+    "inbox": "agent-be124d18093f4c47ba0bcb1781de807a"
+  },
+  "repository": "davidpovarsky/hanlin-ai",
+  "checkout": "/mnt/development/projects/hanlin-displayed-conversation-lifetime-5d1c1ec6",
+  "immutableSource": "ebee681d7c1cbc4076fab874788dd30bba9e4d73",
+  "scope": "Read-only supporting review. Root remains sole writer; no workspace edit authorization has been received.",
+  "status": "SOURCE_REVIEW_COMPLETE; existing child propagation gap confirmed; nine tests have no concrete API/type-binding blocker identified from source; compiler/native acceptance remains pending.",
+  "inputs": [
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceBrowserView.swift",
+      "sha256": "27a3610ab21ce6d2ea06bfeed479d53c85dafd2997deab130e70b449cf8b1e1c",
+      "bytes": 11892
+    },
+    {
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCenter.swift",
+      "sha256": "19159d430e0898fabde89c15348db6328e098e50961ce1256da7a72ed7fe6569",
+      "bytes": 25405
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "sha256": "1699a2f1586f2a60a1514f0fa92f7893555727a2e6a7ca0e6c6e4275bc4a7171",
+      "bytes": 32022
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinConversationLifetime.swift",
+      "sha256": "df5239d3c05ef6e343277bddb5abc6bf793eba4c4bfcc5a52ef37d008c199d45",
+      "bytes": 10244
+    },
+    {
+      "path": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+      "sha256": "a89ddf023bfdc82007a886fe74fe56babf17ce7bb8f369b902dd0450a01848cf",
+      "bytes": 18429
+    },
+    {
+      "path": "AI_HLY/Downstream/AgentSkills/ToolResultStore.swift",
+      "sha256": "f65cd8879936158e50269ab124440db7795f6cebc9f4304c55e3ae7c43910d20",
+      "bytes": 32224
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Data/HanlinFileService.swift",
+      "sha256": "2eae61ea41688f033ec5b3e84602facdca1c7470f6bdd8b188cdbcab3f58781a",
+      "bytes": 28961
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatInput/HanlinDraftPersistence.swift",
+      "sha256": "c1adc317c4301caf73ce44a821290fddad60acb1ed0130dadc1a1fa2e7805d3f",
+      "bytes": 14477
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/HanlinOpenUIPresentation.swift",
+      "sha256": "fbd08107dff2fae1a16b14a6768dc3c843c64fe44cdd5a0cbecb39ec2c5ae04b",
+      "bytes": 28253
+    }
+  ],
+  "findings": [
+    {
+      "id": "W1",
+      "classification": "Confirmed existing propagation gap",
+      "source": "HanlinAgentWorkspaceAccess.swift requireContext/validateAuthority and both original access factories; HanlinAgentWorkspaceCenter.swift openEntry/refresh",
+      "detail": "The current public/app-owner access factories capture original application/session/workspace authority but do not capture the displayed conversation lifetime. Browser refresh/reissue can issue a new handle after that displayed source retires if only original session/workspace validity remains.",
+      "minimumCorrection": "Compose an optional validator into the SAME handle's resolveContext at issuance and every refresh/reissue. A supplied weak lifetime that is deallocated must throw staleContext, not become the legacy nil option. Preserve exact original record/context/owner/session/workspace checks and pass no new store/owner/run."
+    },
+    {
+      "id": "W2",
+      "classification": "Confirmed existing completion boundary",
+      "source": "HanlinAgentWorkspaceCenter.swift HanlinWorkspaceArtifactCenter asynchronous methods",
+      "detail": "The original methods capture the existing handle and append completed import/export/restore receipts after the awaited original operation. Export/restore defer also clears pending status and refreshes the original center.",
+      "minimumCorrection": "Use root's proposed common withOriginalOperation around the complete existing body, including receipt append and existing defer/refresh. Count actual body entry/completion, retain original return/error and TaskLocal self-join guard, and create no replacement task. Do not turn ordinary validation/read errors into write failures."
+    },
+    {
+      "id": "W3",
+      "classification": "Required preservation distinction",
+      "source": "HanlinAgentWorkspaceAccess.swift registerPublication; HanlinAgentWorkspaceCenter.swift refresh/publicationWarnings",
+      "detail": "registerPublication can return an already published file with artifact nil, sanitized registrationError and publicationDurable after later index/authority failure. Browser discovery failure intentionally retains centers/receipts, while application replacement clears centers.",
+      "minimumCorrection": "Do not add a blanket post-await authority throw to effect-returning import/export/restore operations. On displayed-lifetime retirement close action admission while preserving completed receipt centers and publicationWarnings; do not reuse application-replacement clearing solely for the new lifetime failure."
+    },
+    {
+      "id": "W4",
+      "classification": "Dependency question resolved by original source",
+      "source": "ToolResultStore.swift 479-490; HanlinFileService.swift 193-214 and 378-416",
+      "detail": "The original stream uses AsyncThrowingStream(unfolding:) with one original FileStreamReader and no producer task. Each requested pull validates authority before and after reader.next; completion, error or release closes the original file handle.",
+      "minimumCorrection": "Track the actual center consumer through its original awaited stream/write work. Do not introduce a queue or task to manufacture a join. A retained but inactive stream remains subject to the same validator on future pulls; no claim that all external retained resources have been physically destroyed is made."
+    },
+    {
+      "id": "W5",
+      "classification": "Source-only test API check",
+      "source": "AI_HLYTests/HanlinConversationLifetimeTests.swift",
+      "detail": "All nine declared tests were read. Existing API signatures support soleContext(), owner.session getter via @testable, lifetime binding/TaskLocal/task tracking, original captured writer flushLatest(commitPendingConversationChanges:), original snapshot retirement/drain, original registry/model/container access, and real UIKit hosting calls. No concrete missing symbol, signature mismatch or extra owner/store substitution was identified.",
+      "limits": "This is not Swift typechecking, compiled test discovery, native execution or acceptance. The tests at this source do not yet cover the new workspace propagation; root's later common helper is outside this immutable review."
+    }
+  ],
+  "tests": [
+    "configuredSourceIsNotAMountedOwnerAndCannotBeAdoptedByAnotherOwner",
+    "cancellationDoesNotReportDrainBeforeTheOriginalTaskActuallyFinishes",
+    "reentrantOriginalTaskClosesAdmissionWithoutCachingASelfJoinFailure",
+    "unboundDraftObserverJoinsBothActualEntriesOfTheSameActivation",
+    "rejectedLateRegistrationCancelsItsExactTaskAndCannotReuseCachedSuccess",
+    "realConversationViewBindsTheDisplayedOwnerAndTerminallyClosesItsCallbacks",
+    "terminalSnapshotCannotBeReplacedByALateRetainedStoreOrCallback",
+    "originalFinalWriterCommitsMessageOnlyInitializationWithoutANewPermit",
+    "replacedAuthorityCannotBeRefreshedByTerminalSnapshotRetirement"
+  ],
+  "priorIndependentReview": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/reviews/DISPLAYED-LIFETIME-CHILD-PROPAGATION-REVIEW-01.json",
+    "sha256": "6a98dec3cec6367e67dc53a5692f9eb9ad76b46daf0c4c910ffb54e57dd87526"
+  },
+  "operationCounts": {
+    "sourceMutations": 0,
+    "tests": 0,
+    "macReads": 0,
+    "macWrites": 0,
+    "macAllocation": 0
+  },
+  "noClaims": [
+    "No acceptance transfer from Notebook component tests.",
+    "No proof of current root work after ebee681d.",
+    "No workspace implementation or shared-writer clearance inferred.",
+    "No new build/GUI/system permission grant."
+  ],
+  "ownNotebookLane": {
+    "source": "eb82569db542cf09a3d13f8a9c8bb273481dc12d",
+    "publishedEvidenceHead": "88c1b53b8ccd8ba21b4850b96ccee5cd256d362b",
+    "sourceStageFull": "47a2f12f53a87405ea3126d451995917033458bc0c6aa00cbb8f92e2bb743ab1",
+    "bft": "NOT_ENTERED",
+    "nativeUI": "NOT_ENTERED"
+  },
+  "reviewedAtUTC": "2026-12-12T03:17:02.574590+00:00"
+}
