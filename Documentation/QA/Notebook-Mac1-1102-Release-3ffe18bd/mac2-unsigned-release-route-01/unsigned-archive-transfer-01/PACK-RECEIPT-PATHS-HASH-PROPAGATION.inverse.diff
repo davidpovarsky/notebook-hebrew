@@ -1,0 +1,22 @@
+--- after/STREAM-ADMISSION.example.json
++++ before/STREAM-ADMISSION.example.json
+@@ -5,7 +5,7 @@
+   "issuedAtUTC": null,
+   "startByUTC": null,
+   "latestWholeStopUTC": null,
+-  "planSHA256": "892786ef568f79d547ad26e9fd0c79d6b1643b9b8a28b09347a3923dc80ff4f5",
++  "planSHA256": "4c60edcd21a249bfce300dc3d0dabce8a8d2809b6037a4f9bc688d6bcd509ef6",
+   "controllerSHA256": "e0b3e6c845ca5a813d4b759763205248f06d1a61df98fbf6e7996f5c777f63b8",
+   "totalSeconds": 180,
+   "workSeconds": 150,
+--- after/DISPATCH-STREAM.template.py
++++ before/DISPATCH-STREAM.template.py
+@@ -21,7 +21,7 @@
+ assert src['packet']['noOpenHandles']and dst['target']['lexicallyAbsent']and dst['target']['parentNotSymlink']
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ assert sha(W/'STREAM-UNSIGNED-ARCHIVE.py')=='e0b3e6c845ca5a813d4b759763205248f06d1a61df98fbf6e7996f5c777f63b8'
+-assert sha(W/'STREAM-PLAN.json')=='892786ef568f79d547ad26e9fd0c79d6b1643b9b8a28b09347a3923dc80ff4f5'
++assert sha(W/'STREAM-PLAN.json')=='4c60edcd21a249bfce300dc3d0dabce8a8d2809b6037a4f9bc688d6bcd509ef6'
+ if os.getpgrp()!=os.getpid():os.setsid()
+ C.mkdir();os.chown(C,999,1003)
+ def save(n,d):
