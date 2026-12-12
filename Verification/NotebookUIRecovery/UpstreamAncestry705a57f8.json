@@ -1,0 +1,105 @@
+{
+  "MacActions": 0,
+  "atUTC": "2026-12-12T00:28:20.618613+00:00",
+  "canonicalGitDirectory": "/mnt/development/projects/notebook-stale-trigger-20261207/.git",
+  "commands": [
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+        "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "merge-base",
+        "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+        "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81\n"
+    },
+    {
+      "args": [
+        "rev-list",
+        "--left-right",
+        "--count",
+        "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81...57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "0\t426\n"
+    },
+    {
+      "args": [
+        "log",
+        "--format=%H %s",
+        "57f8ff693807700e6dc9f177a845c5f1ebc38a91..705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "show",
+        "-s",
+        "--format=%H%n%P%n%cI%n%s",
+        "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+        "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81\n5f08b2bd40a37c4e2706ca683af9cd2c1893d012\n2026-12-03T12:53:25+01:00\nReminder UI tests wait for the app and attach what they saw on a timeout (#414) (#424)\n57f8ff693807700e6dc9f177a845c5f1ebc38a91\n9a94d2a4687c10fe67cd1f45f54bec62e1bb5489\n2026-12-11T15:39:52+00:00\nbuild: prepare stable sync and attachment candidate 2026121102\n"
+    },
+    {
+      "args": [
+        "diff",
+        "--shortstat",
+        "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+        "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": " 5031 files changed, 1126879 insertions(+), 1771 deletions(-)\n"
+    },
+    {
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "c9d4d4f3c534e844fb8fc74be780e39aeb685042",
+        "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+      ],
+      "returncode": 1,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "log",
+        "-5",
+        "--first-parent",
+        "--format=%H %s",
+        "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81 Reminder UI tests wait for the app and attach what they saw on a timeout (#414) (#424)\n5f08b2bd40a37c4e2706ca683af9cd2c1893d012 Tables: the caret sits on the Hebrew or Arabic letter you click (#412) (#423)\na62364771ed9502213a1cee5ce1df78855517e48 Outline: Hebrew and Arabic headings line up on the right (#413) (#422)\n219bd6e00c5badd8cb7e23089f1f77d7d00fec1f Mac: the day's number in the middle of its ring, in the month beside To-dos (#408)\n38c7186fe28a13f75ecfd7a82d5c30f34ed81f39 1.4.0 in the App Store since 29 November: changelog date, README (#416)\n"
+    }
+  ],
+  "fetches": 0,
+  "finalMergeOrReleaseMoved": false,
+  "frozenProduct": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "schema": "NotebookExistingUpstreamAncestry.v1",
+  "sourceMutations": 0,
+  "tests": 0,
+  "upstream": "705a1d3e8ebe10676b71d6c1a0a3528ed53cfa81",
+  "upstreamReceiptSHA256": "f709a5f280de10b4b06c5c5d7cead2d9fa7cb6b6149dc5b31b1cbb5a2f80d9f8",
+  "upstreamVerifiedAtUTC": "2026-12-11T23:36:30.426624+00:00"
+}

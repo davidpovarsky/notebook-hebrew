@@ -1,0 +1,212 @@
+{
+  "atUTC": "2026-12-12T00:27:15.918853+00:00",
+  "consumerReference": {
+    "commit": "ed4688881a3b6cf889ce349eea2b065fe09173fe",
+    "referenceFromOwner": "Inspector137d; consumer remains default-denied/nonconsuming and is not rereviewed by this map",
+    "signature": "@MainActor (@escaping @MainActor () throws -> Void) throws -> NotebookInlineMiniAppActionHandler"
+  },
+  "disposition": {
+    "defaultDenied": "Until the actual producer/service supplier and allowed operations are installed by their owner, retaining the existing default-denied action behavior is truthful.",
+    "localNonconsumingActions": "There is no turnkey producer-supplied implementation of the ed468 handler in5eed. A host may connect an explicitly implemented local nonconsuming operation using existing original event helpers/service APIs and its actual principal; it must supply its supported action IDs/catalog, live operation policy and exact last-dispatch validation. No external OAuth prerequisite was found for that local composition.",
+    "localStateAndCatalog": "Available through original contracts without external OAuth: authoring/checklists/forms state remains original rich-document/NoteDocument path; gallery/launch/package UI may compose original prepared-runtime services. This source map grants no new native acceptance.",
+    "remainingIntegrationBoundary": "Do not manufacture a Hanlin conversation/row/HomeBinding or a fresh MiniApp principal from event payload to make a call fit. Do not route arbitrary action/tool payloads straight to SwiftMiniAppHostServicesAdapter. For original assistant tools, reuse an actual original Session/capability host with captured validateCurrent and consent; for native local effects, retain or expose the genuine owner's dispatch/lifecycle seam. No second runtime/store or NoteDocument writer is justified."
+  },
+  "findings": [
+    {
+      "api": "HanlinApplicationHostServicesFactory = @MainActor @Sendable (HanlinHostSession, HanlinApplicationHostServices) async throws -> HanlinApplicationHostServices",
+      "contract": "Called by the original SessionOwner only after the actual conversation, canonical store and context namespace/scene/generation have been bound. Original services contain HanlinHostIntegration plus optional capability/interaction sources and original result/progress/completion/invalidation observers. Return or compose those original services; the factory is not PresentationAction -> PresentationValue and does not itself issue a note-bound invocation.",
+      "key": "applicationFactory",
+      "paths": [
+        "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift:11-45",
+        "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift:1484-1582,1828-1891"
+      ]
+    },
+    {
+      "contract": "A PresentationAction carries message identity, part, name, parameters and optional renderer invocation only. It explicitly carries no permission/session authority. HostSession/context must come from the actual owner, preserving exact app/account/workspace/space, scene, generation and source/object references. Host tool execution uses the original catalog route/revision/schema, original arguments, invocation/run/result identities, write guarantee and deadline; validate actual context/permissions/cancellation at last dispatch. Preserve uncertain outcomes and original drain, never synthesize rollback or replay.",
+      "key": "principal",
+      "paths": [
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift:31-150",
+        "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift:4-23,91-112",
+        "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift:128-148"
+      ]
+    },
+    {
+      "api": "HanlinRichDocumentAction(id:title:); PresentationAction.richDocumentActionID; PresentationAction.richDocumentURL",
+      "contract": "These are existing action declaration and event parsing helpers. Authored action emits continue_conversation with context.hanlinDocumentAction; authored link emits open_url. Saved action IDs are presentation, never permission. The inspected producer application/source tree has no generic handler resolving richDocumentActionID into an arbitrary Notebook operation.",
+      "key": "richDocumentIntent",
+      "paths": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinRichDocument.swift:249-270",
+        "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinRichDocumentTemplates.swift:138-155"
+      ]
+    },
+    {
+      "api": "HanlinMiniAppsServices.connectedToHanlin(); catalog() async throws -> [HanlinMiniAppCatalogItem]; launch(item) async throws -> AnyView; packageManagement() throws -> AnyView",
+      "contract": "Public original catalog/launch/package UI service. Prepare the same application runtime first. connectedToHanlin creates an original presentation session sharing owner/store/analyzer/bundler/installed root and following the composition owner's live application-service replacement/revocation. It does not create a second store/executor/engine/foreground registration. It returns views/catalog, not inline action results, and provides no exported generic perform/invalidate action supplier.",
+      "key": "originalGallery",
+      "paths": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift:7-40",
+        "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift:208-225",
+        "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift:340-463"
+      ]
+    },
+    {
+      "api": "HanlinAssistantServices.sharedRuntime(runtimeConfiguration:availableTools:validateConversation:); prepare(); handleScenePhase(_:); makeConversationHost(identity:validateCurrent:consent:)",
+      "contract": "Reuses original process owner/configuration; no second model container. A per-conversation host retains supplied live validation and consent, begins one request using an exact host catalog and original capability attachments, then executes/cancels through HanlinOriginalToolExecution. Original pre-dispatch checks reach the captured owner validation. finishRequest cancels that request and revokes consent; revoke permanently closes the owner. This is a reusable original MCP/Skill capability seam if an actual Notebook host/session/catalog already supplies authority. It is not a generic MiniApp-local or note-writing dispatcher; native business actions remain with their original host.",
+      "key": "assistantComponent",
+      "paths": [
+        "AI_HLY/Downstream/SDK/HanlinAssistantServices.swift:13-55",
+        "AI_HLY/Downstream/SDK/HanlinAssistantConversationHost.swift:11-147",
+        "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift:24-46,112-164,183-228,313-315",
+        "AI_HLY/Downstream/RuntimeCore/Core/HanlinApplicationRuntimeConfiguration.swift:60-188"
+      ]
+    },
+    {
+      "api": "SwiftMiniAppHostServicesAdapter(appID:capabilities:sessionID:agentWorkspaceAccess:); invokeApple; appleCapabilities; invokeWorkspace; readFile; writeFile; executeSQLite; data(from:)",
+      "contract": "Public original local native-service facade, using a real MiniApp app/session/package/storage context. Original SDK-issued workspace access is required; JSON identifiers cannot reconstruct it. The adapter has no public note-root validation callback, precommit hook, invalidate or drain API. A generic async call through this facade alone therefore does not prove the consumer's current note/mount validity at an eventual side effect; outer before/after checks cannot substitute for a last-dispatch check.",
+      "key": "nativeServices",
+      "paths": [
+        "AI_HLY/Downstream/HostServices/Adapters/SwiftMiniAppHostServicesAdapter.swift:5-98",
+        "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift:9-177",
+        "AI_HLY/Downstream/HostServices/Core/HanlinHostServicesBroker.swift:16-38,113-242",
+        "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift:445-468,1073-1079"
+      ]
+    },
+    {
+      "contract": "The original personal-host native capability layer treats manifest/grant records as compatibility metadata and authorize returns allowed; concrete OS permissions, runtime/package lifecycle and separately issued workspace authority remain separate. This is existing source policy, not evidence that an arbitrary document event has permission. Do not use this layer as a substitute for Notebook's live operation authorization.",
+      "key": "capabilityBoundary",
+      "paths": [
+        "AI_HLY/Downstream/HostServices/Capabilities/HanlinHostCapabilityAuthority.swift:12-73",
+        "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift:66-70"
+      ]
+    },
+    {
+      "contract": "Chat performRichAction is private and validates real assistant row, conversation, model, session, mutation origin and original tool writer; open_url uses original browser policy and continue_conversation enters real sending. AgentHome's facade is internal and requires an owner-issued HomeBinding, actual ChatRecords/ModelContext/profile, live renderer tuple, configured attachment/catalog and original invocation. Read queries require readOnly; explicit actions use original owner execution and preserve result/failure receipts. Neither can simply be called with a standalone note PresentationAction.",
+      "key": "existingDispatchers",
+      "paths": [
+        "AI_HLY/ChatView.swift:2030-2144",
+        "AI_HLY/Downstream/SDK/HanlinApplicationAgentHome.swift:52-75,130-188,210-271"
+      ]
+    },
+    {
+      "contract": "Original renderer verifies generation and commits pending sibling input before host callback, then validates again after await before reply. Host callback must not await the same pending-input scope. Native document persistence remains the existing onChange/applyDocument/binding path; action supplier receives no substitute document writer.",
+      "key": "rendererCommit",
+      "paths": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift:563-618",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift:12-85,167-180"
+      ]
+    },
+    {
+      "api": "HanlinApplicationBridgeInstallationFactory(receivingWindowID) async throws -> HanlinBridgeHostInstallation",
+      "contract": "External hosting separately requires the verified account/session, actual receiving-window identity, fresh configuration generation and checked retirement before replacement. Local storage namespace is not remote authentication. Configuration does not connect or obtain OAuth; external authority cannot be inferred from local MiniApp/runtime preparation.",
+      "key": "externalBridgeSeparate",
+      "paths": [
+        "AI_HLY/Downstream/SDK/HanlinApplicationBridge.swift:7-34,43-117",
+        "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift:76-118"
+      ]
+    }
+  ],
+  "native59State": "Attempt11 already staged, unentered, own Mac allocation0; no preparation or Mac operation performed here; actual main73183/P2 boundary remains authoritative.",
+  "readOnlySearchNote": "One initial overbroad git grep hit its15s read timeout; later exact /proc check found no remaining matching search. Subsequent reads used pinned git show and Swift-only paths. No worktree expansion or source mutation.",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "schema": "NotebookHanlinProducerActionContractMap.v1",
+  "scope": "Read-only producer API and lifecycle mapping; no source mutation, native execution, tests, or consumer reimplementation",
+  "sourceCommit": "5eed67a87e2c3cc3cc38794fb1009497dd415ff4",
+  "sourceFiles": {
+    "AI_HLY/ChatView.swift": {
+      "bytes": 186169,
+      "sha256": "6b7f01ce26e7efaab0b4a5d853ec288e483e101ab05fa9446edb361a3d335099"
+    },
+    "AI_HLY/Downstream/ChatCore/HanlinAppAgentSessionOwner.swift": {
+      "bytes": 135166,
+      "sha256": "21c7ba45aa87a25292342d3a26531155a8c2302685b6fa710761e189da76c47f"
+    },
+    "AI_HLY/Downstream/HostServices/Adapters/SwiftMiniAppHostServicesAdapter.swift": {
+      "bytes": 3740,
+      "sha256": "af8a9e9c92c7f7392ff8da080cf93257dd7c776c71d920e3f07a6178a1376a2d"
+    },
+    "AI_HLY/Downstream/HostServices/Capabilities/HanlinHostCapabilityAuthority.swift": {
+      "bytes": 3782,
+      "sha256": "6f372d9093da79833936db07e72b33a806f5ab43a59338c938f4424ec9ce70bf"
+    },
+    "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift": {
+      "bytes": 9275,
+      "sha256": "1f75d9d7d74a607618f2fed648c987a31cdf90870d7e563359d461c787362efc"
+    },
+    "AI_HLY/Downstream/HostServices/Core/HanlinHostServicesBroker.swift": {
+      "bytes": 9648,
+      "sha256": "df63b2ff8da8816ac525ce062bd99ad7f3bed214ec134f00a19b645ddfa08638"
+    },
+    "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift": {
+      "bytes": 68514,
+      "sha256": "4a9ba7d6b062bcdd710beb621c375d230baeeeb414c45df94c728b298ff4106f"
+    },
+    "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift": {
+      "bytes": 10087,
+      "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+    },
+    "AI_HLY/Downstream/RuntimeCore/Core/HanlinApplicationRuntimeConfiguration.swift": {
+      "bytes": 8570,
+      "sha256": "3f99953ec857cd7209a1532f1dcb8e54b15e832fc2eacfa611f2e272b5eec897"
+    },
+    "AI_HLY/Downstream/SDK/HanlinApplicationAgentHome.swift": {
+      "bytes": 21971,
+      "sha256": "8adb07a753f2787c66af6412561459ea7ae096028cc620a08a8fbeadb045098c"
+    },
+    "AI_HLY/Downstream/SDK/HanlinApplicationBridge.swift": {
+      "bytes": 7049,
+      "sha256": "355f9be4e494a2a95e9b5614d899b6032d61bf7c3f1ee16a86ed5e54a7ede0d4"
+    },
+    "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift": {
+      "bytes": 12683,
+      "sha256": "f31d3b1835d24c63e77ef28525deac9d901d0ad9f18f4a75f4252a44fb9219f9"
+    },
+    "AI_HLY/Downstream/SDK/HanlinAssistantConversationHost.swift": {
+      "bytes": 19367,
+      "sha256": "d3cd7113c0de2e0bbea7af951f13ed000ff8db728124e06e0bd25c4c695d0e84"
+    },
+    "AI_HLY/Downstream/SDK/HanlinAssistantServices.swift": {
+      "bytes": 4515,
+      "sha256": "eba00b331436c06e64dc0869bf57b02cfb1a6fd89167047182ee6336f3f5e459"
+    },
+    "AI_HLY/Downstream/SDK/HanlinOriginalToolExecution.swift": {
+      "bytes": 19578,
+      "sha256": "2cef8c2799de25db00c0d9316bcb6f281bd8776a02f4987823bd54d42517403b"
+    },
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": {
+      "bytes": 202736,
+      "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b"
+    },
+    "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift": {
+      "bytes": 8843,
+      "sha256": "fd308d1d583a0205fb1305677b87878d6e82396b21eb20082ddd335981be2f6f"
+    },
+    "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift": {
+      "bytes": 9826,
+      "sha256": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124"
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift": {
+      "bytes": 29608,
+      "sha256": "ba316539e4734811486a9d03a8111e694023ac3cd4109214e499039122e1b7e8"
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift": {
+      "bytes": 1877,
+      "sha256": "0a0efd44f373f4069e39388b5a85a8b568943d8496abea6d121e246e9162f0db"
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinRichDocument.swift": {
+      "bytes": 13957,
+      "sha256": "f87b2517ab85409c656d316928cab42adb0ee52481931d67c2890b2678c31347"
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinRichDocumentTemplates.swift": {
+      "bytes": 9777,
+      "sha256": "146113b4995de2dd1ad183c062e5304d3771cb88de2da591e06eeeb394a5e2bf"
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift": {
+      "bytes": 7649,
+      "sha256": "227a3dc077dd20c31ef796c1c5480123d7199ce8b39d4c38ca16c29dce5a3b46"
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift": {
+      "bytes": 45199,
+      "sha256": "b9b4564ea4d1e227e88cc82dae0ea1ef15de9cc4b80a8651130539f3cdac5190"
+    }
+  }
+}
