@@ -1,0 +1,11 @@
+--- before/PHYSICAL-FILE-STAGE.template.py
++++ PHYSICAL-FILE-STAGE.template.py
+@@ -52,7 +52,7 @@
+ try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ finally:os.close(fd)
+ assert time.time()<REQUEST["deadlineEpoch"]
++out={"schema":"NotebookRichInputStagePhysicalClosure.v1","atUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"stageResultSHA256":resultSHA,"stageOutcome":r["outcome"],"pids":sorted(pids),"pgids":sorted(pgs),"samples":samples,"completedFilesStillExact":True,"completeStageFilesVerified":stage_pass,"protectedRetentionVerifiedFromWorker":stage_pass,"ledgerReadOnlyLockFree":True,"entryDirectChildExitCode":REQUEST["entryDirectChildExitCode"],"nativeAppLaunches":0,"nativeNotesCalls":0,"syntaxCalls":0,"partialFilesPreserved":not stage_pass and r["namespaceCreated"],"outcome":"FULL_PHYSICAL_RETURN","absoluteDeadlineUTC":r["phaseDeadlineUTC"]}
+-out={"schema":"NotebookRichInputStagePhysicalClosure.v1","atUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"stageResultSHA256":resultSHA,"stageOutcome":r["outcome"],"pids":sorted(pids),"pgids":sorted(pgs),"samples":samples,"completedFilesStillExact":True,"completeStageFilesVerified":stage_pass,"protectedRetentionVerifiedFromWorker":stage_pass,"ledgerReadOnlyLockFree":True,"entrySSHNaturalExitCode":REQUEST["entrySSHNaturalExitCode"],"nativeAppLaunches":0,"nativeNotesCalls":0,"syntaxCalls":0,"partialFilesPreserved":not stage_pass and r["namespaceCreated"],"outcome":"FULL_PHYSICAL_RETURN","absoluteDeadlineUTC":r["phaseDeadlineUTC"]}
+ rawp=(json.dumps(out,indent=2)+"\n").encode();p=E/"FILE-STAGE-PHYSICAL-CLOSURE.json"
+ if E.is_dir():
+     with p.open("xb") as f:f.write(rawp);f.flush();os.fsync(f.fileno())
