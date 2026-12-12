@@ -1,0 +1,109 @@
+{
+  "GCPWrites": false,
+  "admissionSHA256": "59c47208595bd085c9f522a522d88978519ba32ea1698456fccd54888f8d20c8",
+  "at": "2026-12-12T15:01:26.276255+00:00",
+  "callerContract": {
+    "bootstrap": "Aqua",
+    "futureAppleScriptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/native-notes.applescript",
+    "futureAppleScriptSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+    "futureProducerInvoked": false,
+    "futureProducerPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py",
+    "futureProducerSHA256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+    "homeOverride": false,
+    "hostID": "host_4b47bdb65d00e49d",
+    "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+    "osascriptPath": "/usr/bin/osascript",
+    "permissionIsTimeLocalOnly": true,
+    "permissionPortableToDifferentCaller": false,
+    "prefix": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-u",
+      "m1"
+    ],
+    "preflightJXAPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01/default-account-id.js",
+    "preflightPythonPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01/default_account_id.py",
+    "provider": "Same authorized Sentinel direct Mac1 provider and root Python bootstrap",
+    "pythonPath": "/usr/bin/python3",
+    "requiresSameFutureExecutableUIDBootstrapChain": true,
+    "userName": "m1",
+    "userUID": 501
+  },
+  "capacity": {
+    "availableRAMBytes": 7559142440,
+    "freeBytes": 7048368128,
+    "pressure": 1,
+    "requiredDiskBytes": 4865392640,
+    "requiredRAMBytes": 3489660928
+  },
+  "command": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/python3",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01/default_account_id.py",
+    "--fixtures",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs",
+    "--evidence",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-01/caller",
+    "--deadline-utc",
+    "2026-12-12T15:03:03.770000+00:00",
+    "--admission",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01/ADMISSION.actual.json",
+    "--admission-sha256",
+    "59c47208595bd085c9f522a522d88978519ba32ea1698456fccd54888f8d20c8"
+  ],
+  "nativePermissionCallAttemptsMax": 1,
+  "notesReadCommandsMax": 1,
+  "notesWritesMax": 0,
+  "permissionPredecessor": {
+    "aggregate": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/PHYSICAL-CLOSURE.json",
+      "sha256": "e3cb5b811456748c909faf15ec90f78e7776a4f283cbe12b4e3153debbed8efd"
+    },
+    "physical": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/PHYSICAL-CLOSURE.mac-raw.json",
+      "sha256": "6cace61d437b0be00353bc5fd83b712da819cf956e23c72ff5ad747a626bce18"
+    },
+    "result": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/permission-preflight-control-01/RESULT.mac-raw.json",
+      "sha256": "0bfc822a1b9f2aecde902683e6bc30d5cc66ee404c2a21cc49ca0434aa132092"
+    }
+  },
+  "providerIdentity": {
+    "birth": [
+      1797087686,
+      15722
+    ],
+    "pgid": 99460,
+    "pid": 99460,
+    "ppid": 99457
+  },
+  "sourceControls": {
+    "ACCOUNT-ID-PHYSICAL.template.py": "88c6e7ad839501dc8ac40e2e6a4b73a7af9bd2ed54504553b60d2d573a25450d",
+    "PERMISSION-PROVIDER.raw.json": "32eb3317e3db7907cdcf254c2b3d9533bf9495037e5cf9c5692cdda4d86c3f34",
+    "default-account-id.js": "a2ec19b773b2b894f716765a798044a1b41a998a711956a04809a52c874ca565",
+    "default_account_id.py": "3cb1285e776b7b2091e362a505d36f48c6c7dfdf8264b966270a0e026ad99662"
+  },
+  "stageAuthority": {
+    "aggregate": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/PHYSICAL-CLOSURE.json",
+      "sha256": "4302a4257c6f5354b087694a47463ed723ac1c0740cd9aa67479c104b18b54e0"
+    },
+    "physical": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/PHYSICAL-CLOSURE.mac-raw.json",
+      "sha256": "d6275f85f241e52fd21c9d7709864dbaae5176551a2bbfc99040d7aa9a113b86"
+    },
+    "result": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c-direct-stage-control-01/RESULT.mac-raw.json",
+      "sha256": "5bf24365ae902929c5fe17936d757b78a38243fcd9e82c7d30f6ae3e1d561bee"
+    }
+  }
+}
